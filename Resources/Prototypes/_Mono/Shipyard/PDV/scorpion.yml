@@ -3,6 +3,7 @@
   parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV-VI Scorpion
   description: A light corvette armed with missile launchers for all kinds of ships.
+  locName: vessel-scorpion-name # LuaM
   locDescription: vessel-scorpion-desc # LuaM
   price: 150000
   purchasable: false # Voucher only - T1
