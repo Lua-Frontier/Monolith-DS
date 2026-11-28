@@ -5,6 +5,7 @@
   parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF-PIN Shiv
   description: The workhorse of industry of the Solarian fleets; rugged, ancient, some may even say obsolete. Comes with a decent armament and good mining capabilities.
+  locName: vessel-shiv-name # LuaM
   locDescription: vessel-shiv-desc # LuaM
   price: 105000
   category: Small

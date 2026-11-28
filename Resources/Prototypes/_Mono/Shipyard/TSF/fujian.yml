@@ -5,6 +5,7 @@
   parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF-SKR Fujian
   description: A decently-sized escort carrier, capable of holding 4 Zephyrs or Zephyr-ECs. Carries quite a bit of armor to defend itself and its fighters.
+  locName: vessel-fujian-name # LuaM
   locDescription: vessel-fujian-desc # LuaM
   limit: 2
   hyperwarLimit: 0 # For lag and balance reasons, but mostly lag.
