@@ -111,7 +111,6 @@
     - VSKFracture
     - VSKSentinelDRG
     - VSKSentinelEMP
-    - Fujian # moved t2 > t1
     - Banshee # moved t2 > t1
        # LuaM End
 
@@ -139,8 +138,8 @@
     - Mercury
     - Spekter
     - Cinquedea
+    - Fujian
         # LuaM Start
-    # - Fujian # moved t2 > t1
     # - Banshee # moved t2 > t1
     - TSFMCArrow
         # LuaM End
