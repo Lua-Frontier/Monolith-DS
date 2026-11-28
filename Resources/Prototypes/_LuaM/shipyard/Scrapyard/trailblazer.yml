@@ -8,7 +8,7 @@
   parent: BaseVessel
   name: vessel-trailblazer-name
   description: vessel-trailblazer-desc
-  price: 109338
+  price: 103000 # appraised at ~88937
   category: Medium
   group: Scrap
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Scrapyard/trailblazer.yml

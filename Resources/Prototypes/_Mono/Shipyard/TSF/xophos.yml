@@ -5,7 +5,7 @@
   name: TSF-ELF Xiphos
   description: A rapid-response patrol craft with EMP capabilities. Equipped with a holding cell to transport prisoners.
   locDescription: vessel-xiphos-desc # LuaM
-  price: 120000
+  price: 82000 # LuaM: 120000 > 82000, appraised at ~70555
   category: Small
   group: Security
   access: Security

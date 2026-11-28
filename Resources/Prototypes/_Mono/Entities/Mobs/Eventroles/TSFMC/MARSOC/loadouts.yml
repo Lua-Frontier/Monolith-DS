@@ -39,6 +39,7 @@
     - MedicalPouchFilledERT
     - ArmorPlateStorageBlueSpace
     - ArmorPlateStorageBlueSpace
+    - CQCManual
     # LuaM-end
     belt:
     - Magazine8x65mmSKR

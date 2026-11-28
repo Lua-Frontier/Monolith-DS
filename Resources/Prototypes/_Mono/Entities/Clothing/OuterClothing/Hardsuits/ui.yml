@@ -63,10 +63,10 @@
         Caustic: 0.7
   - type: PersonalShield
     shield:
-      maxCharge: 600
+      maxCharge: 250 # LuaM 600 > 250
       regenRate: 6
       spinupTime: 1
-      breakCooldown: 30
+      breakCooldown: 60 # LuaM 30 > 60
       powerDraw: 0.5
   - type: Battery
     maxCharge: 60

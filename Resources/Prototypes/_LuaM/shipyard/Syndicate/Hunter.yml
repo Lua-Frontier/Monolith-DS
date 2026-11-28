@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-hunter-name
   description: vessel-hunter-desc
-  price: 62802
+  price: 43000 # appraised at ~36877
   category: Small
   group: Syndicate
   shuttlePath: /SharedMaps/_LuaM/Syndicate/hunter.yml

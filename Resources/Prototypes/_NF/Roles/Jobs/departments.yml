@@ -40,7 +40,7 @@
   - Pirate
   - PDVInfiltrator # Mono
   - PdvBorg # Mono
-  - PDVTarkhan
+  # - PDVTarkhan # Commented by LuaM: the Paladin role is disabled
   # - PdvInfantry # Commented by LuaM
   - PdvCivilian
   - Prisoner #nyano

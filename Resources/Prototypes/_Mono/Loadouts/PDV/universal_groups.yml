@@ -122,6 +122,18 @@
   fallbacks:
   - PDVClothingBackpack
 
+# LuaM-start: the commander has only the former Paladin bag
+- type: loadoutGroup
+  id: PDVBackpackCommander
+  name: loadout-group-contractor-backpack
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - PDVClothingBackpackCommander
+  fallbacks:
+  - PDVClothingBackpackCommander
+# LuaM-end
+
 - type: loadoutGroup
   id: PDVInfantryBackpack
   name: loadout-group-contractor-backpack

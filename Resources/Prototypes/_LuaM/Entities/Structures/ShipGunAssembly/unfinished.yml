@@ -9,6 +9,7 @@
   - type: Construction
     graph: LuaMShipGunFrameLightBallistic
     node: l85_body
+    defaultTarget: l85
     deconstructionTarget: null
 
 - type: entity
@@ -22,6 +23,7 @@
   - type: Construction
     graph: LuaMShipGunFrameLightBallistic
     node: adder_body
+    defaultTarget: adder
     deconstructionTarget: null
 
 - type: entity
@@ -35,6 +37,7 @@
   - type: Construction
     graph: LuaMShipGunFrameLightBallistic
     node: rac30_body
+    defaultTarget: rac30
     deconstructionTarget: null
 
 - type: entity
@@ -48,6 +51,7 @@
   - type: Construction
     graph: LuaMShipGunFrameLightBallistic
     node: ac35_body
+    defaultTarget: ac35
     deconstructionTarget: null
 
 - type: entity
@@ -61,6 +65,7 @@
   - type: Construction
     graph: LuaMShipGunFrameLightBallistic
     node: flare_body
+    defaultTarget: flare
     deconstructionTarget: null
 
 - type: entity
@@ -74,6 +79,7 @@
   - type: Construction
     graph: LuaMShipGunFrameArtillery
     node: ak570_body
+    defaultTarget: ak570
     deconstructionTarget: null
 
 - type: entity
@@ -87,6 +93,7 @@
   - type: Construction
     graph: LuaMShipGunFrameArtillery
     node: dravon_body
+    defaultTarget: dravon
     deconstructionTarget: null
 
 - type: entity
@@ -100,6 +107,7 @@
   - type: Construction
     graph: LuaMShipGunFrameArtillery
     node: fang_body
+    defaultTarget: fang
     deconstructionTarget: null
 
 - type: entity
@@ -113,6 +121,7 @@
   - type: Construction
     graph: LuaMShipGunFrameArtillery
     node: ak800_body
+    defaultTarget: ak800
     deconstructionTarget: null
 
 - type: entity
@@ -126,6 +135,7 @@
   - type: Construction
     graph: LuaMShipGunFrameArtillery
     node: tarnyx_body
+    defaultTarget: tarnyx
     deconstructionTarget: null
 
 - type: entity
@@ -139,6 +149,7 @@
   - type: Construction
     graph: LuaMShipGunFrameArtillery
     node: equinox_body
+    defaultTarget: equinox
     deconstructionTarget: null
 
 - type: entity
@@ -152,6 +163,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyArtillery
     node: bofors_body
+    defaultTarget: bofors
     deconstructionTarget: null
 
 - type: entity
@@ -165,6 +177,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyArtillery
     node: cyrexa_body
+    defaultTarget: cyrexa
     deconstructionTarget: null
 
 - type: entity
@@ -178,6 +191,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyArtillery
     node: kargil_body
+    defaultTarget: kargil
     deconstructionTarget: null
 
 - type: entity
@@ -191,6 +205,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyArtillery
     node: ak820_body
+    defaultTarget: ak820
     deconstructionTarget: null
 
 - type: entity
@@ -204,6 +219,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyArtillery
     node: hades_body
+    defaultTarget: hades
     deconstructionTarget: null
 
 - type: entity
@@ -217,6 +233,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyArtillery
     node: longbow_body
+    defaultTarget: longbow
     deconstructionTarget: null
 
 - type: entity
@@ -230,6 +247,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyArtillery
     node: r300_body
+    defaultTarget: r300
     deconstructionTarget: null
 
 - type: entity
@@ -243,6 +261,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyArtillery
     node: hydra_body
+    defaultTarget: hydra
     deconstructionTarget: null
 
 - type: entity
@@ -256,6 +275,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyArtillery
     node: leviathan_body
+    defaultTarget: leviathan
     deconstructionTarget: null
 
 - type: entity
@@ -269,6 +289,7 @@
   - type: Construction
     graph: LuaMShipGunFrameMassDriver
     node: charonette_body
+    defaultTarget: charonette
     deconstructionTarget: null
 
 - type: entity
@@ -282,6 +303,7 @@
   - type: Construction
     graph: LuaMShipGunFrameLightEnergy
     node: type35_body
+    defaultTarget: type35
     deconstructionTarget: null
 
 - type: entity
@@ -295,6 +317,7 @@
   - type: Construction
     graph: LuaMShipGunFrameLightEnergy
     node: cerberus_body
+    defaultTarget: cerberus
     deconstructionTarget: null
 
 - type: entity
@@ -308,6 +331,7 @@
   - type: Construction
     graph: LuaMShipGunFrameLightEnergy
     node: m220_body
+    defaultTarget: m220
     deconstructionTarget: null
 
 - type: entity
@@ -321,6 +345,7 @@
   - type: Construction
     graph: LuaMShipGunFrameLightEnergy
     node: phalanx_body
+    defaultTarget: phalanx
     deconstructionTarget: null
 
 - type: entity
@@ -334,6 +359,7 @@
   - type: Construction
     graph: LuaMShipGunFrameLightEnergy
     node: moros_body
+    defaultTarget: moros
     deconstructionTarget: null
 
 - type: entity
@@ -347,6 +373,7 @@
   - type: Construction
     graph: LuaMShipGunFrameLightEnergy
     node: impulselaser_body
+    defaultTarget: impulselaser
     deconstructionTarget: null
 
 - type: entity
@@ -360,6 +387,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyEnergy
     node: type54_body
+    defaultTarget: type54
     deconstructionTarget: null
 
 - type: entity
@@ -373,6 +401,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyEnergy
     node: prometheus_body
+    defaultTarget: prometheus
     deconstructionTarget: null
 
 - type: entity
@@ -386,6 +415,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyEnergy
     node: apollo_body
+    defaultTarget: apollo
     deconstructionTarget: null
 
 - type: entity
@@ -399,6 +429,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyEnergy
     node: shkval_body
+    defaultTarget: shkval
     deconstructionTarget: null
 
 - type: entity
@@ -412,6 +443,7 @@
   - type: Construction
     graph: LuaMShipGunFrameHeavyEnergy
     node: scylla_body
+    defaultTarget: scylla
     deconstructionTarget: null
 
 - type: entity
@@ -425,6 +457,7 @@
   - type: Construction
     graph: LuaMShipGunFrameMissilePlatform
     node: vespera_body
+    defaultTarget: vespera
     deconstructionTarget: null
 
 - type: entity
@@ -438,6 +471,7 @@
   - type: Construction
     graph: LuaMShipGunFrameMissilePlatform
     node: vanyk_body
+    defaultTarget: vanyk
     deconstructionTarget: null
 
 - type: entity
@@ -451,6 +485,7 @@
   - type: Construction
     graph: LuaMShipGunFrameMissilePlatform
     node: lightmunitionsbay_body
+    defaultTarget: lightmunitionsbay
     deconstructionTarget: null
 
 - type: entity
@@ -464,6 +499,7 @@
   - type: Construction
     graph: LuaMShipGunFrameMissilePlatform
     node: serpent_body
+    defaultTarget: serpent
     deconstructionTarget: null
 
 - type: entity
@@ -477,6 +513,7 @@
   - type: Construction
     graph: LuaMShipGunFrameMissilePlatform
     node: tovek_body
+    defaultTarget: tovek
     deconstructionTarget: null
 
 - type: entity
@@ -490,6 +527,7 @@
   - type: Construction
     graph: LuaMShipGunFrameMissilePlatform
     node: trident_body
+    defaultTarget: trident
     deconstructionTarget: null
 
 - type: entity
@@ -503,6 +541,7 @@
   - type: Construction
     graph: LuaMShipGunFrameMissilePlatform
     node: paladin_body
+    defaultTarget: paladin
     deconstructionTarget: null
 
 - type: entity
@@ -516,4 +555,5 @@
   - type: Construction
     graph: LuaMShipGunFrameMissilePlatform
     node: vanquisher_body
+    defaultTarget: vanquisher
     deconstructionTarget: null

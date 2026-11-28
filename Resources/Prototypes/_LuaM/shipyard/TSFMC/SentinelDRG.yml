@@ -5,7 +5,7 @@
   parent: BaseVessel
   name: vessel-VSKSentinelDRG-name
   description: vessel-VSKSentinelDRG-desc
-  price: 350000
+  price: 176000 # appraised at ~152265
   purchasable: false # voucher only - T2
   category: Medium
   group: Security

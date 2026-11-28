@@ -1,6 +1,11 @@
+using System.Linq;
 using Content.Server.Botany;
+using Content.Server._LuaM.Botany; // LuaM
 using Content.Server.Botany.Components;
+using Content.Server.Botany.Systems; // LuaM
+using Content.Shared._LuaM.Botany; // LuaM
 using Content.Shared._Mono.PlantAnalyzer;
+using Content.Shared.Atmos;
 using Content.Shared.DoAfter;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
@@ -15,6 +20,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Mono.Botany.PlantAnalyzer;
 
+// LuaM: gene extraction, implanting, mutation removal and the gene databank are removed, the analyzer only scans.
 public sealed partial class PlantAnalyzerSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
@@ -24,6 +30,9 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private PlantTrayUiSystem _trayUi = default!; // LuaM
+
+    private Dictionary<string, SeedPrototype>? _species; // LuaM: seed species by name
 
     public override void Initialize()
     {
@@ -33,14 +42,10 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
         SubscribeLocalEvent<PlantAnalyzerComponent, EntGotInsertedIntoContainerMessage>(OnStored);
         SubscribeLocalEvent<PlantAnalyzerComponent, ItemToggledEvent>(OnToggled);
         SubscribeLocalEvent<PlantAnalyzerComponent, DroppedEvent>(OnDropped);
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded); // LuaM
         Subs.BuiEvents<PlantAnalyzerComponent>(PlantAnalyzerUiKey.Key, subs =>
         {
             subs.Event<BoundUIClosedEvent>(OnUiClosed);
-            subs.Event<PlantAnalyzerSetMode>(OnSetMode);
-            subs.Event<PlantAnalyzerSelectGene>(OnSelectGene);
-            subs.Event<PlantAnalyzerSelectDatabankEntry>(OnSelectDatabankEntry);
-            subs.Event<PlantAnalyzerDeleteDatabankEntry>(OnDeleteDatabankEntry);
-            subs.Event<PlantAnalyzerRequestState>(OnRequestState);
         });
     }
 
@@ -49,11 +54,7 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
         if (args.Target is not { } target || !args.CanReach || ent.Comp.DoAfter != null || !IsPlantTarget(target))
             return;
 
-        var operation = new PlantAnalyzerDoAfterEvent(ent.Comp.Mode, ent.Comp.Gene, ent.Comp.DatabankIndex);
-        var delay = operation.Mode == PlantAnalyzerMode.Scan
-            ? ent.Comp.Settings.ScanDelay
-            : ent.Comp.Settings.ModeDelay;
-        var doAfter = new DoAfterArgs(EntityManager, args.User, delay, operation, ent, target: target, used: ent)
+        var doAfter = new DoAfterArgs(EntityManager, args.User, ent.Comp.Settings.ScanDelay, new PlantAnalyzerDoAfterEvent(), ent, target: target, used: ent)
         {
             NeedHand = true,
             BreakOnDamage = true,
@@ -66,49 +67,23 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
     private void OnDoAfter(Entity<PlantAnalyzerComponent> ent, ref PlantAnalyzerDoAfterEvent args)
     {
         ent.Comp.DoAfter = null;
-        if (args.Handled || args.Cancelled || args.Args.Target is not { } target)
+        if (args.Handled || args.Cancelled || args.Args.Target is not { } target ||
+            !TryGetSeed(target, out var seed, out var tray))
             return;
-
-        var success = args.Mode switch
-        {
-            PlantAnalyzerMode.Scan => Scan(ent, target),
-            PlantAnalyzerMode.DeleteMutations => ClearMutations(target),
-            PlantAnalyzerMode.Extract => ExtractGene(ent, target, args.Gene),
-            PlantAnalyzerMode.Implant => ImplantGene(ent, target, args.DatabankIndex),
-            _ => false
-        };
-
-        if (!success)
-            return;
-
-        var sound = args.Mode switch
-        {
-            PlantAnalyzerMode.Scan => ent.Comp.ScanningEndSound,
-            PlantAnalyzerMode.DeleteMutations => ent.Comp.DeleteMutationEndSound,
-            PlantAnalyzerMode.Extract => ent.Comp.ExtractEndSound,
-            PlantAnalyzerMode.Implant => ent.Comp.InjectEndSound,
-            _ => null
-        };
-        if (HasComp<SeedComponent>(target) && CanPredictSound(args.Mode, args.Gene))
-            _audio.PlayPredicted(sound, ent, args.User);
-        else
-            _audio.PlayPvs(sound, ent);
-        OpenUserInterface(args.User, ent);
-        if (args.Mode == PlantAnalyzerMode.Scan && TryGetSeed(target, out var seed, out var tray))
-            SendScanState(ent, seed, target, tray);
-        SendControlState(ent);
-        args.Handled = true;
-    }
-
-    private bool Scan(Entity<PlantAnalyzerComponent> ent, EntityUid target)
-    {
-        if (!TryGetSeed(target, out _, out _))
-            return false;
 
         ent.Comp.ScannedEntity = target;
         ent.Comp.NextUpdate = TimeSpan.Zero;
         _toggle.TryActivate(ent.Owner);
-        return true;
+
+        // Seed packets are predicted by the client, plants in trays are not.
+        if (HasComp<SeedComponent>(target))
+            _audio.PlayPredicted(ent.Comp.ScanningEndSound, ent, args.User);
+        else
+            _audio.PlayPvs(ent.Comp.ScanningEndSound, ent);
+
+        OpenUserInterface(args.User, ent);
+        SendScanState(ent, seed, target, tray);
+        args.Handled = true;
     }
 
     private void OpenUserInterface(EntityUid user, EntityUid analyzer)
@@ -147,6 +122,7 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
     {
         ent.Comp.ScannedEntity = null;
         _ui.CloseUi(ent.Owner, PlantAnalyzerUiKey.Key);
+        _ui.SetUiState(ent.Owner, PlantAnalyzerUiKey.Key, null); // LuaM: the scan is over, do not keep or network it
         _toggle.TryDeactivate(ent.Owner);
     }
 
@@ -174,10 +150,6 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
     private bool IsPlantTarget(EntityUid target)
         => HasComp<SeedComponent>(target) ||
             TryComp<PlantHolderComponent>(target, out var holder) && holder.Seed != null;
-
-    private static bool CanPredictSound(PlantAnalyzerMode mode, PlantGeneId gene)
-        => mode == PlantAnalyzerMode.Scan ||
-            mode == PlantAnalyzerMode.Extract && gene < PlantGeneId.ConsumeGases;
 
     private bool TryGetSeed(EntityUid target, out SeedData seed, out bool tray)
     {
@@ -207,79 +179,122 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
         return false;
     }
 
-    private void OnSetMode(Entity<PlantAnalyzerComponent> ent, ref PlantAnalyzerSetMode args)
+    // LuaM-start: data for the analyzer window ported from space-wizards
+    private void SendScanState(Entity<PlantAnalyzerComponent> ent, SeedData seed, EntityUid target, bool tray)
     {
-        if (ent.Comp.DoAfter != null || ent.Comp.Mode == args.Mode || !Enum.IsDefined(args.Mode))
+        var state = new PlantAnalyzerScannedSeedPlantInformation
         {
-            SendControlState(ent, args.RequestId);
-            return;
+            TargetEntity = GetNetEntity(target),
+            IsTray = tray,
+            SeedName = seed.DisplayName,
+            ProductPrototype = seed.ProductPrototypes.Count > 0 ? seed.ProductPrototypes[0].Id : null,
+            HarvestType = seed.HarvestRepeat switch
+            {
+                HarvestType.Repeat => AnalyzerHarvestType.Repeat,
+                HarvestType.NoRepeat => AnalyzerHarvestType.NoRepeat,
+                HarvestType.SelfHarvest => AnalyzerHarvestType.SelfHarvest,
+                _ => AnalyzerHarvestType.Unknown
+            },
+            GrowthStages = seed.GrowthStages,
+            Endurance = seed.Endurance,
+            Yield = seed.Yield,
+            Lifespan = seed.Lifespan,
+            Maturation = seed.Maturation,
+            Production = seed.Production,
+            Potency = seed.Potency,
+            IdealHeat = seed.IdealHeat,
+            HeatTolerance = seed.HeatTolerance,
+            LowPressureTolerance = seed.LowPressureTolerance,
+            HighPressureTolerance = seed.HighPressureTolerance,
+            IdealLight = seed.IdealLight,
+            LightTolerance = seed.LightTolerance,
+            ToxinsTolerance = seed.ToxinsTolerance,
+            WaterConsumption = seed.WaterConsumption * PlantHolderSystem.HydroponicsConsumptionMultiplier,
+            NutrientConsumption = seed.NutrientConsumption,
+            ConsumeGases = new Dictionary<Gas, float>(seed.ConsumeGasses),
+            ExudeGases = new Dictionary<Gas, float>(seed.ExudeGasses),
+            Mutations = GetMutationFlags(seed),
+            Speciation = seed.MutationPrototypes
+                .Select(id => _prototypeManager.TryIndex<SeedPrototype>(id, out var prototype) ? prototype.DisplayName : null)
+                .Where(name => name != null)
+                .Cast<string>()
+                .ToArray(),
+        };
+
+        // Same amounts as BotanySystem.ProduceGrown puts into one fruit.
+        foreach (var (reagent, quantity) in seed.Chemicals)
+        {
+            float amount = quantity.Min;
+            if (quantity.PotencyDivisor > 0 && seed.Potency > 0)
+                amount += seed.Potency / quantity.PotencyDivisor;
+            amount = MathHelper.Clamp(amount, quantity.Min, quantity.Max);
+            state.Chemicals.Add(new BotanyReagentEntry(reagent, amount));
         }
 
-        ent.Comp.Mode = args.Mode;
-        if (args.Mode != PlantAnalyzerMode.Scan && ent.Comp.ScannedEntity != null)
+        if (FindSpecies(seed) is { } species)
         {
-            ent.Comp.ScannedEntity = null;
-            _toggle.TryDeactivate(ent.Owner);
-        }
-        DirtyField(ent, ent.Comp, nameof(PlantAnalyzerComponent.Mode));
-        SendControlState(ent, args.RequestId);
-    }
-
-    private void OnSelectGene(Entity<PlantAnalyzerComponent> ent, ref PlantAnalyzerSelectGene args)
-    {
-        if (ent.Comp.DoAfter != null || !Enum.IsDefined(args.Gene))
-        {
-            SendControlState(ent, geneRequestId: args.RequestId);
-            return;
+            state.HasBase = true;
+            state.BaseEndurance = species.Endurance;
+            state.BaseYield = species.Yield;
+            state.BaseLifespan = species.Lifespan;
+            state.BaseMaturation = species.Maturation;
+            state.BaseProduction = species.Production;
+            state.BasePotency = species.Potency;
         }
 
-        ent.Comp.Gene = args.Gene;
-        DirtyField(ent, ent.Comp, nameof(PlantAnalyzerComponent.Gene));
-        SendControlState(ent, geneRequestId: args.RequestId);
-    }
-
-    private void OnSelectDatabankEntry(Entity<PlantAnalyzerComponent> ent, ref PlantAnalyzerSelectDatabankEntry args)
-    {
-        if (ent.Comp.DoAfter != null || args.Index < 0 || args.Index >= DatabankCount(ent.Comp))
+        if (tray && TryComp<PlantHolderComponent>(target, out var holder))
         {
-            SendControlState(ent, databankRequestId: args.RequestId);
-            return;
+            state.Age = holder.Age;
+            state.GrowthStage = seed.Maturation > 0
+                ? Math.Clamp((int) (holder.Age * seed.GrowthStages / seed.Maturation), 1, seed.GrowthStages)
+                : seed.GrowthStages;
+            state.Health = holder.Health;
+            state.Dead = holder.Dead;
+            state.ReadyForHarvest = holder.Harvest;
+            // PlantHolderSystem marks the harvest once the age is past both the production time and the last harvest.
+            state.NextHarvestAge = (int) MathF.Max(seed.Production, holder.LastProduce + seed.Production) + 1;
+            state.MutationLevel = holder.MutationLevel;
+            state.MutationMod = holder.MutationMod;
+            state.Warnings = _trayUi.GetPlantWarnings(holder).ToArray();
         }
 
-        ent.Comp.DatabankIndex = args.Index;
-        DirtyField(ent, ent.Comp, nameof(PlantAnalyzerComponent.DatabankIndex));
-        SendControlState(ent, databankRequestId: args.RequestId);
+        // An equal state is skipped by the UI system, so the per-second refresh only sends real changes.
+        _ui.SetUiState(ent.Owner, PlantAnalyzerUiKey.Key, state);
     }
 
-    private void OnDeleteDatabankEntry(Entity<PlantAnalyzerComponent> ent, ref PlantAnalyzerDeleteDatabankEntry args)
+    /// <summary>
+    /// The unchanged species of a seed: mutated and cloned seeds keep the species name.
+    /// </summary>
+    private SeedPrototype? FindSpecies(SeedData seed)
     {
-        if (ent.Comp.DoAfter != null)
-            return;
+        if (seed is SeedPrototype prototype)
+            return prototype;
 
-        DeleteDatabankEntry(ent);
-        SendControlState(ent);
+        if (_species == null)
+        {
+            _species = new Dictionary<string, SeedPrototype>();
+            foreach (var species in _prototypeManager.EnumeratePrototypes<SeedPrototype>())
+                _species.TryAdd(species.Name, species);
+        }
+
+        return _species.GetValueOrDefault(seed.Name);
     }
 
-    private void OnRequestState(Entity<PlantAnalyzerComponent> ent, ref PlantAnalyzerRequestState args)
-        => SendControlState(ent);
-
-    private void SendControlState(
-        Entity<PlantAnalyzerComponent> ent,
-        uint modeRequestId = 0,
-        uint geneRequestId = 0,
-        uint databankRequestId = 0)
+    private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
-        var state = new PlantAnalyzerControlState(
-            ent.Comp.Mode,
-            modeRequestId,
-            ent.Comp.Gene,
-            geneRequestId,
-            ent.Comp.DatabankIndex,
-            databankRequestId,
-            ent.Comp.GeneBank.ToArray(),
-            ent.Comp.ConsumeGasBank.ToArray(),
-            ent.Comp.ExudeGasBank.ToArray(),
-            ent.Comp.ChemicalBank.ToArray());
-        _ui.ServerSendUiMessage(ent.Owner, PlantAnalyzerUiKey.Key, state);
+        if (args.WasModified<SeedPrototype>())
+            _species = null;
     }
+
+    private static MutationFlags GetMutationFlags(SeedData seed)
+    {
+        var flags = MutationFlags.None;
+        if (seed.TurnIntoKudzu) flags |= MutationFlags.TurnIntoKudzu;
+        if (seed.Seedless || seed.PermanentlySeedless) flags |= MutationFlags.Seedless;
+        if (seed.Ligneous) flags |= MutationFlags.Ligneous;
+        if (seed.CanScream) flags |= MutationFlags.CanScream;
+        if (!seed.Viable) flags |= MutationFlags.Unviable;
+        return flags;
+    }
+    // LuaM-end
 }

@@ -4,7 +4,7 @@
   name: SKR Autumn
   description: An updated production variant of the Autumn cargo freighter. Comes with a shield generator and a few 90mms.
   locDescription: vessel-autumn-desc # LuaM
-  price: 224831
+  price: 134000 # LuaM: 224831 > 134000, appraised at ~116136
   category: Large
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/autumn.yml

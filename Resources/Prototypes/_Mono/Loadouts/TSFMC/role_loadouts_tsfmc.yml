@@ -160,7 +160,7 @@
   - TsfmcNeckCommander
   - TsfmcJumpsuit
   - TsfmcGloves
-  - TsfmcBackpack
+  - TsfmcBackpackColonel # LuaM: TsfmcBackpack > TsfmcBackpackColonel, only the former MARSOC bag
   - TsfmcOuterClothingColonel
   - TsfmcShoes
   - TsfmcFace

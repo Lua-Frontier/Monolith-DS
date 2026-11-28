@@ -22,7 +22,7 @@ public sealed class GuideHub : BoxContainer, IDocumentTag
         ["ColossusMercenaries"] = "Contractor",
         ["ColossusMMCRoles"] = "MMCEmployee",
         ["ColossusTSFRoles"] = "Bailiff",
-        ["ColossusNordfallRoles"] = "PDVTarkhan",
+        ["ColossusNordfallRoles"] = "PirateCaptain",
         ["ColossusUSSPRoles"] = "USSPCommissar",
         ["Viper_Group"] = "VGCommander",
         ["Caelestinus"] = "StationRepresentative",

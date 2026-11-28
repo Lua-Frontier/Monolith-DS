@@ -1,0 +1,11 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                HorizontalExpand="True">
+    <BoxContainer Orientation="Horizontal">
+        <PanelContainer Name="Accent" SetWidth="3" VerticalExpand="True" />
+        <BoxContainer Orientation="Vertical" Margin="6 4" HorizontalExpand="True">
+            <Label Name="Title" StyleClasses="LuaMConsoleCaption" />
+            <Label Name="Value" StyleClasses="LuaMConsoleValue" />
+            <ProgressBar Name="Progress" MinValue="0" MaxValue="1" MinHeight="8" Margin="0 3 0 0" Visible="False" />
+        </BoxContainer>
+    </BoxContainer>
+</PanelContainer>

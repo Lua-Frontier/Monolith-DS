@@ -4,7 +4,7 @@
   name: SKR Noble
   description: A slightly heavier mining craft, equipped with 4 mining pulsers and a magnet, but no self defense and poor armor.
   locDescription: vessel-noble-desc # LuaM
-  price: 94365
+  price: 59000 # LuaM: 94365 > 59000, appraised at ~50760
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/noble.yml

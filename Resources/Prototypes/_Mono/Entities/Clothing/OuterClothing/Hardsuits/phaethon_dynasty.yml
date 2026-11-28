@@ -138,6 +138,15 @@
   components:
   - type: SpeedTieredFootsteps # LuaM: always heavy steps, whatever the slowdown
     forcedTier: Heavy
+  # LuaM-start: the same crit injector as the Paladin suit
+  - type: CritInjectorClothing
+    solution:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 15
+      - ReagentId: PolypyryliumOligomers
+        Quantity: 15
+  # LuaM-end
   - type: ClothingSpeedModifier # LuaM: TSF and PDV suits are 10% slower, inherited 1.0 > 0.9
     walkModifier: 0.9
     sprintModifier: 0.9

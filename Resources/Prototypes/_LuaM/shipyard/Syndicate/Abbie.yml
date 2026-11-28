@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-abbie-name
   description: vessel-abbie-desc
-  price: 210000
+  price: 208000 # appraised at ~180070
   category: Large
   group: Syndicate
   shuttlePath: /SharedMaps/_LuaM/Syndicate/abbie.yml

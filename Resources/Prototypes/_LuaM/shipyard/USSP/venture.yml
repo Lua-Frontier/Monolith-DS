@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-venture-name
   description: vessel-venture-desc
-  price: 65000
+  price: 53000 # appraised at ~45514
   category: Medium
   group: USSP
   access: USSP

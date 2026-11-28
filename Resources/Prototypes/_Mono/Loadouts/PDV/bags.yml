@@ -12,3 +12,10 @@
   id: PDVClothingDuffel
   equipment:
     back: ClothingBackpackDuffelPDV
+
+# LuaM-start: the commander wears the former Paladin bag
+- type: loadout
+  id: PDVClothingBackpackCommander
+  equipment:
+    back: ClothingBackpackPDVTarkhan
+# LuaM-end

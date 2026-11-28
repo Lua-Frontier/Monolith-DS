@@ -10,7 +10,7 @@
   name: SHM Guppy
   description: A small mining vessel straight from the outer Perseus arm. Reliable, rugged, but rudimentary, the Guppy is a prime vessel for a novice contractor.
   locDescription: vessel-guppy-desc # LuaM
-  price: 25500 # LuaM: 22000 > 25500, appraisal with random loot reached the price
+  price: 21000 # LuaM: 22000 > 21000, appraised at ~17555
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/guppy.yml

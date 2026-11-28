@@ -5,7 +5,7 @@
   name: TSF-SKR Spekter
   description: Nuclear-powered guided-missile corvette for killing anything smaller than a full-on battlecruiser. Equipped with 6 ASM-220 Trident VLS racks and light point-defense.
   locDescription: vessel-spekter-desc # LuaM
-  price: 500000
+  price: 187000 # LuaM: 500000 > 187000, appraised at ~162256
   purchasable: false # voucher only - t2
   category: Medium
   group: Security
