@@ -14,3 +14,5 @@ roadmap-item-surgery = Surgery improvements
 roadmap-item-prestige-ranks = Prestige ranks for roles
 roadmap-item-fauna-ai = Advanced fauna AI
 roadmap-item-economy = An attempt to rework the economy
+roadmap-item-blueprint-resave = Ship blueprint updates
+roadmap-item-ship-repair = Ship repair system
