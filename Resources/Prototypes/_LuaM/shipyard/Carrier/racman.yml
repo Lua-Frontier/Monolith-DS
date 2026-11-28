@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-racman-name # LuaM-locale
   description: vessel-racman-desc # LuaM-locale
-  price: 7650
+  price: 8800 # appraised at ~7644
   category: Micro
   group: Custom
   access: Mercenary

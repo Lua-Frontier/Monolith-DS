@@ -13,7 +13,7 @@
   parent: BaseVessel
   name: vessel-framework-name # LuaM-locale
   description: vessel-framework-desc # LuaM-locale
-  price: 7210
+  price: 8300 # appraised at ~7204
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Civilian/framework.yml

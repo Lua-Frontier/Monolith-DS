@@ -120,6 +120,15 @@
   components:
   - type: SpeedTieredFootsteps # LuaM: always heavy steps, whatever the slowdown
     forcedTier: Heavy
+  # LuaM-start: the same crit injector as the MARSOC suit
+  - type: CritInjectorClothing
+    solution:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 15
+      - ReagentId: PolypyryliumOligomers
+        Quantity: 15
+  # LuaM-end
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/tsfmc_colonel.rsi # Mono
   - type: Clothing

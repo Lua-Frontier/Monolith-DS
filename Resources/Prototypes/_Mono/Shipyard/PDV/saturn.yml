@@ -7,7 +7,7 @@
   limit: 1
   hyperwarLimit: 3
   hyperwarTimelock: 3600
-  price: 780000 # only 3k over appraisal btw jfc
+  price: 637000 # LuaM: 780000 > 637000, appraised at ~553392
   category: Large
   purchasable: false # voucher only - T4
   group: BlackMarket

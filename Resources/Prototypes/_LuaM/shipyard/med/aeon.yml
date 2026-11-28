@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-aeon-name # LuaM-locale
   description: vessel-aeon-desc # LuaM-locale
-  price: 48000
+  price: 51000 # appraised at ~43645
   category: Small
   group: Medical
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Med/aeon.yml

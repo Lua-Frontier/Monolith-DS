@@ -12,7 +12,7 @@
   name: PTI Spessbite
   description: A food truck, equipped with all manners of amenities cramped into an almost claustrophobic interior. Very cozy, though.
   locDescription: vessel-spessbite-desc # LuaM
-  price: 54734
+  price: 36000 # LuaM: 54734 > 36000, appraised at ~31065
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/spessbite.yml

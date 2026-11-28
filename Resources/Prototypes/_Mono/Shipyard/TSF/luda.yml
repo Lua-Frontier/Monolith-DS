@@ -7,7 +7,7 @@
   limit: 1
   hyperwarLimit: 2
   hyperwarTimelock: 3600
-  price: 750000
+  price: 504000 # LuaM: 750000 > 504000, appraised at ~437502
   category: Large
   purchasable: false # voucher only - T4
   group: Security

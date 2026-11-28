@@ -16,6 +16,9 @@
                    StyleClasses="LabelKeyText" />
             <Label Name="PointsLabel"
                    Text="-" /> <!-- Frontier: "$0"<"-" -->
+            <!-- LuaM: cash in the console, spent before the bank account -->
+            <Label Name="CashTextLabel" Text="{Loc 'shipyard-console-cash-label'}" StyleClasses="LabelKeyText" Margin="12 0 0 0" Visible="False"/>
+            <Label Name="CashLabel" Visible="False"/>
         </BoxContainer>
         <BoxContainer Orientation="Horizontal">
             <Label Text="{Loc 'cargo-console-menu-order-capacity-label'}"

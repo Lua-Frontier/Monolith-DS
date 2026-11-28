@@ -9,7 +9,7 @@
   parent: BaseVessel
   name: vessel-magus-name # LuaM-locale
   description: vessel-magus-desc # LuaM-locale
-  price: 56500 # LuaM: 55830 > 56500, appraisal with random loot reached the price
+  price: 65000 # appraised at ~55789
   category: Medium
   group: Expedition
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Expedition/magus.yml

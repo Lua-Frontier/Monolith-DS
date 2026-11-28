@@ -76,3 +76,4 @@
   # - ShipVoucherFrontierGuard # Mono
     - PhoneInstrumentHigh
     - CCHandheldOverwatchConsole
+    - CQCManual # LuaM

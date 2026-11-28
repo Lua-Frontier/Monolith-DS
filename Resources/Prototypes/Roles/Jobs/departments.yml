@@ -128,7 +128,7 @@
   - SeniorOfficer # Frontier
   - PublicAffairsLiaison # Frontier
   - TsfEngineer # Mono
-  - TsfMarsoc # Mono
+  # - TsfMarsoc # Mono # Commented by LuaM: the MARSOC role is disabled
   # - TsfInfantry # Mono # Commented by LuaM
   - TsfBorg # Mono
   # - TsfCivilian # Commented by LuaM

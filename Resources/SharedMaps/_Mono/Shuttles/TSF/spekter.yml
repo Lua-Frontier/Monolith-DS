@@ -6850,7 +6850,7 @@ entities:
       parent: 1
     - type: Physics
       bodyType: Static
-- proto: WeaponTurretASM220
+- proto: WeaponTurretASM220Movable
   entities:
   - uid: 36
     components:

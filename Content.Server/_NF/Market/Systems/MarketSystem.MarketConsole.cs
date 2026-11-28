@@ -15,6 +15,7 @@ using Content.Shared.Materials;
 using Content.Shared.Item; // LuaM
 using Content.Shared.Tag; // LuaM
 using Content.Shared.Whitelist; // LuaM
+using Robust.Shared.Containers; // LuaM
 using Robust.Shared.Prototypes;
 
 
@@ -30,7 +31,24 @@ public sealed partial class MarketSystem
         SubscribeLocalEvent<MarketConsoleComponent, BoundUIOpenedEvent>(OnConsoleUiOpened);
         SubscribeLocalEvent<MarketConsoleComponent, MarketConsoleCartMessage>(OnCartMessage);
         SubscribeLocalEvent<MarketConsoleComponent, PowerChangedEvent>(OnPowerChanged);
+        SubscribeLocalEvent<MarketConsoleComponent, EntInsertedIntoContainerMessage>(OnCashChanged); // LuaM
+        SubscribeLocalEvent<MarketConsoleComponent, EntRemovedFromContainerMessage>(OnCashChanged); // LuaM
     }
+
+    // LuaM-start: cash in or out updates the shown cash
+    private void OnCashChanged(EntityUid uid, MarketConsoleComponent component, ContainerModifiedMessage args)
+    {
+        if (!_consoleCash.IsCashSlot(uid, args.Container.ID))
+            return;
+
+        var marketMultiplier = TryComp<MarketModifierComponent>(uid, out var priceMod) ? priceMod.Mod : 1.0f;
+        foreach (var actor in _ui.GetActors(uid, MarketConsoleUiKey.Default))
+        {
+            if (TryComp<BankAccountComponent>(actor, out var bank))
+                RefreshState(uid, bank.Balance, marketMultiplier, component);
+        }
+    }
+    // LuaM-end
 
     private void OnPowerChanged(EntityUid uid, MarketConsoleComponent component, ref PowerChangedEvent args)
     {
@@ -465,6 +483,7 @@ public sealed partial class MarketSystem
             component.TransactionCost,
             CalculateEntityAmount(cartData)
         );
+        newState.Cash = _consoleCash.GetCash(consoleUid); // LuaM
         _ui.SetUiState(consoleUid, MarketConsoleUiKey.Default, newState);
     }
 }

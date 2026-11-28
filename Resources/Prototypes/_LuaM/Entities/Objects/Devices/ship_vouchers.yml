@@ -10,7 +10,7 @@
     state: icon
   - type: ShipyardVoucher
     destroyOnEmpty: false
-    cooldown: 1800 # thirty minutes
+    cooldown: 0 # one-use voucher, nothing to wait for
 
 - type: entity
   parent: BaseShipLPC
@@ -30,7 +30,6 @@
   - type: ShipyardVoucher
     tier: 3
     destroyOnEmpty: false
-    cooldown: 10800
     consoleType: Security
     companyName: TSF
     vessels:

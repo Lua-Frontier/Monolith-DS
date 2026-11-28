@@ -1081,6 +1081,22 @@
         type: WiresBoundUserInterface
   - type: Computer
     board: CargoRequestComputerCircuitboard
+  # LuaM-start: cash put into the console pays before the bank account
+  - type: CreditReceiver
+    cashSlot:
+      name: bank-ATM-cashSlot
+      insertSound: /Audio/Machines/scanning.ogg
+      ejectSound: /Audio/Machines/tray_eject.ogg
+      ejectOnBreak: true
+      whitelist:
+        components:
+        - Cash
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      cash_slot: !type:ContainerSlot
+  # LuaM-end
   - type: PointLight
     radius: 1.5
     energy: 1.6

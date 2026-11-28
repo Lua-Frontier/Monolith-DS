@@ -11,7 +11,7 @@
   name: JIN Zeros
   description: A truck stop diner ship designed to resemble a semi-truck, complete with a EVA accessable dining room and a small cargo bay.
   locDescription: vessel-zeros-desc # LuaM
-  price: 153578
+  price: 119000 # LuaM: 153578 > 119000, appraised at ~102822
   category: Large
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/zeros.yml

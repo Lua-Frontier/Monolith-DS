@@ -10,7 +10,7 @@
   name: VG Reaver
   description: A small assualt and escort craft outsourced by the Viper Group. It was designed recently, opting for more modern forms of weaponry off the black market.
   locDescription: vessel-reaver-desc # LuaM
-  price: 79534
+  price: 59000 # LuaM: 79534 > 59000, appraised at ~50678
   category: Small
   group: Viper
   access: Viper

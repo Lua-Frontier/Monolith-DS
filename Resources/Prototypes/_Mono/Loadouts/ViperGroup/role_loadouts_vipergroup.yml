@@ -21,7 +21,6 @@
   - VGInfanteerPDA
   - ContractorWallet
   - ContractorCartridge
-  - MartialArtsManual # LuaM
   - VGImplanter # LuaM: ContractorImplanter > VGImplanter, no medical tracker
   - ContractorUtility
   - ContractorFun
@@ -54,7 +53,6 @@
   - VGLieutenantPDA
   - ContractorWallet
   - ContractorCartridge
-  - MartialArtsManual # LuaM
   - VGImplanter # LuaM: ContractorImplanter > VGImplanter, no medical tracker
   - ContractorUtility
   - ContractorFun
@@ -87,7 +85,6 @@
   - VGCommanderPDA
   - ContractorWallet
   - ContractorCartridge
-  - MartialArtsManual # LuaM
   - VGImplanter # LuaM: ContractorImplanter > VGImplanter, no medical tracker
   - ContractorUtility
   - ContractorFun

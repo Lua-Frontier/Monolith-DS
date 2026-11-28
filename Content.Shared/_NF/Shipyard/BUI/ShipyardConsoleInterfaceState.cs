@@ -21,6 +21,8 @@ public sealed class ShipyardConsoleInterfaceState : BoundUserInterfaceState
     public readonly Dictionary<ProtoId<VesselPrototype>, int> LimitedCounts; // Lua
     public readonly bool HyperwarLimits; // Lua
     public int Cash; // LuaM: spesos in the console's cash slot, spent before the bank account
+    public int BlueprintCost; // LuaM: price of resaving the repair blueprint of the deeded shuttle, 0 if it can't be resaved
+    public int InstantRepairCost; // LuaM: price of restoring everything missing from the blueprint at once, 0 if nothing is missing
 
     public ShipyardConsoleInterfaceState(
         int balance,

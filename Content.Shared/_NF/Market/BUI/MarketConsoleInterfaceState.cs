@@ -46,6 +46,11 @@ public sealed class MarketConsoleInterfaceState : BoundUserInterfaceState
     /// </summary>
     public int CartEntities;
 
+    /// <summary>
+    /// LuaM: spesos in the console's cash slot, spent before the bank account.
+    /// </summary>
+    public int Cash;
+
     public MarketConsoleInterfaceState(int balance, float marketModifier, List<MarketData> marketDataList, List<MarketData> cartDataList, int cartBalance, bool enabled, int transactionCost, int cartEntities)
     {
         Balance = balance;

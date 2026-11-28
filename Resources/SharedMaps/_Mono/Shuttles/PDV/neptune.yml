@@ -8138,7 +8138,7 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: WeaponTurretASM220
+- proto: WeaponTurretASM220Movable
   entities:
   - uid: 45
     components:

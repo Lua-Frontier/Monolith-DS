@@ -14,3 +14,5 @@ roadmap-item-surgery = Улучшение хирургии
 roadmap-item-prestige-ranks = Престижные ранги для ролей
 roadmap-item-fauna-ai = Продвинутый ИИ фауны
 roadmap-item-economy = Попытка переработать экономику
+roadmap-item-blueprint-resave = Система обновления чертежей
+roadmap-item-ship-repair = Система починки корабля

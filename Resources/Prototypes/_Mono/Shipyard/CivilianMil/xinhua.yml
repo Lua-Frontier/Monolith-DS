@@ -4,7 +4,7 @@
   name: MSH Xinhua
   description: A light corvette that failed to attract the attention of any defense suppliers. Well-armed, with the hardpoints and gunnery power to supplement it even more, but lacking heavily in free internal space.
   locDescription: vessel-xinhua-desc # LuaM
-  price: 196000
+  price: 113000 # LuaM: 196000 > 113000, appraised at ~97458
   category: Large
   group: Shipyard
   access: Mercenary

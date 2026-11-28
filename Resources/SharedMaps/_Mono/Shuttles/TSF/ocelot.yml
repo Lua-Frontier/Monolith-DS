@@ -2887,7 +2887,7 @@ entities:
     - type: Transform
       pos: -0.5,0.5
       parent: 1
-- proto: WeaponTurretType54
+- proto: WeaponTurretType54Movable
   entities:
   - uid: 119
     components:

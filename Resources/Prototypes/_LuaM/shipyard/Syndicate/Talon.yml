@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-syndicate-talon-name
   description: vessel-syndicate-talon-desc
-  price: 68579
+  price: 49000 # appraised at ~41786
   category: Small
   group: Syndicate
   shuttlePath: /SharedMaps/_LuaM/Syndicate/talon.yml
