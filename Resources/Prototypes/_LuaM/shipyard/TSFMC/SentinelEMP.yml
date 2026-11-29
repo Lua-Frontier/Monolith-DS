@@ -3,7 +3,7 @@
 - type: vessel
   id: VSKSentinelEMP
   parent: BaseVessel
-  name: VSK-SentinelEMP
+  name: VSK Sentinel-EMP
   description: vessel-VSKSentinelEMP-desc
   locName: vessel-VSKSentinelEMP-name
   locDescription: vessel-VSKSentinelEMP-desc
