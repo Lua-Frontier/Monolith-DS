@@ -5,7 +5,6 @@
   parent: BaseVesselVanguard
   name: vessel-scorpionMSL-name
   description: vessel-scorpionMSL-desc
-  limit: 2
   price: 193200
   purchasable: false # voucher only
   category: Medium
