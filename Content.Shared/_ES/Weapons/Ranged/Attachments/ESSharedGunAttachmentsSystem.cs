@@ -70,6 +70,8 @@ public abstract partial class ESSharedGunAttachmentsSystem : EntitySystem
         var containerId = args.Container.ID;
         if (!ent.Comp.Slots.Any(s => s.ContainerId.Equals(containerId)))
             return;
+        if (TerminatingOrDeleted(ent)) // LuaM: attachments get removed while the gun is being deleted
+            return;
         _gun.RefreshModifiers(ent.Owner);
         _wield.RefreshModifiers(ent.Owner);
     }
@@ -246,12 +248,16 @@ public abstract partial class ESSharedGunAttachmentsSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
         var target = args.Gun.Owner;
+        if (TerminatingOrDeleted(target)) // LuaM
+            return;
         EntityManager.AddComponents(target, component.Components);
     }
 
     private void OnCompAttachmentUnequip(EntityUid uid, ESGunComponentAttachmentComponent component, EntGotRemovedFromContainerMessage args)
     {
         var target = args.Container.Owner;
+        if (TerminatingOrDeleted(target)) // LuaM
+            return;
         EntityManager.RemoveComponents(target, component.Components);
     }
 

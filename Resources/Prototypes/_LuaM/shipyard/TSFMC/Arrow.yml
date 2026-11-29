@@ -5,8 +5,8 @@
   parent: BaseVessel
   name: vessel-arrow-name
   description: vessel-arrow-desc
-  limit: 2
-  price: 406000 # appraised at ~352322
+  limit: 1
+  price: 345000 # appraised at ~300085
   purchasable: false # voucher only
   category: Large
   group: Security
