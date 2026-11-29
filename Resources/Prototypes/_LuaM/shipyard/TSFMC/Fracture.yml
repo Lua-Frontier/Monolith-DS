@@ -3,10 +3,8 @@
 - type: vessel
   id: VSKFracture
   parent: BaseVessel
-  name: VSK-Fracture
+  name: vessel-VSKFracture-name
   description: vessel-VSKFracture-desc
-  locName: vessel-VSKFracture-name
-  locDescription: vessel-VSKFracture-desc
   price: 150000
   purchasable: false # voucher only - T1
   category: Medium
@@ -15,7 +13,8 @@
   shuttlePath: /SharedMaps/_LuaM/Shuttles/TSF/Fracture.yml
   guidebookPage: Null
   class:
-  - Corvette
+  - Brawler
+  - Pursuit
   engine:
   - Plasma
 

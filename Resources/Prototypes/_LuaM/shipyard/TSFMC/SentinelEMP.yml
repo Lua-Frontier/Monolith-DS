@@ -3,10 +3,8 @@
 - type: vessel
   id: VSKSentinelEMP
   parent: BaseVessel
-  name: VSK-SentinelEMP
+  name: vessel-VSKSentinelEMP-name
   description: vessel-VSKSentinelEMP-desc
-  locName: vessel-VSKSentinelEMP-name
-  locDescription: vessel-VSKSentinelEMP-desc
   price: 350000
   purchasable: false # voucher only - T2
   category: Medium
