@@ -9,7 +9,14 @@ namespace Content.Shared._LuaM.Shipyard;
 /// </summary>
 /// <param name="Faction">Company of the voucher, or its console type when it has none.</param>
 /// <param name="Limit">Shared limit of the tier for the faction, 0 when the tier has none.</param>
-public readonly record struct VesselTier(string Faction, int Tier, int Limit);
+/// <param name="Name">Separate named tier, counted apart from the numbered tier.</param>
+public readonly record struct VesselTier(string Faction, int Tier, int Limit, string? Name = null)
+{
+    /// <summary>
+    /// What the shipyard badge shows: T2, or the name of a separate tier.
+    /// </summary>
+    public string Label => Name != null ? Loc.GetString($"vessel-tier-{Name}") : $"T{Tier}";
+}
 
 /// <summary>
 /// Finds vessel tiers from the tiered ship vouchers and the shared tier limits from <see cref="VesselTierLimitsPrototype"/>.
@@ -63,20 +70,23 @@ public sealed class VesselTierSystem : EntitySystem
         {
             if (entity.Abstract
                 || !entity.TryGetComponent<ShipyardVoucherComponent>(out var voucher, EntityManager.ComponentFactory)
-                || voucher.Tier is not { } tier)
+                || voucher.Tier == null && voucher.TierName == null)
             {
                 continue;
             }
 
+            var tier = voucher.Tier ?? 0;
             var faction = string.IsNullOrEmpty(voucher.CompanyName) ? voucher.ConsoleType.ToString() : voucher.CompanyName;
-            var limit = limits?.Limits.GetValueOrDefault(tier) ?? 0;
+            var limit = voucher.TierName is { } name
+                ? limits?.Named.GetValueOrDefault(name) ?? 0
+                : limits?.Limits.GetValueOrDefault(tier) ?? 0;
 
             foreach (var vessel in voucher.Vessels)
             {
                 if (_tiers.TryGetValue(vessel, out var known) && known.Tier <= tier)
                     continue;
 
-                _tiers[vessel] = new VesselTier(faction, tier, limit);
+                _tiers[vessel] = new VesselTier(faction, tier, limit, voucher.TierName);
             }
         }
 

@@ -325,7 +325,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
             if (GetVoucherTier(prototype) is { } tier) // voucher tier badge
             {
                 vesselEntry.TierBadge.Visible = true;
-                vesselEntry.TierLabel.Text = $"[T{tier}]";
+                vesselEntry.TierLabel.Text = $"[{tier.Label}]";
             }
             vesselEntry.OnPressed += _ => Select(prototype);
             Vessels.AddChild(vesselEntry);
@@ -337,9 +337,9 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     /// <summary>
     /// The lowest voucher tier among the tiered vouchers that buy this vessel, or null when none does.
     /// </summary>
-    private int? GetVoucherTier(VesselPrototype prototype)
+    private VesselTier? GetVoucherTier(VesselPrototype prototype)
     {
-        return _entManager.System<VesselTierSystem>().TryGetTier(prototype.ID, out var tier) ? tier.Tier : null;
+        return _entManager.System<VesselTierSystem>().TryGetTier(prototype.ID, out var tier) ? tier : null;
     }
 
     /// <summary>
@@ -385,7 +385,7 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     {
         var (limit, remain) = GetLimit(prototype);
         if (limit > 0 && TryGetTierLimit(prototype, out var tier)) // LuaM: shared tier limit
-            return Loc.GetString("shipyard-info-stock-tier-limited", ("remain", Math.Max(remain, 0)), ("limit", limit), ("tier", tier.Tier));
+            return Loc.GetString("shipyard-info-stock-tier-limited", ("remain", Math.Max(remain, 0)), ("limit", limit), ("tier", tier.Label));
 
         return limit > 0
             ? Loc.GetString("shipyard-info-stock-limited", ("remain", Math.Max(remain, 0)), ("limit", limit))

@@ -17,4 +17,10 @@ public sealed partial class VesselTierLimitsPrototype : IPrototype
     /// </summary>
     [DataField]
     public Dictionary<int, int> Limits = new();
+
+    /// <summary>
+    /// Separate named tiers (<c>tierName</c> of a voucher) to their limits, counted apart from the numbered tiers.
+    /// </summary>
+    [DataField]
+    public Dictionary<string, int> Named = new();
 }

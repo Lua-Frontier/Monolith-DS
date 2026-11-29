@@ -39,8 +39,8 @@ public sealed class GuidebookVesselEntry
     public List<string> Engines = new();
     public bool RequireCrew;
     public int ActiveLimit;
-    /// <summary>Tier of the shared limit in <see cref="ActiveLimit"/>, 0 when the limit is the vessel's own.</summary>
-    public int LimitTier;
+    /// <summary>Tier of the shared limit in <see cref="ActiveLimit"/> (T2 or a separate tier's name), empty when the limit is the vessel's own.</summary>
+    public string LimitTier = string.Empty;
     public int Price;
     public bool Purchasable;
     public List<string> Vouchers = new();

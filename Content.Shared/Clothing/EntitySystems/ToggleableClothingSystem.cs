@@ -529,7 +529,8 @@ public sealed partial class ToggleableClothingSystem : EntitySystem
     private void UpdateActionIcon(Entity<ToggleableClothingComponent> toggleable)
     {
         var comp = toggleable.Comp;
-        if (comp.ActionEntity is not { } action)
+        // The action component is abstract, SetEntityIcon can't resolve it by itself
+        if (comp.ActionEntity is not { } action || !_actionsSystem.TryGetActionData(action, out var actionData, logError: false))
             return;
 
         EntityUid? icon = null;
@@ -545,7 +546,7 @@ public sealed partial class ToggleableClothingSystem : EntitySystem
         if (icon == null && comp.ClothingUids.Count == 1)
             icon = comp.ClothingUids.Keys.First();
 
-        _actionsSystem.SetEntityIcon(action, icon ?? toggleable.Owner);
+        _actionsSystem.SetEntityIcon(action, icon ?? toggleable.Owner, actionData);
     }
     // LuaM-end
 

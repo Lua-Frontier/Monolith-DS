@@ -73,5 +73,12 @@ public sealed partial class ShipyardVoucherComponent : Component
     /// </summary>
     [DataField]
     public int? Tier;
+
+    /// <summary>
+    ///     Separate named tier: its vessels get their own limit pool per faction instead of the numbered tier's,
+    ///     and the badge shows the name (locale key <c>vessel-tier-{name}</c>).
+    /// </summary>
+    [DataField]
+    public string? TierName;
     // LuaM-end
 }

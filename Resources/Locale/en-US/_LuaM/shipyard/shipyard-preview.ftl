@@ -24,4 +24,4 @@ shipyard-info-deck-value = { $tiles } { $tiles ->
     }
 shipyard-info-unknown = —
 shipyard-info-random-note = Inspect the deck before buying. Random contents may differ.
-shipyard-info-stock-tier-limited = { $remain } / { $limit } in stock (shared faction T{ $tier } limit)
+shipyard-info-stock-tier-limited = { $remain } / { $limit } in stock (shared faction { $tier } tier limit)

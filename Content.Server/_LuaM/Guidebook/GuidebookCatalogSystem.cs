@@ -258,7 +258,7 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
                 Engines = vessel.Engines.Select(e => e.ToString()).ToList(),
                 RequireCrew = vessel.RequireCrew || vessel.Classes.Contains(VesselClass.Capital),
                 ActiveLimit = tierLimited ? tier.Limit : vessel.LimitActive,
-                LimitTier = tierLimited ? tier.Tier : 0,
+                LimitTier = tierLimited ? tier.Label : string.Empty,
                 Price = vessel.Price,
                 Purchasable = vessel.Purchasable,
                 Vouchers = vouchers.Where(v => VoucherAllows(v.Voucher, vessel)).Select(v => v.ID).Order().ToList(),
