@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/15/2026 17:04:30
-  entityCount: 647
+  entityCount: 646
 maps: []
 grids:
 - 1
@@ -1430,17 +1430,6 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 1.5,-8.5
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
-- proto: ComputerIFF
-  entities:
-  - uid: 66
-    components:
-    - type: Transform
-      parent: 1
-      pos: 1.5,-6.5
     - type: ApcPowerReceiver
       powerLoad: 5
     - type: Battery

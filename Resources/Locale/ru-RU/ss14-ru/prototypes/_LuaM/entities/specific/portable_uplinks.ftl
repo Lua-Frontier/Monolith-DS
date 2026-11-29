@@ -1,5 +1,3 @@
-store-preset-name-colossus-uplink = Аплинк Колосса
-
 ent-BaseColossusUplinkRadio = Аплинк Колосса
     .desc = Портативный аплинк снаряжения Колосса, работает на монолитных кристаллах.
 ent-BaseColossusUplinkRadioDebug = { ent-BaseColossusUplinkRadio }

@@ -8,7 +8,7 @@
   parent: BaseVessel
   name: vessel-parabellum-name
   description: vessel-parabellum-desc
-  price: 76500
+  price: 76000
   purchasable: false
   category: Medium
   group: Sr
