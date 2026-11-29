@@ -5,7 +5,7 @@
   parent: BaseVessel
   name: vessel-arrow-name
   description: vessel-arrow-desc
-  limit: 2
+  limit: 1
   price: 445000 # LuaM: 320000<445000, appraised at ~442000
   purchasable: false # voucher only
   category: Large
