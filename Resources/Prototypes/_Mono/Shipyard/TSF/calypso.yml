@@ -5,7 +5,7 @@
   name: TSF-SKR Calypso
   description: A long-range corvette armed with 6 anti-fighter missile pods and 2 90x630mm TARNYX guns, plus some light point-defence.
   locDescription: vessel-calypso-desc # LuaM
-  price: 173000
+  price: 147000 # LuaM: 173000 > 147000, appraised at ~127229
   purchasable: false # voucher only - T1
   category: Medium
   group: Security

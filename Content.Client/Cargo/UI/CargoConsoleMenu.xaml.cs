@@ -198,5 +198,14 @@ namespace Content.Client.Cargo.UI
             AccountNameLabel.Text = name;
             PointsLabel.Text = BankSystemExtensions.ToSpesoString(bankBalance);
         }
+
+        // LuaM-start: cash in the console
+        public void UpdateCash(int cash)
+        {
+            CashTextLabel.Visible = cash > 0;
+            CashLabel.Visible = cash > 0;
+            CashLabel.Text = BankSystemExtensions.ToSpesoString(cash);
+        }
+        // LuaM-end
     }
 }

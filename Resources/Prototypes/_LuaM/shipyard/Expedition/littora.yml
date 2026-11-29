@@ -9,7 +9,7 @@
   parent: BaseVessel
   name: vessel-littora-name # LuaM-locale
   description: vessel-littora-desc # LuaM-locale
-  price: 64700 # LuaM: 64020 > 64700, appraisal with random loot reached the price
+  price: 74000 # appraised at ~64018
   category: Large
   group: Expedition
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Expedition/littora.yml

@@ -6,6 +6,7 @@ using Content.Shared.Examine;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes; // LuaM
 using Robust.Shared.Utility;
 
 namespace Content.Server.Construction
@@ -89,9 +90,16 @@ namespace Content.Server.Construction
                     }
                     else
                     {
+                        // LuaM-start
+                        var targetName = target.Name;
+                        if (target.Entity.GetId(uid, null, new GraphNodeEntityArgs(EntityManager)) is { } targetId
+                            && PrototypeManager.TryIndex<EntityPrototype>(targetId, out var targetProto))
+                            targetName = targetProto.Name;
+
                         args.PushMarkup(Loc.GetString(
                             "construction-component-to-create-header",
-                            ("targetName", target.Name)) + "\n");
+                            ("targetName", targetName)) + "\n");
+                        // LuaM-end
                     }
                 }
 

@@ -33,6 +33,9 @@
                                    StyleClasses="LabelKeyText" />
                             <Label Name="BalanceLabel"
                                    Text="{Loc 'market-no-bank-found'}" />
+                            <!-- LuaM: cash in the console, spent before the bank account -->
+                            <Label Name="CashTextLabel" Text="{Loc 'shipyard-console-cash-label'}" StyleClasses="LabelKeyText" Margin="12 0 0 0" Visible="False"/>
+                            <Label Name="CashLabel" Visible="False"/>
                             <Label Name="Price"
                                    Text="{Loc 'market-price'}"
                                    HorizontalExpand="True"

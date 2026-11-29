@@ -22,7 +22,7 @@ public sealed partial class ShipyardVoucherSystem : EntitySystem
 
         var remainingTime = ent.Comp.NextBuyAt - _timing.CurTime;
 
-        if (ent.Comp.DestroyOnEmpty == true)
+        if (ent.Comp.DestroyOnEmpty == true || ent.Comp.RedemptionsLeft <= 1) // LuaM: one-use vouchers kept after use show their real count too
             args.PushMarkup(Loc.GetString("voucher-current-redemptions", ("count", ent.Comp.RedemptionsLeft)));
         else
             args.PushMarkup(Loc.GetString("voucher-infinite-redemptions"));

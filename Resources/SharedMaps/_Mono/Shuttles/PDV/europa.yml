@@ -9069,7 +9069,7 @@ entities:
     - type: Transform
       pos: -5.5,-28.5
       parent: 1
-- proto: WeaponTurretLongbow
+- proto: WeaponTurretLongbowMovable
   entities:
   - uid: 1390
     components:

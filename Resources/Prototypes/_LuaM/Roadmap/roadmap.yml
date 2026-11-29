@@ -93,3 +93,15 @@
   name: roadmap-item-economy
   stage: Later
   order: 90
+
+- type: roadmapItem
+  id: RoadmapBlueprintResave
+  name: roadmap-item-blueprint-resave
+  stage: Done
+  order: 50
+
+- type: roadmapItem
+  id: RoadmapShipRepair
+  name: roadmap-item-ship-repair
+  stage: Done
+  order: 60

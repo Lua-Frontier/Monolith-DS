@@ -1012,6 +1012,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             _shuttleRestrictions.GetLimitedVesselCounts(), // Lua
             _shuttleRestrictions.HyperwarLimitsActive); // Lua
         newState.Cash = GetConsoleCash(uid); // LuaM
+        newState.BlueprintCost = GetBlueprintCost(targetId); // LuaM
+        newState.InstantRepairCost = GetInstantRepairCost(targetId); // LuaM
 
         _ui.SetUiState(uid, uiKey, ExtendUiStateLua(uid, newState)); // Lua: newState > ExtendUiStateLua(uid, newState)
     }

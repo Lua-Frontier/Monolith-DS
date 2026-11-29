@@ -69,6 +69,7 @@
   storage:
     back:
     - BookNordfallSOP # LuaM: faction service handbook
+    - CQCManual # LuaM
     - RadioHandheldNF # mono
     - PDVHandheldOverwatchConsole
     - RubberStampPDVVizier # mono

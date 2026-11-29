@@ -4,7 +4,7 @@
   name: vessel-nmxeno-name
   description: vessel-nmxeno-desc
   limit: 2
-  price: 260000
+  price: 210000 # appraised at ~182359
   purchasable: false # voucher only
   category: Large
   group: Shipyard

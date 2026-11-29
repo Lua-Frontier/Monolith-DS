@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-rosa-name
   description: vessel-rosa-desc
-  price: 212000
+  price: 123000 # appraised at ~106684
   purchasable: false
   category: Medium
   group: Sr

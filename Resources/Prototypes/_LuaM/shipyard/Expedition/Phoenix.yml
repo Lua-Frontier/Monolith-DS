@@ -10,7 +10,7 @@
   name: vessel-phoenix-name
   description: vessel-phoenix-desc
   limit: 2
-  price: 420000
+  price: 443000 # appraised at ~384702
   category: Large
   group: Expedition
   access: Mercenary

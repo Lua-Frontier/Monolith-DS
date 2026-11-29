@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/27/2026 08:59:20
-  entityCount: 1748
+  entityCount: 1746
 maps: []
 grids:
 - 1
@@ -11115,20 +11115,8 @@ entities:
     - type: Transform
       pos: -5.5,-8.5
       parent: 1
-- proto: WeaponTurretLongbow
+- proto: WeaponTurretLongbowMovable
   entities:
-  - uid: 111
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -15.5,0.5
-      parent: 1
-  - uid: 521
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 16.5,0.5
-      parent: 1
   - uid: 580
     components:
     - type: Transform

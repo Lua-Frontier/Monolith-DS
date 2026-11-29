@@ -1,0 +1,54 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="using:Content.Client.UserInterface.Controls"
+                      xmlns:botany="clr-namespace:Content.Client._LuaM.Botany.UI"
+                      Resizable="False"
+                      MinWidth="700"
+                      MinHeight="420">
+    <BoxContainer Orientation="Horizontal" Margin="6" SeparationOverride="6" VerticalExpand="True">
+
+        <PanelContainer StyleClasses="LuaMConsoleSection" MinWidth="250" MaxWidth="250">
+            <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="4" VerticalExpand="True">
+                <Label Name="TrayName" StyleClasses="LuaMConsoleHeaderLabel" HorizontalAlignment="Center" ClipText="True" />
+                <SpriteView Name="TraySprite" OverrideDirection="South" Scale="2 2" SetSize="64 64" HorizontalAlignment="Center" />
+
+                <PanelContainer StyleClasses="LuaMConsoleInset">
+                    <BoxContainer Orientation="Vertical" Margin="8 6">
+                        <Label Text="{Loc 'botany-ui-section-tray'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                        <RichTextLabel Name="Status" />
+                    </BoxContainer>
+                </PanelContainer>
+
+                <PanelContainer StyleClasses="LuaMConsoleInset" VerticalExpand="True">
+                    <BoxContainer Orientation="Vertical" Margin="8 6">
+                        <Label Text="{Loc 'botany-ui-section-warnings'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                        <BoxContainer Name="Warnings" Orientation="Vertical" />
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+        </PanelContainer>
+
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+            <PanelContainer StyleClasses="LuaMConsoleInset">
+                <BoxContainer Orientation="Vertical" Margin="8 6">
+                    <Label Text="{Loc 'botany-ui-section-resources'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                    <GridContainer Columns="2" VSeparationOverride="6" HSeparationOverride="6" HorizontalExpand="True">
+                        <botany:BotanyMetricControl Name="Water" />
+                        <botany:BotanyMetricControl Name="Nutrients" />
+                        <botany:BotanyMetricControl Name="Weeds" />
+                        <botany:BotanyMetricControl Name="Pests" />
+                        <botany:BotanyMetricControl Name="Toxins" />
+                    </GridContainer>
+                </BoxContainer>
+            </PanelContainer>
+
+            <PanelContainer StyleClasses="LuaMConsoleInset" VerticalExpand="True">
+                <BoxContainer Orientation="Vertical" Margin="8 6">
+                    <Label Text="{Loc 'botany-ui-section-reagents'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                    <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                        <BoxContainer Name="Reagents" Orientation="Vertical" />
+                    </ScrollContainer>
+                </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

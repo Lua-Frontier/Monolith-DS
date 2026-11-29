@@ -34,6 +34,7 @@
     - state: voucherservice
   - type: ShipyardVoucher
     consoleType: Shipyard
+    cooldown: 0 # LuaM: one-use voucher
     vessels:
     - Spessbite
 
@@ -52,6 +53,7 @@
     heldPrefix: blue
   - type: ShipyardVoucher
     destroyOnEmpty: true
+    cooldown: 0 # LuaM: one-use voucher
     consoleType: Sr
     access:
     - Janitor

@@ -124,6 +124,7 @@ namespace Content.Client.Cargo.BUI
             Populate(cState.Orders);
             _menu?.UpdateCargoCapacity(OrderCount, OrderCapacity);
             _menu?.UpdateBankData(AccountName, BankBalance);
+            _menu?.UpdateCash(cState.Cash); // LuaM
         }
 
         protected override void Dispose(bool disposing)

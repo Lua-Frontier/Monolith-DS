@@ -6,7 +6,7 @@
   name: NCS Drakon
   description: A fast brawler with heavy armor and ballistic armaments.
   locDescription: vessel-drakon-desc # LuaM
-  price: 112753
+  price: 88000 # LuaM: 112753 > 88000, appraised at ~75713
   purchasable: false # voucher only
   category: Medium
   group: Ussp

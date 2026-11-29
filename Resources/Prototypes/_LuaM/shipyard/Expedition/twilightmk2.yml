@@ -9,7 +9,7 @@
   parent: BaseVessel
   name: vessel-twilightmk2-name # LuaM-locale
   description: vessel-twilightmk2-desc # LuaM-locale
-  price: 54300 # LuaM: 53760 > 54300, appraisal with random loot reached the price
+  price: 62000 # appraised at ~53747
   category: Medium
   group: Expedition
   access: Mercenary

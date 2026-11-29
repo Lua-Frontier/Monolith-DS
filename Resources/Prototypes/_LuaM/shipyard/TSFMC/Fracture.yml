@@ -5,7 +5,7 @@
   parent: BaseVessel
   name: vessel-VSKFracture-name
   description: vessel-VSKFracture-desc
-  price: 150000
+  price: 143000 # appraised at ~123872
   purchasable: false # voucher only - T1
   category: Medium
   group: Security

@@ -8,7 +8,7 @@
   name: SRA Duran
   description: A general-purpose expeditionary vessel with a complementary kitchen. Cheap, slow, and has the structural integrity of a crunchy autumn leaf, but by god does it have soul.
   locDescription: vessel-duran-desc # LuaM
-  price: 60456
+  price: 46000 # LuaM: 60456 > 46000, appraised at ~39929
   category: Medium
   group: Expedition
   shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianExp/duran.yml

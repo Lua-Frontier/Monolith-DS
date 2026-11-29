@@ -58,7 +58,7 @@
   - PDVGloves
   - PDVOuterClothingVizier
   - PDVHud
-  - PDVBackpack
+  - PDVBackpackCommander # LuaM: PDVBackpack > PDVBackpackCommander, only the former Paladin bag
   - PDVShoesVizier
   - PDVFace
   - PDVCommanderNeck

@@ -168,8 +168,8 @@ public sealed partial class GuidebookCatalogSystem
         var factionRoles = _prototype.EnumeratePrototypes<DepartmentPrototype>()
             .Where(d => factionDepartments.Contains(d.ID)).SelectMany(d => d.Roles).Select(r => r.Id).ToHashSet();
         // These factions use legacy police/pirate job IDs despite their current lobby names.
-        factionRoles.UnionWith(new[] { "Contractor", "Mercenary", "StationRepresentative", "SecurityGuard", "Sheriff", "Bailiff", "TsfMarsoc", "SeniorOfficer", "Brigmedic", "Deputy", "TsfEngineer", "TsfBorg", "DirectorOfCare", "MdMedic",
-            "PirateCaptain", "PirateFirstMate", "PDVTarkhan", "PDVDenasvar", "PDVInfiltrator", "Pirate", "PdvBorg" });
+        factionRoles.UnionWith(new[] { "Contractor", "Mercenary", "StationRepresentative", "SecurityGuard", "Sheriff", "Bailiff", "SeniorOfficer", "Brigmedic", "Deputy", "TsfEngineer", "TsfBorg", "DirectorOfCare", "MdMedic",
+            "PirateCaptain", "PirateFirstMate", "PDVDenasvar", "PDVInfiltrator", "Pirate", "PdvBorg" });
         // Built-in implants use actual availableJobs, including civilian roles outside combat departments.
         foreach (var roleId in lobbyJobs)
         {

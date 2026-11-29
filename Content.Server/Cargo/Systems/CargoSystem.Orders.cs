@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Server._NF.Bank; // Frontier
+using Content.Server._LuaM.Economy; // LuaM
+using Content.Shared._NF.Bank; // LuaM
 using Content.Server.Cargo.Components;
 using Content.Server.Labels.Components;
 using Content.Shared._NF.Bank.Components; // Frontier
@@ -21,6 +23,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 using System.Linq;
 using Content.Shared._NF.Bank.BUI; // Frontier
+using Robust.Shared.Containers; // LuaM
 
 namespace Content.Server.Cargo.Systems
 {
@@ -30,6 +33,7 @@ namespace Content.Server.Cargo.Systems
 
         [Dependency] private SharedTransformSystem _transformSystem = default!;
         [Dependency] private EmagSystem _emag = default!;
+        [Dependency] private ConsoleCashSystem _consoleCash = default!; // LuaM
 
         /// <summary>
         /// How much time to wait (in seconds) before increasing bank accounts balance.
@@ -52,6 +56,8 @@ namespace Content.Server.Cargo.Systems
             SubscribeLocalEvent<CargoOrderConsoleComponent, BankBalanceUpdatedEvent>(OnOrderBalanceUpdated);
             SubscribeLocalEvent<CargoOrderConsoleComponent, GotEmaggedEvent>(OnEmagged);
             SubscribeLocalEvent<CargoOrderConsoleComponent, GotUnEmaggedEvent>(OnUnemagged); // Frontier
+            SubscribeLocalEvent<CargoOrderConsoleComponent, EntInsertedIntoContainerMessage>(OnOrderCashChanged); // LuaM
+            SubscribeLocalEvent<CargoOrderConsoleComponent, EntRemovedFromContainerMessage>(OnOrderCashChanged); // LuaM
             Reset();
         }
 
@@ -216,7 +222,7 @@ namespace Content.Server.Cargo.Systems
             var cost = order.Price * order.OrderQuantity;
 
             // Not enough balance
-            if (cost > bankAccount.Balance)
+            if (!_consoleCash.CanAfford(uid, bankAccount, cost)) // LuaM: cost > bankAccount.Balance > the cash in the console counts too
             {
                 ConsolePopup(args.Actor, Loc.GetString("cargo-console-insufficient-funds", ("cost", cost)));
                 PlayDenySound(uid, component);
@@ -276,7 +282,11 @@ namespace Content.Server.Cargo.Systems
                 var tax = (int)Math.Floor(cost * taxCoeff);
                 _bank.TrySectorDeposit(account, tax, LedgerEntryType.CargoTax);
             }
-            _bank.TryBankWithdraw(player, cost);
+            // LuaM-start: the cash in the console pays first, the bank account covers the rest
+            // _bank.TryBankWithdraw(player, cost);
+            if (_consoleCash.TryPay(uid, player, bankAccount, cost, out var paidCash) && paidCash > 0)
+                ConsolePopup(args.Actor, Loc.GetString("console-cash-paid", ("amount", BankSystemExtensions.ToSpesoString(paidCash))));
+            // LuaM-end
             // End Frontier
 
             UpdateOrders(station.Value);
@@ -388,6 +398,16 @@ namespace Content.Server.Cargo.Systems
         #endregion
 
 
+        // LuaM-start: cash in or out updates the shown cash
+        private void OnOrderCashChanged(EntityUid uid, CargoOrderConsoleComponent component, ContainerModifiedMessage args)
+        {
+            if (!_consoleCash.IsCashSlot(uid, args.Container.ID) || !_uiSystem.IsUiOpen(uid, CargoConsoleUiKey.Orders))
+                return;
+
+            UpdateOrderState(uid, component, _station.GetOwningStation(uid));
+        }
+        // LuaM-end
+
         private void OnOrderBalanceUpdated(Entity<CargoOrderConsoleComponent> ent, ref BankBalanceUpdatedEvent args)
         {
             if (!_uiSystem.IsUiOpen(ent.Owner, CargoConsoleUiKey.Orders))
@@ -428,6 +448,7 @@ namespace Content.Server.Cargo.Systems
                     orderDatabase.Capacity,
                     balance,
                     filteredOrders);
+                state.Cash = _consoleCash.GetCash(uid); // LuaM
 
                 _uiSystem.SetUiState(uid, CargoConsoleUiKey.Orders, state);
             }

@@ -24,3 +24,10 @@
   price: 5000 # LuaM
   equipment:
     back: ClothingModsuitVoltaPowerCell
+
+# LuaM-start: the colonel wears the former MARSOC bag
+- type: loadout
+  id: TsfmcClothingBackpackColonel
+  equipment:
+    back: ClothingBackpackERTLeader
+# LuaM-end

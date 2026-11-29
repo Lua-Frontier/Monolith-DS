@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/19/2026 17:03:48
-  entityCount: 1787
+  entityCount: 1785
 maps: []
 grids:
 - 1
@@ -11203,12 +11203,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: -11.5,12.5
       parent: 1
-  - uid: 405
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 17.5,5.5
-      parent: 1
   - uid: 407
     components:
     - type: Transform
@@ -11220,12 +11214,6 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -7.5,15.5
-      parent: 1
-  - uid: 1586
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -16.5,5.5
       parent: 1
 - proto: WeaponTurretBofors
   entities:
@@ -11267,7 +11255,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: -9.5,11.5
       parent: 1
-- proto: WeaponTurretLongbow
+- proto: WeaponTurretLongbowMovable
   entities:
   - uid: 821
     components:

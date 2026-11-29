@@ -9,7 +9,7 @@
   parent: BaseVessel
   name: vessel-baeg-name # LuaM-locale
   description: vessel-baeg-desc # LuaM-locale
-  price: 4100
+  price: 4800 # appraised at ~4092
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Civilian/baeg.yml
