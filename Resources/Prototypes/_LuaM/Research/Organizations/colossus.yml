@@ -78,7 +78,6 @@
   tier: 2
   cost: 50000
   recipeUnlocks:
-  - WeaponSniperHunter101
   - WeaponSmartLmg
   - WeaponRifleFPDMR
   - Hitscan18x160mm

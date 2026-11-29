@@ -20,12 +20,6 @@
   categories: [ UplinkColossusWeapons ]
 
 - type: listing
-  id: UplinkColossusHunter101
-  productEntity: WeaponSniperHunter101
-  cost: { MonolithicCrystal: 4 }
-  categories: [ UplinkColossusWeapons ]
-
-- type: listing
   id: UplinkColossusSmartLmg
   productEntity: WeaponSmartLmg
   cost: { MonolithicCrystal: 2 }
