@@ -1,0 +1,36 @@
+# The Umbral Deeps' halls: chromite crawls and bedrock galleries (tiles.yml), blue-black shroud for the shadow groves,
+# grey dusk rock under the geodes and the brown hive floor of the deep nest. Each is indestructible, can't be dug and
+# has no base turf.
+
+- type: tile
+  id: WGCavernFloorUmbralShroud
+  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
+  edgeSprites: # LuaM
+    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_SouthEast.png
+    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_NorthEast.png
+    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_NorthWest.png
+    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_SouthWest.png
+    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_South.png
+    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_East.png
+    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_North.png
+    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_West.png
+  parent: WGFloorAerumnaShroud
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+
+- type: tile
+  id: WGCavernFloorUmbralDusk
+  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  parent: WGFloorAerumnaDusk
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+
+- type: tile
+  id: WGCavernFloorNest
+  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  parent: WGFloorAerumnaHive
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""

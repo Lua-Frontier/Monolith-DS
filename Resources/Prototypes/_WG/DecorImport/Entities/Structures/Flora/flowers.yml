@@ -1,0 +1,559 @@
+- type: entity
+  parent: BaseFlora
+  id: CoyoteWildPlantFlowerBlueTwo
+  suffix: two
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_blue2
+    offset: "-0.109,-0.109"
+    layers:
+    - state: flower_blue2
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteWildPlantFlowerPinkTwo
+  suffix: two
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_pink2
+    offset: "-0.109,-0.109"
+    layers:
+    - state: flower_pink2
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteWildPlantFlowerPinkThree
+  suffix: three
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_pink3
+    offset: "-0.109,-0.109"
+    layers:
+    - state: flower_pink3
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteWildPlantFlowerPinkFour
+  suffix: four
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_pink4
+    offset: "-0.109,-0.109"
+    layers:
+    - state: flower_pink4
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteWildPlantFlowerPurpleTwo
+  suffix: two
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_purple2
+    offset: "-0.109,-0.109"
+    layers:
+    - state: flower_purple2
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteWildPlantFlowerRedTwo
+  suffix: two
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_red2
+    offset: "-0.109,-0.109"
+    layers:
+    - state: flower_red2
+
+- type: entity
+  parent: BaseFlora
+  id: DarkPackFloraDarkpackFlowerBluestar
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wooly_bluestar
+    offset: "0,0"
+    layers:
+    - state: wooly_bluestar
+
+- type: entity
+  parent: BaseFlora
+  id: DarkPackFloraDarkpackFlowerFlax
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: prairie_flax
+    offset: "0,0"
+    layers:
+    - state: prairie_flax
+
+- type: entity
+  parent: BaseFlora
+  id: DarkPackFloraDarkpackFlowerPaintbrush
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: indian_paintbrush
+    offset: "0,0"
+    layers:
+    - state: indian_paintbrush
+
+- type: entity
+  parent: BaseFlora
+  id: DarkPackFloraDarkpackFlowerPrimrose
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: evening_primrose
+    offset: "0,0"
+    layers:
+    - state: evening_primrose
+
+- type: entity
+  parent: BaseFlora
+  id: DarkPackFloraDarkpackFlowerTurtleback
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: velvet_turtleback
+    offset: "0,0"
+    layers:
+    - state: velvet_turtleback
+
+- type: entity
+  parent: BaseFlora
+  id: DarkPackFloraDarkpackFlowerYerba
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: yerba_mansa
+    offset: "0,0"
+    layers:
+    - state: yerba_mansa
+
+- type: entity
+  parent: BaseFlora
+  id: TgFloraAshVahrezjia
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: flowerpod1
+    offset: "0,0"
+    layers:
+    - state: flowerpod1
+
+- type: entity
+  parent: BaseFlora
+  id: TgFloraAshFireblossom
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: fireblossom1
+    offset: "0,0"
+    layers:
+    - state: fireblossom1
+
+- type: entity
+  parent: BaseFlora
+  id: ShiptestFloraAshFireblossom
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: fireblossom
+    offset: "0,0"
+    layers:
+    - state: fireblossom
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantCarrot
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: carrot
+    offset: "0,0"
+    layers:
+    - state: carrot
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantFeverBlossom
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_blossom
+    offset: "0,0"
+    layers:
+    - state: wild_blossom
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantForgetmenot
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: forget_me_not
+    offset: "0,0"
+    layers:
+    - state: forget_me_not
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantGeranium
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: geranium
+    offset: "0,0"
+    layers:
+    - state: geranium
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantGrape
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: grape
+    offset: "0,0"
+    layers:
+    - state: grape
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantLily
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: lily
+    offset: "0,0"
+    layers:
+    - state: lily
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantRose
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: rose
+    offset: "0,0"
+    layers:
+    - state: rose
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantSunflower
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: sunflower
+    offset: "0,0"
+    layers:
+    - state: sunflower
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantTomato
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: tomato
+    offset: "0,0"
+    layers:
+    - state: tomato
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantWildAgave
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_agave
+    offset: "0,0"
+    layers:
+    - state: wild_agave
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantWildBroc
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_broc
+    offset: "0,0"
+    layers:
+    - state: wild_broc
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantWildBuffalogourd
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_gourd
+    offset: "0,0"
+    layers:
+    - state: wild_gourd
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantWildCoyote
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_coyote
+    offset: "0,0"
+    layers:
+    - state: wild_coyote
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantWildMesquite
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_mesquite
+    offset: "0,0"
+    layers:
+    - state: wild_mesquite
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantWildMutfruit
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_mutfruit
+    offset: "0,0"
+    layers:
+    - state: wild_mutfruit
+
+- type: entity
+  parent: BaseTree
+  id: CoyoteFloraWasteplantWildPinyon
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_pinyon
+    offset: "0,0"
+    layers:
+    - state: wild_pinyon
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantWildPunga
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_punga
+    offset: "0,0"
+    layers:
+    - state: wild_punga
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWasteplantWildYucca
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_yucca
+    offset: "0,0"
+    layers:
+    - state: wild_yucca
+
+- type: entity
+  parent: BaseFlora
+  id: ParaFloraCornStalkAlt1
+  suffix: 1
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: cornstalk2
+    offset: "0,0"
+    layers:
+    - state: cornstalk2
+
+- type: entity
+  parent: BaseFlora
+  id: ParaFloraCornStalkAlt2
+  suffix: 2
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: cornstalk3
+    offset: "0,0"
+    layers:
+    - state: cornstalk3
+
+- type: entity
+  parent: BaseFlora
+  id: ChompFloraTyrLilly
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: lilly
+    offset: "0,0"
+    layers:
+    - state: lilly
+
+- type: entity
+  parent: BaseFlora
+  id: PolarisFloraSifFrostbelle
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: frostbelle
+    offset: "0,0"
+    layers:
+    - state: frostbelle
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteFloraWildPlantPetunia
+  suffix: plant
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_64x64.rsi
+    state: petunia
+    offset: "0.500,0.500"
+    layers:
+    - state: petunia
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteWildPlantPetuniaBluewhite
+  suffix: bluewhite
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_64x64.rsi
+    state: petunia_bluewhite
+    offset: "0.500,0.500"
+    layers:
+    - state: petunia_bluewhite
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteWildPlantPetuniaPurple
+  suffix: purple
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_64x64.rsi
+    state: petunia_purple
+    offset: "0.500,0.500"
+    layers:
+    - state: petunia_purple
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteWildPlantPetuniaPurplewhite
+  suffix: purplewhite
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_64x64.rsi
+    state: petunia_purplewhite
+    offset: "0.500,0.500"
+    layers:
+    - state: petunia_purplewhite
+
+- type: entity
+  parent: BaseFlora
+  id: CoyoteWildPlantPetuniaRedwhite
+  suffix: redwhite
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_64x64.rsi
+    state: petunia_redwhite
+    offset: "0.500,0.500"
+    layers:
+    - state: petunia_redwhite
+

@@ -10,20 +10,39 @@ using JetBrains.Annotations;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
+using Content.Shared._WG.Performance; // WOLFGATE(Performance)
 
 namespace Content.Shared._CE.ZLevels.Core.EntitySystems;
 
 public abstract partial class CESharedZLevelsSystem
 {
     private readonly List<EntityUid> _dirtyMovementBodies = new();
-    private readonly HashSet<EntityUid> _dirtyMovementSet = new(); // LuaM: membership check for the list above, every moving mob and item lands here each tick
+    private readonly HashSet<Entity<CEZPhysicsComponent>> _wgTileHits = new(); // WOLFGATE(Performance): reused by OnTileChanged
+    private readonly HashSet<Vector2i> _luamRemovedTiles = new(); // LuaM
+    private readonly HashSet<EntityUid> _wgDirtyMovementSet = new(); // WOLFGATE(Performance): List.Contains per MoveEvent went quadratic in battles
+
+    private const float WGZEpsilon = 0.0001f; // WOLFGATE(Performance): below this a z set is a no-op
+    private readonly HashSet<EntityUid> _wgOnSlope = new(); // WOLFGATE(Performance): bodies whose ground varies within their tile
+    private bool _wgLastSloped; // WOLFGATE(Performance): set by ComputeGroundHeightInternal on a stair curve
 
     private void InitializeMovement()
     {
         SubscribeLocalEvent<CEZPhysicsComponent, CEZLevelMapMoveEvent>(OnZLevelMapMove);
         SubscribeLocalEvent<CEZPhysicsComponent, MoveEvent>(OnMoveEvent);
         SubscribeLocalEvent<CEZMapComponent, TileChangedEvent>(OnTileChanged);
+        SubscribeLocalEvent<TileChangedEvent>(LuaMOnGridTileChanged); // LuaM
     }
+
+    // LuaM-start: grids standing on a level (city floors, hulls) lose tiles too, and what lay on them must fall
+    private void LuaMOnGridTileChanged(ref TileChangedEvent args)
+    {
+        if (_zMapQuery.HasComp(args.Entity) || !_zMapQuery.HasComp(Transform(args.Entity).MapUid))
+            return;
+
+        var map = Transform(args.Entity).MapUid!.Value;
+        OnTileChanged((map, _zMapQuery.Comp(map)), ref args);
+    }
+    // LuaM-end
 
     /// <summary>
     /// Returns the last cached distance to the floor.
@@ -109,38 +128,71 @@ public abstract partial class CESharedZLevelsSystem
 
     private void OnTileChanged(Entity<CEZMapComponent> ent, ref TileChangedEvent args)
     {
-        if (!TryComp<MapGridComponent>(args.Entity, out var grid))
+        if (args.Changes.Length == 0 || !TryComp<MapGridComponent>(args.Entity, out var grid))
             return;
+
+        // LuaM-start: query once in world coordinates, including the corners of rotated tiles.
+        var lo = new Vector2(float.PositiveInfinity);
+        var hi = new Vector2(float.NegativeInfinity);
+        var half = grid.TileSizeHalfVector;
+        _luamRemovedTiles.Clear();
 
         foreach (var change in args.Changes)
         {
-            var mapCoords = _map.GridTileToWorld(args.Entity, grid, change.GridIndices);
-            var half = grid.TileSizeHalfVector;
-            var min = mapCoords.Position - half;
-            var max = mapCoords.Position + half;
-            var aabb = new Box2(min, max);
+            var center = _map.GridTileToLocal(args.Entity, grid, change.GridIndices).Position;
+            lo = Vector2.Min(lo, center - half);
+            hi = Vector2.Max(hi, center + half);
+            if (change.NewTile.IsEmpty)
+                _luamRemovedTiles.Add(change.GridIndices);
+        }
 
-            var entities = _lookup.GetEntitiesIntersecting(mapCoords.MapId, aabb);
-            foreach (var uid in entities)
+        var bounds = _transform.GetWorldMatrix(args.Entity).TransformBox(new Box2(lo, hi));
+        _wgTileHits.Clear();
+        _lookup.GetEntitiesIntersecting(Transform(args.Entity).MapID, bounds, _wgTileHits, LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Sundries);
+
+        foreach (var hit in _wgTileHits)
+        {
+            RequestCacheMovement(hit);
+            if (_luamRemovedTiles.Count == 0)
+                continue;
+
+            var xform = Transform(hit);
+            if (xform.GridUid is { } hitGrid && hitGrid != args.Entity.Owner)
+                continue;
+
+            var tile = _map.TileIndicesFor(args.Entity, grid, xform.Coordinates);
+            if (_luamRemovedTiles.Contains(tile))
             {
-                if (!ZPhysicsQuery.TryComp(uid, out var zComp))
-                    continue;
+                if (_net.IsServer && xform.Anchored && xform.GridUid == args.Entity.Owner)
+                    _transform.Unanchor(hit, xform);
 
-                RequestCacheMovement((uid, zComp));
+                RefreshBody(hit);
+                if (_net.IsServer)
+                    _luamSpawnGroundChecks.Add(hit);
             }
         }
+
+        _wgTileHits.Clear();
+        _luamRemovedTiles.Clear();
+        // LuaM-end
     }
 
     private void RequestCacheMovement(Entity<CEZPhysicsComponent> entity, bool force = true)
     {
         var tile = _transform.GetGridOrMapTilePosition(entity);
 
-        if (tile == entity.Comp.CachedTile && !force)
+        if (tile == entity.Comp.CachedTile && !force && !_wgOnSlope.Contains(entity)) // WOLFGATE(Performance): stair height and stickiness change within a tile
             return;
 
         entity.Comp.CachedTile = tile;
         entity.Comp.CachedGroundHeight = ComputeGroundHeightInternal((entity, entity), out var sticky);
         entity.Comp.CachedStickyGround = sticky;
+        // WOLFGATE(Performance) START: remember who stands on a stair curve
+        if (_wgLastSloped)
+            _wgOnSlope.Add(entity);
+        else
+            _wgOnSlope.Remove(entity);
+        // WOLFGATE END
     }
 
     private void OnMoveEvent(Entity<CEZPhysicsComponent> entity, ref MoveEvent args)
@@ -149,15 +201,12 @@ public abstract partial class CESharedZLevelsSystem
         if (_net.IsClient && !_clientSimulation)
             return;
 
-        // Off z-level maps (the whole sector) there is no ground height to track; every item moving on a belt
-        // used to go through the ground cache and the active bodies every tick. Moving onto a z-level map
-        // is a move too, and then the new map is already set.
         if (!_zMapQuery.HasComp(Transform(entity).MapUid))
             return;
-
-        if (!_dirtyMovementSet.Add(entity))
-            return;
         // LuaM-end
+
+        if (!_wgDirtyMovementSet.Add(entity)) // WOLFGATE(Performance): set lookup instead of List.Contains
+            return;
 
         _dirtyMovementBodies.Add(entity);
     }
@@ -177,6 +226,7 @@ public abstract partial class CESharedZLevelsSystem
     private float ComputeGroundHeightInternal(Entity<CEZPhysicsComponent?> target, out bool stickyGround, int maxFloors = 1)
     {
         stickyGround = false;
+        _wgLastSloped = false; // WOLFGATE(Performance): reset the stair flag for this lookup
 
         if (!Resolve(target, ref target.Comp, false))
             return 0;
@@ -240,6 +290,7 @@ public abstract partial class CESharedZLevelsSystem
                     return -floor + groundY;
                 }
 
+                _wgLastSloped = true; // WOLFGATE(Performance): this ground varies within the tile
                 var step = 1f / (curve.Count - 1);
                 var index = (int)(t / step);
                 var frac = (t - index * step) / step;
@@ -256,9 +307,17 @@ public abstract partial class CESharedZLevelsSystem
             }
 
             //No ZEntities found, check floor tiles
+            // WOLFGATE(Planets) START: a roof one layer down is something to stand on, not to drop through.
+            if (floor > 0 && !_gridQuery.HasComp(target) && WgRoofedBelow(gridUid, grid, gridTile))
+                return -floor + 1;
+            // WOLFGATE END
+
             if (_map.TryGetTileRef(gridUid, grid, gridTile, out var tileRef) &&
                 !tileRef.Tile.IsEmpty)
                 return -floor; // tile ground has groundY == 0 -> -floor
+
+            if (WgUnloadedGround(gridUid, gridTile)) // WOLFGATE(Planets): planet terrain that isn't loaded is still ground
+                return -floor;
         }
 
         return -maxFloors;
@@ -336,7 +395,12 @@ public abstract partial class CESharedZLevelsSystem
         if (!Resolve(ent.Owner, ref ent.Comp))
             return;
 
+        // WOLFGATE(Performance): skip the dirty and wake when a convoy or parachute re-sets the same height
+        if (MathF.Abs(ent.Comp.LocalPosition - newPosition) < WGZEpsilon)
+            return;
+
         ent.Comp.LocalPosition = newPosition;
+        WGNoteHeight(ent, newPosition); // WOLFGATE(Performance): raised entities join the sprite passes
         DirtyField(ent, ent.Comp, nameof(CEZPhysicsComponent.LocalPosition));
         WakeBody(ent);
     }
@@ -352,6 +416,20 @@ public abstract partial class CESharedZLevelsSystem
 
         ent.Comp.LaunchCountdown = seconds;
         DirtyField(ent, ent.Comp, nameof(CEZPhysicsComponent.LaunchCountdown));
+    }
+
+    /// <summary>
+    /// Sets whether the grid currently has solid terrain under its footprint, for the shuttle
+    /// console readout.
+    /// </summary>
+    [PublicAPI]
+    public void SetGroundContact(Entity<CEZPhysicsComponent?> ent, bool contact)
+    {
+        if (!Resolve(ent.Owner, ref ent.Comp, false) || ent.Comp.GroundContact == contact)
+            return;
+
+        ent.Comp.GroundContact = contact;
+        DirtyField(ent, ent.Comp, nameof(CEZPhysicsComponent.GroundContact));
     }
 
     [PublicAPI]
@@ -385,6 +463,10 @@ public abstract partial class CESharedZLevelsSystem
         if (!Resolve(ent.Owner, ref ent.Comp))
             return;
 
+        // WOLFGATE(Performance): skip the dirty and wake when the velocity is unchanged
+        if (MathF.Abs(ent.Comp.Velocity - newVelocity) < WGZEpsilon)
+            return;
+
         ent.Comp.Velocity = newVelocity;
         DirtyField(ent, ent.Comp, nameof(CEZPhysicsComponent.Velocity));
         WakeBody(ent);
@@ -411,6 +493,33 @@ public abstract partial class CESharedZLevelsSystem
 
         if (map is null)
             return false;
+
+        // Convoy transit: a networked ship's decks ride adjacent stacked transit maps,
+        // which aren't z-network members, so MapOffset can't target them. Step straight to
+        // the linked deck (one floor at a time) so crew can climb or fall between a ship's
+        // floors mid-descent instead of dropping onto the empty z-level the ship has left.
+        // Grids are excluded — they move as sets through the transit machinery, not this.
+        if ((offset == 1 || offset == -1)
+            && !_gridQuery.HasComp(ent)
+            && TryComp<CEZTransitMapComponent>(map.Value.Owner, out var currentTransit))
+        {
+            var deckLink = offset < 0 ? currentTransit.TransitBelow : currentTransit.TransitAbove;
+            if (deckLink is { } deckMap
+                && !TerminatingOrDeleted(deckMap)
+                && _mapQuery.TryComp(deckMap, out var deckMapComp))
+            {
+                var keepRot = _transform.GetWorldRotation(ent);
+                _transform.SetMapCoordinates(ent, new MapCoordinates(_transform.GetWorldPosition(ent), deckMapComp.MapId));
+                _transform.SetWorldRotation(ent, keepRot);
+
+                // Cache value only; the gap's lower anchor depth is the sensible stand-in.
+                var deckDepth = _zMapQuery.TryComp(currentTransit.LowerMap, out var lowerZ) ? lowerZ.Depth : 0;
+                var deckEv = new CEZLevelMapMoveEvent(offset, deckDepth);
+                RaiseLocalEvent(ent, ref deckEv);
+
+                return true;
+            }
+        }
 
         if (!TryMapOffset(map.Value, offset, out var targetMap))
             return false;
@@ -475,25 +584,6 @@ public abstract partial class CESharedZLevelsSystem
         return TryMove(ent, -1);
     }
 
-    [PublicAPI]
-    public bool TryMoveDownOrChasm(EntityUid ent)
-    {
-        if (TryMoveDown(ent))
-            return true;
-
-        //welp, that default Chasm behavior. Not really good, but ok for now.
-        if (HasComp<ChasmFallingComponent>(ent))
-            return false; //Already falling
-
-        var audio = new SoundPathSpecifier("/Audio/Effects/falling.ogg");
-        _audio.PlayPredicted(audio, Transform(ent).Coordinates, ent);
-        var falling = AddComp<ChasmFallingComponent>(ent);
-        falling.NextDeletionTime = _timing.CurTime + falling.DeletionTime;
-        _blocker.UpdateCanMove(ent);
-
-        return false;
-    }
-
     private void UpdateDirtyMovement()
     {
         for (var i = _dirtyMovementBodies.Count - 1; i >= 0; i--)
@@ -504,12 +594,12 @@ public abstract partial class CESharedZLevelsSystem
                 continue;
 
             var entity = (uid, component);
-            RequestCacheMovement(entity);
+            RequestCacheMovement(entity, force: false); // WOLFGATE(Performance): recompute ground height only when the tile changed
             RefreshBody(entity);
         }
 
         _dirtyMovementBodies.Clear();
-        _dirtyMovementSet.Clear(); // LuaM
+        _wgDirtyMovementSet.ClearAndTrim(); // WOLFGATE(Performance): release a battle's oversized set afterwards
     }
 }
 
@@ -566,10 +656,16 @@ public struct CEZLevelHitEvent(float impactPower)
 /// Is called every frame to calculate the current vertical velocity of the active zphysics entities.
 /// </summary>
 [ByRefEvent]
-public struct CEGetZVelocityEvent(Entity<CEZPhysicsComponent> target)
+public struct CEGetZVelocityEvent(Entity<CEZPhysicsComponent> target, float frameTime)
 {
     public Entity<CEZPhysicsComponent> Target = target;
     public float VelocityDelta = 0;
+
+    /// <summary>
+    /// The substep length the returned <see cref="VelocityDelta"/> is integrated over, so
+    /// handlers can predict where this step lands and clamp against overshooting a plane.
+    /// </summary>
+    public float FrameTime = frameTime;
 }
 
 /// <summary>

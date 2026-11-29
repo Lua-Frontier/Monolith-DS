@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "copyright": "Generated for Monolith-DS and adapted to the SS14 sprite scale.",
+  "size": {
+    "x": 32,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "front",
+      "directions": 1
+    }
+  ]
+}

@@ -19,12 +19,15 @@ public abstract partial class CESharedZLevelsSystem
     /// and a map load or a crowd of moving mobs made the list scans quadratic.
     /// </summary>
     private readonly HashSet<EntityUid> _activeBodiesSet = new();
+    private readonly HashSet<EntityUid> _luamSpawnGroundChecks = new(); // LuaM
 
     public IReadOnlyList<EntityUid> ActiveBodies => _activeBodies;
 
     private void InitializeActivation()
     {
         SubscribeLocalEvent<CEZPhysicsComponent, MapInitEvent>(OnMapInit);
+        if (_net.IsServer) // LuaM
+            SubscribeLocalEvent<CEZPhysicsComponent, ComponentStartup>(LuaMOnBodyStartup); // LuaM
         SubscribeLocalEvent<CEZPhysicsComponent, ComponentShutdown>(OnShutdown);
 
         SubscribeLocalEvent<CEZPhysicsComponent, AnchorStateChangedEvent>(OnAnchorStateChanged);
@@ -38,7 +41,6 @@ public abstract partial class CESharedZLevelsSystem
         RefreshBody(entity);
 
         var mapUid = Transform(entity).MapUid;
-
         if (!_zMapQuery.TryComp(mapUid, out var zLevel))
             return;
 
@@ -49,8 +51,45 @@ public abstract partial class CESharedZLevelsSystem
         DirtyField(entity, entity.Comp, nameof(CEZPhysicsComponent.CurrentZLevel));
     }
 
+    // LuaM-start
+    private void LuaMOnBodyStartup(Entity<CEZPhysicsComponent> entity, ref ComponentStartup args)
+    {
+        if (_net.IsServer && _zMapQuery.HasComp(Transform(entity).MapUid))
+            _luamSpawnGroundChecks.Add(entity);
+    }
+
+    private void LuaMCheckSpawnGround()
+    {
+        foreach (var uid in _luamSpawnGroundChecks)
+        {
+            if (TerminatingOrDeleted(uid)
+                || !ZPhysicsQuery.TryComp(uid, out var zPhysics)
+                || !_transformQuery.TryComp(uid, out var xform)
+                || !_zMapQuery.HasComp(xform.MapUid)
+                || _gridQuery.HasComp(uid)
+                || xform.Anchored
+                || xform.ParentUid != xform.MapUid && xform.ParentUid != xform.GridUid)
+                continue;
+
+            RequestCacheMovement((uid, zPhysics));
+            if (zPhysics is { Fallable: true, VelocityGravity: true, GravityMultiplier: > 0f, CachedGroundHeight: < 0f }
+                && TryMapDown(xform.MapUid!.Value, out _)
+                && _physicsQuery.TryComp(uid, out var body) && body.BodyType == BodyType.Static)
+            {
+                _physicsSystem.SetBodyType(uid, BodyType.Dynamic, body: body, xform: xform);
+            }
+
+            RefreshBody((uid, zPhysics));
+        }
+
+        _luamSpawnGroundChecks.Clear();
+    }
+    // LuaM-end
+
     private void OnShutdown(Entity<CEZPhysicsComponent> entity, ref ComponentShutdown args)
     {
+        WGRaised.Remove(entity); // WOLFGATE(Performance): a deleted entity leaves the sprite passes
+        _wgOnSlope.Remove(entity); // WOLFGATE(Performance): a deleted body leaves the slope set
         SleepBody((entity, entity));
     }
 
@@ -68,6 +107,27 @@ public abstract partial class CESharedZLevelsSystem
     {
         RefreshBody(entity);
         SnapOutOfTransitMap(entity);
+
+        // Drop leftover altitude that can no longer resolve to the ground here, before the
+        // eye offset, sprite lift, and depth blur latch onto a height this map can't shed:
+        //  - the entity left the z-network for an ordinary map (a warp, or the z/transit map
+        //    was deleted under it); or
+        //  - it is weightless (velocityGravity off — only ghosts/observers carry that), so
+        //    no gravity will ever bring it back down. A ghost leaving a transit map hits
+        //    this: SnapOutOfTransitMap hands it the gap's height on the way out and, with no
+        //    fall to spend it, it would otherwise read as a permanent level up, fog and all.
+        // SnapOutOfTransitMap already re-homes anything that landed ON a transit map, so a
+        // non-z, non-transit map here is a genuine exit.
+        var landedMap = Transform(entity).MapUid;
+        var leftZNetwork = !_zMapQuery.HasComp(landedMap) && !HasComp<CEZTransitMapComponent>(landedMap);
+
+        if (entity.Comp.LocalPosition != 0f && (leftZNetwork || !entity.Comp.VelocityGravity))
+        {
+            entity.Comp.Velocity = 0f;
+            entity.Comp.LocalPosition = 0f;
+            DirtyField(entity, entity.Comp, nameof(CEZPhysicsComponent.Velocity));
+            DirtyField(entity, entity.Comp, nameof(CEZPhysicsComponent.LocalPosition));
+        }
     }
 
     /// <summary>

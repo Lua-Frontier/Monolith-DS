@@ -67,4 +67,33 @@ public sealed class LuaMCVars
 
     public static readonly CVarDef<bool> LobbyBackgroundParallax =
         CVarDef.Create("luam.lobby_background_parallax", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    // -- Спящие тела вне планет пропускают обработку жизни, когда рядом нет игроков (WGDormancySystem)
+    public static readonly CVarDef<bool> OffPlanetDormancy =
+        CVarDef.Create("luam.off_planet_dormancy", false, CVar.SERVERONLY);
+
+    // -- Механики Z-уровней из Monolith#4690 (Wolfgate): трение о землю вместо парковки, столкновения со стенами рельефа,
+    // -- полёт на джетпаке между слоями, тени слоёв. Выключено — Z-уровни работают как раньше. Планетам (wg.planet_networks) нужно включённым.
+    public static readonly CVarDef<bool> ZLevelsGridNetworks =
+        CVarDef.Create("luam.zlevels_grid_networks", false, CVar.SERVER | CVar.REPLICATED);
+
+    // -- На сколько тайлов на экране сдвинут соседний Z-уровень: высота «обрыва» между уровнями (в CE 0.7)
+    public static readonly CVarDef<float> ZLevelOffset =
+        CVarDef.Create("luam.zlevel_offset", 0.75f, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    // -- Самая густая тень от уровня над головой, 0..1 (в CE 0.98)
+    public static readonly CVarDef<float> ZLevelShadow =
+        CVarDef.Create("luam.zlevel_shadow", 0.6f, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    // -- Сила размытия и тонировки уровня ниже на каждый этаж глубины, 0..1 (в CE 1 — соседний этаж размыт полностью)
+    public static readonly CVarDef<float> ZLevelBlur =
+        CVarDef.Create("luam.zlevel_blur", 0.4f, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    // -- Доля дневного света под крышей на поверхности планет, 0..1 (0 — как в Wolfgate, кромешная тьма без ламп)
+    public static readonly CVarDef<float> RoofIndoorLight =
+        CVarDef.Create("luam.roof_indoor_light", 0.35f, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    // -- Куда игрок перетащил часы планеты, "x,y" в пикселях интерфейса; пусто — стандартный угол
+    public static readonly CVarDef<string> PlanetClockPosition =
+        CVarDef.Create("luam.planet_clock_pos", "", CVar.ARCHIVE | CVar.CLIENTONLY);
 }

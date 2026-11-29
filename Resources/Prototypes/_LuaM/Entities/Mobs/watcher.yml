@@ -1,0 +1,31 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  id: LuaMWatcher
+  name: Watcher
+  description: A tall figure in a dark suit. Its face tells you nothing.
+  save: false
+  components:
+  - type: Watcher
+  - type: Sprite
+    sprite: _LuaM/Mobs/Watcher/watcher.rsi
+    drawdepth: Mobs
+    noRot: true
+    offset: 0, 0.5
+    layers:
+    - state: front
+  - type: Clickable
+  - type: Damageable
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      watcher:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.28
+        density: 50
+        layer:
+        - MobLayer

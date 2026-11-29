@@ -6,6 +6,7 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Graphics.RSI;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility; // LuaM
 
 namespace Content.Client.Explosion;
 
@@ -21,6 +22,33 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
     [Dependency] private SharedPointLightSystem _lights = default!;
     [Dependency] private SharedMapSystem _mapMan = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+
+    // LuaM-start
+    private const float LightFadeDuration = 0.16f;
+    private const int MaxFadingLights = 32;
+    private readonly List<(EntityUid Light, float Energy, float Elapsed)> _fadingLights = new();
+
+    public override void FrameUpdate(float frameTime)
+    {
+        base.FrameUpdate(frameTime);
+        for (var i = _fadingLights.Count - 1; i >= 0; i--)
+        {
+            var (uid, energy, elapsed) = _fadingLights[i];
+            elapsed += frameTime;
+            if (elapsed >= LightFadeDuration || !_lights.TryGetLight(uid, out var light))
+            {
+                if (!TerminatingOrDeleted(uid))
+                    QueueDel(uid);
+                _fadingLights.RemoveSwap(i);
+                continue;
+            }
+
+            var remaining = 1f - elapsed / LightFadeDuration;
+            _lights.SetEnergy(uid, energy * remaining * remaining, light);
+            _fadingLights[i] = (uid, energy, elapsed);
+        }
+    }
+    // LuaM-end
 
     public override void Initialize()
     {
@@ -54,8 +82,16 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
 
     private void OnCompRemove(EntityUid uid, ExplosionVisualsComponent component, ComponentRemove args)
     {
-        if (TryComp(uid, out ExplosionVisualsTexturesComponent? textures) && !Deleted(textures.LightEntity))
+        // LuaM-start
+        if (!TryComp(uid, out ExplosionVisualsTexturesComponent? textures)
+            || TerminatingOrDeleted(textures.LightEntity))
+            return;
+
+        if (_fadingLights.Count < MaxFadingLights && _lights.TryGetLight(textures.LightEntity, out var light))
+            _fadingLights.Add((textures.LightEntity, light.Energy, 0f));
+        else
             QueueDel(textures.LightEntity);
+        // LuaM-end
     }
 
     private void OnExplosionInit(EntityUid uid, ExplosionVisualsComponent component, ComponentInit args)
@@ -97,6 +133,14 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
     public override void Shutdown()
     {
         base.Shutdown();
+        // LuaM-start
+        foreach (var (light, _, _) in _fadingLights)
+        {
+            if (!TerminatingOrDeleted(light))
+                QueueDel(light);
+        }
+        _fadingLights.Clear();
+        // LuaM-end
         _overlayMan.RemoveOverlay<ExplosionOverlay>();
     }
 }

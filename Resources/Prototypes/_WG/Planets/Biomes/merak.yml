@@ -1,0 +1,463 @@
+# Merak: dune seas, red-rock badlands, cactus fields, quake-cracked gravel flats and rare oases.
+# Every outdoor tile is a weather child so dust storms draw; soft ground digs through to the cavern like the old sand.
+
+# Dune seas
+- type: tile
+  id: WGFloorMerakDuneSand
+  parent: RMCPlanetSandWet
+  weather: true
+  baseTurf: Space
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 1
+  itemDrop: DesertSand1
+  footstepSounds:
+    collection: FootstepAsteroid
+  barestepSounds:
+    collection: FootstepAsteroid
+
+- type: tile
+  id: WGFloorMerakGoldSand
+  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
+  edgeSprites: # LuaM
+    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_rock_sand_SouthEast.png
+    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_rock_sand_NorthEast.png
+    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_rock_sand_NorthWest.png
+    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_rock_sand_SouthWest.png
+    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_rock_sand_South.png
+    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_rock_sand_East.png
+    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_rock_sand_North.png
+    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_rock_sand_West.png
+  parent: NebulaFloorRockSand
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: Space
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 1
+  itemDrop: DesertSand1
+
+- type: tile
+  id: WGFloorMerakPaleSand
+  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
+  edgeSprites: # LuaM
+    SouthEast: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_desert_desert_SouthEast.png
+    NorthEast: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_desert_desert_NorthEast.png
+    NorthWest: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_desert_desert_NorthWest.png
+    SouthWest: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_desert_desert_SouthWest.png
+    South: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_desert_desert_South.png
+    East: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_desert_desert_East.png
+    North: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_desert_desert_North.png
+    West: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_desert_desert_West.png
+  parent: FloorLowDesert
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: Space
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 1
+  itemDrop: DesertSand1
+
+# Red-rock badlands
+- type: tile
+  id: WGFloorMerakRedDesertSand
+  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
+  edgeSprites: # LuaM
+    SouthEast: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_red_desert_desert1_SouthEast.png
+    NorthEast: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_red_desert_desert1_NorthEast.png
+    NorthWest: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_red_desert_desert1_NorthWest.png
+    SouthWest: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_red_desert_desert1_SouthWest.png
+    South: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_red_desert_desert1_South.png
+    East: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_red_desert_desert1_East.png
+    North: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_red_desert_desert1_North.png
+    West: /Textures/_LuaM/Tiles/Edges/_RMC14_Tiles_planet_red_desert_desert1_West.png
+  parent: RMCPlanetRedDesertBase
+  weather: true
+  baseTurf: Space
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 1
+  itemDrop: DesertSand1
+  footstepSounds:
+    collection: FootstepAsteroid
+  barestepSounds:
+    collection: FootstepAsteroid
+
+- type: tile
+  id: WGFloorMerakRedDesertRock
+  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  parent: RMCPlanetRedDesertRock
+  weather: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  barestepSounds:
+    collection: FootstepAsteroid
+
+- type: tile
+  id: WGFloorMerakRedDesertRockCracked
+  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  parent: RMCPlanetRedDesertRock1
+  weather: true
+  footstepSounds:
+    collection: FootstepAsteroid
+  barestepSounds:
+    collection: FootstepAsteroid
+
+# Wind-scoured dark flats between the red rock.
+- type: tile
+  id: WGFloorMerakDarkSand
+  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
+  edgeSprites: # LuaM
+    SouthEast: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_SouthEast.png
+    NorthEast: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_NorthEast.png
+    NorthWest: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_NorthWest.png
+    SouthWest: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_SouthWest.png
+    South: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_South.png
+    East: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_East.png
+    North: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_North.png
+    West: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_West.png
+  parent: FloorAsteroidSand
+  weather: true
+  baseTurf: Space
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 1
+  itemDrop: DesertSand1
+  footstepSounds:
+    collection: FootstepAsteroid
+  barestepSounds:
+    collection: FootstepAsteroid
+
+# Quake-cracked gravel flats
+- type: tile
+  id: WGFloorMerakDesertGravel
+  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
+  edgeSprites: # LuaM
+    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_desert_planet_gravel_SouthEast.png
+    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_desert_planet_gravel_NorthEast.png
+    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_desert_planet_gravel_NorthWest.png
+    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_desert_planet_gravel_SouthWest.png
+    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_desert_planet_gravel_South.png
+    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_desert_planet_gravel_East.png
+    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_desert_planet_gravel_North.png
+    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_desert_planet_gravel_West.png
+  parent: ChompFloorOutdoorsDesertPlanetGravel
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: Space
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 2
+
+- type: tile
+  id: WGFloorMerakDesertSandrock
+  parent: FloorDesertPlanet
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: Space
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 2
+
+- type: tile
+  id: WGFloorMerakDesertCracked
+  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
+  edgeSprites: # LuaM
+    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_dry_SouthEast.png
+    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_dry_NorthEast.png
+    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_dry_NorthWest.png
+    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_dry_SouthWest.png
+    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_dry_South.png
+    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_dry_East.png
+    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_dry_North.png
+    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_dry_West.png
+  parent: NebulaFloorDry
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: Space
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 2
+
+# Oasis shores
+- type: tile
+  id: WGFloorMerakOasisDirt
+  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
+  edgeSprites: # LuaM
+    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_SouthEast.png
+    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_NorthEast.png
+    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_NorthWest.png
+    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_SouthWest.png
+    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_South.png
+    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_East.png
+    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_North.png
+    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_West.png
+  parent: PolarisFloorOutdoorsDirt
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: Space
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 2
+
+- type: tile
+  id: WGFloorMerakOasisGrass
+  edgeSpritePriority: 1 # LuaM: soft borders between planet ground tiles
+  edgeSprites: # LuaM
+    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_SouthEast.png
+    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_NorthEast.png
+    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_NorthWest.png
+    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_SouthWest.png
+    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_South.png
+    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_East.png
+    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_North.png
+    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_West.png
+  parent: GoonFloorSwampgrass
+  weather: true
+  isSubfloor: true
+  indestructible: true
+  baseTurf: Space
+  deconstructTools: [ Digging ]
+  deconstructTimeMultiplier: 2
+  footstepSounds:
+    collection: FootstepGrass
+
+# Biome: the layers below it win over the ones above it.
+- type: biomeTemplate
+  id: WGMerakDesert
+  layers:
+  # Boulders
+  - !type:BiomeEntityLayer
+    threshold: 0.975
+    noise: { seed: 0, noiseType: OpenSimplex2, frequency: 5 }
+    allowedTiles: [WGFloorMerakDuneSand, WGFloorMerakGoldSand, WGFloorMerakPaleSand, WGFloorMerakDarkSand]
+    entities: [FloraRockSolidPlanet]
+  # Dune fauna; each region lays its own wildlife (_WG/Planets/Life/merak.yml).
+  # Native plants
+  - !type:BiomeEntityLayer
+    threshold: 0.915
+    noise: { seed: 0, noiseType: OpenSimplex2, frequency: 2 }
+    allowedTiles: [WGFloorMerakDuneSand, WGFloorMerakGoldSand, WGFloorMerakPaleSand]
+    entities: [FloraPilumaPlant]
+  - !type:BiomeEntityLayer
+    threshold: 0.925
+    noise: { seed: 0, noiseType: OpenSimplex2, frequency: 2 }
+    allowedTiles: [WGFloorMerakDuneSand, WGFloorMerakGoldSand]
+    entities: [FloraOrakimPlant]
+  # Tumbleweeds on open sand and flats
+  # Rock decals
+  - !type:BiomeDecalLayer
+    allowedTiles:
+    - WGFloorMerakDuneSand
+    - WGFloorMerakGoldSand
+    - WGFloorMerakPaleSand
+    - WGFloorMerakDarkSand
+    threshold: 0.9
+    divisions: 1
+    noise: { seed: 1, frequency: 5 }
+    decals: [Basalt1, Basalt2, Basalt3, Basalt4, Basalt5, Basalt6, Basalt7, Basalt8, Basalt9]
+  # Ore crab sites in a band round the outcrops; the outcrops below win where the noise is higher.
+  # Ore outcrops
+  - !type:BiomeEntityLayer
+    allowedTiles:
+    - WGFloorMerakDuneSand
+    - WGFloorMerakGoldSand
+    - WGFloorMerakPaleSand
+    - WGFloorMerakDarkSand
+    - WGFloorMerakRedDesertSand
+    - WGFloorMerakDesertGravel
+    - WGFloorMerakDesertSandrock
+    - WGFloorMerakDesertCracked
+    threshold: 0.15
+    noise:
+      seed: 0
+      noiseType: Cellular
+      frequency: 0.05
+      lacunarity: 5
+      fractalType: FBm
+      octaves: 2
+      cellularDistanceFunction: Euclidean
+      cellularReturnType: Distance2
+    entities: [MonoPlanetmapOreSandRich]
+  - !type:BiomeDummyLayer
+    id: Loot
+  # Ground: the dune sea, then the regions on top of it.
+  - !type:BiomeTileLayer
+    threshold: -1
+    tile: WGFloorMerakDuneSand
+  - !type:BiomeTileLayer
+    threshold: 0.1
+    tile: WGFloorMerakGoldSand
+    noise: { seed: 5, noiseType: OpenSimplex2, frequency: 0.005 }
+  - !type:BiomeTileLayer
+    threshold: 0.5
+    tile: WGFloorMerakPaleSand
+    noise: { seed: 6, noiseType: OpenSimplex2, frequency: 0.006 }
+  - !type:BiomeMetaLayer
+    threshold: 0.3
+    template: WGMerakBadlands
+    noise: { seed: 11, noiseType: OpenSimplex2, frequency: 0.006, fractalType: FBm, octaves: 3 }
+  - !type:BiomeMetaLayer
+    threshold: 0.3
+    template: WGMerakGravelFlats
+    noise: { seed: 37, noiseType: OpenSimplex2, frequency: 0.006, fractalType: FBm, octaves: 3 }
+  - !type:BiomeMetaLayer
+    threshold: 0.35
+    template: WGMerakCactusFields
+    noise: { seed: 23, noiseType: OpenSimplex2, frequency: 0.007, fractalType: FBm, octaves: 3 }
+  - !type:BiomeMetaLayer
+    threshold: 0.82
+    template: WGMerakOasis
+    noise: { seed: 41, noiseType: OpenSimplex2, frequency: 0.0075, fractalType: FBm, octaves: 2 }
+
+- type: biomeTemplate
+  id: WGMerakBadlands
+  layers:
+  # Wildlife: lizards and cobras
+  # Dry scrub, black boulders and short mesas; later layers win.
+  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+    threshold: 0.8
+    noise: { seed: 12, noiseType: OpenSimplex2, frequency: 3 }
+    allowedTiles: [WGFloorMerakRedDesertSand, WGFloorMerakRedDesertRock, WGFloorMerakRedDesertRockCracked, WGFloorMerakDarkSand]
+    decals: [LuaMFloraCoyoteFloraWasteplantWildFeracactus, LuaMFloraCMFloraBushDesert, LuaMFloraCoyoteFloraWasteplantWildPrickly]
+  - !type:BiomeEntityLayer
+    threshold: 0.82
+    noise: { seed: 13, noiseType: OpenSimplex2, frequency: 3 }
+    allowedTiles: [WGFloorMerakRedDesertSand, WGFloorMerakRedDesertRock, WGFloorMerakRedDesertRockCracked, WGFloorMerakDarkSand]
+    entities: [CMRockBlackGroundDense2, CMRockBlackGroundDense3, CMRockBlackGroundDense]
+  - !type:BiomeEntityLayer
+    threshold: 0.9
+    noise: { seed: 18, noiseType: OpenSimplex2, frequency: 3 }
+    allowedTiles: [WGFloorMerakRedDesertSand, WGFloorMerakRedDesertRock, WGFloorMerakRedDesertRockCracked, WGFloorMerakDarkSand]
+    entities: [CMBouldersLargeBoulderdarkBoulderDark2, CMBouldersSmallboulderdarkBoulderDark3, CMRockBlackGroundDense4]
+  # Spitting cacti (_WG/Planets/Life/merak.yml)
+  - !type:BiomeEntityLayer
+    threshold: 0.78
+    noise: { seed: 14, noiseType: OpenSimplex2, frequency: 0.05, fractalType: FBm, octaves: 2 }
+    allowedTiles: [WGFloorMerakRedDesertRock, WGFloorMerakRedDesertRockCracked]
+    entities: [CMRockOrange]
+  - !type:BiomeTileLayer
+    threshold: -1
+    tile: WGFloorMerakRedDesertSand
+  - !type:BiomeTileLayer
+    threshold: 0.15
+    tile: WGFloorMerakRedDesertRock
+    noise: { seed: 15, noiseType: OpenSimplex2, frequency: 0.012 }
+  - !type:BiomeTileLayer
+    threshold: 0.5
+    tile: WGFloorMerakRedDesertRockCracked
+    noise: { seed: 16, noiseType: OpenSimplex2, frequency: 0.015 }
+  - !type:BiomeTileLayer
+    threshold: 0.62
+    tile: WGFloorMerakDarkSand
+    noise: { seed: 17, noiseType: OpenSimplex2, frequency: 0.012 }
+
+- type: biomeTemplate
+  id: WGMerakGravelFlats
+  layers:
+  # Rock spires, rubble and the odd bone; later layers win.
+  - !type:BiomeEntityLayer
+    threshold: 0.88
+    noise: { seed: 38, noiseType: OpenSimplex2, frequency: 3 }
+    allowedTiles: [WGFloorMerakDesertGravel, WGFloorMerakDesertSandrock, WGFloorMerakDesertCracked]
+    entities: [GoonStone, GoonStone2, GoonStone3]
+  - !type:BiomeEntityLayer
+    threshold: 0.88
+    noise: { seed: 46, noiseType: OpenSimplex2, frequency: 3 }
+    allowedTiles: [WGFloorMerakDesertGravel, WGFloorMerakDesertSandrock, WGFloorMerakDesertCracked]
+    entities: [AuroraFloraRockDesert]
+  - !type:BiomeEntityLayer
+    threshold: 0.9
+    noise: { seed: 47, noiseType: OpenSimplex2, frequency: 3 }
+    allowedTiles: [WGFloorMerakDesertGravel, WGFloorMerakDesertSandrock, WGFloorMerakDesertCracked]
+    entities: [AuroraFloraRockSpire]
+  - !type:BiomeEntityLayer
+    threshold: 0.93
+    noise: { seed: 39, noiseType: OpenSimplex2, frequency: 2 }
+    allowedTiles: [WGFloorMerakDesertGravel, WGFloorMerakDesertSandrock, WGFloorMerakDesertCracked]
+    entities: [TgBoneSkullHalf, TgStatueBoneSkull, TgStatueBoneRib]
+  - !type:BiomeTileLayer
+    threshold: -1
+    tile: WGFloorMerakDesertGravel
+  - !type:BiomeTileLayer
+    threshold: 0.25
+    tile: WGFloorMerakDesertSandrock
+    noise: { seed: 40, noiseType: OpenSimplex2, frequency: 0.012 }
+  - !type:BiomeTileLayer
+    threshold: 0.45
+    tile: WGFloorMerakDesertCracked
+    noise: { seed: 42, noiseType: OpenSimplex2, frequency: 0.012 }
+
+- type: biomeTemplate
+  id: WGMerakCactusFields
+  layers:
+  # Wildlife: kangaroos. Same noise as the dune layer, so it replaces the dune table here.
+  # Desert grass, shrubs, cacti and lone trees; later layers win.
+  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+    threshold: 0.45
+    noise: { seed: 24, noiseType: OpenSimplex2, frequency: 0.3 }
+    allowedTiles: [WGFloorMerakDuneSand, WGFloorMerakGoldSand, WGFloorMerakPaleSand]
+    decals: [LuaMFloraCMGrassDesertLightgrass5, LuaMFloraCMGrassDesertHeavy, LuaMFloraCMGrassDesertLightgrass7, LuaMFloraAuroraFloraGrassDesert, LuaMFloraCMGrassDesertLightgrass10]
+  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+    threshold: 0.72
+    noise: { seed: 25, noiseType: OpenSimplex2, frequency: 3 }
+    allowedTiles: [WGFloorMerakDuneSand, WGFloorMerakGoldSand, WGFloorMerakPaleSand]
+    decals: [LuaMFloraChompFloraDesertPlanetShrub, LuaMFloraChompFloraDesertPlanetBush, LuaMFloraCMFloraBushDesert, LuaMFloraChompFloraDesertPlanetThicket]
+  - !type:BiomeEntityLayer
+    threshold: 0.72
+    noise: { seed: 28, noiseType: OpenSimplex2, frequency: 3 }
+    allowedTiles: [WGFloorMerakDuneSand, WGFloorMerakGoldSand, WGFloorMerakPaleSand]
+    entities: [CoyoteFloraWasteplantWildAgave, CoyoteFloraWasteplantWildYucca, CoyoteFloraWasteplantWildMesquite, CoyoteFloraWasteplantWildPinyon]
+  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+    threshold: 0.68
+    noise: { seed: 26, noiseType: OpenSimplex2, frequency: 4 }
+    allowedTiles: [WGFloorMerakDuneSand, WGFloorMerakGoldSand, WGFloorMerakPaleSand]
+    decals: [LuaMFloraChompFloraDesertPlanetBarrelcacti, LuaMFloraCoyoteFloraChompBarrelcacti1, LuaMFloraCoyoteFloraChompBarrelcacti2, LuaMFloraCoyoteFloraChompBarrelcacti3]
+  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+    threshold: 0.78
+    noise: { seed: 29, noiseType: OpenSimplex2, frequency: 4 }
+    allowedTiles: [WGFloorMerakDuneSand, WGFloorMerakGoldSand, WGFloorMerakPaleSand]
+    decals: [LuaMFloraCMDesertCactusMultiple, LuaMFloraChompFloraDesertPlanetLbarrelcacti, LuaMFloraCMBushDesertCactus, LuaMFloraCoyoteFloraChompLbarrelcacti1]
+  # Living plants (_WG/Planets/Life/merak.yml): sting-nettle, tappable barrel cacti, agave
+  - !type:BiomeEntityLayer
+    threshold: 0.93
+    noise: { seed: 27, noiseType: OpenSimplex2, frequency: 2 }
+    allowedTiles: [WGFloorMerakDuneSand, WGFloorMerakGoldSand, WGFloorMerakPaleSand]
+    entities: [ChompTreeDesertPlanetDesertTree1, AuroraFloraTreeDesert, ChompTreeDesertPlanetDesertTree3, CoyoteTreeChompLcactus]
+
+# The halo is the pond's own noise one band below the water, so only real ponds get one.
+- type: biomeTemplate
+  id: WGMerakOasis
+  layers:
+  # Wildlife: goats and crabs, and very rarely a mimic
+  # Desert grass, shade palms, bushes and reeds; later layers win.
+  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+    threshold: 0.1
+    noise: { seed: 43, noiseType: OpenSimplex2, frequency: 0.25 }
+    allowedTiles: [WGFloorMerakOasisDirt, WGFloorMerakOasisGrass]
+    decals: [LuaMFloraCMGrassDesertLightgrass7, LuaMFloraCMGrassTallgrassDesert, LuaMFloraCMGrassDesertLightgrass5, LuaMFloraAuroraFloraGrassDesert]
+  - !type:BiomeEntityLayer
+    threshold: 0.7
+    noise: { seed: 44, noiseType: OpenSimplex2, frequency: 0.3 }
+    allowedTiles: [WGFloorMerakOasisDirt, WGFloorMerakOasisGrass]
+    entities: [ChompFloraDesertPlanetPalmy, ChompFloraDesertPlanetBush, CoyoteFloraChompPalmy1]
+  - !type:BiomeEntityLayer
+    threshold: 0.7
+    noise: { seed: 45, noiseType: OpenSimplex2, frequency: 0.3 }
+    allowedTiles: [WGFloorMerakOasisDirt, WGFloorMerakOasisGrass]
+    entities: [ChompTreeDesertPlanetMpalmtree, ChompTreeDesertPlanetPalmtree, TgFloraTreePalm, ChompTreeDesertPlanetSpalmtree]
+  # Date palms in the thickest groves
+  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+    threshold: 0.875
+    noise: { seed: 41, noiseType: OpenSimplex2, frequency: 0.0075, fractalType: FBm, octaves: 2 }
+    allowedTiles: [WGFloorMerakOasisDirt, WGFloorMerakOasisGrass]
+    decals: [LuaMFloraAuroraFloraBushKonyangReeds]
+  - !type:BiomeEntityLayer
+    threshold: 0.9
+    noise: { seed: 41, noiseType: OpenSimplex2, frequency: 0.0075, fractalType: FBm, octaves: 2 }
+    allowedTiles: [WGFloorMerakOasisDirt, WGFloorMerakOasisGrass]
+    entities: [CEWater] # LuaM: CE water on every world
+  - !type:BiomeTileLayer
+    threshold: -1
+    tile: WGFloorMerakOasisDirt
+  - !type:BiomeTileLayer
+    threshold: 0.86
+    tile: WGFloorMerakOasisGrass
+    noise: { seed: 41, noiseType: OpenSimplex2, frequency: 0.0075, fractalType: FBm, octaves: 2 }

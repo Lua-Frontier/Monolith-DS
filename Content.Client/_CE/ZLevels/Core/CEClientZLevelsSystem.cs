@@ -24,14 +24,28 @@ public sealed partial class CEClientZLevelsSystem : CESharedZLevelsSystem
 {
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private Robust.Shared.Configuration.IConfigurationManager _luamCfg = default!; // LuaM
 
     public override void Initialize()
     {
         base.Initialize();
         _overlay.AddOverlay(new CEZLevelBlurOverlay());
+        // LuaM-start: тени слоёв только с механиками #4690
+        Subs.CVar(_luamCfg, Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelsGridNetworks, enabled =>
+        {
+            if (enabled && !_overlay.HasOverlay<CEZLevelShadowOverlay>())
+                _overlay.AddOverlay(new CEZLevelShadowOverlay(EntityManager));
+            else if (!enabled)
+                _overlay.RemoveOverlay<CEZLevelShadowOverlay>();
+        }, true);
+        Subs.CVar(_luamCfg, Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelOffset, value => ZLevelOffset = Math.Clamp(value, 0f, 1f), true);
+        Subs.CVar(_luamCfg, Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelBlur, value => CEZLevelBlurOverlay.StrengthPerLevel = Math.Clamp(value, 0f, 1f), true);
+        Subs.CVar(_luamCfg, Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelShadow, value => CEZLevelShadowOverlay.MaxShadowAlpha = Math.Clamp(value, 0f, 1f), true);
+        // LuaM-end
 
         SubscribeLocalEvent<CEZPhysicsComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<CEZPhysicsComponent, GetEyeOffsetEvent>(OnEyeOffset);
+        SubscribeLocalEvent<CEZPhysicsComponent, AfterAutoHandleStateEvent>((uid, comp, _) => WGNoteHeight(uid, comp.LocalPosition)); // WOLFGATE(Performance): a height from the server joins the sprite passes
     }
 
     private void OnEyeOffset(Entity<CEZPhysicsComponent> ent, ref GetEyeOffsetEvent args)
@@ -47,17 +61,16 @@ public sealed partial class CEClientZLevelsSystem : CESharedZLevelsSystem
         if (!TryComp<SpriteComponent>(ent, out var sprite))
             return;
 
-        if (sprite.SnapCardinals)
-            return;
-
         ent.Comp.DrawDepthDefault = sprite.DrawDepth;
         ent.Comp.SpriteOffsetDefault = sprite.Offset;
+        WGNoteHeight(ent, ent.Comp.LocalPosition); // WOLFGATE(Performance): spawned off the ground
     }
 
     public override void Shutdown()
     {
         base.Shutdown();
         _overlay.RemoveOverlay<CEZLevelBlurOverlay>();
+        _overlay.RemoveOverlay<CEZLevelShadowOverlay>();
     }
 }
 
@@ -73,6 +86,9 @@ internal sealed partial class CEClientZLevelsPreAnimSystem : EntitySystem
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private EntityQuery<MapGridComponent> _mapGridQuery = default!;
     [Dependency] private EntityQuery<CEZPhysicsComponent> _zPhysQuery = default!;
+    // WOLFGATE(Performance): the raised list and the lookup that replace the all-entity query
+    [Dependency] private CEClientZLevelsSystem _zLevels = default!;
+    [Dependency] private EntityQuery<SpriteComponent> _spriteQuery = default!;
 
     public override void Initialize()
     {
@@ -84,28 +100,37 @@ internal sealed partial class CEClientZLevelsPreAnimSystem : EntitySystem
     {
         // Phase 1 (per render frame): strip any Z left from last frame so the animation player
         // always starts from a Z-free base, and Phase 2 can add exactly one Z contribution.
-        var query = EntityQueryEnumerator<CEZPhysicsComponent, SpriteComponent>();
-        while (query.MoveNext(out var uid, out var zPhys, out var sprite))
+        // WOLFGATE(Performance) START: walk only raised entities; nothing else has a height to strip
+        // var query = EntityQueryEnumerator<CEZPhysicsComponent, SpriteComponent>();
+        // while (query.MoveNext(out var uid, out var zPhys, out var sprite))
+        foreach (var uid in _zLevels.WGRaised)
         {
+            if (!_zPhysQuery.TryComp(uid, out var zPhys) || !_spriteQuery.TryComp(uid, out var sprite))
+                continue;
+            // WOLFGATE END
+
             var localPosition = zPhys.LocalPosition;
-            if (sprite.Offset != zPhys.SpriteOffsetDefault) // LuaM: every item, structure and mob is here, SetOffset rebuilds the sprite matrix even for the same value
+            if (sprite.Offset != zPhys.SpriteOffsetDefault) // LuaM: SetOffset rebuilds the sprite matrix even for the same value
                 _sprite.SetOffset((uid, sprite), zPhys.SpriteOffsetDefault);
-            // LuaM-start
-            if (localPosition > 0)
+
+            // WOLFGATE(Species) START: only touch the draw depth when the entity takes off or lands
+            // Writing it every frame silently undid every other client-side depth change (sneaking under tables,
+            // buckling, death).
+            var lifted = localPosition > 0;
+            if (lifted == zPhys.DrawDepthLifted)
+                continue;
+
+            zPhys.DrawDepthLifted = lifted;
+            if (lifted)
             {
-                if (zPhys.AirborneDrawDepthOriginal == null)
-                {
-                    zPhys.AirborneDrawDepthOriginal = sprite.DrawDepth;
-                    _sprite.SetDrawDepth((uid, sprite), (int)Shared.DrawDepth.DrawDepth.OverMobs);
-                }
+                zPhys.DrawDepthDefault = sprite.DrawDepth;
+                _sprite.SetDrawDepth((uid, sprite), (int)Shared.DrawDepth.DrawDepth.OverMobs);
             }
-            else if (zPhys.AirborneDrawDepthOriginal is { } original)
+            else if (sprite.DrawDepth == (int)Shared.DrawDepth.DrawDepth.OverMobs)
             {
-                zPhys.AirborneDrawDepthOriginal = null;
-                if (sprite.DrawDepth == (int)Shared.DrawDepth.DrawDepth.OverMobs)
-                    _sprite.SetDrawDepth((uid, sprite), original);
+                _sprite.SetDrawDepth((uid, sprite), zPhys.DrawDepthDefault);
             }
-            // LuaM-end
+            // WOLFGATE END
         }
 
         // Set parent-synced status effect offsets to the parent's current Z value each frame — prevents accumulation.
@@ -135,6 +160,13 @@ internal sealed partial class CEClientZLevelsPostAnimSystem : EntitySystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private SharedTransformSystem _xform = default!;
+    // WOLFGATE(Performance) START: the raised list and the lookups that replace the all-entity query
+    [Dependency] private CEClientZLevelsSystem _zLevels = default!;
+    [Dependency] private EntityQuery<CEZPhysicsComponent> _zPhysQuery = default!;
+    [Dependency] private EntityQuery<SpriteComponent> _spriteQuery = default!;
+    [Dependency] private EntityQuery<TransformComponent> _xformQuery = default!;
+    private readonly List<EntityUid> _landed = new();
+    // WOLFGATE END
 
     public override void Initialize()
     {
@@ -148,12 +180,19 @@ internal sealed partial class CEClientZLevelsPostAnimSystem : EntitySystem
         // At this point sprite.Offset == animationValue (or SpriteOffsetDefault if no anim ran).
         // The offset is counter-rotated by the entity's world angle so it always points world-up,
         // preventing it from orbiting the pivot when the entity has angular velocity (e.g. shurikens).
-        var query = EntityQueryEnumerator<CEZPhysicsComponent, SpriteComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var zPhys, out var sprite, out var xform))
+        // WOLFGATE(Performance) START: walk only raised entities; one that has landed leaves the list
+        // var query = EntityQueryEnumerator<CEZPhysicsComponent, SpriteComponent, TransformComponent>();
+        // while (query.MoveNext(out var uid, out var zPhys, out var sprite, out var xform))
+        _landed.Clear();
+        foreach (var uid in _zLevels.WGRaised)
         {
-            // LuaM: on the ground the Z contribution is zero, skip the world rotation lookup and the matrix rebuild
-            if (zPhys.LocalPosition == 0f)
+            if (!_zPhysQuery.TryComp(uid, out var zPhys) || !_spriteQuery.TryComp(uid, out var sprite) ||
+                !_xformQuery.TryComp(uid, out var xform) || zPhys.LocalPosition == 0)
+            {
+                _landed.Add(uid);
                 continue;
+            }
+            // WOLFGATE END
 
             var rawZ = new Vector2(0, zPhys.LocalPosition * CESharedZLevelsSystem.ZLevelOffset);
             Vector2 zOffset;
@@ -163,5 +202,12 @@ internal sealed partial class CEClientZLevelsPostAnimSystem : EntitySystem
                 zOffset = new Angle(-_xform.GetWorldRotation(xform)).RotateVec(rawZ);
             _sprite.SetOffset((uid, sprite), sprite.Offset + zOffset);
         }
+
+        // WOLFGATE(Performance) START: removed after the walk, which can't change the set it enumerates
+        foreach (var uid in _landed)
+        {
+            _zLevels.WGRaised.Remove(uid);
+        }
+        // WOLFGATE END
     }
 }

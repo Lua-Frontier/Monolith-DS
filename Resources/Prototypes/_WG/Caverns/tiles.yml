@@ -1,0 +1,126 @@
+# Cavern floors inherit their parent's look and name. Each is indestructible, can't be dug and has no base turf, so
+# no tool, blast or acid opens the bottom layer to void.
+
+- type: tile
+  id: WGCavernFloorLimestone
+  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  parent: FloorCave
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+
+- type: tile
+  id: WGCavernFloorSand
+  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
+  edgeSprites: # LuaM
+    SouthEast: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_SouthEast.png
+    NorthEast: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_NorthEast.png
+    NorthWest: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_NorthWest.png
+    SouthWest: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_SouthWest.png
+    South: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_South.png
+    East: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_East.png
+    North: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_North.png
+    West: /Textures/_LuaM/Tiles/Edges/Tiles_Asteroid_asteroid_West.png
+  parent: FloorAsteroidSand
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+
+# FloorDesertPlanet is already indestructible.
+- type: tile
+  id: WGCavernFloorSandstone
+  parent: FloorDesertPlanet
+  deconstructTools: []
+  baseTurf: ""
+
+- type: tile
+  id: WGCavernFloorChromite
+  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  parent: FloorChromite
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+
+- type: tile
+  id: WGCavernFloorBedrock
+  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  parent: FloorBedrock
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+
+- type: tile
+  id: WGCavernFloorFlesh
+  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  parent: FloorFlesh
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+
+# Landing tiles: what lies under each mouth. The fall multipliers soften or harden the one-level drop.
+
+- type: tile
+  id: WGCavernFloorAsh
+  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
+  edgeSprites: # LuaM
+    SouthEast: /Textures/_LuaM/Tiles/Edges/Tiles_cavedrought_SouthEast.png
+    NorthEast: /Textures/_LuaM/Tiles/Edges/Tiles_cavedrought_NorthEast.png
+    NorthWest: /Textures/_LuaM/Tiles/Edges/Tiles_cavedrought_NorthWest.png
+    SouthWest: /Textures/_LuaM/Tiles/Edges/Tiles_cavedrought_SouthWest.png
+    South: /Textures/_LuaM/Tiles/Edges/Tiles_cavedrought_South.png
+    East: /Textures/_LuaM/Tiles/Edges/Tiles_cavedrought_East.png
+    North: /Textures/_LuaM/Tiles/Edges/Tiles_cavedrought_North.png
+    West: /Textures/_LuaM/Tiles/Edges/Tiles_cavedrought_West.png
+  parent: FloorCaveDrought
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+  fallDamageMultiplier: 0.75
+  fallStunMultiplier: 0.75
+
+- type: tile
+  id: WGCavernFloorSandDrift
+  parent: FloorAsteroidSand
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+  fallDamageMultiplier: 0.5
+  fallStunMultiplier: 0.5
+
+- type: tile
+  id: WGCavernFloorChromiteScree
+  parent: FloorChromite
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+  fallDamageMultiplier: 1.5
+  fallStunMultiplier: 1.2
+
+# FloorSnow is already indestructible.
+- type: tile
+  id: WGCavernFloorSnowdrift
+  parent: FloorSnow
+  deconstructTools: []
+  baseTurf: ""
+  fallDamageMultiplier: 0.25
+  fallStunMultiplier: 0.25
+
+# The dirt under a landing pool, which the mouth covers with the surface's water entity. FloorPlanetDirt is already
+# indestructible.
+- type: tile
+  id: WGCavernFloorPoolbed
+  parent: FloorPlanetDirt
+  deconstructTools: []
+  baseTurf: ""
+  fallDamageMultiplier: 0
+  fallStunMultiplier: 0.1
+
+- type: tile
+  id: WGCavernFloorGut
+  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  parent: FloorAsteroidIronsand
+  indestructible: true
+  deconstructTools: []
+  baseTurf: ""
+  fallDamageMultiplier: 0.4
+  fallStunMultiplier: 0.4

@@ -1,0 +1,262 @@
+- type: entity
+  parent: BaseStructure
+  id: GoonFakeobjectShrooms
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms_goonstation.rsi
+    state: shrooms
+    noRot: true
+  - type: Physics
+    canCollide: false
+  - type: InteractionOutline
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Damageable
+    damageModifierSet: Metallic
+
+- type: entity
+  parent: BaseFlora
+  id: NebulaFloraPlantMushroom
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: mush1
+    offset: "0,0"
+    layers:
+    - state: mush1
+
+- type: entity
+  parent: BaseFlora
+  id: NovaLeafShroomColoredBlue
+  suffix: blue
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: s_mushroom_blue1
+    offset: "0,0"
+    layers:
+    - state: s_mushroom_blue1
+
+- type: entity
+  parent: BaseFlora
+  id: NovaLeafShroomColoredGreen
+  suffix: green
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: s_mushroom_green1
+    offset: "0,0"
+    layers:
+    - state: s_mushroom_green1
+
+- type: entity
+  parent: BaseFlora
+  id: NovaAshStemShroomColored
+  suffix: colored
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: t_mushroom_red1
+    offset: "0,0"
+    layers:
+    - state: t_mushroom_red1
+  - type: PointLight
+    radius: 2.0
+    energy: 2.1
+
+- type: entity
+  parent: BaseFlora
+  id: NovaStemShroomColoredBlue
+  suffix: blue
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: t_mushroom_blue1
+    offset: "0,0"
+    layers:
+    - state: t_mushroom_blue1
+  - type: PointLight
+    radius: 2.0
+    energy: 2.1
+
+- type: entity
+  parent: BaseFlora
+  id: NovaStemShroomColoredGreen
+  suffix: green
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: t_mushroom_green1
+    offset: "0,0"
+    layers:
+    - state: t_mushroom_green1
+  - type: PointLight
+    radius: 2.0
+    energy: 2.1
+
+- type: entity
+  parent: BaseFlora
+  id: NovaFloraAshLightshroom
+  suffix: ash
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: red_mushroom1
+    offset: "0,0"
+    layers:
+    - state: red_mushroom1
+
+- type: entity
+  parent: BaseFlora
+  id: NovaAshLightshroomBlue
+  suffix: blue
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: blue_mushroom1
+    offset: "0,0"
+    layers:
+    - state: blue_mushroom1
+
+- type: entity
+  parent: BaseFlora
+  id: NovaAshLightshroomGreen
+  suffix: green
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: green_mushroom1
+    offset: "0,0"
+    layers:
+    - state: green_mushroom1
+
+- type: entity
+  parent: BaseFlora
+  id: TgFloraAsh
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: l_mushroom1
+    offset: "0,0"
+    layers:
+    - state: l_mushroom1
+
+- type: entity
+  parent: BaseFlora
+  id: TgFloraAshCapShroom
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: r_mushroom1
+    offset: "0,0"
+    layers:
+    - state: r_mushroom1
+
+- type: entity
+  parent: BaseFlora
+  id: TgFloraAshLeafShroom
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: s_mushroom1
+    offset: "0,0"
+    layers:
+    - state: s_mushroom1
+
+- type: entity
+  parent: BaseFlora
+  id: TgFloraAshStemShroom
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: t_mushroom1
+    offset: "0,0"
+    layers:
+    - state: t_mushroom1
+  - type: PointLight
+    radius: 2.0
+    energy: 2.1
+
+- type: entity
+  parent: BaseFlora
+  id: BubberFloraAshSeraka
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: seraka_mushroom1
+    offset: "0,0"
+    layers:
+    - state: seraka_mushroom1
+
+- type: entity
+  parent: BaseFlora
+  id: AuroraFloraBushMushroom
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: fungus_bush
+    offset: "0,0"
+    layers:
+    - state: fungus_bush
+
+- type: entity
+  parent: BaseStructure
+  id: ShiptestFluffGlowshroom
+  components:
+  - type: Sprite
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: glowshroom
+    noRot: true
+  - type: Physics
+    canCollide: false
+  - type: InteractionOutline
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: Damageable
+    damageModifierSet: Metallic
+  - type: PointLight
+    radius: 2.5
+    energy: 1.0
+    color: "#C3E381"

@@ -119,7 +119,7 @@ public sealed partial class ShuttleRestrictionsSystem : EntitySystem
         var query = EntityQueryEnumerator<VesselComponent>();
         var shuttleCount = 0;
 
-        if (limitActive <= 0)
+        if (limitActive < 0) // LuaM
             return;
 
         while (query.MoveNext(out var uid, out var targetVessel))
@@ -163,7 +163,7 @@ public sealed partial class ShuttleRestrictionsSystem : EntitySystem
 
             var limitActive = _hyperwar.HyperwarActive ? proto.HyperwarLimitActive : proto.LimitActive;
             var tierLimited = !_hyperwar.HyperwarActive && _vesselTier.TryGetTierLimit(vessel.VesselId, out _); // LuaM
-            if (limitActive <= 0 && !tierLimited) // LuaM: && !tierLimited
+            if (limitActive < 0 && !tierLimited) // LuaM: && !tierLimited
                 continue;
 
             // if (!TryComp<ShipActivityComponent>(uid, out var inactivity) || inactivity.InactivePastThreshold) // LuaM
