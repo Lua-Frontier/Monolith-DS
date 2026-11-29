@@ -6,7 +6,7 @@
   name: vessel-centipede-name
   description: vessel-centipede-desc
   limit: 1
-  price: 193200
+  price: 270000 # appraised at ~234833
   purchasable: false # voucher only
   category: Medium
   group: BlackMarket

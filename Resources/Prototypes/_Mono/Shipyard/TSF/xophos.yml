@@ -6,7 +6,7 @@
   description: A rapid-response patrol craft with EMP capabilities. Equipped with a holding cell to transport prisoners.
   locName: vessel-xiphos-name # LuaM
   locDescription: vessel-xiphos-desc # LuaM
-  price: 82000 # LuaM: 120000 > 82000, appraised at ~70555
+  price: 81000 # LuaM: 120000 > 81000, appraised at ~70555
   category: Small
   group: Security
   access: Security
