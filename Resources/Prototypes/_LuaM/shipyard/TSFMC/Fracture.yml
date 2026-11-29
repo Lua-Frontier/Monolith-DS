@@ -7,7 +7,7 @@
   description: vessel-VSKFracture-desc
   locName: vessel-VSKFracture-name
   locDescription: vessel-VSKFracture-desc
-  price: 143000 # appraised at ~123872
+  price: 150000
   purchasable: false # voucher only - T1
   category: Medium
   group: Security
