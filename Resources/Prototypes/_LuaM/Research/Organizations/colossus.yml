@@ -80,8 +80,6 @@
   recipeUnlocks:
   - WeaponSmartLmg
   - WeaponRifleFPDMR
-  - Hitscan18x160mm
-  - CartridgeBullet18x160mm
   technologyPrerequisites:
   - ColossusBasicWeapons
   position: 9, 8
