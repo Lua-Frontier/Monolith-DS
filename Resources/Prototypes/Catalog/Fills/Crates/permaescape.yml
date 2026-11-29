@@ -338,8 +338,8 @@
         orGroup: coms
       - id: ClothingHeadsetMedical
         orGroup: coms
-      - id: EncryptionKeyCargo
-        prob: 0.05
+#      - id: EncryptionKeyCargo # LuaM: no supply key
+#        prob: 0.05
       - id: EncryptionKeyScience
         prob: 0.05
       - id: EncryptionKeyService

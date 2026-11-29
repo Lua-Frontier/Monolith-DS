@@ -336,7 +336,7 @@
       - IntercomElectronics
       key_slots:
       - EncryptionKeyCommon
-      - EncryptionKeyCargo
+#      - EncryptionKeyCargo # LuaM: no supply key
       - EncryptionKeyTraffic # Frontier
 
 - type: entity

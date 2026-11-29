@@ -112,72 +112,42 @@ namespace Content.Client.Shuttles.UI
          * Frontier - Adds blip style triangles that are on ships or pointing towards ships on the edges of the radar.
          * Draws blips at the BlipData's uiPosition and uses VectorToPosition to rotate to point towards ships.
          */
+        // LuaM-start: the same triangles without a new dictionary and four arrays per blip on every frame
+        private readonly RadarPrimitiveBatch _nfBlipBatch = new(DrawPrimitiveTopology.TriangleList);
+
         private void NfDrawBlips(DrawingHandleBase handle, List<BlipData> blipDataList)
         {
-            var blipValueList = new Dictionary<Color, ValueList<Vector2>>();
-
             foreach (var blipData in blipDataList)
             {
-                var triangleShapeVectorPoints = new[]
-                {
-                new Vector2(0, 0),
-                new Vector2(RadarBlipSize, 0),
-                new Vector2(RadarBlipSize * 0.5f, RadarBlipSize)
-            };
+                var p0 = new Vector2(0, 0);
+                var p1 = new Vector2(RadarBlipSize, 0);
+                var p2 = new Vector2(RadarBlipSize * 0.5f, RadarBlipSize);
 
                 if (blipData.IsOutsideRadarCircle)
                 {
                     // Calculate the angle of rotation
                     var angle = (float) Math.Atan2(blipData.VectorToPosition.Y, blipData.VectorToPosition.X) + -1.6f;
 
-                    // Manually create a rotation matrix
+                    // Rotate each vertex
                     var cos = (float) Math.Cos(angle);
                     var sin = (float) Math.Sin(angle);
-                    float[,] rotationMatrix = { { cos, -sin }, { sin, cos } };
-
-                    // Rotate each vertex
-                    for (var i = 0; i < triangleShapeVectorPoints.Length; i++)
-                    {
-                        var vertex = triangleShapeVectorPoints[i];
-                        var x = vertex.X * rotationMatrix[0, 0] + vertex.Y * rotationMatrix[0, 1];
-                        var y = vertex.X * rotationMatrix[1, 0] + vertex.Y * rotationMatrix[1, 1];
-                        triangleShapeVectorPoints[i] = new Vector2(x, y);
-                    }
+                    p0 = new Vector2(p0.X * cos - p0.Y * sin, p0.X * sin + p0.Y * cos);
+                    p1 = new Vector2(p1.X * cos - p1.Y * sin, p1.X * sin + p1.Y * cos);
+                    p2 = new Vector2(p2.X * cos - p2.Y * sin, p2.X * sin + p2.Y * cos);
                 }
 
-                var triangleCenterVector =
-                    (triangleShapeVectorPoints[0] + triangleShapeVectorPoints[1] + triangleShapeVectorPoints[2]) / 3;
+                var triangleCenterVector = (p0 + p1 + p2) / 3;
+                var uiPosition = blipData.UiPosition * UIScale;
 
-                // Calculate the vectors from the center to each vertex
-                var vectorsFromCenter = new Vector2[3];
-                for (int i = 0; i < 3; i++)
-                {
-                    vectorsFromCenter[i] = (triangleShapeVectorPoints[i] - triangleCenterVector) * UIScale;
-                }
-
-                // Calculate the vertices of the new triangle
-                var newVerts = new Vector2[3];
-                for (var i = 0; i < 3; i++)
-                {
-                    newVerts[i] = (blipData.UiPosition * UIScale) + vectorsFromCenter[i];
-                }
-
-                if (!blipValueList.TryGetValue(blipData.Color, out var valueList))
-                {
-                    valueList = new ValueList<Vector2>();
-
-                }
-                valueList.Add(newVerts[0]);
-                valueList.Add(newVerts[1]);
-                valueList.Add(newVerts[2]);
-                blipValueList[blipData.Color] = valueList;
+                var vertices = _nfBlipBatch.Get(blipData.Color);
+                vertices.Add(uiPosition + (p0 - triangleCenterVector) * UIScale);
+                vertices.Add(uiPosition + (p1 - triangleCenterVector) * UIScale);
+                vertices.Add(uiPosition + (p2 - triangleCenterVector) * UIScale);
             }
 
             // One draw call for every color we have
-            foreach (var color in blipValueList)
-            {
-                handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, color.Value.Span, color.Key);
-            }
+            _nfBlipBatch.Draw(handle);
         }
+        // LuaM-end
     }
 }

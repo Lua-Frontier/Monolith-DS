@@ -931,7 +931,7 @@
   loadouts:
   - ContractorEncryptionKeyTraffic
   - ContractorEncryptionKeyMedical
-  - ContractorEncryptionKeyCargo
+#  - ContractorEncryptionKeyCargo # LuaM: no supply key
   - ContractorEncryptionKeyEngineering
   - ContractorEncryptionKeyScience
   fallbacks:

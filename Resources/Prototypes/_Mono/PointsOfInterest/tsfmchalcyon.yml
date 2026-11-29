@@ -14,10 +14,12 @@
   id: TSFMCHalcyon
   parent: [BasePOI, BaseRepairablePOI]
   name: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
-  minimumDistance: 2500 # Mono
-  maximumDistance: 3500 # Mono
+  minimumDistance: 8000 # LuaM: 2500 > 8000
+  maximumDistance: 10000 # LuaM: 3500 > 10000
   spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraTsf > MonoChimeraTsfPdv
   spawnGroup: Required
+  separationGroup: FactionBases # LuaM: never closer than 7.5 km to Helios and Camelot
+  separationDistance: 7500 # LuaM
   gridPath: /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml # LuaM: /Maps/_Mono/POI/tsfmchalcyon.yml > /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml
   addComponents:
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map

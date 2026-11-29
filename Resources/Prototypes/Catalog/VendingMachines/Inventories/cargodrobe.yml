@@ -13,7 +13,7 @@
     ClothingHeadHatCargosoft: 3
     ClothingHeadBandBrown: 3
     ClothingHeadsetCargo: 3
-    EncryptionKeyCargo: 10
+#    EncryptionKeyCargo: 10 # LuaM: no supply key
     ClothingOuterWinterCargo: 2
     ClothingShoesBootsWinterCargo: 2
     # Frontier

@@ -70,6 +70,21 @@ public sealed partial class PointOfInterestPrototype : IPrototype, IInheritingPr
     [DataField]
     public bool RandomRotation { get; private set; } = true;
 
+    // LuaM-start
+    /// <summary>
+    ///     LuaM: POIs with the same separation group never spawn closer to each other than
+    ///     <see cref="SeparationDistance"/> (the larger value of the pair is used).
+    /// </summary>
+    [DataField]
+    public string? SeparationGroup { get; private set; }
+
+    /// <summary>
+    ///     LuaM: minimum distance in meters to the other POIs of <see cref="SeparationGroup"/>.
+    /// </summary>
+    [DataField]
+    public float SeparationDistance { get; private set; } = 0f;
+    // LuaM-end
+
     /// <summary>
     ///     Components to be added to any spawned grids.
     /// </summary>

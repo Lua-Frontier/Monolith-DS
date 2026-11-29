@@ -16,6 +16,8 @@
   maximumDistance: 12400
   spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueUSSP, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraTsf/MonoChimeraPdv > MonoChimeraTsfPdv
   spawnGroup: Required
+  separationGroup: FactionBases # LuaM: never closer than 7.5 km to Helios and Halcyon
+  separationDistance: 7500 # LuaM
   gridPath: /Maps/_LuaM/POI/camelotLuaM.yml # LuaM: /Maps/_Mono/POI/camelot.yml > /Maps/_LuaM/POI/camelotLuaM.yml
   addComponents:
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map

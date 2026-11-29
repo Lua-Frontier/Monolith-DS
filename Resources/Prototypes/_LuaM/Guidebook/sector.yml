@@ -137,11 +137,6 @@
   name: guide-sector-colossus-event-monolith-fragments
 
 - type: guideEntry
-  id: ColossusEventPlanetoids
-  text: /ServerInfo/_LuaM/Guidebook/Sector/Events/Planetoids.xml
-  name: guide-sector-colossus-event-planetoids
-
-- type: guideEntry
   id: ColossusEventSalvage
   text: /ServerInfo/_LuaM/Guidebook/Sector/Events/Salvage.xml
   name: guide-sector-colossus-event-salvage

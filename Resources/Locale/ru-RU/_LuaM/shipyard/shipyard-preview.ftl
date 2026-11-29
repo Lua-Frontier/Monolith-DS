@@ -25,3 +25,4 @@ shipyard-info-deck-value = { $tiles } { $tiles ->
     }
 shipyard-info-unknown = —
 shipyard-info-random-note = Осмотрите палубу перед покупкой. Случайное наполнение может отличаться.
+shipyard-info-stock-tier-limited = { $remain } / { $limit } в наличии (общий лимит T{ $tier } фракции)

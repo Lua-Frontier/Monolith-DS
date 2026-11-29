@@ -561,13 +561,6 @@ entities:
     - type: Transform
       pos: -2.5,2.5
       parent: 20
-- proto: EncryptionKeyCargo
-  entities:
-  - uid: 116
-    components:
-    - type: Transform
-      pos: 0.52038026,-1.5834936
-      parent: 20
 - proto: FirelockGlass
   entities:
   - uid: 86

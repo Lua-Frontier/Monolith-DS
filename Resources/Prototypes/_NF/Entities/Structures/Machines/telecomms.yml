@@ -7,7 +7,7 @@
     containers:
       key_slots:
       - EncryptionKeyCommon
-      - EncryptionKeyCargo
+#      - EncryptionKeyCargo # LuaM: no supply key
       - EncryptionKeyEngineering
       - EncryptionKeyMedical
       - EncryptionKeyScience

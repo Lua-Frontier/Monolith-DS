@@ -32,6 +32,9 @@ public sealed class PerformanceCVars
     public static readonly CVarDef<float> MapDeletionBudgetMs =
         CVarDef.Create("luam.map_deletion.budget_ms", 4f, CVar.SERVERONLY);
 
+    public static readonly CVarDef<float> JobsBroadcastInterval =
+        CVarDef.Create("luam.station_jobs.broadcast_interval", 2f, CVar.SERVERONLY);
+
     public static readonly CVarDef<bool> IdleHelmsSkipWorldgen =
         CVarDef.Create("luam.worldgen.idle_helms_skip", true, CVar.SERVERONLY);
 
