@@ -11,11 +11,9 @@ using Content.Shared._WG.Planets;
 using Content.Shared.Doors.Components;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
-using Content.Shared.Physics;
 using Content.Shared.Tag;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._LuaM.Planets;
@@ -24,16 +22,18 @@ namespace Content.Server._LuaM.Planets;
 // -- тайлов обваливается, как в RMC: от взорванного дома не остаётся висящей кровли
 public sealed class LuaMRoofCollapseSystem : EntitySystem
 {
+    [Dependency] private LuaMCityFloorCollapseSystem _cityFloors = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedRoofSystem _roof = default!;
     [Dependency] private TagSystem _tags = default!;
 
-    private const int SupportReach = 7;
+    private const int SupportReach = 3;
     private const int CellSize = RoofComponent.ChunkSize;
     // -- Выгрузка чанков биома сносит сотни скал за тик: участки разбираются понемногу, а не все сразу
     private const int CellsPerTick = 4;
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
+    private static readonly ProtoId<TagPrototype> WindowTag = "Window";
 
     private readonly HashSet<(EntityUid Grid, Vector2i Cell)> _pending = new();
     private readonly List<(EntityUid Grid, Vector2i Cell)> _batch = new();
@@ -53,15 +53,16 @@ public sealed class LuaMRoofCollapseSystem : EntitySystem
             || !TryComp<MapGridComponent>(grid, out var gridComp))
             return;
 
-        var cell = Cell(_map.TileIndicesFor(grid, gridComp, args.Transform.Coordinates));
-        // -- Без крыши рядом (скалы в чистом поле) проверять нечего
-        for (var x = -1; x <= 1; x++)
+        var tile = _map.TileIndicesFor(grid, gridComp, args.Transform.Coordinates);
+        var min = Cell(tile - new Vector2i(SupportReach, SupportReach));
+        var max = Cell(tile + new Vector2i(SupportReach, SupportReach));
+        for (var x = min.X; x <= max.X; x++)
         {
-            for (var y = -1; y <= 1; y++)
+            for (var y = min.Y; y <= max.Y; y++)
             {
-                var around = cell + new Vector2i(x, y);
-                if (roof.Data.TryGetValue(around, out var bits) && bits != 0)
-                    _pending.Add((grid, around));
+                var cell = new Vector2i(x, y);
+                if (roof.Data.TryGetValue(cell, out var bits) && bits != 0)
+                    _pending.Add((grid, cell));
             }
         }
     }
@@ -114,11 +115,18 @@ public sealed class LuaMRoofCollapseSystem : EntitySystem
                     if (TerminatingOrDeleted(ent.Value) || !IsSupport(ent.Value))
                         continue;
 
-                    var left = Math.Max(0, x - SupportReach);
-                    var right = Math.Min(CellSize - 1, x + SupportReach);
-                    var row = ((1UL << (right - left + 1)) - 1) << left;
                     for (var iy = Math.Max(0, y - SupportReach); iy <= Math.Min(CellSize - 1, y + SupportReach); iy++)
+                    {
+                        var reach = SupportReach - Math.Abs(iy - y);
+                        var left = Math.Max(0, x - reach);
+                        var right = Math.Min(CellSize - 1, x + reach);
+                        if (left > right)
+                            continue;
+
+                        var row = ((1UL << (right - left + 1)) - 1) << left;
                         unsupported &= ~(row << (iy * CellSize));
+                    }
+
                     if (unsupported == 0)
                         return;
                     break;
@@ -130,7 +138,9 @@ public sealed class LuaMRoofCollapseSystem : EntitySystem
         {
             var bit = System.Numerics.BitOperations.TrailingZeroCount(unsupported);
             unsupported &= unsupported - 1;
-            _roof.SetRoof((grid, grid.Comp1, grid.Comp2), origin + new Vector2i(bit % CellSize, bit / CellSize), false);
+            var tile = origin + new Vector2i(bit % CellSize, bit / CellSize);
+            _roof.SetRoof((grid, grid.Comp1, grid.Comp2), tile, false);
+            _cityFloors.OnRoofCollapsed(grid, tile);
         }
     }
 
@@ -144,14 +154,6 @@ public sealed class LuaMRoofCollapseSystem : EntitySystem
         && !HasComp<WGCavernLayerComponent>(map)
         && (grid == map || HasComp<WGPlanetCityGridComponent>(grid));
 
-    private bool IsSupport(EntityUid uid)
-    {
-        return HasComp<DoorComponent>(uid) || _tags.HasTag(uid, WallTag) || HardBlocker(uid);
-    }
-
-    private bool HardBlocker(EntityUid uid)
-    {
-        return TryComp<PhysicsComponent>(uid, out var body) && body.Hard
-               && (body.CollisionLayer & (int) CollisionGroup.Impassable) != 0;
-    }
+    private bool IsSupport(EntityUid uid) =>
+        HasComp<DoorComponent>(uid) || _tags.HasTag(uid, WallTag) || _tags.HasTag(uid, WindowTag);
 }

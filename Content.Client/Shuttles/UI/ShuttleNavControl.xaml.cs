@@ -516,6 +516,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         if (_updateAccumulator >= RadarUpdateInterval)
         {
+            LuaMUpdatePlanetTerrainButton(); // LuaM
             _updateAccumulator = 0; // I'm not subtracting because frame updates can majorly lag in a way normal ones cannot.
 
             if (_consoleEntity != null)

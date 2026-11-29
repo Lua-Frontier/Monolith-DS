@@ -7,7 +7,7 @@
   color: "#ffd23f"
   order: 10
   selectable: false
-  sound: /Audio/_WG/Planets/Flight/lift_lost.ogg
+  sound: /Audio/Machines/beep.ogg
 
 - type: shipAlertCode
   id: WGAlertDontSink
@@ -17,7 +17,7 @@
   color: "#ffd23f"
   order: 11
   selectable: false
-  sound: /Audio/_WG/Planets/Flight/dont_sink.ogg
+  sound: /Audio/Machines/beep.ogg
 
 - type: shipAlertCode
   id: WGAlertSinkRate
@@ -27,7 +27,7 @@
   color: "#ff9a30"
   order: 12
   selectable: false
-  sound: /Audio/_WG/Planets/Flight/sink_rate.ogg
+  sound: /Audio/Machines/beep.ogg
 
 - type: shipAlertCode
   id: WGAlertTerrain
@@ -37,7 +37,7 @@
   color: "#ff9a30"
   order: 13
   selectable: false
-  sound: /Audio/_WG/Planets/Flight/terrain.ogg
+  sound: /Audio/Machines/beep.ogg
 
 - type: shipAlertCode
   id: WGAlertTooLowTerrain
@@ -47,7 +47,7 @@
   color: "#ff3030"
   order: 14
   selectable: false
-  sound: /Audio/_WG/Planets/Flight/too_low_terrain.ogg
+  sound: /Audio/Machines/beep.ogg
 
 - type: shipAlertCode
   id: WGAlertPullUp
@@ -57,7 +57,7 @@
   color: "#ff3030"
   order: 15
   selectable: false
-  sound: /Audio/_WG/Planets/Flight/pull_up.ogg
+  sound: /Audio/Machines/beep.ogg
 
 # Orbit decay, set and cleared by WGOrbitDecaySystem.
 - type: shipAlertCode
@@ -68,4 +68,4 @@
   color: "#ff9a30"
   order: 16
   selectable: false
-  sound: /Audio/_WG/Planets/Flight/lift_lost.ogg
+  sound: /Audio/Machines/beep.ogg

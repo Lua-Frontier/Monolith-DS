@@ -1,0 +1,24 @@
+uniform highp float intensity;
+uniform highp float motion;
+uniform highp float tracking;
+
+highp float hash(highp vec2 cell) {
+    highp vec3 p = fract(vec3(cell.xyx) * vec3(0.1031, 0.11369, 0.13787));
+    p += dot(p, p.yzx + 19.19);
+    return fract((p.x + p.y) * p.z);
+}
+
+void fragment() {
+    highp float frame = mod(floor(TIME * 12.0), 251.0) * motion;
+    highp vec2 pixel = FRAGCOORD.xy;
+    highp float grain = hash(floor(pixel / vec2(3.0, 2.0)) + vec2(frame * 1.7, frame));
+    highp float row = hash(vec2(floor(pixel.y * 0.18), frame));
+    highp float streak = step(0.91, row) * step(0.5, grain);
+    highp float edge = smoothstep(0.22, 0.68, length(UV - vec2(0.5)));
+    highp float band = (1.0 - smoothstep(0.015, 0.12, abs(UV.y - tracking))) * tracking;
+    highp vec3 low = vec3(0.012, 0.022, 0.025);
+    highp vec3 high = vec3(0.54, 0.68, 0.65);
+    highp vec3 tint = mix(low, high, grain * grain * 0.56 + streak * 0.40);
+    highp float alpha = intensity * (edge * 0.56 + grain * 0.22 + streak * 0.17 + band * 0.4);
+    COLOR = vec4(tint, clamp(alpha, 0.0, 0.78));
+}

@@ -40,6 +40,7 @@ public sealed partial class CEZLevelsSystem
         foreach (var obstacle in _map.GetAnchoredEntities(ground, groundGrid, new Box2Rotated(bounds, Angle.Zero)))
         {
             if (TerminatingOrDeleted(obstacle) || Transform(obstacle).GridUid != ground
+                || HasComp<FTLSmashImmuneComponent>(obstacle) // LuaM
                 || !TryComp<FixturesComponent>(obstacle, out var fixtures) || !WGLandingSurveySystem.IsSolid(fixtures))
                 continue;
 

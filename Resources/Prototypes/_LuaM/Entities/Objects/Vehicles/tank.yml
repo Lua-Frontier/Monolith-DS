@@ -306,17 +306,17 @@
       proto: LuaMCartridgeTankHE
       name: luam-vehicle-shell-he
       capacity: 12
-      startingCount: 6
+      startingCount: 12
     - ammoType: TankShellFlechette
       proto: LuaMCartridgeTankFlechette
       name: luam-vehicle-shell-flechette
       capacity: 12
-      startingCount: 4
+      startingCount: 12
     - ammoType: TankShellHEAT
       proto: LuaMCartridgeTankHEAT
       name: luam-vehicle-shell-heat
       capacity: 12
-      startingCount: 4
+      startingCount: 12
 
 - type: entity
   abstract: true

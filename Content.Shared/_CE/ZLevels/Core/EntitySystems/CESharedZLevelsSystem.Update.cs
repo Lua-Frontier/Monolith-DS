@@ -27,6 +27,7 @@ public abstract partial class CESharedZLevelsSystem
 
     private void UpdateZPhysics(float frameTime)
     {
+        LuaMCheckSpawnGround(); // LuaM
         UpdateDirtyMovement();
 
         for (var i = _activeBodies.Count - 1; i >= 0; i--)
@@ -131,7 +132,11 @@ public abstract partial class CESharedZLevelsSystem
 
         if (zPhysicsComponent.LocalPosition < 0)
         {
-            if (TryMoveDown(entity))
+            // LuaM-start
+            if (_net.IsClient)
+                zPhysicsComponent.LocalPosition = 0;
+            else if (TryMoveDown(entity))
+            // LuaM-end
             {
                 zPhysicsComponent.LocalPosition += 1;
                 if (zPhysicsComponent is { CachedStickyGround: false, Fallable: true } && !WgSteppedDown(zPhysicsComponent)) // WOLFGATE(Caverns): stepping down onto stairs is not a fall

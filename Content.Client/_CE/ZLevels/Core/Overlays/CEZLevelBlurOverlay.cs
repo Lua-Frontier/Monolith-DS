@@ -37,7 +37,7 @@ public sealed partial class CEZLevelBlurOverlay : Overlay
         if (args.Viewport.Eye is not ScalingViewport.ZEye zeye)
             return false;
 
-        if (zeye.Depth >= 0)
+        if (zeye.Primary || zeye.Depth >= 0) // LuaM
             return false;
 
         if (args.MapId == MapId.Nullspace)
@@ -61,14 +61,17 @@ public sealed partial class CEZLevelBlurOverlay : Overlay
                 mapLight.AmbientLightColor.B);
         }
 
-        var strength = 1f;
-        if (args.Viewport.Eye is ScalingViewport.ZEye zeye)
-            strength = Math.Clamp(-zeye.Depth * StrengthPerLevel, 0f, 1f); // LuaM
+        var zeye = (ScalingViewport.ZEye) args.Viewport.Eye;
+        var depth = -zeye.Depth;
+        var strength = depth <= 1f
+            ? depth * StrengthPerLevel
+            : 1f - MathF.Pow(1f - StrengthPerLevel, depth); // LuaM
 
         _blurShader?.SetParameter("SCREEN_TEXTURE", ScreenTexture);
         _blurShader?.SetParameter("BLUR_COLOR", ambientColor);
         _blurShader?.SetParameter("STRENGTH", strength);
         _blurShader?.SetParameter("FADE", 1f);
+        _blurShader?.SetParameter("DISTANCE_FOG", 0.22f * (1f - MathF.Exp(-0.38f * depth))); // LuaM
 
         var worldHandle = args.WorldHandle;
         worldHandle.UseShader(_blurShader);

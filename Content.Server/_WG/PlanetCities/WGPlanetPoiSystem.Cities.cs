@@ -702,7 +702,6 @@ public sealed partial class WGPlanetPoiSystem
         var grid = _maps.CreateGridEntity(Comp<MapComponent>(layer).MapId);
         grid.Comp.CanSplit = false;
         _meta.SetEntityName(grid.Owner, $"{Loc.GetString(city.Name)} [{depth}]");
-        EnsureComp<CEZMappingAnchorGridComponent>(grid.Owner);
         EnsureComp<WGPlanetCityGridComponent>(grid.Owner).City = city.ID;
         _physics.SetBodyType(grid.Owner, BodyType.Static);
         return grid.Owner;

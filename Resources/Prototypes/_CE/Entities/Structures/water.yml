@@ -12,6 +12,7 @@
     anchored: true
 #  - type: FloorOccluder # LuaM
   # LuaM-start
+  - type: FTLSmashImmune # LuaM
   - type: LuaMWater
     depth: 7
     vehicleSpeedFactors:

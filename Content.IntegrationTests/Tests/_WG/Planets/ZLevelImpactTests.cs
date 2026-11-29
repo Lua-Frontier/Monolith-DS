@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using Content.Server._CE.ZLevels.Core;
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Explosion.EntitySystems;
+using Content.Server._WG.PlanetCities; // LuaM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._WG.PlanetCities;
 using Content.Shared._WG.Planets;
@@ -94,7 +95,9 @@ public sealed class ZLevelImpactTests
             var floor = new Tile(tileDefs[FloorTile].TileId);
             maps.SetTiles(grid, grid.Comp, [(Vector2i.Zero, floor), (roofTile, floor)]);
             var wall = entMan.SpawnEntity("WallSolid", new EntityCoordinates(grid, new Vector2(0.5f)));
-            Assert.That(xform.AnchorEntity(wall), Is.True);
+            Assert.That(entMan.GetComponent<TransformComponent>(wall).Anchored, Is.True); // LuaM
+            var range = entMan.SpawnEntity("KitchenElectricRangePOI", new EntityCoordinates(grid, new Vector2(1.5f, 0.5f)));
+            Assert.That(entMan.GetComponent<TransformComponent>(range).Anchored, Is.True);
             var roof = entMan.EnsureComponent<RoofComponent>(grid);
             roofGrid = (grid.Owner, grid.Comp, roof);
             roofs.SetRoof((grid.Owner, grid.Comp, roof), roofTile, true);
@@ -142,6 +145,86 @@ public sealed class ZLevelImpactTests
         });
         await pair.CleanReturnAsync();
     }
+
+    // LuaM-start
+    [Test]
+    public async Task LossOfCityFoundationCascadesUpItsColumn()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        await EnableFeature(pair);
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var levels = server.System<CEZLevelsSystem>();
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        Entity<MapGridComponent> middle = default;
+        Entity<MapGridComponent> top = default;
+
+        await server.WaitAssertion(() =>
+        {
+            var groundMap = maps.CreateMap(out var groundId);
+            var middleMap = maps.CreateMap(out var middleId);
+            var topMap = maps.CreateMap(out var topId);
+            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(), new() { [groundMap] = 0, [middleMap] = 1, [topMap] = 2 }), Is.True);
+
+            var ground = maps.CreateGridEntity(groundId);
+            middle = maps.CreateGridEntity(middleId);
+            top = maps.CreateGridEntity(topId);
+            var floor = new Tile(tileDefs[FloorTile].TileId);
+            foreach (var grid in new[] { ground, middle, top })
+            {
+                grid.Comp.CanSplit = false;
+                maps.SetTiles(grid, grid.Comp, [(Vector2i.Zero, floor), (new Vector2i(1, 0), floor)]);
+            }
+
+            entMan.AddComponent<WGPlanetCitiesComponent>(ground);
+            entMan.AddComponent<WGPlanetCityGridComponent>(middle).City = "WGCityCrocus";
+            entMan.AddComponent<WGPlanetCityGridComponent>(top).City = "WGCityCrocus";
+            maps.SetTile(ground, Vector2i.Zero, Tile.Empty);
+        });
+
+        await server.WaitRunTicks(3);
+        await server.WaitAssertion(() =>
+        {
+            foreach (var grid in new[] { middle, top })
+            {
+                Assert.That(maps.GetTileRef(grid, Vector2i.Zero).Tile.IsEmpty, Is.True);
+                Assert.That(maps.GetTileRef(grid, new Vector2i(1, 0)).Tile.IsEmpty, Is.False);
+            }
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [TestCase("Crowbar")]
+    [TestCase("WallSolid")]
+    public async Task SpawnOverOpenAirStartsFalling(string prototype)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        await EnableFeature(pair);
+        var server = pair.Server;
+        var maps = server.System<SharedMapSystem>();
+        var levels = server.System<CEZLevelsSystem>();
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+        EntityUid body = default;
+        EntityUid lower = default;
+
+        await server.WaitAssertion(() =>
+        {
+            lower = maps.CreateMap(out var lowerId);
+            var upper = maps.CreateMap();
+            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(), new() { [lower] = 0, [upper] = 1 }), Is.True);
+            var grid = maps.CreateGridEntity(lowerId);
+            maps.SetTile(grid, grid.Comp, Vector2i.Zero, new Tile(tileDefs[FloorTile].TileId));
+            body = server.EntMan.SpawnEntity(prototype, new EntityCoordinates(upper, new Vector2(0.5f)));
+        });
+
+        await server.WaitRunTicks(4);
+        await server.WaitAssertion(() =>
+            Assert.That(server.EntMan.GetComponent<TransformComponent>(body).MapUid, Is.EqualTo(lower)));
+        await pair.CleanReturnAsync();
+    }
+
+    // LuaM-end
 
     // Observe the queued impacts before a tick can apply or merge them with unrelated damage.
     [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_queuedExplosions")]

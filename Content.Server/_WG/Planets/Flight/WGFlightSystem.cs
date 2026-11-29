@@ -30,7 +30,6 @@ public sealed partial class WGFlightSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private ShipAlertSystem _alert = default!;
-    [Dependency] private ShipPaSystem _pa = default!;
 
     /// <summary>Caution chime the moment the lift goes, before any callout.</summary>
     public const string AlertLiftLost = "WGAlertLiftLost";
@@ -83,7 +82,7 @@ public sealed partial class WGFlightSystem : EntitySystem
 
     /// <summary>Caution alarm looped while lift is lost.</summary>
     public static readonly SoundSpecifier LiftLostLoop =
-        new SoundPathSpecifier("/Audio/_WG/Planets/Flight/lift_lost.ogg");
+        new SoundPathSpecifier("/Audio/_Mono/Effects/Alerts/rwr_beep.ogg");
 
     /// <summary>Played once at hard-landing touchdown.</summary>
     public static readonly SoundSpecifier HardLandingSound =
@@ -396,20 +395,14 @@ public sealed partial class WGFlightSystem : EntitySystem
         };
     }
 
-    /// <summary>Sets the situation code and announces it, even if the code is unchanged.</summary>
+    /// <summary>Sets the situation code and plays its warning tone.</summary>
     private void Callout(EntityUid grid, ProtoId<ShipAlertCodePrototype> code)
     {
         if (!_proto.TryIndex(code, out var proto))
             return;
 
         _alert.SetCode(grid, code, announce: false);
-        var broadcast = _pa.Announce(grid,
-            Loc.GetString(proto.Announcement, ("ship", _pa.GetShipName(grid))),
-            proto.Sound,
-            color: proto.Color);
-
-        // Voice fallback when the PA is down; the lift-lost alarm has its own loop.
-        if (!broadcast && code.Id != AlertLiftLost && proto.Sound != null)
+        if (code.Id != AlertLiftLost && proto.Sound != null) // LuaM
             _audio.PlayGlobal(proto.Sound, _audience.Aboard(grid), true);
 
     }

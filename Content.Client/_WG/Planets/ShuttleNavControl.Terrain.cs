@@ -23,6 +23,7 @@ public partial class ShuttleNavControl
             ToolTip = Loc.GetString("wg-planet-map-tooltip"),
             ToggleMode = true,
             Pressed = ShowPlanetTerrain,
+            Visible = false, // LuaM
         };
         button.OnToggled += args =>
         {
@@ -32,6 +33,25 @@ public partial class ShuttleNavControl
         parent.AddChild(button);
         LayoutContainer.SetAnchorAndMarginPreset(button, LayoutContainer.LayoutPreset.TopRight, margin: 10);
     }
+
+    // LuaM-start
+    private void LuaMUpdatePlanetTerrainButton()
+    {
+        if (_wgTerrainButton == null)
+            return;
+
+        var visible = false;
+        if (_wgRadarOrigin is { } origin && EntManager.TryGetComponent<TransformComponent>(origin.EntityId, out var transform))
+        {
+            var map = transform.MapUid;
+            if (EntManager.TryGetComponent<CEZTransitMapComponent>(map, out var transit))
+                map = transit.LowerMap ?? transit.UpperMap;
+            visible = EntManager.HasComponent<WGPlanetLayerComponent>(map) || EntManager.HasComponent<WGOrbitLayerComponent>(map);
+        }
+
+        _wgTerrainButton.Visible = visible;
+    }
+    // LuaM-end
 
     /// <summary>The orbit layer of the world a map belongs to, resolved through transit maps and the world's network.</summary>
     private EntityUid? GetWgPlanetOrbit(EntityUid? map)

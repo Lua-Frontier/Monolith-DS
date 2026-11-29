@@ -26,10 +26,10 @@ public sealed partial class WGLandingGuideOverlay : Overlay
     private readonly SharedTransformSystem _transform;
     private readonly Font _font;
 
-    public static readonly Color ClearColor = new(0.25f, 0.85f, 0.35f, 0.28f);
-    public static readonly Color BlockedColor = new(0.95f, 0.2f, 0.2f, 0.45f);
-    public static readonly Color UnknownColor = new(1f, 0.7f, 0.1f, 0.32f);
-    public static readonly Color OutlineColor = new(0.85f, 0.95f, 1f, 0.9f);
+    public static readonly Color ClearColor = new(0.25f, 0.85f, 0.35f, 0.12f);
+    public static readonly Color BlockedColor = new(0.95f, 0.2f, 0.2f, 0.23f);
+    public static readonly Color UnknownColor = new(1f, 0.7f, 0.1f, 0.17f);
+    public static readonly Color OutlineColor = new(0.85f, 0.95f, 1f, 0.62f);
     private static readonly Color ShadowColor = new(0f, 0f, 0f, 0.8f);
 
     /// <summary>Gap left round each filled tile, in tiles, so neighbouring tiles read apart.</summary>
@@ -51,7 +51,7 @@ public sealed partial class WGLandingGuideOverlay : Overlay
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        if (_guide.Hull is not { } hull || _guide.Ground == null || _guide.Tiles.Count == 0
+        if (_guide.Opacity <= 0f || _guide.Hull is not { } hull || _guide.Ground == null || _guide.Tiles.Count == 0
             || !_entities.TryGetComponent<EyeComponent>(_player.LocalEntity, out var eye) || eye.Eye == null)
             return false;
 
@@ -59,7 +59,8 @@ public sealed partial class WGLandingGuideOverlay : Overlay
         if (!WgIsPilotPass(args.Viewport.Eye, eye.Eye))
             return false;
 
-        return args.Space == OverlaySpace.ScreenSpace || _entities.GetComponent<TransformComponent>(hull).MapID == args.MapId;
+        return _entities.TryGetComponent<TransformComponent>(hull, out var transform)
+               && (args.Space == OverlaySpace.ScreenSpace || transform.MapID == args.MapId); // LuaM
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -81,13 +82,14 @@ public sealed partial class WGLandingGuideOverlay : Overlay
         foreach (var (index, status) in _guide.Tiles)
         {
             var box = new Box2(index * size, (index + Vector2i.One) * size).Enlarged(-Inset);
-            handle.DrawRect(box, TileColor(status));
+            var color = TileColor(status);
+            handle.DrawRect(box, color.WithAlpha(color.A * _guide.Opacity)); // LuaM
         }
 
         handle.SetTransform(_transform.GetWorldMatrix(hull));
         foreach (var (from, to) in _guide.Outline)
         {
-            handle.DrawLine(from, to, OutlineColor);
+            handle.DrawLine(from, to, OutlineColor.WithAlpha(OutlineColor.A * _guide.Opacity)); // LuaM
         }
 
         handle.SetTransform(Matrix3x2.Identity);
@@ -132,8 +134,8 @@ public sealed partial class WGLandingGuideOverlay : Overlay
         var dimensions = handle.GetDimensions(_font, text, scale);
         var position = new Vector2(centre.X - dimensions.X / 2f, top - dimensions.Y - LabelGap * scale);
 
-        handle.DrawString(_font, position + new Vector2(scale), text, scale, ShadowColor);
-        handle.DrawString(_font, position, text, scale, color.WithAlpha(1f));
+        handle.DrawString(_font, position + new Vector2(scale), text, scale, ShadowColor.WithAlpha(ShadowColor.A * _guide.Opacity)); // LuaM
+        handle.DrawString(_font, position, text, scale, color.WithAlpha(_guide.Opacity)); // LuaM
     }
 
     /// <summary>The fill for one ground tile.</summary>

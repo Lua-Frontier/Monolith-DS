@@ -1,5 +1,5 @@
 # Sourced by the maintainer (2026-09-14), converted to mono 44.1 kHz Vorbis on import.
-- files: ["lift_lost.ogg", "dont_sink.ogg", "sink_rate.ogg", "terrain.ogg", "too_low_terrain.ogg", "pull_up.ogg", "hard_landing.ogg", "skid.ogg"]
+- files: ["hard_landing.ogg", "skid.ogg"]
   license: CC0-1.0
   copyright: "Original audio by Gandalf; dedicated to the public domain under CC0."
   source: https://github.com/VanguardControl/Wolfgate/tree/Planets-and-cracking/Resources/Audio/_WG/Planets/Flight

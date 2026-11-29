@@ -19,12 +19,15 @@ public abstract partial class CESharedZLevelsSystem
     /// and a map load or a crowd of moving mobs made the list scans quadratic.
     /// </summary>
     private readonly HashSet<EntityUid> _activeBodiesSet = new();
+    private readonly HashSet<EntityUid> _luamSpawnGroundChecks = new(); // LuaM
 
     public IReadOnlyList<EntityUid> ActiveBodies => _activeBodies;
 
     private void InitializeActivation()
     {
         SubscribeLocalEvent<CEZPhysicsComponent, MapInitEvent>(OnMapInit);
+        if (_net.IsServer) // LuaM
+            SubscribeLocalEvent<CEZPhysicsComponent, ComponentStartup>(LuaMOnBodyStartup); // LuaM
         SubscribeLocalEvent<CEZPhysicsComponent, ComponentShutdown>(OnShutdown);
 
         SubscribeLocalEvent<CEZPhysicsComponent, AnchorStateChangedEvent>(OnAnchorStateChanged);
@@ -38,7 +41,6 @@ public abstract partial class CESharedZLevelsSystem
         RefreshBody(entity);
 
         var mapUid = Transform(entity).MapUid;
-
         if (!_zMapQuery.TryComp(mapUid, out var zLevel))
             return;
 
@@ -48,6 +50,41 @@ public abstract partial class CESharedZLevelsSystem
         entity.Comp.CurrentZLevel = zLevel.Depth;
         DirtyField(entity, entity.Comp, nameof(CEZPhysicsComponent.CurrentZLevel));
     }
+
+    // LuaM-start
+    private void LuaMOnBodyStartup(Entity<CEZPhysicsComponent> entity, ref ComponentStartup args)
+    {
+        if (_net.IsServer && _zMapQuery.HasComp(Transform(entity).MapUid))
+            _luamSpawnGroundChecks.Add(entity);
+    }
+
+    private void LuaMCheckSpawnGround()
+    {
+        foreach (var uid in _luamSpawnGroundChecks)
+        {
+            if (TerminatingOrDeleted(uid)
+                || !ZPhysicsQuery.TryComp(uid, out var zPhysics)
+                || !_transformQuery.TryComp(uid, out var xform)
+                || !_zMapQuery.HasComp(xform.MapUid)
+                || _gridQuery.HasComp(uid)
+                || xform.Anchored
+                || xform.ParentUid != xform.MapUid && xform.ParentUid != xform.GridUid)
+                continue;
+
+            RequestCacheMovement((uid, zPhysics));
+            if (zPhysics is { Fallable: true, VelocityGravity: true, GravityMultiplier: > 0f, CachedGroundHeight: < 0f }
+                && TryMapDown(xform.MapUid!.Value, out _)
+                && _physicsQuery.TryComp(uid, out var body) && body.BodyType == BodyType.Static)
+            {
+                _physicsSystem.SetBodyType(uid, BodyType.Dynamic, body: body, xform: xform);
+            }
+
+            RefreshBody((uid, zPhysics));
+        }
+
+        _luamSpawnGroundChecks.Clear();
+    }
+    // LuaM-end
 
     private void OnShutdown(Entity<CEZPhysicsComponent> entity, ref ComponentShutdown args)
     {

@@ -57,6 +57,8 @@ public sealed partial class WGLandingGuideSystem : EntitySystem
     /// <summary>Tiles under the hull with no ground known.</summary>
     public int Unknown { get; private set; }
 
+    public float Opacity { get; private set; } // LuaM
+
     private readonly Dictionary<Vector2i, (WGLandingTile Status, TimeSpan Until)> _cache = new();
     private readonly HashSet<Vector2i> _footprint = new();
     private readonly HashSet<Vector2i> _hullTiles = new();
@@ -88,8 +90,6 @@ public sealed partial class WGLandingGuideSystem : EntitySystem
     {
         Enabled = !Enabled;
         _popup.PopupCursor(Loc.GetString(Enabled ? "wg-landing-guide-on" : "wg-landing-guide-off"));
-        if (!Enabled)
-            Reset();
     }
 
     public override void FrameUpdate(float frameTime)
@@ -99,7 +99,11 @@ public sealed partial class WGLandingGuideSystem : EntitySystem
         if (!Enabled || PilotedHull() is not { } hull || !_survey.TryGetLandingGround(hull, out var ground)
             || !TryComp<MapGridComponent>(hull, out var hullGrid) || !TryComp<MapGridComponent>(ground, out var groundGrid))
         {
-            Reset();
+            // LuaM-start
+            Opacity = Math.Max(0f, Opacity - frameTime * 4f);
+            if (Opacity == 0f && Hull != null)
+                Reset();
+            // LuaM-end
             return;
         }
 
@@ -114,6 +118,7 @@ public sealed partial class WGLandingGuideSystem : EntitySystem
             Ground = ground;
         }
 
+        Opacity = Math.Min(1f, Opacity + frameTime * 5f); // LuaM
         var moved = (position - _surveyedAt).LengthSquared() >= groundGrid.TileSize * groundGrid.TileSize
                     || Math.Abs(Angle.ShortestDistance(rotation, _surveyedRotation).Theta) >= TurnThreshold.Theta;
 
@@ -206,6 +211,7 @@ public sealed partial class WGLandingGuideSystem : EntitySystem
 
     private void Reset()
     {
+        Opacity = 0f; // LuaM
         Hull = null;
         Ground = null;
         Tiles.Clear();

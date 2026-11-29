@@ -28,6 +28,7 @@ dotnet test Content.IntegrationTests/Content.IntegrationTests.csproj --filter "F
 runTestsYAML.bat                        # YAML-линтер, лог в Scripts/logs
 ```
 
+- Связанные правки по возможности вносите одним пакетом и проверяйте одним целевым прогоном. При сбоях, сомнениях в результате или необходимости отдельно воспроизвести баг запускайте дополнительные точечные проверки.
 - CI собирает с `/p:WarningsAsErrors=nullable`.
 - `stackalloc` в клиентском коде валит `SandboxTest` (ILVerify) — используйте массив.
 - Тесты, которые запускают полный раунд, могут падать из-за случайно загруженной POI-карты: ошибки ищите в StdOut trx-лога (`--logger trx`).
