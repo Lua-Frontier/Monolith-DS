@@ -19,6 +19,7 @@ construction-graph-tag-luam-ship-gun-barrel-hades = Hades barrel
 construction-graph-tag-luam-ship-gun-barrel-longbow = Longbow barrel
 construction-graph-tag-luam-ship-gun-barrel-r300 = R-300 barrel
 construction-graph-tag-luam-ship-gun-barrel-hydra = Hydra barrel
+construction-graph-tag-luam-ship-gun-barrel-echidna = Echidna barrel
 construction-graph-tag-luam-ship-gun-barrel-leviathan = Leviathan barrel
 construction-graph-tag-luam-ship-gun-barrel-charonette = Charonette rails
 construction-graph-tag-luam-ship-gun-barrel-type35 = Type-35 emitter

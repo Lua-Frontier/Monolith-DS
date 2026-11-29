@@ -266,6 +266,20 @@
 
 - type: entity
   parent: LuaMShipGunFrameBase
+  id: LuaMShipGunUnfinishedEchidna
+  name: "Echidna 130mm cannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Structures/ShipGunAssembly/Unfinished/echidna.rsi
+  - type: Construction
+    graph: LuaMShipGunFrameHeavyArtillery
+    node: echidna_body
+    defaultTarget: echidna
+    deconstructionTarget: null
+
+- type: entity
+  parent: LuaMShipGunFrameBase
   id: LuaMShipGunUnfinishedLeviathan
   name: "LEVIATHAN 380mm howitzer (assembly)"
   description: Body of a ship weapon being assembled. Examine it to see the next step.

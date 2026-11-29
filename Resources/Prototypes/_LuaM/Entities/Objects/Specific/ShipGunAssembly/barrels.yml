@@ -351,6 +351,24 @@
 
 - type: entity
   parent: LuaMShipGunBarrelBase
+  id: LuaMShipGunBarrelEchidna
+  name: Echidna barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Specific/ShipGunAssembly/Barrels/echidna.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - LuaMShipGunBarrelEchidna
+
+- type: entity
+  parent: LuaMShipGunBarrelBase
   id: LuaMShipGunBarrelLeviathan
   name: Leviathan barrel
   description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."

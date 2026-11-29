@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Recolor of kargil.rsi by zeranov in the palette of hydra.rsi by kyres1",
+  "size": {
+    "x": 128,
+    "y": 128
+  },
+  "states": [
+    {
+      "name": "space_artillery",
+      "directions": 4
+    }
+  ]
+}

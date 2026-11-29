@@ -19,6 +19,7 @@ construction-graph-tag-luam-ship-gun-barrel-hades = ствол «Хейдеса�
 construction-graph-tag-luam-ship-gun-barrel-longbow = ствол «Лонгбоу»
 construction-graph-tag-luam-ship-gun-barrel-r300 = ствол R-300
 construction-graph-tag-luam-ship-gun-barrel-hydra = ствол «Гидры»
+construction-graph-tag-luam-ship-gun-barrel-echidna = ствол «Ехидны»
 construction-graph-tag-luam-ship-gun-barrel-leviathan = ствол «Левиафана»
 construction-graph-tag-luam-ship-gun-barrel-charonette = рельсы «Чаронеты»
 construction-graph-tag-luam-ship-gun-barrel-type35 = излучатель Type-35

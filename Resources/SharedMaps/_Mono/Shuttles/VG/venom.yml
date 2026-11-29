@@ -4450,14 +4450,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: -7.5,5.5
       parent: 1
-- proto: WeaponTurretCyrexa
-  entities:
-  - uid: 606
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 0.5,14.5
-      parent: 1
 - proto: WeaponTurretDravon
   entities:
   - uid: 607
@@ -4483,5 +4475,13 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: 4.5,13.5
+      parent: 1
+- proto: WeaponTurretEchidna
+  entities:
+  - uid: 606
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 0.5,14.5
       parent: 1
 ...

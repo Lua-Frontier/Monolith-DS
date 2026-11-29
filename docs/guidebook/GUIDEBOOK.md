@@ -5361,7 +5361,7 @@ Viper Group — частная военная компания, работающ
 Консоли транзитного шаттла связывают гражданские объекты. Для собственного корабля доступны радары и консоль управления шаттлом.
 
 [Должности Колосс Централл](guide://Caelestinus) · [Промышленное производство](guide://Economy) · [Пилотирование](guide://Piloting)
-<GuideMap Map="/Maps/_LuaM/POI/caelestinus_centralLuaM.yml" Name="Колосс Централл"/>
+<GuideMap Map="/Maps/_LuaM/Outpost/colossus_central.yml" Name="Колосс Централл"/>
 <!-- /article -->
 
 <!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Stations/Halicon.xml -->

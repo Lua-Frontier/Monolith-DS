@@ -3,6 +3,7 @@
   parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF-SKR Ocelot
   description: A fast-moving strafer designed with the ability to reveal cloaked ships. Armed a hard-hitting but slow-recharging CQC armament.
+  locName: vessel-ocelot-name # LuaM
   locDescription: vessel-ocelot-desc # LuaM
   price: 63000 # LuaM: 90000 > 63000, appraised at ~54522
   category: Small

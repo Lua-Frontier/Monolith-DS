@@ -110,6 +110,9 @@
        # LuaM Start
     #- Fracture
     - VSKFracture
+    - VSKSentinelDRG
+    - VSKSentinelEMP
+    - Banshee # moved t2 > t1
        # LuaM End
 
 - type: entity
@@ -133,15 +136,13 @@
     consoleType: Security
     companyName: TSF
     vessels:
-    - Fujian
-    - Banshee
     - Mercury
     - Spekter
     - Cinquedea
+    - Fujian
         # LuaM Start
+    # - Banshee # moved t2 > t1
     - TSFMCArrow
-    - VSKSentinelDRG
-    - VSKSentinelEMP
         # LuaM End
 
 - type: entity
@@ -281,8 +282,6 @@
     - Layak
     - Scorpion
     - Osa
-    - ScorpionART # LuaM
-    - ScorpionMSL # LuaM
     - Neptune # LuaM: moved from T2
 
 - type: entity
@@ -308,6 +307,8 @@
     companyName: PDV
     vessels:
     - MotleyAnne
+    - ScorpionART # LuaM
+    - ScorpionMSL # LuaM
 #    - Neptune # LuaM: moved to T1
 
 - type: entity
@@ -787,6 +788,8 @@
     vessels:
     - Hornet
     - Lightning
+    - Parabellum # LuaM
+    - Spitfire # LuaM: alternative purchasing method
 
 # Start T1
 - type: entity
@@ -813,3 +816,4 @@
     vessels:
     - Petra
     - Rosa # LuaM
+    - Pacem # LuaM

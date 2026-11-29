@@ -340,6 +340,18 @@
     Iridite: 700
 
 - type: latheRecipe
+  id: LuaMShipGunBarrelEchidna
+  result: LuaMShipGunBarrelEchidna
+  categories:
+  - LuaMShipGunParts
+  completetime: 4
+  materials:
+    Steel: 1750
+    Plasteel: 1250
+    Plastitanium: 375
+    Iridite: 700
+
+- type: latheRecipe
   id: LuaMShipGunBarrelLeviathan
   result: LuaMShipGunBarrelLeviathan
   categories:

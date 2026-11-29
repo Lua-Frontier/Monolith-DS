@@ -1,0 +1,35 @@
+# Echidna: the KARGIL hull in the Hydra palette, firing the Hydra's 130mm shell one at a time instead of a triple salvo.
+
+- type: entity
+  id: WeaponTurretEchidna
+  name: Echidna 130mm cannon
+  parent: WeaponTurretHydra
+  suffix: Large, T4
+  description: A single-barrel cannon of syndicate origin, built on the same 130-millimeter shell as the Hydra battery, firing one heavy round at a time instead of a triple salvo. Loads with a similar mechanism as the anaconda handgun.
+  components:
+  - type: GuideHelp
+    guides:
+    - ColossusCatalogueShipWeapons
+  - type: StaticPrice
+    price: 8000
+  - type: Sprite
+    sprite: _LuaM/Objects/ShuttleWeapons/echidna.rsi
+    layers:
+    - state: space_artillery
+    scale: 1, 1
+  - type: Gun
+    shotsPerBurst: 1
+  - type: RadarBlip
+    radarColor: "#FF0000"
+    scale: 2
+    visibleFromOtherGrids: true
+    gridConfig:
+      color: "#FF0000"
+      shape: Square
+      respectZoom: true
+      rotate: true
+      bounds: "-1.5,-1.5,1.5,1.5"
+  - type: ShipGunClass
+    shipClass: Medium
+  - type: FireControllable
+    processingPowerCost: 6
