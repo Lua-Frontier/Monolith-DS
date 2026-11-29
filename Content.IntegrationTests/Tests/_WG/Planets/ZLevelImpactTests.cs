@@ -21,6 +21,47 @@ namespace Content.IntegrationTests.Tests._WG.Planets;
 [TestFixture]
 public sealed class ZLevelImpactTests
 {
+    // LuaM-start
+    [Test]
+    public async Task GentleCityTouchdownDoesNotCrushFloorOrLooseObjects()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        await EnableFeature(pair);
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var levels = server.System<CEZLevelsSystem>();
+        var explosions = server.System<ExplosionSystem>();
+        var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
+
+        await server.WaitAssertion(() =>
+        {
+            var lower = maps.CreateMap(out var lowerId);
+            var upper = maps.CreateMap(out var upperId);
+            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(), new() { [lower] = 0, [upper] = 1 }), Is.True);
+
+            var floor = new Tile(tileDefs[FloorTile].TileId);
+            var platform = maps.CreateGridEntity(lowerId);
+            var ship = maps.CreateGridEntity(upperId);
+            entities.AddComponent<WGPlanetCityGridComponent>(platform).City = "WGCityCrocus";
+            maps.SetTile(platform, platform.Comp, Vector2i.Zero, floor);
+            maps.SetTile(ship, ship.Comp, Vector2i.Zero, floor);
+            var item = entities.SpawnEntity("Crowbar", new EntityCoordinates(platform, new Vector2(0.5f)));
+
+            Assert.That(levels.TryEnterTransit(ship, startProgress: 0.1f), Is.True);
+            var faller = entities.GetComponent<CEZGridFallerComponent>(ship);
+            faller.Velocity = faller.GridCrashVelocity * 0.5f;
+            Assert.That(levels.SetTransitAltitude(ship, -0.1f), Is.True);
+            Assert.That(entities.GetComponent<TransformComponent>(ship).MapUid, Is.EqualTo(lower));
+            Assert.That(entities.IsQueuedForDeletion(item), Is.False);
+            Assert.That(maps.GetTileRef(platform, Vector2i.Zero).Tile, Is.EqualTo(floor));
+            Assert.That(QueuedExplosions(explosions), Is.Empty);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+    // LuaM-end
+
     [TestCase(false)]
     [TestCase(true)]
     public async Task FastDescentHitsTheFloorOnce(bool continueBelow)

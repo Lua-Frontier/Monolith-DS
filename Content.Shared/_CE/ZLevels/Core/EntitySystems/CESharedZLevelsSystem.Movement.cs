@@ -162,7 +162,14 @@ public abstract partial class CESharedZLevelsSystem
 
             var tile = _map.TileIndicesFor(args.Entity, grid, xform.Coordinates);
             if (_luamRemovedTiles.Contains(tile))
+            {
+                if (_net.IsServer && xform.Anchored && xform.GridUid == args.Entity.Owner)
+                    _transform.Unanchor(hit, xform);
+
                 RefreshBody(hit);
+                if (_net.IsServer)
+                    _luamSpawnGroundChecks.Add(hit);
+            }
         }
 
         _wgTileHits.Clear();

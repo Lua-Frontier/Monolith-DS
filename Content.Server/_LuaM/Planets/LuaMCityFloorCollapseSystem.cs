@@ -7,6 +7,8 @@ using Content.Shared._WG.CCVar;
 using Content.Shared._WG.PlanetCities;
 using Content.Shared.Parallax.Biomes;
 using Content.Shared.Light.Components;
+using Content.Shared.Light.EntitySystems;
+using Content.Shared.Maps;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -20,14 +22,20 @@ public sealed partial class LuaMCityFloorCollapseSystem : EntitySystem
     [Dependency] private BiomeSystem _biomes = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private CESharedZLevelsSystem _levels = default!;
+    [Dependency] private ITileDefinitionManager _tileDefs = default!;
+    [Dependency] private SharedRoofSystem _roof = default!;
 
     private const int TilesPerTick = 64;
+    private const int MaxLooseIsland = 8;
+    private static readonly Vector2i[] Sides = [new(1, 0), new(-1, 0), new(0, 1), new(0, -1)];
     private readonly record struct SupportLoss(EntityUid Map, Vector2 Position, ProtoId<WGFixedCityPrototype>? City, bool Roof);
     private readonly Queue<SupportLoss> _pending = new();
     private readonly HashSet<SupportLoss> _queued = new();
     private readonly Dictionary<EntityUid, List<(Vector2i, Tile)>> _collapse = new();
     private readonly List<List<(Vector2i, Tile)>> _batches = new();
     private readonly HashSet<(EntityUid Grid, Vector2i Tile)> _scheduled = new();
+    private readonly Queue<(EntityUid Grid, EntityUid Map, Vector2i Hole)> _holes = new();
+    private readonly List<Vector2i> _island = new(MaxLooseIsland + 1);
 
     private List<(Vector2i, Tile)> GetBatch(EntityUid grid)
     {
@@ -54,17 +62,31 @@ public sealed partial class LuaMCityFloorCollapseSystem : EntitySystem
             return;
 
         if (!PlanetCVars.NetworksEnabled(_cfg) || !TryComp<MapGridComponent>(grid, out var gridComp)
-            || Transform(grid).MapUid is not { } map || !_levels.TryMapUp(map, out _))
+            || Transform(grid).MapUid is not { } map)
             return;
 
         TryComp<BiomeComponent>(grid, out var biome);
         foreach (var change in args.Changes)
         {
-            if (!change.NewTile.IsEmpty || change.OldTile.IsEmpty
+            if (IsSupportTile(change.NewTile) || !IsSupportTile(change.OldTile)
                 || biome != null && !_biomes.WgIsPinned((grid, biome), change.GridIndices))
                 continue;
 
-            QueueCollapse(new SupportLoss(map, _map.GridTileToWorld(grid, gridComp, change.GridIndices).Position, city?.City, false));
+            var position = _map.GridTileToWorldPos(grid, gridComp, change.GridIndices);
+            if (city != null)
+            {
+                if (_levels.TryMapDown(map, out var below)
+                    && _map.TryFindGridAt(below.Owner, position, out var under, out var underGrid)
+                    && TryComp<RoofComponent>(under, out var roof))
+                {
+                    _roof.SetRoof((under, underGrid, roof), _map.WorldToTile(under, underGrid, position), false);
+                }
+
+                _holes.Enqueue((grid, map, change.GridIndices));
+            }
+
+            if (_levels.TryMapUp(map, out _))
+                QueueCollapse(new SupportLoss(map, position, city?.City, false));
         }
     }
 
@@ -86,13 +108,14 @@ public sealed partial class LuaMCityFloorCollapseSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        if (_pending.Count == 0)
+        if (_pending.Count == 0 && _holes.Count == 0)
             return;
 
         if (!PlanetCVars.NetworksEnabled(_cfg))
         {
             _pending.Clear();
             _queued.Clear();
+            _holes.Clear();
             return;
         }
 
@@ -102,6 +125,19 @@ public sealed partial class LuaMCityFloorCollapseSystem : EntitySystem
             var entry = _pending.Dequeue();
             _queued.Remove(entry);
             CollectCollapse(entry);
+        }
+
+        var holeBudget = Math.Min(_holes.Count, Math.Max(TilesPerTick - budget, 8));
+        for (var i = 0; i < holeBudget; i++)
+        {
+            var (grid, map, hole) = _holes.Dequeue();
+            if (TerminatingOrDeleted(grid) || !TryComp<MapGridComponent>(grid, out var gridComp)
+                || !_levels.TryMapDown(map, out var below))
+                continue;
+
+            CollectLooseIsland(grid, gridComp, below.Owner, hole);
+            foreach (var side in Sides)
+                CollectLooseIsland(grid, gridComp, below.Owner, hole + side);
         }
 
         try
@@ -121,6 +157,41 @@ public sealed partial class LuaMCityFloorCollapseSystem : EntitySystem
         }
     }
 
+    private void CollectLooseIsland(EntityUid uid, MapGridComponent grid, EntityUid below, Vector2i start)
+    {
+        if (_scheduled.Contains((uid, start)) || !_map.TryGetTile(grid, start, out var first) || first.IsEmpty)
+            return;
+
+        _island.Clear();
+        _island.Add(start);
+        for (var i = 0; i < _island.Count; i++)
+        {
+            var tile = _island[i];
+            var position = _map.GridTileToWorldPos(uid, grid, tile);
+            if (_map.TryFindGridAt(below, position, out var support, out var supportGrid)
+                && IsSupportTile(_map.GetTileRef(support, supportGrid, _map.WorldToTile(support, supportGrid, position)).Tile))
+                return;
+
+            foreach (var side in Sides)
+            {
+                var next = tile + side;
+                if (_island.Contains(next) || !_map.TryGetTile(grid, next, out var adjacent) || adjacent.IsEmpty)
+                    continue;
+
+                if (_island.Count >= MaxLooseIsland)
+                    return;
+
+                _island.Add(next);
+            }
+        }
+
+        foreach (var tile in _island)
+        {
+            if (_scheduled.Add((uid, tile)))
+                GetBatch(uid).Add((tile, Tile.Empty));
+        }
+    }
+
     private void CollectCollapse(SupportLoss entry)
     {
         if (TerminatingOrDeleted(entry.Map) || !_levels.TryMapUp(entry.Map, out var above))
@@ -128,7 +199,7 @@ public sealed partial class LuaMCityFloorCollapseSystem : EntitySystem
 
         var position = entry.Position;
         if (!entry.Roof && _map.TryFindGridAt(entry.Map, position, out var support, out var supportGrid)
-            && !_map.GetTileRef(support, supportGrid, _map.WorldToTile(support, supportGrid, position)).Tile.IsEmpty)
+            && IsSupportTile(_map.GetTileRef(support, supportGrid, _map.WorldToTile(support, supportGrid, position)).Tile))
             return;
 
         if (!_map.TryFindGridAt(above.Owner, position, out var upper, out var upperGrid)
@@ -140,6 +211,9 @@ public sealed partial class LuaMCityFloorCollapseSystem : EntitySystem
         if (_scheduled.Add((upper, upperTile)))
             GetBatch(upper).Add((upperTile, Tile.Empty));
     }
+
+    private bool IsSupportTile(Tile tile) =>
+        !tile.IsEmpty && _tileDefs[tile.TypeId] is not ContentTileDefinition { MapAtmosphere: true };
 
     private bool IsCityFloor(EntityUid grid, [NotNullWhen(true)] out WGPlanetCityGridComponent? city)
     {

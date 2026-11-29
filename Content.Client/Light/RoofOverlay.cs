@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._CE.ZLevels.Core.Components; // LuaM
 using Content.Shared._WG.Planets; // LuaM
 using Content.Client._WG.Roofs; // WOLFGATE(Roofs)
 using Content.Shared.Light.Components;
@@ -136,6 +137,8 @@ public sealed partial class RoofOverlay : Overlay
                     while (tileEnumerator.MoveNext(out var tileRef))
                     {
                         var color = _roof.GetColor(roofEnt, tileRef.GridIndices);
+                        if (color == null && planet && LuaMIsIndoorStair(grid, roof, tileRef.GridIndices)) // LuaM
+                            color = roof.Color; // LuaM
 
                         if (color == null)
                         {
@@ -145,9 +148,8 @@ public sealed partial class RoofOverlay : Overlay
                         // LuaM-start: under a roof on the surface some of the day still comes in through windows and doors
                         if (luamIndoor is { } indoor)
                         {
-                            var fill = planet && LuaMHasOpenRoofEdge(roof, tileRef.GridIndices) ? 1.45f : 1f;
-                            color = new Color(MathF.Max(color.Value.R, indoor.R * fill), MathF.Max(color.Value.G, indoor.G * fill),
-                                MathF.Max(color.Value.B, indoor.B * fill), color.Value.A);
+                            color = new Color(MathF.Max(color.Value.R, indoor.R), MathF.Max(color.Value.G, indoor.G),
+                                MathF.Max(color.Value.B, indoor.B), color.Value.A);
                         }
                         // LuaM-end
 
@@ -161,12 +163,23 @@ public sealed partial class RoofOverlay : Overlay
     }
 
     // LuaM-start: a share of the outdoor light for roofed tiles above ground; caverns stay as dark as their roof
-    private static bool LuaMHasOpenRoofEdge(RoofComponent roof, Vector2i tile)
+    private bool LuaMIsIndoorStair(Entity<MapGridComponent> grid, RoofComponent roof, Vector2i tile)
     {
-        return !WGRoofSystem.IsRoofed(roof, tile + new Vector2i(1, 0))
-            || !WGRoofSystem.IsRoofed(roof, tile - new Vector2i(1, 0))
-            || !WGRoofSystem.IsRoofed(roof, tile + new Vector2i(0, 1))
-            || !WGRoofSystem.IsRoofed(roof, tile - new Vector2i(0, 1));
+        var horizontal = WGRoofSystem.IsRoofed(roof, tile + new Vector2i(1, 0))
+            || WGRoofSystem.IsRoofed(roof, tile - new Vector2i(1, 0));
+        var vertical = WGRoofSystem.IsRoofed(roof, tile + new Vector2i(0, 1))
+            || WGRoofSystem.IsRoofed(roof, tile - new Vector2i(0, 1));
+        if (!horizontal || !vertical)
+            return false;
+
+        var anchored = _mapSystem.GetAnchoredEntities(grid, grid.Comp, tile);
+        while (anchored.MoveNext(out var entity))
+        {
+            if (_entManager.HasComponent<CEZLevelHighGroundComponent>(entity))
+                return true;
+        }
+
+        return false;
     }
 
     private Color? LuaMIndoorLight(EntityUid map, EntityUid grid, WGRoofSystem roofs)

@@ -38,13 +38,7 @@ entities:
     - type: DecalGrid
       chunkCollection:
         version: 2
-        nodes:
-        - node:
-            cleanable: True
-            color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorSkeleton
-          decals:
-            0: -10,10
+        nodes: []
 - proto: CEZGridConnector
   entities:
   - uid: 37

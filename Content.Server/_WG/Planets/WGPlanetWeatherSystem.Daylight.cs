@@ -25,7 +25,8 @@ public sealed partial class WGPlanetWeatherSystem
         var offset = _ticker.RoundStartTimeSpan - state.Epoch + _metadata.GetPauseTime(map) +
             TimeSpan.FromSeconds(duration.TotalSeconds * profile.InitialHour / 24);
         var original = cycle.OriginalColor == Color.Transparent ? light.AmbientLightColor : cycle.OriginalColor;
-        if (lowerMap is { } lower && TryComp<LightCycleComponent>(lower, out var lowerCycle))
+        if (lowerMap is { } lower && TryComp<LightCycleComponent>(lower, out var lowerCycle)
+            && lowerCycle.OriginalColor != Color.Transparent) // LuaM
             original = lowerCycle.OriginalColor;
         if (cycle.Duration != duration || cycle.InitialOffset || !cycle.Enabled ||
             cycle.OriginalColor != original || cycle.MinLightLevel != 0.12f)

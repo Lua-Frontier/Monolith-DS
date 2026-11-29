@@ -23,6 +23,23 @@ public sealed partial class ExplosionSystem
     private readonly List<MicroExplosion> _microBatch = new();
     private readonly HashSet<EntityUid> _microProcessed = new();
     private readonly List<(Vector2i GridIndices, Tile Tile)> _microTiles = new();
+    private readonly List<(MapCoordinates Position, TimeSpan Until)> _smallExplosionSounds = new();
+
+    private bool CanPlaySmallExplosionSound(MapCoordinates position)
+    {
+        var now = _gameTiming.CurTime;
+        for (var i = _smallExplosionSounds.Count - 1; i >= 0; i--)
+        {
+            var sound = _smallExplosionSounds[i];
+            if (sound.Until <= now)
+                _smallExplosionSounds.RemoveAt(i);
+            else if (sound.Position.InRange(position, 14f))
+                return false;
+        }
+
+        _smallExplosionSounds.Add((position, now + TimeSpan.FromMilliseconds(150)));
+        return true;
+    }
 
     private readonly record struct MicroExplosion(
         EntityCoordinates Epicenter,
@@ -137,7 +154,8 @@ public sealed partial class ExplosionSystem
         if (micro.Proto.FireColor == null)
             _explosionEffect.SpawnEffects(mapPos, 1);
 
-        _audio.PlayStatic(micro.Proto.SmallSound, Filter.Pvs(mapPos), micro.Epicenter, true, micro.Proto.SmallSound.Params);
+        if (CanPlaySmallExplosionSound(mapPos))
+            _audio.PlayStatic(micro.Proto.SmallSound, Filter.Pvs(mapPos), micro.Epicenter, true, micro.Proto.SmallSound.Params);
     }
 
     private float CombineDistance(QueuedExplosion queued, EntityCoordinates epicenter, float totalIntensity, float distance)

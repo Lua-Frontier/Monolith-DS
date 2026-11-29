@@ -1,5 +1,7 @@
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
+using Content.Shared._WG.Caverns; // LuaM
+using Content.Shared._WG.Planets; // LuaM
 using Content.Shared.Doors.Components;
 using Content.Shared.Ghost;
 using Content.Shared.Light.Components;
@@ -167,6 +169,11 @@ public sealed partial class WGRoofSystem : EntitySystem
     /// <summary>A layer under another world layer, such as a cavern: roofed all over by the ground above, not by buildings.</summary>
     public bool Underground(EntityUid grid)
     {
+        // LuaM-start
+        if (Transform(grid).MapUid is { } map && HasComp<WGPlanetLayerComponent>(map))
+            return HasComp<WGCavernLayerComponent>(map);
+        // LuaM-end
+
         return HasComp<MapComponent>(grid) && _zLevels.TryMapUp(grid, out var above)
                && HasComp<MapGridComponent>(above.Owner);
     }

@@ -32,6 +32,7 @@ public partial class ShuttleNavControl
         };
         parent.AddChild(button);
         LayoutContainer.SetAnchorAndMarginPreset(button, LayoutContainer.LayoutPreset.TopRight, margin: 10);
+        LayoutContainer.SetGrowHorizontal(button, LayoutContainer.GrowDirection.Begin); // LuaM
     }
 
     // LuaM-start

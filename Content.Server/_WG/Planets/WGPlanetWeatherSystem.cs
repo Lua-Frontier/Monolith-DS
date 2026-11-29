@@ -126,7 +126,7 @@ public sealed partial class WGPlanetWeatherSystem : EntitySystem
             {
                 PublishMap(layer, name, minute, weather);
                 if (layer != network.OrbitMap)
-                    SynchronizeDaylight(layer, state, profile);
+                    SynchronizeDaylight(layer, state, profile, layer == network.GroundMap ? null : network.GroundMap); // LuaM
             }
         }
     }

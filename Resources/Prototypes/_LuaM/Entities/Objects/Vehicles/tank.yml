@@ -84,7 +84,7 @@
     rotationDecelerationDegrees: 220
     alignmentAssistDegrees: 8
     ramMinSpeed: 2.5
-    ramStructureDamage: 30
+    ramStructureDamage: 55
     ramHullDamage: 0.5
     mobRamDamage: 4
     mobRamSpeedMultiplier: 0.97

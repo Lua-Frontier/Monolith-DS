@@ -41,6 +41,21 @@
     noRot: true
   - type: Physics
     bodyType: Static
+  # LuaM-start
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+        - BulletImpassable
+  # LuaM-end
   - type: Anchorable
   - type: Pullable
   - type: Storage

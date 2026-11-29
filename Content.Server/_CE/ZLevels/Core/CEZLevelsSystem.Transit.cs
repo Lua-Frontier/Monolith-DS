@@ -8,6 +8,9 @@ using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
+using Content.Shared._WG.PlanetCities; // LuaM
+using Content.Shared._WG.Planets; // LuaM
+using Content.Shared.Light.Components; // LuaM
 using Robust.Server.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -30,6 +33,7 @@ public sealed partial class CEZLevelsSystem
         SubscribeLocalEvent<GridAddEvent>(OnGridAdd);
         SubscribeLocalEvent<MapGridComponent, EntParentChangedMessage>(OnGridParentChanged);
         SubscribeLocalEvent<CEZTransitMapComponent, ComponentShutdown>(OnTransitMapShutdown);
+        SubscribeLocalEvent<PostGridSplitEvent>(LuaMOnFallingDebrisSplit); // LuaM
     }
 
     /// <summary>
@@ -599,6 +603,15 @@ public sealed partial class CEZLevelsSystem
             // LuaM-start: a grid standing on the level below, as a city floor, can't take a hull set down into it
             // A fast descent crosses the plane and lets the hop or landing handle its impact.
             var canCrash = TryComp<CEZGridFallerComponent>(grid, out var faller) && faller.Velocity >= faller.GridCrashVelocity;
+            if (!canCrash && bottomTransit.LowerMap is { } cityLevel)
+            {
+                foreach (var hull in CollectGridsOnMap(convoy[0]))
+                {
+                    if (LuaMHasCityLandingSurface(hull, cityLevel))
+                        return LandTransitSet(grid);
+                }
+            }
+
             if (!canCrash && bottomTransit.LowerMap is { } builtOver && LuaMConvoyBlockedByGrids(convoy[0], builtOver))
             {
                 LuaMRefuseDescent(grid);
@@ -654,7 +667,8 @@ public sealed partial class CEZLevelsSystem
             }
         }
 
-        LuaMCrashIntoFloors(convoyMaps); // LuaM
+        if (progress >= 0.75f) // LuaM
+            LuaMCrashIntoFloors(convoyMaps); // LuaM
         return true;
     }
 
@@ -719,25 +733,50 @@ public sealed partial class CEZLevelsSystem
         return false;
     }
 
-    private bool LuaMHullOverGrids(EntityUid hull, EntityUid level)
+    private bool LuaMHasCityLandingSurface(EntityUid hull, EntityUid level)
+    {
+        if (LuaMHullOverGrids(hull, level, cityFloorsOnly: true))
+            return true;
+
+        if (!HasComp<WGPlanetLayerComponent>(level) || !TryMapDown(level, out var below)
+            || !TryComp<MapGridComponent>(hull, out var hullGrid))
+            return false;
+
+        foreach (var tile in _map.GetAllTiles(hull, hullGrid))
+        {
+            var at = _map.GridTileToWorldPos(hull, hullGrid, tile.GridIndices);
+            if (_map.TryFindGridAt(below.Owner, at, out var ground, out var groundGrid)
+                && (ground == below.Owner || HasComp<WGPlanetCityGridComponent>(ground))
+                && TryComp<RoofComponent>(ground, out var roof)
+                && _luamLandingRoofs.IsRooved((ground, groundGrid, roof), _map.WorldToTile(ground, groundGrid, at)))
+                return true;
+        }
+
+        return false;
+    }
+
+    private bool LuaMHullOverGrids(EntityUid hull, EntityUid level, bool cityFloorsOnly = false)
     {
         if (!TryComp<FixturesComponent>(hull, out var fixtures))
             return false;
 
         var transform = _physics.GetRelativePhysicsTransform(hull, level);
+        var state = (Hit: false, Hull: hull, CityOnly: cityFloorsOnly, Cities: GetEntityQuery<WGPlanetCityGridComponent>());
         foreach (var fixture in fixtures.Fixtures.Values)
         {
             if (!fixture.Hard)
                 continue;
 
-            var hit = false;
-            _map.FindGridsIntersecting(level, fixture.Shape, transform, ref hit,
-                static (EntityUid _, MapGridComponent _, ref bool found) =>
+            _map.FindGridsIntersecting(level, fixture.Shape, transform, ref state,
+                static (EntityUid candidate, MapGridComponent _, ref (bool Hit, EntityUid Hull, bool CityOnly, EntityQuery<WGPlanetCityGridComponent> Cities) match) =>
                 {
-                    found = true;
+                    if (candidate == match.Hull || match.CityOnly && !match.Cities.HasComp(candidate))
+                        return true;
+
+                    match.Hit = true;
                     return false;
                 }, approx: false, includeMap: false);
-            if (hit)
+            if (state.Hit)
                 return true;
         }
 
@@ -759,6 +798,7 @@ public sealed partial class CEZLevelsSystem
             {
                 if (!TryComp<CEZGridFallerComponent>(hull, out var faller)
                     || _timing.CurTime < faller.NextFloorCrash
+                    || faller.Velocity > 0f && faller.Velocity < faller.GridCrashVelocity
                     || !LuaMHullOverGrids(hull, floor))
                     continue;
 
@@ -908,10 +948,12 @@ public sealed partial class CEZLevelsSystem
             return false;
 
         var up = ZPhysicsQuery.TryComp(grid, out var gridZPhys) && gridZPhys.LocalPosition >= 0.5f;
+        var gentleDescent = TryComp<CEZGridFallerComponent>(grid, out var descent) && !up
+            && MathF.Abs(descent.Velocity) < descent.GridCrashVelocity; // LuaM
 
         // Validate every layer's arrival level first — the convoy lands all-or-nothing.
         var convoy = GetConvoyMaps(transitMap);
-        var plans = new List<(EntityUid ConvoyMap, EntityUid Destination, int Depth)>();
+        var plans = new List<(EntityUid ConvoyMap, EntityUid Destination, int Depth, bool CityLanding)>(); // LuaM
         foreach (var convoyMap in convoy)
         {
             var layerTransit = Comp<CEZTransitMapComponent>(convoyMap);
@@ -922,10 +964,40 @@ public sealed partial class CEZLevelsSystem
                 return false;
             }
 
-            plans.Add((convoyMap, destination, destZMap.Depth));
+            // LuaM-start
+            var cityLanding = false;
+            if (gentleDescent)
+            {
+                var hulls = CollectGridsOnMap(convoyMap);
+                foreach (var hull in hulls)
+                {
+                    if (!LuaMHasCityLandingSurface(hull, destination))
+                        continue;
+
+                    cityLanding = true;
+                    break;
+                }
+
+                if (cityLanding)
+                {
+                    foreach (var hull in hulls)
+                    {
+                        if (!LuaMBlockedCityLanding(hull, destination))
+                            continue;
+
+                        if (descent != null)
+                            descent.Velocity = 0f;
+                        LuaMRefuseDescent(grid);
+                        return false;
+                    }
+                }
+            }
+            // LuaM-end
+
+            plans.Add((convoyMap, destination, destZMap.Depth, cityLanding)); // LuaM
         }
 
-        foreach (var (convoyMap, destination, depth) in plans)
+        foreach (var (convoyMap, destination, depth, cityLanding) in plans)
         {
             var movedGrids = CollectGridsOnMap(convoyMap);
             MoveGridSetToMap(movedGrids, destination, up ? 1 : -1, depth);
@@ -949,7 +1021,15 @@ public sealed partial class CEZLevelsSystem
                 // LuaM-end
 
                 // Landing on a grid causes an explosion. Don't do that.
+                // LuaM-start
+                if (!up && LuaMTryBreakFallingDebris(gridUid, destination))
+                    continue;
+
+                if (cityLanding)
+                    continue;
+
                 _shuttle.Smimsh(gridUid, explodeGrids: true, ignoredGrids: movedGrids);
+                // LuaM-end
                 WgClearLandingObstacles(gridUid, clearance: WGSetDownClearance, grownOnly: true); // WOLFGATE(Planets): a hull that sets down breaks the trees and rocks it would rest against
                 WgBreakLandedContacts(gridUid); // WOLFGATE(Planets): whatever else the hull came down wedged on goes too, however it got there
             }
@@ -961,6 +1041,28 @@ public sealed partial class CEZLevelsSystem
         QueueAllViewerUpdates();
         return true;
     }
+
+    // LuaM-start
+    private bool LuaMBlockedCityLanding(EntityUid hull, EntityUid plane)
+    {
+        if (!TryComp<MapGridComponent>(hull, out var grid))
+            return false;
+
+        var bounds = _transform.GetWorldMatrix(hull).TransformBox(grid.LocalAABB);
+        var contacts = new List<Entity<MapGridComponent>>();
+        _map.FindGridsIntersecting(plane, bounds, ref contacts, approx: false, includeMap: true);
+        foreach (var contact in contacts)
+        {
+            if (contact.Owner != plane && !HasComp<WGPlanetCityGridComponent>(contact.Owner))
+                return true;
+
+            if (_wgLandingSurvey.ObstacleUnder((hull, grid), contact))
+                return true;
+        }
+
+        return false;
+    }
+    // LuaM-end
 
     private EntityUid CreateTransitMap(EntityUid lowerMap, EntityUid upperMap, EntityUid primaryGrid)
     {

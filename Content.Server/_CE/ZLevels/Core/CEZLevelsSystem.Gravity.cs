@@ -6,6 +6,7 @@
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Gravity;
+using Content.Server._LuaM.Planets; // LuaM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared.Gravity;
@@ -18,6 +19,62 @@ namespace Content.Server._CE.ZLevels.Core;
 
 public sealed partial class CEZLevelsSystem
 {
+    // LuaM-start
+    [Dependency] private EntityLookupSystem _luamDebrisLookup = default!;
+    [Dependency] private Content.Shared.Damage.DamageableSystem _luamDebrisDamage = default!;
+    [Dependency] private Content.Shared.Light.EntitySystems.SharedRoofSystem _luamLandingRoofs = default!;
+
+    private void LuaMOnFallingDebrisSplit(ref PostGridSplitEvent args)
+    {
+        if (HasComp<CEZGridFallerComponent>(args.OldGrid))
+            EnsureComp<LuaMFallingGridFragmentComponent>(args.Grid);
+    }
+
+    private bool LuaMTryBreakFallingDebris(EntityUid uid, EntityUid destination)
+    {
+        if (!HasComp<LuaMFallingGridFragmentComponent>(uid)
+            || !TryComp<MapGridComponent>(uid, out var grid)
+            || !TryComp<MapComponent>(destination, out var map)
+            || !HasGroundUnderFootprint((uid, grid), destination) && !LuaMHullOverGrids(uid, destination, cityFloorsOnly: true))
+            return false;
+
+        var children = Transform(uid).ChildEnumerator;
+        while (children.MoveNext(out var child))
+        {
+            if (HasComp<Content.Shared.Mobs.Components.MobStateComponent>(child))
+                return false;
+        }
+
+        var count = 0;
+        var tiles = _map.GetAllTiles(uid, grid);
+        while (tiles.MoveNext(out _))
+        {
+            if (++count > 4)
+                return false;
+        }
+
+        var hit = new HashSet<EntityUid>();
+        foreach (var tile in _map.GetAllTiles(uid, grid))
+        {
+            var center = _map.GridTileToWorldPos(uid, grid, tile.GridIndices);
+            foreach (var target in _luamDebrisLookup.GetEntitiesInRange(new Robust.Shared.Map.MapCoordinates(center, map.MapId), 0.55f))
+            {
+                if (target == uid || Transform(target).GridUid == uid || HasComp<MapGridComponent>(target)
+                    || !TryComp<Content.Shared.Damage.DamageableComponent>(target, out var damageable) || !hit.Add(target))
+                    continue;
+
+                var damage = new Content.Shared.Damage.DamageSpecifier();
+                var damageType = damageable.Damage.DamageDict.ContainsKey("Structural") ? "Structural" : "Blunt";
+                damage.DamageDict[damageType] = 12;
+                _luamDebrisDamage.TryChangeDamage(target, damage, damageable: damageable, origin: uid, canSever: false);
+            }
+        }
+
+        QueueDel(uid);
+        return true;
+    }
+    // LuaM-end
+
     [Dependency] private ExplosionSystem _explosion = default!;
     [Dependency] private GravitySystem _grav = default!;
 
@@ -366,7 +423,8 @@ public sealed partial class CEZLevelsSystem
             }
 
             // Slow down when approaching terrain so people under you got some time to move.
-            if (faller.Velocity > 0f && ConvoyBlockedByPlane(convoy[0], groundMapBelow))
+            if (faller.Velocity > 0f && (ConvoyBlockedByPlane(convoy[0], groundMapBelow)
+                || progress <= SettleZone && LuaMHasCityLandingSurface(grid, groundMapBelow))) // LuaM
             {
                 var cap = MathF.Max(TouchdownSpeed, progress * ApproachGain);
                 if (faller.Velocity > cap)
@@ -430,7 +488,8 @@ public sealed partial class CEZLevelsSystem
             // WOLFGATE(Planets) START: planetary landings can clear, land hard, break up or skid instead of only crashing.
             // if (TryComp<MapGridComponent>(landedUid, out var landedGrid) && TryComp<CEZGridFallerComponent>(landedUid, out var landedFaller))
             //     CrashGrid((landedUid, landedGrid, landedFaller));
-            if (!TryComp<MapGridComponent>(landedUid, out var landedGrid) || !TryComp<CEZGridFallerComponent>(landedUid, out var landedFaller))
+            if (EntityManager.IsQueuedForDeletion(landedUid) // LuaM
+                || !TryComp<MapGridComponent>(landedUid, out var landedGrid) || !TryComp<CEZGridFallerComponent>(landedUid, out var landedFaller))
                 continue;
 
             WgClearLandingObstacles(landedUid); // WOLFGATE(Planets): leave clearance around planetary impact wrecks.
@@ -625,7 +684,9 @@ public sealed partial class CEZLevelsSystem
         {
             if (Transform(member).MapUid is { } memberMap
                 && TryComp<MapGridComponent>(member, out var memberGrid)
-                && HasGroundUnderFootprint((member, memberGrid), memberMap))
+                && (HasGroundUnderFootprint((member, memberGrid), memberMap)
+                    || HasComp<Content.Shared._WG.Planets.WGPlanetLayerComponent>(memberMap)
+                    && LuaMHasCityLandingSurface(member, memberMap))) // LuaM
             {
                 return true;
             }

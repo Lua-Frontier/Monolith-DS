@@ -514,7 +514,7 @@ public sealed partial class WGPlanetPoiSystem
         var siteTiles = new HashSet<Vector2i>();
         // A floor is under cover wherever any level above it has a tile: the separate grids of the upper levels don't
         // roof what is below them the way a planet's own layers do.
-        var tilesByDepth = levels.ToDictionary(level => level.Depth, level => LevelTiles(level.Grid));
+        var tilesByDepth = levels.ToDictionary(level => level.Depth, level => LuaMOpaqueLevelTiles(level.Grid)); // LuaM
         var floors = new List<CityFloor>();
         foreach (var level in levels.OrderBy(level => level.Depth))
         {
@@ -782,4 +782,18 @@ public sealed partial class WGPlanetPoiSystem
 
         return roofs;
     }
+
+    // LuaM-start
+    private HashSet<Vector2i> LuaMOpaqueLevelTiles(Entity<MapGridComponent> grid)
+    {
+        var result = new HashSet<Vector2i>();
+        foreach (var tile in _maps.GetAllTiles(grid.Owner, grid.Comp))
+        {
+            if (_tiles[tile.Tile.TypeId] is ContentTileDefinition { Transparent: false, MapAtmosphere: false })
+                result.Add(tile.GridIndices);
+        }
+
+        return result;
+    }
+    // LuaM-end
 }

@@ -478,7 +478,11 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
         {
             // camera shake
             CameraShake(iterationIntensity.Count * 4f, pos, queued.TotalIntensity);
+        }
 
+        var smallSound = iterationIntensity.Count < queued.Proto.SmallSoundIterationThreshold; // LuaM
+        if (!queued.Silent && (!smallSound || CanPlaySmallExplosionSound(pos))) // LuaM
+        {
             // play sound.
             // for the normal audio, we want everyone in pvs range
             // + if the bomb is big enough, people outside of it too
@@ -491,7 +495,7 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             // So actually maybe don't use Filter.Pvs at all and only use AddInRange?
             var audioRange = Math.Min(iterationIntensity.Count * 2, MaxExplosionAudioRange);
             var filter = Filter.Pvs(pos).AddInRange(pos, audioRange);
-            var sound = iterationIntensity.Count < queued.Proto.SmallSoundIterationThreshold
+            var sound = smallSound // LuaM
                 ? queued.Proto.SmallSound
                 : queued.Proto.Sound;
 
@@ -500,8 +504,8 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             // play far sound
             // far sound should play for anyone who wasn't in range of any of the effects of the bomb
             var farAudioRange = iterationIntensity.Count * 5;
-            var farFilter = Filter.Empty().AddInRange(pos, farAudioRange).RemoveInRange(pos, audioRange);
-            var farSound = iterationIntensity.Count < queued.Proto.SmallSoundIterationThreshold
+            var farFilter = Filter.Empty().AddInRange(pos, farAudioRange).RemovePlayers(filter.Recipients); // LuaM
+            var farSound = smallSound // LuaM
                 ? queued.Proto.SmallSoundFar
                 : queued.Proto.SoundFar;
 

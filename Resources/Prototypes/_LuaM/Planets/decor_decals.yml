@@ -438,24 +438,6 @@
   offset: 0,-0.25
 
 - type: decal
-  id: LuaMDecorN14DecorFloorSkeleton
-  tags: ["dirty", "planet"]
-  defaultCleanable: true
-  sprite:
-    sprite: _Nuclear14/Structures/Decoration/world.rsi
-    state: skeleton
-  offset: 0,-0.25
-
-- type: decal
-  id: LuaMDecorN14DecorFloorSkeletonOver
-  tags: ["dirty", "planet"]
-  defaultCleanable: true
-  sprite:
-    sprite: _Nuclear14/Structures/Decoration/world.rsi
-    state: skeleton
-  offset: 0,-0.25
-
-- type: decal
   id: LuaMDecorN14Rails
   tags: ["dirty", "planet"]
   sprite:
@@ -501,3 +483,57 @@
   sprite:
     sprite: Objects/Misc/fleshkudzu.rsi
     state: kudzu_11
+
+- type: decal
+  id: LuaMDecorN14DecorFloorTrashbags1
+  tags: ["dirty", "planet"]
+  defaultCleanable: true
+  sprite:
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    state: trashbags_1
+  offset: 0,-0.25
+
+- type: decal
+  id: LuaMDecorN14DecorFloorTrashbags2
+  tags: ["dirty", "planet"]
+  defaultCleanable: true
+  sprite:
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    state: trashbags_2
+  offset: 0,-0.25
+
+- type: decal
+  id: LuaMDecorN14DecorFloorTrashbags3
+  tags: ["dirty", "planet"]
+  defaultCleanable: true
+  sprite:
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    state: trashbags_3
+  offset: 0,-0.25
+
+- type: decal
+  id: LuaMDecorN14DecorFloorTrashbags4
+  tags: ["dirty", "planet"]
+  defaultCleanable: true
+  sprite:
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    state: trashbags_4
+  offset: 0,-0.25
+
+- type: decal
+  id: LuaMDecorN14DecorFloorTrashbags5
+  tags: ["dirty", "planet"]
+  defaultCleanable: true
+  sprite:
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    state: trashbags_5
+  offset: 0,-0.25
+
+- type: decal
+  id: LuaMDecorN14DecorFloorTrashbags6
+  tags: ["dirty", "planet"]
+  defaultCleanable: true
+  sprite:
+    sprite: _Nuclear14/Structures/Decoration/world.rsi
+    state: trashbags_6
+  offset: 0,-0.25

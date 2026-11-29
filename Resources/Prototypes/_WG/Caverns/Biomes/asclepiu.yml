@@ -100,11 +100,6 @@
     tile: WGCavernFloorFlowstone
     threshold: 0.36
     noise: { seed: 117, noiseType: OpenSimplex2, fractalType: FBm, octaves: 2, frequency: 0.025 }
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
-    allowedTiles: [FloorPlanetDirt, WGCavernFloorFlowstone]
-    decals: [LuaMFloraCobweb1, LuaMFloraCobweb2]
-    threshold: 0.98
-    noise: { seed: 301, noiseType: OpenSimplex2, frequency: 1 }
   - !type:BiomeEntityLayer
     allowedTiles: [FloorPlanetDirt, WGCavernFloorFlowstone]
     entities: [WGCavernGlowworms]
@@ -219,11 +214,6 @@
     decals: [LuaMFloraGoonMushrooms, LuaMFloraGoonMushroomsType3, LuaMFloraGoonMushroomsType5]
     threshold: 0.96
     noise: { seed: 444, noiseType: OpenSimplex2, frequency: 1 }
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
-    allowedTiles: [FloorPlanetDirt, WGCavernFloorCaveSoil]
-    decals: [LuaMFloraCobweb1, LuaMFloraCobweb2]
-    threshold: 0.95
-    noise: { seed: 445, noiseType: OpenSimplex2, frequency: 1 }
   - !type:BiomeEntityLayer
     allowedTiles: [FloorPlanetDirt, WGCavernFloorCaveSoil]
     entities: [SpiderWeb]
