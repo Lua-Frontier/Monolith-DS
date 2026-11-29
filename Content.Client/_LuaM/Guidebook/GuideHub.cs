@@ -105,7 +105,6 @@ public sealed class GuideHub : BoxContainer, IDocumentTag
         ["ColossusEventPreFracture"] = "compass",
         ["ColossusEventMonolithFragments"] = "asteroid",
         ["LuaMMonolithWreck"] = "station",
-        ["ColossusEventPlanetoids"] = "expedition",
         ["ColossusEventSalvage"] = "repair",
         ["ColossusEventADSFleet"] = "fleet",
         ["ColossusEventAsakimShips"] = "combat",

@@ -14,7 +14,8 @@
       color: "#1eff00"
       shader: unshaded
   - type: ShipyardVoucher
-    tier: 2 # LuaM
+    # tier: 2 # LuaM
+    tierName: Commander # LuaM: separate tier, not counted in the Vanguard's T2 pool
     destroyOnEmpty: false
     cooldown: 3600 # one hour
     consoleType: BlackMarket

@@ -14,6 +14,7 @@
     - CableCoil
   - type: Stack
     stackType: Cable
+  - type: StackMagnet # LuaM: loose coils pull in coils of the same kind
   - type: Sprite
     sprite: Objects/Tools/cable-coils.rsi
   - type: Item

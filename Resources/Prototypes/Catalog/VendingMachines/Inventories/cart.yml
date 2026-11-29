@@ -10,7 +10,7 @@
     Paper: 10
     Envelope: 10
     HandLabeler: 2
-    EncryptionKeyCargo: 2
+#    EncryptionKeyCargo: 2 # LuaM: no supply key
     EncryptionKeyEngineering: 2
     EncryptionKeyMedical: 2
     EncryptionKeyScience: 2

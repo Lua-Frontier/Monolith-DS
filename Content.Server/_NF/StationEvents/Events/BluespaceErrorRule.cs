@@ -26,6 +26,7 @@ using Content.Server._Mono.Store;
 using Newtonsoft.Json;
 using Robust.Server.Physics; // LuaM
 // LuaM-start
+using Content.Server._LuaM.Maps;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -63,6 +64,8 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     // LuaM-start
     [Dependency] private ProfManager _prof = default!;
     [Dependency] private IResourceManager _resources = default!;
+    [Dependency] private DockingSystem _docking = default!;
+    [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!;
 
     // -- Конец события растянут по тикам: оценка грида, его удаление, затем удаление карт
     private sealed class EndWork(EntityUid rule, BluespaceErrorRuleComponent component)
@@ -162,7 +165,14 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         if (!component.PendingSpawns.TryPeek(out var pending))
             return;
 
-        if (pending.Spawned is { } loaded)
+        if (pending.PreInitMap is { } preInitMap)
+        {
+            FinishGridSpawn(pending, preInitMap);
+            if (pending.Spawned is not { } warped || TerminatingOrDeleted(warped)
+                || !NeedsAppraisal(uid, component) && !component.ExtendIfPopulated)
+                component.PendingSpawns.Dequeue();
+        }
+        else if (pending.Spawned is { } loaded)
         {
             component.PendingSpawns.Dequeue();
             if (!TerminatingOrDeleted(loaded))
@@ -183,8 +193,8 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
                 return;
             }
 
-            if (SpawnFromGroup(uid, component, pending, mapId, out var spawned)
-                && (NeedsAppraisal(uid, component) || component.ExtendIfPopulated))
+            if (SpawnFromGroup(uid, component, pending, out var spawned)
+                && (pending.PreInitMap != null || NeedsAppraisal(uid, component) || component.ExtendIfPopulated))
                 pending.Spawned = spawned;
             else
                 component.PendingSpawns.Dequeue();
@@ -219,8 +229,31 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         DeleteMaps(work);
     }
 
+    private void FinishGridSpawn(PendingBluespaceSpawn pending, EntityUid preInitMap)
+    {
+        pending.PreInitMap = null;
+
+        if (pending.Spawned is { } grid && !TerminatingOrDeleted(grid) && !TerminatingOrDeleted(preInitMap))
+        {
+            using (_prof.Group("Bluespace init grid"))
+                _mapSystem.InitializeMap(preInitMap);
+
+            if (HasComp<ShuttleComponent>(grid))
+                _shuttle.TryFTLProximity(grid, pending.SpawnCoords);
+        }
+
+        // -- Если прыжок не удался, грид остаётся на этой карте и удаляется вместе с ней, как раньше со SpawnMap
+        _gradualMapDeletion.QueueDelete(preInitMap);
+    }
+
     private void FinishSpawning(BluespaceErrorRuleComponent component)
     {
+        foreach (var pending in component.PendingSpawns)
+        {
+            if (pending.PreInitMap is { } preInitMap)
+                _gradualMapDeletion.QueueDelete(preInitMap);
+        }
+
         component.PendingSpawns.Clear();
         if (component.SpawnMap is { } mapId && _mapSystem.MapExists(mapId))
             _map.DeleteMap(mapId);
@@ -266,7 +299,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
             component.StartingValue += _pricing.AppraiseGrid(spawned);
     }
 
-    private bool SpawnFromGroup(EntityUid uid, BluespaceErrorRuleComponent component, PendingBluespaceSpawn pending, MapId mapId, out EntityUid spawned)
+    private bool SpawnFromGroup(EntityUid uid, BluespaceErrorRuleComponent component, PendingBluespaceSpawn pending, out EntityUid spawned)
     {
         var group = pending.Group;
         var i = pending.Index;
@@ -288,7 +321,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
             case BluespaceGridSpawnGroup grid:
                 var parsed = pending.Parsed;
                 pending.Parsed = null;
-                if (pending.Path is not { } path || !TryGridSpawn(spawnCoords, uid, mapId, path, parsed, grid, out spawned))
+                if (pending.Path is not { } path || !TryGridSpawn(spawnCoords, uid, pending, path, parsed, grid, out spawned))
                 {
                     spawned = EntityUid.Invalid;
                     return false;
@@ -388,10 +421,12 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     }
 
     // LuaM-start: the path is picked in Started, the file may already be parsed in the background
-    private bool TryGridSpawn(EntityCoordinates spawnCoords, EntityUid stationUid, MapId mapId, ResPath path, MappingDataNode? parsed, BluespaceGridSpawnGroup group, out EntityUid spawned)
+    // -- Грид грузится на карту без map init, а инициализация и прыжок к сектору идут следующим тиком (FinishGridSpawn)
+    private bool TryGridSpawn(EntityCoordinates spawnCoords, EntityUid stationUid, PendingBluespaceSpawn pending, ResPath path, MappingDataNode? parsed, BluespaceGridSpawnGroup group, out EntityUid spawned)
     {
         spawned = EntityUid.Invalid;
 
+        var preInitMap = _mapSystem.CreateMap(out var mapId, runMapInit: false);
         Entity<MapGridComponent>? ent = null;
         using (_prof.Group("Bluespace load grid"))
         {
@@ -421,11 +456,12 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         if (ent == null)
         {
             Log.Error($"Error loading gridspawn for {ToPrettyString(stationUid)} / {path}");
+            Del(preInitMap);
             return false;
         }
 
-        if (HasComp<ShuttleComponent>(ent.Value))
-            _shuttle.TryFTLProximity(ent.Value.Owner, spawnCoords);
+        pending.PreInitMap = preInitMap;
+        pending.SpawnCoords = spawnCoords;
 
         if (group.NameGrid)
             _metadata.SetEntityName(ent.Value, path.FilenameWithoutExtension);
@@ -442,6 +478,15 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         // LuaM-start: grids still waiting for their starting appraisal are appraised now, otherwise the integrity check divides by an incomplete value
         foreach (var pending in component.PendingSpawns)
         {
+            // -- Грид, не успевший прыгнуть к сектору, удаляется вместе со своей картой в FinishSpawning
+            if (pending.PreInitMap != null)
+            {
+                if (pending.Spawned is { } notWarped)
+                    component.GridsUid.Remove(notWarped);
+
+                continue;
+            }
+
             if (pending.Spawned is { } spawned && !TerminatingOrDeleted(spawned))
                 AppraiseStart(uid, component, spawned);
         }
@@ -559,8 +604,15 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         }
 
         // Deletion has to happen before grid traversal re-parents players.
+        // -- Грид уходит на карту на паузе, как при FTL, и разбирается там по частям за несколько тиков
         using (_prof.Group("Bluespace end delete"))
-            Del(gridUid);
+        {
+            _docking.UndockDocks(gridUid);
+            var deletionMap = _mapSystem.CreateMap();
+            _mapSystem.SetPaused(deletionMap, true);
+            _transform.SetCoordinates(gridUid, new EntityCoordinates(deletionMap, Vector2.Zero));
+            _gradualMapDeletion.QueueDelete(deletionMap);
+        }
 
         foreach (var mob in playerMobs)
         {

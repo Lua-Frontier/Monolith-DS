@@ -117,6 +117,7 @@
   id: NearbyShuttleTargets
   query:
   - !type:NearbyNpcTargetsQuery
+    range: 3000 # LuaM: aggro range of every shuttle AI, 4000 > 3000
     blacklist:
       tags:
       - ShuttleAIIgnore

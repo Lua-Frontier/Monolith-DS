@@ -80,7 +80,7 @@
     containers:
       key_slots:
       - EncryptionKeyCommon
-      - EncryptionKeyCargo
+#      - EncryptionKeyCargo # LuaM: no supply key
       - EncryptionKeyEngineering
       - EncryptionKeyMedical
       - EncryptionKeyScience
@@ -107,8 +107,8 @@
   components:
   - type: ContainerFill
     containers:
-      key_slots:
-      - EncryptionKeyCargo
+      key_slots: [] # LuaM: no supply key
+#      - EncryptionKeyCargo
 
 - type: entity
   parent: TelecomServer

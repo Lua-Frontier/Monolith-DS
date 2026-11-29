@@ -94,6 +94,13 @@
         Structural: 35
     armorPenetration: -0.1
   - type: ExplodeOnTrigger
+  # LuaM-start: weak concussion, 5% of the full strength at the epicenter, a series stacks up to 40%
+  - type: ConcussiveExplosive
+    minPower: 1
+    powerMultiplier: 0.05
+    stackCap: 0.4
+    minStrength: 0.01
+  # LuaM-end
   - type: Explosive
     explosionType: Default
     maxIntensity: 0.1

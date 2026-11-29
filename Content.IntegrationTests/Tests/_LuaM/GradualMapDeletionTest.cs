@@ -80,4 +80,49 @@ public sealed class GradualMapDeletionTest
 
         await pair.CleanReturnAsync();
     }
+
+    [Test]
+    public async Task GridIsTakenApartOverSeveralTicks()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var testMap = await pair.CreateTestMap();
+
+        var map = testMap.MapUid;
+        var grid = testMap.Grid.Owner;
+        var children = new List<EntityUid>();
+
+        await server.WaitAssertion(() =>
+        {
+            server.CfgMan.SetCVar(PerformanceCVars.MapDeletionBudgetMs, 0.001f);
+            for (var i = 0; i < 200; i++)
+            {
+                children.Add(entities.SpawnEntity(null, new EntityCoordinates(grid, 0.5f, 0.5f)));
+            }
+
+            entities.System<GradualMapDeletionSystem>().QueueDelete(map);
+        });
+
+        await pair.RunTicksSync(5);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.EntityExists(grid));
+            Assert.That(children.Count(entities.EntityExists), Is.InRange(1, children.Count - 1));
+        });
+
+        await pair.RunTicksSync(300);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.EntityExists(map), Is.False);
+            Assert.That(entities.EntityExists(grid), Is.False);
+            Assert.That(children.Any(entities.EntityExists), Is.False);
+
+            server.CfgMan.SetCVar(PerformanceCVars.MapDeletionBudgetMs, PerformanceCVars.MapDeletionBudgetMs.DefaultValue);
+        });
+
+        await pair.CleanReturnAsync();
+    }
 }

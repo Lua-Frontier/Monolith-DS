@@ -15,12 +15,7 @@
     back:
     - EncryptionKeyMedical
 
-- type: loadout
-  id: ContractorEncryptionKeyCargo
-  price: 150 # Mono # LuaM: 0 > 150
-  storage:
-    back:
-    - EncryptionKeyCargo
+# LuaM: ContractorEncryptionKeyCargo removed, no supply key
 
 - type: loadout
   id: ContractorEncryptionKeyEngineering

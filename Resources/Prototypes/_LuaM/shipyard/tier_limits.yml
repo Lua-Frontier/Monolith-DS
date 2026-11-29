@@ -1,0 +1,12 @@
+# Shared limits of active vessels per voucher tier, counted for every faction separately.
+# For tiered vessels these replace the limit of each vessel (except during Hyperwar).
+- type: vesselTierLimits
+  id: Default
+  limits:
+    1: 6
+    2: 3
+    3: 2
+    4: 1
+  # Separate tiers, counted apart from the numbered ones
+  named:
+    Commander: 1 # Centipede from the Vanguard commander's voucher

@@ -1,7 +1,3 @@
-station-event-bluespace-dungeon-start-announcement = Обнаружены сигнатуры крупного приближающегося планетоида. Исследуйте его с осторожностью: за полученный ущерб и гибель экипажа отвечаете вы сами.
-station-event-bluespace-dungeon-warning-announcement = На планетоиде обнаружена блюспейс-нестабильность, до его предполагаемого ухода из сектора пять минут.
-station-event-bluespace-dungeon-end-announcement = Обнаружена критическая блюспейс-нестабильность, планетоид покинул сектор.
-
 station-event-bluespace-scrap-start-announcement = В блюспейс-коридорах бушуют штормы, вскоре ожидается прибытие обломков. Разбитые корабли — законная цель для утилизации.
 station-event-bluespace-scrap-warning-announcement = На обломках обнаружена блюспейс-нестабильность, до их ожидаемого ухода из сектора пять минут.
 station-event-bluespace-scrap-end-announcement = Обнаружена критическая блюспейс-нестабильность, обломки после шторма покинули сектор.

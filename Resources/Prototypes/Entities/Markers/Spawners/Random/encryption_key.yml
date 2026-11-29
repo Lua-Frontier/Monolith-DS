@@ -22,6 +22,6 @@
         - EncryptionKeyScience
         - EncryptionKeyService
         - EncryptionKeyMedical
-        - EncryptionKeyCargo
+#        - EncryptionKeyCargo # LuaM: no supply key
       chance: 0.9
       offset: 0.0

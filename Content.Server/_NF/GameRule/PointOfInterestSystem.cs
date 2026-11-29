@@ -33,6 +33,15 @@ public sealed partial class PointOfInterestSystem : EntitySystem
 
     private List<Vector2> _stationCoords = new();
 
+    // LuaM-start
+    /// <summary>
+    /// Spawned coordinates of the POIs with a separation group, with their separation distance.
+    /// </summary>
+    private readonly Dictionary<string, List<(Vector2 Coords, float Distance)>> _separatedCoords = new();
+
+    private const int SeparationPlacementRetries = 1000;
+    // LuaM-end
+
     public override void Initialize()
     {
         base.Initialize();
@@ -43,6 +52,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
         _stationCoords.Clear();
+        _separatedCoords.Clear(); // LuaM
     }
 
     private void AddStationCoordsToSet(Vector2 coords)
@@ -125,7 +135,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             if (marketsAdded >= marketCount)
                 break;
 
-            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance);
+            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // LuaM: proto
             Log.Info($"pre-offset coords for {proto.Name}: {offset.X}, {offset.Y}");
             var coords = new Vector2(offset.X + proto.PositionX, offset.Y + proto.PositionY);
             Log.Info($"post-offset coords for {proto.Name}: {coords.X}, {coords.Y}");
@@ -163,7 +173,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             if (optionalsAdded >= optionalCount)
                 break;
 
-            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance);
+            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // LuaM: proto
             Log.Info($"pre-offset coords for {proto.Name}: {offset.X}, {offset.Y}");
             var coords = new Vector2(offset.X + proto.PositionX, offset.Y + proto.PositionY);
             Log.Info($"post-offset coords for {proto.Name}: {coords.X}, {coords.Y}");
@@ -195,7 +205,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             if (proto.SpawnGamePreset.Length > 0 && !proto.SpawnGamePreset.Contains(currentPreset))
                 continue;
 
-            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance);
+            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // LuaM: proto
             Log.Info($"pre-offset coords for {proto.Name}: {offset.X}, {offset.Y}");
             var coords = new Vector2(offset.X + proto.PositionX, offset.Y + proto.PositionY);
             Log.Info($"post-offset coords for {proto.Name}: {coords.X}, {coords.Y}");
@@ -236,7 +246,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
                 var chance = _random.NextFloat(0, 1);
                 if (chance <= proto.SpawnChance)
                 {
-                    var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance);
+                    var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // LuaM: proto
                     Log.Info($"pre-offset coords for {proto.Name}: {offset.X}, {offset.Y}");
                     var coords = new Vector2(offset.X + proto.PositionX, offset.Y + proto.PositionY);
                     Log.Info($"post-offset coords for {proto.Name}: {coords.X}, {coords.Y}");
@@ -260,6 +270,16 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             return false;
         gridUid = loadedGrid.Value;
         List<EntityUid> gridList = [loadedGrid.Value];
+
+        // LuaM-start
+        if (proto.SeparationGroup is { } separationGroup)
+        {
+            if (!_separatedCoords.TryGetValue(separationGroup, out var separated))
+                _separatedCoords[separationGroup] = separated = new();
+
+            separated.Add((offset, proto.SeparationDistance));
+        }
+        // LuaM-end
 
         string stationName = string.IsNullOrEmpty(overrideName) ? proto.Name : overrideName;
 
@@ -286,10 +306,19 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         return true;
     }
 
-    private Vector2 GetRandomPOICoord(float unscaledMinRange, float unscaledMaxRange)
+    private Vector2 GetRandomPOICoord(float unscaledMinRange, float unscaledMaxRange, PointOfInterestPrototype? proto = null) // LuaM: proto
     {
         int numRetries = int.Max(_cfg.GetCVar(NFCCVars.POIPlacementRetries), 0);
         float minDistance = float.Max(_cfg.GetCVar(NFCCVars.MinPOIDistance), 0); // Constant at the end to avoid NaN weirdness
+
+        // LuaM-start
+        if (proto?.SeparationGroup is not null
+            && _separatedCoords.TryGetValue(proto.SeparationGroup, out var separated)
+            && separated.Count > 0)
+        {
+            return GetSeparatedPOICoord(unscaledMinRange, unscaledMaxRange, proto, separated, minDistance);
+        }
+        // LuaM-end
 
         Vector2 coords = _random.NextVector2(unscaledMinRange, unscaledMaxRange);
         for (int i = 0; i < numRetries; i++)
@@ -314,4 +343,61 @@ public sealed partial class PointOfInterestSystem : EntitySystem
 
         return coords;
     }
+
+    // LuaM-start
+    /// <summary>
+    /// Picks a position that is never closer than the separation distance to the POIs of the same separation group.
+    /// The usual minimum POI distance is kept when possible.
+    /// </summary>
+    private Vector2 GetSeparatedPOICoord(
+        float unscaledMinRange,
+        float unscaledMaxRange,
+        PointOfInterestPrototype proto,
+        List<(Vector2 Coords, float Distance)> separated,
+        float minDistance)
+    {
+        var positionOffset = new Vector2(proto.PositionX, proto.PositionY);
+        Vector2? fallback = null;
+
+        for (var i = 0; i < SeparationPlacementRetries; i++)
+        {
+            var coords = _random.NextVector2(unscaledMinRange, unscaledMaxRange);
+            var position = coords + positionOffset;
+
+            var separatedEnough = true;
+            foreach (var (otherCoords, otherDistance) in separated)
+            {
+                if (Vector2.Distance(otherCoords, position) < MathF.Max(proto.SeparationDistance, otherDistance))
+                {
+                    separatedEnough = false;
+                    break;
+                }
+            }
+
+            if (!separatedEnough)
+                continue;
+
+            var farFromStations = true;
+            foreach (var station in _stationCoords)
+            {
+                if (Vector2.Distance(station, position) < minDistance)
+                {
+                    farFromStations = false;
+                    break;
+                }
+            }
+
+            if (farFromStations)
+                return coords;
+
+            fallback ??= coords;
+        }
+
+        if (fallback is { } fallbackCoords)
+            return fallbackCoords;
+
+        Log.Error($"Could not place {proto.ID} at least {proto.SeparationDistance} m away from the other POIs of separation group {proto.SeparationGroup}");
+        return _random.NextVector2(unscaledMinRange, unscaledMaxRange);
+    }
+    // LuaM-end
 }
