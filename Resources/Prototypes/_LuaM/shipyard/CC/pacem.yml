@@ -8,7 +8,7 @@
   parent: BaseVessel
   name: vessel-pacem-name
   description: vessel-pacem-desc
-  price: 130000
+  price: 110500
   purchasable: false
   category: Medium
   group: Sr

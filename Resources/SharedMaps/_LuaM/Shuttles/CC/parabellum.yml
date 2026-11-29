@@ -1700,8 +1700,6 @@ entities:
       deviceLists:
       - 60
       - 43
-      configurators:
-      - invalid
   - uid: 288
     components:
     - type: Transform
@@ -2236,8 +2234,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 43
-      configurators:
-      - invalid
     - type: AtmosPipeLayers
       pipeLayer: Secondary
     - type: AtmosPipeColor
@@ -2291,8 +2287,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 43
-      configurators:
-      - invalid
     - type: Construction
       step: 1
       edge: 0
