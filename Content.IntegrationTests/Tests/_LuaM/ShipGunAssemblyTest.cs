@@ -52,6 +52,24 @@ public sealed class ShipGunAssemblyTest : InteractionTest
     }
 
     [Test]
+    public async Task AssembleEchidna()
+    {
+        await SpawnTarget("LuaMShipGunFrameHeavyArtillery");
+        await Interact(Wrench);
+        AssertAnchored();
+
+        await InteractUsing("LuaMShipGunBarrelEchidna");
+        AssertPrototype("LuaMShipGunUnfinishedEchidna");
+
+        await Interact("LuaMShipGunChargerMk4", Module);
+        await InteractUsing(Plasteel, 10);
+        await InteractUsing(CableHv, 10);
+        await Interact(Screw, Weld);
+
+        await AssertWeaponStays("WeaponTurretEchidna");
+    }
+
+    [Test]
     public async Task AssembleMovableTarnyx()
     {
         await SpawnTarget("LuaMShipGunFrameArtillery");

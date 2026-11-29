@@ -1,0 +1,14 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Cut from echidna.rsi (recolor of kargil.rsi by zeranov in the palette of hydra.rsi by kyres1)",
+    "size": {
+        "x": 128,
+        "y": 128
+    },
+    "states": [
+        {
+            "name": "icon"
+        }
+    ]
+}

@@ -45,6 +45,7 @@
   - LuaMShipGunBarrelBofors
   - LuaMShipGunBarrelCyrexa
   - LuaMShipGunBarrelLongbow
+  - LuaMShipGunBarrelEchidna
   technologyPrerequisites:
   - LuaMShipGunAssemblyPdvBasic
   position: 14, 6
@@ -195,6 +196,7 @@
   - LuaMShipGunFrameHeavyArtillery
   - LuaMShipGunBarrelBofors
   - LuaMShipGunBarrelCyrexa
+  - LuaMShipGunBarrelEchidna
   technologyPrerequisites:
   - LuaMShipGunAssemblyUsspBasic
   position: 14, 6

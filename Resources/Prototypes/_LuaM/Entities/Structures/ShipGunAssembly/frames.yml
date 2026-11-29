@@ -92,7 +92,7 @@
   parent: LuaMShipGunFrameBase
   id: LuaMShipGunFrameHeavyArtillery
   name: heavy artillery mount
-  description: "Base of a ship weapon. Anchor it, then insert one of the fitting parts: Bofors barrel, Cyrexa barrel x2, Kargil barrel, AK820 barrel x2, Hades barrel x2, Longbow barrel x2, R-300 barrel, Hydra barrel x3, Leviathan barrel."
+  description: "Base of a ship weapon. Anchor it, then insert one of the fitting parts: Bofors barrel, Cyrexa barrel x2, Kargil barrel, AK820 barrel x2, Hades barrel x2, Longbow barrel x2, R-300 barrel, Hydra barrel x3, Echidna barrel, Leviathan barrel."
   components:
   - type: Sprite
     sprite: _LuaM/Structures/ShipGunAssembly/frame_heavy_artillery.rsi
