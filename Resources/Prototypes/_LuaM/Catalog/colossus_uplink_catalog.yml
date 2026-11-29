@@ -106,18 +106,6 @@
   categories: [ UplinkColossusAmmo ]
 
 - type: listing
-  id: UplinkColossus18x160Ammo
-  productEntity: AmmoBoxBullet18x160mm
-  cost: { MonolithicCrystal: 2 }
-  categories: [ UplinkColossusAmmo ]
-
-- type: listing
-  id: UplinkColossus18x160HitscanAmmo
-  productEntity: AmmoBoxHitscan18x160mm
-  cost: { MonolithicCrystal: 2 }
-  categories: [ UplinkColossusAmmo ]
-
-- type: listing
   id: UplinkColossusRubberAsmgtMagazine
   productEntity: MagazineAsmgtUniversal9x19mmRubber
   cost: { MonolithicCrystal: 1 }
