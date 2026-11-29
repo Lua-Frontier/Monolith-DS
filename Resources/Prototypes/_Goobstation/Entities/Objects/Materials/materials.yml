@@ -5,6 +5,7 @@
   name: steel hex nut
   suffix: Full
   components:
+  - type: StackMagnet # LuaM: loose stacks pull in stacks of the same kind
   - type: PhysicalComposition
     materialComposition:
       Steel: 10
@@ -52,6 +53,7 @@
   name: steel screw
   suffix: Full
   components:
+  - type: StackMagnet # LuaM: loose stacks pull in stacks of the same kind
   - type: PhysicalComposition
     materialComposition:
       Steel: 10

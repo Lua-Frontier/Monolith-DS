@@ -33,6 +33,12 @@
       gridComponents:
       - type: VesselInfo
         description: "There is a time for flee, and there is a time for fight. A wise leader knows when to make the right choice. But the strike cruisers are already here, Tarkhan, so your right of choice has been revoked."
+      - type: ShipPurchaseAnnouncement # LuaM: T4, the Vanguard tells the sector about its arrival
+        message: luam-ship-purchase-announcement-saturn
+        sender: comms-console-announcement-title-rogue
+        color: "#c90a0a"
+        style: Vanguard
+        sound: /Audio/Announcements/announce.ogg
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Saturn HSS{1}'

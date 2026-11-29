@@ -129,7 +129,7 @@ public sealed partial class ConcussionSystem : EntitySystem
             if (strength < comp.MinStrength)
                 continue;
 
-            Concuss(uid, strength, comp.MaxDuration, comp.MinDuration, comp.Sound, blur: true);
+            Concuss(uid, strength, comp.MaxDuration, comp.MinDuration, comp.Sound, blur: true, comp.StackCap);
 
             if (comp.DeafRangeFraction > 0f && distance <= range * comp.DeafRangeFraction)
                 Deafen(uid, strength, comp);
@@ -174,7 +174,7 @@ public sealed partial class ConcussionSystem : EntitySystem
         }
     }
 
-    private void Concuss(EntityUid uid, float strength, TimeSpan maxDuration, TimeSpan minDuration, SoundSpecifier sound, bool blur)
+    private void Concuss(EntityUid uid, float strength, TimeSpan maxDuration, TimeSpan minDuration, SoundSpecifier sound, bool blur, float? stackCap = null)
     {
         var now = _timing.CurTime;
         var concussed = EnsureComp<ConcussedComponent>(uid);
@@ -196,7 +196,11 @@ public sealed partial class ConcussionSystem : EntitySystem
         // -- Взрыв поверх звона от вспышки включает замыление
         var newBlur = blur || (current > 0f && concussed.Blur);
 
-        var newStrength = Math.Max(current, Math.Min(strength * StackLimit, strength + current * StackFactor));
+        // -- Со своим потолком разрывы складываются целиком, пока не упрутся в него
+        var stacked = stackCap is { } cap
+            ? Math.Min(current + strength, Math.Max(cap, strength))
+            : Math.Min(strength * StackLimit, strength + current * StackFactor);
+        var newStrength = Math.Max(current, stacked);
         newStrength = Math.Min(newStrength, 1f);
         if (newStrength <= current)
         {

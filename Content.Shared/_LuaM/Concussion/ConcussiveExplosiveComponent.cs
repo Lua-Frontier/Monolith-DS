@@ -54,6 +54,13 @@ public sealed partial class ConcussiveExplosiveComponent : Component
     public float PowerMultiplier = 1f;
 
     /// <summary>
+    /// Strongest concussion a series of these blasts stacks up to, each blast adding its strength to the current one.
+    /// Null keeps the usual stacking, which ends at twice the strength of one blast.
+    /// </summary>
+    [DataField]
+    public float? StackCap;
+
+    /// <summary>
     /// Weaker concussions than this are skipped.
     /// </summary>
     [DataField]

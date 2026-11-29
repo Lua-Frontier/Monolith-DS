@@ -249,7 +249,7 @@
   - tasks:
     - !type:HTNPrimitiveTask
       operator: !type:UtilityOperator
-        proto: NearbyShuttleTargetsLongRange
+        proto: NearbyShuttleTargets # LuaM: NearbyShuttleTargetsLongRange > NearbyShuttleTargets, aggro range 8000 > 3000 like every AI
     - !type:HTNCompoundTask
       task: ShuttleAttackDroneCompoundQuake
 
@@ -279,7 +279,7 @@
       services:
       - !type:UtilityService
         id: TargetsService
-        proto: NearbyShuttleTargetsLongRange
+        proto: NearbyShuttleTargets # LuaM: NearbyShuttleTargetsLongRange > NearbyShuttleTargets
         key: Target
         coordinatesKey: TargetCoordinates
         

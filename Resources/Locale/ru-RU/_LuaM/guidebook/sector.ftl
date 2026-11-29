@@ -26,7 +26,6 @@ guide-sector-colossus-event-syndicate-shuttle = Шаттл Синдиката
 guide-sector-colossus-event-pre-fracture = Судно до Раскола
 guide-sector-colossus-event-monolith-fragments = Фрагменты Монолита
 guide-sector-lua-m-monolith-wreck = Поглощённый аванпост ДСБФ
-guide-sector-colossus-event-planetoids = Планетоиды
 guide-sector-colossus-event-salvage = Обломки кораблей
 guide-sector-colossus-event-a-d-s-fleet = Корабли АСЗ
 guide-sector-colossus-event-asakim-ships = Корабли Азакимов

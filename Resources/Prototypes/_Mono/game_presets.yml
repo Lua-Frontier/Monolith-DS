@@ -12,7 +12,7 @@
   - NFAdventure
   - BasicStationEventScheduler
   - BluespaceEventScheduler
-  - BluespaceDungeonEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
   - BluespaceSalvageEventScheduler
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
@@ -37,7 +37,7 @@
   - NFAdventure
   - BasicStationEventScheduler
   - BluespaceEventScheduler
-  - BluespaceDungeonEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
   - BluespaceSalvageEventScheduler
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
@@ -58,7 +58,7 @@
   - NFAdventure
   - BasicStationEventScheduler
   - BluespaceEventScheduler
-  - BluespaceDungeonEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
   - BluespaceSalvageEventScheduler
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
@@ -78,7 +78,7 @@
   - NFAdventure
   - BasicStationEventScheduler
   - BluespaceEventScheduler
-  - BluespaceDungeonEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
   - BluespaceSalvageEventScheduler
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
@@ -98,7 +98,7 @@
   - NFAdventure
   - BasicStationEventScheduler
   - BluespaceEventScheduler
-  - BluespaceDungeonEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
   - BluespaceSalvageEventScheduler
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
@@ -123,7 +123,7 @@
   - NFAdventure
   - BasicStationEventScheduler
   - BluespaceEventScheduler
-  - BluespaceDungeonEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
   - BluespaceSalvageEventScheduler
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
@@ -191,7 +191,7 @@
   - BasicStationEventScheduler
   - BluespaceEventScheduler
 #  - StarSystemKyphrus # LuaM: moved to the end, like in the other presets
-  - BluespaceDungeonEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
   - BluespaceSalvageEventScheduler
   - SmugglingEventScheduler
   - FrontierRoundstartVariation
@@ -217,7 +217,7 @@
   - NFAdventure
   - BasicStationEventScheduler
   - BluespaceEventScheduler
-  - BluespaceDungeonEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
   - BluespaceSalvageEventScheduler
   - SmugglingEventScheduler
   - FrontierRoundstartVariation

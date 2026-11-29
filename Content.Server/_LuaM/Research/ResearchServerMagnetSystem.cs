@@ -20,6 +20,7 @@ public sealed partial class ResearchServerMagnetSystem : EntitySystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private ResearchSystem _research = default!;
     [Dependency] private PopupSystem _popup = default!;
+    [Dependency] private ResearchDiskSystem _disk = default!;
 
     private const int MaxDisksPerScan = 15;
 
@@ -121,8 +122,9 @@ public sealed partial class ResearchServerMagnetSystem : EntitySystem
                 if (!_physicsQuery.TryComp(near, out var physics) || physics.BodyStatus != BodyStatus.OnGround)
                     continue;
 
-                _research.ModifyServerPoints(uid, disk.Points, server);
-                _popup.PopupEntity(Loc.GetString("research-server-magnet-absorbed", ("points", disk.Points)), uid);
+                var points = _disk.GetTotalPoints(near, disk);
+                _research.ModifyServerPoints(uid, points, server);
+                _popup.PopupEntity(Loc.GetString("research-server-magnet-absorbed", ("points", points)), uid);
                 QueueDel(near);
                 count++;
             }

@@ -58,7 +58,7 @@ public sealed class GuidebookArchitectureTests
             Assert.That(guides["ColossusCatalogueOres"].Text, Is.EqualTo(guides["LuaMAsteroids"].Text));
             Assert.That(guides["ColossusCatalogueObjects"].Text, Is.EqualTo(guides["LuaMWorldObjects"].Text));
             Assert.That(guides["LuaMWorldObjects"].Children, Does.Contain(new ProtoId<GuideEntryPrototype>("ColossusSiteTradeDepots")));
-            Assert.That(guides["LuaMGameModes"].Children, Does.Contain(new ProtoId<GuideEntryPrototype>("ColossusEventPlanetoids")));
+            Assert.That(guides["LuaMGameModes"].Children, Does.Contain(new ProtoId<GuideEntryPrototype>("ColossusEventSalvage")));
             Assert.That(guides["LuaMDroneLoot"].Children, Does.Contain(new ProtoId<GuideEntryPrototype>("ColossusCatalogueDrones")));
 
             foreach (var route in new[]

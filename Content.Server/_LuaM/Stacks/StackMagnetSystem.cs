@@ -12,7 +12,8 @@ using Robust.Shared.Timing;
 namespace Content.Server._LuaM.Stacks;
 
 /// <summary>
-/// Stacks of materials, ore, produce and glass shards lying loose on the floor pull in nearby stacks of the same kind,
+/// Stacks of materials, ore, produce, glass shards, cables, machine parts, floor tiles and research disks lying loose on the floor
+/// pull in nearby stacks of the same kind,
 /// so a drill, a self-harvesting plant or a broken window leaves one pile instead of hundreds of entities.
 /// </summary>
 /// <remarks>
@@ -56,6 +57,7 @@ public sealed class StackMagnetSystem : EntitySystem
 
     private EntityQuery<ConveyedComponent> _conveyedQuery;
     private EntityQuery<MaterialComponent> _materialQuery;
+    private EntityQuery<StackMagnetComponent> _magnetQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
     private EntityQuery<UnitStackComponent> _unitQuery;
     private EntityQuery<ThrownItemComponent> _thrownQuery;
@@ -67,6 +69,7 @@ public sealed class StackMagnetSystem : EntitySystem
 
         _conveyedQuery = GetEntityQuery<ConveyedComponent>();
         _materialQuery = GetEntityQuery<MaterialComponent>();
+        _magnetQuery = GetEntityQuery<StackMagnetComponent>();
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
         _unitQuery = GetEntityQuery<UnitStackComponent>();
         _thrownQuery = GetEntityQuery<ThrownItemComponent>();
@@ -263,11 +266,12 @@ public sealed class StackMagnetSystem : EntitySystem
     }
 
     /// <summary>
-    /// Materials, ore, produce and glass shards. Other stacks (cables, medicine, tiles) are left alone.
+    /// Materials, ore, produce, glass shards and stacks marked with <see cref="StackMagnetComponent"/>.
+    /// Other stacks (medicine, ammo) are left alone.
     /// </summary>
     private bool IsMagnetic(EntityUid uid)
     {
-        return _materialQuery.HasComp(uid) || _unitQuery.HasComp(uid);
+        return _materialQuery.HasComp(uid) || _unitQuery.HasComp(uid) || _magnetQuery.HasComp(uid);
     }
 
     /// <summary>

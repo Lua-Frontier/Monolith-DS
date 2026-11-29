@@ -84,6 +84,12 @@ public sealed class PendingBluespaceSpawn(IBluespaceSpawnGroup group, int index)
     public volatile bool Parsing;
     public MappingDataNode? Parsed;
     public EntityUid? Spawned;
+
+    /// <summary>
+    /// The grid was loaded onto this map without map init; it's initialized and warped in on the next tick.
+    /// </summary>
+    public EntityUid? PreInitMap;
+    public EntityCoordinates SpawnCoords;
 }
 // LuaM-end
 

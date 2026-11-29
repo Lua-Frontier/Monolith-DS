@@ -595,7 +595,7 @@ public partial class SharedBodySystem
     public (EntityUid Entity, BodyPartComponent BodyPart)? GetRootPartOrNull(EntityUid bodyId, BodyComponent? body = null)
     {
         if (!Resolve(bodyId, ref body)
-            || body.RootContainer.ContainedEntity is null)
+            || body.RootContainer?.ContainedEntity is null) // LuaM
         {
             return null;
         }
