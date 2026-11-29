@@ -3,8 +3,10 @@
 - type: vessel
   id: VSKSentinelDRG
   parent: BaseVessel
-  name: vessel-VSKSentinelDRG-name
+  name: VSK Sentinel-DRG
   description: vessel-VSKSentinelDRG-desc
+  locName: vessel-VSKSentinelDRG-name
+  locDescription: vessel-VSKSentinelDRG-desc
   price: 350000
   purchasable: false # voucher only - T2
   category: Medium
