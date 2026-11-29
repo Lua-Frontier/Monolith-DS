@@ -7,11 +7,12 @@
 
 - type: vessel
   id: Inertia
-  parent: BaseVessel
+  parent: BaseVesselVanguard # LuaM: BaseVessel > BaseVesselVanguard, label hidden like on the Motley Anne
   name: IED Interceptor Drone 'Inertia'
   description: A fighter equipped with high mobility and two RAC-30 Draupnirs for shooting down artillery fire.
+  locDescription: vessel-inertia-desc # LuaM
   limit: 6
-  price: 28897
+  price: 16100 # LuaM: 28897 > 16100, appraised at ~13967
   purchasable: false #voucher only
   category: Small
   group: Custom

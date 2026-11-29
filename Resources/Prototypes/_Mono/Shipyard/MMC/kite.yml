@@ -4,7 +4,8 @@
   parent: BaseVessel
   name: MMC-CSC Kite
   description: A lightly armored escort craft. Armed with 4 autopulsers and 2 TOVEKs for pursuiting fast-movers.
-  price: 120055
+  locDescription: vessel-kite-desc # LuaM
+  price: 88000 # LuaM: 120055 > 88000, appraised at ~75713
   category: Small
   group: Mieyo
   access: MieyoSecurity

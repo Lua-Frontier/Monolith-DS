@@ -9,7 +9,8 @@
   parent: BaseVessel
   name: VG Talonuran
   description: A small heavy support craft, comissioned by the Viper Group for fleet support. Magboots suggested.
-  price: 68714
+  locDescription: vessel-talonuran-desc # LuaM
+  price: 48000 # LuaM: 68714 > 48000, appraised at ~41545
   category: Small
   group: Viper
   access: Viper

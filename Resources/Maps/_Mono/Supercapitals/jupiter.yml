@@ -17300,7 +17300,7 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: ComputerIFF
+- proto: ComputerIFFImperial
   entities:
   - uid: 2734
     components:
@@ -28458,7 +28458,7 @@ entities:
     - type: Transform
       pos: 0.5,32.5
       parent: 1
-- proto: MachineThermobath
+- proto: ChemistryHotplate
   entities:
   - uid: 2661
     components:

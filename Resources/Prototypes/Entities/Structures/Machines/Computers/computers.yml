@@ -348,6 +348,9 @@
   description: Allows you to control the IFF characteristics of this vessel.
   components:
   - type: IFFConsole
+    allowedShipGroups: # LuaM: only VG and Syndicate ships
+    - Viper
+    - Syndicate
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -380,6 +383,7 @@
   description: Allows you to control the IFF and stealth characteristics of this vessel.
   components:
   - type: IFFConsole
+    allowedShipGroups: [] # LuaM: not bound to shipyard ships
     allowedFlags:
       - Hide
       - HideLabel
@@ -839,6 +843,7 @@
   - type: AccessReader
     access: [[ "NuclearOperative" ]]
   - type: CommunicationsConsole
+    screenStyle: SystemRed # LuaM
     title: comms-console-announcement-title-nukie
     color: "#ba6363" # mono
     canShuttle: false
@@ -872,6 +877,7 @@
   - type: AccessReader
     access: [[ "Wizard" ]]
   - type: CommunicationsConsole
+    screenStyle: SystemPurple # LuaM
     title: comms-console-announcement-title-wizard
     color: "#ff00ff"
     canShuttle: false
@@ -1075,6 +1081,22 @@
         type: WiresBoundUserInterface
   - type: Computer
     board: CargoRequestComputerCircuitboard
+  # LuaM-start: cash put into the console pays before the bank account
+  - type: CreditReceiver
+    cashSlot:
+      name: bank-ATM-cashSlot
+      insertSound: /Audio/Machines/scanning.ogg
+      ejectSound: /Audio/Machines/tray_eject.ogg
+      ejectOnBreak: true
+      whitelist:
+        components:
+        - Cash
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      cash_slot: !type:ContainerSlot
+  # LuaM-end
   - type: PointLight
     radius: 1.5
     energy: 1.6

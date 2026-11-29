@@ -14,7 +14,7 @@ public sealed partial class PdaProgramItem : ContainerButton
 
     private readonly StyleBoxFlat _styleBox = new()
     {
-        BackgroundColor = Color.FromHex("#252725"),
+        BackgroundColor = Color.FromHex("#1A1F22"), // LuaM: #252725 > #1A1F22
     };
 
     public Color BackgroundColor
@@ -27,6 +27,8 @@ public sealed partial class PdaProgramItem : ContainerButton
     {
         RobustXamlLoader.Load(this);
         Panel.PanelOverride = _styleBox;
+        InstallButton.Label.FontOverride = Content.Client.Stylesheets.LobbyHudStyles.UiFont(IoCManager.Resolve<Robust.Client.ResourceManagement.IResourceCache>(), 11); // LuaM: the lamp font did not fit
+        InstallButton.ClipText = true; // LuaM
     }
 
     protected override void Draw(DrawingHandleScreen handle)

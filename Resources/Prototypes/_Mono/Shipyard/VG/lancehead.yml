@@ -9,8 +9,9 @@
   parent: BaseVessel
   name: VG Lancehead
   description: A heavy duty artillery platform outsourced to GS. Comes with equipped with a "Charon" class railgun.
+  locDescription: vessel-lancehead-desc # LuaM
   limit: 1
-  price: 220000
+  price: 185000 # LuaM: 220000 > 185000, appraised at ~160140
   purchasable: false # Voucher only
   category: Large
   group: Viper

@@ -4,12 +4,6 @@ luam-nuclear-reactor-ui-title = Nuclear Reactor
 luam-nuclear-reactor-ui-empty = empty
 luam-turbine-ui-title = Gas Turbine
 
-luam-plant-analyzer-delete-selected = Delete selected
-luam-plant-analyzer-tab-genes = Genes
-luam-plant-analyzer-tab-consumed-gases = Consumed Gases
-luam-plant-analyzer-tab-emitted-gases = Emitted Gases
-luam-plant-analyzer-tab-chemicals = Chemicals
-
 luam-drone-console-title = drone control console
 luam-drone-console-linked-drones = Linked Drones
 luam-drone-console-select-all = Select All

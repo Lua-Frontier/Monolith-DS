@@ -6,12 +6,16 @@
 
 using System.Numerics;
 using Content.Shared._LuaM.Vehicles.Components;
+using Content.Shared._LuaM.Water;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Damage;
+using Content.Shared.Ghost;
+using Content.Shared.Gravity;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
+using Content.Shared.Pulling.Events;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Standing;
@@ -29,6 +33,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 {
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private DamageableSystem _damageable = default!;
+    [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private HardpointSystem _hardpoints = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -38,15 +43,25 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private LuaMWaterSystem _water = default!;
 
     private const float FixedStep = 1f / 60f;
     private const int MaxStepsPerFrame = 6;
     private const float MinSpeed = 0.01f;
     private const float MinMove = 0.0001f;
+    private static readonly TimeSpan UnstickRetryDelay = TimeSpan.FromSeconds(2);
+    private static readonly float[] UnstickSteps = { 0.05f, 0.1f, 0.2f, 0.3f };
+    private static readonly Vector2[] UnstickDirections =
+    {
+        new(1f, 0f), new(-1f, 0f), new(0f, 1f), new(0f, -1f),
+        new(0.7071f, 0.7071f), new(-0.7071f, 0.7071f), new(0.7071f, -0.7071f), new(-0.7071f, -0.7071f),
+    };
     private const float HardTurnFraction = 0.8f;
     private const float Clearance = PhysicsConstants.PolygonRadius * 0.75f;
     private const int MobPassMask = (int) CollisionGroup.MobMask;
     private const int MobPassLayer = (int) CollisionGroup.MobLayer;
+    private static readonly TimeSpan FloatCheckInterval = TimeSpan.FromSeconds(0.25);
+    private const float LandingSpeed = 0.5f;
 
     private EntityQuery<FixturesComponent> _fixturesQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -61,7 +76,27 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
 
         SubscribeLocalEvent<GridVehicleMoverComponent, PreventCollideEvent>(OnPreventCollide);
-        InitializeCollision();
+        SubscribeLocalEvent<GridVehicleMoverComponent, BeingPulledAttemptEvent>((_, _, args) => OnBeingPulledAttempt(args));
+        SubscribeAllEvent<VehicleSpeedLimitEvent>(OnSpeedLimit);
+    }
+
+    private void OnSpeedLimit(VehicleSpeedLimitEvent msg, EntitySessionEventArgs args)
+    {
+        if (args.SenderSession.AttachedEntity is not { } user ||
+            !TryGetEntity(msg.Vehicle, out var vehicle) ||
+            !TryComp<VehicleSeatsComponent>(vehicle, out var seats) || seats.Driver != user ||
+            !TryComp<GridVehicleMoverComponent>(vehicle, out var mover) ||
+            !float.IsFinite(msg.Limit))
+        {
+            return;
+        }
+
+        var limit = Math.Clamp(msg.Limit, mover.MinSpeedLimit, 1f);
+        if (MathHelper.CloseTo(mover.SpeedLimit, limit))
+            return;
+
+        mover.SpeedLimit = limit;
+        Dirty(vehicle.Value, mover);
     }
 
     private void OnPreventCollide(Entity<GridVehicleMoverComponent> ent, ref PreventCollideEvent args)
@@ -69,7 +104,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         if (args.Cancelled)
             return;
 
-        if (args.OtherBody.BodyType == BodyType.Static)
+        if (!ent.Comp.Floating && args.OtherBody.BodyType == BodyType.Static)
         {
             args.Cancelled = true;
             return;
@@ -82,18 +117,37 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         }
     }
 
+    private void OnBeingPulledAttempt(BeingPulledAttemptEvent args)
+    {
+        if (!HasComp<GhostComponent>(args.Puller))
+            args.Cancel();
+    }
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
+        var now = _timing.CurTime;
         var query = EntityQueryEnumerator<GridVehicleMoverComponent, VehicleSeatsComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var mover, out var seats, out var xform))
         {
+            if (!_net.IsClient && now >= mover.NextFloatCheck)
+            {
+                mover.NextFloatCheck = now + FloatCheckInterval;
+                UpdateFloating((uid, mover, xform));
+            }
+
+            if (mover.Floating)
+                continue;
+
             if (_net.IsClient && (!_timing.InPrediction || seats.Driver == null || seats.Driver != _player.LocalEntity))
                 continue;
 
             if (xform.GridUid is not { } grid || xform.ParentUid != grid)
                 continue;
+
+            if (_net.IsClient)
+                ResetDriverLerp(uid, xform);
 
             var (throttle, steering, handbrake) = GetInput(uid, seats);
 
@@ -101,26 +155,30 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             if (throttle == 0f && steering == 0f && handbrake == mover.Handbrake && !mover.IsMoving &&
                 mover.CurrentSpeed == 0f && mover.AngularVelocityDegrees == 0f && mover.DriftDegrees == 0f)
             {
-                mover.Accumulator = 0f;
                 continue;
             }
 
             var wasMoving = mover.IsMoving;
             var wasDrifting = mover.DriftDegrees != 0f;
+            var wasTurning = mover.AngularVelocityDegrees != 0f;
             var handbrakeChanged = mover.Handbrake != handbrake;
             mover.Handbrake = handbrake;
 
-            mover.Accumulator = MathF.Min(mover.Accumulator + frameTime, FixedStep * MaxStepsPerFrame);
-            if (mover.Accumulator >= FixedStep)
+            var startPosition = xform.LocalPosition;
+            var startRotation = xform.LocalRotation;
+
+            // -- Число шагов только от длины тика: с накопителем перепроигранный тик считался иначе и угол прыгал назад
+            var steps = Math.Clamp((int) MathF.Round(frameTime / FixedStep), 1, MaxStepsPerFrame);
+            var stepTime = frameTime / steps;
+            var hull = GetHull(uid, grid, xform);
+            var speedMultiplier = GetSpeedMultiplier(uid, mover);
+            for (var i = 0; i < steps; i++)
             {
-                var hull = GetHull(uid, grid, xform);
-                var speedMultiplier = GetSpeedMultiplier(uid, mover);
-                while (mover.Accumulator >= FixedStep)
-                {
-                    Step((uid, mover, xform), seats, hull, speedMultiplier, throttle, steering, handbrake, FixedStep);
-                    mover.Accumulator -= FixedStep;
-                }
+                Step((uid, mover, xform), seats, hull, speedMultiplier, throttle, steering, handbrake, stepTime);
             }
+
+            if (_net.IsClient)
+                LerpDriverPrediction(uid, xform, startPosition, startRotation);
 
             mover.IsMoving = MathF.Abs(mover.CurrentSpeed) > MinSpeed;
             if (mover.IsMoving != wasMoving)
@@ -129,15 +187,56 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
                 RaiseLocalEvent(uid, ref ev);
             }
 
-            if (mover.IsMoving || wasMoving || wasDrifting || handbrakeChanged || mover.AngularVelocityDegrees != 0f)
+            if (mover.IsMoving || wasMoving || wasDrifting || wasTurning || handbrakeChanged || mover.AngularVelocityDegrees != 0f)
                 Dirty(uid, mover);
         }
     }
 
-    private (float Throttle, float Steering, bool Handbrake) GetInput(EntityUid uid, VehicleSeatsComponent seats)
+    // -- Водитель видит свою машину только по предсказанию: интерполяция серверного состояния показывала отстающую позу
+    private void ResetDriverLerp(EntityUid uid, TransformComponent xform)
+    {
+        if (!xform.ActivelyLerping)
+            return;
+
+        if (xform.PredictedLerp && _timing.IsFirstTimePredicted)
+        {
+            var position = xform.NextPosition ?? xform.LocalPosition;
+            var rotation = xform.NextRotation ?? xform.LocalRotation;
+            xform.ActivelyLerping = false;
+            _transform.SetLocalPositionNoLerp(uid, position, xform);
+            _transform.SetLocalRotationNoLerp(uid, rotation, xform);
+        }
+
+        xform.ActivelyLerping = false;
+    }
+
+    // -- Позицию и угол интерполируем вместе: с одной из них движок тянул бы вторую к устаревшей цели
+    private void LerpDriverPrediction(EntityUid uid, TransformComponent xform, Vector2 startPosition, Angle startRotation)
+    {
+        if (!_timing.IsFirstTimePredicted)
+            return;
+
+        var position = xform.LocalPosition;
+        var rotation = xform.LocalRotation;
+        if (position.EqualsApprox(startPosition) && rotation.EqualsApprox(startRotation))
+            return;
+
+        _transform.SetLocalPositionNoLerp(uid, startPosition, xform);
+        _transform.SetLocalRotationNoLerp(uid, startRotation, xform);
+        xform.ActivelyLerping = false;
+        _transform.SetLocalPositionRotation(uid, position, rotation, xform);
+    }
+
+    public (float Throttle, float Steering, bool Handbrake) GetInput(EntityUid uid, VehicleSeatsComponent seats)
     {
         if (seats.Driver is not { } driver ||
-            !TryComp<InputMoverComponent>(driver, out var input) ||
+            !TryComp<InputMoverComponent>(driver, out var input))
+        {
+            return (0f, 0f, false);
+        }
+
+        var buttons = input.HeldMoveButtons;
+        if ((buttons & (MoveButtons.AnyDirection | MoveButtons.Walk)) == 0 ||
             !_actionBlocker.CanConsciouslyPerformAction(driver))
         {
             return (0f, 0f, false);
@@ -148,7 +247,6 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         if (ev.Cancelled)
             return (0f, 0f, false);
 
-        var buttons = input.HeldMoveButtons;
         var throttle = 0f;
         var steering = 0f;
 
@@ -189,6 +287,11 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             var accel = steering == 0f ? mover.RotationDecelerationDegrees : mover.RotationAccelerationDegrees;
             mover.AngularVelocityDegrees = StepTowards(mover.AngularVelocityDegrees, target, accel * dt);
         }
+        else if (mover.PivotRotationSpeedDegrees > 0f && !handbrake)
+        {
+            var accel = steering == 0f ? mover.RotationDecelerationDegrees : mover.RotationAccelerationDegrees;
+            mover.AngularVelocityDegrees = StepTowards(mover.AngularVelocityDegrees, steering * mover.PivotRotationSpeedDegrees, accel * dt);
+        }
         else
         {
             mover.AngularVelocityDegrees = 0f;
@@ -216,13 +319,15 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             else
             {
                 mover.AngularVelocityDegrees = 0f;
+                if (TryUnstick(uid, mover, seats, hull, ref position, rotation))
+                    _transform.SetLocalPositionNoLerp(uid, position, xform);
             }
         }
 
         UpdateDrift(mover, steering, handbrake, turned, dt);
 
-        var maxSpeed = mover.MaxSpeed * speedMultiplier;
-        var maxReverse = mover.MaxReverseSpeed * speedMultiplier;
+        var maxSpeed = mover.MaxSpeed * speedMultiplier * mover.SpeedLimit;
+        var maxReverse = MathF.Min(mover.MaxReverseSpeed * speedMultiplier, maxSpeed);
 
         float targetSpeed;
         float rate;
@@ -281,6 +386,9 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             lastGood = candidate;
         }
 
+        if (blocked && lastGood == start)
+            TryUnstick(uid, mover, seats, hull, ref lastGood, rotation);
+
         if (lastGood != start)
             _transform.SetLocalPositionNoLerp(uid, lastGood, xform);
 
@@ -291,6 +399,47 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         }
 
         _physics.WakeBody(uid);
+    }
+
+    // -- Корпус уже залез в препятствие (стену построили вплотную, дверь закрылась на машине): тогда любая поза занята и машина
+    // -- стоит намертво. Только в этом случае выталкиваем её в ближайшее свободное место; обычное касание стены не трогаем
+    private bool TryUnstick(
+        EntityUid uid,
+        GridVehicleMoverComponent mover,
+        VehicleSeatsComponent seats,
+        in Hull hull,
+        ref Vector2 position,
+        Angle rotation)
+    {
+        var now = _timing.CurTime;
+        if (now < mover.UnstickRetryAt &&
+            mover.UnstickCheckedPosition.EqualsApprox(position, 0.001) &&
+            mover.UnstickCheckedRotation.EqualsApprox(rotation, 0.001))
+        {
+            return false;
+        }
+
+        mover.UnstickCheckedPosition = position;
+        mover.UnstickCheckedRotation = rotation;
+        mover.UnstickRetryAt = now + UnstickRetryDelay;
+
+        if (CanOccupy(uid, mover, seats, hull, position, rotation, false))
+            return false;
+
+        foreach (var distance in UnstickSteps)
+        {
+            foreach (var direction in UnstickDirections)
+            {
+                var candidate = position + rotation.RotateVec(direction) * distance;
+                if (!CanOccupy(uid, mover, seats, hull, candidate, rotation, false))
+                    continue;
+
+                position = candidate;
+                return true;
+            }
+        }
+
+        return false;
     }
 
     // -- Занос: при резком повороте на скорости или с ручником корпус поворачивается быстрее, чем меняется направление движения
@@ -329,7 +478,51 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
                 speed *= MathHelper.Lerp(mover.SpeedAtZeroIntegrity, 1f, ratio / mover.FullSpeedIntegrityFraction);
         }
 
+        // -- В воде колёсная техника вязнет: чем легче машина, тем сильнее, набранная скорость гасится торможением
+        if (!HasComp<HoverVehicleComponent>(uid))
+            speed *= _water.GetVehicleSpeedFactor(uid, mover.WeightClass);
+
         return speed;
+    }
+
+    public bool IsFloating(EntityUid uid, TransformComponent xform)
+    {
+        return xform.GridUid is not { } grid || xform.ParentUid != grid || !_gravity.EntityGridOrMapHaveGravity(uid);
+    }
+
+    private void UpdateFloating(Entity<GridVehicleMoverComponent, TransformComponent> ent)
+    {
+        var (uid, mover, xform) = ent;
+        var floating = IsFloating(uid, xform);
+        if (floating == mover.Floating || !_physicsQuery.TryComp(uid, out var body))
+            return;
+
+        var heading = _transform.GetWorldRotation(xform) - Angle.FromDegrees(mover.DriftDegrees);
+        if (floating)
+        {
+            _physics.SetLinearVelocity(uid, heading.ToWorldVec() * mover.CurrentSpeed, body: body);
+            mover.CurrentSpeed = 0f;
+        }
+        else
+        {
+            var velocity = body.LinearVelocity;
+            if (velocity.Length() > LandingSpeed)
+            {
+                var along = Vector2.Dot(velocity, heading.ToWorldVec());
+                mover.CurrentSpeed = Math.Clamp(along, -mover.MaxReverseSpeed, mover.MaxSpeed);
+            }
+
+            _physics.SetLinearVelocity(uid, Vector2.Zero, body: body);
+        }
+
+        mover.AngularVelocityDegrees = 0f;
+        mover.DriftDegrees = 0f;
+        mover.Floating = floating;
+        mover.IsMoving = MathF.Abs(mover.CurrentSpeed) > MinSpeed;
+        _physics.SetAngularVelocity(uid, 0f, body: body);
+        _physics.WakeBody(uid, body: body);
+        _physics.RegenerateContacts(uid);
+        Dirty(uid, mover);
     }
 
     // -- Машина двигается через трансформ, физической скорости у неё и пассажиров нет: эффектам отдаём её вручную

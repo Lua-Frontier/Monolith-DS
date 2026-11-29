@@ -32,6 +32,7 @@
     color: orange
     energy: 0.5
   - type: ExplodeOnTrigger
+  - type: ConcussiveExplosive # LuaM
   - type: Explosive
     explosionType: Default
     totalIntensity: 8
@@ -53,7 +54,7 @@
 # HEAT
 
 - type: entity
-  id: RocketMk248
+  id: RocketMk248 # LuaM: no ShipWeaponProjectile, shields caught it from the inside and it blew up on the shooter
   name: MPSSM Mk.248 HEAT rocket
   parent: BaseBulletTrigger
   categories: [ HideSpawnMenu ]
@@ -71,7 +72,6 @@
     - state: mini-rocket
   - type: Ammo
     muzzleFlash: MuzzleFlashEffectSmall
-  - type: ShipWeaponProjectile
   - type: RadarBlip
     radarColor: "#FCBA03"
     scale: 1
@@ -91,6 +91,7 @@
     trackDelay: 0
     exposesTracking: false
   - type: ExplodeOnTrigger
+  - type: ConcussiveExplosive # LuaM
   - type: Explosive
     explosionType: Default
     totalIntensity: 150

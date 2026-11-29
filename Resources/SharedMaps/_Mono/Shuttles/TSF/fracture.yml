@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/18/2026 05:06:59
-  entityCount: 531
+  entityCount: 530
 maps: []
 grids:
 - 1
@@ -1580,17 +1580,6 @@ entities:
     components:
     - type: Transform
       pos: 0.5,2.5
-      parent: 1
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
-- proto: ComputerIFF
-  entities:
-  - uid: 200
-    components:
-    - type: Transform
-      pos: -1.5,2.5
       parent: 1
     - type: ApcPowerReceiver
       powerLoad: 5
@@ -3639,7 +3628,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: -4.5,1.5
       parent: 1
-- proto: WeaponTurretTarnyxReload
+- proto: WeaponTurretTarnyxReloadMovable
   entities:
   - uid: 525
     components:

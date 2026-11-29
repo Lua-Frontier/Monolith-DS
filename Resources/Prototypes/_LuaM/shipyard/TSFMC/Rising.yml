@@ -2,11 +2,11 @@
 
 - type: vessel
   id: TSFMCRising
-  parent: BaseVesselIFFDisabled # LuaM: BaseVesselAntag > BaseVesselIFFDisabled (renamed upstream)
+  parent: BaseVessel
   name: vessel-rising-name
   description: vessel-rising-desc
   limit: 1
-  price: 395000 # LuaM: 320000<395000, appraised at ~392000
+  price: 434000 # appraised at ~377375
   purchasable: false # voucher only
   category: Large
   group: Security
@@ -17,9 +17,6 @@
   - Frigate
   engine:
   - Plasma
-  addComponents:
-    - type: IFF
-      color: "#047ABDFF"
 - type: gameMap
   id: TSFMCRising
   mapName: 'Rising'

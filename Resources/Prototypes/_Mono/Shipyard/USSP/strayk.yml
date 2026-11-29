@@ -2,10 +2,11 @@
 
 - type: vessel
   id: Strayk
-  parent: BaseVesselIFFDisabled
+  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: NCS Strayk
   description: A poorly equipped and cramped strike craft. Outfitted with 2 torpedo launchers and 1 20x141mm chaingun, and capable of detecting invisible targets.
-  price: 66109
+  locDescription: vessel-strayk-desc # LuaM
+  price: 48000 # LuaM: 66109 > 48000, appraised at ~40924
   category: Small
   group: Ussp
   access: USSP

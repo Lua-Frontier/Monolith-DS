@@ -1377,7 +1377,7 @@ entities:
     - type: Transform
       pos: 4.5,5.5
       parent: 1
-- proto: WeaponTurretSerpentMissile
+- proto: WeaponTurretSerpentMissileMovable
   entities:
   - uid: 92
     components:

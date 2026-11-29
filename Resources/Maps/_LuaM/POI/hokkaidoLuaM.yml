@@ -15660,7 +15660,7 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: ComputerCargoBounty
+- proto: LuaMComputerMMCBounty
   entities:
   - uid: 2331
     components:
@@ -30215,7 +30215,7 @@ entities:
     - type: Transform
       pos: -30.5,2.5
       parent: 1
-- proto: MachineThermobath
+- proto: ChemistryHotplate
   entities:
   - uid: 4372
     components:

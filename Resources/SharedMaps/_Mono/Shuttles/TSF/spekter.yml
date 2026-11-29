@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 09/19/2026 22:13:53
-  entityCount: 1027
+  entityCount: 1026
 maps: []
 grids:
 - 1
@@ -2946,18 +2946,6 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: ComputerTabletopIFF
-  entities:
-  - uid: 462
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -2.5,8.5
-      parent: 1
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
 - proto: ComputerTabletopShuttleTSFNVWS
   entities:
   - uid: 463
@@ -4861,7 +4849,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -6.5,-15.5
       parent: 1
-- proto: GunneryServerHigh
+- proto: GunneryServerUltra
   entities:
   - uid: 684
     components:
@@ -6862,7 +6850,7 @@ entities:
       parent: 1
     - type: Physics
       bodyType: Static
-- proto: WeaponTurretASM220
+- proto: WeaponTurretASM220Movable
   entities:
   - uid: 36
     components:

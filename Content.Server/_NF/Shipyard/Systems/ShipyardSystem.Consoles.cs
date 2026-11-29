@@ -1,3 +1,4 @@
+using Content.Server._LuaM.Shuttles; // LuaM
 using Content.Server.Access.Systems;
 using Content.Server.Popups;
 using Content.Server.Radio.EntitySystems;
@@ -298,6 +299,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             }
         }
 
+        EnsureComp<ShipyardOriginComponent>(shuttleUid).Group = vessel.Group; // LuaM: faction-locked consoles
+
         // Add company information to the shuttle from the ID card or voucher
         string? companyName = null;
 
@@ -426,7 +429,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             }
         }
         _records.Synchronize(shuttleStation!.Value);
-        _records.Synchronize(station);
+        if (HasComp<StationRecordsComponent>(station)) // LuaM
+            _records.Synchronize(station);
 
         EntityManager.AddComponents(shuttleUid, vessel.AddComponents);
 
@@ -1008,6 +1012,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             _shuttleRestrictions.GetLimitedVesselCounts(), // Lua
             _shuttleRestrictions.HyperwarLimitsActive); // Lua
         newState.Cash = GetConsoleCash(uid); // LuaM
+        newState.BlueprintCost = GetBlueprintCost(targetId); // LuaM
+        newState.InstantRepairCost = GetInstantRepairCost(targetId); // LuaM
 
         _ui.SetUiState(uid, uiKey, ExtendUiStateLua(uid, newState)); // Lua: newState > ExtendUiStateLua(uid, newState)
     }

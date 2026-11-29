@@ -9,7 +9,8 @@
   parent: BaseVessel
   name: MI Triage
   description: A extremely compact medical ship that packs a punch.
-  price: 64262 #Approx 60262
+  locDescription: vessel-triage-desc # LuaM
+  price: 47000 # LuaM: 64262 > 47000, appraised at ~40292
   category: Small
   group: Medical
   shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/triage.yml

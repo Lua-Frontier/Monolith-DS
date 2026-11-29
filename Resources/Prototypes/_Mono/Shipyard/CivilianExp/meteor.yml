@@ -3,7 +3,8 @@
   parent: BaseVessel
   name: SKR Meteor
   description: Lightly-armored hybrid science-salvage ship with a large unpressurized cargo bay. Poorly armed and armored.
-  price: 121000
+  locDescription: vessel-meteor-desc # LuaM
+  price: 88000 # LuaM: 121000 > 88000, appraised at ~76499
   category: Medium
   group: Expedition
   shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianExp/meteor.yml

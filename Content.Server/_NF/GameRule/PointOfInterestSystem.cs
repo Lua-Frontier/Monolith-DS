@@ -12,6 +12,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Content.Server._NF.Station.Systems;
 using Robust.Shared.EntitySerialization.Systems;
+using Content.Shared._LuaM.Shuttles; // LuaM
 
 namespace Content.Server._NF.GameRule;
 
@@ -254,7 +255,8 @@ public sealed partial class PointOfInterestSystem : EntitySystem
     private bool TrySpawnPoiGrid(MapId mapUid, PointOfInterestPrototype proto, Vector2 offset, out EntityUid? gridUid, string? overrideName = null)
     {
         gridUid = null;
-        if (!_map.TryLoadGrid(mapUid, proto.GridPath, out var loadedGrid, offset: offset, rot: _random.NextAngle()))
+        var rotation = proto.RandomRotation ? _random.NextAngle() : Angle.Zero; // LuaM
+        if (!_map.TryLoadGrid(mapUid, proto.GridPath, out var loadedGrid, offset: offset, rot: rotation)) // LuaM: _random.NextAngle() > rotation
             return false;
         gridUid = loadedGrid.Value;
         List<EntityUid> gridList = [loadedGrid.Value];
@@ -269,6 +271,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         _meta.SetEntityName(loadedGrid.Value, stationName, meta);
 
         EntityManager.AddComponents(loadedGrid.Value, proto.AddComponents);
+        EnsureComp<SectorLandmarkComponent>(loadedGrid.Value); // LuaM: listed first in the FTL destinations
 
         // Rename warp points after set up if needed
         if (proto.NameWarp)

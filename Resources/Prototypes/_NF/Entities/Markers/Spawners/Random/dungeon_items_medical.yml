@@ -745,16 +745,17 @@
     - CryoPodMachineCircuitboard
     - DiagnoserMachineCircuitboard
     - ElectrolysisUnitMachineCircuitboard
-    - ThermobathMachineCircuitboard
+    - HotplateMachineCircuitboard # LuaM: thermobath disabled, hotplate restored
     - MedicalScannerMachineCircuitboard
     - StasisBedMachineCircuitboard
     - VaccinatorMachineCircuitboard
     - OrganHarvesterMachineCircuitboard
     chance: 0.95
     offset: 0.0
-    rarePrototypes:
-    - ComputerIFFCircuitboard
-    rareChance: 0.03
+    # LuaM: the IFF board was the only rare item, only VG and Syndicate ships have this console
+    # rarePrototypes:
+    # - ComputerIFFCircuitboard
+    # rareChance: 0.03
 
 - type: entity
   name: random flatpack
@@ -778,7 +779,7 @@
     - MachineElectrolysisUnitFlatpack
     - BaseGasCondenserFlatpack
     - MachineCentrifugeFlatpack
-    - MachineThermobathFlatpack
+    - ChemistryHotplateFlatpack # LuaM: thermobath disabled, hotplate restored
     - KitchenReagentGrinderFlatpack
     - ComputerCrewMonitoringFlatpack
     - VendingMachineMedicalFlatpack

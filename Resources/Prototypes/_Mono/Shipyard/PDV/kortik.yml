@@ -1,12 +1,13 @@
 - type: vessel
   id: KortikR
-  parent: BaseVesselIFFDisabled
+  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV-NCI Kortik-R
   description: An retrofitted version of old purchased hulls. Equipped with a heavy up-close armament, 2 howitzers for bombardment, and lots of extra hardpoints, but lacking in PD, GCS power, and unable to use shields.
+  locDescription: vessel-kortikr-desc # LuaM
   limit: 2
   hyperwarLimit: 3
   hyperwarTimelock: 3600
-  price: 500000
+  price: 256000 # LuaM: 500000 > 256000, appraised at ~222237
   purchasable: false # Voucher only - T3
   category: Large
   group: BlackMarket

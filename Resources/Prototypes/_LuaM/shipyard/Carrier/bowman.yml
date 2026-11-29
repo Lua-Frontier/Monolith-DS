@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-bowman-name # LuaM-locale
   description: vessel-bowman-desc # LuaM-locale
-  price: 6490
+  price: 7500 # appraised at ~6484
   category: Micro
   group: Custom
   access: Mercenary

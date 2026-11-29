@@ -2,10 +2,10 @@
 
 - type: vessel
   id: ScorpionART
-  parent: BaseVesselIFFDisabled # LuaM: BaseVesselAntag > BaseVesselIFFDisabled (renamed upstream)
+  parent: BaseVesselVanguard
   name: vessel-scorpionART-name
   description: vessel-scorpionART-desc
-  price: 193200
+  price: 177000 # appraised at ~153334
   purchasable: false # voucher only
   category: Medium
   group: BlackMarket
@@ -18,9 +18,6 @@
   - Corvette
   engine:
   - Plasma
-  addComponents:
-    - type: IFF
-      color: "#E03131FF"
 - type: gameMap
   id: ScorpionART
   mapName: 'AN Scorpion-ART'

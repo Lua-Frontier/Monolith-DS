@@ -10,7 +10,8 @@
   parent: BaseVessel
   name: UW Medicus #medisus
   description: A trustworthy medical vessel equipped with cryogenics, botany, chemistry, and paramedic capabilities.
-  price: 119000 #markup 10% from 108200
+  locDescription: vessel-medicus-desc # LuaM
+  price: 83000 # LuaM: 119000 > 83000, appraised at ~72121
   category: Medium
   group: Medical
   shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/medicus.yml

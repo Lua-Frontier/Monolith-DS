@@ -11,7 +11,7 @@
     state: icon
   - type: ShipyardVoucher
     destroyOnEmpty: true
-    cooldown: 1800 # thirty minutes
+    cooldown: 0 # LuaM: 1800 > 0, one-use voucher, nothing to wait for
 
 - type: entity
   abstract: true
@@ -26,6 +26,7 @@
   - type: ShipyardVoucher
     redemptionsLeft: 12 # Lowest cooldown is half an hour. It's unlikely it'll be met, but hey.
     destroyOnEmpty: false
+    cooldown: 1800 # LuaM: was inherited from BaseShipLPCOneUse
 
 #Ironman Voucher
 - type: entity
@@ -71,6 +72,7 @@
   - type: Item
     heldPrefix: tsf
   - type: ShipyardVoucher
+    tier: 0 # LuaM
     destroyOnEmpty: true
     consoleType: Security
     companyName: TSF
@@ -97,8 +99,9 @@
       color: "#05ffff"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 1 # LuaM
     destroyOnEmpty: false
-    cooldown: 1800 # 30 minutes
+    cooldown: 0 # LuaM: 1800 > 0, one-use voucher, nothing to wait for
     consoleType: Security
     companyName: TSF
     vessels:
@@ -124,8 +127,9 @@
       color: "#05ffff"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 2 # LuaM
     destroyOnEmpty: false
-    cooldown: 3600 # one hour
+    cooldown: 0 # LuaM: 3600 > 0, one-use voucher, nothing to wait for
     consoleType: Security
     companyName: TSF
     vessels:
@@ -158,6 +162,7 @@
   - type: Item
     heldPrefix: tsf
   - type: ShipyardVoucher
+    tier: 3 # LuaM
     destroyOnEmpty: false
     cooldown: 5100 # hour and 25 minutes
     consoleType: Security
@@ -183,6 +188,7 @@
   - type: Item
     heldPrefix: tsf
   - type: ShipyardVoucher
+    tier: 4 # LuaM
     destroyOnEmpty: false
     consoleType: Security
     companyName: TSF
@@ -238,6 +244,7 @@
   - type: Item
     heldPrefix: pdv
   - type: ShipyardVoucher
+    tier: 0 # LuaM
     destroyOnEmpty: true
     consoleType: BlackMarket
     companyName: PDV
@@ -265,8 +272,9 @@
       color: "#1eff00"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 1 # LuaM
     destroyOnEmpty: false
-    cooldown: 1800 # 30 minutes
+    cooldown: 0 # LuaM: 1800 > 0, one-use voucher, nothing to wait for
     consoleType: BlackMarket
     companyName: PDV
     vessels:
@@ -293,8 +301,9 @@
       color: "#1eff00"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 2 # LuaM
     destroyOnEmpty: false
-    cooldown: 3600 # one hour
+    cooldown: 0 # LuaM: 3600 > 0, one-use voucher, nothing to wait for
     consoleType: BlackMarket
     companyName: PDV
     vessels:
@@ -317,8 +326,9 @@
       color: "#1eff00"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 3 # LuaM
     destroyOnEmpty: false
-    cooldown: 5400 # 1.5 hours
+    cooldown: 0 # LuaM: 5400 > 0, one-use voucher, nothing to wait for
     consoleType: BlackMarket
     companyName: PDV
     vessels:
@@ -343,6 +353,7 @@
   - type: Item
     heldPrefix: pdv
   - type: ShipyardVoucher
+    tier: 3 # LuaM
     destroyOnEmpty: false
     cooldown: 5400 # 1 & 1/2 hours
     consoleType: BlackMarket
@@ -370,6 +381,7 @@
   - type: Item
     heldPrefix: pdv
   - type: ShipyardVoucher
+    tier: 3 # LuaM
     destroyOnEmpty: false
     cooldown: 5400 # 1 & 1/2 hours
     consoleType: BlackMarket
@@ -397,6 +409,7 @@
   - type: Item
     heldPrefix: pdv
   - type: ShipyardVoucher
+    tier: 4 # LuaM
     destroyOnEmpty: false
     consoleType: BlackMarket
     companyName: PDV
@@ -499,6 +512,7 @@
   - type: Item
     heldPrefix: ussp
   - type: ShipyardVoucher
+    tier: 0 # LuaM
     destroyOnEmpty: true
     consoleType: USSP
     companyName: USSP
@@ -523,6 +537,7 @@
   - type: Item
     heldPrefix: ussp
   - type: ShipyardVoucher
+    tier: 2 # LuaM
     destroyOnEmpty: false
     cooldown: 3600 # one hour
     consoleType: USSP
@@ -548,6 +563,7 @@
   - type: Item
     heldPrefix: ussp
   - type: ShipyardVoucher
+    tier: 2 # LuaM
     destroyOnEmpty: false
     cooldown: 3600 # one hour
     consoleType: USSP
@@ -573,6 +589,7 @@
   - type: Item
     heldPrefix: ussp
   - type: ShipyardVoucher
+    tier: 3 # LuaM
     destroyOnEmpty: false
     cooldown: 5100 # hour and 25 minutes
     consoleType: USSP
@@ -600,6 +617,7 @@
       color: "#fa860aFF"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 1 # LuaM
     destroyOnEmpty: false
     cooldown: 1800 # 30 minutes
     consoleType: Mieyo
@@ -625,6 +643,7 @@
       color: "#fa860aFF"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 1 # LuaM
     destroyOnEmpty: false
     cooldown: 1800 # 30 minutes
     consoleType: Mieyo
@@ -654,6 +673,7 @@
       color: "#B42328FF"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 2 # LuaM
     destroyOnEmpty: false
     cooldown: 3600 # one hour
     consoleType: Viper
@@ -679,6 +699,7 @@
       color: "#B42328FF"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 2 # LuaM
     destroyOnEmpty: false
     cooldown: 3600 # one hour
     consoleType: Viper
@@ -704,6 +725,7 @@
       color: "#B42328FF"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 2 # LuaM
     destroyOnEmpty: false
     cooldown: 7200 # Two Hours.
     consoleType: Viper
@@ -729,6 +751,7 @@
       color: "#B42328FF"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 3 # LuaM
     destroyOnEmpty: false
     cooldown: 7200 # Two Hours.
     consoleType: Viper
@@ -757,6 +780,7 @@
       color: "#c43a3a"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 0 # LuaM
     destroyOnEmpty: true
     consoleType: Sr
     companyName: Colonial
@@ -783,8 +807,9 @@
       color: "#c43a3a"
       shader: unshaded
   - type: ShipyardVoucher
+    tier: 1 # LuaM
     destroyOnEmpty: false
-    cooldown: 1800 # 30 minutes
+    cooldown: 0 # LuaM: 1800 > 0, one-use voucher, nothing to wait for
     consoleType: Sr
     companyName: Colonial
     vessels:

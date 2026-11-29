@@ -2,10 +2,11 @@
 
 - type: vessel
   id: MotleyAnne
-  parent: BaseVesselIFFDisabled
+  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV-IED Motley Anne
   description: A support mothership designed to reinforce an engagements back-line with mech and drone ensemble or closer resupplies.
-  price: 280000
+  locDescription: vessel-motleyanne-desc # LuaM
+  price: 283000 # LuaM: 280000 > 283000, appraised at ~245949
   limit: 2
   hyperwarLimit: 0 # For lag and balance reasons, but mostly lag.
   purchasable: false # voucher only - t2

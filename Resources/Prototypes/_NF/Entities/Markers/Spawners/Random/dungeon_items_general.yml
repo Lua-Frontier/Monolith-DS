@@ -743,7 +743,7 @@
     - MedicalTechFabCircuitboard
     - OreProcessorIndustrialMachineCircuitboard
     - DawInstrumentMachineCircuitboard
-    - ComputerIFFCircuitboard
+    # - ComputerIFFCircuitboard # LuaM: only VG and Syndicate ships have this console
     - SpawnDungeonLootFlatpacks
     - MercenaryTechFabCircuitboardNF
     - OperatingTableCircuitboard # LuaM
@@ -1075,7 +1075,7 @@
     - BriefcaseSyndieLobbyingBundleFilled
     - BriefcaseSyndieLobbyingBundleFilled
     - BriefcaseThiefBribingBundleFilled
-    - BriefcaseSyndieSniperBundleFilled
+    # - BriefcaseSyndieSniperBundleFilled # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
     rareChance: 0.01
 
 - type: entity
@@ -1102,7 +1102,7 @@
     - HoverbikeFlatpack
     - DawInstrumentFlatpack
     - MinimoogInstrumentFlatpack
-    - ComputerIFFFlatpack
+    # - ComputerIFFFlatpack # LuaM: only VG and Syndicate ships have this console
     - JukeboxFlatpack
     - VendingMachineBoozeFlatpack
     - VendingMachineCigsFlatpack

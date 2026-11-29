@@ -2,10 +2,10 @@
 
 - type: vessel
   id: ScorpionMSL
-  parent: BaseVesselIFFDisabled # LuaM: BaseVesselAntag > BaseVesselIFFDisabled (renamed upstream)
+  parent: BaseVesselVanguard
   name: vessel-scorpionMSL-name
   description: vessel-scorpionMSL-desc
-  price: 193200
+  price: 155000 # appraised at ~134491
   purchasable: false # voucher only
   category: Medium
   group: BlackMarket
@@ -18,9 +18,6 @@
   - Corvette
   engine:
   - Plasma
-  addComponents:
-    - type: IFF
-      color: "#E03131FF"
 - type: gameMap
   id: ScorpionMSL
   mapName: 'AN Scorpion-MSL'

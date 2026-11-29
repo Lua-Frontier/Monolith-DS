@@ -353,7 +353,9 @@ public sealed partial class PlantHolderSystem : EntitySystem
     }
     private void OnInteractHand(Entity<PlantHolderComponent> entity, ref InteractHandEvent args)
     {
-        DoHarvest(entity, args.User, entity.Comp);
+        // LuaM: a click that harvests, or should have, does not also open the tray window
+        args.Handled = DoHarvest(entity, args.User, entity.Comp)
+                       || entity.Comp.Harvest && !entity.Comp.Dead;
     }
 
     public void WeedInvasion()

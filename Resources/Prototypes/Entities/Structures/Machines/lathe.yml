@@ -177,6 +177,7 @@
     - MonoRestraintsStatic # Mono
     - ReportingStatic # DeltaV
     - Capacities # LuaM
+    - HearingAidsStatic # LuaM
   - type: EmagLatheRecipes
     emagStaticPacks:
     - StaticAmmoRecipePack
@@ -432,6 +433,7 @@
     - CyberLiver
     - CyberOrgans
     - UpgradedCyberOrgans
+    - ModsuitStorageModules
     # LuaM-end.
   - type: MaterialStorage
     whitelist:
@@ -509,6 +511,7 @@
     idleState: icon
     runningState: icon
     staticPacks:
+    - LuaMShipGunAssemblyColossus # LuaM
     - SecurityEquipmentStatic
     - SecurityPracticeStatic
     - StaticAmmoRecipePack
@@ -584,6 +587,7 @@
     # - StaticGrenades # Commented by LuaM
     - RoundstartShipgunAmmo # Mono
     dynamicPacks:
+    - LuaMShipGunAssemblyCivilian # LuaM
     - DynamicAmmoRecipePack
     # Mono start
     # - ResearchedExplosives # Commented by LuaM

@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-fisherman-name
   description: vessel-fisherman-desc
-  price: 125000
+  price: 85000 # appraised at ~73819
   category: Large
   group: Shipyard
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Civilian/fisherman.yml

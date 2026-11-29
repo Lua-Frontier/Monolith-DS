@@ -8,7 +8,8 @@
   parent: BaseVessel
   name: SKR Peregrine
   description: A dedicated salvage vessel w/ 6 mining autopulsers. No defensive armaments outside of that. Comes with an FTL drive.
-  price: 128434
+  locDescription: vessel-peregrine-desc # LuaM
+  price: 67000 # LuaM: 128434 > 67000, appraised at ~57649
   category: Medium
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/peregrine.yml

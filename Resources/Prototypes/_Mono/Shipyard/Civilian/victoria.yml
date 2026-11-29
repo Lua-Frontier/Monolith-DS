@@ -12,7 +12,8 @@
   parent: BaseVessel
   name: NOV Victoria
   description: A reworked hull from an unknown salvage ship, thought by a machine intelligence for the scientist that needs all of the manufactoring capabilities imaginable.
-  price: 87679
+  locDescription: vessel-victoria-desc # LuaM
+  price: 53000 # LuaM: 87679 > 53000, appraised at ~45488
   category: Medium
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/victoria.yml

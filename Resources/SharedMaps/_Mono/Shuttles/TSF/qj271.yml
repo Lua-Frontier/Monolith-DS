@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 09/20/2026 18:32:30
-  entityCount: 287
+  entityCount: 286
 maps: []
 grids:
 - 1
@@ -1086,17 +1086,6 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: ComputerTabletopIFF
-  entities:
-  - uid: 232
-    components:
-    - type: Transform
-      pos: 2.5,-5.5
-      parent: 1
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
 - proto: ComputerWallmountStationRecords
   entities:
   - uid: 290
@@ -1467,7 +1456,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: 5.5,-10.5
       parent: 1
-- proto: GunneryServerLow
+- proto: GunneryServerMedium
   entities:
   - uid: 226
     components:

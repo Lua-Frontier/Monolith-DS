@@ -12,6 +12,18 @@
   fallbacks:
   - TsfmcClothingBackpack
 
+# LuaM-start: the colonel has only the former MARSOC bag
+- type: loadoutGroup
+  id: TsfmcBackpackColonel
+  name: loadout-group-contractor-backpack
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - TsfmcClothingBackpackColonel
+  fallbacks:
+  - TsfmcClothingBackpackColonel
+# LuaM-end
+
 - type: loadoutGroup
   id: TsfmcEngiModsuit
   name: loadout-group-contractor-backpack

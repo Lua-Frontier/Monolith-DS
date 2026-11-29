@@ -34,6 +34,7 @@
     fieldRadius: 256
   - type: Company # LuaM: faction outpost
     companyName: PDV
+  - type: NebulaWeatherExclusion # LuaM: no hazardous nebulae near the station
   - type: WorldGenDistanceCarver
     distanceThresholds:
     # drones no droning
@@ -74,7 +75,7 @@
             # PdvCivilian: [ -1, -1 ]
             PirateCaptain: [ 1, 1 ]
             PirateFirstMate: [ 1, 1 ]
-            PDVTarkhan: [ 1, 1 ] # LuaM
+            # PDVTarkhan: [ 1, 1 ] # LuaM # Commented by LuaM: the Paladin role is disabled
             PDVDenasvar: [ 3, 3 ]
             PDVInfiltrator: [ 1, 1 ] # LuaM: uncommented, [ 2, 2 ] > [ 1, 1 ]
             Pirate: [ -1, -1 ]
@@ -140,7 +141,7 @@
         - type: StationJobs
           availableJobs:
             PirateCaptain: [ 1, 1 ]
-            PDVTarkhan: [ 3, 3 ]
+            # PDVTarkhan: [ 3, 3 ] # Commented by LuaM: the Paladin role is disabled
             PirateFirstMate: [ 3, 3 ]
             PDVDenasvar: [ 6, 6 ]
             # PDVInfiltrator: [ 2, 2 ]

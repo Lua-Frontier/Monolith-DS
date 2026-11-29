@@ -144,19 +144,21 @@
 #      tags:
 #      - NukeOpsUplink
 
-- type: listing
-  id: UplinkSniperBundle
-  name: uplink-sniper-bundle-name
-  description: uplink-sniper-bundle-desc
-  icon: { sprite: /Textures/Objects/Weapons/Guns/Snipers/hristov.rsi, state: base }
-  productEntity: BriefcaseSyndieSniperBundleFilled
-  discountCategory: usualDiscounts
-  discountDownTo:
-    Telecrystal: 50 # Mono #7->10 Mono Edit
-  cost:
-    Telecrystal: 80 # Mono #12->16 Mono Edit
-  categories:
-  - UplinkWeaponry
+# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# - type: listing
+#   id: UplinkSniperBundle
+#   name: uplink-sniper-bundle-name
+#   description: uplink-sniper-bundle-desc
+#   icon: { sprite: /Textures/Objects/Weapons/Guns/Snipers/hristov.rsi, state: base }
+#   productEntity: BriefcaseSyndieSniperBundleFilled
+#   discountCategory: usualDiscounts
+#   discountDownTo:
+#     Telecrystal: 50 # Mono #7->10 Mono Edit
+#   cost:
+#     Telecrystal: 80 # Mono #12->16 Mono Edit
+#   categories:
+#   - UplinkWeaponry
+# LuaM-end
 
 - type: listing
   id: UplinkC20RBundle
@@ -1241,19 +1243,20 @@
 #      tags:
 #      - NukeOpsUplink
 
-- type: listing # Frontier - Mono Meow meow
-  id: UplinkMobCatMicrobomb
-  name: uplink-mobcat-microbomb-name
-  description: uplink-mobcat-microbomb-desc
-  icon: { sprite: Objects/Devices/communication.rsi, state: old-radio-syndicat }
-  productEntity: ReinforcementRadioSyndicateSyndiCat
-  discountCategory: usualDiscounts
-  discountDownTo:
-    Telecrystal: 15 # Mono
-  cost:
-    Telecrystal: 30 # Mono
-  categories:
-    - UplinkAllies
+# LuaM: the syndicat is not sold anymore, surplus crates pick from these listings so it is gone from them too
+# - type: listing # Frontier - Mono Meow meow
+#   id: UplinkMobCatMicrobomb
+#   name: uplink-mobcat-microbomb-name
+#   description: uplink-mobcat-microbomb-desc
+#   icon: { sprite: Objects/Devices/communication.rsi, state: old-radio-syndicat }
+#   productEntity: ReinforcementRadioSyndicateSyndiCat
+#   discountCategory: usualDiscounts
+#   discountDownTo:
+#     Telecrystal: 15 # Mono
+#   cost:
+#     Telecrystal: 30 # Mono
+#   categories:
+#     - UplinkAllies
 
 - type: listing
   id: UplinkSyndicatePersonalAI

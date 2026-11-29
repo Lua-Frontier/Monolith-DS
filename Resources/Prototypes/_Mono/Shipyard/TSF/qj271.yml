@@ -2,10 +2,11 @@
 
 - type: vessel
   id: QJ271
-  parent: BaseVesselIFFDisabled
+  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF-GS QJ-271 Heavy Fighter
   description: The successor to the mothballed QJ-270. Up armored and sized to serve as an interceptor of sorts, rather than a carrier parasite. Comes with two chainguns, a Prometheus laser cannon and an ammo loader.
-  price: 94000 # Appraised at 75000~
+  locDescription: vessel-qj271-desc # LuaM
+  price: 64000 # LuaM: 94000 > 64000, appraised at ~55360
   category: Small
   group: Security
   access: Security

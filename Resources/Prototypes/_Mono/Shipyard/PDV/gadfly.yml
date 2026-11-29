@@ -1,9 +1,10 @@
 - type: vessel
   id: Gadfly
-  parent: BaseVesselIFFDisabled
+  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV Gadfly
   description: A short-range light support craft armed with 2 40x360mm AK570 autocannons and 2 90x630mm TARNYXs.
-  price: 68000
+  locDescription: vessel-gadfly-desc # LuaM
+  price: 54000 # LuaM: 68000 > 54000, appraised at ~46482
   category: Small
   group: BlackMarket
   access: Pirate

@@ -58,7 +58,7 @@
   - PDVGloves
   - PDVOuterClothingVizier
   - PDVHud
-  - PDVBackpack
+  - PDVBackpackCommander # LuaM: PDVBackpack > PDVBackpackCommander, only the former Paladin bag
   - PDVShoesVizier
   - PDVFace
   - PDVCommanderNeck
@@ -134,6 +134,7 @@
   - ContractorWallet
   - PirateTrinkets
   - ContractorCartridge
+  - MartialArtsManual # LuaM
   - ContractorEncryptionKey
   - RogueSidearm
   - RoguePistolMag

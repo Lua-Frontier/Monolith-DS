@@ -3,7 +3,8 @@
   parent: BaseVessel
   name: SKR Pelican
   description: A long-range expeditionary brick of a ship with a wide variety of capabilities such as salvage, mining, cargo, science, chemistry, and medical duties. Has very poor defensive armaments compared to other ships of the size and cost though.
-  price: 282000 # Giant markup for the capabilities.
+  locDescription: vessel-pelican-desc # LuaM
+  price: 129000 # LuaM: 282000 > 129000, appraised at ~111533
   category: Large
   group: Expedition
   shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianExp/pelican.yml

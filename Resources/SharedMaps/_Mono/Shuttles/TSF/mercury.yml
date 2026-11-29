@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 09/20/2026 18:30:58
-  entityCount: 1321
+  entityCount: 1320
 maps: []
 grids:
 - 1
@@ -3629,17 +3629,6 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: ComputerIFF
-  entities:
-  - uid: 556
-    components:
-    - type: Transform
-      pos: 1.5,-4.5
-      parent: 1
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
 - proto: ComputerShuttleTSFNVWS
   entities:
   - uid: 557
@@ -5532,7 +5521,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -10.5,10.5
       parent: 1
-- proto: GunneryServerMedium
+- proto: GunneryServerUltra
   entities:
   - uid: 805
     components:

@@ -2,12 +2,12 @@
   id: Rosa
   parent: BaseVessel
   name: vessel-rosa-name
-  description: vessel-rosa-name
-  price: 212000
+  description: vessel-rosa-desc
+  price: 123000 # appraised at ~106684
   purchasable: false
   category: Medium
   group: Sr
-  access: Brig
+  access: ColossusSecurity
   mapchecker_group_override: Security
   shuttlePath: /SharedMaps/_LuaM/Shuttles/CC/Rosa.yml
   guidebookPage: Null

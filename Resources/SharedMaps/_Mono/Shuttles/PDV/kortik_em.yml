@@ -4408,7 +4408,7 @@ entities:
       parent: 1
     - type: Physics
       canCollide: False
-- proto: MachineThermobath
+- proto: ChemistryHotplate
   entities:
   - uid: 659
     components:
@@ -4623,7 +4623,7 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: ComputerTabletopIFF
+- proto: ComputerTabletopIFFImperial
   entities:
   - uid: 692
     components:

@@ -32,6 +32,7 @@
     companyName: TSF
   - type: SolarPoweredGrid
     doNotCull: true
+  - type: NebulaWeatherExclusion # LuaM: no hazardous nebulae near the station
   - type: WorldGenDistanceCarver
     distanceThresholds:
     # Dead zone
@@ -67,7 +68,7 @@
             #TsfCivilian: [ -1, -1 ]
             Sheriff: [ 1, 1 ]
             Bailiff: [1, 1 ]
-            TsfMarsoc: [ 1, 1 ] # LuaM
+            # TsfMarsoc: [ 1, 1 ] # LuaM # Commented by LuaM: the MARSOC role is disabled
             SeniorOfficer: [ 3, 3 ] # Mono
             Brigmedic: [ 2, 2 ] # Mono
             Deputy: [ -1, -1 ] # Mono
@@ -137,7 +138,7 @@
         - type: StationJobs
           availableJobs:
             Sheriff: [ 1, 1 ]
-            TsfMarsoc: [ 3, 3 ]
+            # TsfMarsoc: [ 3, 3 ] # Commented by LuaM: the MARSOC role is disabled
             Bailiff: [ 3, 3 ]
             SeniorOfficer: [ 6, 6 ] # Mono
             Brigmedic: [ 4, 4 ] # Mono

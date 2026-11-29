@@ -2,10 +2,11 @@
 #internals refit by harrow/waphun
 - type: vessel
   id: Cinquedea
-  parent: BaseVesselIFFDisabled
+  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF-ELF Cinquedea
   description: Moderately armed and heavily armored multipurpose corvette. Armed with 6 Prometheus laser cannons and 2 L-1 Phalanxes for Point Defence. Quick and Agile, perfect for pursuing and finishing off damaged enemy vessels.
-  price: 250000 #242609 baseline. Marked up to an even 250k for being a millitary vessel.
+  locDescription: vessel-cinquedea-desc # LuaM
+  price: 231000 # LuaM: 250000 > 231000, appraised at ~200248
   purchasable: false # voucher only - T2
   category: Medium
   group: Security

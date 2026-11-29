@@ -1157,7 +1157,7 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: ComputerTabletopIFF
+- proto: ComputerTabletopIFFImperial
   entities:
   - uid: 156
     components:
@@ -2224,7 +2224,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: -5.5,-2.5
       parent: 1
-- proto: WeaponTurretASM220
+- proto: WeaponTurretASM220Movable
   entities:
   - uid: 11
     components:

@@ -3,7 +3,8 @@
   parent: BaseVessel
   name: SKR-MMC Shirokami
   description: Compact plastitanium-hulled medical vessel outfitted with chemistry, cryo, and basic treatment options for SAR. Poorly armed for self defence with only 2 40x360mm autocannons.
-  price: 112000
+  locDescription: vessel-shirokami-desc # LuaM
+  price: 56000 # LuaM: 112000 > 56000, appraised at ~47930
   category: Medium
   group: Medical
   shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/shirokami.yml

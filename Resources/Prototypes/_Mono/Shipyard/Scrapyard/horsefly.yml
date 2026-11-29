@@ -9,7 +9,8 @@
   parent: BaseVessel
   name: GSI Horsefly
   description: A light artillery ship made of scrap fused by a deranged group of mercenaries, it's designed to fire a single shell then die. Isn't supplied with any form of atmosphere, bring your own suit.
-  price: 51463 # it's a heap of scrap
+  locDescription: vessel-horsefly-desc # LuaM
+  price: 34000 # LuaM: 51463 > 34000, appraised at ~29477
   category: Small
   group: Scrap
   shuttlePath: /SharedMaps/_Mono/Shuttles/Scrapyard/horsefly.yml

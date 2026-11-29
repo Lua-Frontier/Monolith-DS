@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-hydra-name
   description: vessel-hydra-desc
-  price: 135000
+  price: 99000 # appraised at ~85937
   category: Medium
   group: Syndicate
   shuttlePath: /SharedMaps/_LuaM/Syndicate/hydra.yml

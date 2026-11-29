@@ -1,10 +1,11 @@
 # Made by harrow/waphun
 - type: vessel
   id: Xiphos
-  parent: BaseVesselIFFDisabled
+  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF-ELF Xiphos
   description: A rapid-response patrol craft with EMP capabilities. Equipped with a holding cell to transport prisoners.
-  price: 120000
+  locDescription: vessel-xiphos-desc # LuaM
+  price: 82000 # LuaM: 120000 > 82000, appraised at ~70555
   category: Small
   group: Security
   access: Security

@@ -15,6 +15,7 @@
   - type: OnUseTimerTrigger
     delay: 3
     examinable: false
+  - type: ConcussiveExplosive # LuaM
   - type: Explosive
     explosionType: BottleBomb
     totalIntensity: 25
@@ -31,7 +32,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 50
+        damage: 150 # LuaM: 50 > 150, explosives are 3x tougher
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]

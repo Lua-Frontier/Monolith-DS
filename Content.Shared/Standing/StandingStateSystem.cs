@@ -7,13 +7,17 @@ using Content.Shared._White;
 using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Hands.Components;
+using Content.Shared.Movement.Events; // LuaM
 using Content.Shared.Movement.Systems;
+using Content.Shared.Stunnable; // LuaM
 using Content.Shared.Physics;
 using Content.Shared.Projectiles;
 using Content.Shared.Rotation;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network; // LuaM
+using Robust.Shared.Player; // LuaM
+using Robust.Shared.Timing; // LuaM
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
@@ -32,6 +36,13 @@ public sealed partial class StandingStateSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!; // Mono
     [Dependency] private IRobustRandom _random = default!; // Mono
     [Dependency] private INetManager _net = default!; // LuaM
+    // LuaM-start
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ISharedPlayerManager _player = default!;
+
+    private static readonly TimeSpan LocalDownSoundCooldown = TimeSpan.FromSeconds(0.5);
+    private TimeSpan _lastLocalDownSound;
+    // LuaM-end
 
     // If StandingCollisionLayer value is ever changed to more than one layer, the logic needs to be edited.
     private const int StandingCollisionLayer = (int) CollisionGroup.MidImpassable;
@@ -42,6 +53,8 @@ public sealed partial class StandingStateSystem : EntitySystem
         SubscribeLocalEvent<StandingStateComponent, AttemptMobCollideEvent>(OnMobCollide);
         SubscribeLocalEvent<StandingStateComponent, AttemptMobTargetCollideEvent>(OnMobTargetCollide);
         SubscribeLocalEvent<StandingStateComponent, PreventCollideEvent>(PreventCollide); // Mono
+        SubscribeLocalEvent<StandingStateComponent, RefreshFrictionModifiersEvent>(OnRefreshFriction); // LuaM
+        SubscribeLocalEvent<StandingStateComponent, TileFrictionEvent>(OnTileFriction); // LuaM
     }
 
     private void OnMobTargetCollide(Entity<StandingStateComponent> ent, ref AttemptMobTargetCollideEvent args)
@@ -59,6 +72,28 @@ public sealed partial class StandingStateSystem : EntitySystem
             args.Cancelled = true;
         }
     }
+
+    // LuaM-start: a body on the floor slides to a stop like in Nebula; knockdown keeps its own slide
+    private bool SlidesWhileDown(Entity<StandingStateComponent> ent)
+    {
+        return ent.Comp.CurrentState != StandingState.Standing && !HasComp<KnockedDownComponent>(ent);
+    }
+
+    private void OnRefreshFriction(Entity<StandingStateComponent> ent, ref RefreshFrictionModifiersEvent args)
+    {
+        if (!SlidesWhileDown(ent))
+            return;
+
+        args.ModifyFriction(ent.Comp.DownFrictionMod);
+        args.ModifyAcceleration(ent.Comp.DownFrictionMod);
+    }
+
+    private void OnTileFriction(Entity<StandingStateComponent> ent, ref TileFrictionEvent args)
+    {
+        if (SlidesWhileDown(ent))
+            args.Modifier *= ent.Comp.DownFrictionMod;
+    }
+    // LuaM-end
 
     public bool IsDown(EntityUid uid, StandingStateComponent? standingState = null)
     {
@@ -129,15 +164,37 @@ public sealed partial class StandingStateSystem : EntitySystem
         if (standingState.LifeStage <= ComponentLifeStage.Starting)
             return true;
 
-        if (playSound && _net.IsServer) // LuaM
-        {
-            _audio.PlayPvs(standingState.DownSound, uid); // LuaM
-        }
+        if (playSound)
+            PlayDownSound(uid, standingState); // LuaM
 
         _movement.RefreshMovementSpeedModifiers(uid); // WD EDIT
+        _movement.RefreshFrictionModifiers(uid); // LuaM
         _movement.RefreshWeightlessModifiers(uid); // Mono edit
         return true;
     }
+
+    // LuaM-start
+    // -- Сервер играет звук всем, кроме упавшего; упавший слышит его у себя сразу: при предсказании или когда падение пришло с сервера
+    private void PlayDownSound(EntityUid uid, StandingStateComponent standingState)
+    {
+        if (_net.IsServer)
+        {
+            _audio.PlayPredicted(standingState.DownSound, uid, uid);
+            return;
+        }
+
+        if (uid != _player.LocalEntity || !_timing.IsFirstTimePredicted)
+            return;
+
+        // -- Серверное состояние догоняет уже предсказанное падение и может вызвать Down ещё раз
+        var now = _timing.RealTime;
+        if (now - _lastLocalDownSound < LocalDownSoundCooldown)
+            return;
+
+        _lastLocalDownSound = now;
+        _audio.PlayPredicted(standingState.DownSound, uid, uid);
+    }
+    // LuaM-end
 
     public bool Stand(EntityUid uid,
         StandingStateComponent? standingState = null,
@@ -179,6 +236,7 @@ public sealed partial class StandingStateSystem : EntitySystem
         }
         standingState.ChangedFixtures.Clear();
         _movement.RefreshMovementSpeedModifiers(uid); // WD EDIT
+        _movement.RefreshFrictionModifiers(uid); // LuaM
         _movement.RefreshWeightlessModifiers(uid); // Mono edit
         return true;
     }

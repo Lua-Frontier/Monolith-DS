@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-comet-name # LuaM-locale
   description: vessel-comet-desc # LuaM-locale
-  price: 130000 # LuaM: 115330 > 130000, appraisal with random loot reached the price
+  price: 136000 # appraised at ~118011
   category: Large
   group: Expedition
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Expedition/comet.yml

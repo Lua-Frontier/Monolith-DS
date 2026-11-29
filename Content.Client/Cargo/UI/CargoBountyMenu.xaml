@@ -1,4 +1,5 @@
-﻿<controls:FancyWindow xmlns="https://spacestation14.io"
+﻿<!-- LuaM: palette colors -->
+<controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       Title="{Loc 'bounty-console-menu-title'}"
@@ -9,7 +10,7 @@
                   HorizontalExpand="True">
         <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="10">
             <PanelContainer.PanelOverride>
-                <gfx:StyleBoxFlat BackgroundColor="#1B1B1E" />
+                <gfx:StyleBoxFlat BackgroundColor="#121618" />
             </PanelContainer.PanelOverride>
             <TabContainer Name="MasterTabContainer" VerticalExpand="True" HorizontalExpand="True">
                 <ScrollContainer HScrollEnabled="False"
@@ -38,8 +39,9 @@
         <BoxContainer Orientation="Vertical">
             <PanelContainer StyleClasses="LowDivider" />
             <BoxContainer Orientation="Horizontal" Margin="10 2 5 0" VerticalAlignment="Bottom">
-                <Label Text="{Loc 'bounty-console-flavor-left'}" StyleClasses="WindowFooterText" />
-                <Label Text="{Loc 'bounty-console-flavor-right'}" StyleClasses="WindowFooterText"
+                <!-- LuaM: named, consoles with their own texts replace them -->
+                <Label Name="FlavorLeftLabel" Text="{Loc 'bounty-console-flavor-left'}" StyleClasses="WindowFooterText" />
+                <Label Name="FlavorRightLabel" Text="{Loc 'bounty-console-flavor-right'}" StyleClasses="WindowFooterText"
                        HorizontalAlignment="Right" HorizontalExpand="True"  Margin="0 0 5 0" />
                 <TextureRect StyleClasses="NTLogoDark" Stretch="KeepAspectCentered"
                              VerticalAlignment="Center" HorizontalAlignment="Right" SetSize="19 19"/>

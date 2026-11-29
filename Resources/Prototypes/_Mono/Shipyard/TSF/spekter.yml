@@ -1,10 +1,11 @@
 #kasature90 (github)/_starch_ (discord)
 - type: vessel
   id: Spekter
-  parent: BaseVesselIFFDisabled
+  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF-SKR Spekter
   description: Nuclear-powered guided-missile corvette for killing anything smaller than a full-on battlecruiser. Equipped with 6 ASM-220 Trident VLS racks and light point-defense.
-  price: 500000
+  locDescription: vessel-spekter-desc # LuaM
+  price: 187000 # LuaM: 500000 > 187000, appraised at ~162256
   purchasable: false # voucher only - t2
   category: Medium
   group: Security

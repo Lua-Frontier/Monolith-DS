@@ -3,6 +3,7 @@ using System.Numerics; // LuaM
 using Content.Client.UserInterface.Controls;
 using Content.Client._NF.Shipyard.BUI;
 using Content.Shared._NF.Bank;
+using Content.Shared._NF.Shipyard.Components; // LuaM
 using Content.Shared._NF.Shipyard.BUI;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Content.Shared.Shuttles.BUIStates; // Lua
@@ -26,6 +27,8 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     public event Action<VesselPrototype>? OnOrderApproved; // Lua: ButtonEventArgs > VesselPrototype
     public event Action<ButtonEventArgs>? OnUnassignDeed;
     public event Action<string>? OnRenameShip;
+    public event Action? OnResaveBlueprint; // LuaM
+    public event Action? OnInstantRepair; // LuaM
     // public event Action<VesselPrototype>? OnPreviewShip; // Lua: ButtonEventArgs > VesselPrototype // LuaM: the live preview is drawn in the window
     public event Action<NetEntity?>? OnDockPortSelected; // Lua
     private bool _guidebookReadOnly; // LuaM: reuse the shipyard UI without a BUI or transactions.
@@ -85,6 +88,8 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         Engines.OnItemSelected += OnEngineItemSelected;
         SellShipButton.OnPressed += (args) => { OnSellShip?.Invoke(args); };
         UnassignDeedButton.OnPressed += (args) => { OnUnassignDeed?.Invoke(args); };
+        ResaveBlueprintButton.OnPressed += _ => OnResaveBlueprint?.Invoke(); // LuaM
+        InstantRepairButton.OnPressed += _ => OnInstantRepair?.Invoke(); // LuaM
         RenameButton.OnPressed += OnRenameButtonPressed;
         DockRadar.OnRadarClick += OnDockRadarClick; // Lua
         // LuaM start
@@ -316,6 +321,11 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
                 LimitedCount = { Visible = limit > 0, Text = $"{Math.Max(limitRemain, 0)}/{limit}" },
                 Pressed = prototype.ID == _selected?.ID,
             };
+            if (GetVoucherTier(prototype) is { } tier) // voucher tier badge
+            {
+                vesselEntry.TierBadge.Visible = true;
+                vesselEntry.TierLabel.Text = $"[T{tier}]";
+            }
             vesselEntry.OnPressed += _ => Select(prototype);
             Vessels.AddChild(vesselEntry);
             // LuaM end
@@ -323,6 +333,33 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
     }
 
     // LuaM start
+    private Dictionary<string, int>? _voucherTiers;
+
+    /// <summary>
+    /// The lowest voucher tier among the tiered vouchers that buy this vessel, or null when none does.
+    /// </summary>
+    private int? GetVoucherTier(VesselPrototype prototype)
+    {
+        if (_voucherTiers == null)
+        {
+            _voucherTiers = new();
+            var factory = _entManager.ComponentFactory;
+            foreach (var entity in _protoManager.EnumeratePrototypes<EntityPrototype>())
+            {
+                if (entity.Abstract || !entity.TryGetComponent<ShipyardVoucherComponent>(out var voucher, factory) || voucher.Tier is not { } tier)
+                    continue;
+
+                foreach (var vessel in voucher.Vessels)
+                {
+                    if (!_voucherTiers.TryGetValue(vessel, out var known) || tier < known)
+                        _voucherTiers[vessel] = tier;
+                }
+            }
+        }
+
+        return _voucherTiers.TryGetValue(prototype.ID, out var result) ? result : null;
+    }
+
     private (int Limit, int Remain) GetLimit(VesselPrototype prototype)
     {
         var limit = _hyperwarLimits ? prototype.HyperwarLimitActive : prototype.LimitActive;
@@ -642,6 +679,16 @@ public sealed partial class ShipyardConsoleMenu : FancyWindow
         ShipAppraisalLabel.Text = $"{BankSystemExtensions.ToSpesoString(shipPrice)} ({state.SellRate * 100.0f:F1}%)";
         SellShipButton.Disabled = state.ShipDeedTitle == null;
         UnassignDeedButton.Disabled = state.ShipDeedTitle == null;
+        // LuaM-start: repair blueprint resave
+        ResaveBlueprintButton.Disabled = state.ShipDeedTitle == null || state.BlueprintCost <= 0;
+        ResaveBlueprintButton.Text = state.BlueprintCost > 0
+            ? Loc.GetString("shipyard-console-blueprint-button-cost", ("cost", BankSystemExtensions.ToSpesoString(state.BlueprintCost)))
+            : Loc.GetString("shipyard-console-blueprint-button");
+        InstantRepairButton.Disabled = state.ShipDeedTitle == null || state.InstantRepairCost <= 0;
+        InstantRepairButton.Text = state.InstantRepairCost > 0
+            ? Loc.GetString("shipyard-console-repair-button-cost", ("cost", BankSystemExtensions.ToSpesoString(state.InstantRepairCost)))
+            : Loc.GetString("shipyard-console-repair-button");
+        // LuaM-end
 
         // Show/hide and enable/disable rename controls based on whether there's a ship deed
         var hasShipDeed = state.ShipDeedTitle != null;

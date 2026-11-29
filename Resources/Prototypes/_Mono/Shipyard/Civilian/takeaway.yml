@@ -10,7 +10,8 @@
   parent: BaseVessel
   name: UW Takeaway
   description: An aptly named medium botanical-kitchen vessel with a customer-facing gantry for ordering to-go. Also comes with dine-in.
-  price: 80968
+  locDescription: vessel-takeaway-desc # LuaM
+  price: 67000 # LuaM: 80968 > 67000, appraised at ~57627
   category: Medium
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/takeaway.yml

@@ -16,7 +16,6 @@
       shader: unshaded
   - type: ShipyardVoucher
     destroyOnEmpty: false
-    cooldown: 1800 # 30 minutes
     consoleType: Sr
     companyName: Colonial
     vessels:

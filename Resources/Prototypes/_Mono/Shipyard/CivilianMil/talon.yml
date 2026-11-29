@@ -3,7 +3,8 @@
   parent: BaseVessel
   name: GS Talon
   description: A vessel produced by GS using data taken from some wayward facility, with 4 Dravon autocannons and 2 L85 point defense weapons.
-  price: 70000
+  locDescription: vessel-talon-desc # LuaM
+  price: 40000 # LuaM: 70000 > 40000, appraised at ~34296
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMil/talon.yml

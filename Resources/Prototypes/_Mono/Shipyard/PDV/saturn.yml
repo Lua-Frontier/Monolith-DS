@@ -1,12 +1,13 @@
 - type: vessel
   id: Saturn
-  parent: BaseVesselIFFDisabled
+  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: HSS Saturn
   description: A heavy brute of a capital, with large main batteries, a thick interior structure of full plastitanium, and 2 bays for large mechs in the rear. This a ship fit for the Dynasty's finest and most prestigeous.
+  locDescription: vessel-saturn-desc # LuaM
   limit: 1
   hyperwarLimit: 3
   hyperwarTimelock: 3600
-  price: 780000 # only 3k over appraisal btw jfc
+  price: 637000 # LuaM: 780000 > 637000, appraised at ~553392
   category: Large
   purchasable: false # voucher only - T4
   group: BlackMarket

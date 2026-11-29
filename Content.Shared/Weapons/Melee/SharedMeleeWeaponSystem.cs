@@ -1,4 +1,5 @@
 using Content.Shared._LuaM.Weapons; // LuaM
+using Content.Goobstation.Common.MartialArts; // LuaM
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -267,6 +268,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         var ev = new GetMeleeAttackRateEvent(uid, component.AttackRate, 1, user);
         RaiseLocalEvent(uid, ref ev);
+        if (user != uid) // LuaM: martial arts modifiers are on the user
+            RaiseLocalEvent(user, ref ev); // LuaM
 
         return ev.Rate * ev.Multipliers;
     }
@@ -441,7 +444,17 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                 }
 
                 if (target == attacker || target == user) // LuaM
+                {
+                    // LuaM-start: martial arts have combos done on yourself
+                    if (target == user && attacker == user)
+                    {
+                        var selfComboEv = new ComboAttackPerformedEvent(user, user, weaponUid, ComboAttackType.Disarm);
+                        RaiseLocalEvent(user, ref selfComboEv);
+                    }
+                    // LuaM-end
+
                     return false; // LuaM
+                }
 
                 if (!Blocker.CanAttack(attacker, target, (weaponUid, weapon), true))
                     return false;
@@ -560,7 +573,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                     $"{ToPrettyString(playerUid):actor} melee attacked (light) using {ToPrettyString(meleeUid):tool} and missed");
             }
             var missEvent = new MeleeHitEvent(new List<EntityUid>(), user, meleeUid, damage, null);
-            RaiseLocalEvent(meleeUid, missEvent);
+            RaiseLocalEvent(meleeUid, missEvent, true); // LuaM: broadcast for martial arts
             _meleeSound.PlaySwingSound(playerUid, meleeUid, component);
             return;
         }
@@ -569,7 +582,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         // Raise event before doing damage so we can cancel damage if the event is handled
         var hitEvent = new MeleeHitEvent(new List<EntityUid> { target.Value }, user, meleeUid, damage, null);
-        RaiseLocalEvent(meleeUid, hitEvent);
+        RaiseLocalEvent(meleeUid, hitEvent, true); // LuaM: broadcast for martial arts
 
         if (hitEvent.Handled)
             return;
@@ -593,7 +606,13 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         RaiseLocalEvent(target.Value, attackedEvent);
 
         var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
+        modifiedDamage = DamageSpecifier.ApplyModifierSets(modifiedDamage, attackedEvent.ModifiersList); // LuaM
         var damageResult = Damageable.TryChangeDamage(target, modifiedDamage, origin: user, armorPenetration: component.ArmorPenetration, partMultiplier: component.ClickPartDamageMultiplier); // Shitmed Change
+
+        // LuaM-start: martial arts combos
+        var comboEv = new ComboAttackPerformedEvent(user, target.Value, meleeUid, ComboAttackType.Harm);
+        RaiseLocalEvent(user, ref comboEv);
+        // LuaM-end
 
         if (damageResult is {Empty: false})
         {
@@ -622,7 +641,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         if (damageResult?.GetTotal() > FixedPoint2.Zero)
         {
-            DoDamageEffect(targets, playerUid, targetXform);
+            if (!TerminatingOrDeleted(target.Value)) // LuaM: target can be gibbed by the hit
+                DoDamageEffect(targets, playerUid, targetXform);
 
             // LuaM-start: tell the attacker the hit landed
             var userHitEv = new MeleeUserHitEvent(meleeUid, targets);
@@ -674,6 +694,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         var damage = GetDamage(meleeUid, user, component);
         var entities = GetEntityList(ev.Entities);
+        entities.RemoveAll(target => !Exists(target)); // LuaM
 
         if (entities.Count == 0)
         {
@@ -690,7 +711,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                     $"{ToPrettyString(playerUid):actor} melee attacked (heavy) using {ToPrettyString(meleeUid):tool} and missed");
             }
             var missEvent = new MeleeHitEvent(new List<EntityUid>(), user, meleeUid, damage, direction);
-            RaiseLocalEvent(meleeUid, missEvent);
+            RaiseLocalEvent(meleeUid, missEvent, true); // LuaM: broadcast for martial arts
 
             // immediate audio feedback
             _meleeSound.PlaySwingSound(playerUid, meleeUid, component);
@@ -739,7 +760,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         // Raise event before doing damage so we can cancel damage if the event is handled
         var hitEvent = new MeleeHitEvent(targets, user, meleeUid, damage, direction);
-        RaiseLocalEvent(meleeUid, hitEvent);
+        RaiseLocalEvent(meleeUid, hitEvent, true); // LuaM: broadcast for martial arts
 
         if (hitEvent.Handled)
             return true;
@@ -776,6 +797,12 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             var attackedEvent = new AttackedEvent(meleeUid, user, GetCoordinates(ev.Coordinates));
             RaiseLocalEvent(entity, attackedEvent);
             var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
+            modifiedDamage = DamageSpecifier.ApplyModifierSets(modifiedDamage, attackedEvent.ModifiersList); // LuaM
+
+            // LuaM-start: martial arts combos
+            var comboEv = new ComboAttackPerformedEvent(user, entity, meleeUid, ComboAttackType.HarmLight);
+            RaiseLocalEvent(user, ref comboEv);
+            // LuaM-end
 
             var damageResult = Damageable.TryChangeDamage(entity, modifiedDamage, origin: user, armorPenetration: component.HeavyArmorPenetration ?? component.ArmorPenetration, partMultiplier: component.HeavyPartDamageMultiplier); // Shitmed Change, LuaM: HeavyArmorPenetration
 
@@ -804,13 +831,16 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             }
         }
 
+        var hitCount = targets.Count; // LuaM
+        targets.RemoveAll(target => TerminatingOrDeleted(target)); // LuaM: targets can be gibbed by the hit
+
         if (entities.Count != 0)
         {
             var target = entities.First();
             _meleeSound.PlayHitSound(target, playerUid, GetHighestDamageSound(appliedDamage, _protoManager), hitEvent.HitSoundOverride, component);
         }
 
-        if (appliedDamage.GetTotal() > FixedPoint2.Zero)
+        if (appliedDamage.GetTotal() > FixedPoint2.Zero && targets.Count > 0) // LuaM
         {
             DoDamageEffect(targets, playerUid, Transform(targets[0]));
 
@@ -823,7 +853,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         // goob edit - stunmeta
         if (TryComp<StaminaComponent>(user, out var stamina))
             // make it not immediate to prevent annoying stamcrits // Mono - scale with targets count
-            _stamina.TakeStaminaDamage(user, component.HeavyStaminaCost * (targets.Count - 1), stamina, visual: false, immediate: false);
+            _stamina.TakeStaminaDamage(user, component.HeavyStaminaCost * (hitCount - 1), stamina, visual: false, immediate: false); // LuaM: hitCount
 
         return true;
     }
@@ -916,6 +946,12 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         if (Deleted(target))
             return false;
+
+        if (InRange(user, target.Value, component.Range, session))
+        {
+            var comboEv = new ComboAttackPerformedEvent(user, target.Value, meleeUid, ComboAttackType.Disarm);
+            RaiseLocalEvent(user, ref comboEv);
+        }
         // LuaM-end
 
         return true;

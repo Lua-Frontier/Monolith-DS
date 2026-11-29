@@ -9,7 +9,8 @@
   parent: BaseVessel
   name: HES Windreign
   description: A large, purpose-built shuttle designed for atmospheric technicians. Armed with 3x AK570, some PD and a heavy ballistic mount.
-  price: 220000
+  locDescription: vessel-windreign-desc # LuaM
+  price: 142000 # LuaM: 220000 > 142000, appraised at ~122907
   category: Large
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/windreign.yml

@@ -20,6 +20,8 @@ using Content.Shared.Popups;
 using Content.Shared.Inventory.VirtualItem;
 using Content.Shared.Projectiles;
 using Content.Shared.Verbs;
+using Content.Shared.Weapons.Melee;
+using Robust.Shared.Network;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 
@@ -30,7 +32,10 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
     [Dependency] private SharedContentEyeSystem _eye = default!;
+    [Dependency] private VehicleEngineSystem _engine = default!;
+    [Dependency] private HardpointSystem _hardpoints = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -40,6 +45,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<VehicleSeatsComponent, StrapAttemptEvent>(OnStrapAttempt);
         SubscribeLocalEvent<VehicleSeatsComponent, StrappedEvent>(OnStrapped);
         SubscribeLocalEvent<VehicleSeatsComponent, UnstrappedEvent>(OnUnstrapped);
         SubscribeLocalEvent<VehicleSeatsComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
@@ -48,6 +54,13 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
         SubscribeLocalEvent<VehicleOccupantComponent, PreventCollideEvent>(OnOccupantPreventCollide);
         SubscribeLocalEvent<VehicleOccupantComponent, AttackAttemptEvent>(OnOccupantAttackAttempt);
+        SubscribeLocalEvent<VehicleOccupantComponent, GetMeleeWeaponEvent>(OnOccupantGetMeleeWeapon);
+    }
+
+    private void OnStrapAttempt(Entity<VehicleSeatsComponent> ent, ref StrapAttemptEvent args)
+    {
+        if (_net.IsClient)
+            args.Cancelled = true;
     }
 
     private void OnStrapped(Entity<VehicleSeatsComponent> ent, ref StrappedEvent args)
@@ -66,24 +79,40 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     {
         var role = seat >= 0 && seat < ent.Comp.Seats.Count ? ent.Comp.Seats[seat] : VehicleSeatRole.Passenger;
 
+        // -- Без установленного оружия стрелок остаётся обычным пассажиром и стреляет из своего
+        var allHands = ent.Comp.BlockAllHands ||
+                       (role == VehicleSeatRole.Gunner || role == VehicleSeatRole.Driver && ent.Comp.DriverIsGunner) &&
+                       HasTurretWeapon(ent);
+
         var comp = EnsureComp<VehicleOccupantComponent>(occupant);
         comp.Vehicle = ent;
         comp.Role = role;
         comp.Seat = seat;
+        comp.HandsBlocked = allHands;
         Dirty(occupant, comp);
         _physics.RegenerateContacts(occupant);
         SetVehicleZoom(ent, occupant, comp);
+
+        var handCount = CompOrNull<HandsComponent>(occupant)?.Count ?? 0;
+        if (allHands)
+            BlockHands(ent, occupant, handCount);
+        else if (role == VehicleSeatRole.Driver)
+            BlockHands(ent, occupant, 1);
 
         switch (role)
         {
             case VehicleSeatRole.Driver:
                 ent.Comp.Driver = occupant;
-                BlockHands(ent, occupant, 1);
+                if (ent.Comp.DriverIsGunner)
+                {
+                    ent.Comp.Gunner = occupant;
+                    AddActions(ent, occupant, ent.Comp.GunnerActions);
+                }
+
                 AddActions(ent, occupant, ent.Comp.DriverActions);
                 break;
             case VehicleSeatRole.Gunner:
                 ent.Comp.Gunner = occupant;
-                BlockHands(ent, occupant, CompOrNull<HandsComponent>(occupant)?.Count ?? 0);
                 AddActions(ent, occupant, ent.Comp.GunnerActions);
                 break;
         }
@@ -119,6 +148,13 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
         var ev = new VehicleSeatsChangedEvent(occupant, role, false);
         RaiseLocalEvent(ent, ref ev);
+    }
+
+    private bool HasTurretWeapon(EntityUid vehicle)
+    {
+        return HasComp<VehicleTurretComponent>(vehicle) &&
+               (_hardpoints.TryGetWeapon(vehicle, HardpointType.Cannon, out _, out _) ||
+                _hardpoints.TryGetWeapon(vehicle, HardpointType.Launcher, out _, out _));
     }
 
     // -- Предел зума поднимаем до машинного, иначе после ручного приближения отдалиться обратно уже нельзя
@@ -167,18 +203,25 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         return true;
     }
 
-    public void SwitchSeat(Entity<VehicleSeatsComponent> ent, EntityUid occupant, int seat)
+    public bool SwitchSeat(Entity<VehicleSeatsComponent> ent, EntityUid occupant, int seat)
     {
         if (!TryComp<StrapSlotsComponent>(ent, out var slots) ||
             seat < 0 || seat >= slots.Offsets.Count ||
             !IsSeatFree(ent, seat))
         {
-            return;
+            return false;
         }
 
         Unseat(ent, occupant);
         _transform.SetLocalPositionNoLerp(occupant, slots.Offsets[seat]);
         Seat(ent, occupant, seat);
+        return true;
+    }
+
+    public void RequestSwitchSeat(Entity<VehicleSeatsComponent> ent, EntityUid occupant, int seat)
+    {
+        if (ent.Comp.Driver != occupant || !_engine.TryDelaySeatSwitch(ent, occupant, seat))
+            SwitchSeat(ent, occupant, seat);
     }
 
     private void OnGetVerbs(Entity<VehicleSeatsComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
@@ -215,7 +258,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
                 {
                     if (seated)
                     {
-                        SwitchSeat(ent, user, seat);
+                        RequestSwitchSeat(ent, user, seat);
                         return;
                     }
 
@@ -273,6 +316,13 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     {
         if (args.Target == ent.Comp.Vehicle)
             args.Cancel();
+    }
+
+    // -- С занятыми руками движок берёт кулак как оружие, и стрелок бил ЛКМ и толкался ПКМ прямо из машины
+    private void OnOccupantGetMeleeWeapon(Entity<VehicleOccupantComponent> ent, ref GetMeleeWeaponEvent args)
+    {
+        if (ent.Comp.HandsBlocked)
+            args.Handled = true;
     }
 
     public bool TryGetDriver(EntityUid vehicle, out EntityUid driver)

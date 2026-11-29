@@ -2,10 +2,11 @@
 
 - type: vessel
   id: Tayfun
-  parent: BaseVesselIFFDisabled
+  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: NCS Tayfun
   description: An armored gunship with 4 90mms, 2 30mms, and 2 VESPERA missile pods.
-  price: 98532
+  locDescription: vessel-tayfun-desc # LuaM
+  price: 64000 # LuaM: 98532 > 64000, appraised at ~55216
   purchasable: false # voucher only
   category: Medium
   group: Ussp

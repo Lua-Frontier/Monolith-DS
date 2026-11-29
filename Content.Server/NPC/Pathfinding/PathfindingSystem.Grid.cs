@@ -8,6 +8,8 @@ using Robust.Shared.Collections;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components; // LuaM
+using Robust.Shared.Physics.Dynamics; // LuaM
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -17,6 +19,12 @@ namespace Content.Server.NPC.Pathfinding;
 public sealed partial class PathfindingSystem
 {
     private static readonly TimeSpan UpdateCooldown = TimeSpan.FromSeconds(0.45);
+
+    // LuaM-start
+    private const int MaxChunksPerTick = 16;
+    private static readonly TimeSpan GridBuildBudget = TimeSpan.FromMilliseconds(5);
+    private static readonly TimeSpan SlowGridBuild = TimeSpan.FromMilliseconds(100);
+    // LuaM-end
 
     // What relevant collision groups we track for pathfinding.
     // Stuff like chairs have collision but aren't relevant for mobs.
@@ -85,6 +93,7 @@ public sealed partial class PathfindingSystem
         var updateCount = 0;
 #endif
         _stopwatch.Restart();
+        var builtChunks = 0; // LuaM
 
         // We defer chunk updates because rebuilding a navmesh is hella costly
         // Still run even when paused.
@@ -101,20 +110,32 @@ public sealed partial class PathfindingSystem
                 continue;
             }
 
+            // LuaM-start
+            if (builtChunks >= MaxChunksPerTick || _stopwatch.Elapsed >= GridBuildBudget)
+                break;
+            // LuaM-end
+
             var dirtyPortals = comp.DirtyPortals;
             dirtyPortals.Clear();
 
             // TODO: Often we invalidate the entire chunk when it might be something as simple as an airlock change
             // Would be better to handle that though this was safer and max it's taking is like 1-2ms every half-second.
-            var dirt = new GridPathfindingChunk[comp.DirtyChunks.Count];
+            var dirt = new GridPathfindingChunk[Math.Min(comp.DirtyChunks.Count, MaxChunksPerTick - builtChunks)]; // LuaM
             var idx = 0;
 
             foreach (var origin in comp.DirtyChunks)
             {
+                // LuaM-start
+                if (idx >= dirt.Length)
+                    break;
+                // LuaM-end
                 var chunk = GetChunk(origin, uid, pathfinding);
                 dirt[idx] = chunk;
                 idx++;
             }
+
+            builtChunks += dirt.Length; // LuaM
+            var gridStart = _stopwatch.Elapsed; // LuaM
 
             // We force clear portals in a single-threaded context to be safe
             // as they may not be thread-safe to touch.
@@ -137,10 +158,12 @@ public sealed partial class PathfindingSystem
             // This is for map <> grid pathfinding
 
             // Without parallel this is roughly 3x slower on my desktop.
+            using (_prof.Group("Navmesh breadcrumbs")) // LuaM
             Parallel.For(0, dirt.Length, options, i =>
             {
                 BuildBreadcrumbs(dirt[i], (uid, mapGridComp));
             });
+            var breadcrumbsTime = _stopwatch.Elapsed - gridStart; // LuaM
 
             const int Division = 4;
 
@@ -194,6 +217,8 @@ public sealed partial class PathfindingSystem
                 });
             }
 
+            var navmeshTime = _stopwatch.Elapsed - gridStart; // LuaM
+
             // Handle portals at the end after having cleared their neighbors above.
             // We do this because there's no guarantee of where these are for chunks.
             foreach (var portal in dirtyPortals)
@@ -214,7 +239,26 @@ public sealed partial class PathfindingSystem
                 AddNeighbors(polyA, polyB);
             }
 
-            comp.DirtyChunks.Clear();
+            // LuaM-start
+            var gridTime = _stopwatch.Elapsed - gridStart;
+            if (gridTime > SlowGridBuild)
+            {
+                Log.Warning($"Navmesh rebuild of {ToPrettyString(uid)} took {gridTime.TotalMilliseconds:F0} ms for {dirt.Length} chunks " +
+                            $"(breadcrumbs {breadcrumbsTime.TotalMilliseconds:F0}, polys {(navmeshTime - breadcrumbsTime).TotalMilliseconds:F0}, " +
+                            $"portals {dirtyPortals.Count} {(gridTime - navmeshTime).TotalMilliseconds:F0}), {comp.DirtyChunks.Count - dirt.Length} chunks left");
+            }
+
+            if (dirt.Length == comp.DirtyChunks.Count)
+            {
+                comp.DirtyChunks.Clear();
+                continue;
+            }
+
+            foreach (var chunk in dirt)
+            {
+                comp.DirtyChunks.Remove(chunk.Origin);
+            }
+            // LuaM-end
         }
     }
 
@@ -268,8 +312,20 @@ public sealed partial class PathfindingSystem
         }
     }
 
+    [Dependency] private EntityQuery<PhysicsComponent> _moveBodyQuery = default!; // LuaM
+
     private void OnMoveEvent(ref MoveEvent ev)
     {
+        // LuaM-start
+        if (_moveBodyQuery.TryGetComponent(ev.Sender, out var moveBody) &&
+            (!moveBody.Hard ||
+             ((moveBody.CollisionMask & PathfindingCollisionLayer) == 0x0 &&
+              (moveBody.CollisionLayer & PathfindingCollisionMask) == 0x0)))
+        {
+            return;
+        }
+        // LuaM-end
+
         if (!_fixturesQuery.TryGetComponent(ev.Sender, out var fixtures) ||
             !IsBodyRelevant(fixtures) ||
             _gridQuery.HasComponent(ev.Sender))
@@ -404,7 +460,10 @@ public sealed partial class PathfindingSystem
         // sw.Start();
         var points = chunk.Points;
         var gridOrigin = chunk.Origin * ChunkSize;
-        var tileEntities = new ValueList<EntityUid>();
+        // LuaM-start: wizden#44340
+        var tileEntities = new ValueList<Entity<FixturesComponent>>();
+        var fixtureList = new ValueList<(EntityUid, TransformComponent, ValueList<Fixture>)>();
+        // LuaM-end
         var chunkPolys = chunk.BufferPolygons;
 
         for (var i = 0; i < chunkPolys.Length; i++)
@@ -449,8 +508,26 @@ public sealed partial class PathfindingSystem
                         continue;
                     }
 
-                    tileEntities.Add(ent);
+                    tileEntities.Add((ent, fixtures)); // LuaM
                 }
+
+                // LuaM-start: wizden#44340
+                fixtureList.Clear();
+                foreach (var ent in tileEntities)
+                {
+                    if (!_xformQuery.TryGetComponent(ent, out var entXform))
+                        continue;
+
+                    var entFixtures = new ValueList<Fixture>();
+                    foreach (var fixture in ent.Comp.Fixtures.Values)
+                    {
+                        if (fixture.Hard)
+                            entFixtures.Add(fixture);
+                    }
+
+                    fixtureList.Add((ent.Owner, entXform, entFixtures));
+                }
+                // LuaM-end
 
                 for (var subX = 0; subX < SubStep; subX++)
                 {
@@ -465,18 +542,14 @@ public sealed partial class PathfindingSystem
                         var collisionLayer = 0x0;
                         var damage = 0f;
 
-                        foreach (var ent in tileEntities)
+                        foreach (var (ent, xform, fixtures) in fixtureList) // LuaM: wizden#44340
                         {
-                            if (!_fixturesQuery.TryGetComponent(ent, out var fixtures))
-                                continue;
-
                             var colliding = false;
 
-                            foreach (var fixture in fixtures.Fixtures.Values)
+                            foreach (var fixture in fixtures) // LuaM: wizden#44340
                             {
                                 // Don't need to re-do it.
-                                if (!fixture.Hard ||
-                                    (collisionMask & fixture.CollisionMask) == fixture.CollisionMask &&
+                                if ((collisionMask & fixture.CollisionMask) == fixture.CollisionMask && // LuaM: hard fixtures only, filtered above
                                     (collisionLayer & fixture.CollisionLayer) == fixture.CollisionLayer)
                                 {
                                     continue;
@@ -491,10 +564,10 @@ public sealed partial class PathfindingSystem
                                         continue;
 
                                     intersects = true;
+                                    break; // LuaM
                                 }
 
-                                if (!intersects ||
-                                    !_xformQuery.TryGetComponent(ent, out var xform))
+                                if (!intersects) // LuaM
                                 {
                                     continue;
                                 }

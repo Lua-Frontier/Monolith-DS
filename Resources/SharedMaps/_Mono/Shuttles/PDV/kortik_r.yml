@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 09/20/2026 10:10:56
-  entityCount: 1545
+  entityCount: 1541
 maps: []
 grids:
 - 1
@@ -1251,20 +1251,6 @@ entities:
     - type: Transform
       pos: 1.5,2.5
       parent: 1
-    - type: DeviceLinkSource
-      linkedPorts:
-        1545:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1547:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1546:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1548:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: AmmoTechFab
   entities:
   - uid: 56
@@ -4569,7 +4555,7 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: ComputerTabletopIFF
+- proto: ComputerTabletopIFFImperial
   entities:
   - uid: 692
     components:
@@ -6918,7 +6904,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: 8.5,-19.5
       parent: 1
-- proto: GunneryServerUltra
+- proto: GunneryServerExtra
   entities:
   - uid: 998
     components:
@@ -7164,7 +7150,7 @@ entities:
     - type: Transform
       pos: -5.5,-14.5
       parent: 1
-- proto: MachineThermobath
+- proto: ChemistryHotplate
   entities:
   - uid: 659
     components:
@@ -9939,32 +9925,6 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -6.5,4.5
-      parent: 1
-- proto: WeaponTurretDravon
-  entities:
-  - uid: 1545
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -8.5,1.5
-      parent: 1
-  - uid: 1546
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 9.5,-8.5
-      parent: 1
-  - uid: 1547
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 8.5,1.5
-      parent: 1
-  - uid: 1548
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -9.5,-8.5
       parent: 1
 - proto: WeaponTurretHades
   entities:

@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Client._Lua.UserInterface;
 using Content.Client.Stylesheets;
+using Content.Shared._LuaM.Shuttles; // LuaM
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared.Shuttles.UI.MapObjects;
 using Robust.Client.Graphics;
@@ -52,7 +53,7 @@ public sealed partial class MapScreen
                 case Label label:
                     label.AddStyleClass(StyleNano.StyleClassLabelSmall);
                     break;
-                case Button button:
+                case Button button when !button.HasStyleClass(ConsoleStyles.Thin) && !button.HasStyleClass(ConsoleStyles.Toggle): // LuaM: thin buttons keep their mono font
                     button.Label.FontOverride = _mapCompactFont;
                     break;
                 case Slider slider:
@@ -68,7 +69,7 @@ public sealed partial class MapScreen
     {
         slider.BackgroundStyleBoxOverride = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#121512"),
+            BackgroundColor = Color.FromHex("#07090A"), // LuaM: #121512 > #07090A
             ContentMarginTopOverride = 2,
             ContentMarginBottomOverride = 2,
         };
@@ -80,8 +81,8 @@ public sealed partial class MapScreen
         };
         slider.ForegroundStyleBoxOverride = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#2A302A"),
-            BorderColor = Color.FromHex("#3E463E"),
+            BackgroundColor = Color.FromHex("#1A1F22"), // LuaM: #2A302A > #1A1F22
+            BorderColor = Color.FromHex("#3D484D"), // LuaM: #3E463E > #3D484D
             BorderThickness = new Thickness(1),
             ContentMarginTopOverride = 2,
             ContentMarginBottomOverride = 2,
@@ -114,13 +115,13 @@ public sealed partial class MapScreen
         {
             Text = mapObj.Name,
             HorizontalExpand = true,
-            MinHeight = 18f,
+            MinHeight = 22f,
         };
-        gridButton.AddStyleClass(ConsoleStyles.Button); // LuaM: ButtonSquare > console button
+        gridButton.AddStyleClass(HudThemeStyles.ListRow);
         gridButton.Label.ClipText = true;
-        gridButton.Label.FontColorOverride = Color.FromHex("#C5CEDB");
-        gridButton.Label.FontOverride = _mapObjectFont;
+        gridButton.Label.Align = Label.AlignMode.Left;
         gridButton.OnPressed += _ => OnMapObjectPress(mapObj);
+        Content.Client._LuaM.UserInterface.Hud.HudMarquee.Attach(gridButton); // LuaM
 
         var iconSlot = new CenterContainer()
         {
@@ -155,7 +156,7 @@ public sealed partial class MapScreen
                 MinHeight = 18f,
             };
             trackButton.AddStyleClass(ConsoleStyles.Button); // LuaM: ButtonSquare > console button
-            trackButton.AddChild(new MapTargetIconControl());
+            trackButton.AddChild(new MapTargetIcon()); // LuaM
             trackButton.OnPressed += _ => OnMapObjectTrackPress(mapObj);
             row.AddChild(trackButton);
         }
@@ -165,12 +166,14 @@ public sealed partial class MapScreen
 
     private MapObjectSortKey GetMapObjectSortKey(IMapObject mapObj)
     {
+        // LuaM: the sector station and points of interest right under our own ship, then the rest
         var group = mapObj switch
         {
             GridMapObject grid when grid.Entity == _shuttleEntity => 0,
-            GridMapObject grid when IsMaskedGrid(grid) => 3, // LuaM: unknown signatures go last
-            GridMapObject grid when IsStationMapObject(grid) => 1,
-            GridMapObject => 2,
+            GridMapObject grid when IsMaskedGrid(grid) => 4, // LuaM: unknown signatures go last
+            GridMapObject grid when _entManager.HasComponent<SectorLandmarkComponent>(grid.Entity) => 1, // LuaM
+            GridMapObject grid when IsStationMapObject(grid) => 2,
+            GridMapObject => 3,
             ShuttleBeaconObject => 5,
             ShuttleExclusionObject => 6,
             _ => 7,
@@ -268,32 +271,4 @@ public sealed partial class MapScreen
         }
     }
 
-    private sealed class MapTargetIconControl : Control
-    {
-        public MapTargetIconControl()
-        {
-            MinSize = new Vector2(14f, 14f);
-            MaxSize = new Vector2(14f, 14f);
-            HorizontalAlignment = HAlignment.Center;
-            VerticalAlignment = VAlignment.Center;
-            MouseFilter = MouseFilterMode.Ignore;
-        }
-
-        protected override void Draw(DrawingHandleScreen handle)
-        {
-            base.Draw(handle);
-
-            var center = new Vector2(PixelWidth * 0.5f, PixelHeight * 0.5f);
-            var color = Color.FromHex("#C5CEDB");
-            const float radius = 3.5f;
-            const float outer = 6f;
-
-            LunaDraw.Circle(handle, center, radius, color, false);
-            LunaDraw.Circle(handle, center, 1f, color, true);
-            LunaDraw.Line(handle, center + new Vector2(0f, -outer), center + new Vector2(0f, -radius - 1f), color);
-            LunaDraw.Line(handle, center + new Vector2(0f, radius + 1f), center + new Vector2(0f, outer), color);
-            LunaDraw.Line(handle, center + new Vector2(-outer, 0f), center + new Vector2(-radius - 1f, 0f), color);
-            LunaDraw.Line(handle, center + new Vector2(radius + 1f, 0f), center + new Vector2(outer, 0f), color);
-        }
-    }
 }

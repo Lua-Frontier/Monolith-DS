@@ -204,6 +204,22 @@
     mod: 1
   - type: Computer
     board: Null
+  # LuaM-start: cash put into the console pays before the bank account
+  - type: CreditReceiver
+    cashSlot:
+      name: bank-ATM-cashSlot
+      insertSound: /Audio/Machines/scanning.ogg
+      ejectSound: /Audio/Machines/tray_eject.ogg
+      ejectOnBreak: true
+      whitelist:
+        components:
+        - Cash
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      cash_slot: !type:ContainerSlot
+  # LuaM-end
 
 - type: entity
   name: cargo market computer

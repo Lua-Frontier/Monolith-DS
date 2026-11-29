@@ -3,10 +3,11 @@
   parent: BaseVessel
   name: CASC Hornet
   description: Short-ranged patrol corvette with limited capabilities. Outfitted with both non-lethal TARNYXs, and lethal missile racks plus plasma cannons.
-  price: 120000
+  locDescription: vessel-hornet-desc # LuaM
+  price: 92000 # LuaM: 120000 > 92000, appraised at ~79675
   category: Medium
   group: Sr
-  access: Brig
+  access: ColossusSecurity # LuaM: Brig > ColossusSecurity, the station guards lost Brig
   mapchecker_group_override: Security
   shuttlePath: /SharedMaps/_Mono/Shuttles/CSec/hornet.yml
   guidebookPage: Null

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 09/14/2026 00:15:14
-  entityCount: 730
+  entityCount: 729
 maps: []
 grids:
 - 1
@@ -770,14 +770,14 @@ entities:
     - type: Transform
       pos: 3.5,-7.5
       parent: 1
-- proto: AirlockSecurityGlassLocked
+- proto: AirlockColossusSecurityGlassLocked
   entities:
   - uid: 215
     components:
     - type: Transform
       pos: 1.5,2.5
       parent: 1
-- proto: AirlockSecurityLocked
+- proto: AirlockColossusSecurityLocked
   entities:
   - uid: 226
     components:
@@ -2353,23 +2353,15 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
+    - type: AccessReader
+      access:
+      - - ColossusSecurity
 - proto: ComputerGunneryConsole
   entities:
   - uid: 244
     components:
     - type: Transform
       pos: 2.5,-1.5
-      parent: 1
-    - type: ApcPowerReceiver
-      powerLoad: 5
-    - type: Battery
-      startingCharge: 0
-- proto: ComputerIFF
-  entities:
-  - uid: 248
-    components:
-    - type: Transform
-      pos: 3.5,-2.5
       parent: 1
     - type: ApcPowerReceiver
       powerLoad: 5
@@ -3824,7 +3816,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -3.5,-12.5
       parent: 1
-- proto: GunneryServerHigh
+- proto: GunneryServerMedium
   entities:
   - uid: 296
     components:
@@ -3856,6 +3848,9 @@ entities:
     - type: Transform
       pos: 2.5,1.5
       parent: 1
+    - type: AccessReader
+      access:
+      - - ColossusSecurity
 - proto: LockerWallMaterialsFuelUraniumFilled2
   entities:
   - uid: 734
@@ -5005,7 +5000,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 3.5,5.5
       parent: 1
-- proto: WeaponTurretTarnyxReload
+- proto: WeaponTurretTarnyxReloadMovable
   entities:
   - uid: 193
     components:
@@ -5059,7 +5054,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 7.5,-9.5
       parent: 1
-- proto: WindoorSecureSecurityLocked
+- proto: WindoorSecureColossusSecurityLocked
   entities:
   - uid: 232
     components:

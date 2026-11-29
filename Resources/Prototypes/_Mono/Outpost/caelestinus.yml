@@ -4,7 +4,7 @@
   mapPath: /Maps/_LuaM/Outpost/colossus_central.yml # LuaM /Maps/_Mono/Outpost/caelestinus_central.yml > /Maps/_LuaM/Outpost/colossus_central.yml
   minPlayers: 0
   maxPlayers: 100
-  randomRotation: true
+  randomRotation: false # LuaM: true > false, the station always faces the same way
   maxRandomOffset: 0
   stations:
     Frontier:
@@ -22,6 +22,7 @@
       - type: VesselMusic
         ambientMusicPrototype: ColossusCentralMusic
       - type: CyberpsychosisBlocker # LuaM: no cyberpsychosis on the station
+      - type: NebulaWeatherExclusion # LuaM: no hazardous nebulae near the station
       - type: VesselInfo
         description: "Это одно из самых цивилизованных мест в секторе. Здесь безопасно. Почти." # LuaM: "The closest thing to civilization in this sector. You almost feel safe." > "Это одно из самых цивилизованных мест в секторе. Здесь безопасно. Почти."
       components:

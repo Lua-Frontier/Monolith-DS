@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/24/2026 16:57:34
-  entityCount: 8786
+  entityCount: 8787
 maps: []
 grids:
 - 1
@@ -27771,6 +27771,13 @@ entities:
     - type: Transform
       pos: -4.5,51.5
       parent: 1
+- proto: SafetyDepositConsole
+  entities:
+  - uid: 8797
+    components:
+    - type: Transform
+      pos: 18.5,13.5
+      parent: 1
 - proto: filingCabinetDrawerRandom
   entities:
   - uid: 4340
@@ -41704,7 +41711,7 @@ entities:
     - type: Transform
       pos: -1.5,34.5
       parent: 1
-- proto: MachineThermobath
+- proto: ChemistryHotplate
   entities:
   - uid: 6096
     components:
@@ -49649,7 +49656,7 @@ entities:
     - type: Transform
       pos: -22.5,15.5
       parent: 1
-- proto: VendingMachineMedical
+- proto: VendingMachineCiviMedPlus
   entities:
   - uid: 7018
     components:

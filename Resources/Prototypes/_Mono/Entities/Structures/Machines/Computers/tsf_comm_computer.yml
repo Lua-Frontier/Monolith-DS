@@ -17,9 +17,11 @@
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: AccessReader
-    access: [["HeadOfPersonnel"], ["HeadOfSecurity"]]
+    access: [["HeadOfSecurity"]] # LuaM: [["HeadOfPersonnel"], ["HeadOfSecurity"]] > [["HeadOfSecurity"]], the Colossus commandant has HeadOfPersonnel
   - type: CommunicationsConsole
-    title: comms-console-announcement-title-station
+    screenStyle: Tsf # LuaM
+    title: comms-console-announcement-title-tsf # LuaM: faction heading instead of generic station
+    color: "#5ABEFF" # LuaM: Gold > TSF blue
     canShuttle: false
     global: true #SR WILL NOT BE IGNORED
   - type: ConsoleWarDeclarator # LuaM

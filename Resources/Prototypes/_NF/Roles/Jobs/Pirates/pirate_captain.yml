@@ -13,6 +13,7 @@
       inverted: true
       traits:
       - Heretic
+      - FederationWanted # LuaM
   enforcedPlayTime: true #Monolith
   whitelisted: false # LuaM: true > false
   startingGear: PirateCaptainNFGear
@@ -68,6 +69,7 @@
   storage:
     back:
     - BookNordfallSOP # LuaM: faction service handbook
+    - CQCManual # LuaM
     - RadioHandheldNF # mono
     - PDVHandheldOverwatchConsole
     - RubberStampPDVVizier # mono

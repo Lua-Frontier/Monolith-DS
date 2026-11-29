@@ -36,6 +36,7 @@
   - ClothingBackpackSatchelHolding
   - ClothingBackpackWaterTank
   - ClothingEyesThermalVisionGoggles
+  - ClothingHandsGlovesSurgical
   - ClothingShoesBootsSpeed
   - ConstructionBagOfHolding
   - DataFarmResearchCircuitboard
@@ -105,6 +106,7 @@
   - MediumMechDMR
   - MediumMechTOW
   - MofficTranslator
+  - ModsuitStorageModuleBluespace
   - MofficTranslatorImplanter
   - NaniteApplicatorSyndicate
   - NekomimeticTranslator
@@ -148,7 +150,7 @@
   - WeaponRifleMR3CTSF
   - WeaponRifleXlr556Tsf
   - WeaponShotgunBulldogRogue
-  - WeaponSniperHristovRogue
+  # - WeaponSniperHristovRogue # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
   - WeaponSprayNozzle
   - WeaponSubMachineGunC20rRogue
   - WeaponSubMachineGunDrozdTSF
@@ -156,6 +158,7 @@
   - XenoTranslator
   - ZookeeperTranslatorImplanter
   - ArmorPlateStorageT5Recipe
+  - ArmorPlateStorageBlueSpaceRecipe
 
 # All tech disk ammo recipes
 - type: latheRecipePack

@@ -3,9 +3,10 @@
   parent: BaseVessel
   name: TSF-SKR Zephyr-EC
   description: An old fighter with an TSFN-EC overhaul package, converting it into a light unmanned drone.
+  locDescription: vessel-zephyrec-desc # LuaM
   limit: 8
   hyperwarLimit: 0
-  price: 29194
+  price: 16100 # LuaM: 29194 > 16100, appraised at ~13994
   category: Small
   group: Custom
   mapchecker_group_override: Security

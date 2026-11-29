@@ -206,7 +206,7 @@
     - id: StationMapCircuitboard
     - id: StationRecordsComputerCircuitboard
     #Shittle
-    - id: ComputerIFFCircuitboard
+    # - id: ComputerIFFCircuitboard # LuaM: only VG and Syndicate ships have this console
     - id: GunneryControlComputerCircuitboard
     - id: GyroscopeMachineCircuitboard
     - id: MachineDriveCTLA25Circuitboard
@@ -302,7 +302,7 @@
     - id: CryoPodMachineCircuitboard
     - id: CondenserMachineCircuitBoard
     - id: ElectrolysisUnitMachineCircuitboard
-    - id: ThermobathMachineCircuitboard
+    - id: HotplateMachineCircuitboard # LuaM: thermobath disabled, hotplate restored
     - id: ReagentGrinderMachineCircuitboard
     - id: StasisBedMachineCircuitboard
     - id: BiomassReclaimerMachineCircuitboard

@@ -3,10 +3,11 @@
   parent: BaseVessel
   name: CASC Lightning
   description: A fast-moving fast-strafing support craft. Armred with 4 TOVEKs and 2 chainguns. Really more of a heavy fighter than a proper ship.
-  price: 71000
+  locDescription: vessel-lightning-desc # LuaM
+  price: 76000 # LuaM: 71000 > 76000, appraised at ~65753
   category: Small
   group: Sr
-  access: Brig
+  access: ColossusSecurity # LuaM: Brig > ColossusSecurity, the station guards lost Brig
   mapchecker_group_override: Security
   shuttlePath: /SharedMaps/_Mono/Shuttles/CSec/lightning.yml
   guidebookPage: Null
