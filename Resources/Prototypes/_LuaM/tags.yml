@@ -66,6 +66,9 @@
   id: LuaMShipGunBarrelDravon
 
 - type: Tag
+  id: LuaMShipGunBarrelEchidna
+
+- type: Tag
   id: LuaMShipGunBarrelEquinox
 
 - type: Tag

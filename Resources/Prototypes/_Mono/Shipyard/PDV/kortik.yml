@@ -2,7 +2,7 @@
   id: KortikR
   parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV-NCI Kortik-R
-  description: An retrofitted version of old purchased hulls. Equipped with a heavy up-close armament, 2 howitzers for bombardment, and lots of extra hardpoints, but lacking in PD, GCS power, and unable to use shields.
+  description: An retrofitted version of old purchased hulls. Equipped with a heavy up-close armament, 2 howitzers for bombardment, and lots of extra hardpoints, but lacking in PD and GCS power. # LuaM: shields allowed
   locName: vessel-kortikr-name # LuaM
   locDescription: vessel-kortikr-desc # LuaM
   limit: 2
@@ -28,8 +28,8 @@
   stations:
     KortikR:
       stationProto: StandardFrontierVessel
-      gridComponents:
-      - type: ShipShieldDisabledGrid
+      # gridComponents: # Commented by LuaM: Kortik-R can use shields
+      # - type: ShipShieldDisabledGrid
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Kortik-R PDV{1}'

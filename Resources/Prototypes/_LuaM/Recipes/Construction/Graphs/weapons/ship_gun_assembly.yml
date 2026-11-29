@@ -633,6 +633,16 @@
           sprite: _LuaM/Objects/Specific/ShipGunAssembly/Barrels/hydra.rsi
           state: icon
         doAfter: 5
+    - to: echidna_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: LuaMShipGunBarrelEchidna
+        name: construction-graph-tag-luam-ship-gun-barrel-echidna
+        icon:
+          sprite: _LuaM/Objects/Specific/ShipGunAssembly/Barrels/echidna.rsi
+          state: icon
+        doAfter: 3
     - to: leviathan_body
       conditions:
       - !type:EntityAnchored {}
@@ -977,6 +987,38 @@
         doAfter: 6
       - tool: Welding
         doAfter: 12
+  - node: echidna_body
+    entity: LuaMShipGunUnfinishedEchidna
+    edges:
+    - to: echidna
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 3500
+      steps:
+      - tag: LuaMShipGunChargerMk4
+        name: construction-graph-tag-luam-ship-gun-charger-mk4
+        icon:
+          sprite: _LuaM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: LuaMShipGunFireControlModule
+        name: construction-graph-tag-luam-ship-gun-fire-control
+        icon:
+          sprite: _LuaM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 10
+        doAfter: 3
+      - material: CableHV
+        amount: 10
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 6
   - node: leviathan_body
     entity: LuaMShipGunUnfinishedLeviathan
     edges:
@@ -1031,6 +1073,8 @@
     entity: WeaponTurretR300
   - node: hydra
     entity: WeaponTurretHydra
+  - node: echidna
+    entity: WeaponTurretEchidna
   - node: leviathan
     entity: WeaponTurretLeviathan
 

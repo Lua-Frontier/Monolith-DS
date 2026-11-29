@@ -52,6 +52,7 @@
   - LuaMShipGunBarrelLongbow
   - LuaMShipGunBarrelR300
   - LuaMShipGunBarrelHydra
+  - LuaMShipGunBarrelEchidna
   - LuaMShipGunBarrelLeviathan
   - MachineGCSUltraCircuitboard
   - MachineGCSExtraCircuitboard
@@ -79,6 +80,7 @@
   - LuaMShipGunBarrelBofors
   - LuaMShipGunBarrelCyrexa
   - LuaMShipGunBarrelHydra
+  - LuaMShipGunBarrelEchidna
   - LuaMShipGunBarrelLeviathan
   - MachineGCSUltraCircuitboard
 
