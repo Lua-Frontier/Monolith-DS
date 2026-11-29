@@ -36,7 +36,7 @@ public sealed class GuidebookCatalogTests
                 // Select the real station metadata without loading its entities.
                 configuration.SetCVar(CCVars.GameMap, "Frontier");
                 var catalog = entities.System<GuidebookCatalogSystem>().BuildSnapshot();
-                var station = catalog.Sites.Single(s => s.MapPath == "/Maps/_LuaM/POI/caelestinus_centralLuaM.yml");
+                var station = catalog.Sites.Single(s => s.MapPath == "/Maps/_LuaM/Outpost/colossus_central.yml");
                 Assert.That(station.Facilities, Is.Not.Empty);
                 Assert.That(entities.EntityCount, Is.EqualTo(before));
             }
