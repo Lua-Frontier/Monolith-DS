@@ -10,7 +10,7 @@
   name: NOV-Rosetta
   description: A science vessel built by the enigmatic "System" the Rosetta model is a heavy duty, yet luxurious xenoarcheological ship. A hulking laboratory with enough firepower to persuade the undesired (and stationary) "customer" to leave.
   locDescription: vessel-rosetta-desc # LuaM
-  price: 128131
+  price: 90000 # LuaM: 128131 > 90000, appraised at ~77993
   category: Medium
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/rosetta.yml

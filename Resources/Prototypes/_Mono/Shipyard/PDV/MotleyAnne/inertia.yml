@@ -13,7 +13,7 @@
   locName: vessel-inertia-name # LuaM
   locDescription: vessel-inertia-desc # LuaM
   limit: 6
-  price: 28897
+  price: 16100 # LuaM: 28897 > 16100, appraised at ~13967
   purchasable: false #voucher only
   category: Small
   group: Custom

@@ -4,7 +4,7 @@
   name: vessel-defiant-name # LuaM-locale
   description: vessel-defiant-desc # LuaM-locale
   limit: 2
-  price: 450000
+  price: 293000 # appraised at ~254462
   purchasable: false # voucher only
   category: Large
   group: Ussp

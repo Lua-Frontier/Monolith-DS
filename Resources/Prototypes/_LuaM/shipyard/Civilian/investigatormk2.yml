@@ -6,7 +6,7 @@
   parent: BaseVessel
   name: vessel-investigatormk2-name
   description: vessel-investigatormk2-desc
-  price: 100000 # placeholder, check the appraisal with ShipyardTests (the price must not be below it)
+  price: 103000 # appraised at ~89316
   category: Medium
   group: Shipyard
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Civilian/investigatormk2.yml

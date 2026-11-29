@@ -6,7 +6,7 @@
   description: Fast moving, low profile medical ship. Equipped with twin TOVEKs for deterrence.
   locName: vessel-seax-name # LuaM
   locDescription: vessel-seax-desc # LuaM
-  price: 120000
+  price: 85000 # LuaM: 120000 > 85000, appraised at ~73840
   category: Small
   group: Security
   access: Security

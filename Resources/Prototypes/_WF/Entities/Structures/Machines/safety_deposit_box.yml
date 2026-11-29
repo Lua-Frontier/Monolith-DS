@@ -44,6 +44,8 @@
       - MachineBoard # lets you lockbox TSF servers and shit :face_holding_back_tears:
       - Flatpack # ditto
       - AmmoBox # LuaM: ammo boxes and box magazines
+      - Produce # LuaM: no plants, including produce worn as clothing
+      - Seed # LuaM: no seed packets
       tags:
       - Unstashable
       - SafetyDepositBlacklist

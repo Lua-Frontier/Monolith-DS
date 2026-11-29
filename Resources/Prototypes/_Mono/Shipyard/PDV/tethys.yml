@@ -5,7 +5,7 @@
   description: A stealthy survelliance and early-warning ship for monitoring. Stealth thrusters aren't very good for fighting though, so be careful.
   locName: vessel-tethys-name # LuaM
   locDescription: vessel-tethys-desc # LuaM
-  price: 103700
+  price: 107000 # LuaM: 103700 > 107000, appraised at ~92894
   category: Medium
   group: BlackMarket
   access: Pirate

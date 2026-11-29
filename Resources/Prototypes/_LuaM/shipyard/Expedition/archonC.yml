@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-archonC-name
   description: vessel-archonC-desc
-  price: 119000
+  price: 124000 # appraised at ~107741
   category: Medium
   group: Expedition
   access: Mercenary

@@ -87,6 +87,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<StationDeedSpawnerComponent, MapInitEvent>(OnInitDeedSpawner);
         InitializeDockSelect(); // Lua
+        InitializeBlueprint(); // LuaM
+        InitializeInstantRepair(); // LuaM
     }
     public override void Shutdown()
     {

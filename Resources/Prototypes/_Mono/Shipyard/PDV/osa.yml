@@ -6,7 +6,7 @@
   locName: vessel-osa-name # LuaM
   locDescription: vessel-osa-desc # LuaM
   hyperwarTimelock: 1800
-  price: 150000
+  price: 109000 # LuaM: 150000 > 109000, appraised at ~94503
   purchasable: false # Voucher only - T1
   category: Large
   group: BlackMarket

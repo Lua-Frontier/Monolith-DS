@@ -8,7 +8,7 @@
   limit: 2
   hyperwarLimit: 3
   hyperwarTimelock: 3600
-  price: 500000
+  price: 256000 # LuaM: 500000 > 256000, appraised at ~222237
   purchasable: false # Voucher only - T3
   category: Large
   group: BlackMarket

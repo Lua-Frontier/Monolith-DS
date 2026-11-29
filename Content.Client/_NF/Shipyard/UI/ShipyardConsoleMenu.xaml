@@ -152,6 +152,24 @@
                                         Text="{Loc 'shipyard-console-unassign-deed'}"
                                         ConfirmationText="{Loc 'shipyard-console-confirm-unassign'}"
                                         Disabled="True"/>
+                <!-- LuaM: resave the repair blueprint of the registered shuttle -->
+                <controls:ConfirmButton Name="ResaveBlueprintButton"
+                                        HorizontalExpand="True"
+                                        MinHeight="28"
+                                        VerticalAlignment="Center"
+                                        Text="{Loc 'shipyard-console-blueprint-button'}"
+                                        ConfirmationText="{Loc 'shipyard-console-blueprint-confirm'}"
+                                        ToolTip="{Loc 'shipyard-console-blueprint-tooltip'}"
+                                        Disabled="True"/>
+                <!-- LuaM: instant repair of the registered shuttle from its blueprint -->
+                <controls:ConfirmButton Name="InstantRepairButton" StyleClasses="LuaMConfirmGood"
+                                        HorizontalExpand="True"
+                                        MinHeight="28"
+                                        VerticalAlignment="Center"
+                                        Text="{Loc 'shipyard-console-repair-button'}"
+                                        ConfirmationText="{Loc 'shipyard-console-confirm-unassign'}"
+                                        ToolTip="{Loc 'shipyard-console-repair-tooltip'}"
+                                        Disabled="True"/>
                 <PanelContainer MinWidth="220" Margin="8 0 0 0" VerticalAlignment="Center">
                     <PanelContainer.PanelOverride>
                         <gfx:StyleBoxFlat BackgroundColor="#18344AF0"

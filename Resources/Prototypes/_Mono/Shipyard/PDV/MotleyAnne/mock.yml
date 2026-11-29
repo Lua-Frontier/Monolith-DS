@@ -13,7 +13,7 @@
   locName: vessel-mock-name # LuaM
   locDescription: vessel-mock-desc # LuaM
   limit: 3 #LuaM 4 > 3
-  price: 22618
+  price: 15100 # LuaM: 22618 > 15100, appraised at ~13125
   purchasable: false #voucher only
   category: Small
   group: Custom

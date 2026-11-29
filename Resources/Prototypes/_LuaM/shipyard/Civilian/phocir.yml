@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-phocir-name # LuaM-locale
   description: vessel-phocir-desc # LuaM-locale
-  price: 115000
+  price: 87000 # appraised at ~75082
   category: Medium
   group: Shipyard
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Civilian/phocir.yml

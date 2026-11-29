@@ -7,7 +7,7 @@
   parent: BaseVessel
   name: vessel-siebel-name # LuaM-locale
   description: vessel-siebel-desc # LuaM-locale
-  price: 151500 # LuaM: 149890 > 151500, appraisal with random loot reached the price
+  price: 173000 # appraised at ~149881
   category: Medium
   group: Expedition
   access: Mercenary

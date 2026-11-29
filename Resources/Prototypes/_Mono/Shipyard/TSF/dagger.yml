@@ -7,7 +7,7 @@
   locDescription: vessel-dagger-desc # LuaM
   limit: 3
   hyperwarLimit: 6
-  price: 150000
+  price: 113000 # LuaM: 150000 > 113000, appraised at ~98135
   purchasable: false # voucher only - T1
   category: Medium
   group: Security

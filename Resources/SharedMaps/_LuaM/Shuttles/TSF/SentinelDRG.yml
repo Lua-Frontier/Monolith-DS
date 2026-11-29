@@ -10225,7 +10225,7 @@ entities:
     - type: Physics
       canCollide: False
     - type: InsideEntityStorage
-- proto: WeaponTurretType54
+- proto: WeaponTurretType54Movable
   entities:
   - uid: 689
     components:

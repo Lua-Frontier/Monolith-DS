@@ -4,7 +4,7 @@
   name: SKR Sirius
   description: A basic expeditionary ship with moderately-decent armor and armaments for it's size, and a full chemistry suite on top of it all.
   locDescription: vessel-sirius-desc # LuaM
-  price: 95000
+  price: 70000 # LuaM: 95000 > 70000, appraised at ~60488
   category: Medium
   group: Expedition
   shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianExp/sirius.yml

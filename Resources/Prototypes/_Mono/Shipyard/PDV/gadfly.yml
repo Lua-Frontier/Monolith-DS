@@ -5,7 +5,7 @@
   description: A short-range light support craft armed with 2 40x360mm AK570 autocannons and 2 90x630mm TARNYXs.
   locName: vessel-gadfly-name # LuaM
   locDescription: vessel-gadfly-desc # LuaM
-  price: 68000
+  price: 54000 # LuaM: 68000 > 54000, appraised at ~46482
   category: Small
   group: BlackMarket
   access: Pirate

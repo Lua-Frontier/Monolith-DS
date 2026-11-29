@@ -2,6 +2,7 @@
 using Content.Client._NF.Shipyard.UI;
 using Content.Shared._Lua.Shipyard.BUIStates; // Lua
 using Content.Shared._Lua.Shipyard.Events; // Lua
+using Content.Shared._LuaM.Shipyard; // LuaM
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared._NF.Shipyard.BUI;
 using Content.Shared._NF.Shipyard.Events;
@@ -44,6 +45,8 @@ public sealed partial class ShipyardConsoleBoundUserInterface : BoundUserInterfa
         _menu.OnSellShip += SellShip;
         _menu.OnUnassignDeed += UnassignDeed;
         _menu.OnRenameShip += RenameShip;
+        _menu.OnResaveBlueprint += () => SendMessage(new ShipyardConsoleResaveBlueprintMessage()); // LuaM
+        _menu.OnInstantRepair += () => SendMessage(new ShipyardConsoleInstantRepairMessage()); // LuaM
         _menu.OnDockPortSelected += SelectDockPort; // Lua
         _menu.TargetIdButton.OnPressed += _ => SendMessage(new ItemSlotButtonPressedEvent("ShipyardConsole-targetId"));
         // _menu.OnPreviewShip += PreviewShip; // LuaM: ship preview disabled

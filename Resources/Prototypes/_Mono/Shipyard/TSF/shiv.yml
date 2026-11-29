@@ -7,7 +7,7 @@
   description: The workhorse of industry of the Solarian fleets; rugged, ancient, some may even say obsolete. Comes with a decent armament and good mining capabilities.
   locName: vessel-shiv-name # LuaM
   locDescription: vessel-shiv-desc # LuaM
-  price: 105000
+  price: 66000 # LuaM: 105000 > 66000, appraised at ~56539
   category: Small
   hyperwarTimelock: 0
   group: Security

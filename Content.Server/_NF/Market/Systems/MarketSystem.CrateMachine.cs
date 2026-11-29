@@ -1,4 +1,5 @@
-﻿using Content.Server._NF.CrateMachine;
+﻿using Content.Server._LuaM.Economy; // LuaM
+using Content.Server._NF.CrateMachine;
 using Content.Server._NF.Market.Components;
 using Content.Server._NF.Market.Extensions;
 using Content.Shared._NF.Market;
@@ -8,12 +9,14 @@ using Content.Shared._NF.Bank.Components;
 using Robust.Shared.Audio;
 using Robust.Shared.Player;
 using Content.Shared._NF.CrateMachine.Components;
+using Content.Shared._NF.Bank; // LuaM
 
 namespace Content.Server._NF.Market.Systems;
 
 public sealed partial class MarketSystem
 {
     [Dependency] private CrateMachineSystem _crateMachine = default!;
+    [Dependency] private ConsoleCashSystem _consoleCash = default!; // LuaM
 
     private void InitializeCrateMachine()
     {
@@ -68,13 +71,17 @@ public sealed partial class MarketSystem
         if (!TryComp<MarketItemSpawnerComponent>(crateMachineUid, out var itemSpawner))
             return;
 
-        var cartBalance = MarketDataExtensions.GetMarketValue(consoleComponent.CartDataList, marketMod);
-        if (playerBank.Balance < cartBalance)
-            return;
+        // LuaM-start: the cash in the console pays first, the bank account covers the rest
+        // var cartBalance = MarketDataExtensions.GetMarketValue(consoleComponent.CartDataList, marketMod);
+        // if (playerBank.Balance < cartBalance)
+        //     return;
 
         // Withdraw spesos from player
         var spawnCost = int.Abs(MarketDataExtensions.GetMarketValue(consoleComponent.CartDataList, marketMod));
-        if (!_bankSystem.TryBankWithdraw(player, spawnCost))
+        // if (!_bankSystem.TryBankWithdraw(player, spawnCost))
+        if (!_consoleCash.CanAfford(consoleUid, playerBank, spawnCost)
+            || !_consoleCash.TryPay(consoleUid, player, playerBank, spawnCost, out var paidCash))
+        // LuaM-end
         {
             _popup.PopupEntity(Loc.GetString("market-insufficient-funds"), consoleUid, player);
             _audio.PlayPredicted(consoleComponent.ErrorSound, consoleUid, null, AudioParams.Default.WithMaxDistance(5f));
@@ -85,6 +92,12 @@ public sealed partial class MarketSystem
         itemSpawner.ItemsToSpawn = consoleComponent.CartDataList;
         consoleComponent.CartDataList = [];
         _crateMachine.OpenFor(crateMachineUid, component);
+
+        // LuaM-start
+        if (paidCash > 0)
+            _popup.PopupEntity(Loc.GetString("console-cash-paid", ("amount", BankSystemExtensions.ToSpesoString(paidCash))), consoleUid, player);
+        RefreshState(consoleUid, playerBank.Balance, marketMod, consoleComponent);
+        // LuaM-end
     }
 
     private void SpawnCrateItems(List<MarketData> spawnList, EntityUid targetCrate)

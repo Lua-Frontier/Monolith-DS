@@ -13,7 +13,7 @@
   locName: vessel-snakelet-name # LuaM
   locDescription: vessel-snakelet-desc # LuaM
   limit: 3 #LuaM 4 > 3
-  price: 20000
+  price: 17500 # LuaM: 20000 > 17500, appraised at ~15216
   purchasable: false #voucher only
   category: Small
   group: Custom

@@ -6,7 +6,7 @@
   name: vessel-scorpionMSL-name
   description: vessel-scorpionMSL-desc
   limit: 2
-  price: 193200
+  price: 155000 # appraised at ~134491
   purchasable: false # voucher only
   category: Medium
   group: BlackMarket

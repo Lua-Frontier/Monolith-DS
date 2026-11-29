@@ -7,7 +7,7 @@
   description: A support mothership designed to reinforce an engagements back-line with mech and drone ensemble or closer resupplies.
   locName: vessel-motleyanne-name # LuaM
   locDescription: vessel-motleyanne-desc # LuaM
-  price: 280000
+  price: 283000 # LuaM: 280000 > 283000, appraised at ~245949
   limit: 2
   hyperwarLimit: 0 # For lag and balance reasons, but mostly lag.
   purchasable: false # voucher only - t2
