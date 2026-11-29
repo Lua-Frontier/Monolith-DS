@@ -471,7 +471,7 @@ public sealed partial class CEZLevelsSystem
         // Only a landing that ended ON terrain is a crash; setting down over open sky isn't.
         if (impact < faller.GridCrashVelocity
             || Transform(grid).MapUid is not { } landedMap
-            || !HasGroundUnderFootprint(grid, landedMap))
+            || !(HasGroundUnderFootprint(grid, landedMap) || LuaMHasRoofBeneathHull(grid, landedMap))) // LuaM
         {
             return;
         }

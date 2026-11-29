@@ -22,8 +22,10 @@ namespace Content.IntegrationTests.Tests._WG.Planets;
 public sealed class ZLevelImpactTests
 {
     // LuaM-start
-    [Test]
-    public async Task GentleCityTouchdownDoesNotCrushFloorOrLooseObjects()
+    [TestCase(false, false)]
+    [TestCase(true, false)]
+    [TestCase(true, true)]
+    public async Task CityTouchdownStopsOnFloorOrRoofWithoutCrossingThePlane(bool roofOnly, bool fast)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         await EnableFeature(pair);
@@ -38,19 +40,32 @@ public sealed class ZLevelImpactTests
         {
             var lower = maps.CreateMap(out var lowerId);
             var upper = maps.CreateMap(out var upperId);
-            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(), new() { [lower] = 0, [upper] = 1 }), Is.True);
+            var layers = new Dictionary<EntityUid, int> { [lower] = 0, [upper] = 1 };
+            var platformId = lowerId;
+            if (roofOnly)
+            {
+                var under = maps.CreateMap(out platformId);
+                layers.Add(under, -1);
+                entities.AddComponent<WGPlanetLayerComponent>(lower);
+            }
+            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(), layers), Is.True);
 
             var floor = new Tile(tileDefs[FloorTile].TileId);
-            var platform = maps.CreateGridEntity(lowerId);
+            var platform = maps.CreateGridEntity(platformId);
             var ship = maps.CreateGridEntity(upperId);
             entities.AddComponent<WGPlanetCityGridComponent>(platform).City = "WGCityCrocus";
             maps.SetTile(platform, platform.Comp, Vector2i.Zero, floor);
+            if (roofOnly)
+            {
+                var roof = entities.AddComponent<RoofComponent>(platform);
+                server.System<SharedRoofSystem>().SetRoof((platform.Owner, platform.Comp, roof), Vector2i.Zero, true);
+            }
             maps.SetTile(ship, ship.Comp, Vector2i.Zero, floor);
             var item = entities.SpawnEntity("Crowbar", new EntityCoordinates(platform, new Vector2(0.5f)));
 
             Assert.That(levels.TryEnterTransit(ship, startProgress: 0.1f), Is.True);
             var faller = entities.GetComponent<CEZGridFallerComponent>(ship);
-            faller.Velocity = faller.GridCrashVelocity * 0.5f;
+            faller.Velocity = faller.GridCrashVelocity * (fast ? 1.1f : 0.5f);
             Assert.That(levels.SetTransitAltitude(ship, -0.1f), Is.True);
             Assert.That(entities.GetComponent<TransformComponent>(ship).MapUid, Is.EqualTo(lower));
             Assert.That(entities.IsQueuedForDeletion(item), Is.False);

@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared._CE.ZLevels.Core.Components; // LuaM
+using Content.Shared._WG.Caverns; // LuaM
 using Content.Shared._WG.Planets; // LuaM
 using Content.Client._WG.Roofs; // WOLFGATE(Roofs)
 using Content.Shared.Light.Components;
@@ -131,7 +132,8 @@ public sealed partial class RoofOverlay : Overlay
                     var roofEnt = (grid.Owner, grid.Comp, roof);
                     var luamIndoor = LuaMIndoorLight(luamMap, grid.Owner, wgRoofs); // LuaM
 
-                    var planet = _entManager.HasComponent<WGPlanetLayerComponent>(luamMap); // LuaM
+                    var planet = _entManager.HasComponent<WGPlanetLayerComponent>(luamMap)
+                        || _entManager.HasComponent<WGCavernLayerComponent>(luamMap); // LuaM
 
                     // Due to stencilling we essentially draw on unrooved tiles
                     while (tileEnumerator.MoveNext(out var tileRef))

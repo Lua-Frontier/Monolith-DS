@@ -170,8 +170,13 @@ public sealed partial class WGRoofSystem : EntitySystem
     public bool Underground(EntityUid grid)
     {
         // LuaM-start
-        if (Transform(grid).MapUid is { } map && HasComp<WGPlanetLayerComponent>(map))
-            return HasComp<WGCavernLayerComponent>(map);
+        if (Transform(grid).MapUid is { } map)
+        {
+            if (HasComp<WGCavernLayerComponent>(map))
+                return true;
+            if (HasComp<WGPlanetLayerComponent>(map) || HasComp<CEZGroundLayerComponent>(map))
+                return false;
+        }
         // LuaM-end
 
         return HasComp<MapComponent>(grid) && _zLevels.TryMapUp(grid, out var above)

@@ -603,11 +603,12 @@ public sealed partial class CEZLevelsSystem
             // LuaM-start: a grid standing on the level below, as a city floor, can't take a hull set down into it
             // A fast descent crosses the plane and lets the hop or landing handle its impact.
             var canCrash = TryComp<CEZGridFallerComponent>(grid, out var faller) && faller.Velocity >= faller.GridCrashVelocity;
-            if (!canCrash && bottomTransit.LowerMap is { } cityLevel)
+            if (bottomTransit.LowerMap is { } cityLevel)
             {
                 foreach (var hull in CollectGridsOnMap(convoy[0]))
                 {
-                    if (LuaMHasCityLandingSurface(hull, cityLevel))
+                    if (LuaMHasRoofBeneathHull(hull, cityLevel)
+                        || !canCrash && LuaMHullOverGrids(hull, cityLevel, cityFloorsOnly: true))
                         return LandTransitSet(grid);
                 }
             }
@@ -735,9 +736,11 @@ public sealed partial class CEZLevelsSystem
 
     private bool LuaMHasCityLandingSurface(EntityUid hull, EntityUid level)
     {
-        if (LuaMHullOverGrids(hull, level, cityFloorsOnly: true))
-            return true;
+        return LuaMHullOverGrids(hull, level, cityFloorsOnly: true) || LuaMHasRoofBeneathHull(hull, level);
+    }
 
+    private bool LuaMHasRoofBeneathHull(EntityUid hull, EntityUid level)
+    {
         if (!HasComp<WGPlanetLayerComponent>(level) || !TryMapDown(level, out var below)
             || !TryComp<MapGridComponent>(hull, out var hullGrid))
             return false;
@@ -745,14 +748,19 @@ public sealed partial class CEZLevelsSystem
         foreach (var tile in _map.GetAllTiles(hull, hullGrid))
         {
             var at = _map.GridTileToWorldPos(hull, hullGrid, tile.GridIndices);
-            if (_map.TryFindGridAt(below.Owner, at, out var ground, out var groundGrid)
-                && (ground == below.Owner || HasComp<WGPlanetCityGridComponent>(ground))
-                && TryComp<RoofComponent>(ground, out var roof)
-                && _luamLandingRoofs.IsRooved((ground, groundGrid, roof), _map.WorldToTile(ground, groundGrid, at)))
+            if (RoofAt(below.Owner, at)
+                || _map.TryFindGridAt(below.Owner, at, out var ground, out _)
+                && ground != below.Owner && HasComp<WGPlanetCityGridComponent>(ground) && RoofAt(ground, at))
                 return true;
         }
 
         return false;
+
+        bool RoofAt(EntityUid grid, Vector2 at)
+        {
+            return TryComp<MapGridComponent>(grid, out var mapGrid) && TryComp<RoofComponent>(grid, out var roof)
+                && _luamLandingRoofs.IsRooved((grid, mapGrid, roof), _map.WorldToTile(grid, mapGrid, at));
+        }
     }
 
     private bool LuaMHullOverGrids(EntityUid hull, EntityUid level, bool cityFloorsOnly = false)
