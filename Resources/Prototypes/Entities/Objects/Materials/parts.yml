@@ -29,6 +29,7 @@
   - type: PhysicalComposition
     materialComposition:
       Steel: 25 # LuaM: 50 > 25, half of the crafting cost
+  - type: StackMagnet # LuaM: rods are no material, loose rods pull in rods like materials do
   - type: Stack
     stackType: MetalRod
     baseLayer: base

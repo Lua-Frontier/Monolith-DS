@@ -1,0 +1,51 @@
+# Stack types of research point disks: each kind of disk stacks up to 100.
+
+- type: stack
+  id: LuaMResearchDisk
+  spawn: ResearchDisk
+  maxCount: 100
+
+- type: stack
+  id: LuaMResearchDisk35000
+  spawn: ResearchDisk35000
+  maxCount: 100
+
+- type: stack
+  id: LuaMResearchDisk65000
+  spawn: ResearchDisk65000
+  maxCount: 100
+
+- type: stack
+  id: LuaMRogueSiliconResearchDisk50000
+  spawn: RogueSiliconResearchDisk50000
+  maxCount: 100
+
+- type: stack
+  id: LuaMRogueSiliconResearchDisk25000
+  spawn: RogueSiliconResearchDisk25000
+  maxCount: 100
+
+- type: stack
+  id: LuaMRogueSiliconResearchDisk10000
+  spawn: RogueSiliconResearchDisk10000
+  maxCount: 100
+
+- type: stack
+  id: LuaMRogueSiliconResearchDisk5000
+  spawn: RogueSiliconResearchDisk5000
+  maxCount: 100
+
+- type: stack
+  id: LuaMResearchDisk5000
+  spawn: ResearchDisk5000
+  maxCount: 100
+
+- type: stack
+  id: LuaMResearchDisk10000
+  spawn: ResearchDisk10000
+  maxCount: 100
+
+- type: stack
+  id: LuaMResearchDiskDebug
+  spawn: ResearchDiskDebug
+  maxCount: 100

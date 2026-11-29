@@ -477,11 +477,15 @@ public sealed partial class ToggleableClothingSystem : EntitySystem
         if (comp.Container!.Count != 0)
         {
             DebugTools.Assert(comp.ClothingUids.Count != 0, "Unexpected entity present inside of a toggleable clothing container.");
+            UpdateActionIcon(toggleable); // LuaM
             return;
         }
 
         if (comp.ClothingUids.Count != 0 && comp.ActionEntity != null)
+        {
+            UpdateActionIcon(toggleable); // LuaM
             return;
+        }
 
         // Add prototype from ClothingPrototype and Slot field to ClothingPrototypes dictionary
         if (comp.ClothingPrototype != null && !string.IsNullOrEmpty(comp.Slot) && !comp.ClothingPrototypes.ContainsKey(comp.Slot))
@@ -511,9 +515,39 @@ public sealed partial class ToggleableClothingSystem : EntitySystem
 
         Dirty(toggleable, comp);
 
-        if (_actionContainer.EnsureAction(toggleable, ref comp.ActionEntity, out var action, comp.Action))
-            _actionsSystem.SetEntityIcon(comp.ActionEntity.Value, toggleable, action);
+        // if (_actionContainer.EnsureAction(toggleable, ref comp.ActionEntity, out var action, comp.Action)) // LuaM
+        //     _actionsSystem.SetEntityIcon(comp.ActionEntity.Value, toggleable, action); // LuaM
+        if (_actionContainer.EnsureAction(toggleable, ref comp.ActionEntity, out _, comp.Action)) // LuaM
+            UpdateActionIcon(toggleable); // LuaM
     }
+
+    // LuaM-start
+    /// <summary>
+    /// The toggle action shows the helmet: the icon of the whole suit is hard to make out on the hotbar.
+    /// Without a helmet it shows the only attached piece, and the suit itself when there are several.
+    /// </summary>
+    private void UpdateActionIcon(Entity<ToggleableClothingComponent> toggleable)
+    {
+        var comp = toggleable.Comp;
+        if (comp.ActionEntity is not { } action)
+            return;
+
+        EntityUid? icon = null;
+        foreach (var (piece, slot) in comp.ClothingUids)
+        {
+            if (slot == "head")
+            {
+                icon = piece;
+                break;
+            }
+        }
+
+        if (icon == null && comp.ClothingUids.Count == 1)
+            icon = comp.ClothingUids.Keys.First();
+
+        _actionsSystem.SetEntityIcon(action, icon ?? toggleable.Owner);
+    }
+    // LuaM-end
 
     // Checks status of all attached clothings toggle status
     public ToggleableClothingAttachedStatus GetAttachedToggleStatus(EntityUid toggleable, ToggleableClothingComponent? component = null)

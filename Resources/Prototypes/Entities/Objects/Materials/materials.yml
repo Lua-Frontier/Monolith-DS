@@ -424,6 +424,7 @@
   name: cotton
   suffix: Full
   components:
+  - type: StackMagnet # LuaM: loose stacks pull in stacks of the same kind
   - type: Stack
     stackType: Cotton
     baseLayer: base
@@ -479,6 +480,7 @@
   name: pyrotton
   suffix: Full
   components:
+  - type: StackMagnet # LuaM: loose stacks pull in stacks of the same kind
   - type: Stack
     stackType: Pyrotton
     baseLayer: base
@@ -597,6 +599,7 @@
   description: A webby material.
   suffix: Full
   components:
+  - type: StackMagnet # LuaM: loose stacks pull in stacks of the same kind
   - type: ConstructionMaterials # Frontier
   - type: PhysicalComposition
     materialComposition:
@@ -658,6 +661,7 @@
   description: Pretty small but plenty nasty. You like them best when they're not sinking into you.
   suffix: Full
   components:
+  - type: StackMagnet # LuaM: loose stacks pull in stacks of the same kind
   - type: Sprite
     sprite: Objects/Materials/Mob/carptooth.rsi
     layers:
@@ -696,6 +700,7 @@
   description: Looks sharp. Sharp enough to poke someone's eye out. Holy fuck it's big.
   suffix: Full
   components:
+  - type: StackMagnet # LuaM: loose stacks pull in stacks of the same kind
   - type: Sprite
     sprite: Objects/Materials/Mob/sharktooth.rsi
     layers:
@@ -778,6 +783,7 @@
   name: gunpowder
   description: An explosive compound.
   components:
+  - type: StackMagnet # LuaM: loose stacks pull in stacks of the same kind
   - type: Stack
     stackType: Gunpowder
     count: 1
@@ -798,6 +804,7 @@
   description: Pieces of a goliath's rocky hide, these might be able to make your suit a bit more durable to attack from the local fauna.
   suffix: Full
   components:
+  - type: StackMagnet # LuaM: loose stacks pull in stacks of the same kind
   - type: Sprite
     sprite: Objects/Materials/hide.rsi
     layers:
