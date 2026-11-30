@@ -469,12 +469,14 @@ public sealed class HumveeTests
             Assert.That(hardpoints.TryGetWeapon(vehicle, HardpointType.Cannon, out var weapon, out _), Is.True);
             cannon = weapon!.Value;
             var mag = entMan.GetComponent<VehicleShellMagazineComponent>(cannon);
-            Assert.That(mag.Counts, Is.EqualTo(new[] { 6, 4, 4 }));
+            Assert.That(mag.Counts, Is.EqualTo(new[] { 12, 12, 12 }));
 
             var ev = new VehicleSwitchShellActionEvent { Performer = gunner };
             entMan.EventBus.RaiseLocalEvent(vehicle, ev);
             Assert.That(mag.Selected, Is.EqualTo(1));
 
+            Assert.That(shells.TryFindShellTarget(vehicle, "TankShellHEAT", out _, out _), Is.False);
+            mag.Counts[2] = 4;
             Assert.That(shells.TryFindShellTarget(vehicle, "TankShellHEAT", out var target, out var index), Is.True);
             Assert.That(index, Is.EqualTo(2));
             Assert.That(shells.AddShells(target, index, 100), Is.EqualTo(8));
@@ -487,7 +489,7 @@ public sealed class HumveeTests
             var gun = entMan.GetComponent<GunComponent>(cannon);
             gunSys.AttemptShoot(gunner, cannon, gun, new EntityCoordinates(map.MapUid, new Vector2(0f, -10f)));
             var mag = entMan.GetComponent<VehicleShellMagazineComponent>(cannon);
-            Assert.That(mag.Counts, Is.EqualTo(new[] { 6, 3, 12 }));
+            Assert.That(mag.Counts, Is.EqualTo(new[] { 12, 11, 12 }));
         });
 
         await pair.CleanReturnAsync();
@@ -872,7 +874,7 @@ public sealed class HumveeTests
             gun.ShotCounter = 1;
             gunSys.AttemptShoot(gunner, cannon, gun, target);
             var mag = entMan.GetComponent<VehicleShellMagazineComponent>(cannon);
-            Assert.That(mag.Counts[mag.Selected], Is.EqualTo(4), "a held trigger fires as soon as the shell is loaded");
+            Assert.That(mag.Counts[mag.Selected], Is.EqualTo(10), "a held trigger fires as soon as the shell is loaded");
         });
 
         await pair.CleanReturnAsync();

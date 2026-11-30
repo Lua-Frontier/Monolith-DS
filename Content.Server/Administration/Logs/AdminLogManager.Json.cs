@@ -57,7 +57,9 @@ public sealed partial class AdminLogManager
                 EntityUid id => id,
                 EntityStringRepresentation rep => rep.Uid,
                 ICommonSession {AttachedEntity: {Valid: true}} session => session.AttachedEntity,
+                #pragma warning disable CS0618 // LuaM
                 IComponent component => component.Owner,
+                #pragma warning restore CS0618 // LuaM
                 _ => null
             };
 

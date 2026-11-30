@@ -49,11 +49,15 @@ namespace Content.Server.Engineering.EntitySystems
 
             if (component.DoAfterTime > 0)
             {
+                #pragma warning disable CS0618 // LuaM
                 var doAfterArgs = new DoAfterArgs(EntityManager, args.User, component.DoAfterTime, new AwaitedDoAfterEvent(), null)
+                #pragma warning restore CS0618 // LuaM
                 {
                     BreakOnMove = true,
                 };
+                #pragma warning disable CS0618 // LuaM
                 var result = await _doAfterSystem.WaitDoAfter(doAfterArgs);
+                #pragma warning restore CS0618 // LuaM
 
                 if (result != DoAfterStatus.Finished)
                     return;

@@ -29,6 +29,9 @@ public sealed class PerformanceCVars
     public static readonly CVarDef<float> ChunkUnloadGrace =
         CVarDef.Create("luam.worldgen.unload_grace", 10f, CVar.SERVERONLY);
 
+    public static readonly CVarDef<float> ChunkPruneAfter =
+        CVarDef.Create("luam.worldgen.chunk_prune_after", 300f, CVar.SERVERONLY);
+
     public static readonly CVarDef<float> MapDeletionBudgetMs =
         CVarDef.Create("luam.map_deletion.budget_ms", 4f, CVar.SERVERONLY);
 

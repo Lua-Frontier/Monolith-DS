@@ -62,7 +62,7 @@ public sealed partial class FishingSystem : SharedFishingSystem
         Anchor(ent, attachedEnt);
 
         // Currently we don't support multiple loots from this
-        var fish = spotComp.FishList.GetSpawns(_random.GetRandom(), EntityManager, _proto).First();
+        var fish = spotComp.FishList.GetSpawns(new System.Random(_random.Next()), EntityManager, _proto).First(); // LuaM
 
         // Get fish difficulty
         _proto.Index(fish).TryComp(out FishComponent? fishComp, _compFactory);

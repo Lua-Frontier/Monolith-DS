@@ -288,7 +288,9 @@ public sealed partial class GuideNavigationUI : BoxContainer, IDocumentTag
         {
             window.OnClose -= CloseExample;
             if (window.Parent != null) window.Close();
+            #pragma warning disable CS0618
             if (_mode == "delivery") window.Dispose();
+            #pragma warning restore CS0618
         }
 
         foreach (var dummy in _dummies)

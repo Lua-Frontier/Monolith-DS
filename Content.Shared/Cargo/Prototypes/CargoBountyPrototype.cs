@@ -11,7 +11,9 @@ namespace Content.Shared.Cargo.Prototypes;
 /// to receive a monetary reward.
 /// </summary>
 [Prototype, Serializable, NetSerializable]
+#pragma warning disable RA0037, RA0038 // LuaM
 public sealed partial class CargoBountyPrototype : IPrototype
+#pragma warning restore RA0037, RA0038 // LuaM
 {
     /// <inheritdoc/>
     [IdDataField]

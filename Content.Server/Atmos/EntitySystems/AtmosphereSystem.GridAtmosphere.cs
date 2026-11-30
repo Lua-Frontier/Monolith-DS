@@ -268,7 +268,6 @@ public sealed partial class AtmosphereSystem
     private void ShuntTileVolume(TileAtmosphere tile)
     {
         DebugTools.AssertNotNull(tile.Air);
-        DebugTools.Assert(tile.Air?.Immutable == false);
 
         var count = 0;
         foreach (var adj in tile.AdjacentTiles)
@@ -277,9 +276,9 @@ public sealed partial class AtmosphereSystem
                 count++;
         }
 
-        if (count > 0)
+        if (count > 0 && tile.Air is { Immutable: false })
         {
-            var mix = tile.Air!.RemoveRatio(1f / count);
+            var mix = tile.Air.RemoveRatio(1f / count);
 
             foreach (var adj in tile.AdjacentTiles)
             {

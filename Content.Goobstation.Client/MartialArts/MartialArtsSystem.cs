@@ -8,10 +8,10 @@ using Robust.Shared.Player;
 
 namespace Content.Goobstation.Client.MartialArts;
 
-public sealed class MartialArtsSystem : SharedMartialArtsSystem
+public sealed partial class MartialArtsSystem : SharedMartialArtsSystem // LuaM
 {
-    [Dependency] private readonly IOverlayManager _overlay = default!;
-    [Dependency] private readonly IPlayerManager _player = default!;
+    [Dependency] private IOverlayManager _overlay = default!; // LuaM
+    [Dependency] private IPlayerManager _player = default!; // LuaM
 
     private ComboIndicatorOverlay? _comboOverlay;
 

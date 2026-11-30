@@ -61,7 +61,9 @@ public sealed partial class SiliconLawset
 /// Cannot be used directly since it is a list of prototype ids rather than List<Siliconlaw>.
 /// </summary>
 [Prototype, Serializable, NetSerializable]
+#pragma warning disable RA0037, RA0038 // LuaM
 public sealed partial class SiliconLawsetPrototype : IPrototype
+#pragma warning restore RA0037, RA0038 // LuaM
 {
     /// <inheritdoc/>
     [IdDataField]

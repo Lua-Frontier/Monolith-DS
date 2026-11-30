@@ -96,7 +96,9 @@ public sealed partial class DeviceListSystem : SharedDeviceListSystem
 
         foreach (var recipient in args.Recipients)
         {
+            #pragma warning disable CS0618 // LuaM
             if (component.Devices.Contains(recipient.Owner) == component.IsAllowList)
+            #pragma warning restore CS0618 // LuaM
                 filteredRecipients.Add(recipient);
         }
 

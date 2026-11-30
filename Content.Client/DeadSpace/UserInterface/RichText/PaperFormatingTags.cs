@@ -46,12 +46,14 @@ public sealed partial class SmallTag : IMarkupTagHandler
         var sourceFont = PaperFormattingTagHelpers.GetCurrentFont(context);
         var effects = PaperFormattingFont.GetEffects(sourceFont);
 
+        #pragma warning disable CS0618 // LuaM
         var font = FontTag.CreateFont(
             context.Font,
             node,
             _resourceCache,
             _prototypeManager,
             FontTag.DefaultFont);
+        #pragma warning restore CS0618 // LuaM
 
         context.Font.Push(PaperFormattingFont.WithEffects(
             font,

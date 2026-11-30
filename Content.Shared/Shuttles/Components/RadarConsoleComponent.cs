@@ -15,7 +15,9 @@ public sealed partial class RadarConsoleComponent : Component
         set => IoCManager
             .Resolve<IEntitySystemManager>()
             .GetEntitySystem<SharedRadarConsoleSystem>()
+            #pragma warning disable CS0618 // LuaM
             .SetRange(Owner, value, this);
+            #pragma warning restore CS0618 // LuaM
     }
 
     [DataField, AutoNetworkedField]

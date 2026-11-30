@@ -73,6 +73,8 @@ public sealed partial class GuidebookMapPreviewSystem : EntitySystem
         if (_view != null) _view.StateChanged -= UpdateStatus;
         _view = null; _status = null;
         window.OnClose -= Close;
+        #pragma warning disable CS0618
         window.Dispose();
+        #pragma warning restore CS0618
     }
 }

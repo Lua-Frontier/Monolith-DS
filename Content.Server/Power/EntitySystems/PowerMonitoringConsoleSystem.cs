@@ -546,7 +546,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         foreach (var powerSupplier in netQ.Suppliers)
         {
+            #pragma warning disable CS0618 // LuaM
             var ent = powerSupplier.Owner;
+            #pragma warning restore CS0618 // LuaM
 
             if (uid == ent)
                 continue;
@@ -573,7 +575,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         foreach (var batteryDischarger in netQ.Dischargers)
         {
+            #pragma warning disable CS0618 // LuaM
             var ent = batteryDischarger.Owner;
+            #pragma warning restore CS0618 // LuaM
 
             if (uid == ent)
                 continue;
@@ -611,7 +615,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         foreach (var batteryCharger in netQ.Chargers)
         {
+            #pragma warning disable CS0618 // LuaM
             var ent = batteryCharger.Owner;
+            #pragma warning restore CS0618 // LuaM
 
             if (!TryComp<PowerNetworkBatteryComponent>(ent, out var entBattery))
                 continue;
@@ -660,7 +666,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         foreach (var powerConsumer in netQ.Consumers)
         {
+            #pragma warning disable CS0618 // LuaM
             var ent = powerConsumer.Owner;
+            #pragma warning restore CS0618 // LuaM
 
             if (uid == ent)
                 continue;
@@ -687,7 +695,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         foreach (var batteryCharger in netQ.Chargers)
         {
+            #pragma warning disable CS0618 // LuaM
             var ent = batteryCharger.Owner;
+            #pragma warning restore CS0618 // LuaM
 
             if (uid == ent)
                 continue;

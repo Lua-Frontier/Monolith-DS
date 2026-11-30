@@ -4,6 +4,7 @@ using System.Runtime.CompilerServices;
 using Content.Server._CE.ZLevels.Core;
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Explosion.EntitySystems;
+using Content.Server._LuaM.Planets; // LuaM
 using Content.Server._WG.PlanetCities; // LuaM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._WG.PlanetCities;
@@ -203,8 +204,9 @@ public sealed class ZLevelImpactTests
     }
 
     // LuaM-start
-    [Test]
-    public async Task LossOfCityFoundationCascadesUpItsColumn()
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task LostWallDropsOnlyTheFloorItHeldAlone(bool secondWall)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         await EnableFeature(pair);
@@ -212,40 +214,62 @@ public sealed class ZLevelImpactTests
         var entMan = server.EntMan;
         var maps = server.System<SharedMapSystem>();
         var levels = server.System<CEZLevelsSystem>();
+        var roofs = server.System<SharedRoofSystem>();
         var tileDefs = server.ResolveDependency<ITileDefinitionManager>();
-        Entity<MapGridComponent> middle = default;
-        Entity<MapGridComponent> top = default;
+        Entity<MapGridComponent> lower = default;
+        Entity<MapGridComponent> upper = default;
+        const int width = 9;
 
         await server.WaitAssertion(() =>
         {
-            var groundMap = maps.CreateMap(out var groundId);
-            var middleMap = maps.CreateMap(out var middleId);
-            var topMap = maps.CreateMap(out var topId);
-            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(), new() { [groundMap] = 0, [middleMap] = 1, [topMap] = 2 }), Is.True);
+            var lowerMap = maps.CreateMap(out var lowerId);
+            var upperMap = maps.CreateMap(out var upperId);
+            entMan.AddComponent<WGPlanetLayerComponent>(lowerMap);
+            entMan.AddComponent<WGPlanetLayerComponent>(upperMap);
+            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(), new() { [lowerMap] = 0, [upperMap] = 1 }), Is.True);
 
-            var ground = maps.CreateGridEntity(groundId);
-            middle = maps.CreateGridEntity(middleId);
-            top = maps.CreateGridEntity(topId);
+            lower = maps.CreateGridEntity(lowerId);
+            upper = maps.CreateGridEntity(upperId);
             var floor = new Tile(tileDefs[FloorTile].TileId);
-            foreach (var grid in new[] { ground, middle, top })
+            var row = new List<(Vector2i, Tile)>();
+            var tiles = new HashSet<Vector2i>();
+            for (var x = 0; x < width; x++)
             {
-                grid.Comp.CanSplit = false;
-                maps.SetTiles(grid, grid.Comp, [(Vector2i.Zero, floor), (new Vector2i(1, 0), floor)]);
+                row.Add((new Vector2i(x, 0), floor));
+                tiles.Add(new Vector2i(x, 0));
             }
 
-            entMan.AddComponent<WGPlanetCitiesComponent>(ground);
-            entMan.AddComponent<WGPlanetCityGridComponent>(middle).City = "WGCityCrocus";
-            entMan.AddComponent<WGPlanetCityGridComponent>(top).City = "WGCityCrocus";
-            maps.SetTile(ground, Vector2i.Zero, Tile.Empty);
+            foreach (var grid in new[] { lower, upper })
+            {
+                grid.Comp.CanSplit = false;
+                entMan.AddComponent<WGPlanetCityGridComponent>(grid).City = "WGCityCrocus";
+                entMan.EnsureComponent<RoofComponent>(grid);
+                maps.SetTiles(grid, grid.Comp, row);
+            }
+
+            server.System<LuaMCityRoofSystem>().RecalculateCity(new[]
+            {
+                (0, lower.Owner, tiles, new HashSet<Vector2i>()),
+                (1, upper.Owner, tiles, new HashSet<Vector2i>()),
+            });
+
+            var wall = entMan.SpawnEntity("WallSolid", new EntityCoordinates(lower, new Vector2(0.5f)));
+            if (secondWall)
+                entMan.SpawnEntity("WallSolid", new EntityCoordinates(lower, new Vector2(1.5f, 0.5f)));
+            server.System<SharedTransformSystem>().Unanchor(wall);
+            entMan.DeleteEntity(wall);
         });
 
         await server.WaitRunTicks(3);
         await server.WaitAssertion(() =>
         {
-            foreach (var grid in new[] { middle, top })
+            var roof = entMan.GetComponent<RoofComponent>(lower);
+            for (var x = 0; x < width; x++)
             {
-                Assert.That(maps.GetTileRef(grid, Vector2i.Zero).Tile.IsEmpty, Is.True);
-                Assert.That(maps.GetTileRef(grid, new Vector2i(1, 0)).Tile.IsEmpty, Is.False);
+                var index = new Vector2i(x, 0);
+                var stands = secondWall || x > 3;
+                Assert.That(maps.GetTileRef(upper, index).Tile.IsEmpty, Is.EqualTo(!stands), $"upper floor at {x}");
+                Assert.That(roofs.IsRooved((lower, lower.Comp, roof), index), Is.EqualTo(stands), $"roof below at {x}");
             }
         });
         await pair.CleanReturnAsync();

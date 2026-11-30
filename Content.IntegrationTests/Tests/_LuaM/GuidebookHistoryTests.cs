@@ -15,6 +15,8 @@ namespace Content.IntegrationTests.Tests._LuaM;
 [TestFixture]
 public sealed class GuidebookHistoryTests
 {
+    private static readonly ProtoId<GuideEntryPrototype> DoctorGuide = "MedicalDoctor";
+
     private static void Click(Button button)
     {
         Assert.That(button.Disabled, Is.False);
@@ -65,7 +67,7 @@ public sealed class GuidebookHistoryTests
 
             window.UpdateGuides(new Dictionary<ProtoId<GuideEntryPrototype>, GuideEntry>
             {
-                ["MedicalDoctor"] = prototypes.Index<GuideEntryPrototype>("MedicalDoctor"),
+                [DoctorGuide] = prototypes.Index(DoctorGuide),
             });
             Assert.That(back.Disabled, Is.True, "A new contextual help request starts its own navigation history.");
             window.HandleClick("ColossusSurgery");

@@ -51,7 +51,9 @@ namespace Content.Server.Power.NodeGroups
             if (EntMan == null)
                 return;
 
+            #pragma warning disable CS0618 // LuaM
             var battery = EntMan.GetComponent<PowerNetworkBatteryComponent>(discharger.Owner);
+            #pragma warning restore CS0618 // LuaM
             DebugTools.Assert(battery.NetworkBattery.LinkedNetworkDischarging == default);
             battery.NetworkBattery.LinkedNetworkDischarging = default;
             Dischargers.Add(discharger);
@@ -64,7 +66,9 @@ namespace Content.Server.Power.NodeGroups
                 return;
 
             // Can be missing if the entity is being deleted, not a big deal.
+            #pragma warning disable CS0618 // LuaM
             if (EntMan.TryGetComponent(discharger.Owner, out PowerNetworkBatteryComponent? battery))
+            #pragma warning restore CS0618 // LuaM
             {
                 // Linked network can be default if it was re-connected twice in one tick.
                 DebugTools.Assert(battery.NetworkBattery.LinkedNetworkDischarging == default || battery.NetworkBattery.LinkedNetworkDischarging == NetworkNode.Id);
@@ -80,7 +84,9 @@ namespace Content.Server.Power.NodeGroups
             if (EntMan == null)
                 return;
 
+            #pragma warning disable CS0618 // LuaM
             var battery = EntMan.GetComponent<PowerNetworkBatteryComponent>(charger.Owner);
+            #pragma warning restore CS0618 // LuaM
             DebugTools.Assert(battery.NetworkBattery.LinkedNetworkCharging == default);
             battery.NetworkBattery.LinkedNetworkCharging = default;
             Chargers.Add(charger);
@@ -93,7 +99,9 @@ namespace Content.Server.Power.NodeGroups
                 return;
 
             // Can be missing if the entity is being deleted, not a big deal.
+            #pragma warning disable CS0618 // LuaM
             if (EntMan.TryGetComponent(charger.Owner, out PowerNetworkBatteryComponent? battery))
+            #pragma warning restore CS0618 // LuaM
             {
                 // Linked network can be default if it was re-connected twice in one tick.
                 DebugTools.Assert(battery.NetworkBattery.LinkedNetworkCharging == default || battery.NetworkBattery.LinkedNetworkCharging == NetworkNode.Id);

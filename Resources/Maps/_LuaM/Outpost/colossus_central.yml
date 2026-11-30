@@ -58202,6 +58202,18 @@ entities:
     - type: Transform
       parent: 2
       pos: 11.5,11.5
+- proto: SpawnPointDeliveryCourier
+  entities:
+  - uid: 7634
+    components:
+    - type: Transform
+      parent: 2
+      pos: -35.5,30.5
+  - uid: 7635
+    components:
+    - type: Transform
+      parent: 2
+      pos: -34.5,30.5
 - proto: SpawnPointLatejoin
   entities:
   - uid: 7629
@@ -58229,18 +58241,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 11.5,11.5
-- proto: SpawnPointMailCarrier
-  entities:
-  - uid: 7634
-    components:
-    - type: Transform
-      parent: 2
-      pos: -35.5,30.5
-  - uid: 7635
-    components:
-    - type: Transform
-      parent: 2
-      pos: -34.5,30.5
 - proto: SpawnPointMercenary
   entities:
   - uid: 7640

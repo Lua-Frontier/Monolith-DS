@@ -21,7 +21,7 @@ public readonly record struct VesselTier(string Faction, int Tier, int Limit, st
 /// <summary>
 /// Finds vessel tiers from the tiered ship vouchers and the shared tier limits from <see cref="VesselTierLimitsPrototype"/>.
 /// </summary>
-public sealed class VesselTierSystem : EntitySystem
+public sealed partial class VesselTierSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _proto = default!;
 
@@ -69,7 +69,7 @@ public sealed class VesselTierSystem : EntitySystem
         foreach (var entity in _proto.EnumeratePrototypes<EntityPrototype>())
         {
             if (entity.Abstract
-                || !entity.TryGetComponent<ShipyardVoucherComponent>(out var voucher, EntityManager.ComponentFactory)
+                || !entity.TryComp<ShipyardVoucherComponent>(out var voucher, EntityManager.ComponentFactory)
                 || voucher.Tier == null && voucher.TierName == null)
             {
                 continue;

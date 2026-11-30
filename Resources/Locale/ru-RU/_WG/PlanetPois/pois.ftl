@@ -25,3 +25,5 @@ wg-poi-atalis-house = Маленький дом
 wg-poi-greenhouse = Теплица
 wg-poi-ancient-temple = Древний храм
 wg-poi-wreck = Разбившийся корабль
+wg-poi-comms-outpost = Аванпост связи
+wg-poi-carcinoma-fountain-of-life = Источник жизни

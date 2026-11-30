@@ -6,7 +6,9 @@ namespace Content.Shared.Mind;
 ///     The core properties of Role Types
 /// </summary>
 [Prototype, Serializable]
+#pragma warning disable RA0038 // LuaM
 public sealed partial class RoleTypePrototype : IPrototype
+#pragma warning restore RA0038 // LuaM
 {
     [IdDataField]
     public string ID { get; private set; } = default!;

@@ -14,7 +14,7 @@ using Robust.Shared.Map.Components;
 namespace Content.Server._LuaM.Performance;
 
 [AdminCommand(AdminFlags.Debug)]
-public sealed class EntityStatsCommand : IConsoleCommand
+public sealed partial class EntityStatsCommand : IConsoleCommand
 {
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private ILogManager _log = default!;

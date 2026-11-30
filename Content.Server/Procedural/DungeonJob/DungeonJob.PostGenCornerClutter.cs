@@ -4,6 +4,7 @@ using Content.Shared.Procedural.PostGeneration;
 using Content.Shared.Storage;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Random;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -51,7 +52,7 @@ public sealed partial class DungeonJob
                 if (!blocked)
                     continue;
 
-                if (random.Prob(gen.Chance))
+                if (SeededRandom.Prob(random, gen.Chance)) // LuaM
                 {
                     var coords = _maps.GridTileToLocal(_gridUid, _grid, tile);
                     var protos = EntitySpawnCollection.GetSpawns(_prototype.Index(corner).Entries, random);

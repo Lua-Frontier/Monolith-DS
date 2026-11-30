@@ -6,9 +6,9 @@ using Content.Shared.Chat;
 
 namespace Content.Goobstation.Server.MartialArts;
 
-public sealed class MartialArtsSystem : SharedMartialArtsSystem
+public sealed partial class MartialArtsSystem : SharedMartialArtsSystem // LuaM
 {
-    [Dependency] private readonly ChatSystem _chat = default!;
+    [Dependency] private ChatSystem _chat = default!; // LuaM
 
     protected override void Say(EntityUid uid, LocId saying)
     {

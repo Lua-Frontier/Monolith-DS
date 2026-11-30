@@ -93,7 +93,7 @@ public sealed class HudIcon : Control
                 Arc(new Vector2(12, 12), 9.5f, 0, 360, 1.8f);
                 Arc(new Vector2(12, 9.6f), 3.2f, 170, 405);
                 Line(new Vector2(12 + 3.2f * MathF.Cos(Deg(45)), 9.6f + 3.2f * MathF.Sin(Deg(45))), new Vector2(12, 14.2f));
-                Rect(new Vector2(10.9f, 16.4f), new Vector2(13.1f, 18.6f));
+                AddRect(new Vector2(10.9f, 16.4f), new Vector2(13.1f, 18.6f));
                 break;
             case HudIconKind.Vote:
                 Box(new Vector2(4, 12), new Vector2(20, 21));
@@ -109,10 +109,10 @@ public sealed class HudIcon : Control
                 break;
             case HudIconKind.Dice:
                 Box(new Vector2(4, 4), new Vector2(20, 20));
-                Rect(new Vector2(7.5f, 7.5f), new Vector2(10, 10));
-                Rect(new Vector2(14, 14), new Vector2(16.5f, 16.5f));
-                Rect(new Vector2(14, 7.5f), new Vector2(16.5f, 10));
-                Rect(new Vector2(7.5f, 14), new Vector2(10, 16.5f));
+                AddRect(new Vector2(7.5f, 7.5f), new Vector2(10, 10));
+                AddRect(new Vector2(14, 14), new Vector2(16.5f, 16.5f));
+                AddRect(new Vector2(14, 7.5f), new Vector2(16.5f, 10));
+                AddRect(new Vector2(7.5f, 14), new Vector2(10, 16.5f));
                 break;
             case HudIconKind.RotateLeft:
             case HudIconKind.Reset:
@@ -126,9 +126,9 @@ public sealed class HudIcon : Control
                 Line(new Vector2(19.4f, 10.2f), new Vector2(13.8f, 9.4f));
                 break;
             case HudIconKind.More:
-                Rect(new Vector2(4, 10.5f), new Vector2(7, 13.5f));
-                Rect(new Vector2(10.5f, 10.5f), new Vector2(13.5f, 13.5f));
-                Rect(new Vector2(17, 10.5f), new Vector2(20, 13.5f));
+                AddRect(new Vector2(4, 10.5f), new Vector2(7, 13.5f));
+                AddRect(new Vector2(10.5f, 10.5f), new Vector2(13.5f, 13.5f));
+                AddRect(new Vector2(17, 10.5f), new Vector2(20, 13.5f));
                 break;
             case HudIconKind.Rules:
                 Box(new Vector2(5, 3), new Vector2(19, 21));
@@ -138,16 +138,16 @@ public sealed class HudIcon : Control
                 break;
             case HudIconKind.Stats:
                 Line(new Vector2(3, 20.5f), new Vector2(21, 20.5f));
-                Rect(new Vector2(5, 12), new Vector2(8, 19));
-                Rect(new Vector2(10.5f, 5), new Vector2(13.5f, 19));
-                Rect(new Vector2(16, 9), new Vector2(19, 19));
+                AddRect(new Vector2(5, 12), new Vector2(8, 19));
+                AddRect(new Vector2(10.5f, 5), new Vector2(13.5f, 19));
+                AddRect(new Vector2(16, 9), new Vector2(19, 19));
                 break;
             case HudIconKind.Notes:
                 Box(new Vector2(3.5f, 4), new Vector2(20.5f, 16));
                 Line(new Vector2(7, 16), new Vector2(7, 20.5f));
                 Line(new Vector2(7, 20.5f), new Vector2(11.5f, 16));
                 Line(new Vector2(12, 7.5f), new Vector2(12, 10.5f), 2f);
-                Rect(new Vector2(11, 12), new Vector2(13, 14));
+                AddRect(new Vector2(11, 12), new Vector2(13, 14));
                 break;
             case HudIconKind.Person:
                 Arc(new Vector2(12, 8), 3.8f, 0, 360);
@@ -186,10 +186,10 @@ public sealed class HudIcon : Control
                 break;
             case HudIconKind.Palette:
                 Arc(new Vector2(12, 12), 8.5f, 0, 300);
-                Rect(new Vector2(7.5f, 8), new Vector2(10, 10.5f));
-                Rect(new Vector2(12, 6), new Vector2(14.5f, 8.5f));
-                Rect(new Vector2(15.5f, 10), new Vector2(18, 12.5f));
-                Rect(new Vector2(8, 13.5f), new Vector2(10.5f, 16));
+                AddRect(new Vector2(7.5f, 8), new Vector2(10, 10.5f));
+                AddRect(new Vector2(12, 6), new Vector2(14.5f, 8.5f));
+                AddRect(new Vector2(15.5f, 10), new Vector2(18, 12.5f));
+                AddRect(new Vector2(8, 13.5f), new Vector2(10.5f, 16));
                 break;
             case HudIconKind.Shirt:
                 Line(new Vector2(8, 4), new Vector2(3, 7.5f));
@@ -256,7 +256,7 @@ public sealed class HudIcon : Control
         }
     }
 
-    private void Rect(Vector2 topLeft, Vector2 bottomRight)
+    private void AddRect(Vector2 topLeft, Vector2 bottomRight)
     {
         var a = P(topLeft);
         var b = P(bottomRight);
@@ -271,9 +271,9 @@ public sealed class HudIcon : Control
     private void Box(Vector2 topLeft, Vector2 bottomRight)
     {
         var t = Stroke / 2f;
-        Rect(topLeft - new Vector2(t, t), new Vector2(bottomRight.X + t, topLeft.Y + t));
-        Rect(new Vector2(topLeft.X - t, bottomRight.Y - t), bottomRight + new Vector2(t, t));
-        Rect(new Vector2(topLeft.X - t, topLeft.Y + t), new Vector2(topLeft.X + t, bottomRight.Y - t));
-        Rect(new Vector2(bottomRight.X - t, topLeft.Y + t), new Vector2(bottomRight.X + t, bottomRight.Y - t));
+        AddRect(topLeft - new Vector2(t, t), new Vector2(bottomRight.X + t, topLeft.Y + t));
+        AddRect(new Vector2(topLeft.X - t, bottomRight.Y - t), bottomRight + new Vector2(t, t));
+        AddRect(new Vector2(topLeft.X - t, topLeft.Y + t), new Vector2(topLeft.X + t, bottomRight.Y - t));
+        AddRect(new Vector2(bottomRight.X - t, topLeft.Y + t), new Vector2(bottomRight.X + t, bottomRight.Y - t));
     }
 }

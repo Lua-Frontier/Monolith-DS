@@ -23,6 +23,9 @@ namespace Content.IntegrationTests.Tests._LuaM;
 [TestOf(typeof(WGPlanetNetworkSystem))]
 public sealed class PlanetsSwitchedOffTest
 {
+    private static readonly ProtoId<CargoProductPrototype> Timepiece = "WGPlanetTimepiece";
+    private static readonly ProtoId<WGPlanetSurfacePrototype> AsclepiuSurface = "WGSurfaceAsclepiu";
+
     [TestCase(false, false)]
     [TestCase(false, true)]
     [TestCase(true, false)]
@@ -64,7 +67,7 @@ public sealed class PlanetsSwitchedOffTest
             Assert.That(recipes.Contains("Shovel"), Is.EqualTo(enabled));
             Assert.That(recipes.Contains("Wrench"), Is.True);
 
-            Assert.That(server.ProtoMan.Index<CargoProductPrototype>("WGPlanetTimepiece").Available(server.CfgMan), Is.EqualTo(enabled));
+            Assert.That(server.ProtoMan.Index(Timepiece).Available(server.CfgMan), Is.EqualTo(enabled));
             server.System<SharedWolfWeatherSystem>().SetWeather(map.MapUid, "WGRainLight", null, 1);
             var deps = server.ResolveDependency<IEntitySystemManager>().DependencyCollection;
             var role = new RoleLoadout("JobContractor");
@@ -92,7 +95,7 @@ public sealed class PlanetsSwitchedOffTest
             Assert.That(cfg.GetCVar(PlanetCVars.PlanetNetworks), Is.False);
             Assert.That(cfg.GetCVar(LuaMCVars.ZLevelsGridNetworks), Is.False);
 
-            var surface = proto.Index<WGPlanetSurfacePrototype>("WGSurfaceAsclepiu");
+            var surface = proto.Index(AsclepiuSurface);
             Assert.That(networks.BuildNetwork(surface, Vector2.Zero, "Asclepiu", null), Is.Null);
 
             cfg.SetCVar(PlanetCVars.PlanetNetworks, true);

@@ -9,6 +9,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Shared.Containers;
 
@@ -50,7 +51,7 @@ public sealed partial class ThrowInsertContainerSystem : EntitySystem
             GetNetEntity(ent).Id,
             (args.Component.ThrownTime ?? TimeSpan.Zero).GetHashCode());
 
-        if (new System.Random(seed).Prob(ent.Comp.Probability))
+        if (SeededRandom.Prob(new System.Random(seed), ent.Comp.Probability)) // LuaM
         {
             if (feedback)
             {

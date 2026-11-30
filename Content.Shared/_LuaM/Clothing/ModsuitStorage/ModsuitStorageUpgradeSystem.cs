@@ -11,12 +11,12 @@ using Robust.Shared.Timing;
 
 namespace Content.Shared._LuaM.Clothing.ModsuitStorage;
 
-public sealed class ModsuitStorageUpgradeSystem : EntitySystem
+public sealed partial class ModsuitStorageUpgradeSystem : EntitySystem
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly ItemSlotsSystem _itemSlots = default!;
-    [Dependency] private readonly SharedItemSystem _item = default!;
-    [Dependency] private readonly SharedStorageSystem _storage = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private ItemSlotsSystem _itemSlots = default!;
+    [Dependency] private SharedItemSystem _item = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
 
     private EntityQuery<ItemComponent> _itemQuery;
 

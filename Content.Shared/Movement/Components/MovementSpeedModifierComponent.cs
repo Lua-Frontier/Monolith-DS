@@ -60,7 +60,6 @@ namespace Content.Shared.Movement.Components
             set
             {
                 BaseWalkSpeed = value;
-                Dirty();
             }
         }
 
@@ -71,7 +70,6 @@ namespace Content.Shared.Movement.Components
             set
             {
                 BaseSprintSpeed = value;
-                Dirty();
             }
         }
 

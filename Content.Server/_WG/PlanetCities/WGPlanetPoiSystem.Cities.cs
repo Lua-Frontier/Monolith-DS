@@ -578,6 +578,7 @@ public sealed partial class WGPlanetPoiSystem
             return new HashSet<Vector2i>();
 
         var stairwells = OpenStairwells(ground, grid, floors);
+        _luamCityRoofs.RecalculateCity(floors.Select(floor => (floor.Depth, floor.Grid.Owner, floor.Tiles, floor.Indoor))); // LuaM
         var site = new WGPlanetPoiSite
         {
             MapPath = entry.MapPath,
@@ -696,6 +697,8 @@ public sealed partial class WGPlanetPoiSystem
         return stairwells;
     }
 
+    [Dependency] private Content.Server._LuaM.Planets.LuaMCityRoofSystem _luamCityRoofs = default!; // LuaM
+
     /// <summary>A static grid at the world's origin on a layer with no ground of its own, held up like a mapped island.</summary>
     private EntityUid CreateCityGrid(WGFixedCityPrototype city, EntityUid layer, int depth)
     {
@@ -703,6 +706,10 @@ public sealed partial class WGPlanetPoiSystem
         grid.Comp.CanSplit = false;
         _meta.SetEntityName(grid.Owner, $"{Loc.GetString(city.Name)} [{depth}]");
         EnsureComp<WGPlanetCityGridComponent>(grid.Owner).City = city.ID;
+        // LuaM-start
+        RemComp<ImplicitRoofComponent>(grid.Owner);
+        EnsureComp<RoofComponent>(grid.Owner);
+        // LuaM-end
         _physics.SetBodyType(grid.Owner, BodyType.Static);
         return grid.Owner;
     }

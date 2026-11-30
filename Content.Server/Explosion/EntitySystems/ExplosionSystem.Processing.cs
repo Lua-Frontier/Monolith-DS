@@ -948,7 +948,7 @@ public sealed class QueuedExplosion
 {
     // Mono - MapCoordinates -> EntityCoordinates
     public EntityCoordinates Epicenter;
-    public ExplosionPrototype Proto = new();
+    public ExplosionPrototype Proto = default!; // LuaM
     public float TotalIntensity, Slope, MaxTileIntensity, TileBreakScale;
     public int MaxTileBreak;
     public bool CanCreateVacuum;

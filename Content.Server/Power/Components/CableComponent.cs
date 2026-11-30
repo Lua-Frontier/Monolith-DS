@@ -41,7 +41,7 @@ public sealed partial class CableComponent : Component
 public readonly struct CableAnchorStateChangedEvent
 {
     public readonly TransformComponent Transform;
-    public EntityUid Entity => Transform.Owner;
+    public readonly EntityUid Entity; // LuaM
     public bool Anchored => Transform.Anchored;
 
     /// <summary>
@@ -49,8 +49,9 @@ public readonly struct CableAnchorStateChangedEvent
     /// </summary>
     public readonly bool Detaching;
 
-    public CableAnchorStateChangedEvent(TransformComponent transform, bool detaching = false)
+    public CableAnchorStateChangedEvent(EntityUid entity, TransformComponent transform, bool detaching = false) // LuaM
     {
+        Entity = entity; // LuaM
         Detaching = detaching;
         Transform = transform;
     }

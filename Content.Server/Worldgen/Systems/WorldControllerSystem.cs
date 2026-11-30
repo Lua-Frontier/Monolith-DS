@@ -88,6 +88,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
         if (Terminating(uid))
             return; // SAFETY: This is in case a loaded chunk gets deleted, to avoid double unload.
 
+        chunk.UnloadedAt = _gameTiming.CurTime; // LuaM
         var ev = new WorldChunkUnloadedEvent(uid, chunk.Coordinates);
         RaiseLocalEvent(chunk.Map, ref ev);
         RaiseLocalEvent(uid, ref ev);
@@ -186,6 +187,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
             _sawmill.Debug($"Queued {chunksUnloaded} chunks for unload.");
 
         LogChunkCount(); // LuaM
+        PruneIdleChunks(); // LuaM
 
         if (_chunksToLoad.All(x => x.Value.Count == 0))
             return;

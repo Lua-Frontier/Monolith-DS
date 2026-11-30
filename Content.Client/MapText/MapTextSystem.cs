@@ -79,11 +79,15 @@ public sealed partial class MapTextSystem : SharedMapTextSystem
             component.Color = Color.Red;
 
             if(_prototypeManager.TryIndex<FontPrototype>(SharedMapTextComponent.DefaultFont, out var @default))
+                #pragma warning disable CS0618 // LuaM
                 component.CachedFont = new VectorFont(_resourceCache.GetResource<FontResource>(@default.Path), 14);
+                #pragma warning restore CS0618 // LuaM
             return;
         }
 
+        #pragma warning disable CS0618 // LuaM
         var fontResource = _resourceCache.GetResource<FontResource>(fontPrototype.Path);
+        #pragma warning restore CS0618 // LuaM
         component.CachedFont = new VectorFont(fontResource, component.FontSize);
     }
 }

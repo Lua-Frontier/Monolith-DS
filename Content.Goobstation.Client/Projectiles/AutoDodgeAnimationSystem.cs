@@ -11,9 +11,9 @@ namespace Content.Goobstation.Client.Projectiles;
 /// <summary>
 /// Plays the dodge animation on auto-dodging entities.
 /// </summary>
-public sealed class AutoDodgeAnimationSystem : EntitySystem
+public sealed partial class AutoDodgeAnimationSystem : EntitySystem // LuaM
 {
-    [Dependency] private readonly AnimationPlayerSystem _animation = default!;
+    [Dependency] private AnimationPlayerSystem _animation = default!; // LuaM
 
     public override void Initialize()
     {

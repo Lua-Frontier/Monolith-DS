@@ -18,7 +18,7 @@ namespace Content.Server._LuaM.Planets;
 
 // -- Снаряд корабельного орудия в небе планеты задевает корабли на слое ниже и в зазоре между слоями: от огня не уйти
 // -- на соседнюю высоту. Землю и город снаряд не трогает
-public sealed class LuaMShipFireLayersSystem : EntitySystem
+public sealed partial class LuaMShipFireLayersSystem : EntitySystem
 {
     [Dependency] private CEZLevelsSystem _zLevels = default!;
     [Dependency] private SharedMapSystem _map = default!;

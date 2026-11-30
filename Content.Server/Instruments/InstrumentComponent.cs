@@ -17,6 +17,8 @@ public sealed partial class InstrumentComponent : SharedInstrumentComponent
 
     // TODO Instruments: Make this ECS
     public EntityUid? InstrumentPlayer =>
+        #pragma warning disable CS0618 // LuaM
         _entMan.GetComponentOrNull<ActivatableUIComponent>(Owner)?.CurrentSingleUser
         ?? _entMan.GetComponentOrNull<ActorComponent>(Owner)?.PlayerSession.AttachedEntity;
+        #pragma warning restore CS0618 // LuaM
 }

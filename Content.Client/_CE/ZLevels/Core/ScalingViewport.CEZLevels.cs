@@ -94,6 +94,8 @@ public sealed partial class ScalingViewport
 
     private readonly List<(EntityUid MapUid, float Depth, bool AllowFov, bool Transit)> _zPasses = new();
     private IClydeViewport? _transitViewport;
+    private static readonly ProtoId<ShaderPrototype> BlurBlitShader = "CEZBlurBlit"; // LuaM
+    private static readonly ProtoId<ShaderPrototype> CloudsShader = "CEZClouds"; // LuaM
     private ShaderInstance? _transitBlitShader;
     private ShaderInstance? _cloudShader;
 
@@ -440,7 +442,7 @@ public sealed partial class ScalingViewport
             _transitViewport.RenderScale = viewport.RenderScale;
         }
 
-        _transitBlitShader ??= _prototypeManager.Index<ShaderPrototype>("CEZBlurBlit").InstanceUnique();
+        _transitBlitShader ??= _prototypeManager.Index(BlurBlitShader).InstanceUnique(); // LuaM
 
         zEye.DrawParallax = false;
 
@@ -522,7 +524,7 @@ public sealed partial class ScalingViewport
             _transitViewport.RenderScale = viewport.RenderScale;
         }
 
-        _transitBlitShader ??= _prototypeManager.Index<ShaderPrototype>("CEZBlurBlit").InstanceUnique();
+        _transitBlitShader ??= _prototypeManager.Index(BlurBlitShader).InstanceUnique(); // LuaM
 
         _transitViewport.Eye = eye;
         _transitViewport.ClearColor = new Color(0f, 0f, 0f, 0f);
@@ -589,7 +591,7 @@ public sealed partial class ScalingViewport
     /// </summary>
     private void DrawCloudDeck(IRenderHandle renderHandle, IClydeViewport viewport, Color color, float coverage)
     {
-        _cloudShader ??= _prototypeManager.Index<ShaderPrototype>("CEZClouds").InstanceUnique();
+        _cloudShader ??= _prototypeManager.Index(CloudsShader).InstanceUnique(); // LuaM
 
         var screenHandle = renderHandle.DrawingHandleScreen;
         screenHandle.RenderInRenderTarget(viewport.RenderTarget, () =>
@@ -606,7 +608,7 @@ public sealed partial class ScalingViewport
 
     private void DrawCloudWisps(IRenderHandle renderHandle, IClydeViewport viewport, Color color)
     {
-        _cloudShader ??= _prototypeManager.Index<ShaderPrototype>("CEZClouds").InstanceUnique();
+        _cloudShader ??= _prototypeManager.Index(CloudsShader).InstanceUnique(); // LuaM
 
         var screenHandle = renderHandle.DrawingHandleScreen;
         screenHandle.RenderInRenderTarget(viewport.RenderTarget, () =>

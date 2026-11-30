@@ -28,6 +28,18 @@
   minCount: 7
   maxCount: 11
   entries:
+  - mapPath: /Maps/_WG/PlanetComms/comms_outpost.yml
+    name: wg-poi-comms-outpost
+    expeditions: false
+    footprint: -4,-5,14,10
+    minCount: 1
+    maxCount: 1
+    connection: Isolated
+    trail: true
+    sockets:
+    - offset: 8,-5
+      direction: South
+    rotate: true
   - mapPath: /Maps/_WG/PlanetPois/atalis_house.yml
     name: wg-poi-atalis-house
     expeditions: false
@@ -220,6 +232,18 @@
   minCount: 5
   maxCount: 8
   entries:
+  - mapPath: /Maps/_WG/PlanetComms/comms_outpost.yml
+    name: wg-poi-comms-outpost
+    expeditions: false
+    footprint: -4,-5,14,10
+    minCount: 1
+    maxCount: 1
+    connection: Isolated
+    trail: true
+    sockets:
+    - offset: 8,-5
+      direction: South
+    rotate: true
   - mapPath: /Maps/_WG/PlanetPois/atalis_house.yml
     name: wg-poi-atalis-house
     expeditions: false
@@ -337,6 +361,18 @@
   minCount: 2
   maxCount: 3
   entries:
+  - mapPath: /Maps/_WG/PlanetComms/comms_outpost.yml
+    name: wg-poi-comms-outpost
+    expeditions: false
+    footprint: -4,-5,14,10
+    minCount: 1
+    maxCount: 1
+    connection: Isolated
+    trail: true
+    sockets:
+    - offset: 8,-5
+      direction: South
+    rotate: true
   - mapPath: /Maps/_WG/PlanetPois/planetary_vault.yml
     name: wg-poi-planetary-vault
     expeditions: false
@@ -382,6 +418,18 @@
   minCount: 2
   maxCount: 3
   entries:
+  - mapPath: /Maps/_WG/PlanetComms/comms_outpost.yml
+    name: wg-poi-comms-outpost
+    expeditions: false
+    footprint: -4,-5,14,10
+    minCount: 1
+    maxCount: 1
+    connection: Isolated
+    trail: true
+    sockets:
+    - offset: 8,-5
+      direction: South
+    rotate: true
   - mapPath: /Maps/_WG/PlanetPois/planetary_vault.yml
     name: wg-poi-planetary-vault
     expeditions: false
@@ -430,6 +478,18 @@
   edgeMargin: 72
   centreClear: 64
   entries:
+  - mapPath: /Maps/_WG/PlanetComms/comms_outpost.yml
+    name: wg-poi-comms-outpost
+    expeditions: false
+    footprint: -4,-5,14,10
+    minCount: 1
+    maxCount: 1
+    connection: Isolated
+    trail: true
+    sockets:
+    - offset: 8,-5
+      direction: South
+    rotate: true
   - mapPath: /Maps/_WG/PlanetPois/planetary_vault.yml
     name: wg-poi-planetary-vault
     expeditions: false
@@ -482,6 +542,18 @@
   edgeMargin: 48
   centreClear: 64
   entries:
+  - mapPath: /Maps/_WG/PlanetComms/comms_outpost.yml
+    name: wg-poi-comms-outpost
+    expeditions: false
+    footprint: -4,-5,14,10
+    minCount: 1
+    maxCount: 1
+    connection: Isolated
+    trail: true
+    sockets:
+    - offset: 8,-5
+      direction: South
+    rotate: true
   - mapPath: /Maps/_WG/PlanetPois/planetary_vault.yml
     name: wg-poi-planetary-vault
     expeditions: false
@@ -494,5 +566,13 @@
     - offset: -5,-5
       direction: West
     rotate: true
+  - mapPath: /Maps/_WG/PlanetPois/carcinoma_fountain_of_life.yml
+    name: wg-poi-carcinoma-fountain-of-life
+    expeditions: false
+    footprint: -12,-12,13,13
+    minCount: 1
+    maxCount: 1
+    connection: Isolated
+    sockets: []
   - dungeon: WGPoiCarcinomaRuin
     name: wg-poi-carcinoma-ruin
