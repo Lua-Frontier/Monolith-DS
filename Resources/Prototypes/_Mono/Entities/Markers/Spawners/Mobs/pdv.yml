@@ -46,6 +46,25 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 4.5
     baseSprintSpeed : 4.5
+  # LuaM-start: magboots always on without slowdown, 250u of blood that can't be restored from outside, 150 to crit and regeneration
+  - type: Magboots
+  - type: NoSlip
+  - type: Bloodstream
+    bloodMaxVolume: 250
+  - type: NoExternalBloodRestore
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Critical
+      190: Dead
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damage:
+      groups:
+        Brute: -1
+        Burn: -1
+  # LuaM-end
 
 # PDV Mobs
 - type: entity

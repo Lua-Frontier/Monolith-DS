@@ -71,12 +71,14 @@
   materials:
      Steel: 3000
      
-- type: latheRecipe
-  id: XenoborgModuleChameleonProjector
-  result: XenoborgModuleChameleonProjector
-  completetime: 2
-  materials:
-     Steel: 3000
+# LuaM-start: маскировочный проектор убран из игры
+# - type: latheRecipe
+#   id: XenoborgModuleChameleonProjector
+#   result: XenoborgModuleChameleonProjector
+#   completetime: 2
+#   materials:
+#      Steel: 3000
+# LuaM-end
 
 - type: latheRecipe
   id: XenoborgModuleSuperCloakDevice

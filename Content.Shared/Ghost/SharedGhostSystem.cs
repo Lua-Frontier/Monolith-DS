@@ -104,6 +104,18 @@ namespace Content.Shared.Ghost
         /// </summary>
         public bool AdminOnly { get; }
         // End Frontier
+
+        // LuaM-start
+        /// <summary>
+        /// Должность игрока, по ней клиент раскладывает телепорты по категориям
+        /// </summary>
+        public string? JobId { get; init; }
+
+        /// <summary>
+        /// Цель — другой призрак (видят только админы)
+        /// </summary>
+        public bool IsGhost { get; init; }
+        // LuaM-end
     }
 
     /// <summary>

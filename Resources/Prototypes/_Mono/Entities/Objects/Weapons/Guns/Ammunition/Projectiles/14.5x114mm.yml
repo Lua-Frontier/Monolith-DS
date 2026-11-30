@@ -10,11 +10,19 @@
         Piercing: 80
         Structural: 500
     ignoreResistances: true
-    penetrationThreshold: 500
-    penetrationDamageTypeRequirement:
-    - Structural
+    # LuaM-start: passes through people and walls up to reinforced ones
+    # penetrationThreshold: 500
+    # penetrationDamageTypeRequirement:
+    # - Structural
+    penetrationThreshold: 3000
+    penetrateMobs: true
+    penetrateTags:
+    - WallT1
+    - WallT2
+    # LuaM-end
   - type: StaminaDamageOnCollide
     damage: 60
+  - type: PersonalShieldBreaker # LuaM: as the hitscan it replaced
   - type: Tracer
     color: "#FFFFFFFF"
     length: 3

@@ -1,0 +1,192 @@
+# Секции окон телепорта призрака и гостролей.
+# Должность ищется сначала в jobs, потом в departments.
+# Гостроль: поле category у GhostRole, должность, NPC-фракция (factions), компоненты (components), mind-роль (mindRoles).
+# Если роль подходит под несколько категорий одного вида, её забирает категория с меньшим order.
+
+- type: luamGhostCategory
+  id: Mercenaries
+  name: ghost-category-mercenaries
+  color: "#8CCB4F"
+  order: 0
+  departments:
+  - Civilian
+  jobs:
+  - Contractor
+  - Mercenary
+  - Pilot
+
+- type: luamGhostCategory
+  id: Colossus
+  name: ghost-category-colossus
+  color: "#7E9CC4"
+  order: 10
+  departments:
+  - Frontier
+
+- type: luamGhostCategory
+  id: Tsf
+  name: ghost-category-tsf
+  color: "#4F74E3"
+  order: 20
+  departments:
+  - Security
+  jobs:
+  - TsfMarsoc
+  factions:
+  - TSFMC
+
+- type: luamGhostCategory
+  id: Vanguard
+  name: ghost-category-vanguard
+  color: "#E5533D"
+  order: 30
+  departments:
+  - Antag
+  jobs:
+  - PdvCivilian
+  - PDVTarkhan
+  factions:
+  - PirateNF
+
+- type: luamGhostCategory
+  id: Ussp
+  name: ghost-category-ussp
+  color: "#D0345E"
+  order: 40
+  departments:
+  - UnionOfSovietSocialistPlanets
+  factions:
+  - USSP
+
+- type: luamGhostCategory
+  id: Viper
+  name: ghost-category-viper
+  color: "#A83232"
+  order: 50
+  departments:
+  - ViperGroup
+  factions:
+  - VG
+
+- type: luamGhostCategory
+  id: Mmc
+  name: ghost-category-mmc
+  color: "#C9CDD6"
+  order: 60
+  departments:
+  - MieyoManufacturingConcern
+  factions:
+  - MMC
+
+- type: luamGhostCategory
+  id: Medical
+  name: ghost-category-medical
+  color: "#4FC9B8"
+  order: 70
+  departments:
+  - Medical
+  factions:
+  - MD
+
+- type: luamGhostCategory
+  id: CentralCommand
+  name: ghost-category-central-command
+  color: "#5E9E7E"
+  order: 80
+  departments:
+  - CentralCommand
+  jobs:
+  - CBURN
+  - DeathSquad
+
+# Категории только для гостролей.
+
+- type: luamGhostCategory
+  id: Antagonists
+  name: ghost-category-antagonists
+  color: "#C86BD0"
+  order: 85
+  factions:
+  - Syndicate
+  - SyndicateNF
+  - Xeno
+  - Xenoborg
+  - Mothership
+  - Zombie
+  - Dragon
+  - Wizard
+  - WizFedFaction
+  - BloodCultNF
+  - Revolutionary
+  - Chimera
+  - Monolithic
+  mindRoles:
+  - MindRoleGhostRoleTeamAntagonist
+  - MindRoleGhostRoleTeamAntagonistFlock
+  - MindRoleGhostRoleSoloAntagonist
+  - MindRoleDragon
+
+- type: luamGhostCategory
+  id: Expeditions
+  name: ghost-category-expeditions
+  color: "#B98A5E"
+  order: 86
+  factions:
+  - StreetGangNF
+  - ExplorersExpeditionNF
+  - MercenariesExpeditionNF
+  - SiliconsExpeditionNF
+  - AberrantFleshExpeditionNF
+  - DinosaursNF
+
+- type: luamGhostCategory
+  id: Silicons
+  name: ghost-category-silicons
+  color: "#E3B341"
+  order: 87
+  components:
+  - SiliconLawBound
+  mindRoles:
+  - MindRoleGhostRoleSilicon
+  - MindRoleGhostRoleSiliconAntagonist
+
+- type: luamGhostCategory
+  id: Creatures
+  name: ghost-category-creatures
+  color: "#D69A5A"
+  order: 88
+  factions:
+  - Mouse
+  - Passive
+  - PetsNT
+  - SimpleNeutral
+  - SimpleHostile
+  - Cat
+  - Chicken
+  - Monkey
+  - Pibble
+  - Goblin
+  mindRoles:
+  - MindRoleGhostRoleFamiliar
+  - MindRoleGhostRoleFreeAgentHarmless
+  - MindRoleGhostRoleEmotionalSupportPet
+
+# Служебные секции, на них ссылается GhostCategorySystem.
+
+- type: luamGhostCategory
+  id: Other
+  name: ghost-category-other
+  color: "#8A9499"
+  order: 900
+
+- type: luamGhostCategory
+  id: Ghosts
+  name: ghost-category-ghosts
+  color: "#A98BE8"
+  order: 910
+
+- type: luamGhostCategory
+  id: Locations
+  name: ghost-category-locations
+  color: "#D9A75A"
+  order: 1000

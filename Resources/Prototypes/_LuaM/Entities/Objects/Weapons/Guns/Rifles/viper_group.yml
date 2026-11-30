@@ -157,3 +157,184 @@
     zeroVisible: true
   - type: Appearance
   - type: GunRequiresWield
+
+# S14: a 7.62x54mmR DMR with the stats of the AK-410.
+- type: entity
+  parent: BaseWeaponRifle
+  id: WeaponRifleS14
+  name: S14 (7.62x54mmR)
+  description: A Viper Group marksman rifle feeding from 7.62x54mmR magazines.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/s14.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    size: Huge
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/s14_inhands_32x.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/s14_inhands_32x.rsi
+  - type: GunWieldBonus
+    minAngle: -27
+    maxAngle: -47
+  - type: Gun
+    minAngle: 27
+    maxAngle: 54
+    fireRate: 2.25
+    damageModifier: 2
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Magazine762x54mmRFMJ
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - Magazine762x54mmRFMJ
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: Cartridge762x54mmRFMJ
+        priority: 1
+        whitelist:
+          tags:
+          - Cartridge762x54mmRFMJ
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.85
+    sprintModifier: 0.85
+  # Built-in sight: the view range of the 4x optic, without its recoil and spread modifiers.
+  - type: CursorOffsetRequiresWield
+  - type: EyeCursorOffset
+    maxOffset: 3
+    pvsIncrease: 0.5
+
+# Kedr: a one-handed 7.62x25mm SMG with the accuracy of the Atreides, fed from its own 50-round drums.
+- type: entity
+  parent: BaseWeaponSubMachineGun
+  id: WeaponSubMachineGunKedr
+  name: Kedr (7.62x25mm)
+  description: A compact Viper Group submachine gun fed from 50-round drums, light enough to fire with one hand. Uses 7.62x25mm ammo.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Weapons/Guns/SMGs/kedr.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _LuaM/Objects/Weapons/Guns/SMGs/kedr_inhands_32x.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Weapons/Guns/SMGs/kedr_inhands_32x.rsi
+  - type: Gun
+    fireRate: 8
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/smg.ogg
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1500
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Magazine762x25mmKedrFMJ
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - Magazine762x25mmKedr
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: Cartridge762x25mmFMJ
+        priority: 1
+        whitelist:
+          tags:
+          - Cartridge762x25mmFMJ
+
+# Saiga: an automatic 12 gauge shotgun fed from 8-round magazines, with a tighter and harder hitting shot.
+- type: entity
+  parent: BaseWeaponRifle
+  id: WeaponShotgunSaiga
+  name: Saiga (12 gauge)
+  description: A Viper Group automatic shotgun fed from 8-round box magazines. Uses 12 gauge shotgun shells.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/saiga.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,3,2 # 4x3
+    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/saiga_inhands_32x.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/saiga_inhands_32x.rsi
+  - type: GunRequiresWield
+  - type: Gun
+    fireRate: 3
+    damageModifier: 1.2
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
+  - type: GunSpreadModifier
+    spread: 0.75
+  # Built-in sight: the view range of the 2x optic, without its recoil and spread modifiers.
+  - type: CursorOffsetRequiresWield
+  - type: EyeCursorOffset
+    maxOffset: 1
+    pvsIncrease: 0.3
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineSaigaBuckshot
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazineSaiga
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: ShellShotgun12_gaugeBuckshot
+        priority: 1
+        whitelist:
+          tags:
+          - ShellShotgun12_gaugeBuckshot
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance

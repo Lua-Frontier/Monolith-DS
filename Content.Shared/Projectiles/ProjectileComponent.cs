@@ -1,5 +1,6 @@
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
+using Content.Shared.Tag; // LuaM
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -97,6 +98,13 @@ public sealed partial class ProjectileComponent : Component
     // LuaM-start
     [DataField]
     public bool PenetrateMobs;
+
+    /// <summary>
+    ///     Entities with any of these tags are passed through like mobs with <see cref="PenetrateMobs"/>,
+    ///     even when the hit does not destroy them.
+    /// </summary>
+    [DataField]
+    public List<ProtoId<TagPrototype>>? PenetrateTags;
     // LuaM-end
 
     /// <summary>

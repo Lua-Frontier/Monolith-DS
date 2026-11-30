@@ -748,18 +748,20 @@
   categories:
   - UplinkDeception
 
-- type: listing
-  id: UplinkChameleonProjector
-  name: uplink-chameleon-projector-name
-  description: uplink-chameleon-projector-desc
-  productEntity: ChameleonProjector
-  discountCategory: rareDiscounts
-  discountDownTo:
-    Telecrystal: 20 # Mono
-  cost:
-    Telecrystal: 35 # Mono
-  categories:
-  - UplinkDeception
+# LuaM-start: маскировочный проектор убран из игры
+# - type: listing
+#   id: UplinkChameleonProjector
+#   name: uplink-chameleon-projector-name
+#   description: uplink-chameleon-projector-desc
+#   productEntity: ChameleonProjector
+#   discountCategory: rareDiscounts
+#   discountDownTo:
+#     Telecrystal: 20 # Mono
+#   cost:
+#     Telecrystal: 35 # Mono
+#   categories:
+#   - UplinkDeception
+# LuaM-end
 
 - type: listing
   id: UplinkHeadsetEncryptionKey

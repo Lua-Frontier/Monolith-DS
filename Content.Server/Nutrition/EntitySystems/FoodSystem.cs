@@ -1,3 +1,4 @@
+using Content.Server._LuaM.Body; // LuaM
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
 using Content.Shared.Chemistry.EntitySystems;
@@ -118,6 +119,9 @@ public sealed partial class FoodSystem : EntitySystem
             return (false, false);
 
         if (HasComp<UnremoveableComponent>(food))
+            return (false, false);
+
+        if (HasComp<PlayerBrainComponent>(food)) // LuaM: a brain with a player inside can't be eaten
             return (false, false);
 
         if (_openable.IsClosed(food, user))

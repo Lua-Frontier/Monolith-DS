@@ -34,6 +34,10 @@ namespace Content.Shared.Ghost.Roles
         /// </summary>
         public TimeSpan RaffleEndTime { get; set; }
 
+        /// <summary>
+        /// Секция окна гостролей (<see cref="Content.Shared._LuaM.Ghost.GhostCategoryPrototype"/>)
+        /// </summary>
+        public string? Category { get; set; } // LuaM
     }
 
     [NetSerializable, Serializable]

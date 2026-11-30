@@ -42,7 +42,7 @@ ledger-entry-type-StationWithdrawalBounty = Награды
 ledger-entry-type-StationWithdrawalOther = Прочее
 # Fallback, if this displays, something's wrong.
 ledger-entry-type-PowerTransmission = Экспорт энергии
-ledger-tab-BlackMarket = Чёрный рынок
+ledger-tab-BlackMarket = Авангард Нордфолла
 ledger-tab-Mieyo = ММС
 ledger-entry-type-AtmTax = Налоги банкоматов
 ledger-entry-type-ShipyardTax = Налоги верфей
