@@ -1,0 +1,20 @@
+# Same steel per round as the smart magazines.
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBoxSmart
+  result: AmmoBoxSmart
+  categories:
+  - MiscAmmo
+  - Ammo
+  materials:
+    Steel: 1100
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBoxSmartBig
+  result: AmmoBoxSmartBig
+  categories:
+  - MiscAmmo
+  - Ammo
+  materials:
+    Steel: 3300

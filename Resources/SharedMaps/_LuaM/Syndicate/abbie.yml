@@ -3704,22 +3704,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.4046359,-8.26693
-- proto: ClothingBackpackDuffelSyndicateFilledShotgun
-  entities:
-  - uid: 16
-    components:
-    - type: Transform
-      parent: 7
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
-  - uid: 218
-    components:
-    - type: Transform
-      parent: 207
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
 - proto: ClothingHeadHatFedoraBrown
   entities:
   - uid: 509
@@ -5269,7 +5253,6 @@ entities:
         entity_storage: !type:Container
           ents:
           - 20
-          - 16
           - 12
           - 34
           showEnts: False
@@ -5288,7 +5271,6 @@ entities:
         entity_storage: !type:Container
           ents:
           - 219
-          - 218
           - 217
           - 225
           showEnts: False

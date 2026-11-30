@@ -954,6 +954,8 @@
   - MagazineSmartLMG
   - MagazineSmartMagnum
   - MagazineSmartMagnumExt
+  - AmmoBox55_SAM # LuaM
+  - AmmoBox55_SAMBig # LuaM
   - AmmoBox145x114mm
   - AmmoBox145x114mmEMP
   - AmmoBox145x114mmBig
@@ -1002,6 +1004,8 @@
 
 # Smart
   - MagazineSmart # LuaM
+  - AmmoBoxSmart # LuaM
+  - AmmoBoxSmartBig # LuaM
   # LuaM-start: big boxes of the ammo variants
   - AmmoBox9x19mmBigPractice
   - AmmoBox9x19mmBigIncendiary

@@ -174,19 +174,21 @@
   categories:
   - UplinkWeaponry
 
-- type: listing
-  id: UplinkBulldogBundle
-  name: uplink-buldog-bundle-name
-  description: uplink-buldog-bundle-desc
-  icon: { sprite: /Textures/Objects/Weapons/Guns/Shotguns/bulldog.rsi, state: icon }
-  productEntity: ClothingBackpackDuffelSyndicateFilledShotgun
-  discountCategory: veryRareDiscounts
-  discountDownTo:
-    Telecrystal: 40 # Mono #12->8 Mono Edit
-  cost:
-    Telecrystal: 75 # Mono #20->15 Mono Edit
-  categories:
-  - UplinkWeaponry
+# LuaM-start: Bulldog is Nordfall Vanguard only
+# - type: listing
+#   id: UplinkBulldogBundle
+#   name: uplink-buldog-bundle-name
+#   description: uplink-buldog-bundle-desc
+#   icon: { sprite: /Textures/Objects/Weapons/Guns/Shotguns/bulldog.rsi, state: icon }
+#   productEntity: ClothingBackpackDuffelSyndicateFilledShotgun
+#   discountCategory: veryRareDiscounts
+#   discountDownTo:
+#     Telecrystal: 40 # Mono #12->8 Mono Edit
+#   cost:
+#     Telecrystal: 75 # Mono #20->15 Mono Edit
+#   categories:
+#   - UplinkWeaponry
+# LuaM-end
 
 - type: listing # Mono revert, re-adds China Lake
   id: UplinkGrenadeLauncherBundle

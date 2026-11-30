@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from SS13 Shiptest, edited by _starch_ (discord). Recolored for .55 SAM ammo, small box based on the 9x19mm box, big box based on the 7.62x25mm big box.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "base-b"
+    }
+  ]
+}

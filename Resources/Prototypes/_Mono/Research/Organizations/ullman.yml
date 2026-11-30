@@ -26,6 +26,8 @@
   - UllmanWeaponSmartMagnum
   - MagazineSmartMagnum
   - MagazineSmartMagnumExt
+  - AmmoBox55_SAM # LuaM
+  - AmmoBox55_SAMBig # LuaM
   technologyPrerequisites:
   # - UniversalMaterialResearchT2 # Comented by LuaM
   - UllmanPulseAdv
