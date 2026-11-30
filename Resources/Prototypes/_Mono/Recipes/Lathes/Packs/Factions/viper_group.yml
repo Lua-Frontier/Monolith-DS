@@ -16,6 +16,38 @@
   - ShipVoucherVGLeviathan
   - WeaponRifleAK12 # LuaM
   - WeaponPistolAnaconda # LuaM
+  # LuaM-start: Viper Group S14, Kedr and Saiga
+  - WeaponRifleS14
+  - WeaponSubMachineGunKedr
+  - WeaponShotgunSaiga
+  - Magazine762x25mmKedrFMJ
+  - Magazine762x25mmKedrEmpty
+  - Magazine762x25mmKedrPractice
+  - Magazine762x25mmKedrIncendiary
+  - Magazine762x25mmKedrUranium
+  - Magazine762x25mmKedrRubber
+  - Magazine762x25mmKedrHP
+  - Magazine762x25mmKedrRIP
+  - Magazine762x25mmKedrPlasteelAP
+  - MagazineSaigaEmpty
+  - MagazineSaigaBuckshot
+  - MagazineSaigaOOBuckshot
+  - MagazineSaigaBeanbag
+  - MagazineSaigaSlug
+  - MagazineSaigaSlugAP
+  - MagazineSaigaFlechette
+  - MagazineSaigaIncendiary
+  - MagazineSaigaUranium
+  - MagazineSaigaPractice
+  - AmmoBox762x25mmFMJ
+  - AmmoBox762x25mmPlasteelAP
+  - AmmoBox762x25mmRubber
+  - AmmoBox762x25mmIncendiary
+  - AmmoBox762x25mmPractice
+  - AmmoBox762x25mmUranium
+  - AmmoBox762x25mmHP
+  - AmmoBox762x25mmRIP
+  # LuaM-end
 
 
 - type: latheRecipePack

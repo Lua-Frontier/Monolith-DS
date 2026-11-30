@@ -1,0 +1,154 @@
+# 8-round 12 gauge magazines of the Saiga. They take any 12 gauge shell, but fit only the Saiga.
+- type: entity
+  id: BaseMagazineSaiga
+  name: Saiga magazine (12 gauge shells)
+  parent: BaseMagazine12_gauge
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - MagazineSaiga
+  - type: BallisticAmmoProvider
+    capacity: 8
+  - type: Sprite
+    sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Magazines/12_gauge/saiga_mag.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: MagazineSaigaEmpty
+  name: Saiga magazine (12 gauge shells any)
+  suffix: empty
+  parent: BaseMagazineSaiga
+  components:
+  - type: BallisticAmmoProvider
+    proto: null
+
+- type: entity
+  id: MagazineSaigaBuckshot
+  name: Saiga magazine (12 gauge buckshot)
+  parent: BaseMagazineSaiga
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgun12_gaugeBuckshot
+  - type: Sprite
+    layers:
+    - state: pellets
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: MagazineSaigaOOBuckshot
+  name: Saiga magazine (12 gauge OO magnum buckshot)
+  parent: BaseMagazineSaiga
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgun12_gaugeOOBuckshot
+  - type: Sprite
+    layers:
+    - state: pellets
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: MagazineSaigaBeanbag
+  name: Saiga magazine (12 gauge beanbag)
+  parent: BaseMagazineSaiga
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgun12_gaugeBeanbag
+  - type: Sprite
+    layers:
+    - state: beanbag
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: MagazineSaigaSlug
+  name: Saiga magazine (12 gauge slug)
+  parent: BaseMagazineSaiga
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgun12_gaugeSlug
+  - type: Sprite
+    layers:
+    - state: slug
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: MagazineSaigaSlugAP
+  name: Saiga magazine (12 gauge AP slug)
+  parent: BaseMagazineSaiga
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgun12_gaugeSlugAP
+  - type: Sprite
+    layers:
+    - state: slug-AP
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: MagazineSaigaFlechette
+  name: Saiga magazine (12 gauge flechette)
+  parent: BaseMagazineSaiga
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgun12_gaugeFlechette
+  - type: Sprite
+    layers:
+    - state: flechette
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: MagazineSaigaIncendiary
+  name: Saiga magazine (12 gauge incendiary)
+  parent: BaseMagazineSaiga
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgun12_gaugeIncendiary
+  - type: Sprite
+    layers:
+    - state: incendiary
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: MagazineSaigaUranium
+  name: Saiga magazine (12 gauge uranium)
+  parent: BaseMagazineSaiga
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgun12_gaugeUranium
+  - type: Sprite
+    layers:
+    - state: uranium
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: MagazineSaigaPractice
+  name: Saiga magazine (12 gauge practice)
+  parent: BaseMagazineSaiga
+  components:
+  - type: BallisticAmmoProvider
+    proto: ShellShotgun12_gaugePractice
+  - type: Sprite
+    layers:
+    - state: practice
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]

@@ -116,7 +116,7 @@
   - type: SolutionContainerManager
     solutions:
       output:
-        maxVol: 1000
+        maxVol: 10000 # LuaM: 1000 > 10000
   - type: DrainableSolution
     solution: output
   - type: ExaminableSolution

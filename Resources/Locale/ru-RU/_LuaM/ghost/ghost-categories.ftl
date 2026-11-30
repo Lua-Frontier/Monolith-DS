@@ -1,0 +1,20 @@
+﻿ghost-target-window-search = Поиск
+ghost-category-header = { $name }: { $count }
+ghost-warp-player-tooltip = { $name } ({ $job })
+
+ghost-category-mercenaries = Наёмники
+ghost-category-colossus = Колосс Централл
+ghost-category-tsf = Корпус Морпехов ТСФ
+ghost-category-vanguard = Авангард Нордфолла
+ghost-category-ussp = СССП
+ghost-category-viper = ЧВК Viper Group
+ghost-category-mmc = Концерн ММС
+ghost-category-medical = Медицинский центр
+ghost-category-central-command = Управление Секторальным Флотом
+ghost-category-antagonists = Антагонисты
+ghost-category-expeditions = Экспедиции
+ghost-category-silicons = Синтетики
+ghost-category-creatures = Существа
+ghost-category-other = Другие
+ghost-category-ghosts = Призраки
+ghost-category-locations = Локации

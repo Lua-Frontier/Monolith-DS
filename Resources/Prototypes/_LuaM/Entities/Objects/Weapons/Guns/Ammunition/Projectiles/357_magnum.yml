@@ -1,0 +1,13 @@
+# The .357 magnum FMJ bullet of the cartridge: passes through people and walls up to reinforced ones.
+# The plain Bullet357_magnumFMJ stays for the NPC guns that fire it directly.
+- type: entity
+  id: Bullet357_magnumFMJPenetrating
+  parent: Bullet357_magnumFMJ
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    penetrationThreshold: 105
+    penetrateMobs: true
+    penetrateTags:
+    - WallT1
+    - WallT2

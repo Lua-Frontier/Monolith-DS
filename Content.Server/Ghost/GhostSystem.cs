@@ -414,11 +414,12 @@ namespace Content.Server.Ghost
 
                 TryComp<MindContainerComponent>(attached, out var mind);
 
-                var jobName = _jobs.MindTryGetJobName(mind?.Mind);
-                var playerInfo = $"{Comp<MetaDataComponent>(attached).EntityName} ({jobName})";
+                // LuaM-start: имя и должность отдельно, клиент раскладывает игроков по категориям
+                _jobs.MindTryGetJobId(mind?.Mind, out var jobId);
 
                 if (_mobState.IsAlive(attached) || _mobState.IsCritical(attached))
-                    yield return new GhostWarp(GetNetEntity(attached), playerInfo, false);
+                    yield return new GhostWarp(GetNetEntity(attached), Name(attached), false) { JobId = jobId?.Id };
+                // LuaM-end
             }
         }
 
@@ -441,7 +442,7 @@ namespace Content.Server.Ghost
                 // Add "(Admin Ghost)" suffix to the display name
                 var playerInfo = $"{Comp<MetaDataComponent>(attached).EntityName} (Admin Ghost)";
 
-                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false);
+                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false) { IsGhost = true }; // LuaM: IsGhost
             }
         }
 
@@ -464,7 +465,7 @@ namespace Content.Server.Ghost
                 // Add "(Ghost)" suffix to the display name
                 var playerInfo = $"{Comp<MetaDataComponent>(attached).EntityName} (Ghost)";
 
-                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false);
+                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false) { IsGhost = true }; // LuaM: IsGhost
             }
         }
 

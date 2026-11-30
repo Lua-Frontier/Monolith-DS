@@ -10,7 +10,7 @@
     - Cartridge145x114mm
   - type: CartridgeAmmo
     muzzleFlash: MuzzleFlashEffectHeavy # LuaM: powder smoke flash from Hullrot
-    proto: Hitscan145x114mm
+    proto: Bullet145x114mm # LuaM: Hitscan145x114mm > a projectile that passes through people and walls
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Casings/big_ammo_casing_steel.rsi
     layers:
@@ -35,7 +35,7 @@
     - Cartridge145x114mm
   - type: CartridgeAmmo
     muzzleFlash: MuzzleFlashEffectHeavy # LuaM: powder smoke flash from Hullrot
-    proto: Hitscan145x114mmEMP
+    proto: Bullet145x114mmEMP # LuaM: Hitscan145x114mmEMP > a projectile
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Casings/big_ammo_casing_steel.rsi
     layers:

@@ -136,6 +136,11 @@
   maxCount: 100
 
 - type: stack
+  id: LuaMProduceFoodFireAloe
+  spawn: FoodFireAloe
+  maxCount: 100
+
+- type: stack
   id: LuaMProduceFoodFlyAmanita
   spawn: FoodFlyAmanita
   maxCount: 100
@@ -178,6 +183,11 @@
 - type: stack
   id: LuaMProduceFoodHoneyComb
   spawn: FoodHoneyComb
+  maxCount: 100
+
+- type: stack
+  id: LuaMProduceFoodJuniper
+  spawn: FoodJuniper
   maxCount: 100
 
 - type: stack

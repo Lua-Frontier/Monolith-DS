@@ -123,6 +123,21 @@
   - type: Tag
     tags:
       - Head
+  - type: OutOfContainerGrant # LuaM: a severed head shows on radar like a brain; an attached one sits in the body's container
+    components:
+    - type: RadarBlip
+      radarColor: "#E0FFFF"
+      scale: 3
+      shape: Star
+      maxDistance: 512
+      requireNoGrid: true
+      visibleFromOtherGrids: true
+      gridConfig:
+        color: "#E0FFFF"
+        shape: Star
+        respectZoom: true
+        rotate: true
+        bounds: "-0.5,-0.5,0.5,0.5"
   - type: Destructible # Mono
     thresholds:
     - trigger:

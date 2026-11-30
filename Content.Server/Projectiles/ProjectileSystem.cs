@@ -3,6 +3,7 @@ using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Projectiles;
+using Content.Shared.Tag; // LuaM
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
@@ -18,6 +19,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
 
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
+    [Dependency] private TagSystem _tag = default!; // LuaM
 
     // <Mono>
     private EntityQuery<PhysicsComponent> _physQuery;
@@ -73,7 +75,8 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         }
 
         // LuaM-start
-        if (component.PenetrateMobs && HasComp<MobStateComponent>(target))
+        if (component.PenetrateMobs && HasComp<MobStateComponent>(target)
+            || component.PenetrateTags != null && _tag.HasAnyTag(target, component.PenetrateTags))
             damageRequired = FixedPoint2.Min(damageRequired, modifiedDamage.GetTotal());
         // LuaM-end
 

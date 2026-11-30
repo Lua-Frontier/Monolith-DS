@@ -696,7 +696,7 @@
           - id: EnergyDaggerBox
           - id: CigPackSyndicate
           - id: Emag
-          - id: ChameleonProjector
+          # - id: ChameleonProjector # LuaM
           - id: RadioJammer
           - id: AutosurgeonImplantStorageFlatpack
       - id: ClothingHeadHatCatEarsValid #most vile and powerful

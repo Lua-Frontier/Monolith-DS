@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._ES.Weapons.Ranged.Attachments.Components;
+using Content.Shared._LuaM.Weapons; // LuaM
 using Content.Shared.ActionBlocker;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Examine;
@@ -29,6 +30,7 @@ public abstract partial class ESSharedGunAttachmentsSystem : EntitySystem
     [Dependency] private ISerializationManager _serializationManager = default!; // Mono
     [Dependency] private IGameTiming _timing = default!; // Mono
     [Dependency] private SharedWieldableSystem _wield = default!; // Mono
+    [Dependency] private GunAimToggleSystem _aimToggle = default!; // LuaM
 
     private EntityQuery<ESGunAttachmentComponent> _attachmentQuery;
 
@@ -150,6 +152,11 @@ public abstract partial class ESSharedGunAttachmentsSystem : EntitySystem
     }
     private void OnGunWieldRecoilRefreshModifiers(Entity<ESGunWieldRecoilAttachmentComponent> ent, ref WieldRefreshModifiersEvent args)
     {
+        // LuaM-start: an optic gives no wielded bonus while the sight is lowered
+        if (_aimToggle.IsOpticLowered(args.Gun.Owner, ent))
+            return;
+        // LuaM-end
+
         args.MinAngle = args.MinAngle * ent.Comp.WieldMinSpreadModifier;
         args.MaxAngle = args.MaxAngle * ent.Comp.WieldMaxSpreadModifier;
         args.AngleDecay = args.AngleDecay * ent.Comp.WieldRecoilRecoveryModifier;

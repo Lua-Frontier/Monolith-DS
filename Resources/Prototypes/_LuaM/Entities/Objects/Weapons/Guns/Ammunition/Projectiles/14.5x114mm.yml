@@ -1,0 +1,20 @@
+# The 14.5x114mm EMPHE bullet: the damage of the old hitscan, and the same EMP and explosion where it hits.
+- type: entity
+  id: Bullet145x114mmEMP
+  name: bullet (14.5x114mm EMPHE)
+  parent: BaseBulletTrigger
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Blunt: 15
+        Structural: 350
+    armorPenetration: 0
+  - type: PersonalShieldBreaker
+  - type: SpawnOnTrigger
+    proto: 145x114mmEMPExplosion
+  - type: DeleteOnTrigger
+  - type: Tracer
+    color: "#98a3ff"
+    length: 3

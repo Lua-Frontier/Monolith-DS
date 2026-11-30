@@ -149,6 +149,13 @@ namespace Content.Shared.Maps
         /// </summary>
         [DataField("indestructible")] public bool Indestructible = false;
 
+        // LuaM-start
+        /// <summary>
+        /// How much harder an explosion has to be to break this tile: its intensity is divided by this value.
+        /// </summary>
+        [DataField] public float ExplosionResistance = 1f;
+        // LuaM-end
+
         public void AssignTileId(ushort id)
         {
             TileId = id;

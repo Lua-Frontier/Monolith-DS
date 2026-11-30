@@ -16,7 +16,7 @@
   - XenoborgModuleDoorControl
   - XenoborgAdvancedModuleTool
   - XenoborgModuleHypo
-  - XenoborgModuleChameleonProjector
+  # - XenoborgModuleChameleonProjector # LuaM
   - XenoborgModuleSuperCloakDevice
   - AiRemoteBrain
   - MMI

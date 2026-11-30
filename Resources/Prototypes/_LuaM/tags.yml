@@ -177,10 +177,16 @@
   id: Magazine762x25mmDrum
 
 - type: Tag
+  id: Magazine762x25mmKedr
+
+- type: Tag
   id: MagazineBoxSmart
 
 - type: Tag
   id: MagazineBox55_SAM
+
+- type: Tag
+  id: MagazineSaiga
 
 - type: Tag
   id: ScienceDevice

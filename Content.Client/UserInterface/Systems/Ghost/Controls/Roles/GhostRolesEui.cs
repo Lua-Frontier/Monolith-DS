@@ -6,6 +6,7 @@ using Content.Shared.Ghost.Roles;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
 using Robust.Shared.Prototypes; // Frontier
+using Content.Shared._LuaM.Ghost; // LuaM
 
 namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
 {
@@ -91,10 +92,16 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
             var spriteSystem = sysManager.GetEntitySystem<SpriteSystem>();
             var requirementsManager = IoCManager.Resolve<JobRequirementsManager>();
             var prototypeManager = IoCManager.Resolve<IPrototypeManager>(); // Frontier
+            var categories = sysManager.GetEntitySystem<GhostCategorySystem>(); // LuaM
 
             // Grouping roles
             var groupedRoles = ghostState.GhostRoles.GroupBy(
-                role => (role.Name, role.Description, role.Prototype)); // Frontier: add Prototype
+                    role => (role.Name, role.Description, role.Prototype, Category: role.Category ?? GhostCategorySystem.Other)) // Frontier: add Prototype; LuaM: add Category
+                // LuaM-start: окно раскладывает роли по секциям в порядке добавления
+                .OrderBy(group => categories.GetOrder(group.Key.Category))
+                .ThenBy(group => group.Key.Category, StringComparer.Ordinal)
+                .ThenBy(group => group.Key.Name, StringComparer.CurrentCultureIgnoreCase);
+                // LuaM-end
 
             // Add a new entry for each role group
             foreach (var group in groupedRoles)
@@ -117,7 +124,7 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls.Roles
                 // End Frontier
 
                 // Adding a new role
-                _window.AddEntry(name, description, hasAccess, reason, group, spriteSystem);
+                _window.AddEntry(name, description, hasAccess, reason, group, spriteSystem, group.Key.Category); // LuaM: category
             }
 
             // Restore the Collapsible box state if it is saved

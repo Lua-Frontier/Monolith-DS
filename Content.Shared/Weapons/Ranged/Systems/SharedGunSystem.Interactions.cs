@@ -38,6 +38,36 @@ public abstract partial class SharedGunSystem
         return Loc.GetString($"gun-{mode.ToString()}");
     }
 
+    // LuaM-start: the rack keybind
+    /// <summary>
+    /// Racks the bolt of a magazine-fed gun or cycles a pump or bolt-action one, the same as using it in hand,
+    /// but without anything else a use in hand does, such as unwielding.
+    /// </summary>
+    public bool TryRack(EntityUid gun, EntityUid user)
+    {
+        if (!HasComp<GunComponent>(gun))
+            return false;
+
+        if (TryComp<ChamberMagazineAmmoProviderComponent>(gun, out var chamber))
+        {
+            if (chamber.CanRack)
+                UseChambered(gun, chamber, user);
+            else
+                ToggleBolt(gun, chamber, user);
+
+            return true;
+        }
+
+        if (TryComp<BallisticAmmoProviderComponent>(gun, out var ballistic) && ballistic.Cycleable)
+        {
+            ManualCycle(gun, ballistic, TransformSystem.GetMapCoordinates(gun), user);
+            return true;
+        }
+
+        return false;
+    }
+    // LuaM-end
+
     private void OnAltVerb(EntityUid uid, GunComponent component, GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract || component.SelectedMode == component.AvailableModes)

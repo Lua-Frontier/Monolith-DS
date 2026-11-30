@@ -40,6 +40,46 @@
     Plasteel: 600
     Plastic: 400
 
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: WeaponRifleS14
+  result: WeaponRifleS14
+  categories:
+  - Rifles
+  - DMRs
+  - Ballistic
+  - Weapons
+  materials:
+    Steel: 2000
+    Plasteel: 1000
+    Plastic: 900
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: WeaponSubMachineGunKedr
+  result: WeaponSubMachineGunKedr
+  categories:
+  - SMGs
+  - Ballistic
+  - Weapons
+  materials:
+    Steel: 1200
+    Plasteel: 400
+    Plastic: 400
+
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: WeaponShotgunSaiga
+  result: WeaponShotgunSaiga
+  categories:
+  - Shotguns
+  - Ballistic
+  - Weapons
+  materials:
+    Steel: 2000
+    Plasteel: 1000
+    Plastic: 700
+
 # USSP
 - type: latheRecipe
   parent: BaseWeaponRecipeLong

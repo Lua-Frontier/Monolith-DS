@@ -163,7 +163,7 @@ SyndCadet2Set-description =
 thief-backpack-category-chameleon-name = Набор хамелеона
 thief-backpack-category-chameleon-description =
     Вы - никто и кто угодно, вы - мастер маскировки.
-    В комплект входят: комплект хамелеон-одежды и маскировочный проектор.
+    В комплект входят: комплект хамелеон-одежды и ID-карта агента.
     Маскируйтесь под кого угодно и под что угодно.
 thief-backpack-category-tools-name = Набор вломщика
 thief-backpack-category-tools-description =

@@ -202,6 +202,9 @@ binds:
   type: State
   key: Z
   mod1: Alt
+- function: ToggleAim # LuaM
+  type: State
+  key: CapsLock
 - function: OpenCharacterMenu
   type: State
   key: C

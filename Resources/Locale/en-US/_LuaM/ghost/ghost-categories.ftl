@@ -1,0 +1,20 @@
+﻿ghost-target-window-search = Search
+ghost-category-header = { $name }: { $count }
+ghost-warp-player-tooltip = { $name } ({ $job })
+
+ghost-category-mercenaries = Mercenaries
+ghost-category-colossus = Colossus Central
+ghost-category-tsf = TSF Marine Corps
+ghost-category-vanguard = Nordfall Vanguard
+ghost-category-ussp = USSP
+ghost-category-viper = Viper Group PMC
+ghost-category-mmc = MMC Concern
+ghost-category-medical = Medical Center
+ghost-category-central-command = Sector Fleet Command
+ghost-category-antagonists = Antagonists
+ghost-category-expeditions = Expeditions
+ghost-category-silicons = Silicons
+ghost-category-creatures = Creatures
+ghost-category-other = Other
+ghost-category-ghosts = Ghosts
+ghost-category-locations = Locations

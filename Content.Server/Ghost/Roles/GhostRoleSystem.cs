@@ -35,6 +35,7 @@ using Robust.Shared.Collections;
 using Content.Shared.Ghost.Roles.Components;
 using Content.Shared.Roles.Jobs;
 using Content.Server._NF.Players.GhostRole.Events; // Frontier
+using Content.Shared._LuaM.Ghost; // LuaM
 
 namespace Content.Server.Ghost.Roles;
 
@@ -53,6 +54,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private GhostCategorySystem _ghostCategory = default!; // LuaM
 
     private uint _nextRoleIdentifier;
     private bool _needsUpdateGhostRoleCount = true;
@@ -606,12 +608,39 @@ public sealed partial class GhostRoleSystem : EntitySystem
                 Kind = kind,
                 Prototype = role.Prototype, // Frontier
                 RafflePlayerCount = rafflePlayerCount,
-                RaffleEndTime = raffleEndTime
+                RaffleEndTime = raffleEndTime,
+                Category = GetRoleCategory(uid, role), // LuaM
             });
         }
 
         return roles.ToArray();
     }
+
+    // LuaM-start: секция роли в окне гостролей
+    private string GetRoleCategory(EntityUid uid, GhostRoleComponent role)
+    {
+        if (role.Category is { } category)
+            return category;
+
+        if (role.JobProto is { } job && _ghostCategory.TryGetJobCategory(job, out var found))
+            return found;
+
+        if (_ghostCategory.TryGetEntityCategory(uid, out found))
+            return found;
+
+        if (TryComp<GhostRoleMobSpawnerComponent>(uid, out var spawner)
+            && spawner.Prototype is { } spawned
+            && _ghostCategory.TryGetPrototypeCategory(spawned, out found))
+        {
+            return found;
+        }
+
+        if (_ghostCategory.TryGetMindRoleCategory(role.MindRoles, out found))
+            return found;
+
+        return GhostCategorySystem.Other;
+    }
+    // LuaM-end
 
     private void OnPlayerAttached(PlayerAttachedEvent message)
     {

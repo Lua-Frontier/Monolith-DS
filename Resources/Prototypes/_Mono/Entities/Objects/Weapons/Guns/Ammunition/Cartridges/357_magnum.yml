@@ -27,7 +27,7 @@
   parent: BaseCartridge357_magnum
   components:
   - type: CartridgeAmmo
-    proto: Magnum45
+    proto: Bullet357_magnumFMJPenetrating # LuaM: Magnum45 hitscan > a projectile that passes through people and walls
 
 - type: entity
   id: Cartridge357_magnumPractice
