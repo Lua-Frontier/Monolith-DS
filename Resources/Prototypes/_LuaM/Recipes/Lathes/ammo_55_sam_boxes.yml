@@ -1,0 +1,24 @@
+# Same materials per round as the .55 SAM magazines.
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBox55_SAM
+  result: AmmoBox55_SAM
+  categories:
+  - MiscAmmo
+  - Ammo
+  materials:
+    Steel: 6700
+    Plastic: 6700
+    Plasteel: 3350
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBox55_SAMBig
+  result: AmmoBox55_SAMBig
+  categories:
+  - MiscAmmo
+  - Ammo
+  materials:
+    Steel: 20000
+    Plastic: 20000
+    Plasteel: 10000

@@ -177,6 +177,12 @@
   id: Magazine762x25mmDrum
 
 - type: Tag
+  id: MagazineBoxSmart
+
+- type: Tag
+  id: MagazineBox55_SAM
+
+- type: Tag
   id: ScienceDevice
 
 - type: Tag

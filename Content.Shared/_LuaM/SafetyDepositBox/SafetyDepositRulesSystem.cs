@@ -1,5 +1,7 @@
+using Content.Shared._LuaM.Weapons;
 using Content.Shared._WF.SafetyDepositBox.Components;
 using Content.Shared.Clothing.Components;
+using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 
@@ -21,6 +23,10 @@ public sealed partial class SafetyDepositRulesSystem : EntitySystem
         if (_whitelist.IsBlacklistPass(blacklist, item))
             return false;
 
+        // A loaded gun would carry its magazine in, so what it holds is checked too.
+        if (IsForbiddenAmmo(box, item) || HoldsForbiddenAmmo(box, item))
+            return false;
+
         if (!_whitelist.IsBlacklistPass(box.ReagentBlacklist, item))
             return true;
 
@@ -34,6 +40,41 @@ public sealed partial class SafetyDepositRulesSystem : EntitySystem
     private bool IsException(SafetyDepositBoxComponent box, EntityUid item)
     {
         return MetaData(item).EntityPrototype?.ID is { } id && box.BlacklistExceptions.Contains(id);
+    }
+
+    /// <summary>
+    /// Magazines come from many forks without a shared parent, so they are told apart by what they are:
+    /// an ammo container that is not a gun.
+    /// </summary>
+    private bool IsAmmo(EntityUid item)
+    {
+        return HasComp<AmmoBoxComponent>(item)
+               || HasComp<BallisticAmmoProviderComponent>(item) && !HasComp<GunComponent>(item);
+    }
+
+    private bool IsForbiddenAmmo(SafetyDepositBoxComponent box, EntityUid item)
+    {
+        return IsAmmo(item) && !_whitelist.IsWhitelistPass(box.AllowedAmmo, item);
+    }
+
+    private bool HoldsForbiddenAmmo(SafetyDepositBoxComponent box, EntityUid item)
+    {
+        if (!TryComp<ContainerManagerComponent>(item, out var manager))
+            return false;
+
+        foreach (var container in _container.GetAllContainers(item, manager))
+        {
+            foreach (var contained in container.ContainedEntities)
+            {
+                if (IsException(box, contained))
+                    continue;
+
+                if (IsForbiddenAmmo(box, contained) || HoldsForbiddenAmmo(box, contained))
+                    return true;
+            }
+        }
+
+        return false;
     }
 
     private bool HoldsBlacklisted(SafetyDepositBoxComponent box, EntityWhitelist? blacklist, EntityUid item)

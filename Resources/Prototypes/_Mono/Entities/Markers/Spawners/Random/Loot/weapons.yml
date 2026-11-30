@@ -97,7 +97,7 @@
         - id: WeaponDP29
         - id: WeaponRifleAk
         - id: WeaponRevolverMateba
-        - id: WeaponShotgunBulldog
+        # - id: WeaponShotgunBulldog # LuaM: Bulldog is Nordfall Vanguard only
         - id: WeaponLMGGrizzly
         - id: WeaponDP29
         - id: WeaponSubMachineGunWt550
