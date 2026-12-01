@@ -12,6 +12,7 @@ public sealed partial class GhostCategorySystem : EntitySystem
     public static readonly ProtoId<GhostCategoryPrototype> Other = "Other";
     public static readonly ProtoId<GhostCategoryPrototype> Ghosts = "Ghosts";
     public static readonly ProtoId<GhostCategoryPrototype> Locations = "Locations";
+    public static readonly ProtoId<GhostCategoryPrototype> Shuttles = "Shuttles";
 
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IComponentFactory _factory = default!;

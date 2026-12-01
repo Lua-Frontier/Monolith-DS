@@ -55,7 +55,7 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
 
                 if (warp.IsWarpPoint)
                 {
-                    category = GhostCategorySystem.Locations;
+                    category = warp.IsShuttle ? GhostCategorySystem.Shuttles : GhostCategorySystem.Locations;
                 }
                 else if (warp.IsGhost)
                 {

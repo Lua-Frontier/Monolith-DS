@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 05/13/2026 04:13:22
-  entityCount: 2231
+  entityCount: 2232
 maps: []
 grids:
 - 1
@@ -13528,6 +13528,13 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -1.5,-1.5
       parent: 1
+- proto: WarpPoint
+  entities:
+  - uid: 2232
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,1.5
 - proto: WeaponTurretDravon
   entities:
   - uid: 2214

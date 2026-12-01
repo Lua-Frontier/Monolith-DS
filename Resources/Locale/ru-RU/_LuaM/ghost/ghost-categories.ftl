@@ -17,4 +17,5 @@ ghost-category-silicons = Синтетики
 ghost-category-creatures = Существа
 ghost-category-other = Другие
 ghost-category-ghosts = Призраки
+ghost-category-shuttles = Шаттлы
 ghost-category-locations = Локации

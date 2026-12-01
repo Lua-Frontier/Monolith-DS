@@ -17,4 +17,5 @@ ghost-category-silicons = Silicons
 ghost-category-creatures = Creatures
 ghost-category-other = Other
 ghost-category-ghosts = Ghosts
+ghost-category-shuttles = Shuttles
 ghost-category-locations = Locations

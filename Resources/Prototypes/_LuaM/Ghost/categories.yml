@@ -186,6 +186,12 @@
   order: 910
 
 - type: luamGhostCategory
+  id: Shuttles
+  name: ghost-category-shuttles
+  color: "#5FB3D9"
+  order: 990
+
+- type: luamGhostCategory
   id: Locations
   name: ghost-category-locations
   color: "#D9A75A"
