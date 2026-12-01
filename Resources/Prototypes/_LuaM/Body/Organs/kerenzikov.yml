@@ -1,9 +1,9 @@
-# USSP Kerenzikov: a Sandevistan that lets its user shoot, but burns their cells the whole time it runs.
+# USSP Kerenzikov: a Sandevistan that lets its user shoot, but tears their body the whole time it runs and burns their cells after 10 seconds.
 - type: entity
   parent: BaseOrganCNSImplant
   id: OrganCNSKerenzikov
   name: USSP "Kerenzikov" reflex booster
-  description: A crude USSP reflex booster wired into the central nervous system. Unlike the Sandevistan it lets you shoot while it runs, but it burns your cells and tears your body the whole time, and three times harder after 10 seconds.
+  description: A crude USSP reflex booster wired into the central nervous system. Unlike the Sandevistan it lets you shoot while it runs, but it tears your body the whole time, and after 10 seconds three times harder while also burning your cells.
   components:
   # LuaM-start: contextual guidebook route.
   - type: GuideHelp
@@ -26,15 +26,14 @@
       overloadWarnings: false
       overloadGlitchIntensity: 0.4
       overloadInterval: 1
-      overloadDamage: # every second from the start
+      overloadDamage: # every second from the start, no cellular damage yet
         types:
-          Cellular: 3
           Piercing: 0.5
           Blunt: 0.5
           Slash: 0.5
       heavyOverloadAfter: 10
       heavyOverloadWarning: kerenzikov-cns-burn-soon # 2 seconds before the damage triples
-      heavyOverloadDamage: # after 10 seconds all the damage triples
+      heavyOverloadDamage: # after 10 seconds the physical damage triples and the cells start burning
         types:
           Cellular: 9
           Piercing: 1.5
@@ -44,7 +43,7 @@
 - type: entity
   id: ActionToggleKerenzikov
   name: Toggle Kerenzikov
-  description: Enable or disable your boosted reflexes. You can shoot while it runs, but it hurts you every second, three times harder after 10 seconds.
+  description: Enable or disable your boosted reflexes. You can shoot while it runs, but it hurts you every second, and after 10 seconds three times harder while also burning your cells.
   categories: [ HideSpawnMenu ]
   components:
   - type: InstantAction

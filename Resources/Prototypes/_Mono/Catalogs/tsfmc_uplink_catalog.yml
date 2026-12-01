@@ -57,9 +57,9 @@
     whitelist:
       tags:
       - SecurityUplink
-  - !type:BuyerJobCondition
-      whitelist:
-        - Sheriff
+  #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+  #   whitelist:
+  #     - Sheriff
 
 - type: listing
   id: UplinkSecurityMR8C
@@ -106,11 +106,11 @@
       whitelist:
         tags:
           - SecurityUplink
-    - !type:BuyerJobCondition
-      whitelist:
-        - Brigmedic
-        - Bailiff
-        - Sheriff
+    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    # whitelist:
+    #   - Brigmedic
+    #   - Bailiff
+    #   - Sheriff
 
 
 - type: listing
@@ -329,11 +329,11 @@
       whitelist:
         tags:
           - SecurityUplink
-    - !type:BuyerJobCondition
-      whitelist:
-        - Sheriff
-        - Bailiff
-        - SeniorOfficer
+    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    # whitelist:
+    #   - Sheriff
+    #   - Bailiff
+    #   - SeniorOfficer
 
 - type: listing
   id: UplinkHardBombTSF

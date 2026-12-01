@@ -3,6 +3,7 @@ using Content.Shared.Hands;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
 using Content.Shared.Popups;
+using Content.Shared._NF.Shipyard; // LuaM
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Ghost
@@ -120,6 +121,11 @@ namespace Content.Shared.Ghost
         /// Точка телепорта стоит на купленном корабле
         /// </summary>
         public bool IsShuttle { get; init; }
+
+        /// <summary>
+        /// Группа верфи купленного корабля, по ней корабли фракций уходят в свои секции
+        /// </summary>
+        public ShipyardConsoleUiKey? ShipGroup { get; init; }
         // LuaM-end
     }
 

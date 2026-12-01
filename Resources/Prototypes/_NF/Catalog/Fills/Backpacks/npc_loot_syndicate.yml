@@ -74,8 +74,8 @@
   - type: SpawnItemsOnUse
     items:
       - id: WeaponRevolverPythonAP
-      - id: SpeedLoader357_magnumAP
-      - id: SpeedLoader357_magnumAP
+      - id: SpeedLoader357_magnumPlasteelAP # LuaM: SpeedLoader357_magnumAP removed
+      - id: SpeedLoader357_magnumPlasteelAP # LuaM: SpeedLoader357_magnumAP removed
       - id: SpaceCash5000
       # Bonus Loot T3
       - id: SpaceCash10000 # LuaM

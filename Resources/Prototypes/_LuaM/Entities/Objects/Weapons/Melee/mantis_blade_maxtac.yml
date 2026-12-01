@@ -1,4 +1,4 @@
-# Max-Tac mantis blades: a bit stronger than the regular ones, spawn menu only.
+# Max-Tac mantis blades: a bit stronger than the regular ones, researched by the TSF.
 
 - type: entity
   categories: [ DoNotMap ]
@@ -52,6 +52,24 @@
   - type: AutoSurgeon
     targetBodyPart: Arm
     organForEachPart: OrganArmMantisBladeMaxTac
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: AutosurgeonMantisBladesMaxTacFlatpack
+  name: Max-Tac autosurgeon (mantis blades) flatpack
+  description: A flatpack used for constructing an autosurgeon.
+  components:
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusMantisBlades
+  - type: Flatpack
+    entity: AutosurgeonMantisBladesMaxTac
+  - type: StaticPrice
+    price: 5000
+  - type: Sprite
+    layers:
+    - state: medical_lathe
 
 - type: entity
   parent: ActionToggleMantisBlades

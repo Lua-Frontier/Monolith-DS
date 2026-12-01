@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._NF.Shipyard;
 using Content.Shared.NPC.Components;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
@@ -22,6 +23,7 @@ public sealed partial class GhostCategorySystem : EntitySystem
     private readonly Dictionary<string, string> _jobs = new();
     private readonly Dictionary<string, string> _factions = new();
     private readonly Dictionary<string, string> _mindRoles = new();
+    private readonly Dictionary<ShipyardConsoleUiKey, string> _shipGroups = new();
     private readonly List<(string Name, Type Type, string Category)> _components = new();
     private bool _dirty = true;
 
@@ -56,6 +58,12 @@ public sealed partial class GhostCategorySystem : EntitySystem
     {
         EnsureBuilt();
         return _jobs.TryGetValue(jobId, out category);
+    }
+
+    public bool TryGetShipCategory(ShipyardConsoleUiKey group, [NotNullWhen(true)] out string? category)
+    {
+        EnsureBuilt();
+        return _shipGroups.TryGetValue(group, out category);
     }
 
     public bool TryGetMindRoleCategory(IEnumerable<EntProtoId> mindRoles, [NotNullWhen(true)] out string? category)
@@ -146,6 +154,7 @@ public sealed partial class GhostCategorySystem : EntitySystem
         _jobs.Clear();
         _factions.Clear();
         _mindRoles.Clear();
+        _shipGroups.Clear();
         _components.Clear();
 
         _ordered.AddRange(_prototype.EnumeratePrototypes<GhostCategoryPrototype>()
@@ -169,6 +178,11 @@ public sealed partial class GhostCategorySystem : EntitySystem
             foreach (var mindRole in category.MindRoles)
             {
                 _mindRoles.TryAdd(mindRole.Id, category.ID);
+            }
+
+            foreach (var group in category.ShipyardGroups)
+            {
+                _shipGroups.TryAdd(group, category.ID);
             }
 
             foreach (var name in category.Components)

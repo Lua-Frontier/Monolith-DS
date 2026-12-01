@@ -97,20 +97,22 @@
     - state: rubber
 
 #deprecated AP
-- type: entity
-  id: AmmoBox357_magnumAP
-  parent: BaseAmmoBox357_magnum
-  name: ammunition box (.357 magnum extreme armor-piercing)
-  components:
-  - type: BallisticAmmoProvider
-    proto: Cartridge357_magnumAP
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: piercing
+# LuaM-start: .357 extreme armor-piercing removed
+#- type: entity
+#  id: AmmoBox357_magnumAP
+#  parent: BaseAmmoBox357_magnum
+#  name: ammunition box (.357 magnum extreme armor-piercing)
+#  components:
+#  - type: BallisticAmmoProvider
+#    proto: Cartridge357_magnumAP
+#  - type: Sprite
+#    layers:
+#    - state: base
+#      map: ["enum.GunVisualLayers.Base"]
+#    - state: piercing
 
-# Mono AP syst
+## Mono AP syst
+# LuaM-end
 #anti-flesh:
 - type: entity
   parent: BaseAmmoBox357_magnum
@@ -125,18 +127,20 @@
       map: ["enum.GunVisualLayers.Base"]
     - state: HP
 
-- type: entity
-  parent: BaseAmmoBox357_magnum
-  id: AmmoBox357_magnumRIP
-  name: ammunition box (.357 magnum RIP)
-  components:
-  - type: BallisticAmmoProvider
-    proto: Cartridge357_magnumRIP
-  - type: Sprite
-    layers:
-    - state: base
-      map: ["enum.GunVisualLayers.Base"]
-    - state: RIP
+# LuaM-start: .357 RIP removed
+#- type: entity
+#  parent: BaseAmmoBox357_magnum
+#  id: AmmoBox357_magnumRIP
+#  name: ammunition box (.357 magnum RIP)
+#  components:
+#  - type: BallisticAmmoProvider
+#    proto: Cartridge357_magnumRIP
+#  - type: Sprite
+#    layers:
+#    - state: base
+#      map: ["enum.GunVisualLayers.Base"]
+#    - state: RIP
+# LuaM-end
 
 #armor-piercing:
 

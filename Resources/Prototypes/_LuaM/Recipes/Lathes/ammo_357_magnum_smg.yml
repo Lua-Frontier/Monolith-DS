@@ -1,0 +1,41 @@
+# Recipes of the 30-round .357 magnum SMG magazines, at the price of an intermediate rifle magazine.
+
+- type: latheRecipe
+  parent: BaseAmmoFMJIntermediateMagazineRecipe
+  id: Magazine357_magnumSubMachineGunFMJ
+  result: Magazine357_magnumSubMachineGunFMJ
+
+- type: latheRecipe
+  parent: BaseAmmoEmptyIntermediateMagazineRecipe
+  id: Magazine357_magnumSubMachineGunEmpty
+  result: Magazine357_magnumSubMachineGunEmpty
+
+- type: latheRecipe
+  parent: BaseAmmoPracticeIntermediateMagazineRecipe
+  id: Magazine357_magnumSubMachineGunPractice
+  result: Magazine357_magnumSubMachineGunPractice
+
+- type: latheRecipe
+  parent: BaseAmmoUraniumIntermediateMagazineRecipe
+  id: Magazine357_magnumSubMachineGunUranium
+  result: Magazine357_magnumSubMachineGunUranium
+
+- type: latheRecipe
+  parent: BaseAmmoIncendiaryIntermediateMagazineRecipe
+  id: Magazine357_magnumSubMachineGunIncendiary
+  result: Magazine357_magnumSubMachineGunIncendiary
+
+- type: latheRecipe
+  parent: BaseAmmoRubberIntermediateMagazineRecipe
+  id: Magazine357_magnumSubMachineGunRubber
+  result: Magazine357_magnumSubMachineGunRubber
+
+- type: latheRecipe
+  parent: BaseAmmoHPIntermediateMagazineRecipe
+  id: Magazine357_magnumSubMachineGunHP
+  result: Magazine357_magnumSubMachineGunHP
+
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPIntermediateMagazineRecipe
+  id: Magazine357_magnumSubMachineGunPlasteelAP
+  result: Magazine357_magnumSubMachineGunPlasteelAP

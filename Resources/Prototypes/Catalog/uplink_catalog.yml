@@ -502,16 +502,18 @@
   - UplinkAmmo
 
 # For the Python
-- type: listing
-  id: UplinkSpeedLoader357_magnumAP
-  name: uplink-speedloader-magnum-name # LuaM: uplink-speedloader-45_magnum-name > uplink-speedloader-magnum-name
-  description: uplink-speedloader-magnum-desc # LuaM: uplink-speedloader-magnu-desc > uplink-speedloader-magnum-desc
-  icon: { sprite: /Textures/_Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/357_magnum/357_magnum_speed_loader.rsi, state: icon }
-  productEntity: SpeedLoader357_magnumAP
-  cost:
-    Telecrystal: 15 # Mono
-  categories:
-  - UplinkAmmo
+# LuaM-start: .357 extreme armor-piercing removed
+#- type: listing
+#  id: UplinkSpeedLoader357_magnumAP
+#  name: uplink-speedloader-magnum-name # LuaM: uplink-speedloader-45_magnum-name > uplink-speedloader-magnum-name
+#  description: uplink-speedloader-magnum-desc # LuaM: uplink-speedloader-magnu-desc > uplink-speedloader-magnum-desc
+#  icon: { sprite: /Textures/_Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/357_magnum/357_magnum_speed_loader.rsi, state: icon }
+#  productEntity: SpeedLoader357_magnumAP
+#  cost:
+#    Telecrystal: 15 # Mono
+#  categories:
+#  - UplinkAmmo
+# LuaM-end
 
 # For the mosin
 - type: listing

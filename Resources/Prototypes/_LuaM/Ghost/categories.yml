@@ -185,6 +185,64 @@
   color: "#A98BE8"
   order: 910
 
+# Корабли фракций: купленный корабль попадает сюда по группе верфи (group у vessel), остальные — в Shuttles.
+
+- type: luamGhostCategory
+  id: ShipsColossus
+  name: ghost-category-ships-colossus
+  color: "#7E9CC4"
+  order: 920
+  shipyardGroups:
+  - Sr
+
+- type: luamGhostCategory
+  id: ShipsTsf
+  name: ghost-category-ships-tsf
+  color: "#4F74E3"
+  order: 930
+  shipyardGroups:
+  - Security
+
+- type: luamGhostCategory
+  id: ShipsVanguard
+  name: ghost-category-ships-vanguard
+  color: "#E5533D"
+  order: 940
+  shipyardGroups:
+  - BlackMarket
+
+- type: luamGhostCategory
+  id: ShipsUssp
+  name: ghost-category-ships-ussp
+  color: "#D0345E"
+  order: 950
+  shipyardGroups:
+  - Ussp
+
+- type: luamGhostCategory
+  id: ShipsViper
+  name: ghost-category-ships-viper
+  color: "#A83232"
+  order: 960
+  shipyardGroups:
+  - Viper
+
+- type: luamGhostCategory
+  id: ShipsMmc
+  name: ghost-category-ships-mmc
+  color: "#C9CDD6"
+  order: 970
+  shipyardGroups:
+  - Mieyo
+
+- type: luamGhostCategory
+  id: ShipsMedical
+  name: ghost-category-ships-medical
+  color: "#4FC9B8"
+  order: 980
+  shipyardGroups:
+  - Medical
+
 - type: luamGhostCategory
   id: Shuttles
   name: ghost-category-shuttles
