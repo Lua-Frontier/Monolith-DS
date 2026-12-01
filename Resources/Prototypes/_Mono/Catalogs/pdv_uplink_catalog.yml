@@ -282,9 +282,9 @@
     whitelist:
       tags:
       - PirateUplink
-  - !type:BuyerJobCondition
-    whitelist:
-      - PirateCaptain
+  #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+  # whitelist:
+  #   - PirateCaptain
 
 - type: listing
   id: UplinkPirateSyndicateMagboots
@@ -1172,11 +1172,11 @@
     whitelist:
       tags:
       - PirateUplink
-  - !type:BuyerJobCondition
-    whitelist:
-      - PDVDenasvar
-      - PirateFirstMate
-      - PirateCaptain
+  #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+  # whitelist:
+  #   - PDVDenasvar
+  #   - PirateFirstMate
+  #   - PirateCaptain
 
 #MARK: Equipment
 
@@ -1548,7 +1548,7 @@
   - !type:StoreWhitelistCondition
     whitelist:
       tags:
-      - FactionStaticUplinkPdv
+      - PirateUplink # LuaM FactionStaticUplinkPdv > PirateUplink
 
 - type: listing
   id: UplinkPirateT4VoucherSaturn

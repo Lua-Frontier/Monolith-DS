@@ -1,3 +1,4 @@
+using Content.Shared._NF.Shipyard;
 using Content.Shared.NPC.Prototypes;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
@@ -39,4 +40,8 @@ public sealed partial class GhostCategoryPrototype : IPrototype
     // -- Только для гостролей: mind-роль, которую выдаёт гостроль
     [DataField]
     public List<EntProtoId> MindRoles = new();
+
+    // -- Только для телепорта: группа верфи купленного корабля
+    [DataField]
+    public List<ShipyardConsoleUiKey> ShipyardGroups = new();
 }

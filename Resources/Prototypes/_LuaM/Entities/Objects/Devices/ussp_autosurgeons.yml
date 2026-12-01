@@ -3,7 +3,7 @@
   parent: BaseAutosurgeon
   id: AutosurgeonKerenzikovUSSP
   name: USSP autosurgeon (Kerenzikov)
-  description: Wires a USSP Kerenzikov reflex booster into the central nervous system. Lets you shoot while it runs, but hurts you every second, and three times harder after 10 seconds.
+  description: Wires a USSP Kerenzikov reflex booster into the central nervous system. Lets you shoot while it runs, but hurts you every second, and after 10 seconds three times harder while also burning your cells.
   components:
   - type: AutoSurgeon
     targetBodyPart: Torso

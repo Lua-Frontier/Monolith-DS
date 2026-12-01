@@ -13,9 +13,7 @@
     # LuaM-start: passes through people and walls up to reinforced ones, like the .357
     penetrationThreshold: 495
     penetrateMobs: true
-    penetrateTags:
-    - WallT1
-    - WallT2
+    penetrateMaxThickness: 5
     # LuaM-end
   - type: Tracer
     color: "#FFFFFFFF"

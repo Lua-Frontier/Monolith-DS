@@ -48,7 +48,7 @@
   id: USSPCommissarGear
   equipment:
     pocket1: WeaponRevolverMatebaAP
-    pocket2: SpeedLoader357_magnumAP
+    pocket2: SpeedLoader357_magnumPlasteelAP # LuaM: SpeedLoader357_magnumAP removed
   storage:
     back:
     - RadioHandheldNF

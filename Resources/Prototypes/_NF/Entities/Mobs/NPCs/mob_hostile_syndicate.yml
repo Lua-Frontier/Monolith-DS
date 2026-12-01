@@ -75,7 +75,7 @@
       rechargeSound:
         path: /Audio/_NF/Effects/silence.ogg
     - type: BasicEntityAmmoProvider
-      proto: Bullet357_magnumAP
+      proto: Bullet357_magnumFMJ # LuaM: Bullet357_magnumAP removed
       capacity: 1
       count: 1
     - type: Gun

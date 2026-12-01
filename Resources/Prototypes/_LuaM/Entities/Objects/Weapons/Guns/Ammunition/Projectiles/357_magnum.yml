@@ -8,6 +8,15 @@
   - type: Projectile
     penetrationThreshold: 105
     penetrateMobs: true
-    penetrateTags:
-    - WallT1
-    - WallT2
+    penetrateMaxThickness: 5
+
+# The plasteel armor-piercing .357 bullet of the cartridge passes through the same way.
+- type: entity
+  id: Bullet357_magnumPlasteelAPPenetrating
+  parent: Bullet357_magnumPlasteelAP
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    penetrationThreshold: 105
+    penetrateMobs: true
+    penetrateMaxThickness: 5

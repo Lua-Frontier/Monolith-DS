@@ -1,7 +1,6 @@
 using System.Linq;
 using System.Numerics;
 using Content.Client._LuaM.Ghost; // LuaM
-using Content.Client.Stylesheets; // LuaM
 using Content.Shared._LuaM.Ghost; // LuaM
 using Content.Shared.Ghost;
 using Content.Shared.Roles; // LuaM
@@ -24,6 +23,8 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
 
         private readonly List<WarpSection> _sections = new();
         private readonly List<BuiltSection> _built = new();
+        // -- Свёрнутые категории; окно живёт всю сессию призрака, поэтому выбор переживает обновление списка
+        private readonly HashSet<string> _collapsed = new();
         // LuaM-end
         private string _searchText = string.Empty;
 
@@ -56,6 +57,9 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
                 if (warp.IsWarpPoint)
                 {
                     category = warp.IsShuttle ? GhostCategorySystem.Shuttles : GhostCategorySystem.Locations;
+
+                    if (warp.ShipGroup is { } shipGroup && categories.TryGetShipCategory(shipGroup, out var shipCategory))
+                        category = shipCategory;
                 }
                 else if (warp.IsGhost)
                 {
@@ -101,15 +105,21 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
             foreach (var section in _sections)
             {
                 var style = new GhostWarpButtonStyle(section.Category.Color);
-                var header = new Label
+                var categoryId = section.Category.ID;
+                var header = new GhostWarpHeader(section.Category.Color)
                 {
-                    StyleClasses = { StyleBase.StyleClassLabelHeading },
-                    FontColorOverride = section.Category.Color,
-                    Margin = new Thickness(2, 6, 0, 2),
+                    Expanded = !_collapsed.Contains(categoryId),
                 };
                 var grid = new GhostWarpGrid
                 {
                     HorizontalExpand = true,
+                };
+                header.OnPressed += _ =>
+                {
+                    if (!_collapsed.Remove(categoryId))
+                        _collapsed.Add(categoryId);
+
+                    UpdateVisibleButtons();
                 };
 
                 foreach (var entry in section.Entries)
@@ -150,11 +160,13 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
                         visible++;
                 }
 
-                section.Header.Text = Loc.GetString("ghost-category-header",
+                var expanded = !_collapsed.Contains(section.Category.ID);
+                section.Header.Title = Loc.GetString("ghost-category-header",
                     ("name", Loc.GetString(section.Category.Name)),
                     ("count", visible));
+                section.Header.Expanded = expanded;
                 section.Header.Visible = visible > 0;
-                section.Grid.Visible = visible > 0;
+                section.Grid.Visible = visible > 0 && expanded;
             }
         }
         // LuaM-end
@@ -173,7 +185,7 @@ namespace Content.Client.UserInterface.Systems.Ghost.Controls
 
         private sealed record WarpSection(GhostCategoryPrototype Category, List<WarpEntry> Entries);
 
-        private sealed record BuiltSection(GhostCategoryPrototype Category, Label Header, GhostWarpGrid Grid);
+        private sealed record BuiltSection(GhostCategoryPrototype Category, GhostWarpHeader Header, GhostWarpGrid Grid);
         // LuaM-end
     }
 }

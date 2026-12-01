@@ -16,9 +16,7 @@
     # - Structural
     penetrationThreshold: 3000
     penetrateMobs: true
-    penetrateTags:
-    - WallT1
-    - WallT2
+    penetrateMaxThickness: 5
     # LuaM-end
   - type: StaminaDamageOnCollide
     damage: 60

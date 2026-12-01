@@ -21,6 +21,8 @@ using Content.Shared.Follower;
 using Content.Shared.Ghost;
 using Content.Shared.GhostTypes;
 using Content.Shared._NF.Shipyard.Components; // LuaM
+using Content.Shared._NF.Shipyard; // LuaM
+using Content.Shared._Mono.Ships.Components; // LuaM
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
@@ -400,11 +402,21 @@ namespace Content.Server.Ghost
                 if (warp.AdminOnly && !isAdmin) // Frontier: skip admin-only warp points if not an admin
                     continue; // Frontier
 
-                // LuaM-start: варпы на купленных кораблях идут в отдельную секцию
+                // LuaM-start: варпы на купленных кораблях идут в отдельную секцию, корабли фракций — в свои
                 var grid = Transform(uid).GridUid;
+                var isShuttle = grid != null && HasComp<ShuttleDeedComponent>(grid.Value);
+                ShipyardConsoleUiKey? shipGroup = null;
+                if (isShuttle
+                    && TryComp<VesselComponent>(grid, out var vessel)
+                    && _prototypeManager.TryIndex(vessel.VesselId, out var vesselProto))
+                {
+                    shipGroup = vesselProto.Group;
+                }
+
                 yield return new GhostWarp(GetNetEntity(uid), warp.Location ?? Name(uid), true)
                 {
-                    IsShuttle = grid != null && HasComp<ShuttleDeedComponent>(grid.Value),
+                    IsShuttle = isShuttle,
+                    ShipGroup = shipGroup,
                 };
                 // LuaM-end
             }

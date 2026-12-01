@@ -59,20 +59,22 @@
         map: [ "enum.AmmoVisualLayers.Tip" ]
         color: "#ff6e52"
 
-- type: entity
-  id: Cartridge357_magnumAP
-  name: cartridge (.357 magnum armor-piercing)
-  parent: BaseCartridge357_magnum
-  components:
-  - type: CartridgeAmmo
-    proto: Bullet357_magnumAP
-  - type: Sprite
-    layers:
-      - state: base
-        map: [ "enum.AmmoVisualLayers.Base" ]
-      - state: tip
-        map: [ "enum.AmmoVisualLayers.Tip" ]
-        color: "#0a0a0a"
+# LuaM-start: .357 extreme armor-piercing removed
+#- type: entity
+#  id: Cartridge357_magnumAP
+#  name: cartridge (.357 magnum armor-piercing)
+#  parent: BaseCartridge357_magnum
+#  components:
+#  - type: CartridgeAmmo
+#    proto: Bullet357_magnumAPPenetrating # LuaM: passes through people and walls
+#  - type: Sprite
+#    layers:
+#      - state: base
+#        map: [ "enum.AmmoVisualLayers.Base" ]
+#      - state: tip
+#        map: [ "enum.AmmoVisualLayers.Tip" ]
+#        color: "#0a0a0a"
+# LuaM-end
 
 - type: entity
   id: Cartridge357_magnumUranium
@@ -121,20 +123,22 @@
         map: [ "enum.AmmoVisualLayers.Tip" ]
         color: "#90EE90"
 
-- type: entity
-  id: Cartridge357_magnumRIP
-  name: cartridge (.357 magnum RIP)
-  parent: BaseCartridge357_magnum
-  components:
-  - type: CartridgeAmmo
-    proto: Bullet357_magnumRIP
-  - type: Sprite
-    layers:
-      - state: base
-        map: [ "enum.AmmoVisualLayers.Base" ]
-      - state: tip
-        map: [ "enum.AmmoVisualLayers.Tip" ]
-        color: "#C04000"
+# LuaM-start: .357 RIP removed
+#- type: entity
+#  id: Cartridge357_magnumRIP
+#  name: cartridge (.357 magnum RIP)
+#  parent: BaseCartridge357_magnum
+#  components:
+#  - type: CartridgeAmmo
+#    proto: Bullet357_magnumRIP
+#  - type: Sprite
+#    layers:
+#      - state: base
+#        map: [ "enum.AmmoVisualLayers.Base" ]
+#      - state: tip
+#        map: [ "enum.AmmoVisualLayers.Tip" ]
+#        color: "#C04000"
+# LuaM-end
 
 #armor-piercing:
 
@@ -144,7 +148,7 @@
   parent: BaseCartridge357_magnum
   components:
   - type: CartridgeAmmo
-    proto: Bullet357_magnumPlasteelAP
+    proto: Bullet357_magnumPlasteelAPPenetrating # LuaM: passes through people and walls
   - type: Sprite
     layers:
       - state: base

@@ -46,17 +46,19 @@
         Piercing: 20
         Heat: 10
 
-- type: entity
-  id: Bullet357_magnumAP
-  name: bullet (.357 magnum armor-piercing)
-  parent: BaseBulletAP
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Projectile
-    damage:
-      types:
-        Piercing: 26 # 20% decrease
-    ignoreResistances: true
+# LuaM-start: .357 extreme armor-piercing removed
+#- type: entity
+#  id: Bullet357_magnumAP
+#  name: bullet (.357 magnum armor-piercing)
+#  parent: BaseBulletAP
+#  categories: [ HideSpawnMenu ]
+#  components:
+#  - type: Projectile
+#    damage:
+#      types:
+#        Piercing: 26 # 20% decrease
+#    ignoreResistances: true
+# LuaM-end
 
 - type: entity
   id: Bullet357_magnumUranium
@@ -86,18 +88,20 @@
         Piercing: 37
     armorPenetration: -0.5
 
-- type: entity
-  id: Bullet357_magnumRIP
-  parent: BaseBullet
-  name: bullet (.357 magnum RIP)
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Projectile
-    damage:
-      types:
-        Slash: 10
-        Piercing: 50
-    armorPenetration: -0.9
+# LuaM-start: .357 RIP removed
+#- type: entity
+#  id: Bullet357_magnumRIP
+#  parent: BaseBullet
+#  name: bullet (.357 magnum RIP)
+#  categories: [ HideSpawnMenu ]
+#  components:
+#  - type: Projectile
+#    damage:
+#      types:
+#        Slash: 10
+#        Piercing: 50
+#    armorPenetration: -0.9
+# LuaM-end
 
 #armor-piercing:
 - type: entity

@@ -1,6 +1,5 @@
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
-using Content.Shared.Tag; // LuaM
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -100,11 +99,12 @@ public sealed partial class ProjectileComponent : Component
     public bool PenetrateMobs;
 
     /// <summary>
-    ///     Entities with any of these tags are passed through like mobs with <see cref="PenetrateMobs"/>,
-    ///     even when the hit does not destroy them.
+    ///     When set, everything is passed through like mobs with <see cref="PenetrateMobs"/>, even when the hit
+    ///     does not destroy it, except armor thicker than this value or armor that cannot be pierced.
+    ///     Wall tiers carry the thickness: 3, 5, 10, 15, outposts 20.
     /// </summary>
     [DataField]
-    public List<ProtoId<TagPrototype>>? PenetrateTags;
+    public int? PenetrateMaxThickness;
     // LuaM-end
 
     /// <summary>

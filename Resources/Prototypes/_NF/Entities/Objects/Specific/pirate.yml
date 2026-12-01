@@ -106,7 +106,7 @@
   components:
   - type: Store
     balance:
-      Doubloon: 35 # LuaM: 125 > 35
+      Doubloon: 70 # LuaM: 125 > 35 > 70
   - type: Tag
     tags:
     - PirateUplink
@@ -119,7 +119,7 @@
   components:
   - type: Store
     balance:
-      Doubloon: 25 # LuaM: 75 > 25
+      Doubloon: 50 # LuaM: 75 > 25 > 50
 
 - type: entity
   parent: BasePirateUplink
@@ -128,4 +128,4 @@
   components:
   - type: Store
     balance:
-      Doubloon: 30 # LuaM: 100 > 30
+      Doubloon: 60 # LuaM: 100 > 30 > 60
