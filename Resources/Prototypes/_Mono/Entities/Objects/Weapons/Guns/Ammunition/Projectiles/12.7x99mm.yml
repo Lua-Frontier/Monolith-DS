@@ -10,6 +10,13 @@
         Piercing: 65
         Structural: 100
     armorPenetration: 0.4
+    # LuaM-start: passes through people and walls up to reinforced ones, like the .357
+    penetrationThreshold: 495
+    penetrateMobs: true
+    penetrateTags:
+    - WallT1
+    - WallT2
+    # LuaM-end
   - type: Tracer
     color: "#FFFFFFFF"
     length: 3

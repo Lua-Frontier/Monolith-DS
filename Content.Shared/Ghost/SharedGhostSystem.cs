@@ -115,6 +115,11 @@ namespace Content.Shared.Ghost
         /// Цель — другой призрак (видят только админы)
         /// </summary>
         public bool IsGhost { get; init; }
+
+        /// <summary>
+        /// Точка телепорта стоит на купленном корабле
+        /// </summary>
+        public bool IsShuttle { get; init; }
         // LuaM-end
     }
 
