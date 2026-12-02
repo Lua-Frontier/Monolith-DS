@@ -165,7 +165,7 @@
   - TsfmcShoes
   - TsfmcFace
   - TsfmcBalaclava
-  - TsfmcGlassesColonel
+#  - TsfmcGlassesColonel # LuaM: the colonel's glasses come in the station uplink set
   - TsfmcBelt
   - TsfmcEarsCommander
   - NfsdBoxSurvival

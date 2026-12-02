@@ -1,0 +1,26 @@
+# Personal sets of the faction leaders, sold by the station requisition uplinks.
+
+- type: entity
+  parent: CrateNfsdSecure2
+  id: CrateTsfColonelSetFilled
+  name: colonel's equipment crate
+  description: The colonel's personal equipment from the flagship's reserves.
+  suffix: Filled
+  components:
+  - type: StorageFill
+    contents:
+    - id: ClothingEyesTSFOfficerGlasses
+    - id: ClothingOuterHardsuitNfsdSheriff
+    - id: WeaponEnergyGunFrost
+
+- type: entity
+  parent: CratePDVEquippment
+  id: CratePdvCommanderSetFilled
+  name: commander's equipment crate
+  description: The Vanguard commander's personal equipment.
+  suffix: Filled
+  components:
+  - type: StorageFill
+    contents:
+    - id: ClothingOuterHardsuitVizier
+    - id: ClothingBeltSheathVizierFilled

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/23/2026 15:04:15
-  entityCount: 10471
+  entityCount: 10470
 maps: []
 grids:
 - 1
@@ -48280,8 +48280,7 @@ entities:
         entity_storage: !type:Container
           showEnts: False
           occludes: True
-          ents:
-          - 7206
+          ents: []
         paper_label: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -67597,21 +67596,6 @@ entities:
       rot: 3.141592653589793 rad
       pos: 1.6390576,9.589209
       parent: 1
-- proto: WeaponEnergyGunFrost
-  entities:
-  - uid: 7206
-    components:
-    - type: Transform
-      parent: 7205
-    - type: EnergyGun
-      currentFireMode:
-        state: ""
-        name: disable
-        fireCost: 75
-        proto: BulletDisabler
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
 - proto: WeaponEnergyRevolver
   entities:
   - uid: 10294
