@@ -63,7 +63,7 @@
   description: Core control unit for the RX-01. Survives power spikes, hull breaches, and black market ingenuity. Somehow. Also has built in experimental voidboots.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Back/Modsuits/rogue.rsi
+    sprite: _LuaM/Clothing/Back/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
   # LuaM: removed extra storage space, expanded by storage modules
   - type: ToggleableClothing
     clothingPrototypes:

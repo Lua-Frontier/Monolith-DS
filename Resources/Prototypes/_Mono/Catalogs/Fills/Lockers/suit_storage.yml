@@ -62,7 +62,7 @@
     - id: NitrogenTankFilled
     - id: ClothingOuterHardsuitM82c
     - id: JetpackNfsdFilled
-    - id: ClothingShoesBootsMagSecurity
+    - id: ClothingShoesBootsMagNfsd # LuaM: ClothingShoesBootsMagSecurity > ClothingShoesBootsMagNfsd
   - type: AccessReader
     access: [["Security"]]
 
@@ -77,7 +77,7 @@
     - id: NitrogenTankFilled
     - id: ClothingOuterHardsuitM82b
     - id: JetpackNfsdFilled
-    - id: ClothingShoesBootsMagSecurity
+    - id: ClothingShoesBootsMagNfsd # LuaM: ClothingShoesBootsMagSecurity > ClothingShoesBootsMagNfsd
   - type: AccessReader
     access: [["Security"]]
 
@@ -92,7 +92,7 @@
     - id: NitrogenTankFilled
     - id: ClothingOuterHardsuitM86
     - id: JetpackNfsdFilled
-    - id: ClothingShoesBootsMagSecurity
+    - id: ClothingShoesBootsMagNfsd # LuaM: ClothingShoesBootsMagSecurity > ClothingShoesBootsMagNfsd
   - type: AccessReader
     access: [["Security"]]
 
@@ -109,7 +109,7 @@
         - id: ClothingOuterHardsuitM82c # Frontier
         - id: ClothingMaskGasSheriff
         - id: JetpackNfsdFilled
-        - id: ClothingShoesBootsMagSecurity # Frontier
+        - id: ClothingShoesBootsMagNfsd # LuaM: ClothingShoesBootsMagSecurity > ClothingShoesBootsMagNfsd
   - type: AccessReader
     access: [["Security"]]
 
@@ -157,9 +157,9 @@
     - id: OxygenTankFilled
     - id: NitrogenTankFilled
     - id: ClothingOuterHardsuitViperGroupInitiate
-    - id: ClothingMaskGasSecurity
-    - id: JetpackMiniFilled
-    - id: ClothingShoesBootsMagSecurity
+    - id: ClothingMaskGasViper # LuaM: ClothingMaskGasSecurity > ClothingMaskGasViper
+    - id: JetpackViperFilled # LuaM: JetpackMiniFilled > JetpackViperFilled
+    - id: ClothingShoesBootsMagViper # LuaM: ClothingShoesBootsMagSecurity > ClothingShoesBootsMagViper
     - id: ClothingNeckViperGroupMantle
   - type: AccessReader
     access: [ [ "Viper" ] ]
@@ -174,9 +174,9 @@
       - id: OxygenTankFilled
       - id: NitrogenTankFilled
       - id: ClothingOuterHardsuitViperGroupStandard
-      - id: ClothingMaskGasSecurity
-      - id: JetpackMiniFilled
-      - id: ClothingShoesBootsMagSecurity
+      - id: ClothingMaskGasViper # LuaM: ClothingMaskGasSecurity > ClothingMaskGasViper
+      - id: JetpackViperFilled # LuaM: JetpackMiniFilled > JetpackViperFilled
+      - id: ClothingShoesBootsMagViper # LuaM: ClothingShoesBootsMagSecurity > ClothingShoesBootsMagViper
       - id: ClothingNeckViperGroupMantle
   - type: AccessReader
     access: [ [ "Viper" ] ]

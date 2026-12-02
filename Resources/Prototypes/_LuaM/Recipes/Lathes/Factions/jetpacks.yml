@@ -1,0 +1,48 @@
+# Faction jetpacks, priced like the usual blue and void ones.
+- type: latheRecipe
+  id: JetpackPDVRecipe
+  parent: JetpackBlue
+  categories: [ FactionEquipment ]
+  result: JetpackPDV
+
+- type: latheRecipe
+  id: JetpackVoidPDVRecipe
+  parent: JetpackVoid
+  categories: [ FactionEquipment ]
+  result: JetpackVoidPDV
+
+- type: latheRecipe
+  id: JetpackTSFRecipe
+  parent: JetpackBlue
+  categories: [ FactionEquipment ]
+  result: JetpackNfsd
+
+- type: latheRecipe
+  id: JetpackVoidTSFRecipe
+  parent: JetpackVoid
+  categories: [ FactionEquipment ]
+  result: JetpackVoidTSF
+
+- type: latheRecipe
+  id: JetpackViperRecipe
+  parent: JetpackBlue
+  categories: [ FactionEquipment ]
+  result: JetpackViper
+
+- type: latheRecipe
+  id: JetpackVoidViperRecipe
+  parent: JetpackVoid
+  categories: [ FactionEquipment ]
+  result: JetpackVoidViper
+
+- type: latheRecipe
+  id: JetpackColossusRecipe
+  parent: JetpackBlue
+  categories: [ FactionEquipment ]
+  result: JetpackColossus
+
+- type: latheRecipe
+  id: JetpackVoidColossusRecipe
+  parent: JetpackVoid
+  categories: [ FactionEquipment ]
+  result: JetpackVoidColossus

@@ -167,7 +167,7 @@
     - type: Execution
       doAfterDuration: 4.0
   - type: Sprite
-    sprite: Objects/Weapons/Melee/e_dagger_loud.rsi
+    sprite: _LuaM/Objects/Weapons/Melee/e_dagger_pdv.rsi # LuaM: e_dagger_loud.rsi > e_dagger_pdv.rsi, the CV-32 colours
     layers:
     - state: e_sword
     - state: e_sword_blade
@@ -185,7 +185,7 @@
         Blunt: 1
   - type: Item
     size: Tiny
-    sprite: Objects/Weapons/Melee/e_dagger_loud.rsi
+    sprite: _LuaM/Objects/Weapons/Melee/e_dagger_pdv.rsi # LuaM: e_dagger_loud.rsi > e_dagger_pdv.rsi, the CV-32 colours
   - type: PointLight
     enabled: false
     radius: 1.5

@@ -31,3 +31,38 @@
     sprite: _LuaM/Clothing/Mask/gastrauma_leader.rsi
   - type: Clothing
     sprite: _LuaM/Clothing/Mask/gastrauma_leader.rsi
+
+- type: entity
+  parent: ClothingMaskGasSyndicate
+  id: ClothingMaskGasPDV
+  name: PDV gas mask
+  description: An advanced tactical gas mask in the colours of the CV-32 hardsuit. It protects the eyes from welding.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Mask/gaspdv.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Mask/gaspdv.rsi
+
+- type: entity
+  parent: ClothingMaskGasSecurity # the Syndicate one is PDV contraband
+  id: ClothingMaskGasViper
+  name: Viper Group gas mask
+  description: An advanced tactical gas mask in the colours of the MEDUSA hardsuit. It protects the eyes from welding.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Mask/gasvg.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Mask/gasvg.rsi
+  - type: EyeProtection
+
+- type: entity
+  parent: ClothingMaskGasSwat
+  id: ClothingMaskGasColossus
+  name: Colossus security gas mask
+  description: An advanced tactical gas mask in the colours of the M92x hardsuit. It protects the eyes from welding.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Mask/gascolossus.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Mask/gascolossus.rsi
+  - type: EyeProtection

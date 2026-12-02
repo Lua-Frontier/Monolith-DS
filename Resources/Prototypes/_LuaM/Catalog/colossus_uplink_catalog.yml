@@ -114,6 +114,12 @@
 
 # Misc
 - type: listing
+  id: UplinkColossusMagboots
+  productEntity: ClothingShoesBootsMagColossusFilled
+  cost: { MonolithicCrystal: 1 }
+  categories: [ UplinkColossusEquipment ]
+
+- type: listing
   id: UplinkColossusBarrierKit
   productEntity: DeployableBarrierPacked
   cost: { MonolithicCrystal: 1 }

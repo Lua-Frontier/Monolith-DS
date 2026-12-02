@@ -29,6 +29,13 @@
   - ClothingOuterHardsuitViperGroupInitiate
   - ClothingOuterHardsuitViperGroupStandard
   - ClothingOuterHardsuitViperGroupMedic
+  - ClothingShoesBootsMagAdvViperRecipe # LuaM
+  - JetpackViperRecipe # LuaM
+  - JetpackVoidViperRecipe # LuaM
+  - ClothingMaskGasViperRecipe # LuaM
+  - JawsOfLifeViperRecipe # LuaM
+  - PowerDrillViperRecipe # LuaM
+  - WelderExperimentalViperRecipe # LuaM
   technologyPrerequisites:
   - ViperGroupApparel
 # - UniversalMaterialResearchT2 # Commented by LuaM

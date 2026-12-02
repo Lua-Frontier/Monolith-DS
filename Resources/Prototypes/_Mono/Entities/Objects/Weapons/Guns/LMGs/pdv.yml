@@ -40,7 +40,7 @@
   description: A WSPR adapted into a 7.62x51mm GPMG for Tarkhans, somehow still integrally suppressed. An Erebus railmount is present on the top of the reciever for optics.
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/wspr_tarkhan.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_tarkhan_pdv.rsi # LuaM: wspr_tarkhan.rsi > wspr_tarkhan_pdv.rsi, red sights
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -48,9 +48,9 @@
       map: ["enum.GunVisualLayers.Mag"]
     - map: ["opticAttachment"]
   - type: Item
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/wspr_tarkhan_inhands_32x.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_tarkhan_pdv_inhands_32x.rsi # LuaM: wspr_tarkhan_inhands_32x.rsi > wspr_tarkhan_pdv_inhands_32x.rsi, red sights
   - type: Clothing
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/wspr_tarkhan_inhands_32x.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_tarkhan_pdv_inhands_32x.rsi # LuaM: wspr_tarkhan_inhands_32x.rsi > wspr_tarkhan_pdv_inhands_32x.rsi, red sights
   - type: GunWieldBonus
     minAngle: -12.7 # LuaM: -14 > -12.7, wielded spread 1.3 degrees
     maxAngle: -45.5 # LuaM: -47 > -45.5, wielded spread 6.5 degrees
@@ -157,7 +157,7 @@
   description: A light machine gun chambered in 5.56x45mm, accepts both box and standard magazines. The weight of the machine gun make it hard to wield easily.
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/LMGs/pkms/pkms-icon.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/LMGs/pkms_pdv.rsi # LuaM: pkms-icon.rsi > pkms_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -187,7 +187,7 @@
     soundBoltOpened:
       path: /Audio/Weapons/Guns/Bolt/lmg_bolt_open.ogg
   - type: Item
-    sprite: _Mono/Objects/Weapons/Guns/LMGs/pkms/pkms-inhands.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/LMGs/pkms_pdv_inhands_32x.rsi # LuaM: pkms-inhands.rsi > pkms_pdv_inhands_32x.rsi, the CV-32 colours
     shape:
     - 0,0,6,3
   - type: ItemSlots
@@ -221,7 +221,7 @@
     zeroVisible: true
   - type: Appearance
   - type: Clothing
-    sprite: _Mono/Objects/Weapons/Guns/LMGs/pkms/pkms-inhands.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/LMGs/pkms_pdv_inhands_32x.rsi # LuaM: pkms-inhands.rsi > pkms_pdv_inhands_32x.rsi, the CV-32 colours
   - type: StaticPrice
     price: 2500
   - type: GunRequiresWield

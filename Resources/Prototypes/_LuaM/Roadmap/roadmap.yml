@@ -17,18 +17,6 @@
   order: 20
 
 - type: roadmapItem
-  id: RoadmapVgUpdates
-  name: roadmap-item-vg-updates
-  stage: Near
-  order: 30
-
-- type: roadmapItem
-  id: RoadmapSbkcUpdates
-  name: roadmap-item-sbkc-updates
-  stage: Near
-  order: 40
-
-- type: roadmapItem
   id: RoadmapBratvaPirates
   name: roadmap-item-bratva-pirates
   stage: Later
@@ -105,3 +93,21 @@
   name: roadmap-item-ship-repair
   stage: Done
   order: 60
+
+- type: roadmapItem
+  id: RoadmapSbkcRedesign
+  name: roadmap-item-sbkc-redesign
+  stage: Done
+  order: 70
+
+- type: roadmapItem
+  id: RoadmapVanguardRedesign
+  name: roadmap-item-vanguard-redesign
+  stage: Done
+  order: 80
+
+- type: roadmapItem
+  id: RoadmapVgRedesign
+  name: roadmap-item-vg-redesign
+  stage: Done
+  order: 90

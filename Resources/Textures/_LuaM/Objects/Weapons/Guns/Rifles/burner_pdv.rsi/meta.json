@@ -1,0 +1,32 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "All sprites made by a_person5660/ReggieTheRat with the exception of inhand-left, inhand-right, equipped-BACKPACK and equipped-SUITSTORAGE which were taken from the AKMS and modified. Reshaded with a longer barrel in the palette of the PDV CV-32 hardsuit. Optics taken from m90.rsi (Taken from Shiptest, converted for SS14 by _starch_ (discord))",
+    "size": {
+        "x": 48,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "icon"
+        },
+        {
+            "name": "base"
+        },
+        {
+            "name": "bolt-open"
+        },
+        {
+            "name": "mag-0"
+        },
+        {
+            "name": "optic2x"
+        },
+        {
+            "name": "optic4x"
+        },
+        {
+            "name": "optic8x"
+        }
+    ]
+}

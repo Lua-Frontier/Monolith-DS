@@ -88,7 +88,7 @@
   parent: [ClothingShoesBootsMagBase, BaseJetpack]
   id: ClothingShoesBootsMagSyndie
   name: blood-red magboots
-  description: Reverse-engineered magnetic boots that have a heavy magnetic pull and integrated thrusters. It can hold 0.75 L of gas.
+  description: Reverse-engineered magnetic boots that have a heavy magnetic pull and integrated thrusters. It can hold 2.5 L of gas. # LuaM: 0.75 > 2.5
   components:
   - type: Sprite
     sprite: Clothing/Shoes/Boots/magboots-syndicate.rsi
@@ -105,12 +105,12 @@
   - type: GasTank
     outputPressure: 42.6
     air:
-      # 2 minutes of thrust
-      volume: 0.75
+      # 6 minutes of thrust # LuaM: 2 > 6
+      volume: 2.5 # LuaM: 0.75 > 2.5
       temperature: 293.15
       moles:
-        Oxygen: 0.153853429 # oxygen
-        Nitrogen: 0.153853429 # nitrogen
+        Oxygen: 0.512844763 # oxygen # LuaM: 0.153853429 > 0.512844763
+        Nitrogen: 0.512844763 # nitrogen # LuaM: 0.153853429 > 0.512844763
   - type: Item
     sprite: null
     size: Normal

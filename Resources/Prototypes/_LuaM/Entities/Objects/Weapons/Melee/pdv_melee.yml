@@ -1,0 +1,23 @@
+# PDV versions of the common melee weapons in the colours of the CV-32 hardsuit.
+- type: entity
+  parent: EnergySword
+  id: EnergySwordPDV
+  name: PDV energy sword
+  description: An energy sword of the Vanguard with a black hilt. Its blade is always red.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Weapons/Melee/e_sword_pdv.rsi
+  - type: EnergySword
+    colorOptions:
+    - "#FF3A2E"
+
+- type: entity
+  parent: TelescopicShield
+  id: TelescopicShieldPDV
+  name: PDV telescopic shield
+  description: A collapsible riot shield of the Vanguard, black with tinted red windows.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Weapons/Melee/teleriot_shield_pdv.rsi
+  - type: Item
+    sprite: _LuaM/Objects/Weapons/Melee/teleriot_shield_pdv.rsi

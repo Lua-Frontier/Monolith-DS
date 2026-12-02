@@ -1,0 +1,7 @@
+# The VG gas mask instead of the security one.
+- type: loadout
+  id: ViperClothingMaskGas
+  price: 0
+  storage:
+    back:
+    - ClothingMaskGasViper

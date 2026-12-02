@@ -85,6 +85,20 @@
   fallbacks:
   - TsfmcCombatBoots
 
+# LuaM-start: the colonel has magboots, like the Vanguard commander
+- type: loadoutGroup
+  id: TsfmcShoesColonel
+  name: loadout-group-contractor-shoes
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - TsfmcMagbootsM94
+  - TsfmcCombatBoots
+  - TsfmcJackboots
+  fallbacks:
+  - TsfmcMagbootsM94
+# LuaM-end
+
 - type: loadoutGroup
   id: TsfmcGloves
   name: loadout-group-contractor-gloves

@@ -1,0 +1,50 @@
+- type: latheRecipe
+  id: ClothingShoesBootsMagAdvPDVRecipe
+  parent: NFBaseMagBootsRecipe
+  categories:
+  - ClothesNF
+  - FactionEquipment
+  result: ClothingShoesBootsMagAdvPDV
+
+- type: latheRecipe
+  id: ClothingShoesBootsSpeedPDVRecipe
+  categories:
+  - ClothesNF
+  - FactionEquipment
+  result: ClothingShoesBootsSpeedPDV
+  completetime: 2
+  materials: # the same as the usual speed boots
+    Steel: 1500
+    Plastic: 1000
+    Silver: 500
+    Bluespace: 200
+
+- type: latheRecipe
+  id: ClothingShoesBootsMagAdvTSFRecipe
+  parent: ClothingShoesBootsMagAdvPDVRecipe
+  result: ClothingShoesBootsMagAdvTSF
+
+- type: latheRecipe
+  id: ClothingShoesBootsSpeedTSFRecipe
+  parent: ClothingShoesBootsSpeedPDVRecipe
+  result: ClothingShoesBootsSpeedTSF
+
+- type: latheRecipe
+  id: ClothingShoesBootsMagAdvViperRecipe
+  parent: ClothingShoesBootsMagAdvPDVRecipe
+  result: ClothingShoesBootsMagAdvViper
+
+- type: latheRecipe
+  id: ClothingShoesBootsSpeedViperRecipe
+  parent: ClothingShoesBootsSpeedPDVRecipe
+  result: ClothingShoesBootsSpeedViper
+
+- type: latheRecipe
+  id: ClothingShoesBootsMagAdvColossusRecipe
+  parent: ClothingShoesBootsMagAdvPDVRecipe
+  result: ClothingShoesBootsMagAdvColossus
+
+- type: latheRecipe
+  id: ClothingShoesBootsSpeedColossusRecipe
+  parent: ClothingShoesBootsSpeedPDVRecipe
+  result: ClothingShoesBootsSpeedColossus

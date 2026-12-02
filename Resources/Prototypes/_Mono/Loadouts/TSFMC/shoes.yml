@@ -7,3 +7,10 @@
   id: TsfmcJackboots
   equipment:
     shoes: ClothingShoesBootsJackFilled
+
+# LuaM-start: the colonel's magboots to the M-94 tacsuit
+- type: loadout
+  id: TsfmcMagbootsM94
+  equipment:
+    shoes: ClothingShoesBootsMagM94
+# LuaM-end

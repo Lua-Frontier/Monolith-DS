@@ -1,8 +1,6 @@
 ﻿roadmap-item-ui-unification = Bringing the UI to a common style
 roadmap-item-mc-updates-part-one = New content for the MC. Part 1
 roadmap-item-mmc-updates = New content for the MMC
-roadmap-item-vg-updates = New content for the VG
-roadmap-item-sbkc-updates = New content for the SBKC
 roadmap-item-bratva-pirates = The «Paycheck Bratva» pirates
 roadmap-item-planets = Planets
 roadmap-item-optimization = Optimization
@@ -16,3 +14,6 @@ roadmap-item-fauna-ai = Advanced fauna AI
 roadmap-item-economy = An attempt to rework the economy
 roadmap-item-blueprint-resave = Ship blueprint updates
 roadmap-item-ship-repair = Ship repair system
+roadmap-item-sbkc-redesign = SBKC redesign
+roadmap-item-vanguard-redesign = Vanguard redesign
+roadmap-item-vg-redesign = VG redesign

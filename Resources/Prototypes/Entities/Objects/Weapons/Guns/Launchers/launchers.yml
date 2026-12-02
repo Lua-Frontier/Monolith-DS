@@ -46,12 +46,12 @@
   description: PLOOP.
   components:
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Launchers/china_lake.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Launchers/china_lake_pdv.rsi # LuaM: china_lake.rsi > china_lake_pdv.rsi, the CV-32 colours
     layers:
       - state: icon
         map: ["enum.GunVisualLayers.Base"]
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Launchers/china_lake.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Launchers/china_lake_pdv.rsi # LuaM: china_lake.rsi > china_lake_pdv.rsi, the CV-32 colours
     slots:
     - Back
     - suitStorage
@@ -67,6 +67,7 @@
     whitelist:
       tags:
         - Grenade
+        - LessLethalGrenade # LuaM: baton, flash and EMP grenades have only this tag
     capacity: 3
     proto: 40mmGrenadeFragmentation
     soundInsert:

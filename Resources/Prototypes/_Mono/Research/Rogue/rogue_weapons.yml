@@ -7,8 +7,8 @@
   cost: 30000 # LuaM: 25000 > 30000
   recipeUnlocks:
   - HeavyBallisticShield
-  - TelescopicShield
-  - EnergySwordRogue
+  - TelescopicShieldPDVRecipe # LuaM: TelescopicShield > TelescopicShieldPDVRecipe
+  - EnergySwordPDVRecipe # LuaM: EnergySwordRogue > EnergySwordPDVRecipe
   - EnergyDaggerRogue
   technologyPrerequisites:
   # - UniversalMaterialResearchT2 # Commented by LuaM
@@ -75,6 +75,14 @@
   - WeaponLightMachineGunL6Rogue
   - WeaponRifleBurnerRogue
   - WeaponLMGPKMSPDV # LuaM
+  - WeaponLauncherChinaLakePDV # LuaM
+  # LuaM-start: grenades for the China Lake
+  - 40mmGrenadeFragmentationPDV
+  - 40mmGrenadeBatonPDV
+  - 40mmGrenadeThermobaric
+  - 40mmGrenadeFlash
+  - 40mmGrenadeEMP
+  # LuaM-end
   - Magazine762x39mmBox
   - Magazine127x99mm
   - AmmoBox127x99mm
@@ -106,6 +114,7 @@
   cost: 35000
   recipeUnlocks:
   - WeaponRifleWSPRRogue
+  - WeaponPistolHawk4PDV # LuaM
   - Magazine762x39mmSubsonic
   - AmmoBox762x39mmSubsonic
   - WeaponSubMachineGunMla73Rogue
