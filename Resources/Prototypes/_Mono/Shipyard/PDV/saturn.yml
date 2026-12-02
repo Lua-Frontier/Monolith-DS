@@ -8,7 +8,7 @@
   limit: 1
   hyperwarLimit: 3
   hyperwarTimelock: 3600
-  price: 637000 # LuaM: 780000 > 637000, appraised at ~553392
+  price: 748700 # LuaM: 780000 > 637000 > 638200 > 748700, blast doors, capital walls, appraised at ~650312
   category: Large
   purchasable: false # voucher only - T4
   group: BlackMarket

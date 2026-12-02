@@ -451,12 +451,12 @@ namespace Content.Client.IconSmoothing
             CalculateEdge(sprite, directions, sprite);
         }
 
-        private bool MatchingEntity(IconSmoothComponent smooth, AnchoredEntitiesEnumerator candidates, EntityQuery<IconSmoothComponent> smoothQuery, Vector2 offset)
+        private bool MatchingEntity(IconSmoothComponent smooth, AnchoredEntitiesEnumerator candidates, EntityQuery<IconSmoothComponent> smoothQuery, Vector2 offset, bool ownKeyOnly = false) // LuaM: ownKeyOnly
         {
             while (candidates.MoveNext(out var entity))
             {
                 if (smoothQuery.TryGetComponent(entity, out var other) &&
-                    other.SmoothKey == smooth.SmoothKey &&
+                    (other.SmoothKey == smooth.SmoothKey || !ownKeyOnly && SharesAdditionalKey(smooth, other)) && // LuaM: additional keys
                     other.Enabled &&
                     EntityIsSmoothOnEdge(entity, other, offset)) // Frontier: added EntityIsSmoothOnEdge
                 {
@@ -466,6 +466,94 @@ namespace Content.Client.IconSmoothing
 
             return false;
         }
+
+        // LuaM-start: additional keys join both ways, so walls run on into a window that lists them
+        private static bool SharesAdditionalKey(IconSmoothComponent smooth, IconSmoothComponent other)
+        {
+            return other.SmoothKey != null && smooth.AdditionalKeys.Contains(other.SmoothKey)
+                   || smooth.SmoothKey != null && other.AdditionalKeys.Contains(smooth.SmoothKey);
+        }
+
+        private static readonly Direction[] JointSides = [Direction.North, Direction.East, Direction.South, Direction.West];
+
+        /// <summary>
+        /// Shows a joint state on each side joined only through the additional keys, see <see cref="IconSmoothComponent.JointBase"/>.
+        /// </summary>
+        private void CalculateJoints(Entity<MapGridComponent>? gridEntity, IconSmoothComponent smooth, Entity<SpriteComponent> sprite,
+            TransformComponent xform, EntityQuery<IconSmoothComponent> smoothQuery)
+        {
+            if (smooth.JointBase == null)
+                return;
+
+            var joined = new Dictionary<Direction, bool>();
+            var joinedOwn = new Dictionary<Direction, bool>();
+            if (gridEntity is { } grid)
+            {
+                var pos = _mapSystem.TileIndicesFor(grid.Owner, grid.Comp, xform.Coordinates);
+                foreach (var dir in JointSides)
+                {
+                    var offset = dir.ToIntVec();
+                    joined[dir] = MatchingEntity(smooth, _mapSystem.GetAnchoredEntities(grid.Owner, grid.Comp, pos + offset), smoothQuery, offset);
+                    joinedOwn[dir] = joined[dir] && MatchingEntity(smooth, _mapSystem.GetAnchoredEntities(grid.Owner, grid.Comp, pos + offset), smoothQuery, offset, ownKeyOnly: true);
+                }
+            }
+
+            // the sprite turns with the entity, so look the sides up through its rotation
+            var rotation = xform.LocalRotation;
+            bool Joined(Direction local) => joined.GetValueOrDefault((local.ToAngle() + rotation).GetCardinalDir());
+            bool JoinedOwn(Direction local) => joinedOwn.GetValueOrDefault((local.ToAngle() + rotation).GetCardinalDir());
+
+            foreach (var side in JointSides)
+            {
+                var layer = GetJointLayer(side);
+                if (!Joined(side) || JoinedOwn(side))
+                {
+                    if (_sprite.LayerMapTryGet(sprite.AsNullable(), layer, out _, false))
+                        _sprite.LayerSetVisible(sprite.AsNullable(), layer, false);
+                    continue;
+                }
+
+                var (start, end) = side is Direction.East or Direction.West
+                    ? (Direction.North, Direction.South)
+                    : (Direction.West, Direction.East);
+                var letter = side switch
+                {
+                    Direction.North => "n",
+                    Direction.East => "e",
+                    Direction.South => "s",
+                    _ => "w",
+                };
+
+                var state = $"{smooth.JointBase}{letter}{(Joined(start) ? 1 : 0)}{(Joined(end) ? 1 : 0)}";
+                // the layers are made on the first joint, above the corners, so a window that never meets a wall needs no joint states
+                if (_sprite.LayerMapTryGet(sprite.AsNullable(), layer, out _, false))
+                    _sprite.LayerSetRsiState(sprite.AsNullable(), layer, state);
+                else
+                    _sprite.LayerMapSet(sprite.AsNullable(), layer, _sprite.AddRsiLayer(sprite.AsNullable(), state));
+
+                _sprite.LayerSetVisible(sprite.AsNullable(), layer, true);
+            }
+        }
+
+        private static JointLayers GetJointLayer(Direction side)
+        {
+            return side switch
+            {
+                Direction.North => JointLayers.North,
+                Direction.East => JointLayers.East,
+                Direction.South => JointLayers.South,
+                _ => JointLayers.West,
+            };
+        }
+
+        private enum JointLayers : byte
+        {
+            North,
+            East,
+            South,
+            West,
+        }
+        // LuaM-end
 
         private void CalculateNewSpriteCorners(Entity<MapGridComponent>? gridEntity, IconSmoothComponent smooth, Entity<SpriteComponent> spriteEnt, TransformComponent xform, EntityQuery<IconSmoothComponent> smoothQuery)
         {
@@ -499,6 +587,7 @@ namespace Content.Client.IconSmoothing
                 directions |= DirectionFlag.West;
 
             CalculateEdge(spriteEnt, directions, sprite);
+            CalculateJoints(gridEntity, smooth, spriteEnt, xform, smoothQuery); // LuaM
         }
 
         private (CornerFill ne, CornerFill nw, CornerFill sw, CornerFill se) CalculateCornerFill(Entity<MapGridComponent> gridEntity, IconSmoothComponent smooth, TransformComponent xform, EntityQuery<IconSmoothComponent> smoothQuery)

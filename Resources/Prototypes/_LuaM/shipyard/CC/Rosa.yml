@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-rosa-name
   description: vessel-rosa-desc
-  price: 123000 # appraised at ~106684
+  price: 127000 # LuaM: 123000 > 123300 > 127000, blast doors, capital walls, appraised at ~110019
   purchasable: false
   category: Medium
   group: Sr

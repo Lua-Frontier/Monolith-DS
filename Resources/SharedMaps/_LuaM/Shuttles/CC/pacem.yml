@@ -1331,13 +1331,15 @@ entities:
     - type: Transform
       parent: 1
       pos: 0.5,2.5
-- proto: BlastDoorExterior1Open
+- proto: BlastDoorPlastitaniumOpen
   entities:
   - uid: 42
     components:
     - type: Transform
       parent: 1
       pos: 0.5,0.5
+    - type: AutoLinkReceiver
+      channel: Ext1
 - proto: ButtonFrameExit
   entities:
   - uid: 43

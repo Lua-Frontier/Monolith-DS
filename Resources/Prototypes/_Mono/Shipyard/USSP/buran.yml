@@ -7,7 +7,7 @@
   description: USSP capital-sized frigate with tremendous broadside firepower and thick armor. Glory to commissariat.
   locDescription: vessel-buran-desc # LuaM
   limit: 2
-  price: 295000 # LuaM: 330809 > 295000, appraised at ~255822
+  price: 295400 # LuaM: 330809 > 295000 > 295400, blast doors, appraised at ~256122
   purchasable: false # voucher only
   category: Large
   group: Ussp

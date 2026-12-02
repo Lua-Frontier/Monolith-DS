@@ -5,7 +5,7 @@
   parent: BaseVesselVanguard
   name: vessel-scorpionART-name
   description: vessel-scorpionART-desc
-  price: 177000 # appraised at ~153334
+  price: 178900 # LuaM: 177000 > 178900, capital walls, appraised at ~154974
   purchasable: false # voucher only
   category: Medium
   group: BlackMarket

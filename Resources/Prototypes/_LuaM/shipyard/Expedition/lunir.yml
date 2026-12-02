@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-lunir-name
   description: vessel-lunir-desc
-  price: 138000 # appraised at ~119177
+  price: 138500 # LuaM: 138000 > 138500, capital walls, appraised at ~119557
   category: Medium
   group: Expedition
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Expedition/lunir.yml

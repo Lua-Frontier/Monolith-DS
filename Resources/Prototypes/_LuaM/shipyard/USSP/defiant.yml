@@ -4,7 +4,7 @@
   name: vessel-defiant-name # LuaM-locale
   description: vessel-defiant-desc # LuaM-locale
   limit: 2
-  price: 293000 # appraised at ~254462
+  price: 299000 # LuaM: 293000 > 294400 > 299000, blast doors, capital walls, appraised at ~259612
   purchasable: false # voucher only
   category: Large
   group: Ussp

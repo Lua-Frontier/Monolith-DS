@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-infiltrator-name
   description: vessel-infiltrator-desc
-  price: 183000 # appraised at ~158282
+  price: 186300 # LuaM: 183000 > 186300, blast doors, appraised at ~161082
   category: Large
   group: Syndicate
   shuttlePath: /SharedMaps/_LuaM/Syndicate/infiltrator.yml

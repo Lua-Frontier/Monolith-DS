@@ -6,3 +6,7 @@
     sprite: _WG/DecorImport/Structures/Windows/covenant_insurrection.rsi
   - type: Icon
     sprite: _WG/DecorImport/Structures/Windows/covenant_insurrection.rsi
+  # LuaM-start: decor window, no frame posts in its sprite
+  - type: IconSmooth
+    additionalKeys: []
+  # LuaM-end

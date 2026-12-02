@@ -33,3 +33,18 @@
     state: reinforced_window
   objectType: Structure
   placementMode: SnapgridCenter
+
+- type: construction
+  id: BlastDoorPlastitanium
+  name: plastitanium blast door
+  description: A blast door plated with plastitanium.
+  graph: BlastDoor
+  startNode: start
+  targetNode: plastitaniumBlastdoor
+  category: construction-category-structures
+  icon:
+    sprite: _LuaM/Structures/Doors/Shutters/plastitanium_blastdoor.rsi
+    state: closed
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: true

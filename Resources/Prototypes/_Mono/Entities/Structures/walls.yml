@@ -473,6 +473,8 @@
     sprite: _Mono/Structures/Walls/rplas.rsi
   - type: Icon
     sprite: _Mono/Structures/Walls/rplas.rsi
+  - type: StaticPrice # LuaM: 75 from BaseWallTierFour > 220
+    price: 220
 
 - type: entity
   parent: WallPlastitaniumDiagonal
@@ -488,6 +490,8 @@
     drawdepth: Walls
     sprite: _Mono/Structures/Walls/rplas_diagonal.rsi
     state: state0
+  - type: StaticPrice # LuaM: 95 from WallPlastitaniumDiagonal > 190
+    price: 190
   - type: Destructible
     thresholds:
     - trigger:

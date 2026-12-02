@@ -6,7 +6,7 @@
   locName: vessel-layak-name # LuaM
   locDescription: vessel-layak-desc # LuaM
   hyperwarTimelock: 1800
-  price: 123000 # LuaM: 168000 > 123000, appraised at ~106383
+  price: 130600 # LuaM: 168000 > 123000 > 130600, capital walls, appraised at ~112908
   purchasable: false # Voucher only - T1
   category: Large
   group: BlackMarket

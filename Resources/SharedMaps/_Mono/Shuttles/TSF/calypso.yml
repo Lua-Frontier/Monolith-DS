@@ -1378,7 +1378,7 @@ entities:
     - type: Transform
       pos: 0.5,-14.5
       parent: 1
-- proto: BlastDoor
+- proto: BlastDoorPlastitanium
   entities:
   - uid: 4
     components:
@@ -1416,7 +1416,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: -5.5,-5.5
       parent: 1
-- proto: BlastDoorOpen
+- proto: BlastDoorPlastitaniumOpen
   entities:
   - uid: 194
     components:
