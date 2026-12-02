@@ -27,8 +27,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.95 > 0.85, TSF and PDV suits are 10% slower
-    sprintModifier: 0.85 # LuaM: 0.95 > 0.85, TSF and PDV suits are 10% slower
+    walkModifier: 0.9 # LuaM: 0.95 > 0.9
+    sprintModifier: 0.9 # LuaM: 0.95 > 0.9
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -73,8 +73,8 @@
         Radiation: 0.7
         Caustic: 0.9
   - type: ClothingSpeedModifier
-    walkModifier: 0.8 # LuaM: 0.9 > 0.8, TSF and PDV suits are 10% slower
-    sprintModifier: 0.8 # LuaM: 0.9 > 0.8, TSF and PDV suits are 10% slower
+    walkModifier: 0.85 # LuaM: 0.9 > 0.85
+    sprintModifier: 0.85 # LuaM: 0.9 > 0.85
   - type: ExplosionResistance
     damageCoefficient: 0.4 # LuaM: 0.7 > 0.4
   - type: Tag
@@ -112,8 +112,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.67
   - type: ClothingSpeedModifier
-    walkModifier: 1.05 # LuaM: 1.15 > 1.05, TSF and PDV suits are 10% slower
-    sprintModifier: 1.05 # LuaM: 1.15 > 1.05, TSF and PDV suits are 10% slower
+    walkModifier: 1.15
+    sprintModifier: 1.15
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -223,7 +223,7 @@
     size: Huge
   - type: ClothingSpeedModifier
     walkModifier: 0.9 # LuaM: 1.0 > 0.9, TSF and PDV suits are 10% slower
-    sprintModifier: 0.8 # LuaM: 0.9 > 0.8, TSF and PDV suits are 10% slower
+    sprintModifier: 0.9
   - type: Tag
     tags:
     - RogueHardsuit

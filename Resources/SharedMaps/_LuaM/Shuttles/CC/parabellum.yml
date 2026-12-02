@@ -2653,7 +2653,7 @@ entities:
       pos: 4.5,-6.5
     - type: DeltaPressure
       gridUid: 1
-- proto: PlasmaWindoorSecureSecurityLocked
+- proto: PlasmaWindoorSecureColossusSecurityLocked
   entities:
   - uid: 304
     components:
@@ -3400,12 +3400,18 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 1.5,-12.5
+    - type: AccessReader
+      access:
+      - - ColossusSecurity
   - uid: 284
     components:
     - type: Transform
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -0.5,-12.5
+    - type: AccessReader
+      access:
+      - - ColossusSecurity
 - proto: TableReinforcedBlack
   entities:
   - uid: 308
