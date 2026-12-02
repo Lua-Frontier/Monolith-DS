@@ -148,11 +148,16 @@ public sealed partial class LockSystem : EntitySystem
 
         if (user is { Valid: true })
         {
-            _sharedPopupSystem.PopupClient(Loc.GetString("lock-comp-do-lock-success",
-                ("entityName", Identity.Name(uid, EntityManager))), uid, user);
+            // LuaM-start
+            var message = Loc.GetString("lock-comp-do-lock-success", ("entityName", Identity.Name(uid, EntityManager)));
+            if (lockComp.Predicted)
+                _sharedPopupSystem.PopupClient(message, uid, user);
+            else
+                _sharedPopupSystem.PopupEntity(message, uid, user.Value);
+            // LuaM-end
         }
 
-        _audio.PlayPredicted(lockComp.LockSound, uid, user);
+        _audio.PlayPredicted(lockComp.LockSound, uid, lockComp.Predicted ? user : null); // LuaM
 
         lockComp.Locked = true;
         _appearanceSystem.SetData(uid, LockVisuals.Locked, true);
@@ -178,11 +183,16 @@ public sealed partial class LockSystem : EntitySystem
 
         if (user is { Valid: true })
         {
-            _sharedPopupSystem.PopupClient(Loc.GetString("lock-comp-do-unlock-success",
-                ("entityName", Identity.Name(uid, EntityManager))), uid, user.Value);
+            // LuaM-start
+            var message = Loc.GetString("lock-comp-do-unlock-success", ("entityName", Identity.Name(uid, EntityManager)));
+            if (lockComp.Predicted)
+                _sharedPopupSystem.PopupClient(message, uid, user);
+            else
+                _sharedPopupSystem.PopupEntity(message, uid, user.Value);
+            // LuaM-end
         }
 
-        _audio.PlayPredicted(lockComp.UnlockSound, uid, user);
+        _audio.PlayPredicted(lockComp.UnlockSound, uid, lockComp.Predicted ? user : null); // LuaM
 
         lockComp.Locked = false;
         _appearanceSystem.SetData(uid, LockVisuals.Locked, false);

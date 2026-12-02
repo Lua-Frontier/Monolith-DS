@@ -255,13 +255,20 @@ namespace Content.Shared.Containers.ItemSlots
                 return;
             }
 
+            // LuaM-start
+            slots.Sort(SortEmpty);
+            if (UserChangeHandled(uid, args.User, slots[0], args.Used))
+            {
+                args.Handled = true;
+                return;
+            }
+            // LuaM-end
+
             // Drop the held item onto the floor. Return if the user cannot drop.
             if (_handsSystem.IsHolding(args.User, args.Used) && !_handsSystem.TryDrop(args.User, args.Used, handsComp: hands)) // Goobstation - don't try to drop if not holding
                 return;
 
-            slots.Sort(SortEmpty);
-
-            foreach (var slot in slots)
+            foreach (var slot in slots) // LuaM: sorted above
             {
                 if (slot.Item != null)
                     _handsSystem.TryPickupAnyHand(args.User, slot.Item.Value, handsComp: hands);
@@ -275,6 +282,15 @@ namespace Content.Shared.Containers.ItemSlots
                 return;
             }
         }
+
+        // LuaM-start
+        private bool UserChangeHandled(EntityUid uid, EntityUid user, ItemSlot slot, EntityUid? inserted)
+        {
+            var ev = new ItemSlotUserChangeEvent(user, slot, inserted);
+            RaiseLocalEvent(uid, ref ev);
+            return ev.Handled;
+        }
+        // LuaM-end
 
         #endregion
 
@@ -659,7 +675,13 @@ namespace Content.Shared.Containers.ItemSlots
                     AlternativeVerb verb = new()
                     {
                         IconEntity = GetNetEntity(args.Using),
-                        Act = () => Insert(uid, slot, args.Using.Value, args.User, excludeUserAudio: true)
+                        // LuaM-start
+                        Act = () =>
+                        {
+                            if (!UserChangeHandled(uid, args.User, slot, args.Using.Value))
+                                Insert(uid, slot, args.Using.Value, args.User, excludeUserAudio: true);
+                        }
+                        // LuaM-end
                     };
 
                     if (slot.InsertVerbText != null)
@@ -713,7 +735,13 @@ namespace Content.Shared.Containers.ItemSlots
                 AlternativeVerb verb = new()
                 {
                     IconEntity = GetNetEntity(slot.Item),
-                    Act = () => TryEjectToHands(uid, slot, args.User, excludeUserAudio: true)
+                    // LuaM-start
+                    Act = () =>
+                    {
+                        if (!UserChangeHandled(uid, args.User, slot, null))
+                            TryEjectToHands(uid, slot, args.User, excludeUserAudio: true);
+                    }
+                    // LuaM-end
                 };
 
                 if (slot.EjectVerbText == null)
@@ -754,7 +782,13 @@ namespace Content.Shared.Containers.ItemSlots
                 InteractionVerb takeVerb = new()
                 {
                     IconEntity = GetNetEntity(slot.Item),
-                    Act = () => TryEjectToHands(uid, slot, args.User, excludeUserAudio: true)
+                    // LuaM-start
+                    Act = () =>
+                    {
+                        if (!UserChangeHandled(uid, args.User, slot, null))
+                            TryEjectToHands(uid, slot, args.User, excludeUserAudio: true);
+                    }
+                    // LuaM-end
                 };
 
                 if (slot.EjectVerbText == null)
@@ -782,7 +816,13 @@ namespace Content.Shared.Containers.ItemSlots
                 InteractionVerb insertVerb = new()
                 {
                     IconEntity = GetNetEntity(args.Using),
-                    Act = () => Insert(uid, slot, args.Using.Value, args.User, excludeUserAudio: true)
+                    // LuaM-start
+                    Act = () =>
+                    {
+                        if (!UserChangeHandled(uid, args.User, slot, args.Using.Value))
+                            Insert(uid, slot, args.Using.Value, args.User, excludeUserAudio: true);
+                    }
+                    // LuaM-end
                 };
 
                 if (slot.InsertVerbText != null)

@@ -1,3 +1,4 @@
+using Content.Server._LuaM.Turrets; // LuaM
 using Content.Server.Engineering.Components;
 using Content.Server.Stack;
 using Content.Shared.Coordinates.Helpers;
@@ -68,7 +69,11 @@ namespace Content.Server.Engineering.EntitySystems
                 return;
             }
 
-            Spawn(component.Prototype, args.ClickLocation.SnapToGrid(grid));
+            // LuaM-start
+            var spawned = Spawn(component.Prototype, args.ClickLocation.SnapToGrid(grid));
+            var spawnedEv = new SpawnedAfterInteractEvent(args.User);
+            RaiseLocalEvent(spawned, ref spawnedEv);
+            // LuaM-end
 
             if (component.RemoveOnInteract && stackComp == null)
                 QueueDel(uid); // Frontier: TryQueueDel<QueueDel

@@ -44,6 +44,8 @@ using Content.Shared.Atmos.Components;
 using System.Linq;
 using Content.Shared.StatusEffect; // Frontier
 using Robust.Shared.Map; //LuaM
+using Content.Server._LuaM.Turrets; // LuaM
+using Content.Shared._LuaM.Turrets; // LuaM
 
 namespace Content.Server.NPC.Systems;
 
@@ -73,6 +75,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     [Dependency] private GunSystem _gun = default!; // Mono
     [Dependency] private NPCCombatSystem _npcCombat = default!;
     [Dependency] private TurretTargetSettingsSystem _turretTargetSettings = default!;
+    [Dependency] private TurretIffSystem _turretIff = default!; // LuaM
 
     private EntityQuery<PuddleComponent> _puddleQuery;
     private EntityQuery<TransformComponent> _xformQuery;
@@ -408,6 +411,11 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             }
             case TurretTargetingCon:
             {
+                // LuaM-start
+                if (TryComp<TurretIffComponent>(owner, out var turretIff) && _turretIff.IsFriendly((owner, turretIff), targetUid))
+                    return 0f;
+                // LuaM-end
+
                 if (!TryComp<TurretTargetSettingsComponent>(owner, out var turretTargetSettings) ||
                     _turretTargetSettings.EntityIsTargetForTurret((owner, turretTargetSettings), targetUid))
                     return 1f;
