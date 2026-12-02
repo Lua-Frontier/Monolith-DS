@@ -17,9 +17,10 @@
     layers:
     - state: front
   - type: Clickable
+  - type: InteractionOutline
   - type: Damageable
   - type: Physics
-    bodyType: Static
+    bodyType: KinematicController
   - type: Fixtures
     fixtures:
       watcher:
@@ -27,5 +28,22 @@
           !type:PhysShapeCircle
           radius: 0.28
         density: 50
+        mask:
+        - MobMask
         layer:
         - MobLayer
+  - type: MindContainer
+  - type: InputMover
+  - type: Input
+    context: "human"
+  - type: MobMover
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.2
+    baseSprintSpeed: 1.6
+  - type: Eye
+  - type: ContentEye
+  - type: Examiner
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+  - type: Actions

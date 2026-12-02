@@ -19,6 +19,15 @@ public sealed partial class WatcherComponent : Component
     internal TimeSpan NextAction;
     internal TimeSpan DisappearsAt;
     internal TimeSpan NextDamage;
-    internal float Interference;
+    internal TimeSpan ScareReady;
+    internal TimeSpan NextWhisper;
+    internal TimeSpan NextAmbience;
+    internal TimeSpan NextResync;
+    internal float RepelDamage;
+    internal TimeSpan NextRepath;
+    internal TimeSpan NextStepFlicker;
     internal EntityCoordinates HuntOrigin;
+    internal readonly Dictionary<ICommonSession, float> Interference = new();
+    internal readonly Dictionary<EntityUid, TimeSpan> ScaredUntil = new();
+    internal readonly Dictionary<EntityUid, TimeSpan> Aftershocks = new();
 }

@@ -19,6 +19,14 @@ void fragment() {
     highp vec3 low = vec3(0.012, 0.022, 0.025);
     highp vec3 high = vec3(0.54, 0.68, 0.65);
     highp vec3 tint = mix(low, high, grain * grain * 0.56 + streak * 0.40);
-    highp float alpha = intensity * (edge * 0.56 + grain * 0.22 + streak * 0.17 + band * 0.4);
-    COLOR = vec4(tint, clamp(alpha, 0.0, 0.78));
+    highp float alpha = clamp(intensity * (edge * 0.45 + grain * 0.18 + streak * 0.14 + band * 0.4), 0.0, 0.68);
+
+    // Darkness closes in from the edges and slowly breathes the closer he is
+    highp float vignette = smoothstep(0.12, 0.78, length(UV - vec2(0.5)));
+    highp float pulse = 1.0 - 0.12 * motion * (0.5 + 0.5 * sin(TIME * 2.1));
+    highp float darkness = clamp(intensity * (0.18 + 0.64 * vignette) * pulse, 0.0, 0.9);
+
+    highp float outAlpha = alpha + darkness * (1.0 - alpha);
+    highp vec3 outColor = tint * alpha / max(outAlpha, 0.0001);
+    COLOR = vec4(outColor, outAlpha);
 }

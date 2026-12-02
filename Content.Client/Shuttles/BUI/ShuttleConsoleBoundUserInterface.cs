@@ -95,15 +95,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         });
     }
 
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (disposing)
-        {
-            _window?.Orphan();
-        }
-    }
+    // LuaM: Dispose override with _window.Orphan() removed, CreateWindow already disposes the window in base.Dispose
 
     protected override void UpdateState(BoundUserInterfaceState state)
     {

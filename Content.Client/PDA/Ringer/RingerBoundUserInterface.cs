@@ -86,13 +86,6 @@ namespace Content.Client.PDA.Ringer
         }
 
 
-        protected override void Dispose(bool disposing)
-        {
-            base.Dispose(disposing);
-            if (!disposing)
-                return;
-
-            _menu?.Orphan();
-        }
+        // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
     }
 }

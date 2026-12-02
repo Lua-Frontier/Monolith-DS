@@ -55,11 +55,14 @@ public sealed class WatcherTests
             server.PlayerMan.SetAttachedEntity(pair.Player!, target);
             hunt.Update(0);
             Assert.That(state.Target, Is.EqualTo(target));
-            Assert.That(transform.GetMapCoordinates(watcher).MapId, Is.EqualTo(MapId.Nullspace));
+            Assert.That(state.Visible, Is.True);
+            Assert.That(transform.GetMapCoordinates(watcher).MapId, Is.EqualTo(map.MapId));
             transform.SetCoordinates(watcher, map.GridCoords.Offset(new Vector2(1, 0)));
             state.Visible = true;
             damageSystem.TryChangeDamage(watcher, damage, tool: projectile);
             Assert.That(damageable.TotalDamage.Float(), Is.Zero);
+            Assert.That(state.Repelled, Is.False);
+            damageSystem.TryChangeDamage(watcher, damage * 9f, tool: projectile);
             Assert.That(state.Repelled, Is.True);
 
             state.Repelled = false;

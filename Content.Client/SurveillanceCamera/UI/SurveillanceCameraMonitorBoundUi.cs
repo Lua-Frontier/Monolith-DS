@@ -117,9 +117,6 @@ public sealed class SurveillanceCameraMonitorBoundUserInterface : BoundUserInter
             _currentCamera = null;
         }
 
-        if (disposing)
-        {
-            _window?.Orphan();
-        }
+        // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
     }
 }
