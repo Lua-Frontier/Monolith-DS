@@ -96,12 +96,14 @@
   color: "#FC7303"
   image: /Textures/_Mono/Companies/HME.png
 
-- type: company
-  id: MidnightArmsCo
-  name: Midnight Arms Co.
-  description: midnight-arms-co-description
-  color: "#FF2E2E"
-  image: /Textures/_Mono/Companies/MACo.png
+# LuaM-start: removed from selection
+#- type: company
+#  id: MidnightArmsCo
+#  name: Midnight Arms Co.
+#  description: midnight-arms-co-description
+#  color: "#FF2E2E"
+#  image: /Textures/_Mono/Companies/MACo.png
+# LuaM-end
 
 - type: company
   id: USSP
@@ -128,11 +130,13 @@
   color: "#BF00B9"
   image: /Textures/_Mono/Companies/dme.png #DME Logo
 
-- type: company
-  id: AetherionDynamics
-  name: Aetherion Dynamics
-  description: aetherion-dynamics-description
-  color: "#7E72B2"
+# LuaM-start: removed from selection
+#- type: company
+#  id: AetherionDynamics
+#  name: Aetherion Dynamics
+#  description: aetherion-dynamics-description
+#  color: "#7E72B2"
+# LuaM-end
 
 - type: company
   id: HorizonEnergy
@@ -144,12 +148,14 @@
 
 # Minor companies
 
-- type: company
-  id: UniversalStatesOfAmerica
-  name: Universal States of America
-  description: universal-states-of-america-description
-  color: "#0A3161"
-  image: /Textures/_Mono/Companies/UNSA.png
+# LuaM-start: removed from selection
+#- type: company
+#  id: UniversalStatesOfAmerica
+#  name: Universal States of America
+#  description: universal-states-of-america-description
+#  color: "#0A3161"
+#  image: /Textures/_Mono/Companies/UNSA.png
+# LuaM-end
 
 - type: company
   id: CivilDefenseMilita
@@ -157,19 +163,21 @@
   description: civil-defense-milita-description
   color: "#666600"
 
-- type: company
-  id: UllmanIndustries
-  name: Ullman Industries
-  description: ullman-industries-description
-  color: "#52326A"
-  image: /Textures/_Mono/Companies/ullman_industries.png
+# LuaM-start: removed from selection
+#- type: company
+#  id: UllmanIndustries
+#  name: Ullman Industries
+#  description: ullman-industries-description
+#  color: "#52326A"
+#  image: /Textures/_Mono/Companies/ullman_industries.png
 
-- type: company
-  id: NosskeEienResearchandDevelopment
-  name: Nosske-Eien Research and Development
-  description: nosske-eien-rnd-description
-  color: "#9573AF"
-  image: /Textures/_Mono/Companies/ne_rd.png
+#- type: company
+#  id: NosskeEienResearchandDevelopment
+#  name: Nosske-Eien Research and Development
+#  description: nosske-eien-rnd-description
+#  color: "#9573AF"
+#  image: /Textures/_Mono/Companies/ne_rd.png
+# LuaM-end
 
 - type: company
   id: blackhawkpmc

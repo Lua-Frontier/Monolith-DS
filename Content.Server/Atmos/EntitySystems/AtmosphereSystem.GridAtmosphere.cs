@@ -276,6 +276,7 @@ public sealed partial class AtmosphereSystem
                 count++;
         }
 
+        // Saved maps keep the map's immutable air on some wall tiles. It isn't the tile's own gas, so it's dropped, not shared.
         if (count > 0 && tile.Air is { Immutable: false })
         {
             var mix = tile.Air.RemoveRatio(1f / count);

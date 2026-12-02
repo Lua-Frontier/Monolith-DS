@@ -102,7 +102,7 @@
   components:
   - type: Store
     balance:
-      FederationMilitaryCredit: 35 # LuaM: 75 > 35
+      FederationMilitaryCredit: 70 # LuaM: 75 > 35 > 70
   - type: Tag
     tags:
       - SecurityUplink
@@ -115,7 +115,7 @@
   components:
   - type: Store
     balance:
-      FederationMilitaryCredit: 30 # LuaM: 75 > 30
+      FederationMilitaryCredit: 60 # LuaM: 75 > 30 > 60
 
 - type: entity
   parent: BaseSecurityUplinkRadio
@@ -124,7 +124,7 @@
   components:
   - type: Store
     balance:
-      FederationMilitaryCredit: 25 # LuaM: 75 > 25
+      FederationMilitaryCredit: 50 # LuaM: 75 > 25 > 50
 
 #Mono
 
@@ -135,7 +135,7 @@
   components:
   - type: Store
     balance:
-      FederationMilitaryCredit: 25 # LuaM: 75 > 25
+      FederationMilitaryCredit: 50 # LuaM: 75 > 25 > 50
 
 #Mono End
 

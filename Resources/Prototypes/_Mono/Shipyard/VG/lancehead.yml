@@ -11,7 +11,7 @@
   description: A heavy duty artillery platform outsourced to GS. Comes with equipped with a "Charon" class railgun.
   locDescription: vessel-lancehead-desc # LuaM
   limit: 1
-  price: 185000 # LuaM: 220000 > 185000, appraised at ~160140
+  price: 185400 # LuaM: 220000 > 185000 > 185400, blast doors, appraised at ~160440
   purchasable: false # Voucher only
   category: Large
   group: Viper

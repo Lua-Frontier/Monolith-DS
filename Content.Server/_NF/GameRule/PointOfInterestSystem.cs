@@ -312,11 +312,25 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         float minDistance = float.Max(_cfg.GetCVar(NFCCVars.MinPOIDistance), 0); // Constant at the end to avoid NaN weirdness
 
         // LuaM-start
-        if (proto?.SeparationGroup is not null
-            && _separatedCoords.TryGetValue(proto.SeparationGroup, out var separated)
-            && separated.Count > 0)
+        if (proto?.SeparationGroup is { } separationGroup)
         {
-            return GetSeparatedPOICoord(unscaledMinRange, unscaledMaxRange, proto, separated, minDistance);
+            var separated = new List<(Vector2 Coords, float Distance)>();
+            if (_separatedCoords.TryGetValue(separationGroup, out var spawned))
+            {
+                foreach (var (otherCoords, otherDistance) in spawned)
+                {
+                    separated.Add((otherCoords, MathF.Max(proto.SeparationDistance, otherDistance)));
+                }
+            }
+
+            foreach (var other in _proto.EnumeratePrototypes<PointOfInterestPrototype>())
+            {
+                if (other.KeepOutGroup == separationGroup)
+                    separated.Add((other.KeepOutCenter, other.KeepOutRadius));
+            }
+
+            if (separated.Count > 0)
+                return GetSeparatedPOICoord(unscaledMinRange, unscaledMaxRange, proto, separated, minDistance);
         }
         // LuaM-end
 
@@ -346,7 +360,8 @@ public sealed partial class PointOfInterestSystem : EntitySystem
 
     // LuaM-start
     /// <summary>
-    /// Picks a position that is never closer than the separation distance to the POIs of the same separation group.
+    /// Picks a position that is never closer than the given distances to the POIs of the same separation group
+    /// and to the centers of the areas closed for it.
     /// The usual minimum POI distance is kept when possible.
     /// </summary>
     private Vector2 GetSeparatedPOICoord(
@@ -367,7 +382,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             var separatedEnough = true;
             foreach (var (otherCoords, otherDistance) in separated)
             {
-                if (Vector2.Distance(otherCoords, position) < MathF.Max(proto.SeparationDistance, otherDistance))
+                if (Vector2.Distance(otherCoords, position) < otherDistance)
                 {
                     separatedEnough = false;
                     break;
@@ -396,7 +411,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         if (fallback is { } fallbackCoords)
             return fallbackCoords;
 
-        Log.Error($"Could not place {proto.ID} at least {proto.SeparationDistance} m away from the other POIs of separation group {proto.SeparationGroup}");
+        Log.Error($"Could not place {proto.ID} at least {proto.SeparationDistance} m away from the other POIs of separation group {proto.SeparationGroup} and outside of the areas closed for it");
         return _random.NextVector2(unscaledMinRange, unscaledMaxRange);
     }
     // LuaM-end

@@ -62,6 +62,12 @@ public sealed partial class SafetyDepositBoxComponent : Component
     /// </summary>
     [DataField]
     public EntityWhitelist? ClothingReagentBlacklist;
+
+    /// <summary>
+    /// Magazines and ammo boxes are refused unless they match this.
+    /// </summary>
+    [DataField]
+    public EntityWhitelist? AllowedAmmo;
     // LuaM-end
 }
 

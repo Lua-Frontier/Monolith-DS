@@ -534,6 +534,9 @@ public sealed partial class ExplosionSystem
         else if (tileDef.MapAtmosphere)
             canCreateVacuum = true; // is already a vacuum.
 
+        if (tileDef.ExplosionResistance > 0) // LuaM
+            effectiveIntensity /= tileDef.ExplosionResistance; // LuaM
+
         int tileBreakages = 0;
         while (maxTileBreak > tileBreakages && _robustRandom.Prob(type.TileBreakChance(effectiveIntensity)))
         {
@@ -948,7 +951,7 @@ public sealed class QueuedExplosion
 {
     // Mono - MapCoordinates -> EntityCoordinates
     public EntityCoordinates Epicenter;
-    public ExplosionPrototype Proto = default!; // LuaM
+    public ExplosionPrototype Proto = default!; // LuaM: new() > default!, RA0039; always set where it's queued
     public float TotalIntensity, Slope, MaxTileIntensity, TileBreakScale;
     public int MaxTileBreak;
     public bool CanCreateVacuum;

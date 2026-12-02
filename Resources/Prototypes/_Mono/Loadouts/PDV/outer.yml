@@ -18,4 +18,4 @@
 - type: loadout
   id: PDVClothingOuterArmorCV67
   equipment:
-    outerClothing: ClothingOuterHardsuitVizier
+    outerClothing: ClothingOuterHardsuitAshen # LuaM: ClothingOuterHardsuitVizier > ClothingOuterHardsuitAshen, the CV-68 comes in the station uplink set

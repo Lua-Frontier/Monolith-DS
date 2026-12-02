@@ -3260,7 +3260,7 @@ entities:
     - type: Transform
       pos: -1.5,15.5
       parent: 1
-- proto: BlastDoorOpen
+- proto: BlastDoorPlastitaniumCapitalOpen
   entities:
   - uid: 363
     components:

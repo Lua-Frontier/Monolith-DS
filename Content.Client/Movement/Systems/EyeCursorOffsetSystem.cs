@@ -23,6 +23,8 @@ public sealed partial class EyeCursorOffsetSystem : EntitySystem
     // all the way out to the edge of the screen to get the full offset.
     static private float _edgeOffset = 0.9f;
 
+    private const float Sharpness = 8f; // LuaM: as in FocusToggleSystem
+
     public override void Initialize()
     {
         base.Initialize();
@@ -80,17 +82,39 @@ public sealed partial class EyeCursorOffsetSystem : EntitySystem
 
             component.TargetPosition = mouseActualRelativePos;
 
-            //Makes the view not jump immediately when moving the cursor fast.
-            if (component.CurrentPosition != component.TargetPosition)
-            {
-                Vector2 vectorOffset = component.TargetPosition - component.CurrentPosition;
-                if (vectorOffset.Length() > component.OffsetSpeed)
-                {
-                    vectorOffset = vectorOffset.Normalized() * component.OffsetSpeed;
-                }
-                component.CurrentPosition += vectorOffset;
-            }
+            // LuaM-start: the step moved by OffsetSpeed on every call, and calls come every frame and every
+            // predicted tick, so the speed jumped with fps and ping. FrameUpdate pans towards the target instead
+            // //Makes the view not jump immediately when moving the cursor fast.
+            // if (component.CurrentPosition != component.TargetPosition)
+            // {
+            //     Vector2 vectorOffset = component.TargetPosition - component.CurrentPosition;
+            //     if (vectorOffset.Length() > component.OffsetSpeed)
+            //     {
+            //         vectorOffset = vectorOffset.Normalized() * component.OffsetSpeed;
+            //     }
+            //     component.CurrentPosition += vectorOffset;
+            // }
+            // LuaM-end
         }
         return component.CurrentPosition;
     }
+
+    // LuaM-start: smooth panning once per frame, the same way as the focus look ahead
+    public override void FrameUpdate(float frameTime)
+    {
+        base.FrameUpdate(frameTime);
+
+        var t = 1f - MathF.Exp(-Sharpness * frameTime);
+        var query = EntityQueryEnumerator<EyeCursorOffsetComponent>();
+        while (query.MoveNext(out var component))
+        {
+            if (component.CurrentPosition == component.TargetPosition)
+                continue;
+
+            component.CurrentPosition = Vector2.Lerp(component.CurrentPosition, component.TargetPosition, t);
+            if ((component.TargetPosition - component.CurrentPosition).LengthSquared() < 0.0001f)
+                component.CurrentPosition = component.TargetPosition;
+        }
+    }
+    // LuaM-end
 }

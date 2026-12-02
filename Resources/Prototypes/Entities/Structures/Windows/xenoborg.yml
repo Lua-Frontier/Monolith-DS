@@ -11,4 +11,5 @@
     state: full
   - type: IconSmooth
     key: windows
+    additionalKeys: [] # LuaM: keeps to the xenoborg walls
     base: xenoborg

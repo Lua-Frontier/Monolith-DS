@@ -1,0 +1,150 @@
+# Magazines of the Viper Group weapons, unlocked by the ViperGroupAK12 technology.
+
+# Kedr drums: the pistol caliber SMG magazine recipes scaled to 50 rounds (x1.25)
+
+- type: latheRecipe
+  parent: BaseAmmoFMJPistolCaliberSubMachineGunMagazineRecipe
+  id: Magazine762x25mmKedrFMJ
+  result: Magazine762x25mmKedrFMJ
+  materials:
+    Steel: 480
+
+- type: latheRecipe
+  parent: BaseAmmoEmptyPistolCaliberSubMachineGunMagazineRecipe
+  id: Magazine762x25mmKedrEmpty
+  result: Magazine762x25mmKedrEmpty
+  materials:
+    Steel: 48
+
+- type: latheRecipe
+  parent: BaseAmmoPracticePistolCaliberSubMachineGunMagazineRecipe
+  id: Magazine762x25mmKedrPractice
+  result: Magazine762x25mmKedrPractice
+  materials:
+    Steel: 48
+
+- type: latheRecipe
+  parent: BaseAmmoIncendiaryPistolCaliberSubMachineGunMagazineRecipe
+  id: Magazine762x25mmKedrIncendiary
+  result: Magazine762x25mmKedrIncendiary
+  materials:
+    Steel: 96
+    Plastic: 127
+    Plasma: 254
+
+- type: latheRecipe
+  parent: BaseAmmoUraniumPistolCaliberSubMachineGunMagazineRecipe
+  id: Magazine762x25mmKedrUranium
+  result: Magazine762x25mmKedrUranium
+  materials:
+    Steel: 160
+    UraniumDepleted: 96
+
+- type: latheRecipe
+  parent: BaseAmmoRubberPistolCaliberSubMachineGunMagazineRecipe
+  id: Magazine762x25mmKedrRubber
+  result: Magazine762x25mmKedrRubber
+  materials:
+    Steel: 64
+    Plastic: 412
+
+- type: latheRecipe
+  parent: BaseAmmoHPPistolCaliberSubMachineGunMagazineRecipe
+  id: Magazine762x25mmKedrHP
+  result: Magazine762x25mmKedrHP
+  materials:
+    Steel: 480
+
+- type: latheRecipe
+  parent: BaseAmmoRIPPistolCaliberSubMachineGunMagazineRecipe
+  id: Magazine762x25mmKedrRIP
+  result: Magazine762x25mmKedrRIP
+  materials:
+    Steel: 237
+    Plasteel: 240
+
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPPistolCaliberSubMachineGunMagazineRecipe
+  id: Magazine762x25mmKedrPlasteelAP
+  result: Magazine762x25mmKedrPlasteelAP
+  materials:
+    Steel: 64
+    Plasteel: 285
+
+# Saiga magazines: the 12 gauge drum recipes scaled to 8 rounds (x2/3)
+
+- type: latheRecipe
+  parent: BaseAmmoEmptyIntermediateMagazineRecipe
+  id: MagazineSaigaEmpty
+  result: MagazineSaigaEmpty
+  materials:
+    Steel: 32
+
+- type: latheRecipe
+  parent: BaseAmmoFMJIntermediateMagazineRecipe
+  id: MagazineSaigaBuckshot
+  result: MagazineSaigaBuckshot
+  materials:
+    Steel: 320
+
+- type: latheRecipe
+  parent: BaseAmmoFMJIntermediateMagazineRecipe
+  id: MagazineSaigaOOBuckshot
+  result: MagazineSaigaOOBuckshot
+  materials:
+    Steel: 320
+
+- type: latheRecipe
+  parent: BaseAmmoRubberIntermediateMagazineRecipe
+  id: MagazineSaigaBeanbag
+  result: MagazineSaigaBeanbag
+  materials:
+    Steel: 50
+    Plastic: 268
+
+- type: latheRecipe
+  parent: BaseAmmoFMJIntermediateMagazineRecipe
+  id: MagazineSaigaSlug
+  result: MagazineSaigaSlug
+  materials:
+    Steel: 320
+
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPIntermediateMagazineRecipe
+  id: MagazineSaigaSlugAP
+  result: MagazineSaigaSlugAP
+  materials:
+    Steel: 67
+    Plasteel: 250
+
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPIntermediateMagazineRecipe
+  id: MagazineSaigaFlechette
+  result: MagazineSaigaFlechette
+  materials:
+    Steel: 67
+    Plasteel: 250
+
+- type: latheRecipe
+  parent: BaseAmmoIncendiaryIntermediateMagazineRecipe
+  id: MagazineSaigaIncendiary
+  result: MagazineSaigaIncendiary
+  materials:
+    Steel: 50
+    Plastic: 100
+    Plasma: 168
+
+- type: latheRecipe
+  parent: BaseAmmoUraniumIntermediateMagazineRecipe
+  id: MagazineSaigaUranium
+  result: MagazineSaigaUranium
+  materials:
+    Steel: 117
+    UraniumDepleted: 68
+
+- type: latheRecipe
+  parent: BaseAmmoPracticeIntermediateMagazineRecipe
+  id: MagazineSaigaPractice
+  result: MagazineSaigaPractice
+  materials:
+    Steel: 32

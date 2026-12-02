@@ -6,7 +6,7 @@
   name: vessel-centipede-name
   description: vessel-centipede-desc
   limit: 1
-  price: 238000 # appraised at ~206850
+  price: 245300 # LuaM: 238000 > 245300, capital walls, appraised at ~213175
   purchasable: false # voucher only
   category: Medium
   group: BlackMarket

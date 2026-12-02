@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 02/27/2025 03:29:13
-  entityCount: 9503
+  entityCount: 9502
 maps: []
 grids:
 - 1668
@@ -21343,13 +21343,6 @@ entities:
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -24.5,-8.5
-      parent: 1668
-- proto: ChameleonProjector
-  entities:
-  - uid: 6002
-    components:
-    - type: Transform
-      pos: -12.443271,7.649471
       parent: 1668
 - proto: CheapRollerBedSpawnFolded
   entities:

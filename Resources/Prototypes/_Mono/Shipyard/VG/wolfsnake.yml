@@ -11,7 +11,7 @@
   description: A heavy duty artillery platform outsourced to GS. Comes with a massive cannon from the corporate wars.
   locDescription: vessel-wolfsnake-desc # LuaM
   limit: 2
-  price: 164000 # LuaM: 196620 > 164000, appraised at ~142201
+  price: 164300 # LuaM: 196620 > 164000 > 164300, blast doors, appraised at ~142451
   purchasable: false # Voucher only
   category: Large
   group: Viper

@@ -37,7 +37,8 @@ public sealed class GuidebookImplantTests
             Assert.That(implants.Any(e => e.PrototypeId == "OrganCNSKerenzikov"), Is.True);
             Assert.That(implants.Any(e => e.PrototypeId == "BioSynthLeftHand"), Is.True,
                 "Medical biofabricator limbs are an obtainable alternative to cybernetics.");
-            Assert.That(implants.Where(e => e.PrototypeId.Contains("MaxTac")), Is.Empty);
+            Assert.That(implants.Any(e => e.PrototypeId == "OrganArmMantisBladeMaxTac"), Is.True,
+                "Max-Tac mantis blades are researched and printed by the TSF.");
             Assert.That(implants.SelectMany(e => e.Offers).Any(o => o.Method == "fabricator"), Is.True);
             Assert.That(implants.Single(e => e.PrototypeId == "MindShieldImplant").Offers
                 .Any(o => o.SourceId == "role:DeliveryCourier"), Is.True, "A real civilian lobby role supplies this implant.");

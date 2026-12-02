@@ -20,6 +20,9 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Follower;
 using Content.Shared.Ghost;
 using Content.Shared.GhostTypes;
+using Content.Shared._NF.Shipyard.Components; // LuaM
+using Content.Shared._NF.Shipyard; // LuaM
+using Content.Shared._Mono.Ships.Components; // LuaM
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
@@ -399,7 +402,23 @@ namespace Content.Server.Ghost
                 if (warp.AdminOnly && !isAdmin) // Frontier: skip admin-only warp points if not an admin
                     continue; // Frontier
 
-                yield return new GhostWarp(GetNetEntity(uid), warp.Location ?? Name(uid), true);
+                // LuaM-start: варпы на купленных кораблях идут в отдельную секцию, корабли фракций — в свои
+                var grid = Transform(uid).GridUid;
+                var isShuttle = grid != null && HasComp<ShuttleDeedComponent>(grid.Value);
+                ShipyardConsoleUiKey? shipGroup = null;
+                if (isShuttle
+                    && TryComp<VesselComponent>(grid, out var vessel)
+                    && _prototypeManager.TryIndex(vessel.VesselId, out var vesselProto))
+                {
+                    shipGroup = vesselProto.Group;
+                }
+
+                yield return new GhostWarp(GetNetEntity(uid), warp.Location ?? Name(uid), true)
+                {
+                    IsShuttle = isShuttle,
+                    ShipGroup = shipGroup,
+                };
+                // LuaM-end
             }
         }
 
@@ -414,11 +433,12 @@ namespace Content.Server.Ghost
 
                 TryComp<MindContainerComponent>(attached, out var mind);
 
-                var jobName = _jobs.MindTryGetJobName(mind?.Mind);
-                var playerInfo = $"{Comp<MetaDataComponent>(attached).EntityName} ({jobName})";
+                // LuaM-start: имя и должность отдельно, клиент раскладывает игроков по категориям
+                _jobs.MindTryGetJobId(mind?.Mind, out var jobId);
 
                 if (_mobState.IsAlive(attached) || _mobState.IsCritical(attached))
-                    yield return new GhostWarp(GetNetEntity(attached), playerInfo, false);
+                    yield return new GhostWarp(GetNetEntity(attached), Name(attached), false) { JobId = jobId?.Id };
+                // LuaM-end
             }
         }
 
@@ -441,7 +461,7 @@ namespace Content.Server.Ghost
                 // Add "(Admin Ghost)" suffix to the display name
                 var playerInfo = $"{Comp<MetaDataComponent>(attached).EntityName} (Admin Ghost)";
 
-                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false);
+                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false) { IsGhost = true }; // LuaM: IsGhost
             }
         }
 
@@ -464,7 +484,7 @@ namespace Content.Server.Ghost
                 // Add "(Ghost)" suffix to the display name
                 var playerInfo = $"{Comp<MetaDataComponent>(attached).EntityName} (Ghost)";
 
-                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false);
+                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false) { IsGhost = true }; // LuaM: IsGhost
             }
         }
 

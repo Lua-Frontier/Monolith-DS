@@ -16,7 +16,7 @@
   - ClothingHeadsetChameleon
   - ClothingShoesChameleon
   - BarberScissors
-  - ChameleonProjector
+  # - ChameleonProjector # LuaM
   - FakeMindShieldImplanter
   - AgentIDCard
 

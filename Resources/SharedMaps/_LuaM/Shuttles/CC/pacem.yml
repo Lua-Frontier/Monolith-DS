@@ -473,7 +473,7 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -0.5,8.5
-- proto: AirlockBrigGlassLocked
+- proto: AirlockColossusBrigGlassLocked
   entities:
   - uid: 11
     components:
@@ -492,7 +492,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 0.5,0.5
-- proto: AirlockBrigLocked
+- proto: AirlockColossusSecurityLocked
   entities:
   - uid: 14
     components:
@@ -1331,13 +1331,15 @@ entities:
     - type: Transform
       parent: 1
       pos: 0.5,2.5
-- proto: BlastDoorExterior1Open
+- proto: BlastDoorPlastitaniumOpen
   entities:
   - uid: 42
     components:
     - type: Transform
       parent: 1
       pos: 0.5,0.5
+    - type: AutoLinkReceiver
+      channel: Ext1
 - proto: ButtonFrameExit
   entities:
   - uid: 43
@@ -2146,6 +2148,9 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
+    - type: AccessReader
+      access:
+      - - ColossusSecurity
 - proto: ComputerTabletopGunneryConsole
   entities:
   - uid: 253
@@ -3598,6 +3603,9 @@ entities:
         12:
         - - Pressed
           - DoorBolt
+    - type: AccessReader
+      access:
+      - - ColossusSecurity
   - uid: 399
     components:
     - type: Transform
@@ -3609,6 +3617,9 @@ entities:
         11:
         - - Pressed
           - DoorBolt
+    - type: AccessReader
+      access:
+      - - ColossusSecurity
 - proto: LockerEvidence
   entities:
   - uid: 400
@@ -3627,6 +3638,9 @@ entities:
         immutable: False
     - type: Physics
       bodyType: Static
+    - type: AccessReader
+      access:
+      - - ColossusSecurity
   - uid: 401
     components:
     - type: Transform
@@ -3635,6 +3649,9 @@ entities:
       anchored: True
     - type: Physics
       bodyType: Static
+    - type: AccessReader
+      access:
+      - - ColossusSecurity
 - proto: LockerWallColorEngineer
   entities:
   - uid: 402
@@ -4867,6 +4884,9 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 3.5,7.5
+    - type: AccessReader
+      access:
+      - - ColossusSecurity
 - proto: TableReinforced
   entities:
   - uid: 447
@@ -6174,7 +6194,7 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -6.5,6.5
-- proto: WindoorSecureBrigLocked
+- proto: WindoorSecureColossusSecurityLocked
   entities:
   - uid: 661
     components:

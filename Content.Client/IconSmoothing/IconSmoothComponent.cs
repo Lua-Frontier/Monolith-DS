@@ -26,6 +26,24 @@ namespace Content.Client.IconSmoothing
         [ViewVariables(VVAccess.ReadWrite), DataField("key")]
         public string? SmoothKey { get; private set; }
 
+        // LuaM-start
+        /// <summary>
+        ///     We also smooth with objects that have one of these keys, and they smooth with us in turn.
+        ///     Unlike a shared key, we can still tell them apart from our own kind, see <see cref="JointBase"/>.
+        /// </summary>
+        [DataField]
+        public List<string> AdditionalKeys = new();
+
+        /// <summary>
+        ///     Corners mode: on each side joined through <see cref="AdditionalKeys"/> rather than our own key, draws the
+        ///     state <c>{JointBase}{side}{a}{b}</c>, e.g. a window's frame post where it meets a wall.
+        ///     Side is n/e/s/w; a and b are 1 when the object goes on past the two ends of that side
+        ///     (north and south for e/w, west and east for n/s), so the post runs to the tile edge instead of the frame.
+        /// </summary>
+        [DataField]
+        public string? JointBase;
+        // LuaM-end
+
         /// <summary>
         ///     Prepended to the RSI state.
         /// </summary>

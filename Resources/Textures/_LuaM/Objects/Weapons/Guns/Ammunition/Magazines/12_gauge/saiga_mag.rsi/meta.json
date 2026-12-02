@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by the Lua-Frontier team for the Sector Coloss Project. Original work by Daedalus.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "pellets"
+    },
+    {
+      "name": "beanbag"
+    },
+    {
+      "name": "slug"
+    },
+    {
+      "name": "slug-AP"
+    },
+    {
+      "name": "flechette"
+    },
+    {
+      "name": "incendiary"
+    },
+    {
+      "name": "uranium"
+    },
+    {
+      "name": "practice"
+    },
+    {
+      "name": "RIP"
+    },
+    {
+      "name": "mag-1"
+    }
+  ]
+}

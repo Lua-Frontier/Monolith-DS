@@ -304,9 +304,9 @@
       whitelist:
         tags:
           - SecurityUplink
-    - !type:BuyerJobCondition
-      whitelist:
-        - Sheriff
+    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    # whitelist:
+    #   - Sheriff
 
 #Mono start
 
@@ -412,10 +412,10 @@
       whitelist:
         tags:
           - SecurityUplink
-    - !type:BuyerJobCondition
-      whitelist:
-        - Sheriff
-        - Brigmedic
+    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    # whitelist:
+    #   - Sheriff
+    #   - Brigmedic
 
 - type: listing
   id: UplinkSecurityCompactDefibrillator
@@ -498,11 +498,11 @@
       whitelist:
         tags:
           - SecurityUplink
-    - !type:BuyerJobCondition
-      whitelist:
-        - Bailiff
-        - SeniorOfficer
-        - Sheriff
+    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    # whitelist:
+    #   - Bailiff
+    #   - SeniorOfficer
+    #   - Sheriff
 
 #Mono end
 
@@ -697,10 +697,10 @@
       whitelist:
         tags:
           - SecurityUplink
-    - !type:BuyerJobCondition
-      whitelist:
-        - Brigmedic
-        - Sheriff
+    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    # whitelist:
+    #   - Brigmedic
+    #   - Sheriff
 
 - type: listing
   id: UplinkSecurityAmbuzol
@@ -733,11 +733,11 @@
       whitelist:
         tags:
           - SecurityUplink
-    - !type:BuyerJobCondition
-      whitelist:
-        - Brigmedic
-        - Bailiff
-        - Sheriff
+    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    # whitelist:
+    #   - Brigmedic
+    #   - Bailiff
+    #   - Sheriff
 
 - type: listing
   id: UplinkSecurityInspector
@@ -770,11 +770,11 @@
       whitelist:
         tags:
           - SecurityUplink
-    - !type:BuyerJobCondition # Mono: Whitelisted Mateba to only Baliff, Sergeant and Sheriff
-      whitelist:
-        - Bailiff
-        - SeniorOfficer
-        - Sheriff
+    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction (was: Mono: Whitelisted Mateba to only Baliff, Sergeant and Sheriff)
+    # whitelist:
+    #   - Bailiff
+    #   - SeniorOfficer
+    #   - Sheriff
 
 - type: listing
   id: UplinkSecurityTruncheon
@@ -839,11 +839,11 @@
       whitelist:
         tags:
           - SecurityUplink
-    - !type:BuyerJobCondition
-      whitelist:
-        - Bailiff
-        - SeniorOfficer
-        - Sheriff
+    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    # whitelist:
+    #   - Bailiff
+    #   - SeniorOfficer
+    #   - Sheriff
 
 - type: listing
   id: UplinkSecurityPulseCarbine
@@ -860,11 +860,11 @@
       whitelist:
         tags:
           - SecurityUplink
-    - !type:BuyerJobCondition
-      whitelist:
-        - Sheriff
-        - Bailiff
-        - SeniorOfficer
+    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    # whitelist:
+    #   - Sheriff
+    #   - Bailiff
+    #   - SeniorOfficer
 
 - type: listing
   id: UplinkSecurityHammer
@@ -945,11 +945,11 @@
       whitelist:
         tags:
           - SecurityUplink
-    - !type:BuyerJobCondition
-      whitelist:
-        - Bailiff
-        - SeniorOfficer
-        - Sheriff
+    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    # whitelist:
+    #   - Bailiff
+    #   - SeniorOfficer
+    #   - Sheriff
 
 - type: listing
   id: UplinkSecuritySpeedloader

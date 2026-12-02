@@ -22,7 +22,7 @@
   - type: WorldTargetAction
     checkCanAccess: false
     range: 0
-    useDelay: 30
+    useDelay: 15
     icon: { sprite: _Goobstation/Objects/Weapons/Melee/mantis_blade.rsi, state: icon }
     itemIconStyle: NoItem
     sound: !type:SoundPathSpecifier

@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingOuterHardsuitBaseNFNfsd
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearTSFT3]
   id: ClothingHeadHardsuitM92
   name: M92 colonia tacsuit
   description: A light, gilded tacsuit issued to commanding officers of TSF flagships. Fast and agile, with reinforced plating in vital areas, but it carries no shield.
@@ -42,7 +42,7 @@
     coefficient: 0.70
 
 - type: entity
-  parent: [ ClothingOuterHardsuitBaseNoPlateholder, MonoEnergyShieldClothing ]
+  parent: [ ClothingOuterHardsuitBaseNoPlateholder, MonoEnergyShieldClothing, BaseFactionGearTSFT3 ]
   id: ClothingHeadHardsuitM92x
   name: Colonia M92x tacsuit
   description: A gilded tacsuit for TSF flagship command staff. Trades conventional armor plating for environmental protection and a rechargeable hard-shield.
@@ -121,7 +121,7 @@
       requireDetailRange: true
 
 - type: entity
-  parent: [ ClothingOuterHardsuitBaseNoPlateholder, BaseFactionGearTSFT3 ]
+  parent: [ ClothingOuterHardsuitBase, BaseFactionGearTSFT3 ]
   id: ClothingOuterHardsuitM93
   name: Colonia M93 tacsuit
   description: A heavy modification of the M92 tacsuit for spec-ops units of the TSFMC. General-purpose, with reinforced ballistic plating at the cost of other protection. The integrated shield was removed in favor of armor.

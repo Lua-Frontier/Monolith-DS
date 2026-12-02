@@ -131,3 +131,30 @@
     whitelist:
       tags:
       - SecurityUplink
+
+# Colonel's set: only at the station requisition uplink, from the third hour of the shift (restockTime), one per uplink, only for the leaders
+- type: listing
+  id: UplinkSecurityColonelSet
+  name: uplink-security-colonel-set-name
+  description: uplink-security-colonel-set-desc
+  productEntity: CrateTsfColonelSetFilled
+  cost:
+    FederationMilitaryCredit: 1500
+  restockTime: 10800 # LuaM: 3 hours into the shift; shown with a countdown until then
+  categories:
+  - UplinkSecurityBundles
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkTsf
+  - !type:StoreWhitelistCondition
+    whitelist:
+      components:
+      - VendingMachine
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:BuyerJobCondition
+    whitelist:
+    - Sheriff # colonel
+    - Bailiff # captain

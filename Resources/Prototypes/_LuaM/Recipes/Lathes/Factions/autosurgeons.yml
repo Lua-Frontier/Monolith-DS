@@ -78,7 +78,7 @@
     Iridite: 40
 
 # Trait autosurgeons
-# Dermal armor and platelet factories: regular R&D. Platelet factories Mk II: MMC, priced like the Sakimoto.
+# Dermal armor and platelet factories: regular R&D. Platelet factories Mk II: MMC, priced like the Sakimoto but with less fissile uranium.
 
 - type: latheRecipe
   id: AutosurgeonDermalArmorRecipe
@@ -130,7 +130,7 @@
     Lithium: 800
     Copper: 800
     Durathread: 1000
-    UraniumFissile: 750
+    UraniumFissile: 230
 
 # Reflective dermal armor: TSF, next to their Sandevistan. Priced like it, with more glass and less plastitanium.
 - type: latheRecipe
@@ -149,6 +149,23 @@
     Copper: 4500
     UraniumFissile: 150
     Plastitanium: 250
+
+# Max-Tac mantis blades: TSF, next to their Sandevistan. Priced like the MMC mantis blades, plastitanium instead of iridite.
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: AutosurgeonMantisBladesMaxTacRecipe
+  result: AutosurgeonMantisBladesMaxTacFlatpack
+  materialDiscountScale: 0
+  materials:
+    Steel: 6000
+    Plastic: 5000
+    Glass: 800
+    Plasteel: 7000
+    Plasma: 1500
+    Gold: 2000
+    Lithium: 1500
+    Copper: 1500
+    Plastitanium: 500
 
 # Kerenzikov: USSP and Viper Group, priced like the TSF Sandevistan but without iridite.
 - type: latheRecipe
@@ -183,7 +200,7 @@
     Lithium: 1050
     Copper: 1050
     Durathread: 1300
-    UraniumFissile: 1000
+    UraniumFissile: 300
 
 # Optical camo: PDV.
 - type: latheRecipe

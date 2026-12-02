@@ -111,4 +111,10 @@
     damage:
       types:
         Piercing: 50
+        Structural: 30 # LuaM
     armorPenetration: 0.20
+    # LuaM-start: passes through people and walls up to reinforced ones, like the .357, two walls deep
+    penetrationThreshold: 240
+    penetrateMobs: true
+    penetrateMaxThickness: 5
+    # LuaM-end

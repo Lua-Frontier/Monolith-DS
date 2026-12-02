@@ -635,6 +635,7 @@
     collection: FootstepHull
   itemDrop: PartRodMetal1
   heatCapacity: 10000
+  explosionResistance: 14.83 # LuaM: a sure break needs the same blast that destroys a T5 ship gun on this tile
 
 - type: tile
   id: FloorMono

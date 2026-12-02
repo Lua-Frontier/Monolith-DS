@@ -11,7 +11,7 @@
   price: 28000
   category: Small
   group: Sr
-  access: Brig
+  access: ColossusSecurity # LuaM: Brig > ColossusSecurity, the station guards lost Brig
   mapchecker_group_override: Security
   shuttlePath: /SharedMaps/_LuaM/Shuttles/CC/spitfire.yml
   guidebookPage: Null

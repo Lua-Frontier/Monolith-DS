@@ -213,6 +213,10 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             // Order loadout selections by the order they appear on the prototype.
             foreach (var group in loadout.SelectedLoadouts.OrderBy(x => roleProto!.Groups.FindIndex(e => e == x.Key)))
             {
+                // LuaM: a saved loadout can still hold a group the role no longer has
+                if (!roleProto!.Groups.Contains(group.Key))
+                    continue;
+
                 List<ProtoId<LoadoutPrototype>> equippedItems = new(); //Frontier - track purchased items (list: few items)
                 foreach (var items in group.Value)
                 {
@@ -221,6 +225,10 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
                         Log.Error($"Unable to find loadout prototype for {items.Prototype}");
                         continue;
                     }
+
+                    // LuaM: or an item taken out of the group, which must only come from where it's sold now
+                    if (!GroupStillOffers(group.Key, items.Prototype))
+                        continue;
 
                     // Handle any extra data here.
 
@@ -342,6 +350,28 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         _identity.QueueIdentityUpdate(entity.Value);
         return entity.Value;
     }
+
+    // LuaM-start
+    /// <summary>
+    /// Whether the loadout group still has this loadout, directly or in one of its subgroups.
+    /// </summary>
+    private bool GroupStillOffers(ProtoId<LoadoutGroupPrototype> groupId, ProtoId<LoadoutPrototype> loadout)
+    {
+        if (!_prototypeManager.TryIndex(groupId, out var group))
+            return false;
+
+        if (group.Loadouts.Contains(loadout))
+            return true;
+
+        foreach (var subgroup in group.Subgroups)
+        {
+            if (_prototypeManager.TryIndex(subgroup, out var subgroupProto) && subgroupProto.Loadouts.Contains(loadout))
+                return true;
+        }
+
+        return false;
+    }
+    // LuaM-end
 
     private void DoJobSpecials(ProtoId<JobPrototype>? job, EntityUid entity)
     {

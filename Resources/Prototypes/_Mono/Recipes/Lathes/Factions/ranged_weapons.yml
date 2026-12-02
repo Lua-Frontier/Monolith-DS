@@ -123,6 +123,22 @@
     Plasteel: 2000
     Plastic: 1200
 
+# LuaM-start: NT Vector for TSF, same cost as the blueprint recipe
+- type: latheRecipe
+  parent: BaseWeaponRecipeLong
+  id: WeaponSubMachineGunVectorNtsfHclmTSF
+  result: WeaponSubMachineGunVectorNtsfHclm
+  categories:
+  - SMGs
+  - Ballistic
+  - Weapons
+  materials:
+    Steel: 800
+    Plasteel: 1500
+    Plastic: 800
+    Uranium: 300
+# LuaM-end
+
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
   id: WeaponLauncherTSFOsiris

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/25/2026 19:29:05
-  entityCount: 1538
+  entityCount: 1539
 maps: []
 grids:
 - 1
@@ -2055,7 +2055,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -3.5,6.5
-- proto: BlastDoorOpen
+- proto: BlastDoorPlastitaniumOpen
   entities:
   - uid: 940
     components:
@@ -10946,6 +10946,13 @@ entities:
     - type: Transform
       parent: 1
       pos: -3.5,13.5
+- proto: WarpPoint
+  entities:
+  - uid: 1539
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,5.5
 - proto: WeaponRifleDragonfang
   entities:
   - uid: 540

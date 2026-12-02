@@ -2880,7 +2880,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 40.5,0.5
       parent: 1
-- proto: BlastDoor
+- proto: BlastDoorPlastitaniumStation
   entities:
   - uid: 123
     components:
@@ -22337,13 +22337,6 @@ entities:
     components:
     - type: Transform
       pos: 6.5,5.5
-      parent: 1
-- proto: WeaponCaseLongBulldog
-  entities:
-  - uid: 2622
-    components:
-    - type: Transform
-      pos: 24.471981,-3.3209383
       parent: 1
 - proto: WeaponCaseWspr
   entities:

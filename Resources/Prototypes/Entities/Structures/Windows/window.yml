@@ -89,6 +89,8 @@
     scalingPower: 0.0005
   - type: IconSmooth
     key: basewindows # Mono
+    additionalKeys: [ walls ] # LuaM: joins the walls with a frame post where it meets them
+    jointBase: joint # LuaM
     base: window
   - type: InteractionPopup
     interactSuccessString: comp-window-knock

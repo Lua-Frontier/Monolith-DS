@@ -9,7 +9,7 @@
   limit: 2
   hyperwarLimit: 3
   hyperwarTimelock: 3600
-  price: 312000 # LuaM: 500000 > 312000, appraised at ~270518
+  price: 347700 # LuaM: 500000 > 312000 > 347700, capital walls, appraised at ~301453
   purchasable: false # voucher only - t2
   category: Medium
   group: Security

@@ -8133,7 +8133,7 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: -1.5,18.5
-- proto: WarpPointAdmin
+- proto: WarpPoint
   entities:
   - uid: 404
     components:

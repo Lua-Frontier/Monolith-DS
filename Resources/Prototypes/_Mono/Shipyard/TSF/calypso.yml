@@ -6,7 +6,7 @@
   description: A long-range corvette armed with 6 anti-fighter missile pods and 2 90x630mm TARNYX guns, plus some light point-defence.
   locName: vessel-calypso-name # LuaM
   locDescription: vessel-calypso-desc # LuaM
-  price: 147000 # LuaM: 173000 > 147000, appraised at ~127229
+  price: 154800 # LuaM: 173000 > 147000 > 147500 > 154800, blast doors, capital walls, appraised at ~133864
   purchasable: false # voucher only - T1
   category: Medium
   group: Security

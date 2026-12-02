@@ -128,7 +128,7 @@
   suffix: armor-piercing
   components:
   - type: RevolverAmmoProvider
-    proto: Cartridge357_magnumAP
+    proto: Cartridge357_magnumPlasteelAP # LuaM: Cartridge357_magnumAP removed
 
 - type: entity
   name: LWC Python (.357 magnum)
@@ -182,5 +182,5 @@
       tags:
         - Cartridge357_magnumFMJ
         - SpeedLoader357_magnumFMJ
-    proto: Cartridge357_magnumAP
+    proto: Cartridge357_magnumPlasteelAP # LuaM: Cartridge357_magnumAP removed
 

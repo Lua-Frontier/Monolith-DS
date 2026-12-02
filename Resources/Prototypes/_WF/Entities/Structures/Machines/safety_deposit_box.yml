@@ -43,7 +43,7 @@
       - Pill # Bypasses reagent storage
       - MachineBoard # lets you lockbox TSF servers and shit :face_holding_back_tears:
       - Flatpack # ditto
-      - AmmoBox # LuaM: ammo boxes and box magazines
+      # - AmmoBox # LuaM: moved to allowedAmmo of SafetyDepositBox, which refuses every other magazine and ammo box
       - Produce # LuaM: no plants, including produce worn as clothing
       - Seed # LuaM: no seed packets
       tags:
@@ -68,6 +68,37 @@
       - DumpableSolution
       - Absorbent
       - Spillable
+    allowedAmmo: # the only magazines and ammo boxes that can be stored: pistols, SMGs and smart ammo
+      tags:
+      # pistol magazines
+      - Magazine9x19mmPistolFMJ
+      - Magazine9x19mmPistolHighCapacityFMJ
+      - Magazine57x28mmPistolFMJ
+      - Magazine57x28mmPistolHighCapacityFMJ
+      - Magazine46x30mmPistolFMJ
+      - Magazine46x30mmPistolHighCapacityFMJ
+      - Magazine45_ACPPistolFMJ
+      - Magazine45_ACPPistolHighCapacityFMJ
+      - Magazine55_SAMPistol
+      - Magazine55_SAMPistolHighCapacity
+      # SMG magazines
+      - Magazine9x19mmSubMachineGunFMJ
+      - Magazine9x19mmSubMachineGunTopMountedFMJ
+      - Magazine57x28mmSubMachineGunFMJ
+      - Magazine57x28mmSubMachineGunTopMountedFMJ
+      - Magazine46x30mmSubMachineGunFMJ
+      - Magazine46x30mmSubMachineGunTopMountedFMJ
+      - Magazine45_ACPSubMachineGunFMJ
+      - Magazine45_ACPSubMachineGunTopMountedFMJ
+      - Magazine762x25mmDrum
+      - Magazine762x25mmKedr
+      - MagazineSmart
+      # ammo boxes
+      - Magazine9x19mmFMJBox
+      - Magazine57x28mmFMJBox
+      - Magazine762x25mmBox
+      - MagazineBoxSmart
+      - MagazineBox55_SAM
     # LuaM-end
   - type: Appearance
   - type: Tag

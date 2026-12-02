@@ -8,7 +8,7 @@
   limit: 2
   hyperwarLimit: 3
   hyperwarTimelock: 3600
-  price: 242000 # LuaM: 500000 > 242000, appraised at ~210178
+  price: 282700 # LuaM: 500000 > 242000 > 282700, capital walls, appraised at ~245518
   purchasable: false # Voucher only - T3
   category: Large
   group: BlackMarket

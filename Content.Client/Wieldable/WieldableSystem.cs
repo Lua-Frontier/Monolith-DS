@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._LuaM.Weapons; // LuaM
 using Content.Client.Movement.Components;
 using Content.Client.Movement.Systems;
 using Content.Shared.Camera;
@@ -14,6 +15,7 @@ public sealed partial class WieldableSystem : SharedWieldableSystem
 {
     [Dependency] private EyeCursorOffsetSystem _eyeOffset = default!;
     [Dependency] private IClientGameTiming _gameTiming = default!;
+    [Dependency] private GunAimToggleSystem _aimToggle = default!; // LuaM
 
     public override void Initialize()
     {
@@ -29,7 +31,10 @@ public sealed partial class WieldableSystem : SharedWieldableSystem
             return;
 
         if (_gameTiming.IsFirstTimePredicted)
+        {
             cursorOffsetComp.CurrentPosition = Vector2.Zero;
+            cursorOffsetComp.TargetPosition = Vector2.Zero; // LuaM: otherwise it pans back while unwielded and jumps on the next wield
+        }
     }
 
     public void OnGetEyeOffset(Entity<CursorOffsetRequiresWieldComponent> entity, ref HeldRelayedEvent<GetEyeOffsetRelayedEvent> args)
@@ -39,6 +44,19 @@ public sealed partial class WieldableSystem : SharedWieldableSystem
 
         if (!wieldableComp.Wielded)
             return;
+
+        // LuaM-start: no look ahead while the sight is lowered; the view pans back to the player smoothly
+        if (_aimToggle.IsSightLowered(entity.Owner))
+        {
+            if (TryComp(entity.Owner, out EyeCursorOffsetComponent? cursorOffset))
+            {
+                cursorOffset.TargetPosition = Vector2.Zero;
+                args.Args.Offset += cursorOffset.CurrentPosition;
+            }
+
+            return;
+        }
+        // LuaM-end
 
         var offset = _eyeOffset.OffsetAfterMouse(entity.Owner, null);
         if (offset == null)

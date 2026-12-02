@@ -66,7 +66,11 @@
     sprite: _NF/Structures/Windows/plastitanium_window.rsi
     state: full
   - type: IconSmooth
-    key: walls
+    # LuaM-start: still joins the walls both ways, but tells them from the glass and puts a frame post where it meets them
+    key: plastitaniumwindows # walls > plastitaniumwindows
+    additionalKeys: [ walls ]
+    jointBase: ptjoint
+    # LuaM-end
     base: ptwindow
   - type: Airtight
   - type: Fixtures
@@ -155,7 +159,8 @@
     state: state0
   - type: IconSmooth
     mode: Diagonal
-    key: walls
+    key: plastitaniumwindows # LuaM: walls > plastitaniumwindows, the straight windows join it without a frame post
+    additionalKeys: [ walls ] # LuaM
     base: state
   - type: Fixtures
     fixtures:

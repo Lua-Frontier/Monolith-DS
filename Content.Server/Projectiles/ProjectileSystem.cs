@@ -3,6 +3,7 @@ using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Projectiles;
+using Content.Shared._Mono.ArmorPiercing; // LuaM
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
@@ -73,7 +74,8 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         }
 
         // LuaM-start
-        if (component.PenetrateMobs && HasComp<MobStateComponent>(target))
+        if (component.PenetrateMobs && HasComp<MobStateComponent>(target)
+            || component.PenetrateMaxThickness is { } maxThickness && CanPassThrough(target, maxThickness))
             damageRequired = FixedPoint2.Min(damageRequired, modifiedDamage.GetTotal());
         // LuaM-end
 
@@ -129,6 +131,16 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
 
         return modifiedDamage;
     }
+
+    // LuaM-start
+    private bool CanPassThrough(EntityUid target, int maxThickness)
+    {
+        if (!TryComp<ArmorThicknessComponent>(target, out var armor))
+            return true;
+
+        return armor.CanBePierced && armor.Thickness <= maxThickness;
+    }
+    // LuaM-end
 
     public override void Update(float frameTime)
     {

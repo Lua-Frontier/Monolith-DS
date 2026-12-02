@@ -69,6 +69,11 @@ public sealed partial class DebrisFeaturePlacerSystem
             if (debrisFeatureEv.DebrisProto == null)
                 continue;
 
+            var attemptEv = new PlaceDebrisAttemptEvent(coords, debrisFeatureEv.DebrisProto);
+            RaiseLocalEvent(uid, ref attemptEv);
+            if (attemptEv.Cancelled)
+                continue;
+
             var ent = Spawn(debrisFeatureEv.DebrisProto, coords);
             placer.OwnedDebris.Add(point, ent);
 

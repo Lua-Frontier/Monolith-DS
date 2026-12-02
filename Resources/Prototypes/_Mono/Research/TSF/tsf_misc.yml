@@ -178,6 +178,7 @@
   - AutosurgeonHumanityChipMk2Recipe
   # LuaM-end
   - AutosurgeonDermalArmorReflectiveRecipe # LuaM
+  - AutosurgeonMantisBladesMaxTacRecipe # LuaM
   technologyPrerequisites:
   # - UniversalMaterialResearchT3
   - Hypospray # LuaM

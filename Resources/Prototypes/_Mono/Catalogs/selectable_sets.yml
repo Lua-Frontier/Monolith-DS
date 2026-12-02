@@ -57,7 +57,7 @@
   - ClothingHeadHatChameleon
   - ClothingEyesChameleon
   - ChameleonPDA
-  - ChameleonProjector
+  # - ChameleonProjector # LuaM
   - BarberScissors
   - ClothingOuterChameleon
   - ClothingHeadsetChameleon

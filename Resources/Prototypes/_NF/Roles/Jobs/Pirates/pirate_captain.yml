@@ -75,5 +75,5 @@
     - RubberStampPDVVizier # mono
     - PhoneInstrumentHigh
 #    - WarDeclaratorPdv # LuaM: war is declared from the communications console
-    - ClothingBeltSheathVizierFilled
+#    - ClothingBeltSheathVizierFilled # LuaM: the sheath with the saber and the revolver comes in the station uplink set
     - PDVHandheldOverwatchConsole

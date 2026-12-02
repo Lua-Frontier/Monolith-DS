@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from https://github.com/ParadiseSS13/Paradise/ and modified by FoxxoTrystan",
+    "copyright": "Taken from https://github.com/ParadiseSS13/Paradise/ and modified by FoxxoTrystan. Joint posts (ptjoint states) drawn from the window frame for Monolith-DS.",
     "size": {
         "x": 32,
         "y": 32
@@ -41,6 +41,54 @@
         {
             "name": "ptwindow7",
             "directions": 4
+        },
+        {
+            "name": "ptjointn00"
+        },
+        {
+            "name": "ptjointn01"
+        },
+        {
+            "name": "ptjointn10"
+        },
+        {
+            "name": "ptjointn11"
+        },
+        {
+            "name": "ptjointe00"
+        },
+        {
+            "name": "ptjointe01"
+        },
+        {
+            "name": "ptjointe10"
+        },
+        {
+            "name": "ptjointe11"
+        },
+        {
+            "name": "ptjoints00"
+        },
+        {
+            "name": "ptjoints01"
+        },
+        {
+            "name": "ptjoints10"
+        },
+        {
+            "name": "ptjoints11"
+        },
+        {
+            "name": "ptjointw00"
+        },
+        {
+            "name": "ptjointw01"
+        },
+        {
+            "name": "ptjointw10"
+        },
+        {
+            "name": "ptjointw11"
         }
     ]
 }

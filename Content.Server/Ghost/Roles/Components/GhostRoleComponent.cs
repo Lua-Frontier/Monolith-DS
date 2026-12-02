@@ -4,6 +4,7 @@ using Content.Server.Mind.Commands;
 using Content.Server.Puppet; // LuaM
 using Content.Server.StationEvents.Events; // LuaM
 using Content.Server.Zombies; // LuaM
+using Content.Shared._LuaM.Ghost; // LuaM
 using Content.Shared.Ghost.Roles;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
@@ -127,5 +128,13 @@ public sealed partial class GhostRoleComponent : Component
     [DataField]
     public ProtoId<GhostRolePrototype>? Prototype { get; set; }
     // End Frontier
+
+    // LuaM-start
+    /// <summary>
+    /// Секция в окне гостролей. Если не задана, определяется по должности, фракции, компонентам и mind-роли
+    /// </summary>
+    [DataField]
+    public ProtoId<GhostCategoryPrototype>? Category;
+    // LuaM-end
 }
 

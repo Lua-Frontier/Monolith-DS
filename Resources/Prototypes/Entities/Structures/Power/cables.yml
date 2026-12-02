@@ -186,6 +186,7 @@
   - type: PowerProvider
     voltage: Apc
   - type: ExtensionCableProvider
+    transferRange: 5 # LuaM: 3 > 5
   - type: Cable
     cableDroppedOnCutPrototype: CableApcStack1
     cableType: Apc

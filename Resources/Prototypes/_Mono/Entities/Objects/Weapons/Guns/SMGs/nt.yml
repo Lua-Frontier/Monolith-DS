@@ -1,10 +1,10 @@
-# Corpo War .45 Mag Vector
+# Corpo War .357 Magnum Vector
 # LuaM-start
 - type: entity
-  name: NTSF-HCLM-45 (.45 ACP)
+  name: NTSF-HCLM-357 (.357 magnum)
   parent: [BaseWeaponSubMachineGun, BaseGunWieldable, BaseFactionGearOtherFactionT3]
   id: WeaponSubMachineGunVectorNtsfHclm
-  description: The NTSF Heavy Caliber Light Machinegun. A very high-quality heavy SMG chambered in .45 ACP for use for the Nano Trasen Security Force and NT spec-ops, from the corporate war.
+  description: The NTSF Heavy Caliber Light Machinegun. A very high-quality heavy SMG chambered in .357 magnum for use for the Nano Trasen Security Force and NT spec-ops, from the corporate war.
   components:
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/SMGs/ntsf_hclm_45.rsi
@@ -13,6 +13,8 @@
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
+    - map: ["barrelAttachment"]
+    - map: ["opticAttachment"]
   - type: Clothing
     sprite: _Mono/Objects/Weapons/Guns/SMGs/ntsf_hclm_45.rsi
   - type: GunWieldBonus
@@ -34,22 +36,84 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: Magazine45_ACPPistolFMJ
+        startingItem: Magazine357_magnumSubMachineGunFMJ
         insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
         priority: 2
         whitelist:
           tags:
-          - Magazine45_ACPPistolFMJ
-          - Magazine45_ACPPistolHighCapacityFMJ
-          - Magazine45_ACPSubMachineGunFMJ
+          - Magazine357_magnumSubMachineGunFMJ
       gun_chamber:
         name: Chamber
-        startingItem: Cartridge45_ACPFMJ
+        startingItem: Cartridge357_magnumFMJ
         priority: 1
         whitelist:
           tags:
-          - Cartridge45_ACPFMJ
+          - Cartridge357_magnumFMJ
+      attachment_barrel:
+        insertSound: /Audio/Items/screwdriver.ogg
+        ejectSound: /Audio/Items/screwdriver.ogg
+        priority: 0
+        whitelist:
+          tags:
+          - MonoSuppressorMulticalPistol
+      attachment_optic:
+        insertSound: /Audio/Items/screwdriver2.ogg
+        ejectSound: /Audio/Items/screwdriver2.ogg
+        priority: 0
+        whitelist:
+          tags:
+          - MonoOpticErebusRailmount
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+      attachment_barrel: !type:ContainerSlot
+      attachment_optic: !type:ContainerSlot
+  - type: ESAttachableGun
+    slots:
+    - name: es-gun-attachments-slot-name-barrel
+      containerId: attachment_barrel
+      whitelist:
+        tags:
+        - MonoSuppressorMulticalPistol
+    - name: es-gun-attachments-slot-name-optic
+      containerId: attachment_optic
+      whitelist:
+        tags:
+        - MonoOpticErebusRailmount
+  - type: ActivatableUI
+    key: enum.ESAttachableGunUiKey.Key
+    verbOnly: true
+    verbText: es-gun-attachments-verb-text
+  - type: UserInterface
+    interfaces:
+      enum.ESAttachableGunUiKey.Key:
+        type: ESGunAttachmentBui
+  - type: ESItemMapper
+    mappings:
+      barrelAttachment:
+      - containerId: attachment_barrel
+        state: suppressed
+        whitelist:
+          tags:
+          - MonoSuppressor
+      opticAttachment:
+      - containerId: attachment_optic
+        state: optic2x
+        whitelist:
+          tags:
+          - MonoOptic2x
+      - containerId: attachment_optic
+        state: optic4x
+        whitelist:
+          tags:
+          - MonoOptic4x
+      - containerId: attachment_optic
+        state: optic8x
+        whitelist:
+          tags:
+          - MonoOptic8x
   - type: MagazineVisuals
     magState: mag
     steps: 1

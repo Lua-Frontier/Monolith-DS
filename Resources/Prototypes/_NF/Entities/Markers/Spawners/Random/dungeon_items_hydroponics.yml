@@ -285,7 +285,7 @@
     chance: 0.95
     offset: 0.0
     rarePrototypes:
-    - KillerTomatoSeeds
+    # - KillerTomatoSeeds # LuaM: no killer tomatoes
     - DeathNettleSeeds
     - SteelcapSeeds
     - LaughinPeaSeeds

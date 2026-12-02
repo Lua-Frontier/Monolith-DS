@@ -35,7 +35,12 @@
   - type: NebulaWeatherExclusion # LuaM: no hazardous nebulae near the station
   - type: WorldGenDistanceCarver
     distanceThresholds:
+    - maxDistance: 800 # LuaM: 5000 > 800
+      prob: 0.0
+    - maxDistance: 1500 # LuaM: 6500 > 1500
+      prob: 0.3
     # drones no droning
+    droneDistanceThresholds: # LuaM: only drones are kept 5 km away, the asteroid clusters nearby stay
     - maxDistance: 5000
       prob: 0.0
     - maxDistance: 6500

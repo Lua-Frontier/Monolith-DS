@@ -3,6 +3,10 @@ using Content.Shared._Goobstation.Wizard.Projectiles;
 using Content.Shared._LuaM.Sandevistan; // LuaM
 using Content.Shared.Damage; // LuaM
 using Content.Server._LuaM.Cyberware; // LuaM
+using Content.Shared.Projectiles; // LuaM
+using Content.Shared.Standing; // LuaM
+using Content.Shared.Stunnable; // LuaM
+using Robust.Shared.Random; // LuaM
 using Content.Shared.Abilities;
 using Content.Shared.Actions;
 using Content.Shared.Mobs;
@@ -23,6 +27,8 @@ public sealed partial class SandevistanSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private DamageableSystem _damageable = default!; // LuaM
+    [Dependency] private IRobustRandom _random = default!; // LuaM
+    [Dependency] private StandingStateSystem _standing = default!; // LuaM
 
     public override void Initialize()
     {
@@ -35,7 +41,29 @@ public sealed partial class SandevistanSystem : EntitySystem
         SubscribeLocalEvent<SandevistanUserComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<SandevistanUserComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<SandevistanUserComponent, CyberpsychosisUseImplantsEvent>(OnPsychosisUse); // LuaM
+        SubscribeLocalEvent<SandevistanUserComponent, ProjectileReflectAttemptEvent>(OnProjectileDodge); // LuaM
     }
+
+    // LuaM-start: a running Sandevistan dodges some of the projectiles, they fly on through the user
+    private void OnProjectileDodge(Entity<SandevistanUserComponent> ent, ref ProjectileReflectAttemptEvent args)
+    {
+        if (args.Cancelled
+            || ent.Comp.Active == null
+            || ent.Comp.ProjectileDodgeChance <= 0f
+            || HasComp<KnockedDownComponent>(ent)
+            || HasComp<StunnedComponent>(ent)
+            || _standing.IsDown(ent))
+        {
+            return;
+        }
+
+        // A dodged projectile makes the user its shooter, so a repeated check of the same projectile is not rolled again
+        if (args.Component.Shooter != ent.Owner && !_random.Prob(ent.Comp.ProjectileDodgeChance))
+            return;
+
+        args.Cancelled = true;
+    }
+    // LuaM-end
 
     // LuaM-start: the psycho starts the sandevistan once it is recharged, but never turns it off
     private void OnPsychosisUse(Entity<SandevistanUserComponent> ent, ref CyberpsychosisUseImplantsEvent args)

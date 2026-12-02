@@ -612,3 +612,10 @@ VehicleATVNF: VehicleLuaMATV
 NFVehicleJanicart: VehicleLuaMJanicart
 NFVehicleJanicartKey: VehicleLuaMJanicart
 # LuaM end
+
+# LuaM start: .357 RIP removed, replaced by hollow-point
+Bullet357_magnumRIP: Bullet357_magnumHP
+Cartridge357_magnumRIP: Cartridge357_magnumHP
+AmmoBox357_magnumRIP: AmmoBox357_magnumHP
+SpeedLoader357_magnumRIP: SpeedLoader357_magnumHP
+# LuaM end

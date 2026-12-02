@@ -97,6 +97,14 @@ public sealed partial class ProjectileComponent : Component
     // LuaM-start
     [DataField]
     public bool PenetrateMobs;
+
+    /// <summary>
+    ///     When set, everything is passed through like mobs with <see cref="PenetrateMobs"/>, even when the hit
+    ///     does not destroy it, except armor thicker than this value or armor that cannot be pierced.
+    ///     Wall tiers carry the thickness: 3, 5, 10, 15, outposts 20.
+    /// </summary>
+    [DataField]
+    public int? PenetrateMaxThickness;
     // LuaM-end
 
     /// <summary>

@@ -142,6 +142,12 @@ public sealed partial class SandevistanUserComponent : Component
     /// </summary>
     [DataField]
     public bool OverloadWarnings = true;
+
+    /// <summary>
+    /// Chance to dodge each projectile while running. The Kerenzikov has none.
+    /// </summary>
+    [DataField]
+    public float ProjectileDodgeChance;
     // LuaM-end
 
     [ViewVariables(VVAccess.ReadOnly)]

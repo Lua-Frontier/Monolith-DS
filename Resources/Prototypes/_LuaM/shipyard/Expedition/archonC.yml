@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-archonC-name
   description: vessel-archonC-desc
-  price: 124000 # appraised at ~107741
+  price: 127000 # LuaM: 124000 > 127000, capital walls, appraised at ~110286
   category: Medium
   group: Expedition
   access: Mercenary
