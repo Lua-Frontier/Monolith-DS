@@ -1,16 +1,32 @@
 # Tarkhan gear in the colours of the CV-280 'Basilisk' hardsuit, like the Tarkhan gas mask.
 
 - type: entity
-  parent: [ ClothingShoesBootsMagAdv, BaseFactionGearPDVT2 ]
+  parent: [ ClothingShoesBootsMagAdv, BaseFactionGearPDVT2, BaseJetpack ]
   id: ClothingShoesBootsMagTarkhan
   name: Tarkhan magboots
-  description: Advanced magboots repainted for the Tarkhans in the colours of the CV-280 'Basilisk' hardsuit. They do not slow down their wearer.
+  description: Advanced magboots repainted for the Tarkhans in the colours of the CV-280 'Basilisk' hardsuit. They do not slow down their wearer and have integrated thrusters. It can hold 25 L of gas.
   components:
   - type: Sprite
     sprite: _LuaM/Clothing/Shoes/Boots/magboots-tarkhan.rsi
     state: icon
   - type: Clothing
     sprite: _LuaM/Clothing/Shoes/Boots/magboots-tarkhan.rsi
+    quickEquip: true
+  - type: Item
+    sprite: null # the boots in hand, not the jetpack of the parent
+    size: Normal
+  - type: ActivatableUI
+    key: enum.SharedGasTankUiKey.Key
+    verbOnly: true
+  - type: GasTank
+    outputPressure: 42.6
+    air:
+      # An hour of thrust
+      volume: 25
+      temperature: 293.15
+      moles:
+        Oxygen: 5.128447625
+        Nitrogen: 5.128447625
 
 - type: entity
   parent: ClothingHandsGlovesTacticalCombatBlack

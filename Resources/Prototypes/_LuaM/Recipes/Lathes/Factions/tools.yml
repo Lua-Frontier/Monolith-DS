@@ -1,0 +1,84 @@
+# Faction tools and gas masks.
+
+- type: latheRecipe
+  id: JawsOfLifePDVRecipe
+  parent: JawsOfLifeRogue
+  result: JawsOfLifePDV
+
+- type: latheRecipe
+  id: PowerDrillPDVRecipe
+  parent: PowerDrill
+  categories: [ Tools, FactionEquipment ]
+  result: PowerDrillPDV
+
+- type: latheRecipe
+  id: WelderExperimentalPDVRecipe
+  parent: WelderExperimental
+  categories: [ Tools, FactionEquipment ]
+  result: WelderExperimentalPDVEmpty
+
+- type: latheRecipe
+  id: JawsOfLifeTSFRecipe
+  parent: JawsOfLifeRogue
+  result: JawsOfLifeTSF
+
+- type: latheRecipe
+  id: PowerDrillTSFRecipe
+  parent: PowerDrill
+  categories: [ Tools, FactionEquipment ]
+  result: PowerDrillTSF
+
+- type: latheRecipe
+  id: WelderExperimentalTSFRecipe
+  parent: WelderExperimental
+  categories: [ Tools, FactionEquipment ]
+  result: WelderExperimentalTSFEmpty
+
+- type: latheRecipe
+  id: ClothingMaskGasTSFRecipe
+  parent: ClothingMaskGasSyndicateRogue
+  result: ClothingMaskGasNfsd
+
+- type: latheRecipe
+  id: JawsOfLifeViperRecipe
+  parent: JawsOfLifeRogue
+  result: JawsOfLifeViper
+
+- type: latheRecipe
+  id: PowerDrillViperRecipe
+  parent: PowerDrill
+  categories: [ Tools, FactionEquipment ]
+  result: PowerDrillViper
+
+- type: latheRecipe
+  id: WelderExperimentalViperRecipe
+  parent: WelderExperimental
+  categories: [ Tools, FactionEquipment ]
+  result: WelderExperimentalViperEmpty
+
+- type: latheRecipe
+  id: ClothingMaskGasViperRecipe
+  parent: ClothingMaskGasSyndicateRogue
+  result: ClothingMaskGasViper
+
+- type: latheRecipe
+  id: JawsOfLifeColossusRecipe
+  parent: JawsOfLifeRogue
+  result: JawsOfLifeColossus
+
+- type: latheRecipe
+  id: PowerDrillColossusRecipe
+  parent: PowerDrill
+  categories: [ Tools, FactionEquipment ]
+  result: PowerDrillColossus
+
+- type: latheRecipe
+  id: WelderExperimentalColossusRecipe
+  parent: WelderExperimental
+  categories: [ Tools, FactionEquipment ]
+  result: WelderExperimentalColossusEmpty
+
+- type: latheRecipe
+  id: ClothingMaskGasColossusRecipe
+  parent: ClothingMaskGasSyndicateRogue
+  result: ClothingMaskGasColossus

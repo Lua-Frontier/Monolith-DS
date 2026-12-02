@@ -1,8 +1,6 @@
 ﻿roadmap-item-ui-unification = Приведение UI к общей схеме
 roadmap-item-mc-updates-part-one = Новинки для МЦ. Часть 1
 roadmap-item-mmc-updates = Новинки для ММС
-roadmap-item-vg-updates = Новинки для VG
-roadmap-item-sbkc-updates = Новинки для СБКЦ
 roadmap-item-bratva-pirates = Пираты «Пайчек Братвы»
 roadmap-item-planets = Планеты
 roadmap-item-optimization = Оптимизация
@@ -16,3 +14,6 @@ roadmap-item-fauna-ai = Продвинутый ИИ фауны
 roadmap-item-economy = Попытка переработать экономику
 roadmap-item-blueprint-resave = Система обновления чертежей
 roadmap-item-ship-repair = Система починки корабля
+roadmap-item-sbkc-redesign = Редизайн СБКЦ
+roadmap-item-vanguard-redesign = Редизайн Авангарда
+roadmap-item-vg-redesign = Редизайн VG

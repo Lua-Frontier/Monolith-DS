@@ -3,7 +3,7 @@
   price: 450 # LuaM
   storage:
     back:
-    - ClothingMaskGasSecurity
+    - ClothingMaskGasPDV # LuaM: ClothingMaskGasSecurity > ClothingMaskGasPDV
 
 - type: loadout
   id: PDVGaiter

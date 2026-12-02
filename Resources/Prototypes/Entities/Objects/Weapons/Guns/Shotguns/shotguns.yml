@@ -105,7 +105,7 @@
     effect: MuzzleSmoke
     inheritAngle: true
   - type: Sprite
-    sprite: Objects/Weapons/Guns/Shotguns/bulldog.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/bulldog_pdv.rsi # LuaM: bulldog.rsi > bulldog_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -116,7 +116,7 @@
     shape: # LuaM: 4x2 > 4x3
     - 0,0,3,2
   - type: Clothing
-    sprite: Objects/Weapons/Guns/Shotguns/bulldog.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/bulldog_pdv.rsi # LuaM: bulldog.rsi > bulldog_pdv.rsi, the CV-32 colours
     quickEquip: false
     slots:
     - Back

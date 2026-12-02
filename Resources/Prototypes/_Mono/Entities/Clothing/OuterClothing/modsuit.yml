@@ -62,7 +62,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/OuterClothing/Modsuits/rogue.rsi
+    sprite: _LuaM/Clothing/OuterClothing/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
   - type: ExplosionResistance
     damageCoefficient: 0.45
   - type: StaminaDamageResistance

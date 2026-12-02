@@ -25,6 +25,9 @@
   recipeUnlocks:
   - ClothingOuterHardsuitPDVMedic # LuaM
   - ClothingShoesBootsMagSyndieRogue
+  - ClothingShoesBootsMagAdvPDVRecipe # LuaM
+  - JetpackPDVRecipe # LuaM
+  - JetpackVoidPDVRecipe # LuaM
   - ClothingMaskGasSyndicateRogue
   - MechIFFPDV
   technologyPrerequisites:

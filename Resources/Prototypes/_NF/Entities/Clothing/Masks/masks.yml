@@ -55,15 +55,16 @@
     - PetWearable
     
 - type: entity
-  parent: ClothingMaskGasSecurity
+  parent: ClothingMaskGasSwat # LuaM: ClothingMaskGasSecurity > ClothingMaskGasSwat, covers the whole head
   id: ClothingMaskGasNfsd
   name: TSFMC gas mask
   description: A standard issue TSFMC gas mask.
   components:
   - type: Sprite
-    sprite: _NF/Clothing/Mask/nfsd.rsi
+    sprite: _LuaM/Clothing/Mask/gastsf.rsi # LuaM: _NF/Clothing/Mask/nfsd.rsi > gastsf.rsi, the M86 colours
   - type: Clothing
-    sprite: _NF/Clothing/Mask/nfsd.rsi
+    sprite: _LuaM/Clothing/Mask/gastsf.rsi # LuaM: _NF/Clothing/Mask/nfsd.rsi > gastsf.rsi, the M86 colours
+  - type: EyeProtection # LuaM: like the other faction masks
   - type: CatWearable
   - type: Tag
     tags:

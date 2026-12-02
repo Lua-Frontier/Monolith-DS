@@ -6,11 +6,11 @@
   suffix: Empty
   components:
   - type: Item
-    sprite: _NF/Objects/Tanks/Jetpacks/nfsd.rsi
+    sprite: _LuaM/Objects/Tanks/Jetpacks/tsf.rsi # LuaM: _NF/Objects/Tanks/Jetpacks/nfsd.rsi > tsf.rsi, the M86 colours
   - type: Sprite
-    sprite: _NF/Objects/Tanks/Jetpacks/nfsd.rsi
+    sprite: _LuaM/Objects/Tanks/Jetpacks/tsf.rsi # LuaM: _NF/Objects/Tanks/Jetpacks/nfsd.rsi > tsf.rsi, the M86 colours
   - type: Clothing
-    sprite: _NF/Objects/Tanks/Jetpacks/nfsd.rsi
+    sprite: _LuaM/Objects/Tanks/Jetpacks/tsf.rsi # LuaM: _NF/Objects/Tanks/Jetpacks/nfsd.rsi > tsf.rsi, the M86 colours
 
 #Filled security
 - type: entity
@@ -20,8 +20,8 @@
   suffix: Filled
   components:
   - type: Item
-    sprite: _NF/Objects/Tanks/Jetpacks/nfsd.rsi
+    sprite: _LuaM/Objects/Tanks/Jetpacks/tsf.rsi # LuaM: _NF/Objects/Tanks/Jetpacks/nfsd.rsi > tsf.rsi, the M86 colours
   - type: Sprite
-    sprite: _NF/Objects/Tanks/Jetpacks/nfsd.rsi
+    sprite: _LuaM/Objects/Tanks/Jetpacks/tsf.rsi # LuaM: _NF/Objects/Tanks/Jetpacks/nfsd.rsi > tsf.rsi, the M86 colours
   - type: Clothing
-    sprite: _NF/Objects/Tanks/Jetpacks/nfsd.rsi
+    sprite: _LuaM/Objects/Tanks/Jetpacks/tsf.rsi # LuaM: _NF/Objects/Tanks/Jetpacks/nfsd.rsi > tsf.rsi, the M86 colours

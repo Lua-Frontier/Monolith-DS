@@ -53,5 +53,5 @@ public sealed partial class JetpackComponent : Component
     [DataField]
     public float FlightSettleGain = 2f;
 
-    public bool IsZMoving = true;
+    public bool IsZMoving; // LuaM: true > false, only z-flight sets it, so in open space the climb cost never went away
 }

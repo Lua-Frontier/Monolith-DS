@@ -1,0 +1,9 @@
+- type: latheRecipe
+  id: EnergySwordPDVRecipe
+  parent: EnergySwordRogue
+  result: EnergySwordPDV
+
+- type: latheRecipe
+  id: TelescopicShieldPDVRecipe
+  parent: TelescopicShield
+  result: TelescopicShieldPDV

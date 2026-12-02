@@ -8,6 +8,10 @@
   cost: 20000
   recipeUnlocks:
   - ClothingHeadHardsuitM92
+  - ClothingShoesBootsMagAdvColossusRecipe
+  - JetpackColossusRecipe
+  - JetpackVoidColossusRecipe
+  - ClothingMaskGasColossusRecipe
   technologyPrerequisites:
   - ColossusDefensiveSystems
   position: 8, 6
@@ -126,4 +130,7 @@
   - PortableFlasher
   - MagazineAsmgtUniversal9x19mmRubber
   - ASMGTUniversallyHostile
+  - JawsOfLifeColossusRecipe
+  - PowerDrillColossusRecipe
+  - WelderExperimentalColossusRecipe
   position: 7, 7

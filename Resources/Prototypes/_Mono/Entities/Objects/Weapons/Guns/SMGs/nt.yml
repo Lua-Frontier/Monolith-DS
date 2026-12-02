@@ -15,6 +15,9 @@
       map: ["enum.GunVisualLayers.Mag"]
     - map: ["barrelAttachment"]
     - map: ["opticAttachment"]
+  - type: Item
+    shape: # 4x2 > 4x3
+    - 0,0,3,2
   - type: Clothing
     sprite: _Mono/Objects/Weapons/Guns/SMGs/ntsf_hclm_45.rsi
   - type: GunWieldBonus

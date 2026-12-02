@@ -1,0 +1,11 @@
+# The printed China Lake can't be turned in by the PDV for doubloons.
+- type: entity
+  parent: WeaponLauncherChinaLake
+  id: WeaponLauncherChinaLakePDV
+  suffix: PDV
+  components:
+  - type: Contraband
+    severity: FactionGear3
+    allowedDepartments: [ Antag ]
+    turnInValues:
+      FederationMilitaryCredit: 45

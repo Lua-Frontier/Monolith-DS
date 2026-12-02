@@ -246,7 +246,7 @@
   name:  uplink-security-jetpack-name
   description: uplink-security-jetpack-desc
   productEntity: JetpackNfsdFilled
-  icon: { sprite: _NF/Objects/Tanks/Jetpacks/nfsd.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Tanks/Jetpacks/tsf.rsi, state: icon } # LuaM: _NF/Objects/Tanks/Jetpacks/nfsd.rsi > tsf.rsi
   cost:
     FederationMilitaryCredit: 5
   categories:
@@ -261,8 +261,8 @@
   id: UplinkSecurityMagboots
   name:  uplink-security-magboots-name
   description: uplink-security-magboots-desc
-  productEntity: ClothingShoesBootsMagSecurityFilled # Mono
-  icon: { sprite: _NF/Clothing/Shoes/Boots/magboots-security.rsi, state: icon }
+  productEntity: ClothingShoesBootsMagNfsdFilled # LuaM: ClothingShoesBootsMagSecurityFilled > ClothingShoesBootsMagNfsdFilled
+  icon: { sprite: _LuaM/Clothing/Shoes/Boots/magboots-tsf.rsi, state: icon } # LuaM: magboots-security > magboots-tsf
   cost:
     FederationMilitaryCredit: 5
   categories:

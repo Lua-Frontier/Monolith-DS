@@ -184,6 +184,10 @@
   - type: TechnologyDisk
     recipes:
     - ClothingShoesBootsSpeed
+    - ClothingShoesBootsSpeedPDVRecipe # LuaM: only the PDV techfab can print it
+    - ClothingShoesBootsSpeedTSFRecipe # LuaM: only the TSFMC techfab can print it
+    - ClothingShoesBootsSpeedViperRecipe # LuaM: only the USSP and Viper Group lathes can print it
+    - ClothingShoesBootsSpeedColossusRecipe # LuaM: only the Colossus security techfab can print it
 
 - type: entity
   parent: TechDiskBase

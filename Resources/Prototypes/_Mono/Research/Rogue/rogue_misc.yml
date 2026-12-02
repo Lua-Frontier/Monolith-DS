@@ -49,12 +49,16 @@
 - type: technology
   id: RogueJaws
   name: research-technology-rogue-jaws
-  entityIcon: SyndicateJawsOfLife # LuaM: JawsOfLife > SyndicateJawsOfLife
+  entityIcon: JawsOfLifePDV # LuaM: JawsOfLife > JawsOfLifePDV
   discipline: RogueEquipment # LuaM RogueGear > RogueEquipment
   tier: 1
   cost: 10000
   recipeUnlocks:
-  - JawsOfLifeRogue
+  # LuaM-start: JawsOfLifeRogue > the PDV tools
+  - JawsOfLifePDVRecipe
+  - PowerDrillPDVRecipe
+  - WelderExperimentalPDVRecipe
+  # LuaM-end
   # - NaniteApplicatorSyndicate # Commented by LuaM
   technologyPrerequisites:
   - UniversalMaterialResearchT1

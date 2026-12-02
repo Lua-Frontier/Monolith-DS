@@ -52,10 +52,10 @@
   name: TSFMC magboots
   components:
   - type: Sprite
-    sprite: _NF/Clothing/Shoes/Boots/magboots-nfsd.rsi
+    sprite: _LuaM/Clothing/Shoes/Boots/magboots-tsf.rsi # LuaM: _NF/Clothing/Shoes/Boots/magboots-nfsd.rsi > magboots-tsf.rsi, the M86 colours
     state: icon
   - type: Clothing
-    sprite: _NF/Clothing/Shoes/Boots/magboots-nfsd.rsi
+    sprite: _LuaM/Clothing/Shoes/Boots/magboots-tsf.rsi # LuaM: _NF/Clothing/Shoes/Boots/magboots-nfsd.rsi > magboots-tsf.rsi, the M86 colours
   - type: Magboots
     magbootsAlert: MagbootsNfsd
 #  - type: ClothingSpeedModifier
