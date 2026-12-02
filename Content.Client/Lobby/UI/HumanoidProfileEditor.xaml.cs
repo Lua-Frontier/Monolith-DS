@@ -1821,7 +1821,21 @@ namespace Content.Client.Lobby.UI
             UpdateSexControls(); // update sex for new species
             UpdateTTSVoicesControls(); // Corvax-TTS
             UpdateSpeciesGuidebookIcon();
+            ClampSizeToSpecies(); // LuaM
             ReloadPreview();
+        }
+
+        // LuaM: keep height/width inside the species limits when switching species
+        private void ClampSizeToSpecies()
+        {
+            if (Profile == null || !_prototypeManager.TryIndex<SpeciesPrototype>(Profile.Species, out var species))
+                return;
+
+            var height = Math.Clamp(Profile.Appearance.Height, species.MinHeight, species.MaxHeight);
+            var width = Math.Clamp(Profile.Appearance.Width, species.MinWidth, species.MaxWidth);
+            Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithHeight(height).WithWidth(width));
+            UpdateHeightControls();
+            UpdateWidthControls();
         }
 
         private void EnforceSpeciesTraitRestrictions()
@@ -2138,6 +2152,11 @@ namespace Content.Client.Lobby.UI
         private void UpdateHeightControls()
         {
             if (Profile == null) return;
+            if (_prototypeManager.TryIndex<SpeciesPrototype>(Profile.Species, out var species)) // LuaM
+            {
+                HeightSlider.MinValue = species.MinHeight;
+                HeightSlider.MaxValue = species.MaxHeight;
+            }
             _height = Profile.Appearance.Height;
             HeightSlider.Value = _height;
             UpdateHeightLabel();
@@ -2146,6 +2165,11 @@ namespace Content.Client.Lobby.UI
         private void UpdateWidthControls()
         {
             if (Profile == null) return;
+            if (_prototypeManager.TryIndex<SpeciesPrototype>(Profile.Species, out var species)) // LuaM
+            {
+                WidthSlider.MinValue = species.MinWidth;
+                WidthSlider.MaxValue = species.MaxWidth;
+            }
             _width = Profile.Appearance.Width;
             WidthSlider.Value = _width;
             UpdateWidthLabel();

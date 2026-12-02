@@ -1,0 +1,49 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'chat-phrases-window-title'}"
+                      MinSize="720 600"
+                      SetSize="760 640">
+    <BoxContainer Orientation="Horizontal" Margin="8" SeparationOverride="8">
+        <BoxContainer Orientation="Vertical" MinWidth="240" SeparationOverride="4">
+            <ItemList Name="PhraseList" VerticalExpand="True" />
+            <Label Name="CountLabel" StyleClasses="LabelSubText" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <Button Name="AddButton" Text="{Loc 'chat-phrases-add'}" HorizontalExpand="True" />
+                <Button Name="DeleteButton" Text="{Loc 'chat-phrases-delete'}" HorizontalExpand="True" />
+                <Button Name="UpButton" Text="▲" ToolTip="{Loc 'chat-phrases-up'}" />
+                <Button Name="DownButton" Text="▼" ToolTip="{Loc 'chat-phrases-down'}" />
+            </BoxContainer>
+        </BoxContainer>
+        <BoxContainer Name="Editor" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+            <Label Text="{Loc 'chat-phrases-name'}" />
+            <LineEdit Name="NameEdit" PlaceHolder="{Loc 'chat-phrases-name-placeholder'}" />
+            <Label Text="{Loc 'chat-phrases-text'}" />
+            <PanelContainer StyleClasses="BackgroundDark" MinHeight="72">
+                <TextEdit Name="TextInput" MinHeight="72" HorizontalExpand="True" />
+            </PanelContainer>
+            <RichTextLabel Name="RadioHint" Visible="False" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                    <Label Text="{Loc 'chat-phrases-target'}" />
+                    <OptionButton Name="TargetSelector" />
+                </BoxContainer>
+                <BoxContainer Name="ChannelBox" Orientation="Vertical" HorizontalExpand="True">
+                    <Label Text="{Loc 'chat-phrases-channel'}" />
+                    <OptionButton Name="ChannelSelector" />
+                </BoxContainer>
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                <Label Text="{Loc 'chat-phrases-key'}" />
+                <Button Name="KeyButton" MinWidth="180" />
+                <Button Name="KeyClearButton" Text="×" ToolTip="{Loc 'chat-phrases-key-clear'}" />
+            </BoxContainer>
+            <RichTextLabel Name="KeyWarning" Visible="False" />
+            <Label Text="{Loc 'chat-phrases-icon'}" />
+            <ScrollContainer VerticalExpand="True" HScrollEnabled="False" MinHeight="110">
+                <GridContainer Name="IconGrid" Columns="9" />
+            </ScrollContainer>
+            <Label Name="ErrorLabel" FontColorOverride="#FF5555" />
+            <Button Name="SaveButton" Text="{Loc 'chat-phrases-save'}" HorizontalAlignment="Right" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

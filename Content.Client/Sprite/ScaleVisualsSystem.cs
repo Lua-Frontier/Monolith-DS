@@ -24,7 +24,7 @@ public sealed partial class ScaleVisualsSystem : SharedScaleVisualsSystem
         ent.Comp.OriginalScale ??= args.Sprite.Scale;
 
         var vecScale = (Vector2)scale;
-        _sprite.SetScale((ent.Owner, args.Sprite), vecScale);
+        _sprite.SetScale((ent.Owner, args.Sprite), vecScale * ent.Comp.OriginalScale.Value); // LuaM: keep prototype scale (dwarfs)
     }
 
     // revert to the original scale
