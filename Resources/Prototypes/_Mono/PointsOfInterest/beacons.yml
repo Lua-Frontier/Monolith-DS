@@ -7,6 +7,11 @@
   posX: 5056
   posY: 4480
   spawnGroup: Required
+  # LuaM-start: Helios, Halcyon and Camelot never spawn closer than 5 km to the edge of the cluster (960 + 5000)
+  keepOutGroup: FactionBases
+  keepOutCenter: 5120, 4544
+  keepOutRadius: 5960
+  # LuaM-end
   gridPath: /Maps/_Mono/POI/beaconstation_a.yml
   addComponents:
   - type: IFF
@@ -41,6 +46,11 @@
   posX: 9088
   posY: -7552
   spawnGroup: Required
+  # LuaM-start: Helios, Halcyon and Camelot never spawn closer than 5 km to the edge of the cluster (2112 + 5000)
+  keepOutGroup: FactionBases
+  keepOutCenter: 9024, -7488
+  keepOutRadius: 7112
+  # LuaM-end
   gridPath: /Maps/_Mono/POI/beaconstation_wilds.yml
   addComponents:
   - type: IFF

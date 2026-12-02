@@ -239,6 +239,13 @@ public sealed partial class DebrisFeaturePlacerSystem : BaseWorldSystem
                 }
             }
 
+            // LuaM-start
+            var attemptEv = new PlaceDebrisAttemptEvent(coords, debrisFeatureEv.DebrisProto);
+            RaiseLocalEvent(uid, ref attemptEv);
+            if (attemptEv.Cancelled)
+                continue;
+            // LuaM-end
+
             var ent = Spawn(debrisFeatureEv.DebrisProto, coords);
             component.OwnedDebris.Add(point, ent);
 
@@ -302,4 +309,12 @@ public record struct PrePlaceDebrisFeatureEvent(EntityCoordinates Coords, Entity
 [PublicAPI]
 public record struct TryGetPlaceableDebrisFeatureEvent(EntityCoordinates Coords, EntityUid Chunk,
     string? DebrisProto = null);
+
+// LuaM-start
+/// <summary>
+///     Fired directed on the debris feature placer controller when the debris piece is already selected, right before it spawns.
+/// </summary>
+[ByRefEvent]
+public record struct PlaceDebrisAttemptEvent(EntityCoordinates Coords, string DebrisProto, bool Cancelled = false);
+// LuaM-end
 

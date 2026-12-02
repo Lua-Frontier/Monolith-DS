@@ -1,3 +1,4 @@
+using System.Numerics; // LuaM
 using Content.Server.GameTicking.Presets;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
@@ -83,6 +84,25 @@ public sealed partial class PointOfInterestPrototype : IPrototype, IInheritingPr
     /// </summary>
     [DataField]
     public float SeparationDistance { get; private set; } = 0f;
+
+    /// <summary>
+    ///     LuaM: POIs of this separation group never spawn within <see cref="KeepOutRadius"/> of <see cref="KeepOutCenter"/>,
+    ///     no matter which of the POIs spawns first.
+    /// </summary>
+    [DataField]
+    public string? KeepOutGroup { get; private set; }
+
+    /// <summary>
+    ///     LuaM: absolute map position of the center of the area closed for <see cref="KeepOutGroup"/>.
+    /// </summary>
+    [DataField]
+    public Vector2 KeepOutCenter { get; private set; }
+
+    /// <summary>
+    ///     LuaM: radius in meters of the area closed for <see cref="KeepOutGroup"/>.
+    /// </summary>
+    [DataField]
+    public float KeepOutRadius { get; private set; }
     // LuaM-end
 
     /// <summary>
