@@ -1487,7 +1487,7 @@ entities:
     - type: Transform
       pos: -2.5,-18.5
       parent: 1
-- proto: BlastDoor
+- proto: BlastDoorPlastitanium
   entities:
   - uid: 177
     components:

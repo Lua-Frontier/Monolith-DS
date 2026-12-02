@@ -5,7 +5,7 @@
   description: Naval designation Type-32D Guided Missile Corvette. Equipped with 4 heavy frontal facing Paladin AShM pods, and 2 light PD guns.
   locName: vessel-mercury-name # LuaM
   locDescription: vessel-mercury-desc # LuaM
-  price: 216000 # LuaM: 500000 > 216000, appraised at ~187636
+  price: 226300 # LuaM: 500000 > 216000 > 216200 > 226300, blast doors, capital walls, appraised at ~196436
   purchasable: false # voucher only - T2
   category: Medium
   group: Security

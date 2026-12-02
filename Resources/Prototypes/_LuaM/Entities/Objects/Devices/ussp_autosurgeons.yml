@@ -34,7 +34,7 @@
   parent: BaseAutosurgeon
   id: AutosurgeonDermalArmorHeavyUSSP
   name: USSP autosurgeon (ultra-durable armor plate base)
-  description: Puts a heavy USSP armor plate base under the skin. Every 20 seconds it fully stops one bullet, but you are 10% slower.
+  description: Puts a heavy USSP armor plate base under the skin. Every 5 seconds it fully stops one bullet, but you are 10% slower.
   components:
   - type: AutoSurgeon
     targetBodyPart: Torso

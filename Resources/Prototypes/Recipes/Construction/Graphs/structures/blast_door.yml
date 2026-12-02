@@ -82,6 +82,17 @@
           steps:
             - tool: Anchoring
               doAfter: 2
+        # LuaM-start: plastitanium blast door, plated like the plastitanium wall
+        - to: plastitaniumBlastdoor
+          conditions:
+            - !type:EntityAnchored {}
+          steps:
+            - material: Plastitanium
+              amount: 4
+              doAfter: 2
+            - tool: Anchoring
+              doAfter: 2
+        # LuaM-end
         - to: frame2
           conditions:
             - !type:EntityAnchored {}
@@ -107,3 +118,16 @@
           steps:
             - tool: Anchoring
               doAfter: 2
+
+    # LuaM-start: the plating is lost on teardown, like the plastitanium wall's
+    - node: plastitaniumBlastdoor
+      entity: BlastDoorPlastitaniumOpen
+      edges:
+        - to: frame4
+          conditions:
+            - !type:DoorWelded
+              welded: true
+          steps:
+            - tool: Anchoring
+              doAfter: 2
+    # LuaM-end

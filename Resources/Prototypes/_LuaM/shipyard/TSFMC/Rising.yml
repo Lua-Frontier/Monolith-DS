@@ -6,7 +6,7 @@
   name: vessel-rising-name
   description: vessel-rising-desc
   limit: 1
-  price: 434000 # appraised at ~377375
+  price: 490700 # LuaM: 434000 > 435000 > 490700, blast doors, capital walls, appraised at ~426590
   purchasable: false # voucher only
   category: Large
   group: Security

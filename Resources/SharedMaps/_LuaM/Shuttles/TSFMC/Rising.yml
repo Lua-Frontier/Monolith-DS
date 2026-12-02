@@ -2225,7 +2225,7 @@ entities:
     - type: Transform
       pos: 2.5,14.5
       parent: 1
-- proto: BlastDoor
+- proto: BlastDoorPlastitaniumCapital
   entities:
   - uid: 81
     components:
@@ -2247,7 +2247,7 @@ entities:
     - type: Transform
       pos: -6.5,10.5
       parent: 1
-- proto: BlastDoorOpen
+- proto: BlastDoorPlastitaniumCapitalOpen
   entities:
   - uid: 419
     components:

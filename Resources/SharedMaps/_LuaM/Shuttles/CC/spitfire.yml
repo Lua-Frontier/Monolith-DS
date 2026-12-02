@@ -254,7 +254,7 @@ entities:
       anchored: True
     - type: Physics
       bodyType: Static
-- proto: AirlockSecurityLocked
+- proto: AirlockColossusSecurityLocked
   entities:
   - uid: 100
     components:
@@ -1427,6 +1427,9 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 1.5,-1.5
+    - type: AccessReader
+      access:
+      - - ColossusSecurity
 - proto: TableReinforced
   entities:
   - uid: 106

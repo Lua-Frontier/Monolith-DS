@@ -1,0 +1,164 @@
+# Plastitanium blast doors: durability matches the resolved stats of WallPlastitanium, WallPlastitaniumCapital
+# and WallPlastitaniumOutpost. Their first parent wins on conflicting fields, so the plastitanium wall keeps
+# StructuralMetallicStrong and armor 3 from WallPlastitaniumIndestructible / BaseWall, not the tier's values.
+
+- type: entity
+  parent: BlastDoor
+  id: BlastDoorPlastitanium
+  name: plastitanium blast door
+  description: A blast door plated with plastitanium. Holds as well as a plastitanium wall.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Structures/Doors/Shutters/plastitanium_blastdoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 9000 # same as the plastitanium wall, no ram-meta
+        mask:
+        - FullTileMask
+        layer:
+        - AirlockLayer
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallicStrong
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 3500 # the plastitanium wall falls apart into a girder at 3500
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+  - type: ArmorThickness
+    thickness: 3
+    canBePierced: false
+  - type: ShipRepairable
+    repairTime: 5
+    repairCost: 8
+  - type: StaticPrice
+    price: 330
+  # Capital and station doors inherit this node: they can be torn down to a frame, but have no recipe of their own
+  - type: Construction
+    graph: BlastDoor
+    node: plastitaniumBlastdoor
+    containers:
+    - board
+
+- type: entity
+  parent: BlastDoorPlastitanium
+  id: BlastDoorPlastitaniumOpen
+  suffix: Open
+  components:
+  - type: Door
+    state: Open
+  - type: Occluder
+    enabled: false
+  - type: Physics
+    canCollide: false
+  - type: Airtight
+    airBlocked: false
+  - type: RadiationBlocker
+    enabled: false
+
+- type: entity
+  parent: BlastDoorPlastitanium
+  id: BlastDoorPlastitaniumCapital
+  name: capital blast door
+  description: A blast door plated with riveted capital-grade plastitanium. Holds as well as a reinforced plastitanium wall.
+  suffix: CAPITAL ONLY
+  components:
+  - type: Sprite
+    sprite: _LuaM/Structures/Doors/Shutters/plastitanium_capital_blastdoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: WallDefense3
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 13300 # the reinforced plastitanium wall falls apart into a girder at 13300
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+  - type: ArmorThickness
+    thickness: 15
+    canBePierced: false
+  - type: ShipRepairable
+    repairTime: 10
+    repairCost: 12
+  - type: StaticPrice
+    price: 380
+
+- type: entity
+  parent: BlastDoorPlastitaniumCapital
+  id: BlastDoorPlastitaniumCapitalOpen
+  suffix: Open, CAPITAL ONLY
+  components:
+  - type: Door
+    state: Open
+  - type: Occluder
+    enabled: false
+  - type: Physics
+    canCollide: false
+  - type: Airtight
+    airBlocked: false
+  - type: RadiationBlocker
+    enabled: false
+
+- type: entity
+  parent: BlastDoorPlastitanium
+  id: BlastDoorPlastitaniumStation
+  name: station blast door
+  description: A heavy station blast door plated with plastitanium. Holds as well as an outpost plastitanium wall.
+  suffix: OUTPOST ONLY
+  components:
+  - type: Sprite
+    sprite: _LuaM/Structures/Doors/Shutters/plastitanium_station_blastdoor.rsi
+    layers:
+    - state: closed
+      map: ["enum.DoorVisualLayers.Base"]
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 30000 # the outpost plastitanium wall falls apart into a girder at 30000
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+  - type: ShipRepairable
+    repairTime: 12
+    repairCost: 30
+
+- type: entity
+  parent: BlastDoorPlastitaniumStation
+  id: BlastDoorPlastitaniumStationOpen
+  suffix: Open, OUTPOST ONLY
+  components:
+  - type: Door
+    state: Open
+  - type: Occluder
+    enabled: false
+  - type: Physics
+    canCollide: false
+  - type: Airtight
+    airBlocked: false
+  - type: RadiationBlocker
+    enabled: false

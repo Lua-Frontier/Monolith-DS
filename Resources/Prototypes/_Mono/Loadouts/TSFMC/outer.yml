@@ -12,4 +12,4 @@
 - type: loadout
   id: TsfmcClothingOuterHardsuitColonel
   equipment:
-    outerClothing: ClothingOuterHardsuitNfsdSheriff
+    outerClothing: ClothingOuterHardsuitM86 # LuaM: ClothingOuterHardsuitNfsdSheriff > ClothingOuterHardsuitM86, the M-94 comes in the station uplink set

@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 08/25/2026 22:27:38
-  entityCount: 10102
+  entityCount: 10101
 maps: []
 grids:
 - 1
@@ -11557,7 +11557,7 @@ entities:
     - type: Transform
       pos: 26.5,-10.5
       parent: 1
-- proto: BlastDoor
+- proto: BlastDoorPlastitaniumStation
   entities:
   - uid: 1248
     components:
@@ -11613,7 +11613,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: -5.5,-42.5
       parent: 1
-- proto: BlastDoorOpen
+- proto: BlastDoorPlastitaniumStationOpen
   entities:
   - uid: 1257
     components:
@@ -46622,8 +46622,7 @@ entities:
         entity_storage: !type:Container
           showEnts: False
           occludes: True
-          ents:
-          - 6976
+          ents: []
         paper_label: !type:ContainerSlot
           showEnts: False
           occludes: True
@@ -65101,21 +65100,6 @@ entities:
     - type: Transform
       pos: -0.4850092,-7.5953507
       parent: 1
-- proto: WeaponEnergyGunFrost
-  entities:
-  - uid: 6976
-    components:
-    - type: Transform
-      parent: 6975
-    - type: EnergyGun
-      currentFireMode:
-        state: ""
-        name: disable
-        fireCost: 75
-        proto: BulletDisabler
-    - type: Physics
-      canCollide: False
-    - type: InsideEntityStorage
 - proto: WeaponEnergyRevolver
   entities:
   - uid: 9922

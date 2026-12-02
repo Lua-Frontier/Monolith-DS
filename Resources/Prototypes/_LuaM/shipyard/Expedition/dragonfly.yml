@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: vessel-dragonfly-name
   description: vessel-dragonfly-desc
-  price: 118000 # appraised at ~102364
+  price: 118800 # LuaM: 118000 > 118800, capital walls, appraised at ~103034
   category: Medium
   group: Expedition
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Expedition/dragonfly.yml

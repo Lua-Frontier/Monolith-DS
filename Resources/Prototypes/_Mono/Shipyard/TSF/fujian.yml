@@ -9,7 +9,7 @@
   locDescription: vessel-fujian-desc # LuaM
   limit: 2
   hyperwarLimit: 0 # For lag and balance reasons, but mostly lag.
-  price: 249000 # LuaM: 500000 > 249000, appraised at ~215837
+  price: 308200 # LuaM: 500000 > 249000 > 249200 > 308200, blast doors, capital walls, appraised at ~267092
   category: Large
   purchasable: false # voucher only - T2
   group: Security

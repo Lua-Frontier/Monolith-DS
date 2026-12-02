@@ -38,6 +38,15 @@
       board: [ DoorElectronicsColossusSecurity ]
 
 - type: entity
+  parent: PlasmaWindoorSecureSecurityLocked
+  id: PlasmaWindoorSecureColossusSecurityLocked
+  suffix: Colossus Security, Locked, Plasma
+  components:
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronicsColossusSecurity ]
+
+- type: entity
   parent: AirlockCommandLocked
   id: AirlockColossusCommandLocked
   suffix: Colossus Command, Locked

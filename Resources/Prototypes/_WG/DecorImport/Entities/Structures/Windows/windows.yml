@@ -12,6 +12,7 @@
   - type: IconSmooth
     key: DarkPackWindow
     mode: CardinalFlags
+    additionalKeys: [] # LuaM
     base: window-
 
 - type: entity
@@ -28,4 +29,5 @@
   - type: IconSmooth
     key: DarkPackWindow
     mode: CardinalFlags
+    additionalKeys: [] # LuaM
     base: reinforced_window-

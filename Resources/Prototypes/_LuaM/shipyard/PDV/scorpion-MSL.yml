@@ -6,7 +6,7 @@
   name: vessel-scorpionMSL-name
   description: vessel-scorpionMSL-desc
   limit: 2
-  price: 155000 # appraised at ~134491
+  price: 156900 # LuaM: 155000 > 156900, capital walls, appraised at ~136131
   purchasable: false # voucher only
   category: Medium
   group: BlackMarket

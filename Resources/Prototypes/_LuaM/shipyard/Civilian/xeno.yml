@@ -4,7 +4,7 @@
   name: vessel-nmxeno-name
   description: vessel-nmxeno-desc
   limit: 2
-  price: 210000 # appraised at ~182359
+  price: 217300 # LuaM: 210000 > 210900 > 217300, blast doors, capital walls, appraised at ~188549
   purchasable: false # voucher only
   category: Large
   group: Shipyard

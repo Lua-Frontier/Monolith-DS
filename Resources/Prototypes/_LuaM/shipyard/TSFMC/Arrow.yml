@@ -6,7 +6,7 @@
   name: vessel-arrow-name
   description: vessel-arrow-desc
   limit: 1
-  price: 345000 # appraised at ~300085
+  price: 367900 # LuaM: 345000 > 345200 > 367900, blast doors, capital walls, appraised at ~319875
   purchasable: false # voucher only
   category: Large
   group: Security

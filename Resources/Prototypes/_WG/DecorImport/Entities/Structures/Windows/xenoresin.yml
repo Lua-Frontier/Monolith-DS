@@ -44,6 +44,7 @@
         acts: [ "Destruction" ]
   - type: IconSmooth
     base: xwindow
+    additionalKeys: [] # LuaM: resin keeps to the resin walls
   - type: Construction
     graph: Window
     node: reinforcedWindow

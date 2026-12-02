@@ -115,20 +115,20 @@
   parent: BaseOrganSubdermalArmor
   id: OrganDermalArmorHeavyUSSP
   name: ultra-durable armor plate base
-  description: A heavy USSP armor plate base under the skin. Every 20 seconds it fully stops one bullet, but it slows you down.
+  description: A heavy USSP armor plate base under the skin. Every 5 seconds it fully stops one bullet, but it slows you down.
   components:
   - type: Sprite
     sprite: _LuaM/Objects/Misc/heavy_armor_base.rsi
     state: icon
   - type: Organ
     onAdd:
-    - type: BulletAbsorb # fully stops one bullet, then 20 seconds to get ready again
-      cooldown: 20
+    - type: BulletAbsorb # fully stops one bullet, then 5 seconds to get ready again
+      cooldown: 5 # 20 > 5
     - type: CyberwareSpeedModifier # 10% slower while installed
       walkModifier: 0.9
       sprintModifier: 0.9
   - type: SubdermalArmor # no damage modifiers, only marks the organ for surgeries
   - type: CyberwareHumanity
-    cost: 3
+    cost: 2 # 3 > 2
   - type: StaticPrice
     price: 1500

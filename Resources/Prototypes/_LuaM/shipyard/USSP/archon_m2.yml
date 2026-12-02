@@ -4,7 +4,7 @@
   name: vessel-archon-m2-name # LuaM-locale
   description: vessel-archon-m2-desc # LuaM-locale
   limit: 2
-  price: 192000 # appraised at ~166702
+  price: 195700 # LuaM: 192000 > 195700, capital walls, appraised at ~169877
   purchasable: false # voucher only
   category: Medium
   group: Ussp

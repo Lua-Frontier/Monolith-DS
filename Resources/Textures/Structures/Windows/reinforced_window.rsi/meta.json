@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from skyrat-tg at commit https://github.com/Skyrat-SS13/Skyrat-tg/commit/f9e3b58ecd64fa061f83420689bd90bfa3a4c185",
+  "copyright": "Taken from skyrat-tg at commit https://github.com/Skyrat-SS13/Skyrat-tg/commit/f9e3b58ecd64fa061f83420689bd90bfa3a4c185. Joint posts (joint states) drawn from the window frame for Monolith-DS.",
   "size": {
     "x": 32,
     "y": 32
@@ -41,6 +41,54 @@
     {
       "name": "rwindow7",
       "directions": 4
+    },
+    {
+      "name": "jointn00"
+    },
+    {
+      "name": "jointn01"
+    },
+    {
+      "name": "jointn10"
+    },
+    {
+      "name": "jointn11"
+    },
+    {
+      "name": "jointe00"
+    },
+    {
+      "name": "jointe01"
+    },
+    {
+      "name": "jointe10"
+    },
+    {
+      "name": "jointe11"
+    },
+    {
+      "name": "joints00"
+    },
+    {
+      "name": "joints01"
+    },
+    {
+      "name": "joints10"
+    },
+    {
+      "name": "joints11"
+    },
+    {
+      "name": "jointw00"
+    },
+    {
+      "name": "jointw01"
+    },
+    {
+      "name": "jointw10"
+    },
+    {
+      "name": "jointw11"
     }
   ]
 }

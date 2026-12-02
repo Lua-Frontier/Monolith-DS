@@ -8,7 +8,7 @@
   parent: BaseVessel
   name: vessel-pacem-name
   description: vessel-pacem-desc
-  price: 110500
+  price: 110600 # LuaM: 110500 > 110600, blast doors
   purchasable: false
   category: Medium
   group: Sr

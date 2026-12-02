@@ -2880,7 +2880,7 @@ entities:
       rot: -1.5707963267948966 rad
       pos: 40.5,0.5
       parent: 1
-- proto: BlastDoor
+- proto: BlastDoorPlastitaniumStation
   entities:
   - uid: 123
     components:

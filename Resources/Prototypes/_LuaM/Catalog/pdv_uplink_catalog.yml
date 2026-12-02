@@ -63,3 +63,30 @@
     whitelist:
       tags:
       - PirateUplink
+
+# Commander's set: only at the station requisition uplink, from the third hour of the shift (restockTime), one per uplink, only for the leaders
+- type: listing
+  id: UplinkPirateCommanderSet
+  name: uplink-pirate-commander-set-name
+  description: uplink-pirate-commander-set-desc
+  productEntity: CratePdvCommanderSetFilled
+  cost:
+    Doubloon: 1000
+  restockTime: 10800 # LuaM: 3 hours into the shift; shown with a countdown until then
+  categories:
+  - UplinkPirateEquipment
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - FactionStaticUplinkPdv
+  - !type:StoreWhitelistCondition
+    whitelist:
+      components:
+      - VendingMachine
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  - !type:BuyerJobCondition
+    whitelist:
+    - PirateCaptain # commander
+    - PirateFirstMate # field commander
