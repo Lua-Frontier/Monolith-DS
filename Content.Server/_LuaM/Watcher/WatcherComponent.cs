@@ -3,6 +3,7 @@
  * Copyright (c) 2026 LuaCorp Contributors
  * See AGPLv3.txt for details.
  */
+using Robust.Shared.Audio;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 
@@ -11,6 +12,12 @@ namespace Content.Server._LuaM.Watcher;
 [RegisterComponent]
 public sealed partial class WatcherComponent : Component
 {
+    /// <summary>
+    /// Played to the victim alone when the screamer hits.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier ScareSound = new SoundPathSpecifier("/Audio/_LuaM/Mobs/Watcher/screamer.ogg");
+
     internal EntityUid? Target;
     internal ICommonSession? Player;
     internal int Sightings;

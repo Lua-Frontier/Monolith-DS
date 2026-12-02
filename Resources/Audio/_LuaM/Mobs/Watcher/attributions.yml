@@ -30,3 +30,8 @@
   license: Custom
   copyright: 'Mix of exe-scream and trans, provided by C_Quarian. Scream lowered, trans faded out, mixed by C_Quarian'
   source: 'https://github.com/CQuarian-dev'
+
+- files: ['screamer2.ogg']
+  license: Custom
+  copyright: 'Mix of get-out-meme and trans, provided by C_Quarian. Trans faded out, mixed by C_Quarian'
+  source: 'https://github.com/CQuarian-dev'

@@ -12,3 +12,7 @@ luam-watcher-hunted-8 = Вас не покидает чувство, что за
 luam-watcher-hunted-9 = Тишина вокруг становится слишком плотной.
 luam-watcher-hunted-10 = Вы не одни. Вы никогда не были одни.
 luam-watcher-aftershock = Вы падаете от бессилия.
+
+ent-LuaMWatcherAdmeme = { ent-LuaMWatcher }
+    .desc = { ent-LuaMWatcher.desc }
+    .suffix = Адмемы

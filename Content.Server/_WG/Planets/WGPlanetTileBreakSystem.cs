@@ -88,7 +88,7 @@ public sealed partial class WGPlanetTileBreakSystem : EntitySystem
                 if (natural.Value.TypeId == was.TypeId || BrokeDownTo(natural.Value, was))
                     continue;
 
-                _ground.Add((index, natural.Value));
+                _ground.Add((index, LuaMUnderFloor(index))); // LuaM
             }
 
             if (_ground.Count > 0)
@@ -133,8 +133,19 @@ public sealed partial class WGPlanetTileBreakSystem : EntitySystem
                      || !_subfloorIds.Contains(current.TypeId) && BrokeDownTo(natural.Value, current)))
             return null;
 
-        return natural.Value;
+        return LuaMUnderFloor(tileRef.GridIndices); // LuaM
     }
+
+    // LuaM-start: under a mapped floor lies dirt, not the grass and flowers of the open ground around it
+    private static readonly string LuaMUnderFloorTile = "FloorPlanetDirt";
+
+    private Tile LuaMUnderFloor(Vector2i index)
+    {
+        var def = (ContentTileDefinition) _tileDefs[LuaMUnderFloorTile];
+        var variant = def.Variants > 1 ? (byte) ((uint) (index.X * 73856093 ^ index.Y * 19349663) % def.Variants) : (byte) 0;
+        return new Tile(def.TileId, variant: variant);
+    }
+    // LuaM-end
 
     /// <summary>Tile ids are only known once the tile prototypes have loaded.</summary>
     private void EnsureSubfloorIds()

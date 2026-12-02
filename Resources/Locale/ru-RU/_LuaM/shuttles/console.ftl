@@ -16,3 +16,4 @@ shuttle-console-hints-dock = ПРОБЕЛ - торможение   ·   Коле
 shuttle-console-speed-unit = м/с
 shuttle-console-sector = Сектор Колосс
 shuttle-console-position-short = Корд.:
+shuttle-console-autopilot-popup-other-map = Автопилот: точка на другой карте, выберите карту, где сейчас шаттл

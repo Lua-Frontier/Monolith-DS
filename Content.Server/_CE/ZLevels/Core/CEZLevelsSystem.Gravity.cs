@@ -423,13 +423,21 @@ public sealed partial class CEZLevelsSystem
             }
 
             // Slow down when approaching terrain so people under you got some time to move.
-            if (faller.Velocity > 0f && (ConvoyBlockedByPlane(convoy[0], groundMapBelow)
-                || progress <= SettleZone && LuaMHasCityLandingSurface(grid, groundMapBelow))) // LuaM
+            // LuaM-start: a city floor or roof below brakes over the whole gap, like terrain, and a powered hull never
+            // reaches it at crash speed: braking only in the settle zone left a full-speed descent above the crash
+            // velocity, and the hull punched through the roof into the floor beneath.
+            var luamCitySurface = faller.Velocity > 0f && (progress * ApproachGain < faller.Velocity || progress <= SettleZone)
+                && LuaMConvoyHasCityLandingSurface(convoy[0], groundMapBelow);
+            if (faller.Velocity > 0f && (ConvoyBlockedByPlane(convoy[0], groundMapBelow) || luamCitySurface))
             {
                 var cap = MathF.Max(TouchdownSpeed, progress * ApproachGain);
                 if (faller.Velocity > cap)
                     faller.Velocity = MoveTowards(faller.Velocity, cap, damp * frameTime);
             }
+
+            if (luamCitySurface && progress <= SettleZone)
+                faller.Velocity = MathF.Min(faller.Velocity, faller.GridCrashVelocity * 0.8f);
+            // LuaM-end
 
             // WOLFGATE(Planets) START: a gentle set-down onto walls or rock holds just above them; a crash still comes down.
             if (faller.Velocity > 0f && faller.Velocity < faller.GridCrashVelocity
@@ -471,7 +479,7 @@ public sealed partial class CEZLevelsSystem
         // Only a landing that ended ON terrain is a crash; setting down over open sky isn't.
         if (impact < faller.GridCrashVelocity
             || Transform(grid).MapUid is not { } landedMap
-            || !(HasGroundUnderFootprint(grid, landedMap) || LuaMHasRoofBeneathHull(grid, landedMap))) // LuaM
+            || !(HasGroundUnderFootprint(grid, landedMap) || LuaMHasCityLandingSurface(grid, landedMap))) // LuaM
         {
             return;
         }

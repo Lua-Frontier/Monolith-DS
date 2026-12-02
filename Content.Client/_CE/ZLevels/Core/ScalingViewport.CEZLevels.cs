@@ -25,6 +25,8 @@ public sealed partial class ScalingViewport
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private ITileDefinitionManager _tile = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IOverlayManager _luamOverlays = default!; // LuaM
+    [Dependency] private Robust.Client.Placement.IPlacementManager _luamPlacement = default!; // LuaM
 
     private CEClientZLevelsSystem? _zLevels;
     private SharedMapSystem? _mapSystem;
@@ -98,6 +100,41 @@ public sealed partial class ScalingViewport
     private static readonly ProtoId<ShaderPrototype> CloudsShader = "CEZClouds"; // LuaM
     private ShaderInstance? _transitBlitShader;
     private ShaderInstance? _cloudShader;
+
+    // LuaM-start: the engine's placement grid resolves the hovered grid against the eye's map and throws every frame
+    // for the passes of other levels (Robust.Client, which we can't change), so it draws only with the player's own level
+    private Overlay? _luamPlacementOverlay;
+
+    private Overlay? LuaMDetachPlacementOverlay()
+    {
+        if (!_luamPlacement.IsActive)
+            return null;
+
+        if (_luamPlacementOverlay == null)
+        {
+            foreach (var overlay in _luamOverlays.AllOverlays)
+            {
+                if (overlay.GetType().FullName != "Robust.Client.Placement.PlacementManager+PlacementOverlay")
+                    continue;
+
+                _luamPlacementOverlay = overlay;
+                break;
+            }
+        }
+
+        if (_luamPlacementOverlay == null)
+            return null;
+
+        _luamOverlays.RemoveOverlay(_luamPlacementOverlay);
+        return _luamPlacementOverlay;
+    }
+
+    private void LuaMAttachPlacementOverlay(Overlay? overlay)
+    {
+        if (overlay != null && !_luamOverlays.HasOverlay(overlay.GetType()))
+            _luamOverlays.AddOverlay(overlay);
+    }
+    // LuaM-end
 
     private void RenderZLevels(IRenderHandle renderHandle, IClydeViewport viewport)
     {
@@ -323,6 +360,7 @@ public sealed partial class ScalingViewport
         }
 
         var first = true;
+        var luamPlacement = LuaMDetachPlacementOverlay(); // LuaM
 
         foreach (var (mapUid, depth, allowFov, isTransit) in _zPasses)
         {
@@ -410,11 +448,20 @@ public sealed partial class ScalingViewport
 
             viewport.ClearColor = first ? Color.Black : null;
             first = false;
+            // LuaM-start
+            var luamPrimary = mapUid == playerMap && !isTransit;
+            if (luamPrimary)
+                LuaMAttachPlacementOverlay(luamPlacement);
             viewport.Render();
+            if (luamPrimary)
+                LuaMDetachPlacementOverlay();
+            // LuaM-end
 
             if (wispColor != null)
                 DrawCloudWisps(renderHandle, viewport, wispColor.Value);
         }
+
+        LuaMAttachPlacementOverlay(luamPlacement ?? _luamPlacementOverlay); // LuaM
 
         if (aboveMap != null &&
             _entityManager.TryGetComponent(aboveMap.Value, out CEZCloudLayerComponent? cloudAbove))

@@ -10,7 +10,7 @@ namespace Content.Shared.CCVar;
 public sealed partial class CCVars
 {
     public static readonly CVarDef<float>
-        CEBaseFallingDamage = CVarDef.Create("zlevels.ce_base_falling_damage", 0.75f, CVar.SERVER | CVar.REPLICATED);
+        CEBaseFallingDamage = CVarDef.Create("zlevels.ce_base_falling_damage", 1.6f, CVar.SERVER | CVar.REPLICATED); // LuaM: 0.75 -> 1.6, ~31 blunt per level fallen, a fall of four puts an unarmoured human in crit
 
     public static readonly CVarDef<float>
         CEBaseFallingOtherDamage = CVarDef.Create("zlevels.ce_base_falling_other_damage", 0.4f, CVar.SERVER | CVar.REPLICATED);

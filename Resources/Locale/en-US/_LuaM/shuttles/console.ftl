@@ -14,3 +14,4 @@ shuttle-console-hints-dock = SPACE - brake   ·   Wheel - zoom
 shuttle-console-speed-unit = m/s
 shuttle-console-sector = Colossus Sector
 shuttle-console-position-short = Pos.:
+shuttle-console-autopilot-popup-other-map = Autopilot: the point is on another map, pick the map the shuttle is on

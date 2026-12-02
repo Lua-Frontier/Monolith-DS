@@ -79,7 +79,7 @@ public sealed class LuaMCVars
 
     // -- На сколько тайлов на экране сдвинут соседний Z-уровень: высота «обрыва» между уровнями (в CE 0.7)
     public static readonly CVarDef<float> ZLevelOffset =
-        CVarDef.Create("luam.zlevel_offset", 0.75f, CVar.ARCHIVE | CVar.CLIENTONLY);
+        CVarDef.Create("luam.zlevel_offset", 0.70f, CVar.ARCHIVE | CVar.CLIENTONLY);
 
     // -- Самая густая тень от уровня над головой, 0..1 (в CE 0.98)
     public static readonly CVarDef<float> ZLevelShadow =
@@ -91,7 +91,7 @@ public sealed class LuaMCVars
 
     // -- Доля дневного света под крышей на поверхности планет, 0..1 (0 — как в Wolfgate, кромешная тьма без ламп)
     public static readonly CVarDef<float> RoofIndoorLight =
-        CVarDef.Create("luam.roof_indoor_light", 0.35f, CVar.ARCHIVE | CVar.CLIENTONLY);
+        CVarDef.Create("luam.roof_indoor_light", 0f, CVar.ARCHIVE | CVar.CLIENTONLY);
 
     // -- Куда игрок перетащил часы планеты, "x,y" в пикселях интерфейса; пусто — стандартный угол
     public static readonly CVarDef<string> PlanetClockPosition =

@@ -43,7 +43,19 @@
   - type: Eye
   - type: ContentEye
   - type: Examiner
+  - type: ComplexInteraction
   - type: Tag
     tags:
     - DoorBumpOpener
   - type: Actions
+
+- type: entity
+  parent: LuaMWatcher
+  id: LuaMWatcherAdmeme
+  suffix: Admeme
+  components:
+  - type: Watcher
+    scareSound: /Audio/_LuaM/Mobs/Watcher/screamer2.ogg
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.6
+    baseSprintSpeed: 4.8

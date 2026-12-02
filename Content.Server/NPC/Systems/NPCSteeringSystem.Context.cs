@@ -479,6 +479,13 @@ public sealed partial class NPCSteeringSystem
         for (var i = 0; i < nodes.Count; i++)
         {
             var node = nodes[i];
+            // LuaM-start: a path planned off-thread can outlive a grid it crosses (a transit map, a broken-off piece)
+            if (TerminatingOrDeleted(node.GraphUid))
+            {
+                nodes.Clear();
+                return;
+            }
+            // LuaM-end
             var matrix = _transform.GetWorldMatrix(node.GraphUid);
 
             // Always want to prune the poly itself so we point to the next poly and don't backtrack.

@@ -8,6 +8,7 @@ using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
+using Content.Shared._WG.LandingGuide; // LuaM
 using Content.Shared._WG.PlanetCities; // LuaM
 using Content.Shared._WG.Planets; // LuaM
 using Content.Shared.Light.Components; // LuaM
@@ -600,18 +601,11 @@ public sealed partial class CEZLevelsSystem
             var convoy = GetConvoyMaps(transitMapUid);
             var bottomTransit = Comp<CEZTransitMapComponent>(convoy[0]);
 
-            // LuaM-start: a grid standing on the level below, as a city floor, can't take a hull set down into it
-            // A fast descent crosses the plane and lets the hop or landing handle its impact.
+            // LuaM-start: a city floor or roof on the level below stops the hull on that level, at any speed:
+            // a fast descent crashes there instead of punching through to the floor beneath.
             var canCrash = TryComp<CEZGridFallerComponent>(grid, out var faller) && faller.Velocity >= faller.GridCrashVelocity;
-            if (bottomTransit.LowerMap is { } cityLevel)
-            {
-                foreach (var hull in CollectGridsOnMap(convoy[0]))
-                {
-                    if (LuaMHasRoofBeneathHull(hull, cityLevel)
-                        || !canCrash && LuaMHullOverGrids(hull, cityLevel, cityFloorsOnly: true))
-                        return LandTransitSet(grid);
-                }
-            }
+            if (bottomTransit.LowerMap is { } cityLevel && LuaMConvoyHasCityLandingSurface(convoy[0], cityLevel))
+                return LandTransitSet(grid);
 
             if (!canCrash && bottomTransit.LowerMap is { } builtOver && LuaMConvoyBlockedByGrids(convoy[0], builtOver))
             {
@@ -737,6 +731,17 @@ public sealed partial class CEZLevelsSystem
     private bool LuaMHasCityLandingSurface(EntityUid hull, EntityUid level)
     {
         return LuaMHullOverGrids(hull, level, cityFloorsOnly: true) || LuaMHasRoofBeneathHull(hull, level);
+    }
+
+    private bool LuaMConvoyHasCityLandingSurface(EntityUid edgeTransitMap, EntityUid level)
+    {
+        foreach (var hull in CollectGridsOnMap(edgeTransitMap))
+        {
+            if (LuaMHasCityLandingSurface(hull, level))
+                return true;
+        }
+
+        return false;
     }
 
     private bool LuaMHasRoofBeneathHull(EntityUid hull, EntityUid level)
@@ -974,7 +979,7 @@ public sealed partial class CEZLevelsSystem
 
             // LuaM-start
             var cityLanding = false;
-            if (gentleDescent)
+            if (!up)
             {
                 var hulls = CollectGridsOnMap(convoyMap);
                 foreach (var hull in hulls)
@@ -986,7 +991,7 @@ public sealed partial class CEZLevelsSystem
                     break;
                 }
 
-                if (cityLanding)
+                if (cityLanding && gentleDescent)
                 {
                     foreach (var hull in hulls)
                     {
@@ -1034,7 +1039,10 @@ public sealed partial class CEZLevelsSystem
                     continue;
 
                 if (cityLanding)
+                {
+                    LuaMClearCityLanding(gridUid, destination, grownOnly: gentleDescent);
                     continue;
+                }
 
                 _shuttle.Smimsh(gridUid, explodeGrids: true, ignoredGrids: movedGrids);
                 // LuaM-end
@@ -1051,6 +1059,68 @@ public sealed partial class CEZLevelsSystem
     }
 
     // LuaM-start
+    /// <summary>
+    /// A hull set down in a city keeps the floor and what people built on it, but the trees and rocks under its
+    /// tiles break, on the ground and on the city grids, and the biome may not grow new ones inside it later.
+    /// A hull coming down at crash speed breaks built walls and furniture under it too, never the floors.
+    /// </summary>
+    private void LuaMClearCityLanding(EntityUid hull, EntityUid map, bool grownOnly)
+    {
+        if (!TryComp<MapGridComponent>(hull, out var hullGrid))
+            return;
+
+        var bounds = _transform.GetWorldMatrix(hull).TransformBox(hullGrid.LocalAABB);
+        if (TryComp<MapGridComponent>(map, out var mapGrid)
+            && TryComp<Content.Shared.Parallax.Biomes.BiomeComponent>(map, out var biome))
+        {
+            // Ground under the hull is pinned so nothing grows into it later; holes (stairwells) stay holes.
+            var ground = new List<Vector2i>();
+            foreach (var tile in _map.GetTilesIntersecting(map, mapGrid, bounds))
+                ground.Add(tile.GridIndices);
+            _wgLandingBiome.WgPinTiles((map, biome), ground);
+        }
+
+        var grids = new List<Entity<MapGridComponent>>();
+        _map.FindGridsIntersecting(map, bounds, ref grids, approx: false, includeMap: true);
+        var broken = new HashSet<EntityUid>();
+        foreach (var ground in grids)
+        {
+            if (ground.Owner == hull)
+                continue;
+
+            foreach (var obstacle in _map.GetAnchoredEntities(ground, ground.Comp, new Box2Rotated(bounds, Angle.Zero)))
+            {
+                if (TerminatingOrDeleted(obstacle) || broken.Contains(obstacle)
+                    || HasComp<Content.Shared.Shuttles.Components.FTLSmashImmuneComponent>(obstacle)
+                    || !TryComp<FixturesComponent>(obstacle, out var fixtures) || !WGLandingSurveySystem.IsSolid(fixtures)
+                    || grownOnly && !LuaMIsGrownObstacle(ground, obstacle))
+                    continue;
+
+                var pos = _transform.GetWorldPosition(obstacle);
+                var half = new Vector2(ground.Comp.TileSize * 0.5f + WGSetDownClearance);
+                foreach (var tile in _map.GetTilesIntersecting(hull, hullGrid, new Box2(pos - half, pos + half)))
+                {
+                    if (tile.Tile.IsEmpty)
+                        continue;
+
+                    broken.Add(obstacle);
+                    WgBreakLandingObstacle(hull, ground, obstacle, false);
+                    break;
+                }
+            }
+        }
+    }
+
+    private bool LuaMIsGrownObstacle(Entity<MapGridComponent> ground, EntityUid obstacle)
+    {
+        if (HasComp<Content.Shared._LuaM.Vehicles.Components.VehicleCrushableComponent>(obstacle))
+            return true;
+
+        return TryComp<Content.Shared.Parallax.Biomes.BiomeComponent>(ground, out var biome)
+            && _wgLandingBiome.WgIsBiomeSpawned((ground, biome), obstacle,
+                _map.WorldToTile(ground, ground.Comp, _transform.GetWorldPosition(obstacle)));
+    }
+
     private bool LuaMBlockedCityLanding(EntityUid hull, EntityUid plane)
     {
         if (!TryComp<MapGridComponent>(hull, out var grid))

@@ -5,6 +5,7 @@
 
 using System.Numerics;
 using Content.Server._CE.ZLevels.Core.Components;
+using Content.Shared._CE.ZLevels.Core.Components; // LuaM
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
@@ -132,6 +133,99 @@ public sealed partial class CEZLevelsSystem
         if (velocity != body.LinearVelocity)
             _physics.SetLinearVelocity(grid, velocity, body: body);
     }
+
+    // LuaM-start
+    private List<Entity<MapGridComponent>> _luamGapGrids = new();
+
+    /// <summary>
+    /// A hull flying in the gap between two levels rams the grids standing on the nearer level (city floors, stations,
+    /// parked hulls) as if it flew at that level: up to the middle of the gap the level below, above it the level above.
+    /// Without this a hull slid into a building between its floors and blew up on the next climb or descent.
+    /// Only contacts the hull moved into this tick count; overlap left by crossing the middle of the gap vertically is
+    /// the ceiling and landing checks' job.
+    /// </summary>
+    private void LuaMUpdateGapCollision(float frameTime)
+    {
+        var query = EntityQueryEnumerator<CEZGridFallerComponent, MapGridComponent, PhysicsComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var grid, out var body, out var xform))
+        {
+            if (body.BodyType == BodyType.Static || !body.Awake || body.LinearVelocity.LengthSquared() < 0.0001f
+                || xform.MapUid is not { } map
+                || !TryComp<CEZTransitMapComponent>(map, out var transit)
+                || transit.TransitAbove != null || transit.TransitBelow != null // convoys keep their layers in step elsewhere
+                || !ZPhysicsQuery.TryComp(uid, out var zPhys))
+                continue;
+
+            if ((zPhys.LocalPosition <= 0.5f ? transit.LowerMap : transit.UpperMap) is not { } level)
+                continue;
+
+            _wallContacts.Clear();
+            LuaMGetGapContacts((uid, grid), level, body.LinearVelocity * frameTime, _wallContacts);
+            if (_wallContacts.Count > 0)
+                ResolveWallCollision(uid, body);
+        }
+    }
+
+    private void LuaMGetGapContacts(Entity<MapGridComponent> hull, EntityUid level, Vector2 step, List<CESharedZLevelsSystem.CEWallContact> contacts)
+    {
+        var hullMatrix = _transform.GetWorldMatrix(hull);
+        var hullBounds = hullMatrix.TransformBox(hull.Comp.LocalAABB);
+        _luamGapGrids.Clear();
+        _map.FindGridsIntersecting(level, hullBounds, ref _luamGapGrids, approx: true, includeMap: false);
+
+        var tileSize = hull.Comp.TileSize;
+        var tileHalf = new Vector2(tileSize * 0.5f);
+        foreach (var other in _luamGapGrids)
+        {
+            if (other.Owner == level || other.Owner == hull.Owner)
+                continue;
+
+            var otherMatrix = _transform.GetWorldMatrix(other);
+            var area = hullBounds.Intersect(otherMatrix.TransformBox(other.Comp.LocalAABB));
+            if (area.IsEmpty())
+                continue;
+
+            var otherHalf = new Vector2(other.Comp.TileSize * 0.5f);
+            foreach (var shipTile in _map.GetTilesIntersecting(hull, hull.Comp, area.Enlarged(tileSize)))
+            {
+                var shipCentre = Vector2.Transform((shipTile.GridIndices + new Vector2(0.5f)) * tileSize, hullMatrix);
+                var shipBox = new Box2(shipCentre - tileHalf, shipCentre + tileHalf);
+                // Only a tile coming in from outside the grid rams it; one already over it (a hull lifting off a roof)
+                // moves about freely.
+                var before = shipBox.Translated(-step);
+                var wasOver = false;
+                foreach (var wallTile in _map.GetTilesIntersecting(other, other.Comp, before))
+                {
+                    var wallCentre = Vector2.Transform((wallTile.GridIndices + new Vector2(0.5f)) * other.Comp.TileSize, otherMatrix);
+                    if (!LuaMOverlaps(before, new Box2(wallCentre - otherHalf, wallCentre + otherHalf)))
+                        continue;
+
+                    wasOver = true;
+                    break;
+                }
+
+                if (wasOver)
+                    continue;
+
+                foreach (var wallTile in _map.GetTilesIntersecting(other, other.Comp, shipBox))
+                {
+                    var wallCentre = Vector2.Transform((wallTile.GridIndices + new Vector2(0.5f)) * other.Comp.TileSize, otherMatrix);
+                    var wallBox = new Box2(wallCentre - otherHalf, wallCentre + otherHalf);
+                    if (!LuaMOverlaps(shipBox, wallBox))
+                        continue;
+
+                    contacts.Add(new CESharedZLevelsSystem.CEWallContact(shipBox, wallBox, other));
+                }
+            }
+        }
+    }
+
+    private static bool LuaMOverlaps(Box2 a, Box2 b)
+    {
+        return MathF.Min(a.Right, b.Right) - MathF.Max(a.Left, b.Left) > WallPenetrationDeadZone
+            && MathF.Min(a.Top, b.Top) - MathF.Max(a.Bottom, b.Bottom) > WallPenetrationDeadZone;
+    }
+    // LuaM-end
 
     /// <summary>
     /// Reflects one velocity axis if it is moving into a wall on that side: a wall on the +side

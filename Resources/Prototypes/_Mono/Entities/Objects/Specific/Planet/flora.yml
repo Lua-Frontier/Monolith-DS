@@ -304,6 +304,15 @@
   name: crocus stump
   description: Yep, it's not a tree.
   components:
+  - type: VehicleCrushable # LuaM
+    minSpeed: 4 # LuaM
+    hullDamage: 10 # LuaM
+    speedMultiplier: 0.8 # LuaM
+    drop: LuaMCrushedLog # LuaM
+    sound: # LuaM
+      path: /Audio/Effects/chop.ogg # LuaM
+      params: # LuaM
+        variation: 0.05 # LuaM
   - type: SpriteFade
   - type: RangedDamageSound # WOLFGATE - material bullet impacts
     soundGroups:
@@ -326,7 +335,7 @@
     noRot: true
     sprite: _Mono/Objects/Flora/flora_trees_crocus.rsi
     drawdepth: Overdoors
-    offset: 0,0.9
+    offset: 0,1.48 # LuaM: the stump is drawn at the bottom of a 64x128 frame
     layers:
     - state: tree_stump
   - type: Physics

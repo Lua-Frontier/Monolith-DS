@@ -20,6 +20,7 @@ public sealed partial class ShuttleConsoleAutopilotSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ShuttleSystem _shuttle = default!; // LuaM
+    [Dependency] private Content.Server.NPC.Systems.NPCSystem _npc = default!; // LuaM
 
     public override void Initialize()
     {
@@ -44,6 +45,17 @@ public sealed partial class ShuttleConsoleAutopilotSystem : EntitySystem
     {
         if (!TryComp<HTNComponent>(ent, out var htn))
             return;
+
+        // A target on another map (the map tab still on a planet layer the ship has left) is never reached:
+        // the steering waits for the maps to match and the autopilot just hangs.
+        if (coordinates.MapId != Transform(ent).MapID)
+        {
+            _popup.PopupEntity(Loc.GetString("shuttle-console-autopilot-popup-other-map"), ent, PopupType.Medium);
+            return;
+        }
+
+        // An exception anywhere in the console's plan puts its HTN to sleep for good; a new order wakes it.
+        _npc.WakeNPC(ent, htn);
 
         var blackboard = htn.Blackboard;
         blackboard.SetValue(ent.Comp.AutopilotTargetKey, _transform.ToCoordinates(coordinates));

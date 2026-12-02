@@ -12,3 +12,7 @@ luam-watcher-hunted-8 = You can't shake the feeling that you are being led.
 luam-watcher-hunted-9 = The silence around you grows too thick.
 luam-watcher-hunted-10 = You are not alone. You were never alone.
 luam-watcher-aftershock = Your legs give way. That face is still in front of your eyes.
+
+ent-LuaMWatcherAdmeme = { ent-LuaMWatcher }
+    .desc = { ent-LuaMWatcher.desc }
+    .suffix = Admeme

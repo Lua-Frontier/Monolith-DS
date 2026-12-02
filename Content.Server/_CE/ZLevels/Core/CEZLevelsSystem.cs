@@ -148,6 +148,7 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
         {
             UpdateGroundFriction();
             UpdateWallCollision();
+            LuaMUpdateGapCollision(frameTime);
         }
         // LuaM-end
         UpdateView(frameTime);

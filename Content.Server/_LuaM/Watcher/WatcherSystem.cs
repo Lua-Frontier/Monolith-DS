@@ -65,7 +65,6 @@ public sealed partial class WatcherSystem : EntitySystem
 
     private static readonly SoundCollectionSpecifier Fact = new("LuaMWatcherFact");
     private static readonly SoundCollectionSpecifier Down = new("LuaMWatcherDown");
-    private static readonly SoundPathSpecifier Scare = new("/Audio/_LuaM/Mobs/Watcher/screamer.ogg");
     private static readonly SoundPathSpecifier Ringing = new("/Audio/_LuaM/Effects/concussion.ogg");
     private static readonly SoundCollectionSpecifier Ambience = new("LuaMWatcherAmbience");
     private static readonly ProtoId<DamageTypePrototype> Blunt = "Blunt";
@@ -137,7 +136,7 @@ public sealed partial class WatcherSystem : EntitySystem
         // -- Стоит там, где его поставили, пока не решит исчезнуть сам
         watcher.HuntOrigin = Transform(uid).Coordinates;
         watcher.Visible = true;
-        watcher.DisappearsAt = now + TimeSpan.FromSeconds(_random.NextFloat(6f, 9f));
+        watcher.DisappearsAt = now + TimeSpan.FromSeconds(_random.NextFloat(8f, 20f));
         watcher.NextDamage = now + TimeSpan.FromSeconds(0.8);
         watcher.ScareReady = watcher.NextDamage;
         watcher.NextAction = now + TimeSpan.FromSeconds(0.25);
@@ -322,19 +321,9 @@ public sealed partial class WatcherSystem : EntitySystem
         if (!Haunt(uid, watcher, now))
             return;
 
+        // -- Сделал своё и пропал, пока жертва ослеплена: вернётся, когда она придёт в себя
         watcher.Sightings = 0;
-        ClearInterference(watcher);
-        if (TryFindAppearance(target, 9f, 13f, out var far))
-        {
-            _transform.SetCoordinates(uid, far);
-            watcher.DisappearsAt = now + TimeSpan.FromSeconds(5);
-            watcher.NextDamage = watcher.DisappearsAt;
-            watcher.ScareReady = watcher.DisappearsAt;
-        }
-        else
-        {
-            Retreat(uid, watcher, now + TimeSpan.FromSeconds(_random.NextFloat(12f, 18f)));
-        }
+        Retreat(uid, watcher, now + TimeSpan.FromSeconds(_random.NextFloat(20f, 30f)));
     }
 
     // -- Помехи, давление и скример всем живым игрокам рядом, а не только цели
@@ -408,7 +397,7 @@ public sealed partial class WatcherSystem : EntitySystem
     private void ScareVictim(EntityUid uid, WatcherComponent watcher, EntityUid victim, ICommonSession player, TimeSpan now)
     {
         RaiseNetworkEvent(new WatcherScareEvent(0f, scare: true), Filter.SinglePlayer(player));
-        _audio.PlayGlobal(Scare, player);
+        _audio.PlayGlobal(watcher.ScareSound, player);
         DealDamage(uid, victim, Blunt, 50);
         watcher.ScaredUntil[victim] = now + ScareCooldown;
         watcher.Aftershocks[victim] = now + AftershockDelay;

@@ -24,6 +24,7 @@ public sealed class ZLevelImpactTests
 {
     // LuaM-start
     [TestCase(false, false)]
+    [TestCase(false, true)]
     [TestCase(true, false)]
     [TestCase(true, true)]
     public async Task CityTouchdownStopsOnFloorOrRoofWithoutCrossingThePlane(bool roofOnly, bool fast)

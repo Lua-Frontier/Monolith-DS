@@ -151,6 +151,9 @@ public sealed partial class GunSystem : SharedGunSystem
             if (a.Sprite is not SpriteSpecifier.Rsi rsi)
                 continue;
 
+            if (a.Distance < 0.01f) // LuaM: a muzzle/impact piece of a point-blank shot has no length to draw
+                continue;
+
             var coords = GetCoordinates(a.coordinates);
 
             if (!TryComp(coords.EntityId, out TransformComponent? relativeXform))
