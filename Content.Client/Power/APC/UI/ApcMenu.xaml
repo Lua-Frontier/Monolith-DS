@@ -1,4 +1,5 @@
 ﻿<!-- LuaM: palette colors -->
+<!-- LuaM: wider columns so ru text fits -->
 <controls:FancyWindow  xmlns="https://spacestation14.io"
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
@@ -6,7 +7,7 @@
     xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
     Name="APCMenu"
     Title="{Loc 'apc-menu-title'}"
-    SetSize="420 250"
+    SetSize="520 250"
     Resizable="False">
 
     <BoxContainer Orientation="Vertical">
@@ -22,10 +23,10 @@
                         <graphics:StyleBoxFlat BorderThickness="3" BorderColor="#2A3236" BackgroundColor="#07090A"/>
                     </PanelContainer.PanelOverride>
                 <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
-                    <BoxContainer Orientation="Vertical" HorizontalExpand="False" SetWidth="215" HorizontalAlignment="Left">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="False" SetWidth="315" HorizontalAlignment="Left">
                         <!-- Power On/Off -->
                         <BoxContainer Orientation="Horizontal" MinHeight="50">
-                        <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="6 3 -6 3" SetWidth="110">
+                        <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="6 3 -6 3" SetWidth="160">
                             <PanelContainer.PanelOverride>
                                 <graphics:StyleBoxFlat BorderThickness="3" BorderColor="#2A3236" BackgroundColor="#121618"/>
                             </PanelContainer.PanelOverride>
@@ -36,7 +37,7 @@
                                 VerticalExpand="True"/>
                             </controls:StripeBack>
                         </PanelContainer>
-                        <PanelContainer VerticalExpand="False" HorizontalExpand="False" Margin="6 3 6 3" SetWidth="85">
+                        <PanelContainer VerticalExpand="False" HorizontalExpand="False" Margin="6 3 6 3" SetWidth="135">
                             <PanelContainer.PanelOverride>
                                 <graphics:StyleBoxFlat BorderThickness="3" BorderColor="#2A3236" BackgroundColor="#5c5c5c"/>
                             </PanelContainer.PanelOverride>
@@ -47,13 +48,13 @@
                                     HorizontalExpand="False"
                                     HorizontalAlignment="Center"
                                     Margin="2 2 2 2"
-                                    SetWidth="75"/>
+                                    SetWidth="125"/>
                         </BoxContainer>
                         </PanelContainer>
                         </BoxContainer>
                         <!--Charging Status-->
                         <BoxContainer Orientation="Horizontal" MinHeight="50">
-                        <PanelContainer VerticalExpand="False" HorizontalExpand="True" Margin="6 3 -6 3" SetWidth="110">
+                        <PanelContainer VerticalExpand="False" HorizontalExpand="True" Margin="6 3 -6 3" SetWidth="160">
                             <PanelContainer.PanelOverride>
                                 <graphics:StyleBoxFlat BorderThickness="3" BorderColor="#2A3236" BackgroundColor="#121618"/>
                             </PanelContainer.PanelOverride>
@@ -64,14 +65,14 @@
                                    VerticalExpand="True"/>
                             </controls:StripeBack>
                         </PanelContainer>
-                        <PanelContainer VerticalExpand="False" HorizontalExpand="False" Margin="6 3 6 3" SetWidth="85">
+                        <PanelContainer VerticalExpand="False" HorizontalExpand="False" Margin="6 3 6 3" SetWidth="135">
                             <PanelContainer.PanelOverride>
                                 <graphics:StyleBoxFlat BorderThickness="3" BorderColor="#2A3236" BackgroundColor="#07090A"/>
                             </PanelContainer.PanelOverride>
                         <Label Name="ExternalPowerStateLabel" Text="{Loc 'apc-menu-power-state-good'}" HorizontalAlignment="Center"
                                VerticalExpand="True"
                                HorizontalExpand="True"
-                               SetWidth="75"
+                               SetWidth="125"
                                Margin="7 0 3 0"/>
                         </PanelContainer>
                         </BoxContainer>

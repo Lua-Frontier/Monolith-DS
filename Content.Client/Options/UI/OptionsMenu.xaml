@@ -1,6 +1,8 @@
+<!-- LuaM: RadioKeysTab -->
 <DefaultWindow xmlns="https://spacestation14.io"
             xmlns:tabs="clr-namespace:Content.Client.Options.UI.Tabs"
             xmlns:dtabs="clr-namespace:Content.Client._DV.Options.UI.Tabs"
+            xmlns:luam="clr-namespace:Content.Client._LuaM.Options"
             Title="{Loc 'ui-options-title'}"
             MinSize="800 450">
     <TabContainer Name="Tabs" Access="Public">
@@ -11,5 +13,6 @@
         <tabs:AccessibilityTab Name="AccessibilityTab" />
         <tabs:AdminOptionsTab Name="AdminOptionsTab" />
         <dtabs:DeltaTab Name="ExtraTab" /> <!-- Delta-V -->
+        <luam:RadioKeysTab Name="RadioKeysTab" /> <!-- LuaM -->
     </TabContainer>
 </DefaultWindow>

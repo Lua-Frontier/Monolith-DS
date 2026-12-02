@@ -1,5 +1,6 @@
 using Content.Shared.Inventory; // LuaM
 using Content.Shared._LuaM.Radio; // LuaM
+using Content.Client._LuaM.Chat; // LuaM
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
@@ -845,6 +846,8 @@ public sealed partial class ChatUIController : UIController
         text = text.Trim();
         if (text.Length == 0)
             return (ChatSelectChannel.None, text, null, null); // Goobstation - Starlight collective mind port
+
+        text = UIManager.GetUIController<RadioKeysUIController>().RewriteInput(text); // LuaM: player's own channel letters
 
         // We only cut off prefix only if it is not a radio or local channel, which both map to the same /say command
         // because ????????

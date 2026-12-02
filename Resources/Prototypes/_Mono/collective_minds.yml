@@ -1,17 +1,17 @@
 - type: collectiveMind
   id: Letoferol
   name: collective-mind-letoferol
-  keycode: 'l'
+  keycode: 'д' # LuaM: l > д
   color: "#ebba34"
 
 - type: collectiveMind
   id: CorticalBorer
   name: collective-mind-borer
-  keycode: 'r'
+  keycode: 'к' # LuaM: r > к
   color: "#9999ff"
 
 - type: collectiveMind
   id: MonolithicMind
   name: collective-mind-monolithic
-  keycode: 'k'
+  keycode: 'л' # LuaM: k > л
   color: "#a967f5"
