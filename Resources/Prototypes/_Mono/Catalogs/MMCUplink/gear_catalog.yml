@@ -26,6 +26,34 @@
       tags:
       - MMCUplink
 
+# LuaM-start:
+- type: listing
+  id: MMCShipVoucherMieyoSunaru
+  productEntity: ShipVoucherMieyoSunaru
+  cost:
+    MMCIndustrialCredit: 250
+  categories:
+  - UplinkMmcCorporateSuppliesFlatpacks
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - MMCUplink
+
+- type: listing
+  id: MMCShipVoucherMieyoKibishi
+  productEntity: ShipVoucherMieyoKibishi
+  cost:
+    MMCIndustrialCredit: 450
+  categories:
+  - UplinkMmcCorporateSuppliesFlatpacks
+  conditions:
+  - !type:StoreWhitelistCondition
+    whitelist:
+      tags:
+      - MMCUplink
+# LuaM-end.
+
 # Material supplies
 
 - type: listing
