@@ -268,7 +268,6 @@ public sealed partial class AtmosphereSystem
     private void ShuntTileVolume(TileAtmosphere tile)
     {
         DebugTools.AssertNotNull(tile.Air);
-        DebugTools.Assert(tile.Air?.Immutable == false);
 
         var count = 0;
         foreach (var adj in tile.AdjacentTiles)
@@ -277,9 +276,10 @@ public sealed partial class AtmosphereSystem
                 count++;
         }
 
-        if (count > 0)
+        // Saved maps keep the map's immutable air on some wall tiles. It isn't the tile's own gas, so it's dropped, not shared.
+        if (count > 0 && !tile.Air!.Immutable)
         {
-            var mix = tile.Air!.RemoveRatio(1f / count);
+            var mix = tile.Air.RemoveRatio(1f / count);
 
             foreach (var adj in tile.AdjacentTiles)
             {

@@ -1,3 +1,5 @@
+using Content.Server._LuaM.Worldgen; // LuaM
+
 namespace Content.Server._NF.Worldgen.Components.Carvers;
 
 /// <summary>
@@ -19,6 +21,18 @@ public sealed partial class WorldGenDistanceCarverComponent : Component
     /// </summary>
     [ViewVariables]
     public List<WorldGenDistanceThreshold> SquaredDistanceThresholds = new();
+
+    // LuaM-start
+    /// <summary>
+    /// The same as <see cref="DistanceThresholds"/>, but only for drones (<see cref="DroneDebrisComponent"/>).
+    /// Asteroids and wrecks ignore it, so a wide zone without drones doesn't empty the asteroid clusters.
+    /// </summary>
+    [DataField]
+    public List<WorldGenDistanceThreshold> DroneDistanceThresholds = new();
+
+    [ViewVariables]
+    public List<WorldGenDistanceThreshold> SquaredDroneDistanceThresholds = new();
+    // LuaM-end
 }
 
 [DataDefinition]
