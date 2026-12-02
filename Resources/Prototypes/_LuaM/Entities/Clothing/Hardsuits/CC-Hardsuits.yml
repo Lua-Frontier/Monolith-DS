@@ -121,7 +121,7 @@
       requireDetailRange: true
 
 - type: entity
-  parent: [ ClothingOuterHardsuitBase, BaseFactionGearTSFT3 ]
+  parent: [ClothingOuterHardsuitBase, BaseFactionGearTSFT3]
   id: ClothingOuterHardsuitM93
   name: Colonia M93 tacsuit
   description: A heavy modification of the M92 tacsuit for spec-ops units of the TSFMC. General-purpose, with reinforced ballistic plating at the cost of other protection. The integrated shield was removed in favor of armor.
