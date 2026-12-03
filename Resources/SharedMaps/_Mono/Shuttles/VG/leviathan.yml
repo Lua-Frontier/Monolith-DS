@@ -2171,26 +2171,6 @@ entities:
     - type: Transform
       pos: 1.5,30.5
       parent: 1
-    - type: DeviceLinkSource
-      linkedPorts:
-        2649:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        2648:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        974:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1377:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1687:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1387:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: APCBasic
   entities:
   - uid: 3

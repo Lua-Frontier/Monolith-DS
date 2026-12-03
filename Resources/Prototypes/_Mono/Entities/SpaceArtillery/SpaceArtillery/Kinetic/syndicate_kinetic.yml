@@ -200,7 +200,7 @@
         - MachineLayer
   - type: Gun
     damageModifier: 1.3
-    projectileSpeed: 600 # LuaM: 410 > 600
+    projectileSpeed: 650 # LuaM: 410 > 650
     recoil: 50 # 2x
     minAngle: 0
     maxAngle: 3

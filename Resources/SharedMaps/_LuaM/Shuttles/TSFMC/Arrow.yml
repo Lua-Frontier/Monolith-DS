@@ -1743,27 +1743,11 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.5,8.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        706:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        705:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
   - uid: 329
     components:
     - type: Transform
       parent: 1
       pos: -1.5,8.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        696:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        72:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: APCHighCapacity
   entities:
   - uid: 1160

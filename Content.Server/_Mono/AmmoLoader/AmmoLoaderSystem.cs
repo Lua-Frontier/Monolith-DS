@@ -1,12 +1,9 @@
 using System.Linq;
-using Content.Server.DeviceLinking.Systems;
 using Content.Server.Weapons.Ranged.Systems;
 using Content.Shared._Lua.AmmoLoader;
 using Content.Shared._Mono.AmmoLoader;
 using Content.Server._Mono.SpaceArtillery.Components;
 using Content.Shared.Containers.ItemSlots;
-using Content.Shared.DeviceLinking;
-using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
@@ -22,7 +19,6 @@ namespace Content.Server._Mono.AmmoLoader;
 public sealed partial class AmmoLoaderSystem : EntitySystem
 {
     [Dependency] private SharedContainerSystem _containers = default!;
-    [Dependency] private DeviceLinkSystem _deviceLink = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private GunSystem _gun = default!;
     [Dependency] private ItemSlotsSystem _slots = default!;
@@ -36,26 +32,11 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
 
         SubscribeLocalEvent<AmmoLoaderComponent, ComponentInit>(OnComponentInit);
         SubscribeLocalEvent<AmmoLoaderComponent, AfterInteractUsingEvent>(OnAfterInteractUsing);
-        SubscribeLocalEvent<AmmoLoaderComponent, LinkAttemptEvent>(OnLinkAttempt);
-    }
-
-    private void OnLinkAttempt(Entity<AmmoLoaderComponent> ent, ref LinkAttemptEvent args)
-    {
-        if (args.Source != ent.Owner)
-            return;
-
-        if (TryComp<DeviceLinkSourceComponent>(ent, out var sourceComponent) &&
-            sourceComponent.LinkedPorts.Count > ent.Comp.MaxConnections)
-        {
-            args.Cancel();
-        }
     }
 
     private void OnComponentInit(Entity<AmmoLoaderComponent> ent, ref ComponentInit args)
     {
         ent.Comp.Container = _containers.EnsureContainer<Container>(ent, AmmoLoaderComponent.ContainerId);
-
-        _deviceLink.EnsureSourcePorts(ent, ent.Comp.LoadPort);
     }
 
     private void OnAfterInteractUsing(Entity<AmmoLoaderComponent> ent, ref AfterInteractUsingEvent args)
@@ -142,25 +123,40 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
         }
     }
 
+    // LuaM-start: no multitool links, the loader serves every ship gun on its own grid
     public IReadOnlyList<EntityUid> GetLinkedArtillery(Entity<AmmoLoaderComponent> loader)
     {
         var linkedArtillery = new List<EntityUid>();
 
-        if (!TryComp<DeviceLinkSourceComponent>(loader, out var sourceComponent))
-            return linkedArtillery;
-
-        foreach (var (linkedEntity, portLinks) in sourceComponent.LinkedPorts)
+        var query = EntityQueryEnumerator<SpaceArtilleryComponent>();
+        while (query.MoveNext(out var artillery, out _))
         {
-            if (!Exists(linkedEntity) || portLinks.Count == 0) continue;
-            var isArtillery = HasComp<SpaceArtilleryComponent>(linkedEntity) || (HasComp<GunComponent>(linkedEntity) && HasComp<DeviceLinkSinkComponent>(linkedEntity));
-            if (!isArtillery) continue;
-            if (!linkedArtillery.Contains(linkedEntity)) linkedArtillery.Add(linkedEntity);
+            if (IsTurretLinked(loader, artillery))
+                linkedArtillery.Add(artillery);
         }
-        return linkedArtillery;
+
+        // Same guns side by side, in an order that does not jump between UI updates.
+        return linkedArtillery
+            .OrderBy(uid => MetaData(uid).EntityPrototype?.ID, StringComparer.Ordinal)
+            .ThenBy(uid => uid)
+            .ToList();
     }
 
     public bool IsTurretLinked(Entity<AmmoLoaderComponent> loader, EntityUid artillery)
-    { return GetLinkedArtillery(loader).Contains(artillery); }
+    {
+        if (TerminatingOrDeleted(artillery) || !HasComp<SpaceArtilleryComponent>(artillery))
+            return false;
+
+        var loaderXform = Transform(loader);
+        var artilleryXform = Transform(artillery);
+
+        return loaderXform.Anchored &&
+               artilleryXform.Anchored &&
+               loaderXform.GridUid is { } grid &&
+               artilleryXform.GridUid == grid &&
+               TryGetTurretAmmoState(artillery, out _, out _, out _, out _); // energy guns have nothing to load
+    }
+    // LuaM-end
 
     public bool TryGetTurretAmmoState(
         EntityUid artillery,

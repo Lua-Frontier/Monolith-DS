@@ -993,27 +993,11 @@ entities:
     - type: Transform
       pos: -0.5,10.5
       parent: 1
-    - type: DeviceLinkSource
-      linkedPorts:
-        1321:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1319:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
   - uid: 43
     components:
     - type: Transform
       pos: 1.5,10.5
       parent: 1
-    - type: DeviceLinkSource
-      linkedPorts:
-        1322:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1320:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: APCBasic
   entities:
   - uid: 44

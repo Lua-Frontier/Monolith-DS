@@ -1,12 +1,10 @@
-using Content.Shared.DeviceLinking;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
-using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Mono.AmmoLoader;
 
 /// <summary>
-/// Loading system that can transfer ammunition to linked ship artillery.
+/// Loading system that can transfer ammunition to every ship gun on its grid.
 /// </summary>
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class AmmoLoaderComponent : Component
@@ -24,18 +22,6 @@ public sealed partial class AmmoLoaderComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Engaged;
-
-    /// <summary>
-    /// Source port for sending load signals to linked artillery.
-    /// </summary>
-    [DataField]
-    public ProtoId<SourcePortPrototype> LoadPort = "AmmoLoaderLoad";
-
-    /// <summary>
-    /// Maximum number of network connections allowed on this ammo loader. Connections beyond this limit will be rejected.
-    /// </summary>
-    [DataField, AutoNetworkedField]
-    public int MaxConnections = 1;
 
     /// <summary>
     /// Maximum number of items that can be stored in the loader's container.
