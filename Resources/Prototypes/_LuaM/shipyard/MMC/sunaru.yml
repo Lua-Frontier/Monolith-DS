@@ -1,0 +1,36 @@
+- type: vessel
+  id: sunaru
+  parent: BaseVessel
+  name: vessel-sunaru-name
+  description: vessel-sunaru-desc
+  price: 165000
+  purchasable: false
+  category: Medium
+  group: Mieyo
+  access: MieyoSecurity
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/MMC/sunaru.yml
+  guidebookPage: null
+  class:
+  - MechCarrier
+  - Brawler
+  engine:
+  - AME
+
+- type: gameMap
+  id: sunaru
+  mapName: 'MMC-CSC Сунару'
+  mapPath: /SharedMaps/_LuaM/Shuttles/MMC/sunaru.yml
+  minPlayers: 0
+  stations:
+    sunaru:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Сунару MCC{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          MMCEmployee: [ 0, 0 ]
+

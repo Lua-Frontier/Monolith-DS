@@ -1,0 +1,36 @@
+- type: vessel
+  id: kibishi
+  parent: BaseVessel
+  name: vessel-kibishi-name
+  description: vessel-kibishi-desc
+  price: 320000
+  purchasable: false
+  category: Large
+  group: Mieyo
+  access: MieyoSecurity
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/MMC/kibishi.yml
+  guidebookPage: null
+  class:
+  - Capital
+  - Cruiser
+  - Brawler
+  engine:
+  - AME
+
+- type: gameMap
+  id: kibishi
+  mapName: 'MMC-CSC Кибиси'
+  mapPath: /SharedMaps/_LuaM/Shuttles/MMC/kibishi.yml
+  minPlayers: 0
+  stations:
+    kibishi:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Кибиси MCC{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          MMCEmployee: [ 0, 0 ]
