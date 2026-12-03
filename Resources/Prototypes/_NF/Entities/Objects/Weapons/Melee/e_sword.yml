@@ -1,3 +1,4 @@
+# LuaM-start: restore standard armor behavior and apply TSF faction biocode
 - type: entity
   name: TSFMC energy sword
   parent: [ BaseFactionGearTSFT2, EnergySword ]
@@ -8,8 +9,13 @@
     colorOptions:
       - "#bfdaff" # Mono
     blockHacking: true
-  - type: MeleeWeapon # LuaM: 15% armor penetration for the standard TSF energy sword
-    armorPenetration: 0.15
+  - type: CompanyAccessReader
+    requiredCompanies:
+    - TSF
+    - TSFCivilian
+    - TSFHighComm
+    popupMessage: company-tsf-access-denied
+# LuaM-end
 
 - type: entity
   id: NFEnergyPickaxe
@@ -70,12 +76,12 @@
   - type: MiningGatheringSoft
   - type: MiningGatheringHard
 
-# LuaM-start: TSF double energy sword progression; stats intentionally unchanged
+# LuaM-start: TSF double energy sword progression
 - type: entity
-  name: двухклинковый энергетический меч ТСФ
+  name: TSF double-bladed energy sword
   parent: [ BaseFactionGearTSFT2, EnergySwordDouble ]
   id: EnergySwordNfsdDouble
-  description: Двухклинковый энергетический меч.
+  description: A double-bladed energy sword issued to TSF personnel.
   components:
   - type: Construction
     graph: EnergySwordDoubleTSF
@@ -89,27 +95,19 @@
   - type: EnergySword
     colorOptions:
       - "#FFFFFF" # LuaM: white blades for the standard TSF double sword
-    blockHacking: true
-  - type: ItemToggleMeleeWeapon # LuaM: +25 structural damage for TSF sword level 1
-    activatedDamage:
-      types:
-        Slash: 45
-        Structural: 125 # LuaM: reduced by 25
   - type: Tag  # Mono
     tags:
     - EnergySword
-    - EnergySwordNfsdDouble
 
 - type: entity
-  name: усиленный двухклинковый энергетический меч ТСФ
+  name: reinforced TSF double-bladed energy sword
   parent: EnergySwordNfsdDouble
   id: EnergySwordNfsdDoubleReinforced
-  description: Двухклинковый энергетический меч, усиленный средним монолитным кристаллом.
+  description: A TSF double-bladed energy sword reinforced with a medium monolithic crystal.
   components:
   - type: EnergySword
     colorOptions:
       - "#bfdaff" # LuaM: standard TSF energy sword color
-    blockHacking: true
   - type: Reflect # LuaM: 55% projectile reflection chance
     reflectProb: 0.55
   - type: ItemToggleMeleeWeapon
@@ -117,21 +115,19 @@
       types:
         Slash: 50 # LuaM: +5 over the standard double energy sword
         Heat: 5 # LuaM: added monolithic crystal damage
-        Structural: 150 # LuaM: reduced by 25
+        Structural: 150 # LuaM: +25 structural damage over the standard double sword
   - type: Construction
     graph: EnergySwordDoubleTSF
     node: reinforced
-  - type: SoulboundEnergySword # LuaM: reinforced sword can also be linked and summoned
   - type: Tag  # Mono
     tags:
     - EnergySword
-    - EnergySwordNfsdDoubleReinforced # LuaM: used as the input for the awakened sword recipe
 
 - type: entity
-  name: пробуждённый двухклинковый энергетический меч ТСФ
+  name: awakened TSF double-bladed energy sword
   parent: EnergySwordNfsdDoubleReinforced
   id: EnergySwordNfsdDoubleAwakened
-  description: Двухклинковый энергетический меч, пробуждённый крупным монолитным кристаллом.
+  description: A TSF double-bladed energy sword awakened by a large monolithic crystal.
   components:
   - type: Construction
     graph: EnergySwordDoubleTSF
@@ -139,28 +135,24 @@
   - type: EnergySword
     colorOptions:
       - "#000000" # LuaM: black blades for the awakened sword
-    blockHacking: true
   - type: MeleeWeapon
     armorPenetration: 0.1 # LuaM: 10% armor penetration
-  - type: ItemToggleMeleeWeapon # LuaM: +25 structural damage for TSF sword level 3
+  - type: ItemToggleMeleeWeapon # LuaM: +25 structural damage over the reinforced sword
     activatedDamage:
       types:
         Slash: 50
         Heat: 5
-        Structural: 175 # LuaM: reduced by 25
+        Structural: 175
   - type: Reflect # LuaM: 60% projectile reflection chance
     reflectProb: 0.6
-  - type: Blink # LuaM: toggle dash mode separately from the sword's power
-    isActive: true
-    toggleInHand: false
+  - type: Blink # LuaM: teleport works only while the sword is inactive
     disableWhenToggleActivated: true
   - type: UseDelay # LuaM: required by Blink's cooldown
     delay: 0.8
     delays:
       blink:
         length: 3
-  - type: Tag # LuaM
+  - type: Tag
     tags:
     - EnergySword
-    - EnergySwordNfsdDoubleAwakened
 # LuaM-end

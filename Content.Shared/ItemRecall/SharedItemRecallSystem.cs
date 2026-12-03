@@ -17,6 +17,7 @@ public abstract partial class SharedItemRecallSystem : EntitySystem
     [Dependency] private ISharedPlayerManager _player = default!;
     [Dependency] private SharedPvsOverrideSystem _pvs = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private ActionContainerSystem _actionContainer = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private MetaDataSystem _metaData = default!;
     [Dependency] private SharedPopupSystem _popups = default!;
@@ -64,8 +65,9 @@ public abstract partial class SharedItemRecallSystem : EntitySystem
             return;
         }
 
-        RecallItem(ent.Comp.MarkedEntity.Value);
         args.Handled = true;
+
+        RecallItem(ent.Comp.MarkedEntity.Value);
     }
 
     private void RecallItem(Entity<RecallMarkerComponent?> ent)
@@ -97,17 +99,16 @@ public abstract partial class SharedItemRecallSystem : EntitySystem
         TryUnmarkItem(ent);
     }
 
-    private void TryMarkItem(Entity<ItemRecallComponent> ent, EntityUid item)
+    public bool TryMarkItem(Entity<ItemRecallComponent> ent, EntityUid item,
+        bool removeActionOnMarkedItemShutdown = false)
     {
-        if (!TryComp<InstantActionComponent>(ent, out var instantAction))
-            return;
+        if (!TryComp<InstantActionComponent>(ent, out var instantAction) ||
+            instantAction.AttachedEntity is not { } actionOwner || HasComp<RecallMarkerComponent>(item))
+            return false;
 
-        var actionOwner = instantAction.AttachedEntity;
+        ent.Comp.RemoveActionOnMarkedItemShutdown = removeActionOnMarkedItemShutdown;
 
-        if (actionOwner == null)
-            return;
-
-        AddToPvsOverride(item, actionOwner.Value);
+        AddToPvsOverride(item, actionOwner);
 
         var marker = AddComp<RecallMarkerComponent>(item);
         ent.Comp.MarkedEntity = item;
@@ -117,6 +118,7 @@ public abstract partial class SharedItemRecallSystem : EntitySystem
 
         UpdateActionAppearance(ent);
         Dirty(item, marker);
+        return true;
     }
 
     private void TryUnmarkItem(EntityUid item)
@@ -141,6 +143,9 @@ public abstract partial class SharedItemRecallSystem : EntitySystem
             action.MarkedEntity = null;
             UpdateActionAppearance((marker.MarkedByAction.Value, action));
             Dirty(marker.MarkedByAction.Value, action);
+
+            if (action.RemoveActionOnMarkedItemShutdown)
+                _actionContainer.RemoveAction(marker.MarkedByAction.Value);
         }
 
         RemCompDeferred<RecallMarkerComponent>(item);
@@ -188,4 +193,5 @@ public abstract partial class SharedItemRecallSystem : EntitySystem
 
         _pvs.RemoveSessionOverride(uid, mindSession);
     }
+
 }

@@ -32,11 +32,6 @@
     edges:
     - to: reinforced
       steps:
-      - tag: EnergySwordNfsdDouble
-        name: construction-graph-tag-energy-sword
-        icon:
-          sprite: Objects/Weapons/Melee/e_sword_double.rsi
-          state: e_sword_double
       - tag: MonolithicCrystalMediumCrafting
         name: construction-graph-tag-monolithic-crystal-medium
         icon:
@@ -48,11 +43,6 @@
     edges:
     - to: awakened
       steps:
-      - tag: EnergySwordNfsdDoubleReinforced
-        name: construction-graph-tag-energy-sword
-        icon:
-          sprite: Objects/Weapons/Melee/e_sword_double.rsi
-          state: e_sword_double
       - tag: MonolithicCrystalLargeCrafting
         name: construction-graph-tag-monolithic-crystal-large
         icon:

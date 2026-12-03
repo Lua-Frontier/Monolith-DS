@@ -27,15 +27,6 @@
   id: MonolithicCrystalLargeCrafting
 
 - type: Tag
-  id: EnergySwordNfsdDouble
-
-- type: Tag
-  id: EnergySwordNfsdDoubleReinforced
-
-- type: Tag
-  id: EnergySwordNfsdDoubleAwakened
-
-- type: Tag
   id: EnergySwordCrafting
 
 - type: Tag

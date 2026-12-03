@@ -1368,7 +1368,7 @@
         tags:
           - SecurityUplink
 
-# Lua changes start
+# LuaM-start
 - type: listing
   id: UplinkSecurityEnergySwordDouble
   name:  uplink-security-energysworddouble-name
@@ -1384,4 +1384,4 @@
       whitelist:
         tags:
           - SecurityUplink
-# Lua changes finish
+# LuaM-end

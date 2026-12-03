@@ -14,9 +14,6 @@ public sealed partial class BlinkComponent : Component
     [DataField, AutoNetworkedField]
     public bool IsActive = true;
 
-    [DataField] // LuaM: allow specific blink items to keep dash mode fixed
-    public bool ToggleInHand = true;
-
     [DataField] // LuaM: disable dash while a toggleable weapon is active
     public bool DisableWhenToggleActivated;
 

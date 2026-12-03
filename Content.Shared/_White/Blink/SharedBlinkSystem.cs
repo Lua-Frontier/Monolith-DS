@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Shared._Mono.Company;
 using Content.Shared._White.Standing;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item.ItemToggle.Components; // LuaM
@@ -22,13 +23,14 @@ public abstract partial class SharedBlinkSystem : EntitySystem
     [Dependency] private TelefragSystem _telefrag = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private CompanyAccessReaderSystem _companyAccess = default!;
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<BlinkComponent, UseInHandEvent>(OnUseInHand);
-        SubscribeLocalEvent<ItemToggleComponent, ItemToggledEvent>(OnItemToggled);
+        SubscribeLocalEvent<BlinkComponent, ItemToggledEvent>(OnItemToggled);
         SubscribeAllEvent<BlinkEvent>(OnBlink);
     }
 
@@ -37,7 +39,7 @@ public abstract partial class SharedBlinkSystem : EntitySystem
         if (args.Handled)
             return;
 
-        if (!ent.Comp.ToggleInHand) // LuaM: keep sword dash mode independent from in-hand use
+        if (ent.Comp.DisableWhenToggleActivated) // LuaM: let the sword's ItemToggle handle the input
             return;
 
         ent.Comp.IsActive = !ent.Comp.IsActive;
@@ -47,13 +49,13 @@ public abstract partial class SharedBlinkSystem : EntitySystem
         args.Handled = true;
     }
 
-    private void OnItemToggled(Entity<ItemToggleComponent> ent, ref ItemToggledEvent args)
+    private void OnItemToggled(Entity<BlinkComponent> ent, ref ItemToggledEvent args)
     {
-        if (!TryComp(ent.Owner, out BlinkComponent? blink) || !blink.DisableWhenToggleActivated)
+        if (!ent.Comp.DisableWhenToggleActivated)
             return;
 
-        blink.IsActive = !args.Activated;
-        Dirty(ent.Owner, blink);
+        ent.Comp.IsActive = !args.Activated;
+        Dirty(ent);
     }
 
     private void OnBlink(BlinkEvent msg, EntitySessionEventArgs args)
@@ -68,8 +70,18 @@ public abstract partial class SharedBlinkSystem : EntitySystem
 
         var weapon = GetEntity(msg.Weapon);
 
-        if (!TryComp(weapon, out BlinkComponent? blink) || !blink.IsActive ||
-            !TryComp(weapon, out UseDelayComponent? delay) || _useDelay.IsDelayed((weapon, delay), blink.BlinkDelay))
+        if (!TryComp(weapon, out BlinkComponent? blink))
+            return;
+
+        if (blink.DisableWhenToggleActivated &&
+            (!TryComp(weapon, out CompanyAccessReaderComponent? access) || !_companyAccess.HasCompanyAccess(user, access)))
+        {
+            _popup.PopupPredicted(Loc.GetString("company-tsf-access-denied"), user, user);
+            return;
+        }
+
+        if (!blink.IsActive || !TryComp(weapon, out UseDelayComponent? delay) ||
+            _useDelay.IsDelayed((weapon, delay), blink.BlinkDelay))
             return;
 
         var coords = _transform.GetWorldPosition(xform);

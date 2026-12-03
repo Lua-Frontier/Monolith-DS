@@ -31,19 +31,7 @@ public sealed partial class CompanyAccessReaderSystem : EntitySystem
             return;
         // LuaM-end
 
-        // Get user's company
-        if (!TryComp<CompanyComponent>(args.User, out var userCompany))
-        {
-            if (entity.Comp.Inverted)
-                return;
-
-            args.Cancel();
-            if (entity.Comp.PopupMessage != null)
-                _popup.PopupClient(Loc.GetString(entity.Comp.PopupMessage), entity, args.User);
-            return;
-        }
-
-        if (!entity.Comp.RequiredCompanies.Contains(userCompany.CompanyName) == !entity.Comp.Inverted)
+        if (!HasCompanyAccess(args.User, entity.Comp))
         {
             args.Cancel();
             if (entity.Comp.PopupMessage != null)
@@ -67,17 +55,22 @@ public sealed partial class CompanyAccessReaderSystem : EntitySystem
             return;
         }
 
-        if (TryComp<GhostComponent>(user, out var ghost) && ghost.CanGhostInteract)
-            return;
-
-        var hasRequiredCompany = TryComp<CompanyComponent>(user, out var company)
-                                 && entity.Comp.RequiredCompanies.Contains(company.CompanyName);
-
-        if (hasRequiredCompany == !entity.Comp.Inverted)
+        if (HasCompanyAccess(user, entity.Comp))
             return;
 
         args.Cancelled = true;
         args.Popup = entity.Comp.PopupMessage is { } popupWhenDenied ? Loc.GetString(popupWhenDenied) : null;
     }
     // LuaM-end
+
+    public bool HasCompanyAccess(EntityUid user, CompanyAccessReaderComponent reader)
+    {
+        if (TryComp<GhostComponent>(user, out var ghost) && ghost.CanGhostInteract)
+            return true;
+
+        if (!TryComp<CompanyComponent>(user, out var company))
+            return reader.Inverted;
+
+        return reader.RequiredCompanies.Contains(company.CompanyName) != reader.Inverted;
+    }
 }
