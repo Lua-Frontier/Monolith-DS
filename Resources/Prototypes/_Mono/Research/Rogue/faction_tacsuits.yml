@@ -10,6 +10,11 @@
   - ClothingOuterHardsuitPirateScafRogue
   - ClothingOuterVestWebRogue
   - ClothingOuterVestWebEliteRogue
+  # LuaM-start: the basic EVA gear
+  - ClothingShoesBootsMagSyndieRogue
+  - JetpackPDVRecipe
+  - ClothingMaskGasSyndicateRogue
+  # LuaM-end
   technologyPrerequisites:
   # - UniversalMaterialResearchT1 # Commented by LuaM
   - RogueJaws # LuaM
@@ -24,11 +29,8 @@
   cost: 35000
   recipeUnlocks:
   - ClothingOuterHardsuitPDVMedic # LuaM
-  - ClothingShoesBootsMagSyndieRogue
-  - ClothingShoesBootsMagAdvPDVRecipe # LuaM
-  - JetpackPDVRecipe # LuaM
-  - JetpackVoidPDVRecipe # LuaM
-  - ClothingMaskGasSyndicateRogue
+  # - ClothingShoesBootsMagSyndieRogue # LuaM: moved to RogueBasicEquipment
+  # - ClothingMaskGasSyndicateRogue # LuaM: moved to RogueBasicEquipment
   - MechIFFPDV
   technologyPrerequisites:
   - RogueBasicEquipment

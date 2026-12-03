@@ -1,6 +1,7 @@
 using JetBrains.Annotations;
 using Robust.Client.Graphics;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility; // LuaM
 
 namespace Content.Client.IconSmoothing
 {
@@ -42,6 +43,12 @@ namespace Content.Client.IconSmoothing
         /// </summary>
         [DataField]
         public string? JointBase;
+
+        /// <summary>
+        ///     The RSI the sprite had before <see cref="Content.Client._LuaM.Shuttles.WallStyleSystem"/> replaced it.
+        /// </summary>
+        [ViewVariables]
+        public ResPath? UnstyledRsi;
         // LuaM-end
 
         /// <summary>

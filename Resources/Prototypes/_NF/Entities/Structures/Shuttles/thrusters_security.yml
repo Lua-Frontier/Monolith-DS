@@ -5,7 +5,7 @@
   suffix: Security
   components:
   - type: Sprite
-    sprite: _NF/Structures/Shuttles/thrustersecurity.rsi
+    sprite: _LuaM/Structures/Shuttles/thruster_colossus.rsi # LuaM: the style of the Colossus walls
   - type: Destructible
     thresholds:
     - trigger:
@@ -24,7 +24,7 @@
   suffix: DEBUG, Security
   components:
   - type: Sprite
-    sprite: _NF/Structures/Shuttles/thrustersecurity.rsi
+    sprite: _LuaM/Structures/Shuttles/thruster_colossus.rsi # LuaM: the style of the Colossus walls
   - type: Destructible
     thresholds:
     - trigger:

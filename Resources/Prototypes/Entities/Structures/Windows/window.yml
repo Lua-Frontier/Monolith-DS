@@ -191,6 +191,11 @@
   - type: Icon
     sprite: Structures/Windows/directional.rsi
     state: window
+  # LuaM-start: lets the wall style of the shuttle change the sprite, joins nothing
+  - type: IconSmooth
+    key: directionalwindows
+    mode: NoSprite
+  # LuaM-end
   - type: InteractionPopup
     interactSuccessString: comp-window-knock
     messagePerceivedByOthers: comp-window-knock

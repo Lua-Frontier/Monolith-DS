@@ -17,6 +17,8 @@
   separationDistance: 7500 # LuaM
   gridPath: /Maps/_LuaM/POI/pdvheliosLuaM.yml # LuaM: /Maps/_Mono/POI/pdvhelios.yml > /Maps/_LuaM/POI/pdvheliosLuaM.yml
   addComponents:
+  - type: WallStyle # LuaM: walls of the faction
+    style: PDV
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
     radius: 500
     color: "#DE9E59"
@@ -102,6 +104,8 @@
   spawnGroup: Required
   gridPath: /Maps/_Mono/POI/pdvhelios_hw.yml
   addComponents:
+  - type: WallStyle # LuaM: walls of the faction
+    style: PDV
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
     radius: 500
     color: "#DE9E59"

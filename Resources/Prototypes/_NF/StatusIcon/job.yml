@@ -37,7 +37,7 @@
   parent: JobIcon
   id: JobIconPirate
   icon:
-    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_LuaM/Interface/Misc/job_icons_pdv.rsi # LuaM: the Vanguard colours
     state: PDVRakhshan
   jobName: job-name-pirate
 
@@ -45,7 +45,7 @@
   parent: JobIcon
   id: JobIconPDVDenasvar
   icon:
-    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_LuaM/Interface/Misc/job_icons_pdv.rsi # LuaM: the Vanguard colours
     state: PDVDenasvar
   jobName: job-name-pdv-denasvar
 
@@ -53,7 +53,7 @@
   parent: JobIcon
   id: JobIconPirateCaptain
   icon:
-    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_LuaM/Interface/Misc/job_icons_pdv.rsi # LuaM: the Vanguard colours
     state: PDVVizier
   jobName: job-name-pirate-captain
 
@@ -61,7 +61,7 @@
   parent: JobIcon
   id: JobIconPirateFirstMate
   icon:
-    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_LuaM/Interface/Misc/job_icons_pdv.rsi # LuaM: the Vanguard colours
     state: PDVAsvaran
   jobName: job-name-pirate-first-mate
 
@@ -69,7 +69,7 @@
   parent: JobIcon
   id: JobIconPDVInfiltrator
   icon:
-    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_LuaM/Interface/Misc/job_icons_pdv.rsi # LuaM: the Vanguard colours
     state: PDVInfiltrator
   jobName: job-name-pdv-infiltrator
 

@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by DieselMohawk, ported by Arcticular1; inhands taken from tgstation at commit https://github.com/tgstation/tgstation/commit/d917f4c2a088419d5c3aec7656b7ff8cebd1822e, recolored into the Vanguard black and red for LuaM",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "vizierbase"
+    },
+    {
+      "name": "id_rakhshan"
+    },
+    {
+      "name": "id_asvaran"
+    },
+    {
+      "name": "id_denasvar"
+    },
+    {
+      "name": "id_vizier"
+    },
+    {
+      "name": "default-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "default-inhand-right",
+      "directions": 4
+    }
+  ]
+}

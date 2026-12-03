@@ -5,7 +5,7 @@
   description: A proposed next-gen "rifle" for TSF standard infantry. Chambered in 5.56x45mm rifle rounds, its RPM is incredible - but with great firerate comes great fire control...
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/xlr556.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/xlr556_tsf.rsi # LuaM: xlr556.rsi > xlr556_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -80,7 +80,7 @@
     shape:
     - 0,0,3,2 # 4x3
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/lecter.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/lecter_tsf.rsi # LuaM: lecter.rsi > lecter_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -236,7 +236,7 @@
   description: A CQB beast designed to shoulder the weight of impossible missions. Uses 7.62x39mm ammo. The barrel is threaded for suppressors, and an Erebus railmount is present on the receiver and handguard for optics/grips.
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/annie.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/annie_tsf.rsi # LuaM: annie.rsi > annie_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -402,7 +402,7 @@
     size: Large
     sprite: _Mono/Objects/Weapons/Guns/Rifles/riversong_inhands_32x.rsi
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/riversong.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/riversong_tsf.rsi # LuaM: riversong.rsi > riversong_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -563,7 +563,7 @@
     size: Large
     sprite: _Mono/Objects/Weapons/Guns/Rifles/dragonfang_inhands_32x.rsi
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/dragonfang.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/dragonfang_tsf.rsi # LuaM: dragonfang.rsi > dragonfang_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]

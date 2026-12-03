@@ -8,9 +8,8 @@
   cost: 20000
   recipeUnlocks:
   - ClothingHeadHardsuitM92
-  - ClothingShoesBootsMagAdvColossusRecipe
+  - ClothingShoesBootsMagColossusRecipe
   - JetpackColossusRecipe
-  - JetpackVoidColossusRecipe
   - ClothingMaskGasColossusRecipe
   technologyPrerequisites:
   - ColossusDefensiveSystems
@@ -130,7 +129,45 @@
   - PortableFlasher
   - MagazineAsmgtUniversal9x19mmRubber
   - ASMGTUniversallyHostile
+  position: 7, 7
+
+- type: technology
+  id: ColossusMagboots
+  name: research-technology-colossus-magboots
+  entityIcon: ClothingShoesBootsMagAdvColossus
+  discipline: Colossus
+  tier: 2
+  cost: 20000
+  recipeUnlocks:
+  - ClothingShoesBootsMagAdvColossusRecipe
+  technologyPrerequisites:
+  - ColossusBasicArmor
+  position: 8, 5
+
+- type: technology
+  id: ColossusJetpacks
+  name: research-technology-colossus-jetpacks
+  entityIcon: JetpackVoidColossus
+  discipline: Colossus
+  tier: 2
+  cost: 20000
+  recipeUnlocks:
+  - JetpackVoidColossusRecipe
+  technologyPrerequisites:
+  - ColossusBasicArmor
+  position: 9, 5
+
+- type: technology
+  id: ColossusTools
+  name: research-technology-colossus-tools
+  entityIcon: JawsOfLifeColossus
+  discipline: Colossus
+  tier: 1
+  cost: 10000
+  recipeUnlocks:
   - JawsOfLifeColossusRecipe
   - PowerDrillColossusRecipe
   - WelderExperimentalColossusRecipe
-  position: 7, 7
+  technologyPrerequisites:
+  - ColossusDefensiveSystems
+  position: 7, 8

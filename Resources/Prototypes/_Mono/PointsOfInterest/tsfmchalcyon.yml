@@ -22,6 +22,8 @@
   separationDistance: 7500 # LuaM
   gridPath: /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml # LuaM: /Maps/_Mono/POI/tsfmchalcyon.yml > /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml
   addComponents:
+  - type: WallStyle # LuaM: walls of the faction
+    style: TSF
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
     radius: 500
     color: "#047abd"
@@ -100,6 +102,8 @@
   spawnGroup: Required
   gridPath: /Maps/_Mono/POI/tsfmchalcyon_hw.yml
   addComponents:
+  - type: WallStyle # LuaM: walls of the faction
+    style: TSF
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
     radius: 500
     color: "#047abd"
