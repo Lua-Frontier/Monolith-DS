@@ -193,11 +193,30 @@ namespace Content.Server.Construction
                 // First steps are handled specially.
                 if (step == 1)
                 {
+                    // LuaM-start: several same items in a row are one line with the amount
+                    string? lastName = null;
+                    var amount = 0;
+                    // LuaM-end
+
                     foreach (var graphStep in edge.Steps)
                     {
                         // This graph is invalid, we only allow insert steps as the initial construction steps.
                         if (graphStep is not EntityInsertConstructionGraphStep insertStep)
                             return null;
+
+                        // LuaM-start
+                        var name = (insertStep as ArbitraryInsertConstructionGraphStep)?.Name;
+                        if (!string.IsNullOrEmpty(name) && name == lastName)
+                        {
+                            amount++;
+                            entries[^1].Localization = "construction-presenter-arbitrary-step-amount";
+                            entries[^1].Arguments = new (string, object)[] { ("name", name), ("amount", amount) };
+                            continue;
+                        }
+
+                        lastName = name;
+                        amount = 1;
+                        // LuaM-end
 
                         entries.Add(insertStep.GenerateGuideEntry());
                     }

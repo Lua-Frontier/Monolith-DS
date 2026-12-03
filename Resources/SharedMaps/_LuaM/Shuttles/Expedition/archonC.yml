@@ -742,20 +742,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 1.5,-1.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        962:
-        - - AmmoLoaderLoad
-          - Toggle
-        960:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        963:
-        - - AmmoLoaderLoad
-          - Toggle
-        961:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: AmmoTechFab
   entities:
   - uid: 33

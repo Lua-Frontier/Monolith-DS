@@ -57,6 +57,24 @@
     bloodMaxVolume: 250
   - type: NoExternalBloodRestore
   # LuaM-end
+  # LuaM-start: 50 more health before the critical state, the same regeneration as the PDV and TSFMC mobs
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Critical # 100 > 150
+      250: Dead # 200 > 250
+  - type: SlowOnDamage
+    speedModifierThresholds:
+      90: 0.7 # 60 > 90
+      120: 0.5 # 80 > 120
+  - type: PassiveDamage
+    allowedStates:
+    - Alive
+    damage:
+      groups:
+        Brute: -1
+        Burn: -1
+  # LuaM-end
 
 # Humans
 # Syndicate Captain, "armed" with AP Python
@@ -378,9 +396,30 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalGrenadierGearA
-    - type: AutoImplant
-      implants:
-      - DeathAcidifierImplantNF
+    # LuaM-start: no death acidifier, twice the health and 50% resistances
+    # - type: AutoImplant
+    #   implants:
+    #   - DeathAcidifierImplantNF
+    - type: Damageable
+      damageModifierSet: SyndicateGrenadier
+    - type: MobThresholds
+      thresholds:
+        0: Alive
+        200: Critical # 100 > 200
+        400: Dead # 200 > 400
+    - type: SlowOnDamage
+      speedModifierThresholds:
+        120: 0.7 # 60 > 120
+        160: 0.5 # 80 > 160
+    - type: Destructible
+      thresholds:
+      - trigger:
+          !type:DamageTypeTrigger
+          damageType: Blunt
+          damage: 800 # 400 > 800
+        behaviors:
+        - !type:GibBehavior { }
+    # LuaM-end
     - type: RechargeBasicEntityAmmo
       rechargeCooldown: 5
       rechargeSound:
@@ -396,45 +435,6 @@
       availableModes:
         - SemiAuto
       soundGunshot: /Audio/Weapons/Guns/Gunshots/grenade_launcher.ogg
-
-- type: entity
-  parent: MobSyndicateNavalGrenadierA
-  id: MobSyndicateNavalGrenadierB
-  categories: [ HideSpawnMenu ]
-  components:
-    - type: Loadout
-      prototypes:
-        - SyndicateNavalGrenadierGearB
-    - type: BasicEntityAmmoProvider
-      proto: 40mmGrenadeThermobaric
-      capacity: 1
-      count: 1
-
-- type: entity
-  parent: MobSyndicateNavalGrenadierA
-  id: MobSyndicateNavalGrenadierC
-  categories: [ HideSpawnMenu ]
-  components:
-    - type: Loadout
-      prototypes:
-        - SyndicateNavalGrenadierGearC
-    - type: BasicEntityAmmoProvider
-      proto: 40mmGrenadeBaton
-      capacity: 1
-      count: 1
-
-- type: entity
-  parent: MobSyndicateNavalGrenadierA
-  id: MobSyndicateNavalGrenadierD
-  categories: [ HideSpawnMenu ]
-  components:
-    - type: Loadout
-      prototypes:
-        - SyndicateNavalGrenadierGearD
-    - type: BasicEntityAmmoProvider
-      proto: 40mmGrenadeFlash
-      capacity: 2
-      count: 2
 
 # Syndicate Saboteur, "armed" with EMP Viper
 - type: entity

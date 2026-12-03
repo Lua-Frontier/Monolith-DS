@@ -1165,20 +1165,6 @@ entities:
     - type: Transform
       pos: 4.5,-16.5
       parent: 1
-    - type: DeviceLinkSource
-      linkedPorts:
-        761:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        465:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        620:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        760:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: APCHighCapacity
   entities:
   - uid: 56

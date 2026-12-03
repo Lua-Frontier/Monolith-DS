@@ -118,6 +118,7 @@ public sealed class GuideHub : BoxContainer, IDocumentTag
         ["LuaMLoreAN"] = "combat",
         ["LuaMLoreUSSP"] = "flag",
         ["LuaMLoreViper"] = "cannon",
+        ["LuaMLoreJupiter"] = "ship",
         ["LuaMColossusCentral"] = "station",
         ["LuaMMedical"] = "medical",
         ["LuaMCamelot"] = "flag",

@@ -1,0 +1,73 @@
+# Helmets of the trophy suits, see Hardsuits/salvage_trophy.yml
+
+- type: entity
+  parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase ]
+  id: ClothingHeadHelmetHardsuitChitin
+  name: chitinous hardsuit helmet
+  description: A hardsuit helmet grown over with xenomorph chitin. Several eyes of different colors light the way.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Head/Hardsuits/chitinhelm.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+    - state: light-overlay
+      visible: false
+      shader: unshaded
+      map: [ "light" ]
+  - type: HandheldLight
+    addPrefix: false
+  - type: ToggleableVisuals
+    clothingVisuals:
+      head:
+      - state: equipped-head-light
+        shader: unshaded
+  - type: Clothing
+    sprite: _LuaM/Clothing/Head/Hardsuits/chitinhelm.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-head
+      - state: equipped-head-unshaded
+        shader: unshaded
+  - type: PointLight
+    radius: 7
+  - type: PressureProtection
+    highPressureMultiplier: 0.5
+    lowPressureMultiplier: 1000
+
+- type: entity
+  parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase ]
+  id: ClothingHeadHelmetHardsuitDragon
+  name: ashen dragon hardsuit helmet
+  description: A hardsuit helmet made from the skull of a space dragon. Its eyes still burn.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Head/Hardsuits/dragonhelm.rsi
+    layers:
+    - state: icon
+    - state: icon-unshaded
+      shader: unshaded
+    - state: light-overlay
+      visible: false
+      shader: unshaded
+      map: [ "light" ]
+  - type: HandheldLight
+    addPrefix: false
+  - type: ToggleableVisuals
+    clothingVisuals:
+      head:
+      - state: equipped-head-light
+        shader: unshaded
+  - type: Clothing
+    sprite: _LuaM/Clothing/Head/Hardsuits/dragonhelm.rsi
+    clothingVisuals:
+      head:
+      - state: equipped-head
+      - state: equipped-head-unshaded
+        shader: unshaded
+  - type: PointLight
+    radius: 7
+  - type: PressureProtection
+    highPressureMultiplier: 0.3
+    lowPressureMultiplier: 1000

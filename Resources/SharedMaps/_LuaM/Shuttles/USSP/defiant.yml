@@ -1489,23 +1489,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.5,9.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        1912:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1909:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1911:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1910:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        1913:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: AmmoTechFab
   entities:
   - uid: 63

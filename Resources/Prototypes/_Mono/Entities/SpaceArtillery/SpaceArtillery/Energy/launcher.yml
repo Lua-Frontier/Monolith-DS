@@ -159,8 +159,8 @@
   - type: Appearance
   - type: AmmoCounter
   - type: Battery
-    maxCharge: 18000
-    startingCharge: 18000
+    maxCharge: 36000 # LuaM: 18000 > 36000, 120 shots
+    startingCharge: 36000 # LuaM: 18000 > 36000
   - type: ExaminableBattery
   - type: WirelessNetworkConnection
     range: 500

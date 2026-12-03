@@ -5,18 +5,60 @@
   - node: start
     edges:
     - to: hardsuitGoliath
-      steps:
+      steps: # LuaM: new recipe
       - tag: HardsuitSpatio
+        name: construction-graph-tag-spatio-hardsuit
         icon:
           sprite: Clothing/OuterClothing/Hardsuits/spatio.rsi
           state: icon
-        name: spationaut hardsuit
-        doAfter: 10
-      - material: Durathread
-        amount: 5
         doAfter: 10
       - material: GoliathHide
         amount: 12
         doAfter: 10
+      - tag: OrganGoliathHeart
+        name: construction-graph-tag-goliath-heart
+        icon:
+          sprite: _Shitmed/Mobs/Species/Space/Goliath/organs.rsi
+          state: heart-on
+        doAfter: 10
+      - tag: OrganGoliathHeart
+        name: construction-graph-tag-goliath-heart
+        icon:
+          sprite: _Shitmed/Mobs/Species/Space/Goliath/organs.rsi
+          state: heart-on
+      - tag: HivelordRemains
+        name: construction-graph-tag-hivelord-remains
+        icon:
+          sprite: Objects/Consumable/Food/rorocore.rsi
+          state: boiled
+      - tag: HivelordRemains
+        name: construction-graph-tag-hivelord-remains
+        icon:
+          sprite: Objects/Consumable/Food/rorocore.rsi
+          state: boiled
+      - tag: HivelordRemains
+        name: construction-graph-tag-hivelord-remains
+        icon:
+          sprite: Objects/Consumable/Food/rorocore.rsi
+          state: boiled
+      - tag: HivelordRemains
+        name: construction-graph-tag-hivelord-remains
+        icon:
+          sprite: Objects/Consumable/Food/rorocore.rsi
+          state: boiled
+      - tag: HivelordRemains
+        name: construction-graph-tag-hivelord-remains
+        icon:
+          sprite: Objects/Consumable/Food/rorocore.rsi
+          state: boiled
+      - tag: HivelordRemains
+        name: construction-graph-tag-hivelord-remains
+        icon:
+          sprite: Objects/Consumable/Food/rorocore.rsi
+          state: boiled
+      - material: Plasteel
+        amount: 30
+      - material: Durathread
+        amount: 10
   - node: hardsuitGoliath
     entity: ClothingOuterHardsuitGoliath

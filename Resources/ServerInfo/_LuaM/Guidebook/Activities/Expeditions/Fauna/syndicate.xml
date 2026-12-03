@@ -6,6 +6,9 @@
 
 
   # Известные варианты
+
+  [color=#a4885c]Регенерация (слабая)[/color]: все бойцы, пока живы, медленно восстанавливают механический и физический урон. В критическом состоянии регенерация не работает.
+
   # "Матрос Синдиката"
 
   Низший по рангу член Военно-морских сил Синдиката. Ваш обычный "Джонни-на-месте" когда дело касается черновой работы.
@@ -14,7 +17,7 @@
   <GuideEntityEmbed Entity="MobSyndicateNavalDeckhandA"/>
   <GuideEntityEmbed Entity="MobSyndicateNavalDeckhandVoid"/>
   </GuideEntityCards>
-  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 100 (критическое), 130 (смерть)
+  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 150 (критическое), 250 (смерть)
   - [bold][color=#a4885c]Скорость (бег/ходьба):[/color][/bold] [color=#73BFD3]4.5 м/с[/color] ([color=#73BFD3]2.5 м/с[/color])[bold][color=#a4885c]*[/color][/bold]
   - [bold][color=#a4885c]Урон (тип):[/color][/bold] 16 [color=yellow]колющий[/color] (.35 патрон)
   - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] [color=red]тупой[/color], [color=red]режущий[/color] и [color=yellow]колющий[/color] [color=#73BFD3]30%[/color]; [color=orange]тепловой[/color] [color=#73BFD3]20%[/color]; [color=orange]едкий[/color] [color=#73BFD3]10%[/color]; [color=yellow]взрывной[/color] [color=#73BFD3]10%[/color] (бронежилет)
@@ -31,7 +34,7 @@
   <GuideEntityEmbed Entity="MobSyndicateNavalEngineerA"/>
   <GuideEntityEmbed Entity="MobSyndicateNavalEngineerVoid"/>
   </GuideEntityCards>
-  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 100 (критическое), 130 (смерть)
+  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 150 (критическое), 250 (смерть)
   - [bold][color=#a4885c]Скорость (бег/ходьба):[/color][/bold] [color=#73BFD3]4.5 м/с[/color] ([color=#73BFD3]2.5 м/с[/color])
   - [bold][color=#a4885c]Урон (тип):[/color][/bold] 10 [color=yellow]колющий[/color] (дробовой патрон)
   - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] [color=red]тупой[/color], [color=red]режущий[/color] и [color=yellow]колющий[/color] [color=#73BFD3]30%[/color]; [color=orange]тепловой[/color] [color=#73BFD3]20%[/color]; [color=orange]едкий[/color] [color=#73BFD3]10%[/color]; [color=yellow]взрывной[/color] [color=#73BFD3]10%[/color] (бронежилет)
@@ -45,7 +48,7 @@
   <Box>
   <GuideEntityEmbed Entity="MobSyndicateNavalSaboteurA"/>
   </Box>
-  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 100 (критическое), 130 (смерть)
+  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 150 (критическое), 250 (смерть)
   - [bold][color=#a4885c]Скорость (бег/ходьба):[/color][/bold] [color=#73BFD3]4.5 м/с[/color] ([color=#73BFD3]2.5 м/с[/color])
   - [bold][color=#a4885c]Урон (тип):[/color][/bold] 0; ЭМП-патроны (разряжают батареи)
   - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] [color=red]тупой[/color], [color=red]режущий[/color] и [color=yellow]колющий[/color] [color=#73BFD3]30%[/color]; [color=orange]тепловой[/color] [color=#73BFD3]20%[/color]; [color=orange]едкий[/color] [color=#73BFD3]10%[/color]; [color=yellow]взрывной[/color] [color=#73BFD3]10%[/color] (бронежилет)
@@ -60,7 +63,7 @@
   <GuideEntityEmbed Entity="MobSyndicateNavalMedicA"/>
   <GuideEntityEmbed Entity="MobSyndicateNavalMedicVoid"/>
   </GuideEntityCards>
-  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 100 (критическое), 130 (смерть)
+  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 150 (критическое), 250 (смерть)
   - [bold][color=#a4885c]Скорость (бег/ходьба):[/color][/bold] [color=#73BFD3]4.5 м/с[/color] ([color=#73BFD3]2.5 м/с[/color])
   - [bold][color=#a4885c]Урон (тип):[/color][/bold] 6 [color=yellow]колющий[/color], 6 [color=lime]яд[/color] (дротик Синдиката)
   - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] [color=red]тупой[/color] [color=#73BFD3]20%[/color]; [color=red]режущий[/color] [color=#73BFD3]15%[/color]; [color=yellow]колющий[/color] [color=#73BFD3]35%[/color]; [color=orange]тепловой[/color] [color=#73BFD3]15%[/color]; [color=orange]едкий[/color] [color=#73BFD3]25%[/color] (бронированный медицинский халат)
@@ -78,7 +81,7 @@
   <GuideEntityEmbed Entity="MobSyndicateNavalOperatorA"/>
   <GuideEntityEmbed Entity="MobSyndicateNavalOperatorVoid"/>
   </GuideEntityCards>
-  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 100 (критическое), 130 (смерть)
+  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 150 (критическое), 250 (смерть)
   - [bold][color=#a4885c]Скорость (бег/ходьба):[/color][/bold] [color=#73BFD3]4.5 м/с[/color] ([color=#73BFD3]2.5 м/с[/color])
   - [bold][color=#a4885c]Урон (тип):[/color][/bold] 16 [color=yellow]колющий[/color] (.35 патрон)
   - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] [color=red]тупой[/color] и [color=red]режущий[/color] [color=#73BFD3]10%[/color]; [color=yellow]колющий[/color] [color=#73BFD3]60%[/color]; [color=orange]тепловой[/color] [color=#73BFD3]10%[/color]; [color=yellow]взрывной[/color] [color=#73BFD3]20%[/color] (пуленепробиваемый жилет)
@@ -92,10 +95,10 @@
   <Box>
   <GuideEntityEmbed Entity="MobSyndicateNavalGrenadierA"/>
   </Box>
-  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 100 (критическое), 130 (смерть)
+  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 200 (критическое), 400 (смерть)
   - [bold][color=#a4885c]Скорость (бег/ходьба):[/color][/bold] [color=#73BFD3]4.5 м/с[/color] ([color=#73BFD3]2.5 м/с[/color])
   - [bold][color=#a4885c]Урон (тип):[/color][/bold] Различный [color=yellow]взрывной[/color]
-  - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] [color=red]тупой[/color], [color=red]режущий[/color] и [color=yellow]колющий[/color] [color=#73BFD3]10%[/color]; [color=orange]тепловой[/color] [color=#73BFD3]25%[/color]; [color=yellow]взрывной[/color] [color=#73BFD3]85%[/color] (взрывостойкий костюм Синдиката)
+  - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] [color=red]тупой[/color], [color=red]режущий[/color] и [color=yellow]колющий[/color] [color=#73BFD3]10%[/color]; [color=orange]тепловой[/color] [color=#73BFD3]25%[/color]; [color=yellow]взрывной[/color] [color=#73BFD3]85%[/color] (взрывостойкий костюм Синдиката); сверх костюма ещё [color=#73BFD3]50%[/color] ко всем этим типам, а также к холоду, электричеству, кислоте, яду и радиации
   - [bold][color=#a4885c]Особые способности:[/color][/bold] Стрелок (China Lake)
 
 
@@ -106,7 +109,7 @@
   <Box>
   <GuideEntityEmbed Entity="MobSyndicateNavalChemwarriorA"/>
   </Box>
-  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 100 (критическое), 130 (смерть)
+  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 150 (критическое), 250 (смерть)
   - [bold][color=#a4885c]Скорость (бег/ходьба):[/color][/bold] [color=#73BFD3]4.5 м/с[/color] ([color=#73BFD3]2.5 м/с[/color])
   - [bold][color=#a4885c]Урон (тип):[/color][/bold] различный
   - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] нет
@@ -117,7 +120,7 @@
   <Box>
   <GuideEntityEmbed Entity="MobSyndicateNavalChemwarriorB"/>
   </Box>
-  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 100 (критическое), 130 (смерть)
+  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 150 (критическое), 250 (смерть)
   - [bold][color=#a4885c]Скорость (бег/ходьба):[/color][/bold] [color=#73BFD3]4.5 м/с[/color] ([color=#73BFD3]2.5 м/с[/color])
   - [bold][color=#a4885c]Урон (тип):[/color][/bold] различный
   - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] [color=yellow]колющий[/color] [color=#73BFD3]60%[/color]; [color=orange]тепловой[/color] [color=#73BFD3]40%[/color]; [color=yellow]едкий[/color] [color=#73BFD3]60%[/color] (биокостюм Синдиката)
@@ -133,7 +136,7 @@
   <GuideEntityEmbed Entity="MobSyndicateNavalSecondOfficerA"/>
   <GuideEntityEmbed Entity="MobSyndicateNavalSecondOfficerVoid"/>
   </GuideEntityCards>
-  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 100 (критическое), 130 (смерть)
+  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 150 (критическое), 250 (смерть)
   - [bold][color=#a4885c]Скорость (бег/ходьба):[/color][/bold] [color=#73BFD3]4.5 м/с[/color] ([color=#73BFD3]2.5 м/с[/color])
   - [bold][color=#a4885c]Урон (тип):[/color][/bold] 17 [color=orange]тепловой[/color] (продвинутый лазерный пистолет)
   - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] [color=red]тупой[/color], [color=red]режущий[/color] и [color=yellow]колющий[/color] [color=#73BFD3]30%[/color]; [color=orange]тепловой[/color] [color=#73BFD3]20%[/color]; [color=orange]едкий[/color] [color=#73BFD3]10%[/color]; [color=yellow]взрывной[/color] [color=#73BFD3]10%[/color] (бронежилет)
@@ -148,7 +151,7 @@
   <GuideEntityEmbed Entity="MobSyndicateNavalCaptainA"/>
   <GuideEntityEmbed Entity="MobSyndicateNavalCaptainVoid"/>
   </GuideEntityCards>
-  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 100 (критическое), 130 (смерть)
+  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 150 (критическое), 250 (смерть)
   - [bold][color=#a4885c]Скорость (бег/ходьба):[/color][/bold] [color=#73BFD3]4.5 м/с[/color] ([color=#73BFD3]2.5 м/с[/color])
   - [bold][color=#a4885c]Урон (тип):[/color][/bold] 35 [color=yellow]колющий[/color] (.45 патрон)
   - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] [color=red]тупой[/color], [color=red]режущий[/color], [color=yellow]колющий[/color] и [color=orange]тепловой[/color] [color=#73BFD3]30%[/color];  [color=orange]едкий[/color] [color=#73BFD3]25%[/color]; [color=yellow]взрывной[/color] [color=#73BFD3]10%[/color] (бронированное пальто Синдиката)
@@ -162,7 +165,7 @@
   <Box>
   <GuideEntityEmbed Entity="MobSyndicateNavalCommanderA"/>
   </Box>
-  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 100 (критическое), 130 (смерть)
+  - [bold][color=#a4885c]Порог здоровья:[/color][/bold] 150 (критическое), 250 (смерть)
   - [bold][color=#a4885c]Скорость (бег/ходьба):[/color][/bold] [color=#73BFD3]4.5 м/с[/color] ([color=#73BFD3]2.5 м/с[/color])
   - [bold][color=#a4885c]Урон (тип):[/color][/bold] 35 [color=yellow]колющий[/color] (.30 патрон)
   - [bold][color=#a4885c]Сопротивления урону:[/color][/bold] [color=red]тупой[/color], [color=red]режущий[/color], [color=yellow]колющий[/color] [color=#73BFD3]40%[/color]; [color=orange]тепловой[/color] [color=#73BFD3]80%[/color]; [color=orange]едкий[/color] [color=#73BFD3]50%[/color]; [color=lime]радиационный[/color] [color=#73BFD3]99%[/color]; [color=yellow]взрывной[/color] [color=#73BFD3]80%[/color] (элитный скафандр Синдиката)

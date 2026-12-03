@@ -25,7 +25,7 @@ public sealed class FireProtectionSystem : EntitySystem
 
     private void OnArmorExamine(Entity<FireProtectionComponent> ent, ref ArmorExamineEvent args)
     {
-        var value = MathF.Round((1f - ent.Comp.Reduction) * 100, 1);
+        var value = MathF.Round(ent.Comp.Reduction * 100, 1); // LuaM: (1f - Reduction) > Reduction, it showed the damage taken, not the reduction
 
         if (value == 0)
             return;

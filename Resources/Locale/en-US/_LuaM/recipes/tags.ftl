@@ -1,0 +1,21 @@
+﻿construction-graph-tag-spatio-hardsuit = spationaut hardsuit
+construction-graph-tag-goliath-hardsuit = goliath hardsuit
+construction-graph-tag-chitin-hardsuit = chitinous hardsuit
+construction-graph-tag-goliath-heart = goliath heart
+construction-graph-tag-hivelord-remains = hivelord remains, fresh or inert
+construction-graph-tag-chitin-chunk = chitin chunk
+construction-graph-tag-bio-suit = bio suit
+construction-graph-tag-resin-jelly = resin jelly
+construction-graph-tag-modsuit-helmet = MOD helmet
+construction-graph-tag-modsuit-gauntlets = MOD gauntlets
+construction-graph-tag-modsuit-boots = MOD boots
+construction-graph-tag-modsuit-chestplate = MOD chestplate
+construction-graph-tag-modsuit-shell = MOD shell
+construction-graph-tag-modsuit-core-standard = MOD standard core
+construction-graph-tag-dragon-meat = dragon flesh
+construction-graph-tag-dragon-lungs = dragon lungs
+construction-graph-tag-dermal-armor = dermal armor
+construction-graph-tag-dragon-heart = dragon heart
+construction-graph-tag-blank-medipen = empty medipen
+
+construction-presenter-arbitrary-step-amount = Add {$amount}x {LOC($name)}.

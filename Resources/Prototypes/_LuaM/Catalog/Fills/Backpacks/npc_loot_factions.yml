@@ -1,8 +1,8 @@
 # Loot boxes of the Vanguard and TSF fauna, worn instead of their empty backpacks.
 # Regular fauna: the syndicate operative loot boxes A-D (copied, the item list can not be extended by inheritance)
-# plus a 5% chance of a small monolith crystal.
+# plus a 10% chance of a small monolith crystal.
 # Shielded fauna (CV-53 and M-92X): the syndicate operative loot A, a 5% chance of the ammo their own guns use,
-# 5% of a medium and 10% of a small monolith crystal.
+# 20% of a medium and 10% of a small monolith crystal, like the syndicate commander and grenadier.
 
 ## Vanguard
 
@@ -41,7 +41,7 @@
       - id: WeaponRifleMR8C
         prob: 0.05
       - id: MonolithicCrystalSmall
-        prob: 0.05
+        prob: 0.1
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -79,7 +79,7 @@
       - id: WeaponRifleMR8C
         prob: 0.01
       - id: MonolithicCrystalSmall
-        prob: 0.05
+        prob: 0.1
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -113,7 +113,7 @@
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
       - id: MonolithicCrystalSmall
-        prob: 0.05
+        prob: 0.1
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -151,7 +151,7 @@
       - id: AmmoBox127x99mmExplosive # the explosive rounds of their CS-12 "Burner"
         prob: 0.05
       - id: MonolithicCrystalMedium
-        prob: 0.05
+        prob: 0.2
       - id: MonolithicCrystalSmall
         prob: 0.1
     sound:
@@ -194,7 +194,7 @@
       - id: WeaponRifleMR8C
         prob: 0.05
       - id: MonolithicCrystalSmall
-        prob: 0.05
+        prob: 0.1
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -232,7 +232,7 @@
       - id: WeaponRifleMR8C
         prob: 0.01
       - id: MonolithicCrystalSmall
-        prob: 0.05
+        prob: 0.1
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -270,7 +270,7 @@
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
       - id: MonolithicCrystalSmall
-        prob: 0.05
+        prob: 0.1
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -308,7 +308,7 @@
       - id: AmmoBox68x52mmCaselessPlasma # the 6.8x52mm plasma rounds their rifles use
         prob: 0.05
       - id: MonolithicCrystalMedium
-        prob: 0.05
+        prob: 0.2
       - id: MonolithicCrystalSmall
         prob: 0.1
     sound:

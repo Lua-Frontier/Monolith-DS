@@ -683,26 +683,6 @@ entities:
     - type: Transform
       pos: -1.5,2.5
       parent: 1
-    - type: DeviceLinkSource
-      linkedPorts:
-        689:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        688:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        685:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        687:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        684:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        686:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: APCBasic
   entities:
   - uid: 38

@@ -1,0 +1,25 @@
+- type: construction
+  name: chitinous hardsuit
+  id: HardsuitChitin
+  graph: HardsuitChitin
+  startNode: start
+  targetNode: hardsuitChitin
+  category: construction-category-clothing
+  objectType: Item
+  description: A goliath hardsuit rebuilt around xenomorph chitin.
+  icon:
+    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/chitin.rsi
+    state: icon
+
+- type: construction
+  name: ashen dragon hardsuit
+  id: HardsuitDragon
+  graph: HardsuitDragon
+  startNode: start
+  targetNode: hardsuitDragon
+  category: construction-category-clothing
+  objectType: Item
+  description: The hide of a space dragon over a chitinous hardsuit, with its heart still beating inside.
+  icon:
+    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/dragon.rsi
+    state: icon

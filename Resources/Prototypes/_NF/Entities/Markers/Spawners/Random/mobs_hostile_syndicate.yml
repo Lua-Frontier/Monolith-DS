@@ -195,14 +195,9 @@
         state: inhand-left
   - type: RandomSpawner
     prototypes:
-    - MobSyndicateNavalGrenadierB
-    - MobSyndicateNavalGrenadierC
-    - MobSyndicateNavalGrenadierD
+    - MobSyndicateNavalGrenadierA # LuaM: the only grenadier left
     chance: 1
     offset: 0.0
-    rarePrototypes:
-    - MobSyndicateNavalGrenadierA
-    rareChance: 0.1
 
 - type: entity
   name: syndicate naval saboteur spawner
@@ -423,9 +418,11 @@
         state: inhand-right
   - type: RandomSpawner
     prototypes:
-    - MobSyndicateNavalGrenadierB
-    - MobSyndicateNavalGrenadierC
-    - MobSyndicateNavalGrenadierD
+    # LuaM-start: only one grenadier is left, three entries keep the old odds
+    - MobSyndicateNavalGrenadierA
+    - MobSyndicateNavalGrenadierA
+    - MobSyndicateNavalGrenadierA
+    # LuaM-end
     - MobSyndicateNavalChemwarriorB
     - MobSyndicateNavalChemwarriorC
     - MobSyndicateNavalChemwarriorD

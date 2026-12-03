@@ -4,6 +4,11 @@
   description: job-description-ussp-sergeant
   playTimeTracker: JobUSSPSergeant
   requirements:
+  - !type:TraitsRequirement # LuaM: heretics and people wanted by the Federation can't take this job
+    inverted: true
+    traits:
+    - Heretic
+    - FederationWanted
   # - !type:DepartmentTimeRequirement # Disabled until newgens get hours in
   #   department: UnionOfSovietSocialistPlanets
   #   time: 18000 # 5 hours

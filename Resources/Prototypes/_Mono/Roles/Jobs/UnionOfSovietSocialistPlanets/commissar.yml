@@ -4,6 +4,11 @@
   description: job-description-ussp-commissar
   playTimeTracker: JobUSSPCommissar
   requirements:
+  - !type:TraitsRequirement # LuaM: heretics and people wanted by the Federation can't take this job
+    inverted: true
+    traits:
+    - Heretic
+    - FederationWanted
   # - !type:DepartmentTimeRequirement # Disabled until newgens get hours in
   #   department: UnionOfSovietSocialistPlanets
   #   time: 72000 # 20 hours

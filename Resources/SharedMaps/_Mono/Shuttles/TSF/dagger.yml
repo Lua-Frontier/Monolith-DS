@@ -878,11 +878,6 @@ entities:
     - type: Transform
       pos: -3.5,-17.5
       parent: 1
-    - type: DeviceLinkSource
-      linkedPorts:
-        768:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: APCBasic
   entities:
   - uid: 32

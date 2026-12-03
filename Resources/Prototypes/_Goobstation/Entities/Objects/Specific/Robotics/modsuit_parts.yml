@@ -99,6 +99,9 @@
     materialComposition:
       Steel: 125
       Plasma: 62
+  - type: Tag # LuaM: ingredient of the dragon hardsuit
+    tags:
+    - ModsuitShell
   - type: ContainerContainer
     containers:
       cell_slot: !type:Container
@@ -296,6 +299,7 @@
     tags:
     - ModsuitPart
     - ModsuitCore
+    - ModsuitCoreStandard # LuaM: ingredient of the dragon hardsuit
   - type: PhysicalComposition
     materialComposition:
       Plasma: 50
