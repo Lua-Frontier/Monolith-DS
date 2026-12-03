@@ -1,0 +1,34 @@
+- type: vessel
+  id: Maildome
+  parent: BaseVessel
+  name: 22T Maildome
+  description: Originally made by 22T company for private explorer use, now serves as standart service worker ship across many sectors
+  price: 45750
+  category: Small
+  group: Shipyard
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/Civilian/Maildome.yml
+  guidebookPage: null
+  class:
+  - Civilian
+  engine:
+  - Uranium
+
+- type: gameMap
+  id: Maildome
+  mapName: 'Maildome'
+  mapPath: /SharedMaps/_LuaM/Shuttles/Civilian/Maildome.yml
+  minPlayers: 0
+  stations:
+    Maildome:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: '22T Maildome CIV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            Pilot: [ 0, 0 ]
+            Mercenary: [ 0, 0 ]

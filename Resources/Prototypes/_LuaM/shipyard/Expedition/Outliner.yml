@@ -1,0 +1,38 @@
+- type: vessel
+  id: Outliner
+  parent: BaseVessel
+  name: 22T Outliner
+  description: Originaly made by 22T engineering corp, Outliner - is one of the best public ships for different types of work, including Expeditions. Armed with 6x Phalanx, 4x M25 pulser.
+  limit: 2
+  price: 125000
+  category: Medium
+  group: Expedition
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/Expedition/Outliner.yml
+  guidebookPage: Null
+  class:
+  - Medical
+  - Expedition
+  - Science
+  - Salvage
+  engine:
+  - AME
+
+- type: gameMap
+  id: Outliner
+  mapName: '22T Outliner'
+  mapPath: /SharedMaps/_LuaM/Shuttles/Expedition/Outliner.yml
+  minPlayers: 0
+  stations:
+    Outliner:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: '22T Outliner EXP{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            Pilot: [ 0, 0 ]
+            Mercenary: [ 0, 0 ]

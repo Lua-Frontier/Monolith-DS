@@ -34,8 +34,10 @@
     - state: voucherservice
   - type: ShipyardVoucher
     consoleType: Shipyard
-    vessels:
-    - Spessbite
+    vessels:  #LuaM Start
+    - Maildome
+    - spammender
+    #LuaM end
 
 # Frontier vouchers
 - type: entity
