@@ -1,6 +1,6 @@
 using System.Linq;
 using System.Numerics;
-using Content.Shared._Mono.Company;
+using Content.Shared._Mono.Company; // LuaM: check TSF biocode before the awakened sword blink
 using Content.Shared._White.Standing;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item.ItemToggle.Components; // LuaM
@@ -23,14 +23,14 @@ public abstract partial class SharedBlinkSystem : EntitySystem
     [Dependency] private TelefragSystem _telefrag = default!;
     [Dependency] private UseDelaySystem _useDelay = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private CompanyAccessReaderSystem _companyAccess = default!;
+    [Dependency] private CompanyAccessReaderSystem _companyAccess = default!; // LuaM
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<BlinkComponent, UseInHandEvent>(OnUseInHand);
-        SubscribeLocalEvent<BlinkComponent, ItemToggledEvent>(OnItemToggled);
+        SubscribeLocalEvent<BlinkComponent, ItemToggledEvent>(OnItemToggled); // LuaM: link blink state to sword activation
         SubscribeAllEvent<BlinkEvent>(OnBlink);
     }
 
@@ -49,6 +49,7 @@ public abstract partial class SharedBlinkSystem : EntitySystem
         args.Handled = true;
     }
 
+    // LuaM-start: disable the awakened sword's blink while its blades are active
     private void OnItemToggled(Entity<BlinkComponent> ent, ref ItemToggledEvent args)
     {
         if (!ent.Comp.DisableWhenToggleActivated)
@@ -57,6 +58,7 @@ public abstract partial class SharedBlinkSystem : EntitySystem
         ent.Comp.IsActive = !args.Activated;
         Dirty(ent);
     }
+    // LuaM-end
 
     private void OnBlink(BlinkEvent msg, EntitySessionEventArgs args)
     {
@@ -73,16 +75,22 @@ public abstract partial class SharedBlinkSystem : EntitySystem
         if (!TryComp(weapon, out BlinkComponent? blink))
             return;
 
-        if (blink.DisableWhenToggleActivated &&
-            (!TryComp(weapon, out CompanyAccessReaderComponent? access) || !_companyAccess.HasCompanyAccess(user, access)))
-        {
-            _popup.PopupPredicted(Loc.GetString("company-tsf-access-denied"), user, user);
-            return;
-        }
-
         if (!blink.IsActive || !TryComp(weapon, out UseDelayComponent? delay) ||
             _useDelay.IsDelayed((weapon, delay), blink.BlinkDelay))
             return;
+
+        // LuaM-start: deny blink for users outside the sword's company and apply its cooldown
+        if (blink.DisableWhenToggleActivated &&
+            (!TryComp(weapon, out CompanyAccessReaderComponent? access) || !_companyAccess.HasCompanyAccess(user, access)))
+        {
+            // LuaM: several blink events may arrive while RMB is held; only the first denied attempt starts cooldown and shows a popup.
+            if (!_useDelay.TryResetDelay((weapon, delay), checkDelayed: true, id: blink.BlinkDelay))
+                return;
+
+            _popup.PopupClient(Loc.GetString("company-tsf-access-denied"), user, user);
+            return;
+        }
+        // LuaM-end
 
         var coords = _transform.GetWorldPosition(xform);
         var dir = msg.Direction.Normalized();

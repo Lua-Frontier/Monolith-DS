@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Mono.Company;
 using Content.Client.Gameplay;
 using Content.Shared._White.Blink;
 using Content.Shared.CombatMode;
@@ -33,8 +34,10 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
     [Dependency] private SharedColorFlashEffectSystem _color = default!;
     [Dependency] private MapSystem _map = default!;
     [Dependency] private TransformSystem _transform = default!; // Goobstation
+    [Dependency] private CompanyAccessReaderSystem _companyAccess = default!; // LuaM
 
     private EntityQuery<TransformComponent> _xformQuery;
+    private bool _biocodeDeniedBlinkHeld; // LuaM: don't repeat denied blink attempts while secondary attack is held
 
     private const string MeleeLungeKey = "melee-lunge";
     private const float SelfClickRadius = 0.45f; // LuaM
@@ -61,6 +64,10 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         if (!Timing.IsFirstTimePredicted)
             return;
 
+        var altDown = _inputSystem.CmdStates.GetState(EngineKeyFunctions.UseSecondary);
+        if (altDown != BoundKeyState.Down)
+            _biocodeDeniedBlinkHeld = false;
+
         var entityNull = _player.LocalEntity;
 
         if (entityNull == null)
@@ -79,8 +86,6 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         }
 
         var useDown = _inputSystem.CmdStates.GetState(EngineKeyFunctions.Use);
-        var altDown = _inputSystem.CmdStates.GetState(EngineKeyFunctions.UseSecondary);
-
         if (weapon.AutoAttack || useDown != BoundKeyState.Down && altDown != BoundKeyState.Down)
         {
             if (weapon.Attacking)
@@ -161,6 +166,14 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
             // WD EDIT START
             if (TryComp(weaponUid, out BlinkComponent? blink) && blink.IsActive)
             {
+                // LuaM-start: repeated update ticks for held secondary attack must not spam biocode denial events
+                var deniedByBiocode = blink.DisableWhenToggleActivated &&
+                    (!TryComp(weaponUid, out CompanyAccessReaderComponent? access) ||
+                     !_companyAccess.HasCompanyAccess(userOverride, access));
+                if (deniedByBiocode && _biocodeDeniedBlinkHeld)
+                    return;
+                // LuaM-end
+
                 if (!_xformQuery.TryGetComponent(userOverride, out var userXform))
                     return;
 
@@ -171,6 +184,9 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
                 var userPos = TransformSystem.GetWorldPosition(userXform);
                 var direction = targetMap.Position - userPos;
+
+                if (deniedByBiocode)
+                    _biocodeDeniedBlinkHeld = true;
 
                 RaisePredictiveEvent(new BlinkEvent(GetNetEntity(weaponUid), direction));
                 return;

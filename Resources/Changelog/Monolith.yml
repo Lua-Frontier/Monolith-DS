@@ -21524,9 +21524,3 @@ Entries:
   id: 2373
   time: '2026-06-16T07:43:24.0000000+00:00'
   url: https://github.com/Monolith-Station/Monolith/pull/4107
-- author: Damdamdamirkhan
-  changes:
-    - type: Add
-      message: Added the TSF double-bladed energy sword, crystal upgrades, and a bound recall ability for upgraded swords.
-  id: 2374
-  time: '2026-12-03T17:00:00.0000000+00:00'

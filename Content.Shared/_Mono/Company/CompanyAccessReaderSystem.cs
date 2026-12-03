@@ -63,6 +63,7 @@ public sealed partial class CompanyAccessReaderSystem : EntitySystem
     }
     // LuaM-end
 
+    // LuaM-start: share the existing company-access rules with blink abilities
     public bool HasCompanyAccess(EntityUid user, CompanyAccessReaderComponent reader)
     {
         if (TryComp<GhostComponent>(user, out var ghost) && ghost.CanGhostInteract)
@@ -73,4 +74,5 @@ public sealed partial class CompanyAccessReaderSystem : EntitySystem
 
         return reader.RequiredCompanies.Contains(company.CompanyName) != reader.Inverted;
     }
+    // LuaM-end
 }

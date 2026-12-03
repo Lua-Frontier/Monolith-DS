@@ -1,4 +1,3 @@
-# LuaM-start: restore standard armor behavior and apply TSF faction biocode
 - type: entity
   name: TSFMC energy sword
   parent: [ BaseFactionGearTSFT2, EnergySword ]
@@ -9,13 +8,6 @@
     colorOptions:
       - "#bfdaff" # Mono
     blockHacking: true
-  - type: CompanyAccessReader
-    requiredCompanies:
-    - TSF
-    - TSFCivilian
-    - TSFHighComm
-    popupMessage: company-tsf-access-denied
-# LuaM-end
 
 - type: entity
   id: NFEnergyPickaxe
@@ -137,6 +129,7 @@
       - "#000000" # LuaM: black blades for the awakened sword
   - type: MeleeWeapon
     armorPenetration: 0.1 # LuaM: 10% armor penetration
+    heavyArmorPenetration: 0 # LuaM: click attacks only, matching Max-Tac blades
   - type: ItemToggleMeleeWeapon # LuaM: +25 structural damage over the reinforced sword
     activatedDamage:
       types:
