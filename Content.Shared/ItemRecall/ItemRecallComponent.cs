@@ -40,4 +40,7 @@ public sealed partial class ItemRecallComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public EntityUid? MarkedEntity;
+
+    [DataField]
+    public bool RemoveActionOnMarkedItemShutdown;
 }

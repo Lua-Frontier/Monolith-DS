@@ -75,6 +75,8 @@ uplink-security-navyofficersword-name = Офицерская сабля
 uplink-security-navyofficersword-desc = Меч, обычно предназначенный для офицеров флота корпорации, адмиралов и высшего командования. Имеет небольшой шанс отразить летящие снаряды.
 uplink-security-mechpulserifle-name = Импульсный излучатель CL-94
 uplink-security-mechpulserifle-desc = Импульсная винтовка, устанавливаемая на боевых механоидов.
+uplink-security-energysworddouble-name = Двухклинковый энергетический меч ТСФ
+uplink-security-energysworddouble-desc = Двухклинковый энергетический меч ТСФ. Его можно усилить средним, а затем пробудить крупным монолитным кристаллом.
 
 # Утилиты
 uplink-security-ambuzol-name = Шприц с Амбузолом

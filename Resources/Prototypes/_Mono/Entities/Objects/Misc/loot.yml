@@ -93,6 +93,7 @@
   - type: Tag
     tags:
     - Unstashable
+    - MonolithicCrystalMediumCrafting # LuaM: used to improve the TSF double energy sword
   - type: Currency # LuaM: MC price
     price:
       MonolithicCrystal: 2
@@ -144,6 +145,7 @@
   - type: Tag
     tags:
     - Unstashable
+    - MonolithicCrystalLargeCrafting # LuaM: used to awaken the TSF double energy sword
   - type: Currency # LuaM: MC price
     price:
       MonolithicCrystal: 3
