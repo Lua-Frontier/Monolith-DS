@@ -77,6 +77,11 @@ public sealed partial class LockComponent : Component
     [DataField]
     [AutoNetworkedField]
     public TimeSpan UnlockTime;
+
+    // LuaM-start
+    [DataField]
+    public bool Predicted = true;
+    // LuaM-end
 }
 
 /// <summary>

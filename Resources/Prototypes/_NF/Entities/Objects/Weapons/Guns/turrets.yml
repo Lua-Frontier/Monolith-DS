@@ -193,6 +193,7 @@
   suffix: CSec
   parent:
   - BaseWeaponTurretMagazineFed
+  - BaseTurretIff # LuaM
   components:
   - type: NPCImprintingOnSpawnBehaviour
     whitelist:
@@ -225,6 +226,7 @@
         whitelist:
           tags:
           - MagazineAsmgt
+        lockedFailPopup: turret-iff-locked # LuaM
   - type: Construction
     deconstructionTarget: null
     graph: WeaponTurretAsmgtNtPackingGraph

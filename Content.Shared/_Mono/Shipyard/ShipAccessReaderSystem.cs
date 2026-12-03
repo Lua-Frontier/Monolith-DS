@@ -228,7 +228,7 @@ public sealed partial class ShipAccessReaderSystem : EntitySystem
     /// </summary>
     /// <param name="user">The user to check</param>
     /// <returns>Collection of accessible ID card entities</returns>
-    private HashSet<EntityUid> FindAccessibleIdCards(EntityUid user)
+    public HashSet<EntityUid> FindAccessibleIdCards(EntityUid user) // LuaM: private > public
     {
         var cards = new HashSet<EntityUid>();
 
@@ -264,7 +264,7 @@ public sealed partial class ShipAccessReaderSystem : EntitySystem
     /// </summary>
     /// <param name="user">The user to check</param>
     /// <returns>Collection of accessible voucher entities</returns>
-    private HashSet<EntityUid> FindAccessibleVouchers(EntityUid user)
+    public HashSet<EntityUid> FindAccessibleVouchers(EntityUid user) // LuaM: private > public
     {
         var vouchers = new HashSet<EntityUid>();
 

@@ -276,4 +276,9 @@ namespace Content.Shared.Containers.ItemSlots
     /// </summary>
     [ByRefEvent]
     public record struct ItemSlotEjectAttemptEvent(EntityUid SlotEntity, EntityUid Item, EntityUid? User, ItemSlot Slot, bool Cancelled = false);
+
+    // LuaM-start
+    [ByRefEvent]
+    public record struct ItemSlotUserChangeEvent(EntityUid User, ItemSlot Slot, EntityUid? Inserted, bool Handled = false);
+    // LuaM-end
 }
