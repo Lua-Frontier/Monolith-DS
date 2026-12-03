@@ -8,6 +8,8 @@
     colorOptions:
       - "#bfdaff" # Mono
     blockHacking: true
+  - type: MeleeWeapon # LuaM: 15% armor penetration for the standard TSF energy sword
+    armorPenetration: 0.15
 
 - type: entity
   id: NFEnergyPickaxe
@@ -67,3 +69,98 @@
     price: 200
   - type: MiningGatheringSoft
   - type: MiningGatheringHard
+
+# LuaM-start: TSF double energy sword progression; stats intentionally unchanged
+- type: entity
+  name: двухклинковый энергетический меч ТСФ
+  parent: [ BaseFactionGearTSFT2, EnergySwordDouble ]
+  id: EnergySwordNfsdDouble
+  description: Двухклинковый энергетический меч.
+  components:
+  - type: Construction
+    graph: EnergySwordDoubleTSF
+    node: start
+  - type: CompanyAccessReader # LuaM: TSF biocode
+    requiredCompanies:
+    - TSF
+    - TSFCivilian # LuaM: same TSF company set as the security uplink
+    - TSFHighComm # LuaM: same TSF company set as the security uplink
+    popupMessage: company-tsf-access-denied
+  - type: EnergySword
+    colorOptions:
+      - "#FFFFFF" # LuaM: white blades for the standard TSF double sword
+    blockHacking: true
+  - type: ItemToggleMeleeWeapon # LuaM: +25 structural damage for TSF sword level 1
+    activatedDamage:
+      types:
+        Slash: 45
+        Structural: 125 # LuaM: reduced by 25
+  - type: Tag  # Mono
+    tags:
+    - EnergySword
+    - EnergySwordNfsdDouble
+
+- type: entity
+  name: усиленный двухклинковый энергетический меч ТСФ
+  parent: EnergySwordNfsdDouble
+  id: EnergySwordNfsdDoubleReinforced
+  description: Двухклинковый энергетический меч, усиленный средним монолитным кристаллом.
+  components:
+  - type: EnergySword
+    colorOptions:
+      - "#bfdaff" # LuaM: standard TSF energy sword color
+    blockHacking: true
+  - type: Reflect # LuaM: 55% projectile reflection chance
+    reflectProb: 0.55
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Slash: 50 # LuaM: +5 over the standard double energy sword
+        Heat: 5 # LuaM: added monolithic crystal damage
+        Structural: 150 # LuaM: reduced by 25
+  - type: Construction
+    graph: EnergySwordDoubleTSF
+    node: reinforced
+  - type: SoulboundEnergySword # LuaM: reinforced sword can also be linked and summoned
+  - type: Tag  # Mono
+    tags:
+    - EnergySword
+    - EnergySwordNfsdDoubleReinforced # LuaM: used as the input for the awakened sword recipe
+
+- type: entity
+  name: пробуждённый двухклинковый энергетический меч ТСФ
+  parent: EnergySwordNfsdDoubleReinforced
+  id: EnergySwordNfsdDoubleAwakened
+  description: Двухклинковый энергетический меч, пробуждённый крупным монолитным кристаллом.
+  components:
+  - type: Construction
+    graph: EnergySwordDoubleTSF
+    node: awakened
+  - type: EnergySword
+    colorOptions:
+      - "#000000" # LuaM: black blades for the awakened sword
+    blockHacking: true
+  - type: MeleeWeapon
+    armorPenetration: 0.1 # LuaM: 10% armor penetration
+  - type: ItemToggleMeleeWeapon # LuaM: +25 structural damage for TSF sword level 3
+    activatedDamage:
+      types:
+        Slash: 50
+        Heat: 5
+        Structural: 175 # LuaM: reduced by 25
+  - type: Reflect # LuaM: 60% projectile reflection chance
+    reflectProb: 0.6
+  - type: Blink # LuaM: toggle dash mode separately from the sword's power
+    isActive: true
+    toggleInHand: false
+    disableWhenToggleActivated: true
+  - type: UseDelay # LuaM: required by Blink's cooldown
+    delay: 0.8
+    delays:
+      blink:
+        length: 3
+  - type: Tag # LuaM
+    tags:
+    - EnergySword
+    - EnergySwordNfsdDoubleAwakened
+# LuaM-end

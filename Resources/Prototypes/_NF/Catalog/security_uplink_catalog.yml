@@ -1367,3 +1367,21 @@
       whitelist:
         tags:
           - SecurityUplink
+
+# Lua changes start
+- type: listing
+  id: UplinkSecurityEnergySwordDouble
+  name:  uplink-security-energysworddouble-name
+  description: uplink-security-energysworddouble-desc
+  productEntity: EnergySwordNfsdDouble # LuaM: sell the craftable TSF variant
+  icon: { sprite: Objects/Weapons/Melee/e_sword_double.rsi, state: icon }
+  cost:
+    FederationMilitaryCredit: 125
+  categories:
+    - UplinkSecurityWeapons
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - SecurityUplink
+# Lua changes finish

@@ -21,6 +21,21 @@
   id: DatadiskEncrypted
 
 - type: Tag
+  id: MonolithicCrystalMediumCrafting
+
+- type: Tag
+  id: MonolithicCrystalLargeCrafting
+
+- type: Tag
+  id: EnergySwordNfsdDouble
+
+- type: Tag
+  id: EnergySwordNfsdDoubleReinforced
+
+- type: Tag
+  id: EnergySwordNfsdDoubleAwakened
+
+- type: Tag
   id: EnergySwordCrafting
 
 - type: Tag

@@ -4,6 +4,7 @@ using Content.Shared._White.Blink;
 using Content.Shared.CombatMode;
 using Content.Shared.Effects;
 using Content.Shared.Hands.Components;
+using Content.Shared.Item.ItemToggle.Components; // LuaM
 using Content.Shared.Mobs.Components;
 using Content.Shared.StatusEffect;
 using Content.Shared.Weapons.Melee;
@@ -159,7 +160,10 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
             }
 
             // WD EDIT START
-            if (TryComp(weaponUid, out BlinkComponent? blink) && blink.IsActive)
+            if (TryComp(weaponUid, out BlinkComponent? blink) && blink.IsActive &&
+                (!blink.DisableWhenToggleActivated ||
+                 !TryComp(weaponUid, out ItemToggleComponent? toggle) ||
+                 !toggle.Activated)) // LuaM: an active TSF sword uses right-click for its melee attack
             {
                 if (!_xformQuery.TryGetComponent(userOverride, out var userXform))
                     return;

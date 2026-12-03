@@ -8,3 +8,27 @@
   description: A variant of the classic Energy Sword with blades on both ends.
   icon: { sprite: Objects/Weapons/Melee/e_sword_double.rsi, state: e_sword_double }
   objectType: Item
+
+# LuaM-start: add craft menu entries for the two TSF sword upgrades
+- type: construction
+  name: усиленный двухклинковый энергетический меч ТСФ
+  id: EnergySwordNfsdDoubleReinforced
+  graph: EnergySwordDoubleTSF
+  startNode: start
+  targetNode: reinforced
+  category: construction-category-weapons
+  description: Двухклинковый энергетический меч, усиленный средним монолитным кристаллом.
+  icon: { sprite: Objects/Weapons/Melee/e_sword_double.rsi, state: e_sword_double }
+  objectType: Item
+
+- type: construction
+  name: пробуждённый двухклинковый энергетический меч ТСФ
+  id: EnergySwordNfsdDoubleAwakened
+  graph: EnergySwordDoubleTSF
+  startNode: reinforced
+  targetNode: awakened
+  category: construction-category-weapons
+  description: Двухклинковый энергетический меч, пробуждённый крупным монолитным кристаллом.
+  icon: { sprite: Objects/Weapons/Melee/e_sword_double.rsi, state: e_sword_double }
+  objectType: Item
+# LuaM-end

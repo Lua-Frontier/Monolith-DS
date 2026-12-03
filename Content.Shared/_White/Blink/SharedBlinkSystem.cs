@@ -2,6 +2,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Shared._White.Standing;
 using Content.Shared.Interaction.Events;
+using Content.Shared.Item.ItemToggle.Components; // LuaM
 using Content.Shared.Physics;
 using Content.Shared.Popups;
 using Content.Shared.Timing;
@@ -27,6 +28,7 @@ public abstract partial class SharedBlinkSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<BlinkComponent, UseInHandEvent>(OnUseInHand);
+        SubscribeLocalEvent<ItemToggleComponent, ItemToggledEvent>(OnItemToggled);
         SubscribeAllEvent<BlinkEvent>(OnBlink);
     }
 
@@ -35,11 +37,23 @@ public abstract partial class SharedBlinkSystem : EntitySystem
         if (args.Handled)
             return;
 
+        if (!ent.Comp.ToggleInHand) // LuaM: keep sword dash mode independent from in-hand use
+            return;
+
         ent.Comp.IsActive = !ent.Comp.IsActive;
         var message = ent.Comp.IsActive ? "blink-activated-message" : "blink-deactivated-message";
         _popup.PopupClient(Loc.GetString(message), args.User);
         Dirty(ent);
         args.Handled = true;
+    }
+
+    private void OnItemToggled(Entity<ItemToggleComponent> ent, ref ItemToggledEvent args)
+    {
+        if (!TryComp(ent.Owner, out BlinkComponent? blink) || !blink.DisableWhenToggleActivated)
+            return;
+
+        blink.IsActive = !args.Activated;
+        Dirty(ent.Owner, blink);
     }
 
     private void OnBlink(BlinkEvent msg, EntitySessionEventArgs args)
