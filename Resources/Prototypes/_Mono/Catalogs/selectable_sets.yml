@@ -175,7 +175,7 @@
   name: selectable-set-tsfmarsoc-fenghuang-kit-name
   description: selectable-set-tsfmarsoc-fenghuang-kit-desc
   sprite:
-    sprite: _Mono/Objects/Weapons/Guns/LMGs/fenghuang.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/LMGs/fenghuang_tsf.rsi # LuaM: fenghuang.rsi > fenghuang_tsf.rsi, more detail
     state: icon
   content:
   - WeaponLMGMR8B
@@ -216,7 +216,7 @@
   name: selectable-set-tsfmarsoc-pulse-kit-name
   description: selectable-set-tsfmarsoc-pulse-kit-desc
   sprite:
-    sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Battery/pulse_carbine_tsf.rsi # LuaM: pulse_carbine.rsi > pulse_carbine_tsf.rsi, more detail
     state: base
   content:
   - WeaponPulseCarbine
@@ -235,7 +235,7 @@
   name: selectable-set-tsfmarsoc-hailstorm-kit-name
   description: selectable-set-tsfmarsoc-hailstorm-kit-desc
   sprite:
-    sprite: _Mono/Objects/Weapons/Guns/Launchers/mk348.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Launchers/mk348_tsf.rsi # LuaM: mk348.rsi > mk348_tsf.rsi, more detail
     state: base
   content:
   - WeaponLauncherMk348

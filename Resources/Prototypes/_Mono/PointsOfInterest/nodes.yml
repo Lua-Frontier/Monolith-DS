@@ -9,6 +9,8 @@
   gridPath: /Maps/_Mono/POI/zetanode.yml
   randomRotation: false # LuaM: also applies to Zeta-2 and Zeta-3
   addComponents:
+  - type: WallStyle # LuaM: walls of the faction
+    style: Colossus
   - type: IFF
     color: "#37946e"
   - type: Company # LuaM: faction outpost

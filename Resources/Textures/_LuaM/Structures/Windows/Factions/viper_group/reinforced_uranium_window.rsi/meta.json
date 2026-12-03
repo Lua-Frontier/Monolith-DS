@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "resprited by AsikKEsel | Original source: from vgstation at commit https://github.com/vgstation-coders/vgstation13/raw/99cc2ab62d65a3a7b554dc7b21ff5f57c835f973/icons/turf/walls.dmi and modified by Swept, transparency tweaked by Ubaser. Joint posts (joint states) drawn from the window frame for Monolith-DS. Recolored for the faction windows",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "ruwindow0",
+      "directions": 4
+    },
+    {
+      "name": "ruwindow1",
+      "directions": 4
+    },
+    {
+      "name": "ruwindow2",
+      "directions": 4
+    },
+    {
+      "name": "ruwindow3",
+      "directions": 4
+    },
+    {
+      "name": "ruwindow4",
+      "directions": 4
+    },
+    {
+      "name": "ruwindow5",
+      "directions": 4
+    },
+    {
+      "name": "ruwindow6",
+      "directions": 4
+    },
+    {
+      "name": "ruwindow7",
+      "directions": 4
+    },
+    {
+      "name": "jointn00"
+    },
+    {
+      "name": "jointn01"
+    },
+    {
+      "name": "jointn10"
+    },
+    {
+      "name": "jointn11"
+    },
+    {
+      "name": "jointe00"
+    },
+    {
+      "name": "jointe01"
+    },
+    {
+      "name": "jointe10"
+    },
+    {
+      "name": "jointe11"
+    },
+    {
+      "name": "joints00"
+    },
+    {
+      "name": "joints01"
+    },
+    {
+      "name": "joints10"
+    },
+    {
+      "name": "joints11"
+    },
+    {
+      "name": "jointw00"
+    },
+    {
+      "name": "jointw01"
+    },
+    {
+      "name": "jointw10"
+    },
+    {
+      "name": "jointw11"
+    }
+  ]
+}

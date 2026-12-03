@@ -48,3 +48,18 @@
   id: ClothingShoesBootsSpeedColossusRecipe
   parent: ClothingShoesBootsSpeedPDVRecipe
   result: ClothingShoesBootsSpeedColossus
+
+- type: latheRecipe
+  id: ClothingShoesBootsMagTSFRecipe
+  parent: ClothingShoesBootsMagAdvPDVRecipe
+  result: ClothingShoesBootsMagNfsd
+
+- type: latheRecipe
+  id: ClothingShoesBootsMagViperRecipe
+  parent: ClothingShoesBootsMagAdvPDVRecipe
+  result: ClothingShoesBootsMagViper
+
+- type: latheRecipe
+  id: ClothingShoesBootsMagColossusRecipe
+  parent: ClothingShoesBootsMagAdvPDVRecipe
+  result: ClothingShoesBootsMagColossus

@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Made by brainfood1183 (github), transparency tweaked by Ubaser. Recolored for the faction windows",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "state0"
+    },
+    {
+      "name": "state1"
+    }
+  ]
+}

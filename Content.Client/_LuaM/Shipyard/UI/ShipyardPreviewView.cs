@@ -1,8 +1,10 @@
 using System.Numerics;
+using Content.Shared._LuaM.Shuttles.WallStyle;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
 namespace Content.Client._LuaM.Shipyard.UI;
@@ -27,6 +29,8 @@ public sealed partial class ShipyardPreviewView : Control
     private readonly ShipyardPreviewRenderSystem _render;
     private VesselPrototype? _vessel;
     private string? _path;
+    private ProtoId<WallStylePrototype>? _wallStyle;
+    private string? _key;
     private ShipyardPreviewEntry? _shown;
     private Vector2 _center;
     private float _zoom = 1f;
@@ -40,9 +44,9 @@ public sealed partial class ShipyardPreviewView : Control
 
     public VesselPrototype? Vessel => _vessel;
 
-    public ShipyardPreviewEntry? Entry => _path != null && _shown?.Key == _path ? _shown : null;
+    public ShipyardPreviewEntry? Entry => _key != null && _shown?.Key == _key ? _shown : null;
 
-    public bool Loading => _path != null && _render.IsLoading(_path);
+    public bool Loading => _key != null && _render.IsLoading(_key);
 
     public ShipyardPreviewView()
     {
@@ -63,32 +67,45 @@ public sealed partial class ShipyardPreviewView : Control
         SetMap(vessel?.ShuttlePath.ToRootedPath().ToString());
     }
 
+    /// <summary>
+    /// Shows the ships with the walls of a faction, null shows them as they are mapped.
+    /// </summary>
+    public void SetWallStyle(ProtoId<WallStylePrototype>? style)
+    {
+        if (_wallStyle == style)
+            return;
+
+        _wallStyle = style;
+        SetMap(_path);
+    }
+
     public void SetMap(string? path)
     {
         _render.Release(this);
         _path = path;
+        _key = path == null ? null : ShipyardPreviewRenderSystem.GetKey(path, _wallStyle);
         _shown = null;
         ShowCurrent();
     }
 
     private void ShowCurrent()
     {
-        if (_path == null)
+        if (_path == null || _key == null)
         {
             _shown = null;
             StateChanged?.Invoke();
             return;
         }
 
-        if (IsInsideTree) _render.Request(_path, this);
-        if (_render.Get(_path) is { } entry)
+        if (IsInsideTree) _render.Request(_path, this, _wallStyle);
+        if (_render.Get(_key) is { } entry)
         {
             _shown = entry;
             FitWhole();
         }
         else if (IsInsideTree)
         {
-            _render.Request(_path, this);
+            _render.Request(_path, this, _wallStyle);
         }
 
         StateChanged?.Invoke();
@@ -111,19 +128,19 @@ public sealed partial class ShipyardPreviewView : Control
         base.ExitedTree();
     }
 
-    private void OnPreviewChanged(string vesselId)
+    private void OnPreviewChanged(string key)
     {
-        if (vesselId.Length == 0)
+        if (key.Length == 0)
         {
             _shown = null;
             ShowCurrent();
             return;
         }
 
-        if (_path != vesselId)
+        if (_key != key)
             return;
 
-        _shown = _render.Get(vesselId);
+        _shown = _render.Get(key);
         FitWhole();
         StateChanged?.Invoke();
     }
@@ -263,7 +280,7 @@ public sealed partial class ShipyardPreviewView : Control
         origin = new Vector2(MathF.Round(origin.X), MathF.Round(origin.Y));
         screen.DrawTextureRect(texture.Texture, UIBox2.FromDimensions(origin, size));
 
-        if (_path != null && _shown.Key != _path)
+        if (_key != null && _shown.Key != _key)
             screen.DrawRect(bounds, LoadingShade);
     }
 

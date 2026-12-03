@@ -11,9 +11,6 @@
   # - ClothingEyesNightVisionGoggles # Commented by LuaM
   - MotionDetectorTSF
   - CrowbarPocketTSF
-  - JawsOfLifeTSFRecipe # LuaM
-  - PowerDrillTSFRecipe # LuaM
-  - WelderExperimentalTSFRecipe # LuaM
   technologyPrerequisites:
   - UniversalMaterialResearchT1
   position: 7, 7 # LuaM: 12, -1 > 7, 7

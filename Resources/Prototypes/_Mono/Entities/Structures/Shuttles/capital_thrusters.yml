@@ -104,4 +104,4 @@
   suffix: Security
   components:
   - type: Sprite
-    sprite: _Mono/Structures/Shuttles/thrustersecurity_large.rsi
+    sprite: _LuaM/Structures/Shuttles/thruster_colossus_large.rsi # LuaM: the style of the Colossus walls

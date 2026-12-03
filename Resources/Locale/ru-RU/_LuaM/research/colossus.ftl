@@ -9,3 +9,6 @@ research-technology-colossus-basic-weapons = КЦ | Базовое вооруж�
 research-technology-colossus-heavy-weapons = КЦ | Тяжёлое вооружение
 research-technology-colossus-special-weapons = КЦ | Специальное вооружение
 research-technology-colossus-defensive-systems = КЦ | Продействие массовым волнениям
+research-technology-colossus-magboots = КЦ | Продвинутые магнитные сапоги
+research-technology-colossus-jetpacks = КЦ | Тяжёлые джетпаки
+research-technology-colossus-tools = КЦ | Инструменты

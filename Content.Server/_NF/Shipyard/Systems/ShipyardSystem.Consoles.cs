@@ -87,6 +87,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     [Dependency] private TagSystem _tagSystem = default!;
     [Dependency] private GridModifierSystem _hullmods = default!;
     [Dependency] private ShuttleRestrictionsSystem _shuttleRestrictions = default!; // Lua
+    [Dependency] private WallStyleSystem _wallStyle = default!; // LuaM
 
     private static readonly ProtoId<TagPrototype> CrewedShuttleTag = "CrewedShuttle";
     private static readonly Regex DeedRegex = new(@"\s*\([^()]*\)");
@@ -302,20 +303,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         EnsureComp<ShipyardOriginComponent>(shuttleUid).Group = vessel.Group; // LuaM: faction-locked consoles
 
         // Add company information to the shuttle from the ID card or voucher
-        string? companyName = null;
-
-        // First try to get company from ID card
-        if (TryComp<IdCardComponent>(targetId, out var idCardCompany) &&
-            !string.IsNullOrEmpty(idCardCompany.CompanyName))
-        {
-            companyName = idCardCompany.CompanyName;
-        }
-        // If no ID card company, try to get from voucher
-        else if (TryComp<ShipyardVoucherComponent>(targetId, out var voucherCompany) &&
-                 !string.IsNullOrEmpty(voucherCompany.CompanyName))
-        {
-            companyName = voucherCompany.CompanyName;
-        }
+        var companyName = GetTargetCompany(targetId); // LuaM: moved to a method, the preview needs it too
 
         // Apply company to ship if we found one
         if (!string.IsNullOrEmpty(companyName))
@@ -323,6 +311,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             var shipCompany = EnsureComp<CompanyComponent>(shuttleUid);
             shipCompany.CompanyName = companyName;
             Dirty(shuttleUid, shipCompany);
+            _wallStyle.SetCompanyStyle(shuttleUid, companyName); // LuaM: faction walls
         }
 
         EntityUid? shuttleStation = null;
@@ -996,6 +985,24 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         return (available, unavailable);
     }
 
+    // LuaM-start: moved out of OnPurchaseMessage
+    /// <summary>
+    /// The company a shuttle bought with this ID card or voucher belongs to.
+    /// </summary>
+    private string? GetTargetCompany(EntityUid? targetId)
+    {
+        // First try to get company from ID card
+        if (TryComp<IdCardComponent>(targetId, out var idCard) && !string.IsNullOrEmpty(idCard.CompanyName))
+            return idCard.CompanyName;
+
+        // If no ID card company, try to get from voucher
+        if (TryComp<ShipyardVoucherComponent>(targetId, out var voucher) && !string.IsNullOrEmpty(voucher.CompanyName))
+            return voucher.CompanyName;
+
+        return null;
+    }
+    // LuaM-end
+
     private void RefreshState(EntityUid uid, int balance, bool access, string? shipDeed, int shipSellValue, EntityUid? targetId, ShipyardConsoleUiKey uiKey, bool freeListings)
     {
         var newState = new ShipyardConsoleInterfaceState(
@@ -1012,6 +1019,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             _shuttleRestrictions.GetLimitedVesselCounts(), // Lua
             _shuttleRestrictions.HyperwarLimitsActive); // Lua
         newState.Cash = GetConsoleCash(uid); // LuaM
+        newState.Company = GetTargetCompany(targetId); // LuaM: faction walls in the preview
         newState.BlueprintCost = GetBlueprintCost(targetId); // LuaM
         newState.InstantRepairCost = GetInstantRepairCost(targetId); // LuaM
 

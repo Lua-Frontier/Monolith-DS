@@ -9,6 +9,7 @@
   # LuaM-start:
   - ArmorPlateStorageT4TSFRecipe
   - ClothingBackpackERTLeaderRecipe
+  - ClothingShoesBootsMagTSFRecipe
   - ClothingShoesBootsMagAdvTSFRecipe
   - JetpackTSFRecipe
   - JetpackVoidTSFRecipe

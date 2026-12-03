@@ -11,6 +11,11 @@
   - ClothingNeckViperGroupMantle
   - ClothingUniformJumpsuitViperGroupUniform
   - ClothingUniformJumpsuitViperGroupTurtleneck
+  # LuaM-start: the basic EVA gear
+  - ClothingShoesBootsMagViperRecipe
+  - JetpackViperRecipe
+  - ClothingMaskGasViperRecipe
+  # LuaM-end
   technologyPrerequisites:
   - UsspMediumGuns
   - UniversalMaterialResearchT1
@@ -29,13 +34,6 @@
   - ClothingOuterHardsuitViperGroupInitiate
   - ClothingOuterHardsuitViperGroupStandard
   - ClothingOuterHardsuitViperGroupMedic
-  - ClothingShoesBootsMagAdvViperRecipe # LuaM
-  - JetpackViperRecipe # LuaM
-  - JetpackVoidViperRecipe # LuaM
-  - ClothingMaskGasViperRecipe # LuaM
-  - JawsOfLifeViperRecipe # LuaM
-  - PowerDrillViperRecipe # LuaM
-  - WelderExperimentalViperRecipe # LuaM
   technologyPrerequisites:
   - ViperGroupApparel
 # - UniversalMaterialResearchT2 # Commented by LuaM

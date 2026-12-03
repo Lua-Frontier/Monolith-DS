@@ -117,7 +117,7 @@
   name:  uplink-security-lecter-name
   description: uplink-security-lecter-desc
   productEntity: WeaponRifleLecter
-  icon: { sprite: _Mono/Objects/Weapons/Guns/Rifles/lecter.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Rifles/lecter_tsf.rsi, state: icon } # LuaM: lecter.rsi > lecter_tsf.rsi, more detail
   cost:
     FederationMilitaryCredit: 15
   categories:
@@ -829,7 +829,7 @@
   name:  uplink-security-pulsepistol-name
   description: uplink-security-pulsepistol-desc
   productEntity: WeaponPulsePistol
-  icon: { sprite: Objects/Weapons/Guns/Battery/pulse_pistol.rsi, state: base }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Battery/pulse_pistol_tsf.rsi, state: base } # LuaM: pulse_pistol.rsi > pulse_pistol_tsf.rsi, more detail
   cost:
     FederationMilitaryCredit: 85
   categories:
@@ -850,7 +850,7 @@
   name:  uplink-security-pulsecarbine-name
   description: uplink-security-pulsecarbine-desc
   productEntity: WeaponPulseCarbine
-  icon: { sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi, state: base }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Battery/pulse_carbine_tsf.rsi, state: base } # LuaM: pulse_carbine.rsi > pulse_carbine_tsf.rsi, more detail
   cost:
     FederationMilitaryCredit: 250
   categories:

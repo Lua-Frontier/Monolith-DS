@@ -61,9 +61,9 @@
   description: A standard issue TSFMC gas mask.
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/Mask/gastsf.rsi # LuaM: _NF/Clothing/Mask/nfsd.rsi > gastsf.rsi, the M86 colours
+    sprite: _LuaM/Clothing/Mask/gastsf.rsi # LuaM: _NF/Clothing/Mask/nfsd.rsi > gastsf.rsi, the TSFMC colours
   - type: Clothing
-    sprite: _LuaM/Clothing/Mask/gastsf.rsi # LuaM: _NF/Clothing/Mask/nfsd.rsi > gastsf.rsi, the M86 colours
+    sprite: _LuaM/Clothing/Mask/gastsf.rsi # LuaM: _NF/Clothing/Mask/nfsd.rsi > gastsf.rsi, the TSFMC colours
   - type: EyeProtection # LuaM: like the other faction masks
   - type: CatWearable
   - type: Tag

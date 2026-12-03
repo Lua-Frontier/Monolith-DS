@@ -155,7 +155,7 @@
     - BountyContractsCartridge
     - AstroNavCartridge
   - type: Sprite
-    sprite: _Mono/Objects/Devices/pda.rsi
+    sprite: _LuaM/Objects/Devices/pda_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
       state: "pda"
@@ -168,7 +168,7 @@
       shader: "unshaded"
       visible: false
   - type: Icon
-    sprite: _Mono/Objects/Devices/pda.rsi
+    sprite: _LuaM/Objects/Devices/pda_pdv.rsi # LuaM: the Vanguard colours
     state: pda
 
 - type: entity
@@ -189,7 +189,8 @@
     isEnabled: true
     attachedToSuit: true # Mono
   - type: PdaBorderColor
-    borderColor: "#9c8245"
+    borderColor: "#29292b" # LuaM
+    accentHColor: "#b52727" # LuaM
 
 - type: entity
   parent: BasePDVPDA
@@ -219,7 +220,8 @@
     - BountyContractsCartridge
     - AstroNavCartridge
   - type: PdaBorderColor
-    borderColor: "#533980"
+    borderColor: "#8f1c1c" # LuaM
+    accentHColor: "#dddbdf" # LuaM
 
 - type: entity
   parent: BasePDVPDA
@@ -249,7 +251,8 @@
     - BountyContractsCartridge
     - AstroNavCartridge
   - type: PdaBorderColor
-    borderColor: "#533980"
+    borderColor: "#8f1c1c" # LuaM
+    accentHColor: "#dddbdf" # LuaM
 
 - type: entity
   parent: BasePDVPDA
@@ -279,7 +282,8 @@
     - BountyContractsCartridge
     - AstroNavCartridge
   - type: PdaBorderColor
-    borderColor: "#533980"
+    borderColor: "#8f1c1c" # LuaM
+    accentHColor: "#dddbdf" # LuaM
 
 - type: entity
   parent: BasePDVPDA
@@ -310,6 +314,7 @@
     - AstroNavCartridge
   - type: PdaBorderColor
     borderColor: "#EEEEEE"
+    accentHColor: "#b52727" # LuaM
 
 
 - type: entity
@@ -330,7 +335,8 @@
     isEnabled: true
     attachedToSuit: true # Mono
   - type: PdaBorderColor
-    borderColor: "#9c8245"
+    borderColor: "#29292b" # LuaM
+    accentHColor: "#b52727" # LuaM
 
 
 - type: entity
@@ -351,7 +357,8 @@
     isEnabled: true
     attachedToSuit: true # Mono
   - type: PdaBorderColor
-    borderColor: "#9c8245"
+    borderColor: "#29292b" # LuaM
+    accentHColor: "#b52727" # LuaM
 
 - type: entity
   parent: BasePDVPDA
@@ -370,6 +377,9 @@
     showControl: true
     isEnabled: true
     attachedToSuit: true # Mono
+  - type: PdaBorderColor # LuaM
+    borderColor: "#29292b" # LuaM
+    accentHColor: "#b52727" # LuaM
 
 # Viper Group
 

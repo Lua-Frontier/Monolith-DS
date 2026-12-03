@@ -104,7 +104,7 @@
   - type: PresetIdCard
     job: Pirate
   - type: Sprite
-    sprite: _Mono/Objects/Misc/id_cards.rsi
+    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: base
     - state: id_rakhshan
@@ -118,7 +118,7 @@
   - type: PresetIdCard
     job: PDVDenasvar
   - type: Sprite
-    sprite: _Mono/Objects/Misc/id_cards.rsi
+    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: base
     - state: id_denasvar
@@ -131,7 +131,7 @@
   - type: PresetIdCard
     job: PirateFirstMate
   - type: Sprite
-    sprite: _Mono/Objects/Misc/id_cards.rsi
+    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: base
     - state: id_asvaran
@@ -144,7 +144,7 @@
   - type: PresetIdCard
     job: PirateCaptain
   - type: Sprite
-    sprite: _Mono/Objects/Misc/id_cards.rsi
+    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: vizierbase
     - state: id_vizier
@@ -157,7 +157,7 @@
   - type: PresetIdCard
     job: PDVAmbassador
   - type: Sprite
-    sprite: _Mono/Objects/Misc/id_cards.rsi
+    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: vizierbase
     - state: id_vizier
@@ -170,7 +170,7 @@
   - type: PresetIdCard
     job: PDVPrince
   - type: Sprite
-    sprite: _Mono/Objects/Misc/id_cards.rsi
+    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: vizierbase
     - state: id_vizier
@@ -183,7 +183,7 @@
   - type: PresetIdCard
     job: PirateCaptain
   - type: Sprite
-    sprite: _Mono/Objects/Misc/id_cards.rsi
+    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: vizierbase
     - state: id_vizier
@@ -202,7 +202,7 @@
     - Pirate
     - Mercenary
   - type: Sprite
-    sprite: _Mono/Objects/Misc/id_cards.rsi
+    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: base
     - state: id_rakhshan

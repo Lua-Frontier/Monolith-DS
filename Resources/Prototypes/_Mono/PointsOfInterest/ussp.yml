@@ -20,6 +20,8 @@
   separationDistance: 7500 # LuaM
   gridPath: /Maps/_LuaM/POI/camelotLuaM.yml # LuaM: /Maps/_Mono/POI/camelot.yml > /Maps/_LuaM/POI/camelotLuaM.yml
   addComponents:
+  - type: WallStyle # LuaM: walls of the faction
+    style: ViperGroup
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
     radius: 500
     color: "#B01340"

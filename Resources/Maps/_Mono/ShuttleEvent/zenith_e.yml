@@ -2891,7 +2891,7 @@ entities:
       canCollide: False
     - type: Fixtures
       fixtures: {}
-- proto: ThrusterSecurity
+- proto: Thruster
   entities:
   - uid: 452
     components:

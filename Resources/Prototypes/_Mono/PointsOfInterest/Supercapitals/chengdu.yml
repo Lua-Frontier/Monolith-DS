@@ -14,6 +14,8 @@
   spawnGroup: Required
   gridPath: /Maps/_Mono/Supercapitals/chengdu.yml
   addComponents:
+  - type: WallStyle # LuaM: walls of the faction
+    style: TSF
   - type: IFF
     color: "#047abd"
     flags: [HideLabel]

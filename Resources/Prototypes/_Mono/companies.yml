@@ -13,6 +13,7 @@
   name: Корпус Морпехов ТСФ # LuaM: TSF > Корпус Морпехов ТСФ
   color: "#047ABD"
   friendlyIffGroup: TSF # LuaM: sees own hidden-IFF shuttles
+  wallStyle: TSF # LuaM: faction walls on bought shuttles
   disabled: true
   companyUplinkCurrency: FederationMilitaryCredit
 
@@ -28,6 +29,7 @@
   name: Авангард «Нордфолл» # LuaM: PDV > Vanguard Nordfall Locale: «Авангард Нордфолл»
   color: "#E03131FF" # LuaM: #D2B48C > #E03131FF
   friendlyIffGroup: PDV # LuaM: sees own hidden-IFF shuttles
+  wallStyle: PDV # LuaM: faction walls on bought shuttles
   disabled: true
   companyUplinkCurrency: Doubloon
 
@@ -50,6 +52,7 @@
   name: Персонал Колосса # LuaM: Colonial Staff > Персонал Колосса
   color: "#279659"
   friendlyIffGroup: Colonial # LuaM: sees own hidden-IFF shuttles
+  wallStyle: Colossus # LuaM: faction walls on bought shuttles
   disabled: true
 
 - type: company
@@ -58,6 +61,7 @@
   description: winter-solstice-description
   color: "#008CE3"
   friendlyIffGroup: TSF # LuaM: sees own hidden-IFF shuttles
+  wallStyle: TSF # LuaM: faction walls on bought shuttles
   disabled: true
   whitelisted: true
 
@@ -67,6 +71,7 @@
   description: pdv-highcomm-description
   color: "#D2B48C"
   friendlyIffGroup: PDV # LuaM: sees own hidden-IFF shuttles
+  wallStyle: PDV # LuaM: faction walls on bought shuttles
   disabled: true
   whitelisted: true
 # DO NOT TOUCH
@@ -231,6 +236,7 @@
   description: viper-group-description
   color: "#B82121"
   friendlyIffGroup: USSP # LuaM: sees own hidden-IFF shuttles, allied with USSP
+  wallStyle: ViperGroup # LuaM: faction walls on bought shuttles
   image: /Textures/_Mono/Companies/thevipergroup.png # Example
   disabled: true # LuaM: true > false # LuaM change whitelisted: false > disabled: true
 
