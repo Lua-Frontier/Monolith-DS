@@ -340,6 +340,7 @@
     spawned:
     - id: FoodMeatRouny
       amount: 3
+    - id: ChitinChunk # LuaM: the same as the other xenos
 
 - type: entity
   name: spitter

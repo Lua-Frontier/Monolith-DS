@@ -4,7 +4,7 @@
   name: trait-federation-wanted-name
   description: trait-federation-wanted-desc
   category: Physical
-  cost: -10 # same as Heretic. Nordfall, TSF, medical and MMC jobs can't take it.
+  cost: -10 # same as Heretic. Nordfall, TSF, medical, USSP and MMC jobs can't take it.
   mutuallyExclusiveTraits:
   - Heretic
   blacklist:

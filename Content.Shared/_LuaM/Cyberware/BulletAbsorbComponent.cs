@@ -4,7 +4,7 @@ namespace Content.Shared._LuaM.Cyberware;
 
 /// <summary>
 /// Fully absorbs the damage of one bullet, then needs <see cref="Cooldown"/> to be ready again.
-/// Put on the body through an armor organ's onAdd.
+/// Put on the body through an armor organ's onAdd, or on clothing to protect the one who wears it.
 /// </summary>
 [RegisterComponent]
 public sealed partial class BulletAbsorbComponent : Component
@@ -28,7 +28,7 @@ public sealed partial class BulletAbsorbComponent : Component
     /// Shown to the owner when the armor is ready again.
     /// </summary>
     [DataField]
-    public LocId ReadyPopup = "bullet-absorb-ready";
+    public LocId? ReadyPopup = "bullet-absorb-ready";
 
     [ViewVariables]
     public bool WaitingForReady;

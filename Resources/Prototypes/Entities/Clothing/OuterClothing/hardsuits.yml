@@ -141,14 +141,16 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.7
-        Slash: 0.6
-        Piercing: 0.65
-        Radiation: 0.25 #salv is supposed to have radiation hazards in the future
-        Caustic: 0.45
+        # LuaM-start: weaker, so the goliath, chitinous and dragon suits are a real step up
+        Blunt: 0.8 # 0.7 > 0.8
+        Slash: 0.8 # 0.6 > 0.8
+        Piercing: 0.7 # 0.65 > 0.7
+        Radiation: 0.5 # 0.25 > 0.5
+        Caustic: 0.8 # 0.45 > 0.8
+        # LuaM-end
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.77 # LuaM: 0.87 > 0.77, all suits are 0.1 slower
+    walkModifier: 0.85 # LuaM: 0.95 > 0.85
+    sprintModifier: 0.9 # LuaM: 0.87 > 0.9
   - type: HeldSpeedModifier
   - type: Tag
     tags:
@@ -156,7 +158,7 @@
     - WhitelistChameleon
     - HardsuitSpatio
   - type: StaminaDamageResistance # Mono - Stamres
-    coefficient: 0.6
+    coefficient: 0.8 # LuaM: 0.6 > 0.8
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false
@@ -220,20 +222,25 @@
     highPressureMultiplier: 0.5
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.3
+    damageCoefficient: 0.6 # LuaM: 0.3 > 0.6
   - type: Armor
     modifiers:
       coefficients:
         Blunt: 0.7
-        Slash: 0.7
-        Piercing: 0.5
+        Slash: 0.6 # LuaM: 0.7 > 0.6
+        Piercing: 0.6 # LuaM: 0.5 > 0.6
         Heat: 0.7 #Goliath hide gets grilled instead of you
-        Radiation: 0.3
-        Caustic: 0.8
+        Radiation: 0.4 # LuaM: 0.3 > 0.4
+        Caustic: 0.7 # LuaM: 0.8 > 0.7
   - type: ClothingSpeedModifier
-    walkModifier: 0.75 # LuaM: 0.85 > 0.75, all suits are 0.1 slower
-    sprintModifier: 0.75 # LuaM: 0.85 > 0.75, all suits are 0.1 slower
+    walkModifier: 0.75 # LuaM: 0.85 > 0.75
+    sprintModifier: 0.9 # LuaM: 0.85 > 0.9
   - type: HeldSpeedModifier
+  - type: Tag # LuaM: ingredient of the chitinous hardsuit
+    tags:
+    - Hardsuit
+    - WhitelistChameleon
+    - HardsuitGoliath
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false
@@ -246,7 +253,7 @@
     graph: HardsuitGoliath
     node: hardsuitGoliath
   - type: StaminaDamageResistance # Mono - Stamres
-    coefficient: 0.45
+    coefficient: 0.6 # LuaM: 0.45 > 0.6
 
 #Maxim Hardsuit
 - type: entity

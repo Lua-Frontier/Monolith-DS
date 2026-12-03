@@ -17,6 +17,22 @@
   categories: [ Tools, FactionEquipment ]
   result: WelderExperimentalPDVEmpty
 
+# The card itself is named like a plain contractor ID card, so the lathe shows the uplink name.
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: AgentIDCardPDVRecipe
+  name: uplink-agent-id-card-name
+  description: uplink-agent-id-card-desc
+  result: AgentIDCard
+  categories: [ Tools, FactionEquipment ]
+  completetime: 10
+  materials:
+    Steel: 500
+    Plastic: 1000
+    Gold: 500
+    Silver: 500
+    Plasma: 300
+
 - type: latheRecipe
   id: JawsOfLifeTSFRecipe
   parent: JawsOfLifeRogue

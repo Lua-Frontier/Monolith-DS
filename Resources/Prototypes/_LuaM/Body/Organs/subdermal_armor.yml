@@ -52,6 +52,10 @@
           Piercing: 3.5
   - type: CyberwareHumanity
     cost: 1
+  - type: Tag
+    tags:
+    - SafetyDepositBlacklist
+    - OrganDermalArmor # ingredient of the dragon hardsuit
   - type: StaticPrice
     price: 1500
 

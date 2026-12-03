@@ -319,45 +319,6 @@
     outerClothing: ClothingOuterSuitBombSyndie
     pocket2: DoubleEmergencyAirTankFilled
 
-- type: startingGear
-  id: SyndicateNavalGrenadierGearB
-  equipment:
-    back: ClothingBackpackSyndicateGrenadierLootB
-    head: ClothingHeadHelmetBombSuitSyndie
-    jumpsuit: ClothingUniformJumpsuitPyjamaSyndicateRed
-    shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackChinaLake
-    belt: ClothingBeltMilitaryWebbing
-#    mask: ClothingMaskGasSyndicate
-    outerClothing: ClothingOuterSuitBombSyndie
-    pocket2: DoubleEmergencyAirTankFilled
-
-- type: startingGear
-  id: SyndicateNavalGrenadierGearC
-  equipment:
-    back: ClothingBackpackSyndicateGrenadierLootC
-    head: ClothingHeadHelmetBombSuitSyndie
-    jumpsuit: ClothingUniformJumpsuitPyjamaSyndicateRed
-    shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackChinaLake
-    belt: ClothingBeltMilitaryWebbing
-#    mask: ClothingMaskGasSyndicate
-    outerClothing: ClothingOuterSuitBombSyndie
-    pocket2: DoubleEmergencyAirTankFilled
-
-- type: startingGear
-  id: SyndicateNavalGrenadierGearD
-  equipment:
-    back: ClothingBackpackSyndicateGrenadierLootD
-    head: ClothingHeadHelmetBombSuitSyndie
-    jumpsuit: ClothingUniformJumpsuitPyjamaSyndicateRed
-    shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackChinaLake
-    belt: ClothingBeltMilitaryWebbing
-#    mask: ClothingMaskGasSyndicate
-    outerClothing: ClothingOuterSuitBombSyndie
-    pocket2: DoubleEmergencyAirTankFilled
-
 # Syndicate Saboteur
 - type: startingGear
   id: SyndicateNavalSaboteurGearA

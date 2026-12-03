@@ -16,6 +16,7 @@
   - LuaMLoreAN
   - LuaMLoreUSSP
   - LuaMLoreViper
+  - LuaMLoreJupiter
 # LuaM-end
 
 # LuaM-start: maintained guidebook navigation.
@@ -82,4 +83,12 @@
   name: guide-entry-luamloreviper
   text: /ServerInfo/_LuaM/Guidebook/Lore/Viper.xml
   priority: 100 # LuaM: 0 > 100 (section order)
+# LuaM-end
+
+# LuaM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: LuaMLoreJupiter
+  name: guide-entry-luamlorejupiter
+  text: /ServerInfo/_LuaM/Guidebook/Lore/Jupiter.xml
+  priority: 110
 # LuaM-end

@@ -1,5 +1,6 @@
 using Content.Shared._LuaM.Cyberware;
 using Content.Shared.Damage;
+using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Projectiles;
 using Content.Shared.Weapons.Ranged.Components;
@@ -23,6 +24,7 @@ public sealed partial class BulletAbsorbSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<BulletAbsorbComponent, DamageModifyEvent>(OnDamageModify);
+        SubscribeLocalEvent<BulletAbsorbComponent, InventoryRelayedEvent<BeforeDamageChangedEvent>>(OnWornBeforeDamage);
     }
 
     public override void Update(float frameTime)
@@ -36,30 +38,47 @@ public sealed partial class BulletAbsorbSystem : EntitySystem
                 continue;
 
             absorb.WaitingForReady = false;
-            _popup.PopupEntity(Loc.GetString(absorb.ReadyPopup), uid, uid);
+
+            if (absorb.ReadyPopup is { } popup)
+                _popup.PopupEntity(Loc.GetString(popup), uid, uid);
         }
     }
 
     // DamageModifyEvent is raised by value, like in DamageProtectionBuffSystem.
     private void OnDamageModify(EntityUid uid, BulletAbsorbComponent comp, DamageModifyEvent args)
     {
-        var ent = new Entity<BulletAbsorbComponent>(uid, comp);
-        if (_timing.CurTime < ent.Comp.NextAbsorb
-            || args.Tool is not { } tool
-            || !HasComp<ProjectileComponent>(tool)
-            || !args.Damage.AnyPositive())
+        if (TryAbsorb(comp, uid, args.Tool, args.Damage))
+            args.Damage = new DamageSpecifier();
+    }
+
+    // Clothing stops the bullet before it reaches the limbs.
+    private void OnWornBeforeDamage(Entity<BulletAbsorbComponent> ent, ref InventoryRelayedEvent<BeforeDamageChangedEvent> args)
+    {
+        if (args.Args.Cancelled)
             return;
+
+        if (TryAbsorb(ent.Comp, Transform(ent).ParentUid, args.Args.Tool, args.Args.Damage))
+            args.Args.Cancelled = true;
+    }
+
+    private bool TryAbsorb(BulletAbsorbComponent comp, EntityUid wearer, EntityUid? toolUid, DamageSpecifier damage)
+    {
+        if (_timing.CurTime < comp.NextAbsorb
+            || toolUid is not { } tool
+            || !HasComp<ProjectileComponent>(tool)
+            || !damage.AnyPositive())
+            return false;
 
         // Only bullets, energy bolts go through.
         if (TryComp<ReflectiveComponent>(tool, out var reflective)
             && (reflective.Reflective & ReflectType.NonEnergy) == 0)
-            return;
+            return false;
 
-        args.Damage = new DamageSpecifier();
-        ent.Comp.NextAbsorb = _timing.CurTime + ent.Comp.Cooldown;
-        ent.Comp.WaitingForReady = true;
+        comp.NextAbsorb = _timing.CurTime + comp.Cooldown;
+        comp.WaitingForReady = true;
 
-        _audio.PlayPvs(ent.Comp.AbsorbSound, ent);
-        _popup.PopupEntity(Loc.GetString(ent.Comp.AbsorbPopup), ent, PopupType.Medium);
+        _audio.PlayPvs(comp.AbsorbSound, wearer);
+        _popup.PopupEntity(Loc.GetString(comp.AbsorbPopup), wearer, PopupType.Medium);
+        return true;
     }
 }

@@ -4,6 +4,11 @@
   description: job-description-ussp-rifleman
   playTimeTracker: JobUSSPRifleman
   requirements:
+  - !type:TraitsRequirement # LuaM: heretics and people wanted by the Federation can't take this job
+    inverted: true
+    traits:
+    - Heretic
+    - FederationWanted
   - !type:OverallPlaytimeRequirement
     time: 32400 # 9 hrs
   startingGear: USSPRiflemanGear

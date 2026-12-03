@@ -58,6 +58,7 @@
   - JawsOfLifePDVRecipe
   - PowerDrillPDVRecipe
   - WelderExperimentalPDVRecipe
+  - AgentIDCardPDVRecipe
   # LuaM-end
   # - NaniteApplicatorSyndicate # Commented by LuaM
   technologyPrerequisites:

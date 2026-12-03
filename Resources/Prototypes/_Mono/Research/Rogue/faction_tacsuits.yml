@@ -23,12 +23,11 @@
 - type: technology
   id: RogueAdvancedEquipment
   name: research-technology-rogue-advanced-equipment
-  entityIcon: ClothingOuterHardsuitPDVMedic # LuaM ClothingOuterHardsuitAshen > ClothingOuterHardsuitPDVMedic
+  entityIcon: MechIFFPDV # LuaM: ClothingOuterHardsuitAshen > MechIFFPDV
   discipline: RogueEquipment
   tier: 2
   cost: 35000
   recipeUnlocks:
-  - ClothingOuterHardsuitPDVMedic # LuaM
   # - ClothingShoesBootsMagSyndieRogue # LuaM: moved to RogueBasicEquipment
   # - ClothingMaskGasSyndicateRogue # LuaM: moved to RogueBasicEquipment
   - MechIFFPDV

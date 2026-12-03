@@ -7,7 +7,6 @@ guide-entry-shield-generators-tsfmc = TSFMC
 guide-entry-shield-generators-ussp = Союз (USSP)
 guide-entry-shield-generators-renegates = Ренегаты
 guide-entry-shield-generators-viper = Viper Group
-guide-entry-shield-generators-ullman = Ullman Industries
 guide-entry-bank = Галактический банк
 guide-entry-piloting = Пилотирование
 guide-entry-hiring = Наём экипажа

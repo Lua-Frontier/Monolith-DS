@@ -27,12 +27,46 @@
   - type: Sprite
     sprite: _Shitmed/Mobs/Species/Space/Goliath/organs.rsi
     state: heart-on
+  - type: Tag # LuaM: ingredient of the goliath and chitinous hardsuits
+    tags:
+    - Meat
+    - Organ
+    - Heart
+    - TrashBagWhitelist
+    - OrganGoliathHeart
+
+# LuaM-start
+- type: entity
+  parent: OrganAnimalHeart
+  id: OrganDragonHeart
+  name: dragon heart
+  description: It keeps beating even in a vacuum. Whoever carries it in their chest does not fear pressure.
+  components:
+  - type: Organ
+    onAdd:
+    - type: PressureImmunity
+  - type: Sprite
+    sprite: _LuaM/Objects/Misc/dragon_heart.rsi
+    state: heart-on
+  - type: Tag # ingredient of the dragon hardsuit
+    tags:
+    - Meat
+    - Organ
+    - Heart
+    - TrashBagWhitelist
+    - OrganDragonHeart
+# LuaM-end
 
 - type: entity
   parent: OrganAnimalLungs
   id: OrganDragonLungs
   name: dragon lungs
   components:
+  - type: Tag # LuaM: ingredient of the dragon hardsuit
+    tags:
+    - Meat
+    - TrashBagWhitelist
+    - OrganDragonLungs
   - type: Organ
     onAdd:
     - type: BreathingImmunity

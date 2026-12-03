@@ -4,7 +4,7 @@
   - ClothingOuterHardsuitPirateScafRogue
   - ClothingOuterVestWebRogue
   - ClothingOuterVestWebEliteRogue
-  - ClothingOuterHardsuitPDVMedic
+  # - ClothingOuterHardsuitPDVMedic # Commented by LuaM
   - ClothingShoesBootsMagSyndieRogue
   - ClothingMaskGasSyndicateRogue
   - ClothingEyesThermalVisionGoggles
@@ -80,6 +80,7 @@
   - JawsOfLifePDVRecipe
   - PowerDrillPDVRecipe
   - WelderExperimentalPDVRecipe
+  - AgentIDCardPDVRecipe
   # LuaM-end
   - HyposprayRogue
   - AccessBreakerRogue
