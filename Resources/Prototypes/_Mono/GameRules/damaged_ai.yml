@@ -12,7 +12,7 @@
     children:
     - id: UnknownShuttleZenithE
     - id: UnknownShuttleRazorN
-    - id: UnknownShuttleWyvern
+    # - id: UnknownShuttleWyvern # Commented by LuaM: the Wyvern no longer arrives in Legacy
     - id: UnknownShuttleZenith
     - id: UnknownShuttleWyrm
     - id: UnknownShuttleNebula
