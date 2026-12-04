@@ -232,6 +232,15 @@ public abstract class RadialMenuTextureButtonBase : BaseButton
         EnableAllKeybinds = true;
     }
 
+    // LuaM start
+    protected override void KeyBindDown(GUIBoundKeyEventArgs args)
+    {
+        if (args.Function == EngineKeyFunctions.UIClick
+            || args.Function == ContentKeyFunctions.AltActivateItemInWorld)
+            base.KeyBindDown(args);
+    }
+    // LuaM end
+
     /// <inheritdoc />
     protected override void KeyBindUp(GUIBoundKeyEventArgs args)
     {
@@ -412,6 +421,8 @@ public class RadialMenuTextureButtonWithSector : RadialMenuTextureButton, IRadia
     /// </summary>
     public bool DrawSeparators { get; set; } = true;
 
+    public float? HitInnerRadius { get; set; } // LuaM
+
     /// <summary>
     /// Color of background in non-hovered state. Accepts RGB color, works with sRGB for DrawPrimitive internally.
     /// </summary>
@@ -540,7 +551,8 @@ public class RadialMenuTextureButtonWithSector : RadialMenuTextureButton, IRadia
         }
 
         var outerRadiusSquared = _outerRadius * _outerRadius;
-        var innerRadiusSquared = _innerRadius * _innerRadius;
+        var innerRadius = HitInnerRadius ?? _innerRadius; // LuaM
+        var innerRadiusSquared = innerRadius * innerRadius; // LuaM
 
         var distSquared = (point + Position - _parentCenter.Value).LengthSquared();
         var isInRadius = distSquared < outerRadiusSquared && distSquared > innerRadiusSquared;

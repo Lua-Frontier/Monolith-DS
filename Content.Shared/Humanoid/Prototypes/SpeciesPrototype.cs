@@ -196,6 +196,9 @@ public sealed partial class SpeciesPrototype : IPrototype
     [DataField]
     public float AverageWidth = 40f;
 
+    [DataField]
+    public bool SizeFromSpriteScale;
+
     // LuaM-end (port EE height/width sliders).
 }
 

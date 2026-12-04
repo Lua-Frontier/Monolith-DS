@@ -44,6 +44,7 @@ public sealed partial class ChatPhrasesUIController : UIController
     private ChatPhrasesWindow? _window;
 
     public IReadOnlyList<ChatPhrase> Phrases => _phrases;
+    public event Action? PhrasesChanged;
 
     public override void Initialize()
     {
@@ -62,6 +63,8 @@ public sealed partial class ChatPhrasesUIController : UIController
             if (!phrase.Key.IsNone)
                 _byKey.TryAdd(phrase.Key, phrase);
         }
+
+        PhrasesChanged?.Invoke();
     }
 
     private void OnKeyEvent(KeyEventArgs args, KeyEventType type)

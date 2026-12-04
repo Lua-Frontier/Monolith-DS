@@ -28,6 +28,7 @@ public sealed class EmotesCentreButton : RadialMenuTextureButtonBase
 
     private bool _split;
     private bool _hoverTop = true;
+    private bool _pressedTop = true;
 
     public event Action? OnClose;
     public event Action? OnSettings;
@@ -46,9 +47,10 @@ public sealed class EmotesCentreButton : RadialMenuTextureButtonBase
         AddChild(_cross);
         AddChild(_gear);
 
-        OnButtonUp += args =>
+        OnButtonDown += args => _pressedTop = IsTop(args.Event.RelativePosition);
+        OnButtonUp += _ =>
         {
-            if (_split && !IsTop(args.Event.RelativePosition))
+            if (_split && !_pressedTop)
                 OnSettings?.Invoke();
             else
                 OnClose?.Invoke();
@@ -93,6 +95,13 @@ public sealed class EmotesCentreButton : RadialMenuTextureButtonBase
         _hoverTop = top;
         ToolTip = Loc.GetString(top ? "emote-menu-phrases-close" : "emote-menu-phrases-settings");
         HideTooltip();
+    }
+
+    protected override void MouseEntered()
+    {
+        base.MouseEntered();
+        if (_split)
+            SetHoverTop(IsTop(UserInterfaceManager.MousePositionScaled.Position - GlobalPosition));
     }
 
     protected override void MouseMove(GUIMouseMoveEventArgs args)

@@ -27,6 +27,18 @@ public sealed class ChatPhraseCodecTest
         Assert.That(loaded[0].Target, Is.EqualTo(phrase.Target));
         Assert.That(loaded[0].Key, Is.EqualTo(phrase.Key));
         Assert.That(loaded[1].Key.IsNone);
+        Assert.That(loaded[0].Id, Is.EqualTo(phrase.Id));
+        Assert.That(loaded[1].Id, Is.Not.EqualTo(phrase.Id));
+    }
+
+    [Test]
+    public void OldFormatGetsStableIds()
+    {
+        var loaded = ChatPhraseCodec.Deserialize("a|x|chat|s|Common|^b|y|chat|s|Common|");
+
+        Assert.That(loaded, Has.Count.EqualTo(2));
+        Assert.That(loaded[0].Id, Is.EqualTo("old0"));
+        Assert.That(loaded[1].Id, Is.EqualTo("old1"));
     }
 
     [TestCase("")]
