@@ -7,12 +7,21 @@
 
         <BoxContainer Orientation="Vertical" Name="BoxContainer" Margin="4" VerticalExpand="True">
 
+            <!-- LuaM start -->
+            <Control HorizontalExpand="True" VerticalExpand="True">
             <TabContainer Name="TabContainer" HorizontalExpand="True" VerticalExpand="True">
                 <tabs:StatusTabControl Name="StatusTabControl"/>
                 <tabs:EmotesTabControl Name="EmotesTabControl"/>
                 <!-- <tabs:ActionsTabControl Name="ActionsTabControl"/> -->
                 <tabs:ConfigTabControl Name="ConfigTabControl"/>
             </TabContainer>
+            <TextureButton Name="EmotePanelSettings"
+                           ToolTip="{Loc 'emote-panel-window-title'}"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Top"
+                           Margin="0 4 4 0"/>
+            </Control>
+            <!-- LuaM end -->
 
             <Label Name="NoContentLabel"
                    Text="{Loc 'user-action-control-nothing'}"

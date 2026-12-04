@@ -172,6 +172,28 @@ public sealed partial class EmotesMenu : RadialMenu
             Phrases.AddChild(button);
         }
 
+        if (phrases.Phrases.Count == 0)
+        {
+            Phrases.AddChild(new RadialMenuTextureButtonWithSector
+            {
+                SetSize = new Vector2(64f, 64f),
+                Disabled = true,
+                DrawSeparators = false,
+            });
+        }
+
+        foreach (var layer in Children)
+        {
+            if (layer is not RadialContainer)
+                continue;
+
+            foreach (var child in layer.Children)
+            {
+                if (child is RadialMenuTextureButtonWithSector sector)
+                    sector.HitInnerRadius = 0f;
+            }
+        }
+
         _centre = new EmotesCentreButton(phrases.GetUiIcon(ChatPhrasesUIController.SettingsIcon));
         _centre.OnClose += Close;
         _centre.OnSettings += () => PlayAndClose(phrases.OpenWindow);

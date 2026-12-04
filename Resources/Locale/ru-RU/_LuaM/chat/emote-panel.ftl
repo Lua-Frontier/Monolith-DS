@@ -1,0 +1,11 @@
+﻿emote-panel-window-title = Настройки панели
+emote-panel-tabs = Вкладки:
+emote-panel-columns = Колонок:
+emote-panel-all = Выбрать все
+emote-panel-none = Снять все
+emote-panel-reset = По умолчанию
+emote-panel-reset-tooltip = Все вкладки и эмоции, без фраз, три колонки
+emote-panel-no-phrases = Фраз пока нет.
+emote-panel-empty = Ничего не выбрано
+ui-options-chat-panel = Панель над чатом
+ui-options-chat-panel-tooltip = Вкладки «Статус», «Эмоции» и «Настройки» над чатом. Есть только в интерфейсе с отдельным чатом.

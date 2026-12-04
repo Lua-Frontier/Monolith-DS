@@ -126,18 +126,13 @@ public sealed partial class ChatPhrasesWindow : FancyWindow
         change(_phrases[_selected]);
         SaveButton.Disabled = false;
 
-        if (refreshList || PhraseList[_selected].Text != DisplayName(_phrases[_selected]))
+        if (refreshList || PhraseList[_selected].Text != _phrases[_selected].DisplayName)
         {
-            PhraseList[_selected].Text = DisplayName(_phrases[_selected]);
+            PhraseList[_selected].Text = _phrases[_selected].DisplayName;
             PhraseList[_selected].Icon = _controller.GetIcon(_phrases[_selected].Icon);
         }
 
         Validate();
-    }
-
-    private static string DisplayName(ChatPhrase phrase)
-    {
-        return string.IsNullOrWhiteSpace(phrase.Name) ? Loc.GetString("chat-phrases-unnamed") : phrase.Name;
     }
 
     private void RefreshList()
@@ -145,7 +140,7 @@ public sealed partial class ChatPhrasesWindow : FancyWindow
         PhraseList.Clear();
         foreach (var phrase in _phrases)
         {
-            PhraseList.AddItem(DisplayName(phrase), _controller.GetIcon(phrase.Icon));
+            PhraseList.AddItem(phrase.DisplayName, _controller.GetIcon(phrase.Icon));
         }
 
         if (_selected >= 0 && _selected < PhraseList.Count)
@@ -297,7 +292,7 @@ public sealed partial class ChatPhrasesWindow : FancyWindow
 
         if (SameKey(phrase) is { } other)
         {
-            ShowKeyWarning(Loc.GetString("chat-phrases-key-taken-phrase", ("key", key), ("name", DisplayName(other))), Color.FromHex("#FF5555"));
+            ShowKeyWarning(Loc.GetString("chat-phrases-key-taken-phrase", ("key", key), ("name", other.DisplayName)), Color.FromHex("#FF5555"));
             return;
         }
 
@@ -357,16 +352,16 @@ public sealed partial class ChatPhrasesWindow : FancyWindow
     private string? Problem(ChatPhrase phrase)
     {
         if (string.IsNullOrWhiteSpace(phrase.Text))
-            return Loc.GetString("chat-phrases-error-empty", ("name", DisplayName(phrase)));
+            return Loc.GetString("chat-phrases-error-empty", ("name", phrase.DisplayName));
 
         if (phrase.Text.Length > _controller.MaxTextLength)
-            return Loc.GetString("chat-phrases-error-long", ("name", DisplayName(phrase)), ("max", _controller.MaxTextLength));
+            return Loc.GetString("chat-phrases-error-long", ("name", phrase.DisplayName), ("max", _controller.MaxTextLength));
 
         if (SameKey(phrase) is { } other)
         {
             return Loc.GetString("chat-phrases-error-key",
-                ("name", DisplayName(phrase)),
-                ("other", DisplayName(other)),
+                ("name", phrase.DisplayName),
+                ("other", other.DisplayName),
                 ("key", phrase.Key.GetName(_input)));
         }
 

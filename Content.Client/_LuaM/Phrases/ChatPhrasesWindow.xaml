@@ -8,8 +8,8 @@
             <ItemList Name="PhraseList" VerticalExpand="True" />
             <Label Name="CountLabel" StyleClasses="LabelSubText" />
             <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-                <Button Name="AddButton" Text="{Loc 'chat-phrases-add'}" HorizontalExpand="True" />
-                <Button Name="DeleteButton" Text="{Loc 'chat-phrases-delete'}" HorizontalExpand="True" />
+                <Button Name="AddButton" Text="{Loc 'chat-phrases-add'}" StyleClasses="ButtonColorGreen" HorizontalExpand="True" />
+                <Button Name="DeleteButton" Text="{Loc 'chat-phrases-delete'}" StyleClasses="ButtonColorRed" HorizontalExpand="True" />
                 <Button Name="UpButton" Text="▲" ToolTip="{Loc 'chat-phrases-up'}" />
                 <Button Name="DownButton" Text="▼" ToolTip="{Loc 'chat-phrases-down'}" />
             </BoxContainer>
