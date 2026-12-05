@@ -23,6 +23,10 @@
     - category: Pressure
     - alertType: Bleed
     - category: Temperature
+    # LuaM-start
+    - alertType: ProtectiveShieldDurability
+    - alertType: ProtectivePlateDurability
+    # LuaM-end
     - category: Hunger
     - category: Thirst
     - alertType: Magboots
