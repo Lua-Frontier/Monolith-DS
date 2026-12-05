@@ -1,0 +1,11 @@
+- type: entity
+  id: ActionSlimeRegenerateLimb
+  name: Regrow body part or organ
+  description: Regrow one missing body part or organ at the cost of all hunger and cellular damage.
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Mobs/Species/Slime/parts.rsi
+      state: full
+    useDelay: 20
+    event: !type:SlimeRegenerateLimbEvent
