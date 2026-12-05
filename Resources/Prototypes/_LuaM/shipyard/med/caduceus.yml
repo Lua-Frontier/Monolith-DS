@@ -4,7 +4,7 @@
   name: vessel-caduceus-name # LuaM-locale
   description: vessel-caduceus-desc # LuaM-locale
   limit: 1
-  price: 230000 #LuaM 180>230k
+  price: 218000 #LuaM 180>218k
   access: Medical
   category: Large
   group: Medical

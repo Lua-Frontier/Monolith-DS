@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: 22T Maildome
   description: Originally made by 22T company for private explorer use, now serves as standart service worker ship across many sectors
-  price: 45750
+  price: 47500
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Civilian/Maildome.yml

@@ -1,7 +1,7 @@
 - type: vessel
   id: Farseer
   parent: BaseVessel
-  name: NXL Farseer
+  name: NXL 1X4-Farseer
   description: Popular pursuit shuttle from the past. Now is kinda outdated in manner of armor-gun ratings, loved by many mercenaries and expeditors. Though, still capable to strike quite hard.
   price: 135000
   category: Small
@@ -27,7 +27,7 @@
       stationProto: StandardFrontierExpeditionVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'NXL Farseer{1}'
+          mapNameTemplate: 'NXL 1X4-Farseer{1}'
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'

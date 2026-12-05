@@ -3,7 +3,7 @@
   parent: BaseVessel
   name: NXL Edelweiss
   description: vessel-edelweiss-desc
-  price: 105000
+  price: 104000
   category: Small
   group: Medical
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Med/Edelweiss.yml
