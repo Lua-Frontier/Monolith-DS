@@ -413,6 +413,36 @@
   slots: [ storage ]
   match: [ Ring, Wristwatch, Hairflower, Wreath, Cane, Umbrella ]
 
+- type: loadoutCategory # Balaclava
+  id: BalaclavaSkiMask
+  name: loadout-category-balaclava-ski-mask
+  order: 251
+  slots: [ balaclava ]
+  match: [ SkiMask ]
+  exclude: [ Mouth ]
+
+- type: loadoutCategory # Balaclava
+  id: BalaclavaSkiMaskMouth
+  name: loadout-category-balaclava-ski-mask-mouth
+  order: 252
+  slots: [ balaclava ]
+  match: [ SkiMaskMouth ]
+
+- type: loadoutCategory # Balaclava
+  id: BalaclavaClassic
+  name: loadout-category-balaclava-classic
+  order: 253
+  slots: [ balaclava ]
+  match: [ Classic ]
+  exclude: [ Mouth ]
+
+- type: loadoutCategory # Balaclava
+  id: BalaclavaClassicMouth
+  name: loadout-category-balaclava-classic-mouth
+  order: 254
+  slots: [ balaclava ]
+  match: [ ClassicMouth ]
+
 - type: loadoutCategory
   id: ItemMask
   name: loadout-category-item-mask

@@ -99,14 +99,49 @@
   minLimit: 0
   maxLimit: 1
   loadouts:
+  # LuaM-start # Balaclava
+  - MercenaryClothingBalaclavaSkiMaskWhite
   - MercenaryClothingBalaclavaSkiMaskBlack
   - MercenaryClothingBalaclavaSkiMaskGray
-  - MercenaryClothingBalaclavaSkiMaskWhite
   - MercenaryClothingBalaclavaSkiMaskRed
+  - MercenaryClothingBalaclavaSkiMaskOrange
+  - MercenaryClothingBalaclavaSkiMaskYellow
   - MercenaryClothingBalaclavaSkiMaskGreen
+  - MercenaryClothingBalaclavaSkiMaskCyan
   - MercenaryClothingBalaclavaSkiMaskBlue
   - MercenaryClothingBalaclavaSkiMaskPurple
-  - MercenaryClothingBalaclavaSkiMaskYellow
-  - MercenaryClothingBalaclavaSkiMaskTan
-  - MercenaryClothingBalaclavaSkiMaskRangerGreen
-  - MercenaryClothingBalaclavaSkiMaskCoyoteBrown
+  - MercenaryClothingBalaclavaSkiMaskPink
+  - MercenaryClothingBalaclavaSkiMaskMouthWhite
+  - MercenaryClothingBalaclavaSkiMaskMouthBlack
+  - MercenaryClothingBalaclavaSkiMaskMouthGray
+  - MercenaryClothingBalaclavaSkiMaskMouthRed
+  - MercenaryClothingBalaclavaSkiMaskMouthOrange
+  - MercenaryClothingBalaclavaSkiMaskMouthYellow
+  - MercenaryClothingBalaclavaSkiMaskMouthGreen
+  - MercenaryClothingBalaclavaSkiMaskMouthCyan
+  - MercenaryClothingBalaclavaSkiMaskMouthBlue
+  - MercenaryClothingBalaclavaSkiMaskMouthPurple
+  - MercenaryClothingBalaclavaSkiMaskMouthPink
+  - MercenaryClothingBalaclavaClassicWhite
+  - MercenaryClothingBalaclavaClassicBlack
+  - MercenaryClothingBalaclavaClassicGray
+  - MercenaryClothingBalaclavaClassicRed
+  - MercenaryClothingBalaclavaClassicOrange
+  - MercenaryClothingBalaclavaClassicYellow
+  - MercenaryClothingBalaclavaClassicGreen
+  - MercenaryClothingBalaclavaClassicCyan
+  - MercenaryClothingBalaclavaClassicBlue
+  - MercenaryClothingBalaclavaClassicPurple
+  - MercenaryClothingBalaclavaClassicPink
+  - MercenaryClothingBalaclavaClassicMouthWhite
+  - MercenaryClothingBalaclavaClassicMouthBlack
+  - MercenaryClothingBalaclavaClassicMouthGray
+  - MercenaryClothingBalaclavaClassicMouthRed
+  - MercenaryClothingBalaclavaClassicMouthOrange
+  - MercenaryClothingBalaclavaClassicMouthYellow
+  - MercenaryClothingBalaclavaClassicMouthGreen
+  - MercenaryClothingBalaclavaClassicMouthCyan
+  - MercenaryClothingBalaclavaClassicMouthBlue
+  - MercenaryClothingBalaclavaClassicMouthPurple
+  - MercenaryClothingBalaclavaClassicMouthPink
+  # LuaM-end
