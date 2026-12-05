@@ -15,6 +15,7 @@
                 <CheckBox Name="DisableFiltersCheckBox" Text="{Loc 'ui-options-no-filters'}" />
                 <!-- LuaM -->
                 <CheckBox Name="RpPanelCheckBox" Text="{Loc 'ui-options-rp-panel'}" ToolTip="{Loc 'ui-options-rp-panel-tooltip'}" />
+                <CheckBox Name="ChatPanelCheckBox" Text="{Loc 'ui-options-chat-panel'}" ToolTip="{Loc 'ui-options-chat-panel-tooltip'}" /> <!-- LuaM -->
             </BoxContainer>
         </ScrollContainer>
         <controls:StripeBack HasBottomEdge="False" HasMargins="False">

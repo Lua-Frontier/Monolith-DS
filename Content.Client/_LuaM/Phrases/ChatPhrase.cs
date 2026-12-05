@@ -17,12 +17,15 @@ public sealed class ChatPhrase
 
     public static readonly string CommonChannel = SharedChatSystem.CommonChannel.Id;
 
+    public string Id = Guid.NewGuid().ToString("N");
     public string Name = string.Empty;
     public string Text = string.Empty;
     public string Icon = string.Empty;
     public ChatPhraseTarget Target = ChatPhraseTarget.Say;
     public string Channel = CommonChannel;
     public PhraseKey Key;
+
+    public string DisplayName => string.IsNullOrWhiteSpace(Name) ? Loc.GetString("chat-phrases-unnamed") : Name;
 
     public ChatPhrase Clone()
     {
@@ -57,6 +60,8 @@ public static class ChatPhraseCodec
             Write(sb, phrase.Channel);
             sb.Append(FieldSep);
             Write(sb, phrase.Key.Serialize());
+            sb.Append(FieldSep);
+            Write(sb, phrase.Id);
         }
 
         return sb.ToString();
@@ -74,7 +79,7 @@ public static class ChatPhraseCodec
             {
                 fields.Add(current.ToString());
                 current.Clear();
-                if (TryBuild(fields) is { } phrase && result.Count < ChatPhrase.MaxCount)
+                if (TryBuild(fields, result.Count) is { } phrase && result.Count < ChatPhrase.MaxCount)
                     result.Add(phrase);
                 fields.Clear();
                 continue;
@@ -110,13 +115,14 @@ public static class ChatPhraseCodec
         };
     }
 
-    private static ChatPhrase? TryBuild(List<string> fields)
+    private static ChatPhrase? TryBuild(List<string> fields, int index)
     {
         if (fields.Count < 6 || string.IsNullOrWhiteSpace(fields[1]))
             return null;
 
         return new ChatPhrase
         {
+            Id = fields.Count > 6 && fields[6].Length > 0 ? fields[6] : $"old{index}",
             Name = fields[0],
             Text = fields[1],
             Icon = fields[2],

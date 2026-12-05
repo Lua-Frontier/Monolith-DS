@@ -44,6 +44,7 @@ public static class HudThemeStyles
         AddButtons(rules, "ButtonColorRed", HudPalette.Bad, HudPalette.Bad, legendFont, false);
         AddButtons(rules, "Danger", HudPalette.Bad, HudPalette.Bad, legendFont, false);
         AddButtons(rules, "ButtonColorGreen", HudPalette.Good, HudPalette.Good, legendFont, false);
+        AddButtons(rules, "ButtonColorBlue", HudPalette.Advisory, HudPalette.Advisory, legendFont, false);
         AddButtons(rules, "ButtonAccept", HudPalette.Good, HudPalette.Good, legendFont, false);
         AddButtons(rules, StyleBase.ButtonOpenRightSelected, HudPalette.Fg, HudPalette.Fg, legendFont, false, true);
         AddButtons(rules, StyleBase.ButtonOpenBothSelected, HudPalette.Fg, HudPalette.Fg, legendFont, false, true);
@@ -73,6 +74,7 @@ public static class HudThemeStyles
         AddWindows(rules, res, title);
         AddPanels(rules);
         AddInputs(rules, res);
+        AddCheckBoxes(rules, res);
         AddLabels(rules, res);
 
         return rules.ToArray();
@@ -390,6 +392,20 @@ public static class HudThemeStyles
             .Prop(LineEdit.StylePropertyStyleBox, Flat(HudPalette.Background, HudPalette.Border)));
     }
 
+    private static void AddCheckBoxes(List<StyleRule> rules, IResourceCache res)
+    {
+        rules.Add(new StyleRule(new SelectorElement(typeof(TextureRect), new[] { CheckBox.StyleClassCheckBox }, null, null), new[]
+        {
+            new StyleProperty(TextureRect.StylePropertyTexture, res.GetTexture("/Textures/_LuaM/Interface/CheckBox/unchecked.png")),
+            new StyleProperty(Control.StylePropertyModulateSelf, HudPalette.FgLabel),
+        }));
+        rules.Add(new StyleRule(new SelectorElement(typeof(TextureRect), new[] { CheckBox.StyleClassCheckBox, CheckBox.StyleClassCheckBoxChecked }, null, null), new[]
+        {
+            new StyleProperty(TextureRect.StylePropertyTexture, res.GetTexture("/Textures/_LuaM/Interface/CheckBox/checked.png")),
+            new StyleProperty(Control.StylePropertyModulateSelf, HudPalette.Fg),
+        }));
+    }
+
     private static void AddPanels(List<StyleRule> rules)
     {
         var bordered = StyleBoxHud.Frame(null, null, 2);
@@ -527,15 +543,6 @@ public static class HudThemeStyles
         {
             new StyleProperty(ProgressBar.StylePropertyBackground, progressBack),
             new StyleProperty(ProgressBar.StylePropertyForeground, progressFore),
-        }));
-
-        rules.Add(new StyleRule(new SelectorElement(typeof(TextureRect), new[] { CheckBox.StyleClassCheckBox }, null, null), new[]
-        {
-            new StyleProperty(Control.StylePropertyModulateSelf, HudPalette.FgDim),
-        }));
-        rules.Add(new StyleRule(new SelectorElement(typeof(TextureRect), new[] { CheckBox.StyleClassCheckBox, CheckBox.StyleClassCheckBoxChecked }, null, null), new[]
-        {
-            new StyleProperty(Control.StylePropertyModulateSelf, HudPalette.Fg),
         }));
 
         var grabV = new StyleBoxFlat { BackgroundColor = HudPalette.Border, ContentMarginLeftOverride = 10, ContentMarginTopOverride = 10 };

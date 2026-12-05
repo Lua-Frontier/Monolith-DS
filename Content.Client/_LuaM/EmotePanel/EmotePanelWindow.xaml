@@ -1,0 +1,27 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="{Loc 'emote-panel-window-title'}"
+                      MinSize="420 360"
+                      SetSize="460 560">
+    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Label Text="{Loc 'emote-panel-tabs'}" Margin="0 0 8 0" />
+            <BoxContainer Name="TabBoxes" Orientation="Horizontal" HorizontalExpand="True" />
+        </BoxContainer>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Label Text="{Loc 'emote-panel-columns'}" Margin="0 0 8 0" />
+            <BoxContainer Name="ColumnButtons" Orientation="Horizontal" HorizontalExpand="True" />
+        </BoxContainer>
+        <PanelContainer StyleClasses="BackgroundDark" VerticalExpand="True">
+            <ScrollContainer HScrollEnabled="False" Margin="6">
+                <BoxContainer Name="Items" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" />
+            </ScrollContainer>
+        </PanelContainer>
+        <Button Name="PhrasesButton" Text="{Loc 'emote-menu-phrases-settings'}" />
+        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+            <Button Name="AllButton" Text="{Loc 'emote-panel-all'}" StyleClasses="ButtonColorGreen" HorizontalExpand="True" />
+            <Button Name="NoneButton" Text="{Loc 'emote-panel-none'}" StyleClasses="ButtonColorRed" HorizontalExpand="True" />
+            <Button Name="ResetButton" Text="{Loc 'emote-panel-reset'}" StyleClasses="ButtonColorBlue" ToolTip="{Loc 'emote-panel-reset-tooltip'}" HorizontalExpand="True" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

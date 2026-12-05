@@ -11,3 +11,4 @@
   averageHeight: 140.9
   maxHeight: 1.1
   minWidth: 0.84
+  sizeFromSpriteScale: true

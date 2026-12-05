@@ -13,6 +13,7 @@
                           Margin="2">
                 <GridContainer Name="EmotesList" Columns="3" HorizontalExpand="True">
                 </GridContainer>
+                <Label Name="EmptyLabel" Text="{Loc 'emote-panel-empty'}" HorizontalAlignment="Center" Visible="False"/> <!-- LuaM -->
             </BoxContainer>
         </ScrollContainer>
     </PanelContainer>
