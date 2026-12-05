@@ -1,4 +1,10 @@
 - type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskWhite
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskWhite
+
+- type: loadout
   id: MercenaryClothingBalaclavaSkiMaskBlack
   price: 150 # LuaM
   equipment:
@@ -11,22 +17,34 @@
     balaclava: ClothingBalaclavaSkiMaskGray
 
 - type: loadout
-  id: MercenaryClothingBalaclavaSkiMaskWhite
-  price: 150 # LuaM
-  equipment:
-    balaclava: ClothingBalaclavaSkiMaskWhite
-
-- type: loadout
   id: MercenaryClothingBalaclavaSkiMaskRed
   price: 150 # LuaM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskRed
 
 - type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskOrange
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskOrange
+
+- type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskYellow
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskYellow
+
+- type: loadout
   id: MercenaryClothingBalaclavaSkiMaskGreen
   price: 150 # LuaM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskGreen
+
+- type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskCyan
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskCyan
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskBlue
@@ -41,25 +59,208 @@
     balaclava: ClothingBalaclavaSkiMaskPurple
 
 - type: loadout
-  id: MercenaryClothingBalaclavaSkiMaskYellow
+  id: MercenaryClothingBalaclavaSkiMaskPink
   price: 150 # LuaM
   equipment:
-    balaclava: ClothingBalaclavaSkiMaskYellow
+    balaclava: ClothingBalaclavaSkiMaskPink
+
+# LuaM # Balaclava
+- type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskMouthWhite
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskMouthWhite
 
 - type: loadout
-  id: MercenaryClothingBalaclavaSkiMaskTan
+  id: MercenaryClothingBalaclavaSkiMaskMouthBlack
   price: 150 # LuaM
   equipment:
-    balaclava: ClothingBalaclavaSkiMaskTan
+    balaclava: ClothingBalaclavaSkiMaskMouthBlack
 
 - type: loadout
-  id: MercenaryClothingBalaclavaSkiMaskRangerGreen
+  id: MercenaryClothingBalaclavaSkiMaskMouthGray
   price: 150 # LuaM
   equipment:
-    balaclava: ClothingBalaclavaSkiMaskRangerGreen
+    balaclava: ClothingBalaclavaSkiMaskMouthGray
 
 - type: loadout
-  id: MercenaryClothingBalaclavaSkiMaskCoyoteBrown
+  id: MercenaryClothingBalaclavaSkiMaskMouthRed
   price: 150 # LuaM
   equipment:
-    balaclava: ClothingBalaclavaSkiMaskCoyoteBrown
+    balaclava: ClothingBalaclavaSkiMaskMouthRed
+
+- type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskMouthOrange
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskMouthOrange
+
+- type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskMouthYellow
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskMouthYellow
+
+- type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskMouthGreen
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskMouthGreen
+
+- type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskMouthCyan
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskMouthCyan
+
+- type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskMouthBlue
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskMouthBlue
+
+- type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskMouthPurple
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskMouthPurple
+
+- type: loadout
+  id: MercenaryClothingBalaclavaSkiMaskMouthPink
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaSkiMaskMouthPink
+
+# LuaM # Balaclava
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicWhite
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicWhite
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicBlack
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicBlack
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicGray
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicGray
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicRed
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicRed
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicOrange
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicOrange
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicYellow
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicYellow
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicGreen
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicGreen
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicCyan
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicCyan
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicBlue
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicBlue
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicPurple
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicPurple
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicPink
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicPink
+
+# LuaM # Balaclava
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicMouthWhite
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicMouthWhite
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicMouthBlack
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicMouthBlack
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicMouthGray
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicMouthGray
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicMouthRed
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicMouthRed
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicMouthOrange
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicMouthOrange
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicMouthYellow
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicMouthYellow
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicMouthGreen
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicMouthGreen
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicMouthCyan
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicMouthCyan
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicMouthBlue
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicMouthBlue
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicMouthPurple
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicMouthPurple
+
+- type: loadout
+  id: MercenaryClothingBalaclavaClassicMouthPink
+  price: 150 # LuaM
+  equipment:
+    balaclava: ClothingBalaclavaClassicMouthPink

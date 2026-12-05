@@ -98,6 +98,9 @@
   maxLimit: 1
   loadouts:
   - MercenaryClothingBalaclavaSkiMaskBlack
+  - MercenaryClothingBalaclavaSkiMaskMouthBlack # LuaM # Balaclava
+  - MercenaryClothingBalaclavaClassicBlack # LuaM # Balaclava
+  - MercenaryClothingBalaclavaClassicMouthBlack # LuaM # Balaclava
 
 - type: loadoutGroup
   id: VGFace

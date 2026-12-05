@@ -48,50 +48,52 @@
     ClothingNeckMantle22TBSYellowishCut: 4294967295 # Infinite
  # LuaM-end.
     # region Balaclavas
+    # LuaM-start # Balaclava
+    ClothingBalaclavaSkiMaskWhite: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskBlack: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskGray: 4294967295 # Infinite
-    ClothingBalaclavaSkiMaskWhite: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskRed: 4294967295 # Infinite
+    ClothingBalaclavaSkiMaskOrange: 4294967295 # Infinite
+    ClothingBalaclavaSkiMaskYellow: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskGreen: 4294967295 # Infinite
+    ClothingBalaclavaSkiMaskCyan: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskBlue: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskPurple: 4294967295 # Infinite
-    ClothingBalaclavaSkiMaskYellow: 4294967295 # Infinite
-    ClothingBalaclavaSkiMaskTan: 4294967295 # Infinite
-    ClothingBalaclavaSkiMaskRangerGreen: 4294967295 # Infinite
-    ClothingBalaclavaSkiMaskCoyoteBrown: 4294967295 # Infinite
+    ClothingBalaclavaSkiMaskPink: 4294967295 # Infinite
+    ClothingBalaclavaSkiMaskMouthWhite: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskMouthBlack: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskMouthGray: 4294967295 # Infinite
-    ClothingBalaclavaSkiMaskMouthWhite: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskMouthRed: 4294967295 # Infinite
+    ClothingBalaclavaSkiMaskMouthOrange: 4294967295 # Infinite
+    ClothingBalaclavaSkiMaskMouthYellow: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskMouthGreen: 4294967295 # Infinite
+    ClothingBalaclavaSkiMaskMouthCyan: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskMouthBlue: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskMouthPurple: 4294967295 # Infinite
-    ClothingBalaclavaSkiMaskMouthYellow: 4294967295 # Infinite
-    ClothingBalaclavaSkiMaskMouthTan: 4294967295 # Infinite
-    ClothingBalaclavaSkiMaskMouthRangerGreen: 4294967295 # Infinite
-    ClothingBalaclavaSkiMaskMouthCoyoteBrown: 4294967295 # Infinite
+    ClothingBalaclavaSkiMaskMouthPink: 4294967295 # Infinite
+    ClothingBalaclavaClassicWhite: 4294967295 # Infinite
     ClothingBalaclavaClassicBlack: 4294967295 # Infinite
     ClothingBalaclavaClassicGray: 4294967295 # Infinite
-    ClothingBalaclavaClassicWhite: 4294967295 # Infinite
     ClothingBalaclavaClassicRed: 4294967295 # Infinite
+    ClothingBalaclavaClassicOrange: 4294967295 # Infinite
+    ClothingBalaclavaClassicYellow: 4294967295 # Infinite
     ClothingBalaclavaClassicGreen: 4294967295 # Infinite
+    ClothingBalaclavaClassicCyan: 4294967295 # Infinite
     ClothingBalaclavaClassicBlue: 4294967295 # Infinite
     ClothingBalaclavaClassicPurple: 4294967295 # Infinite
-    ClothingBalaclavaClassicYellow: 4294967295 # Infinite
-    ClothingBalaclavaClassicTan: 4294967295 # Infinite
-    ClothingBalaclavaClassicRangerGreen: 4294967295 # Infinite
-    ClothingBalaclavaClassicCoyoteBrown: 4294967295 # Infinite
+    ClothingBalaclavaClassicPink: 4294967295 # Infinite
+    ClothingBalaclavaClassicMouthWhite: 4294967295 # Infinite
     ClothingBalaclavaClassicMouthBlack: 4294967295 # Infinite
     ClothingBalaclavaClassicMouthGray: 4294967295 # Infinite
-    ClothingBalaclavaClassicMouthWhite: 4294967295 # Infinite
     ClothingBalaclavaClassicMouthRed: 4294967295 # Infinite
+    ClothingBalaclavaClassicMouthOrange: 4294967295 # Infinite
+    ClothingBalaclavaClassicMouthYellow: 4294967295 # Infinite
     ClothingBalaclavaClassicMouthGreen: 4294967295 # Infinite
+    ClothingBalaclavaClassicMouthCyan: 4294967295 # Infinite
     ClothingBalaclavaClassicMouthBlue: 4294967295 # Infinite
     ClothingBalaclavaClassicMouthPurple: 4294967295 # Infinite
-    ClothingBalaclavaClassicMouthYellow: 4294967295 # Infinite
-    ClothingBalaclavaClassicMouthTan: 4294967295 # Infinite
-    ClothingBalaclavaClassicMouthRangerGreen: 4294967295 # Infinite
-    ClothingBalaclavaClassicMouthCoyoteBrown: 4294967295 # Infinite
+    ClothingBalaclavaClassicMouthPink: 4294967295 # Infinite
+    # LuaM-end
     # region Belts
     ClothingBeltMilitaryWebbing: 4294967295 # Infinite
     ClothingBeltWebbingsNormalBlack: 4294967295 # Infinite

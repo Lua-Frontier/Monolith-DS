@@ -349,16 +349,51 @@
   id: MMCSubMercenaryBalaclava
   name: loadout-group-contractor-balaclava
   loadouts:
-  - MercenaryClothingBalaclavaSkiMaskGray
+  # Balaclava
   - MercenaryClothingBalaclavaSkiMaskWhite
+  - MercenaryClothingBalaclavaSkiMaskBlack
+  - MercenaryClothingBalaclavaSkiMaskGray
   - MercenaryClothingBalaclavaSkiMaskRed
+  - MercenaryClothingBalaclavaSkiMaskOrange
+  - MercenaryClothingBalaclavaSkiMaskYellow
   - MercenaryClothingBalaclavaSkiMaskGreen
+  - MercenaryClothingBalaclavaSkiMaskCyan
   - MercenaryClothingBalaclavaSkiMaskBlue
   - MercenaryClothingBalaclavaSkiMaskPurple
-  - MercenaryClothingBalaclavaSkiMaskYellow
-  - MercenaryClothingBalaclavaSkiMaskTan
-  - MercenaryClothingBalaclavaSkiMaskRangerGreen
-  - MercenaryClothingBalaclavaSkiMaskCoyoteBrown
+  - MercenaryClothingBalaclavaSkiMaskPink
+  - MercenaryClothingBalaclavaSkiMaskMouthWhite
+  - MercenaryClothingBalaclavaSkiMaskMouthBlack
+  - MercenaryClothingBalaclavaSkiMaskMouthGray
+  - MercenaryClothingBalaclavaSkiMaskMouthRed
+  - MercenaryClothingBalaclavaSkiMaskMouthOrange
+  - MercenaryClothingBalaclavaSkiMaskMouthYellow
+  - MercenaryClothingBalaclavaSkiMaskMouthGreen
+  - MercenaryClothingBalaclavaSkiMaskMouthCyan
+  - MercenaryClothingBalaclavaSkiMaskMouthBlue
+  - MercenaryClothingBalaclavaSkiMaskMouthPurple
+  - MercenaryClothingBalaclavaSkiMaskMouthPink
+  - MercenaryClothingBalaclavaClassicWhite
+  - MercenaryClothingBalaclavaClassicBlack
+  - MercenaryClothingBalaclavaClassicGray
+  - MercenaryClothingBalaclavaClassicRed
+  - MercenaryClothingBalaclavaClassicOrange
+  - MercenaryClothingBalaclavaClassicYellow
+  - MercenaryClothingBalaclavaClassicGreen
+  - MercenaryClothingBalaclavaClassicCyan
+  - MercenaryClothingBalaclavaClassicBlue
+  - MercenaryClothingBalaclavaClassicPurple
+  - MercenaryClothingBalaclavaClassicPink
+  - MercenaryClothingBalaclavaClassicMouthWhite
+  - MercenaryClothingBalaclavaClassicMouthBlack
+  - MercenaryClothingBalaclavaClassicMouthGray
+  - MercenaryClothingBalaclavaClassicMouthRed
+  - MercenaryClothingBalaclavaClassicMouthOrange
+  - MercenaryClothingBalaclavaClassicMouthYellow
+  - MercenaryClothingBalaclavaClassicMouthGreen
+  - MercenaryClothingBalaclavaClassicMouthCyan
+  - MercenaryClothingBalaclavaClassicMouthBlue
+  - MercenaryClothingBalaclavaClassicMouthPurple
+  - MercenaryClothingBalaclavaClassicMouthPink
 
 - type: loadoutGroup # ONLY TO BE USED AS A SUBGROUP FOR MMC GROUPS
   id: MMCSubMercenaryHead

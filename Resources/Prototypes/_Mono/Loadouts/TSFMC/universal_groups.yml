@@ -190,6 +190,12 @@
   loadouts:
   - TsfmcBalaclava
   - TsfmcBalaclavaAlt
+  - MercenaryClothingBalaclavaSkiMaskMouthBlack # LuaM # Balaclava
+  - MercenaryClothingBalaclavaSkiMaskMouthGray # LuaM # Balaclava
+  - MercenaryClothingBalaclavaClassicBlack # LuaM # Balaclava
+  - MercenaryClothingBalaclavaClassicGray # LuaM # Balaclava
+  - MercenaryClothingBalaclavaClassicMouthBlack # LuaM # Balaclava
+  - MercenaryClothingBalaclavaClassicMouthGray # LuaM # Balaclava
 
 - type: loadoutGroup
   id: TsfmcGlasses
