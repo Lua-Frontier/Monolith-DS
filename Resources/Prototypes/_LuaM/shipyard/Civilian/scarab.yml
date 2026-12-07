@@ -9,7 +9,7 @@
   parent: BaseVessel
   name: vessel-scarab-name
   description: vessel-scarab-desc
-  price: 253000 # appraised at ~219819
+  price: 320000 # appraised at ~219819 #LuaM Up to 253k>320k
   category: Large
   group: Shipyard
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Civilian/scarab.yml

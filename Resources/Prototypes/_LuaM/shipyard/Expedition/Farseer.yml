@@ -1,0 +1,38 @@
+- type: vessel
+  id: Farseer
+  parent: BaseVessel
+  name: NXL Farseer
+  description: Popular pursuit shuttle from the past. Now is kinda outdated in manner of armor-gun ratings, loved by many mercenaries and expeditors. Though, still capable to strike quite hard.
+  price: 135000
+  category: Small
+  group: Expedition
+  access: Mercenary
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/Expedition/Farseer.yml
+  guidebookPage: Null
+  class:
+  - Medical
+  - Pursuit
+  - Expedition
+  - Civilian
+  engine:
+  - AME
+
+- type: gameMap
+  id: Farseer
+  mapName: 'NXL Farseer'
+  mapPath: /SharedMaps/_LuaM/Shuttles/Expedition/Farseer.yml
+  minPlayers: 0
+  stations:
+    Farseer:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'NXL Farseer{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            Pilot: [ 0, 0 ]
+            Mercenary: [ 0, 0 ]
