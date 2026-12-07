@@ -82,7 +82,7 @@
         Radiation: 0.2
         Caustic: 0.55
   - type: ClothingSpeedModifier
-    walkModifier: 0.85
+    walkModifier: 0.75
     sprintModifier: 0.75
   - type: PersonalShield
     visuals:
@@ -92,7 +92,7 @@
       color: "#08862e"
       scale: 2.3
     shield:
-      maxCharge: 170
+      maxCharge: 350
       regenRate: 4
       spinupTime: 1.0
       breakCooldown: 20

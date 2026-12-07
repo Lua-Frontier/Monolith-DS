@@ -787,25 +787,6 @@
     speedModifier: 3
     useSound:
       path: /Audio/Items/jaws_pry.ogg
-  - type: DamageProtectionBuff
-    modifiers:
-      dermal:
-        id: MechProtection
-        flatReductions:
-          Blunt: 15
-          Slash: 30
-          Piercing: 15
-          Heat: 10
-          Structural: 22
-  - type: PlateletFactories
-    intervalSeconds: 0.1
-    damagePerInterval:
-      types:
-          Blunt: -0.3
-          Slash: -0.3
-          Piercing: -0.3
-          Heat: -0.3
-          Structural: -0.4
 
 - type: entity
   id: MechGygaxSyndieBattery
@@ -906,25 +887,7 @@
     speedModifier: 3
     useSound:
       path: /Audio/Items/jaws_pry.ogg
-  - type: DamageProtectionBuff
-    modifiers:
-      dermal:
-        id: MechProtection
-        flatReductions:
-          Blunt: 25
-          Slash: 60
-          Piercing: 35
-          Heat: 15
-          Structural: 50
-  - type: PlateletFactories
-    intervalSeconds: 0.1
-    damagePerInterval:
-      types:
-          Blunt: -0.4
-          Slash: -0.6
-          Piercing: -0.4
-          Heat: -0.4
-          Structural: -0.5
+
 
 
 
