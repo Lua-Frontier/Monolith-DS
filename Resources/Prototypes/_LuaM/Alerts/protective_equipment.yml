@@ -1,0 +1,33 @@
+- type: alert
+  id: ProtectiveShieldDurability
+  icons:
+  - sprite: _NF/Objects/Weapons/Melee/e_shield.rsi
+    state: eshield-icon
+  - sprite: _NF/Objects/Weapons/Melee/e_shield.rsi
+    state: eshield-icon
+  - sprite: _NF/Objects/Weapons/Melee/e_shield.rsi
+    state: eshield-icon
+  - sprite: _NF/Objects/Weapons/Melee/e_shield.rsi
+    state: eshield-icon
+  - sprite: _NF/Objects/Weapons/Melee/e_shield.rsi
+    state: eshield-icon
+  maxSeverity: 5
+  name: protective-equipment-shield-alert-name
+  description: protective-equipment-shield-alert-desc
+
+- type: alert
+  id: ProtectivePlateDurability
+  icons:
+  - sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+    state: blunt_slash
+  - sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+    state: blunt_slash
+  - sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+    state: blunt_slash
+  - sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+    state: blunt_slash
+  - sprite: _Mono/Clothing/ArmorPlate/armor_plates.rsi
+    state: blunt_slash
+  maxSeverity: 5
+  name: protective-equipment-plate-alert-name
+  description: protective-equipment-plate-alert-desc
