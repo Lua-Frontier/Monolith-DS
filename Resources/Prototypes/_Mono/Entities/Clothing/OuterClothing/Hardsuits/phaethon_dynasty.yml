@@ -235,7 +235,7 @@
       fillLevel: 0.1
       coreFade: 0.85
     shield:
-      maxCharge: 200
+      maxCharge: 300 # LuaM: 200 > 300
       regenRate: 5
       spinupTime: 0.5
       breakCooldown: 17

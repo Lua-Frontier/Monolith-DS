@@ -68,7 +68,7 @@
     - Belt
     - suitStorage
   - type: Reflect
-    reflectProb: 0.3
+    reflectProb: 0.35 # LuaM: 0.3 > 0.35
   - type: DisarmMalus
     malus: 0.9
   - type: StaticPrice

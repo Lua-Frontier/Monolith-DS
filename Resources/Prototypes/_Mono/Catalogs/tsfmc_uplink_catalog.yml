@@ -82,7 +82,7 @@
   description: uplink-security-smilodon-desc
   productEntity: ClothingBackpackDuffelSmilodonBundle
   cost:
-    FederationMilitaryCredit: 250
+    FederationMilitaryCredit: 125 # LuaM: 250 > 125
   categories:
     - UplinkSecurityWeapons
   conditions:

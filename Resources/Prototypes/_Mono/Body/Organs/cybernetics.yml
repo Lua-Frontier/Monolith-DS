@@ -20,7 +20,7 @@
       movementSpeedModifier: 1.5 # LuaM: 2 > 1.5
       safeDuration: 15 # LuaM: activeDuration 8 > safeDuration 15
       rechargeDuration: 50 # LuaM: 80 > 50
-      projectileDodgeChance: 0.5 # LuaM
+      projectileDodgeChance: 0.25 # LuaM
 
 - type: entity
   parent: BaseOrganCNSImplant # LuaM: OrganHumanHeart > BaseOrganCNSImplant, no longer works as a heart
@@ -191,4 +191,4 @@
       movementSpeedModifier: 1.5 # LuaM: 2 > 1.5
       safeDuration: 10 # LuaM: activeDuration 8 > safeDuration 10
       rechargeDuration: 40
-      projectileDodgeChance: 0.5 # LuaM
+      projectileDodgeChance: 0.25 # LuaM
