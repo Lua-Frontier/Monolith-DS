@@ -71,6 +71,22 @@ public sealed partial class ShuttleConsoleAutopilotSystem : EntitySystem
         if (ent.Comp.AutopilotStopping) // LuaM: stopped, not arrived
             return;
 
+        // LuaM-start: a failed or cut-off flight says why instead of claiming an arrival
+        if (args.Reason != ShipMoveStopReason.Arrived)
+        {
+            var key = args.Reason switch
+            {
+                ShipMoveStopReason.NoPower => "shuttle-console-autopilot-popup-no-power",
+                ShipMoveStopReason.Unanchored => "shuttle-console-autopilot-popup-unanchored",
+                ShipMoveStopReason.OtherPilot => "shuttle-console-autopilot-popup-other-pilot",
+                ShipMoveStopReason.Lost => "shuttle-console-autopilot-popup-lost",
+                _ => "shuttle-console-autopilot-popup-interrupted",
+            };
+            _popup.PopupEntity(Loc.GetString(key), ent, PopupType.MediumCaution);
+            return;
+        }
+        // LuaM-end
+
         // LuaM-start
         var xform = Transform(ent);
         if (xform.GridUid is { } grid

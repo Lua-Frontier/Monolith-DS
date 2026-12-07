@@ -63,7 +63,7 @@ public sealed partial class WGOrbitEntrySystem : EntitySystem
     {
         _bodies.Clear();
 
-        if (_cfg.GetCVar(PlanetCVars.PlanetNetworks))
+        if (PlanetCVars.NetworksEnabled(_cfg)) // LuaM
         {
             var bodies = AllEntityQuery<WGSectorPlanetComponent>();
 

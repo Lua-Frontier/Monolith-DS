@@ -318,7 +318,7 @@ public sealed partial class PartExchangerSystem : EntitySystem
                 if (!partState.state.InContainer)
                 {
                     _rpedPickupMode.IgnoreFilters = true; // LuaM: replaced parts always go back into the RPED
-                    _storage.Insert(uid, partState.part, out _, playSound: false);
+                    _storage.Insert(storageEnt, partState.part, out _, playSound: false); // LuaM
                     _rpedPickupMode.IgnoreFilters = false; // LuaM
                 }
             }

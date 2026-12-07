@@ -22,7 +22,7 @@ crystal, acid spitters) and a deep xenonid nest of hive floor, wild weeds, resin
 moss, acid polyps), nerve tangles (antibodies, nerve whips that shock), an ossuary of calcified bone (bone burrowers, marrow caps, bone piles)
 and clotted blood banks with leeches. Harvestables are common and hazards rare; every hall keeps the world's open share and tunnels connected.
 Caverns come with planets: `wg.caverns` (`CavernCVars`) is on by default, so every network built while
-`wg.planet_networks` is on gets one; set it false to build worlds without them (it applies to networks built after it
+`luam.planet_networks` or `luam.planet_verda` is on gets one; set it false to build worlds without them (it applies to networks built after it
 is set). Integration tests run with it off unless they turn it on. Ships never go below
 ground, and nobody on or above the ground loads the cavern under them except near a mouth, where it shows through the
 hole.

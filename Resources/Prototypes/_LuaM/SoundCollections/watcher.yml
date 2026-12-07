@@ -8,6 +8,8 @@
   - /Audio/_LuaM/Mobs/Watcher/watcher1.ogg
   - /Audio/_LuaM/Mobs/Watcher/watcher2.ogg
   - /Audio/_LuaM/Mobs/Watcher/watcher3.ogg
+  - /Audio/_LuaM/Mobs/Watcher/watcher4.ogg
+  - /Audio/_LuaM/Mobs/Watcher/watcher5.ogg
 
 - type: soundCollection
   id: LuaMWatcherFact
@@ -15,10 +17,15 @@
   - /Audio/_LuaM/Mobs/Watcher/fact1.ogg
   - /Audio/_LuaM/Mobs/Watcher/fact2.ogg
   - /Audio/_LuaM/Mobs/Watcher/fact3.ogg
-  - /Audio/_LuaM/Mobs/Watcher/fact4.ogg
 
 - type: soundCollection
   id: LuaMWatcherDown
   files:
   - /Audio/_LuaM/Mobs/Watcher/down1.ogg
   - /Audio/_LuaM/Mobs/Watcher/down2.ogg
+
+- type: soundCollection
+  id: LuaMWatcherEscape
+  files:
+  - /Audio/_LuaM/Mobs/Watcher/escape1.ogg
+  - /Audio/_LuaM/Mobs/Watcher/escape2.ogg

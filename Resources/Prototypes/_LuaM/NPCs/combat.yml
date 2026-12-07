@@ -52,3 +52,28 @@
   - tasks:
     - !type:HTNCompoundTask
       task: MeleeAttackTargetCompound
+
+# TurretCompound for laser turrets: a laser goes through glass and grilles, so only opaque things block its line of fire
+- type: htnCompound
+  id: LuaMLaserTurretCompound
+  branches:
+  - tasks:
+    - !type:HTNPrimitiveTask
+      operator: !type:UtilityOperator
+        proto: NearbyGunTargets
+    - !type:HTNPrimitiveTask
+      preconditions:
+      - !type:KeyExistsPrecondition
+        key: Target
+      operator: !type:GunOperator
+        targetKey: Target
+        requireLOS: true
+        opaqueKey: true
+      services:
+      - !type:UtilityService
+        id: RangedService
+        proto: NearbyGunTargets
+        key: Target
+  - tasks:
+    - !type:HTNCompoundTask
+      task: IdleSpinCompound

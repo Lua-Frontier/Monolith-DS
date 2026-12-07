@@ -16,6 +16,7 @@ public sealed class VehicleGunnerPanel : VehicleHudPanel
     public readonly List<(string NameId, int Count, int Capacity)> Shells = new();
     public int Selected = -1;
     public string Weapon = string.Empty;
+    public bool? Locked;
 
     public VehicleGunnerPanel() : base(260f, 90f)
     {
@@ -29,7 +30,8 @@ public sealed class VehicleGunnerPanel : VehicleHudPanel
                 ? (Locale("luam-vehicle-gunner-reloading"), Warn)
                 : (Locale("luam-vehicle-gunner-ready"), Good);
 
-        return StatusLight(handle, right, status, color, s);
+        var x = StatusLight(handle, right, status, color, s) - 6f;
+        return LockIndicator(handle, x, Locked, s);
     }
 
     protected override void DrawBody(DrawingHandleScreen handle, float s)

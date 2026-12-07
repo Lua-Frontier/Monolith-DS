@@ -24,11 +24,6 @@ public sealed partial class CEZGridFallerComponent : Component
     public float Velocity;
 
     /// <summary>
-    /// Earliest time at which an overlap with an overhead floor may cause another impact.
-    /// </summary>
-    public TimeSpan NextFloorCrash; // LuaM
-
-    /// <summary>
     /// Time when the spoolup start began.
     /// </summary>
     [DataField]
@@ -89,4 +84,8 @@ public sealed partial class CEZGridFallerComponent : Component
 
     [DataField]
     public float CrashCenterMaxIntensity = 100f;
+
+    /// <summary>LuaM: when this hull ramming a grid between levels can crash into it again.</summary>
+    [DataField]
+    public TimeSpan LuaMNextRamCrash;
 }

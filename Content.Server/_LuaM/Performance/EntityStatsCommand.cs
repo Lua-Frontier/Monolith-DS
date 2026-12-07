@@ -38,13 +38,22 @@ public sealed partial class EntityStatsCommand : IConsoleCommand
         var total = 0;
         var nullspace = 0;
         var paused = 0;
+        var noProto = new Dictionary<string, int>();
+        var noProtoKinds = new Dictionary<(long, int, bool), string>();
+        var names = new List<string>();
 
         var query = _entManager.AllEntityQueryEnumerator<MetaDataComponent, TransformComponent>();
-        while (query.MoveNext(out _, out var meta, out var xform))
+        while (query.MoveNext(out var uid, out var meta, out var xform))
         {
             total++;
             var proto = meta.EntityPrototype?.ID ?? "<no prototype>";
             byProto[proto] = byProto.GetValueOrDefault(proto) + 1;
+
+            if (meta.EntityPrototype == null)
+            {
+                var kind = DescribeNoProto(uid, xform, noProtoKinds, names);
+                noProto[kind] = noProto.GetValueOrDefault(kind) + 1;
+            }
 
             if (meta.EntityPaused)
                 paused++;
@@ -78,8 +87,47 @@ public sealed partial class EntityStatsCommand : IConsoleCommand
         foreach (var (proto, count) in byProto.OrderByDescending(p => p.Value).Take(top))
             sb.Append($"\n  {count,8}  {proto}");
 
+        sb.Append("\n<no prototype> by components:");
+        foreach (var (kind, count) in noProto.OrderByDescending(p => p.Value).Take(top))
+            sb.Append($"\n  {count,8}  {kind}");
+
         var text = sb.ToString();
         shell.WriteLine(text);
         _log.GetSawmill("luam.entstats").Info(text);
+    }
+
+    private string DescribeNoProto(EntityUid uid, TransformComponent xform, Dictionary<(long, int, bool), string> cache, List<string> names)
+    {
+        var sum = 0L;
+        var count = 0;
+        foreach (var comp in _entManager.GetComponents(uid))
+        {
+            if (comp is MetaDataComponent or TransformComponent)
+                continue;
+
+            sum += comp.GetType().GetHashCode();
+            count++;
+        }
+
+        // -- Описание собирается один раз на набор компонентов: таких сущностей на проде десятки тысяч
+        var key = (sum, count, xform.MapUid == null);
+        if (cache.TryGetValue(key, out var kind))
+            return kind;
+
+        names.Clear();
+        foreach (var comp in _entManager.GetComponents(uid))
+        {
+            if (comp is MetaDataComponent or TransformComponent)
+                continue;
+
+            names.Add(_entManager.ComponentFactory.GetComponentName(comp.GetType()));
+        }
+
+        names.Sort(StringComparer.Ordinal);
+        kind = names.Count == 0 ? "(no components)" : string.Join(", ", names);
+        if (key.Item3)
+            kind += " [nullspace]";
+        cache[key] = kind;
+        return kind;
     }
 }

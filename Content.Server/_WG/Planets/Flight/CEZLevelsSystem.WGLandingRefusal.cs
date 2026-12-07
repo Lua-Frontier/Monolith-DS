@@ -53,7 +53,7 @@ public sealed partial class CEZLevelsSystem
     /// <summary>Whether a hull with lift holds its height over this plane until its pilot holds descend: a planet's ground.</summary>
     private bool WgHoldsOverGround(EntityUid grid, EntityUid plane)
     {
-        return WgIsGroundLayer(plane) && WgIsPlanetFlight(grid);
+        return WgIsGroundUnder(grid, plane) && WgIsPlanetFlight(grid); // LuaM: WgIsGroundUnder, a city roof too
     }
 
     /// <summary>Whether anything hard and anchored on the ground below stands under one of the hull's real tiles.</summary>

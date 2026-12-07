@@ -11,7 +11,7 @@ namespace Content.Shared.Vehicle.Components;
 /// component at some point.
 /// All vehicles should have Physics, Strap, and SharedPlayerInputMover components.
 /// </summary>
-[AutoGenerateComponentState]
+[AutoGenerateComponentState(true)] // LuaM
 [RegisterComponent, NetworkedComponent]
 [Access(typeof(SharedVehicleSystem))]
 public sealed partial class VehicleComponent : Component
@@ -23,8 +23,7 @@ public sealed partial class VehicleComponent : Component
     [AutoNetworkedField]
     public EntityUid? Rider;
 
-    [ViewVariables]
-    [AutoNetworkedField]
+    [ViewVariables] // LuaM
     public EntityUid? LastRider;
 
     /// <summary>

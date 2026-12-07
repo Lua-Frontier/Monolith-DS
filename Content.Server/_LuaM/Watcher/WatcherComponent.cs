@@ -18,6 +18,12 @@ public sealed partial class WatcherComponent : Component
     [DataField]
     public SoundSpecifier ScareSound = new SoundPathSpecifier("/Audio/_LuaM/Mobs/Watcher/screamer.ogg");
 
+    /// <summary>
+    /// Played to the victim alone as it falls at the end of the screamer.
+    /// </summary>
+    [DataField]
+    public SoundSpecifier DownSound = new SoundCollectionSpecifier("LuaMWatcherDown");
+
     internal EntityUid? Target;
     internal ICommonSession? Player;
     internal int Sightings;

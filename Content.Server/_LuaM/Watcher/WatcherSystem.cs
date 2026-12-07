@@ -64,10 +64,11 @@ public sealed partial class WatcherSystem : EntitySystem
     private static readonly TimeSpan RepathInterval = TimeSpan.FromSeconds(1.5);
 
     private static readonly SoundCollectionSpecifier Fact = new("LuaMWatcherFact");
-    private static readonly SoundCollectionSpecifier Down = new("LuaMWatcherDown");
+    private static readonly SoundCollectionSpecifier Escape = new("LuaMWatcherEscape");
     private static readonly SoundPathSpecifier Ringing = new("/Audio/_LuaM/Effects/concussion.ogg");
     private static readonly SoundCollectionSpecifier Ambience = new("LuaMWatcherAmbience");
     private static readonly ProtoId<DamageTypePrototype> Blunt = "Blunt";
+    private static readonly AudioParams LampClick = AudioParams.Default.WithVolume(-4f).WithVariation(0.15f);
 
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
@@ -213,6 +214,7 @@ public sealed partial class WatcherSystem : EntitySystem
             if (watcher.Repelled)
             {
                 watcher.Repelled = false;
+                PlayEscape(uid, watcher);
                 Retreat(uid, watcher, now + TimeSpan.FromSeconds(22));
                 continue;
             }
@@ -312,6 +314,9 @@ public sealed partial class WatcherSystem : EntitySystem
         var targetPosition = _transform.GetMapCoordinates(target);
         if (now >= watcher.DisappearsAt || !position.InRange(targetPosition, InterferenceRange + 4f))
         {
+            if (now >= watcher.DisappearsAt)
+                PlayEscape(uid, watcher);
+
             Retreat(uid, watcher, now + TimeSpan.FromSeconds(_random.NextFloat(12f, 18f)));
             return;
         }
@@ -428,7 +433,7 @@ public sealed partial class WatcherSystem : EntitySystem
                 continue;
 
             if (TryComp<ActorComponent>(victim, out var actor))
-                _audio.PlayGlobal(Down, actor.PlayerSession);
+                _audio.PlayGlobal(watcher.DownSound, actor.PlayerSession);
 
             _concussion.Concuss(victim, 0.85f, TimeSpan.FromSeconds(12), TimeSpan.FromSeconds(5), Ringing, blur: true);
             _jitter.DoJitter(victim, TimeSpan.FromSeconds(8), true, 40f, 10f);
@@ -511,6 +516,10 @@ public sealed partial class WatcherSystem : EntitySystem
             var blinking = AddComp<BlinkingPoweredLightComponent>(light);
             blinking.StopBlinkingTime = now + duration;
             Dirty(light, blinking);
+
+            // -- Щелчок лампы: клиентская анимация мигания звучит только на полусекунде, короткая вспышка до неё не доходит
+            if (light.Comp.CurrentLit)
+                _audio.PlayPvs(light.Comp.TurnOnSound, light, LampClick);
         }
     }
 
@@ -533,10 +542,14 @@ public sealed partial class WatcherSystem : EntitySystem
         if (now < watcher.NextRepath)
             return;
 
+        // -- Сбрасываем и счётчик неудач, и «застревание»: иначе стоявший на месте сразу снова сдаётся
         watcher.NextRepath = now + RepathInterval;
         steering.PathfindToken?.Cancel();
         steering.PathfindToken = null;
         steering.CurrentPath.Clear();
+        steering.FailedPathCount = 0;
+        steering.LastStuckCoordinates = Transform(uid).Coordinates;
+        steering.LastStuckTime = now;
         steering.Status = SteeringStatus.Moving;
     }
 
@@ -544,6 +557,17 @@ public sealed partial class WatcherSystem : EntitySystem
     {
         _steering.Unregister(uid);
         RemComp<ActiveNPCComponent>(uid);
+    }
+
+    // -- Уходит со скрежетом: время вышло или его отогнали. Слышат все рядом и сама цель
+    private void PlayEscape(EntityUid uid, WatcherComponent watcher)
+    {
+        var coordinates = Transform(uid).Coordinates;
+        var filter = Filter.Pvs(coordinates, entityMan: EntityManager);
+        if (watcher.Player is { Status: SessionStatus.InGame } player)
+            filter.AddPlayer(player);
+
+        _audio.PlayStatic(Escape, filter, coordinates, true, AudioParams.Default.WithMaxDistance(18f).WithRolloffFactor(0.25f));
     }
 
     private void Retreat(EntityUid uid, WatcherComponent watcher, TimeSpan nextAction)

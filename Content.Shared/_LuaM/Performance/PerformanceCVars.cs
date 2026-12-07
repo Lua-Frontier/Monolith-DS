@@ -26,6 +26,9 @@ public sealed class PerformanceCVars
     public static readonly CVarDef<bool> SlowTickProfile =
         CVarDef.Create("luam.slow_tick.profile", true, CVar.SERVERONLY);
 
+    public static readonly CVarDef<float> SlowTickSummaryMinutes =
+        CVarDef.Create("luam.slow_tick.summary_minutes", 10f, CVar.SERVERONLY);
+
     public static readonly CVarDef<float> ChunkUnloadGrace =
         CVarDef.Create("luam.worldgen.unload_grace", 10f, CVar.SERVERONLY);
 
@@ -34,6 +37,9 @@ public sealed class PerformanceCVars
 
     public static readonly CVarDef<float> MapDeletionBudgetMs =
         CVarDef.Create("luam.map_deletion.budget_ms", 4f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> MapInitBudgetMs =
+        CVarDef.Create("luam.map_init.budget_ms", 4f, CVar.SERVERONLY);
 
     public static readonly CVarDef<float> JobsBroadcastInterval =
         CVarDef.Create("luam.station_jobs.broadcast_interval", 2f, CVar.SERVERONLY);

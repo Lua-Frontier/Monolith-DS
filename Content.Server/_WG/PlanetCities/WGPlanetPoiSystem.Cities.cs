@@ -540,7 +540,7 @@ public sealed partial class WGPlanetPoiSystem
             else
             {
                 var layer = level.Depth > 0 ? network.Layers[level.Depth] : network.LowerLayers[-level.Depth - 1];
-                target = HasComp<MapGridComponent>(layer) ? layer : CreateCityGrid(city, layer, level.Depth);
+                target = HasComp<MapGridComponent>(layer) ? layer : LuaMMakeFloorLayer(city, layer); // LuaM
             }
 
             var targetGrid = Comp<MapGridComponent>(target);
@@ -559,6 +559,8 @@ public sealed partial class WGPlanetPoiSystem
                 return new HashSet<Vector2i>();
             EnsureComp<RoofComponent>(target);
             await SetRoofsAsync((target, targetGrid, null), tiles, roofs);
+            if (HasComp<WGPlanetCityGridComponent>(target)) // LuaM: the floor's tiles are built, its rooms take the layer's air
+                _terrainAtmos.LuaMAddToFloorLayer(target);
 
             floors.Add(new CityFloor(level.Depth, (target, targetGrid), tiles, tiles.Where(roofs.Contains).ToHashSet(),
                 level.Paved.Select(tile => tile + origin).ToHashSet()));
@@ -577,7 +579,7 @@ public sealed partial class WGPlanetPoiSystem
         if (TerminatingOrDeleted(ground))
             return new HashSet<Vector2i>();
 
-        var stairwells = OpenStairwells(ground, grid, floors);
+        var stairwells = OpenStairwells(ground, grid, floors, out var luamOpenings); // LuaM
         _luamCityRoofs.RecalculateCity(floors.Select(floor => (floor.Depth, floor.Grid.Owner, floor.Tiles, floor.Indoor))); // LuaM
         var site = new WGPlanetPoiSite
         {
@@ -652,19 +654,25 @@ public sealed partial class WGPlanetPoiSystem
             return new HashSet<Vector2i>();
         await RollCityFateAsync(city, floors, created);
         Log.Info($"Built {city.ID} on {ToPrettyString(ground)} at {origin}, {levels.Count} levels.");
-        return siteTiles.Union(stairwells).ToHashSet();
+        return siteTiles.Union(stairwells).Union(luamOpenings).ToHashSet(); // LuaM
     }
 
     /// <summary>
     /// Keeps open the street's holes over stairs on the level below: pinned empty, or the biome would grow its ground
     /// over them once their chunk loads and close the way down. A cavern under them fits them out as stairwells.
     /// </summary>
-    private HashSet<Vector2i> OpenStairwells(EntityUid ground, MapGridComponent grid, List<CityFloor> floors)
+    // LuaM: openings are the street's enclosed holes over the level below's floor, such as the pits in front of the metro's
+    // stairs (LuaMEnclosedStreetHoles); only those over stairs are stairwells, the rest stay open without the cavern
+    // fitting them out.
+    private HashSet<Vector2i> OpenStairwells(EntityUid ground, MapGridComponent grid, List<CityFloor> floors, out HashSet<Vector2i> openings)
     {
         var stairwells = new HashSet<Vector2i>();
+        openings = new HashSet<Vector2i>(); // LuaM
         if (floors.FirstOrDefault(floor => floor.Depth == 0) is not { } street
             || floors.FirstOrDefault(floor => floor.Depth == -1) is not { } under)
             return stairwells;
+
+        openings.UnionWith(LuaMEnclosedStreetHoles(street.Tiles, under.Tiles)); // LuaM
 
         foreach (var tile in under.Tiles)
         {
@@ -682,13 +690,16 @@ public sealed partial class WGPlanetPoiSystem
             }
         }
 
-        if (stairwells.Count == 0)
+        openings.UnionWith(stairwells); // LuaM
+        if (openings.Count == 0) // LuaM
             return stairwells;
 
-        ClearForCity(ground, grid, stairwells);
-        _maps.SetTiles(ground, grid, stairwells.Select(tile => (tile, Tile.Empty)).ToList());
+        // LuaM-start
+        ClearForCity(ground, grid, openings);
+        _maps.SetTiles(ground, grid, openings.Select(tile => (tile, Tile.Empty)).ToList());
         if (TryComp<BiomeComponent>(ground, out var biome))
-            _biome.WgPinTiles((ground, biome), stairwells);
+            _biome.WgPinTiles((ground, biome), openings);
+        // LuaM-end
 
         // Holes that were never ground raise no tile change, so the cavern hears of them here.
         if (TryComp<WGCavernGroundComponent>(ground, out var cavern))
@@ -699,20 +710,91 @@ public sealed partial class WGPlanetPoiSystem
 
     [Dependency] private Content.Server._LuaM.Planets.LuaMCityRoofSystem _luamCityRoofs = default!; // LuaM
 
-    /// <summary>A static grid at the world's origin on a layer with no ground of its own, held up like a mapped island.</summary>
-    private EntityUid CreateCityGrid(WGFixedCityPrototype city, EntityUid layer, int depth)
+    // LuaM-start
+    /// <summary>Largest street hole, in tiles, still taken for a pit; anything bigger is open ground beside the street.</summary>
+    private const int LuaMMaxStreetHole = 256;
+
+    private static readonly Vector2i[] LuaMSides = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
+
+    /// <summary>
+    /// The level below's tiles under holes in the street: gaps ringed by street tiles on every side, such as the pits in
+    /// front of the metro's stairs. Ground beside the city, or a bay cut into its edge, reaches past the street and is
+    /// no hole.
+    /// </summary>
+    private static HashSet<Vector2i> LuaMEnclosedStreetHoles(HashSet<Vector2i> street, HashSet<Vector2i> under)
     {
-        var grid = _maps.CreateGridEntity(Comp<MapComponent>(layer).MapId);
-        grid.Comp.CanSplit = false;
-        _meta.SetEntityName(grid.Owner, $"{Loc.GetString(city.Name)} [{depth}]");
-        EnsureComp<WGPlanetCityGridComponent>(grid.Owner).City = city.ID;
-        // LuaM-start
-        RemComp<ImplicitRoofComponent>(grid.Owner);
-        EnsureComp<RoofComponent>(grid.Owner);
-        // LuaM-end
-        _physics.SetBodyType(grid.Owner, BodyType.Static);
-        return grid.Owner;
+        var holes = new HashSet<Vector2i>();
+        if (street.Count == 0)
+            return holes;
+
+        var min = new Vector2i(int.MaxValue, int.MaxValue);
+        var max = new Vector2i(int.MinValue, int.MinValue);
+        foreach (var tile in street)
+        {
+            min = Vector2i.ComponentMin(min, tile);
+            max = Vector2i.ComponentMax(max, tile);
+        }
+
+        var seen = new HashSet<Vector2i>();
+        var group = new List<Vector2i>();
+        var queue = new Queue<Vector2i>();
+        foreach (var start in under)
+        {
+            if (street.Contains(start) || !seen.Add(start))
+                continue;
+
+            group.Clear();
+            queue.Clear();
+            queue.Enqueue(start);
+            var enclosed = true;
+            while (queue.TryDequeue(out var cell))
+            {
+                if (cell.X <= min.X || cell.Y <= min.Y || cell.X >= max.X || cell.Y >= max.Y
+                    || group.Count >= LuaMMaxStreetHole)
+                {
+                    enclosed = false;
+                    break;
+                }
+
+                group.Add(cell);
+                foreach (var side in LuaMSides)
+                {
+                    var next = cell + side;
+                    if (!street.Contains(next) && seen.Add(next))
+                        queue.Enqueue(next);
+                }
+            }
+
+            if (!enclosed)
+                continue;
+
+            foreach (var cell in group)
+            {
+                if (under.Contains(cell))
+                    holes.Add(cell);
+            }
+        }
+
+        return holes;
     }
+    // LuaM-end
+
+    // LuaM-start
+    /// <summary>
+    /// Makes a layer with no ground of its own the floor's ground: the layer's map becomes its grid, as the street is the
+    /// ground layer's. A hull settles on it, hits its walls and carries its crew the way it does on the ground; a separate
+    /// grid laid over the layer overlapped every hull resting on it instead.
+    /// </summary>
+    private EntityUid LuaMMakeFloorLayer(WGFixedCityPrototype city, EntityUid layer)
+    {
+        var grid = EnsureComp<MapGridComponent>(layer);
+        grid.CanSplit = false;
+        var marker = EnsureComp<WGPlanetCityGridComponent>(layer);
+        if (string.IsNullOrEmpty(marker.City.Id))
+            marker.City = city.ID;
+        return layer;
+    }
+    // LuaM-end
 
     /// <summary>
     /// Spawns a level's bare walls, rock, cables and water where the merged level now stands, within the generation

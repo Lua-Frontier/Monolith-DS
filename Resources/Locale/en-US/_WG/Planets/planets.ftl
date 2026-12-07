@@ -1,4 +1,4 @@
-## Map and marker names
+﻿## Map and marker names
 wg-planet-orbit-map-name = { $planet } orbit
 wg-planet-orbit-marker-name = { $planet } orbital marker
 wg-planet-network-name = { $planet } planet network
@@ -39,7 +39,7 @@ wg-planet-round-hold-expired = Worlds are still forming, but the round is starti
 ## wgplanet command
 cmd-wgplanet-desc = Build, inspect and tear down Wolfgate planet networks.
 cmd-wgplanet-help = Usage: { $command } <list | build <planet> | delete <planet> | spawn <surface id> | system <starSystem id> | tp <planet>>
-cmd-wgplanet-disabled = Planet networks are off. Set wg.planet_networks to true.
+cmd-wgplanet-disabled = Planet networks are off. Set luam.planet_networks or luam.planet_verda to true.
 cmd-wgplanet-invalid-args = Expected one of: list, build, delete, spawn, system, tp.
 cmd-wgplanet-unknown-planet = No sector planet named "{ $planet }".
 cmd-wgplanet-unknown-surface = No wgPlanetSurface prototype "{ $surface }".

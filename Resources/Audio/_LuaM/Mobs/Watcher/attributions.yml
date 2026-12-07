@@ -2,14 +2,6 @@
   license: CC0-1.0
   copyright: 'Assetsmith on Freesound'
   source: 'https://freesound.org/people/Assetsmith/sounds/875404/'
-- files: ['fact4.ogg']
-  license: CC0-1.0
-  copyright: 'SamsterBirdies on Freesound. Converted to mono and normalized by C_Quarian'
-  source: 'https://freesound.org/people/SamsterBirdies/sounds/580319/'
-- files: ['jumpscare.ogg']
-  license: CC0-1.0
-  copyright: 'SoundEffectsForAll on Freesound'
-  source: 'https://freesound.org/people/SoundEffectsForAll/sounds/875644/'
 - files: ['watcher1.ogg', 'watcher2.ogg', 'watcher3.ogg']
   license: Custom
   copyright: 'INFRA by Loiste Interactive, Strange Hallway sounds 003, 005, 009. Converted to stereo, normalized and faded in by C_Quarian'
@@ -28,10 +20,25 @@
   source: 'https://store.steampowered.com/app/251110/INFRA/'
 - files: ['screamer.ogg']
   license: Custom
-  copyright: 'Mix of exe-scream and trans, provided by C_Quarian. Scream lowered, trans faded out, mixed by C_Quarian'
+  copyright: 'Mix of exe-scream and trans1, provided by C_Quarian. Scream lowered, trans1 faded out, mixed by C_Quarian'
+  source: 'https://github.com/CQuarian-dev'
+
+- files: ['watcher4.ogg', 'watcher5.ogg']
+  license: Custom
+  copyright: 'INFRA by Loiste Interactive, rnd_ugrnd_amb_5, rnd_ugrnd_amb_6. Converted to stereo, normalized and faded in by C_Quarian'
+  source: 'https://store.steampowered.com/app/251110/INFRA/'
+
+- files: ['escape1.ogg', 'escape2.ogg']
+  license: Custom
+  copyright: 'INFRA by Loiste Interactive, ugrnd_metal_3, ugrnd_metal_4. Normalized by C_Quarian'
+  source: 'https://store.steampowered.com/app/251110/INFRA/'
+
+- files: ['downmeme.ogg']
+  license: Custom
+  copyright: 'downmeme, provided by C_Quarian. Normalized by C_Quarian'
   source: 'https://github.com/CQuarian-dev'
 
 - files: ['screamer2.ogg']
   license: Custom
-  copyright: 'Mix of get-out-meme and trans, provided by C_Quarian. Trans faded out, mixed by C_Quarian'
+  copyright: 'Mix of get-out-meme and trans1, provided by C_Quarian. Trans1 faded out, mixed by C_Quarian'
   source: 'https://github.com/CQuarian-dev'

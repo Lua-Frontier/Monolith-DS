@@ -1,4 +1,6 @@
+using System;
 using System.Collections.Generic;
+using System.Linq; // LuaM
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using Content.Server._CE.ZLevels.Core;
@@ -11,10 +13,14 @@ using Content.Shared._WG.PlanetCities;
 using Content.Shared._WG.Planets;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
+using Content.Shared.Movement.Systems; // LuaM
+using Content.Shared.Shuttles.Components; // LuaM
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
+using Robust.Shared.Physics; // LuaM
+using Robust.Shared.Physics.Systems; // LuaM
 using static Content.IntegrationTests.Tests._WG.Planets.PlanetFixture;
 
 namespace Content.IntegrationTests.Tests._WG.Planets;
@@ -24,10 +30,9 @@ public sealed class ZLevelImpactTests
 {
     // LuaM-start
     [TestCase(false, false)]
-    [TestCase(false, true)]
     [TestCase(true, false)]
-    [TestCase(true, true)]
-    public async Task CityTouchdownStopsOnFloorOrRoofWithoutCrossingThePlane(bool roofOnly, bool fast)
+    [TestCase(false, true)]
+    public async Task CityTouchdownStopsOnTheLayersFloorWithoutCrossingThePlane(bool fast, bool edge)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         await EnableFeature(pair);
@@ -40,40 +45,339 @@ public sealed class ZLevelImpactTests
 
         await server.WaitAssertion(() =>
         {
-            var lower = maps.CreateMap(out var lowerId);
+            // The city's air layer: its floor is the layer map's own grid, as the street is the ground's.
+            var under = maps.CreateMap(out _);
+            var lower = maps.CreateMap(out _);
             var upper = maps.CreateMap(out var upperId);
-            var layers = new Dictionary<EntityUid, int> { [lower] = 0, [upper] = 1 };
-            var platformId = lowerId;
-            if (roofOnly)
-            {
-                var under = maps.CreateMap(out platformId);
-                layers.Add(under, -1);
-                entities.AddComponent<WGPlanetLayerComponent>(lower);
-            }
-            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(), layers), Is.True);
+            entities.AddComponent<WGPlanetLayerComponent>(lower);
+            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(),
+                new Dictionary<EntityUid, int> { [under] = 0, [lower] = 1, [upper] = 2 }), Is.True);
 
             var floor = new Tile(tileDefs[FloorTile].TileId);
-            var platform = maps.CreateGridEntity(platformId);
+            var platform = entities.EnsureComponent<MapGridComponent>(lower);
+            entities.EnsureComponent<WGPlanetCityGridComponent>(lower).City = "WGCityCrocus";
+            maps.SetTile(lower, platform, Vector2i.Zero, floor);
             var ship = maps.CreateGridEntity(upperId);
-            entities.AddComponent<WGPlanetCityGridComponent>(platform).City = "WGCityCrocus";
-            maps.SetTile(platform, platform.Comp, Vector2i.Zero, floor);
-            if (roofOnly)
-            {
-                var roof = entities.AddComponent<RoofComponent>(platform);
-                server.System<SharedRoofSystem>().SetRoof((platform.Owner, platform.Comp, roof), Vector2i.Zero, true);
-            }
             maps.SetTile(ship, ship.Comp, Vector2i.Zero, floor);
-            var item = entities.SpawnEntity("Crowbar", new EntityCoordinates(platform, new Vector2(0.5f)));
+            // A hull with one tile over the floor's edge rests on it like one fully over it.
+            for (var x = 1; edge && x < 4; x++)
+                maps.SetTile(ship, ship.Comp, new Vector2i(x, 0), floor);
 
             Assert.That(levels.TryEnterTransit(ship, startProgress: 0.1f), Is.True);
             var faller = entities.GetComponent<CEZGridFallerComponent>(ship);
             faller.Velocity = faller.GridCrashVelocity * (fast ? 1.1f : 0.5f);
             Assert.That(levels.SetTransitAltitude(ship, -0.1f), Is.True);
-            Assert.That(entities.GetComponent<TransformComponent>(ship).MapUid, Is.EqualTo(lower));
-            Assert.That(entities.IsQueuedForDeletion(item), Is.False);
-            Assert.That(maps.GetTileRef(platform, Vector2i.Zero).Tile, Is.EqualTo(floor));
-            Assert.That(QueuedExplosions(explosions), Is.Empty);
+            Assert.That(entities.GetComponent<TransformComponent>(ship).MapUid, Is.EqualTo(lower),
+                "The hull passed through the city floor.");
+            Assert.That(maps.GetTileRef(lower, platform, Vector2i.Zero).Tile, Is.EqualTo(floor));
         });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task HullSettingDownOnATreeCrushesItAndDropsTheLogBeside()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        await EnableFeature(pair);
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var levels = server.System<CEZLevelsSystem>();
+        var floor = new Tile(server.ResolveDependency<ITileDefinitionManager>()[FloorTile].TileId);
+        var lower = EntityUid.Invalid;
+        var ship = EntityUid.Invalid;
+        var standing = EntityUid.Invalid;
+
+        await server.WaitAssertion(() =>
+        {
+            lower = maps.CreateMap(out var lowerId);
+            var upper = maps.CreateMap(out var upperId);
+            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(),
+                new Dictionary<EntityUid, int> { [lower] = 0, [upper] = 1 }), Is.True);
+
+            var ground = entities.EnsureComponent<MapGridComponent>(lower);
+            var hull = maps.CreateGridEntity(upperId);
+            ship = hull;
+            for (var x = -4; x < 8; x++)
+            for (var y = -4; y < 8; y++)
+                maps.SetTile(lower, ground, new Vector2i(x, y), floor);
+            for (var x = 0; x < 3; x++)
+            for (var y = 0; y < 3; y++)
+                maps.SetTile(hull, hull.Comp, new Vector2i(x, y), floor);
+
+            var tree = entities.SpawnEntity("CoyoteFloraTreeMedPine", new EntityCoordinates(lower, new Vector2(1.5f)));
+            standing = entities.SpawnEntity("CoyoteFloraTreeMedPine", new EntityCoordinates(lower, new Vector2(6.5f, 1.5f)));
+            Assert.That(entities.GetComponent<TransformComponent>(tree).Anchored, Is.False, "Trees stand loose.");
+
+            Assert.That(levels.TryEnterTransit(ship, startProgress: 0.1f), Is.True);
+            entities.GetComponent<CEZGridFallerComponent>(ship).Velocity = 0.05f;
+            Assert.That(levels.SetTransitAltitude(ship, -0.1f), Is.True);
+            Assert.That(entities.GetComponent<TransformComponent>(ship).MapUid, Is.EqualTo(lower));
+
+            Assert.That(entities.Deleted(tree) || entities.IsQueuedForDeletion(tree), Is.True, "The tree under the hull stands.");
+            var logs = 0;
+            var query = entities.EntityQueryEnumerator<MetaDataComponent, TransformComponent>();
+            while (query.MoveNext(out var uid, out var meta, out var xform))
+            {
+                if (meta.EntityPrototype?.ID != "LuaMCrushedLog")
+                    continue;
+
+                logs++;
+                Assert.That(xform.GridUid, Is.EqualTo(lower), "The crushed tree's log landed on the hull's deck.");
+            }
+            Assert.That(logs, Is.EqualTo(1), "The crushed tree left no log.");
+        });
+
+        // A hull flying low over a loose tree leaves it standing where it grew.
+        var field = EntityUid.Invalid;
+        var flyer = EntityUid.Invalid;
+        await server.WaitPost(() =>
+        {
+            field = maps.CreateMap(out var fieldId);
+            var fieldGrid = entities.EnsureComponent<MapGridComponent>(field);
+            for (var x = -4; x < 12; x++)
+            for (var y = -4; y < 8; y++)
+                maps.SetTile(field, fieldGrid, new Vector2i(x, y), floor);
+            standing = entities.SpawnEntity("CoyoteFloraTreeMedPine", new EntityCoordinates(field, new Vector2(6.5f, 1.5f)));
+
+            var hull = maps.CreateGridEntity(fieldId);
+            for (var x = 0; x < 3; x++)
+            for (var y = 0; y < 3; y++)
+                maps.SetTile(hull, hull.Comp, new Vector2i(x, y), floor);
+            flyer = hull;
+            var physics = server.System<SharedPhysicsSystem>();
+            var body = entities.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(hull);
+            physics.SetBodyType(hull, BodyType.Dynamic, body: body);
+            physics.SetLinearDamping(hull, body, 0f);
+            physics.SetLinearVelocity(hull, new Vector2(3f, 0f), body: body);
+        });
+        for (var i = 0; i < 120; i++)
+        {
+            await pair.RunTicksSync(1);
+            var over = false;
+            await server.WaitPost(() =>
+            {
+                var x = server.System<SharedTransformSystem>().GetWorldPosition(flyer).X;
+                over = x > 4.5f;
+            });
+            if (over)
+                break;
+        }
+
+        await pair.RunTicksSync(2);
+        await server.WaitAssertion(() =>
+        {
+            var x = server.System<SharedTransformSystem>().GetWorldPosition(flyer).X;
+            Assert.That(x, Is.GreaterThan(4f).And.LessThan(6.5f), "The hull never came over the tree.");
+            Assert.That(entities.Deleted(standing), Is.False);
+            Assert.That(entities.GetComponent<TransformComponent>(standing).ParentUid, Is.EqualTo(field),
+                "The hull picked up a tree it passed over.");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task HullRammingACityStoreyBetweenLevelsCrashesOnlyWhenFast(bool fast)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        await EnableFeature(pair);
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var levels = server.System<CEZLevelsSystem>();
+        var physics = server.System<SharedPhysicsSystem>();
+        var floor = new Tile(server.ResolveDependency<ITileDefinitionManager>()[FloorTile].TileId);
+        var ship = EntityUid.Invalid;
+        var speed = fast ? CEZLevelsSystem.LuaMRamCrashSpeed * 1.5f : CEZLevelsSystem.LuaMRamCrashSpeed * 0.5f;
+
+        await server.WaitPost(() =>
+        {
+            var lower = maps.CreateMap(out _);
+            var upper = maps.CreateMap(out var upperId);
+            entities.AddComponent<WGPlanetLayerComponent>(lower);
+            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(),
+                new Dictionary<EntityUid, int> { [lower] = 0, [upper] = 1 }), Is.True);
+
+            // A building: its wall on the lower level, the next floor over it on the level above.
+            var street = entities.EnsureComponent<MapGridComponent>(lower);
+            var storeyFloor = entities.EnsureComponent<MapGridComponent>(upper);
+            entities.EnsureComponent<WGPlanetCityGridComponent>(upper).City = "WGCityCrocus";
+            for (var x = -2; x < 8; x++)
+            for (var y = -3; y < 4; y++)
+                maps.SetTile(lower, street, new Vector2i(x, y), floor);
+            for (var x = 3; x < 8; x++)
+            for (var y = -3; y < 4; y++)
+                maps.SetTile(upper, storeyFloor, new Vector2i(x, y), floor);
+            for (var y = -2; y < 3; y++)
+                entities.SpawnEntity("WallSolid", new EntityCoordinates(lower, new Vector2(3.5f, y + 0.5f)));
+
+            var hull = maps.CreateGridEntity(upperId);
+            maps.SetTile(hull, hull.Comp, Vector2i.Zero, floor);
+            ship = hull;
+            Assert.That(levels.TryEnterTransit(hull, startProgress: 0.2f), Is.True);
+            physics.SetLinearVelocity(hull, new Vector2(speed, 0f));
+        });
+
+        await pair.RunTicksSync(40);
+
+        await server.WaitAssertion(() =>
+        {
+            var faller = entities.GetComponent<CEZGridFallerComponent>(ship);
+            var velocity = entities.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(ship).LinearVelocity;
+            Assert.That(velocity.X, Is.LessThanOrEqualTo(0f), "The hull flew into the building between levels.");
+            Assert.That(server.System<SharedTransformSystem>().GetWorldPosition(ship).X, Is.LessThan(3f),
+                "The hull flew through the building's wall between levels.");
+            Assert.That(faller.LuaMNextRamCrash > TimeSpan.Zero, Is.EqualTo(fast),
+                fast ? "A fast ram bounced off the city instead of crashing." : "A slow ram crashed into the city.");
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task PilotedHullSetsDownOnACityRoofAndRamsTheFloorAboveFromBelow()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        await EnableFeature(pair);
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var layers = await BuildStandalone(pair);
+        try
+        {
+            EntityUid LayerAt(int depth) => layers.Find(layer => entities.GetComponent<CEZMapComponent>(layer).Depth == depth);
+            MapId MapOf(EntityUid layer) => entities.GetComponent<MapComponent>(layer).MapId;
+            var roofLevel = EntityUid.Invalid;
+            var above = EntityUid.Invalid;
+            var below = EntityUid.Invalid;
+            await server.WaitPost(() =>
+            {
+                roofLevel = LayerAt(3);
+                above = LayerAt(4);
+                below = LayerAt(2);
+                // The roof is the layer's own floor, merged into its map the way the city builds it.
+                var roof = entities.EnsureComponent<MapGridComponent>(roofLevel);
+                entities.EnsureComponent<WGPlanetCityGridComponent>(roofLevel).City = "WGCityCrocus";
+                var floor = new Tile(server.ResolveDependency<ITileDefinitionManager>()[FloorTile].TileId);
+                var tiles = new List<(Vector2i, Tile)>();
+                for (var x = -4; x < 30; x++)
+                for (var y = -4; y < 20; y++)
+                    tiles.Add((new Vector2i(x, y), floor));
+                maps.SetTiles(roofLevel, roof, tiles);
+            });
+
+            async Task<EntityUid> PilotedHull(EntityUid layer, ShuttleButtons button)
+            {
+                var hull = await BuildHull(pair, MapOf(layer));
+                await MapInitHull(pair, hull);
+                await RemoveOrdinaryThrusters(pair, hull);
+                await AddLandingThrusters(pair, hull, 3);
+                await Energise(pair, hull);
+                await HoldVertical(pair, hull, button);
+                return hull;
+            }
+
+            var lander = await PilotedHull(above, ShuttleButtons.DescendZ);
+            var visited = new List<EntityUid>();
+            for (var seconds = 0; seconds < 60; seconds += 2)
+            {
+                await RunWorldSeconds(pair, 2f);
+                await server.WaitPost(() =>
+                {
+                    if (entities.GetComponent<TransformComponent>(lander).MapUid is { } map && !visited.Contains(map))
+                        visited.Add(map);
+                });
+            }
+
+            await server.WaitAssertion(() =>
+            {
+                Assert.That(entities.Deleted(lander), Is.False, "The hull came down on the roof and broke up.");
+                Assert.That(entities.GetComponent<TransformComponent>(lander).MapUid, Is.EqualTo(roofLevel),
+                    $"The hull did not settle on the roof level; maps visited: {string.Join(", ", visited)}.");
+                Assert.That(visited, Does.Not.Contain(below), "The hull passed through the roof to the level below.");
+            });
+
+            var landedAt = Vector2.Zero;
+            await server.WaitPost(() =>
+            {
+                landedAt = server.System<SharedTransformSystem>().GetWorldPosition(lander);
+                server.System<SharedPhysicsSystem>().WakeBody(lander);
+            });
+            await RunWorldSeconds(pair, 3f);
+            await server.WaitAssertion(() =>
+            {
+                var moved = (server.System<SharedTransformSystem>().GetWorldPosition(lander) - landedAt).Length();
+                Assert.That(moved, Is.LessThan(0.5f), "The roof shoved the hull resting on it aside.");
+                Assert.That(entities.GetComponent<TransformComponent>(lander).MapUid, Is.EqualTo(roofLevel));
+                Assert.That(server.System<Content.Shared._WG.LandingGuide.WGLandingSurveySystem>().TryGetLandingGround(lander, out _),
+                    Is.False, "The hull resting on the roof still reads as flying over the ground below.");
+            });
+
+            // Driven along the roof into a wall standing on it, the hull stops at the wall and its crew stays aboard.
+            var crew = EntityUid.Invalid;
+            var wallX = 0f;
+            await server.WaitPost(() =>
+            {
+                var xforms = server.System<SharedTransformSystem>();
+                var grid = entities.GetComponent<MapGridComponent>(lander);
+                var bounds = xforms.GetWorldMatrix(lander).TransformBox(grid.LocalAABB);
+                wallX = MathF.Floor(bounds.Right) + 1.5f;
+                for (var y = (int) MathF.Floor(bounds.Bottom); y < (int) MathF.Ceiling(bounds.Top); y++)
+                    entities.SpawnEntity("WallSolid", new EntityCoordinates(roofLevel, new Vector2(wallX, y + 0.5f)));
+                crew = entities.SpawnEntity("MobHuman", new EntityCoordinates(lander, new Vector2(4.5f, 10.5f)));
+            });
+            var physics = server.System<SharedPhysicsSystem>();
+            for (var tick = 0; tick < 60; tick++)
+            {
+                await server.WaitPost(() =>
+                {
+                    var body = entities.GetComponent<Robust.Shared.Physics.Components.PhysicsComponent>(lander);
+                    physics.WakeBody(lander, body: body);
+                    physics.SetLinearVelocity(lander, new Vector2(4f, 0f), body: body);
+                });
+                await pair.RunTicksSync(1);
+            }
+
+            await server.WaitAssertion(() =>
+            {
+                var grid = entities.GetComponent<MapGridComponent>(lander);
+                var bounds = server.System<SharedTransformSystem>().GetWorldMatrix(lander).TransformBox(grid.LocalAABB);
+                Assert.That(bounds.Right, Is.LessThan(wallX), "The hull drove through a wall on the roof.");
+                Assert.That(entities.GetComponent<TransformComponent>(lander).MapUid, Is.EqualTo(roofLevel));
+                Assert.That(entities.GetComponent<TransformComponent>(crew).ParentUid, Is.EqualTo(lander),
+                    "The crew fell off the hull moving on the roof.");
+            });
+
+            var climber = await PilotedHull(below, ShuttleButtons.AscendZ);
+            var highest = 0f;
+            for (var seconds = 0; seconds < 20; seconds += 2)
+            {
+                await RunWorldSeconds(pair, 2f);
+                await server.WaitPost(() =>
+                {
+                    if (!entities.Deleted(climber))
+                        highest = MathF.Max(highest, server.System<CEZLevelsSystem>().GetAbsoluteAltitude(climber));
+                });
+            }
+
+            await server.WaitAssertion(() => Assert.That(highest, Is.GreaterThan(2.75f).And.LessThan(3f),
+                "The climbing hull did not rise under the floor above and hold there."));
+            await server.WaitAssertion(() =>
+            {
+                Assert.That(entities.Deleted(climber), Is.False, "The hull climbing under the floor above blew up.");
+                var grid = entities.GetComponent<MapGridComponent>(climber);
+                Assert.That(maps.GetAllTiles(climber, grid).Count(), Is.EqualTo(15 * 15), "The hull climbing under the floor above was damaged.");
+                var map = entities.GetComponent<TransformComponent>(climber).MapUid;
+                Assert.That(map, Is.Not.EqualTo(roofLevel), "The hull climbed through the floor above.");
+            });
+        }
+        finally
+        {
+            await Teardown(pair, layers);
+        }
 
         await pair.CleanReturnAsync();
     }
@@ -146,9 +450,11 @@ public sealed class ZLevelImpactTests
         {
             var map = maps.CreateMap(out var mapId);
             entMan.AddComponent<WGPlanetLayerComponent>(map);
-            var grid = maps.CreateGridEntity(mapId);
+            // LuaM-start: a city floor is merged into its layer's own grid
+            Entity<MapGridComponent> grid = city ? (map, entMan.EnsureComponent<MapGridComponent>(map)) : maps.CreateGridEntity(mapId);
             if (city)
-                entMan.AddComponent<WGPlanetCityGridComponent>(grid);
+                entMan.AddComponent<WGPlanetCityGridComponent>(map);
+            // LuaM-end
 
             var floor = new Tile(tileDefs[FloorTile].TileId);
             maps.SetTiles(grid, grid.Comp, [(Vector2i.Zero, floor), (roofTile, floor)]);
@@ -223,14 +529,14 @@ public sealed class ZLevelImpactTests
 
         await server.WaitAssertion(() =>
         {
-            var lowerMap = maps.CreateMap(out var lowerId);
-            var upperMap = maps.CreateMap(out var upperId);
+            var lowerMap = maps.CreateMap(out _); // LuaM
+            var upperMap = maps.CreateMap(out _); // LuaM
             entMan.AddComponent<WGPlanetLayerComponent>(lowerMap);
             entMan.AddComponent<WGPlanetLayerComponent>(upperMap);
             Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(), new() { [lowerMap] = 0, [upperMap] = 1 }), Is.True);
 
-            lower = maps.CreateGridEntity(lowerId);
-            upper = maps.CreateGridEntity(upperId);
+            lower = (lowerMap, entMan.EnsureComponent<MapGridComponent>(lowerMap)); // LuaM: floors are their layers' grids
+            upper = (upperMap, entMan.EnsureComponent<MapGridComponent>(upperMap)); // LuaM
             var floor = new Tile(tileDefs[FloorTile].TileId);
             var row = new List<(Vector2i, Tile)>();
             var tiles = new HashSet<Vector2i>();

@@ -153,7 +153,8 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
             // -- Стоящую машину без нажатых клавиш считать незачем
             if (throttle == 0f && steering == 0f && handbrake == mover.Handbrake && !mover.IsMoving &&
-                mover.CurrentSpeed == 0f && mover.AngularVelocityDegrees == 0f && mover.DriftDegrees == 0f)
+                mover.CurrentSpeed == 0f && mover.AngularVelocityDegrees == 0f && mover.DriftDegrees == 0f &&
+                mover.ImpactVelocity == Vector2.Zero && mover.ImpactSpinDegrees == 0f)
             {
                 continue;
             }
@@ -177,6 +178,8 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
                 Step((uid, mover, xform), seats, hull, speedMultiplier, throttle, steering, handbrake, stepTime);
             }
 
+            var hadImpact = AdvanceImpact(uid, mover, seats, hull, xform, frameTime);
+
             if (_net.IsClient)
                 LerpDriverPrediction(uid, xform, startPosition, startRotation);
 
@@ -187,7 +190,8 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
                 RaiseLocalEvent(uid, ref ev);
             }
 
-            if (mover.IsMoving || wasMoving || wasDrifting || wasTurning || handbrakeChanged || mover.AngularVelocityDegrees != 0f)
+            if (mover.IsMoving || wasMoving || wasDrifting || wasTurning || handbrakeChanged || hadImpact ||
+                mover.AngularVelocityDegrees != 0f)
                 Dirty(uid, mover);
         }
     }
@@ -468,6 +472,9 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
         if (TryComp<VehicleOverchargeComponent>(uid, out var overcharge) && _timing.CurTime < overcharge.ActiveUntil)
             speed *= overcharge.SpeedMultiplier;
+
+        if (_timing.CurTime < mover.SmashSlowUntil)
+            speed *= mover.SmashSlowMultiplier;
 
         if (TryComp<VehicleIntegrityComponent>(uid, out var integrity) &&
             TryComp<DamageableComponent>(uid, out var damageable) &&

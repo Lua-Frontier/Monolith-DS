@@ -91,6 +91,18 @@ public sealed partial class WGTerrainAtmosphereSystem : EntitySystem
         }
     }
 
+    // LuaM-start
+    /// <summary>
+    /// Gives a layer a city floor was merged into, with no biome of its own, the ground's atmosphere: every tile on it is
+    /// built, so all of them are simulated and none share the map's air.
+    /// </summary>
+    public void LuaMAddToFloorLayer(EntityUid map)
+    {
+        if (_cfg.GetCVar(PlanetCVars.TerrainAtmosphere) && TryComp<MapGridComponent>(map, out var grid))
+            _atmos.WgAddTerrainAtmosphere((map, grid), new HashSet<int>());
+    }
+    // LuaM-end
+
     private void AddTo(EntityUid map, bool surface)
     {
         if (!TryComp<MapGridComponent>(map, out var grid) || !TryComp<BiomeComponent>(map, out var biome))

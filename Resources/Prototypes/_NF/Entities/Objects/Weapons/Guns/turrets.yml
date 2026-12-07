@@ -105,6 +105,14 @@
     deconstructionTarget: null
     graph: WeaponTurretLaserNanoTrasenPackingGraph
     node: WeaponTurretLaserNanoTrasenPacked
+  - type: HTN # LuaM: shoots through glass and grilles
+    rootTask:
+      task: LuaMLaserTurretCompound
+    blackboard:
+      RotateSpeed: !type:Single
+        3.141
+      SoundTargetInLOS: !type:SoundPathSpecifier
+        path: /Audio/Effects/double_beep.ogg
 
 - type: entity # folded turret
   id: WeaponTurretLaserNanoTrasenPacked
@@ -171,6 +179,14 @@
   - type: NpcFactionMember
     factions:
     - SyndicateNF
+  - type: HTN # LuaM: shoots through glass and grilles
+    rootTask:
+      task: LuaMLaserTurretCompound
+    blackboard:
+      RotateSpeed: !type:Single
+        3.141
+      SoundTargetInLOS: !type:SoundPathSpecifier
+        path: /Audio/Effects/double_beep.ogg
 
 - type: entity
   id: WeaponTurretLaserHostileNF

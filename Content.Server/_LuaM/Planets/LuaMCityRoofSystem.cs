@@ -94,10 +94,72 @@ public sealed partial class LuaMCityRoofSystem : EntitySystem
 
                 foreach (var world in covered)
                     _roof.SetRoof((uid, grid, roof), _map.WorldToTile(uid, grid, world + new Vector2(0.5f)), true);
+
+                // -- Проём лестницы посреди крытой комнаты — тоже под крышей, и шахта под ним тоже: иначе по столбу пустых
+                // -- клеток до неба на каждый этаж падает дневной свет, как бы темно ни было вокруг
+                foreach (var hole in EnclosedHoles(uid, grid, tiles, indoor, covered))
+                {
+                    _roof.SetRoof((uid, grid, roof), hole, true);
+                    opaque.Add(WorldTile(uid, grid, hole));
+                }
             }
 
             covered.UnionWith(opaque);
         }
+    }
+
+    private const int MaxShaftCells = 64;
+    private static readonly Vector2i[] Sides = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
+
+    // -- Пустые клетки этажа без потолка над ними, каждая группа которых со всех сторон обнесена крытыми клетками этажа
+    private List<Vector2i> EnclosedHoles(EntityUid uid, MapGridComponent grid, HashSet<Vector2i> tiles, HashSet<Vector2i> indoor,
+        HashSet<Vector2i> covered)
+    {
+        var result = new List<Vector2i>();
+        var seen = new HashSet<Vector2i>();
+        var group = new List<Vector2i>();
+        var queue = new Queue<Vector2i>();
+        foreach (var room in indoor)
+        {
+            foreach (var side in Sides)
+            {
+                var start = room + side;
+                if (tiles.Contains(start) || !seen.Add(start) || covered.Contains(WorldTile(uid, grid, start)))
+                    continue;
+
+                group.Clear();
+                queue.Clear();
+                queue.Enqueue(start);
+                var enclosed = true;
+                while (queue.TryDequeue(out var cell))
+                {
+                    group.Add(cell);
+                    if (group.Count > MaxShaftCells)
+                    {
+                        enclosed = false;
+                        break;
+                    }
+
+                    foreach (var next in Sides)
+                    {
+                        var neighbour = cell + next;
+                        if (tiles.Contains(neighbour))
+                        {
+                            enclosed &= indoor.Contains(neighbour);
+                            continue;
+                        }
+
+                        if (!covered.Contains(WorldTile(uid, grid, neighbour)) && seen.Add(neighbour))
+                            queue.Enqueue(neighbour);
+                    }
+                }
+
+                if (enclosed)
+                    result.AddRange(group);
+            }
+        }
+
+        return result;
     }
 
     private Vector2i WorldTile(EntityUid uid, MapGridComponent grid, Vector2i index)

@@ -8,6 +8,8 @@ using Content.Shared._LuaM.Watcher;
 using Content.Shared.CCVar;
 using Robust.Client.Graphics;
 using Robust.Client.GameObjects;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
@@ -38,8 +40,10 @@ public sealed partial class WatcherScareSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private IUserInterfaceManager _ui = default!;
 
     private ScareOverlay? _overlay;
+    private ScareScreen? _screen;
     private EntityUid? _hum;
     private float _humVolume;
     private TimeSpan _lastUpdate;
@@ -88,13 +92,21 @@ public sealed partial class WatcherScareSystem : EntitySystem
                 return;
 
             var texture = _sprite.Frame0(Portrait);
-            _overlay = new ScareOverlay(texture, _prototypes.Index(InterferenceShader).InstanceUnique())
+            var shader = _prototypes.Index(InterferenceShader);
+            _overlay = new ScareOverlay(texture, shader.InstanceUnique(), shader.InstanceUnique())
             {
                 ZIndex = 40,
                 ReducedMotion = _config.GetCVar(CCVars.ReducedMotion),
             };
             _overlays.AddOverlay(_overlay);
+
+            // -- Скример и слепота рисуются поверх всего интерфейса: оверлей экрана лежит под чатом и HUD
+            _screen = new ScareScreen(_overlay);
+            _ui.PopupRoot.AddChild(_screen);
+            LayoutContainer.SetAnchorPreset(_screen, LayoutContainer.LayoutPreset.Wide);
         }
+
+        _screen?.SetPositionLast();
 
         if (ev.Appeared)
             _overlay.Appearance = 1f;
@@ -108,7 +120,7 @@ public sealed partial class WatcherScareSystem : EntitySystem
         var gain = MathF.Pow(interference, 1.5f);
         if (gain < MinHumGain)
         {
-            _hum = _audio.Stop(_hum);
+            StopHum();
             return;
         }
 
@@ -125,9 +137,21 @@ public sealed partial class WatcherScareSystem : EntitySystem
         }
     }
 
+    // -- Не через _audio.Stop: тот молча ничего не делает вне первого предсказания (смена тела приходит
+    // -- при применении состояния), а ссылку мы бы потеряли, и гул играл бы бесконечно
+    private void StopHum()
+    {
+        if (_hum is { } hum && !TerminatingOrDeleted(hum))
+            QueueDel(hum);
+
+        _hum = null;
+    }
+
     private void Clear()
     {
-        _hum = _audio.Stop(_hum);
+        StopHum();
+        _screen?.Orphan();
+        _screen = null;
         if (_overlay == null)
             return;
 
@@ -136,7 +160,15 @@ public sealed partial class WatcherScareSystem : EntitySystem
         _overlay = null;
     }
 
-    private sealed class ScareOverlay(Texture portrait, ShaderInstance shader) : Overlay
+    private sealed class ScareScreen(ScareOverlay overlay) : Control
+    {
+        protected override void Draw(DrawingHandleScreen handle)
+        {
+            overlay.DrawScreen(handle, PixelSizeBox);
+        }
+    }
+
+    private sealed class ScareOverlay(Texture portrait, ShaderInstance shader, ShaderInstance screenShader) : Overlay
     {
         public const float ScareDuration = WatcherScareEvent.ScareDuration;
 
@@ -186,25 +218,39 @@ public sealed partial class WatcherScareSystem : EntitySystem
         protected override void DisposeBehavior()
         {
             shader.Dispose();
+            screenShader.Dispose();
             base.DisposeBehavior();
         }
 
         protected override void Draw(in OverlayDrawArgs args)
         {
-            var bounds = (UIBox2) args.ViewportBounds;
-            var scareStatic = 0f;
-            if (ScareTime > 0f)
-                scareStatic = DrawScare(args.ScreenHandle, bounds);
-            else if (BlindTime > 0f)
-                scareStatic = DrawBlind(args.ScreenHandle, bounds);
+            DrawStatic(args.ScreenHandle, (UIBox2) args.ViewportBounds, shader,
+                MathF.Max(Interference, Appearance * 0.54f));
+        }
 
-            var strength = MathF.Max(Interference, MathF.Max(Appearance * 0.54f, scareStatic));
-            shader.SetParameter("intensity", strength);
-            shader.SetParameter("motion", ReducedMotion ? 0f : 1f);
-            shader.SetParameter("tracking", Appearance);
-            args.ScreenHandle.UseShader(shader);
-            args.ScreenHandle.DrawRect(bounds, Color.White);
-            args.ScreenHandle.UseShader(null);
+        public void DrawScreen(DrawingHandleScreen handle, UIBox2 bounds)
+        {
+            float scareStatic;
+            if (ScareTime > 0f)
+                scareStatic = DrawScare(handle, bounds);
+            else if (BlindTime > 0f)
+                scareStatic = DrawBlind(handle, bounds);
+            else
+                return;
+
+            if (scareStatic > 0f)
+                DrawStatic(handle, bounds, screenShader, MathF.Max(Interference, scareStatic));
+        }
+
+        // -- Свой экземпляр шейдера на каждый слой: параметры одного экземпляра за кадр не меняют
+        private void DrawStatic(DrawingHandleScreen handle, UIBox2 bounds, ShaderInstance instance, float strength)
+        {
+            instance.SetParameter("intensity", strength);
+            instance.SetParameter("motion", ReducedMotion ? 0f : 1f);
+            instance.SetParameter("tracking", Appearance);
+            handle.UseShader(instance);
+            handle.DrawRect(bounds, Color.White);
+            handle.UseShader(null);
         }
 
         // -- Ослеплён: чернота держится, потом сквозь затухающие помехи проступает мир, где он уже лежит

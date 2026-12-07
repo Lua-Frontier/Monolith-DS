@@ -230,7 +230,7 @@ public sealed partial class NPCSteeringSystem
                     // We're still coming to a stop so wait for the do_after.
                     if (body.LinearVelocity.LengthSquared() > 0.01f)
                     {
-                        return true;
+                        return false; // LuaM: brake, the blended old interest kept it circling the door forever
                     }
 
                     status = TryHandleFlags(uid, steering, node);

@@ -112,7 +112,8 @@ public sealed partial class WGPlanetRegistrySystem
 
             foreach (var entry in system.Planets)
             {
-                if (!_surfaces.TryGetValue(entry.Planet, out var surface) || !surface.BuildAtRoundStart)
+                if (!_surfaces.TryGetValue(entry.Planet, out var surface) || !surface.BuildAtRoundStart
+                    || !PlanetCVars.SurfaceEnabled(_cfg, surface)) // LuaM
                     continue;
 
                 if (!_proto.TryIndex(entry.Planet, out var type))

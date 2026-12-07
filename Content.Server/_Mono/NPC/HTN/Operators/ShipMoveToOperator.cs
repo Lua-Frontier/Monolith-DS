@@ -171,6 +171,9 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
 
     private const string MovementCancelToken = "ShipMovementCancelToken";
 
+    // LuaM: why the move ended, kept per blackboard since one operator instance serves every NPC with this task
+    private const string StopReasonKey = "ShipMoveStopReason";
+
     // needed so it doesn't do it twice
     private bool _raisedEvent = false;
 
@@ -200,6 +203,7 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
         base.Startup(blackboard);
 
         _raisedEvent = false;
+        blackboard.Remove<ShipMoveStopReason>(StopReasonKey); // LuaM
 
         // Need to remove the planning value for execution.
         blackboard.Remove<EntityCoordinates>(NPCBlackboard.OwnerCoordinates);
@@ -248,21 +252,25 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
     {
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
 
+        // LuaM-start: each failure records its reason, the console otherwise reported every stop as an arrival
         if (!_entManager.TryGetComponent<ShipSteererComponent>(owner, out var steerer)
             || !blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var target, _entManager)
-            || !_entManager.TryGetComponent<TransformComponent>(owner, out var xform)
-            // also fail if we're anchorable but are unanchored and require to be anchored
-            || RequireAnchored
-                && _entManager.TryGetComponent<AnchorableComponent>(owner, out var anchorable) && !xform.Anchored
-            || RequirePowered
-                && _entManager.TryGetComponent<ApcPowerReceiverComponent>(owner, out var receiver) && !_power.IsPowered(owner, receiver)
-        )
-            return HTNOperatorStatus.Failed;
+            || !_entManager.TryGetComponent<TransformComponent>(owner, out var xform))
+            return Stop(blackboard, ShipMoveStopReason.Lost, HTNOperatorStatus.Failed);
+
+        // also fail if we're anchorable but are unanchored and require to be anchored
+        if (RequireAnchored && _entManager.HasComponent<AnchorableComponent>(owner) && !xform.Anchored)
+            return Stop(blackboard, ShipMoveStopReason.Unanchored, HTNOperatorStatus.Failed);
+
+        if (RequirePowered
+            && _entManager.TryGetComponent<ApcPowerReceiverComponent>(owner, out var receiver) && !_power.IsPowered(owner, receiver))
+            return Stop(blackboard, ShipMoveStopReason.NoPower, HTNOperatorStatus.Failed);
 
         // ensure we're still steering if we e.g. move grids
         var comp = _steering.Steer(owner, target);
         if (comp == null)
-            return HTNOperatorStatus.Failed;
+            return Stop(blackboard, ShipMoveStopReason.Lost, HTNOperatorStatus.Failed);
+        // LuaM-end
 
         Angle? targetAngle = blackboard.TryGetValue<Angle>(AngleKey, out var keyAngle, _entManager) ? keyAngle : null;
         comp.InRangeRotation = targetAngle;
@@ -274,11 +282,11 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
         }
 
         if (RequireSolo && _entManager.TryGetComponent<PilotedShuttleComponent>(xform.GridUid, out var piloted) && piloted.ActiveSources > 1)
-            return HTNOperatorStatus.Finished;
+            return Stop(blackboard, ShipMoveStopReason.OtherPilot, HTNOperatorStatus.Finished); // LuaM
 
         return steerer.Status switch
         {
-            ShipSteeringStatus.InRange => HTNOperatorStatus.Finished,
+            ShipSteeringStatus.InRange => Stop(blackboard, ShipMoveStopReason.Arrived, HTNOperatorStatus.Finished), // LuaM
             ShipSteeringStatus.Moving => HTNOperatorStatus.Continuing,
             _ => throw new ArgumentOutOfRangeException()
         };
@@ -304,9 +312,23 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
         if (!_raisedEvent)
         {
             _raisedEvent = true;
-            _entManager.EventBus.RaiseLocalEvent(uid, new SteeringDoneEvent(), false);
+            // LuaM-start: no recorded reason means the plan was cut from outside (NPC put to sleep, replanned)
+            var reason = blackboard.TryGetValue<ShipMoveStopReason>(StopReasonKey, out var stored, _entManager)
+                ? stored
+                : ShipMoveStopReason.Interrupted;
+            blackboard.Remove<ShipMoveStopReason>(StopReasonKey);
+            _entManager.EventBus.RaiseLocalEvent(uid, new SteeringDoneEvent(reason), false);
+            // LuaM-end
         }
     }
+
+    // LuaM-start
+    private static HTNOperatorStatus Stop(NPCBlackboard blackboard, ShipMoveStopReason reason, HTNOperatorStatus status)
+    {
+        blackboard.SetValue(StopReasonKey, reason);
+        return status;
+    }
+    // LuaM-end
 
     public override void PlanShutdown(NPCBlackboard blackboard)
     {
@@ -316,4 +338,16 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
     }
 }
 
-public record struct SteeringDoneEvent();
+public record struct SteeringDoneEvent(ShipMoveStopReason Reason = ShipMoveStopReason.Arrived); // LuaM: Reason
+
+// LuaM-start
+public enum ShipMoveStopReason : byte
+{
+    Arrived,
+    Interrupted,
+    Lost,
+    Unanchored,
+    NoPower,
+    OtherPilot,
+}
+// LuaM-end

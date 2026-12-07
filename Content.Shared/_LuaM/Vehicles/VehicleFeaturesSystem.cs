@@ -33,6 +33,8 @@ public sealed partial class VehicleFeaturesSystem : EntitySystem
         SubscribeLocalEvent<VehicleOverchargeComponent, VehicleOverchargeActionEvent>(OnOvercharge);
         SubscribeLocalEvent<VehicleSpotlightComponent, VehicleSpotlightActionEvent>(OnSpotlight);
         SubscribeLocalEvent<VehicleSpotlightComponent, VehicleSeatsChangedEvent>(OnSpotlightSeatsChanged);
+        SubscribeLocalEvent<VehicleSpotlightComponent, MapInitEvent>(OnSpotlightMapInit);
+        SubscribeLocalEvent<VehicleSpotlightComponent, HardpointsChangedEvent>(OnSpotlightHardpointsChanged);
         SubscribeLocalEvent<VehicleDeployableComponent, VehicleDeployActionEvent>(OnDeploy);
         SubscribeLocalEvent<VehicleDeployableComponent, VehicleCanMoveEvent>(OnDeployCanMove);
         SubscribeLocalEvent<VehicleDeployableComponent, ExaminedEvent>(OnDeployExamined);
@@ -94,11 +96,27 @@ public sealed partial class VehicleFeaturesSystem : EntitySystem
         ent.Comp.Enabled = !ent.Comp.Enabled;
         Dirty(ent);
 
-        _light.SetRadius(ent, ent.Comp.Radius * _hardpoints.GetSpotlightMultiplier(ent));
-        _light.SetEnergy(ent, ent.Comp.Energy);
+        UpdateSpotlightLight(ent);
         _light.SetEnabled(ent, ent.Comp.Enabled);
         _actions.SetToggled(args.Action, ent.Comp.Enabled);
         _audio.PlayPredicted(ent.Comp.Enabled ? ent.Comp.TurnOnSound : ent.Comp.TurnOffSound, ent, args.Performer);
+    }
+
+    // -- Радиус фар берётся из компонента и обвеса: прожектор на крыше расширяет свет сразу, а не после переключения
+    private void UpdateSpotlightLight(Entity<VehicleSpotlightComponent> ent)
+    {
+        _light.SetRadius(ent, ent.Comp.Radius * _hardpoints.GetSpotlightMultiplier(ent));
+        _light.SetEnergy(ent, ent.Comp.Energy);
+    }
+
+    private void OnSpotlightMapInit(Entity<VehicleSpotlightComponent> ent, ref MapInitEvent args)
+    {
+        UpdateSpotlightLight(ent);
+    }
+
+    private void OnSpotlightHardpointsChanged(Entity<VehicleSpotlightComponent> ent, ref HardpointsChangedEvent args)
+    {
+        UpdateSpotlightLight(ent);
     }
 
     private void OnSpotlightSeatsChanged(Entity<VehicleSpotlightComponent> ent, ref VehicleSeatsChangedEvent args)

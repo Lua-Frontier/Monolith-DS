@@ -53,6 +53,7 @@ public abstract partial class SharedVehicleSystem : EntitySystem
         InitializeRider();
 
         SubscribeLocalEvent<VehicleComponent, ComponentStartup>(OnVehicleStartup);
+        SubscribeLocalEvent<VehicleComponent, AfterAutoHandleStateEvent>(OnVehicleAfterState); // LuaM
         SubscribeLocalEvent<VehicleComponent, StrapAttemptEvent>(OnStrapAttempt); // Umbra
         SubscribeLocalEvent<VehicleComponent, StrappedEvent>(OnStrapped); // Umbra
         SubscribeLocalEvent<VehicleComponent, UnstrappedEvent>(OnUnstrapped); // Umbra
@@ -106,6 +107,14 @@ public abstract partial class SharedVehicleSystem : EntitySystem
 
         _modifier.RefreshMovementSpeedModifiers(uid);
     }
+
+    // LuaM-start
+    private void OnVehicleAfterState(Entity<VehicleComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        if (ent.Comp.Rider != null)
+            ent.Comp.LastRider = ent.Comp.Rider;
+    }
+    // LuaM-end
 
     // Umbra: vehicle changes
     protected virtual void OnUnstrapped(EntityUid uid, VehicleComponent component, ref UnstrappedEvent args) //Lua: private void<protected virtual void

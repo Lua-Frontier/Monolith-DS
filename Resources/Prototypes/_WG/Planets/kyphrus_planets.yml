@@ -5,6 +5,7 @@
 - type: wgPlanetSurface
   id: WGSurfaceFervidus
   planetType: PlanetFervidus
+  luamSwitch: Networks # LuaM: luam.planet_networks
   ground: WGFervidusSurface
   airLayers: 3
   cloudLayer: false
@@ -68,6 +69,7 @@
 - type: wgPlanetSurface
   id: WGSurfaceMerak
   planetType: PlanetMerak
+  luamSwitch: Networks # LuaM: luam.planet_networks
   ground: WGMerakSurface
   airLayers: 3
   cloudLayer: false
@@ -192,6 +194,7 @@
 - type: wgPlanetSurface
   id: WGSurfaceThrascias
   planetType: PlanetThrascias
+  luamSwitch: Networks # LuaM: luam.planet_networks
   ground: WGThrasciasSurface
   airLayers: 3
   cloudLayer: false
@@ -257,6 +260,8 @@
   id: WGSystemKyphrus
   star: StarKyphrus
   planets:
+    # LuaM-start: Fervidus, Merak and Thrascias are worlds with luam.planet_networks on, Verda with luam.planet_verda on;
+    # a world switched off, Aerumna among them, stays a decoration with no maps (WGPlanetSurfacePrototype.LuaMSwitch)
     - planet: PlanetFervidus
       distance: 6200
       angle: 0.35
@@ -274,6 +279,7 @@
       distance: 14500
       angle: 4.6
 
-    - planet: WGPlanetCarcinoma
-      distance: 14500
-      angle: 0.0
+    # - planet: WGPlanetCarcinoma
+    #   distance: 14500
+    #   angle: 0.0
+    # LuaM-end

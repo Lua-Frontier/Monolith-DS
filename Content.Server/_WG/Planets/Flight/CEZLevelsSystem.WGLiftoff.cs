@@ -202,23 +202,25 @@ public sealed partial class CEZLevelsSystem
 
         if (TryComp<CEZTransitMapComponent>(map, out var transit))
         {
-            if (transit.LowerMap is not { } lower || !WgIsGroundLayer(lower))
+            if (transit.LowerMap is not { } lower || !WgIsGroundUnder(grid, lower)) // LuaM: WgIsGroundUnder
                 return true;
 
             return TryComp<CEZPhysicsComponent>(grid, out var zPhysics) && zPhysics.LocalPosition >= WGTakeoffProgress;
         }
 
-        return HasComp<WGPlanetLayerComponent>(map) && !WgIsGroundLayer(map);
+        return HasComp<WGPlanetLayerComponent>(map) && !WgIsGroundUnder(grid, map); // LuaM: WgIsGroundUnder
     }
 
     // LuaM-start: ship guns stay quiet on a planet's ground and until the hull has taken off from it
+    public const float LuaMShipGunsMinAltitude = 4f;
+
     public bool LuaMNearPlanetGround(EntityUid grid)
     {
         if (Transform(grid).MapUid is not { } map || HasComp<WGOrbitLayerComponent>(map))
             return false;
 
         var onPlanet = HasComp<WGPlanetLayerComponent>(map) || HasComp<CEZTransitMapComponent>(map) && WgIsPlanetFlight(grid);
-        return onPlanet && !WgHasTakenOff(grid, map);
+        return onPlanet && GetAbsoluteAltitude(grid) < LuaMShipGunsMinAltitude;
     }
     // LuaM-end
 
@@ -226,6 +228,17 @@ public sealed partial class CEZLevelsSystem
     {
         return HasComp<CEZGroundLayerComponent>(map) || TryComp<CEZMapComponent>(map, out var zMap) && zMap.Depth == 0;
     }
+
+    // LuaM-start
+    /// <summary>
+    /// Whether a hull has ground under it on a map: the planet's ground layer, or a city floor's layer with the floor under
+    /// the hull. One test for holding a hover, landing, drag and the lift-lost callouts.
+    /// </summary>
+    public bool WgIsGroundUnder(EntityUid hull, EntityUid map)
+    {
+        return _wgLandingSurvey.IsGroundUnder(hull, map);
+    }
+    // LuaM-end
 
     /// <summary>Adds every valid latch to CE's ordinary per-grid upward input.</summary>
     private void WgCollectLiftoffInputs()

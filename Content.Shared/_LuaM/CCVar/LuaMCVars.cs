@@ -73,9 +73,18 @@ public sealed class LuaMCVars
         CVarDef.Create("luam.off_planet_dormancy", false, CVar.SERVERONLY);
 
     // -- Механики Z-уровней из Monolith#4690 (Wolfgate): трение о землю вместо парковки, столкновения со стенами рельефа,
-    // -- полёт на джетпаке между слоями, тени слоёв. Выключено — Z-уровни работают как раньше. Планетам (wg.planet_networks) нужно включённым.
+    // -- полёт на джетпаке между слоями, тени слоёв. Выключено — Z-уровни работают как раньше. Планетам (luam.planet_*) нужно включённым,
+    // -- поэтому включено по умолчанию вместе с luam.planet_verda: сервер без этой строки в конфиге сразу поднимает Verda
     public static readonly CVarDef<bool> ZLevelsGridNetworks =
-        CVarDef.Create("luam.zlevels_grid_networks", false, CVar.SERVER | CVar.REPLICATED);
+        CVarDef.Create("luam.zlevels_grid_networks", true, CVar.SERVER | CVar.REPLICATED);
+
+    // -- Миры Fervidus, Merak и Thrascias: слои, рельеф, посадка. Выключено — в секторе это декорации без карт
+    public static readonly CVarDef<bool> PlanetNetworks =
+        CVarDef.Create("luam.planet_networks", false, CVar.SERVER | CVar.REPLICATED);
+
+    // -- Мир Verda с городом Крокус. Включено по умолчанию: сервер без этой строки в конфиге поднимает Verda
+    public static readonly CVarDef<bool> PlanetVerda =
+        CVarDef.Create("luam.planet_verda", true, CVar.SERVER | CVar.REPLICATED);
 
     // -- На сколько тайлов на экране сдвинут соседний Z-уровень: высота «обрыва» между уровнями (в CE 0.7)
     public static readonly CVarDef<float> ZLevelOffset =

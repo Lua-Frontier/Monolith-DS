@@ -21,3 +21,15 @@
   - HalcyonBiodome
   - HeliosBiodome
   - StarSystemKyphrus
+
+- type: gamePreset
+  id: LuaMDevPlanets
+  alias:
+  - devplanets
+  name: luam-dev-planets-title
+  description: luam-dev-planets-description
+  showInVote: false
+  rules:
+  - SpaceTrafficControlFriendlyEventScheduler
+  - BasicRoundstartVariation
+  - StarSystemKyphrus

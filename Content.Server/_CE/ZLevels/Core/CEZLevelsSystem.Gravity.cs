@@ -22,7 +22,6 @@ public sealed partial class CEZLevelsSystem
     // LuaM-start
     [Dependency] private EntityLookupSystem _luamDebrisLookup = default!;
     [Dependency] private Content.Shared.Damage.DamageableSystem _luamDebrisDamage = default!;
-    [Dependency] private Content.Shared.Light.EntitySystems.SharedRoofSystem _luamLandingRoofs = default!;
 
     private void LuaMOnFallingDebrisSplit(ref PostGridSplitEvent args)
     {
@@ -35,7 +34,7 @@ public sealed partial class CEZLevelsSystem
         if (!HasComp<LuaMFallingGridFragmentComponent>(uid)
             || !TryComp<MapGridComponent>(uid, out var grid)
             || !TryComp<MapComponent>(destination, out var map)
-            || !HasGroundUnderFootprint((uid, grid), destination) && !LuaMHullOverGrids(uid, destination, cityFloorsOnly: true))
+            || !HasGroundUnderFootprint((uid, grid), destination))
             return false;
 
         var children = Transform(uid).ChildEnumerator;
@@ -407,7 +406,8 @@ public sealed partial class CEZLevelsSystem
                 // that was blocking it.
                 else if (progress >= 1f - SettleZone
                          && topUpperMap is { } upper
-                         && !ConvoyBlockedByPlane(convoy[^1], upper))
+                         && !ConvoyBlockedByPlane(convoy[^1], upper)
+                         && !LuaMConvoyBlockedByGrids(convoy[^1], upper)) // LuaM: nor up into a hull parked above
                 {
                     if (progress >= 1f - TouchdownProgress && MathF.Abs(faller.Velocity) <= ExitTransitMaxSpeed)
                     {
@@ -423,21 +423,12 @@ public sealed partial class CEZLevelsSystem
             }
 
             // Slow down when approaching terrain so people under you got some time to move.
-            // LuaM-start: a city floor or roof below brakes over the whole gap, like terrain, and a powered hull never
-            // reaches it at crash speed: braking only in the settle zone left a full-speed descent above the crash
-            // velocity, and the hull punched through the roof into the floor beneath.
-            var luamCitySurface = faller.Velocity > 0f && (progress * ApproachGain < faller.Velocity || progress <= SettleZone)
-                && LuaMConvoyHasCityLandingSurface(convoy[0], groundMapBelow);
-            if (faller.Velocity > 0f && (ConvoyBlockedByPlane(convoy[0], groundMapBelow) || luamCitySurface))
+            if (faller.Velocity > 0f && ConvoyBlockedByPlane(convoy[0], groundMapBelow))
             {
                 var cap = MathF.Max(TouchdownSpeed, progress * ApproachGain);
                 if (faller.Velocity > cap)
                     faller.Velocity = MoveTowards(faller.Velocity, cap, damp * frameTime);
             }
-
-            if (luamCitySurface && progress <= SettleZone)
-                faller.Velocity = MathF.Min(faller.Velocity, faller.GridCrashVelocity * 0.8f);
-            // LuaM-end
 
             // WOLFGATE(Planets) START: a gentle set-down onto walls or rock holds just above them; a crash still comes down.
             if (faller.Velocity > 0f && faller.Velocity < faller.GridCrashVelocity
@@ -479,7 +470,7 @@ public sealed partial class CEZLevelsSystem
         // Only a landing that ended ON terrain is a crash; setting down over open sky isn't.
         if (impact < faller.GridCrashVelocity
             || Transform(grid).MapUid is not { } landedMap
-            || !(HasGroundUnderFootprint(grid, landedMap) || LuaMHasCityLandingSurface(grid, landedMap))) // LuaM
+            || !HasGroundUnderFootprint(grid, landedMap))
         {
             return;
         }
@@ -692,9 +683,7 @@ public sealed partial class CEZLevelsSystem
         {
             if (Transform(member).MapUid is { } memberMap
                 && TryComp<MapGridComponent>(member, out var memberGrid)
-                && (HasGroundUnderFootprint((member, memberGrid), memberMap)
-                    || HasComp<Content.Shared._WG.Planets.WGPlanetLayerComponent>(memberMap)
-                    && LuaMHasCityLandingSurface(member, memberMap))) // LuaM
+                && HasGroundUnderFootprint((member, memberGrid), memberMap))
             {
                 return true;
             }
@@ -769,6 +758,10 @@ public sealed partial class CEZLevelsSystem
     {
         if (!TryComp<MapGridComponent>(mapUid, out var mapGrid))
             return false;
+
+        // LuaM: a city floor has edges, so it holds a hull only under the hull's own tiles, not its bounding box
+        if (HasComp<Content.Shared._WG.PlanetCities.WGPlanetCityGridComponent>(mapUid))
+            return _wgLandingSurvey.CityFloorHolds(grid, mapUid);
 
         var worldAabb = _transform.GetWorldMatrix(grid).TransformBox(grid.Comp.LocalAABB);
         var tiles = _map.GetTilesIntersecting(mapUid, mapGrid, worldAabb);

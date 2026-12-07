@@ -109,16 +109,10 @@ public sealed partial class WGFlightAmbienceSystem : EntitySystem
             return false;
 
         // A gap is always flight.
-        if (!HasComp<CEZTransitMapComponent>(map) && IsGroundLayer(map))
+        if (!HasComp<CEZTransitMapComponent>(map) && _zLevels.WgIsGroundUnder(grid, map)) // LuaM: a city roof too
             return false;
 
         return _zLevels.WgIsPlanetFlight(grid);
-    }
-
-    private bool IsGroundLayer(EntityUid map)
-    {
-        return HasComp<CEZGroundLayerComponent>(map)
-               || (TryComp<CEZMapComponent>(map, out var zMap) && zMap.Depth == 0);
     }
 
     /// <summary>Updates one hull's wind and rumble to its speed and fall.</summary>

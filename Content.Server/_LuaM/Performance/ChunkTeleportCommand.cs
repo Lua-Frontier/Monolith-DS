@@ -14,13 +14,16 @@ public sealed partial class ChunkTeleportCommand : IConsoleCommand
     [Dependency] private IEntityManager _entities = default!;
 
     public string Command => "luam_tpchunk";
-    public string Description => "Телепортирует вас в центр чанка карты или грида.";
-    public string Help => "luam_tpchunk <net-id карты или грида> <чанк X> <чанк Y>";
+    public string Description => "Телепортирует вас в чанк карты или грида: в центр или на тайл внутри него.";
+    public string Help => "luam_tpchunk <net-id карты или грида> <чанк X> <чанк Y> [тайл X] [тайл Y]\n"
+        + "  тайл — 0..15 внутри чанка, его печатает luam_chunkstats; без него — центр чанка.";
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        if (args.Length != 3 || !NetEntity.TryParse(args[0], out var netRoot)
-            || !int.TryParse(args[1], out var x) || !int.TryParse(args[2], out var y))
+        var inner = new Vector2(MapGridComponent.DefaultChunkSize / 2f);
+        if (args.Length is not (3 or 5) || !NetEntity.TryParse(args[0], out var netRoot)
+            || !int.TryParse(args[1], out var x) || !int.TryParse(args[2], out var y)
+            || args.Length == 5 && !TryParseInner(args[3], args[4], out inner))
         {
             shell.WriteError(Help);
             return;
@@ -49,11 +52,21 @@ public sealed partial class ChunkTeleportCommand : IConsoleCommand
             return;
         }
 
-        var center = (new Vector2(x, y) + new Vector2(0.5f)) * ChunkSpan(grid);
-        _entities.System<SharedTransformSystem>().SetCoordinates(player, new EntityCoordinates(root.Value, center));
-        shell.WriteLine($"Чанк ({x}, {y}) на {_entities.ToPrettyString(root.Value)}.");
+        var tileSize = grid?.TileSize ?? 1f;
+        var target = (new Vector2(x, y) * MapGridComponent.DefaultChunkSize + inner) * tileSize;
+        _entities.System<SharedTransformSystem>().SetCoordinates(player, new EntityCoordinates(root.Value, target));
+        shell.WriteLine($"Чанк ({x}, {y}), тайл ({MathF.Floor(target.X / tileSize)}, {MathF.Floor(target.Y / tileSize)}) "
+            + $"на {_entities.ToPrettyString(root.Value)}.");
     }
 
-    internal static float ChunkSpan(MapGridComponent? grid) =>
-        MapGridComponent.DefaultChunkSize * (grid?.TileSize ?? 1f);
+    private static bool TryParseInner(string xArg, string yArg, out Vector2 inner)
+    {
+        inner = default;
+        if (!int.TryParse(xArg, out var x) || !int.TryParse(yArg, out var y)
+            || x is < 0 or >= MapGridComponent.DefaultChunkSize || y is < 0 or >= MapGridComponent.DefaultChunkSize)
+            return false;
+
+        inner = new Vector2(x + 0.5f, y + 0.5f);
+        return true;
+    }
 }

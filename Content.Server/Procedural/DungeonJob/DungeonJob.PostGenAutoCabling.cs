@@ -76,6 +76,7 @@ public sealed partial class DungeonJob
             {
                 var newStart = remaining.First();
                 frontier.Enqueue(newStart, 0f);
+                costSoFar[newStart] = 0f; // LuaM
                 lastDirection[newStart] = Direction.Invalid;
             }
 
