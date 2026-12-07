@@ -35,8 +35,9 @@
   - type: ShipyardVoucher
     consoleType: Shipyard
     cooldown: 0 # LuaM: one-use voucher
-    vessels:
-    - Spessbite
+    vessels: #LuaM
+    - Maildome
+    - spammender
 
 # Frontier vouchers
 - type: entity
