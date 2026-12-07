@@ -9,6 +9,11 @@
       types:
         Piercing: 27.5
     armorPenetration: 0.65
+    # LuaM-start: passes through people and walls up to reinforced ones, like the .357
+    penetrationThreshold: 495
+    penetrateMobs: true
+    penetrateMaxThickness: 5
+    # LuaM-end
 
 - type: entity
   id: Bullet8x65mmSKRPractice
