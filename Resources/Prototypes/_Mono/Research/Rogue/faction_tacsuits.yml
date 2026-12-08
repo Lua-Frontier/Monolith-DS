@@ -10,6 +10,11 @@
   - ClothingOuterHardsuitPirateScafRogue
   - ClothingOuterVestWebRogue
   - ClothingOuterVestWebEliteRogue
+  # LuaM-start: the basic EVA gear
+  - ClothingShoesBootsMagSyndieRogue
+  - JetpackPDVRecipe
+  - ClothingMaskGasSyndicateRogue
+  # LuaM-end
   technologyPrerequisites:
   # - UniversalMaterialResearchT1 # Commented by LuaM
   - RogueJaws # LuaM
@@ -18,14 +23,13 @@
 - type: technology
   id: RogueAdvancedEquipment
   name: research-technology-rogue-advanced-equipment
-  entityIcon: ClothingOuterHardsuitPDVMedic # LuaM ClothingOuterHardsuitAshen > ClothingOuterHardsuitPDVMedic
+  entityIcon: MechIFFPDV # LuaM: ClothingOuterHardsuitAshen > MechIFFPDV
   discipline: RogueEquipment
   tier: 2
   cost: 35000
   recipeUnlocks:
-  - ClothingOuterHardsuitPDVMedic # LuaM
-  - ClothingShoesBootsMagSyndieRogue
-  - ClothingMaskGasSyndicateRogue
+  # - ClothingShoesBootsMagSyndieRogue # LuaM: moved to RogueBasicEquipment
+  # - ClothingMaskGasSyndicateRogue # LuaM: moved to RogueBasicEquipment
   - MechIFFPDV
   technologyPrerequisites:
   - RogueBasicEquipment

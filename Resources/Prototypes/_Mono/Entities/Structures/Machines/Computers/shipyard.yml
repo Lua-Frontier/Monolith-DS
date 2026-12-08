@@ -171,7 +171,7 @@
     - Tiger
     - Zhuangzi
     - Shuilian
-    - Skalpel
+    #LuaM remove - Skalpel
   - type: Sprite
     sprite: _NF/Structures/Machines/computers.rsi
     layers:

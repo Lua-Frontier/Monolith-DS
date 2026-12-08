@@ -8,22 +8,22 @@
     size: Normal
     shape:
     - 0,0,5,0
-    sprite: _Mono/Objects/Weapons/Guns/Shotguns/SultansPulsar_inhands_64x.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/SultansPulsar_pdv_inhands_64x.rsi # LuaM: SultansPulsar_inhands_64x.rsi > SultansPulsar_pdv_inhands_64x.rsi
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Shotguns/SultansPulsar.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/SultansPulsar_pdv.rsi # LuaM: _Mono/Objects/Weapons/Guns/Shotguns/SultansPulsar.rsi > SultansPulsar_pdv.rsi, the CV-32 colours
   - type: Clothing
-    sprite: _Mono/Objects/Weapons/Guns/Shotguns/SultansPulsar_inhands_64x.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/SultansPulsar_pdv_inhands_64x.rsi # LuaM: SultansPulsar_inhands_64x.rsi > SultansPulsar_pdv_inhands_64x.rsi
   - type: GunRequiresWield
   - type: Gun
     soundGunshot:
       path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/bigshotgun_fire.ogg
     fireRate: 2.0 # LuaM: 0.7 > 2.0
     selectedMode: Semiauto
-    damageModifier: 1.5
+    damageModifier: 1.2 # LuaM: 1.5 > 1.2
     availableModes:
     - SemiAuto
   - type: GunSpreadModifier
-    spread: 0.4
+    spread: 1.2 # LuaM 0.4 > 1.2
   - type: BallisticAmmoProvider
     autoCycle: true #LuaM: false > true
     whitelist:
@@ -36,8 +36,8 @@
   - type: StaticPrice
     vendPrice: 43000
   - type: SpeedModifiedOnWield
-    walkModifier: 0.8
-    sprintModifier: 0.90
+    walkModifier: 1 # LuaM: 0.8 > 1
+    sprintModifier: 1 # LuaM 0.90 > 1
   - type: CursorOffsetRequiresWield
   - type: EyeCursorOffset
     maxOffset: 3
@@ -53,7 +53,7 @@
     size: Ginormous
     sprite: _Mono/Objects/Weapons/Guns/Shotguns/flagbearer_inhands_32x.rsi
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Shotguns/flagbearer.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/flagbearer_pdv.rsi # LuaM: flagbearer.rsi > flagbearer_pdv.rsi, red sights
   - type: Clothing
     sprite: _Mono/Objects/Weapons/Guns/Shotguns/flagbearer_inhands_32x.rsi
   - type: GunRequiresWield
@@ -78,5 +78,5 @@
   - type: StaticPrice
     vendPrice: 43000
   - type: SpeedModifiedOnWield
-    walkModifier: 0.8 # It doesnt make much sense, but it takes forever to load this thing!
-    sprintModifier: 0.8
+    walkModifier: 1 # It doesnt make much sense, but it takes forever to load this thing! # LuaM: 0.8 > 1
+    sprintModifier: 1 # LuaM 0.8 > 1

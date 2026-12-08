@@ -84,7 +84,7 @@
         - id: NitrogenTankFilled
         - id: ClothingOuterHardsuitPirateScaf # Mono
 #        - id: ClothingMaskGas # Mono
-        - id: JetpackBlackFilled # Frontier
+        - id: JetpackPDVFilled # LuaM: JetpackBlackFilled > JetpackPDVFilled
         - id: ClothingShoesBootsMagAshen # Mono
 
 #NTSRA Voidsuit
@@ -161,9 +161,9 @@
         - id: OxygenTankFilled
         - id: NitrogenTankFilled
         - id: ClothingOuterHardsuitSecurity
-        - id: ClothingMaskBreath
-        - id: JetpackSecurityFilled # Frontier
-        - id: ClothingShoesBootsMagSecurityFilled # Frontier
+        - id: ClothingMaskGasColossus # LuaM: ClothingMaskBreath > ClothingMaskGasColossus
+        - id: JetpackColossusFilled # LuaM: JetpackSecurityFilled > JetpackColossusFilled
+        - id: ClothingShoesBootsMagColossusFilled # LuaM: ClothingShoesBootsMagSecurityFilled > ClothingShoesBootsMagColossusFilled
   - type: AccessReader
     access: [["Security"]]
 
@@ -288,8 +288,8 @@
         - id: OxygenTankFilled
         - id: NitrogenTankFilled
         - id: ClothingOuterHardsuitAshen # Mono
-        - id: ClothingMaskGasSyndicate # Mono
-        - id: JetpackBlackFilled # Frontier
+        - id: ClothingMaskGasPDV # LuaM: ClothingMaskGasSyndicate > ClothingMaskGasPDV
+        - id: JetpackPDVFilled # LuaM: JetpackBlackFilled > JetpackPDVFilled
         - id: ClothingShoesBootsMagAshen # Mono
 
 #Wizard

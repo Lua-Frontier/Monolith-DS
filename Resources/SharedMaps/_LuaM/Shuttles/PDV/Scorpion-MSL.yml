@@ -853,14 +853,6 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,2.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        492:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        493:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: AmmoTechFab
   entities:
   - uid: 344

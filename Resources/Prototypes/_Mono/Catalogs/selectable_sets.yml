@@ -104,7 +104,7 @@
   name: selectable-set-pdvtarkhan-breacher-kit-name
   description: selectable-set-pdvtarkhan-breacher-kit-desc
   sprite:
-    sprite: _Mono/Objects/Weapons/Guns/Shotguns/flagbearer.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/flagbearer_pdv.rsi # LuaM: flagbearer.rsi > flagbearer_pdv.rsi, red sights
     state: icon
   content:
   - WeaponShotgunFlagbearer
@@ -128,7 +128,7 @@
   name: selectable-set-pdvtarkhan-molot-kit-name
   description: selectable-set-pdvtarkhan-molot-kit-desc
   sprite:
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/molot.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/molot_pdv.rsi # LuaM: molot.rsi > molot_pdv.rsi, red sights
     state: icon
   content:
   - WeaponRifleMolot
@@ -151,7 +151,7 @@
   name: selectable-set-pdvtarkhan-wspr-kit-name
   description: selectable-set-pdvtarkhan-wspr-kit-desc
   sprite:
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/wspr_tarkhan.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_tarkhan_pdv.rsi # LuaM: wspr_tarkhan.rsi > wspr_tarkhan_pdv.rsi, red sights
     state: icon
   content:
   - WeaponRifleWSPRTarkhan
@@ -175,7 +175,7 @@
   name: selectable-set-tsfmarsoc-fenghuang-kit-name
   description: selectable-set-tsfmarsoc-fenghuang-kit-desc
   sprite:
-    sprite: _Mono/Objects/Weapons/Guns/LMGs/fenghuang.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/LMGs/fenghuang_tsf.rsi # LuaM: fenghuang.rsi > fenghuang_tsf.rsi, more detail
     state: icon
   content:
   - WeaponLMGMR8B
@@ -184,10 +184,10 @@
   - Magazine8x65mmSKR
   - Magazine8x65mmSKR
   - GunAttachmentGripErebusVFG
-  - JawsOfLife
+  - JawsOfLifeTSF # LuaM: JawsOfLife > JawsOfLifeTSF, as strong as the Tarkhan ones
   # LuaM-start: MARSOC tools
-  - PowerDrill
-  - WelderExperimental
+  - PowerDrillTSF
+  - WelderExperimentalTSF
   - HandHeldMassScanner
   # LuaM-end
   - MedkitCombatFilled
@@ -216,16 +216,16 @@
   name: selectable-set-tsfmarsoc-pulse-kit-name
   description: selectable-set-tsfmarsoc-pulse-kit-desc
   sprite:
-    sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Battery/pulse_carbine_tsf.rsi # LuaM: pulse_carbine.rsi > pulse_carbine_tsf.rsi, more detail
     state: base
   content:
   - WeaponPulseCarbine
   - PortableRecharger
   - WeaponEnergyRevolver
-  - JawsOfLife
+  - JawsOfLifeTSF # LuaM: JawsOfLife > JawsOfLifeTSF, as strong as the Tarkhan ones
   # LuaM-start: MARSOC tools
-  - PowerDrill
-  - WelderExperimental
+  - PowerDrillTSF
+  - WelderExperimentalTSF
   - HandHeldMassScanner
   # LuaM-end
   - MedkitCombatFilled
@@ -235,7 +235,7 @@
   name: selectable-set-tsfmarsoc-hailstorm-kit-name
   description: selectable-set-tsfmarsoc-hailstorm-kit-desc
   sprite:
-    sprite: _Mono/Objects/Weapons/Guns/Launchers/mk348.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Launchers/mk348_tsf.rsi # LuaM: mk348.rsi > mk348_tsf.rsi, more detail
     state: base
   content:
   - WeaponLauncherMk348
@@ -244,10 +244,10 @@
   - AmmoBox9x19mmFMJ
   - AmmoBox9x19mmFMJ
   - WeaponEnergyRevolver
-  - JawsOfLife
+  - JawsOfLifeTSF # LuaM: JawsOfLife > JawsOfLifeTSF, as strong as the Tarkhan ones
   # LuaM-start: MARSOC tools
-  - PowerDrill
-  - WelderExperimental
+  - PowerDrillTSF
+  - WelderExperimentalTSF
   - HandHeldMassScanner
   # LuaM-end
   - MedkitCombatFilled

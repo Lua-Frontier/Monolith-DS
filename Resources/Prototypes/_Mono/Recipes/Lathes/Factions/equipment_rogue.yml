@@ -7,10 +7,11 @@
 
 # T3 medic
 
-- type: latheRecipe
-  id: ClothingOuterHardsuitPDVMedic
-  parent: MonoHardsuitT3Recipe
-  result: ClothingOuterHardsuitPDVMedic
+# Commented by LuaM: the CV-82 is no longer craftable
+# - type: latheRecipe
+#   id: ClothingOuterHardsuitPDVMedic
+#   parent: MonoHardsuitT3Recipe
+#   result: ClothingOuterHardsuitPDVMedic
 
 # T2 syndie
 
@@ -51,7 +52,7 @@
   - ClothesNF
   - FactionEquipment
   parent: NFBaseMaskArmoredRecipe
-  result: ClothingMaskGasSyndicate
+  result: ClothingMaskGasPDV # LuaM: ClothingMaskGasSyndicate > ClothingMaskGasPDV
 
 - type: latheRecipe
   id: ClothingOuterVestWebRogue

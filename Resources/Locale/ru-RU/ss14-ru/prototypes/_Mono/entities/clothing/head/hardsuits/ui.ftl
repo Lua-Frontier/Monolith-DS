@@ -1,10 +1,10 @@
-ent-ClothingHelmetHardsuitUIEnforcer = шлем U.I. ENFORCER MKI
+ent-ClothingHelmetHardsuitUIEnforcer = шлем ENFORCER MKI
     .desc = Защита от вспышек, встроенная система ночного видения и выглядит чертовски хорошо. Кроме того, что порт информационного дисплея сломан, чего ещё можно желать?
-ent-ClothingHelmetHardsuitUIEnforcerMKII = боевой шлем U.I. ENFORCER MKII
+ent-ClothingHelmetHardsuitUIEnforcerMKII = боевой шлем ENFORCER MKII
     .desc = Этот топовый шлем поставляется с защитой от вспышек, масс-сканером и встроенной системой медицинской диагностики.
-ent-ClothingHelmetHardsuitUIEngineer = инженерный шлем U.I.
+ent-ClothingHelmetHardsuitUIEngineer = инженерный шлем чёрного рынка
     .desc = Дешёвый и эффективный шлем скафандра, просто с дополнительным налётом чёрного рынка.
-ent-ClothingHelmetHardsuitUIPilot = шлем пилота U.I.
-    .desc = Шлем пилотов Ullman Industry.
-ent-ClothingHelmetHardsuitUIDirector = экспериментальный шлем U.I. VK-1
-    .desc = Шлем специальной конструкции, разработанный Феликсом Уллманом для Феликса Уллмана.
+ent-ClothingHelmetHardsuitUIPilot = шлем пилота чёрного рынка
+    .desc = Шлем для пилотов чёрного рынка.
+ent-ClothingHelmetHardsuitUIDirector = экспериментальный шлем VK-1
+    .desc = Шлем специальной конструкции, разработанный владельцем для самого себя.

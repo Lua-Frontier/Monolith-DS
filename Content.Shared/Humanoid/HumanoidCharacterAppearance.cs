@@ -260,6 +260,15 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             markingSet.EnsureSexes(sex, markingManager);
         }
 
+        // LuaM: per-species size limits
+        var height = ClampSize(appearance.Height);
+        var width = ClampSize(appearance.Width);
+        if (speciesProto != null)
+        {
+            height = Math.Clamp(height, speciesProto.MinHeight, speciesProto.MaxHeight);
+            width = Math.Clamp(width, speciesProto.MinWidth, speciesProto.MaxWidth);
+        }
+
         return new HumanoidCharacterAppearance(
             hairStyleId,
             hairColor,
@@ -268,8 +277,8 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             eyeColor,
             skinColor,
             markingSet.GetForwardEnumerator().ToList(),
-            ClampSize(appearance.Height), // LuaM
-            ClampSize(appearance.Width)); // LuaM
+            height, // LuaM
+            width); // LuaM
     }
 
     // LuaM-start

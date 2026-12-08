@@ -1,0 +1,11 @@
+﻿emote-panel-window-title = Panel settings
+emote-panel-tabs = Tabs:
+emote-panel-columns = Columns:
+emote-panel-all = Select all
+emote-panel-none = Clear all
+emote-panel-reset = Default
+emote-panel-reset-tooltip = All tabs and emotes, no phrases, three columns
+emote-panel-no-phrases = No phrases yet.
+emote-panel-empty = Nothing selected
+ui-options-chat-panel = Panel above the chat
+ui-options-chat-panel-tooltip = The Status, Emotes and Config tabs above the chat. Only present in the separated chat layout.

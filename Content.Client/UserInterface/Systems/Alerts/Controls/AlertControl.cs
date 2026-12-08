@@ -40,6 +40,7 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
 
         private readonly SpriteView _icon;
         private readonly CooldownGraphic _cooldownGraphic;
+        private readonly Label? _durabilityLabel; // LuaM
 
         private EntityUid _spriteViewEntity;
 
@@ -71,6 +72,20 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
             SetupIcon();
 
             Children.Add(_icon);
+            // LuaM-start
+            if (Alert.ID is "ProtectiveShieldDurability" or "ProtectivePlateDurability")
+            {
+                _durabilityLabel = new Label
+                {
+                    HorizontalAlignment = HAlignment.Right,
+                    VerticalAlignment = VAlignment.Bottom,
+                    Margin = new Thickness(0, 0, 2, 2),
+                    FontColorOverride = Color.White,
+                    Text = GetDurabilityText(severity),
+                };
+                Children.Add(_durabilityLabel);
+            }
+            // LuaM-end
             _cooldownGraphic = new CooldownGraphic
             {
                 MaxSize = new Vector2(64, 64)
@@ -94,12 +109,31 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
                 return;
             _severity = severity;
 
+            // LuaM-start
+            if (_durabilityLabel != null)
+                _durabilityLabel.Text = GetDurabilityText(severity);
+            // LuaM-end
+
             if (!_entityManager.TryGetComponent<SpriteComponent>(_spriteViewEntity, out var sprite))
                 return;
-            var icon = Alert.GetIcon(_severity);
+            var icon = Alert.GetIcon(GetIconSeverity(_severity));
             if (_sprite.LayerMapTryGet((_spriteViewEntity, sprite), AlertVisualLayers.Base, out var layer, false))
                 _sprite.LayerSetSprite((_spriteViewEntity, sprite), layer, icon);
         }
+
+        // LuaM-start
+        private static string GetDurabilityText(short? severity)
+        {
+            return severity?.ToString() ?? "0";
+        }
+
+        private short? GetIconSeverity(short? severity)
+        {
+            return Alert.ID is "ProtectiveShieldDurability" or "ProtectivePlateDurability"
+                ? 1
+                : severity;
+        }
+        // LuaM-end
 
         protected override void FrameUpdate(FrameEventArgs args)
         {
@@ -124,7 +158,7 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
             _spriteViewEntity = _entityManager.Spawn(Alert.AlertViewEntity);
             if (_entityManager.TryGetComponent<SpriteComponent>(_spriteViewEntity, out var sprite))
             {
-                var icon = Alert.GetIcon(_severity);
+                var icon = Alert.GetIcon(GetIconSeverity(_severity));
                 if (_sprite.LayerMapTryGet((_spriteViewEntity, sprite), AlertVisualLayers.Base, out var layer, false))
                     _sprite.LayerSetSprite((_spriteViewEntity, sprite), layer, icon);
             }

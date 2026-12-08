@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Client.Viewport;
+using Content.Shared._LuaM.Shuttles.WallStyle;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Content.Shared.GameTicking;
 using Robust.Client.GameObjects;
@@ -76,7 +77,7 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
     private readonly List<string> _notify = new();
 
     /// <summary>
-    /// Raised with the map path once its picture is ready or failed; an empty id means the cache was reset.
+    /// Raised with the key of the picture once it is ready or failed; an empty key means the cache was reset.
     /// </summary>
     public event Action<string>? PreviewChanged;
 
@@ -89,7 +90,9 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
 
     private sealed class Job
     {
+        public required string Key;
         public required string Path;
+        public ProtoId<WallStylePrototype>? Style;
         public LoadResult? Loaded;
         public string Error = string.Empty;
         public Stage Stage;
@@ -138,23 +141,29 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
         return entry;
     }
 
-    public bool IsLoading(string key) => _job?.Path == key || _pending.ContainsKey(key);
+    public bool IsLoading(string key) => _job?.Key == key || _pending.ContainsKey(key);
 
-    public void Request(string path, object owner)
+    /// <summary>
+    /// The same map has its own picture for every wall style.
+    /// </summary>
+    public static string GetKey(string path, ProtoId<WallStylePrototype>? style) => style == null ? path : $"{path}#{style}";
+
+    public void Request(string path, object owner, ProtoId<WallStylePrototype>? style = null)
     {
         if (_shuttingDown) return;
-        if (_owners.TryGetValue(owner, out var previous) && previous != path) Release(owner);
-        _owners[owner] = path;
-        if (_cache.ContainsKey(path) || IsLoading(path)) return;
-        _pending[path] = new Job { Path = path };
+        var key = GetKey(path, style);
+        if (_owners.TryGetValue(owner, out var previous) && previous != key) Release(owner);
+        _owners[owner] = key;
+        if (_cache.ContainsKey(key) || IsLoading(key)) return;
+        _pending[key] = new Job { Key = key, Path = path, Style = style };
     }
 
     public void Release(object owner)
     {
-        if (!_owners.Remove(owner, out var path) || _owners.ContainsValue(path)) return;
-        _pending.Remove(path);
-        if (_job?.Path == path) Cancel();
-        if (_cache.TryGetValue(path, out var entry) && entry.Failed) _cache.Remove(path);
+        if (!_owners.Remove(owner, out var key) || _owners.ContainsValue(key)) return;
+        _pending.Remove(key);
+        if (_job?.Key == key) Cancel();
+        if (_cache.TryGetValue(key, out var entry) && entry.Failed) _cache.Remove(key);
     }
 
     public void Cancel()
@@ -238,6 +247,9 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
                 Fail(job);
                 return;
             }
+
+            if (job.Style is { } style && job.Loaded != null)
+                ApplyWallStyle(job.Loaded, style);
 
             job.Stage = Stage.Settling;
             job.Frames = SettleFrames;
@@ -332,6 +344,17 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
             bounds = default;
             info = null;
             return false;
+        }
+    }
+
+    /// <summary>
+    /// Gives the ship the walls it will have after the purchase. Their sprites are swapped while the picture settles.
+    /// </summary>
+    private void ApplyWallStyle(LoadResult loaded, ProtoId<WallStylePrototype> style)
+    {
+        foreach (var grid in loaded.Grids)
+        {
+            EnsureComp<WallStyleComponent>(grid.Owner).Style = style;
         }
     }
 
@@ -503,7 +526,7 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
 
         var entry = new ShipyardPreviewEntry
         {
-            Key = job.Path,
+            Key = job.Key,
             Error = job.Error,
             Texture = texture,
             PixelsPerTile = pixelsPerTile,

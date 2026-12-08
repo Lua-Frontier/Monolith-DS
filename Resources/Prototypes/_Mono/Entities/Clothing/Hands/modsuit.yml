@@ -40,7 +40,7 @@
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Hands/Modsuits/rogue.rsi
+    sprite: _LuaM/Clothing/Hands/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
   - type: SealableClothingVisuals
     spriteLayer: sealed
     clothingVisuals:

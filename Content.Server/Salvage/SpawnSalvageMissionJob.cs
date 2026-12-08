@@ -478,8 +478,12 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
 
         var faction = _prototypeManager.Index<SalvageFactionPrototype>(mission.Faction);
         var prototype = faction.Configs["Megafauna"];
-        var uid = _entManager.SpawnEntity(prototype, position);
-        // not removing ghost role since its 1 megafauna, expect that you won't be able to cheese it.
+        // LuaM-start: megafauna is always an NPC, no ghost role for it
+        var uid = _entManager.CreateEntityUninitialized(prototype, position);
+        _entManager.RemoveComponent<GhostTakeoverAvailableComponent>(uid);
+        _entManager.RemoveComponent<GhostRoleComponent>(uid);
+        _entManager.InitializeAndStartEntity(uid);
+        // LuaM-end
         var eliminationComp = _entManager.EnsureComponent<SalvageEliminationExpeditionComponent>(gridUid);
         eliminationComp.Megafauna.Add(uid);
 

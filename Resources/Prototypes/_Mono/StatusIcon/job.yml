@@ -85,7 +85,7 @@
   parent: JobIcon
   id: JobIconPDVTarkhan
   icon:
-    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_LuaM/Interface/Misc/job_icons_pdv.rsi # LuaM: the Vanguard colours
     state: PDVTarkhan
   jobName: ghost-role-information-tarkhan-operative-name
 
@@ -93,7 +93,7 @@
   parent: JobIcon
   id: JobIconPDVCiv
   icon:
-    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_LuaM/Interface/Misc/job_icons_pdv.rsi # LuaM: the Vanguard colours
     state: PDVCiv
   jobName: job-name-pdv-civilian
 
@@ -126,7 +126,7 @@
   parent: JobIcon
   id: JobIconPDVAmbassador
   icon:
-    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_LuaM/Interface/Misc/job_icons_pdv.rsi # LuaM: the Vanguard colours
     state: PDVAmbassador
   jobName: job-name-pdv-ambassador
 
@@ -134,6 +134,6 @@
   parent: JobIcon
   id: JobIconPDVPrince
   icon:
-    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
+    sprite: /Textures/_LuaM/Interface/Misc/job_icons_pdv.rsi # LuaM: the Vanguard colours
     state: PDVPrince
   jobName: job-name-pdv-prince

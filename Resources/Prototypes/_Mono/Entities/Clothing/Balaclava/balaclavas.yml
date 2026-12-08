@@ -8,22 +8,22 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#1F1F1F"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
+    color: "#40454F" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
@@ -35,10 +35,10 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     color: "#6A6A6A"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
@@ -62,18 +62,22 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
+    color: "#D2D2D2" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
+        color: "#D2D2D2" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
+        color: "#D2D2D2" # LuaM # Balaclava
       right:
       - state: inhand-right
+        color: "#D2D2D2" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
@@ -85,22 +89,22 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#ff2c2c"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
+    color: "#7E4B4B" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
@@ -112,22 +116,22 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#4CBB17"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
+    color: "#4A5A49" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
@@ -139,22 +143,22 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#2832C2"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
+    color: "#4C5F86" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
@@ -166,22 +170,22 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#B200ED"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
+    color: "#67527E" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
@@ -193,107 +197,107 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#FFF200"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
+    color: "#948A58" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
 
-- type: entity
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaSkiMaskTan
-  name: tan ski mask balaclava
+  id: ClothingBalaclavaSkiMaskOrange
+  name: orange ski mask balaclava
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#d2B48C"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
+    color: "#8F6747"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#d2B48C"
+        color: "#8F6747"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#d2B48C"
+        color: "#8F6747"
       right:
       - state: inhand-right
-        color: "#d2B48C"
+        color: "#8F6747"
   - type: Tag
     tags:
     - PetWearable
 
-- type: entity
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaSkiMaskRangerGreen
-  name: ranger green ski mask balaclava
+  id: ClothingBalaclavaSkiMaskCyan
+  name: cyan ski mask balaclava
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#4A5A49"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
+    color: "#4F7677"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#4A5A49"
+        color: "#4F7677"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#4A5A49"
+        color: "#4F7677"
       right:
       - state: inhand-right
-        color: "#4A5A49"
+        color: "#4F7677"
   - type: Tag
     tags:
     - PetWearable
 
-- type: entity
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaSkiMaskCoyoteBrown
-  name: coyote brown ski mask balaclava
+  id: ClothingBalaclavaSkiMaskPink
+  name: pink ski mask balaclava
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#81613C"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
+    color: "#95697F"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#81613C"
+        color: "#95697F"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#81613C"
+        color: "#95697F"
       right:
       - state: inhand-right
-        color: "#81613C"
+        color: "#95697F"
   - type: Tag
     tags:
     - PetWearable
-    
+
 #ski mask + hole
 
 - type: entity
@@ -303,26 +307,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
-    color: "#1F1F1F"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
+    color: "#40454F" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaSkiMaskMouthGray
@@ -330,10 +334,10 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     color: "#6A6A6A"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
@@ -349,7 +353,7 @@
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaSkiMaskMouthWhite
@@ -357,22 +361,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
+    color: "#D2D2D2" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
+        color: "#D2D2D2" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
+        color: "#D2D2D2" # LuaM # Balaclava
       right:
       - state: inhand-right
+        color: "#D2D2D2" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaSkiMaskMouthRed
@@ -380,26 +388,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
-    color: "#ff2c2c"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
+    color: "#7E4B4B" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaSkiMaskMouthGreen
@@ -407,26 +415,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
-    color: "#4CBB17"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
+    color: "#4A5A49" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaSkiMaskMouthBlue
@@ -434,26 +442,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
-    color: "#2832C2"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
+    color: "#4C5F86" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaSkiMaskMouthPurple
@@ -461,26 +469,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
-    color: "#B200ED"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
+    color: "#67527E" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaSkiMaskMouthYellow
@@ -488,107 +496,107 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
-    color: "#FFF200"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
+    color: "#948A58" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
-- type: entity
+
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaSkiMaskMouthTan
-  name: tan ski mask balaclava (mouth)
+  id: ClothingBalaclavaSkiMaskMouthOrange
+  name: orange ski mask balaclava (mouth)
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#d2B48C"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
+    color: "#8F6747"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#d2B48C"
+        color: "#8F6747"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#d2B48C"
+        color: "#8F6747"
       right:
       - state: inhand-right
-        color: "#d2B48C"
+        color: "#8F6747"
   - type: Tag
     tags:
     - PetWearable
-    
-- type: entity
+
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaSkiMaskMouthRangerGreen
-  name: ranger green ski mask balaclava (mouth)
+  id: ClothingBalaclavaSkiMaskMouthCyan
+  name: cyan ski mask balaclava (mouth)
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#4A5A49"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
+    color: "#4F7677"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#4A5A49"
+        color: "#4F7677"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#4A5A49"
+        color: "#4F7677"
       right:
       - state: inhand-right
-        color: "#4A5A49"
+        color: "#4F7677"
   - type: Tag
     tags:
     - PetWearable
-    
-- type: entity
+
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaSkiMaskMouthCoyoteBrown
-  name: coyote brown ski mask balaclava (mouth)
+  id: ClothingBalaclavaSkiMaskMouthPink
+  name: pink ski mask balaclava (mouth)
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#81613C"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
+    color: "#95697F"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_ski_mask_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#81613C"
+        color: "#95697F"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#81613C"
+        color: "#95697F"
       right:
       - state: inhand-right
-        color: "#81613C"
+        color: "#95697F"
   - type: Tag
     tags:
     - PetWearable
-    
+
 #classic mask no hole
 
 - type: entity
@@ -598,26 +606,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
-    color: "#1F1F1F"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
+    color: "#40454F" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicGray
@@ -625,10 +633,10 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     color: "#6A6A6A"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
@@ -644,7 +652,7 @@
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicWhite
@@ -652,22 +660,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
+    color: "#D2D2D2" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
+        color: "#D2D2D2" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
+        color: "#D2D2D2" # LuaM # Balaclava
       right:
       - state: inhand-right
+        color: "#D2D2D2" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicRed
@@ -675,26 +687,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
-    color: "#ff2c2c"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
+    color: "#7E4B4B" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicGreen
@@ -702,26 +714,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
-    color: "#4CBB17"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
+    color: "#4A5A49" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicBlue
@@ -729,26 +741,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
-    color: "#2832C2"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
+    color: "#4C5F86" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicPurple
@@ -756,26 +768,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
-    color: "#B200ED"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
+    color: "#67527E" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicYellow
@@ -783,107 +795,107 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
-    color: "#FFF200"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
+    color: "#948A58" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
-- type: entity
+
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaClassicTan
-  name: tan classic balaclava
+  id: ClothingBalaclavaClassicOrange
+  name: orange classic balaclava
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#d2B48C"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
+    color: "#8F6747"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#d2B48C"
+        color: "#8F6747"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#d2B48C"
+        color: "#8F6747"
       right:
       - state: inhand-right
-        color: "#d2B48C"
+        color: "#8F6747"
   - type: Tag
     tags:
     - PetWearable
-    
-- type: entity
+
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaClassicRangerGreen
-  name: ranger green classic balaclava
+  id: ClothingBalaclavaClassicCyan
+  name: cyan classic balaclava
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#4A5A49"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
+    color: "#4F7677"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#4A5A49"
+        color: "#4F7677"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#4A5A49"
+        color: "#4F7677"
       right:
       - state: inhand-right
-        color: "#4A5A49"
+        color: "#4F7677"
   - type: Tag
     tags:
     - PetWearable
-    
-- type: entity
+
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaClassicCoyoteBrown
-  name: coyote brown classic balaclava
+  id: ClothingBalaclavaClassicPink
+  name: pink classic balaclava
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#81613C"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
+    color: "#95697F"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#81613C"
+        color: "#95697F"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#81613C"
+        color: "#95697F"
       right:
       - state: inhand-right
-        color: "#81613C"
+        color: "#95697F"
   - type: Tag
     tags:
     - PetWearable
-    
+
 #classic mask + hole
 
 - type: entity
@@ -893,26 +905,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
-    color: "#1F1F1F"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
+    color: "#40454F" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#1F1F1F"
+        color: "#40454F" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicMouthGray
@@ -920,10 +932,10 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     color: "#6A6A6A"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
@@ -939,7 +951,7 @@
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicMouthWhite
@@ -947,22 +959,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
+    color: "#D2D2D2" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
+        color: "#D2D2D2" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
+        color: "#D2D2D2" # LuaM # Balaclava
       right:
       - state: inhand-right
+        color: "#D2D2D2" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicMouthRed
@@ -970,26 +986,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
-    color: "#ff2c2c"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
+    color: "#7E4B4B" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#ff2c2c"
+        color: "#7E4B4B" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicMouthGreen
@@ -997,26 +1013,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
-    color: "#4CBB17"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
+    color: "#4A5A49" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#4CBB17"
+        color: "#4A5A49" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicMouthBlue
@@ -1024,26 +1040,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
-    color: "#2832C2"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
+    color: "#4C5F86" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#2832C2"
+        color: "#4C5F86" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicMouthPurple
@@ -1051,26 +1067,26 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
-    color: "#B200ED"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
+    color: "#67527E" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#B200ED"
+        color: "#67527E" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
+
 - type: entity
   parent: ClothingBalaclavaBase
   id: ClothingBalaclavaClassicMouthYellow
@@ -1078,104 +1094,103 @@
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
-    color: "#FFF200"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
+    color: "#948A58" # LuaM # Balaclava
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_classic_mouth.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
       right:
       - state: inhand-right
-        color: "#FFF200"
+        color: "#948A58" # LuaM # Balaclava
   - type: Tag
     tags:
     - PetWearable
-    
-- type: entity
+
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaClassicMouthTan
-  name: tan classic balaclava (mouth)
+  id: ClothingBalaclavaClassicMouthOrange
+  name: orange classic balaclava (mouth)
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#d2B48C"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
+    color: "#8F6747"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#d2B48C"
+        color: "#8F6747"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#d2B48C"
+        color: "#8F6747"
       right:
       - state: inhand-right
-        color: "#d2B48C"
+        color: "#8F6747"
   - type: Tag
     tags:
     - PetWearable
-    
-- type: entity
+
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaClassicMouthRangerGreen
-  name: ranger green classic balaclava (mouth)
+  id: ClothingBalaclavaClassicMouthCyan
+  name: cyan classic balaclava (mouth)
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#4A5A49"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
+    color: "#4F7677"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#4A5A49"
+        color: "#4F7677"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#4A5A49"
+        color: "#4F7677"
       right:
       - state: inhand-right
-        color: "#4A5A49"
+        color: "#4F7677"
   - type: Tag
     tags:
     - PetWearable
-    
-- type: entity
+
+- type: entity # LuaM # Balaclava
   parent: ClothingBalaclavaBase
-  id: ClothingBalaclavaClassicMouthCoyoteBrown
-  name: coyote brown classic balaclava (mouth)
+  id: ClothingBalaclavaClassicMouthPink
+  name: pink classic balaclava (mouth)
   description: A colored balaclava to make you look menacing.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
-    color: "#81613C"
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
+    color: "#95697F"
   - type: Clothing
-    sprite: _Mono/Clothing/Balaclavas/balaclava_ski_mask.rsi
+    sprite: _LuaM/Clothing/Balaclavas/balaclava_classic_mouth.rsi # LuaM # Balaclava
     clothingVisuals:
       balaclava:
       - state: equipped-BALACLAVA
-        color: "#81613C"
+        color: "#95697F"
   - type: Item
     inhandVisuals:
       left:
       - state: inhand-left
-        color: "#81613C"
+        color: "#95697F"
       right:
       - state: inhand-right
-        color: "#81613C"
+        color: "#95697F"
   - type: Tag
     tags:
     - PetWearable
-    

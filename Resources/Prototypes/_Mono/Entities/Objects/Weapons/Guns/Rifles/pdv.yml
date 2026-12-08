@@ -5,16 +5,16 @@
   description: "Hard-hitting rifle firing 7.62x51mm for PDV Tarkhans. Good firerate, and exceptional muzzle velocity."
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/molot.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/molot_pdv.rsi # LuaM: molot.rsi > molot_pdv.rsi, red sights
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
   - type: Clothing
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/molot_inhands_32x.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/molot_pdv_inhands_32x.rsi # LuaM: molot_inhands_32x.rsi > molot_pdv_inhands_32x.rsi, red sights
   - type: Item
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/molot_inhands_32x.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/molot_pdv_inhands_32x.rsi # LuaM: molot_inhands_32x.rsi > molot_pdv_inhands_32x.rsi, red sights
   - type: GunWieldBonus
     minAngle: -31 # LuaM: -31 > -30
     maxAngle: -64 # LuaM: -60 > -64, no spread when wielded
@@ -67,7 +67,7 @@
   description: A cutting-edge Dynasty integrally-suppressed rifle, versatile and reliable, and capable of a fast-firing hyperburst. Uses 7.62x39mm ammo. An Erebus railmount is present on the top of the reciever for optics.
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/wspr.rsi # Mono
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_pdv.rsi # LuaM: _Mono/Objects/Weapons/Guns/Rifles/wspr.rsi > wspr_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -75,9 +75,9 @@
       map: ["enum.GunVisualLayers.Mag"]
     - map: ["opticAttachment"] # Mono
   - type: Item # Mono
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/wspr_inhands_32x.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_pdv_inhands_32x.rsi # LuaM: wspr_inhands_32x.rsi > wspr_pdv_inhands_32x.rsi
   - type: Clothing
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/wspr_inhands_32x.rsi # Mono
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_pdv_inhands_32x.rsi # LuaM: wspr_inhands_32x.rsi > wspr_pdv_inhands_32x.rsi
   - type: GunWieldBonus
     minAngle: -14
     maxAngle: -27
@@ -175,9 +175,9 @@
   components:
   - type: Item
     size: Large
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/vympel_inhands_32x.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/vympel_pdv_inhands_32x.rsi # LuaM: vympel_inhands_32x.rsi > vympel_pdv_inhands_32x.rsi, the CV-32 colours
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/vympel.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/vympel_pdv.rsi # LuaM: vympel.rsi > vympel_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -186,7 +186,7 @@
     - map: ["gripAttachment"]
     - map: ["barrelAttachment"]
   - type: Clothing
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/vympel_inhands_32x.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/vympel_pdv_inhands_32x.rsi # LuaM: vympel_inhands_32x.rsi > vympel_pdv_inhands_32x.rsi, the CV-32 colours
   - type: ChamberMagazineAmmoProvider
     soundRack:
       path: /Audio/Weapons/Guns/Cock/sf_rifle_cock.ogg
@@ -304,9 +304,9 @@
   components:
   - type: Item
     size: Large
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/m90_inhands_32x.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/m90_pdv_inhands_32x.rsi # LuaM: m90_inhands_32x.rsi > m90_pdv_inhands_32x.rsi, the CV-32 colours
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/m90.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/m90_pdv.rsi # LuaM: m90.rsi > m90_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -316,7 +316,7 @@
     - map: ["barrelAttachment"]
     - map: ["opticAttachment"]
   - type: Clothing
-    sprite: _Mono/Objects/Weapons/Guns/Rifles/m90_inhands_32x.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/m90_pdv_inhands_32x.rsi # LuaM: m90_inhands_32x.rsi > m90_pdv_inhands_32x.rsi, the CV-32 colours
   - type: ChamberMagazineAmmoProvider
     soundRack:
       path: /Audio/Weapons/Guns/Cock/sf_rifle_cock.ogg
@@ -463,15 +463,22 @@
   name: CS Burner (12.7x99mm)
   parent: BaseWeaponRifle
   id: WeaponRifleBurner
-  description: A high caliber syndicate gun chambered in 12.7x99mm, capable of firing anti-material and high explosive rounds.
+  description: A high caliber syndicate gun chambered in 12.7x99mm, capable of firing anti-material and high explosive rounds. An Erebus railmount is present on the top of the handguard for optics. # LuaM: + the optics railmount
   components:
   - type: Sprite
-    sprite: _Goobstation/Objects/Weapons/Guns/Rifles/burner.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/burner_pdv.rsi # LuaM: burner.rsi > burner_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
+    - map: ["opticAttachment"] # LuaM
+  # LuaM-start: the gun sprite is 48 px wide, the worn and held ones are separate
+  - type: Item
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/burner_pdv_inhands_32x.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Weapons/Guns/Rifles/burner_pdv_inhands_32x.rsi
+  # LuaM-end
   - type: GunWieldBonus
     minAngle: -17 # LuaM: -18 > -17
     maxAngle: -74 # LuaM: -55 > -74
@@ -505,10 +512,55 @@
         whitelist:
           tags:
           - Cartridge127x99mm
+      # LuaM-start
+      attachment_optic:
+        insertSound: /Audio/Items/screwdriver2.ogg
+        ejectSound: /Audio/Items/screwdriver2.ogg
+        priority: 0
+        whitelist:
+          tags:
+          - MonoOpticErebusRailmount
+      # LuaM-end
   - type: ContainerContainer
     containers:
       gun_magazine: !type:ContainerSlot
       gun_chamber: !type:ContainerSlot
+      # LuaM-start
+      attachment_optic: !type:ContainerSlot
+  - type: ESAttachableGun
+    slots:
+    - name: es-gun-attachments-slot-name-optic
+      containerId: attachment_optic
+      whitelist:
+        tags:
+        - MonoOpticErebusRailmount
+  - type: ActivatableUI
+    key: enum.ESAttachableGunUiKey.Key
+    verbOnly: true
+    verbText: es-gun-attachments-verb-text
+  - type: UserInterface
+    interfaces:
+      enum.ESAttachableGunUiKey.Key:
+        type: ESGunAttachmentBui
+  - type: ESItemMapper
+    mappings:
+      opticAttachment:
+      - containerId: attachment_optic
+        state: optic2x
+        whitelist:
+          tags:
+          - MonoOptic2x
+      - containerId: attachment_optic
+        state: optic4x
+        whitelist:
+          tags:
+          - MonoOptic4x
+      - containerId: attachment_optic
+        state: optic8x
+        whitelist:
+          tags:
+          - MonoOptic8x
+  # LuaM-end
   - type: MagazineVisuals
     magState: mag
     steps: 1

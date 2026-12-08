@@ -19425,43 +19425,7 @@ entities:
           showEnts: False
           occludes: True
           ents: []
-- proto: ThrusterLarge
-  entities:
-  - uid: 972
-    components:
-    - type: Transform
-      pos: 10.5,12.5
-      parent: 1
-  - uid: 1784
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: 3.5,-26.5
-      parent: 1
-  - uid: 2098
-    components:
-    - type: Transform
-      pos: -10.5,12.5
-      parent: 1
-  - uid: 2624
-    components:
-    - type: Transform
-      rot: 1.5707963267948966 rad
-      pos: -8.5,26.5
-      parent: 1
-  - uid: 2735
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: 9.5,27.5
-      parent: 1
-  - uid: 2834
-    components:
-    - type: Transform
-      rot: 3.141592653589793 rad
-      pos: -1.5,-26.5
-      parent: 1
-- proto: ThrusterSecurity
+- proto: Thruster
   entities:
   - uid: 2143
     components:
@@ -19558,6 +19522,42 @@ entities:
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 11.5,-15.5
+      parent: 1
+- proto: ThrusterLarge
+  entities:
+  - uid: 972
+    components:
+    - type: Transform
+      pos: 10.5,12.5
+      parent: 1
+  - uid: 1784
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: 3.5,-26.5
+      parent: 1
+  - uid: 2098
+    components:
+    - type: Transform
+      pos: -10.5,12.5
+      parent: 1
+  - uid: 2624
+    components:
+    - type: Transform
+      rot: 1.5707963267948966 rad
+      pos: -8.5,26.5
+      parent: 1
+  - uid: 2735
+    components:
+    - type: Transform
+      rot: -1.5707963267948966 rad
+      pos: 9.5,27.5
+      parent: 1
+  - uid: 2834
+    components:
+    - type: Transform
+      rot: 3.141592653589793 rad
+      pos: -1.5,-26.5
       parent: 1
 - proto: ToiletEmpty
   entities:

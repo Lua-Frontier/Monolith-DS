@@ -305,7 +305,7 @@
   id: UplinkPirateSyndicateJetpack
   name: uplink-pirate-syndicate-jetpack-name
   description: uplink-pirate-syndicate-jetpack-desc
-  productEntity: JetpackBlackFilled
+  productEntity: JetpackPDVFilled # LuaM: JetpackBlackFilled > JetpackPDVFilled
   cost:
     Doubloon: 5
   categories:
@@ -521,8 +521,8 @@
   id: UplinkPirateJaws
   name: uplink-pirate-jaws-name
   description: uplink-pirate-jaws-desc
-  productEntity: SyndicateJawsOfLife
-  icon: { sprite: Objects/Tools/jaws_of_life.rsi, state: syn_jaws_pry }
+  productEntity: JawsOfLifePDV # LuaM: SyndicateJawsOfLife > JawsOfLifePDV
+  icon: { sprite: _LuaM/Objects/Tools/jaws_of_life_pdv.rsi, state: jaws_pry } # LuaM: jaws_of_life.rsi > jaws_of_life_pdv.rsi
   cost:
     Doubloon: 15
   categories:
@@ -908,7 +908,7 @@
   id: UplinkPirateEnergySword
   name: uplink-pirate-energy-sword-name
   description: uplink-pirate-energy-sword-desc
-  productEntity: EnergySword
+  productEntity: EnergySwordPDV # LuaM: EnergySword > EnergySwordPDV
   cost:
     Doubloon: 30
   categories:
@@ -924,7 +924,7 @@
   name: uplink-pirate-vt7-name
   description: uplink-pirate-vt7-desc
   productEntity: WeaponVT7
-  icon: { sprite: _Mono/Objects/Weapons/Melee/murasama.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Weapons/Melee/murasama_pdv.rsi, state: icon } # LuaM: murasama.rsi > murasama_pdv.rsi
   cost:
      Doubloon: 60
   categories:
@@ -940,7 +940,7 @@
   name: uplink-pirate-c20-name
   description: uplink-pirate-c20-desc
   productEntity: ClothingBackpackDuffelPDVFilledSMG
-  icon: { sprite: Objects/Weapons/Guns/SMGs/c20r.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/SMGs/c20r_pdv.rsi, state: icon } # LuaM: c20r.rsi > c20r_pdv.rsi
   cost:
     Doubloon: 20
   categories:
@@ -956,7 +956,7 @@
   name: uplink-pirate-atreides-name
   description: uplink-pirate-atreides-desc
   productEntity: ClothingBackpackDuffelPDVFilledAtreides
-  icon: { sprite: Objects/Weapons/Guns/SMGs/atreides.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/SMGs/atreides_pdv.rsi, state: icon } # LuaM: atreides.rsi > atreides_pdv.rsi
   cost:
     Doubloon: 100
   categories:
@@ -972,7 +972,7 @@
   name: uplink-pirate-bulldog-name
   description: uplink-pirate-bulldog-desc
   productEntity: ClothingBackpackDuffelPDVFilledShotgun
-  icon: { sprite: Objects/Weapons/Guns/Shotguns/bulldog.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Shotguns/bulldog_pdv.rsi, state: icon } # LuaM: bulldog.rsi > bulldog_pdv.rsi
   cost:
     Doubloon: 75
   categories:
@@ -988,7 +988,7 @@
   name: uplink-pirate-python-name
   description: uplink-pirate-python-desc
   productEntity: WeaponRevolverPython
-  icon: { sprite: Objects/Weapons/Guns/Revolvers/python.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Revolvers/python_pdv.rsi, state: icon } # LuaM: python.rsi > python_pdv.rsi
   cost:
     Doubloon: 20
   categories:
@@ -1051,7 +1051,7 @@
   name: uplink-pirate-burner-name
   description: uplink-pirate-burner-desc
   productEntity: ClothingBackpackDuffelPDVBurner
-  icon: { sprite: _Goobstation/Objects/Weapons/Guns/Rifles/burner.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Rifles/burner_pdv.rsi, state: icon } # LuaM: burner.rsi > burner_pdv.rsi
   cost:
     Doubloon: 125
   categories:
@@ -1083,7 +1083,7 @@
   name: uplink-pirate-wspr-name
   description: uplink-pirate-wspr-desc
   productEntity: ClothingBackpackDuffelPDVFilledWSPR
-  icon: { sprite: _Mono/Objects/Weapons/Guns/Rifles/wspr.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_pdv.rsi, state: icon } # LuaM: wspr.rsi > wspr_pdv.rsi
   cost:
     Doubloon: 75
   categories:
@@ -1130,7 +1130,7 @@
   name: uplink-pirate-grenade-launcher-bundle-name
   description: uplink-pirate-grenade-launcher-bundle-desc
   productEntity: ClothingBackpackDuffelPDVFilledGrenadeLauncher
-  icon: { sprite: /Textures/Objects/Weapons/Guns/Launchers/china_lake.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Launchers/china_lake_pdv.rsi, state: icon } # LuaM: china_lake.rsi > china_lake_pdv.rsi
   cost:
     Doubloon: 150 # Mono #25 Mono Edit
   categories:
@@ -1145,7 +1145,7 @@
   id: UplinkPirateL6SawBundle
   name: uplink-l6-saw-bundle-name
   description: uplink-l6-saw-bundle-desc
-  icon: { sprite: /Textures/Objects/Weapons/Guns/LMGs/l6.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/LMGs/l6_pdv.rsi, state: icon } # LuaM: l6.rsi > l6_pdv.rsi
   productEntity: ClothingBackpackDuffelPDVFilledLMG
   cost:
     Doubloon: 100
@@ -1185,7 +1185,7 @@
   name: uplink-pirate-combat-hardsuit-name
   description: uplink-pirate-combat-hardsuit-desc
   productEntity: ClothingOuterHardsuitPirateScaf
-  icon: { sprite: _Mono/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi, state: icon }
+  icon: { sprite: _LuaM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi, state: icon } # LuaM: _Mono > _LuaM
   cost:
     Doubloon: 15
   categories:
@@ -1231,8 +1231,8 @@
   id: UplinkPirateSyndieMask
   name: uplink-pirate-syndie-mask-name
   description: uplink-pirate-syndie-mask-desc
-  productEntity: ClothingMaskGasSyndicate
-  icon: { sprite: Clothing/Mask/gassyndicate.rsi, state: icon }
+  productEntity: ClothingMaskGasPDV # LuaM: ClothingMaskGasSyndicate > ClothingMaskGasPDV
+  icon: { sprite: _LuaM/Clothing/Mask/gaspdv.rsi, state: icon } # LuaM: gassyndicate.rsi > gaspdv.rsi
   cost:
     Doubloon: 15
   categories:

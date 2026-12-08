@@ -23,3 +23,31 @@
         doAfter: 5
   - node: energySwordDouble
     entity: EnergySwordDouble
+
+- type: constructionGraph
+  id: EnergySwordDoubleTSF
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: reinforced
+      steps:
+      - tag: MonolithicCrystalMediumCrafting
+        name: construction-graph-tag-monolithic-crystal-medium
+        icon:
+          sprite: _Mono/Objects/Materials/monolith_crystal.rsi
+          state: crystal_medium
+        doAfter: 5
+  - node: reinforced
+    entity: EnergySwordNfsdDoubleReinforced
+    edges:
+    - to: awakened
+      steps:
+      - tag: MonolithicCrystalLargeCrafting
+        name: construction-graph-tag-monolithic-crystal-large
+        icon:
+          sprite: _Mono/Objects/Materials/monolith_crystal.rsi
+          state: crystal_large
+        doAfter: 5
+  - node: awakened
+    entity: EnergySwordNfsdDoubleAwakened

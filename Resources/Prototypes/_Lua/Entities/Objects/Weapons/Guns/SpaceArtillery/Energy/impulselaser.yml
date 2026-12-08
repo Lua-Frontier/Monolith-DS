@@ -39,8 +39,8 @@
     muzzleFlash: LuaMMuzzleFlashImpulse # LuaM
     fireRate: 10
     recoil: 5
-    minAngle: 0
-    maxAngle: 0
+    minAngle: 1 # LuaM: 0 > 1
+    maxAngle: 4 # LuaM: 0 > 4
     projectileSpeed: 320
     shootThermalSignature: 4000000 # ~2.8km with continuous fire
     selectedMode: FullAuto

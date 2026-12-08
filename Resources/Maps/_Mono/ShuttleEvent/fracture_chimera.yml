@@ -603,27 +603,11 @@ entities:
     - type: Transform
       pos: 0.5,-2.5
       parent: 1
-    - type: DeviceLinkSource
-      linkedPorts:
-        524:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        523:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
   - uid: 13
     components:
     - type: Transform
       pos: 0.5,-3.5
       parent: 1
-    - type: DeviceLinkSource
-      linkedPorts:
-        526:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        525:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: APCBasic
   entities:
   - uid: 14

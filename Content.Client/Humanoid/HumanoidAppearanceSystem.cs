@@ -214,9 +214,24 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         // Check to prevent sprite scale errors for old profiles
         var width = profile.Appearance.Width <= 0.005f ? 1.0f : profile.Appearance.Width;
         var height = profile.Appearance.Height <= 0.005f ? 1.0f : profile.Appearance.Height;
-        _sprite.SetScale((uid, sprite), new Vector2(width, height));
+        _sprite.SetScale((uid, sprite), new Vector2(width, height) * GetBaseScale(uid)); // LuaM
 
         UpdateSprite(humanoid, (uid, sprite));
+    }
+
+    // LuaM: sprite scale from the entity prototype, e.g. dwarfs are 1 x 0.8
+    public Vector2 GetBaseScale(EntityUid uid)
+    {
+        if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) ||
+            !_prototypeManager.TryIndex(humanoid.Species, out var species) ||
+            !species.SizeFromSpriteScale)
+            return Vector2.One;
+
+        if (MetaData(uid).EntityPrototype is { } proto &&
+            proto.TryComp<SpriteComponent>(out var protoSprite, EntityManager.ComponentFactory))
+            return protoSprite.Scale;
+
+        return Vector2.One;
     }
 
     private void ApplyMarkingSet(HumanoidAppearanceComponent humanoid, Entity<SpriteComponent> sprite)

@@ -13,13 +13,13 @@
     ClothingUniformTSFMCDress: 30
     ClothingNeckIFFCyan: 30
     ClothingHeadsetTsfmc: 30
-    ClothingMaskGasSecurity: 30
+    ClothingMaskGasNfsd: 30 # LuaM: ClothingMaskGasSecurity > ClothingMaskGasNfsd
     ClothingShoesBootsCombat: 30
     ClothingHeadHelmetMercenaryBlack: 20
     ClothingHeadHatBeretCommander: 10
     ClothingOuterArmorBasicSlim: 15
     ClothingOuterArmorBasic: 15
-    ClothingShoesBootsMagSecurity: 3
+    ClothingShoesBootsMagNfsd: 3 # LuaM: ClothingShoesBootsMagSecurity > ClothingShoesBootsMagNfsd
     ClothingEyesHudNfsd: 10
     ClothingEyesHudMedSec: 2
     ClothingBeltWebbingsNormalTSFMC: 15

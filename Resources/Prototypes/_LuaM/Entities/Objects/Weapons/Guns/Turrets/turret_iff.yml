@@ -1,0 +1,14 @@
+- type: entity
+  id: BaseTurretIff
+  abstract: true
+  components:
+  - type: TurretIff
+  - type: TurretMagazineDelay
+  - type: Lock
+    locked: true
+    lockOnClick: false
+    unlockOnClick: false
+    predicted: false
+  - type: ItemSlotsLock
+    slots:
+    - gun_magazine

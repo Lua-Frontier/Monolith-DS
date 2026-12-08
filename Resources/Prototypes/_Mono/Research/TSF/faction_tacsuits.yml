@@ -8,6 +8,11 @@
   recipeUnlocks:
   - ClothingOuterHardsuitM82cTsf
   - ClothingOuterHardsuitM82bTsf
+  # LuaM-start: the basic EVA gear
+  - ClothingShoesBootsMagTSFRecipe
+  - JetpackTSFRecipe
+  - ClothingMaskGasTSFRecipe
+  # LuaM-end
   technologyPrerequisites:
   # - UniversalMaterialResearchT1 # LuaM
   - TsfForensics # LuaM

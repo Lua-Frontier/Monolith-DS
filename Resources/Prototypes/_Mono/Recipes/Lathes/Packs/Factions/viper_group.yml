@@ -16,6 +16,15 @@
   - ShipVoucherVGLeviathan
   - WeaponRifleAK12 # LuaM
   - WeaponPistolAnaconda # LuaM
+  - ClothingShoesBootsMagViperRecipe # LuaM
+  - ClothingShoesBootsMagAdvViperRecipe # LuaM
+  - JetpackViperRecipe # LuaM
+  - JetpackVoidViperRecipe # LuaM
+  - ClothingMaskGasViperRecipe # LuaM
+  - JawsOfLifeViperRecipe # LuaM
+  - PowerDrillViperRecipe # LuaM
+  - WelderExperimentalViperRecipe # LuaM
+  - ClothingShoesBootsSpeedViperRecipe # LuaM: the speed boots tech disk
   # LuaM-start: Viper Group S14, Kedr and Saiga
   - WeaponRifleS14
   - WeaponSubMachineGunKedr

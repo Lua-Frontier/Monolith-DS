@@ -5,12 +5,12 @@
   description: A modified, heavy Anaconda for the purpose of assassinating high value targets. This rare prototype is capable of printing armor penetrating bullets. A laser and holographic sight alongside a matte black chassis with a custom-built integrated silencer make for an exceedingly deadly stealth weapon.
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Pistols/hawk4.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Pistols/hawk4_pdv.rsi # LuaM: hawk4.rsi > hawk4_pdv.rsi, the CV-32 colours
     layers:
     - state: icon
       map: ["enum.GunVisualLayers.Base"]
   - type: Clothing
-    sprite: _Mono/Objects/Weapons/Guns/Pistols/hawk4.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Pistols/hawk4_pdv.rsi # LuaM: hawk4.rsi > hawk4_pdv.rsi, the CV-32 colours
     quickEquip: false
     slots:
     - suitStorage
@@ -60,7 +60,7 @@
   description: A heavy revolver, chambered in a replicating .500 magnum round. The Dragoon is a custom made revolver for the Grand Vizier of the PDV, meant to be a commanding presence in the hands of an experienced marshall.
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Pistols/vizier-revolver.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Pistols/vizier-revolver_pdv.rsi # LuaM: vizier-revolver.rsi > vizier-revolver_pdv.rsi, the CV-32 colours
     layers:
     - state: icon
       map: ["enum.GunVisualLayers.Base"]

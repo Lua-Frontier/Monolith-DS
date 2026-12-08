@@ -611,7 +611,7 @@
   - type: Sprite
     sprite: _Mono/Objects/Misc/lpcnew.rsi
     layers:
-    - state: icon_capital
+    - state: icon # LuaM: icon_capital > icon
     - state: screen
       color: "#8c5619FF"
     - state: screen1
@@ -637,7 +637,7 @@
   - type: Sprite
     sprite: _Mono/Objects/Misc/lpcnew.rsi
     layers:
-    - state: icon_capital
+    - state: icon # LuaM: icon_capital > icon
     - state: screen
       color: "#8c5619FF"
     - state: screen1

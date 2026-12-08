@@ -8,6 +8,8 @@
   spawnGroup: Required
   gridPath: /Maps/_LuaM/POI/ArcturusPOI.yml
   addComponents:
+  - type: WallStyle
+    style: TSF
   - type: MapRadiusIndicator
     radius: 500
     color: "#047abd"

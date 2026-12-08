@@ -196,8 +196,7 @@
   name: loadout-group-contractor-balaclava
   minLimit: 0
   maxLimit: 1
-  loadouts:
-  - MercenaryClothingBalaclavaSkiMaskBlack
+  loadouts: [] # LuaM # Balaclava
   subgroups: # LuaM
   - MMCSubMercenaryBalaclava # LuaM
 

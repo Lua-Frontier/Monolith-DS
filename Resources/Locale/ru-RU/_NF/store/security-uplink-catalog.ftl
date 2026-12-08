@@ -75,6 +75,8 @@ uplink-security-navyofficersword-name = Офицерская сабля
 uplink-security-navyofficersword-desc = Меч, обычно предназначенный для офицеров флота корпорации, адмиралов и высшего командования. Имеет небольшой шанс отразить летящие снаряды.
 uplink-security-mechpulserifle-name = Импульсный излучатель CL-94
 uplink-security-mechpulserifle-desc = Импульсная винтовка, устанавливаемая на боевых механоидов.
+uplink-security-energysworddouble-name = Двухклинковый энергетический меч ТСФ
+uplink-security-energysworddouble-desc = Двухклинковый энергетический меч ТСФ. Его можно усилить средним, а затем пробудить крупным монолитным кристаллом.
 
 # Утилиты
 uplink-security-ambuzol-name = Шприц с Амбузолом
@@ -90,7 +92,7 @@ uplink-security-hoverbike-desc = Упакованный ховербайк ТС�
 uplink-security-hypo-name = Мини-гипоспрей
 uplink-security-hypo-desc = Стерильный медицинский инъектор для мгновенного введения лекарств. Внимание: не использовать для распыления одеколона.
 uplink-security-jetpack-name = Джетпак
-uplink-security-jetpack-desc = Заправленный реактивный ранец для выхода в открытый космос. Поставляется в модном зелёном цвете.
+uplink-security-jetpack-desc = Заправленный реактивный ранец для выхода в открытый космос. Окрашен в цвета скафандра M86.
 uplink-security-key-name = Ключи шифрования ТСФ
 uplink-security-key-desc = Коробка с 4 ключами шифрования, дающими доступ к радиоканалу ТСФ.
 uplink-security-magboots-name = Магнитные сапоги ТСФ

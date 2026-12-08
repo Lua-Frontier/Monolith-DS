@@ -117,7 +117,7 @@
   name:  uplink-security-lecter-name
   description: uplink-security-lecter-desc
   productEntity: WeaponRifleLecter
-  icon: { sprite: _Mono/Objects/Weapons/Guns/Rifles/lecter.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Rifles/lecter_tsf.rsi, state: icon } # LuaM: lecter.rsi > lecter_tsf.rsi, more detail
   cost:
     FederationMilitaryCredit: 15
   categories:
@@ -246,7 +246,7 @@
   name:  uplink-security-jetpack-name
   description: uplink-security-jetpack-desc
   productEntity: JetpackNfsdFilled
-  icon: { sprite: _NF/Objects/Tanks/Jetpacks/nfsd.rsi, state: icon }
+  icon: { sprite: _LuaM/Objects/Tanks/Jetpacks/tsf.rsi, state: icon } # LuaM: _NF/Objects/Tanks/Jetpacks/nfsd.rsi > tsf.rsi
   cost:
     FederationMilitaryCredit: 5
   categories:
@@ -261,8 +261,8 @@
   id: UplinkSecurityMagboots
   name:  uplink-security-magboots-name
   description: uplink-security-magboots-desc
-  productEntity: ClothingShoesBootsMagSecurityFilled # Mono
-  icon: { sprite: _NF/Clothing/Shoes/Boots/magboots-security.rsi, state: icon }
+  productEntity: ClothingShoesBootsMagNfsdFilled # LuaM: ClothingShoesBootsMagSecurityFilled > ClothingShoesBootsMagNfsdFilled
+  icon: { sprite: _LuaM/Clothing/Shoes/Boots/magboots-tsf.rsi, state: icon } # LuaM: magboots-security > magboots-tsf
   cost:
     FederationMilitaryCredit: 5
   categories:
@@ -829,7 +829,7 @@
   name:  uplink-security-pulsepistol-name
   description: uplink-security-pulsepistol-desc
   productEntity: WeaponPulsePistol
-  icon: { sprite: Objects/Weapons/Guns/Battery/pulse_pistol.rsi, state: base }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Battery/pulse_pistol_tsf.rsi, state: base } # LuaM: pulse_pistol.rsi > pulse_pistol_tsf.rsi, more detail
   cost:
     FederationMilitaryCredit: 85
   categories:
@@ -850,7 +850,7 @@
   name:  uplink-security-pulsecarbine-name
   description: uplink-security-pulsecarbine-desc
   productEntity: WeaponPulseCarbine
-  icon: { sprite: Objects/Weapons/Guns/Battery/pulse_carbine.rsi, state: base }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Battery/pulse_carbine_tsf.rsi, state: base } # LuaM: pulse_carbine.rsi > pulse_carbine_tsf.rsi, more detail
   cost:
     FederationMilitaryCredit: 250
   categories:
@@ -1367,3 +1367,21 @@
       whitelist:
         tags:
           - SecurityUplink
+
+# LuaM-start
+- type: listing
+  id: UplinkSecurityEnergySwordDouble
+  name:  uplink-security-energysworddouble-name
+  description: uplink-security-energysworddouble-desc
+  productEntity: EnergySwordNfsdDouble # LuaM: sell the craftable TSF variant
+  icon: { sprite: Objects/Weapons/Melee/e_sword_double.rsi, state: icon }
+  cost:
+    FederationMilitaryCredit: 125
+  categories:
+    - UplinkSecurityWeapons
+  conditions:
+    - !type:StoreWhitelistCondition
+      whitelist:
+        tags:
+          - SecurityUplink
+# LuaM-end

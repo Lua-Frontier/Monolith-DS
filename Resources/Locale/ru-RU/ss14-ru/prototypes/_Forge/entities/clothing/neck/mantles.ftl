@@ -1,2 +1,2 @@
-ent-ClothingNeckMantleUI = мантия U.I.
+ent-ClothingNeckMantleUI = чёрно-фиолетовая мантия
     .desc = Удобная мантия что скрывает правую часть тела, возможно под ней кобура.

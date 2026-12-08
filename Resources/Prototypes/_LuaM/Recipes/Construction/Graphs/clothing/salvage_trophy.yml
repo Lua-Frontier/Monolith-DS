@@ -1,0 +1,281 @@
+- type: constructionGraph
+  id: HardsuitChitin
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: hardsuitChitin
+      steps:
+      - tag: HardsuitGoliath
+        name: construction-graph-tag-goliath-hardsuit
+        icon:
+          sprite: Clothing/OuterClothing/Hardsuits/goliath.rsi
+          state: icon
+        doAfter: 10
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+        doAfter: 10
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+      - tag: ChitinChunk
+        name: construction-graph-tag-chitin-chunk
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: chitin-chunk
+      - tag: OrganGoliathHeart
+        name: construction-graph-tag-goliath-heart
+        icon:
+          sprite: _Shitmed/Mobs/Species/Space/Goliath/organs.rsi
+          state: heart-on
+        doAfter: 10
+      - tag: OrganGoliathHeart
+        name: construction-graph-tag-goliath-heart
+        icon:
+          sprite: _Shitmed/Mobs/Species/Space/Goliath/organs.rsi
+          state: heart-on
+      - tag: OrganGoliathHeart
+        name: construction-graph-tag-goliath-heart
+        icon:
+          sprite: _Shitmed/Mobs/Species/Space/Goliath/organs.rsi
+          state: heart-on
+      - tag: OrganGoliathHeart
+        name: construction-graph-tag-goliath-heart
+        icon:
+          sprite: _Shitmed/Mobs/Species/Space/Goliath/organs.rsi
+          state: heart-on
+      - tag: BioSuit
+        name: construction-graph-tag-bio-suit
+        icon:
+          sprite: Clothing/OuterClothing/Bio/general.rsi
+          state: icon
+      - tag: ResinJelly
+        name: construction-graph-tag-resin-jelly
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: resin_jelly
+      - tag: ResinJelly
+        name: construction-graph-tag-resin-jelly
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: resin_jelly
+      - tag: ResinJelly
+        name: construction-graph-tag-resin-jelly
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: resin_jelly
+      - tag: ResinJelly
+        name: construction-graph-tag-resin-jelly
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: resin_jelly
+      - tag: ResinJelly
+        name: construction-graph-tag-resin-jelly
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: resin_jelly
+      - tag: ResinJelly
+        name: construction-graph-tag-resin-jelly
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: resin_jelly
+      - tag: ResinJelly
+        name: construction-graph-tag-resin-jelly
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: resin_jelly
+      - tag: ResinJelly
+        name: construction-graph-tag-resin-jelly
+        icon:
+          sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi
+          state: resin_jelly
+      - tag: ModsuitHelmet
+        name: construction-graph-tag-modsuit-helmet
+        icon:
+          sprite: _Goobstation/Objects/Specific/Robotics/modsuit_parts.rsi
+          state: helmet
+      - tag: ModsuitGauntlets
+        name: construction-graph-tag-modsuit-gauntlets
+        icon:
+          sprite: _Goobstation/Objects/Specific/Robotics/modsuit_parts.rsi
+          state: gauntlets
+      - tag: ModsuitBoots
+        name: construction-graph-tag-modsuit-boots
+        icon:
+          sprite: _Goobstation/Objects/Specific/Robotics/modsuit_parts.rsi
+          state: boots
+      - material: Plastitanium
+        amount: 15
+  - node: hardsuitChitin
+    entity: ClothingOuterHardsuitChitin
+
+- type: constructionGraph
+  id: HardsuitDragon
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: hardsuitDragon
+      steps:
+      - tag: HardsuitChitin
+        name: construction-graph-tag-chitin-hardsuit
+        icon:
+          sprite: _LuaM/Clothing/OuterClothing/Hardsuits/chitin.rsi
+          state: icon
+        doAfter: 10
+      - tag: FoodMeatDragon
+        name: construction-graph-tag-dragon-meat
+        icon:
+          sprite: Objects/Consumable/Food/meat.rsi
+          state: dragon
+        doAfter: 10
+      - tag: FoodMeatDragon
+        name: construction-graph-tag-dragon-meat
+        icon:
+          sprite: Objects/Consumable/Food/meat.rsi
+          state: dragon
+      - tag: FoodMeatDragon
+        name: construction-graph-tag-dragon-meat
+        icon:
+          sprite: Objects/Consumable/Food/meat.rsi
+          state: dragon
+      - tag: FoodMeatDragon
+        name: construction-graph-tag-dragon-meat
+        icon:
+          sprite: Objects/Consumable/Food/meat.rsi
+          state: dragon
+      - tag: FoodMeatDragon
+        name: construction-graph-tag-dragon-meat
+        icon:
+          sprite: Objects/Consumable/Food/meat.rsi
+          state: dragon
+      - tag: FoodMeatDragon
+        name: construction-graph-tag-dragon-meat
+        icon:
+          sprite: Objects/Consumable/Food/meat.rsi
+          state: dragon
+      - tag: FoodMeatDragon
+        name: construction-graph-tag-dragon-meat
+        icon:
+          sprite: Objects/Consumable/Food/meat.rsi
+          state: dragon
+      - tag: FoodMeatDragon
+        name: construction-graph-tag-dragon-meat
+        icon:
+          sprite: Objects/Consumable/Food/meat.rsi
+          state: dragon
+      - tag: OrganDragonLungs
+        name: construction-graph-tag-dragon-lungs
+        icon:
+          sprite: Mobs/Species/Human/organs.rsi
+          state: lung-l
+        doAfter: 10
+      - tag: OrganDragonLungs
+        name: construction-graph-tag-dragon-lungs
+        icon:
+          sprite: Mobs/Species/Human/organs.rsi
+          state: lung-l
+      - tag: OrganDermalArmor
+        name: construction-graph-tag-dermal-armor
+        icon:
+          sprite: _Mono/Objects/Misc/cybernetics.rsi
+          state: armor-chest
+      - tag: OrganDermalArmor
+        name: construction-graph-tag-dermal-armor
+        icon:
+          sprite: _Mono/Objects/Misc/cybernetics.rsi
+          state: armor-chest
+      - tag: OrganDragonHeart
+        name: construction-graph-tag-dragon-heart
+        icon:
+          sprite: _LuaM/Objects/Misc/dragon_heart.rsi
+          state: heart-on
+      - tag: ModsuitChestplate
+        name: construction-graph-tag-modsuit-chestplate
+        icon:
+          sprite: _Goobstation/Objects/Specific/Robotics/modsuit_parts.rsi
+          state: chestplate
+      - tag: ModsuitShell
+        name: construction-graph-tag-modsuit-shell
+        icon:
+          sprite: _Goobstation/Objects/Specific/Robotics/modsuit_parts.rsi
+          state: shell
+      - tag: ModsuitCoreStandard
+        name: construction-graph-tag-modsuit-core-standard
+        icon:
+          sprite: _Goobstation/Objects/Specific/Robotics/modsuit_parts.rsi
+          state: mod-core-standard
+      - tag: BlankMediPen
+        name: construction-graph-tag-blank-medipen
+        icon:
+          sprite: _NF/Objects/Specific/Medical/medipen.rsi
+          state: medipen
+      - tag: BlankMediPen
+        name: construction-graph-tag-blank-medipen
+        icon:
+          sprite: _NF/Objects/Specific/Medical/medipen.rsi
+          state: medipen
+      - tag: BlankMediPen
+        name: construction-graph-tag-blank-medipen
+        icon:
+          sprite: _NF/Objects/Specific/Medical/medipen.rsi
+          state: medipen
+      - tag: BlankMediPen
+        name: construction-graph-tag-blank-medipen
+        icon:
+          sprite: _NF/Objects/Specific/Medical/medipen.rsi
+          state: medipen
+      - material: Iridite
+        amount: 10
+  - node: hardsuitDragon
+    entity: ClothingOuterHardsuitDragon

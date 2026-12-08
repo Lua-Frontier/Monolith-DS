@@ -5,7 +5,7 @@
   description: Carbine variant of the QLU-243, shortened barrel optimized for heavy sustained fire. Chambered in 8x65mm SKR, and accepts both box and STANAG magazines. Only issued to MARSOC, and blacklisted from standard TSFN & TSFMC requisition.
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/LMGs/fenghuang.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/LMGs/fenghuang_tsf.rsi # LuaM: fenghuang.rsi > fenghuang_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -156,7 +156,7 @@
   description: A medium machine gun chambered in 6.8x52mm caseless, accepts both box and standard magazines. The weight of the machine gun make it hard to wield easily.
   components:
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/LMGs/grizzly/Grizzly-icon.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/LMGs/grizzly_tsf.rsi # LuaM: Grizzly-icon.rsi > grizzly_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]

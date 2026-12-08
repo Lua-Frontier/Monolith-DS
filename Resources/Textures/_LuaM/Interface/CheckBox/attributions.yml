@@ -1,0 +1,4 @@
+- files: ["checked.png", "unchecked.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Based on the Space Station 14 Nano checkbox, modified for the Monolith-DS fork (LuaM)"
+  source: "https://github.com/okhrimm/Monolith-DS"

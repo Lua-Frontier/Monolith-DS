@@ -366,6 +366,7 @@
     tags:
     - Raw
     - Meat
+    - FoodMeatDragon # LuaM: ingredient of the dragon hardsuit
   - type: Sprite
     layers:
     - state: dragon

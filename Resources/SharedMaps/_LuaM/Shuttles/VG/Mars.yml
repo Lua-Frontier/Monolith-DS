@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/05/2026 08:13:14
-  entityCount: 1181
+  entityCount: 1184
 maps: []
 grids:
 - 1
@@ -690,6 +690,23 @@ entities:
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 6.5,5.5
+- proto: AtmosDeviceFanDirectional
+  entities:
+  - uid: 1182
+    components:
+    - type: Transform
+      parent: 1
+      pos: -0.5,-10.5
+  - uid: 1183
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,-10.5
+  - uid: 1184
+    components:
+    - type: Transform
+      parent: 1
+      pos: 1.5,-10.5
 - proto: AtmosFixBlockerMarker
   entities:
   - uid: 31

@@ -94,6 +94,8 @@
         prob: 0.5
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -125,6 +127,8 @@
         prob: 0.5
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -154,6 +158,8 @@
         prob: 0.5
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -182,6 +188,8 @@
         prob: 0.5
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -214,6 +222,8 @@
         prob: 0.5
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -244,6 +254,8 @@
         prob: 0.5
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -273,6 +285,8 @@
         prob: 0.5
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -302,6 +316,8 @@
         prob: 0.5
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -333,6 +349,10 @@
         prob: 0.7
       - id: SpawnDungeonLootVaultGuns
         prob: 0.4
+      - id: MonolithicCrystalMedium # LuaM
+        prob: 0.2
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.1
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -363,6 +383,10 @@
         prob: 0.7
       - id: SpawnDungeonLootVaultGuns
         prob: 0.4
+      - id: MonolithicCrystalMedium # LuaM
+        prob: 0.2
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.1
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -392,6 +416,10 @@
         prob: 0.7
       - id: SpawnDungeonLootVaultGuns
         prob: 0.4
+      - id: MonolithicCrystalMedium # LuaM
+        prob: 0.2
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.1
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -418,6 +446,10 @@
         prob: 0.7
       - id: SpawnDungeonLootVaultGuns
         prob: 0.4
+      - id: MonolithicCrystalMedium # LuaM
+        prob: 0.2
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.1
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -453,6 +485,8 @@
         prob: 0.4
       - id: WeaponRifleMR8C # mono
         prob: 0.05
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -486,6 +520,8 @@
         prob: 0.4
       - id: WeaponRifleMR8C # mono
         prob: 0.01
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -519,6 +555,8 @@
         prob: 0.5
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -548,6 +586,8 @@
         prob: 0.5
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.4
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -571,6 +611,8 @@
         prob: 0.7
       - id: SpawnDungeonLootPartsEngi
         prob: 0.7
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -592,6 +634,8 @@
         prob: 0.7
       - id: SpawnDungeonLootPartsEngi
         prob: 0.7
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -613,6 +657,8 @@
         prob: 0.7
       - id: SpawnDungeonLootPartsEngi
         prob: 0.7
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -632,6 +678,8 @@
         prob: 0.7
       - id: SpawnDungeonLootPartsEngi
         prob: 0.7
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -681,6 +729,8 @@
         prob: 0.7
       - id: SpawnDungeonLootPartsEngi
         prob: 0.7
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -704,6 +754,8 @@
         prob: 0.7
       - id: SpawnDungeonLootPartsEngi
         prob: 0.7
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -726,6 +778,8 @@
         prob: 0.7
       - id: SpawnDungeonLootPartsEngi
         prob: 0.7
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -747,6 +801,8 @@
         prob: 0.7
       - id: SpawnDungeonLootPartsEngi
         prob: 0.7
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -781,6 +837,8 @@
         prob: 0.7
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.3
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -809,6 +867,8 @@
         prob: 0.7
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.3
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -836,6 +896,8 @@
         prob: 0.7
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.3
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -862,6 +924,8 @@
         prob: 0.7
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.3
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -895,6 +959,8 @@
         prob: 0.7
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.3
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -923,6 +989,8 @@
         prob: 0.7
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.3
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -950,6 +1018,8 @@
         prob: 0.7
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.3
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -977,6 +1047,8 @@
         prob: 0.7
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.3
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.05
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg
 
@@ -1006,89 +1078,9 @@
         prob: 0.7
       - id: SpawnDungeonLootToolsAdvancedEngineering
         prob: 0.3
-    sound:
-      path: /Audio/Items/jumpsuit_equip.ogg
-
-- type: entity
-  parent: ClothingBackpackSyndicateGrenadierLootA
-  id: ClothingBackpackSyndicateGrenadierLootB
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: ExGrenade
-        amount: 2
-      - id: SpaceCash2500
-      # Bonus Loot T2
-      - id: SpaceCash7500 # LuaM
-      - id: SpaceCash1000
-        prob: 0.9
-      - id: SpaceCash1000
-        prob: 0.7
-      - id: SpawnDungeonLootMaterialsValuableFull
-        prob: 0.7
-      - id: SpawnDungeonLootPartsEngi
-        amount: 2
-        prob: 0.7
-      - id: SpawnDungeonLootCircuitBoardEngi
-        prob: 0.7
-      - id: SpawnDungeonLootToolsAdvancedEngineering
-        prob: 0.3
-    sound:
-      path: /Audio/Items/jumpsuit_equip.ogg
-
-- type: entity
-  parent: ClothingBackpackSyndicateGrenadierLootA
-  id: ClothingBackpackSyndicateGrenadierLootC
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: GrenadeFlashBang
-        amount: 4
-      - id: SpaceCash2500
-      # Bonus Loot T2
-      - id: SpaceCash7500 # LuaM
-      - id: SpaceCash1000
-        prob: 0.9
-      - id: SpawnDungeonLootMaterialsBasicFull
-        prob: 0.7
-      - id: SpaceCash1000
-        prob: 0.7
-      - id: SpawnDungeonLootPartsEngi
-        amount: 2
-        prob: 0.7
-      - id: SpawnDungeonLootCircuitBoardEngi
-        prob: 0.7
-      - id: SpawnDungeonLootToolsAdvancedEngineering
-        prob: 0.3
-    sound:
-      path: /Audio/Items/jumpsuit_equip.ogg
-
-- type: entity
-  parent: ClothingBackpackSyndicateGrenadierLootA
-  id: ClothingBackpackSyndicateGrenadierLootD
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: SpawnItemsOnUse
-    items:
-      - id: GrenadeFlashBang
-        amount: 2
-      - id: SpaceCash2500
-      # Bonus Loot T2
-      - id: SpaceCash7500 # LuaM
-      - id: SpaceCash1000
-        prob: 0.9
-      - id: SpaceCash1000
-        prob: 0.7
-      - id: SpawnDungeonLootMaterialsValuableFull
-        prob: 0.7
-      - id: SpawnDungeonLootPartsEngi
-        amount: 2
-        prob: 0.7
-      - id: SpawnDungeonLootCircuitBoardEngi
-        prob: 0.7
-      - id: SpawnDungeonLootToolsAdvancedEngineering
-        prob: 0.3
+      - id: MonolithicCrystalMedium # LuaM
+        prob: 0.2
+      - id: MonolithicCrystalSmall # LuaM
+        prob: 0.1
     sound:
       path: /Audio/Items/jumpsuit_equip.ogg

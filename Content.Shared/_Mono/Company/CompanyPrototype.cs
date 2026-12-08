@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Shuttles.WallStyle; // LuaM
 using Content.Shared.Store;
 using Robust.Shared.Prototypes;
 
@@ -63,4 +64,11 @@ public sealed partial class CompanyPrototype : IPrototype
     /// </summary>
     [DataField]
     public string? FriendlyIffGroup { get; private set; }
+
+    // LuaM
+    /// <summary>
+    /// The look of the walls on the shuttles bought by members of this company.
+    /// </summary>
+    [DataField]
+    public ProtoId<WallStylePrototype>? WallStyle { get; private set; }
 }

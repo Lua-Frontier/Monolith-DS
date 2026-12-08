@@ -82,7 +82,7 @@
   description: uplink-security-smilodon-desc
   productEntity: ClothingBackpackDuffelSmilodonBundle
   cost:
-    FederationMilitaryCredit: 250
+    FederationMilitaryCredit: 125 # LuaM: 250 > 125
   categories:
     - UplinkSecurityWeapons
   conditions:
@@ -319,7 +319,7 @@
   name:  uplink-security-pulserifle-name
   description: uplink-security-pulserifle-desc
   productEntity: WeaponPulseRifle
-  icon: { sprite: Objects/Weapons/Guns/Battery/pulse_rifle.rsi, state: base }
+  icon: { sprite: _LuaM/Objects/Weapons/Guns/Battery/pulse_rifle_tsf.rsi, state: base } # LuaM: pulse_rifle.rsi > pulse_rifle_tsf.rsi, more detail
   cost:
     FederationMilitaryCredit: 100
   categories:

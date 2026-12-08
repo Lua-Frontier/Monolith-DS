@@ -166,7 +166,7 @@
         state: equipped-INNERCLOTHING
       - sprite: Clothing/Shoes/Boots/combatboots.rsi
         state: equipped-FEET
-      - sprite: Objects/Weapons/Guns/SMGs/c20r.rsi
+      - sprite: _LuaM/Objects/Weapons/Guns/SMGs/c20r_pdv.rsi # LuaM: c20r.rsi > c20r_pdv.rsi
         state: wielded-inhand-right
   - type: RandomSpawner
     prototypes:

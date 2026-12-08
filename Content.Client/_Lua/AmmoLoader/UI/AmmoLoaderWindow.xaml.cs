@@ -66,7 +66,6 @@ public sealed partial class AmmoLoaderWindow : FancyWindow
     private bool _selectedEmpty;
     private NetEntity? _selectedTurret;
     private InfoMode _infoMode = InfoMode.None;
-    private int _maxConnections = DefaultTurretColumns;
     private bool _dragMouseHeld;
     private bool _dragFromQuick;
     private bool _dragFromTurretSlot;
@@ -191,8 +190,6 @@ public sealed partial class AmmoLoaderWindow : FancyWindow
         _groups.AddRange(state.Groups);
         _linkedTurrets.Clear();
         if (state.LinkedTurrets != null) _linkedTurrets.AddRange(state.LinkedTurrets);
-        _maxConnections = Math.Max(1, state.MaxConnections > 0 ? state.MaxConnections : DefaultTurretColumns);
-        TurretGrid.Columns = _maxConnections;
         _slotPanels.Clear();
         _slotTitles.Clear();
         _turretPanels.Clear();
@@ -744,7 +741,7 @@ public sealed partial class AmmoLoaderWindow : FancyWindow
 
     private void AddTurretPlaceholders()
     {
-        var columns = Math.Max(1, _maxConnections);
+        const int columns = DefaultTurretColumns; // LuaM: the number of guns is no longer limited
         var targetSlots = Math.Max(columns, ((_linkedTurrets.Count + columns - 1) / columns) * columns);
         for (var i = _linkedTurrets.Count; i < targetSlots; i++)
         {

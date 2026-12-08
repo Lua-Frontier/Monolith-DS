@@ -39,26 +39,28 @@
   parent: [ ClothingShoesBootsMagSyndie, BaseFactionGearPDVT1 ]
   id: ClothingShoesBootsMagAshen
   name: tactical magboots
-  description: Tactical magnetic boots that have a heavy magnetic pull and integrated thrusters for boarding. It can hold 0.75 L of gas.
+  description: Tactical magnetic boots that have a heavy magnetic pull and integrated thrusters for boarding. It can hold 2.5 L of gas. # LuaM: 0.75 > 2.5
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Shoes/Boots/magboots-ashen.rsi
+    sprite: _LuaM/Clothing/Shoes/Boots/magboots-cv32.rsi # LuaM: _Mono/Clothing/Shoes/Boots/magboots-ashen.rsi > magboots-cv32.rsi, the CV-32 colours
     state: icon
   - type: Clothing
-    sprite: _Mono/Clothing/Shoes/Boots/magboots-ashen.rsi
+    sprite: _LuaM/Clothing/Shoes/Boots/magboots-cv32.rsi # LuaM: _Mono/Clothing/Shoes/Boots/magboots-ashen.rsi > magboots-cv32.rsi, the CV-32 colours
 
 - type: entity
   parent: [ ClothingShoesBootsMagAdv, BaseFactionGearPDVT2, BaseJetpack ]
   id: ClothingShoesBootsMagPDVAdvanced
   name: advanced tactical magboots
-  description: Experimental high tech magboots, reverse engineered from the remnants of Pre-fracture technology. These sets are only found in hands of the Dynasty's most valued soldiers.
+  description: Experimental high tech magboots, reverse engineered from the remnants of Pre-fracture technology. These sets are only found in hands of the Dynasty's most valued soldiers. It can hold 5 L of gas. # LuaM: added the tank volume
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Shoes/Boots/magboots-ashen.rsi
+    sprite: _LuaM/Clothing/Shoes/Boots/magboots-cv68.rsi # LuaM: _Mono/Clothing/Shoes/Boots/magboots-ashen.rsi > magboots-cv68.rsi, the CV-68 colours
     state: icon
   - type: Clothing
-    sprite: _Mono/Clothing/Shoes/Boots/magboots-ashen.rsi
+    sprite: _LuaM/Clothing/Shoes/Boots/magboots-cv68.rsi # LuaM: _Mono/Clothing/Shoes/Boots/magboots-ashen.rsi > magboots-cv68.rsi, the CV-68 colours
     quickEquip: true # LuaM
+  - type: Item # LuaM
+    sprite: null # LuaM: the boots in hand, not the jetpack of the parent
   - type: ActivatableUI
     key: enum.SharedGasTankUiKey.Key # LuaM
     verbOnly: true # LuaM
@@ -71,19 +73,19 @@
   - type: GasTank
     outputPressure: 42.6
     air:
-      # 2 minutes of thrust
-      volume: 0.75
+      # 12 minutes of thrust # LuaM: 2 > 12
+      volume: 5 # LuaM: 0.75 > 5
       temperature: 293.15
       moles:
-      - 0.153853429 # oxygen
-      - 0.153853429 # nitrogen
+      - 1.025689525 # oxygen # LuaM: 0.153853429 > 1.025689525
+      - 1.025689525 # nitrogen # LuaM: 0.153853429 > 1.025689525
 
 # LuaM-start: ATU boots work like the tactical magboots: thrusters, a gas tank, no walking on the void
 - type: entity
   parent: [ClothingShoesBootsMagSyndie]
   id: ClothingShoesBootsMagVoidTrauma
   name: ATU boots
-  description: Magnetic boots of the trauma unit with integrated thrusters for reaching patients out in space. It can hold 0.75 L of gas.
+  description: Magnetic boots of the trauma unit with integrated thrusters for reaching patients out in space. It can hold 2.5 L of gas.
   components:
   - type: Sprite
     sprite: _Mono/Clothing/Shoes/Boots/voidboots-trauma.rsi

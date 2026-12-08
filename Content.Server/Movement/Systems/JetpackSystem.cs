@@ -1,6 +1,7 @@
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server._Mono.Radar;
+using Content.Shared._CE.ZLevels.Core.Components; // LuaM
 using Content.Shared._WG.Planets.Jetpack; // WOLFGATE(Planets)
 using Content.Shared.Atmos.Components;
 using Content.Shared.Movement.Components;
@@ -84,7 +85,10 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 
             var gasTank = (uid, gasTankComp);
             active.TargetTime = _timing.CurTime + TimeSpan.FromSeconds(active.EffectCooldown);
-            var moleUsage = comp.IsZMoving ? (comp.MoleUsage * comp.UpwardsMultiplier) : comp.MoleUsage;
+            // LuaM-start: the flag is only updated on z-level maps and may stay set after leaving one
+            var climbing = comp.IsZMoving && HasComp<CEZMapComponent>(Transform(uid).MapUid);
+            var moleUsage = climbing ? (comp.MoleUsage * comp.UpwardsMultiplier) : comp.MoleUsage;
+            // LuaM-end
             var usedAir = _gasTank.RemoveAir(gasTank, moleUsage);
 
             if (usedAir == null)

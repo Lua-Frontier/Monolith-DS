@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
+using Content.Client._LuaM.Phrases; // LuaM
 using Content.Shared._LuaM.Emotes; // LuaM
 using Content.Shared._LuaM.HarpyMimicry; // LuaM
 using Content.Shared.Chat.Prototypes;
@@ -24,6 +25,8 @@ public sealed partial class EmotesMenu : RadialMenu
     [Dependency] private ISharedPlayerManager _playerManager = default!;
 
     public event Action<ProtoId<EmotePrototype>>? OnPlayEmote;
+
+    private EmotesCentreButton? _centre; // LuaM
 
     public EmotesMenu()
     {
@@ -101,6 +104,7 @@ public sealed partial class EmotesMenu : RadialMenu
 
         GeneralCategoryTexture.Texture = spriteSystem.Frame0(new SpriteSpecifier.Rsi(new ResPath("/Textures/Clothing/Head/Soft/mimesoft.rsi"), "icon"));
         HandsCategoryTexture.Texture = spriteSystem.Frame0(new SpriteSpecifier.Rsi(new ResPath("/Textures/Clothing/Hands/Gloves/latex.rsi"), "icon"));
+        AddPhrases(); // LuaM
     }
 
     private void AddEmoteClickAction(RadialContainer container)
@@ -122,6 +126,91 @@ public sealed partial class EmotesMenu : RadialMenu
     }
 
     // LuaM start
+    private void AddPhrases()
+    {
+        var phrases = UserInterfaceManager.GetUIController<ChatPhrasesUIController>();
+        PhrasesCategoryTexture.Texture = phrases.GetUiIcon(ChatPhrasesUIController.CategoryIcon);
+
+        var iconUses = new Dictionary<string, int>();
+        foreach (var phrase in phrases.Phrases)
+        {
+            var icon = phrases.ResolveIcon(phrase.Icon);
+            var repeat = iconUses.GetValueOrDefault(icon);
+            iconUses[icon] = repeat + 1;
+
+            var button = new RadialMenuTextureButtonWithSector
+            {
+                SetSize = new Vector2(64f, 64f),
+                ToolTip = $"{phrase.Name}\n{phrase.Text}",
+            };
+            button.AddChild(new TextureRect
+            {
+                VerticalAlignment = VAlignment.Center,
+                HorizontalAlignment = HAlignment.Center,
+                Texture = phrases.GetIcon(icon),
+                TextureScale = new Vector2(2f, 2f),
+            });
+
+            if (repeat is >= 1 and <= 9)
+            {
+                button.AddChild(new Label
+                {
+                    Text = repeat.ToString(),
+                    HorizontalAlignment = HAlignment.Right,
+                    VerticalAlignment = VAlignment.Bottom,
+                    Margin = new Thickness(0f, 0f, 4f, 2f),
+                    FontColorOverride = Color.White,
+                    FontColorShadowOverride = Color.Black,
+                    ShadowOffsetXOverride = 1,
+                    ShadowOffsetYOverride = 1,
+                    MouseFilter = MouseFilterMode.Ignore,
+                });
+            }
+
+            var toSend = phrase;
+            button.OnButtonUp += _ => PlayAndClose(() => phrases.Send(toSend));
+            Phrases.AddChild(button);
+        }
+
+        if (phrases.Phrases.Count == 0)
+        {
+            Phrases.AddChild(new RadialMenuTextureButtonWithSector
+            {
+                SetSize = new Vector2(64f, 64f),
+                Disabled = true,
+                DrawSeparators = false,
+            });
+        }
+
+        foreach (var layer in Children)
+        {
+            if (layer is not RadialContainer)
+                continue;
+
+            foreach (var child in layer.Children)
+            {
+                if (child is RadialMenuTextureButtonWithSector sector)
+                    sector.HitInnerRadius = 0f;
+            }
+        }
+
+        _centre = new EmotesCentreButton(phrases.GetUiIcon(ChatPhrasesUIController.SettingsIcon));
+        _centre.OnClose += Close;
+        _centre.OnSettings += () => PlayAndClose(phrases.OpenWindow);
+        ContextualButton.Visible = false;
+        AddChild(_centre);
+        OnLayerChanged();
+    }
+
+    protected override void OnLayerChanged()
+    {
+        if (_centre == null)
+            return;
+
+        _centre.Visible = true;
+        _centre.SetSplit(Phrases.Visible);
+    }
+
     private string? TryAddMimicryLayer(EntityUid player, EmotePrototype emote, SpriteSpecifier icon, SpriteSystem spriteSystem)
     {
         if (!_entManager.TryGetComponent<HarpyMimicryComponent>(player, out var mimicry))

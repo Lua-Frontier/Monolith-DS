@@ -1,0 +1,34 @@
+- type: vessel
+  id: spammender
+  parent: BaseVessel
+  name: NXL Spammender
+  description: News shuttle for agitation, propaganda, news and other work with public.
+  price: 53000
+  category: Small
+  group: Shipyard
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/Civilian/spammender.yml
+  guidebookPage: null
+  class:
+  - Civilian
+  engine:
+  - Uranium
+
+- type: gameMap
+  id: spammender
+  mapName: 'NXL Spammender'
+  mapPath: /SharedMaps/_LuaM/Shuttles/Civilian/spammender.yml
+  minPlayers: 0
+  stations:
+    spammender:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'NXL Spammender CIV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            Pilot: [ 0, 0 ]
+            Mercenary: [ 0, 0 ]

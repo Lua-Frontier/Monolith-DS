@@ -115,7 +115,6 @@ public sealed class AmmoLoaderBoundUserInterfaceState : BoundUserInterfaceState
     public List<AmmoLoaderLinkedTurret> LinkedTurrets = new();
     public int CurrentCount;
     public int MaxCapacity;
-    public int MaxConnections;
 
     public AmmoLoaderBoundUserInterfaceState()
     {
@@ -125,13 +124,11 @@ public sealed class AmmoLoaderBoundUserInterfaceState : BoundUserInterfaceState
         List<AmmoLoaderInventoryGroup> groups,
         List<AmmoLoaderLinkedTurret> linkedTurrets,
         int currentCount,
-        int maxCapacity,
-        int maxConnections)
+        int maxCapacity)
     {
         Groups = groups;
         LinkedTurrets = linkedTurrets;
         CurrentCount = currentCount;
         MaxCapacity = maxCapacity;
-        MaxConnections = maxConnections;
     }
 }

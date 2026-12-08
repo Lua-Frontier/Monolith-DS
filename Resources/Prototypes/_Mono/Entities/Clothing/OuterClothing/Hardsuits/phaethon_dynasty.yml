@@ -2,14 +2,14 @@
   parent: [ ClothingOuterHardsuitBase, BaseFactionGearPDVT2 ]
   id: ClothingOuterHardsuitPirateScaf
   name: PDV SCAF hardsuit
-  description: An old SCAF suit painted in an PDV tan color scheme. The armor feels degraded, but lighter.
+  description: An old SCAF suit painted in the black and red of the CV-32. The armor feels degraded, but lighter. # LuaM: PDV tan > black and red
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi
+    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi # LuaM: _Mono/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi -> _LuaM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi
   - type: Item
     size: Huge
   - type: Clothing
-    sprite: _Mono/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi
+    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi # LuaM: _Mono/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi -> _LuaM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.05
     lowPressureMultiplier: 1000
@@ -235,7 +235,7 @@
       fillLevel: 0.1
       coreFade: 0.85
     shield:
-      maxCharge: 200
+      maxCharge: 300 # LuaM: 200 > 300
       regenRate: 5
       spinupTime: 0.5
       breakCooldown: 17

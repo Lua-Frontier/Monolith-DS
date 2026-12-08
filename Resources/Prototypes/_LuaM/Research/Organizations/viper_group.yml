@@ -41,3 +41,44 @@
   technologyPrerequisites:
   - ViperGroupHardsuitBasic
   position: 4, 9
+
+- type: technology
+  id: ViperGroupMagboots
+  name: research-technology-viper-group-magboots
+  entityIcon: ClothingShoesBootsMagAdvViper
+  discipline: Ussp
+  tier: 2
+  cost: 20000
+  recipeUnlocks:
+  - ClothingShoesBootsMagAdvViperRecipe
+  technologyPrerequisites:
+  - ViperGroupApparel
+  position: 6, 9
+
+- type: technology
+  id: ViperGroupJetpacks
+  name: research-technology-viper-group-jetpacks
+  entityIcon: JetpackVoidViper
+  discipline: Ussp
+  tier: 2
+  cost: 20000
+  recipeUnlocks:
+  - JetpackVoidViperRecipe
+  technologyPrerequisites:
+  - ViperGroupApparel
+  position: 5, 8
+
+- type: technology
+  id: ViperGroupTools
+  name: research-technology-viper-group-tools
+  entityIcon: JawsOfLifeViper
+  discipline: Ussp
+  tier: 1
+  cost: 10000
+  recipeUnlocks:
+  - JawsOfLifeViperRecipe
+  - PowerDrillViperRecipe
+  - WelderExperimentalViperRecipe
+  technologyPrerequisites:
+  - ViperGroupApparel
+  position: 6, 7

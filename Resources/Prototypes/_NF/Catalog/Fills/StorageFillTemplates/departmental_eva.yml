@@ -320,7 +320,7 @@
     contents:
     - id: DoubleEmergencyAirTankFilled
     - id: ClothingOuterEVASuitNfsd
-    - id: ClothingMaskGasSecurity
+    - id: ClothingMaskGasNfsd # LuaM: ClothingMaskGasSecurity > ClothingMaskGasNfsd
     - id: JetpackNfsdFilled
     - id: FlashlightNfsdLite
 

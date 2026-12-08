@@ -2,17 +2,16 @@
   id: Tethys
   parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV Tethys
-  description: A stealthy survelliance and early-warning ship for monitoring. Stealth thrusters aren't very good for fighting though, so be careful.
+  description: A surveillance and early-warning ship for monitoring.
   locName: vessel-tethys-name # LuaM
   locDescription: vessel-tethys-desc # LuaM
-  price: 107000 # LuaM: 103700 > 107000, appraised at ~92894
+  price: 75000 # LuaM: 103700 > 75000, estimated at ~69000 without the stealth generators
   category: Medium
   group: BlackMarket
   access: Pirate
   shuttlePath: /SharedMaps/_Mono/Shuttles/PDV/tethys.yml
   guidebookPage: Null
   class:
-  - Stealth
   - EarlyWarning
   engine:
   - Uranium

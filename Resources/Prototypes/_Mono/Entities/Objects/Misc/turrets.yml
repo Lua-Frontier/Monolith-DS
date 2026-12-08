@@ -96,7 +96,7 @@
     - XenoborgTurret
 
 - type: entity
-  parent: BaseWeaponTurretNF
+  parent: [ BaseWeaponTurretNF, BaseTurretIff ] # LuaM: added BaseTurretIff
   id: BaseMk290Sentry
   name: MK-290 Sentry
   description:
@@ -159,6 +159,7 @@
           - Magazine556x45mmFMJ
           - Magazine556x45mmBox
           - Magazine68x52mmCaseless
+        lockedFailPopup: turret-iff-locked # LuaM
   - type: ContainerContainer
     containers:
       gun_magazine: !type:ContainerSlot
@@ -197,6 +198,7 @@
           - Magazine556x45mmFMJ
           - Magazine556x45mmBox
           - Magazine68x52mmCaseless
+        lockedFailPopup: turret-iff-locked # LuaM
 
 - type: constructionGraph # deconstruction graph
   id: WeaponTurretMk290PackingGraph

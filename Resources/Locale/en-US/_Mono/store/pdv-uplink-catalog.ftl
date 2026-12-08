@@ -250,7 +250,7 @@ uplink-pirate-syndie-mask-name = Advanced Gas Mask
 uplink-pirate-syndie-mask-desc = A tactical flash resistant gas mask that can be connected to an air supply.
 
 uplink-pirate-modsuit-name = RX-01 PDV Modsuit
-uplink-pirate-modsuit-desc = An experimental modsuit prototype developed by Ullman Industries. When powered it provides enhanced agility and boosted sensors. "The original client died so uh, go nuts" - Felix Ullman
+uplink-pirate-modsuit-desc = An experimental modsuit prototype. When powered it provides enhanced agility and boosted sensors. "The original client died so uh, go nuts"
 
 # MARK: Explosives
 

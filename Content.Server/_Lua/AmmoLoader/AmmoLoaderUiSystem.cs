@@ -4,9 +4,9 @@
 
 using System.Linq;
 using Content.Server._Mono.AmmoLoader;
+using Content.Server._Mono.SpaceArtillery.Components; // LuaM
 using Content.Shared._Lua.AmmoLoader;
 using Content.Shared._Mono.AmmoLoader;
-using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Weapons.Ranged;
 using Content.Shared.Weapons.Ranged.Components;
@@ -37,8 +37,7 @@ public sealed partial class AmmoLoaderUiSystem : EntitySystem
         SubscribeLocalEvent<AmmoLoaderComponent, ContainerIsInsertingAttemptEvent>(OnInsertAttempt);
         SubscribeLocalEvent<AmmoLoaderComponent, EntInsertedIntoContainerMessage>(OnEntInserted);
         SubscribeLocalEvent<AmmoLoaderComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
-        SubscribeLocalEvent<AmmoLoaderComponent, NewLinkEvent>(OnLinkChanged);
-        SubscribeLocalEvent<AmmoLoaderComponent, PortDisconnectedEvent>(OnPortDisconnected);
+        SubscribeLocalEvent<SpaceArtilleryComponent, AnchorStateChangedEvent>(OnArtilleryAnchorChanged); // LuaM
 
         Subs.BuiEvents<AmmoLoaderComponent>(AmmoLoaderUiKey.Key, subs =>
         {
@@ -56,18 +55,20 @@ public sealed partial class AmmoLoaderUiSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    private void OnLinkChanged(Entity<AmmoLoaderComponent> ent, ref NewLinkEvent args)
+    // LuaM-start: a gun was installed, removed or destroyed while somebody has a loader window open
+    private void OnArtilleryAnchorChanged(Entity<SpaceArtilleryComponent> ent, ref AnchorStateChangedEvent args)
     {
-        if (args.Source != ent.Owner)
+        if (args.Transform.GridUid is not { } grid)
             return;
 
-        UpdateUi(ent);
+        var query = EntityQueryEnumerator<AmmoLoaderComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var loader, out var xform))
+        {
+            if (xform.GridUid == grid && _ui.IsUiOpen(uid, AmmoLoaderUiKey.Key))
+                UpdateUi((uid, loader));
+        }
     }
-
-    private void OnPortDisconnected(Entity<AmmoLoaderComponent> ent, ref PortDisconnectedEvent args)
-    {
-        UpdateUi(ent);
-    }
+    // LuaM-end
 
     private void OnEntInserted(Entity<AmmoLoaderComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
@@ -244,8 +245,7 @@ public sealed partial class AmmoLoaderUiSystem : EntitySystem
             groupList,
             linkedTurrets,
             currentCount,
-            ent.Comp.MaxCapacity,
-            ent.Comp.MaxConnections);
+            ent.Comp.MaxCapacity);
         _ui.SetUiState(ent.Owner, AmmoLoaderUiKey.Key, state);
     }
 }

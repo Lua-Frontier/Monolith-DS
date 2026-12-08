@@ -2920,22 +2920,6 @@ entities:
       - 364
     - type: AtmosPipeColor
       color: '#FF0040FF'
-- proto: GeneratorSterlingPDVShuttle
-  entities:
-  - uid: 373
-    components:
-    - type: Transform
-      pos: -0.5,3.5
-      parent: 1
-    - type: FuelGenerator
-      targetPower: 12000
-  - uid: 389
-    components:
-    - type: Transform
-      pos: 0.5,3.5
-      parent: 1
-    - type: FuelGenerator
-      targetPower: 12000
 - proto: GravityGeneratorMini
   entities:
   - uid: 401
@@ -3037,7 +3021,7 @@ entities:
     - type: Transform
       pos: 0.5,9.5
       parent: 1
-- proto: LockerWallMaterialsFuelPlasmaFilled2
+- proto: LockerWallMaterialsFuelUraniumFilled2
   entities:
   - uid: 391
     components:
@@ -3079,6 +3063,22 @@ entities:
     - type: Transform
       pos: 2.5,-1.5
       parent: 1
+- proto: PortableGeneratorSuperPacmanShuttle
+  entities:
+  - uid: 373
+    components:
+    - type: Transform
+      pos: -0.5,3.5
+      parent: 1
+    - type: FuelGenerator
+      targetPower: 12000
+  - uid: 389
+    components:
+    - type: Transform
+      pos: 0.5,3.5
+      parent: 1
+    - type: FuelGenerator
+      targetPower: 12000
 - proto: PoweredDimSmallLight
   entities:
   - uid: 375
@@ -3277,7 +3277,7 @@ entities:
     - type: Transform
       pos: 0.5,7.5
       parent: 1
-- proto: ThrusterRogueStealth
+- proto: ThrusterRogue
   entities:
   - uid: 40
     components:
@@ -4067,7 +4067,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -0.5,4.5
       parent: 1
-- proto: WeaponTurretRAC30
+- proto: WeaponTurretFang
   entities:
   - uid: 554
     components:

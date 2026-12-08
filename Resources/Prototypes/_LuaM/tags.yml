@@ -21,6 +21,12 @@
   id: DatadiskEncrypted
 
 - type: Tag
+  id: MonolithicCrystalMediumCrafting
+
+- type: Tag
+  id: MonolithicCrystalLargeCrafting
+
+- type: Tag
   id: EnergySwordCrafting
 
 - type: Tag
@@ -209,3 +215,43 @@
 
 - type: Tag
   id: SinkWideElectronics
+
+# Ingredients of the trophy hardsuits
+- type: Tag
+  id: BioSuit
+
+- type: Tag
+  id: BlankMediPen
+
+- type: Tag
+  id: ChitinChunk
+
+- type: Tag
+  id: FoodMeatDragon
+
+- type: Tag
+  id: HardsuitChitin
+
+- type: Tag
+  id: HardsuitGoliath
+
+- type: Tag
+  id: HivelordRemains
+
+- type: Tag
+  id: ModsuitCoreStandard
+
+- type: Tag
+  id: OrganDermalArmor
+
+- type: Tag
+  id: OrganDragonHeart
+
+- type: Tag
+  id: OrganDragonLungs
+
+- type: Tag
+  id: OrganGoliathHeart
+
+- type: Tag
+  id: ResinJelly

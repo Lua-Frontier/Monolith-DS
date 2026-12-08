@@ -410,9 +410,17 @@
     powerUsePassive: 1500
     powerUseActive: 0
   - type: Actions
-  - type: ProjectileBatteryAmmoProvider
-    proto: 255mmBulletAPHE
-    fireCost: 6000
+  # LuaM-start: ProjectileBatteryAmmoProvider > BallisticAmmoProvider, takes the same shells as the Bofors. The battery stays for firing by signal
+  - type: BallisticAmmoProvider
+    infiniteUnspawned: true
+    whitelist:
+      tags:
+      - 255mmCartridge
+    capacity: 8
+    proto: 255mmCartridgeAPHE
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+  # LuaM-end
   - type: RadarBlip
     radarColor: "#FF0000"
     scale: 2.5

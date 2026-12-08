@@ -1,6 +1,6 @@
 ent-PulsedPlasma = PulsedPlasma
-ent-UllmanPulse = UllmanPulse
-ent-UllmanPulseHeavy = тяжёлый импульс Уллмана
+ent-UllmanPulse = импульс
+ent-UllmanPulseHeavy = тяжёлый импульс
 ent-RiflePulse = RiflePulse
 ent-BasicBallisticHitscan = { ent-BasicHitscan }
     .desc = { ent-BasicHitscan.desc }

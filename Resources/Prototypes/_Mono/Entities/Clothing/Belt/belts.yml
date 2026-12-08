@@ -242,10 +242,10 @@
   description: A paired sheath and holster, custom made for grand viziers of the PDV to carry the weapons of their office.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Belt/vizier_sheath.rsi
+    sprite: _LuaM/Clothing/Belt/vizier_sheath_pdv.rsi # LuaM: vizier_sheath.rsi > vizier_sheath_pdv.rsi, the CV-32 colours
     state: sheath
   - type: Clothing
-    sprite: _Mono/Clothing/Belt/vizier_sheath.rsi
+    sprite: _LuaM/Clothing/Belt/vizier_sheath_pdv.rsi # LuaM: vizier_sheath.rsi > vizier_sheath_pdv.rsi, the CV-32 colours
   - type: ContainerContainer
     containers:
       sheath: !type:ContainerSlot
@@ -276,7 +276,7 @@
         whitelist:
           tags:
           - Dragoon
-    sprite: _Mono/Clothing/Belt/vizier_sheath.rsi
+    sprite: _LuaM/Clothing/Belt/vizier_sheath_pdv.rsi # LuaM: vizier_sheath.rsi > vizier_sheath_pdv.rsi, the CV-32 colours
   - type: Appearance
   - type: Tag
     tags:

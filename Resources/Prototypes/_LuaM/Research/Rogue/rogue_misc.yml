@@ -12,3 +12,29 @@
   - RogueBasicEquipment
   - ArmorPlateStorage
   position: 5, 8
+
+- type: technology
+  id: RogueMagboots
+  name: research-technology-rogue-magboots
+  entityIcon: ClothingShoesBootsMagAdvPDV
+  discipline: RogueEquipment
+  tier: 2
+  cost: 20000
+  recipeUnlocks:
+  - ClothingShoesBootsMagAdvPDVRecipe
+  technologyPrerequisites:
+  - RogueBasicEquipment
+  position: 3, 7
+
+- type: technology
+  id: RogueJetpacks
+  name: research-technology-rogue-jetpacks
+  entityIcon: JetpackVoidPDV
+  discipline: RogueEquipment
+  tier: 2
+  cost: 20000
+  recipeUnlocks:
+  - JetpackVoidPDVRecipe
+  technologyPrerequisites:
+  - RogueBasicEquipment
+  position: 4, 8

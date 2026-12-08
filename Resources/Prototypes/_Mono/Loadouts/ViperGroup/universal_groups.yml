@@ -98,6 +98,9 @@
   maxLimit: 1
   loadouts:
   - MercenaryClothingBalaclavaSkiMaskBlack
+  - MercenaryClothingBalaclavaSkiMaskMouthBlack # LuaM # Balaclava
+  - MercenaryClothingBalaclavaClassicBlack # LuaM # Balaclava
+  - MercenaryClothingBalaclavaClassicMouthBlack # LuaM # Balaclava
 
 - type: loadoutGroup
   id: VGFace
@@ -105,15 +108,16 @@
   hidden: true # No point in showing this, it gets auto-selected.
   minLimit: 1
   loadouts:
-  - MercenaryClothingMaskGasSecurity
+  - ViperClothingMaskGas # LuaM: MercenaryClothingMaskGasSecurity > ViperClothingMaskGas
   fallbacks:
-  - MercenaryClothingMaskGasSecurity
+  - ViperClothingMaskGas # LuaM: MercenaryClothingMaskGasSecurity > ViperClothingMaskGas
 
 - type: loadoutGroup
   id: VGShoes
   name: loadout-group-contractor-shoes
   minLimit: 1
   loadouts:
+  - ViperClothingShoesMagViper # LuaM
   - MercenaryClothingShoesBootsJack
   - MercenaryClothingShoesBootsCombat
   - MercenaryClothingShoesMagSecurity

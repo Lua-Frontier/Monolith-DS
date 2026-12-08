@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._LuaM.Shuttles; // LuaM
 using Content.Client.Anomaly.Ui;
 using Content.Client.Overlays;
 using Content.Shared.IconSmoothing;
@@ -19,6 +20,7 @@ namespace Content.Client.IconSmoothing
     public sealed partial class IconSmoothSystem : EntitySystem
     {
         [Dependency] private SharedMapSystem _mapSystem = default!;
+        [Dependency] private WallStyleSystem _wallStyle = default!; // LuaM
 
         private readonly Queue<EntityUid> _dirtyEntities = new();
         private readonly Queue<EntityUid> _anchorChangedEntities = new();
@@ -195,6 +197,16 @@ namespace Content.Client.IconSmoothing
             }
         }
 
+        // LuaM-start
+        /// <summary>
+        ///     Recalculates the sprite of one entity on the next frame, without its neighbours.
+        /// </summary>
+        public void QueueUpdate(EntityUid uid)
+        {
+            _dirtyEntities.Enqueue(uid);
+        }
+        // LuaM-end
+
         private void DirtyEntities(AnchoredEntitiesEnumerator entities)
         {
             // Instead of doing HasComp -> Enqueue -> TryGetComp, we will just enqueue all entities. Generally when
@@ -230,6 +242,16 @@ namespace Content.Client.IconSmoothing
                 || !smooth.Enabled
                 || !smooth.Running)
             {
+                // LuaM-start: faction blast doors and directional windows, their sprite doesn't smooth
+                if (smooth is { Mode: IconSmoothingMode.NoSprite, Running: true }
+                    && smooth.UpdateGeneration != _generation
+                    && spriteQuery.TryGetComponent(uid, out var noSmoothSprite))
+                {
+                    smooth.UpdateGeneration = _generation;
+                    _wallStyle.UpdateWall((uid, noSmoothSprite), smooth, xformQuery.GetComponent(uid).GridUid);
+                }
+                // LuaM-end
+
                 if (smooth is { Enabled: true } &&
                     TryComp<SmoothEdgeComponent>(uid, out var edge) &&
                     xformQuery.TryGetComponent(uid, out xform))
@@ -283,6 +305,8 @@ namespace Content.Client.IconSmoothing
                     return;
                 }
             }
+
+            _wallStyle.UpdateWall(spriteEnt, smooth, gridEntity?.Owner); // LuaM: faction walls
 
             switch (smooth.Mode)
             {

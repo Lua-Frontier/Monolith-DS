@@ -2,13 +2,13 @@
   parent: [ClothingHeadHardsuitBase, BaseFactionGearPDVT2, ShowSecurityIcons, ClothingHeadSuitWithLightBase]
   id: ClothingHeadHelmetHardsuitPirateScaf
   name: PDV SCAF hardsuit helmet
-  description: An old SCAF suit painted in an PDV tan color scheme. Has been outfitted with a thermal pulse scanner.
+  description: An old SCAF suit painted in the black and red of the CV-32. Has been outfitted with a thermal pulse scanner. # LuaM: PDV tan > black and red
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Head/Hardsuits/scaf_pirate.rsi
+    sprite: _LuaM/Clothing/Head/Hardsuits/scaf_pirate.rsi # LuaM: _Mono/Clothing/Head/Hardsuits/scaf_pirate.rsi -> _LuaM/Clothing/Head/Hardsuits/scaf_pirate.rsi
   - type: Clothing
-    sprite: _Mono/Clothing/Head/Hardsuits/scaf_pirate.rsi
+    sprite: _LuaM/Clothing/Head/Hardsuits/scaf_pirate.rsi # LuaM: _Mono/Clothing/Head/Hardsuits/scaf_pirate.rsi -> _LuaM/Clothing/Head/Hardsuits/scaf_pirate.rsi
   - type: ThermalVision
     flashDurationMultiplier: 2
     pulseTime: 3

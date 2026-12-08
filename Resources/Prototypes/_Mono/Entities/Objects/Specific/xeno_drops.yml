@@ -34,6 +34,9 @@
         variation: 0.125
   - type: StaticPrice
     price: 500
+  - type: Tag # LuaM: ingredient of the chitinous hardsuit
+    tags:
+    - ResinJelly
 
 - type: entity # Note: TC worth 5x as much here than on wizden, like goob.
   parent: BaseItem
@@ -43,6 +46,9 @@
   components:
   - type: StaticPrice
     price: 2500
+  - type: Tag # LuaM: ingredient of the chitinous hardsuit
+    tags:
+    - ChitinChunk
   - type: Sprite
     sprite: _Mono/Objects/Specific/Xeno/xeno_materials.rsi 
     state: chitin-chunk

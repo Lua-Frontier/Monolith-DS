@@ -9,6 +9,15 @@
   # LuaM-start:
   - ArmorPlateStorageT4TSFRecipe
   - ClothingBackpackERTLeaderRecipe
+  - ClothingShoesBootsMagTSFRecipe
+  - ClothingShoesBootsMagAdvTSFRecipe
+  - JetpackTSFRecipe
+  - JetpackVoidTSFRecipe
+  - ClothingMaskGasTSFRecipe
+  - JawsOfLifeTSFRecipe
+  - PowerDrillTSFRecipe
+  - WelderExperimentalTSFRecipe
+  - ClothingShoesBootsSpeedTSFRecipe # the speed boots tech disk
   # LuaM-end
   - ClothingUniformTsfmcMoppTsf # LuaM
   - ClothingHandsGlovesMoppTsf # LuaM

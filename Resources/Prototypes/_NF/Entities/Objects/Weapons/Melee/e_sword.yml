@@ -67,3 +67,85 @@
     price: 200
   - type: MiningGatheringSoft
   - type: MiningGatheringHard
+
+# LuaM-start: TSF double energy sword progression
+- type: entity
+  name: TSF double-bladed energy sword
+  parent: [ BaseFactionGearTSFT2, EnergySwordDouble ]
+  id: EnergySwordNfsdDouble
+  description: A double-bladed energy sword issued to TSF personnel.
+  components:
+  - type: Construction
+    graph: EnergySwordDoubleTSF
+    node: start
+  - type: CompanyAccessReader # LuaM: TSF biocode
+    requiredCompanies:
+    - TSF
+    - TSFCivilian # LuaM: same TSF company set as the security uplink
+    - TSFHighComm # LuaM: same TSF company set as the security uplink
+    popupMessage: company-tsf-access-denied
+  - type: EnergySword
+    colorOptions:
+      - "#FFFFFF" # LuaM: white blades for the standard TSF double sword
+  - type: Tag  # Mono
+    tags:
+    - EnergySword
+
+- type: entity
+  name: reinforced TSF double-bladed energy sword
+  parent: EnergySwordNfsdDouble
+  id: EnergySwordNfsdDoubleReinforced
+  description: A TSF double-bladed energy sword reinforced with a medium monolithic crystal.
+  components:
+  - type: EnergySword
+    colorOptions:
+      - "#bfdaff" # LuaM: standard TSF energy sword color
+  - type: Reflect # LuaM: 55% projectile reflection chance
+    reflectProb: 0.4
+  - type: ItemToggleMeleeWeapon
+    activatedDamage:
+      types:
+        Slash: 50 # LuaM: +5 over the standard double energy sword
+        Heat: 5 # LuaM: added monolithic crystal damage
+        Structural: 150 # LuaM: +25 structural damage over the standard double sword
+  - type: Construction
+    graph: EnergySwordDoubleTSF
+    node: reinforced
+  - type: Tag  # Mono
+    tags:
+    - EnergySword
+
+- type: entity
+  name: awakened TSF double-bladed energy sword
+  parent: EnergySwordNfsdDoubleReinforced
+  id: EnergySwordNfsdDoubleAwakened
+  description: A TSF double-bladed energy sword awakened by a large monolithic crystal.
+  components:
+  - type: Construction
+    graph: EnergySwordDoubleTSF
+    node: awakened
+  - type: EnergySword
+    colorOptions:
+      - "#000000" # LuaM: black blades for the awakened sword
+  - type: MeleeWeapon
+    armorPenetration: 0.1 # LuaM: 10% armor penetration
+    heavyArmorPenetration: 0 # LuaM: click attacks only, matching Max-Tac blades
+  - type: ItemToggleMeleeWeapon # LuaM: +25 structural damage over the reinforced sword
+    activatedDamage:
+      types:
+        Slash: 50
+        Heat: 5
+        Structural: 175
+  - type: Reflect # LuaM: 60% projectile reflection chance
+    reflectProb: 0.4
+  - type: Blink # LuaM: teleport works only while the sword is inactive
+    disableWhenToggleActivated: true
+  - type: UseDelay # LuaM: required by Blink's cooldown
+    delay: 0.8
+    delays:
+      blink:
+        length: 3
+  - type: Tag
+    tags:
+    - EnergySword
+# LuaM-end

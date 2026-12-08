@@ -1,3 +1,27 @@
+# 40mm grenades of the PDV
+- type: latheRecipe
+  id: 40mmGrenadeFragmentationPDV
+  result: 40mmGrenadeFragmentation
+  categories:
+  - MiscAmmo
+  - Ammo
+  completetime: 3
+  materials:
+    Steel: 600
+    Plastic: 300
+    Gold: 100
+
+- type: latheRecipe
+  id: 40mmGrenadeBatonPDV
+  result: 40mmGrenadeBaton
+  categories:
+  - MiscAmmo
+  - Ammo
+  completetime: 3
+  materials:
+    Steel: 150
+    Plastic: 150
+
 - type: latheRecipe
   id: Magazine635x40mmCaselessBigRecipe
   result: Magazine635x40mmCaselessBig

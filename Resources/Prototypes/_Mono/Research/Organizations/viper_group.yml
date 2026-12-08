@@ -11,6 +11,11 @@
   - ClothingNeckViperGroupMantle
   - ClothingUniformJumpsuitViperGroupUniform
   - ClothingUniformJumpsuitViperGroupTurtleneck
+  # LuaM-start: the basic EVA gear
+  - ClothingShoesBootsMagViperRecipe
+  - JetpackViperRecipe
+  - ClothingMaskGasViperRecipe
+  # LuaM-end
   technologyPrerequisites:
   - UsspMediumGuns
   - UniversalMaterialResearchT1

@@ -39,3 +39,44 @@
   technologyPrerequisites:
   - Hypospray
   position: 11, 9
+
+- type: technology
+  id: TsfmcMagboots
+  name: research-technology-tsfmc-magboots
+  entityIcon: ClothingShoesBootsMagAdvTSF
+  discipline: TsfmcEquipment
+  tier: 2
+  cost: 20000
+  recipeUnlocks:
+  - ClothingShoesBootsMagAdvTSFRecipe
+  technologyPrerequisites:
+  - TsfmcBasicEquipment
+  position: 10, 7
+
+- type: technology
+  id: TsfmcJetpacks
+  name: research-technology-tsfmc-jetpacks
+  entityIcon: JetpackVoidTSF
+  discipline: TsfmcEquipment
+  tier: 2
+  cost: 20000
+  recipeUnlocks:
+  - JetpackVoidTSFRecipe
+  technologyPrerequisites:
+  - TsfmcBasicEquipment
+  position: 9, 8
+
+- type: technology
+  id: TsfmcTools
+  name: research-technology-tsfmc-tools
+  entityIcon: JawsOfLifeTSF
+  discipline: TsfmcEquipment
+  tier: 1
+  cost: 10000
+  recipeUnlocks:
+  - JawsOfLifeTSFRecipe
+  - PowerDrillTSFRecipe
+  - WelderExperimentalTSFRecipe
+  technologyPrerequisites:
+  - TsfForensics
+  position: 7, 8

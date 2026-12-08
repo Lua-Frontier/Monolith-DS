@@ -12,6 +12,15 @@
   - ClothingHeadHardsuitM92
   - ClothingHeadHardsuitM92x
   - ClothingOuterHardsuitM93
+  - ClothingShoesBootsMagColossusRecipe
+  - ClothingShoesBootsMagAdvColossusRecipe
+  - JetpackColossusRecipe
+  - JetpackVoidColossusRecipe
+  - ClothingMaskGasColossusRecipe
+  - JawsOfLifeColossusRecipe
+  - PowerDrillColossusRecipe
+  - WelderExperimentalColossusRecipe
+  - ClothingShoesBootsSpeedColossusRecipe # the speed boots tech disk
   - ArmorPlateStorageT3Recipe
   - ArmorPlateBlunt_Slash
   - ArmorPlatePierce

@@ -9,7 +9,7 @@
 - type: alert
   id: MagbootsNfsd
   icons:
-  - sprite: _NF/Clothing/Shoes/Boots/magboots-nfsd.rsi
+  - sprite: _LuaM/Clothing/Shoes/Boots/magboots-tsf.rsi # LuaM: _NF/Clothing/Shoes/Boots/magboots-nfsd.rsi > magboots-tsf.rsi, the TSFMC colours
     state: icon-on
   name: alerts-magboots-name
   description: alerts-magboots-desc

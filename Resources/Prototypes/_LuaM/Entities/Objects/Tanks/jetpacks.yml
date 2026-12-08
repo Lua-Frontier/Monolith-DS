@@ -84,3 +84,203 @@
       moles:
         Oxygen: 4.36
         Nitrogen: 16.42
+
+# PDV jetpacks in the colours of the CV-32 hardsuit.
+- type: entity
+  parent: JetpackBlue
+  id: JetpackPDV
+  name: PDV jetpack
+  description: A jetpack in the colours of the CV-32 hardsuit. It can hold 5 L of gas.
+  components:
+  - type: Item
+    sprite: _LuaM/Objects/Tanks/Jetpacks/pdv.rsi
+  - type: Sprite
+    sprite: _LuaM/Objects/Tanks/Jetpacks/pdv.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Tanks/Jetpacks/pdv.rsi
+
+- type: entity
+  parent: JetpackPDV
+  id: JetpackPDVFilled
+  suffix: Filled
+  components:
+  - type: GasTank
+    outputPressure: 42.6
+    air:
+      # 13 minutes of thrust, as the filled blue jetpack
+      volume: 5
+      temperature: 293.15
+      moles:
+        Oxygen: 1.025689525
+        Nitrogen: 1.025689525
+
+- type: entity
+  parent: JetpackVoid
+  id: JetpackVoidPDV
+  name: PDV heavy jetpack
+  description: A heavy jetpack with side tanks in the colours of the CV-32 hardsuit. It can hold 50 L of gas, like the void jetpack.
+  components:
+  - type: Item
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_pdv.rsi
+  - type: Sprite
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_pdv.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_pdv.rsi
+
+- type: entity
+  parent: JetpackVoidPDV
+  id: JetpackVoidPDVFilled
+  suffix: Filled
+  components:
+  - type: GasTank
+    outputPressure: 21.3
+    air:
+      # Filled like the void jetpack
+      volume: 50
+      temperature: 293.15
+      moles:
+        Oxygen: 4.36
+        Nitrogen: 16.42
+
+# TSFMC jetpacks in the colours of the M86 hardsuit.
+- type: entity
+  parent: JetpackVoid
+  id: JetpackVoidTSF
+  name: TSFMC heavy jetpack
+  description: A heavy jetpack with side tanks in the colours of the M86 hardsuit. It can hold 50 L of gas, like the void jetpack.
+  components:
+  - type: Item
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_tsf.rsi
+  - type: Sprite
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_tsf.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_tsf.rsi
+
+- type: entity
+  parent: JetpackVoidTSF
+  id: JetpackVoidTSFFilled
+  suffix: Filled
+  components:
+  - type: GasTank
+    outputPressure: 21.3
+    air:
+      # Filled like the void jetpack
+      volume: 50
+      temperature: 293.15
+      moles:
+        Oxygen: 4.36
+        Nitrogen: 16.42
+
+# Viper Group jetpacks in the colours of the MEDUSA hardsuit.
+- type: entity
+  parent: JetpackBlue
+  id: JetpackViper
+  name: Viper Group jetpack
+  description: A jetpack in the colours of the MEDUSA hardsuit. It can hold 5 L of gas.
+  components:
+  - type: Item
+    sprite: _LuaM/Objects/Tanks/Jetpacks/vg.rsi
+  - type: Sprite
+    sprite: _LuaM/Objects/Tanks/Jetpacks/vg.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Tanks/Jetpacks/vg.rsi
+
+- type: entity
+  parent: JetpackViper
+  id: JetpackViperFilled
+  suffix: Filled
+  components:
+  - type: GasTank
+    outputPressure: 42.6
+    air:
+      # 13 minutes of thrust, as the filled blue jetpack
+      volume: 5
+      temperature: 293.15
+      moles:
+        Oxygen: 1.025689525
+        Nitrogen: 1.025689525
+
+- type: entity
+  parent: JetpackVoid
+  id: JetpackVoidViper
+  name: Viper Group heavy jetpack
+  description: A heavy jetpack with side tanks in the colours of the MEDUSA hardsuit. It can hold 50 L of gas, like the void jetpack.
+  components:
+  - type: Item
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_vg.rsi
+  - type: Sprite
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_vg.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_vg.rsi
+
+- type: entity
+  parent: JetpackVoidViper
+  id: JetpackVoidViperFilled
+  suffix: Filled
+  components:
+  - type: GasTank
+    outputPressure: 21.3
+    air:
+      # Filled like the void jetpack
+      volume: 50
+      temperature: 293.15
+      moles:
+        Oxygen: 4.36
+        Nitrogen: 16.42
+
+# Colossus security jetpacks in the colours of the M92x hardsuit.
+- type: entity
+  parent: JetpackBlue
+  id: JetpackColossus
+  name: Colossus security jetpack
+  description: A jetpack in the colours of the M92x hardsuit. It can hold 5 L of gas.
+  components:
+  - type: Item
+    sprite: _LuaM/Objects/Tanks/Jetpacks/colossus.rsi
+  - type: Sprite
+    sprite: _LuaM/Objects/Tanks/Jetpacks/colossus.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Tanks/Jetpacks/colossus.rsi
+
+- type: entity
+  parent: JetpackColossus
+  id: JetpackColossusFilled
+  suffix: Filled
+  components:
+  - type: GasTank
+    outputPressure: 42.6
+    air:
+      # 13 minutes of thrust, as the filled blue jetpack
+      volume: 5
+      temperature: 293.15
+      moles:
+        Oxygen: 1.025689525
+        Nitrogen: 1.025689525
+
+- type: entity
+  parent: JetpackVoid
+  id: JetpackVoidColossus
+  name: Colossus security heavy jetpack
+  description: A heavy jetpack with side tanks in the colours of the M92x hardsuit. It can hold 50 L of gas, like the void jetpack.
+  components:
+  - type: Item
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_colossus.rsi
+  - type: Sprite
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_colossus.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Tanks/Jetpacks/void_colossus.rsi
+
+- type: entity
+  parent: JetpackVoidColossus
+  id: JetpackVoidColossusFilled
+  suffix: Filled
+  components:
+  - type: GasTank
+    outputPressure: 21.3
+    air:
+      # Filled like the void jetpack
+      volume: 50
+      temperature: 293.15
+      moles:
+        Oxygen: 4.36
+        Nitrogen: 16.42

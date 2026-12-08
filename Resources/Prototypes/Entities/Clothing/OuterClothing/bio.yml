@@ -19,6 +19,10 @@
         Slash: 0.9 # Mono
   - type: StaticPrice
     vendPrice: 400
+  - type: Tag # LuaM: ingredient of the chitinous hardsuit
+    tags:
+    - WhitelistChameleon
+    - BioSuit
 
 - type: entity
   parent: ClothingOuterBioGeneral

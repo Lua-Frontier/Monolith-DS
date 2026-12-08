@@ -707,16 +707,17 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: TimedDespawn
-    lifetime: 3.52 # LuaM: 5.15 > 3.52, same range at the faster muzzle speed
+    lifetime: 3.25 # LuaM: 5.15 > 3.25, same range at the faster muzzle speed
   - type: PointLight
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
   - type: Explosive
     explosionType: Default
-    totalIntensity: 600
-    intensitySlope: 12
-    maxIntensity: 16
+    # LuaM: all three x1.25 together, so the blast hits 25% harder over the same radius
+    totalIntensity: 750 # LuaM: 600 > 750
+    intensitySlope: 15 # LuaM: 12 > 15
+    maxIntensity: 20 # LuaM: 16 > 20
     maxTileBreak: 3
     tileBreakScale: 3
   - type: GatheringProjectile

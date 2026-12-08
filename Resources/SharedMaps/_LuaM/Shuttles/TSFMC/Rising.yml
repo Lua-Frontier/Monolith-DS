@@ -858,21 +858,11 @@ entities:
     - type: Transform
       pos: 5.5,11.5
       parent: 1
-    - type: DeviceLinkSource
-      linkedPorts:
-        98:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
   - uid: 654
     components:
     - type: Transform
       pos: -4.5,11.5
       parent: 1
-    - type: DeviceLinkSource
-      linkedPorts:
-        127:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: APCBasicTSF
   entities:
   - uid: 15
