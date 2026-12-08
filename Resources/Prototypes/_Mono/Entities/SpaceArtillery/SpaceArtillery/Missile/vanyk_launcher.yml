@@ -25,6 +25,7 @@
     range: 500
   - type: GunSignalControl
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashVanyk # LuaM
     fireRate: 0.8
     recoil: 5
     minAngle: 0

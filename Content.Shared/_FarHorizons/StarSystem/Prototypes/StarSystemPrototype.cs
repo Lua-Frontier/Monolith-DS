@@ -8,6 +8,7 @@ public sealed partial class StarSystemPrototype : IPrototype
     [IdDataField] public string ID { get; private set; } = default!;
     [DataField(required: true)] public ProtoId<StarTypePrototype> Star;
     [DataField] public ProtoId<StarSystemPrototype>? PlanetNetworkVariant; // LuaM
+    [DataField] public List<ProtoId<StarTypePrototype>> RandomStars = new(); // LuaM: one is picked per round instead of Star
     [DataField] public List<StarSystemPlanet> Planets = new();
     [DataField] public StarSystemAsteroidBelt? AsteroidBelt;
 }

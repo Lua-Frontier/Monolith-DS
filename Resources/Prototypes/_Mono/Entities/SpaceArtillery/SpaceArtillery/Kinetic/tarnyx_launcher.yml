@@ -32,6 +32,7 @@
     range: 500
   - type: GunSignalControl
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashTarnyx # LuaM
     fireRate: 0.1
     projectileSpeed: 500 # LuaM: 400 > 500
     shootThermalSignature: 8000000 # ~2.8km after firing - relatively low
@@ -89,6 +90,7 @@
     range: 500
   - type: GunSignalControl
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashTarnyx # LuaM
     fireRate: 0.1
     projectileSpeed: 500 # LuaM: 400 > 500
     shootThermalSignature: 8000000 # ~2.8km after firing - relatively low
@@ -138,6 +140,7 @@
     layers:
     - state: space_artillery
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashTarnyx # LuaM
     fireRate: 0.1 # 3.96 rpm > 4.5
   - type: BallisticAmmoProvider
     whitelist:

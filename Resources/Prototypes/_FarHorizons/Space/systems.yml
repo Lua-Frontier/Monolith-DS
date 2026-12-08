@@ -2,6 +2,13 @@
   id: SystemKyphrus
   planetNetworkVariant: WGSystemKyphrus # LuaM
   star: StarKyphrus
+  randomStars: # LuaM: any star but the red dwarf
+  - StarKyphrus
+  - TypeKStar
+  - TypeGStar
+  - TypeFStar
+  - TypeAStar
+  - TypeBStar
   planets:
     - planet: PlanetFervidus
       distance: 6200

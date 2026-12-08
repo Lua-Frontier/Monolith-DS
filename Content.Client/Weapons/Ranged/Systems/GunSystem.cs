@@ -413,7 +413,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
         var lifetime = 0.4f;
 
-        if (TryComp<TimedDespawnComponent>(gunUid, out var despawn))
+        if (TryComp<TimedDespawnComponent>(ent, out var despawn)) // LuaM: the flash fades over its own lifetime, was gunUid
         {
             lifetime = despawn.Lifetime;
         }

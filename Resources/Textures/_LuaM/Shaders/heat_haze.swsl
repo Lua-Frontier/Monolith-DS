@@ -1,0 +1,29 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D sceneTexture;
+uniform sampler2D maskTexture;
+uniform highp vec2 worldOrigin;
+uniform highp vec2 worldAxisX;
+uniform highp vec2 worldAxisY;
+uniform highp float amplitude;
+uniform highp float time;
+
+highp vec2 wobble(highp vec2 p) {
+    return vec2(zNoise(p), zNoise(p + vec2(17.3, 9.1))) - 0.5;
+}
+
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp float heat = clamp(texture2D(maskTexture, uv).r, 0.0, 1.0);
+    highp vec2 offset = vec2(0.0);
+    if (heat > 0.004) {
+        // -- Шум привязан к миру, а не к экрану: марево не плывёт вместе с камерой и поднимается вверх по экрану
+        highp vec2 world = worldOrigin + worldAxisX * FRAGCOORD.x + worldAxisY * FRAGCOORD.y;
+        highp vec2 up = normalize(worldAxisY);
+        highp vec2 n = wobble((world - up * time * 0.9) * 2.2);
+        n += wobble((world - up * time * 1.7) * 5.0 + vec2(3.7, -8.2)) * 0.5;
+        offset = n * amplitude * heat * SCREEN_PIXEL_SIZE * 2.0;
+    }
+    COLOR = zTextureSpec(sceneTexture, uv + offset);
+}

@@ -25,6 +25,7 @@
     range: 500
   - type: GunSignalControl
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashPaladin # LuaM
     damageModifier: 1 # LuaM: 0.8 > 1, full projectile damage
     selectedMode: Burst
     availableModes: Burst

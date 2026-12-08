@@ -68,6 +68,54 @@ public sealed class LuaMCVars
     public static readonly CVarDef<bool> LobbyBackgroundParallax =
         CVarDef.Create("luam.lobby_background_parallax", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
+    public static readonly CVarDef<bool> GlowEnabled =
+        CVarDef.Create("luam.glow", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<float> GlowIntensity =
+        CVarDef.Create("luam.glow_intensity", 1f, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> HeatHazeEnabled =
+        CVarDef.Create("luam.heat_haze", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> GlowStreaks =
+        CVarDef.Create("luam.glow_streaks", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> Shockwaves =
+        CVarDef.Create("luam.shockwaves", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> ProjectileTrails =
+        CVarDef.Create("luam.projectile_trails", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> SpeedBlur =
+        CVarDef.Create("luam.speed_blur", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> DamageAberration =
+        CVarDef.Create("luam.damage_aberration", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> FilmGrain =
+        CVarDef.Create("luam.film_grain", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> DustMotes =
+        CVarDef.Create("luam.dust_motes", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> EntityShadows =
+        CVarDef.Create("luam.entity_shadows", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> BloodEffects =
+        CVarDef.Create("luam.blood_effects", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> LaserEffects =
+        CVarDef.Create("luam.laser_effects", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> ThrusterEffects =
+        CVarDef.Create("luam.thruster_effects", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> HitFlash =
+        CVarDef.Create("luam.hit_flash", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> ShaderFire =
+        CVarDef.Create("luam.shader_fire", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
     // -- Спящие тела вне планет пропускают обработку жизни, когда рядом нет игроков (WGDormancySystem)
     public static readonly CVarDef<bool> OffPlanetDormancy =
         CVarDef.Create("luam.off_planet_dormancy", false, CVar.SERVERONLY);

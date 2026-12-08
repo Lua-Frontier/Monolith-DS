@@ -9,5 +9,6 @@ namespace Content.Shared._FarHorizons.StarSystem;
 public sealed partial class StarSystemMapComponent : Component
 {
     [DataField, ViewVariables, AutoNetworkedField] public ProtoId<StarSystemPrototype>? System;
+    [DataField, ViewVariables, AutoNetworkedField] public ProtoId<StarTypePrototype>? Star; // LuaM: round's star type, replaces the system's own
     [ViewVariables] public PlanetarySystem? StarSystem;
 }

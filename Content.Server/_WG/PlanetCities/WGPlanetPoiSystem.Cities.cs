@@ -621,9 +621,10 @@ public sealed partial class WGPlanetPoiSystem
         // The game map's station, without the z-level loader: its levels are already on the world's layers.
         var overrides = new ComponentRegistry();
         var zLevels = _factory.GetComponentName<CEStationZLevelsComponent>();
+        var luamJobs = _factory.GetComponentName<Content.Server.Station.Components.StationJobsComponent>(); // LuaM
         foreach (var (name, component) in config.StationComponentOverrides)
         {
-            if (name != zLevels)
+            if (name != zLevels && name != luamJobs) // LuaM: no spawn jobs on planets yet, the lobby hides a station without them
                 overrides.Add(name, component);
         }
 

@@ -1,12 +1,14 @@
 using System.Numerics;
 using Content.Client.Atmos.Components;
 using Content.Client.Atmos.EntitySystems;
+using Content.Shared._LuaM.CCVar; // LuaM
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.Prototypes;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
+using Robust.Shared.Configuration; // LuaM
 using Robust.Shared.Enums;
 using Robust.Shared.Graphics.RSI;
 using Robust.Shared.Map;
@@ -24,6 +26,8 @@ namespace Content.Client.Atmos.Overlays
         private readonly IEntityManager _entManager;
         private readonly SharedMapSystem _mapManager;
         private readonly SharedTransformSystem _xformSys;
+        private readonly IConfigurationManager _cfg = IoCManager.Resolve<IConfigurationManager>(); // LuaM
+        private readonly IEyeManager _eye = IoCManager.Resolve<IEyeManager>(); // LuaM
 
         public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities | OverlaySpace.WorldSpaceBelowWorld;
         private readonly ShaderInstance _shader;
@@ -163,7 +167,8 @@ namespace Content.Client.Atmos.Overlays
                 _shader,
                 overlayQuery,
                 xformQuery,
-                _xformSys);
+                _xformSys,
+                _cfg.GetCVar(LuaMCVars.ShaderFire) && args.Viewport.Eye == _eye.CurrentEye); // LuaM: FireOverlay draws only for the main eye
 
             var mapUid = _mapManager.GetMapOrInvalid(args.MapId);
 
@@ -186,7 +191,8 @@ namespace Content.Client.Atmos.Overlays
                         ShaderInstance shader,
                         EntityQuery<GasTileOverlayComponent> overlayQuery,
                         EntityQuery<TransformComponent> xformQuery,
-                        SharedTransformSystem xformSys) state) =>
+                        SharedTransformSystem xformSys,
+                        bool hideFire) state) =>
                 {
                     if (!state.overlayQuery.TryGetComponent(uid, out var comp) ||
                         !state.xformQuery.TryGetComponent(uid, out var gridXform))
@@ -229,6 +235,11 @@ namespace Content.Client.Atmos.Overlays
                             }
                         }
                     }
+
+                    // LuaM-start: with live fire on, Content.Client/_LuaM/Graphics/FireOverlay draws the flames instead
+                    if (state.hideFire)
+                        return true;
+                    // LuaM-end
 
                     // And again for fire, with the unshaded shader
                     state.drawHandle.UseShader(state.shader);

@@ -1,0 +1,41 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D sceneTexture;
+uniform sampler2D lightTexture;
+uniform sampler2D maskTexture;
+uniform highp vec2 sceneTexel;
+uniform highp float useLight;
+uniform highp float threshold;
+
+// -- Светится то, что ярче своего освещения (неосвещаемые слои: лампы, экраны, лазеры) или пересвечено лампой
+highp vec3 extract(highp vec2 uv) {
+    highp vec3 color = zTextureSpec(sceneTexture, uv).rgb;
+    highp float lum = zGrayscale(color);
+    highp float weight;
+    if (useLight > 0.5) {
+        highp float light = zGrayscale(texture2D(lightTexture, uv).rgb);
+        highp float emissive = clamp((lum - min(light, 1.0)) * 4.0, 0.0, 1.0);
+        highp float overexposed = clamp(light - 1.0, 0.0, 1.0);
+        weight = max(emissive, overexposed) * smoothstep(threshold * 0.35, threshold, lum);
+    } else {
+        weight = smoothstep(threshold, 1.0, lum);
+    }
+    highp float lit = clamp(texture2D(maskTexture, uv).r, 0.0, 1.0);
+    weight = max(weight, lit * smoothstep(0.12, 0.45, lum));
+    return color * weight;
+}
+
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec3 a = extract(uv + sceneTexel * vec2(-0.5, -0.5));
+    highp vec3 b = extract(uv + sceneTexel * vec2(0.5, -0.5));
+    highp vec3 c = extract(uv + sceneTexel * vec2(-0.5, 0.5));
+    highp vec3 d = extract(uv + sceneTexel * vec2(0.5, 0.5));
+    // -- Взвешивание Кариса: одиночные яркие пиксели не мерцают при движении камеры
+    highp float wa = 1.0 / (1.0 + zGrayscale(a));
+    highp float wb = 1.0 / (1.0 + zGrayscale(b));
+    highp float wc = 1.0 / (1.0 + zGrayscale(c));
+    highp float wd = 1.0 / (1.0 + zGrayscale(d));
+    COLOR = vec4((a * wa + b * wb + c * wc + d * wd) / (wa + wb + wc + wd), 1.0);
+}

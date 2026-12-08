@@ -9,13 +9,17 @@ public abstract partial class SharedStarSystemMapSystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _protoMan = default!;
 
-    public PlanetarySystem? BuildPlanetarySystem(ProtoId<StarSystemPrototype> id)
+    public PlanetarySystem? BuildPlanetarySystem(ProtoId<StarSystemPrototype> id, ProtoId<StarTypePrototype>? starOverride = null) // LuaM: starOverride
     {
         if (!_protoMan.TryIndex(id, out var proto) ||
             !_protoMan.TryIndex(proto.Star, out var starProto))
             return null;
 
-        var star = new Star(starProto, _protoMan);
+        // LuaM-start: the round's star type keeps the system star's name
+        var star = starOverride is { } overrideId && _protoMan.TryIndex(overrideId, out var overrideProto)
+            ? new Star(overrideProto, _protoMan) { Name = starProto.Name }
+            : new Star(starProto, _protoMan);
+        // LuaM-end
 
         var planets = new List<Planet>();
         foreach (var entry in proto.Planets)
@@ -33,4 +37,19 @@ public abstract partial class SharedStarSystemMapSystem : EntitySystem
 
         return new PlanetarySystem(star, planets, belt);
     }
+
+    // LuaM-start
+    /// <summary>The star type this round's map picked for the system, if any.</summary>
+    public ProtoId<StarTypePrototype>? StarOverride(ProtoId<StarSystemPrototype> system)
+    {
+        var query = AllEntityQuery<StarSystemMapComponent>();
+        while (query.MoveNext(out var map))
+        {
+            if (map.System == system && map.Star != null)
+                return map.Star;
+        }
+
+        return null;
+    }
+    // LuaM-end
 }

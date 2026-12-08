@@ -1,0 +1,233 @@
+using System.Numerics;
+using Content.Client.Atmos.Components;
+using Content.Client.Shuttles;
+using Content.Shared.Atmos;
+using Content.Shared.Atmos.Components;
+using Content.Shared.Atmos.EntitySystems;
+using Content.Shared.Explosion.Components;
+using Content.Shared.Shuttles.Components;
+using Robust.Client.Graphics;
+using Robust.Shared.Enums;
+using Robust.Shared.Graphics;
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
+
+namespace Content.Client._LuaM.Graphics;
+
+public sealed partial class HeatHazeOverlay : Overlay
+{
+    private const int MaxSources = 1024;
+    private const float TimePeriod = 600f;
+    private const float AmplitudeMeters = 0.09f;
+    private const float HotGasMin = 340f;
+    private const float HotGasMax = 900f;
+    private static readonly ProtoId<ShaderPrototype> SourceShader = "LuaMHeatHazeSource";
+    private static readonly ProtoId<ShaderPrototype> HazeShader = "LuaMHeatHaze";
+
+    [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private IEntityManager _entities = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+
+    private readonly SharedTransformSystem _transforms;
+    private readonly SharedMapSystem _maps;
+    private readonly SharedAppearanceSystem _appearance;
+    private readonly ShaderInstance _source;
+    private readonly ShaderInstance _haze;
+    private readonly List<HeatSource> _sources = new();
+    private List<Entity<MapGridComponent>> _grids = new();
+    private IRenderTexture? _mask;
+
+    public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
+    public override bool RequestScreenTexture => true;
+
+    public HeatHazeOverlay()
+    {
+        IoCManager.InjectDependencies(this);
+        _transforms = _entities.System<SharedTransformSystem>();
+        _maps = _entities.System<SharedMapSystem>();
+        _appearance = _entities.System<SharedAppearanceSystem>();
+        _source = _prototypes.Index(SourceShader).InstanceUnique();
+        _haze = _prototypes.Index(HazeShader).InstanceUnique();
+        ZIndex = 1000;
+    }
+
+    protected override bool BeforeDraw(in OverlayDrawArgs args)
+    {
+        _sources.Clear();
+        if (args.Viewport.Eye == null || args.Viewport.Eye != _eye.CurrentEye)
+            return false;
+
+        var bounds = args.WorldAABB.Enlarged(2f);
+        CollectGas(args.MapId, args.WorldBounds, bounds);
+        CollectThrusters(args.MapId, bounds);
+        CollectBurning(args.MapId, bounds);
+        CollectExplosions(args.MapId, bounds);
+        return _sources.Count > 0;
+    }
+
+    protected override void Draw(in OverlayDrawArgs args)
+    {
+        if (ScreenTexture == null)
+            return;
+
+        var viewport = args.Viewport;
+        var maskSize = Vector2i.ComponentMax(viewport.Size / 2, Vector2i.One);
+        if (_mask == null || _mask.Size != maskSize)
+        {
+            _mask?.Dispose();
+            _mask = _clyde.CreateRenderTarget(maskSize,
+                new RenderTargetFormatParameters(RenderTargetColorFormat.R8),
+                new TextureSampleParameters { Filter = true },
+                "luam-heat-haze-mask");
+        }
+
+        var worldToLocal = viewport.GetWorldToLocalMatrix();
+        var worldToMask = worldToLocal * Matrix3x2.CreateScale(0.5f);
+        var world = args.WorldHandle;
+        world.RenderInRenderTarget(_mask, () =>
+        {
+            world.SetTransform(worldToMask);
+            world.UseShader(_source);
+            foreach (var source in _sources)
+            {
+                var strength = Math.Clamp(source.Strength, 0f, 1f);
+                world.DrawTextureRect(Texture.White,
+                    Box2.CenteredAround(source.Center, new Vector2(source.Radius * 2f)),
+                    new Color(strength, strength, strength));
+            }
+            world.UseShader(null);
+            world.SetTransform(Matrix3x2.Identity);
+        }, Color.Black);
+
+        var mapping = ScreenWorldMapping.From(viewport);
+        _haze.SetParameter("sceneTexture", ScreenTexture);
+        _haze.SetParameter("maskTexture", _mask.Texture);
+        mapping.Apply(_haze);
+        _haze.SetParameter("amplitude", AmplitudeMeters * mapping.PixelsPerMeter);
+        _haze.SetParameter("time", (float) (_timing.RealTime.TotalSeconds % TimePeriod));
+        world.UseShader(_haze);
+        world.DrawRect(args.WorldBounds, Color.White);
+        world.UseShader(null);
+    }
+
+    private void Add(Vector2 center, float radius, float strength)
+    {
+        if (_sources.Count < MaxSources && strength > 0.02f)
+            _sources.Add(new HeatSource(center, radius, strength));
+    }
+
+    private void CollectGas(MapId mapId, Box2Rotated worldBounds, Box2 bounds)
+    {
+        _grids.Clear();
+        _maps.FindGridsIntersecting(mapId, bounds, ref _grids);
+        foreach (var grid in _grids)
+        {
+            if (!_entities.TryGetComponent(grid.Owner, out GasTileOverlayComponent? gas))
+                continue;
+
+            var matrix = _transforms.GetWorldMatrix(grid.Owner);
+            var local = _transforms.GetInvWorldMatrix(grid.Owner).TransformBox(worldBounds).Enlarged(2f);
+            var tileSize = grid.Comp.TileSize;
+            var chunkSpan = SharedGasTileOverlaySystem.ChunkSize * tileSize;
+            foreach (var chunk in gas.Chunks.Values)
+            {
+                var chunkOrigin = (Vector2) chunk.Origin * tileSize;
+                if (!local.Intersects(new Box2(chunkOrigin, chunkOrigin + new Vector2(chunkSpan))))
+                    continue;
+
+                var tiles = new GasChunkEnumerator(chunk);
+                while (tiles.MoveNext(out var data))
+                {
+                    var heat = TileHeat(data);
+                    if (heat <= 0f)
+                        continue;
+
+                    var center = chunkOrigin + (new Vector2(tiles.X, tiles.Y) + new Vector2(0.5f)) * tileSize;
+                    Add(Vector2.Transform(center, matrix), tileSize * 1.2f, heat);
+                }
+            }
+        }
+    }
+
+    private static float TileHeat(in SharedGasTileOverlaySystem.GasOverlayData data)
+    {
+        var fire = data.FireState > 0 ? 0.7f + 0.1f * data.FireState : 0f;
+        var temperature = data.ByteGasTemperature.Value;
+        if (temperature > ThermalByte.TempResolution)
+            return fire;
+
+        var kelvin = temperature * ThermalByte.TempDegreeResolution;
+        var hot = Math.Clamp((kelvin - HotGasMin) / (HotGasMax - HotGasMin), 0f, 1f) * 0.8f;
+        return MathF.Max(fire, hot);
+    }
+
+    private void CollectThrusters(MapId mapId, Box2 bounds)
+    {
+        var query = _entities.EntityQueryEnumerator<ThrusterComponent, AppearanceComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var appearance, out var xform))
+        {
+            if (xform.MapID != mapId
+                || !_appearance.TryGetData<bool>(uid, ThrusterVisualState.State, out var on, appearance) || !on
+                || !_appearance.TryGetData<bool>(uid, ThrusterVisualState.Thrusting, out var thrusting, appearance) || !thrusting)
+                continue;
+
+            var (position, rotation) = _transforms.GetWorldPositionRotation(xform);
+            if (!bounds.Contains(position))
+                continue;
+
+            // -- Сопло дует в локальный +Y: там же зона ожога из ThrusterComponent.BurnPoly
+            Add(position + rotation.RotateVec(new Vector2(0f, 1.1f)), 1.3f, 0.8f);
+        }
+    }
+
+    private void CollectBurning(MapId mapId, Box2 bounds)
+    {
+        var query = _entities.EntityQueryEnumerator<FireVisualsComponent, AppearanceComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var appearance, out var xform))
+        {
+            if (xform.MapID != mapId
+                || !_appearance.TryGetData<bool>(uid, FireVisuals.OnFire, out var onFire, appearance) || !onFire)
+                continue;
+
+            var position = _transforms.GetWorldPosition(xform);
+            if (!bounds.Contains(position))
+                continue;
+
+            _appearance.TryGetData<float>(uid, FireVisuals.FireStacks, out var stacks, appearance);
+            Add(position, 1f, 0.5f + 0.5f * Math.Clamp(stacks / 5f, 0f, 1f));
+        }
+    }
+
+    private void CollectExplosions(MapId mapId, Box2 bounds)
+    {
+        var query = _entities.EntityQueryEnumerator<ExplosionVisualsComponent, AppearanceComponent>();
+        while (query.MoveNext(out var uid, out var visuals, out var appearance))
+        {
+            if (visuals.Epicenter.MapId != mapId
+                || !_appearance.TryGetData<int>(uid, ExplosionAppearanceData.Progress, out var progress, appearance))
+                continue;
+
+            var radius = progress + 2.5f;
+            var center = visuals.Epicenter.Position;
+            if (!bounds.Enlarged(radius).Contains(center))
+                continue;
+
+            Add(center, radius, 1f);
+        }
+    }
+
+    protected override void DisposeBehavior()
+    {
+        _mask?.Dispose();
+        _mask = null;
+        _source.Dispose();
+        _haze.Dispose();
+        base.DisposeBehavior();
+    }
+
+    private readonly record struct HeatSource(Vector2 Center, float Radius, float Strength);
+}

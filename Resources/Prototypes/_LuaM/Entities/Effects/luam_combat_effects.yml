@@ -1,0 +1,48 @@
+# -- Брызги крови от попадания и пятна на стенах (по мотивам Wolfgate G1). Графика серая, клиент красит её в цвет крови жертвы
+
+- type: entity
+  id: LuaMBloodSpray
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: LuaMBloodSpray
+  - type: TimedDespawn
+    lifetime: 0.5
+  - type: Sprite
+    drawdepth: Effects
+    noRot: false
+    sprite: _LuaM/Effects/blood_splatter.rsi
+    state: hitsplatter1_free
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: LuaMBloodSplatWall
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: LuaMBloodSplat
+  - type: TimedDespawn
+    lifetime: 600
+  - type: Sprite
+    drawdepth: WallTops
+    noRot: false
+    sprite: _LuaM/Effects/blood_splatter.rsi
+    state: splatter1
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  id: LuaMLaserImpactFlash
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: PointLight
+    radius: 1.8
+    energy: 2.5
+    softness: 1
+    castShadows: false
+    netsync: false
+  - type: LightFade
+    duration: 0.25
+  - type: TimedDespawn
+    lifetime: 0.3

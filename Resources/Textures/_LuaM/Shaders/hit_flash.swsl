@@ -1,0 +1,8 @@
+light_mode unshaded;
+blend_mode add;
+
+// -- Силуэт вспышки: форма из альфы, чуть деталей из самого спрайта
+void fragment() {
+    highp vec4 tex = zTexture(UV);
+    COLOR = vec4(mix(vec3(1.0), tex.rgb, 0.25), tex.a);
+}
