@@ -1,0 +1,35 @@
+- type: vessel
+  id: burlak
+  parent: BaseVessel
+  name: vessel-burlak-name
+  description: vessel-burlak-desc
+  price: 91000
+  category: Medium
+  group: Shipyard
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/Civilian/burlak.yml
+  guidebookPage: null
+  class:
+  - Pursuit
+  - Cargo
+  - Engineering
+  - Civilian
+  engine:
+  - Plasma
+
+- type: gameMap
+  id: burlak
+  mapName: 'Burlak'
+  mapPath: /SharedMaps/_LuaM/Shuttles/Civilian/burlak.yml
+  minPlayers: 0
+  stations:
+    burlak:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Burlak CIV{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          Contractor: [ 0, 0 ]

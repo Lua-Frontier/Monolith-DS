@@ -1,0 +1,36 @@
+- type: vessel
+  id: dovakin
+  parent: BaseVessel
+  name: vessel-dovakin-name
+  description: vessel-dovakin-desc
+  price: 180000
+  category: Large
+  group: Expedition
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/Expedition/dovakin.yml
+  guidebookPage: null
+  class:
+  - Expedition
+  - Cargo
+  - Brawler
+  engine:
+  - Bananium
+
+- type: gameMap
+  id: dovakin
+  mapName: 'EXP-Dovakin'
+  mapPath: /SharedMaps/_LuaM/Shuttles/Expedition/dovakin.yml
+  minPlayers: 0
+  stations:
+    dovakin:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Довакин EXP{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          Contractor: [ 0, 0 ]
+          Pilot: [ 0, 0 ]
+          Mercenary: [ 0, 0 ]

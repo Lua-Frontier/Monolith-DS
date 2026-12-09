@@ -1,0 +1,33 @@
+- type: vessel
+  id: saki_maki
+  parent: BaseVessel
+  name: vessel-saki-maki-name
+  description: vessel-saki-maki-desc
+  price: 58000
+  category: Small
+  group: Mieyo
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/MMC/saki_maki.yml
+  guidebookPage: null
+  class:
+  - Salvage
+  - Cargo
+  engine:
+  - Uranium
+
+- type: gameMap
+  id: saki_maki
+  mapName: 'MMC-MNV Саки-Маки'
+  mapPath: /SharedMaps/_LuaM/Shuttles/MMC/saki_maki.yml
+  minPlayers: 0
+  stations:
+    saki_maki:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Саки-Маки MMNV{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          MMCEmployee: [ 0, 0 ]
