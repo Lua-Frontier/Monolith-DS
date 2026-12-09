@@ -337,6 +337,6 @@
   components:
   - type: InstantAction
     useDelay: 1
-    icon: /Textures/Interface/VerbIcons/unlock.svg.192dpi.png
-    iconOn: /Textures/Interface/VerbIcons/lock.svg.192dpi.png
+    icon: { sprite: Interface/Actions/actions_ai.rsi, state: unbolt_door }
+    iconOn: { sprite: Interface/Actions/actions_ai.rsi, state: bolt_door }
     event: !type:VehicleLockActionEvent

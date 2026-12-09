@@ -27,6 +27,8 @@ public sealed class StyleBoxHazard : StyleBox
         box = new UIBox2(MathF.Round(box.Left), MathF.Round(box.Top), MathF.Round(box.Right), MathF.Round(box.Bottom));
         var px = MathF.Max(1, MathF.Round(uiScale));
         var band = MathF.Round(Band * uiScale);
+        if (box.Width < 2 * px || box.Height < 2 * band)
+            return;
 
         handle.DrawRect(box, GapColor);
         var face = new UIBox2(box.Left + px, box.Top + band, box.Right - px, box.Bottom - band);

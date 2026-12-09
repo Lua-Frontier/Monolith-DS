@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared.Buckle.Components;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Mobs.Components;
@@ -79,6 +80,7 @@ public sealed partial class EntityShadowOverlay : Overlay
     private readonly Dictionary<EntityUid, MobShadow> _shadows = new();
     private readonly Stack<MobShadow> _pool = new();
     private readonly HashSet<Entity<MobStateComponent>> _mobs = new();
+    private readonly List<(float Distance, EntityUid Uid)> _ordered = new();
     private readonly HashSet<Entity<SharedPointLightComponent, TransformComponent>> _lights = new();
     private readonly List<LampCandidate> _candidates = new();
     private readonly List<EntityUid> _expired = new();
@@ -173,6 +175,11 @@ public sealed partial class EntityShadowOverlay : Overlay
                 ReleaseCell(shadow);
                 continue;
             }
+
+            // -- Лампы запомнены в координатах грида: летящий или поворачивающий шаттл уносит их вместе с существом
+            shadow.GridToWorld = shadow.Grid is { } shadowGrid && _entities.TryGetComponent(shadowGrid, out TransformComponent? shadowGridXform)
+                ? _transforms.GetWorldMatrix(shadowGridXform)
+                : Matrix3x2.Identity;
 
             var lit = false;
             for (var i = shadow.Casts.Count - 1; i >= 0; i--)
@@ -288,9 +295,12 @@ public sealed partial class EntityShadowOverlay : Overlay
                     continue;
                 }
 
-                // -- Ось «вверх» спрайта ложится вдоль тени, ширина остаётся; ориентация как у стоящего спрайта
+                // -- Ось «вверх» спрайта ложится вдоль тени, а поперечная остаётся близкой к экранной «вправо»: тень скошена, а не
+                // -- повёрнута, поэтому упавшая вниз тень не зеркалится. Небольшая добавка поперёк не даёт боковой тени сплющиться в линию
                 var stretch = length / item.Height;
-                var across = new Vector2(direction.Y, -direction.X);
+                var across = screenRight - direction * (Vector2.Dot(screenRight, direction) * 0.75f)
+                    + new Vector2(-direction.Y, direction.X) * 0.25f;
+                across = across.LengthSquared() > 0.0001f ? Vector2.Normalize(across) : screenRight;
                 world.SetTransform(new Matrix3x2(
                     across.X, across.Y,
                     direction.X * stretch, direction.Y * stretch,
@@ -337,7 +347,7 @@ public sealed partial class EntityShadowOverlay : Overlay
         }
         else
         {
-            var away = feet - cast.Position;
+            var away = feet - Vector2.Transform(cast.Position, shadow.GridToWorld);
             var distance = away.Length();
             if (distance < 0.01f)
             {
@@ -389,13 +399,19 @@ public sealed partial class EntityShadowOverlay : Overlay
         var ambient = Color.FromSrgb(_clyde.GetClearColor(mapUid));
         var outdoorAmbient = 0.2126f * ambient.R + 0.7152f * ambient.G + 0.0722f * ambient.B;
 
-        var count = 0;
+        // -- Ближние к камере существа первыми: при толпе больше MaxMobs тени не скачут между случайными наборами
+        var center = bounds.Center;
+        _ordered.Clear();
         foreach (var mob in _mobs)
+            _ordered.Add(((_transforms.GetWorldPosition(mob.Owner) - center).LengthSquared(), mob.Owner));
+        _ordered.Sort(static (a, b) => a.Distance.CompareTo(b.Distance));
+
+        var count = 0;
+        foreach (var (_, uid) in _ordered)
         {
             if (count >= MaxMobs)
                 break;
 
-            var uid = mob.Owner;
             if (!_entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.Visible || sprite.ContainerOccluded)
                 continue;
 
@@ -424,9 +440,28 @@ public sealed partial class EntityShadowOverlay : Overlay
             // -- Лампы и лучи пересчитываются, только если существо сдвинулось или прошло полсекунды;
             // -- направление тени всё равно считается каждый кадр от запомненной позиции лампы
             var position = _transforms.GetWorldPosition(xform);
+            var toGrid = xform.GridUid is { } probeGrid ? _transforms.GetInvWorldMatrix(probeGrid) : Matrix3x2.Identity;
+            var probe = Vector2.Transform(position, toGrid);
             var checkLamps = now >= shadow.NextLampCheck
-                || (position - shadow.LampProbe).LengthSquared() > LampCheckMoveSquared
+                || (probe - shadow.LampProbe).LengthSquared() > LampCheckMoveSquared
+                || xform.GridUid != shadow.Grid
                 || indoors != shadow.Indoors;
+
+            // -- Перешло на другой грид: гаснущие тени старых ламп переводим в его координаты, чтобы они не прыгнули
+            if (xform.GridUid != shadow.Grid)
+            {
+                var oldToWorld = shadow.Grid is { } oldGrid && _entities.TryGetComponent(oldGrid, out TransformComponent? oldGridXform)
+                    ? _transforms.GetWorldMatrix(oldGridXform)
+                    : Matrix3x2.Identity;
+                var oldToNew = oldToWorld * toGrid;
+                for (var i = 0; i < shadow.Casts.Count; i++)
+                {
+                    var cast = shadow.Casts[i];
+                    cast.Position = Vector2.Transform(cast.Position, oldToNew);
+                    shadow.Casts[i] = cast;
+                }
+            }
+
             for (var i = 0; i < shadow.Casts.Count; i++)
             {
                 var cast = shadow.Casts[i];
@@ -452,7 +487,8 @@ public sealed partial class EntityShadowOverlay : Overlay
 
             // -- Разброс по uid, чтобы проверки разных существ не совпадали в одном кадре
             shadow.NextLampCheck = now + LampCheckInterval * (0.75f + (uid.Id % 8) / 16f);
-            shadow.LampProbe = position;
+            shadow.LampProbe = probe;
+            shadow.Grid = xform.GridUid;
             shadow.Indoors = indoors;
             FindLamps(uid, mapId, position, shadow);
             var sum = 0f;
@@ -465,7 +501,7 @@ public sealed partial class EntityShadowOverlay : Overlay
                 SetCast(shadow, new Cast
                 {
                     Source = lamp.Uid,
-                    Position = lamp.Position,
+                    Position = Vector2.Transform(lamp.Position, toGrid),
                     Target = LampAlpha * lamp.Weight / share,
                 });
             }
@@ -510,8 +546,8 @@ public sealed partial class EntityShadowOverlay : Overlay
         if (xform.GridUid is not { } gridUid || !_entities.TryGetComponent(gridUid, out MapGridComponent? grid))
             return false;
 
-        // -- Несомое тело привязано к несущему: своей тени на полу у него нет
-        if (xform.ParentUid != gridUid && xform.ParentUid != xform.MapUid)
+        // -- Несомое тело привязано к несущему: своей тени на полу у него нет. Пристёгнутое к стулу или кровати — привязано к ним, тень остаётся
+        if (xform.ParentUid != gridUid && xform.ParentUid != xform.MapUid && !_entities.HasComponent<StrapComponent>(xform.ParentUid))
             return false;
 
         var coordinates = _transforms.WithEntityId(xform.Coordinates, gridUid);
@@ -546,7 +582,8 @@ public sealed partial class EntityShadowOverlay : Overlay
             var weight = falloff * falloff * Math.Clamp(light.Energy, 0f, 3f);
             if (weight > 0.01f)
             {
-                var rank = HasCast(shadow, uid) ? weight * LampStickiness : weight;
+                // -- Свет без теней лучом не проверяется, поэтому уступает настоящим лампам место в тройке
+                var rank = (HasCast(shadow, uid) ? weight * LampStickiness : weight) * (light.CastShadows ? 1f : 0.6f);
                 _candidates.Add(new LampCandidate(uid, lightPosition, weight, rank, light.CastShadows));
             }
         }
@@ -650,6 +687,8 @@ public sealed partial class EntityShadowOverlay : Overlay
         public bool Seen;
         public bool Indoors;
         public Vector2 LampProbe;
+        public Matrix3x2 GridToWorld = Matrix3x2.Identity;
+        public EntityUid? Grid;
         public float NextLampCheck;
         public int Cell = -1;
     }

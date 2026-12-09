@@ -425,7 +425,7 @@
   - type: TriggerOnSpawn
     timerOnly: true
   - type: TimedDespawn
-    lifetime: 1
+    lifetime: 1.2 # LuaM: 1 > 1.2
   - type: OnUseTimerTrigger
     delay: 1
     examinable: false
@@ -939,9 +939,9 @@
   - type: TriggerOnSpawn
     timerOnly: true
   - type: TimedDespawn
-    lifetime: 0.79 # LuaM: 1 > 0.79, same range at the faster muzzle speed
+    lifetime: 1 # LuaM: 0.79 > 1
   - type: OnUseTimerTrigger
-    delay: 1
+    delay: 0.79 # LuaM: 1 > 0.79, same range at the faster muzzle speed
     examinable: false
   - type: ProjectileGrenade
     fillPrototype: NavalMine255mm

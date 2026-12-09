@@ -290,6 +290,15 @@ public sealed partial class RadarBlipSystem : EntitySystem
             if (!hitscan.Enabled)
                 continue;
 
+            // LuaM-start: follow the firing grid, the beam was fired from a ship that kept moving
+            if (hitscan.OriginGrid is { } originGrid && TryComp(originGrid, out TransformComponent? originXform))
+            {
+                var fromGrid = _xform.GetWorldMatrix(originXform);
+                hitscan.StartPosition = Vector2.Transform(hitscan.LocalStart, fromGrid);
+                hitscan.EndPosition = Vector2.Transform(hitscan.LocalEnd, fromGrid);
+            }
+            // LuaM-end
+
             // LuaM: skip only when both ends are out of range (the old check sent far-away shots and dropped ones fired into range from outside)
             if (!NearAnySources(hitscan.StartPosition, _tempSourcePositions, component.MaxRange) && !NearAnySources(hitscan.EndPosition, _tempSourcePositions, component.MaxRange))
                 continue;

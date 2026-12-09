@@ -275,7 +275,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBed
+  id: DecorBuildBed
   start: start
   graph:
   - node: start
@@ -286,7 +286,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreBed
+    entity: DecorBed
     edges:
     - to: start
       completed:
@@ -299,7 +299,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBedPadded
+  id: DecorBuildBedPadded
   start: start
   graph:
   - node: start
@@ -310,7 +310,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreBedPadded
+    entity: BedPadded
     edges:
     - to: start
       completed:
@@ -323,12 +323,12 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBedPod
+  id: DecorBuildBedPod
   start: start
   graph:
   - node: start
   - node: built
-    entity: VoreBedPod
+    entity: BedPod
     edges:
     - to: start
       completed:
@@ -383,24 +383,6 @@
   - node: start
   - node: built
     entity: CitBedBadhaybed
-    edges:
-    - to: start
-      completed:
-      - !type:SpawnPrototype
-        prototype: MaterialCloth1
-        amount: 2
-      - !type:DeleteEntity {}
-      steps:
-      - tool: Screwing
-        doAfter: 2
-
-- type: constructionGraph
-  id: DecorBuildNovaBedBdsmBed
-  start: start
-  graph:
-  - node: start
-  - node: built
-    entity: NovaBedBdsmBed
     edges:
     - to: start
       completed:

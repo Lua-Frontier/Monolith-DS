@@ -692,7 +692,7 @@
 
 - type: entity
   parent: ChairBase
-  id: VoreBayComfyCaptain
+  id: BayComfyCaptain
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/office_chairs.rsi
@@ -709,5 +709,5 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreBayComfyCaptain
+    graph: DecorBuildBayComfyCaptain
     node: built

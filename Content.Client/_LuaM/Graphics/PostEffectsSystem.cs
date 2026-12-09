@@ -1,5 +1,6 @@
 using System.Numerics;
-using Content.Client.Effects;
+using Content.Shared._Mono.ShipGuns;
+using Content.Shared._NF.Emp.Components;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared.CCVar;
 using Content.Shared.Damage;
@@ -13,6 +14,7 @@ using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Client._LuaM.Graphics;
@@ -20,14 +22,17 @@ namespace Content.Client._LuaM.Graphics;
 // -- Каждый эффект — отдельный оверлей на своей галочке: выключенный не создаётся и ничего не стоит
 public sealed partial class PostEffectsSystem : EntitySystem
 {
-    private static readonly EntProtoId EmpPulse = "EffectEmpPulse";
     private static readonly EntProtoId LaserFlash = "LuaMLaserImpactFlash";
+    private static readonly EntProtoId LaserMuzzleFlash = "LuaMLaserMuzzleFlash";
+    private const float ShipGunMuzzleReach = 3f;
+    private static readonly TimeSpan MuzzleFlashInterval = TimeSpan.FromSeconds(0.1);
     private const float EmpRange = 4f;
     private const float MinDamagePulse = 2f;
     private const float FullDamagePulse = 25f;
 
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IOverlayManager _overlays = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
@@ -48,6 +53,9 @@ public sealed partial class PostEffectsSystem : EntitySystem
     private FireOverlay? _fire;
 
     private readonly HashSet<EntityUid> _impactHits = new();
+    private readonly HashSet<Entity<ShipGunTypeComponent>> _muzzleGuns = new();
+    private readonly Dictionary<EntityUid, TimeSpan> _nextMuzzleFlash = new();
+    private readonly List<EntityUid> _expiredMuzzles = new();
     private EntityUid? _damageOwner;
     private FixedPoint2 _lastDamage;
 
@@ -70,7 +78,7 @@ public sealed partial class PostEffectsSystem : EntitySystem
         Subs.CVar(_cfg, LuaMCVars.HitFlash, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.ShaderFire, _ => UpdateOverlays());
         Subs.CVar(_cfg, CCVars.ReducedMotion, _ => UpdateOverlays());
-        SubscribeLocalEvent<EffectVisualsComponent, ComponentStartup>(OnEffectStartup);
+        SubscribeLocalEvent<EmpBlastComponent, ComponentInit>(OnEmpBlastInit); // Startup занят общей EmpBlastSystem
         SubscribeNetworkEvent<SharedGunSystem.HitscanEvent>(OnHitscan);
         UpdateOverlays();
     }
@@ -194,14 +202,15 @@ public sealed partial class PostEffectsSystem : EntitySystem
             film.Pulse(0.35f + 0.65f * Math.Clamp(taken / FullDamagePulse, 0f, 1f));
     }
 
-    private void OnEffectStartup(Entity<EffectVisualsComponent> ent, ref ComponentStartup args)
+    // -- ЭМИ спавнит EffectEmpBlast (у Луа — свой вариант), оба с EmpBlastComponent; вспышка, если камера в зоне удара
+    private void OnEmpBlastInit(Entity<EmpBlastComponent> ent, ref ComponentInit args)
     {
-        if (_film is not { Aberration: true } film || MetaData(ent).EntityPrototype?.ID != EmpPulse.Id)
+        if (_film is not { Aberration: true } film)
             return;
 
         var eye = _eye.CurrentEye.Position;
         var position = _transforms.GetMapCoordinates(ent);
-        if (position.MapId == eye.MapId && (position.Position - eye.Position).Length() <= EmpRange)
+        if (position.MapId == eye.MapId && (position.Position - eye.Position).Length() <= ent.Comp.VisualRange + EmpRange)
             film.Pulse(1f);
     }
 
@@ -227,9 +236,58 @@ public sealed partial class PostEffectsSystem : EntitySystem
 
             if (state.Contains("impact"))
                 OnLaserImpact(position, direction, color);
-            else if (!state.Contains("muzzle") && distance > 0.01f)
-                _lasers.AddBeam(position.MapId, position.Position - direction * distance / 2f, position.Position + direction * distance / 2f, color);
+            else if (state.Contains("muzzle"))
+                OnLaserMuzzle(coordinates, position, color);
+            else if (distance > 0.01f)
+            {
+                var local = angle.ToVec() * distance / 2f;
+                _lasers.AddBeam(coordinates.EntityId, coordinates.Position - local, coordinates.Position + local, color);
+            }
         }
+    }
+
+    // -- Корабельная лазерная турель подсвечивает ствол при выстреле. Ручные лазеры не трогаем: рядом с дулом ищем саму энергетическую турель.
+    // -- Скорострельные стреляют чаще, чем гаснет вспышка: одной вспышки на турель за MuzzleFlashInterval хватает
+    private void OnLaserMuzzle(EntityCoordinates muzzle, MapCoordinates position, Color color)
+    {
+        _muzzleGuns.Clear();
+        _lookup.GetEntitiesInRange(position, ShipGunMuzzleReach, _muzzleGuns);
+        EntityUid? turret = null;
+        foreach (var gun in _muzzleGuns)
+        {
+            if (gun.Comp.Type == ShipGunType.Energy)
+            {
+                turret = gun.Owner;
+                break;
+            }
+        }
+
+        if (turret is not { } owner)
+            return;
+
+        var now = _timing.RealTime;
+        if (_nextMuzzleFlash.TryGetValue(owner, out var next) && now < next)
+            return;
+
+        if (_nextMuzzleFlash.Count > 64)
+            PruneMuzzleFlashes(now);
+
+        _nextMuzzleFlash[owner] = now + MuzzleFlashInterval;
+        var flash = SpawnAtPosition(LaserMuzzleFlash, muzzle);
+        _lights.SetColor(flash, color);
+    }
+
+    private void PruneMuzzleFlashes(TimeSpan now)
+    {
+        _expiredMuzzles.Clear();
+        foreach (var (uid, next) in _nextMuzzleFlash)
+        {
+            if (next <= now)
+                _expiredMuzzles.Add(uid);
+        }
+
+        foreach (var uid in _expiredMuzzles)
+            _nextMuzzleFlash.Remove(uid);
     }
 
     // -- Промах тоже присылает попадание — на максимальной дальности в пустоте. Искры и свет только там, где есть во что попасть

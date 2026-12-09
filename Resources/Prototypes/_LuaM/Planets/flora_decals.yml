@@ -569,7 +569,7 @@
     state: flower1
 
 - type: decal
-  id: LuaMFloraVoreFloraLily1
+  id: LuaMFloraLily1
   showMenu: false
   tags: ["planet", "flora"]
   sprite:
@@ -577,7 +577,7 @@
     state: lilypad1
 
 - type: decal
-  id: LuaMFloraVoreFloraLily2
+  id: LuaMFloraLily2
   showMenu: false
   tags: ["planet", "flora"]
   sprite:
@@ -585,7 +585,7 @@
     state: lilypad2
 
 - type: decal
-  id: LuaMFloraVoreFloraLily3
+  id: LuaMFloraLily3
   showMenu: false
   tags: ["planet", "flora"]
   sprite:

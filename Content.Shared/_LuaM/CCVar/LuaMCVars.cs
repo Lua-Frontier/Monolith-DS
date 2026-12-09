@@ -72,7 +72,7 @@ public sealed class LuaMCVars
         CVarDef.Create("luam.glow", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
     public static readonly CVarDef<float> GlowIntensity =
-        CVarDef.Create("luam.glow_intensity", 1f, CVar.ARCHIVE | CVar.CLIENTONLY);
+        CVarDef.Create("luam.glow_intensity", 0.5f, CVar.ARCHIVE | CVar.CLIENTONLY);
 
     public static readonly CVarDef<bool> HeatHazeEnabled =
         CVarDef.Create("luam.heat_haze", true, CVar.ARCHIVE | CVar.CLIENTONLY);
@@ -153,4 +153,8 @@ public sealed class LuaMCVars
     // -- Куда игрок перетащил часы планеты, "x,y" в пикселях интерфейса; пусто — стандартный угол
     public static readonly CVarDef<string> PlanetClockPosition =
         CVarDef.Create("luam.planet_clock_pos", "", CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    // -- Зум камеры колесом мыши над игровым экраном
+    public static readonly CVarDef<bool> MouseWheelZoom =
+        CVarDef.Create("luam.mouse_wheel_zoom", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 }

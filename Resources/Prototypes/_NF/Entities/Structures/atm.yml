@@ -189,7 +189,7 @@
     board: ComputerWithdrawBankATMComputerCircuitboard
 
 - type: entity
-  suffix: BlackMarket
+  suffix: Vanguard # LuaM: BlackMarket > Vanguard
   parent: [BaseStructureDisableToolUse, BaseStructureDestructible, ComputerBankATMDeposit]
   id: ComputerBlackMarketBankATM
   name: phaethon treasury ATM #mono
@@ -217,7 +217,7 @@
       BlackMarket: 0.02 # Monolith #STOP-TAXES
 
 - type: entity
-  suffix: Wallmount, BlackMarket
+  suffix: Wallmount, Vanguard # LuaM: BlackMarket > Vanguard
   parent: [BaseStructureDisableToolUse, BaseStructureDestructible, BaseStructureComputerWallmount, ComputerBankATMDeposit]
   id: ComputerWallmountBlackMarketBankATM
   name: phaethon treasury ATM #mono
@@ -338,8 +338,8 @@
 - type: entity
   parent: BaseStationAdminBankATM
   id: StationAdminBankATMBlackMarket
-  description: Used to transfer funds to and from the black market account.
-  suffix: Black Market
+  description: Used to transfer funds to and from the Nordfall Vanguard account. # LuaM: black market > Nordfall Vanguard
+  suffix: Vanguard # LuaM: Black Market > Vanguard
   components:
   - type: Sprite
     layers:

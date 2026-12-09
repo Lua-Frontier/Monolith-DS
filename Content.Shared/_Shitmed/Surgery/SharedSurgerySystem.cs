@@ -90,8 +90,17 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         if (!_timing.IsFirstTimePredicted)
             return;
 
-        if (args.Cancelled || args.Handled) // LuaM: an interrupted doafter is not an invalid surgery
+        if (args.Handled) // LuaM
             return;
+
+        // LuaM-start
+        if (args.Cancelled)
+        {
+            var cancelled = new SurgeryStepFailedEvent(ent, args.Target ?? ent);
+            RaiseLocalEvent(args.User, ref cancelled);
+            return;
+        }
+        // LuaM-end
 
         if (args.Target is not { } target
             || !IsSurgeryValid(ent, target, args.Surgery, args.Step, args.User, out var surgery, out var part, out var step)
@@ -99,13 +108,23 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             || !CanPerformStep(args.User, ent, part, step, false))
         {
             Log.Warning($"{ToPrettyString(args.User)} tried to start invalid surgery.");
+            // LuaM-start
+            var failed = new SurgeryStepFailedEvent(ent, args.Target ?? ent);
+            RaiseLocalEvent(args.User, ref failed);
+            // LuaM-end
             return;
         }
 
-        args.Repeat = (HasComp<SurgeryRepeatableStepComponent>(step) && !IsStepComplete(ent, part, args.Step, surgery));
+        var repeatable = HasComp<SurgeryRepeatableStepComponent>(step); // LuaM
+        args.Repeat = (repeatable && !IsStepComplete(ent, part, args.Step, surgery)); // LuaM
         var ev = new SurgeryStepEvent(args.User, ent, part, GetTools(args.User), surgery);
         RaiseLocalEvent(step, ref ev);
         RefreshUI(ent);
+
+        // LuaM-start
+        var performed = new SurgeryStepPerformedEvent(ent, part, step, IsStepComplete(ent, part, args.Step, surgery), repeatable);
+        RaiseLocalEvent(args.User, ref performed);
+        // LuaM-end
     }
 
     private void OnCloseIncisionValid(Entity<SurgeryCloseIncisionConditionComponent> ent, ref SurgeryValidEvent args)

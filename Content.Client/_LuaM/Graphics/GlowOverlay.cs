@@ -37,6 +37,7 @@ public sealed partial class GlowOverlay : Overlay
 
     private readonly SharedTransformSystem _transforms;
     private readonly SpriteSystem _sprites;
+    private readonly LuaMGyroscopeSystem _gyroscopes;
     private readonly ShaderInstance _prefilter;
     private readonly ShaderInstance _downsample;
     private readonly ShaderInstance _upsample;
@@ -59,6 +60,7 @@ public sealed partial class GlowOverlay : Overlay
         IoCManager.InjectDependencies(this);
         _transforms = _entities.System<SharedTransformSystem>();
         _sprites = _entities.System<SpriteSystem>();
+        _gyroscopes = _entities.System<LuaMGyroscopeSystem>();
         _prefilter = _prototypes.Index(PrefilterShader).InstanceUnique();
         _downsample = _prototypes.Index(DownsampleShader).InstanceUnique();
         _upsample = _prototypes.Index(UpsampleShader).InstanceUnique();
@@ -134,6 +136,7 @@ public sealed partial class GlowOverlay : Overlay
         var transforms = _transforms;
         var shader = _maskSource;
         var sprites = _sprites;
+        var gyroscopes = _gyroscopes;
         world.RenderInRenderTarget(mask, () =>
         {
             world.SetTransform(worldToMask);
@@ -164,7 +167,7 @@ public sealed partial class GlowOverlay : Overlay
             var thrusters = entities.EntityQueryEnumerator<ThrusterComponent, SpriteComponent, TransformComponent>();
             while (drawn < MaxMaskSources && thrusters.MoveNext(out var uid, out _, out var sprite, out var xform))
             {
-                if (xform.MapID != mapId || !sprite.Visible
+                if (xform.MapID != mapId || !sprite.Visible || gyroscopes.Is(uid)
                     || !sprites.LayerMapTryGet((uid, sprite), ThrusterVisualLayers.ThrustingUnshaded, out var plumeIndex, false)
                     || sprite[plumeIndex] is not SpriteComponent.Layer { Visible: true } plume)
                 {

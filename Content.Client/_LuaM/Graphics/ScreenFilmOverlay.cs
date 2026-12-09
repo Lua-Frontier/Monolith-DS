@@ -9,8 +9,11 @@ namespace Content.Client._LuaM.Graphics;
 public sealed partial class ScreenFilmOverlay : Overlay
 {
     private const float GrainFps = 24f;
-    private const float AberrationPixels = 6f;
-    private const float PulseDecay = 4f;
+    // -- Расхождение каналов на краю экрана и в центре: чисто радиальное в центре равно нулю, а персонаж стоит именно там
+    private const float AberrationPixels = 10f;
+    private const float AberrationCenterPixels = 3.5f;
+    private const float PulseDecay = 1.25f;
+    private const float PulseVignette = 1.5f;
     private static readonly ProtoId<ShaderPrototype> Shader = "LuaMScreenFilm";
 
     [Dependency] private IEyeManager _eye = default!;
@@ -57,9 +60,10 @@ public sealed partial class ScreenFilmOverlay : Overlay
 
         var frame = StaticGrain ? 0f : MathF.Floor((float) (_timing.RealTime.TotalSeconds * GrainFps) % 997f);
         _shader.SetParameter("sceneTexture", ScreenTexture);
-        _shader.SetParameter("vignette", Film ? 1f : 0f);
+        _shader.SetParameter("vignette", (Film ? 1f : 0f) + _pulse * PulseVignette);
         _shader.SetParameter("grain", Film ? 1f : 0f);
-        _shader.SetParameter("aberration", _pulse * _pulse * AberrationPixels);
+        _shader.SetParameter("aberration", _pulse * AberrationPixels);
+        _shader.SetParameter("aberrationCenter", _pulse * AberrationCenterPixels);
         _shader.SetParameter("seed", frame * 0.618f);
         var world = args.WorldHandle;
         world.UseShader(_shader);

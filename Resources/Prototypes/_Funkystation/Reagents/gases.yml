@@ -146,6 +146,7 @@
           min: 0.5
         - !type:OrganType
           type: Hydrakin
+        ignoreScale: true # LuaM
         ignoreResistances: true
         damage:
           types:
@@ -185,10 +186,11 @@
         conditions:
         - !type:ReagentThreshold
           reagent: Healium
+          min: 0.5 # LuaM
           max: 24
         - !type:OrganType
           type: Hydrakin
-        scaleByQuantity: true
+        ignoreScale: true # LuaM
         ignoreResistances: true
         damage:
           groups:

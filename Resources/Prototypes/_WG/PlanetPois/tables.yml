@@ -566,13 +566,14 @@
     - offset: -5,-5
       direction: West
     rotate: true
-  - mapPath: /Maps/_WG/PlanetPois/carcinoma_fountain_of_life.yml
-    name: wg-poi-carcinoma-fountain-of-life
-    expeditions: false
-    footprint: -12,-12,13,13
-    minCount: 1
-    maxCount: 1
-    connection: Isolated
-    sockets: []
+  # LuaM: Источник жизни отключён до пересмотра баланса (витэ воскрешает и лечит всё)
+  # - mapPath: /Maps/_WG/PlanetPois/carcinoma_fountain_of_life.yml
+  #   name: wg-poi-carcinoma-fountain-of-life
+  #   expeditions: false
+  #   footprint: -12,-12,13,13
+  #   minCount: 1
+  #   maxCount: 1
+  #   connection: Isolated
+  #   sockets: []
   - dungeon: WGPoiCarcinomaRuin
     name: wg-poi-carcinoma-ruin

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Made by _starch_ (Discord)",
+  "copyright": "Made by _starch_ (Discord). Vulpkanin states adapted for Monolith-DS",
   "copyright": "Icon state from NSV13",
   "size": {
     "x": 32,
@@ -18,6 +18,10 @@
     },
     {
       "name": "icon"
+    },
+    {
+      "name": "equipped-HELMET-vulpkanin",
+      "directions": 4
     }
   ]
 }

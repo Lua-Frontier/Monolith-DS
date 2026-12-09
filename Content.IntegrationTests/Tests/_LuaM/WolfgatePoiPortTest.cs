@@ -72,7 +72,7 @@ public sealed class WolfgatePoiPortTest
         await pair.CleanReturnAsync();
     }
 
-    [TestCase("WGSurfaceCarcinoma", true)]
+    [TestCase("WGSurfaceCarcinoma", false)] // LuaM: Источник жизни отключён в таблице точек интереса
     [TestCase("WGSurfaceAsclepiu", false)]
     public async Task WorldPlacesTheNewSites(string surfaceId, bool fountain)
     {

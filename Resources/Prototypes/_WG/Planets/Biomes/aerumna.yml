@@ -149,8 +149,8 @@
     allowedTiles: [WGFloorAerumnaCrystalBed]
     entities:
     - ShiptestFloraRockCrystal
-    - VorePropRockCrystal
-    - VorePropRockCrystalDust
+    - PropRockCrystal
+    - PropRockCrystalDust
     - AuroraFloraRockSpire
     - CrystalPink
     threshold: 0.72

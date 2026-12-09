@@ -143,12 +143,12 @@
 
 - type: entity
   parent: Dresser
-  id: VoreTableRackSteel
+  id: TableRackSteel
   suffix: steel
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/racks.rsi
-    state: rack_vore
+    state: rack_alt
   - type: Damageable
     damageModifierSet: Metallic
   - type: Destructible
@@ -162,12 +162,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreTableRackSteel
+    graph: DecorBuildTableRackSteel
     node: built
 
 - type: entity
   parent: Dresser
-  id: VoreTableRackWood
+  id: TableRackWood
   suffix: wood
   components:
   - type: Sprite
@@ -186,12 +186,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreTableRackWood
+    graph: DecorBuildTableRackWood
     node: built
 
 - type: entity
   parent: Dresser
-  id: VoreTableRackGlamour
+  id: TableRackGlamour
   suffix: glamour
   components:
   - type: Sprite
@@ -208,7 +208,7 @@
       - !type:DoActsBehavior
         acts: [ Destruction ]
   - type: Construction
-    graph: DecorBuildVoreTableRackGlamour
+    graph: DecorBuildTableRackGlamour
     node: built
 
 - type: entity
@@ -257,12 +257,12 @@
 
 - type: entity
   parent: Dresser
-  id: VoreRackShelfSteel
+  id: RackShelfSteel
   suffix: steel
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/racks.rsi
-    state: shelf_vore
+    state: shelf
   - type: Damageable
     damageModifierSet: Metallic
   - type: Destructible
@@ -276,12 +276,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreRackShelfSteel
+    graph: DecorBuildRackShelfSteel
     node: built
 
 - type: entity
   parent: Dresser
-  id: VoreRackShelfWood
+  id: RackShelfWood
   suffix: wood
   components:
   - type: Sprite
@@ -300,12 +300,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreRackShelfWood
+    graph: DecorBuildRackShelfWood
     node: built
 
 - type: entity
   parent: Dresser
-  id: VoreRackShelfGlamour
+  id: RackShelfGlamour
   suffix: glamour
   components:
   - type: Sprite
@@ -322,7 +322,7 @@
       - !type:DoActsBehavior
         acts: [ Destruction ]
   - type: Construction
-    graph: DecorBuildVoreRackShelfGlamour
+    graph: DecorBuildRackShelfGlamour
     node: built
 
 - type: entity

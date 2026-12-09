@@ -9,7 +9,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._LuaM.Graphics;
 
-// -- Вспышка попадания вместо красного умножения спрайта: силуэт поражённого объекта на миг светлеет и плавно гаснет.
+// -- Вспышка попадания вместо красного умножения спрайта: силуэт поражённого существа на миг светлеет и плавно гаснет.
 // -- Умножением цвета спрайт можно только затемнить, поэтому силуэт рендерится в атлас и кладётся поверх аддитивно
 public sealed partial class HitFlashOverlay : Overlay
 {
@@ -18,8 +18,7 @@ public sealed partial class HitFlashOverlay : Overlay
     private const int CellPixels = 96;
     private const float CellHalfMeters = CellPixels / 2f / EyeManager.PixelsPerMeter;
     private static readonly ProtoId<ShaderPrototype> Shader = "LuaMHitFlash";
-    private static readonly Color StructureTint = Color.FromHex("#fff0d8");
-    private static readonly Color MobTint = Color.FromHex("#ff6a55");
+    private static readonly Color MobTint = Color.FromHex("#ff3d2e");
 
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEyeManager _eye = default!;
@@ -48,15 +47,18 @@ public sealed partial class HitFlashOverlay : Overlay
             "luam-hit-flash-atlas");
     }
 
-    // -- Красный цвет урона у неживых объектов становится тёплым белым, у существ — мягким красным; прочие цвета остаются
+    // -- Только существа: силуэт стены — целый тайл, и светлый квадрат ложился поверх всего, что на ней висит.
+    // -- Стенам, постройкам, предметам и существам крупнее ячейки атласа остаётся старое красное умножение
     public bool Add(EntityUid uid, Color color)
     {
-        // -- Силуэт крупнее ячейки атласа не нарисовать: такому объекту остаётся старое красное умножение
-        if (!_entities.TryGetComponent(uid, out SpriteComponent? sprite) || !FitsCell(uid, sprite))
+        if (!_entities.HasComponent<MobStateComponent>(uid)
+            || !_entities.TryGetComponent(uid, out SpriteComponent? sprite) || !FitsCell(uid, sprite))
+        {
             return false;
+        }
 
         var damage = color.R > 0.8f && color.G < 0.3f && color.B < 0.3f;
-        var tint = !damage ? color : _entities.HasComponent<MobStateComponent>(uid) ? MobTint : StructureTint;
+        var tint = damage ? MobTint : color;
         var now = (float) _timing.RealTime.TotalSeconds;
         for (var i = 0; i < _flashes.Count; i++)
         {
@@ -106,7 +108,7 @@ public sealed partial class HitFlashOverlay : Overlay
 
             // -- Резкое начало и мягкий хвост
             var fade = 1f - age;
-            _drawn.Add(new Drawn(flash.Uid, sprite, xform, _drawn.Count, flash.Tint.WithAlpha(0.55f * fade * fade)));
+            _drawn.Add(new Drawn(flash.Uid, sprite, xform, _drawn.Count, flash.Tint.WithAlpha(0.3f * fade * fade)));
         }
 
         if (_drawn.Count == 0)

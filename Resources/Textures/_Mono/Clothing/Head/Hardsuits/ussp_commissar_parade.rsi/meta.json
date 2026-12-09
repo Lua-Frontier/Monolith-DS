@@ -1,7 +1,7 @@
 {
     "version": 2,
     "license": "CC-BY-SA-3.0",
-    "copyright": "made by zeranov, -reptilian/hydrakin sprite by Zethine / @synthetic_086 (discord), changed the canvas size cause it wasnt according to conventions (androidonator), Vox modifications by 10KE",
+    "copyright": "made by zeranov, -reptilian/hydrakin sprite by Zethine / @synthetic_086 (discord), changed the canvas size cause it wasnt according to conventions (androidonator), Vox modifications by 10KE. Vulpkanin states adapted for Monolith-DS",
     "size": {
         "x": 32,
         "y": 32
@@ -43,6 +43,10 @@
         },
         {
             "name": "on-equipped-HELMET-vox",
+            "directions": 4
+        },
+        {
+            "name": "off-equipped-HELMET-vulpkanin",
             "directions": 4
         }
     ]

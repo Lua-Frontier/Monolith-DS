@@ -26,10 +26,12 @@ public sealed partial class LaserEffectsOverlay : Overlay
     private static readonly ProtoId<ShaderPrototype> Unshaded = "unshaded";
 
     [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
 
+    private readonly SharedTransformSystem _transforms;
     private readonly OwnedTexture _line;
     private readonly ShaderInstance _shader;
     private readonly List<Beam> _beams = new();
@@ -40,6 +42,7 @@ public sealed partial class LaserEffectsOverlay : Overlay
     public LaserEffectsOverlay()
     {
         IoCManager.InjectDependencies(this);
+        _transforms = _entities.System<SharedTransformSystem>();
         _shader = _prototypes.Index(Unshaded).Instance();
         _line = CreateLineTexture();
         ZIndex = 998;
@@ -65,12 +68,13 @@ public sealed partial class LaserEffectsOverlay : Overlay
         return _clyde.LoadTextureFromImage(image, "luam-laser-line", parameters);
     }
 
-    public void AddBeam(MapId map, Vector2 from, Vector2 to, Color color)
+    // -- Луч хранится в координатах грида стрелка: корабль на скорости уносит его вместе с пушкой, а не оставляет в мире
+    public void AddBeam(EntityUid relative, Vector2 from, Vector2 to, Color color)
     {
         if (_beams.Count >= MaxBeams)
             _beams.RemoveAt(0);
 
-        _beams.Add(new Beam(map, from, to, color, Now));
+        _beams.Add(new Beam(relative, from, to, color, Now));
     }
 
     // -- Искры отскакивают назад, к стрелку, веером; живут доли секунды и тормозятся
@@ -102,19 +106,22 @@ public sealed partial class LaserEffectsOverlay : Overlay
         {
             var beam = _beams[i];
             var age = (now - beam.Start) / BeamLife;
-            if (age >= 1f)
+            if (age >= 1f || !_entities.TryGetComponent(beam.Relative, out TransformComponent? relative))
             {
                 _beams.RemoveAt(i);
                 continue;
             }
 
-            if (beam.Map != args.MapId)
+            if (relative.MapID != args.MapId)
                 continue;
 
+            var matrix = _transforms.GetWorldMatrix(relative);
+            var from = Vector2.Transform(beam.From, matrix);
+            var to = Vector2.Transform(beam.To, matrix);
             var fade = 1f - age;
             fade *= fade;
-            DrawLine(world, beam.From, beam.To, HaloWidth, beam.Color.WithAlpha(0.35f * fade));
-            DrawLine(world, beam.From, beam.To, CoreWidth, Color.InterpolateBetween(beam.Color, Color.White, 0.6f).WithAlpha(0.9f * fade));
+            DrawLine(world, from, to, HaloWidth, beam.Color.WithAlpha(0.35f * fade));
+            DrawLine(world, from, to, CoreWidth, Color.InterpolateBetween(beam.Color, Color.White, 0.6f).WithAlpha(0.9f * fade));
         }
 
         // -- Положение считается от возраста, а не шагом по кадрам: не прыгает после простоя и не ускоряется от второго вьюпорта
@@ -160,7 +167,7 @@ public sealed partial class LaserEffectsOverlay : Overlay
         base.DisposeBehavior();
     }
 
-    private readonly record struct Beam(MapId Map, Vector2 From, Vector2 To, Color Color, float Start);
+    private readonly record struct Beam(EntityUid Relative, Vector2 From, Vector2 To, Color Color, float Start);
 
     private readonly record struct Spark(MapId Map, Vector2 Origin, Vector2 Velocity, Color Color, float Start, float Life);
 }

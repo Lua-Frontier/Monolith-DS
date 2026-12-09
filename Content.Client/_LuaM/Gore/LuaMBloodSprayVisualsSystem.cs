@@ -40,7 +40,9 @@ public sealed partial class LuaMBloodSprayVisualsSystem : EntitySystem
 
     private void OnSprayStartup(Entity<LuaMBloodSprayComponent> spray, ref ComponentStartup args)
     {
-        spray.Comp.StartedAt = _timing.CurTime;
+        // -- Отсчёт полёта от прихода брызг на клиент по реальному времени: CurTime клиента убегает вперёд сервера на пинг,
+        // -- и брызги появлялись уже на середине пути, вдали от тела
+        spray.Comp.StartedAt = _timing.RealTime;
         Apply(spray);
     }
 
@@ -64,7 +66,7 @@ public sealed partial class LuaMBloodSprayVisualsSystem : EntitySystem
         if (!_enabled)
             return;
 
-        var now = _timing.CurTime;
+        var now = _timing.RealTime;
         var query = EntityQueryEnumerator<LuaMBloodSprayComponent, SpriteComponent>();
         while (query.MoveNext(out var uid, out var spray, out var sprite))
         {

@@ -5,27 +5,31 @@ using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
-using Robust.Shared.Graphics;
-using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Client._LuaM.Graphics;
 
-// -- Живой огонь вместо текстуры fire.rsi: горящие тайлы пишутся мягкими пятнами в маску (сила и температура),
-// -- затем один проход шейдера рисует по маске языки пламени в мировых координатах — соседние тайлы сливаются в один пожар
+// -- Живой огонь вместо текстуры fire.rsi: горящий тайл целиком светится пламенем, свечение мягко выходит за край тайла.
+// -- Шум считается в координатах грида, поэтому соседние тайлы сливаются в один пожар и узор не ползёт вместе с кораблём
 public sealed partial class FireOverlay : Overlay
 {
-    private const int MaxTiles = 2048;
+    private const int MaxTiles = 4096;
     private const float TimePeriod = 600f;
-    private const float BlobRadius = 0.95f;
     private const float CoolKelvin = 500f;
     private const float HotKelvin = 3500f;
-    private static readonly ProtoId<ShaderPrototype> SourceShader = "LuaMHeatHazeSource";
+    // -- Насколько свечение выходит за край тайла, в долях тайла. Должно совпадать с Spread в fire.swsl
+    private const float Spread = 0.3f;
+    // -- Тайл загорается вспышкой: яркость за IgniteSeconds доходит до пика с запасом FlareBoost и оседает,
+    // -- погасший тайл тускнеет за FadeSeconds
+    private const float IgniteSeconds = 0.12f;
+    private const float FlareBoost = 0.6f;
+    private const float FlareSeconds = 0.25f;
+    private const float FadeSeconds = 0.35f;
+    private const double ForgetGridSeconds = 10;
     private static readonly ProtoId<ShaderPrototype> FireShader = "LuaMFire";
 
-    [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -33,11 +37,12 @@ public sealed partial class FireOverlay : Overlay
 
     private readonly SharedTransformSystem _transforms;
     private readonly SharedMapSystem _maps;
-    private readonly ShaderInstance _source;
     private readonly ShaderInstance _fire;
-    private readonly List<FireTile> _tiles = new();
+    private readonly Dictionary<EntityUid, GridFire> _fires = new();
+    private readonly List<EntityUid> _staleGrids = new();
+    private readonly List<Vector2i> _outTiles = new();
     private List<Entity<MapGridComponent>> _grids = new();
-    private IRenderTexture? _mask;
+    private int _frame;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
@@ -46,95 +51,153 @@ public sealed partial class FireOverlay : Overlay
         IoCManager.InjectDependencies(this);
         _transforms = _entities.System<SharedTransformSystem>();
         _maps = _entities.System<SharedMapSystem>();
-        _source = _prototypes.Index(SourceShader).InstanceUnique();
         _fire = _prototypes.Index(FireShader).InstanceUnique();
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        _tiles.Clear();
-        if (args.Viewport.Eye == null || args.Viewport.Eye != _eye.CurrentEye)
-            return false;
-
-        Collect(args.MapId, args.WorldBounds, args.WorldAABB.Enlarged(2f));
-        return _tiles.Count > 0;
+        return args.Viewport.Eye != null && args.Viewport.Eye == _eye.CurrentEye;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        var viewport = args.Viewport;
-        var maskSize = Vector2i.ComponentMax(viewport.Size / 2, Vector2i.One);
-        if (_mask == null || _mask.Size != maskSize)
-        {
-            _mask?.Dispose();
-            _mask = _clyde.CreateRenderTarget(maskSize,
-                new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8),
-                new TextureSampleParameters { Filter = true },
-                "luam-fire-mask");
-        }
+        _frame++;
+        var now = _timing.RealTime.TotalSeconds;
+        ForgetStaleGrids(now);
 
-        // -- Красный канал — сила огня, зелёный — сила, умноженная на жар: шейдер делит одно на другое и получает средний жар
-        var worldToMask = viewport.GetWorldToLocalMatrix() * Matrix3x2.CreateScale(0.5f);
-        var world = args.WorldHandle;
-        var tiles = _tiles;
-        var source = _source;
-        world.RenderInRenderTarget(_mask, () =>
-        {
-            world.SetTransform(worldToMask);
-            world.UseShader(source);
-            foreach (var tile in tiles)
-            {
-                world.DrawTextureRect(Texture.White,
-                    Box2.CenteredAround(tile.Center, new Vector2(tile.Size * BlobRadius * 2f)),
-                    new Color(tile.Strength, tile.Strength * tile.Heat, 0f));
-            }
-            world.UseShader(null);
-            world.SetTransform(Matrix3x2.Identity);
-        }, Color.Black);
-
-        var mapping = ScreenWorldMapping.From(viewport);
-        _fire.SetParameter("maskTexture", _mask.Texture);
-        mapping.Apply(_fire);
-        _fire.SetParameter("time", (float) (_timing.RealTime.TotalSeconds % TimePeriod));
-        world.UseShader(_fire);
-        world.DrawRect(args.WorldBounds, Color.White);
-        world.UseShader(null);
-    }
-
-    private void Collect(MapId mapId, Box2Rotated worldBounds, Box2 bounds)
-    {
         _grids.Clear();
-        _maps.FindGridsIntersecting(mapId, bounds, ref _grids);
+        _maps.FindGridsIntersecting(args.MapId, args.WorldAABB.Enlarged(1f), ref _grids);
+        if (_grids.Count == 0)
+            return;
+
+        var world = args.WorldHandle;
+        var drawn = 0;
+        _fire.SetParameter("time", (float) (now % TimePeriod));
+        world.UseShader(_fire);
         foreach (var grid in _grids)
         {
             if (!_entities.TryGetComponent(grid.Owner, out GasTileOverlayComponent? gas))
                 continue;
 
-            var matrix = _transforms.GetWorldMatrix(grid.Owner);
-            var local = _transforms.GetInvWorldMatrix(grid.Owner).TransformBox(worldBounds).Enlarged(2f);
+            if (!_fires.TryGetValue(grid.Owner, out var fires))
+            {
+                fires = new GridFire();
+                _fires[grid.Owner] = fires;
+            }
+
+            fires.Seen = now;
+            var local = _transforms.GetInvWorldMatrix(grid.Owner).TransformBox(args.WorldBounds).Enlarged(1f);
             var tileSize = grid.Comp.TileSize;
-            var chunkSpan = SharedGasTileOverlaySystem.ChunkSize * tileSize;
+            world.SetTransform(_transforms.GetWorldMatrix(grid.Owner));
+
+            // -- Учёт ведётся по всему гриду, а не только по видимой части: иначе тайл, въехавший в кадр, вспыхивал бы заново
             foreach (var chunk in gas.Chunks.Values)
             {
-                var chunkOrigin = (Vector2) chunk.Origin * tileSize;
-                if (!local.Intersects(new Box2(chunkOrigin, chunkOrigin + new Vector2(chunkSpan))))
-                    continue;
-
                 var enumerator = new GasChunkEnumerator(chunk);
                 while (enumerator.MoveNext(out var data))
                 {
-                    if (data.FireState == 0 || _tiles.Count >= MaxTiles)
+                    if (data.FireState == 0)
                         continue;
 
-                    var center = chunkOrigin + (new Vector2(enumerator.X, enumerator.Y) + new Vector2(0.5f)) * tileSize;
-                    _tiles.Add(new FireTile(Vector2.Transform(center, matrix), tileSize,
-                        0.45f + 0.18f * data.FireState, Heat(data)));
+                    var tile = chunk.Origin + new Vector2i(enumerator.X, enumerator.Y);
+                    if (!fires.Tiles.TryGetValue(tile, out var fire) || fire.Out >= 0)
+                    {
+                        fire = new FireTile { Ignited = now, Out = -1 };
+                        fires.Tiles[tile] = fire;
+                    }
+
+                    fire.Frame = _frame;
+                    fire.Strength = 0.55f + 0.15f * data.FireState;
+                    fire.Heat = Heat(data);
                 }
             }
+
+            _outTiles.Clear();
+            foreach (var (tile, fire) in fires.Tiles)
+            {
+                if (fire.Frame != _frame && fire.Out < 0)
+                    fire.Out = now;
+
+                var brightness = Brightness(fire, now);
+                if (brightness <= 0f)
+                {
+                    _outTiles.Add(tile);
+                    continue;
+                }
+
+                if (drawn >= MaxTiles)
+                    continue;
+
+                if (DrawTile(world, tile, tileSize, local, fire, brightness))
+                    drawn++;
+            }
+
+            foreach (var tile in _outTiles)
+                fires.Tiles.Remove(tile);
         }
+
+        world.SetTransform(Matrix3x2.Identity);
+        world.UseShader(null);
     }
 
-    // -- Жар 0..1 по температуре газа: от оранжевого пламени до бело-голубого у раскалённой плазмы
+    private bool DrawTile(DrawingHandleWorld world, Vector2i tile, float tileSize, Box2 local, FireTile fire, float brightness)
+    {
+        var left = tile.X - Spread;
+        var bottom = tile.Y - Spread;
+        var right = tile.X + 1 + Spread;
+        var top = tile.Y + 1 + Spread;
+        var quad = new Box2(left * tileSize, bottom * tileSize, right * tileSize, top * tileSize);
+        if (!local.Intersects(quad))
+            return false;
+
+        // -- Текстура белая 1x1, поэтому "регион" в пикселях становится UV шейдера напрямую:
+        // -- UV пробегает по координатам грида в тайлах, и шум непрерывен между соседними тайлами.
+        // -- Движок пишет в UV (left, 1 - region.Bottom) .. (right, 1 - region.Top), отсюда перевёрнутые верх и низ.
+        // -- Сила, жар и яркость вспышки едут в цвете вершины; движок переводит его из sRGB, поэтому кладём уже переведённым обратно
+        var region = new UIBox2(left, 1 - top, right, 1 - bottom);
+        var payload = Color.ToSrgb(new Color(fire.Strength, fire.Heat, brightness / (1f + FlareBoost), 1f));
+        world.DrawTextureRectRegion(Texture.White, quad, payload, region);
+        return true;
+    }
+
+    // -- Быстрый подъём до пика с запасом, затем оседание к 1; после погасания — плавный спад к 0
+    private static float Brightness(FireTile fire, double now)
+    {
+        if (fire.Out >= 0)
+        {
+            var fade = 1f - (float) (now - fire.Out) / FadeSeconds;
+            return fade <= 0f ? 0f : fade * fade * Lit(fire, fire.Out);
+        }
+
+        return Lit(fire, now);
+    }
+
+    private static float Lit(FireTile fire, double now)
+    {
+        var age = (float) (now - fire.Ignited);
+        if (age < IgniteSeconds)
+        {
+            var rise = age / IgniteSeconds;
+            return MathF.Max(0.02f, rise * rise * (3f - 2f * rise)) * (1f + FlareBoost);
+        }
+
+        return 1f + FlareBoost * MathF.Exp(-(age - IgniteSeconds) / FlareSeconds);
+    }
+
+    private void ForgetStaleGrids(double now)
+    {
+        _staleGrids.Clear();
+        foreach (var (uid, fires) in _fires)
+        {
+            if (now - fires.Seen > ForgetGridSeconds)
+                _staleGrids.Add(uid);
+        }
+
+        foreach (var uid in _staleGrids)
+            _fires.Remove(uid);
+    }
+
+    // -- Жар 0..1 по температуре газа: от оранжевых углей до бело-голубого у раскалённой плазмы
     private static float Heat(in SharedGasTileOverlaySystem.GasOverlayData data)
     {
         var temperature = data.ByteGasTemperature.Value;
@@ -145,11 +208,18 @@ public sealed partial class FireOverlay : Overlay
         return Math.Clamp((kelvin - CoolKelvin) / (HotKelvin - CoolKelvin), 0f, 1f);
     }
 
-    protected override void DisposeBehavior()
+    private sealed class GridFire
     {
-        _mask?.Dispose();
-        base.DisposeBehavior();
+        public readonly Dictionary<Vector2i, FireTile> Tiles = new();
+        public double Seen;
     }
 
-    private readonly record struct FireTile(Vector2 Center, float Size, float Strength, float Heat);
+    private sealed class FireTile
+    {
+        public double Ignited;
+        public double Out;
+        public int Frame;
+        public float Strength;
+        public float Heat;
+    }
 }

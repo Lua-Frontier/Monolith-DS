@@ -10,6 +10,11 @@ namespace Content.Server.EntityEffects.Effects
         [DataField]
         public float Amount;
 
+        // LuaM-start
+        [DataField]
+        public bool IgnoreScale;
+        // LuaM-end
+
         protected override string? ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
             => Loc.GetString("reagent-effect-guidebook-adjust-temperature",
                 ("chance", Probability),
@@ -23,7 +28,7 @@ namespace Content.Server.EntityEffects.Effects
                 var sys = args.EntityManager.EntitySysManager.GetEntitySystem<TemperatureSystem>();
                 var amount = Amount;
 
-                if (args is EntityEffectReagentArgs reagentArgs)
+                if (!IgnoreScale && args is EntityEffectReagentArgs reagentArgs) // LuaM
                 {
                     amount *= reagentArgs.Scale.Float();
                 }

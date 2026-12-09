@@ -21,6 +21,8 @@ namespace Content.Client._LuaM.Graphics;
 public sealed partial class ThrusterPlumeOverlay : Overlay
 {
     private const int TextureSize = 32;
+    private const float IgniteRate = 9f;
+    private const float FadeRate = 4.5f;
     private static readonly ProtoId<ShaderPrototype> Additive = "LuaMAdditive";
     private static readonly Color Fallback = Color.FromHex("#ff8a3a");
 
@@ -33,9 +35,13 @@ public sealed partial class ThrusterPlumeOverlay : Overlay
 
     private readonly SharedTransformSystem _transforms;
     private readonly SpriteSystem _sprites;
+    private readonly LuaMGyroscopeSystem _gyroscopes;
     private readonly ShaderInstance _shader;
     private readonly OwnedTexture _blob;
     private readonly Dictionary<(ResPath Rsi, string State), Color> _colors = new();
+    private Dictionary<EntityUid, float> _levels = new();
+    private Dictionary<EntityUid, float> _nextLevels = new();
+    private float _lastDraw;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
@@ -44,6 +50,7 @@ public sealed partial class ThrusterPlumeOverlay : Overlay
         IoCManager.InjectDependencies(this);
         _transforms = _entities.System<SharedTransformSystem>();
         _sprites = _entities.System<SpriteSystem>();
+        _gyroscopes = _entities.System<LuaMGyroscopeSystem>();
         _shader = _prototypes.Index(Additive).Instance();
         _blob = CreateBlob();
     }
@@ -79,19 +86,33 @@ public sealed partial class ThrusterPlumeOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var time = (float) _timing.RealTime.TotalSeconds;
+        var frameTime = Math.Clamp(time - _lastDraw, 0f, 0.1f);
+        _lastDraw = time;
         var view = args.WorldAABB;
         var world = args.WorldHandle;
         world.UseShader(_shader);
+        _nextLevels.Clear();
 
         var query = _entities.EntityQueryEnumerator<ThrusterComponent, SpriteComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var sprite, out var xform))
         {
-            if (xform.MapID != args.MapId || !sprite.Visible
+            if (xform.MapID != args.MapId || !sprite.Visible || _gyroscopes.Is(uid)
                 || !_sprites.LayerMapTryGet((uid, sprite), ThrusterVisualLayers.ThrustingUnshaded, out var plumeIndex, false)
-                || sprite[plumeIndex] is not SpriteComponent.Layer { Visible: true } plume)
+                || sprite[plumeIndex] is not SpriteComponent.Layer plume)
             {
                 continue;
             }
+
+            // -- Факел разгорается и гаснет за доли секунды, а не мигает вместе со слоем выхлопа
+            var level = _levels.GetValueOrDefault(uid);
+            level = plume.Visible
+                ? MathF.Min(1f, level + IgniteRate * frameTime)
+                : MathF.Max(0f, level - FadeRate * frameTime);
+            if (level <= 0f)
+                continue;
+
+            _nextLevels[uid] = level;
+            var ease = level * level * (3f - 2f * level);
 
             // -- Слой выхлопа стоит над соплом (offset 0,1): его нижний край и есть срез сопла
             var size = (Vector2) plume.PixelSize / EyeManager.PixelsPerMeter * plume.Scale * sprite.Scale;
@@ -109,12 +130,13 @@ public sealed partial class ThrusterPlumeOverlay : Overlay
             var nozzleColor = Color.InterpolateBetween(outer, Color.White, 0.35f);
             var phase = uid.Id * 1.7f;
             var flicker = 0.88f + 0.08f * MathF.Sin(time * 31f + phase) + 0.04f * MathF.Sin(time * 57f + phase * 2.3f);
-            var reach = length * flicker;
-            Blob(world, nozzle + forward * (reach * 0.5f), width * 1.1f, reach * 1.25f, rotation, outer.WithAlpha(0.32f * flicker));
-            Blob(world, nozzle + forward * (reach * 0.22f), width * 0.5f, reach * 0.55f, rotation, core.WithAlpha(0.5f * flicker));
-            Blob(world, nozzle + forward * 0.04f, width * 1.15f, width * 0.55f, rotation, nozzleColor.WithAlpha(0.4f));
+            var reach = length * flicker * (0.45f + 0.55f * ease);
+            Blob(world, nozzle + forward * (reach * 0.5f), width * 1.1f, reach * 1.25f, rotation, outer.WithAlpha(0.32f * flicker * ease));
+            Blob(world, nozzle + forward * (reach * 0.22f), width * 0.5f, reach * 0.55f, rotation, core.WithAlpha(0.5f * flicker * ease));
+            Blob(world, nozzle + forward * 0.04f, width * 1.15f, width * 0.55f, rotation, nozzleColor.WithAlpha(0.4f * ease));
         }
 
+        (_levels, _nextLevels) = (_nextLevels, _levels);
         world.UseShader(null);
     }
 

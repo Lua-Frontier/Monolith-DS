@@ -477,10 +477,10 @@
 
 - type: entity
   parent: TgAirlockAbductor
-  id: VoreAirlockAlienBlue
+  id: AirlockAlienBlue
   components:
   - type: Sprite
-    sprite: _WG/DecorImport/Structures/Doors/Airlocks/Standard/alien_blue_vore.rsi
+    sprite: _WG/DecorImport/Structures/Doors/Airlocks/Standard/alien_blue.rsi
   - type: Door
     openingAnimationTime: 1.2
     closingAnimationTime: 1.2
@@ -489,8 +489,8 @@
     closeTimeOne: 0.4
     closeTimeTwo: 0.8
     openSound:
-      path: /Audio/_WG/DecorImport/vorestation/covert1o.ogg
+      path: /Audio/_WG/DecorImport/misc/covert1o.ogg
     closeSound:
-      path: /Audio/_WG/DecorImport/vorestation/covert1c.ogg
+      path: /Audio/_WG/DecorImport/misc/covert1c.ogg
     denySound:
-      path: /Audio/_WG/DecorImport/vorestation/deniedbeep.ogg
+      path: /Audio/_WG/DecorImport/misc/deniedbeep.ogg

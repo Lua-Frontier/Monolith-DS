@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Client.Atmos.Components;
 using Content.Client.Shuttles;
+using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
@@ -35,6 +36,7 @@ public sealed partial class HeatHazeOverlay : Overlay
     private readonly SharedTransformSystem _transforms;
     private readonly SharedMapSystem _maps;
     private readonly SharedAppearanceSystem _appearance;
+    private readonly LuaMGyroscopeSystem _gyroscopes;
     private readonly ShaderInstance _source;
     private readonly ShaderInstance _haze;
     private readonly List<HeatSource> _sources = new();
@@ -50,6 +52,7 @@ public sealed partial class HeatHazeOverlay : Overlay
         _transforms = _entities.System<SharedTransformSystem>();
         _maps = _entities.System<SharedMapSystem>();
         _appearance = _entities.System<SharedAppearanceSystem>();
+        _gyroscopes = _entities.System<LuaMGyroscopeSystem>();
         _source = _prototypes.Index(SourceShader).InstanceUnique();
         _haze = _prototypes.Index(HazeShader).InstanceUnique();
         ZIndex = 1000;
@@ -65,6 +68,7 @@ public sealed partial class HeatHazeOverlay : Overlay
         CollectGas(args.MapId, args.WorldBounds, bounds);
         CollectThrusters(args.MapId, bounds);
         CollectBurning(args.MapId, bounds);
+        CollectReactors(args.MapId, bounds);
         CollectExplosions(args.MapId, bounds);
         return _sources.Count > 0;
     }
@@ -170,7 +174,7 @@ public sealed partial class HeatHazeOverlay : Overlay
         var query = _entities.EntityQueryEnumerator<ThrusterComponent, AppearanceComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out _, out var appearance, out var xform))
         {
-            if (xform.MapID != mapId
+            if (xform.MapID != mapId || _gyroscopes.Is(uid)
                 || !_appearance.TryGetData<bool>(uid, ThrusterVisualState.State, out var on, appearance) || !on
                 || !_appearance.TryGetData<bool>(uid, ThrusterVisualState.Thrusting, out var thrusting, appearance) || !thrusting)
                 continue;
@@ -181,6 +185,35 @@ public sealed partial class HeatHazeOverlay : Overlay
 
             // -- Сопло дует в локальный +Y: там же зона ожога из ThrusterComponent.BurnPoly
             Add(position + rotation.RotateVec(new Vector2(0f, 1.1f)), 1.3f, 0.8f);
+        }
+    }
+
+    // -- Работающий реактор чуть плавит воздух над корпусом: мягко, широким пятном, сильнее при перегреве
+    private void CollectReactors(MapId mapId, Box2 bounds)
+    {
+        var query = _entities.EntityQueryEnumerator<NuclearReactorComponent, AppearanceComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var appearance, out var xform))
+        {
+            if (xform.MapID != mapId
+                || !_appearance.TryGetData<ReactorStatusLights>(uid, ReactorVisuals.Status, out var status, appearance))
+                continue;
+
+            var strength = status switch
+            {
+                ReactorStatusLights.Active => 0.35f,
+                ReactorStatusLights.Overheat => 0.5f,
+                ReactorStatusLights.Meltdown => 0.7f,
+                _ => 0f,
+            };
+            if (strength <= 0f)
+                continue;
+
+            // -- Цвет вершины движок переводит из sRGB в линейный, и слабая сила в маске почти обнуляется:
+            // -- 0.22 давало около 0.04. Реактору задаём силу уже в линейных единицах
+            strength = Color.ToSrgb(new Color(strength, strength, strength)).R;
+            var position = _transforms.GetWorldPosition(xform);
+            if (bounds.Enlarged(3.5f).Contains(position))
+                Add(position, 3.5f, strength);
         }
     }
 

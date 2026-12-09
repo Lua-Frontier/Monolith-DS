@@ -559,7 +559,7 @@
 
 - type: entity
   parent: BaseRock
-  id: VoreFloraSmallbould
+  id: FloraSmallbould
   placement:
     mode: SnapgridCenter
   components:
@@ -572,7 +572,7 @@
 
 - type: entity
   parent: BaseRock
-  id: VoreFloraBboulder1
+  id: FloraBboulder1
   placement:
     mode: SnapgridCenter
   components:
@@ -585,7 +585,7 @@
 
 - type: entity
   parent: BaseRock
-  id: VoreFloraBboulder2
+  id: FloraBboulder2
   placement:
     mode: SnapgridCenter
   components:
@@ -598,7 +598,7 @@
 
 - type: entity
   parent: BaseRock
-  id: VorePropRockCrystal
+  id: PropRockCrystal
   placement:
     mode: SnapgridCenter
   components:
@@ -611,7 +611,7 @@
 
 - type: entity
   parent: BaseRock
-  id: VorePropRockCrystalDust
+  id: PropRockCrystalDust
   placement:
     mode: SnapgridCenter
   components:

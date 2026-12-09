@@ -37,6 +37,11 @@ namespace Content.Server.EntityEffects.Effects
         [JsonPropertyName("ignoreResistances")]
         public bool IgnoreResistances = true;
 
+        // LuaM-start
+        [DataField]
+        public bool IgnoreScale;
+        // LuaM-end
+
         protected override string ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
         {
             var damages = new List<string>();
@@ -143,7 +148,8 @@ namespace Content.Server.EntityEffects.Effects
 
             if (args is EntityEffectReagentArgs reagentArgs)
             {
-                scale = ScaleByQuantity ? reagentArgs.Quantity * reagentArgs.Scale : reagentArgs.Scale;
+                var reagentScale = IgnoreScale ? FixedPoint2.New(1) : reagentArgs.Scale; // LuaM
+                scale = ScaleByQuantity ? reagentArgs.Quantity * reagentScale : reagentScale; // LuaM
             }
 
             var universalReagentDamageModifier = args.EntityManager.System<DamageableSystem>().UniversalReagentDamageModifier;

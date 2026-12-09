@@ -223,11 +223,11 @@
 
 - type: entity
   parent: ChairBase
-  id: VoreChairBayShuttle
+  id: ChairBayShuttle
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/shuttle_seats.rsi
-    state: shuttle_chair_preview_vore
+    state: shuttle_chair_preview
     snapCardinals: false
   - type: Destructible
     thresholds:
@@ -240,5 +240,5 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreChairBayShuttle
+    graph: DecorBuildChairBayShuttle
     node: built

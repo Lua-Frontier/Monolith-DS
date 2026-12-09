@@ -112,7 +112,7 @@
 
 - type: entity
   parent: BaseFlora
-  id: VoreFloraUnderwaterSeaweed1
+  id: FloraUnderwaterSeaweed1
   suffix: seaweed1
   placement:
     mode: SnapgridCenter
@@ -126,7 +126,7 @@
 
 - type: entity
   parent: BaseFlora
-  id: VoreFloraUnderwaterSeaweed2
+  id: FloraUnderwaterSeaweed2
   suffix: seaweed2
   placement:
     mode: SnapgridCenter
@@ -140,7 +140,7 @@
 
 - type: entity
   parent: BaseFlora
-  id: VoreFloraUnderwaterSeaweed3
+  id: FloraUnderwaterSeaweed3
   suffix: seaweed3
   placement:
     mode: SnapgridCenter
@@ -154,7 +154,7 @@
 
 - type: entity
   parent: BaseFlora
-  id: VoreFloraUnderwaterPlant2
+  id: FloraUnderwaterPlant2
   suffix: plant2
   placement:
     mode: SnapgridCenter
@@ -168,7 +168,7 @@
 
 - type: entity
   parent: BaseFlora
-  id: VoreFloraUnderwaterPlant3
+  id: FloraUnderwaterPlant3
   suffix: plant3
   placement:
     mode: SnapgridCenter
@@ -182,7 +182,7 @@
 
 - type: entity
   parent: BaseFlora
-  id: VoreFloraUnderwaterPlant4
+  id: FloraUnderwaterPlant4
   suffix: plant4
   placement:
     mode: SnapgridCenter
@@ -196,7 +196,7 @@
 
 - type: entity
   parent: BaseFlora
-  id: VoreFloraUnderwaterPlant5
+  id: FloraUnderwaterPlant5
   suffix: plant5
   placement:
     mode: SnapgridCenter

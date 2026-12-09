@@ -10,7 +10,8 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._LuaM.Graphics;
 
-// -- Затухающий след за пулями, болтами и брошенными предметами
+// -- Затухающий след за пулями, болтами и брошенными предметами.
+// -- Точки хранятся в системе грида под камерой: с летящего шаттла след идёт вдоль видимого пути пули, а не мирового
 public sealed partial class TrailOverlay : Overlay
 {
     private const int MaxPoints = 8;
@@ -30,19 +31,24 @@ public sealed partial class TrailOverlay : Overlay
     [Dependency] private IPrototypeManager _prototypes = default!;
 
     private readonly SharedTransformSystem _transforms;
+    private readonly SharedMapSystem _maps;
     private readonly ShaderInstance _shader;
     private readonly Dictionary<EntityUid, Trail> _trails = new();
     private readonly Stack<Trail> _pool = new();
     private readonly List<EntityUid> _expired = new();
     private readonly DrawVertexUV2DColor[] _vertices = new DrawVertexUV2DColor[MaxPoints * 2];
     private float _now;
+    private EntityUid _frame;
+    private MapId _frameMap;
 
-    public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
+    // -- Под сущностями: след тянется из-под летящего предмета, а не рисуется поверх него
+    public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
 
     public TrailOverlay()
     {
         IoCManager.InjectDependencies(this);
         _transforms = _entities.System<SharedTransformSystem>();
+        _maps = _entities.System<SharedMapSystem>();
         _shader = _prototypes.Index(Shader).InstanceUnique();
     }
 
@@ -55,6 +61,7 @@ public sealed partial class TrailOverlay : Overlay
         if (now != _now)
         {
             _now = now;
+            UpdateFrame(args.Viewport.Eye.Position);
             Sample();
         }
 
@@ -65,6 +72,12 @@ public sealed partial class TrailOverlay : Overlay
         }
 
         return false;
+    }
+
+    private void UpdateFrame(MapCoordinates eye)
+    {
+        _frameMap = eye.MapId;
+        _frame = _maps.TryFindGridAt(eye, out var grid, out _) ? grid : _maps.GetMapOrInvalid(eye.MapId);
     }
 
     private void Sample()
@@ -113,7 +126,7 @@ public sealed partial class TrailOverlay : Overlay
 
     private void Record(EntityUid uid, TransformComponent xform, float width, Color color)
     {
-        if (xform.MapID == MapId.Nullspace)
+        if (xform.MapID == MapId.Nullspace || xform.MapUid == null)
             return;
 
         if (!_trails.TryGetValue(uid, out var trail))
@@ -122,16 +135,22 @@ public sealed partial class TrailOverlay : Overlay
                 return;
 
             trail = _pool.Count > 0 ? _pool.Pop() : new Trail();
-            trail.Reset(xform.MapID);
+            trail.Reset(xform.MapID, FrameFor(xform));
             _trails[uid] = trail;
         }
 
         trail.Seen = true;
         trail.Width = width;
         trail.Color = color;
-        var position = _transforms.GetWorldPosition(xform);
-        if (trail.Map != xform.MapID || trail.Count > 0 && Vector2.Distance(trail.Last, position) > MaxJump)
-            trail.Reset(xform.MapID);
+        var frame = FrameFor(xform);
+        if (trail.Map != xform.MapID)
+            trail.Reset(xform.MapID, frame);
+        else if (trail.Frame != frame)
+            Reframe(trail, frame);
+
+        var position = Vector2.Transform(_transforms.GetWorldPosition(xform), _transforms.GetInvWorldMatrix(frame));
+        if (trail.Count > 0 && Vector2.Distance(trail.Last, position) > MaxJump)
+            trail.Reset(xform.MapID, frame);
 
         // -- Голова каждый кадр подтягивается к снаряду, новая точка фиксируется не чаще SampleInterval
         if (trail.Count == 0 || _now - trail.CommitTime >= SampleInterval)
@@ -145,6 +164,26 @@ public sealed partial class TrailOverlay : Overlay
         trail.Times[trail.Count - 1] = _now;
     }
 
+    private EntityUid FrameFor(TransformComponent xform)
+    {
+        return xform.MapID == _frameMap && _entities.EntityExists(_frame) ? _frame : xform.MapUid ?? EntityUid.Invalid;
+    }
+
+    // -- Камера перешла на другой грид: переносим уже записанные точки в его систему, иначе след прыгнет
+    private void Reframe(Trail trail, EntityUid frame)
+    {
+        if (!_entities.EntityExists(trail.Frame))
+        {
+            trail.Reset(trail.Map, frame);
+            return;
+        }
+
+        var toNew = _transforms.GetWorldMatrix(trail.Frame) * _transforms.GetInvWorldMatrix(frame);
+        for (var i = 0; i < trail.Count; i++)
+            trail.Points[i] = Vector2.Transform(trail.Points[i], toNew);
+        trail.Frame = frame;
+    }
+
     protected override void Draw(in OverlayDrawArgs args)
     {
         var world = args.WorldHandle;
@@ -152,12 +191,18 @@ public sealed partial class TrailOverlay : Overlay
         world.UseShader(_shader);
         foreach (var trail in _trails.Values)
         {
-            if (trail.Map != args.MapId || trail.Count < 2 || !bounds.Contains(trail.Last))
+            if (trail.Map != args.MapId || trail.Count < 2 || !_entities.EntityExists(trail.Frame))
+                continue;
+
+            var toWorld = _transforms.GetWorldMatrix(trail.Frame);
+            if (!bounds.Contains(Vector2.Transform(trail.Last, toWorld)))
                 continue;
 
             var count = BuildStrip(trail);
+            world.SetTransform(toWorld);
             world.DrawPrimitives(DrawPrimitiveTopology.TriangleStrip, Texture.White, _vertices.AsSpan(0, count));
         }
+        world.SetTransform(Matrix3x2.Identity);
         world.UseShader(null);
     }
 
@@ -194,6 +239,7 @@ public sealed partial class TrailOverlay : Overlay
         public readonly float[] Times = new float[MaxPoints];
         public int Count;
         public MapId Map;
+        public EntityUid Frame;
         public float Width;
         public Color Color;
         public bool Seen;
@@ -201,10 +247,11 @@ public sealed partial class TrailOverlay : Overlay
 
         public Vector2 Last => Points[Count - 1];
 
-        public void Reset(MapId map)
+        public void Reset(MapId map, EntityUid frame)
         {
             Count = 0;
             Map = map;
+            Frame = frame;
         }
 
         public void Push(Vector2 point, float time)

@@ -186,6 +186,7 @@
         - !type:ReagentThreshold
           reagent: Plasma
           min: 0.01
+        ignoreScale: true # LuaM
         damage:
           types:
             Heat: -0.5
@@ -280,6 +281,7 @@
         - !type:ReagentThreshold
           reagent: Tritium
           min: 0.01
+        ignoreScale: true # LuaM
         damage:
           types:
             Heat: -0.5
@@ -442,6 +444,7 @@
       - !type:MovespeedModifier # Mono - Hydrakin
         walkSpeedModifier: 1.15
         sprintSpeedModifier: 1.15
+        ignoreScale: true # LuaM
         conditions:
         - !type:OrganType
           type: Hydrakin
@@ -706,3 +709,4 @@
         - !type:OrganType
           type: Hydrakin
         amount: -10000
+        ignoreScale: true # LuaM

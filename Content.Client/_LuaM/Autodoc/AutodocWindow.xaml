@@ -1,0 +1,15 @@
+<controls:FancyWindow
+        xmlns="https://spacestation14.io"
+        xmlns:controls="using:Content.Client.UserInterface.Controls"
+        Title="{Loc 'autodoc-title'}">
+    <BoxContainer Orientation="Vertical">
+        <Label Name="StatusLabel" Margin="5 5 5 0"/>
+        <ScrollContainer MinWidth="500" MinHeight="350" VerticalExpand="True">
+            <BoxContainer Name="Programs" Orientation="Vertical"/>
+        </ScrollContainer>
+        <BoxContainer Orientation="Horizontal" Margin="5 5 5 5" HorizontalAlignment="Center">
+            <Button Name="CreateProgramButton" Text="{Loc 'autodoc-create-program'}"/>
+            <Button Name="AbortButton" StyleClasses="negative" Text="{Loc 'autodoc-abort-program'}" Disabled="True"/>
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

@@ -1,0 +1,28 @@
+preset raw;
+
+#include "/Shaders/Internal/fov_shared.swsl"
+
+uniform highp vec4 occludeColor;
+uniform highp float angularStep;
+
+void fragment()
+{
+    highp float u = atan(worldSpaceDiff.y, -worldSpaceDiff.x) / 6.28318530718 + 0.5;
+    highp float dist = length(worldSpaceDiff);
+    highp float depth = zClydeShadowDepthUnpack(texture2D(TEXTURE, vec2(u, 0.75))).x;
+    if (depth < dist)
+        discard;
+
+    // An isolated missing back face leaves one angular sample visible behind the hull.
+    // Require a near face on this ray and matching back faces on both sides.
+    highp float front = zClydeShadowDepthUnpack(texture2D(TEXTURE, vec2(u, 0.25))).x;
+    if (front >= dist)
+        discard;
+
+    highp float left = zClydeShadowDepthUnpack(texture2D(TEXTURE, vec2(u - angularStep, 0.75))).x;
+    highp float right = zClydeShadowDepthUnpack(texture2D(TEXTURE, vec2(u + angularStep, 0.75))).x;
+    if (abs(left - right) > 0.125 || max(left, right) >= dist || front > max(left, right))
+        discard;
+
+    COLOR = occludeColor;
+}

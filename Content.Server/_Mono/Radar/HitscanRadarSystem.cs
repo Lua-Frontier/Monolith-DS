@@ -31,6 +31,14 @@ public sealed partial class HitscanRadarSystem : EntitySystem
         radarComponent.StartPosition = startPos;
         radarComponent.EndPosition = endPos;
         radarComponent.OriginGrid = Transform(shooter).GridUid;
+        // LuaM-start
+        if (radarComponent.OriginGrid is { } grid)
+        {
+            var toGrid = _transform.GetInvWorldMatrix(grid);
+            radarComponent.LocalStart = Vector2.Transform(startPos, toGrid);
+            radarComponent.LocalEnd = Vector2.Transform(endPos, toGrid);
+        }
+        // LuaM-end
 
         ScheduleEntityDespawn(radarEntity, radarComponent.LifeTime); // Make sure the radar entity gets cleaned up
     }

@@ -7,4 +7,10 @@ public enum StepInvalidReason
     NeedsOperatingTable,
     Armor,
     MissingTool,
+    // LuaM-start
+    SurgeryInvalid,
+    StepUnavailable,
+    ToolCancelled,
+    DoAfterFailed,
+    // LuaM-end
 }

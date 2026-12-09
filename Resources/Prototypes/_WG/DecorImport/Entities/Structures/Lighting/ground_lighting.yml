@@ -36,7 +36,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreLightFloortube
+  id: LightFloortube
   suffix: floortube
   components:
   - type: Sprite

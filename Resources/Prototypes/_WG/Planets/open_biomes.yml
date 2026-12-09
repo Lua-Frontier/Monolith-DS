@@ -267,7 +267,7 @@
     noise: { seed: 209, noiseType: OpenSimplex2, frequency: 4 }
   - !type:BiomeEntityLayer
     allowedTiles: [FloorPlanetGrass, WGFloorVerdaForestGrass]
-    entities: [AuroraRockKonyangMoss, VoreFloraSmallbould]
+    entities: [AuroraRockKonyangMoss, FloraSmallbould]
     threshold: 0.95
     noise: { seed: 210, noiseType: OpenSimplex2, frequency: 3 }
   - !type:BiomeEntityLayer
