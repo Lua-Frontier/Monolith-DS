@@ -6,6 +6,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -107,7 +108,7 @@ public sealed partial class DungeonJob
             }
 
             // Iterate every pack
-            random.Shuffle(availablePacks);
+            SeededRandom.Shuffle(random, availablePacks); // LuaM
             Matrix3x2 packTransform = default!;
             var found = false;
             DungeonRoomPackPrototype pack = default!;

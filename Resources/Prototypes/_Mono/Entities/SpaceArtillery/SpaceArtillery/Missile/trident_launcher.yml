@@ -23,6 +23,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashASM220 # LuaM
     fireRate: 0.1
     recoil: 10
     shootThermalSignature: 16000000 # 4000m after firing

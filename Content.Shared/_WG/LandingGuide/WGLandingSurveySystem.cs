@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared._WG.Caverns;
+using Content.Shared._WG.PlanetCities; // LuaM
 using Content.Shared._WG.Planets;
 using Content.Shared.Doors.Components;
 using Content.Shared.Mining.Components;
@@ -101,7 +102,7 @@ public sealed partial class WGLandingSurveySystem : EntitySystem
                 return false;
             level = lower;
         }
-        else if (IsGroundLayer(map))
+        else if (IsGroundUnder(hull, map)) // LuaM: on a city floor as on the ground, the hull has landed
         {
             return false;
         }
@@ -112,7 +113,7 @@ public sealed partial class WGLandingSurveySystem : EntitySystem
 
         for (var i = 0; i <= CESharedZLevelsSystem.MaxZLevelsBelowRendering; i++)
         {
-            if (IsGroundLayer(level))
+            if (IsGroundUnder(hull, level)) // LuaM: the first layer with ground under the hull
             {
                 ground = level;
                 return _gridQuery.HasComp(level);
@@ -126,6 +127,43 @@ public sealed partial class WGLandingSurveySystem : EntitySystem
 
         return false;
     }
+
+    // LuaM-start
+    /// <summary>
+    /// Whether a hull has ground under it on a map: the planet's ground layer, or a layer a city's floor was merged into
+    /// with that floor holding the hull up (<see cref="CityFloorHolds"/>). A hull settles on either the same way.
+    /// </summary>
+    public bool IsGroundUnder(EntityUid hull, EntityUid map)
+    {
+        if (IsGroundLayer(map))
+            return true;
+
+        return HasComp<WGPlanetCityGridComponent>(map) && CityFloorHolds(hull, map);
+    }
+
+    /// <summary>
+    /// Whether a city floor lies under the hull's own deck: a floor tile under any of the hull's tiles holds it up and
+    /// keeps it from sinking or climbing through. The hull's bounding box is not enough there, unlike on the ground,
+    /// which has no edge: a turned hull's box reaches well past its deck, and a corner of a neighbouring roof inside it
+    /// held the hull in the air over the street. Only the floor inside the box is walked, so open air costs nothing.
+    /// </summary>
+    public bool CityFloorHolds(EntityUid hull, EntityUid map)
+    {
+        if (!_gridQuery.TryComp(map, out var mapGrid) || !_gridQuery.TryComp(hull, out var hullGrid))
+            return false;
+
+        var box = _transform.GetWorldMatrix(hull).TransformBox(hullGrid.LocalAABB);
+        var floors = _map.GetTilesIntersecting(map, mapGrid, box);
+        while (floors.MoveNext(out var floor))
+        {
+            var centre = _map.GridTileToWorldPos(map, mapGrid, floor.GridIndices);
+            if (_map.TryGetTileRef(hull, hullGrid, _map.WorldToTile(hull, hullGrid, centre), out var deck) && !deck.Tile.IsEmpty)
+                return true;
+        }
+
+        return false;
+    }
+    // LuaM-end
 
     /// <summary>Whether anything hard and anchored on the ground stands under one of the hull's real tiles.</summary>
     public bool ObstacleUnder(Entity<MapGridComponent> hull, Entity<MapGridComponent> ground)

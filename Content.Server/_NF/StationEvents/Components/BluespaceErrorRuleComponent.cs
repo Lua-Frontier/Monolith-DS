@@ -90,6 +90,7 @@ public sealed class PendingBluespaceSpawn(IBluespaceSpawnGroup group, int index)
     /// </summary>
     public EntityUid? PreInitMap;
     public EntityCoordinates SpawnCoords;
+    public bool MapInitQueued;
 }
 // LuaM-end
 

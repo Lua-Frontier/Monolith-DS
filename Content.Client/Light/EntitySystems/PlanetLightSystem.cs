@@ -1,3 +1,4 @@
+using Content.Client._LuaM.Graphics; // LuaM
 using Content.Shared.CCVar;
 using Robust.Client.Graphics;
 using Robust.Shared.Configuration;
@@ -47,6 +48,7 @@ public sealed partial class PlanetLightSystem : EntitySystem
         }, true);
 
         _overlayMan.AddOverlay(new BeforeLightTargetOverlay());
+        _overlayMan.AddOverlay(new FovSeamOverlay()); // LuaM
         _overlayMan.AddOverlay(new RoofOverlay(EntityManager));
         _overlayMan.AddOverlay(new TileEmissionOverlay(EntityManager));
         _overlayMan.AddOverlay(new LightBlurOverlay());
@@ -63,6 +65,7 @@ public sealed partial class PlanetLightSystem : EntitySystem
     {
         base.Shutdown();
         _overlayMan.RemoveOverlay<BeforeLightTargetOverlay>();
+        _overlayMan.RemoveOverlay<FovSeamOverlay>(); // LuaM
         _overlayMan.RemoveOverlay<RoofOverlay>();
         _overlayMan.RemoveOverlay<TileEmissionOverlay>();
         _overlayMan.RemoveOverlay<LightBlurOverlay>();

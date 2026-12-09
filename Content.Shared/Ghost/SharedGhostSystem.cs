@@ -52,11 +52,7 @@ namespace Content.Shared.Ghost
                 return;
 
             component.CanReturnToBody = value;
-        }
-
-        public void SetCanReturnToBody(GhostComponent component, bool value)
-        {
-            component.CanReturnToBody = value;
+            Dirty(uid, component); // LuaM
         }
     }
 

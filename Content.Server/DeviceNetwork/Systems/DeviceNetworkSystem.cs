@@ -350,6 +350,7 @@ namespace Content.Server.DeviceNetwork.Systems
 
             foreach (var connection in connections)
             {
+                #pragma warning disable CS0618 // LuaM
                 if (connection.Owner == packet.Sender)
                     continue;
 
@@ -358,6 +359,7 @@ namespace Content.Server.DeviceNetwork.Systems
 
                 if (!beforeEv.Cancelled)
                     RaiseLocalEvent(connection.Owner, packet, false);
+                #pragma warning restore CS0618 // LuaM
                 else
                     beforeEv.Uncancel();
             }

@@ -3,6 +3,7 @@ using Content.Shared.Procedural;
 using Content.Shared.Procedural.PostGeneration;
 using Content.Shared.Storage;
 using Robust.Shared.Random;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -35,7 +36,7 @@ public sealed partial class DungeonJob
             if (dungeon.RoomTiles.Contains(neighbor) || checkedTiles.Contains(neighbor) || !_anchorable.TileFree((_gridUid, _grid), neighbor, DungeonSystem.CollisionLayer, DungeonSystem.CollisionMask))
                 continue;
 
-            if (!random.Prob(gen.Prob) || !checkedTiles.Add(neighbor))
+            if (!SeededRandom.Prob(random, gen.Prob) || !checkedTiles.Add(neighbor)) // LuaM
                 continue;
 
             _maps.SetTile(_gridUid, _grid, neighbor, _tile.GetVariantTile(tileDef, random));

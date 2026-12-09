@@ -19,7 +19,7 @@
   - type: Currency # LuaM: MC price
     price:
       MonolithicCrystal: 1
-  - type: StaticPrice
+  - type: StackPrice # LuaM
     price: 10000
   - type: Damageable
     damageContainer: Inorganic

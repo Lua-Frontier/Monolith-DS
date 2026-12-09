@@ -42,12 +42,5 @@ public sealed class MeleeSpeechBoundUserInterface : BoundUserInterface
         _window.SetCurrentBattlecry(cast.CurrentBattlecry);
     }
 
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-        if (!disposing)
-            return;
-
-        _window?.Orphan();
-    }
+    // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
 }

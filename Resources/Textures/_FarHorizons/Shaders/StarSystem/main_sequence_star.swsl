@@ -3,6 +3,13 @@ light_mode unshaded;
 #include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
 #include "/Textures/_FarHorizons/Shaders/StarSystem/planet_rings.swsl"
 
+// LuaM-start: use the same angular depth lookup and packed-depth fallback as Clyde.
+const highp float g_MinVariance = 0.0;
+#include "/Shaders/Internal/shadow_cast_shared.swsl"
+uniform sampler2D fovDepth;
+uniform bool useFov;
+// LuaM-end
+
 uniform highp vec2 starWorldPos;
 uniform highp float starRadius;
 uniform highp vec3 starColor;
@@ -98,6 +105,16 @@ highp vec4 renderStarSurface(highp vec2 offset, highp float coreRadius, highp fl
 }
 
 void fragment() {
+    // LuaM-start: the sky is behind the near face. The final FOV pass uses the far face
+    // so the wall itself stays visible, which can expose a pixel of sky at its edge.
+    if (useFov) {
+        highp vec2 eyeToPixel = (viewportMin - parallaxCenter) + UV * viewportSize;
+        if (doesOcclude(eyeToPixel, fovDepth, 0.25, 0.0)) {
+            discard;
+        }
+    }
+    // LuaM-end
+
     highp vec2 parallaxedPos = starWorldPos + (parallaxCenter - starWorldPos) * (1.0 - parallaxFactor);
 
     highp vec2 pixelWorldPos = viewportMin + (UV * viewportSize);

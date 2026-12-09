@@ -466,7 +466,9 @@ public sealed partial class MoverController : SharedMoverController
 
         // return dir * shuttle.AccelerationMultiplier; // LuaM comented
         // LuaM-start:
+        #pragma warning disable CS0618 // LuaM
         var thrust = dir * shuttle.AccelerationMultiplier * WgAtmosphereManeuvering(xform.Owner); // WOLFGATE(Planets): planet lift and cargo load scale thrust
+        #pragma warning restore CS0618 // LuaM
         if (shuttle.BodyModifier == ShuttleSystem.DampenDampingStrength)
         {
             return thrust * 1.3f;

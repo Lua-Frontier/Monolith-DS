@@ -18,5 +18,7 @@ public sealed partial class WorldChunkComponent : Component
     ///     The map this chunk belongs to.
     /// </summary>
     [DataField("map")] public EntityUid Map;
+
+    [ViewVariables] public TimeSpan UnloadedAt; // LuaM
 }
 

@@ -24,6 +24,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashShard # LuaM
     fireRate: 0.4
     recoil: 10 # 2/5x
     projectileSpeed: 350
@@ -75,6 +76,7 @@
   - type: Sprite
     sprite: _Mono/Objects/ShuttleWeapons/fragment.rsi
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashShard # LuaM
     fireRate: 1
     recoil: 20 # gooo
     minAngle: 0
@@ -138,6 +140,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashPinhole # LuaM
     fireRate: 0.1
     recoil: 25 # 1x
     projectileSpeed: 600

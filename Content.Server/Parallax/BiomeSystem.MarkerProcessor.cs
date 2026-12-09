@@ -7,6 +7,7 @@ using Robust.Shared.Collections;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Server.Parallax;
 
@@ -226,7 +227,7 @@ public sealed partial class BiomeSystem
             // While we have remaining tiles keep iterating
             while (groupSize > 0 && remainingTiles.Count > 0)
             {
-                var startNode = rand.PickAndTake(remainingTiles);
+                var startNode = SeededRandom.PickAndTake(rand, remainingTiles); // LuaM
                 frontier.Clear();
                 frontier.Add(startNode);
 

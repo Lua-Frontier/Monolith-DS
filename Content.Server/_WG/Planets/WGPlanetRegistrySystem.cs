@@ -91,7 +91,7 @@ public sealed partial class WGPlanetRegistrySystem : EntitySystem
             return;
         }
 
-        if (!_surfaces.TryGetValue(entry.Planet, out var surface))
+        if (!_surfaces.TryGetValue(entry.Planet, out var surface) || !PlanetCVars.SurfaceEnabled(_cfg, surface)) // LuaM
             return;
 
         var body = ApplySurface(planetEntity, surface);

@@ -487,7 +487,9 @@ namespace Content.Server.Power.EntitySystems
 
             foreach (var apc in net.Apcs)
             {
+                #pragma warning disable CS0618 // LuaM
                 var netBattery = batteryQuery.GetComponent(apc.Owner);
+                #pragma warning restore CS0618 // LuaM
                 netNode.BatterySupplies.Add(netBattery.NetworkBattery.Id);
                 netBattery.NetworkBattery.LinkedNetworkDischarging = netNode.Id;
             }
@@ -508,14 +510,18 @@ namespace Content.Server.Power.EntitySystems
 
             foreach (var charger in net.Chargers)
             {
+                #pragma warning disable CS0618 // LuaM
                 var battery = batteryQuery.GetComponent(charger.Owner);
+                #pragma warning restore CS0618 // LuaM
                 netNode.BatteryLoads.Add(battery.NetworkBattery.Id);
                 battery.NetworkBattery.LinkedNetworkCharging = netNode.Id;
             }
 
             foreach (var discharger in net.Dischargers)
             {
+                #pragma warning disable CS0618 // LuaM
                 var battery = batteryQuery.GetComponent(discharger.Owner);
+                #pragma warning restore CS0618 // LuaM
                 netNode.BatterySupplies.Add(battery.NetworkBattery.Id);
                 battery.NetworkBattery.LinkedNetworkDischarging = netNode.Id;
             }

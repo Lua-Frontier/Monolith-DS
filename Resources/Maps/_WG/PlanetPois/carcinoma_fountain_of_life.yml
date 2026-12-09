@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/18/2026 08:16:46
-  entityCount: 185
+  entityCount: 181
 maps: []
 grids:
 - 1
@@ -926,6 +926,55 @@ entities:
     - type: Transform
       parent: 1
       pos: 11.5,-11.5
+- proto: WGFleshTree
+  entities:
+  - uid: 2
+    components:
+    - type: Transform
+      parent: 1
+      pos: -1.5,-11.5
+  - uid: 3
+    components:
+    - type: Transform
+      parent: 1
+      pos: 4.5,-10.5
+  - uid: 4
+    components:
+    - type: Transform
+      parent: 1
+      pos: 11.5,-3.5
+  - uid: 5
+    components:
+    - type: Transform
+      parent: 1
+      pos: -11.5,-1.5
+  - uid: 6
+    components:
+    - type: Transform
+      parent: 1
+      pos: 12.5,2.5
+  - uid: 7
+    components:
+    - type: Transform
+      parent: 1
+      pos: -10.5,4.5
+  - uid: 8
+    components:
+    - type: Transform
+      parent: 1
+      pos: -3.5,11.5
+  - uid: 9
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,12.5
+- proto: WGFountainOfLife
+  entities:
+  - uid: 58
+    components:
+    - type: Transform
+      parent: 1
+      pos: 0.5,0.5
 - proto: WoodDoor
   entities:
   - uid: 194

@@ -211,16 +211,23 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
         panel.Handbrake = mover.Handbrake;
         panel.Lights = _entMan.TryGetComponent<VehicleSpotlightComponent>(vehicle, out var light) && light.Enabled;
         panel.Boost = _entMan.TryGetComponent<VehicleOverchargeComponent>(vehicle, out var boost) && now < boost.ActiveUntil;
+        panel.Locked = GetLocked(vehicle);
         panel.Gear = mover.CurrentSpeed < -0.05f ? "R" : speed > 0.05f ? "D" : "N";
         panel.MaxSpeed = mover.MaxSpeed * KmhPerTile;
         if (snap)
             panel.Title = _entMan.GetComponent<MetaDataComponent>(vehicle).EntityName;
     }
 
+    private bool? GetLocked(EntityUid vehicle)
+    {
+        return _entMan.TryGetComponent<VehicleSeatsComponent>(vehicle, out var seats) && seats.Lockable ? seats.Locked : null;
+    }
+
     private void UpdateGunner(EntityUid vehicle, bool snap)
     {
         var panel = _gunnerPanel!;
         var turret = _entMan.GetComponent<VehicleTurretComponent>(vehicle);
+        panel.Locked = GetLocked(vehicle);
         if (snap)
             panel.Title = _entMan.GetComponent<MetaDataComponent>(vehicle).EntityName;
 

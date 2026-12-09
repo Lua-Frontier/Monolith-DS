@@ -44,7 +44,7 @@ namespace Content.Shared.Construction.Steps
             if (IoCManager.Resolve<IPrototypeManager>().TryIndex(material.Spawn, out var item))
                 return item.Name;
 
-            return Loc.TryGetString(material.Name, out var localized) ? localized : material.Name;
+            return IoCManager.Resolve<ILocalizationManager>().TryGetString(material.Name, out var localized) ? localized : material.Name;
         }
         // LuaM-end
 

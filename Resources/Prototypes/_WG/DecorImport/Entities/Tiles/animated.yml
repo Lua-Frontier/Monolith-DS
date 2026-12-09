@@ -397,26 +397,26 @@
 
 - type: entity
   parent: DecorAnimatedFloorBase
-  id: VoreFloorSkyAnimated
+  id: FloorSkyAnimated
   components:
   - type: Sprite
-    sprite: _WG/DecorImport/Tiles/vore/animated.rsi
+    sprite: _WG/DecorImport/Tiles/misc/animated.rsi
     state: floor_sky
 
 - type: entity
   parent: DecorAnimatedFloorBase
-  id: VoreFloorWaterGlamourAnimated
+  id: FloorWaterGlamourAnimated
   components:
   - type: Sprite
-    sprite: _WG/DecorImport/Tiles/vore/animated.rsi
+    sprite: _WG/DecorImport/Tiles/misc/animated.rsi
     state: water_glamour
 
 - type: entity
   parent: DecorAnimatedFloorBase
-  id: VoreFloorWaterUnderwaterIndoorsAnimated
+  id: FloorWaterUnderwaterIndoorsAnimated
   components:
   - type: Sprite
-    sprite: _WG/DecorImport/Tiles/vore/animated.rsi
+    sprite: _WG/DecorImport/Tiles/misc/animated.rsi
     state: indoors_open
 
 - type: entity

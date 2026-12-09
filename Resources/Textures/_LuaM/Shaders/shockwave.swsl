@@ -1,0 +1,27 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D sceneTexture;
+uniform highp vec2[8] center;
+uniform highp float[8] radius;
+uniform highp float[8] thickness;
+uniform highp float[8] strength;
+
+// -- Кольца преломления: картинка сжимается перед фронтом и растягивается за ним, смещения волн складываются
+void fragment() {
+    highp vec2 offset = vec2(0.0);
+    for (int i = 0; i < 8; i++) {
+        if (strength[i] <= 0.0) {
+            continue;
+        }
+        highp vec2 delta = FRAGCOORD.xy - center[i];
+        highp float dist = length(delta);
+        highp float x = (dist - radius[i]) / max(thickness[i], 1.0);
+        if (abs(x) > 3.0) {
+            continue;
+        }
+        highp float wave = x * exp(-x * x * 2.5);
+        offset += delta / max(dist, 0.001) * wave * strength[i];
+    }
+    COLOR = vec4(zTextureSpec(sceneTexture, (FRAGCOORD.xy - offset) * SCREEN_PIXEL_SIZE).rgb, 1.0);
+}

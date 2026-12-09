@@ -270,7 +270,9 @@ namespace Content.Server.Construction
                 return null;
             }
 
+            #pragma warning disable CS0618 // LuaM
             var doAfterArgs = new DoAfterArgs(EntityManager, user, doAfterTime, new AwaitedDoAfterEvent(), null)
+            #pragma warning restore CS0618 // LuaM
             {
                 BreakOnDamage = true,
                 BreakOnMove = true,
@@ -280,7 +282,9 @@ namespace Content.Server.Construction
                 BlockDuplicate = false,
             };
 
+            #pragma warning disable CS0618 // LuaM
             if (await _doAfterSystem.WaitDoAfter(doAfterArgs) == DoAfterStatus.Cancelled)
+            #pragma warning restore CS0618 // LuaM
             {
                 FailCleanup();
                 return null;

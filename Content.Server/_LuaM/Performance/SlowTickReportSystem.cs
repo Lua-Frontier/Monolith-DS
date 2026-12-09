@@ -16,6 +16,7 @@ namespace Content.Server._LuaM.Performance;
 /// <summary>
 /// Logs a breakdown of every server tick slower than <see cref="PerformanceCVars.SlowTickThresholdMs"/>:
 /// where the time went (systems, game state, input), GC pauses and the slowest profiler entries of that tick.
+/// Every <see cref="PerformanceCVars.SlowTickSummaryMinutes"/> it also logs the average tick load and the heaviest systems over that period.
 /// </summary>
 public sealed partial class SlowTickReportSystem : EntitySystem
 {
@@ -41,11 +42,25 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private long _tickStart;
     private long _tickEnd;
     private long _frameStart;
+    private TimeSpan _tickInput;
+    private TimeSpan _lastFrame;
     private long _logStart;
     private TimeSpan _pauseStart;
     private int _gen0;
     private int _gen1;
     private int _gen2;
+
+    private readonly Dictionary<int, Entry> _summaryTotals = new();
+    private TimeSpan _summaryPeriod;
+    private TimeSpan _summaryStart;
+    private int _summaryTicks;
+    private double _summaryBusy;
+    private double _summaryMaxBusy;
+    private int _summaryOverBudget;
+    private TimeSpan _summaryPauseStart;
+    private int _summaryGen0;
+    private int _summaryGen1;
+    private int _summaryGen2;
 
     public override void Initialize()
     {
@@ -57,6 +72,11 @@ public sealed partial class SlowTickReportSystem : EntitySystem
             UpdateProfiler();
         }, true);
         Subs.CVar(_cfg, PerformanceCVars.SlowTickTop, v => _top = v, true);
+        Subs.CVar(_cfg, PerformanceCVars.SlowTickSummaryMinutes, v =>
+        {
+            _summaryPeriod = TimeSpan.FromMinutes(Math.Max(0, v));
+            ResetSummary();
+        }, true);
         Subs.CVar(_cfg, PerformanceCVars.SlowTickProfile, v =>
         {
             _profile = v;
@@ -88,9 +108,16 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         if (_started)
         {
             var total = Stopwatch.GetElapsedTime(_tickStart, now);
+            if (_summaryPeriod > TimeSpan.Zero)
+                AddToSummary(now);
             if (total.TotalSeconds >= _thresholdSeconds)
                 Report(now, total);
         }
+
+        // -- Input (пакеты, подключения, консоль) идёт в начале кадра до тика: считаем его частью этого тика
+        var frame = _timing.FrameStartTime;
+        _tickInput = frame != _lastFrame ? _timing.RealTime - frame : TimeSpan.Zero;
+        _lastFrame = frame;
 
         _started = true;
         _tickStart = now;
@@ -122,6 +149,72 @@ public sealed partial class SlowTickReportSystem : EntitySystem
 
         if (_frameStart == 0)
             _frameStart = Stopwatch.GetTimestamp();
+    }
+
+    private void ResetSummary()
+    {
+        _summaryTotals.Clear();
+        _summaryStart = _timing.RealTime;
+        _summaryTicks = 0;
+        _summaryBusy = 0;
+        _summaryMaxBusy = 0;
+        _summaryOverBudget = 0;
+        _summaryPauseStart = GC.GetTotalPauseDuration();
+        _summaryGen0 = GC.CollectionCount(0);
+        _summaryGen1 = GC.CollectionCount(1);
+        _summaryGen2 = GC.CollectionCount(2);
+    }
+
+    /// <summary>
+    /// Busy time of the finished tick: the input processed before it, the tick itself and the game state sent after it,
+    /// without the idle wait for the next tick.
+    /// </summary>
+    private void AddToSummary(long now)
+    {
+        var busy = _tickInput + (_frameStart > _tickEnd
+            ? Stopwatch.GetElapsedTime(_tickStart, _frameStart)
+            : Stopwatch.GetElapsedTime(_tickStart, now));
+        var ms = busy.TotalMilliseconds;
+
+        _summaryTicks++;
+        _summaryBusy += ms;
+        _summaryMaxBusy = Math.Max(_summaryMaxBusy, ms);
+        if (busy > _timing.TickPeriod)
+            _summaryOverBudget++;
+
+        if (_prof.IsEnabled)
+        {
+            var buffer = _prof.Buffer;
+            var end = buffer.LogWriteOffset;
+            Accumulate(_summaryTotals, Math.Max(_logStart, end - buffer.LogBuffer.LongLength), end);
+        }
+
+        if (_timing.RealTime - _summaryStart < _summaryPeriod)
+            return;
+
+        var ticks = Math.Max(1, _summaryTicks);
+        var pause = GC.GetTotalPauseDuration() - _summaryPauseStart;
+        _sb.Clear();
+        _sb.Append($"Tick summary {(_timing.RealTime - _summaryStart).TotalMinutes:F0} min: {_summaryTicks} ticks, busy avg {_summaryBusy / ticks:F1} ms, max {_summaryMaxBusy:F0} ms, ");
+        _sb.Append($"over the {_timing.TickPeriod.TotalMilliseconds:F0} ms budget {_summaryOverBudget} ({100.0 * _summaryOverBudget / ticks:F0}%), ");
+        _sb.Append($"load {100.0 * _summaryBusy / (_timing.RealTime - _summaryStart).TotalMilliseconds:F0}%");
+        _sb.Append($", GC pause {pause.TotalMilliseconds:F0} ms gen0/1/2 +{GC.CollectionCount(0) - _summaryGen0}/+{GC.CollectionCount(1) - _summaryGen1}/+{GC.CollectionCount(2) - _summaryGen2}");
+        _sb.Append($", heap {GC.GetTotalMemory(false) / (1024 * 1024)} MB, {EntityManager.EntityCount} entities, {_players.PlayerCount} players");
+
+        _sorted.Clear();
+        _sorted.AddRange(_summaryTotals);
+        _sorted.Sort((a, b) => b.Value.Time.CompareTo(a.Value.Time));
+        for (var i = 0; i < _sorted.Count && i < _top; i++)
+        {
+            var (id, entry) = _sorted[i];
+            _sb.Append(i == 0 ? "\n  " : " | ");
+            _sb.Append($"{entry.Time * 1000 / ticks:F2} ms/tick  {_prof.GetString(id)}");
+            if (entry.Alloc > 1024 * 1024)
+                _sb.Append($"  alloc {entry.Alloc / (1024 * 1024)} MB");
+        }
+
+        Log.Info(_sb.ToString());
+        ResetSummary();
     }
 
     private void Report(long now, TimeSpan total)
@@ -211,6 +304,30 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         var start = Math.Max(_logStart, end - buffer.LogBuffer.LongLength);
 
         _totals.Clear();
+        Accumulate(_totals, start, end);
+
+        _sorted.Clear();
+        _sorted.AddRange(_totals);
+        _sorted.Sort((a, b) => b.Value.Time.CompareTo(a.Value.Time));
+
+        if (start > _logStart)
+            _sb.Append($"\n  profiler buffer overflowed, only the last {end - start} entries; raise prof.buffer_size");
+
+        for (var i = 0; i < _sorted.Count && i < _top; i++)
+        {
+            var (id, entry) = _sorted[i];
+            _sb.Append(i == 0 ? "\n  " : " | ");
+            _sb.Append($"{entry.Time * 1000:F1} ms  {_prof.GetString(id)}");
+            if (entry.Count > 1)
+                _sb.Append($" x{entry.Count}");
+            if (entry.Alloc > 1024 * 1024)
+                _sb.Append($"  alloc {entry.Alloc / (1024 * 1024)} MB");
+        }
+    }
+
+    private void Accumulate(Dictionary<int, Entry> totals, long start, long end)
+    {
+        var buffer = _prof.Buffer;
         for (var i = start; i < end; i++)
         {
             ref var log = ref buffer.Log(i);
@@ -233,28 +350,10 @@ public sealed partial class SlowTickReportSystem : EntitySystem
             if (value.Type != ProfValueType.TimeAllocSample)
                 continue;
 
-            ref var entry = ref CollectionsMarshal.GetValueRefOrAddDefault(_totals, id, out _);
+            ref var entry = ref CollectionsMarshal.GetValueRefOrAddDefault(totals, id, out _);
             entry.Time += value.TimeAllocSample.Time;
             entry.Alloc += value.TimeAllocSample.Alloc;
             entry.Count++;
-        }
-
-        _sorted.Clear();
-        _sorted.AddRange(_totals);
-        _sorted.Sort((a, b) => b.Value.Time.CompareTo(a.Value.Time));
-
-        if (start > _logStart)
-            _sb.Append($"\n  profiler buffer overflowed, only the last {end - start} entries; raise prof.buffer_size");
-
-        for (var i = 0; i < _sorted.Count && i < _top; i++)
-        {
-            var (id, entry) = _sorted[i];
-            _sb.Append(i == 0 ? "\n  " : " | ");
-            _sb.Append($"{entry.Time * 1000:F1} ms  {_prof.GetString(id)}");
-            if (entry.Count > 1)
-                _sb.Append($" x{entry.Count}");
-            if (entry.Alloc > 1024 * 1024)
-                _sb.Append($"  alloc {entry.Alloc / (1024 * 1024)} MB");
         }
     }
 

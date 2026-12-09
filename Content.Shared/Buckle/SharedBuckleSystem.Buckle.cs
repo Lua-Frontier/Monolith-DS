@@ -505,7 +505,7 @@ public abstract partial class SharedBuckleSystem
 
             // TODO: This is doing 4 moveevents this is why I left the warning in, if you're going to remove it make it only do 1 moveevent.
             if (HasComp<_LuaM.Buckle.StrapSlotsComponent>(strap)) // LuaM
-                buckleXform.Coordinates = oldBuckledXform.Coordinates.Offset(oldBuckledXform.LocalRotation.RotateVec(slotOffset)); // LuaM
+                _transform.SetCoordinates(buckle, buckleXform, oldBuckledXform.Coordinates.Offset(oldBuckledXform.LocalRotation.RotateVec(slotOffset))); // LuaM
             else if (strap.Comp.BuckleOffset != Vector2.Zero) // LuaM: else
             {
                 _transform.SetCoordinates(buckle, buckleXform, oldBuckledXform.Coordinates.Offset(strap.Comp.BuckleOffset));

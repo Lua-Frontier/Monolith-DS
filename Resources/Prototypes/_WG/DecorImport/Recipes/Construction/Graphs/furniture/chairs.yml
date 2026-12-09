@@ -119,7 +119,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBedChair
+  id: DecorBuildBedChair
   start: start
   graph:
   - node: start
@@ -130,7 +130,7 @@
         amount: 1
         doAfter: 2
   - node: built
-    entity: VoreBedChair
+    entity: BedChair
     edges:
     - to: start
       completed:
@@ -500,7 +500,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreChairPaddedGreen
+  id: DecorBuildChairPaddedGreen
   start: start
   graph:
   - node: start
@@ -511,7 +511,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreChairPaddedGreen
+    entity: ChairPaddedGreen
     edges:
     - to: start
       completed:
@@ -524,7 +524,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreChairPaddedRed
+  id: DecorBuildChairPaddedRed
   start: start
   graph:
   - node: start
@@ -535,7 +535,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreChairPaddedRed
+    entity: ChairPaddedRed
     edges:
     - to: start
       completed:
@@ -548,7 +548,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreChairPaddedTeal
+  id: DecorBuildChairPaddedTeal
   start: start
   graph:
   - node: start
@@ -559,7 +559,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreChairPaddedTeal
+    entity: ChairPaddedTeal
     edges:
     - to: start
       completed:
@@ -572,7 +572,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreChairPaddedYellow
+  id: DecorBuildChairPaddedYellow
   start: start
   graph:
   - node: start
@@ -583,7 +583,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreChairPaddedYellow
+    entity: ChairPaddedYellow
     edges:
     - to: start
       completed:

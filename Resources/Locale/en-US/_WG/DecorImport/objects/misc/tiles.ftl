@@ -119,7 +119,7 @@ ent-FloorTileItemPolarisFloorOutdoorsMud = dark mud
 ent-FloorTileItemPolarisFloorOutdoorsDirt = dark dirt
 
 ## VOREStation
-ent-FloorTileItemVoreFloorWoodHardwood = hardwood wood floor
+ent-FloorTileItemFloorWoodHardwood = hardwood wood floor
 
 ## Baystation
 ent-FloorTileItemBayFloorWaterShallowChlorineLiquid = chlorine marsh

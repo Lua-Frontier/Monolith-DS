@@ -227,7 +227,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBedPillowpileBlack
+  id: DecorBuildBedPillowpileBlack
   start: start
   graph:
   - node: start
@@ -238,7 +238,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreBedPillowpileBlack
+    entity: BedPillowpileBlack
     edges:
     - to: start
       completed:
@@ -251,7 +251,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBedPillowpileGreen
+  id: DecorBuildBedPillowpileGreen
   start: start
   graph:
   - node: start
@@ -262,7 +262,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreBedPillowpileGreen
+    entity: BedPillowpileGreen
     edges:
     - to: start
       completed:
@@ -275,7 +275,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBedPillowpileRed
+  id: DecorBuildBedPillowpileRed
   start: start
   graph:
   - node: start
@@ -286,7 +286,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreBedPillowpileRed
+    entity: BedPillowpileRed
     edges:
     - to: start
       completed:
@@ -299,7 +299,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBedPillowpileWhite
+  id: DecorBuildBedPillowpileWhite
   start: start
   graph:
   - node: start
@@ -310,7 +310,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreBedPillowpileWhite
+    entity: BedPillowpileWhite
     edges:
     - to: start
       completed:
@@ -323,7 +323,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBedPillowpilefrontBlack
+  id: DecorBuildBedPillowpilefrontBlack
   start: start
   graph:
   - node: start
@@ -334,7 +334,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreBedPillowpilefrontBlack
+    entity: BedPillowpilefrontBlack
     edges:
     - to: start
       completed:
@@ -347,7 +347,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBedPillowpilefrontTeal
+  id: DecorBuildBedPillowpilefrontTeal
   start: start
   graph:
   - node: start
@@ -358,7 +358,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreBedPillowpilefrontTeal
+    entity: BedPillowpilefrontTeal
     edges:
     - to: start
       completed:
@@ -371,7 +371,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBedPillowpilefrontWhite
+  id: DecorBuildBedPillowpilefrontWhite
   start: start
   graph:
   - node: start
@@ -382,7 +382,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreBedPillowpilefrontWhite
+    entity: BedPillowpilefrontWhite
     edges:
     - to: start
       completed:
@@ -395,7 +395,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBedPillowpilefrontYellow
+  id: DecorBuildBedPillowpilefrontYellow
   start: start
   graph:
   - node: start
@@ -406,7 +406,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreBedPillowpilefrontYellow
+    entity: BedPillowpilefrontYellow
     edges:
     - to: start
       completed:
@@ -443,7 +443,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVorePaddedRedBignest
+  id: DecorBuildPaddedRedBignest
   start: start
   graph:
   - node: start
@@ -454,7 +454,7 @@
         amount: 4
         doAfter: 2
   - node: built
-    entity: VorePaddedRedBignest
+    entity: PaddedRedBignest
     edges:
     - to: start
       completed:
@@ -467,7 +467,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVorePaddedRedSmallnest
+  id: DecorBuildPaddedRedSmallnest
   start: start
   graph:
   - node: start
@@ -478,7 +478,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VorePaddedRedSmallnest
+    entity: PaddedRedSmallnest
     edges:
     - to: start
       completed:

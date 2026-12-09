@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Physics;
 using Robust.Shared.Map;
+using Robust.Shared.Physics.Dynamics; // LuaM
 using Robust.Shared.Physics.Systems;
 
 namespace Content.Shared.Spawning
@@ -32,8 +33,14 @@ namespace Content.Shared.Spawning
             var boxOrDefault = box.GetValueOrDefault(Box2.UnitCentered).Translated(coordinates.Position);
             collision ??= entityManager.System<SharedPhysicsSystem>();
 
-            foreach (var body in collision.GetCollidingEntities(coordinates.MapId, in boxOrDefault))
+            // LuaM-start
+            var fixtures = new HashSet<FixtureProxy>();
+            var filter = new QueryFilter { LayerBits = -1L, MaskBits = -1L, Flags = QueryFlags.Dynamic | QueryFlags.Static | QueryFlags.Sensors };
+            entityManager.System<EntityLookupSystem>().GetFixturesIntersecting(coordinates.MapId, boxOrDefault, fixtures, new FixtureQueryArgs(filter, Approximate: true));
+            foreach (var fixture in fixtures)
             {
+                var body = fixture.Body;
+            // LuaM-end
                 if (!body.Hard)
                 {
                     continue;

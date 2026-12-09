@@ -497,7 +497,7 @@ public sealed partial class NPCSteeringSystem : SharedNPCSteeringSystem
 
         steering.PathfindToken = new CancellationTokenSource();
 
-        var flags = _pathfindingSystem.GetFlags(uid);
+        var flags = _pathfindingSystem.GetFlags(uid) | steering.Flags; // LuaM
 
         var result = await _pathfindingSystem.GetPathSafe(
             uid,

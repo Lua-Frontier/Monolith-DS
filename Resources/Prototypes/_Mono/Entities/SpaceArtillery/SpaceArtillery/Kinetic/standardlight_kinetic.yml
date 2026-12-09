@@ -31,6 +31,7 @@
     ports:
     - Toggle
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashL85 # LuaM
     damageModifier: 5
     fireRate: 10
     recoil: 5 # 1/5x
@@ -130,6 +131,7 @@
     ports:
     - Toggle
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashRAC30 # LuaM
     damageModifier: 1
     fireRate: 25
     recoil: 5 # 1/5x

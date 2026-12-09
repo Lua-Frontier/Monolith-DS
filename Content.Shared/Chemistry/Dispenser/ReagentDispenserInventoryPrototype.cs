@@ -11,7 +11,9 @@ namespace Content.Shared.Chemistry.Dispenser
     /// machines define their inventory.
     /// </summary>
     [Serializable, NetSerializable, Prototype]
+    #pragma warning disable RA0037, RA0038 // LuaM
     public sealed partial class ReagentDispenserInventoryPrototype : IPrototype
+    #pragma warning restore RA0037, RA0038 // LuaM
     {
         [DataField("inventory")]
         public List<EntProtoId> Inventory = new();

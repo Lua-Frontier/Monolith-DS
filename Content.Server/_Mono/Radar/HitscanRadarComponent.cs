@@ -40,6 +40,14 @@ public sealed partial class HitscanRadarComponent : Component
     [DataField]
     public EntityUid? OriginGrid;
 
+    // LuaM-start: the beam ends in OriginGrid's frame, so a fast ship carries its beam along on the scanner
+    [ViewVariables]
+    public Vector2 LocalStart;
+
+    [ViewVariables]
+    public Vector2 LocalEnd;
+    // LuaM-end
+
     /// <summary>
     /// Controls whether this hitscan line is visible on radar.
     /// </summary>

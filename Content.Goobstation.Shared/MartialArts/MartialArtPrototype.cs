@@ -8,7 +8,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Shared.MartialArts;
 
-[Prototype("martialArt")]
+[Prototype] // LuaM
 public sealed partial class MartialArtPrototype : IPrototype
 {
     [IdDataField]
@@ -48,7 +48,7 @@ public sealed partial class MartialArtPrototype : IPrototype
     public List<LocId> RandomSayingsDowned = new();
 }
 
-[Prototype("combo")]
+[Prototype] // LuaM
 public sealed partial class ComboPrototype : IPrototype
 {
     [IdDataField]
@@ -103,7 +103,7 @@ public sealed partial class ComboPrototype : IPrototype
     public bool PerformOnSelf;
 }
 
-[Prototype("comboList")]
+[Prototype] // LuaM
 public sealed partial class ComboListPrototype : IPrototype
 {
     [IdDataField]

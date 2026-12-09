@@ -1,0 +1,37 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D sceneTexture;
+uniform highp float vignette;
+uniform highp float grain;
+uniform highp float aberration;
+uniform highp float aberrationCenter;
+uniform highp float seed;
+
+highp float grainHash(highp vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233)) + seed) * 43758.5453);
+}
+
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec2 fromCenter = uv - vec2(0.5);
+    highp vec3 color;
+    if (aberration > 0.01) {
+        // -- Часть, растущая к краям, плюс постоянная, которая разводит каналы и в центре, где стоит персонаж.
+        // -- По горизонтали берётся модуль: иначе слева постоянная вычиталась бы из растущей, а справа складывалась
+        highp vec2 spread = vec2(abs(fromCenter.x), fromCenter.y) * 2.0 * aberration;
+        highp vec2 shift = (spread + vec2(aberrationCenter, 0.0)) * SCREEN_PIXEL_SIZE;
+        color = vec3(
+            zTextureSpec(sceneTexture, uv + shift).r,
+            zTextureSpec(sceneTexture, uv).g,
+            zTextureSpec(sceneTexture, uv - shift).b);
+    } else {
+        color = zTextureSpec(sceneTexture, uv).rgb;
+    }
+
+    highp vec2 aspect = vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0);
+    color *= 1.0 - vignette * 0.22 * smoothstep(0.45, 1.05, length(fromCenter * aspect));
+    // -- Зерно умножает цвет, а не прибавляет: чёрное остаётся чёрным
+    color *= 1.0 + (grainHash(floor(FRAGCOORD.xy)) - 0.5) * grain * 0.07;
+    COLOR = vec4(color, 1.0);
+}

@@ -12,9 +12,6 @@
       "directions": 4
     },
     {
-      "name": "bdsm_bed"
-    },
-    {
       "name": "bed"
     },
     {
@@ -57,7 +54,7 @@
       "directions": 4
     },
     {
-      "name": "bed_vore"
+      "name": "bed_alt"
     },
     {
       "name": "bed_wood",

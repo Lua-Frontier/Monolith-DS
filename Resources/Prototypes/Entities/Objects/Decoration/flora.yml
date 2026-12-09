@@ -38,6 +38,8 @@
   description: Yep, it's a tree.
   abstract: true
   components:
+  - type: Transform # LuaM
+    gridTraversal: false # LuaM: a hull flying low over a loose tree no longer picks it up
   - type: VehicleCrushable # LuaM
     minSpeed: 9 # LuaM
     hullDamage: 40 # LuaM

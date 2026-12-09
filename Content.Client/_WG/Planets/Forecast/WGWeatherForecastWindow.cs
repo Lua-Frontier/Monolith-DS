@@ -112,7 +112,7 @@ public sealed class WGWeatherForecastWindow : DefaultWindow
     {
         if (weather.Length == 0)
             return Loc.GetString("wg-planet-weather-clear");
-        return Loc.TryGetString("wg-planet-weather-" + weather, out var name) ? name : weather;
+        return IoCManager.Resolve<ILocalizationManager>().TryGetString("wg-planet-weather-" + weather, out var name) ? name : weather; // LuaM
     }
 
     /// <summary>How far off a row is; later rows are rounded to ten minutes.</summary>

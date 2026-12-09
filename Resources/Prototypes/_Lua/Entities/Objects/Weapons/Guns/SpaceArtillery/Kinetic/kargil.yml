@@ -13,6 +13,7 @@
     - state: space_artillery
     scale: 1, 1
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashKargil # LuaM
     shotsPerBurst: 1
   # LuaM-start: the CYREXA went to Superheavy (12 fire control points), the single-barrel KARGIL stays Medium
   - type: ShipGunClass

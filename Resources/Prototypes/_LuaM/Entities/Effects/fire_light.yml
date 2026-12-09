@@ -1,0 +1,23 @@
+# -- Тёплый свет пожара: клиент ставит такую лампу на клетку 2x2 горящих тайлов (LuaMFireLightSystem)
+- type: entity
+  id: LuaMFireTileLight
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: PointLight
+    radius: 2.5
+    energy: 0.8
+    softness: 1
+    color: "#ff8a3c"
+    castShadows: false
+    netsync: false
+  - type: LightBehaviour
+    behaviours:
+    - !type:RandomizeBehaviour
+      interpolate: Linear
+      minDuration: 0.08
+      maxDuration: 0.22
+      startValue: 0.65
+      endValue: 0.95
+      property: Energy
+      isLooped: true
+      enabled: true

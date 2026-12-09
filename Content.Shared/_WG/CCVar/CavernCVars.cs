@@ -10,7 +10,7 @@ public sealed class CavernCVars
 {
     /// <summary>
     /// Whether planet networks built from now on get a cavern below their ground. On by default, so caverns come with
-    /// planets (wg.planet_networks); set it false to build worlds without them.
+    /// planets (luam.planet_networks, luam.planet_verda); set it false to build worlds without them.
     /// </summary>
     public static readonly CVarDef<bool> Caverns =
         CVarDef.Create("wg.caverns", true, CVar.SERVERONLY);

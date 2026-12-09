@@ -3,6 +3,8 @@
   id: HitscanEffect
   categories: [ HideSpawnMenu ]
   components:
+  - type: Transform # LuaM: the long beam's centre lies off the grid; traversal moved it to the map and it fell behind a moving ship
+    gridTraversal: false
   - type: TimedDespawn
     lifetime: 2.0
   - type: Sprite

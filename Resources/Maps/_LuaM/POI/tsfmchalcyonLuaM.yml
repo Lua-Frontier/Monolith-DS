@@ -65,7 +65,7 @@ entities:
   - uid: 1
     components:
     - type: MetaData
-      name: TSFMC Flagship Halcyon
+      name: Флагман TSF-113 «Халкион»
     - type: Transform
       pos: -5.6500416,-0.06740886
       parent: invalid
@@ -4357,7 +4357,7 @@ entities:
   - uid: 24
     components:
     - type: MetaData
-      name: air alarm (Brig)
+      name: воздушная сигнализация (бриг)
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 12.5,15.5
@@ -4385,7 +4385,7 @@ entities:
   - uid: 25
     components:
     - type: MetaData
-      name: air alarm (Cargo Bays)
+      name: воздушная сигнализация (грузовые отсеки)
     - type: Transform
       pos: -0.5,-36.5
       parent: 1
@@ -4442,7 +4442,7 @@ entities:
   - uid: 27
     components:
     - type: MetaData
-      name: air alarm (Service)
+      name: воздушная сигнализация (сервис)
     - type: Transform
       pos: -3.5,-16.5
       parent: 1
@@ -4479,7 +4479,7 @@ entities:
   - uid: 28
     components:
     - type: MetaData
-      name: air alarm (Control, Range)
+      name: воздушная сигнализация (контроль, стрельбище)
     - type: Transform
       pos: 12.5,-12.5
       parent: 1
@@ -4519,7 +4519,7 @@ entities:
   - uid: 29
     components:
     - type: MetaData
-      name: air alarm (Medbay)
+      name: воздушная сигнализация (медотсек)
     - type: Transform
       pos: 23.5,-11.5
       parent: 1
@@ -4558,7 +4558,7 @@ entities:
   - uid: 30
     components:
     - type: MetaData
-      name: air alarm (Barracks)
+      name: воздушная сигнализация (казармы)
     - type: Transform
       pos: 19.5,4.5
       parent: 1
@@ -4593,7 +4593,7 @@ entities:
   - uid: 31
     components:
     - type: MetaData
-      name: air alarm (Civ Dock 1)
+      name: воздушная сигнализация (гражд. док 1)
     - type: Transform
       pos: -30.5,6.5
       parent: 1
@@ -4612,7 +4612,7 @@ entities:
   - uid: 32
     components:
     - type: MetaData
-      name: air alarm (Civilian Reception)
+      name: воздушная сигнализация (гражданская приёмная)
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -1.5,-3.5
@@ -4647,7 +4647,7 @@ entities:
   - uid: 33
     components:
     - type: MetaData
-      name: air alarm (Civ Dock 2)
+      name: воздушная сигнализация (гражд. док 2)
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -30.5,-13.5
@@ -4670,7 +4670,7 @@ entities:
   - uid: 34
     components:
     - type: MetaData
-      name: air alarm (Marine Docking, North)
+      name: воздушная сигнализация (доки морпехов, север)
     - type: Transform
       pos: 33.5,15.5
       parent: 1
@@ -4694,7 +4694,7 @@ entities:
   - uid: 35
     components:
     - type: MetaData
-      name: air alarm (Marine Docking, South/East)
+      name: воздушная сигнализация (доки морпехов, юг/восток)
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: 33.5,-1.5
@@ -4732,7 +4732,7 @@ entities:
   - uid: 36
     components:
     - type: MetaData
-      name: air alarm (Armory)
+      name: воздушная сигнализация (оружейная)
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 0.5,9.5
@@ -4754,7 +4754,7 @@ entities:
   - uid: 37
     components:
     - type: MetaData
-      name: air alarm (Interrogation, Captain)
+      name: воздушная сигнализация (допросная, капитан)
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -5.5,13.5
@@ -4782,7 +4782,7 @@ entities:
   - uid: 38
     components:
     - type: MetaData
-      name: air alarm (Bridge, Colonel)
+      name: воздушная сигнализация (мостик, полковник)
     - type: Transform
       pos: 0.5,36.5
       parent: 1
@@ -4811,7 +4811,7 @@ entities:
   - uid: 39
     components:
     - type: MetaData
-      name: air alarm (Cargo)
+      name: воздушная сигнализация (карго)
     - type: Transform
       pos: 33.5,-19.5
       parent: 1
@@ -5269,7 +5269,7 @@ entities:
       pos: 60.5,-0.5
       parent: 1
     - type: Docking
-      name: Mil. Dock E
+      name: Воен. док E
   - uid: 94
     components:
     - type: Transform
@@ -5309,7 +5309,7 @@ entities:
       pos: 30.5,40.5
       parent: 1
     - type: Docking
-      name: Mil. Cargo Dock C
+      name: Воен. грузовой док C
   - uid: 100
     components:
     - type: Transform
@@ -5317,7 +5317,7 @@ entities:
       pos: 50.5,-19.5
       parent: 1
     - type: Docking
-      name: Mil. Cargo Dock F
+      name: Воен. грузовой док F
   - uid: 101
     components:
     - type: Transform
@@ -6188,7 +6188,7 @@ entities:
       pos: 41.5,14.5
       parent: 1
     - type: Docking
-      name: Mil. Dock D
+      name: Воен. док D
   - uid: 236
     components:
     - type: Transform
@@ -6231,7 +6231,7 @@ entities:
       pos: 31.5,-33.5
       parent: 1
     - type: Docking
-      name: Mil. Dock G
+      name: Воен. док G
   - uid: 243
     components:
     - type: Transform
@@ -6991,7 +6991,7 @@ entities:
   - uid: 343
     components:
     - type: MetaData
-      name: APC (Brig)
+      name: ЛКП (бриг)
     - type: Transform
       pos: 8.5,17.5
       parent: 1
@@ -7003,7 +7003,7 @@ entities:
   - uid: 345
     components:
     - type: MetaData
-      name: APC (Secondary Command)
+      name: ЛКП (резервное командование)
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: 3.5,21.5
@@ -7024,7 +7024,7 @@ entities:
   - uid: 348
     components:
     - type: MetaData
-      name: APC (Command/Chemistry)
+      name: ЛКП (командование/химия)
     - type: Transform
       pos: 19.5,-16.5
       parent: 1
@@ -32235,7 +32235,7 @@ entities:
       pos: 57.5,-0.5
       parent: 1
     - type: NavMapBeacon
-      text: Mil. E Docks
+      text: Воен. доки E
   - uid: 5027
     components:
     - type: Transform
@@ -35402,7 +35402,7 @@ entities:
   - uid: 5573
     components:
     - type: MetaData
-      desc: Ah, so *this* is who ate all the gyroscopes!
+      desc: А, так вот кто съел все гироскопы!
     - type: Transform
       pos: 6.416543,42.502327
       parent: 1
@@ -47570,7 +47570,7 @@ entities:
   - uid: 331
     components:
     - type: MetaData
-      name: gun safe (Enforcer)
+      name: оружейный сейф («Энфорсер»)
     - type: Transform
       pos: 4.5,12.5
       parent: 1
@@ -47984,7 +47984,7 @@ entities:
   - uid: 7178
     components:
     - type: MetaData
-      name: lockdown button
+      name: кнопка блокировки
     - type: Transform
       rot: 1.5707963267948966 rad
       pos: -0.5,33.5
@@ -48290,7 +48290,7 @@ entities:
   - uid: 5754
     components:
     - type: MetaData
-      desc: A standard-issue storage unit. This one has a rank odor emanating from it... How odd.
+      desc: Стандартный шкаф для хранения. От этого исходит мерзкий запах... Странно.
     - type: Transform
       pos: 35.5,-14.5
       parent: 1
@@ -48593,7 +48593,7 @@ entities:
   - uid: 7250
     components:
     - type: MetaData
-      name: mailing unit (Cargo)
+      name: почтовый блок (карго)
     - type: Transform
       pos: 40.5,-24.5
       parent: 1
@@ -48605,7 +48605,7 @@ entities:
   - uid: 7251
     components:
     - type: MetaData
-      name: mailing unit (Armory)
+      name: почтовый блок (оружейная)
     - type: Transform
       pos: 3.5,7.5
       parent: 1
@@ -48617,7 +48617,7 @@ entities:
   - uid: 7252
     components:
     - type: MetaData
-      name: mailing unit (Medical)
+      name: почтовый блок (медотсек)
     - type: Transform
       pos: 17.5,-6.5
       parent: 1
@@ -48921,29 +48921,29 @@ entities:
         stampedColor: '#00BE00FF'
         stampedName: stamp-component-stamped-name-approved
       content: >-
-        [bold]TSFMC 'Halcyon Dominion' Product Manifest (ETSD 0.34.12)[/bold]
+        [bold]Производственный манифест ТСФКМ «Халкион Доминион» (ETSD 0.34.12)[/bold]
 
-        Model-BB Front Battleship #7
+        Фронтовой линкор модели BB №7
 
-        Production as per order of: 17th TSFSC Battlegroup, The
+        Произведён по заказу: 17-я боевая группа ТСФСК
 
-        Producer: Steel Hammer Manufactorum
+        Производитель: мануфактура «Стальной молот»
 
-        Est. Manufacturing Cost: 12.000.000 (Material value: 685.551)
+        Ориент. стоимость производства: 12.000.000 (стоимость материалов: 685.551)
 
-        Est. Production Time: 3 months
+        Ориент. срок производства: 3 месяца
 
-        Orig. Product Description:
+        Исходное описание изделия:
 
-        The Model-BB Front Battleship is a utilitarian and spacious battleship, capable of supplying a large task force with intelligence, living supplies, repair equipment and high-caliber kinetic weaponry. While less armed in comparison to other frontline battleships, it makes up for this weakness through its numerous strategic benefits and extreme durability. Utilizing vulcanized plasteel-titanium alloys and a high-capacity reactor-fed shield generator, it is more than capable of absorbing significant salvos of other battleships its size.
+        Фронтовой линкор модели BB — утилитарный и просторный линкор, способный обеспечивать крупную оперативную группу разведданными, жизненными припасами, ремонтным оборудованием и крупнокалиберным кинетическим вооружением. Он вооружён слабее других линкоров передовой, но восполняет этот недостаток многочисленными стратегическими преимуществами и исключительной живучестью. Благодаря вулканизированным пласталь-титановым сплавам и мощному генератору щита с питанием от реактора он без труда выдерживает серьёзные залпы линкоров своего размера.
 
-        Notable Client Hull Modifications:
+        Заметные модификации корпуса по заказу клиента:
 
-        -Removed primary kinetic weapons batteries
+        - Сняты основные батареи кинетического вооружения
 
-        -Paid transport to 1.2.65.420 (Colossus Sector)
+        - Оплачена транспортировка в 1.2.65.420 (сектор Колосс)
 
-        -Installation of High-Energy gunnery cable routing
+        - Проложена кабельная разводка для высокоэнергетических орудий
   - uid: 7293
     components:
     - type: Transform
@@ -48956,14 +48956,14 @@ entities:
         stampType: RubberStamp
         stampedColor: '#C69B17FF'
         stampedName: stamp-component-stamped-name-ce
-      content: "Engineering Log, Sol-Date '29-08-24//76-09-5\nREACTOR SYSTEMS NOMINAL - 1 WARNING\n-> REACTOR INTEGRITY >67%\n-> FS-421 INTEGRITY >81%\n-x ANTIMATTER ENGINE BACKUP ERROR // NETWORK CONNECTION TIMEOUT\n['Halcyon Dominion' Engi. Notation Software Report]\nReactor functionality nominal. Fortress Shield hardware may   be rendered less effective by lack of secondary or tertiary power sourcing. For best results of projectile mitigation systems, reconnect secondary antimatter reactor.\nREPORT END\n\nCE here. Apparently, some untrained cadet was instructed by someone to put away the AME due to \"FTL gluon hypertransitive fields,\" or some other scramble of words. However, the cadet... appears to have put ALL of the components... everywhere EXCEPT the AME chamber. This is such a headache but we're in the midst of travel to a safezone so it probably doesn't matter. Also, due to orders from High Command, we'll be stripping the thrusters and gyros from the Halcyon for use in other ships to fuel the expansion effort. Guess there goes our wings, too... "
+      content: "Инженерный журнал, солнечная дата '29-08-24//76-09-5\nСИСТЕМЫ РЕАКТОРА В НОРМЕ - 1 ПРЕДУПРЕЖДЕНИЕ\n-> ЦЕЛОСТНОСТЬ РЕАКТОРА >67%\n-> ЦЕЛОСТНОСТЬ FS-421 >81%\n-x ОШИБКА РЕЗЕРВНОГО ДВИГАТЕЛЯ АНТИМАТЕРИИ // ТАЙМАУТ СЕТЕВОГО СОЕДИНЕНИЯ\n[Отчёт инженерной системы учёта «Халкион Доминион»]\nРеактор функционирует в штатном режиме. Аппаратура щита «Крепость» может работать менее эффективно из-за отсутствия вторичного или третичного источника питания. Для наилучшей работы систем противоснарядной защиты подключите вторичный реактор антиматерии.\nКОНЕЦ ОТЧЁТА\n\nНа связи СИ. Судя по всему, кто-то велел необученному кадету убрать ДАМ из-за \"сверхпереходных глюонных полей FTL\" или ещё какой-то словесной каши. Только вот кадет... похоже, разложил ВСЕ компоненты... где угодно, КРОМЕ камеры ДАМ. Голова от этого болит, но мы сейчас идём в безопасную зону, так что, наверное, это неважно. А ещё по приказу Верховного командования мы снимаем с «Халкиона» двигатели и гироскопы для других кораблей, чтобы обеспечить экспансию. Похоже, прощайте и наши крылья... "
   - uid: 7294
     components:
     - type: Transform
       pos: 14.774265,22.817142
       parent: 1
     - type: Paper
-      content: 'Notice : old deprecated trash disposal system, removed for convenience.'
+      content: 'Внимание: старая устаревшая система утилизации мусора демонтирована для удобства.'
   - uid: 7295
     components:
     - type: Transform
@@ -48985,7 +48985,7 @@ entities:
       pos: 14.807818,30.343246
       parent: 1
     - type: Paper
-      content: a tiny bit of help :3
+      content: капелька помощи :3
 - proto: PaperBin10
   entities:
   - uid: 7299
@@ -49028,36 +49028,36 @@ entities:
                               ║░░░█░░░░░░█░░█░░░░║
                               ║░░░█░░░███░░░█░░░░║
                               ╚══════════════════╝[/color]
-                            [head=3][color=#1b487e]Trans-Solarian Federation[/color][/head]
-                             [head=3][color=#1b487e]Civilian Contractor Form[/color][/head]
+                            [head=3][color=#1b487e]Транссолнечная Федерация[/color][/head]
+                             [head=3][color=#1b487e]Анкета гражданского подрядчика[/color][/head]
 
-        Please fill out the following form and show it to the nearest representative to receive pay.
+        Заполните эту анкету и предъявите её ближайшему представителю, чтобы получить оплату.
 
 
         ------------------------------
 
-        Name:
+        Имя:
 
-        Age:
+        Возраст:
 
-        Occupation:
+        Род занятий:
 
-        Medical Concerns:
+        Медицинские проблемы:
 
-        Criminal Record:
+        Судимости:
 
-        Length of Contract:
+        Срок контракта:
 
-        Special Notes:
+        Особые отметки:
 
-        Officer: (who has officiated this contract)
+        Офицер: (оформивший этот контракт)
 
         ------------------------------
 
 
 
 
-        (Any breach of contract from the employee may null this agreement and any payment for hours spent may be confiscated and any judicial activity carried out as required. Please take any concerns to your nearest Federation representative. All judgments made by the Commanding Officer are final.)
+        (Любое нарушение контракта работником может аннулировать это соглашение; оплата за отработанные часы может быть конфискована, а при необходимости будут приняты судебные меры. С любыми вопросами обращайтесь к ближайшему представителю Федерации. Все решения командира окончательны.)
   - uid: 7304
     components:
     - type: Transform
@@ -52972,7 +52972,7 @@ entities:
   - uid: 7947
     components:
     - type: MetaData
-      name: exterior lockdown
+      name: внешняя блокировка
     - type: Transform
       pos: -5.7204294,-0.15738037
       parent: 1
@@ -53017,7 +53017,7 @@ entities:
   - uid: 7948
     components:
     - type: MetaData
-      name: entrance lockdown
+      name: блокировка входа
     - type: Transform
       pos: -5.4332504,-0.15429395
       parent: 1
@@ -53044,7 +53044,7 @@ entities:
   - uid: 7949
     components:
     - type: MetaData
-      name: exterior lockdown
+      name: внешняя блокировка
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -5.7080774,-4.638375
@@ -53084,7 +53084,7 @@ entities:
   - uid: 7950
     components:
     - type: MetaData
-      name: entrance lockdown
+      name: блокировка входа
     - type: Transform
       rot: 3.141592653589793 rad
       pos: -5.4239864,-4.6352882
@@ -53149,8 +53149,8 @@ entities:
   - uid: 7952
     components:
     - type: MetaData
-      desc: Spooky...
-      name: signal switch (Lights)
+      desc: Жутковато...
+      name: переключатель сигнала (свет)
     - type: Transform
       rot: -1.5707963267948966 rad
       pos: -3.5,16.5
@@ -54184,7 +54184,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Execution (FOB)
+      id: Казнь (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54199,7 +54199,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Southwest Armor Cont. (FOB)
+      id: Броня ЮЗ, прод. (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54214,7 +54214,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Southwest Armor Plate (FOB)
+      id: Бронеплита ЮЗ (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54229,7 +54229,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Dock E South (FOB)
+      id: Док E, юг (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54243,7 +54243,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Dock E North (FOB)
+      id: Док E, север (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54258,7 +54258,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Rollcall (FOB)
+      id: Перекличка (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54273,7 +54273,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: East Corridor Connector (FOB)
+      id: Переход восточного коридора (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54297,7 +54297,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Engine (FOB)
+      id: Двигатель (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54312,7 +54312,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Gravity Generation (FOB)
+      id: Генератор гравитации (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54327,7 +54327,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Analysis (FOB)
+      id: Анализ (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54342,7 +54342,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Main Hall Lower (FOB)
+      id: Главный зал, нижний (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54357,7 +54357,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Bar (FOB)
+      id: Бар (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54372,7 +54372,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Kitchen (TSF)
+      id: Кухня (ТСФ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54387,7 +54387,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Shooting Range (FOB)
+      id: Стрельбище (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54402,7 +54402,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Medbay (FOB)
+      id: Медотсек (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54417,7 +54417,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Control Bay (FOB)
+      id: Пункт управления (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54432,7 +54432,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Chemistry (FOB)
+      id: Химия (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54447,7 +54447,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Central Briefing (FOB)
+      id: Центральный брифинг (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54462,7 +54462,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Reception (FOB)
+      id: Приёмная (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54487,7 +54487,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Armory (FOB)
+      id: Оружейная (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54502,7 +54502,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Barracks (FOB)
+      id: Казармы (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54517,7 +54517,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Dockarm CD Shipyard (FOB)
+      id: Стыковочная стрела CD, верфь (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54532,7 +54532,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Dockarm FG Shipyard (FOB)
+      id: Стыковочная стрела FG, верфь (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54547,7 +54547,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: G Docks (FOB)
+      id: Доки G (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54561,7 +54561,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: E Docks (FOB)
+      id: Доки E (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54576,7 +54576,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: D Docks (FOB)
+      id: Доки D (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54590,7 +54590,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Brig Corridor (FOB)
+      id: Коридор брига (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54605,7 +54605,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Officer Quarters (FOB)
+      id: Офицерские каюты (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54620,7 +54620,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Colonel's Quarters (FOB)
+      id: Каюта полковника (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54634,7 +54634,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Bridge (FOB)
+      id: Мостик (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54659,7 +54659,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: F Docks
+      id: Доки F
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54674,7 +54674,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: SE Solars (FOB)
+      id: Солнечные панели ЮВ (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54689,7 +54689,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Mil. Dock E (FOB)
+      id: Воен. док E (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54704,7 +54704,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Dorms Internal (FOB)
+      id: Жилой блок, внутри (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54718,7 +54718,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Dorms External (FOB)
+      id: Жилой блок, снаружи (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54733,7 +54733,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: NW Solars Airlock (FOB)
+      id: Шлюз солнечных панелей СЗ (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54748,7 +54748,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Southernmost Tip (FOB)
+      id: Южная оконечность (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54763,7 +54763,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: SE Armor Wing, Inner (FOB)
+      id: Бронекрыло ЮВ, внутр. (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54778,7 +54778,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: SE Armor Wing, Outer (FOB)
+      id: Бронекрыло ЮВ, внеш. (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54793,7 +54793,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Disposals Armor (FOB)
+      id: Броня утилизации (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54808,7 +54808,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: NW Solars (FOB)
+      id: Солнечные панели СЗ (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54823,7 +54823,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Civ. Docking Middle (FOB)
+      id: Гражд. доки, центр (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54837,7 +54837,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Northernmost Tip (FOB)
+      id: Северная оконечность (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54852,7 +54852,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Bridge Armor East (FOB)
+      id: Броня мостика, восток (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54867,7 +54867,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Bridge Armor West
+      id: Броня мостика, запад
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54882,7 +54882,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: NW Armor Plate (FOB)
+      id: Бронеплита СЗ (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54897,7 +54897,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Civ Docking South (FOB)
+      id: Гражд. доки, юг (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54912,7 +54912,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Dock CD Northeast (FOB)
+      id: Док CD, северо-восток (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54926,7 +54926,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Civ. Docking North (FOB)
+      id: Гражд. доки, север (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54941,7 +54941,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Interrogation (FOB)
+      id: Допросная (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54956,7 +54956,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Server Room (FOB)
+      id: Серверная (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54971,7 +54971,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Reception North Corner (FOB)
+      id: Северный угол приёмной (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -54986,7 +54986,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Interrogation Entrance (FOB)
+      id: Вход в допросную (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -55001,7 +55001,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Cryogenics/Biofab (FOB)
+      id: Криогеника/биофаб (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -55022,7 +55022,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Morgue (FOB)
+      id: Морг (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -55036,7 +55036,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Disposals (FOB)
+      id: Утилизация (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -55051,7 +55051,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Mil. Dock F South
+      id: Воен. док F, юг
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -55066,7 +55066,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: North Gyros 1 (FOB)
+      id: Северные гироскопы 1 (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -55081,7 +55081,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: North Gyros 2 (FOB)
+      id: Северные гироскопы 2 (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -55096,7 +55096,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Bridge Maintenance (FOB)
+      id: Техтоннели мостика (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -55116,7 +55116,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Stowage (FOB)
+      id: Склад (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -55131,7 +55131,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Engi Corridor (FOB)
+      id: Инженерный коридор (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -55146,7 +55146,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: South Gyroscopes (FOB)
+      id: Южные гироскопы (ФОБ)
     - type: Physics
       canCollide: False
     - type: Fixtures
@@ -56527,7 +56527,7 @@ entities:
   - uid: 8379
     components:
     - type: MetaData
-      name: two way lever (Conveyors)
+      name: двухпозиционный рычаг (конвейеры)
     - type: Transform
       pos: 45.5,-19.5
       parent: 1

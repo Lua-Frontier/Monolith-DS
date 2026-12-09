@@ -1,0 +1,19 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D source;
+uniform highp vec2 sourceTexel;
+
+highp vec3 tap(highp vec2 uv, highp float x, highp float y) {
+    return texture2D(source, uv + sourceTexel * vec2(x, y)).rgb;
+}
+
+// -- 13 выборок Хименеса (CoD: Advanced Warfare), без пульсации при сдвиге на пиксель
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec3 outer = tap(uv, -2.0, 2.0) + tap(uv, 2.0, 2.0) + tap(uv, -2.0, -2.0) + tap(uv, 2.0, -2.0);
+    highp vec3 edges = tap(uv, 0.0, 2.0) + tap(uv, -2.0, 0.0) + tap(uv, 2.0, 0.0) + tap(uv, 0.0, -2.0);
+    highp vec3 inner = tap(uv, -1.0, 1.0) + tap(uv, 1.0, 1.0) + tap(uv, -1.0, -1.0) + tap(uv, 1.0, -1.0);
+    highp vec3 center = tap(uv, 0.0, 0.0);
+    COLOR = vec4(center * 0.125 + outer * 0.03125 + edges * 0.0625 + inner * 0.125, 1.0);
+}

@@ -70,8 +70,9 @@ public sealed partial class WindowMemoryController : UIController, IOnStateEnter
         if (!_openedSize.Remove(window, out var opened))
             return;
 
+        // a window closed before its first layout has no opening size to compare with, so it was not resized
         var key = Key(window);
-        Vector2? size = (window.Size - opened).Length() > 1f
+        Vector2? size = opened != Vector2.Zero && (window.Size - opened).Length() > 1f
             ? window.Size
             : _saved.TryGetValue(key, out var old) ? old.Size : null;
         _saved[key] = (window.Position, size);

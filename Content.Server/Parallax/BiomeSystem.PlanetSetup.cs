@@ -92,6 +92,12 @@ public sealed partial class BiomeSystem
                 continue;
             }
 
+            // LuaM-start: an empty tile already marked modified was emptied on purpose (a stairwell, a dug hole), keep it open
+            if (biome.ModifiedTiles.TryGetValue(SharedMapSystem.GetChunkIndices(tileSet.GridIndices, ChunkSize) * ChunkSize, out var pinned)
+                && pinned.Contains(tileSet.GridIndices))
+                continue;
+            // LuaM-end
+
             if (!TryGetBiomeTile(tileSet.GridIndices, biome.Layers, biome.Seed, (mapUid, mapGrid), out var tile))
             {
                 continue;

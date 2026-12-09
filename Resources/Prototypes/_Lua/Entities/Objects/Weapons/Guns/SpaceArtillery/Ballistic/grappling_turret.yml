@@ -31,6 +31,7 @@
   - type: WirelessNetworkConnection
     range: 700
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashGrapple # LuaM
     fireRate: 0.5
     projectileSpeed: 75
     selectedMode: SemiAuto

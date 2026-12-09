@@ -62,7 +62,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
     /// <summary>
     /// Cached research points
     /// </summary>
-    public int Points = 0;
+    public int Points = -1; // LuaM: 0 > -1, so a zero balance still draws the panel
 
     /// <summary>
     /// Is tech currently being dragged

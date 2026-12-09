@@ -26,6 +26,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashSandbox # LuaM
     fireRate: 0.02 # 1.2RPM
     recoil: 10
     shootThermalSignature: 32000000 # 8000m after firing

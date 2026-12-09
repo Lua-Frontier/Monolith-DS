@@ -92,7 +92,7 @@ public abstract partial class SharedLatheSystem : EntitySystem
             foreach (var (material, needed) in recipe.Materials)
             {
                 var adjustedAmount = AdjustMaterial(needed, recipe.MaterialDiscountScale, ent.Comp.FinalMaterialUseMultiplier);
-                currentMaterial[material] -= adjustedAmount * (batch.ItemsRequested - batch.ItemsPrinted);
+                currentMaterial[material] = currentMaterial.GetValueOrDefault(material) - adjustedAmount * (batch.ItemsRequested - batch.ItemsPrinted); // LuaM
             }
         }
         return currentMaterial;

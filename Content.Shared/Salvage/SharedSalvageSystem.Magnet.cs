@@ -7,6 +7,7 @@ using Content.Shared.Salvage.Magnet;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Shared.Salvage;
 
@@ -83,7 +84,7 @@ public abstract partial class SharedSalvageSystem
                     MarkerLayers = layers,
                 };
             case DebrisOffering:
-                var id = rand.Pick(_debrisConfigs);
+                var id = SeededRandom.Pick(rand, _debrisConfigs); // LuaM
                 return new DebrisOffering
                 {
                     Id = id

@@ -1,5 +1,4 @@
 using System.Numerics;
-using Content.Shared._CE.ZLevels.Core.Components; // LuaM
 using Content.Shared._WG.Caverns; // LuaM
 using Content.Shared._WG.Planets; // LuaM
 using Content.Client._WG.Roofs; // WOLFGATE(Roofs)
@@ -128,19 +127,21 @@ public sealed partial class RoofOverlay : Overlay
 
                     worldHandle.SetTransform(matty);
 
-                    var tileEnumerator = _mapSystem.GetTilesIntersecting(grid.Owner, grid, bounds);
-                    var roofEnt = (grid.Owner, grid.Comp, roof);
-                    var luamIndoor = LuaMIndoorLight(luamMap, grid.Owner, wgRoofs); // LuaM
-
                     var planet = _entManager.HasComponent<WGPlanetLayerComponent>(luamMap)
                         || _entManager.HasComponent<WGCavernLayerComponent>(luamMap); // LuaM
+                    var tileEnumerator = _mapSystem.GetTilesIntersecting(grid.Owner, grid, bounds, ignoreEmpty: !planet); // LuaM
+                    var roofEnt = (grid.Owner, grid.Comp, roof);
+                    var luamIndoor = LuaMIndoorLight(luamMap, grid.Owner, wgRoofs); // LuaM
 
                     // Due to stencilling we essentially draw on unrooved tiles
                     while (tileEnumerator.MoveNext(out var tileRef))
                     {
-                        var color = _roof.GetColor(roofEnt, tileRef.GridIndices);
-                        if (color == null && planet && LuaMIsIndoorStair(grid, roof, tileRef.GridIndices)) // LuaM
-                            color = roof.Color; // LuaM
+                        // LuaM-start
+                        // -- Пустая клетка под потолком (лестничный проём) тоже в тени, иначе её дневной свет растекается по комнате
+                        var color = tileRef.Tile.IsEmpty
+                            ? WGRoofSystem.IsRoofed(roof, tileRef.GridIndices) ? roof.Color : null
+                            : _roof.GetColor(roofEnt, tileRef.GridIndices);
+                        // LuaM-end
 
                         if (color == null)
                         {
@@ -165,25 +166,6 @@ public sealed partial class RoofOverlay : Overlay
     }
 
     // LuaM-start: a share of the outdoor light for roofed tiles above ground; caverns stay as dark as their roof
-    private bool LuaMIsIndoorStair(Entity<MapGridComponent> grid, RoofComponent roof, Vector2i tile)
-    {
-        var horizontal = WGRoofSystem.IsRoofed(roof, tile + new Vector2i(1, 0))
-            || WGRoofSystem.IsRoofed(roof, tile - new Vector2i(1, 0));
-        var vertical = WGRoofSystem.IsRoofed(roof, tile + new Vector2i(0, 1))
-            || WGRoofSystem.IsRoofed(roof, tile - new Vector2i(0, 1));
-        if (!horizontal || !vertical)
-            return false;
-
-        var anchored = _mapSystem.GetAnchoredEntities(grid, grid.Comp, tile);
-        while (anchored.MoveNext(out var entity))
-        {
-            if (_entManager.HasComponent<CEZLevelHighGroundComponent>(entity))
-                return true;
-        }
-
-        return false;
-    }
-
     private Color? LuaMIndoorLight(EntityUid map, EntityUid grid, WGRoofSystem roofs)
     {
         var share = _luamCfg.GetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.RoofIndoorLight);

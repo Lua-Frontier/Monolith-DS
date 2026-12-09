@@ -65,6 +65,8 @@ public sealed class StyleBoxLamp : StyleBox
     {
         box = new UIBox2(MathF.Round(box.Left), MathF.Round(box.Top), MathF.Round(box.Right), MathF.Round(box.Bottom));
         var px = MathF.Max(1, MathF.Round(uiScale));
+        if (box.Width <= 0 || box.Height <= 0)
+            return;
 
         if (OuterGlow is { } halo)
         {

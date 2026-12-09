@@ -87,6 +87,26 @@ public sealed partial class GraphicsTab : Control
             ]);
         // LuaM-end
 
+        // LuaM-start: post effects
+        var glow = Control.AddOptionCheckBox(LuaMCVars.GlowEnabled, GlowCheckBox);
+        Control.AddOptionPercentSlider(LuaMCVars.GlowIntensity, GlowIntensitySlider, min: 0.1f, max: 1f);
+        Control.AddOptionCheckBox(LuaMCVars.GlowStreaks, GlowStreaksCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.HeatHazeEnabled, HeatHazeCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.Shockwaves, ShockwavesCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.ProjectileTrails, ProjectileTrailsCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.SpeedBlur, SpeedBlurCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.DamageAberration, DamageAberrationCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.FilmGrain, FilmGrainCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.DustMotes, DustMotesCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.EntityShadows, EntityShadowsCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.BloodEffects, BloodEffectsCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.LaserEffects, LaserEffectsCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.ThrusterEffects, ThrusterEffectsCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.HitFlash, HitFlashCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.ShaderFire, ShaderFireCheckBox);
+        glow.ImmediateValueChanged += _ => UpdateGlowSettingsVisibility();
+        // LuaM-end
+
         Control.Initialize();
 
         _cfg.OnValueChanged(CCVars.ViewportMinimumWidth, _ => UpdateViewportWidthRange());
@@ -94,7 +114,16 @@ public sealed partial class GraphicsTab : Control
 
         UpdateViewportWidthRange();
         UpdateViewportSettingsVisibility();
+        UpdateGlowSettingsVisibility(); // LuaM
     }
+
+    // LuaM-start
+    private void UpdateGlowSettingsVisibility()
+    {
+        GlowIntensitySlider.Visible = GlowCheckBox.Pressed;
+        GlowStreaksCheckBox.Visible = GlowCheckBox.Pressed;
+    }
+    // LuaM-end
 
     private void UpdateViewportSettingsVisibility()
     {

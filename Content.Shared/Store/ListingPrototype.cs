@@ -244,7 +244,9 @@ public partial class ListingData : IEquatable<ListingData>
 [Prototype]
 [Serializable, NetSerializable]
 [DataDefinition]
+#pragma warning disable RA0037, RA0038 // LuaM
 public sealed partial class ListingPrototype : ListingData, IPrototype
+#pragma warning restore RA0037, RA0038 // LuaM
 {
     /// <summary> Setter/getter for item cost from prototype. </summary>
     [DataField]
@@ -424,7 +426,9 @@ public sealed partial class ListingDataWithCostModifiers : ListingData
 /// </summary>
 [Prototype]
 [DataDefinition, Serializable, NetSerializable]
+#pragma warning disable RA0037, RA0038 // LuaM
 public sealed partial class DiscountCategoryPrototype : IPrototype
+#pragma warning restore RA0037, RA0038 // LuaM
 {
     [ViewVariables]
     [IdDataField]

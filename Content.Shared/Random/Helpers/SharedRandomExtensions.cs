@@ -4,6 +4,7 @@ using Content.Shared.Dataset;
 using Content.Shared.FixedPoint;
 using Robust.Shared.Random;
 using Robust.Shared.Prototypes;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Shared.Random.Helpers
 {
@@ -29,7 +30,7 @@ namespace Content.Shared.Random.Helpers
             var sum = picks.Values.Sum();
             var accumulated = 0f;
 
-            var rand = random.NextFloat() * sum;
+            var rand = SeededRandom.NextFloat(random) * sum; // LuaM
 
             foreach (var (key, weight) in picks)
             {
@@ -75,7 +76,7 @@ namespace Content.Shared.Random.Helpers
             var sum = picks.Values.Sum();
             var accumulated = 0f;
 
-            var rand = random.NextFloat() * sum;
+            var rand = SeededRandom.NextFloat(random) * sum; // LuaM
 
             foreach (var (key, weight) in picks)
             {
@@ -145,7 +146,7 @@ namespace Content.Shared.Random.Helpers
             var sum = weights.Values.Sum();
             var accumulated = 0f;
 
-            var rand = random.NextFloat() * sum;
+            var rand = SeededRandom.NextFloat(random) * sum; // LuaM
 
             foreach (var (key, weight) in weights)
             {

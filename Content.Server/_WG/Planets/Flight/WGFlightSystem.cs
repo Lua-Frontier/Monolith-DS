@@ -333,7 +333,7 @@ public sealed partial class WGFlightSystem : EntitySystem
         {
             stage = WGFlightAlarmStage.DontSink;
         }
-        else if (transit.LowerMap is { } lower && IsGroundLayer(lower))
+        else if (transit.LowerMap is { } lower && _zLevels.WgIsGroundUnder(grid, lower)) // LuaM: a city roof too
         {
             stage = WGFlightAlarmStage.TooLowTerrain;
         }
@@ -350,7 +350,7 @@ public sealed partial class WGFlightSystem : EntitySystem
     /// <summary>Starts and repeats the pull-up callout near the bottom of the last gap.</summary>
     private void UpdateFinalApproach(EntityUid grid, WGLiftLostComponent comp, CEZTransitMapComponent transit)
     {
-        if (transit.LowerMap is not { } lower || !IsGroundLayer(lower))
+        if (transit.LowerMap is not { } lower || !_zLevels.WgIsGroundUnder(grid, lower)) // LuaM: a city roof too
             return;
 
         if (!TryComp<CEZPhysicsComponent>(grid, out var zPhys) || zPhys.LocalPosition > PullUpProgress)
@@ -435,11 +435,5 @@ public sealed partial class WGFlightSystem : EntitySystem
         var lengthSquared = velocity.LengthSquared();
 
         return float.IsFinite(lengthSquared) && lengthSquared >= 0.0001f;
-    }
-
-    private bool IsGroundLayer(EntityUid map)
-    {
-        return HasComp<CEZGroundLayerComponent>(map)
-               || (TryComp<CEZMapComponent>(map, out var zMap) && zMap.Depth == 0);
     }
 }

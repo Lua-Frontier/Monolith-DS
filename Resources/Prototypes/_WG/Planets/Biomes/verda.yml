@@ -218,12 +218,12 @@
     noise: { seed: 225, noiseType: OpenSimplex2, frequency: 3 }
   - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaMarshMud]
-    decals: [LuaMFloraVoreFloraLily1, LuaMFloraVoreFloraLily2]
+    decals: [LuaMFloraLily1, LuaMFloraLily2]
     threshold: 0.7
     noise: { seed: 226, noiseType: OpenSimplex2, frequency: 4 }
   - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaMarshMud]
-    decals: [LuaMFloraVoreFloraLily3, LuaMFloraGoonFakeobjectLotus]
+    decals: [LuaMFloraLily3, LuaMFloraGoonFakeobjectLotus]
     threshold: 0.8
     noise: { seed: 227, noiseType: OpenSimplex2, frequency: 4 }
   # Reeds to cut, a lotus to eat, shore sage to heal with (Planets/Life/verda.yml).
@@ -286,7 +286,7 @@
     noise: { seed: 235, noiseType: OpenSimplex2, frequency: 4 }
   - !type:BiomeEntityLayer
     allowedTiles: [WGFloorVerdaScarDirt, WGFloorVerdaScarWiltedGrass, WGFloorVerdaScarAshDirt, WGFloorVerdaScarDirtPatch]
-    entities: [GoonStone, VoreFloraSmallbould]
+    entities: [GoonStone, FloraSmallbould]
     threshold: 0.93
     noise: { seed: 236, noiseType: OpenSimplex2, frequency: 3 }
   - !type:BiomeEntityLayer

@@ -38,11 +38,15 @@ public sealed partial class ApcComponent : BaseApcNetComponent
     // End the suffering
     protected override void AddSelfToNet(IApcNet apcNet)
     {
+        #pragma warning disable CS0618 // LuaM
         apcNet.AddApc(Owner, this);
+        #pragma warning restore CS0618 // LuaM
     }
 
     protected override void RemoveSelfFromNet(IApcNet apcNet)
     {
+        #pragma warning disable CS0618 // LuaM
         apcNet.RemoveApc(Owner, this);
+        #pragma warning restore CS0618 // LuaM
     }
 }

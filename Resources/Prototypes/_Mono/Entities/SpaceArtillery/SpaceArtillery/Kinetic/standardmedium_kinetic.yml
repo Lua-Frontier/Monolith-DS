@@ -112,6 +112,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashDravon # LuaM
     damageModifier: 2 # LuaM: 4 > 2
     fireRate: 1.5
     recoil: 10 # 2/5x
@@ -202,6 +203,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashAC35 # LuaM
     fireRate: 14
     recoil: 5 # 1/5x
     projectileSpeed: 390

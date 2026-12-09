@@ -63,7 +63,7 @@
   layersLQUseHQ: false
 
 - type: parallax
-  id: VoreVirgo5
+  id: Virgo5
   layers:
     - texture:
         !type:ImageParallaxTextureSource
@@ -82,7 +82,7 @@
       slowness: 0.989375
     - texture:
         !type:ImageParallaxTextureSource
-        path: "/Textures/_WG/DecorImport/Parallaxes/vore_virgo5.png"
+        path: "/Textures/_WG/DecorImport/Parallaxes/virgo5.png"
       slowness: 0.998046875
       scale: "1, 1"
       tiled: false

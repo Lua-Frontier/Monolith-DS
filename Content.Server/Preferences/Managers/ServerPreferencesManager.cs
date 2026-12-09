@@ -322,6 +322,11 @@ namespace Content.Server.Preferences.Managers
             {
                 var prefs = await _db.GetPlayerPreferencesAsync(session.UserId, cancel);
 
+                // LuaM-start
+                if (!_cachedPlayerPrefs.TryGetValue(session.UserId, out var current) || current != prefsData)
+                    return;
+                // LuaM-end
+
                 if (prefs != null)
                 {
                     // LuaM: clean the refreshed copy like the first load does, or loadouts the game no longer allows come back

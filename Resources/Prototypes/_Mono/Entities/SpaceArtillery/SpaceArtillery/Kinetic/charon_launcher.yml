@@ -23,6 +23,7 @@
     range: 500
   - type: GunSignalControl
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashCharon # LuaM
     fireRate: 0.05
     recoil: 2500 # 100x
     minAngle: 0

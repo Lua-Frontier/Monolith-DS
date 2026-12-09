@@ -24,6 +24,8 @@ public sealed partial class VehicleSwitchWeaponActionEvent : InstantActionEvent;
 
 public sealed partial class VehicleSwitchShellActionEvent : InstantActionEvent;
 
+public sealed partial class VehicleLockActionEvent : InstantActionEvent;
+
 [Serializable, NetSerializable]
 public sealed partial class HardpointInstallDoAfterEvent : DoAfterEvent
 {

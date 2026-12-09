@@ -102,7 +102,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTable
+  id: CasinoTable
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
@@ -111,7 +111,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: roulette_table
   - type: IconSmooth
-    key: VoreCasinoTable
+    key: CasinoTable
     base: state
     mode: NoSprite
   - type: Damageable
@@ -127,7 +127,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableRouletteLong
+  id: CasinoTableRouletteLong
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
@@ -136,7 +136,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: roulette_long
   - type: IconSmooth
-    key: VoreCasinoTableRouletteLong
+    key: CasinoTableRouletteLong
     base: state
     mode: NoSprite
   - type: Damageable
@@ -152,7 +152,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableRouletteTableLong
+  id: CasinoTableRouletteTableLong
   suffix: end
   components:
   - type: Sprite
@@ -162,7 +162,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: roulette_wheel_long
   - type: IconSmooth
-    key: VoreCasinoTableRouletteTableLong
+    key: CasinoTableRouletteTableLong
     base: state
     mode: NoSprite
   - type: Damageable
@@ -178,7 +178,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableRouletteTable
+  id: CasinoTableRouletteTable
   suffix: table
   components:
   - type: Sprite
@@ -188,7 +188,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: roulette_wheel
   - type: IconSmooth
-    key: VoreCasinoTableRouletteTable
+    key: CasinoTableRouletteTable
     base: state
     mode: NoSprite
   - type: Damageable
@@ -204,7 +204,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableCraps
+  id: CasinoTableCraps
   suffix: left
   components:
   - type: Sprite
@@ -221,7 +221,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: craps_table
   - type: IconSmooth
-    key: VoreCasinoTableCraps
+    key: CasinoTableCraps
     base: state
     mode: NoSprite
   - type: Damageable
@@ -236,8 +236,8 @@
         acts: [ Destruction ]
 
 - type: entity
-  parent: VoreCasinoTableCraps
-  id: VoreCasinoTableCrapsRight
+  parent: CasinoTableCraps
+  id: CasinoTableCrapsRight
   suffix: right
   components:
   - type: Sprite
@@ -245,7 +245,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableBlackjackL
+  id: CasinoTableBlackjackL
   suffix: l
   components:
   - type: Sprite
@@ -257,7 +257,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: blackjack_l
   - type: IconSmooth
-    key: VoreCasinoTableBlackjackL
+    key: CasinoTableBlackjackL
     base: state
     mode: NoSprite
   - type: Damageable
@@ -273,7 +273,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableBlackjackM
+  id: CasinoTableBlackjackM
   suffix: m
   components:
   - type: Sprite
@@ -285,7 +285,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: blackjack_m
   - type: IconSmooth
-    key: VoreCasinoTableBlackjackM
+    key: CasinoTableBlackjackM
     base: state
     mode: NoSprite
   - type: Damageable
@@ -301,7 +301,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableBlackjackR
+  id: CasinoTableBlackjackR
   suffix: r
   components:
   - type: Sprite
@@ -313,7 +313,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: blackjack_r
   - type: IconSmooth
-    key: VoreCasinoTableBlackjackR
+    key: CasinoTableBlackjackR
     base: state
     mode: NoSprite
   - type: Damageable
@@ -329,7 +329,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableBoardGameCheckers
+  id: CasinoTableBoardGameCheckers
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
@@ -338,7 +338,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: gamble_chess
   - type: IconSmooth
-    key: VoreCasinoTableBoardGameCheckers
+    key: CasinoTableBoardGameCheckers
     base: state
     mode: NoSprite
   - type: Damageable
@@ -354,7 +354,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableBoardGameFourRow
+  id: CasinoTableBoardGameFourRow
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
@@ -363,7 +363,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: gamble_four
   - type: IconSmooth
-    key: VoreCasinoTableBoardGameFourRow
+    key: CasinoTableBoardGameFourRow
     base: state
     mode: NoSprite
   - type: Damageable
@@ -379,7 +379,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableBoardGameNineMens
+  id: CasinoTableBoardGameNineMens
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
@@ -388,7 +388,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: gamble_ninemen
   - type: IconSmooth
-    key: VoreCasinoTableBoardGameNineMens
+    key: CasinoTableBoardGameNineMens
     base: state
     mode: NoSprite
   - type: Damageable
@@ -404,7 +404,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableBoardGameRpgDice
+  id: CasinoTableBoardGameRpgDice
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
@@ -413,7 +413,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: gamble_dice
   - type: IconSmooth
-    key: VoreCasinoTableBoardGameRpgDice
+    key: CasinoTableBoardGameRpgDice
     base: state
     mode: NoSprite
   - type: Damageable
@@ -429,7 +429,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableBoardGameSpaceBattle
+  id: CasinoTableBoardGameSpaceBattle
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
@@ -438,7 +438,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: gamble_space
   - type: IconSmooth
-    key: VoreCasinoTableBoardGameSpaceBattle
+    key: CasinoTableBoardGameSpaceBattle
     base: state
     mode: NoSprite
   - type: Damageable
@@ -454,7 +454,7 @@
 
 - type: entity
   parent: TableBase
-  id: VoreCasinoTableBoardGameTicTacToe
+  id: CasinoTableBoardGameTicTacToe
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
@@ -463,7 +463,7 @@
     sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
     state: gamble_toe
   - type: IconSmooth
-    key: VoreCasinoTableBoardGameTicTacToe
+    key: CasinoTableBoardGameTicTacToe
     base: state
     mode: NoSprite
   - type: Damageable
@@ -477,27 +477,3 @@
       - !type:DoActsBehavior
         acts: [ Destruction ]
 
-- type: entity
-  parent: TableBase
-  id: VoreCasinoTableBoardGameVoreSweeper
-  components:
-  - type: Sprite
-    sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
-    state: gamble_sweeper
-  - type: Icon
-    sprite: _WG/DecorImport/Structures/Furniture/Tables/games.rsi
-    state: gamble_sweeper
-  - type: IconSmooth
-    key: VoreCasinoTableBoardGameVoreSweeper
-    base: state
-    mode: NoSprite
-  - type: Damageable
-    damageModifierSet: Metallic
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ Destruction ]

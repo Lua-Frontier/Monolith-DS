@@ -1,0 +1,9 @@
+light_mode unshaded;
+
+uniform highp float fadeStrength;
+
+// -- Силуэт из атласа теней: чёрный по альфе спрайта; у отброшенной тени дальний конец светлее (UV2.y = 0 у ног)
+void fragment() {
+    highp float fade = 1.0 - fadeStrength * smoothstep(0.0, 1.0, UV2.y);
+    COLOR = vec4(0.0, 0.0, 0.0, zTexture(UV).a * fade);
+}

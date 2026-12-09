@@ -17,9 +17,10 @@
     layers:
     - state: front
   - type: Clickable
+  - type: InteractionOutline
   - type: Damageable
   - type: Physics
-    bodyType: Static
+    bodyType: KinematicController
   - type: Fixtures
     fixtures:
       watcher:
@@ -27,5 +28,35 @@
           !type:PhysShapeCircle
           radius: 0.28
         density: 50
+        mask:
+        - MobMask
         layer:
         - MobLayer
+  - type: MindContainer
+  - type: InputMover
+  - type: Input
+    context: "human"
+  - type: MobMover
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.8
+    baseSprintSpeed: 2.4
+  - type: Eye
+  - type: ContentEye
+  - type: Examiner
+  - type: ComplexInteraction
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+  - type: Actions
+
+- type: entity
+  parent: LuaMWatcher
+  id: LuaMWatcherAdmeme
+  suffix: Admeme
+  components:
+  - type: Watcher
+    scareSound: /Audio/_LuaM/Mobs/Watcher/screamer2.ogg
+    downSound: /Audio/_LuaM/Mobs/Watcher/downmeme.ogg
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.6
+    baseSprintSpeed: 4.8

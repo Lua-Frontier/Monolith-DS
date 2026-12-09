@@ -1,6 +1,6 @@
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonAltevian
+  id: SmallNeonAltevian
   suffix: altevian
   components:
   - type: Sprite
@@ -11,7 +11,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonBar
+  id: SmallNeonBar
   suffix: bar
   components:
   - type: Sprite
@@ -22,7 +22,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonBooze1
+  id: SmallNeonBooze1
   suffix: booze1
   components:
   - type: Sprite
@@ -33,7 +33,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonBooze2
+  id: SmallNeonBooze2
   suffix: booze2
   components:
   - type: Sprite
@@ -44,7 +44,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonCross
+  id: SmallNeonCross
   suffix: cross
   components:
   - type: Sprite
@@ -54,7 +54,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonDice
+  id: SmallNeonDice
   suffix: dice
   components:
   - type: Sprite
@@ -64,7 +64,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonGenericBlue
+  id: SmallNeonGenericBlue
   suffix: blue
   components:
   - type: Sprite
@@ -75,7 +75,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonGenericOrange
+  id: SmallNeonGenericOrange
   suffix: orange
   components:
   - type: Sprite
@@ -86,7 +86,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonGenericPink
+  id: SmallNeonGenericPink
   suffix: pink
   components:
   - type: Sprite
@@ -97,7 +97,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonGenericPurple
+  id: SmallNeonGenericPurple
   suffix: purple
   components:
   - type: Sprite
@@ -108,7 +108,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonGenericRed
+  id: SmallNeonGenericRed
   suffix: red
   components:
   - type: Sprite
@@ -119,7 +119,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonGenericYellow
+  id: SmallNeonGenericYellow
   suffix: yellow
   components:
   - type: Sprite
@@ -129,7 +129,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonImport
+  id: SmallNeonImport
   suffix: import
   components:
   - type: Sprite
@@ -140,7 +140,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonPharmacy
+  id: SmallNeonPharmacy
   suffix: pharmacy
   components:
   - type: Sprite
@@ -150,7 +150,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreSmallNeonPolice
+  id: SmallNeonPolice
   suffix: police
   components:
   - type: Sprite

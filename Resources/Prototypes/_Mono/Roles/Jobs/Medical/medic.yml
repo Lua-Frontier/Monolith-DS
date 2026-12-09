@@ -42,11 +42,6 @@
   - !type:GiveItemOnHolidaySpecial
     holiday: FrontierBirthday
     prototype: FrontierBirthdayGift
-  - !type:AddLanguageSpecial # LuaM
-    languagesSpoken:
-    - SolCommon
-    languagesUnderstood:
-    - SolCommon
 
 - type: startingGear
   id: MdMedicGear

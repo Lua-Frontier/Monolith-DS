@@ -20,7 +20,7 @@ public sealed class GuideCaption : RichTextLabel
         var width = float.IsFinite(availableSize.X) ? Math.Max(1, availableSize.X) : 170;
         if (_previous != text || _width != width || _scale != UIScale)
         {
-            foreach (var line in _lines) line.Dispose();
+            foreach (var line in _lines) RemoveChild(line);
             _lines.Clear();
             _previous = text;
             _width = width;

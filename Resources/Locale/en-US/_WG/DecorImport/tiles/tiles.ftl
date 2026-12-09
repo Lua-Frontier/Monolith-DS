@@ -265,7 +265,7 @@ tiles-wg-polaris-floor-outdoors-mud = dark mud
 tiles-wg-polaris-floor-outdoors-dirt = dark dirt
 
 ## VOREStation
-tiles-wg-vore-floor-wood-hardwood = hardwood wood floor
+tiles-wg-floor-wood-hardwood = hardwood wood floor
 
 ## Baystation
 tiles-wg-bay-floor-water-shallow-chlorine-liquid = chlorine marsh

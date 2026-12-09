@@ -1,0 +1,20 @@
+<controls:FancyWindow
+        xmlns="https://spacestation14.io"
+        xmlns:controls="using:Content.Client.UserInterface.Controls"
+        Title="{Loc 'autodoc-view-program-title'}"
+        SetSize="600 450">
+    <BoxContainer Orientation="Horizontal">
+        <BoxContainer Orientation="Vertical" Margin="5 5 5 5" MinWidth="180">
+            <Label Name="ProgramTitle"/>
+            <Button Name="SafetyButton" Text="{Loc 'autodoc-safety-enabled'}"/>
+            <Button Name="AddStepButton" Text="{Loc 'autodoc-add-step'}"/>
+            <Button Name="RemoveStepButton" StyleClasses="negative" Text="{Loc 'autodoc-remove-step'}" Disabled="True"/>
+            <Button Name="StartButton" Text="{Loc 'autodoc-start-program'}"/>
+            <Control VerticalExpand="True"/>
+            <Button Name="RemoveButton" StyleClasses="negative" Text="{Loc 'autodoc-remove-program'}"/>
+        </BoxContainer>
+        <ScrollContainer HorizontalExpand="True" VerticalExpand="True">
+            <ItemList Name="Steps"/>
+        </ScrollContainer>
+    </BoxContainer>
+</controls:FancyWindow>

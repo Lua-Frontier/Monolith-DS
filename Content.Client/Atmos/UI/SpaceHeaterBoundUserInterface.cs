@@ -74,11 +74,5 @@ public sealed class SpaceHeaterBoundUserInterface : BoundUserInterface
         _window.SetTemperature(cast.TargetTemperature);
     }
 
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-        if (!disposing)
-            return;
-        _window?.Orphan();
-    }
+    // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
 }

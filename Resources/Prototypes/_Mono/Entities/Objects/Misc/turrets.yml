@@ -21,6 +21,14 @@
   - type: NpcFactionMember
     factions:
     - TSFMCTurret
+  - type: HTN # LuaM: shoots through glass and grilles
+    rootTask:
+      task: LuaMLaserTurretCompound
+    blackboard:
+      RotateSpeed: !type:Single
+        3.141
+      SoundTargetInLOS: !type:SoundPathSpecifier
+        path: /Audio/Effects/double_beep.ogg
 
 - type: entity
   id: WeaponTurretLaserSilicon

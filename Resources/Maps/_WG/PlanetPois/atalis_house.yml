@@ -20,7 +20,7 @@ tilemap:
   5: RMCPlanetHybrisaAsphaltSidewalkNorth
   4: RMCPlanetHybrisaAsphaltSidewalkSouth
   7: SkyratFloorIronKitchenSmall
-  6: VoreFloorWoodHardwood
+  6: FloorWoodHardwood
 entities:
 - proto: ""
   entities:
@@ -726,7 +726,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -11.44816,5.0978403
-- proto: VoreRackShelfWood
+- proto: RackShelfWood
   entities:
   - uid: 108
     components:

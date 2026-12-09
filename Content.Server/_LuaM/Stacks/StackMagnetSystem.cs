@@ -20,7 +20,7 @@ namespace Content.Server._LuaM.Stacks;
 /// Nothing is scanned every tick: a stack is queued when it is spawned, dropped, lands after a throw
 /// or comes to rest, and the queue is worked off a few dozen stacks per tick.
 /// </remarks>
-public sealed class StackMagnetSystem : EntitySystem
+public sealed partial class StackMagnetSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;

@@ -53,6 +53,7 @@
       West:
       - 4, 6
   - type: VehicleSeats
+    lockable: false
     seats:
     - Driver
     driverActions:
@@ -95,13 +96,13 @@
     exitDelay: 0.5
     volume: -8
   - type: VehicleSpotlight
-    radius: 3.5
-    energy: 1.5
+    radius: 14
+    energy: 2.5
   - type: PointLight
     enabled: false
-    radius: 3.5
-    energy: 1.5
-    softness: 2
+    radius: 14
+    energy: 2.5
+    softness: 1
     lightMask: Cone
     autoRot: true
   - type: VehicleFuel

@@ -41,6 +41,8 @@ public static partial class PoolManager
         (Content.Shared._LuaM.Performance.PerformanceCVars.SlowTickThresholdMs.Name, "0"), // LuaM
         ("wg.planet_site_stash", "false"), // WOLFGATE(Dormancy): tests look at a formed world's sites with nobody near
         ("wg.caverns", "false"), // WOLFGATE(Caverns): tests that want a cavern turn caverns on themselves
+        (Content.Shared._LuaM.CCVar.LuaMCVars.PlanetVerda.Name, "false"), // LuaM: on by default for live servers; tests that want Verda turn it on
+        (Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelsGridNetworks.Name, "false"), // LuaM: the same, planet tests turn it on with Verda
         (CCVars.StorageLimit.Name, "1")// Frontier: test failures with multiple storage
     };
 }

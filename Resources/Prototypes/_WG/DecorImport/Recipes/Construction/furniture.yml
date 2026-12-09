@@ -567,8 +567,8 @@
 
 - type: construction
   name: "pillow pile (black)"
-  id: DecorBuildVoreBedPillowpileBlack
-  graph: DecorBuildVoreBedPillowpileBlack
+  id: DecorBuildBedPillowpileBlack
+  graph: DecorBuildBedPillowpileBlack
   startNode: start
   targetNode: built
   category: construction-category-furniture
@@ -585,8 +585,8 @@
 
 - type: construction
   name: "pillow pile (green)"
-  id: DecorBuildVoreBedPillowpileGreen
-  graph: DecorBuildVoreBedPillowpileGreen
+  id: DecorBuildBedPillowpileGreen
+  graph: DecorBuildBedPillowpileGreen
   startNode: start
   targetNode: built
   category: construction-category-furniture
@@ -603,8 +603,8 @@
 
 - type: construction
   name: "pillow pile (red)"
-  id: DecorBuildVoreBedPillowpileRed
-  graph: DecorBuildVoreBedPillowpileRed
+  id: DecorBuildBedPillowpileRed
+  graph: DecorBuildBedPillowpileRed
   startNode: start
   targetNode: built
   category: construction-category-furniture
@@ -621,8 +621,8 @@
 
 - type: construction
   name: "pillow pile (white)"
-  id: DecorBuildVoreBedPillowpileWhite
-  graph: DecorBuildVoreBedPillowpileWhite
+  id: DecorBuildBedPillowpileWhite
+  graph: DecorBuildBedPillowpileWhite
   startNode: start
   targetNode: built
   category: construction-category-furniture
@@ -639,8 +639,8 @@
 
 - type: construction
   name: "pillow pile (black, front)"
-  id: DecorBuildVoreBedPillowpilefrontBlack
-  graph: DecorBuildVoreBedPillowpilefrontBlack
+  id: DecorBuildBedPillowpilefrontBlack
+  graph: DecorBuildBedPillowpilefrontBlack
   startNode: start
   targetNode: built
   category: construction-category-furniture
@@ -657,8 +657,8 @@
 
 - type: construction
   name: "pillow pile (teal, front)"
-  id: DecorBuildVoreBedPillowpilefrontTeal
-  graph: DecorBuildVoreBedPillowpilefrontTeal
+  id: DecorBuildBedPillowpilefrontTeal
+  graph: DecorBuildBedPillowpilefrontTeal
   startNode: start
   targetNode: built
   category: construction-category-furniture
@@ -675,8 +675,8 @@
 
 - type: construction
   name: "pillow pile (white, front)"
-  id: DecorBuildVoreBedPillowpilefrontWhite
-  graph: DecorBuildVoreBedPillowpilefrontWhite
+  id: DecorBuildBedPillowpilefrontWhite
+  graph: DecorBuildBedPillowpilefrontWhite
   startNode: start
   targetNode: built
   category: construction-category-furniture
@@ -693,8 +693,8 @@
 
 - type: construction
   name: "pillow pile (yellow, front)"
-  id: DecorBuildVoreBedPillowpilefrontYellow
-  graph: DecorBuildVoreBedPillowpilefrontYellow
+  id: DecorBuildBedPillowpilefrontYellow
+  graph: DecorBuildBedPillowpilefrontYellow
   startNode: start
   targetNode: built
   category: construction-category-furniture
@@ -855,8 +855,8 @@
 
 - type: construction
   name: rack
-  id: DecorBuildVoreTableRackWood
-  graph: DecorBuildVoreTableRackWood
+  id: DecorBuildTableRackWood
+  graph: DecorBuildTableRackWood
   startNode: start
   targetNode: built
   category: construction-category-furniture
@@ -873,8 +873,8 @@
 
 - type: construction
   name: shelving
-  id: DecorBuildVoreRackShelfWood
-  graph: DecorBuildVoreRackShelfWood
+  id: DecorBuildRackShelfWood
+  graph: DecorBuildRackShelfWood
   startNode: start
   targetNode: built
   category: construction-category-furniture

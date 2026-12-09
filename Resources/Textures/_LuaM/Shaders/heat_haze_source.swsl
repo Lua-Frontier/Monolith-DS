@@ -1,0 +1,8 @@
+light_mode unshaded;
+blend_mode add;
+
+void fragment() {
+    highp float falloff = 1.0 - smoothstep(0.0, 1.0, length(UV2 * 2.0 - 1.0));
+    falloff *= falloff;
+    COLOR = vec4(falloff, falloff, falloff, 1.0);
+}

@@ -53,7 +53,7 @@ public sealed partial class WGPlanetCommand : LocalizedEntityCommands
         }
 
         // Everything but the read-only listing needs the feature switched on.
-        if (args[0] != SubList && !_cfg.GetCVar(PlanetCVars.PlanetNetworks))
+        if (args[0] != SubList && !PlanetCVars.NetworksEnabled(_cfg)) // LuaM
         {
             shell.WriteError(Loc.GetString("cmd-wgplanet-disabled"));
             return;
@@ -155,6 +155,14 @@ public sealed partial class WGPlanetCommand : LocalizedEntityCommands
             shell.WriteError(Loc.GetString("cmd-wgplanet-unknown-surface", ("surface", surfaceId)));
             return;
         }
+
+        // LuaM-start: a world switched off stays a decoration here too
+        if (!PlanetCVars.SurfaceEnabled(_cfg, surface))
+        {
+            shell.WriteError(Loc.GetString("cmd-wgplanet-disabled"));
+            return;
+        }
+        // LuaM-end
 
         var displayName = _proto.TryIndex(surface.Ground, out var groundProto)
             ? Loc.GetString(groundProto.MapName)

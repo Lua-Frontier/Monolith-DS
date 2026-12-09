@@ -1,0 +1,6 @@
+- type: wireLayout
+  id: Autodoc
+  dummyWires: 2
+  wires:
+  - !type:PowerWireAction
+  - !type:AutodocSafetyWireAction

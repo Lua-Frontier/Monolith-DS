@@ -1,41 +1,121 @@
-# Basic Autodoc and AutodocSyndie entity prototypes
-# These are placeholder definitions to resolve the reference errors
+# LuaM: working autodoc, ported from Nebula (Content.Medical Autodoc)
 
 - type: entity
+  parent: [ ConstructibleMachine, BaseMachinePowered ]
   id: Autodoc
-  parent: [BaseMachine, ConstructibleMachine]
-  name: autodoc
-  description: This is an autodoc. It's empty. You built it. Why?
+  name: autodoc Mk.XIV
+  description: A programmable robotic surgeon. Link it to an operating table or place it next to one, then program it.
   components:
-  # LuaM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
-  # LuaM-end
   - type: Sprite
-    sprite: Structures/Machines/scanner.rsi
+    sprite: _LuaM/Structures/Machines/autodoc.rsi
     snapCardinals: true
     layers:
-    - state: open
-      map: [machineLayer]
-    - state: idle_unlit
-      map: [terminalLayer]
+    - state: idle
+  - type: Hands
+    showInHands: false
+  - type: HandsFill
+    hands:
+      multitool: OmnimedToolAutodoc
+      surgery_specific: null
+  - type: WiresPanel
+  - type: Wires
+    layoutId: Autodoc
+    boardName: wires-board-name-autodoc
   - type: Machine
     board: AutodocCircuitboard
+  - type: Construction
+    graph: Machine
+    node: machine
+    containers:
+    - machine_board
+    - machine_parts
+    - storagebase
+  - type: EmptyOnMachineDeconstruct
+    containers:
+    - surgery_specific
+    - storagebase
+  - type: ContainerContainer
+    containers:
+      machine_board: !type:Container
+      machine_parts: !type:Container
+      storagebase: !type:Container
+      surgery_specific: !type:ContainerSlot
+      multitool: !type:ContainerSlot
+  - type: ApcPowerReceiver
+    powerLoad: 5000
+  - type: AutomationSlots
+    slots:
+    - !type:AutomatedStorage
+      input: AutomationSlotStorage
+      output: AutomationSlotStorage
+    - !type:AutomatedHand
+      input: AutomationSlotAutodocHand
+      output: AutomationSlotAutodocHand
+      handName: surgery_specific
+  - type: DeviceNetwork
+    deviceNetId: Wired
+    receiveFrequencyId: BasicDevice
+  - type: DeviceLinkSink
+    ports:
+    - OperatingTableReceiver
+  - type: UserInterface
+    interfaces:
+      enum.AutodocUiKey.Key:
+        type: AutodocBoundUserInterface
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ActivatableUI
+    key: enum.AutodocUiKey.Key
+  - type: ActivatableUIRequiresPower
+  - type: Autodoc
+  - type: Sanitized
+  - type: DoAfter
+  - type: TypingIndicator
+    proto: robot
+  - type: Speech
+    speechVerb: Robotic
+    speechSounds: Pai
+  - type: Storage
+    clickInsert: false
+    openOnActivate: false
+    grid:
+    - 0,0,3,3
+  - type: SurgerySpeedModifier
+    speedModifier: 1
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:ChangeConstructionNodeBehavior
+        node: machineFrame
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
 
 - type: entity
-  id: AutodocSyndie
   parent: Autodoc
-  name: syndicate autodoc
-  description: This is an autodoc. It's empty. You built it. Why?
+  id: AutodocSyndie
+  suffix: Syndie
   components:
-  - type: Sprite
-    sprite: Structures/Machines/scanner.rsi
-    snapCardinals: true
-    layers:
-    - state: open
-      map: [machineLayer]
-    - state: idle_unlit
-      map: [terminalLayer]
   - type: Machine
     board: AutodocSyndieCircuitboard
+  - type: SurgerySpeedModifier
+    speedModifier: 1.5
+
+- type: entity
+  parent: OmnimedTool
+  id: OmnimedToolAutodoc
+  suffix: Unremoveable, Autodoc
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Unremoveable
+  - type: StaticPrice
+    price: 0

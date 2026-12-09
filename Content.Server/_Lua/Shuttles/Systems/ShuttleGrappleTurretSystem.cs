@@ -20,7 +20,7 @@ using System.Numerics;
 
 namespace Content.Server._Lua.Shuttles.Systems;
 
-public sealed class ShuttleGrappleTurretSystem : EntitySystem
+public sealed partial class ShuttleGrappleTurretSystem : EntitySystem
 {
     [Dependency] private SharedJointSystem _joints = default!;
     [Dependency] private SharedTransformSystem _xform = default!;

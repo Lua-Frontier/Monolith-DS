@@ -18,6 +18,7 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private WGPlanetBoundsSystem _bounds = default!;
+    [Dependency] private Content.Server._CE.ZLevels.Core.CEZLevelsSystem _zLevels = default!; // LuaM
 
     /// <summary>Speed cap multiplier for a hull that has lost lift and is gliding.</summary>
     public const float LiftLostAllowance = 1.5f;
@@ -55,23 +56,21 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
             if (xform.ParentUid != xform.MapUid || xform.MapUid is not { } map || map == uid)
                 continue;
 
-            // The gaps between layers have no layer marker, and turn hulls back as well.
-            if (_transitQuery.HasComp(map))
-            {
-                TurnBack(uid, body, xform);
-                continue;
-            }
-
-            if (!_layerQuery.HasComp(map))
+            // Every layer of a bounded world turns hulls back at its edge, the ground and the gaps between layers too.
+            if (!_transitQuery.HasComp(map) && !_layerQuery.HasComp(map)) // LuaM: gaps are dragged too, below
                 continue;
 
-            // Every layer of a bounded world turns hulls back at its edge, the ground too.
             TurnBack(uid, body, xform);
 
             if (!TryGetLimits(uid, xform, out var maxSpeed, out var damping))
                 continue;
 
-            Hold(uid, body, damping);
+            // LuaM-start: no damping keeps the hull's own
+            if (damping > 0f)
+                Hold(uid, body, damping);
+            else
+                Release(uid, body);
+            // LuaM-end
             Clamp(uid, body, maxSpeed);
         }
 
@@ -110,7 +109,7 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
             return;
 
         // On the ground friction eats the push, so the margin is hard there too.
-        var grounded = HasComp<CEZGroundLayerComponent>(map) || TryComp<CEZMapComponent>(map, out var zMap) && zMap.Depth == 0;
+        var grounded = _zLevels.WgIsGroundUnder(grid, map); // LuaM: a city roof too
         if (grounded || distance + reach > radius + WGPlanetBoundsSystem.HullMargin)
         {
             _bounds.ClampHull(grid);
@@ -134,12 +133,29 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
         maxSpeed = 0f;
         damping = 0f;
 
-        // Transit gaps have no layer marker, so falls are never dragged.
-        if (xform.MapUid is not { } mapUid || !_layerQuery.TryComp(mapUid, out var layer))
+        if (xform.MapUid is not { } mapUid)
+            return false;
+
+        // LuaM-start: a gap between a planet's layers flies like the air layer under it, or a hull between two levels
+        // outran one at a level
+        if (_transitQuery.TryComp(mapUid, out var transit))
+        {
+            if (transit.LowerMap is not { } lower || !_layerQuery.TryComp(lower, out var lowerLayer)
+                || HasComp<WGOrbitLayerComponent>(lower)
+                || HasComp<WGDetachedTerrainComponent>(grid) || HasComp<ForceAnchorComponent>(grid))
+                return false;
+
+            maxSpeed = lowerLayer.MaxSpeed;
+            damping = lowerLayer.LinearDamping;
+            return true;
+        }
+        // LuaM-end
+
+        if (!_layerQuery.TryComp(mapUid, out var layer))
             return false;
 
         // The ground layer is left to CE friction and skids.
-        if (HasComp<CEZGroundLayerComponent>(mapUid) || (TryComp<CEZMapComponent>(mapUid, out var zMap) && zMap.Depth == 0))
+        if (_zLevels.WgIsGroundUnder(grid, mapUid)) // LuaM: a city roof too
             return false;
 
         if (HasComp<WGDetachedTerrainComponent>(grid) || HasComp<ForceAnchorComponent>(grid))

@@ -71,7 +71,10 @@ public sealed partial class SpaceArtillerySystem : EntitySystem
         var hasBattery = TryComp<BatteryComponent>(uid, out var battery);
 
         if (!TryComp<ApcPowerReceiverComponent>(uid, out var apc) && !hasBattery)
+        {
+            TryFireArtillery(uid, Transform(uid), component); // LuaM
             return;
+        }
 
         if (apc is { Powered: true } || battery?.CurrentCharge >= component.PowerUseActive)
             TryFireArtillery(uid, Transform(uid), component);

@@ -851,14 +851,6 @@ entities:
     - type: Transform
       parent: 1
       pos: 0.5,6.5
-    - type: DeviceLinkSource
-      linkedPorts:
-        743:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
-        744:
-        - - AmmoLoaderLoad
-          - SpaceArtilleryLoad
 - proto: APCBasic
   entities:
   - uid: 41

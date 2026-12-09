@@ -66,6 +66,8 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             SetLayerData(component, sprite, key, info.Id, sexMorph: false, color: info.Color, overrideSkin: true);
         }
 
+        UpdateCustomLayersDisplacement(component, sprite); // LuaM
+
         // hide old layers
         // TODO maybe just remove them altogether?
         foreach (var key in oldLayers)
@@ -74,6 +76,36 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
                 sprite.Comp[index].Visible = false;
         }
     }
+
+    // LuaM start
+    private void UpdateCustomLayersDisplacement(HumanoidAppearanceComponent component, Entity<SpriteComponent> sprite)
+    {
+        foreach (var (key, displacement) in component.CustomLayersDisplacement)
+        {
+            var layerKey = $"enum.{nameof(HumanoidVisualLayers)}.{key}";
+            var displacementKey = $"{layerKey}-displacement";
+            var hadDisplacement = false;
+            if (_sprite.LayerMapTryGet(sprite.AsNullable(), displacementKey, out var displacementIndex, false))
+            {
+                _sprite.LayerMapRemove(sprite.AsNullable(), displacementKey);
+                _sprite.RemoveLayer(sprite.AsNullable(), displacementIndex);
+                hadDisplacement = true;
+            }
+
+            if (!_sprite.LayerMapTryGet(sprite.AsNullable(), key, out var index, false))
+                continue;
+
+            if (!component.CustomBaseLayers.ContainsKey(key))
+            {
+                if (hadDisplacement)
+                    sprite.Comp.LayerSetShader(index, null, null);
+                continue;
+            }
+
+            _displacement.TryAddDisplacement(displacement, sprite, index, layerKey, new HashSet<string>());
+        }
+    }
+    // LuaM end
 
     private void SetLayerData(
         HumanoidAppearanceComponent component,

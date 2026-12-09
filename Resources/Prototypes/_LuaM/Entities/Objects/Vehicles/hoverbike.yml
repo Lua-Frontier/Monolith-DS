@@ -273,13 +273,13 @@
           - Gun
     sprite: _NF/Objects/Vehicles/hoverbike.rsi
   - type: VehicleSpotlight
-    radius: 6
-    energy: 3
+    radius: 20
+    energy: 3.5
   - type: PointLight
     enabled: false
     color: green
-    radius: 6
-    energy: 3
+    radius: 20
+    energy: 3.5
   - type: ContainerContainer
     containers:
       storagebase: !type:Container

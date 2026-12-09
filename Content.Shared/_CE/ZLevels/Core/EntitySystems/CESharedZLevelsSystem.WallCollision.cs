@@ -31,14 +31,15 @@ public abstract partial class CESharedZLevelsSystem
 
     /// <summary>
     /// Every wall the hull is currently sitting on, on the z-level it occupies.
+    /// LuaM: or on <paramref name="level"/>, the walls of the storey a hull flies through between two levels.
     /// </summary>
     [PublicAPI]
-    public void GetWallContacts(EntityUid gridUid, List<CEWallContact> contacts)
+    public void GetWallContacts(EntityUid gridUid, List<CEWallContact> contacts, EntityUid? level = null) // LuaM: level
     {
         if (!_gridQuery.TryComp(gridUid, out var gridComp))
             return;
 
-        if (Transform(gridUid).MapUid is not { } map
+        if ((level ?? Transform(gridUid).MapUid) is not { } map // LuaM: level
             || map == gridUid
             || !_zMapQuery.HasComp(map)
             || !_gridQuery.TryComp(map, out var mapGrid))

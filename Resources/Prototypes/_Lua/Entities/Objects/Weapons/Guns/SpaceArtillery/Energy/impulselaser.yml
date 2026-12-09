@@ -36,6 +36,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashImpulse # LuaM
     fireRate: 10
     recoil: 5
     minAngle: 1 # LuaM: 0 > 1

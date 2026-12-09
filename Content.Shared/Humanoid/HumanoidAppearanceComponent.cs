@@ -106,6 +106,9 @@ public sealed partial class HumanoidAppearanceComponent : Component
 
     [DataField] // LuaM
     public Dictionary<HumanoidVisualLayers, DisplacementData> MarkingsDisplacement = new(); // LuaM
+
+    [DataField] // LuaM
+    public Dictionary<HumanoidVisualLayers, DisplacementData> CustomLayersDisplacement = new(); // LuaM
 }
 
 [DataDefinition]

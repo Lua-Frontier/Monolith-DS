@@ -215,7 +215,8 @@ public sealed partial class CEZLevelsSystem
 
             // Sat on terrain, not hovering over open sky: needs the engines spooled to break
             // free, and can't descend at all.
-            var grounded = HasGroundUnderFootprint((gridUid, grid), mapUid.Value);
+            var grounded = HasGroundUnderFootprint((gridUid, grid), mapUid.Value)
+                || LuaMHullOverGrids(gridUid, mapUid.Value, CollectTransitSet(gridUid)); // LuaM: set down on another grid on this level, not one docked to it
 
             // You can't sink through the ground, and there has to be a gap below.
             if (down && (grounded || !TryMapDown(mapUid.Value, out var wgBelow) || WgClosedToHulls(wgBelow))) // WOLFGATE(Planets): pilots can't descend below a planet's ground.

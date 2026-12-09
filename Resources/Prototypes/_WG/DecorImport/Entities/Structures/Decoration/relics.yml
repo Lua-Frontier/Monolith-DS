@@ -119,14 +119,14 @@
 
 - type: entity
   parent: ClosetBase
-  id: VoreDropPod
+  id: DropPod
   components:
   - type: Transform
     anchored: true
   - type: Physics
     bodyType: Static
   - type: Sprite
-    sprite: _WG/DecorImport/Structures/Decoration/droppod_vore.rsi
+    sprite: _WG/DecorImport/Structures/Decoration/droppod.rsi
     noRot: false
     offset: "0,0.28"
     layers:
@@ -141,10 +141,10 @@
     stateDoorClosed: pod
   - type: EntityStorage
     openSound:
-      path: /Audio/_WG/DecorImport/vorestation/magnetclamp.ogg
+      path: /Audio/_WG/DecorImport/misc/magnetclamp.ogg
 
 - type: entity
-  parent: VoreDropPod
+  parent: DropPod
   id: RMCDropPod
   components:
   - type: Sprite

@@ -143,7 +143,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreTableRackSteel
+  id: DecorBuildTableRackSteel
   start: start
   graph:
   - node: start
@@ -154,7 +154,7 @@
         amount: 3
         doAfter: 2
   - node: built
-    entity: VoreTableRackSteel
+    entity: TableRackSteel
     edges:
     - to: start
       completed:
@@ -167,7 +167,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreTableRackWood
+  id: DecorBuildTableRackWood
   start: start
   graph:
   - node: start
@@ -178,7 +178,7 @@
         amount: 3
         doAfter: 2
   - node: built
-    entity: VoreTableRackWood
+    entity: TableRackWood
     edges:
     - to: start
       completed:
@@ -191,12 +191,12 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreTableRackGlamour
+  id: DecorBuildTableRackGlamour
   start: start
   graph:
   - node: start
   - node: built
-    entity: VoreTableRackGlamour
+    entity: TableRackGlamour
     edges:
     - to: start
       completed:
@@ -245,7 +245,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreRackShelfSteel
+  id: DecorBuildRackShelfSteel
   start: start
   graph:
   - node: start
@@ -256,7 +256,7 @@
         amount: 3
         doAfter: 2
   - node: built
-    entity: VoreRackShelfSteel
+    entity: RackShelfSteel
     edges:
     - to: start
       completed:
@@ -269,7 +269,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreRackShelfWood
+  id: DecorBuildRackShelfWood
   start: start
   graph:
   - node: start
@@ -280,7 +280,7 @@
         amount: 3
         doAfter: 2
   - node: built
-    entity: VoreRackShelfWood
+    entity: RackShelfWood
     edges:
     - to: start
       completed:
@@ -293,12 +293,12 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreRackShelfGlamour
+  id: DecorBuildRackShelfGlamour
   start: start
   graph:
   - node: start
   - node: built
-    entity: VoreRackShelfGlamour
+    entity: RackShelfGlamour
     edges:
     - to: start
       completed:

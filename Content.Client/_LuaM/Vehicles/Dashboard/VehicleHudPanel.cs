@@ -175,6 +175,20 @@ public abstract class VehicleHudPanel : Control
         return text;
     }
 
+    protected float HeaderIndicator(DrawingHandleScreen handle, float right, string text, Color? color, float s)
+    {
+        var width = IndicatorWidth(text, s);
+        Indicator(handle, right - width, 3, width, 12, text, color, s);
+        return right - width - 4f;
+    }
+
+    protected float LockIndicator(DrawingHandleScreen handle, float right, bool? locked, float s)
+    {
+        return locked is { } value
+            ? HeaderIndicator(handle, right, Locale("luam-vehicle-dashboard-lock"), value ? Danger : null, s)
+            : right;
+    }
+
     protected float IndicatorWidth(string text, float s)
     {
         return MathF.Max(36f, MathF.Ceiling(TextWidth(Label, text, s)) + 10f);

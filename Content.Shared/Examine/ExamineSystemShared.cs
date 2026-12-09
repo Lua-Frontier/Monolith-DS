@@ -208,8 +208,11 @@ namespace Content.Shared.Examine
             }
 
             var ray = new Ray(origin.Position, dir.Normalized());
-            var rayResults = _occluder
-                .IntersectRayWithPredicate(origin.MapId, ray, length, state, predicate, false);
+            // LuaM-start
+            var rayResults = new List<RayCastResults>();
+            _occluder.IntersectRay(rayResults, origin.MapId, ray, length, (state, predicate),
+                static (ent, s) => s.predicate(ent.Owner, s.state));
+            // LuaM-end
 
             if (rayResults.Count == 0) return true;
 

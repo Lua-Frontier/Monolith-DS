@@ -1056,7 +1056,7 @@ entities:
     - type: Transform
       pos: -2.6905208,57.345566
       parent: 1
-- proto: AmmoBox357_magnumRIP
+- proto: AmmoBox357_magnumHP
   entities:
   - uid: 26
     components:

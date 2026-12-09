@@ -23,6 +23,7 @@ using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Utility;
 using Content.Shared.Doors.Components;
 using Robust.Shared.Map.Components;
+using Content.Server._LuaM.Maps; // LuaM
 
 namespace Content.Server._NF.Shipyard.Systems;
 
@@ -39,6 +40,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ShipOwnershipSystem _shipOwnership = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!; // LuaM
 
     public MapId? ShipyardMap { get; private set; }
     private float _shuttleIndex;
@@ -133,15 +135,27 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     /// <param name="shuttleEntityUid">The EntityUid of the shuttle that was purchased</param>
     public bool TryPurchaseShuttle(EntityUid stationUid, ResPath shuttlePath, [NotNullWhen(true)] out EntityUid? shuttleEntityUid)
     {
-        if (!TryComp<StationDataComponent>(stationUid, out var stationData)
-            || !TryAddShuttle(shuttlePath, out var shuttleGrid)
-            || !TryComp<ShuttleComponent>(shuttleGrid, out var shuttleComponent))
+        // LuaM-start
+        if (!HasComp<StationDataComponent>(stationUid) || !TryAddShuttle(shuttlePath, out var shuttleGrid))
         {
             shuttleEntityUid = null;
             return false;
         }
 
-        var price = _pricing.AppraiseGrid(shuttleGrid.Value, null);
+        return TryPurchaseLoadedShuttle(stationUid, shuttlePath, shuttleGrid.Value, out shuttleEntityUid);
+    }
+
+    private bool TryPurchaseLoadedShuttle(EntityUid stationUid, ResPath shuttlePath, EntityUid shuttleGrid, [NotNullWhen(true)] out EntityUid? shuttleEntityUid)
+    {
+        if (!TryComp<StationDataComponent>(stationUid, out var stationData)
+            || !TryComp<ShuttleComponent>(shuttleGrid, out var shuttleComponent))
+        {
+            QueueDel(shuttleGrid);
+            shuttleEntityUid = null;
+            return false;
+        }
+
+        var price = _pricing.AppraiseGrid(shuttleGrid, null);
         var targetGrid = _station.GetLargestGrid((stationUid, stationData));
 
         if (targetGrid == null) //how are we even here with no station grid
@@ -153,12 +167,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         _sawmill.Info($"Shuttle {shuttlePath} was purchased at {ToPrettyString(stationUid)} for {price:f2}");
         var ev = new ShipBoughtEvent();
-        RaiseLocalEvent(shuttleGrid.Value, ev);
+        RaiseLocalEvent(shuttleGrid, ev);
         //can do TryFTLDock later instead if we need to keep the shipyard map paused
-        _shuttle.TryFTLDock(shuttleGrid.Value, shuttleComponent, targetGrid.Value);
+        _shuttle.TryFTLDock(shuttleGrid, shuttleComponent, targetGrid.Value);
         shuttleEntityUid = shuttleGrid;
         return true;
     }
+    // LuaM-end
 
     /// <summary>
     /// Loads a shuttle into the ShipyardMap from a file path
@@ -262,7 +277,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         bill = (int)_pricing.AppraiseGrid(shuttleUid, LacksPreserveOnSaleComp);
 
-        QueueDel(shuttleUid);
+        // LuaM-start
+        // -- Удаление большого корабля занимает сотни мс за тик: уводим его на свою карту и разбираем постепенно
+        _docking.UndockDocks(shuttleUid);
+        var saleMap = _map.CreateMap(out _);
+        _transform.SetCoordinates(shuttleUid, new EntityCoordinates(saleMap, Vector2.Zero));
+        _gradualMapDeletion.QueueDelete(saleMap);
+        // LuaM-end
         _sawmill.Info($"Sold shuttle {shuttleUid} for {bill}");
 
         // Update all record UI (skip records, no new records)

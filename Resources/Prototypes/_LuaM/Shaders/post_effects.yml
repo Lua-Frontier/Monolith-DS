@@ -1,0 +1,76 @@
+- type: shader
+  id: LuaMGlowPrefilter
+  kind: source
+  path: "/Textures/_LuaM/Shaders/glow_prefilter.swsl"
+  params:
+    threshold: 0.6
+
+- type: shader
+  id: LuaMGlowDownsample
+  kind: source
+  path: "/Textures/_LuaM/Shaders/glow_downsample.swsl"
+
+- type: shader
+  id: LuaMGlowUpsample
+  kind: source
+  path: "/Textures/_LuaM/Shaders/glow_upsample.swsl"
+
+- type: shader
+  id: LuaMGlowStreak
+  kind: source
+  path: "/Textures/_LuaM/Shaders/glow_streak.swsl"
+
+- type: shader
+  id: LuaMGlowComposite
+  kind: source
+  path: "/Textures/_LuaM/Shaders/glow_composite.swsl"
+
+- type: shader
+  id: LuaMHeatHazeSource
+  kind: source
+  path: "/Textures/_LuaM/Shaders/heat_haze_source.swsl"
+
+- type: shader
+  id: LuaMHeatHaze
+  kind: source
+  path: "/Textures/_LuaM/Shaders/heat_haze.swsl"
+
+- type: shader
+  id: LuaMShockwave
+  kind: source
+  path: "/Textures/_LuaM/Shaders/shockwave.swsl"
+
+- type: shader
+  id: LuaMScreenFilm
+  kind: source
+  path: "/Textures/_LuaM/Shaders/screen_film.swsl"
+
+- type: shader
+  id: LuaMDustMotes
+  kind: source
+  path: "/Textures/_LuaM/Shaders/dust_motes.swsl"
+
+- type: shader
+  id: LuaMTrail
+  kind: source
+  path: "/Textures/_LuaM/Shaders/trail.swsl"
+
+- type: shader
+  id: LuaMShadowSilhouette
+  kind: source
+  path: "/Textures/_LuaM/Shaders/shadow_silhouette.swsl"
+
+- type: shader
+  id: LuaMAdditive
+  kind: source
+  path: "/Textures/_LuaM/Shaders/additive.swsl"
+
+- type: shader
+  id: LuaMHitFlash
+  kind: source
+  path: "/Textures/_LuaM/Shaders/hit_flash.swsl"
+
+- type: shader
+  id: LuaMFire
+  kind: source
+  path: "/Textures/_LuaM/Shaders/fire.swsl"

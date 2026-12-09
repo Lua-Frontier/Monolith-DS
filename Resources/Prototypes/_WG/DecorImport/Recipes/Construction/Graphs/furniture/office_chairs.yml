@@ -479,7 +479,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBayComfyCaptain
+  id: DecorBuildBayComfyCaptain
   start: start
   graph:
   - node: start
@@ -490,7 +490,7 @@
         amount: 4
         doAfter: 2
   - node: built
-    entity: VoreBayComfyCaptain
+    entity: BayComfyCaptain
     edges:
     - to: start
       completed:

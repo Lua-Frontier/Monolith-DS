@@ -5,7 +5,7 @@ namespace Content.Shared._LuaM.Shipyard;
 /// <summary>
 /// Shared limits of active vessels per voucher tier. Every faction has its own pool for each tier.
 /// </summary>
-[Prototype("vesselTierLimits")]
+[Prototype]
 public sealed partial class VesselTierLimitsPrototype : IPrototype
 {
     [IdDataField]

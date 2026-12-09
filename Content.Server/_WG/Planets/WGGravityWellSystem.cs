@@ -82,7 +82,7 @@ public sealed partial class WGGravityWellSystem : EntitySystem
         _pulled.Clear();
         _adrift.Clear();
 
-        if (!_cfg.GetCVar(PlanetCVars.PlanetNetworks))
+        if (!PlanetCVars.NetworksEnabled(_cfg)) // LuaM
         {
             _warned.Clear();
             _adriftSince.Clear();

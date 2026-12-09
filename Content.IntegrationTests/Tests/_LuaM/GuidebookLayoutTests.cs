@@ -103,6 +103,13 @@ public sealed class GuidebookLayoutTests
                 var prototypes = pair.Client.ResolveDependency<IPrototypeManager>();
                 var guides = prototypes.EnumeratePrototypes<GuideEntryPrototype>()
                     .ToDictionary(p => new ProtoId<GuideEntryPrototype>(p.ID), p => (GuideEntry) p);
+                // A window closed before its first frame must not hand its size to the next one through window memory.
+                using (var earlier = new GuidebookWindow())
+                {
+                    earlier.Open();
+                    Layout(earlier);
+                    earlier.Close();
+                }
                 using (var window = new GuidebookWindow())
                 {
                     window.UpdateGuides(guides, GuidebookNavigation.GetBookRoots(guides));

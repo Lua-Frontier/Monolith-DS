@@ -40,6 +40,7 @@ using Robust.Shared.Timing;
 using Robust.Shared.GameObjects;
 using Content.Shared._Crescent.SpaceBiomes;
 using Content.Server._LuaM.Salvage; // LuaM
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Server.Salvage;
 
@@ -257,7 +258,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         if (config != SalvageMissionType.Mining) // Frontier: why?
         {
             var maxDungeonOffset = minDungeonOffset + 12;
-            var dungeonOffsetDistance = minDungeonOffset + (maxDungeonOffset - minDungeonOffset) * random.NextFloat();
+            var dungeonOffsetDistance = minDungeonOffset + (maxDungeonOffset - minDungeonOffset) * SeededRandom.NextFloat(random); // LuaM
             dungeonOffset = new Vector2(0f, dungeonOffsetDistance);
             dungeonOffset = dungeonRotation.RotateVec(dungeonOffset);
             var dungeonMod = _prototypeManager.Index<SalvageDungeonModPrototype>(mission.Dungeon);
@@ -440,7 +441,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
             var structureRoom = availableRooms[random.Next(availableRooms.Count)];
             validSpawns.Clear();
             validSpawns.AddRange(structureRoom.Tiles);
-            random.Shuffle(validSpawns);
+            SeededRandom.Shuffle(random, validSpawns); // LuaM
 
             while (validSpawns.Count > 0)
             {
@@ -499,7 +500,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
 
         for (var i = 0; i < groupSpawns; i++)
         {
-            var roll = random.NextFloat() * groupSum;
+            var roll = SeededRandom.NextFloat(random) * groupSum; // LuaM
             var value = 0f;
 
             foreach (var group in faction.MobGroups)
@@ -516,7 +517,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
                 var spawnRoom = dungeon.Rooms[spawnRoomIndex];
                 validSpawns.Clear();
                 validSpawns.AddRange(spawnRoom.Tiles);
-                random.Shuffle(validSpawns);
+                SeededRandom.Shuffle(random, validSpawns); // LuaM
 
                 foreach (var entry in EntitySpawnCollection.GetSpawns(mobGroup.Entries, random))
                 {

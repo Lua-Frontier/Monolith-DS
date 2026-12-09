@@ -141,7 +141,7 @@ forming once the round is under way, because the cap ran out or it was built mid
 with a popup until it is done (`WGOrbitEntrySystem.TryDropFromOrbit`).
 `PlanetEntityCensusTest.Census` (run by hand) prints what a formed world holds by source and prototype, and
 `PlanetFirstMinuteTest` times the minute after all six of Kyphrus's worlds form, with what each slow tick spent.
-Settings are in `PlanetCVars` (`wg.planet_networks`, `wg.planet_terrain_atmos`, `wg.planet_terrain_unload`,
+Settings are in `PlanetCVars` (`luam.planet_networks` and `luam.planet_verda` in `LuaMCVars`, `wg.planet_terrain_atmos`, `wg.planet_terrain_unload`,
 `wg.planet_terrain_load_budget`, `wg.planet_bounds`, `wg.planet_radius`, `wg.planet_preload`,
 `wg.planet_preload_budget`, `wg.planet_generation_budget`, `wg.planet_round_hold_max`); ecology and
 landing notes and the playtest checklist are in `Docs/_WG/Planets`. `WGBiomeNoiseCacheSystem` keeps one seeded copy

@@ -332,6 +332,17 @@ public sealed partial class MapScreen : BoxContainer
         _mapHeadings.Clear();
     }
 
+    // LuaM-start: planets, caverns, their air layers and flight gaps are not sector destinations
+    private bool LuaMHiddenMap(EntityUid map)
+    {
+        return _entManager.HasComponent<Content.Shared._CE.ZLevels.Core.Components.CEZTransitMapComponent>(map)
+            || _entManager.HasComponent<Content.Shared._WG.Planets.WGPlanetLayerComponent>(map)
+            || _entManager.HasComponent<Content.Shared._WG.Caverns.WGCavernLayerComponent>(map)
+            || _entManager.TryGetComponent(map, out Content.Shared._CE.ZLevels.Core.Components.CEZMapComponent? zMap)
+            && zMap.Depth != 0;
+    }
+    // LuaM-end
+
     /// <summary>
     /// Gets all map objects at time of ping and adds them to pending to be added over time.
     /// </summary>
@@ -356,6 +367,10 @@ public sealed partial class MapScreen : BoxContainer
             {
                 continue;
             }
+
+            if (LuaMHiddenMap(mapUid)) // LuaM
+                continue;
+
             var mapName = mapMetadata.EntityName;
 
             if (string.IsNullOrEmpty(mapName))

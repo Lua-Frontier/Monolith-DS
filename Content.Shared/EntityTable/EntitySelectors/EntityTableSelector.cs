@@ -2,6 +2,7 @@ using Content.Shared.EntityTable.ValueSelector;
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Shared.EntityTable.EntitySelectors;
 
@@ -33,7 +34,7 @@ public abstract partial class EntityTableSelector
         var rolls = Math.Floor(Rolls.Get(rand, entMan, proto)); // Frontier: add Math.Floor
         for (var i = 0; i < rolls; i++)
         {
-            if (!rand.Prob(Prob))
+            if (!SeededRandom.Prob(rand, Prob)) // LuaM
                 continue;
 
             foreach (var spawn in GetSpawnsImplementation(rand, entMan, proto))
