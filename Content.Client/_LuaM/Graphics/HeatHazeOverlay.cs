@@ -98,10 +98,12 @@ public sealed partial class HeatHazeOverlay : Overlay
             world.UseShader(_source);
             foreach (var source in _sources)
             {
+                // -- Цвет вершины движок переводит из sRGB в линейный, и слабая сила почти обнулялась бы (0.22 давало ~0.04).
+                // -- Кладём уже переведённым обратно, чтобы в маску попала ровно заданная сила
                 var strength = Math.Clamp(source.Strength, 0f, 1f);
                 world.DrawTextureRect(Texture.White,
                     Box2.CenteredAround(source.Center, new Vector2(source.Radius * 2f)),
-                    new Color(strength, strength, strength));
+                    Color.ToSrgb(new Color(strength, strength, strength)));
             }
             world.UseShader(null);
             world.SetTransform(Matrix3x2.Identity);
@@ -208,9 +210,6 @@ public sealed partial class HeatHazeOverlay : Overlay
             if (strength <= 0f)
                 continue;
 
-            // -- Цвет вершины движок переводит из sRGB в линейный, и слабая сила в маске почти обнуляется:
-            // -- 0.22 давало около 0.04. Реактору задаём силу уже в линейных единицах
-            strength = Color.ToSrgb(new Color(strength, strength, strength)).R;
             var position = _transforms.GetWorldPosition(xform);
             if (bounds.Enlarged(3.5f).Contains(position))
                 Add(position, 3.5f, strength);

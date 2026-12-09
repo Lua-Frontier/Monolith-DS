@@ -41,8 +41,9 @@ public sealed partial class TrailOverlay : Overlay
     private EntityUid _frame;
     private MapId _frameMap;
 
-    // -- Под сущностями: след тянется из-под летящего предмета, а не рисуется поверх него
-    public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
+    // -- Среди сущностей, сразу под предметами: след тянется из-под пули или брошенной вещи,
+    // -- но остаётся поверх пола, мостков, решёток и луж
+    public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
 
     public TrailOverlay()
     {
@@ -50,6 +51,7 @@ public sealed partial class TrailOverlay : Overlay
         _transforms = _entities.System<SharedTransformSystem>();
         _maps = _entities.System<SharedMapSystem>();
         _shader = _prototypes.Index(Shader).InstanceUnique();
+        ZIndex = (int) Content.Shared.DrawDepth.DrawDepth.Items;
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)

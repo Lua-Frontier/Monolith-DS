@@ -28,6 +28,8 @@ public sealed partial class FireOverlay : Overlay
     private const float FlareSeconds = 0.25f;
     private const float FadeSeconds = 0.35f;
     private const double ForgetGridSeconds = 10;
+    // -- Учёт тайлов ведётся с этим запасом вокруг вида: въехавший в кадр тайл уже знаком и не вспыхивает заново
+    private const float TrackMargin = 16f;
     private static readonly ProtoId<ShaderPrototype> FireShader = "LuaMFire";
 
     [Dependency] private IEyeManager _eye = default!;
@@ -88,11 +90,16 @@ public sealed partial class FireOverlay : Overlay
             fires.Seen = now;
             var local = _transforms.GetInvWorldMatrix(grid.Owner).TransformBox(args.WorldBounds).Enlarged(1f);
             var tileSize = grid.Comp.TileSize;
+            var tracked = local.Enlarged(TrackMargin * tileSize);
+            var chunkSpan = SharedGasTileOverlaySystem.ChunkSize * tileSize;
             world.SetTransform(_transforms.GetWorldMatrix(grid.Owner));
 
-            // -- Учёт ведётся по всему гриду, а не только по видимой части: иначе тайл, въехавший в кадр, вспыхивал бы заново
             foreach (var chunk in gas.Chunks.Values)
             {
+                var chunkOrigin = (Vector2) chunk.Origin * tileSize;
+                if (!tracked.Intersects(new Box2(chunkOrigin, chunkOrigin + new Vector2(chunkSpan))))
+                    continue;
+
                 var enumerator = new GasChunkEnumerator(chunk);
                 while (enumerator.MoveNext(out var data))
                 {
@@ -100,10 +107,19 @@ public sealed partial class FireOverlay : Overlay
                         continue;
 
                     var tile = chunk.Origin + new Vector2i(enumerator.X, enumerator.Y);
-                    if (!fires.Tiles.TryGetValue(tile, out var fire) || fire.Out >= 0)
+                    if (!fires.Tiles.TryGetValue(tile, out var fire))
                     {
-                        fire = new FireTile { Ignited = now, Out = -1 };
+                        fire = new FireTile { Ignited = now, Out = -1, Flare = true };
                         fires.Tiles[tile] = fire;
+                    }
+                    else if (fire.Out >= 0)
+                    {
+                        // -- Тайл снова загорелся, пока гас: разгораемся с текущей яркости без новой вспышки,
+                        // -- иначе края пожара, где атмос то гасит, то зажигает тайлы, мигали бы
+                        fire.Start = MathF.Min(Brightness(fire, now), 1f);
+                        fire.Ignited = now;
+                        fire.Out = -1;
+                        fire.Flare = false;
                     }
 
                     fire.Frame = _frame;
@@ -115,6 +131,10 @@ public sealed partial class FireOverlay : Overlay
             _outTiles.Clear();
             foreach (var (tile, fire) in fires.Tiles)
             {
+                // -- Тайлы вдали от вида не обновлялись в этот кадр: их состояние просто ждёт
+                if (!tracked.Contains(new Vector2(tile.X + 0.5f, tile.Y + 0.5f) * tileSize))
+                    continue;
+
                 if (fire.Frame != _frame && fire.Out < 0)
                     fire.Out = now;
 
@@ -175,11 +195,13 @@ public sealed partial class FireOverlay : Overlay
     private static float Lit(FireTile fire, double now)
     {
         var age = (float) (now - fire.Ignited);
+        var rise = Math.Clamp(age / IgniteSeconds, 0f, 1f);
+        rise = rise * rise * (3f - 2f * rise);
+        if (!fire.Flare)
+            return fire.Start + (1f - fire.Start) * rise;
+
         if (age < IgniteSeconds)
-        {
-            var rise = age / IgniteSeconds;
-            return MathF.Max(0.02f, rise * rise * (3f - 2f * rise)) * (1f + FlareBoost);
-        }
+            return MathF.Max(0.02f, rise) * (1f + FlareBoost);
 
         return 1f + FlareBoost * MathF.Exp(-(age - IgniteSeconds) / FlareSeconds);
     }
@@ -219,6 +241,9 @@ public sealed partial class FireOverlay : Overlay
         public double Ignited;
         public double Out;
         public int Frame;
+        // -- Вспышка только у свежего огня; повторно загоревшийся тайл разгорается со Start
+        public bool Flare;
+        public float Start;
         public float Strength;
         public float Heat;
     }

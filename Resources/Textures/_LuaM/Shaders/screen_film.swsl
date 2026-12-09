@@ -17,8 +17,10 @@ void fragment() {
     highp vec2 fromCenter = uv - vec2(0.5);
     highp vec3 color;
     if (aberration > 0.01) {
-        // -- Радиальная часть растёт к краям, постоянная горизонтальная разводит каналы и в центре, где стоит персонаж
-        highp vec2 shift = (fromCenter * 2.0 * aberration + vec2(aberrationCenter, 0.0)) * SCREEN_PIXEL_SIZE;
+        // -- Часть, растущая к краям, плюс постоянная, которая разводит каналы и в центре, где стоит персонаж.
+        // -- По горизонтали берётся модуль: иначе слева постоянная вычиталась бы из растущей, а справа складывалась
+        highp vec2 spread = vec2(abs(fromCenter.x), fromCenter.y) * 2.0 * aberration;
+        highp vec2 shift = (spread + vec2(aberrationCenter, 0.0)) * SCREEN_PIXEL_SIZE;
         color = vec3(
             zTextureSpec(sceneTexture, uv + shift).r,
             zTextureSpec(sceneTexture, uv).g,

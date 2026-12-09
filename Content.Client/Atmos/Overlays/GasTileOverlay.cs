@@ -222,9 +222,18 @@ namespace Content.Client.Atmos.Overlays
                     // by chunk, even though its currently slower.
 
                     state.drawHandle.UseShader(null);
-                    var smoothed = state.smoother.Begin(uid); // LuaM
+                    // LuaM-start: smoothing is tracked a little past the view, so tiles scrolling in keep their state
+                    var smoothed = state.smoother.Begin(uid);
+                    var smoothBounds = new Box2i(localBounds.Left - 16, localBounds.Bottom - 16, localBounds.Right + 16, localBounds.Top + 16);
+                    // LuaM-end
                     foreach (var chunk in comp.Chunks.Values)
                     {
+                        // LuaM-start
+                        var chunkBounds = new Box2i(chunk.Origin, chunk.Origin + new Vector2i(GasTileOverlaySystem.ChunkSize, GasTileOverlaySystem.ChunkSize));
+                        if (!smoothBounds.Intersects(chunkBounds))
+                            continue;
+                        // LuaM-end
+
                         var enumerator = new GasChunkEnumerator(chunk);
 
                         while (enumerator.MoveNext(out var gas))
@@ -234,6 +243,9 @@ namespace Content.Client.Atmos.Overlays
 
                             var tilePosition = chunk.Origin + (enumerator.X, enumerator.Y);
                             // LuaM-start: the shown opacity eases towards the networked one instead of jumping
+                            if (!smoothBounds.Contains(tilePosition))
+                                continue;
+
                             var opacities = smoothed.Smooth(tilePosition, gas.Opacity);
                             if (!localBounds.Contains(tilePosition))
                                 continue;
