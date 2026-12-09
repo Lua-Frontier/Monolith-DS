@@ -98,13 +98,14 @@ public readonly record struct PhraseKey(Key Key, bool Control = false, bool Shif
     public string DescribeConflicts(IInputManager input)
     {
         var own = GetName(input);
-        return string.Join(", ", Conflicts(input).Select(b => Describe(b, own, input)).Distinct());
+        var loc = IoCManager.Resolve<ILocalizationManager>();
+        return string.Join(", ", Conflicts(input).Select(b => Describe(b, own, loc)).Distinct());
     }
 
-    private static string Describe(IKeyBinding binding, string own, IInputManager input)
+    private static string Describe(IKeyBinding binding, string own, ILocalizationManager loc)
     {
         var function = binding.BindingType == KeyBindingType.Command ? binding.FunctionCommand : binding.Function.FunctionName;
-        if (Loc.TryGetString($"ui-options-function-{CaseConversion.PascalToKebab(function)}", out var name))
+        if (loc.TryGetString($"ui-options-function-{CaseConversion.PascalToKebab(function)}", out var name))
             function = name;
 
         var keys = binding.GetKeyString();

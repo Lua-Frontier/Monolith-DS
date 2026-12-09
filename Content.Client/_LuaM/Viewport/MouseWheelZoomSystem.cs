@@ -7,7 +7,7 @@ using Robust.Shared.Configuration;
 
 namespace Content.Client._LuaM.Viewport;
 
-public sealed class MouseWheelZoomSystem : EntitySystem
+public sealed partial class MouseWheelZoomSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPlayerManager _player = default!;

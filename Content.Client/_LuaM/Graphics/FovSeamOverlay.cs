@@ -13,12 +13,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._LuaM.Graphics;
 
-public sealed class FovSeamOverlay : Overlay
+public sealed partial class FovSeamOverlay : Overlay
 {
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private ILightManager _lights = default!;
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
+
+    private static readonly ProtoId<ShaderPrototype> ShaderId = "LuaMFovSeam";
 
     private readonly ShaderInstance _shader;
 
@@ -27,7 +29,7 @@ public sealed class FovSeamOverlay : Overlay
     public FovSeamOverlay()
     {
         IoCManager.InjectDependencies(this);
-        _shader = _prototypes.Index<ShaderPrototype>("LuaMFovSeam").InstanceUnique();
+        _shader = _prototypes.Index(ShaderId).InstanceUnique();
         ZIndex = int.MaxValue;
     }
 
