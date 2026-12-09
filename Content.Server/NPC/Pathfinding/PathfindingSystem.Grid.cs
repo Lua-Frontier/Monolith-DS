@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using System.Runtime.InteropServices; // LuaM
+using System.Text; // LuaM
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Shared.NPC;
@@ -142,6 +144,7 @@ public sealed partial class PathfindingSystem
             }
 
             builtChunks += dirt.Length; // LuaM
+            CollectionsMarshal.GetValueRefOrAddDefault(_navBuilt, uid, out _) += dirt.Length; // LuaM
             var gridStart = _stopwatch.Elapsed; // LuaM
 
             // We force clear portals in a single-threaded context to be safe
@@ -267,7 +270,48 @@ public sealed partial class PathfindingSystem
             }
             // LuaM-end
         }
+
+        ReportNavBuilds(curTime); // LuaM
     }
+
+    // LuaM-start
+    private static readonly TimeSpan NavReportPeriod = TimeSpan.FromMinutes(10);
+    private readonly Dictionary<EntityUid, int> _navBuilt = new();
+    private readonly List<KeyValuePair<EntityUid, int>> _navSorted = new();
+    private TimeSpan _nextNavReport;
+
+    private void ReportNavBuilds(TimeSpan curTime)
+    {
+        if (curTime < _nextNavReport)
+            return;
+
+        if (_nextNavReport != TimeSpan.Zero && _navBuilt.Count > 0)
+        {
+            _navSorted.Clear();
+            _navSorted.AddRange(_navBuilt);
+            _navSorted.Sort((a, b) => b.Value.CompareTo(a.Value));
+
+            var total = 0;
+            foreach (var (_, count) in _navSorted)
+            {
+                total += count;
+            }
+
+            var sb = new StringBuilder($"Navmesh {NavReportPeriod.TotalMinutes:F0} min: {total} chunks on {_navSorted.Count} grids");
+            for (var i = 0; i < _navSorted.Count && i < 8; i++)
+            {
+                var (grid, count) = _navSorted[i];
+                sb.Append(i == 0 ? ": " : ", ");
+                sb.Append($"{count} {(Exists(grid) ? ToPrettyString(grid) : grid.ToString())}");
+            }
+
+            Log.Info(sb.ToString());
+        }
+
+        _navBuilt.Clear();
+        _nextNavReport = curTime + NavReportPeriod;
+    }
+    // LuaM-end
 
     private bool IsBodyRelevant(FixturesComponent fixtures)
     {
@@ -410,15 +454,16 @@ public sealed partial class PathfindingSystem
         var chunks = comp.DirtyChunks;
 
         // This assumes you never have bounds equal to or larger than 2 * ChunkSize.
-        var corners = new Vector2[] { aabb.BottomLeft, aabb.TopRight, aabb.BottomRight, aabb.TopLeft };
-        foreach (var corner in corners)
-        {
-            var sampledPoint = new Vector2i(
-                (int) Math.Floor((corner.X) / ChunkSize),
-                (int) Math.Floor((corner.Y) / ChunkSize));
-
-            chunks.Add(sampledPoint);
-        }
+        // LuaM-start
+        var left = (int) Math.Floor(aabb.Left / ChunkSize);
+        var right = (int) Math.Floor(aabb.Right / ChunkSize);
+        var bottom = (int) Math.Floor(aabb.Bottom / ChunkSize);
+        var top = (int) Math.Floor(aabb.Top / ChunkSize);
+        chunks.Add(new Vector2i(left, bottom));
+        chunks.Add(new Vector2i(right, top));
+        chunks.Add(new Vector2i(right, bottom));
+        chunks.Add(new Vector2i(left, top));
+        // LuaM-end
     }
 
     private GridPathfindingChunk GetChunk(Vector2i origin, EntityUid uid, GridPathfindingComponent? component = null)
@@ -471,6 +516,7 @@ public sealed partial class PathfindingSystem
         var tileEntities = new ValueList<Entity<FixturesComponent>>();
         var fixtureList = new ValueList<(EntityUid, TransformComponent, ValueList<Fixture>)>();
         // LuaM-end
+        var available = new HashSet<EntityUid>(); // LuaM
         var chunkPolys = chunk.BufferPolygons;
 
         for (var i = 0; i < chunkPolys.Length; i++)
@@ -496,7 +542,10 @@ public sealed partial class PathfindingSystem
                 // var isBorder = x < 0 || y < 0 || x == ChunkSize - 1 || y == ChunkSize - 1;
 
                 tileEntities.Clear();
-                var available = _lookup.GetLocalEntitiesIntersecting(tile, flags: LookupFlags.Dynamic | LookupFlags.Static);
+                // LuaM-start
+                available.Clear();
+                _lookup.GetLocalEntitiesIntersecting(grid.Owner, tilePos, available, flags: LookupFlags.Dynamic | LookupFlags.Static, gridComp: grid.Comp);
+                // LuaM-end
 
                 foreach (var ent in available)
                 {

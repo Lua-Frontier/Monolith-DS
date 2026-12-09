@@ -243,12 +243,16 @@ public sealed partial class HeatHazeOverlay : Overlay
                 || !_appearance.TryGetData<int>(uid, ExplosionAppearanceData.Progress, out var progress, appearance))
                 continue;
 
-            var radius = progress + 2.5f;
+            // -- По окончании взрыва сервер ставит прогресс в int.MaxValue: без ограничения пятно накрывало всю карту.
+            // -- Отгоревший взрыв, пока его визуал ещё гаснет, дрожит слабее
+            var iterations = Math.Max(visuals.Intensity.Count, 1);
+            var finished = progress >= iterations;
+            var radius = Math.Min(progress, iterations) + 2.5f;
             var center = visuals.Epicenter.Position;
             if (!bounds.Enlarged(radius).Contains(center))
                 continue;
 
-            Add(center, radius, 1f);
+            Add(center, radius, finished ? 0.5f : 1f);
         }
     }
 

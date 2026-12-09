@@ -13,6 +13,9 @@ namespace Content.Server.Parallax;
 
 public sealed partial class BiomeSystem
 {
+    private readonly List<Vector2i> _markerToBuild = new(); // LuaM
+    private readonly List<EntityUid> _markerForcedDelete = new(); // LuaM
+
     private void InitializeMarkerProcessor()
     {
         // MarkerProcessor methods are now part of this partial class
@@ -27,6 +30,7 @@ public sealed partial class BiomeSystem
         var markers = _markerChunks[component];
         var loadedMarkers = component.LoadedMarkers;
         var idx = 0;
+        _markerForcedDelete.Clear(); // LuaM
 
         foreach (var (layer, chunks) in markers)
         {
@@ -34,7 +38,21 @@ public sealed partial class BiomeSystem
             idx++;
             var localIdx = idx;
 
-            Parallel.ForEach(chunks, new ParallelOptions() { MaxDegreeOfParallelism = _parallel.ParallelProcessCount }, chunk =>
+            // LuaM-start
+            _markerToBuild.Clear();
+            loadedMarkers.TryGetValue(layer, out var built);
+
+            foreach (var chunk in chunks)
+            {
+                if (built == null || !built.Contains(chunk))
+                    _markerToBuild.Add(chunk);
+            }
+
+            if (_markerToBuild.Count == 0)
+                continue;
+            // LuaM-end
+
+            Parallel.ForEach(_markerToBuild, new ParallelOptions() { MaxDegreeOfParallelism = _parallel.ParallelProcessCount }, chunk => // LuaM
             {
                 if (loadedMarkers.TryGetValue(layer, out var mobChunks) && mobChunks.Contains(chunk))
                     return;
@@ -60,14 +78,12 @@ public sealed partial class BiomeSystem
                 // Forcing markers to spawn so delete any that were found to be in the way.
                 if (forced && existing.Count > 0)
                 {
-                    // Lock something so we can delete these safely.
-                    lock (component.PendingMarkers)
+                    // LuaM-start
+                    lock (_markerForcedDelete)
                     {
-                        foreach (var ent in existing)
-                        {
-                            Del(ent);
-                        }
+                        _markerForcedDelete.AddRange(existing);
                     }
+                    // LuaM-end
                 }
 
                 foreach (var node in spawnSet.Keys)
@@ -115,6 +131,15 @@ public sealed partial class BiomeSystem
                 }
             });
         }
+
+        // LuaM-start
+        foreach (var ent in _markerForcedDelete)
+        {
+            Del(ent);
+        }
+
+        _markerForcedDelete.Clear();
+        // LuaM-end
 
         component.ForcedMarkerLayers.Clear();
     }
@@ -234,9 +259,9 @@ public sealed partial class BiomeSystem
                     spawnSet.Add(node, mask);
                     groupSize--;
 
-                    if (nodeEntities.TryGetValue(node, out var existing))
+                    if (nodeEntities.TryGetValue(node, out var existing) && existing != null) // LuaM
                     {
-                        Del(existing);
+                        existingEnts.Add(existing.Value); // LuaM
                     }
                 }
             }
@@ -316,6 +341,12 @@ public sealed partial class BiomeSystem
             component.ModifiedTiles.Remove(chunk);
             _tilePool.Return(modified);
         }
+        // LuaM-start
+        else
+        {
+            component.ModifiedTiles[chunk] = modified;
+        }
+        // LuaM-end
 
         component.PendingMarkers.Remove(chunk);
     }

@@ -14,7 +14,7 @@ namespace Content.Client._LuaM.Graphics;
 
 // -- Свет от живого огня: горящие тайлы рядом с камерой собираются в клетки 2x2, на каждую клетку — одна мягкая лампа без теней.
 // -- Лампы клиентские и живут, пока в клетке что-то горит
-public sealed class LuaMFireLightSystem : EntitySystem
+public sealed partial class LuaMFireLightSystem : EntitySystem
 {
     private const string LightPrototype = "LuaMFireTileLight";
     private const int CellTiles = 2;

@@ -14,7 +14,7 @@ namespace Content.Shared._LuaM.Weapons;
 [Serializable, NetSerializable]
 public sealed partial class BindTsfEnergySwordDoAfterEvent : SimpleDoAfterEvent;
 
-public sealed class TsfEnergySwordBindingSystem : EntitySystem
+public sealed partial class TsfEnergySwordBindingSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedHandsSystem _hands = default!;

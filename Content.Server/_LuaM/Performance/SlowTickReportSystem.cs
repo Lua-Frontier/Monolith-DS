@@ -5,6 +5,8 @@ using Content.Shared._LuaM.Performance;
 using Robust.Server.Player;
 using Robust.Shared;
 using Robust.Shared.Configuration;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Dynamics.Joints;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Profiling;
 using Robust.Shared.Timing;
@@ -249,13 +251,39 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private void AppendPhysics()
     {
         _awakeByParent.Clear();
-        foreach (var (_, _, xform) in _physics.AwakeBodies)
+        var paused = 0;
+        var weld = 0;
+        var distance = 0;
+        var otherJoints = 0;
+        foreach (var (uid, _, xform) in _physics.AwakeBodies)
         {
             var parent = xform.GridUid ?? xform.MapUid ?? EntityUid.Invalid;
             CollectionsMarshal.GetValueRefOrAddDefault(_awakeByParent, parent, out _)++;
+
+            if (MetaData(uid).EntityPaused)
+                paused++;
+
+            if (!TryComp<JointComponent>(uid, out var joints))
+                continue;
+
+            foreach (var joint in joints.GetJoints.Values)
+            {
+                switch (joint.JointType)
+                {
+                    case JointType.Weld:
+                        weld++;
+                        break;
+                    case JointType.Distance:
+                        distance++;
+                        break;
+                    default:
+                        otherJoints++;
+                        break;
+                }
+            }
         }
 
-        _sb.Append($"\n  awake bodies {_physics.AwakeBodies.Count}");
+        _sb.Append($"\n  awake bodies {_physics.AwakeBodies.Count} (paused {paused}, joints weld {weld} distance {distance} other {otherJoints})");
         _awakeSorted.Clear();
         _awakeSorted.AddRange(_awakeByParent);
         _awakeSorted.Sort((a, b) => b.Value.CompareTo(a.Value));
