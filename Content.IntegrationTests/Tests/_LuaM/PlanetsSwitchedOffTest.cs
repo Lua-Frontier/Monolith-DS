@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using Content.Server._FarHorizons.StarSystem;
 using Content.Server._WG.Planets;
@@ -8,6 +9,7 @@ using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Preferences;
 using Content.Shared.Research.Prototypes;
 using Content.Shared._FarHorizons.StarSystem;
+using Content.Shared._FarHorizons.StarSystem.Prototypes;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._WG.CCVar;
 using Content.Shared._WG.GroundCover;
@@ -18,25 +20,34 @@ using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 
-// -- Планеты Wolfgate выключаются cvar'ами без правки кода: по умолчанию миров нет, и одного wg.planet_networks мало
+// -- Миры включаются cvar'ами без правки кода: luam.planet_networks — Fervidus, Merak и Thrascias, luam.planet_verda —
+// -- только Verda. Без luam.zlevels_grid_networks миров нет, выключенный мир остаётся в секторе декорацией
 [TestFixture]
 [TestOf(typeof(WGPlanetNetworkSystem))]
 public sealed class PlanetsSwitchedOffTest
 {
-    [TestCase(false, false)]
-    [TestCase(false, true)]
-    [TestCase(true, false)]
-    [TestCase(true, true)]
-    public async Task SectorAndEquipmentFollowBothSwitches(bool planets, bool gridNetworks)
+    private static readonly ProtoId<CargoProductPrototype> Timepiece = "WGPlanetTimepiece";
+    private static readonly ProtoId<WGPlanetSurfacePrototype> AsclepiuSurface = "WGSurfaceAsclepiu";
+
+    private static readonly string[] AllWorlds = { "Fervidus", "Merak", "Verda", "Aerumna", "Thrascias" };
+
+    [TestCase(false, false, false)]
+    [TestCase(false, true, true)]
+    [TestCase(true, false, false)]
+    [TestCase(true, false, true)]
+    [TestCase(true, true, false)]
+    [TestCase(true, true, true)]
+    public async Task SectorAndEquipmentFollowTheSwitches(bool networks, bool verda, bool gridNetworks)
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
         var map = await pair.CreateTestMap();
+        var enabled = (networks || verda) && gridNetworks;
         await server.WaitAssertion(() =>
         {
-            server.CfgMan.SetCVar(PlanetCVars.PlanetNetworks, planets);
+            server.CfgMan.SetCVar(LuaMCVars.PlanetNetworks, networks);
+            server.CfgMan.SetCVar(LuaMCVars.PlanetVerda, verda);
             server.CfgMan.SetCVar(LuaMCVars.ZLevelsGridNetworks, gridNetworks);
-            var enabled = planets && gridNetworks;
             var registry = server.System<WGPlanetRegistrySystem>();
             var stars = server.System<StarSystemMapSystem>();
             var layout = registry.SectorLayout("SystemKyphrus");
@@ -50,11 +61,37 @@ public sealed class PlanetsSwitchedOffTest
                 Assert.That(server.EntMan.Count<WGSectorPlanetComponent>(), Is.Zero);
             }
 
-            Assert.That(system.Planets, Has.Count.EqualTo(enabled ? 6 : 5));
-            Assert.That(system.Planets[2].Name, Is.EqualTo(enabled ? "Verda" : "Asclepiu"));
-            Assert.That(system.Planets[2].Position.Length(), Is.EqualTo(enabled ? 11500 : 12800).Within(0.1));
-            Assert.That(system.Planets[3].Position.Length(), Is.EqualTo(enabled ? 14000 : 17500).Within(0.1));
-            Assert.That(system.Planets[4].Position.Length(), Is.EqualTo(enabled ? 14500 : 27500).Within(0.1));
+            if (enabled)
+            {
+                // Every body stays in the sector; only the switched-on ones get a surface, the rest are decorations.
+                Assert.That(system.Planets.Select(planet => planet.Name), Is.EqualTo(AllWorlds));
+                Assert.That(system.Planets[2].Position.Length(), Is.EqualTo(11500).Within(0.1));
+                Assert.That(system.Planets[4].Position.Length(), Is.EqualTo(14500).Within(0.1));
+
+                var built = new List<string>();
+                foreach (var entry in server.ProtoMan.Index<StarSystemPrototype>(layout).Planets)
+                {
+                    var surface = server.ProtoMan.EnumeratePrototypes<WGPlanetSurfacePrototype>()
+                        .FirstOrDefault(s => s.PlanetType == entry.Planet);
+                    if (surface != null && PlanetCVars.SurfaceEnabled(server.CfgMan, surface))
+                        built.Add(entry.Name ?? server.ProtoMan.Index(entry.Planet).Name);
+                }
+
+                var expected = new List<string>();
+                if (networks)
+                    expected.AddRange(new[] { "Fervidus", "Merak", "Thrascias" });
+                if (verda)
+                    expected.Add("Verda");
+                Assert.That(built, Is.EquivalentTo(expected));
+            }
+            else
+            {
+                Assert.That(system.Planets, Has.Count.EqualTo(5));
+                Assert.That(system.Planets[2].Name, Is.EqualTo("Asclepiu"));
+                Assert.That(system.Planets[2].Position.Length(), Is.EqualTo(12800).Within(0.1));
+                Assert.That(system.Planets[3].Position.Length(), Is.EqualTo(17500).Within(0.1));
+                Assert.That(system.Planets[4].Position.Length(), Is.EqualTo(27500).Within(0.1));
+            }
 
             var recipes = new HashSet<ProtoId<LatheRecipePrototype>>();
             server.System<SharedLatheSystem>().AddRecipesFromPacks(recipes, ["WGPlanetStatic", "EngineeringBoardsStatic", "ToolsStatic"]);
@@ -64,7 +101,7 @@ public sealed class PlanetsSwitchedOffTest
             Assert.That(recipes.Contains("Shovel"), Is.EqualTo(enabled));
             Assert.That(recipes.Contains("Wrench"), Is.True);
 
-            Assert.That(server.ProtoMan.Index<CargoProductPrototype>("WGPlanetTimepiece").Available(server.CfgMan), Is.EqualTo(enabled));
+            Assert.That(server.ProtoMan.Index(Timepiece).Available(server.CfgMan), Is.EqualTo(enabled));
             server.System<SharedWolfWeatherSystem>().SetWeather(map.MapUid, "WGRainLight", null, 1);
             var deps = server.ResolveDependency<IEntitySystemManager>().DependencyCollection;
             var role = new RoleLoadout("JobContractor");
@@ -74,7 +111,7 @@ public sealed class PlanetsSwitchedOffTest
         });
         await server.WaitRunTicks(2);
         await server.WaitAssertion(() => Assert.That(server.EntMan.HasComponent<WGGroundWeatherComponent>(map.MapUid),
-            Is.EqualTo(planets && gridNetworks)));
+            Is.EqualTo(enabled)));
         await pair.CleanReturnAsync();
     }
 
@@ -89,13 +126,13 @@ public sealed class PlanetsSwitchedOffTest
 
         await server.WaitAssertion(() =>
         {
-            Assert.That(cfg.GetCVar(PlanetCVars.PlanetNetworks), Is.False);
+            Assert.That(cfg.GetCVar(LuaMCVars.PlanetNetworks), Is.False);
             Assert.That(cfg.GetCVar(LuaMCVars.ZLevelsGridNetworks), Is.False);
 
-            var surface = proto.Index<WGPlanetSurfacePrototype>("WGSurfaceAsclepiu");
+            var surface = proto.Index(AsclepiuSurface);
             Assert.That(networks.BuildNetwork(surface, Vector2.Zero, "Asclepiu", null), Is.Null);
 
-            cfg.SetCVar(PlanetCVars.PlanetNetworks, true);
+            cfg.SetCVar(LuaMCVars.PlanetVerda, true);
             Assert.That(networks.BuildNetwork(surface, Vector2.Zero, "Asclepiu", null), Is.Null);
 
             Assert.That(server.EntMan.Count<WGPlanetNetworkComponent>(), Is.Zero);

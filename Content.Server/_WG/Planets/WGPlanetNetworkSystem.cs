@@ -103,11 +103,13 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
     /// <summary>Builds a planet z-stack at a world position; returns its network, or null on failure.</summary>
     public EntityUid? BuildNetwork(WGPlanetSurfacePrototype surface, Vector2 centre, string displayName, EntityUid? planetEntity)
     {
-        if (!_cfg.GetCVar(PlanetCVars.PlanetNetworks))
+        // LuaM-start
+        if (!_cfg.GetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.PlanetNetworks) && !_cfg.GetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.PlanetVerda))
         {
-            Log.Warning($"Refused to build a planet network for \"{surface.ID}\": wg.planet_networks is off.");
+            Log.Warning($"Refused to build a planet network for \"{surface.ID}\": luam.planet_networks and luam.planet_verda are off.");
             return null;
         }
+        // LuaM-end
 
         // LuaM-start: планеты держатся на механиках #4690 (трение, стены рельефа)
         if (!_cfg.GetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelsGridNetworks))
@@ -231,7 +233,14 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
             }
         }
 
-        _atmos.SetMapAtmosphere(ground, false, groundProto.Atmosphere);
+        // LuaM-start: every layer under the sky starts on the same standard air, whatever the planet; players change it from there
+        var luamAir = LuaMStandardAir();
+        foreach (var layer in layers.Concat(lower))
+        {
+            if (layer != orbit)
+                _atmos.SetMapAtmosphere(layer, false, luamAir);
+        }
+        // LuaM-end
 
         if (surface.GroundComponents is { } groundComponents)
             EntityManager.AddComponents(ground, groundComponents, removeExisting: false);
@@ -337,4 +346,16 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
 
         _zLevels.DeleteMapNetwork(network);
     }
+
+    // LuaM-start
+    /// <summary>Station air at 101.325 kPa and 20 C, what fixgridatmos fills a grid with.</summary>
+    public static GasMixture LuaMStandardAir()
+    {
+        var air = new GasMixture(Atmospherics.CellVolume) { Temperature = Atmospherics.T20C };
+        air.AdjustMoles(Gas.Oxygen, Atmospherics.OxygenMolesStandard);
+        air.AdjustMoles(Gas.Nitrogen, Atmospherics.NitrogenMolesStandard);
+        air.MarkImmutable();
+        return air;
+    }
+    // LuaM-end
 }

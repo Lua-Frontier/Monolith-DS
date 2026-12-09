@@ -66,6 +66,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     [Dependency] private IResourceManager _resources = default!;
     [Dependency] private DockingSystem _docking = default!;
     [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!;
+    [Dependency] private StagedMapInitSystem _stagedMapInit = default!; // LuaM
 
     // -- Конец события растянут по тикам: оценка грида, его удаление, затем удаление карт
     private sealed class EndWork(EntityUid rule, BluespaceErrorRuleComponent component)
@@ -167,6 +168,16 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
 
         if (pending.PreInitMap is { } preInitMap)
         {
+            // -- MapInit большого грида разносится по тикам, прыжок к сектору — когда он закончен
+            if (!pending.MapInitQueued && pending.Spawned is { } toInit && !TerminatingOrDeleted(toInit) && !TerminatingOrDeleted(preInitMap))
+            {
+                pending.MapInitQueued = true;
+                _stagedMapInit.Queue(preInitMap);
+            }
+
+            if (_stagedMapInit.IsPending(preInitMap))
+                return;
+
             FinishGridSpawn(pending, preInitMap);
             if (pending.Spawned is not { } warped || TerminatingOrDeleted(warped)
                 || !NeedsAppraisal(uid, component) && !component.ExtendIfPopulated)
@@ -236,7 +247,10 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         if (pending.Spawned is { } grid && !TerminatingOrDeleted(grid) && !TerminatingOrDeleted(preInitMap))
         {
             using (_prof.Group("Bluespace init grid"))
-                _mapSystem.InitializeMap(preInitMap);
+            {
+                if (!_mapSystem.IsInitialized(preInitMap))
+                    _mapSystem.InitializeMap(preInitMap);
+            }
 
             if (HasComp<ShuttleComponent>(grid))
                 _shuttle.TryFTLProximity(grid, pending.SpawnCoords);

@@ -15,7 +15,7 @@ namespace Content.Shared.Construction.Steps
                 return;
 
             // LuaM-start: name is usually a locale key, the examine text showed the raw key
-            var stepName = Loc.TryGetString(Name, out var localized) ? localized : Name;
+            var stepName = IoCManager.Resolve<ILocalizationManager>().TryGetString(Name, out var localized) ? localized : Name;
             examinedEvent.PushMarkup(Loc.GetString("construction-insert-arbitrary-entity", ("stepName", stepName)));
             // LuaM-end
         }

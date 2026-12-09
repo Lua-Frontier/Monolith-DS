@@ -4,6 +4,7 @@ using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
+using Robust.Shared.Map.Components; // LuaM
 using Robust.Shared.Prototypes;
 
 namespace Content.Client._FarHorizons.StarSystem;
@@ -12,6 +13,8 @@ public sealed class StarOverlay : Overlay
 {
     private readonly IEntityManager _entMan;
     private readonly IPrototypeManager _protoMan;
+
+    private readonly ILightManager _lights = IoCManager.Resolve<ILightManager>(); // LuaM
 
     private Star? _star = null;
     private ShaderInstance? _shaderInstance = null;
@@ -56,6 +59,15 @@ public sealed class StarOverlay : Overlay
         _shaderInstance.SetParameter("viewportSize", viewportBounds.Size);
         _shaderInstance.SetParameter("parallaxCenter", args.Viewport.Eye?.Position.Position ?? viewportBounds.Center);
         
+        // LuaM-start: the depth map is current only when Clyde drew FOV for this eye.
+        var useFov = _lights.Enabled && _lights.DrawHardFov &&
+            args.Viewport.Eye is { DrawFov: true, DrawLight: true } &&
+            _entMan.TryGetComponent<MapComponent>(args.MapUid, out var map) && map.LightingEnabled;
+        _shaderInstance.SetParameter("useFov", useFov);
+        if (useFov)
+            _shaderInstance.SetParameter("fovDepth", args.Viewport.FovRenderTarget.Texture);
+        // LuaM-end
+
         handle.UseShader(_shaderInstance);
         handle.DrawRect(viewportBounds, Color.White);
         handle.UseShader(null);

@@ -110,7 +110,9 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
     {
         var args = doAfter.Args;
 
+        #pragma warning disable CS0618 // LuaM
         if (args.ExtraCheck?.Invoke() == false)
+        #pragma warning restore CS0618 // LuaM
             return false;
 
         if (doAfter.AttemptEvent == null)

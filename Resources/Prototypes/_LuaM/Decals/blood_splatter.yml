@@ -1,0 +1,51 @@
+# -- Капли крови на полу от брызг попадания; цвет задаётся при установке
+
+- type: decal
+  id: LuaMBloodFloor1
+  tags: [ "station", "dirty" ]
+  defaultCleanable: true
+  defaultCustomColor: true
+  showMenu: false
+  sprite:
+    sprite: _LuaM/Effects/blood_splatter.rsi
+    state: floor1
+
+- type: decal
+  id: LuaMBloodFloor2
+  tags: [ "station", "dirty" ]
+  defaultCleanable: true
+  defaultCustomColor: true
+  showMenu: false
+  sprite:
+    sprite: _LuaM/Effects/blood_splatter.rsi
+    state: floor2
+
+- type: decal
+  id: LuaMBloodFloor3
+  tags: [ "station", "dirty" ]
+  defaultCleanable: true
+  defaultCustomColor: true
+  showMenu: false
+  sprite:
+    sprite: _LuaM/Effects/blood_splatter.rsi
+    state: floor3
+
+- type: decal
+  id: LuaMBloodFloor4
+  tags: [ "station", "dirty" ]
+  defaultCleanable: true
+  defaultCustomColor: true
+  showMenu: false
+  sprite:
+    sprite: _LuaM/Effects/blood_splatter.rsi
+    state: floor4
+
+- type: decal
+  id: LuaMBloodFloor5
+  tags: [ "station", "dirty" ]
+  defaultCleanable: true
+  defaultCustomColor: true
+  showMenu: false
+  sprite:
+    sprite: _LuaM/Effects/blood_splatter.rsi
+    state: floor5

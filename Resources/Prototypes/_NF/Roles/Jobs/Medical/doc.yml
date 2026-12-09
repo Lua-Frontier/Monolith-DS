@@ -54,10 +54,8 @@
     prototype: FrontierBirthdayGift
   - !type:AddLanguageSpecial # LuaM
     languagesSpoken:
-    - SolCommon
     - Freespeak
     languagesUnderstood:
-    - SolCommon
     - Freespeak
 
 - type: startingGear

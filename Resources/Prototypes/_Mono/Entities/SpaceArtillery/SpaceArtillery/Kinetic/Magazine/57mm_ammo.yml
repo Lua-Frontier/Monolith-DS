@@ -264,17 +264,32 @@
   id: MuzzleFlashEffectAk570
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start: a heavy powder flash with smoke and light from each barrel instead of two static stubs
   - type: TimedDespawn
-    lifetime: 0.4
+    lifetime: 0.18
   - type: Sprite
-    drawdepth: BelowMobs
+    drawdepth: Effects
     layers:
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
-      sprite: _Mono/Objects/ShuttleWeapons/artillery.rsi
-      state: muzzle_ak570
-    scale: 1,1
-    offset: 0.6, 0
+      sprite: _Crescent/Objects/Effects/Muzzleflash/heavy.rsi
+      state: flash
+      offset: 1.1, 0.08
+    - shader: unshaded
+      sprite: _Crescent/Objects/Effects/Muzzleflash/heavy.rsi
+      state: flash
+      offset: 1.1, -0.08
+    - sprite: _Crescent/Objects/Effects/Muzzleflash/heavy.rsi
+      state: smoke
+      offset: 1.2, 0
+  - type: PointLight
+    enabled: true
+    color: "#ffa223"
+    radius: 2.2
+    energy: 6
+    castShadows: false
+    netsync: false
+  # LuaM-end
   - type: EffectVisuals
   - type: Tag
     tags:

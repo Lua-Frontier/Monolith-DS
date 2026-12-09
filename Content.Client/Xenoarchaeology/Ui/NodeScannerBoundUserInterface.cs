@@ -20,13 +20,5 @@ public sealed class NodeScannerBoundUserInterface(EntityUid owner, Enum uiKey) :
     }
 
     /// <inheritdoc />
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (!disposing)
-            return;
-
-        _scannerDisplay?.Orphan();
-    }
+    // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
 }

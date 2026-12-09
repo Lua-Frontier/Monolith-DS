@@ -4,6 +4,7 @@ using Content.Shared.Procedural;
 using Content.Shared.Procedural.PostGeneration;
 using Content.Shared.Storage;
 using Robust.Shared.Random;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -40,7 +41,7 @@ public sealed partial class DungeonJob
             // If none of those intersect another tile it's probably external
             // TODO: Maybe need to take top half of furthest rooms in case there's interior exits?
             roomTiles.AddRange(room.Exterior);
-            random.Shuffle(roomTiles);
+            SeededRandom.Shuffle(random, roomTiles); // LuaM
 
             foreach (var tile in roomTiles)
             {

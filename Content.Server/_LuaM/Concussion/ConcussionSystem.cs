@@ -174,7 +174,7 @@ public sealed partial class ConcussionSystem : EntitySystem
         }
     }
 
-    private void Concuss(EntityUid uid, float strength, TimeSpan maxDuration, TimeSpan minDuration, SoundSpecifier sound, bool blur, float? stackCap = null)
+    public void Concuss(EntityUid uid, float strength, TimeSpan maxDuration, TimeSpan minDuration, SoundSpecifier sound, bool blur, float? stackCap = null)
     {
         var now = _timing.CurTime;
         var concussed = EnsureComp<ConcussedComponent>(uid);

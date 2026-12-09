@@ -296,12 +296,12 @@
 
 - type: entity
   parent: Bed
-  id: VoreBed
+  id: DecorBed
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/beds.rsi
     noRot: false
-    state: bed_vore
+    state: bed_alt
   - type: Destructible
     thresholds:
     - trigger:
@@ -313,12 +313,12 @@
   - type: StaticPrice
     price: 12
   - type: Construction
-    graph: DecorBuildVoreBed
+    graph: DecorBuildBed
     node: built
 
 - type: entity
   parent: Bed
-  id: VoreBedPadded
+  id: BedPadded
   suffix: padded
   components:
   - type: Sprite
@@ -336,12 +336,12 @@
   - type: StaticPrice
     price: 20
   - type: Construction
-    graph: DecorBuildVoreBedPadded
+    graph: DecorBuildBedPadded
     node: built
 
 - type: entity
   parent: Bed
-  id: VoreBedPod
+  id: BedPod
   suffix: pod
   components:
   - type: Sprite
@@ -357,7 +357,7 @@
       - !type:DoActsBehavior
         acts: [ Destruction ]
   - type: Construction
-    graph: DecorBuildVoreBedPod
+    graph: DecorBuildBedPod
     node: built
 
 - type: entity
@@ -429,26 +429,6 @@
         acts: [ Destruction ]
   - type: Construction
     graph: DecorBuildCitBedBadhaybed
-    node: built
-
-- type: entity
-  parent: Bed
-  id: NovaBedBdsmBed
-  components:
-  - type: Sprite
-    sprite: _WG/DecorImport/Structures/Furniture/beds.rsi
-    noRot: false
-    state: bdsm_bed
-  - type: Destructible
-    thresholds:
-    - trigger:
-        !type:DamageTrigger
-        damage: 100
-      behaviors:
-      - !type:DoActsBehavior
-        acts: [ Destruction ]
-  - type: Construction
-    graph: DecorBuildNovaBedBdsmBed
     node: built
 
 - type: entity

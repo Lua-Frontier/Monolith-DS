@@ -25,6 +25,7 @@
     range: 500
   - type: GunSignalControl
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashVespera # LuaM
     fireRate: 16
     recoil: 1
     minAngle: 4

@@ -179,9 +179,9 @@
 # VOREStation
 
 - type: stack
-  id: FloorTileVoreFloorWoodHardwood
-  name: tiles-wg-vore-floor-wood-hardwood
-  spawn: FloorTileItemVoreFloorWoodHardwood
+  id: FloorTileFloorWoodHardwood
+  name: tiles-wg-floor-wood-hardwood
+  spawn: FloorTileItemFloorWoodHardwood
   maxCount: 30
 
 - type: stack

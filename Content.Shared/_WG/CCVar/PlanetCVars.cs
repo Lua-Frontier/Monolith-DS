@@ -1,3 +1,5 @@
+using Content.Shared._LuaM.CCVar;
+using Content.Shared._WG.Planets;
 using Robust.Shared.Configuration;
 
 namespace Content.Shared._WG.CCVar;
@@ -8,15 +10,25 @@ namespace Content.Shared._WG.CCVar;
 [CVarDefs]
 public sealed class PlanetCVars
 {
-    // LuaM: the planet stack needs both the surface and grid-network systems.
+    // LuaM-start: any world switched on (luam.planet_networks, luam.planet_verda) and the grid-network systems they stand on
     public static bool NetworksEnabled(IConfigurationManager cfg) =>
-        cfg.GetCVar(PlanetNetworks) && cfg.GetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelsGridNetworks);
+        (cfg.GetCVar(LuaMCVars.PlanetNetworks) || cfg.GetCVar(LuaMCVars.PlanetVerda))
+        && cfg.GetCVar(LuaMCVars.ZLevelsGridNetworks);
 
-    /// <summary>
-    /// Master switch for Wolfgate planet networks: orbit layers, surfaces and the orbit FTL jumps.
-    /// </summary>
-    public static readonly CVarDef<bool> PlanetNetworks =
-        CVarDef.Create("wg.planet_networks", false, CVar.SERVER | CVar.REPLICATED);
+    // -- Строится ли мир этой поверхности; выключенный остаётся в секторе декорацией
+    public static bool SurfaceEnabled(IConfigurationManager cfg, WGPlanetSurfacePrototype surface)
+    {
+        if (!NetworksEnabled(cfg))
+            return false;
+
+        return surface.LuaMSwitch switch
+        {
+            LuaMPlanetSwitch.Networks => cfg.GetCVar(LuaMCVars.PlanetNetworks),
+            LuaMPlanetSwitch.Verda => cfg.GetCVar(LuaMCVars.PlanetVerda),
+            _ => false,
+        };
+    }
+    // LuaM-end
 
     /// <summary>
     /// Whether planets run their weather and storms. Off keeps every world clear; the day cycle runs either way.

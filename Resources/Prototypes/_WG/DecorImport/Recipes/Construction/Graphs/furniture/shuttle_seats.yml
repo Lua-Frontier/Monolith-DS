@@ -1,5 +1,5 @@
 - type: constructionGraph
-  id: DecorBuildVoreChairBayShuttle
+  id: DecorBuildChairBayShuttle
   start: start
   graph:
   - node: start
@@ -10,7 +10,7 @@
         amount: 4
         doAfter: 2
   - node: built
-    entity: VoreChairBayShuttle
+    entity: ChairBayShuttle
     edges:
     - to: start
       completed:

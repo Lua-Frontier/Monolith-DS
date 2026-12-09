@@ -6,6 +6,7 @@
 
 using System.Numerics;
 using Content.Shared.Actions;
+using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -39,6 +40,22 @@ public sealed partial class VehicleSeatsComponent : Component
 
     [DataField]
     public List<EntProtoId> GunnerActions = new();
+
+    // -- Водитель и стрелок блокируют двери: выйти можно, сесть снаружи нельзя никому
+    [DataField]
+    public bool Lockable = true;
+
+    [DataField, AutoNetworkedField]
+    public bool Locked;
+
+    [DataField]
+    public EntProtoId LockAction = "ActionLuaMVehicleLock";
+
+    [DataField]
+    public SoundSpecifier? LockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_on.ogg");
+
+    [DataField]
+    public SoundSpecifier? UnlockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_off.ogg");
 }
 
 [Serializable, NetSerializable]

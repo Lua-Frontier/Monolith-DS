@@ -1,0 +1,24 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D source;
+uniform highp vec2 sourceTexel;
+uniform highp float stride;
+uniform highp float extract;
+
+// -- Анаморфный блик: широкое размытие только по горизонтали, три прохода с растущим шагом
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec3 sum = vec3(0.0);
+    highp float total = 0.0;
+    for (int i = -3; i <= 3; i++) {
+        highp float fi = float(i);
+        highp float weight = exp(-abs(fi) * 0.45);
+        highp vec3 color = texture2D(source, uv + vec2(fi * stride * sourceTexel.x, 0.0)).rgb;
+        if (extract > 0.5)
+            color *= smoothstep(0.15, 0.6, zGrayscale(color));
+        sum += color * weight;
+        total += weight;
+    }
+    COLOR = vec4(sum / total, 1.0);
+}

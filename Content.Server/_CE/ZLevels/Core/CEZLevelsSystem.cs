@@ -21,6 +21,7 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
 {
     [Dependency] private MapSystem _map = default!;
     [Dependency] private IConfigurationManager _luamCfg = default!; // LuaM
+    [Dependency] private Content.Server.Atmos.EntitySystems.AtmosphereSystem _luamAtmos = default!; // LuaM
     private bool _luamGridNetworks; // LuaM
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private TransformSystem _transform = default!;
@@ -148,6 +149,7 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
         {
             UpdateGroundFriction();
             UpdateWallCollision();
+            LuaMUpdateGapCollision(frameTime);
         }
         // LuaM-end
         UpdateView(frameTime);

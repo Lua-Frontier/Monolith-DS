@@ -1,5 +1,6 @@
 using System.Numerics;
 using Robust.Shared.Random;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Server.NPC.Pathfinding;
 
@@ -55,7 +56,7 @@ public sealed partial class PathfindingSystem
                 }
             }
 
-            variance += random.NextFloat(-args.Variance * args.TileSkip, args.Variance * args.TileSkip);
+            variance += SeededRandom.NextFloat(random, -args.Variance * args.TileSkip, args.Variance * args.TileSkip); // LuaM
             variance = Math.Clamp(variance, args.MinWiden, args.MaxWiden);
         }
 

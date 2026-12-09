@@ -156,11 +156,11 @@
 
 - type: entity
   parent: ChairBase
-  id: VoreBedChair
+  id: BedChair
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/chairs.rsi
-    state: chair_preview_vore
+    state: chair_preview
     snapCardinals: false
   - type: Destructible
     thresholds:
@@ -173,7 +173,7 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreBedChair
+    graph: DecorBuildBedChair
     node: built
 
 - type: entity
@@ -195,7 +195,7 @@
 
 - type: entity
   parent: ChairBase
-  id: VoreBedChairBackedGrey
+  id: BedChairBackedGrey
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/chairs.rsi
@@ -229,7 +229,7 @@
 
 - type: entity
   parent: ChairBase
-  id: VoreBedChairBackedRed
+  id: BedChairBackedRed
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/chairs.rsi
@@ -559,7 +559,7 @@
 
 - type: entity
   parent: ChairBase
-  id: VoreChairPaddedGreen
+  id: ChairPaddedGreen
   suffix: green
   components:
   - type: Sprite
@@ -577,12 +577,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreChairPaddedGreen
+    graph: DecorBuildChairPaddedGreen
     node: built
 
 - type: entity
   parent: ChairBase
-  id: VoreChairPaddedRed
+  id: ChairPaddedRed
   suffix: red
   components:
   - type: Sprite
@@ -600,12 +600,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreChairPaddedRed
+    graph: DecorBuildChairPaddedRed
     node: built
 
 - type: entity
   parent: ChairBase
-  id: VoreChairPaddedTeal
+  id: ChairPaddedTeal
   suffix: teal
   components:
   - type: Sprite
@@ -623,12 +623,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreChairPaddedTeal
+    graph: DecorBuildChairPaddedTeal
     node: built
 
 - type: entity
   parent: ChairBase
-  id: VoreChairPaddedYellow
+  id: ChairPaddedYellow
   suffix: yellow
   components:
   - type: Sprite
@@ -646,7 +646,7 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreChairPaddedYellow
+    graph: DecorBuildChairPaddedYellow
     node: built
 
 - type: entity

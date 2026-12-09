@@ -37,6 +37,7 @@
     ports:
     - Toggle
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashAdder # LuaM
     fireRate: 5
     recoil: 10 # 2/5x
     projectileSpeed: 230
@@ -107,6 +108,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashFang # LuaM
     fireRate: 2.5
     recoil: 10 # 2/5x
     projectileSpeed: 240
@@ -199,6 +201,7 @@
         layer:
         - MachineLayer
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashHydra # LuaM
     damageModifier: 1.3
     projectileSpeed: 650 # LuaM: 410 > 650
     recoil: 50 # 2x
@@ -315,6 +318,7 @@
         layer:
         - MachineLayer
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashLeviathan # LuaM
     projectileSpeed: 800 # LuaM: 450 > 800
     recoil: 100 # 4x
     minAngle: 0

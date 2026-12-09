@@ -18,6 +18,7 @@
     - state: space_artillery
     scale: 1, 1
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashKargil
     shotsPerBurst: 1
   - type: RadarBlip
     radarColor: "#FF0000"

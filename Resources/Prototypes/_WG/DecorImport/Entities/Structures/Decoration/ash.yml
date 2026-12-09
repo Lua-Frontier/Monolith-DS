@@ -75,10 +75,10 @@
 
 - type: entity
   parent: BaseStructure
-  id: VoreBigSkeleton
+  id: BigSkeleton
   components:
   - type: Sprite
-    sprite: _WG/DecorImport/Structures/Decoration/big_skeleton_vore.rsi
+    sprite: _WG/DecorImport/Structures/Decoration/big_skeleton.rsi
     state: big_skeleton
     drawdepth: FloorObjects
     offset: "1,1"

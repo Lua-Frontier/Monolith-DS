@@ -12,6 +12,9 @@ using Robust.Shared.Random;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 using Color = Robust.Shared.Maths.Color;
+using Content.Shared._LuaM.Rng; // LuaM
+
+#pragma warning disable CS0618 // LuaM
 
 namespace Content.Client.Parallax
 {
@@ -419,7 +422,7 @@ namespace Content.Client.Parallax
                     var x = random.Next(0, buffer.Width);
                     var y = random.Next(0, buffer.Height);
 
-                    var dist = random.NextFloat();
+                    var dist = SeededRandom.NextFloat(random); // LuaM
 
                     for (var oy = y - o; oy <= y + o; oy++)
                     {
@@ -468,7 +471,7 @@ namespace Content.Client.Parallax
                     noiseVal *= threshVal;
                     noiseVal = MathF.Pow(noiseVal, powFactor);
 
-                    var randomThresh = random.NextFloat();
+                    var randomThresh = SeededRandom.NextFloat(random); // LuaM
                     if (randomThresh > noiseVal)
                     {
                         if (++pointAttemptCount <= maxPointAttemptCount)
@@ -479,7 +482,7 @@ namespace Content.Client.Parallax
                         continue;
                     }
 
-                    var dist = random.NextFloat();
+                    var dist = SeededRandom.NextFloat(random); // LuaM
 
                     for (var oy = y - o; oy <= y + o; oy++)
                     {

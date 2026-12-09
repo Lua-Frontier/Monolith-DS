@@ -7,7 +7,7 @@ namespace Content.Server._LuaM.Shipyard;
 /// <summary>
 /// Sends a sector-wide faction announcement when a vessel with <see cref="ShipPurchaseAnnouncementComponent"/> is bought.
 /// </summary>
-public sealed class ShipPurchaseAnnouncementSystem : EntitySystem
+public sealed partial class ShipPurchaseAnnouncementSystem : EntitySystem
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private StationSystem _station = default!;

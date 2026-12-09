@@ -7,6 +7,7 @@ using Content.Shared.Storage;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -39,7 +40,7 @@ public sealed partial class DungeonJob
         var allExterior = new HashSet<Vector2i>(dungeon.CorridorExteriorTiles);
         allExterior.UnionWith(dungeon.RoomExteriorTiles);
         var validTiles = allExterior.ToList();
-        random.Shuffle(validTiles);
+        SeededRandom.Shuffle(random, validTiles); // LuaM
 
         var tiles = new List<(Vector2i, Tile)>();
         var tileDef = _tileDefManager[tileProto];

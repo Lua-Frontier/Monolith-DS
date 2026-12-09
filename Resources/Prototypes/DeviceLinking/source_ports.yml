@@ -158,7 +158,7 @@
 - type: sourcePort
   id: OperatingTable
   name: signal-port-name-operating-table
-  description: signal-port-description-operating-table
+  description: signal-port-description-operating-table-sender # LuaM
 
 - type: sourcePort
   id: ItemDetected

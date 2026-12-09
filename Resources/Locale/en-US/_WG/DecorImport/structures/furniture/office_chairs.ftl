@@ -60,6 +60,6 @@ ent-NebulaOfficeComfyTeal = comfy office chair
     .desc = It's an office chair. It looks comfy.
 ent-CMChairComfyAres = AI core chair
     .desc = A functional chair designed for comfortably sitting a single person with intent to facilitate interactions with the ship AI.
-ent-VoreBayComfyCaptain = captain chair
+ent-BayComfyCaptain = captain chair
     .desc = It's a chair. Only for the highest ranked asses.
 ent-RMCChairComfyAI = AI interface chair

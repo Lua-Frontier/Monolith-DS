@@ -151,6 +151,9 @@ public sealed partial class GunSystem : SharedGunSystem
             if (a.Sprite is not SpriteSpecifier.Rsi rsi)
                 continue;
 
+            if (a.Distance < 0.01f) // LuaM: a muzzle/impact piece of a point-blank shot has no length to draw
+                continue;
+
             var coords = GetCoordinates(a.coordinates);
 
             if (!TryComp(coords.EntityId, out TransformComponent? relativeXform))
@@ -410,7 +413,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
         var lifetime = 0.4f;
 
-        if (TryComp<TimedDespawnComponent>(gunUid, out var despawn))
+        if (TryComp<TimedDespawnComponent>(ent, out var despawn)) // LuaM: the flash fades over its own lifetime, was gunUid
         {
             lifetime = despawn.Lifetime;
         }

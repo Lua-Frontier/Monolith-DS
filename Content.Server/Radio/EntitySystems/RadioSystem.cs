@@ -23,6 +23,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Replays;
 using Robust.Shared.Utility;
 using Content.Server._LuaM.Hearing; // LuaM
+using Content.Server._LuaM.Planets; // LuaM
 
 namespace Content.Server.Radio.EntitySystems;
 
@@ -39,6 +40,8 @@ public sealed partial class RadioSystem : EntitySystem
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private LanguageSystem _language = default!; // Einstein Engines - Language
     [Dependency] private DeafSpeechSystem _deafSpeech = default!; // LuaM
+    [Dependency] private LuaMPlanetRadioSystem _planetRadio = default!; // LuaM
+    [Dependency] private SharedTransformSystem _transform = default!; // LuaM
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
@@ -235,6 +238,7 @@ public sealed partial class RadioSystem : EntitySystem
         var sourceMapId = Transform(radioSource).MapID;
         var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
+        var luamSourcePlanet = _planetRadio.GetPlanet(Transform(radioSource).MapUid); // LuaM: под небом планеты
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
 
@@ -263,12 +267,20 @@ public sealed partial class RadioSystem : EntitySystem
                 var targetPos = transform.Coordinates;
 
                 // Check distance between sender and receiver
-                if (!sourcePos.TryDistance(EntityManager, targetPos, out var distance) || distance > channel.MaxRange.Value)
+                var inRange = sourcePos.TryDistance(EntityManager, targetPos, out var distance); // LuaM: inRange
+                // LuaM-start: слои одной планеты лежат друг над другом, ближний канал меряет между ними по горизонтали
+                if (!inRange && luamSourcePlanet != null && _planetRadio.GetPlanet(transform.MapUid) == luamSourcePlanet)
+                {
+                    distance = (_transform.GetWorldPosition(radioSource) - _transform.GetWorldPosition(transform)).Length();
+                    inRange = true;
+                }
+                // LuaM-end
+                if (!inRange || distance > channel.MaxRange.Value) // LuaM: inRange
                     continue;
             }
 
             // don't need telecom server for long range channels or handheld radios and intercoms
-            var needServer = !channel.LongRange && !sourceServerExempt;
+            var needServer = !channel.LongRange && !sourceServerExempt && luamSourcePlanet == null; // LuaM: на планете серверов нет, ближний канал идёт без них
             if (needServer && !hasActiveServer)
                 continue;
 

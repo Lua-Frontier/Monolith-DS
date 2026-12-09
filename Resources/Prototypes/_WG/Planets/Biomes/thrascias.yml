@@ -290,7 +290,7 @@
   # Crystal field growth.
   - !type:BiomeEntityLayer
     allowedTiles: [WGFloorThrasciasCrystalIce]
-    entities: [ShiptestFloraRockCrystal, VorePropRockCrystal, VorePropRockCrystalDust]
+    entities: [ShiptestFloraRockCrystal, PropRockCrystal, PropRockCrystalDust]
     threshold: 0.55
     noise: { seed: 151, noiseType: OpenSimplex2, frequency: 0.7 }
   - !type:BiomeEntityLayer
@@ -383,7 +383,7 @@
     # A pick lands mostly on the middle entries, so the common pines sit there and the rare ones at the ends.
     entities:
     - DarkPackTreeVampPine
-    - VoreFloraTreeSif
+    - FloraTreeSif
     - ShiptestFloraTreePine
     - CoyoteFloraTreeMedPine
     - ShiptestFloraTreePine

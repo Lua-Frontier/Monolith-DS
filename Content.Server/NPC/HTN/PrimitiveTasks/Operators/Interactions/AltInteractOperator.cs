@@ -31,6 +31,10 @@ public sealed partial class AltInteractOperator : HTNOperator
     {
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
         var target = blackboard.GetValue<EntityUid>(Key);
+        // LuaM-start
+        if (_entManager.Deleted(target))
+            return HTNOperatorStatus.Failed;
+        // LuaM-end
         var intSystem = _entManager.System<SharedInteractionSystem>();
         var count = 0;
 

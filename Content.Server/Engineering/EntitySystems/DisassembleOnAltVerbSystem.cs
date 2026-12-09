@@ -10,6 +10,7 @@ namespace Content.Server.Engineering.EntitySystems
     public sealed partial class DisassembleOnAltVerbSystem : EntitySystem
     {
         [Dependency] private SharedHandsSystem _handsSystem = default!;
+        [Dependency] private SharedDoAfterSystem _doAfter = default!; // LuaM
 
         public override void Initialize()
         {
@@ -41,13 +42,17 @@ namespace Content.Server.Engineering.EntitySystems
             if (string.IsNullOrEmpty(component.Prototype))
                 return;
 
-            if (component.DoAfterTime > 0 && TryGet<SharedDoAfterSystem>(out var doAfterSystem))
+            if (component.DoAfterTime > 0) // LuaM
             {
+                #pragma warning disable CS0618 // LuaM
                 var doAfterArgs = new DoAfterArgs(EntityManager, user, component.DoAfterTime, new AwaitedDoAfterEvent(), null)
+                #pragma warning restore CS0618 // LuaM
                 {
                     BreakOnMove = true,
                 };
-                var result = await doAfterSystem.WaitDoAfter(doAfterArgs);
+                #pragma warning disable CS0618 // LuaM
+                var result = await _doAfter.WaitDoAfter(doAfterArgs); // LuaM
+                #pragma warning restore CS0618 // LuaM
 
                 if (result != DoAfterStatus.Finished)
                     return;

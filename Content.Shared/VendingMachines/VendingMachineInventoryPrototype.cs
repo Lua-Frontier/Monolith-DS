@@ -4,7 +4,9 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.VendingMachines
 {
     [Serializable, NetSerializable, Prototype]
+    #pragma warning disable RA0037, RA0038 // LuaM
     public sealed partial class VendingMachineInventoryPrototype : IPrototype
+    #pragma warning restore RA0037, RA0038 // LuaM
     {
         [ViewVariables]
         [IdDataField]

@@ -5,6 +5,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Goobstation.Shared.Weapons.MissChance;
 
@@ -26,7 +27,7 @@ public sealed partial class MissChanceSystem : EntitySystem
 
         if (args.Cancelled
         || !HasComp<MobStateComponent>(args.OtherEntity)
-        || !random.Prob(ent.Comp.Chance))
+        || !SeededRandom.Prob(random, ent.Comp.Chance)) // LuaM
             return;
 
         args.Cancelled = true;

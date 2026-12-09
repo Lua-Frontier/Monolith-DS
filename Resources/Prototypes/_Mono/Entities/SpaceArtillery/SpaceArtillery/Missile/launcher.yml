@@ -30,6 +30,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashSerpent # LuaM
     fireRate: 0.5
     recoil: 10
     shootThermalSignature: 32000000 # ~5.6km
@@ -94,6 +95,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashEntropy # LuaM
     fireRate: 0.1
     shootThermalSignature: 32000000 # ~5.6km
     soundGunshot:

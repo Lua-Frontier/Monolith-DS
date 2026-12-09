@@ -1,0 +1,15 @@
+﻿autodoc-body-part-with-symmetry = {$part} ({$symmetry})
+autodoc-status-ready = Patient on the table. Ready to run a program.
+autodoc-status-no-table = No operating table: place the autodoc next to one or link them with a multitool.
+autodoc-status-no-patient = No patient on the operating table.
+autodoc-status-active = Program running.
+autodoc-error-reality-breaking = REALITY BREAKING
+autodoc-error-step-invalid-None = SELECTED STEP IMPOSSIBLE
+autodoc-error-step-invalid-MissingSkills = MISSING SKILLS
+autodoc-error-step-invalid-NeedsOperatingTable = OPERATING TABLE MISSING
+autodoc-error-step-invalid-Armor = LIMB BLOCKED BY CLOTHING
+autodoc-error-step-invalid-MissingTool = CORRECT TOOL MISSING
+autodoc-error-step-invalid-SurgeryInvalid = PATIENT UNFIT FOR SURGERY
+autodoc-error-step-invalid-StepUnavailable = STEP UNAVAILABLE
+autodoc-error-step-invalid-ToolCancelled = TOOL REFUSED
+autodoc-error-step-invalid-DoAfterFailed = CANNOT PERFORM STEP

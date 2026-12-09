@@ -207,6 +207,13 @@
         offset: 0
       - !type:DoActsBehavior
         acts: [ Destruction ]
+  - type: VehicleCrushable # LuaM: a hard ram or a hull setting down knocks it over
+    minSpeed: 8 # LuaM
+    hullDamage: 30 # LuaM
+    speedMultiplier: 0.6 # LuaM
+    drop: RMCStreetlightBroken # LuaM
+    sound: # LuaM
+      collection: MetalGlassBreak # LuaM
 
 - type: entity
   parent: RMCFloodlightBroken
@@ -230,6 +237,33 @@
         density: 50
         mask: [ MachineMask ]
         layer: [ MachineLayer ]
+  # LuaM-start: the broken post breaks down to metal, from damage, a ram or a hull setting down
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          SheetSteel1:
+            min: 2
+            max: 2
+      - !type:DoActsBehavior
+        acts: [ Destruction ]
+  - type: VehicleCrushable
+    minSpeed: 5
+    hullDamage: 15
+    speedMultiplier: 0.8
+    drop: SheetSteel1
+    sound:
+      collection: MetalBreak
+  # LuaM-end
 
 - type: entity
   abstract: true

@@ -13,7 +13,7 @@ namespace Content.Goobstation.Shared.MartialArts.Components;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class CanPerformComboComponent : Component
 {
-    [DataField, AutoNetworkedField]
+    [DataField] // LuaM
     public EntityUid? CurrentTarget;
 
     [DataField]

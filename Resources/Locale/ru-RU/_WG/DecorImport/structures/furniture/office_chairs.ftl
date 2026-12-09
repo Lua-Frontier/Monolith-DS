@@ -40,5 +40,5 @@ ent-NebulaOfficeComfyRed = удобное офисное кресло
     .desc = Это офисное кресло. Выглядит удобным.
 ent-NebulaOfficeComfyTeal = удобное офисное кресло
     .desc = Это офисное кресло. Выглядит удобным.
-ent-VoreBayComfyCaptain = капитанское кресло
+ent-BayComfyCaptain = капитанское кресло
     .desc = Это кресло. Только для задниц самого высокого ранга.

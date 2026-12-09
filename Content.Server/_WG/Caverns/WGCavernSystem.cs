@@ -173,7 +173,7 @@ public sealed partial class WGCavernSystem : EntitySystem
                 continue;
 
             // InitializeZNetwork stamped the surface's network air over every member.
-            _atmos.SetMapAtmosphere(map, false, _proto.Index(cavern.Level).Atmosphere);
+            _atmos.SetMapAtmosphere(map, false, Content.Server._WG.Planets.WGPlanetNetworkSystem.LuaMStandardAir()); // LuaM: standard air, like every layer
 
             RemComp<LightCycleComponent>(map);
             RemComp<SunShadowComponent>(map);

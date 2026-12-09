@@ -5750,8 +5750,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#17E8E2FF'
   - uid: 805
@@ -5763,8 +5761,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#17E8E2FF'
   - uid: 806
@@ -5775,8 +5771,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#17E8E2FF'
   - uid: 807
@@ -5787,8 +5781,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#17E8E2FF'
   - uid: 808
@@ -5799,8 +5791,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#17E8E2FF'
   - uid: 809
@@ -5811,8 +5801,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#17E8E2FF'
   - uid: 810
@@ -5823,8 +5811,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#17E8E2FF'
   - uid: 811
@@ -5835,8 +5821,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#17E8E2FF'
   - uid: 812
@@ -5848,8 +5832,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#17E8E2FF'
   - uid: 813
@@ -5860,8 +5842,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#17E8E2FF'
 - proto: GasVentScrubber
@@ -5875,8 +5855,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 815
@@ -5887,8 +5865,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 816
@@ -5899,8 +5875,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 817
@@ -5912,8 +5886,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 818
@@ -5925,8 +5897,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 819
@@ -5938,8 +5908,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 820
@@ -5951,8 +5919,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 821
@@ -5964,8 +5930,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 822
@@ -5977,8 +5941,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 823
@@ -5990,8 +5952,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 824
@@ -6003,8 +5963,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
 - proto: GravityGeneratorMini

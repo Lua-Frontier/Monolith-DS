@@ -57,11 +57,5 @@ public sealed class SafetyDepositConsoleBoundUserInterface : BoundUserInterface
         _window?.UpdateState(castState);
     }
 
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (disposing)
-            _window?.Orphan();
-    }
+    // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
 }

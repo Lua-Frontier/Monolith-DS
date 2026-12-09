@@ -82,6 +82,17 @@ namespace Content.Client.Decals.Overlays
             });
 
             var (_, worldRot, worldMatrix) = xformSystem.GetWorldPositionRotationMatrix(xform);
+            // LuaM-start: use the same grid origin as Clyde.GridRendering.GetPixelSnapOffset.
+            // A fractional difference exposes the base tile along the edge of a decal when the eye rotates.
+            if (args.Viewport.Eye is { } eye)
+            {
+                var scale = eye.Scale * args.Viewport.RenderScale *
+                    new Vector2(EyeManager.PixelsPerMeter, -EyeManager.PixelsPerMeter);
+                var relative = worldMatrix.Translation - (eye.Position.Position + eye.Offset);
+                var pixel = eye.Rotation.RotateVec(relative) * scale + args.Viewport.Size / 2f;
+                worldMatrix.Translation += (-eye.Rotation).RotateVec((pixel.Rounded() - pixel) / scale);
+            }
+            // LuaM-end
             handle.SetTransform(worldMatrix);
 
             foreach (var (_, decal) in _decals)

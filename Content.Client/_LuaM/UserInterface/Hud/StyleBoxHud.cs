@@ -74,6 +74,11 @@ public sealed class StyleBoxHud : StyleBox
         var c = MathF.Round(Chamfer * uiScale);
         var t = MathF.Max(1, MathF.Round(BorderThickness * uiScale));
         var gap = MathF.Round(FrameGap * uiScale);
+        // -- Сжатая раскладкой коробка тоньше двух рамок не рисуется; на узкой, куда не влезает скос, рисуем без скоса
+        if (box.Width < 2 * t || box.Height < 2 * t)
+            return;
+        if (box.Width < 2 * (t + c) || box.Height < 2 * (t + c))
+            c = 0;
 
         if (BackgroundColor.A > 0)
             Fill(handle, box, c, t, BackgroundColor);
@@ -81,9 +86,10 @@ public sealed class StyleBoxHud : StyleBox
         if (Double)
             Ring(handle, box, c, t + gap, 1, InnerColor);
 
-        if (HeaderHeight > 0)
+        var headerInset = MathF.Round(HeaderInset * uiScale);
+        if (HeaderHeight > 0 && box.Width > 2 * headerInset && HeaderHeight * uiScale > headerInset)
         {
-            var inset = MathF.Round(HeaderInset * uiScale);
+            var inset = headerInset;
             var h = MathF.Round(HeaderHeight * uiScale);
             var head = new UIBox2(box.Left + inset, box.Top + inset, box.Right - inset, box.Top + h);
             var hc = MathF.Max(0, c - MathF.Round(2.3f * uiScale));
@@ -201,6 +207,11 @@ public sealed class StyleBoxHud : StyleBox
 
     public static void DrawFrame(DrawingHandleScreen handle, UIBox2 box, float t, Color color)
     {
+        // -- Сжатая раскладкой кнопка бывает тоньше двух рамок: боковые полосы вывернулись бы и уронили клиент на ассерте UIBox2
+        if (box.Width <= 0 || box.Height <= 0)
+            return;
+
+        t = MathF.Min(t, MathF.Min(box.Width, box.Height) / 2f);
         handle.DrawRect(new UIBox2(box.Left, box.Top, box.Right, box.Top + t), color);
         handle.DrawRect(new UIBox2(box.Left, box.Bottom - t, box.Right, box.Bottom), color);
         handle.DrawRect(new UIBox2(box.Left, box.Top + t, box.Left + t, box.Bottom - t), color);

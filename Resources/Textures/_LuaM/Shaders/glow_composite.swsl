@@ -1,0 +1,17 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D sceneTexture;
+uniform sampler2D glowTexture;
+uniform highp float intensity;
+uniform sampler2D streakTexture;
+uniform highp float streakIntensity;
+uniform highp vec3 streakTint;
+
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec3 scene = zTextureSpec(sceneTexture, uv).rgb;
+    highp vec3 glow = texture2D(glowTexture, uv).rgb * intensity;
+    highp vec3 streak = texture2D(streakTexture, uv).rgb * streakTint * streakIntensity;
+    COLOR = vec4(scene + glow + streak, 1.0);
+}

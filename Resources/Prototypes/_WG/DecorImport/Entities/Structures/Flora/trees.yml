@@ -495,7 +495,7 @@
 
 - type: entity
   parent: BaseTree
-  id: VoreFloraTreeSif
+  id: FloraTreeSif
   placement:
     mode: SnapgridCenter
   components:

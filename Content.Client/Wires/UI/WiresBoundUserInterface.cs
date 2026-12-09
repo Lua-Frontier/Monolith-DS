@@ -31,13 +31,6 @@ namespace Content.Client.Wires.UI
             SendMessage(new WiresActionMessage(id, action));
         }
 
-        protected override void Dispose(bool disposing)
-        {
-            base.Dispose(disposing);
-            if (!disposing)
-                return;
-
-            _menu?.Orphan();
-        }
+        // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
     }
 }

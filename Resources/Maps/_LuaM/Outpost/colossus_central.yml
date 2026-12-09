@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/15/2026 11:08:28
-  entityCount: 10417
+  entityCount: 10412
 maps:
 - 1
 grids:
@@ -12564,23 +12564,6 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -22.505615,-5.795524
-- proto: BoxMailCapsulePrimed
-  entities:
-  - uid: 682
-    components:
-    - type: Transform
-      parent: 2
-      pos: -33.346157,28.35439
-  - uid: 683
-    components:
-    - type: Transform
-      parent: 2
-      pos: -33.361794,28.76064
-  - uid: 684
-    components:
-    - type: Transform
-      parent: 2
-      pos: -33.740406,28.626553
 - proto: BoxPaper
   entities:
   - uid: 685
@@ -25757,6 +25740,18 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: -7.36102,21.415274
+- proto: ClothingOuterCoatLuaMCourier
+  entities:
+  - uid: 9737
+    components:
+    - type: Transform
+      parent: 2
+      pos: -37.58991,29.46016
+  - uid: 9738
+    components:
+    - type: Transform
+      parent: 2
+      pos: -37.44921,29.71016
 - proto: CMSemioticAirlock
   entities:
   - uid: 3220
@@ -26212,6 +26207,13 @@ entities:
       parent: 2
       rot: -1.5707963267948966 rad
       pos: -32.5,3.5
+- proto: DeliveryTelepad
+  entities:
+  - uid: 6017
+    components:
+    - type: Transform
+      parent: 2
+      pos: -33.5,28.5
 - proto: LuaMComputerKitchenBounty
   entities:
   - uid: 10396
@@ -47223,13 +47225,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -7.3454695,24.916986
-- proto: MailTeleporter
-  entities:
-  - uid: 6017
-    components:
-    - type: Transform
-      parent: 2
-      pos: -31.5,27.5
 - proto: MaintenanceInsulsSpawner
   entities:
   - uid: 6018
@@ -50007,11 +50002,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -44.5,-10.5
-  - uid: 6353
-    components:
-    - type: Transform
-      parent: 2
-      pos: -33.5,28.5
   - uid: 6354
     components:
     - type: Transform
@@ -53731,12 +53721,6 @@ entities:
       parent: 2
       rot: 3.141592653589793 rad
       pos: -37.5,21.5
-  - uid: 7026
-    components:
-    - type: Transform
-      parent: 2
-      rot: -1.5707963267948966 rad
-      pos: -34.5,30.5
   - uid: 7027
     components:
     - type: Transform
@@ -58202,6 +58186,18 @@ entities:
     - type: Transform
       parent: 2
       pos: 11.5,11.5
+- proto: SpawnPointDeliveryCourier
+  entities:
+  - uid: 7634
+    components:
+    - type: Transform
+      parent: 2
+      pos: -35.5,30.5
+  - uid: 7635
+    components:
+    - type: Transform
+      parent: 2
+      pos: -34.5,30.5
 - proto: SpawnPointLatejoin
   entities:
   - uid: 7629
@@ -58229,18 +58225,6 @@ entities:
     - type: Transform
       parent: 2
       pos: 11.5,11.5
-- proto: SpawnPointMailCarrier
-  entities:
-  - uid: 7634
-    components:
-    - type: Transform
-      parent: 2
-      pos: -35.5,30.5
-  - uid: 7635
-    components:
-    - type: Transform
-      parent: 2
-      pos: -34.5,30.5
 - proto: SpawnPointMercenary
   entities:
   - uid: 7640
@@ -60727,7 +60711,7 @@ entities:
     - type: Transform
       parent: 2
       pos: -5.5,27.5
-- proto: VendingMachineMailDrobe
+- proto: VendingMachineLuaMCourierDrobe
   entities:
   - uid: 7909
     components:
@@ -70755,18 +70739,6 @@ entities:
       parent: 10403
     - type: Physics
       canCollide: False
-- proto: WeaponMailLake
-  entities:
-  - uid: 9737
-    components:
-    - type: Transform
-      parent: 2
-      pos: -37.58991,29.46016
-  - uid: 9738
-    components:
-    - type: Transform
-      parent: 2
-      pos: -37.44921,29.71016
 - proto: WeaponTurretHeavyRIPCC
   entities:
   - uid: 9739

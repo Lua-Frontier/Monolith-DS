@@ -30,10 +30,10 @@ public sealed class GuidebookPersonalShieldTests
             var shield = catalog.Acquisitions.FirstOrDefault(e => e.Kind == "armor" && e.PrototypeId == "ClothingOuterHardsuitUIEnforcerMKII");
             Assert.That(shield, Is.Not.Null, "The shield suit must come from real supply.");
             var stats = shield!.ShieldStats;
-            Assert.That(stats.Single(s => s.Label == "Максимальный запас поля").Value, Is.EqualTo("600 ед."));
+            Assert.That(stats.Single(s => s.Label == "Максимальный запас поля").Value, Is.EqualTo("250 ед."));
             Assert.That(stats.Single(s => s.Label == "Восстановление поднятого поля").Value, Is.EqualTo("6 ед./с"));
             Assert.That(stats.Single(s => s.Label == "Развёртывание").Value, Is.EqualTo("1 с"));
-            Assert.That(stats.Single(s => s.Label == "Задержка после распада").Value, Is.EqualTo("30 с"));
+            Assert.That(stats.Single(s => s.Label == "Задержка после распада").Value, Is.EqualTo("60 с"));
             Assert.That(stats.Single(s => s.Label == "Самозаряд батареи").Value, Is.EqualTo("0,1 Дж/с"));
             Assert.That(stats.Single(s => s.Label == "Питание при непрерывной работе").Value, Does.Contain("150 с"));
             Assert.That(stats.Single(s => s.Label == "Бронеплиты").Value, Does.Contain("запрещена"));
@@ -69,7 +69,7 @@ public sealed class GuidebookPersonalShieldTests
                 .Single(e => e.PrototypeId == "ClothingOuterHardsuitUIEnforcerMKII").ShieldStats);
             var text = string.Join("\n", Labels(block).Select(l => l.GetMessage()));
             Assert.That(text, Does.Contain("Встроенный персональный щит"));
-            Assert.That(text, Does.Contain("600 ед."));
+            Assert.That(text, Does.Contain("250 ед."));
             Assert.That(text, Does.Contain("0,1 Дж/с"));
             foreach (var width in new[] { 540, 380 })
             {

@@ -10,13 +10,16 @@ using Content.Shared._LuaM.Vehicles.Components;
 using Content.Shared.Damage;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
+using Content.Shared.Interaction;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Physics;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Throwing;
 using Content.Shared.Tiles;
 using Robust.Shared.Audio.Systems;
+using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
@@ -28,7 +31,9 @@ namespace Content.Shared._LuaM.Vehicles;
 public sealed partial class GridVehicleMoverSystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedDoorSystem _door = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
@@ -40,6 +45,12 @@ public sealed partial class GridVehicleMoverSystem
     private const int HitCooldownPruneCount = 16;
     private const float ImpactRestitution = 0.15f;
     private const float MaxImpactSpinDegrees = 90f;
+    private const float ImpactVelocityDamping = 2f;
+    private const float ImpactSpinDamping = 3f;
+    private const float MinImpactVelocity = 0.05f;
+    private const float MinImpactSpinDegrees = 0.5f;
+    private const float MobPushDistance = 0.6f;
+    private const float MobPushClearance = 0.35f;
 
     private readonly List<EntityUid> _expiredHits = new();
     private readonly List<(EntityUid Target, VehicleSmashRulePrototype Rule)> _smashes = new();
@@ -124,8 +135,14 @@ public sealed partial class GridVehicleMoverSystem
             if (IsMobPassable(otherFixtures))
                 continue;
 
+            // -- Незакреплённое машина расталкивает, а то, что подходит под правило (шкаф, ящик), сносит
             if (!otherXform.Anchored && otherBody.BodyType != BodyType.Static && !HasComp<GridVehicleMoverComponent>(other))
+            {
+                if (TryGetSmash(mover, other, out var looseRule))
+                    _smashes.Add((other, looseRule));
+
                 continue;
+            }
 
             if (TryComp<DoorComponent>(other, out var door) && seats.Driver is { } driver && applyEffects && !_net.IsClient)
             {
@@ -179,8 +196,7 @@ public sealed partial class GridVehicleMoverSystem
 
     private bool TryGetSmash(GridVehicleMoverComponent mover, EntityUid target, [NotNullWhen(true)] out VehicleSmashRulePrototype? rule)
     {
-        rule = null;
-        if (rule == null || mover.WeightClass < rule.MinDestroyWeightClass)
+        if (!_smashRules.TryGetRule(target, out rule) || mover.WeightClass < rule.MinDestroyWeightClass)
             return false;
 
         // -- На станциях, защищённых от взрывов, машина ничего не сносит, а упирается как раньше
@@ -213,8 +229,16 @@ public sealed partial class GridVehicleMoverSystem
         var dealt = _damageable.TryChangeDamage(target, damage, true, origin: uid);
 
         // -- Что устояло после удара, всё равно убираем: правило обещает проезд
+        // -- Содержимое (человек в шкафу) высыпается, а не удаляется вместе со снесённым
         if (dealt != null && dealt.GetTotal() > 0 && !TerminatingOrDeleted(target) && !EntityManager.IsQueuedForDeletion(target))
+        {
+            foreach (var container in _container.GetAllContainers(target))
+            {
+                _container.EmptyContainer(container, true);
+            }
+
             QueueDel(target);
+        }
 
         if (rule.SmashSound != null)
             _audio.PlayPvs(rule.SmashSound, coords);
@@ -280,13 +304,17 @@ public sealed partial class GridVehicleMoverSystem
         var (otherMass, otherInertia, _) = GetBodyMetrics(struck);
         var impulse = normal * ((1f + ImpactRestitution) * closing / (1f / mass + 1f / otherMass));
 
+        // -- Нос и направление удара берём до остановки: с нулевой скоростью плечо и направление краша обнулялись
+        var sign = MathF.Sign(mover.CurrentSpeed);
+        var heading = xform.LocalRotation - Angle.FromDegrees(mover.DriftDegrees);
+        var contact = xform.LocalPosition + heading.ToWorldVec() * sign * reach;
+        var crashDirection = _transform.GetWorldRotation(uid).ToWorldVec() * sign;
+
         struck.Comp.ImpactVelocity += impulse / otherMass;
         mover.ImpactVelocity = velocity - impulse / mass;
         mover.CurrentSpeed = 0f;
         mover.DriftDegrees = 0f;
 
-        var heading = xform.LocalRotation - Angle.FromDegrees(mover.DriftDegrees);
-        var contact = xform.LocalPosition + heading.ToWorldVec() * MathF.Sign(mover.CurrentSpeed) * reach;
         struck.Comp.ImpactSpinDegrees += GetSpin(contact - otherXform.LocalPosition, impulse, otherInertia);
         mover.ImpactSpinDegrees += GetSpin(contact - xform.LocalPosition, -impulse, inertia);
 
@@ -304,11 +332,55 @@ public sealed partial class GridVehicleMoverSystem
         PlayCollisionSound(uid);
 
         var parentRot = _transform.GetWorldRotation(xform) - xform.LocalRotation;
-        var crash = new VehicleCrashEvent(closing, _transform.GetWorldRotation(uid).ToWorldVec() * MathF.Sign(mover.CurrentSpeed));
+        var crash = new VehicleCrashEvent(closing, crashDirection);
         RaiseLocalEvent(uid, ref crash);
 
         var struckCrash = new VehicleCrashEvent((impulse / otherMass).Length(), parentRot.RotateVec(normal));
         RaiseLocalEvent(struck, ref struckCrash);
+    }
+
+    // -- Отлёт и закрут после удара о машину: корпус сдвигается и доворачивается, пока импульс не погаснет или не упрётся
+    private bool AdvanceImpact(
+        EntityUid uid,
+        GridVehicleMoverComponent mover,
+        VehicleSeatsComponent seats,
+        in Hull hull,
+        TransformComponent xform,
+        float frameTime)
+    {
+        if (mover.ImpactVelocity == Vector2.Zero && mover.ImpactSpinDegrees == 0f)
+            return false;
+
+        var position = xform.LocalPosition;
+        var rotation = xform.LocalRotation;
+
+        var target = position + mover.ImpactVelocity * frameTime;
+        if (CanOccupy(uid, mover, seats, hull, target, rotation, false))
+        {
+            position = target;
+            _transform.SetLocalPositionNoLerp(uid, position, xform);
+        }
+        else
+        {
+            mover.ImpactVelocity = Vector2.Zero;
+        }
+
+        var desired = rotation + Angle.FromDegrees(mover.ImpactSpinDegrees * frameTime);
+        if (mover.ImpactSpinDegrees != 0f && CanOccupy(uid, mover, seats, hull, position, desired, false))
+            _transform.SetLocalRotationNoLerp(uid, desired, xform);
+        else
+            mover.ImpactSpinDegrees = 0f;
+
+        mover.ImpactVelocity *= MathF.Exp(-ImpactVelocityDamping * frameTime);
+        if (mover.ImpactVelocity.LengthSquared() < MinImpactVelocity * MinImpactVelocity)
+            mover.ImpactVelocity = Vector2.Zero;
+
+        mover.ImpactSpinDegrees *= MathF.Exp(-ImpactSpinDamping * frameTime);
+        if (MathF.Abs(mover.ImpactSpinDegrees) < MinImpactSpinDegrees)
+            mover.ImpactSpinDegrees = 0f;
+
+        _physics.WakeBody(uid);
+        return true;
     }
 
     private static Vector2 GetLocalVelocity(GridVehicleMoverComponent mover, TransformComponent xform)
@@ -382,10 +454,17 @@ public sealed partial class GridVehicleMoverSystem
         if (_net.IsClient)
             return;
 
+        // -- Сбитого отодвигаем вбок, только если там свободно: иначе его вдавливало в стену или окно
         var mobPos = _transform.GetWorldPosition(mob);
         var right = hullRot.RotateVec(new Vector2(1f, 0f));
         var side = Vector2.Dot(mobPos - hullPos, right) >= 0f ? 1f : -1f;
-        _transform.SetWorldPosition(mob, mobPos + right * side * 0.6f);
+        var map = Transform(mob).MapID;
+        var clearance = mobPos + right * side * (MobPushDistance + MobPushClearance);
+        if (_interaction.InRangeUnobstructed(new MapCoordinates(mobPos, map), new MapCoordinates(clearance, map),
+                0f, CollisionGroup.Impassable, e => e == mob || e == uid))
+        {
+            _transform.SetWorldPosition(mob, mobPos + right * side * MobPushDistance);
+        }
 
         var speed = MathF.Abs(mover.CurrentSpeed);
         if (speed < mover.RamMinSpeed || !TryStartHit(mover, mob))

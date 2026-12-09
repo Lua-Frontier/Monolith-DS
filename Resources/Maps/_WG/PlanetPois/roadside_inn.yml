@@ -1363,7 +1363,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -4.5,3.5
-- proto: VoreRackShelfWood
+- proto: RackShelfWood
   entities:
   - uid: 94
     components:

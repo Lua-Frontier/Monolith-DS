@@ -20,16 +20,18 @@ namespace Content.Goobstation.Shared.Projectiles;
 /// <summary>
 /// Entities with <see cref="AutoDodgeComponent"/> dodge projectiles and play a dodge animation.
 /// </summary>
-public sealed class AutoDodgeSystem : EntitySystem
+public sealed partial class AutoDodgeSystem : EntitySystem // LuaM
 {
-    [Dependency] private readonly IGameTiming _timing = default!;
-    [Dependency] private readonly INetManager _net = default!;
-    [Dependency] private readonly IRobustRandom _random = default!;
-    [Dependency] private readonly MobStateSystem _mobState = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
-    [Dependency] private readonly SharedPhysicsSystem _physics = default!;
-    [Dependency] private readonly SharedTransformSystem _xform = default!;
-    [Dependency] private readonly StandingStateSystem _standing = default!;
+    // LuaM-start
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private SharedTransformSystem _xform = default!;
+    [Dependency] private StandingStateSystem _standing = default!;
+    // LuaM-end
 
     public override void Initialize()
     {

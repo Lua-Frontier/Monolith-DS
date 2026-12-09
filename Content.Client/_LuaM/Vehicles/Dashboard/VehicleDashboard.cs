@@ -29,6 +29,7 @@ public sealed class VehicleDashboard : VehicleHudPanel
     public bool Lights;
     public bool Handbrake;
     public bool Boost;
+    public bool? Locked;
     public bool HasFuel = true;
     public bool Hover;
     public string Gear = "N";
@@ -62,14 +63,7 @@ public sealed class VehicleDashboard : VehicleHudPanel
         x = HeaderIndicator(handle, x, Locale("luam-vehicle-dashboard-boost"), Boost ? Warn : null, s);
         x = HeaderIndicator(handle, x, Locale("luam-vehicle-dashboard-handbrake"), Handbrake ? Danger : null, s);
         x = HeaderIndicator(handle, x, Locale("luam-vehicle-dashboard-lights"), Lights ? Accent : null, s);
-        return x;
-    }
-
-    private float HeaderIndicator(DrawingHandleScreen handle, float right, string text, Color? color, float s)
-    {
-        var width = IndicatorWidth(text, s);
-        Indicator(handle, right - width, 3, width, 12, text, color, s);
-        return right - width - 4f;
+        return LockIndicator(handle, x, Locked, s);
     }
 
     protected override void DrawBody(DrawingHandleScreen handle, float s)

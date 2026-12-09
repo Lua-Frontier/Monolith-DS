@@ -742,20 +742,35 @@ public abstract partial class SharedSurgerySystem
 
     private void OnSurgeryTargetStepChosen(Entity<SurgeryTargetComponent> ent, ref SurgeryStepChosenBuiMsg args)
     {
-        var user = args.Actor;
+        // LuaM-start
         if (GetEntity(args.Entity) is not { Valid: true } body ||
-            GetEntity(args.Part) is not { Valid: true } targetPart ||
-            !IsSurgeryValid(body, targetPart, args.Surgery, args.Step, user, out var surgery, out var part, out var step))
+            GetEntity(args.Part) is not { Valid: true } targetPart)
         {
             return;
         }
 
-        if (!PreviousStepsComplete(body, part, surgery, args.Step) ||
-            IsStepComplete(body, part, args.Step, surgery))
-            return;
+        TryDoSurgeryStep(body, targetPart, args.Actor, args.Surgery, args.Step, out _);
+    }
 
-        if (!CanPerformStep(user, body, part, step, true, out _, out _, out var validTools))
-            return;
+    public bool TryDoSurgeryStep(EntityUid body, EntityUid targetPart, EntityUid user, EntProtoId surgeryId, EntProtoId stepId, out StepInvalidReason error)
+    {
+        error = StepInvalidReason.None;
+        if (!IsSurgeryValid(body, targetPart, surgeryId, stepId, user, out var surgery, out var part, out var step))
+        {
+            error = StepInvalidReason.SurgeryInvalid;
+            return false;
+        }
+
+        if (!PreviousStepsComplete(body, part, surgery, stepId) ||
+            IsStepComplete(body, part, stepId, surgery))
+        {
+            error = StepInvalidReason.StepUnavailable;
+            return false;
+        }
+
+        if (!CanPerformStep(user, body, part, step, true, out _, out error, out var validTools))
+            return false;
+        // LuaM-end
 
         var speed = 1f;
         var usedEv = new SurgeryToolUsedEvent(user, body);
@@ -766,7 +781,10 @@ public abstract partial class SharedSurgerySystem
             {
                 RaiseLocalEvent(tool, ref usedEv);
                 if (usedEv.Cancelled)
-                    return;
+                {
+                    error = StepInvalidReason.ToolCancelled; // LuaM
+                    return false; // LuaM
+                }
 
                 speed *= toolSpeed;
             }
@@ -787,7 +805,7 @@ public abstract partial class SharedSurgerySystem
         if (TryComp(body, out TransformComponent? xform))
             _rotateToFace.TryFaceCoordinates(user, _transform.GetMapCoordinates(body, xform).Position);
 
-        var ev = new SurgeryDoAfterEvent(args.Surgery, args.Step);
+        var ev = new SurgeryDoAfterEvent(surgeryId, stepId); // LuaM
         // TODO: Move 2 seconds to a field of SurgeryStepComponent
         var duration = GetSurgeryDuration(step, user, body, speed);
 
@@ -807,21 +825,27 @@ public abstract partial class SharedSurgerySystem
             BreakOnHandChange = true,
         };
 
-        if (_doAfter.TryStartDoAfter(doAfter))
+        // LuaM-start
+        if (!_doAfter.TryStartDoAfter(doAfter))
         {
-            var userName = Identity.Entity(user, EntityManager);
-            var targetName = Identity.Entity(ent.Owner, EntityManager);
+            error = StepInvalidReason.DoAfterFailed;
+            return false;
+        }
 
-            var locName = $"surgery-popup-procedure-{args.Surgery}-step-{args.Step}";
-            var locResult = Loc.GetString(locName,
+        var userName = Identity.Entity(user, EntityManager);
+        var targetName = Identity.Entity(body, EntityManager);
+
+        var locName = $"surgery-popup-procedure-{surgeryId}-step-{stepId}";
+        var locResult = Loc.GetString(locName,
+            ("user", userName), ("target", targetName), ("part", part));
+
+        if (locResult == locName)
+            locResult = Loc.GetString($"surgery-popup-step-{stepId}",
                 ("user", userName), ("target", targetName), ("part", part));
 
-            if (locResult == locName)
-                locResult = Loc.GetString($"surgery-popup-step-{args.Step}",
-                    ("user", userName), ("target", targetName), ("part", part));
-
-            _popup.PopupEntity(locResult, user);
-        }
+        _popup.PopupEntity(locResult, user);
+        return true;
+        // LuaM-end
     }
 
     private float GetSurgeryDuration(EntityUid surgeryStep, EntityUid user, EntityUid target, float toolSpeed)

@@ -43,6 +43,21 @@ namespace Content.Client.Viewport
 
         public int CurrentRenderScale => _curRenderScale;
 
+        // LuaM-start
+        public bool WheelZoom;
+
+        protected override void MouseWheel(GUIMouseWheelEventArgs args)
+        {
+            base.MouseWheel(args);
+
+            if (!WheelZoom || args.Handled || MathHelper.CloseToPercent(0f, args.Delta.Y))
+                return;
+
+            if (_entityManager.SystemOrNull<Content.Client._LuaM.Viewport.MouseWheelZoomSystem>()?.TryZoom(args.Delta.Y) == true)
+                args.Handle();
+        }
+        // LuaM-end
+
         /// <summary>
         ///     The eye to render.
         /// </summary>

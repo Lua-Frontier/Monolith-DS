@@ -36,4 +36,5 @@ ent-ComputerBankATMDepositFree = банкомат
 ent-ComputerBankATMFree = банкомат
 ent-StationAdminBankATMBlackMarket = консоль казны Авангарда
     .desc = Используется для перевода средств на счёт Авангарда Нордфолла и обратно.
+    .suffix = Авангард
 ent-ComputerWallmountBankATMFree = настенный банкомат

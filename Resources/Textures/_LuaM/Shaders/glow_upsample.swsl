@@ -1,0 +1,18 @@
+light_mode unshaded;
+blend_mode add;
+
+uniform sampler2D source;
+uniform highp vec2 sourceTexel;
+
+highp vec3 tap(highp vec2 uv, highp float x, highp float y) {
+    return texture2D(source, uv + sourceTexel * vec2(x, y)).rgb;
+}
+
+// -- Каждая октава радиуса добавляется с равным весом: это и есть спад 1/r² как в Deep Glow
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec3 sum = tap(uv, 0.0, 0.0) * 4.0;
+    sum += (tap(uv, 0.0, 1.0) + tap(uv, -1.0, 0.0) + tap(uv, 1.0, 0.0) + tap(uv, 0.0, -1.0)) * 2.0;
+    sum += tap(uv, -1.0, 1.0) + tap(uv, 1.0, 1.0) + tap(uv, -1.0, -1.0) + tap(uv, 1.0, -1.0);
+    COLOR = vec4(sum / 16.0, 1.0);
+}

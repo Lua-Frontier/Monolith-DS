@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using Content.Shared._LuaM.Buckle;
 using Content.Shared._LuaM.Vehicles;
@@ -19,7 +20,15 @@ using Content.Shared.Pulling.Events;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Projectiles;
+using Content.Shared.Actions;
+using Content.Shared.IdentityManagement;
+using Content.Shared.Mobs;
+using Content.Shared.Mobs.Systems;
+using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Throwing;
+using Content.Shared.Tiles;
+using Content.Shared.Verbs;
+using Robust.Shared.Localization;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Physics.Components;
@@ -469,12 +478,14 @@ public sealed class HumveeTests
             Assert.That(hardpoints.TryGetWeapon(vehicle, HardpointType.Cannon, out var weapon, out _), Is.True);
             cannon = weapon!.Value;
             var mag = entMan.GetComponent<VehicleShellMagazineComponent>(cannon);
-            Assert.That(mag.Counts, Is.EqualTo(new[] { 6, 4, 4 }));
+            Assert.That(mag.Counts, Is.EqualTo(new[] { 12, 12, 12 }));
 
             var ev = new VehicleSwitchShellActionEvent { Performer = gunner };
             entMan.EventBus.RaiseLocalEvent(vehicle, ev);
             Assert.That(mag.Selected, Is.EqualTo(1));
 
+            Assert.That(shells.TryFindShellTarget(vehicle, "TankShellHEAT", out _, out _), Is.False);
+            mag.Counts[2] = 4;
             Assert.That(shells.TryFindShellTarget(vehicle, "TankShellHEAT", out var target, out var index), Is.True);
             Assert.That(index, Is.EqualTo(2));
             Assert.That(shells.AddShells(target, index, 100), Is.EqualTo(8));
@@ -487,7 +498,7 @@ public sealed class HumveeTests
             var gun = entMan.GetComponent<GunComponent>(cannon);
             gunSys.AttemptShoot(gunner, cannon, gun, new EntityCoordinates(map.MapUid, new Vector2(0f, -10f)));
             var mag = entMan.GetComponent<VehicleShellMagazineComponent>(cannon);
-            Assert.That(mag.Counts, Is.EqualTo(new[] { 6, 3, 12 }));
+            Assert.That(mag.Counts, Is.EqualTo(new[] { 12, 11, 12 }));
         });
 
         await pair.CleanReturnAsync();
@@ -872,7 +883,7 @@ public sealed class HumveeTests
             gun.ShotCounter = 1;
             gunSys.AttemptShoot(gunner, cannon, gun, target);
             var mag = entMan.GetComponent<VehicleShellMagazineComponent>(cannon);
-            Assert.That(mag.Counts[mag.Selected], Is.EqualTo(4), "a held trigger fires as soon as the shell is loaded");
+            Assert.That(mag.Counts[mag.Selected], Is.EqualTo(10), "a held trigger fires as soon as the shell is loaded");
         });
 
         await pair.CleanReturnAsync();
@@ -1162,6 +1173,233 @@ public sealed class HumveeTests
         await server.WaitAssertion(() =>
         {
             Assert.That(entMan.GetComponent<DamageableComponent>(wall).TotalDamage, Is.EqualTo(firstHit));
+            entMan.DeleteEntity(humvee);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task HumveeSmashesTableUnlessGridProtected(bool protectedGrid)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var buckle = server.System<SharedBuckleSystem>();
+        var timing = server.ResolveDependency<IGameTiming>();
+        var map = await pair.CreateTestMap();
+
+        EntityUid humvee = default;
+        EntityUid driver = default;
+        EntityUid table = default;
+
+        await server.WaitPost(() =>
+        {
+            PrepareFloor(entMan, map);
+            if (protectedGrid)
+                entMan.EnsureComponent<ProtectedGridComponent>(map.Grid).PreventExplosions = true;
+
+            humvee = entMan.SpawnEntity("LuaMVehicleHumvee", new EntityCoordinates(map.Grid, Vector2.Zero));
+            driver = Seat(entMan, buckle, humvee, 0);
+            table = entMan.SpawnEntity("Table", new EntityCoordinates(map.Grid, new Vector2(0.5f, -2.5f)));
+
+            var mover = entMan.GetComponent<GridVehicleMoverComponent>(humvee);
+            mover.SpeedLimit = 2f / mover.MaxSpeed;
+            StartEngine(entMan, timing, humvee);
+        });
+
+        await pair.RunTicksSync(2);
+        await server.WaitPost(() => entMan.GetComponent<InputMoverComponent>(driver).HeldMoveButtons = MoveButtons.Up);
+        await pair.RunTicksSync(timing.TickRate * 3);
+
+        await server.WaitAssertion(() =>
+        {
+            var y = entMan.GetComponent<TransformComponent>(humvee).LocalPosition.Y;
+            if (protectedGrid)
+            {
+                Assert.That(entMan.EntityExists(table), Is.True, "a protected grid keeps its table");
+                Assert.That(y, Is.GreaterThan(-1.5f), $"the humvee stopped at the table (y {y:0.00})");
+            }
+            else
+            {
+                Assert.That(entMan.EntityExists(table), Is.False, "the table rule smashed the table");
+                Assert.That(y, Is.LessThan(-3f), $"the humvee drove on through (y {y:0.00})");
+            }
+
+            entMan.DeleteEntity(humvee);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task HumveeSmashesLooseClosetAndKeepsWhoIsInside()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var buckle = server.System<SharedBuckleSystem>();
+        var storage = server.System<SharedEntityStorageSystem>();
+        var timing = server.ResolveDependency<IGameTiming>();
+        var map = await pair.CreateTestMap();
+
+        EntityUid humvee = default;
+        EntityUid driver = default;
+        EntityUid closet = default;
+        EntityUid hidden = default;
+
+        await server.WaitPost(() =>
+        {
+            PrepareFloor(entMan, map);
+            humvee = entMan.SpawnEntity("LuaMVehicleHumvee", new EntityCoordinates(map.Grid, Vector2.Zero));
+            driver = Seat(entMan, buckle, humvee, 0);
+            closet = entMan.SpawnEntity("ClosetTool", new EntityCoordinates(map.Grid, new Vector2(0.5f, -2.5f)));
+            hidden = entMan.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, new Vector2(0.5f, -2.5f)));
+            Assert.That(storage.Insert(hidden, closet), Is.True);
+            Assert.That(entMan.GetComponent<TransformComponent>(closet).Anchored, Is.False);
+
+            var mover = entMan.GetComponent<GridVehicleMoverComponent>(humvee);
+            mover.SpeedLimit = 2f / mover.MaxSpeed;
+            StartEngine(entMan, timing, humvee);
+        });
+
+        await pair.RunTicksSync(2);
+        await server.WaitPost(() => entMan.GetComponent<InputMoverComponent>(driver).HeldMoveButtons = MoveButtons.Up);
+        await pair.RunTicksSync(timing.TickRate * 3);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entMan.EntityExists(closet), Is.False, "the closet rule smashed the loose closet");
+            Assert.That(entMan.EntityExists(hidden), Is.True, "whoever hid inside fell out instead of being deleted");
+            entMan.DeleteEntity(humvee);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task RammedVehicleSlidesAwayAndSettles()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var timing = server.ResolveDependency<IGameTiming>();
+        var map = await pair.CreateTestMap();
+
+        EntityUid rammer = default;
+        EntityUid struck = default;
+
+        await server.WaitPost(() =>
+        {
+            PrepareFloor(entMan, map);
+            rammer = entMan.SpawnEntity("LuaMVehicleHumvee", new EntityCoordinates(map.Grid, Vector2.Zero));
+            struck = entMan.SpawnEntity("LuaMVehicleHumvee", new EntityCoordinates(map.Grid, new Vector2(0f, -4f)));
+            entMan.GetComponent<GridVehicleMoverComponent>(rammer).CurrentSpeed = 8f;
+        });
+
+        await pair.RunTicksSync(30);
+
+        await server.WaitAssertion(() =>
+        {
+            var y = entMan.GetComponent<TransformComponent>(struck).LocalPosition.Y;
+            Assert.That(y, Is.LessThan(-4.5f), $"the struck humvee was knocked away (y {y:0.00})");
+        });
+
+        await pair.RunTicksSync(timing.TickRate * 5);
+
+        await server.WaitAssertion(() =>
+        {
+            foreach (var uid in new[] { rammer, struck })
+            {
+                var mover = entMan.GetComponent<GridVehicleMoverComponent>(uid);
+                Assert.That(mover.ImpactVelocity, Is.EqualTo(Vector2.Zero), "the knock-back dies out");
+                Assert.That(mover.ImpactSpinDegrees, Is.EqualTo(0f), "the spin dies out");
+            }
+
+            entMan.DeleteEntity(rammer);
+            entMan.DeleteEntity(struck);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task CrewLocksDoorsAndThrowsOutOccupants()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entMan = server.ResolveDependency<IEntityManager>();
+        var buckle = server.System<SharedBuckleSystem>();
+        var verbs = server.System<SharedVerbSystem>();
+        var actions = server.System<SharedActionsSystem>();
+        var loc = server.ResolveDependency<ILocalizationManager>();
+        var mobState = server.System<MobStateSystem>();
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            PrepareFloor(entMan, map);
+            var coords = new EntityCoordinates(map.Grid, Vector2.Zero);
+            var humvee = entMan.SpawnEntity("LuaMVehicleHumvee", coords);
+            var driver = Seat(entMan, buckle, humvee, 0);
+            var passenger = Seat(entMan, buckle, humvee, 1);
+            var gunner = Seat(entMan, buckle, humvee, 4);
+            var seats = entMan.GetComponent<VehicleSeatsComponent>(humvee);
+
+            foreach (var bike in new[] { "VehicleLuaMMotorcycle", "VehicleLuaMATV", "VehicleLuaMHoverbike" })
+            {
+                var open = entMan.SpawnEntity(bike, coords);
+                Assert.That(entMan.GetComponent<VehicleSeatsComponent>(open).Lockable, Is.False, $"{bike} has no doors to lock");
+                entMan.DeleteEntity(open);
+            }
+
+            Verb EjectVerb(EntityUid user, EntityUid target)
+            {
+                var text = loc.GetString("luam-vehicle-verb-eject", ("target", Identity.Entity(target, entMan)));
+                return verbs.GetLocalVerbs(target, user, typeof(AlternativeVerb)).FirstOrDefault(v => v.Text == text);
+            }
+
+            foreach (var crew in new[] { driver, gunner })
+            {
+                Assert.That(actions.GetActions(crew).Any(a => a.Comp is InstantActionComponent { Event: VehicleLockActionEvent }),
+                    "driver and gunner get the door lock");
+            }
+
+            Assert.That(actions.GetActions(passenger).Any(a => a.Comp is InstantActionComponent { Event: VehicleLockActionEvent }), Is.False);
+
+            entMan.EventBus.RaiseLocalEvent(humvee, new VehicleLockActionEvent { Performer = gunner });
+            Assert.That(seats.Locked, Is.True);
+
+            var outsider = entMan.SpawnEntity("MobHuman", coords);
+            Assert.That(buckle.TryBuckle(outsider, outsider, humvee), Is.False, "nobody gets into a locked vehicle");
+
+            Assert.That(EjectVerb(passenger, driver), Is.Null, "a passenger throws nobody out");
+            Assert.That(EjectVerb(gunner, driver), Is.Null, "the gunner cannot throw the driver out");
+
+            var ejectPassenger = EjectVerb(gunner, passenger);
+            Assert.That(ejectPassenger, Is.Not.Null);
+            ejectPassenger.Act();
+            Assert.That(entMan.GetComponent<BuckleComponent>(passenger).Buckled, Is.False);
+            Assert.That(buckle.TryBuckle(passenger, passenger, humvee), Is.False, "the thrown out cannot get back in");
+
+            var ejectGunner = EjectVerb(driver, gunner);
+            Assert.That(ejectGunner, Is.Not.Null, "the driver can throw the gunner out");
+            ejectGunner.Act();
+            Assert.That(entMan.GetComponent<BuckleComponent>(gunner).Buckled, Is.False);
+
+            entMan.EventBus.RaiseLocalEvent(humvee, new VehicleLockActionEvent { Performer = driver });
+            Assert.That(seats.Locked, Is.False);
+            Assert.That(buckle.TryBuckle(outsider, outsider, humvee), Is.True, "unlocked doors let people in again");
+
+            var newGunner = Seat(entMan, buckle, humvee, 4);
+            entMan.EventBus.RaiseLocalEvent(humvee, new VehicleLockActionEvent { Performer = driver });
+            mobState.ChangeMobState(driver, MobState.Dead);
+            Assert.That(seats.Locked, Is.True, "the gunner still holds the lock after the driver dies");
+
+            buckle.Unbuckle((newGunner, null), newGunner);
+            Assert.That(seats.Locked, Is.False, "the doors open once no able crew is left");
+
             entMan.DeleteEntity(humvee);
         });
 

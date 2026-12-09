@@ -40,6 +40,7 @@
         layer:
         - MachineLayer
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashCyrexa # LuaM
     damageModifier: 2
     projectileSpeed: 600 # LuaM: 380 > 600
     minAngle: 0
@@ -178,7 +179,7 @@
     selectedMode: FullAuto
     availableModes: FullAuto
     shootThermalSignature: 12000000
-    muzzleFlash: MuzzleFlashEffect120mmAK820
+    muzzleFlash: LuaMMuzzleFlashAK800 # LuaM
     soundGunshot:
       collection: 120mmAutocannonAK820
     soundEmpty:
@@ -236,7 +237,7 @@
     sprite: _Mono/Objects/ShuttleWeapons/ak800.rsi
   - type: Gun
     fireRate: 1.75
-    muzzleFlash: MuzzleFlashEffect120mmAK800
+    muzzleFlash: LuaMMuzzleFlashAK800 # LuaM
   - type: ShipGunClass
     shipClass: Heavy
   # LuaM-start: mounted on a hardpoint like the AK820; only the superheavy universal hardpoint exists
@@ -288,6 +289,7 @@
         layer:
         - MachineLayer
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashBofors # LuaM
     projectileSpeed: 700 # LuaM: 550 > 700
     minAngle: 0
     maxAngle: 1
@@ -382,6 +384,7 @@
         layer:
         - MachineLayer
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashHades # LuaM
     projectileSpeed: 700 # LuaM: 550 > 700
     minAngle: 0
     maxAngle: 0
@@ -484,6 +487,7 @@
         layer:
         - MachineLayer
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashR300 # LuaM
     projectileSpeed: 350 # LuaM: 150 > 350
     minAngle: 0
     maxAngle: 0
@@ -674,6 +678,7 @@
         layer:
         - MachineLayer
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashLongbow # LuaM
     projectileSpeed: 450 # LuaM: 290 > 450
     minAngle: 0
     maxAngle: 7

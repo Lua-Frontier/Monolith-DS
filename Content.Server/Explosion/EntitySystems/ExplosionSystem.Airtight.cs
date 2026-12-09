@@ -262,7 +262,7 @@ public sealed partial class ExplosionSystem
             }
 
             var toleranceValue = damagePerIntensity > 0
-                ? (float) ((totalDamageTarget - damageable.TotalDamage) / damagePerIntensity)
+                ? MathF.Max(0f, (float) ((totalDamageTarget - damageable.TotalDamage) / damagePerIntensity)) // LuaM
                 : ToleranceValues.Invulnerable;
 
             explosionTolerance[index] = toleranceValue;

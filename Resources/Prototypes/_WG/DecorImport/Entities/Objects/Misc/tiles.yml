@@ -441,7 +441,7 @@
 
 - type: entity
   parent: FloorTileItemBase
-  id: FloorTileItemVoreFloorWoodHardwood
+  id: FloorTileItemFloorWoodHardwood
   components:
   - type: Sprite
     state: wood
@@ -450,9 +450,9 @@
   - type: FloorTile
     outputs:
       - Plating
-      - VoreFloorWoodHardwood
+      - FloorWoodHardwood
   - type: Stack
-    stackType: FloorTileVoreFloorWoodHardwood
+    stackType: FloorTileFloorWoodHardwood
 
 - type: entity
   parent: FloorTileItemBase

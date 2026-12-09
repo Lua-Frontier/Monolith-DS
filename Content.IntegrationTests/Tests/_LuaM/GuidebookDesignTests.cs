@@ -18,6 +18,8 @@ namespace Content.IntegrationTests.Tests._LuaM;
 [TestFixture]
 public sealed class GuidebookDesignTests
 {
+    private static readonly EntProtoId Scalpel = "Scalpel";
+
     [Test]
     public void ParameterFormattingKeepsValuesAndExplainsComparisonColors()
     {
@@ -82,7 +84,7 @@ public sealed class GuidebookDesignTests
             var before = entities.EntityCount;
             using var illustration = new GuideTexture();
             Assert.That(illustration.TryParseTag(new() { ["Entity"] = "Scalpel", ["Caption"] = "auto" }, out _), Is.True);
-            Assert.That(illustration.Children.OfType<RichTextLabel>().Single().GetMessage(), Is.EqualTo(prototypes.Index<EntityPrototype>("Scalpel").Name));
+            Assert.That(illustration.Children.OfType<RichTextLabel>().Single().GetMessage(), Is.EqualTo(prototypes.Index(Scalpel).Name));
             Assert.That(entities.EntityCount, Is.EqualTo(before), "Static icons must not leave a live preview entity.");
 
             using var caption = new GuideCaption();

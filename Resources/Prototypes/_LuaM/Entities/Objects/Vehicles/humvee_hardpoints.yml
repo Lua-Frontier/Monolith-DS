@@ -201,7 +201,7 @@
     hardpointType: RoofAttachment
     family: Humvee
     visualState: overlight_0
-    spotlightRadiusMultiplier: 2
+    spotlightRadiusMultiplier: 1.5
 
 - type: entity
   parent: LuaMHumveeHardpointBase
@@ -328,3 +328,15 @@
     useDelay: 0.5
     icon: { sprite: _LuaM/Structures/Vehicles/Humvee/hardpoints.rsi, state: humveecannon }
     event: !type:VehicleSwitchWeaponActionEvent
+
+- type: entity
+  id: ActionLuaMVehicleLock
+  name: Lock doors
+  description: Lock or unlock the vehicle doors. Nobody can get in while they are locked, but anyone can still get out.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    useDelay: 1
+    icon: { sprite: Interface/Actions/actions_ai.rsi, state: unbolt_door }
+    iconOn: { sprite: Interface/Actions/actions_ai.rsi, state: bolt_door }
+    event: !type:VehicleLockActionEvent

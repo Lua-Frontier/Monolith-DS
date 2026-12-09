@@ -126,24 +126,25 @@ public sealed partial class ShipyardSystem
             && Transform(dockUid.Value).GridUid is { } targetGrid
             && HasComp<StationDataComponent>(stationUid))
         {
-            if (TryAddShuttle(shuttlePath, out var shuttleGrid))
+            if (!TryAddShuttle(shuttlePath, out var shuttleGrid))
+                return false;
+
+            var config = HasComp<ShuttleComponent>(shuttleGrid)
+                ? _docking.GetDockingConfigForGridDock(shuttleGrid.Value, targetGrid, dockUid.Value, dockType: dockComp.DockType)
+                : null;
+
+            if (config != null)
             {
-                var config = HasComp<ShuttleComponent>(shuttleGrid)
-                    ? _docking.GetDockingConfigForGridDock(shuttleGrid.Value, targetGrid, dockUid.Value, dockType: dockComp.DockType)
-                    : null;
-
-                if (config != null)
-                {
-                    _sawmill.Info($"Shuttle {shuttlePath} was purchased at {ToPrettyString(stationUid)} and docked to {ToPrettyString(dockUid.Value)}");
-                    var ev = new ShipBoughtEvent();
-                    RaiseLocalEvent(shuttleGrid.Value, ev);
-                    _shuttle.FTLDock((shuttleGrid.Value, Transform(shuttleGrid.Value)), config);
-                    shuttleEntityUid = shuttleGrid;
-                    return true;
-                }
-
-                QueueDel(shuttleGrid);
+                _sawmill.Info($"Shuttle {shuttlePath} was purchased at {ToPrettyString(stationUid)} and docked to {ToPrettyString(dockUid.Value)}");
+                var ev = new ShipBoughtEvent();
+                RaiseLocalEvent(shuttleGrid.Value, ev);
+                _shuttle.FTLDock((shuttleGrid.Value, Transform(shuttleGrid.Value)), config);
+                shuttleEntityUid = shuttleGrid;
+                return true;
             }
+
+            // -- Не влез в выбранный порт: стыкуем уже загруженный грид, а не грузим корабль второй раз
+            return TryPurchaseLoadedShuttle(stationUid, shuttlePath, shuttleGrid.Value, out shuttleEntityUid);
         }
 
         return TryPurchaseShuttle(stationUid, shuttlePath, out shuttleEntityUid);

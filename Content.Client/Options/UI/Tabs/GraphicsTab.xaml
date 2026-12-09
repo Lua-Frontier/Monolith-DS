@@ -26,6 +26,55 @@
                 <ui:OptionSlider Name="AmbientSpaceDensitySlider" Title="{Loc 'ui-options-ambient-space-density'}" />
                 <!-- Lua end -->
                 <ui:OptionDropDown Name="DropDownParticleQuality" Title="{Loc 'ui-options-particle-quality-label'}" /> <!-- LuaM: explosions and effects -->
+                <!-- LuaM-start: post effects -->
+                <Label Text="{Loc 'ui-options-luam-effects-label'}" StyleClasses="LabelKeyText"/>
+                <CheckBox Name="GlowCheckBox"
+                          Text="{Loc 'ui-options-luam-glow'}"
+                          ToolTip="{Loc 'ui-options-luam-glow-tooltip'}" />
+                <ui:OptionSlider Name="GlowIntensitySlider" Title="{Loc 'ui-options-luam-glow-intensity'}" />
+                <CheckBox Name="GlowStreaksCheckBox"
+                          Text="{Loc 'ui-options-luam-glow-streaks'}"
+                          ToolTip="{Loc 'ui-options-luam-glow-streaks-tooltip'}" />
+                <CheckBox Name="HeatHazeCheckBox"
+                          Text="{Loc 'ui-options-luam-heat-haze'}"
+                          ToolTip="{Loc 'ui-options-luam-heat-haze-tooltip'}" />
+                <CheckBox Name="ShockwavesCheckBox"
+                          Text="{Loc 'ui-options-luam-shockwaves'}"
+                          ToolTip="{Loc 'ui-options-luam-shockwaves-tooltip'}" />
+                <CheckBox Name="ProjectileTrailsCheckBox"
+                          Text="{Loc 'ui-options-luam-projectile-trails'}"
+                          ToolTip="{Loc 'ui-options-luam-projectile-trails-tooltip'}" />
+                <CheckBox Name="SpeedBlurCheckBox"
+                          Text="{Loc 'ui-options-luam-speed-blur'}"
+                          ToolTip="{Loc 'ui-options-luam-speed-blur-tooltip'}" />
+                <CheckBox Name="DamageAberrationCheckBox"
+                          Text="{Loc 'ui-options-luam-damage-aberration'}"
+                          ToolTip="{Loc 'ui-options-luam-damage-aberration-tooltip'}" />
+                <CheckBox Name="FilmGrainCheckBox"
+                          Text="{Loc 'ui-options-luam-film-grain'}"
+                          ToolTip="{Loc 'ui-options-luam-film-grain-tooltip'}" />
+                <CheckBox Name="DustMotesCheckBox"
+                          Text="{Loc 'ui-options-luam-dust-motes'}"
+                          ToolTip="{Loc 'ui-options-luam-dust-motes-tooltip'}" />
+                <CheckBox Name="EntityShadowsCheckBox"
+                          Text="{Loc 'ui-options-luam-entity-shadows'}"
+                          ToolTip="{Loc 'ui-options-luam-entity-shadows-tooltip'}" />
+                <CheckBox Name="BloodEffectsCheckBox"
+                          Text="{Loc 'ui-options-luam-blood-effects'}"
+                          ToolTip="{Loc 'ui-options-luam-blood-effects-tooltip'}" />
+                <CheckBox Name="LaserEffectsCheckBox"
+                          Text="{Loc 'ui-options-luam-laser-effects'}"
+                          ToolTip="{Loc 'ui-options-luam-laser-effects-tooltip'}" />
+                <CheckBox Name="ThrusterEffectsCheckBox"
+                          Text="{Loc 'ui-options-luam-thruster-effects'}"
+                          ToolTip="{Loc 'ui-options-luam-thruster-effects-tooltip'}" />
+                <CheckBox Name="HitFlashCheckBox"
+                          Text="{Loc 'ui-options-luam-hit-flash'}"
+                          ToolTip="{Loc 'ui-options-luam-hit-flash-tooltip'}" />
+                <CheckBox Name="ShaderFireCheckBox"
+                          Text="{Loc 'ui-options-luam-shader-fire'}"
+                          ToolTip="{Loc 'ui-options-luam-shader-fire-tooltip'}" />
+                <!-- LuaM-end -->
 
                 <!-- Interface -->
                 <Label Text="{Loc 'ui-options-interface-label'}" StyleClasses="LabelKeyText"/>

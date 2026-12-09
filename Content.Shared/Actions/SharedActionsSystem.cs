@@ -663,7 +663,9 @@ public abstract partial class SharedActionsSystem : EntitySystem
             if (!action.RaiseOnUser && action.Container != null && !HasComp<MindComponent>(action.Container))
                 target = action.Container.Value;
 
+            #pragma warning disable CS0618 // LuaM
             if (action.RaiseOnAction)
+            #pragma warning restore CS0618 // LuaM
                 target = actionId;
 
             RaiseLocalEvent(target, (object) actionEvent, broadcast: true);

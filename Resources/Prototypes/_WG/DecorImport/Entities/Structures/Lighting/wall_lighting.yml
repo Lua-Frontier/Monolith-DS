@@ -54,7 +54,7 @@
 
 - type: entity
   parent: PoweredSmallLight
-  id: VoreLightSmallFairylights
+  id: LightSmallFairylights
   suffix: fairylights
   components:
   - type: Sprite

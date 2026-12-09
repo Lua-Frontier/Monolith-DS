@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.CCVar; // LuaM
 using System.Numerics;
 using Content.Shared._WG.LandingGuide; // WOLFGATE(LandingGuide)
 using Content.Client.Stylesheets;
@@ -180,6 +181,11 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.ZoomIn);
             AddButton(ContentKeyFunctions.ZoomOut);
             AddButton(ContentKeyFunctions.ResetZoom);
+            AddCheckBox("ui-options-mouse-wheel-zoom", _cfg.GetCVar(LuaMCVars.MouseWheelZoom), args =>
+            {
+                _cfg.SetCVar(LuaMCVars.MouseWheelZoom, args.Pressed);
+                _cfg.SaveToFile();
+            }); // LuaM
             AddButton(ContentKeyFunctions.ToggleFocus); // Mono
 
             AddHeader("ui-options-header-interaction-basic");

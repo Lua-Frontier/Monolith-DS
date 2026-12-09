@@ -24,6 +24,7 @@
     range: 700
   - type: GunSignalControl
   - type: Gun
+    muzzleFlash: LuaMMuzzleFlashFlare # LuaM
     fireRate: 3
     recoil: 1
     projectileSpeed: 75

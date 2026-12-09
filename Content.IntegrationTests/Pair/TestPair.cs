@@ -132,6 +132,7 @@ public sealed partial class TestPair : RobustIntegrationTest.TestPair
             var entSysMan = IoCManager.Resolve<IEntitySystemManager>();
             entSysMan.LoadExtraSystemType<DeviceNetworkTestSystem>();
             entSysMan.LoadExtraSystemType<TestDestructibleListenerSystem>();
+            entSysMan.LoadExtraSystemType<Content.IntegrationTests.Tests._LuaM.PlanetRadioTestSystem>(); // LuaM
         };
         return opts;
     }

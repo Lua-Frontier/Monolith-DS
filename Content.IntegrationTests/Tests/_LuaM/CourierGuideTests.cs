@@ -24,6 +24,11 @@ namespace Content.IntegrationTests.Tests._LuaM;
 [TestFixture]
 public sealed class CourierGuideTests
 {
+    private static readonly ProtoId<JobPrototype> Courier = "DeliveryCourier";
+    private static readonly ProtoId<GuideEntryPrototype> ActivitiesGuide = "ColossusActivities";
+    private static readonly ProtoId<GuideEntryPrototype> CourierGuide = "ColossusCourier";
+    private static readonly ProtoId<GuideEntryPrototype> JobsGuide = "Jobs";
+
     private static IEnumerable<Control> Descendants(Control root)
     {
         yield return root;
@@ -43,12 +48,12 @@ public sealed class CourierGuideTests
             var parser = pair.Client.ResolveDependency<DocumentParsingManager>();
             var entities = pair.Client.ResolveDependency<IEntityManager>();
             var root = pair.Client.ResolveDependency<IUserInterfaceManager>().RootControl;
-            Assert.That(prototypes.Index<JobPrototype>("DeliveryCourier").Guides!.First().ToString(), Is.EqualTo("Caelestinus"));
-            Assert.That(prototypes.Index<GuideEntryPrototype>("ColossusActivities").Children.Select(c => c.ToString()), Does.Contain("ColossusCourier"));
-            using (var reader = resources.ContentFileReadText(prototypes.Index<GuideEntryPrototype>("ColossusCourier").Text))
+            Assert.That(prototypes.Index(Courier).Guides!.First().ToString(), Is.EqualTo("Caelestinus"));
+            Assert.That(prototypes.Index(ActivitiesGuide).Children.Select(c => c.ToString()), Does.Contain("ColossusCourier"));
+            using (var reader = resources.ContentFileReadText(prototypes.Index(CourierGuide).Text))
             using (var document = new Document())
                 Assert.That(parser.TryAddMarkup(document, reader.ReadToEnd()), Is.True);
-            using (var reader = resources.ContentFileReadText(prototypes.Index<GuideEntryPrototype>("Jobs").Text))
+            using (var reader = resources.ContentFileReadText(prototypes.Index(JobsGuide).Text))
             {
                 var hub = reader.ReadToEnd();
                 Assert.That(hub, Does.Contain("ColossusCourier").And.Not.Contain("30% первых"));

@@ -1,0 +1,19 @@
+- type: entity
+  id: WGFleshTree
+  parent: WGFleshTreeBase
+  components:
+  - type: RandomSprite
+    available:
+    - tree:
+        tree01: ""
+        tree02: ""
+        tree03: ""
+        tree04: ""
+        tree05: ""
+        tree06: ""
+        tree07: ""
+        tree08: ""
+        tree09: ""
+        tree10: ""
+        tree11: ""
+        tree12: ""

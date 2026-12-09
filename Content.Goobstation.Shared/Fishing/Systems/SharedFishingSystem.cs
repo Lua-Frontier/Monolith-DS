@@ -15,6 +15,7 @@ using Robust.Shared.Timing;
 using Content.Shared.Actions;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Goobstation.Shared.Fishing.Systems;
 
@@ -331,7 +332,7 @@ public abstract partial class SharedFishingSystem : EntitySystem
             var rand = new Random((int) Timing.CurTick.Value); // evil random prediction hack
 
             // Calculate throw direction
-            var direction = (playerCoords.Position - targetCoords.Position) * rand.NextFloat(0.2f, 0.85f);
+            var direction = (playerCoords.Position - targetCoords.Position) * SeededRandom.NextFloat(rand, 0.2f, 0.85f); // LuaM
 
             // Yeet
             Throwing.TryThrow(attachedEnt, direction, 4f, player);

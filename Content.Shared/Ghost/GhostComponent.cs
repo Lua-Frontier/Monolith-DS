@@ -60,7 +60,6 @@ public sealed partial class GhostComponent : Component
         {
             if (_canGhostInteract == value) return;
             _canGhostInteract = value;
-            Dirty();
         }
     }
 
@@ -79,7 +78,6 @@ public sealed partial class GhostComponent : Component
         {
             if (_canReturnToBody == value) return;
             _canReturnToBody = value;
-            Dirty();
         }
     }
 

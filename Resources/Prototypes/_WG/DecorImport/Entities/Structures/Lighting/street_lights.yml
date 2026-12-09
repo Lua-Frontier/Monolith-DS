@@ -62,7 +62,7 @@
 
 - type: entity
   parent: PoweredLightPostSmall
-  id: VoreLightLamppost
+  id: LightLamppost
   suffix: lamppost
   components:
   - type: Sprite
@@ -72,22 +72,22 @@
     overrideDir: South
 
 - type: entity
-  parent: VoreLightLamppost
-  id: VoreLightLamppost2
+  parent: LightLamppost
+  id: LightLamppost2
   components:
   - type: Sprite
     overrideDir: North
 
 - type: entity
-  parent: VoreLightLamppost
-  id: VoreLightLamppost3
+  parent: LightLamppost
+  id: LightLamppost3
   components:
   - type: Sprite
     overrideDir: East
 
 - type: entity
-  parent: VoreLightLamppost
-  id: VoreLightLamppost4
+  parent: LightLamppost
+  id: LightLamppost4
   components:
   - type: Sprite
     overrideDir: West

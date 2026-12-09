@@ -29,13 +29,17 @@ public abstract partial class DevicePortPrototype
 
 [Prototype]
 [Serializable, NetSerializable]
+#pragma warning disable RA0037, RA0038 // LuaM
 public sealed partial class SinkPortPrototype : DevicePortPrototype, IPrototype
+#pragma warning restore RA0037, RA0038 // LuaM
 {
 }
 
 [Prototype]
 [Serializable, NetSerializable]
+#pragma warning disable RA0037, RA0038 // LuaM
 public sealed partial class SourcePortPrototype : DevicePortPrototype, IPrototype
+#pragma warning restore RA0037, RA0038 // LuaM
 {
     /// <summary>
     ///     This is a set of sink ports that this source port will attempt to link to when using the

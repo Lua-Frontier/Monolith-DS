@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Server.Parallax;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
+using Content.Shared._LuaM.Vehicles.Components; // LuaM
 using Content.Shared._WG.LandingGuide;
 using Content.Shared._WG.Planets;
 using Content.Shared.Shuttles.Components;
@@ -107,8 +108,112 @@ public sealed partial class CEZLevelsSystem
         _wgLandingBiome.ReserveTiles(ground, new Box2(min, min + new Vector2(ground.Comp.TileSize)), reserved, mapGrid: ground.Comp);
         if (reportImpact)
             _wgFlight.GroundObstacleImpact(hull, _transform.GetWorldPosition(obstacle));
+        LuaMDropCrushed(hull, obstacle); // LuaM
         _wgDestructible.BreakEntity(obstacle);
         if (!TerminatingOrDeleted(obstacle))
             QueueDel(obstacle);
     }
+
+    // LuaM-start
+    /// <summary>How far, in half-metre steps, a crushed obstacle's drop is carried out from under a hull.</summary>
+    private const int LuaMDropSearchSteps = 64;
+
+    /// <summary>Half the side, in metres, of a crushable thing's box: a tree whose box reaches under the hull goes.</summary>
+    private const float LuaMCrushHalfExtent = 0.35f;
+
+    /// <summary>
+    /// Breaks the crushable things, such as trees, a hull is about to set down on, anchored or loose, before it arrives:
+    /// a loose tree left under it was picked up by the hull's grid and flown off with it. Their logs land beside it.
+    /// </summary>
+    private void LuaMCrushUnder(EntityUid hull, EntityUid destination)
+    {
+        if (!TryComp<MapGridComponent>(hull, out var hullGrid) || !TryComp<MapComponent>(destination, out var map))
+            return;
+
+        var bounds = _transform.GetWorldMatrix(hull).TransformBox(hullGrid.LocalAABB).Enlarged(LuaMCrushHalfExtent);
+        var found = new HashSet<Entity<VehicleCrushableComponent>>();
+        _luamDebrisLookup.GetEntitiesIntersecting(map.MapId, bounds, found,
+            LookupFlags.Static | LookupFlags.Dynamic | LookupFlags.Sundries);
+
+        foreach (var obstacle in found)
+        {
+            if (TerminatingOrDeleted(obstacle) || HasComp<FTLSmashImmuneComponent>(obstacle))
+                continue;
+
+            var xform = Transform(obstacle);
+            var pos = _transform.GetWorldPosition(xform);
+            if (xform.GridUid == hull || !LuaMBoxOverHull(hull, hullGrid, pos))
+                continue;
+
+            if (xform.GridUid is { } ground && TryComp<MapGridComponent>(ground, out var groundGrid))
+            {
+                WgBreakLandingObstacle(hull, (ground, groundGrid), obstacle, false);
+                continue;
+            }
+
+            LuaMDropCrushed(hull, obstacle);
+            _wgDestructible.BreakEntity(obstacle);
+            if (!TerminatingOrDeleted(obstacle))
+                QueueDel(obstacle);
+        }
+    }
+
+    private bool LuaMBoxOverHull(EntityUid hull, MapGridComponent grid, Vector2 centre)
+    {
+        if (LuaMOverHull(hull, grid, centre))
+            return true;
+
+        for (var x = -1; x <= 1; x += 2)
+        for (var y = -1; y <= 1; y += 2)
+        {
+            if (LuaMOverHull(hull, grid, centre + new Vector2(x, y) * LuaMCrushHalfExtent))
+                return true;
+        }
+
+        return false;
+    }
+
+    private bool LuaMOverHull(EntityUid hull, MapGridComponent grid, Vector2 world)
+    {
+        return _map.TryGetTileRef(hull, grid, _map.WorldToTile(hull, grid, world), out var tile) && !tile.Tile.IsEmpty;
+    }
+
+    /// <summary>
+    /// Leaves what a crushed obstacle drops (a tree's logs) on the ground beside the hull, never on a deck: the hull's
+    /// own, which may not have arrived over it yet, or another grid's.
+    /// </summary>
+    private void LuaMDropCrushed(EntityUid hull, EntityUid obstacle)
+    {
+        if (!TryComp<VehicleCrushableComponent>(obstacle, out var crushable) || crushable.Drop is not { } drop
+            || !TryComp<MapGridComponent>(hull, out var hullGrid))
+            return;
+
+        var at = _transform.GetMapCoordinates(obstacle);
+        var away = at.Position - _transform.GetWorldMatrix(hull).TransformBox(hullGrid.LocalAABB).Center;
+        away = away.LengthSquared() > 0.0001f ? Vector2.Normalize(away) * 0.5f : new Vector2(0.5f, 0f);
+
+        var steps = 0;
+        while (OnDeck(at) && steps++ < LuaMDropSearchSteps)
+        {
+            at = at.Offset(away);
+        }
+
+        if (OnDeck(at))
+            return;
+
+        Spawn(drop, at.Offset(away));
+
+        bool OnDeck(MapCoordinates point)
+        {
+            return LuaMOverHull(hull, hullGrid, point.Position) || LuaMOnDeck(point);
+        }
+    }
+
+    /// <summary>Whether a point lies on some grid standing over the map's own ground: a hull's deck.</summary>
+    private bool LuaMOnDeck(MapCoordinates at)
+    {
+        var map = _map.GetMapOrInvalid(at.MapId);
+        return _map.TryFindGridAt(map, at.Position, out var grid, out _) && grid != map;
+    }
+    // LuaM-end
 }

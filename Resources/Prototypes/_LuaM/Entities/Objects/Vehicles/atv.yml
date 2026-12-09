@@ -58,6 +58,7 @@
     driftMinSpeed: 9
     driftGripDegrees: 150
   - type: VehicleSeats
+    lockable: false
     seats:
     - Driver
     - Passenger

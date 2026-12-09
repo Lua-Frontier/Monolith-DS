@@ -7,6 +7,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
 using System.Linq; // Frontier
+using Content.Shared._LuaM.Rng; // LuaM
 
 namespace Content.Shared.Salvage;
 
@@ -133,7 +134,7 @@ public abstract partial class SharedSalvageSystem : EntitySystem
 
         var time = GetMod<SalvageTimeMod>(rand, ref rating);
         // Round the duration to nearest 15 seconds.
-        var exactDuration = MathHelper.Lerp(time.MinDuration, time.MaxDuration, rand.NextFloat());
+        var exactDuration = MathHelper.Lerp(time.MinDuration, time.MaxDuration, SeededRandom.NextFloat(rand)); // LuaM
         exactDuration = MathF.Round(exactDuration / 15f) * 15f;
         var duration = TimeSpan.FromSeconds(exactDuration);
 
@@ -150,7 +151,7 @@ public abstract partial class SharedSalvageSystem : EntitySystem
     {
         var mods = _proto.EnumeratePrototypes<T>().ToList();
         mods.Sort((x, y) => string.Compare(x.ID, y.ID, StringComparison.Ordinal));
-        rand.Shuffle(mods);
+        SeededRandom.Shuffle(rand, mods); // LuaM
 
         foreach (var mod in mods)
         {
@@ -169,7 +170,7 @@ public abstract partial class SharedSalvageSystem : EntitySystem
     {
         var mods = _proto.EnumeratePrototypes<T>().ToList();
         mods.Sort((x, y) => string.Compare(x.ID, y.ID, StringComparison.Ordinal));
-        rand.Shuffle(mods);
+        SeededRandom.Shuffle(rand, mods); // LuaM
 
         foreach (var mod in mods)
         {

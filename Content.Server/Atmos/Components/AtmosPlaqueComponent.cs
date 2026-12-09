@@ -14,7 +14,9 @@ namespace Content.Server.Atmos.Components
             set
             {
                 Type = value;
+                #pragma warning disable CS0618 // LuaM
                 IoCManager.Resolve<IEntityManager>().System<AtmosPlaqueSystem>().UpdateSign(Owner, this);
+                #pragma warning restore CS0618 // LuaM
             }
         }
     }

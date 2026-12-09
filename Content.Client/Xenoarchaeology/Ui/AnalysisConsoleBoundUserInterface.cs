@@ -45,14 +45,6 @@ public sealed class AnalysisConsoleBoundUserInterface(EntityUid owner, Enum uiKe
     }
 
     /// <inheritdoc />
-    protected override void Dispose(bool disposing)
-    {
-        base.Dispose(disposing);
-
-        if (!disposing)
-            return;
-
-        _consoleMenu?.Orphan();
-    }
+    // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
 }
 

@@ -31,7 +31,7 @@ namespace Content.Server._LuaM.Stacks;
 /// ever holds one unit (the rest goes back where it was taken from), and a stack that has something done to it on
 /// the floor or in a bag first drops the rest into a separate pile.
 /// </remarks>
-public sealed class UnitStackSystem : EntitySystem
+public sealed partial class UnitStackSystem : EntitySystem
 {
     [Dependency] private BotanySystem _botany = default!;
     [Dependency] private PricingSystem _pricing = default!;

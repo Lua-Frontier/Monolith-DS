@@ -52,6 +52,7 @@
       West:
       - 1, 6
   - type: VehicleSeats
+    lockable: false
     seats:
     - Driver
     driverActions:
@@ -86,13 +87,13 @@
   - type: VehicleCrashEject
     minSpeed: 7
   - type: VehicleSpotlight
-    radius: 5
-    energy: 2
+    radius: 20
+    energy: 3.5
   - type: PointLight
     enabled: false
-    radius: 5
-    energy: 2
-    softness: 2
+    radius: 20
+    energy: 3.5
+    softness: 1
     lightMask: Cone
     autoRot: true
   - type: VehicleIntegrity

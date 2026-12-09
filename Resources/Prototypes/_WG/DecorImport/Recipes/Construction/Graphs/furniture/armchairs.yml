@@ -863,7 +863,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreChairComfyBeige
+  id: DecorBuildChairComfyBeige
   start: start
   graph:
   - node: start
@@ -874,7 +874,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreChairComfyBeige
+    entity: ChairComfyBeige
     edges:
     - to: start
       completed:
@@ -887,7 +887,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreChairComfyGreen
+  id: DecorBuildChairComfyGreen
   start: start
   graph:
   - node: start
@@ -898,7 +898,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreChairComfyGreen
+    entity: ChairComfyGreen
     edges:
     - to: start
       completed:
@@ -911,7 +911,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreChairComfyRed
+  id: DecorBuildChairComfyRed
   start: start
   graph:
   - node: start
@@ -922,31 +922,7 @@
         amount: 2
         doAfter: 2
   - node: built
-    entity: VoreChairComfyRed
-    edges:
-    - to: start
-      completed:
-      - !type:SpawnPrototype
-        prototype: SheetSteel1
-        amount: 2
-      - !type:DeleteEntity {}
-      steps:
-      - tool: Screwing
-        doAfter: 2
-
-- type: constructionGraph
-  id: DecorBuildVoreChairComfyTeal
-  start: start
-  graph:
-  - node: start
-    edges:
-    - to: built
-      steps:
-      - material: Steel
-        amount: 2
-        doAfter: 2
-  - node: built
-    entity: VoreChairComfyTeal
+    entity: ChairComfyRed
     edges:
     - to: start
       completed:
@@ -959,7 +935,31 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBayComfyGreen
+  id: DecorBuildChairComfyTeal
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: built
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 2
+  - node: built
+    entity: ChairComfyTeal
+    edges:
+    - to: start
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 2
+      - !type:DeleteEntity {}
+      steps:
+      - tool: Screwing
+        doAfter: 2
+
+- type: constructionGraph
+  id: DecorBuildBayComfyGreen
   start: start
   graph:
   - node: start
@@ -970,7 +970,7 @@
         amount: 3
         doAfter: 2
   - node: built
-    entity: VoreBayComfyGreen
+    entity: BayComfyGreen
     edges:
     - to: start
       completed:
@@ -983,7 +983,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBayComfyRed
+  id: DecorBuildBayComfyRed
   start: start
   graph:
   - node: start
@@ -994,7 +994,7 @@
         amount: 3
         doAfter: 2
   - node: built
-    entity: VoreBayComfyRed
+    entity: BayComfyRed
     edges:
     - to: start
       completed:
@@ -1007,7 +1007,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBayComfyTeal
+  id: DecorBuildBayComfyTeal
   start: start
   graph:
   - node: start
@@ -1018,7 +1018,7 @@
         amount: 3
         doAfter: 2
   - node: built
-    entity: VoreBayComfyTeal
+    entity: BayComfyTeal
     edges:
     - to: start
       completed:
@@ -1031,7 +1031,7 @@
         doAfter: 2
 
 - type: constructionGraph
-  id: DecorBuildVoreBayComfyYellow
+  id: DecorBuildBayComfyYellow
   start: start
   graph:
   - node: start
@@ -1042,7 +1042,7 @@
         amount: 3
         doAfter: 2
   - node: built
-    entity: VoreBayComfyYellow
+    entity: BayComfyYellow
     edges:
     - to: start
       completed:

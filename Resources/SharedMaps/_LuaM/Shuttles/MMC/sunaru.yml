@@ -2858,8 +2858,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 369
@@ -2871,8 +2869,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 370
@@ -2891,8 +2887,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 372
@@ -2904,8 +2898,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#0055CCFF'
   - uid: 373
@@ -2917,8 +2909,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#0055CCFF'
 - proto: GasVentScrubberAlt1
@@ -2932,8 +2922,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 375
@@ -2945,8 +2933,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 376
@@ -2958,8 +2944,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 377
@@ -2971,8 +2955,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 378
@@ -2984,8 +2966,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-      configurators:
-      - invalid
     - type: AtmosPipeColor
       color: '#FF0040FF'
   - uid: 379

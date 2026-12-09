@@ -22,7 +22,9 @@ public sealed partial class MonoTag : IMarkupTagHandler
     /// <inheritdoc/>
     public void PushDrawContext(MarkupNode node, MarkupDrawingContext context)
     {
+        #pragma warning disable CS0618 // LuaM
         var font = FontTag.CreateFont(context.Font, node, _resourceCache, _prototypeManager, MonoFont);
+        #pragma warning restore CS0618 // LuaM
         context.Font.Push(font);
     }
 

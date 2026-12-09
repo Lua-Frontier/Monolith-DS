@@ -576,12 +576,12 @@
 
 - type: entity
   parent: ChairBase
-  id: VoreChairComfyBeige
+  id: ChairComfyBeige
   suffix: beige
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/armchairs.rsi
-    state: comfychair_vore
+    state: comfychair
     snapCardinals: false
   - type: Destructible
     thresholds:
@@ -594,12 +594,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreChairComfyBeige
+    graph: DecorBuildChairComfyBeige
     node: built
 
 - type: entity
   parent: ChairBase
-  id: VoreChairComfyGreen
+  id: ChairComfyGreen
   suffix: green
   components:
   - type: Sprite
@@ -617,17 +617,17 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreChairComfyGreen
+    graph: DecorBuildChairComfyGreen
     node: built
 
 - type: entity
   parent: ChairBase
-  id: VoreChairComfyRed
+  id: ChairComfyRed
   suffix: red
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Furniture/armchairs.rsi
-    state: comfychair_vore_vore
+    state: comfychair_alt
     snapCardinals: false
   - type: Destructible
     thresholds:
@@ -640,12 +640,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreChairComfyRed
+    graph: DecorBuildChairComfyRed
     node: built
 
 - type: entity
   parent: ChairBase
-  id: VoreChairComfyTeal
+  id: ChairComfyTeal
   suffix: teal
   components:
   - type: Sprite
@@ -663,12 +663,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreChairComfyTeal
+    graph: DecorBuildChairComfyTeal
     node: built
 
 - type: entity
   parent: ChairBase
-  id: VoreBayComfyGreen
+  id: BayComfyGreen
   suffix: green
   components:
   - type: Sprite
@@ -686,12 +686,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreBayComfyGreen
+    graph: DecorBuildBayComfyGreen
     node: built
 
 - type: entity
   parent: ChairBase
-  id: VoreBayComfyRed
+  id: BayComfyRed
   suffix: red
   components:
   - type: Sprite
@@ -709,12 +709,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreBayComfyRed
+    graph: DecorBuildBayComfyRed
     node: built
 
 - type: entity
   parent: ChairBase
-  id: VoreBayComfyTeal
+  id: BayComfyTeal
   suffix: teal
   components:
   - type: Sprite
@@ -732,12 +732,12 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreBayComfyTeal
+    graph: DecorBuildBayComfyTeal
     node: built
 
 - type: entity
   parent: ChairBase
-  id: VoreBayComfyYellow
+  id: BayComfyYellow
   suffix: yellow
   components:
   - type: Sprite
@@ -755,7 +755,7 @@
   - type: StaticPrice
     price: 30.0
   - type: Construction
-    graph: DecorBuildVoreBayComfyYellow
+    graph: DecorBuildBayComfyYellow
     node: built
 
 - type: entity

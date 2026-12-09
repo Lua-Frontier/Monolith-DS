@@ -272,31 +272,6 @@
     closingSpriteState: base
 
 - type: entity
-  parent: DecorImportMaterialDoorBase
-  id: VoreAutoFleshDoor
-  components:
-  - type: Sprite
-    sprite: _WG/DecorImport/Structures/Doors/MaterialDoors/flesh_valve_vore.rsi
-    layers:
-    - state: flesh-closed
-      map: ["enum.DoorVisualLayers.Base"]
-  - type: Door
-    openSpriteState: flesh-open
-    closedSpriteState: flesh-closed
-    openingSpriteState: flesh-opening
-    closingSpriteState: flesh-closing
-    openingAnimationTime: 0.4
-    closingAnimationTime: 0.4
-    openTimeOne: 0.27
-    openTimeTwo: 0.13
-    closeTimeOne: 0.13
-    closeTimeTwo: 0.27
-    openSound:
-      collection: VoreFleshDoor
-    closeSound:
-      collection: VoreFleshDoor
-
-- type: entity
   parent: GoonDoorMartian
   id: GoonDoorMartianMeat
   components:

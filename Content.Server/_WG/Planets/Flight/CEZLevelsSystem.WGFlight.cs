@@ -370,6 +370,7 @@ public sealed partial class CEZLevelsSystem
         foreach (var ent in _wgPloughed)
         {
             _wgFlight.GroundObstacleImpact(grid, _transform.GetWorldPosition(ent));
+            LuaMDropCrushed(grid, ent); // LuaM
             _wgDestructible.BreakEntity(ent);
 
             if (!TerminatingOrDeleted(ent))

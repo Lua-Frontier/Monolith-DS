@@ -10,7 +10,7 @@ using Robust.Shared.Timing;
 namespace Content.Server._LuaM.Cleanup;
 
 // -- Обломки, которые никто не подобрал (брёвна от сбитых деревьев), исчезают через время; поднятое остаётся навсегда
-public sealed class LuaMLitterSystem : EntitySystem
+public sealed partial class LuaMLitterSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
 

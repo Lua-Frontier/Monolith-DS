@@ -47,7 +47,7 @@ namespace Content.Client.HealthAnalyzer.UI
             if (_window != null)
                 _window.OnBodyPartSelected -= SendBodyPartMessage;
 
-            _window?.Orphan();
+            // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
         }
 
         // Shitmed Change End
