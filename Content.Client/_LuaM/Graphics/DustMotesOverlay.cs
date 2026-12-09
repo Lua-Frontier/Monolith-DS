@@ -52,7 +52,6 @@ public sealed partial class DustMotesOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         _shader.SetParameter("lightTexture", args.Viewport.LightRenderTarget.Texture);
-        _mapping.Apply(_shader);
         _shader.SetParameter("pixelsPerMeter", _mapping.PixelsPerMeter);
         _shader.SetParameter("time", (float) (_timing.RealTime.TotalSeconds % TimePeriod));
         var ambient = Color.FromSrgb(_clyde.GetClearColor(args.MapUid));
@@ -102,9 +101,12 @@ public sealed partial class DustMotesOverlay : Overlay
         world.UseShader(null);
     }
 
+    // -- В UV кладём координаты грида: пыль висит в воздухе шаттла и не плывёт по салону, когда он летит или поворачивает
     private static void DrawRun(DrawingHandleWorld world, Vector2i start, Vector2i end, ushort tileSize)
     {
-        world.DrawRect(new Box2(start.X * tileSize, start.Y * tileSize, (end.X + 1) * tileSize, (end.Y + 1) * tileSize), Color.White);
+        var quad = new Box2(start.X * tileSize, start.Y * tileSize, (end.X + 1) * tileSize, (end.Y + 1) * tileSize);
+        var region = new UIBox2(quad.Left, 1f - quad.Top, quad.Right, 1f - quad.Bottom);
+        world.DrawTextureRectRegion(Texture.White, quad, Color.White, region);
     }
 
     protected override void DisposeBehavior()

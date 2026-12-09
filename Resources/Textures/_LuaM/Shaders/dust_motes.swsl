@@ -1,9 +1,6 @@
 light_mode unshaded;
 
 uniform sampler2D lightTexture;
-uniform highp vec2 worldOrigin;
-uniform highp vec2 worldAxisX;
-uniform highp vec2 worldAxisY;
 uniform highp float pixelsPerMeter;
 uniform highp float time;
 uniform highp float ambient;
@@ -51,7 +48,8 @@ void fragment() {
     highp float lit = smoothstep(ambient + 0.3, ambient + 1.0, lum);
     highp float alpha = 0.0;
     if (lit > 0.0) {
-        highp vec2 world = worldOrigin + worldAxisX * FRAGCOORD.x + worldAxisY * FRAGCOORD.y;
+        // -- UV — координаты грида (см. DustMotesOverlay): пыль движется вместе с шаттлом
+        highp vec2 world = UV;
         highp float fine = dustLayer(world, 0.6, vec2(-0.03, 0.04), 0.3, 0.014, 3.0);
         highp float near = dustLayer(world, 1.0, vec2(0.05, 1.0 / 30.0), 0.14, 0.03, 11.0);
         alpha = (fine * 0.16 + near * 0.26) * lit;
