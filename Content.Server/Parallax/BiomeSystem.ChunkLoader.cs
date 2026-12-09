@@ -16,6 +16,7 @@ public sealed partial class BiomeSystem
     private readonly List<(string, EntityCoordinates)> _chunkLoaderDecals = new();
     private readonly List<EntityUid> _chunkLoaderEntitiesToDelete = new();
     private readonly List<uint> _chunkLoaderDecalsToDelete = new();
+    private readonly List<(Vector2i, Tile)> _unloadTiles = new(); // LuaM
 
     // Pre-size data structures because malloc is still real
     private void InitializeChunkLoader()
@@ -320,16 +321,22 @@ public sealed partial class BiomeSystem
     {
         var active = _activeChunks[component];
 
-        var loadedChunksList = component.LoadedChunks.ToList();
-        for (int i = loadedChunksList.Count - 1; i >= 0; i--)
+        // LuaM-start
+        Vector2i? idle = null;
+        foreach (var chunk in component.LoadedChunks)
         {
-            var chunk = loadedChunksList[i];
             if (active.Contains(chunk))
                 continue;
 
-            var tiles = new List<(Vector2i, Tile)>(ChunkSize * ChunkSize);
-            UnloadChunk(component, gridUid, grid, chunk, seed, tiles);
-            return;
+            idle = chunk;
+            break;
         }
+
+        if (idle == null)
+            return;
+
+        _unloadTiles.Clear();
+        UnloadChunk(component, gridUid, grid, idle.Value, seed, _unloadTiles);
+        // LuaM-end
     }
 }

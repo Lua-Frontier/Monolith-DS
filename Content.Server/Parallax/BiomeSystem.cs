@@ -134,6 +134,9 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             return;
         }
 
+        if (!xform.Anchored) // LuaM
+            return;
+
         foreach (var (chunkOrigin, entities) in biome.LoadedEntities)
         {
             if (!entities.Remove(uid, out var storedTile))
