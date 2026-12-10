@@ -6,6 +6,8 @@ using Content.Shared.RCD.Systems;
 using Robust.Client.Placement;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
+using Content.Shared.Atmos.Components; // LuaM
+using Robust.Shared.Timing; // LuaM
 
 namespace Content.Client.RCD;
 
@@ -17,6 +19,12 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
 
     private string _placementMode = typeof(AlignRCDConstruction).Name;
     private Direction _placementDirection = default;
+    // LuaM-start
+    [Dependency] private IGameTiming _timing = default!;
+    private AtmosPipeLayer _placementLayer;
+    private EntityUid? _sentFor;
+    private TimeSpan _nextResend;
+    // LuaM-end
 
     public override void Update(float frameTime)
     {
@@ -48,12 +56,21 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
             return;
         }
 
-        // Update the direction the RCD prototype based on the placer direction
-        if (_placementDirection != _placementManager.Direction)
+        // LuaM-start: resend when the held RCD changes or the server copy disagrees, otherwise the first build is rotated 180°
+        var layer = (_placementManager.CurrentMode as AlignRCDConstruction)?.PipeLayer ?? AtmosPipeLayer.Primary;
+        var mismatch = rcd.ConstructionDirection != _placementManager.Direction || rcd.ConstructionPipeLayer != layer;
+        if (_placementDirection != _placementManager.Direction
+            || _placementLayer != layer
+            || _sentFor != heldEntity
+            || mismatch && _timing.RealTime >= _nextResend)
         {
             _placementDirection = _placementManager.Direction;
-            RaiseNetworkEvent(new RCDConstructionGhostRotationEvent(GetNetEntity(heldEntity.Value), _placementDirection));
+            _placementLayer = layer;
+            _sentFor = heldEntity;
+            _nextResend = _timing.RealTime + TimeSpan.FromSeconds(0.5);
+            RaiseNetworkEvent(new RCDConstructionGhostRotationEvent(GetNetEntity(heldEntity.Value), _placementDirection, layer));
         }
+        // LuaM-end
 
         // If the placer has not changed, exit
         _rcdSystem.UpdateCachedPrototype(heldEntity.Value, rcd);

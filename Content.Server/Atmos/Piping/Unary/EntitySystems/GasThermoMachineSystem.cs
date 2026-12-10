@@ -15,6 +15,7 @@ using Content.Shared.DeviceNetwork;
 using Content.Shared.DeviceNetwork.Events;
 using Content.Shared.Examine;
 using Content.Shared.DeviceNetwork.Components;
+using Content.Server.Construction; // LuaM
 
 namespace Content.Server.Atmos.Piping.Unary.EntitySystems
 {
@@ -34,7 +35,52 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
 
             // Device network
             SubscribeLocalEvent<GasThermoMachineComponent, DeviceNetworkPacketEvent>(OnPacketRecv);
+
+            // LuaM-start
+            SubscribeLocalEvent<GasThermoMachineComponent, RefreshPartsEvent>(OnRefreshParts);
+            SubscribeLocalEvent<GasThermoMachineComponent, UpgradeExamineEvent>(OnUpgradeExamine);
+            // LuaM-end
         }
+
+        // LuaM-start: part tiers (ratings 1/3/4/6) speed up heating and cooling up to +250%, mixed parts land between the steps
+        private static readonly (float Rating, float Bonus)[] PartsBonusSteps =
+        {
+            (1f, 0f),
+            (3f, 0.83f),
+            (4f, 1.67f),
+            (6f, 2.5f),
+        };
+
+        private static float PartsBonus(float rating)
+        {
+            if (rating <= PartsBonusSteps[0].Rating)
+                return PartsBonusSteps[0].Bonus;
+
+            for (var i = 1; i < PartsBonusSteps.Length; i++)
+            {
+                var (r, b) = PartsBonusSteps[i];
+                if (rating > r)
+                    continue;
+
+                var (pr, pb) = PartsBonusSteps[i - 1];
+                return pb + (b - pb) * (rating - pr) / (r - pr);
+            }
+
+            return PartsBonusSteps[^1].Bonus;
+        }
+
+        private void OnRefreshParts(EntityUid uid, GasThermoMachineComponent thermoMachine, RefreshPartsEvent args)
+        {
+            var capacitor = args.PartRatings.GetValueOrDefault("Capacitor", 1f);
+            var matterBin = args.PartRatings.GetValueOrDefault("MatterBin", 1f);
+            thermoMachine.PartsMultiplier = 1f + PartsBonus((capacitor + matterBin) / 2f);
+        }
+
+        private void OnUpgradeExamine(EntityUid uid, GasThermoMachineComponent thermoMachine, UpgradeExamineEvent args)
+        {
+            args.AddPercentageUpgrade("gas-thermomachine-upgrade-power", thermoMachine.PartsMultiplier);
+        }
+        // LuaM-end
 
         private void OnThermoMachineUpdated(EntityUid uid, GasThermoMachineComponent thermoMachine, ref AtmosDeviceUpdateEvent args)
         {
@@ -67,7 +113,7 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
             }
 
             // Multiply power in by coefficient of performance, add that heat to gas
-            float dQ = thermoMachine.HeatCapacity * thermoMachine.Cp * args.dt;
+            float dQ = thermoMachine.HeatCapacity * thermoMachine.PartsMultiplier * thermoMachine.Cp * args.dt; // LuaM: parts multiplier
 
             // Clamps the heat transferred to not overshoot
             float Cin = _atmosphereSystem.GetHeatCapacity(heatExchangeGasMixture, true);
