@@ -31,7 +31,7 @@ public sealed partial class MapScreen
         MapTargetX.OnTextEntered += _ => SetMapTarget();
         MapTargetY.OnTextEntered += _ => SetMapTarget();
         MapTargetSet.OnPressed += _ => SetMapTarget();
-        MapTargetHide.OnPressed += _ => OnSetHideTarget?.Invoke(GetShuttleNetEntity(), MapTargetHide.Pressed);
+        MapTargetHide.OnPressed += _ => OnSetHideTarget?.Invoke(GetShuttleNetEntity(), !MapTargetHide.Pressed); // -- Кнопка «Показ»: нажата = метка видна
         MapTargetAutopilot.OnPressed += _ => AutopilotToMapTarget();
         MapTargetClear.OnPressed += _ => ClearMapTarget();
     }
@@ -127,7 +127,7 @@ public sealed partial class MapScreen
     public void UpdateMapTarget(NavInterfaceState state)
     {
         MapRadar.SetMapTarget(state.Target, state.TargetEntity, state.HideTarget);
-        MapTargetHide.Pressed = state.HideTarget;
+        MapTargetHide.Pressed = !state.HideTarget;
 
         if (_mapTargetModified)
             return;
@@ -147,7 +147,7 @@ public sealed partial class MapScreen
 
         var target = new Vector2(x, y);
         MapRadar.SetMapTarget(target, NetEntity.Invalid, false);
-        MapTargetHide.Pressed = false;
+        MapTargetHide.Pressed = true;
         _mapTargetModified = false;
 
         OnSetTargetCoordinates?.Invoke(GetShuttleNetEntity(), target);
@@ -168,7 +168,7 @@ public sealed partial class MapScreen
     private void ClearMapTarget()
     {
         MapRadar.SetMapTarget(null, null, false);
-        MapTargetHide.Pressed = false;
+        MapTargetHide.Pressed = true;
         MapTargetX.Text = 0.0f.ToString("F1");
         MapTargetY.Text = 0.0f.ToString("F1");
         _mapTargetModified = false;

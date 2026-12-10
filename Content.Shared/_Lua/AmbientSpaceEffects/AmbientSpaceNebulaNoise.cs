@@ -3,14 +3,19 @@
 // See AGPLv3.txt for details.
 
 using System.Numerics;
+using Content.Shared._LuaM.Nebula; // LuaM
 
 namespace Content.Shared._Lua.AmbientSpaceEffects;
 
 // -- Должен совпадать с ambient_nebula.swsl: клиент запекает этот шум в текстуру, а сервер по нему же определяет зону погоды
 public static class AmbientSpaceNebulaNoise
 {
-    public const int NavContourSegments = 24;
-    public const int NavContourSteps = 12;
+//    public const int NavContourSegments = 24; // Commented by LuaM
+//    public const int NavContourSteps = 12; // Commented by LuaM
+    public const int NavContourSegments = 48; // LuaM
+    public const int NavContourSteps = 32; // LuaM
+    private const float MaxNoiseScale = 3.2f; // LuaM
+    private const int ContourSmoothPasses = 3; // LuaM
     public const float NoiseReferenceRadius = 500f;
 
     public const int Period = 8;
@@ -143,16 +148,28 @@ public static class AmbientSpaceNebulaNoise
         return Fbm(p + 2f * r);
     }
 
-    public static float SamplePresence(Vector2 p, int seed, float density, float worldRadius)
+//    public static float SamplePresence(Vector2 p, int seed, float density, float worldRadius) // Commented by LuaM
+    public static float SamplePresence(Vector2 p, int seed, float density, float worldRadius, NebulaShape? shape = null) // LuaM
     {
+        if (shape is { IsFormed: true } formed) // LuaM
+            return NebulaForm.Get(seed, worldRadius, formed).Presence(p * worldRadius); // LuaM
+
         var distance = p.Length();
         if (distance >= 1f)
             return 0f;
 
+        // LuaM-start
+        p = (shape ?? NebulaShape.Round).ToLocal(p);
+        distance = MathF.Max(distance, p.Length());
+        if (distance >= 1f)
+            return 0f;
+        // LuaM-end
+
         var radial = new Vector2(p.X * 1.02f, p.Y * 0.95f).Length();
 
         var seedF = AmbientSpacePalette.ShaderSeedFromField(seed);
-        var sizeScale = MathF.Max(worldRadius, 1f) / NoiseReferenceRadius;
+//        var sizeScale = MathF.Max(worldRadius, 1f) / NoiseReferenceRadius; // Commented by LuaM
+        var sizeScale = MathF.Min(MathF.Max(worldRadius, 1f) / NoiseReferenceRadius, MaxNoiseScale); // LuaM
         var basePos = p * sizeScale * new Vector2(2.7675f, 1.9475f);
         basePos += new Vector2(seedF * 0.13f + MidLayerBias, seedF * 0.07f);
 
@@ -197,26 +214,56 @@ public static class AmbientSpaceNebulaNoise
         return MathF.Max(stepped - notch, 0f) * edgeStepped;
     }
 
-    public static Vector2[] BuildMidLayerContour(float worldRadius, int seed, float density)
+//    public static Vector2[] BuildMidLayerContour(float worldRadius, int seed, float density) // Commented by LuaM
+    public static Vector2[] BuildMidLayerContour(float worldRadius, int seed, float density, NebulaShape? shape = null) // LuaM
     {
         const float threshold = 0.12f;
         var points = new Vector2[NavContourSegments];
         var step = worldRadius / NavContourSteps;
+        // LuaM-start
+        var stretch = MathF.Max((shape ?? NebulaShape.Round).Stretch, 1f);
+        var start = worldRadius * 0.2f / stretch;
+        // LuaM-end
 
         for (var i = 0; i < NavContourSegments; i++)
         {
             var angle = i * MathF.Tau / NavContourSegments;
             var dir = new Vector2(MathF.Cos(angle), MathF.Sin(angle));
-            var edgeR = worldRadius * 0.35f;
+//            var edgeR = worldRadius * 0.35f; // Commented by LuaM
+            var edgeR = worldRadius * 0.35f / stretch; // LuaM
 
-            for (var r = worldRadius * 0.2f; r <= worldRadius; r += step)
+//            for (var r = worldRadius * 0.2f; r <= worldRadius; r += step) // Commented by LuaM
+            for (var r = start; r <= worldRadius; r += step) // LuaM
             {
-                if (SamplePresence(dir * (r / worldRadius), seed, density, worldRadius) > threshold)
+//                if (SamplePresence(dir * (r / worldRadius), seed, density, worldRadius) > threshold) // Commented by LuaM
+                if (SamplePresence(dir * (r / worldRadius), seed, density, worldRadius, shape) > threshold) // LuaM
                     edgeR = r;
             }
 
-            points[i] = dir * edgeR;
+//            points[i] = dir * edgeR; // Commented by LuaM
+            points[i] = new Vector2(edgeR, angle); // LuaM
         }
+
+        // LuaM-start
+        for (var pass = 0; pass < ContourSmoothPasses; pass++)
+        {
+            var first = points[0].X;
+            var previous = points[NavContourSegments - 1].X;
+            for (var i = 0; i < NavContourSegments; i++)
+            {
+                var current = points[i].X;
+                var next = i + 1 < NavContourSegments ? points[i + 1].X : first;
+                points[i].X = (previous + current * 2f + next) * 0.25f;
+                previous = current;
+            }
+        }
+
+        for (var i = 0; i < NavContourSegments; i++)
+        {
+            var (radius, angle) = (points[i].X, points[i].Y);
+            points[i] = new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * radius;
+        }
+        // LuaM-end
 
         return points;
     }

@@ -7,6 +7,7 @@ using Content.Server.Chat.Systems;
 using Content.Server.GameTicking.Rules;
 using Content.Shared._Lua.AmbientSpaceEffects;
 using Content.Shared._Lua.SpaceHazards;
+using Content.Shared._LuaM.Nebula;
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared.GameTicking.Components;
 using Robust.Shared.Map;
@@ -169,8 +170,12 @@ public sealed partial class NebulaShiftRuleSystem : GameRuleSystem<NebulaShiftRu
                 var clearance = HasComp<ShuttleDeedComponent>(grid.Owner) ? component.ShipClearance : component.GridClearance;
                 var aabb = grid.Comp.LocalAABB;
                 var gridCenter = Vector2.Transform(aabb.Center, _transform.GetWorldMatrix(grid.Owner));
-                var gap = (gridCenter - center).Length() - aabb.Size.Length() * 0.5f;
-                if (gap < radius + clearance)
+                var extent = aabb.Size.Length() * 0.5f;
+                var field = candidate.Field.Comp;
+                var gap = field.Form > 0
+                    ? NebulaForm.Get(field.Seed, radius, field.Shape).BodyDistance(gridCenter - center) - extent
+                    : (gridCenter - center).Length() - extent - radius;
+                if (gap < clearance)
                     return true;
             }
 

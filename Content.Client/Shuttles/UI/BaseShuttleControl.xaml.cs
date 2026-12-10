@@ -422,7 +422,7 @@ public partial class BaseShuttleControl : MapGridControl
         return Vector2.Clamp(requested, minPosition, maxPosition);
     }
 
-    private static Vector2 GetAzimuthDirection(Angle baseAngle, float azimuthDegrees)
+    protected static Vector2 GetAzimuthDirection(Angle baseAngle, float azimuthDegrees) // LuaM: private > protected
     {
         var angle = baseAngle + Angle.FromDegrees(azimuthDegrees);
         var radians = (float)angle.Theta - MathF.PI / 2f;
@@ -430,12 +430,58 @@ public partial class BaseShuttleControl : MapGridControl
     }
     // End Mono
 
+// LuaM-start: the cache is built apart from drawing; vertices are drawn in grid space through the handle transform, the GPU moves them into the view
     protected void DrawGrid(DrawingHandleScreen handle, Matrix3x2 gridToView, Entity<MapGridComponent> grid, Color color, float alpha = 0.01f, bool drawFill = false)
+    {
+        var gridData = GetGridDrawData(grid);
+        var oldTransform = handle.GetTransform();
+        handle.SetTransform(gridToView * oldTransform);
+
+        if (drawFill)
+            DrawGridVertices(handle, gridData, DrawPrimitiveTopology.TriangleList, 0, gridData.EdgeIndex, GetGridFillColor(color, alpha));
+        else
+            DrawGridVertices(handle, gridData, DrawPrimitiveTopology.LineList, gridData.EdgeIndex, gridData.Vertices.Count, color);
+
+        handle.SetTransform(oldTransform);
+    }
+
+    protected void DrawGridFilled(DrawingHandleScreen handle, Matrix3x2 gridToView, Entity<MapGridComponent> grid, Color fillColor, Color outlineColor)
+    {
+        var gridData = GetGridDrawData(grid);
+        var oldTransform = handle.GetTransform();
+        handle.SetTransform(gridToView * oldTransform);
+
+        DrawGridVertices(handle, gridData, DrawPrimitiveTopology.TriangleList, 0, gridData.EdgeIndex, fillColor);
+        DrawGridVertices(handle, gridData, DrawPrimitiveTopology.LineList, gridData.EdgeIndex, gridData.Vertices.Count, outlineColor);
+
+        handle.SetTransform(oldTransform);
+    }
+
+    protected Color GetGridFillColor(Color color, float alpha)
+    {
+        return Color.ToSrgb(Color.InterpolateBetween(BackingColor, color, alpha)).WithAlpha(1f);
+    }
+
+    private static void DrawGridVertices(DrawingHandleScreen handle, GridDrawData gridData, DrawPrimitiveTopology topology, int start, int end, Color color)
+    {
+        if (end <= start)
+            return;
+
+        const int batchSize = 3 * 4096;
+        var vertices = CollectionsMarshal.AsSpan(gridData.Vertices);
+        for (var i = start; i < end; i += batchSize)
+        {
+            handle.DrawPrimitives(topology, vertices.Slice(i, Math.Min(batchSize, end - i)), color);
+        }
+    }
+
+    protected GridDrawData GetGridDrawData(Entity<MapGridComponent> grid)
     {
         var rator = Maps.GetAllTiles(grid.Owner, grid.Comp);
 //        var minimapScale = MinimapScale; // Commented by LuaM: unused, vertices are transformed by the handle
 //        var midpoint = MidPointVector; // LuaM: new Vector2(MidPoint, MidPoint) > MidPointVector, the radar can be non-square now // Commented by LuaM: unused
         var tileSize = grid.Comp.TileSize;
+// LuaM-end
 
         // Check if we even have data
         // TODO: Need to prune old grid-data if we don't draw it.
@@ -462,17 +508,17 @@ public partial class BaseShuttleControl : MapGridControl
                 // since our shape has to be convex, just draw it by taking our first vertex as origin
                 var bl = Maps.TileToVector(grid, index);
                 var origin = bl + def.Vertices[0] * tileSize;
-                var prev = bl + def.Vertices[1] * tileSize;
+                var prevVert = bl + def.Vertices[1] * tileSize; // LuaM: prev > prevVert
                 for (var i = 2; i < def.Vertices.Count; i++)
                 {
                     var vert = bl + def.Vertices[i] * tileSize;
                     gridData.Vertices.Add(origin);
-                    gridData.Vertices.Add(prev);
+                    gridData.Vertices.Add(prevVert);
                     gridData.Vertices.Add(vert);
-                    prev = vert;
+                    prevVert = vert;
                 }
 
-                prev = def.Vertices[^1];
+                var prev = def.Vertices[^1]; // LuaM: var
                 for (var i = 0; i < def.Vertices.Count; i++)
                 {
                     var vert = def.Vertices[i];
@@ -655,30 +701,7 @@ public partial class BaseShuttleControl : MapGridControl
             gridData.LastBuild = grid.Comp.LastTileModifiedTick;
         }
 
-// LuaM-start: vertices are drawn in grid space through the handle transform, the GPU moves them into the view.
-// Every vertex of the grid (fill and edges) used to be transformed on the CPU on every call, even the half that wasn't drawn.
-        var gridVertices = CollectionsMarshal.AsSpan(gridData.Vertices);
-        var drawStart = drawFill ? 0 : gridData.EdgeIndex;
-        var drawEnd = drawFill ? gridData.EdgeIndex : gridVertices.Length;
-        if (drawEnd <= drawStart)
-            return;
-
-        var topology = drawFill ? DrawPrimitiveTopology.TriangleList : DrawPrimitiveTopology.LineList;
-        var drawColor = drawFill
-            ? Color.ToSrgb(Color.InterpolateBetween(BackingColor, color, alpha)).WithAlpha(1f)
-            : color;
-
-        var oldTransform = handle.GetTransform();
-        handle.SetTransform(gridToView * oldTransform);
-
-        // DrawPrimitives copies the vertices onto the stack, so a big grid goes in parts. The size divides by 2 and 3.
-        const int BatchSize = 3 * 4096;
-        for (var batchStart = drawStart; batchStart < drawEnd; batchStart += BatchSize)
-        {
-            handle.DrawPrimitives(topology, gridVertices.Slice(batchStart, Math.Min(BatchSize, drawEnd - batchStart)), drawColor);
-        }
-
-        handle.SetTransform(oldTransform);
+        return gridData; // LuaM
     }
 // LuaM-end
 

@@ -1,6 +1,7 @@
 using System.Buffers;
 using System.Numerics;
 using Content.Client._Lua.UserInterface; // Lua
+using Content.Client._LuaM.UserInterface.Hud; // LuaM
 using Content.Client.Shuttles.Systems;
 using Content.Shared._LuaM.Shuttles; // LuaM
 using Content.Shared._Mono.Company;
@@ -148,6 +149,18 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         if (TryRequestMapMenu(args))
             return;
 
+        if (!FtlMode && args.Function == EngineKeyFunctions.UIClick && _wgScanner?.TryPressAutopilot(args.RelativePixelPosition) == true)
+        {
+            args.Handle();
+            return;
+        }
+
+        if (!FtlMode && args.Function == EngineKeyFunctions.UIClick && StartMapInfoClick(args.RelativePixelPosition))
+        {
+            args.Handle();
+            return;
+        }
+
         base.KeyBindDown(args);
     }
     // LuaM-end
@@ -181,7 +194,10 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
         // LuaM: a plain click on the map drops the selected label
         if (!FtlMode && args.Function == EngineKeyFunctions.UIClick)
+        {
             SelectMapObject(null);
+            FinishMapInfoClick(args.RelativePixelPosition); // LuaM: a click on a grid opens its details
+        }
 
         base.KeyBindUp(args);
     }
@@ -314,6 +330,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         var viewportObjects = GetViewportMapObjects(matty, mapObjects);
         _viewportExclusions.Clear();
 
+        DrawMapZones(handle, matty, viewBox); // LuaM
         DrawStarSystem(handle, matty);
         DrawRadiusIndicators(handle, matty, viewBox); // LuaM
         DrawNebulae(handle, matty, viewBox); // Lua
@@ -370,6 +387,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         _edges.Clear();
         _strings.Clear();
         _beaconGlyphs.Clear(); // Lua
+        ResetMapIcons(); // LuaM
 
         // Add beacons if relevant.
         var beaconsOnly = _shuttles.IsBeaconMap(viewedMapUid);
@@ -385,7 +403,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 var localPos = Vector2.Transform(coords.Position, matty);
                 localPos = localPos with { Y = -localPos.Y };
                 var beaconUiPos = ScalePosition(localPos);
-                var mapObject = GetMapObject(localPos, Angle.Zero, scale: 0.75f, scalePosition: true);
+//              var mapObject = GetMapObject(localPos, Angle.Zero, scale: 0.75f, scalePosition: true); // Commented by LuaM
 
                 // Get company color if the beacon has it
                 var displayColor = beaconColor;
@@ -397,15 +415,19 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                     displayColor = Color.FromSrgb(beaconCompanyProto.Color);
                 }
 
-                var existingVerts = _verts.GetOrNew(displayColor);
-                var existingEdges = _edges.GetOrNew(displayColor);
-
-                AddMapObject(existingEdges, existingVerts, mapObject);
-                _beacons.Add(mapO);
-                _beaconGlyphs.Add((beaconUiPos, displayColor)); // Lua
-
-                var existingStrings = _strings.GetOrNew(displayColor);
-                existingStrings.Add((beaconUiPos, beaconName, true, IsSelectedMapObject(mapO))); // LuaM: + selected
+// LuaM-commented-start: beacons are map icons
+//              var existingVerts = _verts.GetOrNew(displayColor);
+//              var existingEdges = _edges.GetOrNew(displayColor);
+//
+//              AddMapObject(existingEdges, existingVerts, mapObject);
+//              _beacons.Add(mapO);
+//              _beaconGlyphs.Add((beaconUiPos, displayColor)); // Lua
+//
+//              var existingStrings = _strings.GetOrNew(displayColor);
+//              existingStrings.Add((beaconUiPos, beaconName, true, IsSelectedMapObject(mapO))); // LuaM: + selected
+// LuaM-commented-end
+                _beacons.Add(mapO); // LuaM
+                AddMapIcon(beaconUiPos, MapGlyphKind.Beacon, displayColor, displayColor, beaconName, null, IsSelectedMapObject(mapO)); // LuaM
             }
         }
 
@@ -446,9 +468,9 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             var hideColor = hideLabel && iffComp != null && (iffComp.Flags & IFFFlags.AlwaysShowColor) == 0x0;
             var gridColor = hideColor ? blipOnly ? Color.Orange : Color.White : _shuttles.GetIFFColor(grid, self: _shuttleEntity == grid.Owner, component: iffComp);
 
-            var existingVerts = _verts.GetOrNew(gridColor);
-            var existingEdges = _edges.GetOrNew(gridColor);
-
+//          var existingVerts = _verts.GetOrNew(gridColor);
+//          var existingEdges = _edges.GetOrNew(gridColor);
+// Commented by LuaM: grids are map icons
             var gridPhysics = _physicsQuery.GetComponent(grid.Owner);
             var (gridPos, gridRot) = _xformSystem.GetWorldPositionRotation(grid.Owner);
             gridPos = Maps.GetGridPosition((grid, gridPhysics), gridPos, gridRot);
@@ -457,8 +479,18 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             gridRelativePos = gridRelativePos with { Y = -gridRelativePos.Y };
             var gridUiPos = ScalePosition(gridRelativePos);
 
-            var mapObject = GetMapObject(gridRelativePos, Angle.Zero, scalePosition: true);
-            AddMapObject(existingEdges, existingVerts, mapObject);
+//          var mapObject = GetMapObject(gridRelativePos, Angle.Zero, scalePosition: true);
+//          AddMapObject(existingEdges, existingVerts, mapObject);
+// LuaM-start: a fixed size icon by the kind of the grid
+            var glyphKind = MapGlyphs.Classify(EntManager, grid.Owner, _shuttleEntity, hideLabel);
+            var gridIcon = AddMapIcon(gridUiPos, glyphKind, grid.Owner == _shuttleEntity ? HudPalette.Fg : glyphKind == MapGlyphKind.Debris ? HudPalette.TextDim : gridColor,
+                gridColor, null, null, IsSelectedMapObject(gridObj));
+            gridIcon.Entity = grid.Owner;
+            gridIcon.Hidden = hideLabel;
+            gridIcon.BlipOnly = blipOnly;
+            var gridForward = gridRot.RotateVec(new Vector2(0f, 1f));
+            gridIcon.Forward = new Vector2(gridForward.X, -gridForward.Y);
+// LuaM-end
             if (grid.Owner != _shuttleEntity && !blipOnly) // LuaM
                 _mapMenuTargets.Add((grid.Owner, gridUiPos));
 
@@ -484,93 +516,102 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 labelColor = companyColor;
             // LuaM-end
 
-            var existingStrings = _strings.GetOrNew(labelColor); // LuaM: gridColor > labelColor
-            existingStrings.Add((gridUiPos, iffText, !hideLabel, IsSelectedMapObject(gridObj))); // LuaM: + selected
-        }
-
-        // Batch the colors whoopie
-        // really only affects forks with lots of grids.
-        foreach (var (color, sendVerts) in _verts)
-        {
-            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, sendVerts, color.WithAlpha(0.05f));
-        }
-
-        foreach (var (color, sendEdges) in _edges)
-        {
-//            handle.DrawPrimitives(DrawPrimitiveTopology.LineList, sendEdges, color); // Commented by Lua
-// Lua-start
-            var edgeColor = color.WithAlpha(0.78f);
-            for (var i = 0; i + 1 < sendEdges.Count; i += 2)
-                LunaDraw.Line(handle, sendEdges[i], sendEdges[i + 1], edgeColor);
-// Lua-end
-        }
-
-// Lua-start
-        foreach (var (position, color) in _beaconGlyphs)
-            DrawBeaconGlyph(handle, position, color.WithAlpha(0.96f));
-// Lua-end
-
-        var labelMouse = GetMapLabelMouse(); // LuaM
-        for (var labelPass = 0; labelPass < 2; labelPass++) // LuaM: small labels first, the hovered or selected ones on top
-        foreach (var (color, sendStrings) in _strings)
-        {
-            var adjustedColor = Color.FromSrgb(color);
-
-            foreach (var (gridUiPos, iffText, hasLabel, selected) in sendStrings) // LuaM: + selected
-            {
-                var textWidth = handle.GetDimensions(_font, iffText, 1f);
-
-                // Split text into lines
-                var lines = iffText.Split('\n');
-                var mainLabel = lines[0];
-// LuaM-start: full size only for the hovered or selected object
-                var emphasized = selected || IsMapLabelHovered(handle, gridUiPos, mainLabel, labelMouse) || MatchesMapSearch(mainLabel);
-                if (emphasized != (labelPass == 1))
-                    continue;
-
-                var labelFont = emphasized ? _font : MapLabelSmallFont;
+//          var existingStrings = _strings.GetOrNew(labelColor); // LuaM: gridColor > labelColor
+//          existingStrings.Add((gridUiPos, iffText, !hideLabel, IsSelectedMapObject(gridObj))); // LuaM: + selected
+// LuaM-start
+            var iffLines = iffText.Split('\n');
+            gridIcon.Name = iffLines[0];
+            gridIcon.LabelColor = grid.Owner == _shuttleEntity ? HudPalette.Fg : labelColor;
+            gridIcon.Company = !hideLabel && iffLines.Length > 1 ? iffLines[1] : null;
 // LuaM-end
-                var mainTextWidth = handle.GetDimensions(labelFont, mainLabel, 1f); // LuaM: _font > labelFont
-
-                // Get company color if entity has CompanyComponent
-                var displayColor = adjustedColor;
-// LuaM-commented-start: took the company of the first grid on screen for every label, the color is picked per grid above now
-//                if (hasLabel)
-//                {
-//                    foreach (var mapObj in viewportObjects)
-//                    {
-//                        if (mapObj is GridMapObject gridObj &&
-//                            EntManager.TryGetComponent(gridObj.Entity, out Shared._Mono.Company.CompanyComponent? companyComp) &&
-//                            !string.IsNullOrEmpty(companyComp.CompanyName) &&
-//                            IoCManager.Resolve<IPrototypeManager>().TryIndex<CompanyPrototype>(companyComp.CompanyName, out var gridCompanyProto))
-//                        {
-//                            displayColor = Color.FromSrgb(gridCompanyProto.Color);
-//                            break;
-//                        }
-//                    }
-//                }
-// LuaM-commented-end
-
-                // Draw main ship label with company color if available
-//                handle.DrawString(_font, gridUiPos + mainTextWidth with { X = -mainTextWidth.X / 2f, Y = mainTextWidth.Y * UIScale }, mainLabel, displayColor); // Commented by Lua
-                DrawSoftMapText(handle, labelFont, mainLabel, gridUiPos + mainTextWidth with { X = -mainTextWidth.X / 2f, Y = mainTextWidth.Y * UIScale }, 1f, displayColor.WithAlpha(0.92f), Color.Black.WithAlpha(0.48f)); // Lua // LuaM: + labelFont
-
-                // Draw company label if present
-                if (hasLabel && lines.Length > 1)
-                {
-                    var companyLabel = lines[1];
-                    var companyTextWidth = handle.GetDimensions(labelFont, companyLabel, 1f); // LuaM: _font > labelFont
-                    var companyLabelOffset = mainTextWidth with
-                    {
-                        X = -companyTextWidth.X / 2f,
-                        Y = mainTextWidth.Y * 2 * UIScale
-                    };
-
-//                    handle.DrawString(_font, gridUiPos + companyLabelOffset, companyLabel, displayColor); // Commented by Lua
-                    DrawSoftMapText(handle, labelFont, companyLabel, gridUiPos + companyLabelOffset, 1f, displayColor.WithAlpha(0.78f), Color.Black.WithAlpha(0.42f)); // Lua // LuaM: + labelFont
-                }
-            }
         }
+
+// LuaM-commented-start: diamonds and their labels are replaced by fixed size icons, clusters and a label layout
+//      // Batch the colors whoopie
+//      // really only affects forks with lots of grids.
+//      foreach (var (color, sendVerts) in _verts)
+//      {
+//          handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, sendVerts, color.WithAlpha(0.05f));
+//      }
+//
+//      foreach (var (color, sendEdges) in _edges)
+//      {
+////            handle.DrawPrimitives(DrawPrimitiveTopology.LineList, sendEdges, color); // Commented by Lua
+//// Lua-start
+//          var edgeColor = color.WithAlpha(0.78f);
+//          for (var i = 0; i + 1 < sendEdges.Count; i += 2)
+//              LunaDraw.Line(handle, sendEdges[i], sendEdges[i + 1], edgeColor);
+//// Lua-end
+//      }
+//
+//// Lua-start
+//      foreach (var (position, color) in _beaconGlyphs)
+//          DrawBeaconGlyph(handle, position, color.WithAlpha(0.96f));
+//// Lua-end
+//
+//      var labelMouse = GetMapLabelMouse(); // LuaM
+//      for (var labelPass = 0; labelPass < 2; labelPass++) // LuaM: small labels first, the hovered or selected ones on top
+//      foreach (var (color, sendStrings) in _strings)
+//      {
+//          var adjustedColor = Color.FromSrgb(color);
+//
+//          foreach (var (gridUiPos, iffText, hasLabel, selected) in sendStrings) // LuaM: + selected
+//          {
+//              var textWidth = handle.GetDimensions(_font, iffText, 1f);
+//
+//              // Split text into lines
+//              var lines = iffText.Split('\n');
+//              var mainLabel = lines[0];
+//// LuaM-start: full size only for the hovered or selected object
+//              var emphasized = selected || IsMapLabelHovered(handle, gridUiPos, mainLabel, labelMouse) || MatchesMapSearch(mainLabel);
+//              if (emphasized != (labelPass == 1))
+//                  continue;
+//
+//              var labelFont = emphasized ? _font : MapLabelSmallFont;
+//// LuaM-end
+//              var mainTextWidth = handle.GetDimensions(labelFont, mainLabel, 1f); // LuaM: _font > labelFont
+//
+//              // Get company color if entity has CompanyComponent
+//              var displayColor = adjustedColor;
+//// LuaM-commented-start: took the company of the first grid on screen for every label, the color is picked per grid above now
+////                if (hasLabel)
+////                {
+////                    foreach (var mapObj in viewportObjects)
+////                    {
+////                        if (mapObj is GridMapObject gridObj &&
+////                            EntManager.TryGetComponent(gridObj.Entity, out Shared._Mono.Company.CompanyComponent? companyComp) &&
+////                            !string.IsNullOrEmpty(companyComp.CompanyName) &&
+////                            IoCManager.Resolve<IPrototypeManager>().TryIndex<CompanyPrototype>(companyComp.CompanyName, out var gridCompanyProto))
+////                        {
+////                            displayColor = Color.FromSrgb(gridCompanyProto.Color);
+////                            break;
+////                        }
+////                    }
+////                }
+//// LuaM-commented-end
+//
+//              // Draw main ship label with company color if available
+////                handle.DrawString(_font, gridUiPos + mainTextWidth with { X = -mainTextWidth.X / 2f, Y = mainTextWidth.Y * UIScale }, mainLabel, displayColor); // Commented by Lua
+//              DrawSoftMapText(handle, labelFont, mainLabel, gridUiPos + mainTextWidth with { X = -mainTextWidth.X / 2f, Y = mainTextWidth.Y * UIScale }, 1f, displayColor.WithAlpha(0.92f), Color.Black.WithAlpha(0.48f)); // Lua // LuaM: + labelFont
+//
+//              // Draw company label if present
+//              if (hasLabel && lines.Length > 1)
+//              {
+//                  var companyLabel = lines[1];
+//                  var companyTextWidth = handle.GetDimensions(labelFont, companyLabel, 1f); // LuaM: _font > labelFont
+//                  var companyLabelOffset = mainTextWidth with
+//                  {
+//                      X = -companyTextWidth.X / 2f,
+//                      Y = mainTextWidth.Y * 2 * UIScale
+//                  };
+//
+////                    handle.DrawString(_font, gridUiPos + companyLabelOffset, companyLabel, displayColor); // Commented by Lua
+//                  DrawSoftMapText(handle, labelFont, companyLabel, gridUiPos + companyLabelOffset, 1f, displayColor.WithAlpha(0.78f), Color.Black.WithAlpha(0.42f)); // Lua // LuaM: + labelFont
+//              }
+//          }
+//      }
+// LuaM-commented-end
+        DrawMapIcons(handle); // LuaM
 
         DrawMapTarget(handle, matty); // LuaM: console marker
 
@@ -608,33 +649,42 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                                   _shuttles.FTLFree(_shuttleEntity.Value, new EntityCoordinates(viewedMapUid, mouseMapPos), _ftlAngle, _viewportExclusions)
                                   || NoFTLRange; // Mono
 
-                    var color = ftlFree ? Color.LimeGreen : Color.Magenta;
-
+                    // LuaM-start
                     var gridRelativePos = Vector2.Transform(gridPos, matty);
                     gridRelativePos = gridRelativePos with { Y = -gridRelativePos.Y };
                     var gridUiPos = ScalePosition(gridRelativePos);
-
-                    // Draw FTL buffer around the mouse.
-                    var ourFTLBuffer = _shuttles.GetFTLBufferRange(_shuttleEntity.Value, grid);
-                    ourFTLBuffer *= MinimapScale;
-                    LunaDraw.Circle(handle, mouseLocalPos, ourFTLBuffer, Color.Magenta.WithAlpha(0.01f)); // Lua
-                    LunaDraw.Circle(handle, mouseLocalPos, ourFTLBuffer, Color.Magenta, filled: false); // Lua
-
-                    // Draw line from our shuttle to target
-                    // Might need to clip the line if it's too far? But my brain wasn't working so F.
-                    LunaDraw.DashedLine(handle, gridUiPos, mouseLocalPos, color, dashLength: 8f, gapLength: 2f, offset: (float) realTime.TotalSeconds * 30f); // Lua
-
-                    // Draw shuttle pre-vis
-                    var mouseVerts = GetMapObject(mouseLocalPos, -_ftlAngle, scale: MinimapScale); // Mono Edit: UI controls and the map are in different coordinate orientations, so the angle has to be negated. (shuttle Y is UI control -Y)
-
-                    handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, mouseVerts.Span, color.WithAlpha(0.05f));
-                    DrawMapObjectOutline(handle, mouseVerts, color); // Lua
-
-                    // Draw a notch indicating direction.
-                    var ftlLength = GetMapObjectRadius() + 16f;
-                    var ftlEnd = mouseLocalPos + (-_ftlAngle).RotateVec(new Vector2(0f, -ftlLength)); // Mono Edit: UI controls and the map are in different coordinate orientations, so the angle has to be negated. (shuttle Y is UI control -Y)
-
-                    LunaDraw.Line(handle, mouseLocalPos, ftlEnd, color); // Lua
+                    var ourFTLBuffer = _shuttles.GetFTLBufferRange(_shuttleEntity.Value, grid) * MinimapScale;
+                    DrawFtlPreview(handle, gridUiPos, mouseLocalPos, ourFTLBuffer, ftlFree, (float) realTime.TotalSeconds);
+                    // LuaM-end
+// LuaM-commented-start
+//                  var color = ftlFree ? Color.LimeGreen : Color.Magenta;
+//
+//                  var gridRelativePos = Vector2.Transform(gridPos, matty);
+//                  gridRelativePos = gridRelativePos with { Y = -gridRelativePos.Y };
+//                  var gridUiPos = ScalePosition(gridRelativePos);
+//
+//                  // Draw FTL buffer around the mouse.
+//                  var ourFTLBuffer = _shuttles.GetFTLBufferRange(_shuttleEntity.Value, grid);
+//                  ourFTLBuffer *= MinimapScale;
+//                  LunaDraw.Circle(handle, mouseLocalPos, ourFTLBuffer, Color.Magenta.WithAlpha(0.01f)); // Lua
+//                  LunaDraw.Circle(handle, mouseLocalPos, ourFTLBuffer, Color.Magenta, filled: false); // Lua
+//
+//                  // Draw line from our shuttle to target
+//                  // Might need to clip the line if it's too far? But my brain wasn't working so F.
+//                  LunaDraw.DashedLine(handle, gridUiPos, mouseLocalPos, color, dashLength: 8f, gapLength: 2f, offset: (float) realTime.TotalSeconds * 30f); // Lua
+//
+//                  // Draw shuttle pre-vis
+//                  var mouseVerts = GetMapObject(mouseLocalPos, -_ftlAngle, scale: MinimapScale); // Mono Edit: UI controls and the map are in different coordinate orientations, so the angle has to be negated. (shuttle Y is UI control -Y)
+//
+//                  handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, mouseVerts.Span, color.WithAlpha(0.05f));
+//                  DrawMapObjectOutline(handle, mouseVerts, color); // Lua
+//
+//                  // Draw a notch indicating direction.
+//                  var ftlLength = GetMapObjectRadius() + 16f;
+//                  var ftlEnd = mouseLocalPos + (-_ftlAngle).RotateVec(new Vector2(0f, -ftlLength)); // Mono Edit: UI controls and the map are in different coordinate orientations, so the angle has to be negated. (shuttle Y is UI control -Y)
+//
+//                  LunaDraw.Line(handle, mouseLocalPos, ftlEnd, color); // Lua
+// LuaM-commented-end
                 }
             }
         }

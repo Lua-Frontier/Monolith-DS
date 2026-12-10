@@ -14,6 +14,8 @@ public sealed partial class ShuttleMapControl
     private const float WgScopeMinRadius = 10f;
 
     private WGPlanetScopeSprites? _wgScopeSprites;
+    private WGPlanetScanner? _wgScanner; // LuaM
+    public event Action<Vector2, float>? OnPlanetAutopilot; // LuaM
 
     /// <summary>Lays the planet scan over the shuttle map.</summary>
     private void WgAddPlanetScanner()
@@ -23,7 +25,10 @@ public sealed partial class ShuttleMapControl
             WgScopeMinRadius)
         {
             Name = "PlanetScan",
+            OnAutopilot = (centre, radius) => OnPlanetAutopilot?.Invoke(centre, radius), // LuaM
+            Blocked = () => _mapInfoTarget != null, // LuaM: a ship's card wins over the world under it
         };
+        _wgScanner = scanner; // LuaM
         AddChild(scanner);
         LayoutContainer.SetAnchorPreset(scanner, LayoutContainer.LayoutPreset.Wide);
     }

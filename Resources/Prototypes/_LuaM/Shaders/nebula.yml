@@ -2,3 +2,8 @@
   id: NebulaGrade
   kind: source
   path: "/Textures/_LuaM/Shaders/nebula_grade.swsl"
+
+- type: shader
+  id: NebulaCloud # LuaM
+  kind: source
+  path: "/Textures/_LuaM/Shaders/nebula_cloud.swsl"

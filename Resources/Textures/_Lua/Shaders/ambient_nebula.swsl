@@ -12,6 +12,9 @@ uniform highp float max_alpha;
 uniform highp float time;
 uniform highp float time_speed;
 uniform highp float detail_mix;
+uniform highp vec4 nebula_shape; // LuaM
+uniform sampler2D shape_tex; // LuaM
+uniform highp float shaped; // LuaM
 
 const highp float NOISE_PERIOD = 8.0;
 
@@ -66,16 +69,36 @@ highp float layerAlpha(
     return step(0.001, stepped) * mix(0.35, 0.95, stepped) * alpha * edgeStepped;
 }
 
+// LuaM-start
+highp vec2 shapeLocal(highp vec2 p) {
+    highp float along = p.x * nebula_shape.x + p.y * nebula_shape.y;
+    highp float across = -p.x * nebula_shape.y + p.y * nebula_shape.x;
+    return vec2(along, (across - nebula_shape.w * along * along) * nebula_shape.z);
+}
+// LuaM-end
+
 void fragment() {
     highp vec2 p = (UV - vec2(0.5)) * 2.0;
     highp float dist = length(p);
+    highp vec2 sp = shapeLocal(p); // LuaM
+    dist = max(dist, length(sp)); // LuaM
+    // LuaM-start
+    highp float formRadial = 1.0 - smoothstep(0.0, 0.6, texture2D(shape_tex, UV).r) * 0.5;
+    if (shaped > 0.5)
+        dist = formRadial;
+    // LuaM-end
     if (dist >= 1.0) {
         COLOR = vec4(0.0);
     } else {
-        highp vec2 noiseScale = max(field_radius, 1.0) / 500.0 * vec2(2.7675, 1.9475);
+//        highp vec2 noiseScale = max(field_radius, 1.0) / 500.0 * vec2(2.7675, 1.9475); // Commented by LuaM
+        highp vec2 noiseScale = min(max(field_radius, 1.0) / 500.0, 3.2) * vec2(2.7675, 1.9475); // LuaM
         highp vec2 seedShift = vec2(seed * 0.13, seed * 0.07);
-        highp vec2 base = p * noiseScale + seedShift + vec2(2.3, 0.0);
-        highp float radial = length(p * vec2(1.02, 0.95));
+//        highp vec2 base = p * noiseScale + seedShift + vec2(2.3, 0.0); // Commented by LuaM
+//        highp float radial = length(p * vec2(1.02, 0.95)); // Commented by LuaM
+        highp vec2 base = sp * noiseScale + seedShift + vec2(2.3, 0.0); // LuaM
+        highp float radial = length(sp * vec2(1.02, 0.95)); // LuaM
+        if (shaped > 0.5) // LuaM
+            radial = formRadial; // LuaM
 
         highp float detail = fbm(base * 2.6 + vec2(3.1, 5.7));
         highp float ridges = fbm(base * 0.9 + vec2(9.0, 2.0));
@@ -89,12 +112,14 @@ void fragment() {
 
         highp float drift = max(time_speed, 0.0) * 0.004 * time;
         if (layer_alpha.x > 0.0) {
-            highp vec2 lower = (p - eye_offset * layer_slide.x) * noiseScale + seedShift;
+//            highp vec2 lower = (p - eye_offset * layer_slide.x) * noiseScale + seedShift; // Commented by LuaM
+            highp vec2 lower = shapeLocal(p - eye_offset * layer_slide.x) * noiseScale + seedShift; // LuaM
             lower += vec2(cos(seed * 0.31), sin(seed * 0.19)) * drift * 0.65;
             gap *= 1.0 - layerAlpha(lower, layer_alpha.x, detail, ridges, edgeNoise, flameNoise, radial, dist);
         }
         if (layer_alpha.z > 0.0) {
-            highp vec2 upper = (p - eye_offset * layer_slide.z) * noiseScale + seedShift + vec2(4.6, 0.0);
+//            highp vec2 upper = (p - eye_offset * layer_slide.z) * noiseScale + seedShift + vec2(4.6, 0.0); // Commented by LuaM
+            highp vec2 upper = shapeLocal(p - eye_offset * layer_slide.z) * noiseScale + seedShift + vec2(4.6, 0.0); // LuaM
             upper += vec2(cos(3.4 + seed * 0.31), sin(4.6 + seed * 0.19)) * drift * 1.35;
             gap *= 1.0 - layerAlpha(upper, layer_alpha.z, detail, ridges, edgeNoise, flameNoise, radial, dist);
         }

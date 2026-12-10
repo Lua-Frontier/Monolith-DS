@@ -163,8 +163,8 @@ public partial class ShuttleNavControl
 
         // Stacked upward from the name, so the detailed lines below it keep their place. They show while the name
         // stands alone; in a stack only the name is listed.
-        var tag = Loc.GetString("wg-planet-signals-tag", ("vessels", vessels), ("sites", sites), ("people", signals.People));
-        WgTagAbove(handle, tag, UIScale * 0.7f, WgSiteColor);
+//        var tag = Loc.GetString("wg-planet-signals-tag", ("vessels", vessels), ("sites", sites), ("people", signals.People)); // Commented by LuaM: the counts line cluttered the radar
+//        WgTagAbove(handle, tag, UIScale * 0.7f, WgSiteColor); // Commented by LuaM
 
         // A cargo depot on the world is named over it, in the depots' colour.
         foreach (var depot in _wgDepots)

@@ -54,6 +54,22 @@ public sealed partial class WGPlanetScanner : Control
     private float _fade;
     private float _refresh;
 
+    // LuaM-start: the callout stays while the pointer is on it and offers an autopilot button
+    public Action<Vector2, float>? OnAutopilot;
+    public Func<bool>? Blocked;
+    private UIBox2? _calloutBox;
+    private UIBox2? _autopilotButton;
+
+    public bool TryPressAutopilot(Vector2 local)
+    {
+        if (_fade < 1f || _locked == null || _autopilotButton is not { } button || !button.Contains(local))
+            return false;
+
+        OnAutopilot?.Invoke(_reading.Centre, _reading.Radius);
+        return true;
+    }
+    // LuaM-end
+
     private enum LineKind : byte
     {
         Title,
@@ -106,7 +122,8 @@ public sealed partial class WGPlanetScanner : Control
     {
         _hovering = false;
         var pointer = _input.MouseScreenPosition;
-        if (pointer.IsValid && _surface.VisibleInTree && pointer.Window == _surface.Window?.Id &&
+        if (Blocked?.Invoke() != true && // LuaM
+            pointer.IsValid && _surface.VisibleInTree && pointer.Window == _surface.Window?.Id &&
             UserInterfaceManager.MouseGetControl(pointer) == _surface && _projection() is { } view &&
             Matrix3x2.Invert(view.WorldToLocal, out var localToWorld))
         {
@@ -122,6 +139,11 @@ public sealed partial class WGPlanetScanner : Control
                     _lockAge = 0f;
                 }
             }
+            // LuaM-start
+            else if (_locked != null && _calloutBox is { } box &&
+                     new UIBox2(box.TopLeft - new Vector2(24f * UIScale), box.BottomRight + new Vector2(24f * UIScale)).Contains(_pointer))
+                _hovering = true;
+            // LuaM-end
         }
 
         var pilot = _player.LocalEntity is { } local
@@ -219,6 +241,8 @@ public sealed partial class WGPlanetScanner : Control
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
+        _calloutBox = null; // LuaM
+        _autopilotButton = null; // LuaM
         if (_fade <= 0f || _locked == null || _lines.Count == 0 || _projection() is not { } view || view.Map != _reading.Map)
             return;
 
@@ -265,6 +289,11 @@ public sealed partial class WGPlanetScanner : Control
             height += LineSpan(line.Kind) * scale;
         }
 
+        var buttonHeight = (LineHeight + 8f) * scale; // LuaM
+        var hasButton = OnAutopilot != null && _reading.Range != null; // LuaM: only on the pilot's own map
+        if (hasButton) // LuaM
+            height += buttonHeight + 6f * scale;
+
         var gap = 18f * scale;
         var right = center.X + half + gap + width <= PixelWidth - 4f * scale || center.X < PixelWidth / 2f;
         var left = right ? center.X + half + gap : center.X - half - gap - width;
@@ -272,6 +301,7 @@ public sealed partial class WGPlanetScanner : Control
         var top = Math.Clamp(center.Y - half, 4f * scale, MathF.Max(4f * scale, PixelHeight - height - 4f * scale));
         var box = UIBox2.FromDimensions(new Vector2(left, top), new Vector2(width, height));
         var alpha = _fade;
+        _calloutBox = box; // LuaM
 
         var corner = center + new Vector2(right ? half : -half, -half);
         var elbow = new Vector2(right ? box.Left - 6f * scale : box.Right + 6f * scale, box.Top + 10f * scale);
@@ -333,6 +363,21 @@ public sealed partial class WGPlanetScanner : Control
             handle.DrawLine(new Vector2(box.Left + 2f * scale, y), new Vector2(box.Right - 2f * scale, y), skin.Accent.WithAlpha(0.8f * alpha));
         else if (!WGInstrumentTheme.Digital && alpha >= 1f)
             WGInstrumentGlass.Window(handle, box, scale);
+
+        // LuaM-start
+        if (!hasButton || shown < _lines.Count)
+            return;
+
+        var button = UIBox2.FromDimensions(new Vector2(x, y + 6f * scale), new Vector2(inner, buttonHeight));
+        var hover = button.Contains(_pointer);
+        handle.DrawRect(button, skin.Good.WithAlpha((hover ? 0.22f : 0.08f) * alpha));
+        handle.DrawRect(button, skin.Good.WithAlpha((hover ? 0.9f : 0.55f) * alpha), false);
+        var text = Loc.GetString("shuttle-map-info-autopilot");
+        var textWidth = handle.GetDimensions(_text, text, scale).X;
+        handle.DrawString(_text, new Vector2(button.Center.X - textWidth / 2f, button.Top + 4f * scale), text, scale,
+            (hover ? skin.Text : skin.Good).WithAlpha(alpha));
+        _autopilotButton = button;
+        // LuaM-end
     }
 
     private static float LineSpan(LineKind kind)

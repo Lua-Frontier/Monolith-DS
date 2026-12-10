@@ -39,6 +39,12 @@ public sealed partial class AmbientSpaceFieldPlacerControllerComponent : Compone
     /// </summary>
     [DataField]
     public int? DangerCount;
+
+    [DataField]
+    public float RadiusScale = 1f;
+
+    [DataField]
+    public float GridClearance = 300f;
     // LuaM-end
 
     [DataField]

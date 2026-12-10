@@ -1,0 +1,214 @@
+light_mode unshaded;
+
+uniform sampler2D noise_tex;
+uniform highp vec4 nebula_color;
+uniform highp float nebula_kind;
+uniform highp float nebula_kind2;
+uniform highp vec4 nebula_frame;
+uniform highp float nebula_formed;
+uniform highp float pixel_scale;
+
+const highp float ZONE = 0.3;
+
+highp float hash(highp vec2 c) {
+    return fract(sin(dot(c, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+highp vec3 kindTint(highp float kind) {
+    if (kind < 1.5) return vec3(0.42, 0.46, 0.72);
+    if (kind < 2.5) return vec3(0.46, 0.54, 0.3);
+    if (kind < 3.5) return vec3(0.38, 0.54, 0.34);
+    if (kind < 4.5) return vec3(0.62, 0.38, 0.24);
+    if (kind < 5.5) return vec3(0.54, 0.55, 0.58);
+    return vec3(0.28, 0.5, 0.6);
+}
+
+highp vec3 shiftHue(highp vec3 c, highp float a) {
+    highp float k = 0.57735;
+    highp vec3 axis = vec3(k);
+    highp vec3 turn = vec3(c.z - c.y, c.x - c.z, c.y - c.x) * k;
+    highp float ca = cos(a);
+    return max(c * ca + turn * sin(a) + axis * dot(axis, c) * (1.0 - ca), vec3(0.0));
+}
+
+highp vec2 mote(highp vec2 g, highp float chance, highp float size) {
+    highp vec2 c = floor(g);
+    highp vec2 f = fract(g) - 0.5;
+    highp float seed = hash(c);
+    highp float r = size * (0.45 + hash(c + 5.3));
+    highp vec2 o = (vec2(hash(c + 3.1), hash(c + 7.7)) - 0.5) * max(1.0 - 2.0 * r, 0.0);
+    highp float m = 1.0 - smoothstep(0.0, r, length(f - o));
+    return vec2(m * m * step(1.0 - chance, seed), seed);
+}
+
+highp float visible(highp float cells) {
+    return smoothstep(1.5, 4.0, pixel_scale / cells);
+}
+
+highp vec2 bolt(highp vec2 p, highp float scale, highp vec2 shift, highp float salt) {
+    highp vec2 g = p * scale + shift;
+    highp vec2 cell = floor(g) + salt;
+    highp float phase = TIME * (0.7 + hash(cell + 9.1) * 0.5) + hash(cell + 2.3) * 7.0;
+    highp float slot = floor(phase);
+    highp float life = fract(phase);
+    highp float fire = step(0.7, hash(cell + slot * 0.37));
+    highp vec2 o = (vec2(hash(cell + slot + 1.3), hash(cell + slot + 8.9)) - 0.5) * 0.5;
+    highp float d = length(fract(g) - 0.5 - o);
+    highp float reach = 0.1 + 0.12 * hash(cell + slot + 4.4);
+    highp vec2 bp = p * 3.4 + vec2(hash(vec2(slot, 1.0) + cell), hash(vec2(slot, 2.0) + cell)) * 4.0;
+    highp float ridge = texture2D(noise_tex, bp).b;
+    highp float flash = fire * (1.0 - smoothstep(0.0, 0.22, life)) * (0.7 + 0.3 * step(0.5, fract(life * 30.0)));
+    highp float strike = (smoothstep(0.93, 0.985, ridge) + smoothstep(0.82, 0.96, ridge) * 0.12) * (1.0 - smoothstep(reach * 0.4, reach, d));
+    return vec2(strike, 1.0 - smoothstep(0.0, reach, d)) * flash;
+}
+
+highp float surge(highp vec2 p, highp vec2 shift, highp float salt) {
+    highp vec2 g = p * 1.6 + shift;
+    highp vec2 cell = floor(g) + salt;
+    highp float phase = TIME * 0.55 + hash(cell + 4.7) * 7.0;
+    highp float slot = floor(phase);
+    highp float life = fract(phase);
+    highp float fire = step(0.6, hash(cell + slot * 0.53));
+    highp vec2 o = (vec2(hash(cell + slot + 2.1), hash(cell + slot + 6.3)) - 0.5) * 0.24;
+    highp float d = length(fract(g) - 0.5 - o);
+    highp float r = life * 0.3;
+    highp float fade = (1.0 - life) * (1.0 - life);
+    highp float ring = (1.0 - smoothstep(0.0, 0.03 + life * 0.03, abs(d - r))) * fade;
+    highp float core = (1.0 - smoothstep(0.0, 0.12, d)) * (1.0 - smoothstep(0.0, 0.25, life));
+    highp float ridge = texture2D(noise_tex, p * 3.1 + vec2(slot * 0.37, slot * 0.71)).b;
+    highp float arcs = smoothstep(0.88, 0.97, ridge) * (1.0 - smoothstep(0.04, r + 0.06, d)) * fade;
+    return (ring * 0.55 + core * 0.35 + arcs * 0.6) * fire;
+}
+
+void applyEffect(highp float kind, highp vec2 p, highp vec2 s, highp float mid, highp float smoke, highp float zone, highp float env, highp float dens, highp float inner, highp vec3 pale, inout highp vec3 col, inout highp float alpha, inout highp vec3 light, inout highp float sparks) {
+        highp vec3 glow = vec3(0.0);
+        highp float spark = 0.0;
+        if (kind > 0.5 && kind < 1.5) {
+            highp vec2 a = bolt(p, 2.1, vec2(0.0), 0.0);
+            highp vec2 b = bolt(vec2(p.x * 0.8 - p.y * 0.6, p.x * 0.6 + p.y * 0.8), 2.7, vec2(0.37, 0.61), 3.7);
+            spark = (a.x + b.x) * inner;
+            glow = vec3(0.78, 0.86, 1.0);
+            col += glow * (a.y + b.y) * 0.1 * dens;
+        } else if (kind > 1.5 && kind < 2.5) {
+            highp vec2 cell = floor(p * 2.2);
+            highp float phase = TIME * 0.9 + hash(cell + 1.7) * 9.0;
+            highp float slot = floor(phase);
+            highp float life = fract(phase);
+            highp float fire = step(0.68, hash(cell + slot * 0.731));
+            highp vec2 origin = (cell + 0.3 + 0.4 * vec2(hash(cell + slot), hash(cell + slot + 4.1))) / 2.2;
+            highp float reach = 1.0 - smoothstep(0.03, 0.09, length(p - origin));
+            highp float pulse = fire * reach * smoothstep(0.0, 0.05, life) * (1.0 - smoothstep(0.08, 0.4, life));
+            highp float dots = visible(46.0);
+            highp vec2 dv = mote(p * 46.0 + slot * 3.7, 0.4, 0.16);
+            spark = (dv.x * 0.5 * dots + 0.12 * (1.0 - dots)) * pulse * inner;
+            glow = vec3(0.74, 0.96, 0.4);
+        } else if (kind > 2.5 && kind < 3.5) {
+            highp vec2 drift = vec2(TIME * 0.011, -TIME * 0.007);
+            highp float v1 = texture2D(noise_tex, p * 2.1 + drift).r;
+            highp float v2 = texture2D(noise_tex, p * 3.7 - drift * 1.7 + vec2(0.31, 0.67)).a;
+            highp float vapor = smoothstep(0.5, 0.8, v1 * 0.65 + v2 * 0.45) * inner;
+            col = mix(col, vec3(0.5, 0.74, 0.28) * 0.8, vapor * 0.45);
+            alpha += vapor * 0.1 * nebula_frame.w;
+            highp vec2 dv = mote(p * 14.0 + vec2(TIME * 0.05, TIME * 0.11), 0.3, 0.24);
+            highp float breathe = 0.5 + 0.5 * sin(TIME * (0.5 + dv.y) + dv.y * 30.0);
+            spark = dv.x * breathe * inner * 0.26 * visible(14.0);
+            glow = vec3(0.62, 0.88, 0.34);
+        } else if (kind > 3.5 && kind < 4.5) {
+            highp vec2 g = p * 24.0 + vec2(sin(p.y * 6.0 + TIME * 0.7) * 0.4, -TIME * 0.4);
+            highp vec2 ember = mote(g, 0.22, 0.13);
+            spark = ember.x * (0.55 + 0.45 * sin(TIME * 2.5 + ember.y * 30.0)) * inner * 0.6 * visible(24.0);
+            glow = vec3(1.0, 0.56, 0.22);
+            col += vec3(0.22, 0.07, 0.0) * smoothstep(0.6, 0.9, mid) * dens;
+        } else if (kind > 4.5 && kind < 5.5) {
+            highp float band = texture2D(noise_tex, vec2(s.x * 0.6 - TIME * 0.01, s.y * 2.2)).r;
+            highp float band2 = texture2D(noise_tex, vec2(s.x * 1.3 + TIME * 0.006, s.y * 4.0 + 0.4)).a;
+            highp float veil = inner * smoothstep(0.42, 0.78, band * 0.7 + band2 * 0.4);
+            col = mix(col, pale * 0.8, veil * 0.5);
+            alpha = max(alpha, (veil * 0.5 + env * 0.16) * nebula_frame.w);
+        } else if (kind > 5.5) {
+            highp float wave = 1.0 - abs(fract(zone * 2.0 + (smoke - 0.5) * 0.6 - TIME * 0.12) * 2.0 - 1.0);
+            spark = (surge(p, vec2(0.0), 0.0) + surge(p, vec2(0.5), 5.1) + smoothstep(0.7, 1.0, wave) * 0.05) * inner;
+            glow = vec3(0.62, 0.78, 1.0);
+        }
+
+        light += glow * spark;
+        sparks += spark;
+}
+
+void fragment() {
+    highp vec2 shape = nebula_formed > 0.5 ? texture2D(TEXTURE, UV).rg : vec2(clamp(MODULATE.a, 0.0, 1.0));
+    highp float zone = shape.x;
+    highp float halo = shape.y;
+    if (max(zone, halo) < 0.004) {
+        COLOR = vec4(0.0);
+    } else {
+        highp vec2 p = nebula_formed > 0.5 ? UV * nebula_frame.x + nebula_frame.yz : UV;
+        highp float t = TIME * 0.006;
+
+        highp vec2 w = texture2D(noise_tex, p * 0.35 + vec2(t, t * 0.6)).gr - 0.5;
+        highp vec2 s = p + w * 0.45;
+        highp float big = texture2D(noise_tex, s * 0.7).r;
+        highp float lit = texture2D(noise_tex, s * 0.7 + vec2(0.012, 0.018)).r;
+        highp float mid = texture2D(noise_tex, s * 1.6 + vec2(0.37 - t * 0.6, 0.11)).r;
+        highp float fine = texture2D(noise_tex, s * 3.4 + vec2(0.73, 0.59)).a;
+        highp float lanes = texture2D(noise_tex, s * 1.1 + vec2(0.21, 0.83)).g;
+
+        highp float smoke = big * 0.55 + mid * 0.3 + fine * 0.15;
+        smoke = (smoke - 0.5) * 2.2 + 0.5;
+        // -- Мелкие слои читаются только на зуме, где они видны
+        if (pixel_scale > 300.0) {
+            highp float micro = texture2D(noise_tex, s * 8.3 + vec2(0.17, 0.41)).r * 0.6 + texture2D(noise_tex, s * 17.9 + vec2(0.63, 0.29)).a * 0.4;
+            smoke += (micro - 0.5) * 0.5 * smoothstep(300.0, 1500.0, pixel_scale);
+        }
+        if (pixel_scale > 3000.0) {
+            highp float grain = texture2D(noise_tex, s * 41.3 + vec2(0.29, 0.53)).r * 0.6 + texture2D(noise_tex, s * 93.7 + vec2(0.81, 0.13)).a * 0.4;
+            smoke += (grain - 0.5) * 0.45 * smoothstep(3000.0, 12000.0, pixel_scale);
+        }
+
+        highp float env;
+        highp float dens;
+        highp float inner;
+        if (nebula_formed > 0.5) {
+            highp float fog = min(halo * 1.8, 1.0);
+            env = smoothstep(0.0, 0.85, fog + (smoke - 0.5) * 0.35 * fog);
+            dens = env * smoothstep(0.25, 1.15, smoke * 0.8 + fog * 0.5);
+            inner = env * smoothstep(ZONE - 0.06, ZONE + 0.12, zone);
+        } else {
+            env = smoothstep(0.0, 0.8, zone + (smoke - 0.5) * 0.8);
+            dens = env * smoothstep(0.2, 0.85, smoke + (env - 0.5) * 0.5);
+            inner = env;
+        }
+
+        highp float dust = smoothstep(0.56, 0.76, lanes) * env;
+        highp float shade = clamp(0.5 + (big - lit) * 10.0, 0.0, 1.0);
+
+        highp vec3 hue = nebula_color.rgb;
+        hue = mix(vec3(dot(hue, vec3(0.299, 0.587, 0.114))), hue, 0.6);
+        if (nebula_kind > 0.5)
+            hue = mix(hue, kindTint(nebula_kind), 0.5);
+        hue = mix(hue, shiftHue(hue, -0.6), smoothstep(0.35, 0.8, big * 0.6 + lanes * 0.4) * 0.7);
+
+        highp vec3 dark = hue * 0.22 + vec3(0.03, 0.035, 0.05);
+        highp vec3 body = hue * 0.62;
+        highp vec3 pale = mix(hue, vec3(0.8, 0.8, 0.84), 0.18) * 0.9;
+
+        highp vec3 col = mix(dark, body, smoothstep(0.0, 0.55, dens));
+        col = mix(col, pale, smoothstep(0.65, 1.0, dens * min(halo * 1.3, 1.0)));
+        col *= 0.75 + 0.45 * shade;
+        col = mix(col, dark * 0.5, dust * 0.6);
+
+        highp float alpha = (dens * 0.5 * (1.0 - dust * 0.55) + env * 0.06) * nebula_frame.w;
+        if (nebula_formed > 0.5)
+            alpha = (dens * 0.6 + env * 0.1) * nebula_frame.w * 0.65;
+        highp vec3 light = vec3(0.0);
+        highp float sparks = 0.0;
+        applyEffect(nebula_kind, p, s, mid, smoke, zone, env, dens, inner, pale, col, alpha, light, sparks);
+        if (nebula_kind2 > 0.5)
+            applyEffect(nebula_kind2, p + vec2(3.17, 1.93), s, mid, smoke, zone, env, dens, inner, pale, col, alpha, light, sparks);
+
+        col += light;
+        alpha = clamp(alpha + sparks * 0.8, 0.0, 0.85);
+
+        COLOR = vec4(col, nebula_formed > 0.5 ? alpha : min(alpha / max(zone, 0.01), 2.0));
+    }
+}

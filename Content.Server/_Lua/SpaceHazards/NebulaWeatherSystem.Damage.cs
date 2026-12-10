@@ -172,7 +172,9 @@ public sealed partial class NebulaWeatherSystem
                 (position - fog.Position) / radius,
                 fog.Field.Seed,
                 fog.Field.Density,
-                radius);
+//                radius); // Commented by LuaM
+                radius, // LuaM
+                fog.Field.Shape); // LuaM
             strongest = MathF.Max(strongest, fog.Intensity * Math.Clamp(depth, 0.25f, 1f));
         }
 

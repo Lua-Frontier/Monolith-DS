@@ -3,6 +3,7 @@
 // See AGPLv3.txt for details.
 
 using Content.Shared._Lua.SpaceHazards;
+using Content.Shared._LuaM.Nebula; // LuaM
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 
@@ -37,4 +38,20 @@ public sealed partial class AmbientSpaceFieldComponent : Component
     public List<ProtoId<NebulaWeatherPrototype>> Weathers = new();
 
     public bool HasWeather => Weathers.Count > 0;
+
+    // LuaM-start
+    [DataField, AutoNetworkedField]
+    public float Facing;
+
+    [DataField, AutoNetworkedField]
+    public float Stretch = 1f;
+
+    [DataField, AutoNetworkedField]
+    public float Bend;
+
+    [DataField, AutoNetworkedField]
+    public int Form;
+
+    public NebulaShape Shape => new(Facing, Stretch, Bend, Form);
+    // LuaM-end
 }
