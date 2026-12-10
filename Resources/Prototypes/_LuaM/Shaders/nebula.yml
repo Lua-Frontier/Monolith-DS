@@ -7,3 +7,8 @@
   id: NebulaCloud # LuaM
   kind: source
   path: "/Textures/_LuaM/Shaders/nebula_cloud.swsl"
+
+- type: shader
+  id: NebulaWorld # LuaM
+  kind: source
+  path: "/Textures/_LuaM/Shaders/nebula_world.swsl"

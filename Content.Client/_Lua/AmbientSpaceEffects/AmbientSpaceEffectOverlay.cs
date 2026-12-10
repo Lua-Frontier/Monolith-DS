@@ -5,6 +5,7 @@
 using System.Numerics;
 using Content.Client.Parallax;
 using Content.Client._LuaM.Nebula; // LuaM
+using Content.Client._Lua.Shuttles; // LuaM
 using Content.Shared._Lua.AmbientSpaceEffects;
 using Robust.Client.Graphics;
 using Robust.Client.Utility;
@@ -88,6 +89,26 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
             if (!bounds.Intersects(args.WorldAABB))
                 continue;
 
+            // LuaM-start: туманности с формой рисуются новым шейдером дыма с эффектами погоды
+            if (field.Form > 0 && GetWorldShader(uid) is { } world)
+            {
+                world.SetParameter("shape_tex", NebulaShapeTextures.Get(NebulaShapeTextures.Form(field)));
+                world.SetParameter("nebula_color", Robust.Shared.Maths.Color.FromSrgb(AmbientSpacePalette.ResolveFieldColor(field)));
+                world.SetParameter("nebula_kind", (float) NebulaRadarDraw.WeatherKind(field));
+                world.SetParameter("nebula_kind2", (float) NebulaRadarDraw.WeatherKind(field, 1));
+                world.SetParameter("field_radius", radius);
+                world.SetParameter("eye_offset", eyePos - fieldPos);
+                world.SetParameter("seed_shift", new Vector2((field.Seed & 0xFF) * 0.37f, (field.Seed >> 8 & 0xFF) * 0.29f));
+                world.SetParameter("opacity", opacityMul * (field.HasWeather ? 1f : 0.85f));
+                world.SetParameter("detail", Quality > 1 ? 1f : 0f);
+                handle.UseShader(world);
+                handle.SetTransform(Matrix3x2.Identity);
+                handle.DrawTextureRect(Texture.White, bounds);
+                drawn = true;
+                continue;
+            }
+            // LuaM-end
+
             if (!_prototypes.TryIndex(field.Effect, out var effect))
                 continue;
 
@@ -132,7 +153,28 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
     {
         if (_fieldShaders.Remove(uid, out var shader))
             shader.Dispose();
+        if (_worldShaders.Remove(uid, out var world)) // LuaM
+            world.Dispose(); // LuaM
     }
+
+    // LuaM-start
+    private static readonly ProtoId<ShaderPrototype> WorldShader = "NebulaWorld";
+    private readonly Dictionary<EntityUid, ShaderInstance> _worldShaders = new();
+
+    private ShaderInstance? GetWorldShader(EntityUid uid)
+    {
+        if (_worldShaders.TryGetValue(uid, out var existing))
+            return existing;
+
+        if (!_prototypes.TryIndex(WorldShader, out var proto))
+            return null;
+
+        var instance = proto.InstanceUnique();
+        instance.SetParameter("noise_tex", NebulaRadarDraw.GetNoise());
+        _worldShaders[uid] = instance;
+        return instance;
+    }
+    // LuaM-end
 
     private ShaderInstance GetFieldShader(EntityUid uid, ProtoId<ShaderPrototype> id)
     {
@@ -184,6 +226,9 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
         }
 
         _fieldShaders.Clear();
+        foreach (var shader in _worldShaders.Values) // LuaM
+            shader.Dispose(); // LuaM
+        _worldShaders.Clear(); // LuaM
         _noise?.Dispose();
         _noise = null;
         base.DisposeBehavior();

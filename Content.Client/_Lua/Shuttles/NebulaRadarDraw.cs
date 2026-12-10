@@ -227,7 +227,7 @@ public static class NebulaRadarDraw
         return instance;
     }
 
-    private static int WeatherKind(AmbientSpaceFieldComponent field, int index = 0)
+    public static int WeatherKind(AmbientSpaceFieldComponent field, int index = 0)
     {
         if (field.Weathers.Count <= index)
             return 0;
@@ -244,7 +244,7 @@ public static class NebulaRadarDraw
         };
     }
 
-    private static Texture GetNoise()
+    public static Texture GetNoise()
     {
         if (_noise != null)
             return _noise;

@@ -1,0 +1,207 @@
+light_mode unshaded;
+
+uniform sampler2D noise_tex;
+uniform sampler2D shape_tex;
+uniform highp vec4 nebula_color;
+uniform highp float nebula_kind;
+uniform highp float nebula_kind2;
+uniform highp float field_radius;
+uniform highp vec2 eye_offset;
+uniform highp vec2 seed_shift;
+uniform highp float opacity;
+uniform highp float detail;
+
+const highp float ZONE = 0.3;
+
+highp float hash(highp vec2 c) {
+    return fract(sin(dot(c, vec2(127.1, 311.7))) * 43758.5453);
+}
+
+highp vec3 kindTint(highp float kind) {
+    if (kind < 1.5) return vec3(0.42, 0.46, 0.72);
+    if (kind < 2.5) return vec3(0.46, 0.54, 0.3);
+    if (kind < 3.5) return vec3(0.38, 0.54, 0.34);
+    if (kind < 4.5) return vec3(0.62, 0.38, 0.24);
+    if (kind < 5.5) return vec3(0.54, 0.55, 0.58);
+    return vec3(0.28, 0.5, 0.6);
+}
+
+highp vec3 shiftHue(highp vec3 c, highp float a) {
+    highp float k = 0.57735;
+    highp vec3 axis = vec3(k);
+    highp vec3 turn = vec3(c.z - c.y, c.x - c.z, c.y - c.x) * k;
+    highp float ca = cos(a);
+    return max(c * ca + turn * sin(a) + axis * dot(axis, c) * (1.0 - ca), vec3(0.0));
+}
+
+// -- Частица в ячейке сетки: x — яркость, y — случайное число ячейки
+highp vec2 mote(highp vec2 g, highp float chance, highp float size) {
+    highp vec2 c = floor(g);
+    highp vec2 f = fract(g) - 0.5;
+    highp float seed = hash(c);
+    highp float r = size * (0.45 + hash(c + 5.3));
+    highp vec2 o = (vec2(hash(c + 3.1), hash(c + 7.7)) - 0.5) * max(1.0 - 2.0 * r, 0.0);
+    highp float m = 1.0 - smoothstep(0.0, r, length(f - o));
+    return vec2(m * m * step(1.0 - chance, seed), seed);
+}
+
+// -- Молния: редкая вспышка в ячейке 90 м; свет и разряды не выходят за ячейку, иначе видны её края
+highp vec3 lightning(highp vec2 w, highp float dens, highp float inner) {
+    highp vec2 g = w / 90.0;
+    highp vec2 cell = floor(g);
+    highp float phase = TIME * (0.18 + hash(cell + 9.1) * 0.12) + hash(cell + 2.3) * 11.0;
+    highp float slot = floor(phase);
+    highp float life = fract(phase);
+    highp float fire = step(0.55, hash(cell + slot * 0.37));
+    highp vec2 origin = (cell + 0.38 + 0.24 * vec2(hash(cell + slot + 1.3), hash(cell + slot + 8.9))) * 90.0;
+    highp float d = length(w - origin);
+    highp float flicker = (1.0 - smoothstep(0.0, 0.05, life)) * (0.6 + 0.4 * step(0.5, fract(life * 60.0)))
+        + (1.0 - smoothstep(0.06, 0.09, life)) * step(0.06, life) * 0.7;
+    highp float flash = fire * flicker;
+    highp float glow = (1.0 - smoothstep(0.0, 33.0, d)) * flash;
+    highp vec2 bp = w / 16.0 + vec2(hash(cell + slot), hash(cell + slot + 3.3)) * 7.0;
+    highp float ridge = texture2D(noise_tex, bp / 4.0).b;
+    highp float strike = smoothstep(0.9, 0.975, ridge) * (1.0 - smoothstep(10.0, 30.0, d)) * flash;
+    return vec3(glow * 0.35 * dens + strike * 1.4 * inner, strike, glow);
+}
+
+// -- ЭМИ: расходящееся кольцо энергии с дугами
+highp float pulse(highp vec2 w, highp vec2 shift) {
+    highp vec2 g = w / 62.0 + shift;
+    highp vec2 cell = floor(g);
+    highp float phase = TIME * 0.3 + hash(cell + 4.7) * 7.0;
+    highp float slot = floor(phase);
+    highp float life = fract(phase);
+    highp float fire = step(0.6, hash(cell + slot * 0.53));
+    highp vec2 origin = (cell + 0.4 + 0.2 * vec2(hash(cell + slot + 2.1), hash(cell + slot + 6.3)) - shift) * 62.0;
+    highp float d = length(w - origin);
+    highp float r = life * 22.0;
+    highp float fade = (1.0 - life) * (1.0 - life);
+    highp float ring = (1.0 - smoothstep(0.0, 0.5 + life * 1.5, abs(d - r))) * fade;
+    highp float core = (1.0 - smoothstep(0.0, 3.0, d)) * (1.0 - smoothstep(0.0, 0.2, life));
+    highp float ridge = texture2D(noise_tex, w / 30.0 + vec2(slot * 0.37, slot * 0.71)).b;
+    highp float arcs = smoothstep(0.86, 0.96, ridge) * (1.0 - smoothstep(1.0, r + 2.0, d)) * fade;
+    return (ring * 0.6 + core * 0.5 + arcs * 0.7) * fire;
+}
+
+void effect(highp float kind, highp vec2 w, highp float smoke, highp float zone, highp float env, highp float dens, highp float inner,
+    highp vec3 pale, inout highp vec3 col, inout highp float alpha, inout highp vec3 light) {
+    if (kind > 0.5 && kind < 1.5) {
+        highp vec3 l = lightning(w, dens, inner) + lightning(w + vec2(43.0, 61.0), dens, inner);
+        light += vec3(0.78, 0.86, 1.0) * l.x;
+        alpha += l.z * 0.12 * env + l.y * 0.5 * inner;
+    } else if (kind > 1.5 && kind < 2.5) {
+        // -- Радиация: короткие вспышки мелких частиц
+        highp vec2 dv = mote(w / 1.6 + vec2(0.0, TIME * 0.05), 0.12, 0.14);
+        highp float blink = smoothstep(0.82, 1.0, sin(TIME * (2.0 + dv.y * 3.0) + dv.y * 40.0));
+        highp float s = dv.x * blink * inner;
+        light += vec3(0.7, 1.0, 0.4) * s;
+        alpha += s * 0.6;
+        col = mix(col, vec3(0.45, 0.62, 0.25), 0.15 * inner);
+    } else if (kind > 2.5 && kind < 3.5) {
+        // -- Коррозия: кислотный пар и медленно падающие капли
+        highp vec2 drift = vec2(TIME * 0.9, -TIME * 0.6);
+        highp float v1 = texture2D(noise_tex, (w + drift) / 34.0).r;
+        highp float v2 = texture2D(noise_tex, (w - drift * 1.6) / 19.0 + vec2(0.31, 0.67)).a;
+        highp float vapor = smoothstep(0.52, 0.8, v1 * 0.6 + v2 * 0.5) * inner;
+        col = mix(col, vec3(0.55, 0.72, 0.22), vapor * 0.5);
+        alpha += vapor * 0.12;
+        highp vec2 dv = mote(w / 2.2 + vec2(0.0, TIME * 0.35), 0.1, 0.12);
+        highp float drop = dv.x * inner * (0.6 + 0.4 * sin(TIME * 1.5 + dv.y * 20.0));
+        light += vec3(0.62, 0.85, 0.3) * drop * 0.6;
+        alpha += drop * 0.3;
+    } else if (kind > 3.5 && kind < 4.5) {
+        // -- Жар: поднимающиеся угли и тёплое марево
+        highp vec2 g = w / 1.4 + vec2(sin(w.y * 0.35 + TIME * 0.8) * 0.35, -TIME * 1.1);
+        highp vec2 ember = mote(g, 0.07, 0.11);
+        highp float e = ember.x * (0.55 + 0.45 * sin(TIME * 4.0 + ember.y * 30.0)) * inner;
+        highp float haze = texture2D(noise_tex, w / 24.0 + vec2(0.0, -TIME * 0.02)).r;
+        col += vec3(0.28, 0.1, 0.0) * smoothstep(0.45, 0.85, haze) * dens;
+        light += vec3(1.0, 0.55, 0.2) * e;
+        alpha += e * 0.6;
+    } else if (kind > 4.5 && kind < 5.5) {
+        // -- Пелена: плотные полосы тумана
+        highp float band = texture2D(noise_tex, vec2(w.x / 120.0 - TIME * 0.004, w.y / 26.0)).r;
+        highp float band2 = texture2D(noise_tex, vec2(w.x / 70.0 + TIME * 0.003, w.y / 15.0 + 0.4)).a;
+        highp float veil = inner * smoothstep(0.42, 0.78, band * 0.7 + band2 * 0.4);
+        col = mix(col, pale * 0.85, veil * 0.55);
+        alpha = max(alpha, (veil * 0.4 + env * 0.12) * opacity);
+    } else if (kind > 5.5) {
+        highp float s = (pulse(w, vec2(0.0)) + pulse(w, vec2(0.5))) * inner;
+        light += vec3(0.62, 0.78, 1.0) * s;
+        alpha += s * 0.35;
+    }
+}
+
+highp float puff(highp vec2 p, highp vec2 drift, highp float t) {
+    highp vec2 q = p + drift;
+    highp vec2 bend = texture2D(noise_tex, q * 0.37 + vec2(t * 0.2, -t * 0.13)).gr - 0.5;
+    q += bend * 0.32;
+    highp float n = texture2D(noise_tex, q).r * 0.72 + texture2D(noise_tex, q * 2.03 + vec2(0.41, 0.17)).r * 0.28;
+    return n;
+}
+
+void fragment() {
+    highp vec2 shape = texture2D(shape_tex, UV).rg;
+    highp float zone = shape.x;
+    highp float halo = shape.y;
+    if (max(zone, halo) < 0.004) {
+        COLOR = vec4(0.0);
+    } else {
+        highp vec2 w = (UV - vec2(0.5)) * 2.0 * field_radius;
+        highp float t = TIME * 0.02;
+
+        highp float fog = min(halo * 1.8, 1.0);
+        highp float env = smoothstep(0.0, 0.85, fog);
+        highp float inner = env * smoothstep(ZONE - 0.06, ZONE + 0.12, zone);
+
+        highp vec3 hue = nebula_color.rgb;
+        hue = mix(vec3(dot(hue, vec3(0.299, 0.587, 0.114))), hue, 0.6);
+        if (nebula_kind > 0.5)
+            hue = mix(hue, kindTint(nebula_kind), 0.5);
+
+        // -- Задний слой: широкая мягкая дымка, едет почти вместе с камерой
+        highp vec2 bp = (w - eye_offset * 0.55) / 260.0 + seed_shift + vec2(t * 0.05, t * 0.03);
+        highp float back = texture2D(noise_tex, bp).r;
+        back = smoothstep(0.2, 0.85, back);
+        highp vec3 backCol = mix(hue * 0.18 + vec3(0.02, 0.022, 0.035), shiftHue(hue, -0.5) * 0.42, back);
+        highp float backA = env * (0.1 + back * 0.2);
+
+        // -- Передний слой: отдельные клубы газа, дрейфуют и меняют форму
+        highp vec2 fp = (w - eye_offset * 0.1) / 26.0 + seed_shift.yx;
+        highp vec2 drift = vec2(-t * 0.9, t * 0.35);
+        highp float n = puff(fp, drift, t);
+        highp float edge = 0.62 - env * 0.06 - inner * 0.03;
+        highp float cloud = smoothstep(edge, edge + 0.1, n) * env;
+        highp float core = smoothstep(edge + 0.05, edge + 0.22, n);
+
+        highp vec3 cloudCol;
+        if (detail > 0.5) {
+            // Свет сверху-слева: светлый край и тень снизу клуба
+            highp float nl = puff(fp + vec2(-0.035, 0.045), drift, t);
+            highp float lit = clamp(0.5 + (n - nl) * 7.0, 0.0, 1.0);
+            highp vec3 shadowCol = hue * 0.26 + vec3(0.025, 0.028, 0.045);
+            highp vec3 litCol = mix(hue, vec3(0.86, 0.85, 0.88), 0.22) * 0.95;
+            cloudCol = mix(shadowCol, hue * 0.62, core);
+            cloudCol = mix(cloudCol, litCol, lit * lit * (0.35 + core * 0.4));
+        } else {
+            cloudCol = mix(hue * 0.3, hue * 0.6, core);
+        }
+        highp float cloudA = cloud * (0.22 + core * 0.26);
+
+        highp vec3 col = mix(backCol, cloudCol, cloudA / max(cloudA + backA * (1.0 - cloudA), 0.001));
+        highp float alpha = (backA + cloudA * (1.0 - backA)) * opacity;
+        highp float dens = cloud * (0.5 + core * 0.5);
+        highp vec3 pale = mix(hue, vec3(0.8, 0.8, 0.84), 0.18) * 0.9;
+
+        highp vec3 light = vec3(0.0);
+        if (detail > 0.5) {
+            effect(nebula_kind, w, n, zone, env, dens, inner, pale, col, alpha, light);
+            if (nebula_kind2 > 0.5)
+                effect(nebula_kind2, w + vec2(31.7, 19.3), n, zone, env, dens, inner, pale, col, alpha, light);
+        }
+
+        col += light;
+        COLOR = vec4(col, clamp(alpha, 0.0, 0.55));
+    }
+}
