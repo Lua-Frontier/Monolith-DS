@@ -4,6 +4,8 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controllers;
 using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
+using Robust.Shared;
+using Robust.Shared.Configuration;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
@@ -13,6 +15,8 @@ public sealed partial class WindowPopoutController : UIController
 {
     private const string ButtonName = "LuaMPopoutButton";
     private static readonly ResPath Icon = new("/Textures/_LuaM/Interface/Hud/popout.png");
+
+    [Dependency] private IConfigurationManager _cfg = default!;
 
     private readonly Dictionary<BaseWindow, Popout> _popped = new();
     private readonly List<BaseWindow> _toPopIn = new();
@@ -29,6 +33,9 @@ public sealed partial class WindowPopoutController : UIController
     {
         base.Initialize();
         UIManager.WindowRoot.OnChildAdded += OnWindowAdded;
+
+        // LuaM: with vsync the main thread otherwise waits for the popped-out window to finish drawing and loses every second frame
+        _cfg.SetCVar(CVars.DisplayThreadUnlockBeforeSwap, true);
     }
 
     private void OnWindowAdded(Control control)
