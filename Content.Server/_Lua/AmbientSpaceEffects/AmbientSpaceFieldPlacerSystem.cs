@@ -5,6 +5,8 @@
 using System.Numerics;
 using Content.Server._Lua.SpaceHazards;
 using Content.Server._LuaM.Nebula; // LuaM
+using Content.Shared._Crescent.SpaceBiomes; // LuaM
+using Content.Shared._LuaM.Nebula; // LuaM
 using Content.Server._NF.GameTicking.Events;
 using Content.Server.GameTicking;
 using Content.Shared._Lua.AmbientSpaceEffects;
@@ -58,6 +60,17 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
 
     private bool _enabled = true;
     private readonly List<(Vector2 Pos, float Extent)> _gridScratch = new();
+    // LuaM-start
+    private const float RingChance = 0.4f;
+    private const int SpotCandidates = 16;
+    private float _radiusScale = 1f;
+    private const float RingSpread = 1200f;
+    private const int NearCount = 4;
+    private const int NearAttempts = 200;
+    private const float NearMin = 4500f;
+    private const float NearMax = 10000f;
+    private readonly List<(Vector2 Center, float Radius)> _ringScratch = new();
+    // LuaM-end
 
     public override void Initialize()
     {
@@ -118,6 +131,7 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
             return;
 
         placer.Spawned = true;
+        _radiusScale = MathF.Max(placer.RadiusScale, 0.01f); // LuaM
 
         if (!_prototypes.HasIndex<EntityPrototype>(placer.FieldPrototype))
         {
@@ -131,9 +145,12 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
         var maxDistSq = maxDist * maxDist;
         var dangerous = 0;
         var maxAttempts = Math.Max(count * 24, count + 256);
-        var placed = new List<(Vector2 Pos, float Radius)>(count);
+//        var placed = new List<(Vector2 Pos, float Radius)>(count); // Commented by LuaM
+        var placed = new List<(Vector2 Pos, float Radius, NebulaForm Body)>(count); // LuaM
         var candidates = new List<(EntityUid Uid, AmbientSpaceFieldComponent Field, int Seed)>(); // LuaM
+        var nearPlaced = 0; // LuaM
         CollectGrids(map.MapId, _gridScratch);
+        CollectRings(map.MapId, minDist, maxDist); // LuaM
 
         for (var attempt = 0; attempt < maxAttempts && placed.Count < count; attempt++)
         {
@@ -141,18 +158,35 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
             if (seed == 0)
                 seed = 1;
 
-            var radius = AmbientSpacePalette.RadiusFromSeed(seed);
-            var minCenterDist = minDist + radius;
-            if (minCenterDist >= maxDist)
+//            var radius = AmbientSpacePalette.RadiusFromSeed(seed); // Commented by LuaM
+            // LuaM-start
+            // -- Сначала несколько безопасных кучевых облаков во втором кольце, чтобы центр не пустовал
+            var near = nearPlaced < NearCount && attempt < NearAttempts;
+            var (baseRadius, form) = near ? PickNear(seed) : PickSize(seed);
+            var radius = baseRadius * placer.RadiusScale;
+            // LuaM-end
+//            var minCenterDist = minDist + radius; // Commented by LuaM
+            var minCenterDist = near ? NearMin : minDist + radius * 0.5f; // LuaM
+            var spotMax = near ? NearMax : maxDist; // LuaM
+            if (minCenterDist >= spotMax) // LuaM
                 continue;
 
-            var angle = _random.NextFloat() * MathF.Tau;
-            var minCenterDistSq = minCenterDist * minCenterDist;
-            var dist = MathF.Sqrt(minCenterDistSq + _random.NextFloat() * (maxDistSq - minCenterDistSq));
-            var pos = new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * dist;
-
-            if (OverlapsPlaced(placed, pos, radius, placer.Spacing))
+// LuaM-commented-start
+//            var angle = _random.NextFloat() * MathF.Tau;
+//            var minCenterDistSq = minCenterDist * minCenterDist;
+//            var dist = MathF.Sqrt(minCenterDistSq + _random.NextFloat() * (maxDistSq - minCenterDistSq));
+//            var pos = new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * dist;
+//
+//            if (OverlapsPlaced(placed, pos, radius, placer.Spacing))
+//                continue;
+// LuaM-commented-end
+            // LuaM-start
+            if (!TryPickSpot(placer, placed, seed, radius, form, minCenterDist, spotMax, out var pos, out var shape, out var body))
                 continue;
+
+            if (near)
+                nearPlaced++;
+            // LuaM-end
 
             var ent = Spawn(placer.FieldPrototype, new EntityCoordinates(mapUid, pos));
             if (!TryComp<AmbientSpaceFieldComponent>(ent, out var field))
@@ -162,7 +196,8 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
             }
 
             // LuaM-start: no weather near the protected stations; with a fixed count the dangerous ones are picked after the loop
-            var canHaveWeather = !OverlapsGrid(_gridScratch, pos, radius + placer.DangerClearance) &&
+            var canHaveWeather = form != NebulaForm.Cumulus &&
+                                 !NearGrid(pos, radius, body, placer.DangerClearance) &&
                                  !_exclusion.IsExcluded(map.MapId, pos, radius);
             if (canHaveWeather && placer.DangerCount != null)
                 candidates.Add((ent, field, seed));
@@ -170,9 +205,16 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
             var hasWeather = canHaveWeather && placer.DangerCount == null && _random.Prob(placer.DangerChance);
             // LuaM-end
             ApplyDeterministicVisuals(field, seed, radius, hasWeather);
+            // LuaM-start
+            field.Facing = shape.Facing;
+            field.Stretch = shape.Stretch;
+            field.Bend = shape.Bend;
+            field.Form = shape.Form;
+            // LuaM-end
             Dirty(ent, field);
             UpdateActivationRange((ent, field));
-            placed.Add((pos, radius));
+//            placed.Add((pos, radius)); // Commented by LuaM
+            placed.Add((pos, radius, body)); // LuaM
             if (field.HasWeather)
                 dangerous++;
         }
@@ -180,7 +222,15 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
         // LuaM-start
         if (placer.DangerCount is { } dangerCount)
         {
-            _random.Shuffle(candidates);
+            var center = _ringScratch.Count > 0 ? _ringScratch[0].Center : Vector2.Zero;
+            var remoteness = new Dictionary<EntityUid, float>(candidates.Count);
+            foreach (var (uid, _, _) in candidates)
+            {
+                remoteness[uid] = (_transform.GetWorldPosition(uid) - center).Length() * _random.NextFloat(0.85f, 1.15f);
+            }
+
+            candidates.Sort((a, b) => remoteness[b.Uid].CompareTo(remoteness[a.Uid]));
+            var chosen = new List<(EntityUid Uid, AmbientSpaceFieldComponent Field)>(dangerCount);
             foreach (var (uid, field, seed) in candidates)
             {
                 if (dangerous >= dangerCount)
@@ -190,9 +240,15 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
                 if (!field.HasWeather)
                     continue;
 
+                chosen.Add((uid, field));
+                dangerous++;
+            }
+
+            SortWeathersByDistance(chosen, center);
+            foreach (var (uid, field) in chosen)
+            {
                 Dirty(uid, field);
                 UpdateActivationRange((uid, field));
-                dangerous++;
             }
 
             if (dangerous < dangerCount)
@@ -201,6 +257,7 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
         // LuaM-end
 
         _gridScratch.Clear();
+        _ringScratch.Clear(); // LuaM
         Log.Info($"Generated {placed.Count}/{count} nebulae on {ToPrettyString(mapUid)}, {dangerous} with weather");
     }
 
@@ -231,6 +288,172 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
         }
     }
 
+    // LuaM-start
+    private bool TryPickSpot(
+        AmbientSpaceFieldPlacerControllerComponent placer,
+        List<(Vector2 Pos, float Radius, NebulaForm Body)> placed,
+        int seed,
+        float radius,
+        int form,
+        float minCenterDist,
+        float maxDist,
+        out Vector2 pos,
+        out NebulaShape shape,
+        out NebulaForm body)
+    {
+        var center = _ringScratch.Count > 0 ? _ringScratch[0].Center : Vector2.Zero;
+        pos = default;
+        shape = default;
+        body = default!;
+        var bestScore = float.MinValue;
+        var minSq = minCenterDist * minCenterDist;
+        var maxSq = maxDist * maxDist;
+
+        for (var i = 0; i < SpotCandidates; i++)
+        {
+            var angle = _random.NextFloat() * MathF.Tau;
+            var dist = MathF.Sqrt(minSq + _random.NextFloat() * (maxSq - minSq));
+            if (_ringScratch.Count > 0 && _random.Prob(RingChance))
+                dist = Math.Clamp(_random.Pick(_ringScratch).Radius + _random.NextFloat(-RingSpread, RingSpread), minCenterDist, maxDist);
+
+            var candidate = center + new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * dist;
+            var candidateShape = NebulaShape.AlongRing(candidate, center, radius, 2f) with { Stretch = 1f, Form = form };
+            var candidateBody = NebulaForm.Create(seed, radius, candidateShape);
+            if (OverlapsBodies(placed, candidate, radius, candidateBody, placer.Spacing) ||
+                NearGrid(candidate, radius, candidateBody, placer.GridClearance))
+            {
+                continue;
+            }
+
+            var score = float.MaxValue;
+            foreach (var (otherPos, otherRadius, _) in placed)
+            {
+                score = MathF.Min(score, (candidate - otherPos).Length() - otherRadius - radius);
+            }
+
+            if (score <= bestScore)
+                continue;
+
+            bestScore = score;
+            pos = candidate;
+            shape = candidateShape;
+            body = candidateBody;
+        }
+
+        return bestScore > float.MinValue;
+    }
+
+    // -- Мелкие кучевые или закрученные, средние змеи и кучевые, крупные чаще с лопастями
+    private static (float BaseRadius, int Form) PickSize(int seed)
+    {
+        var h = unchecked((uint) seed * 0x27D4EB2Du);
+        h ^= h >> 15;
+        var size = (h >> 8 & 0xFFFu) / 4095f;
+        var jitter = (h >> 20 & 0xFFu) / 255f;
+        var kind = (h & 0xFFu) / 255f;
+        return size switch
+        {
+            < 0.26f => (550f + jitter * 275f, kind < 0.55f ? NebulaForm.Curl : NebulaForm.Cumulus),
+            < 0.6f => (960f + jitter * 470f, kind < 0.15f ? NebulaForm.Cumulus : kind < 0.75f ? NebulaForm.Serpent : NebulaForm.Lobed),
+            < 0.86f => (1510f + jitter * 690f, kind < 0.65f ? NebulaForm.Lobed : NebulaForm.Serpent),
+            _ => (2500f + jitter * 800f, kind < 0.5f ? NebulaForm.Lobed : NebulaForm.Serpent),
+        };
+    }
+
+    private static (float BaseRadius, int Form) PickNear(int seed)
+    {
+        var jitter = (unchecked((uint) seed * 0x165667B1u) >> 20 & 0xFFu) / 255f;
+        return (560f + jitter * 320f, NebulaForm.Cumulus);
+    }
+
+    private static bool OverlapsBodies(List<(Vector2 Pos, float Radius, NebulaForm Body)> placed, Vector2 pos, float radius, NebulaForm body, float spacing)
+    {
+        foreach (var (otherPos, otherRadius, otherBody) in placed)
+        {
+            var reach = radius + otherRadius + spacing;
+            if ((pos - otherPos).LengthSquared() >= reach * reach)
+                continue;
+
+            if (NebulaForm.Gap(body, pos, otherBody, otherPos) < spacing)
+                return true;
+        }
+
+        return false;
+    }
+
+    private bool NearGrid(Vector2 pos, float radius, NebulaForm body, float clearance)
+    {
+        foreach (var (gridPos, extent) in _gridScratch)
+        {
+            var reach = radius + extent + clearance;
+            if ((gridPos - pos).LengthSquared() >= reach * reach)
+                continue;
+
+            if (body.BodyDistance(gridPos - pos) - extent < clearance)
+                return true;
+        }
+
+        return false;
+    }
+
+    private void CollectRings(MapId mapId, float minDist, float maxDist)
+    {
+        _ringScratch.Clear();
+        var query = EntityQueryEnumerator<SpaceBiomeSourceComponent, TransformComponent>();
+        while (query.MoveNext(out _, out var source, out var xform))
+        {
+            if (xform.MapID != mapId || source.SwapDistance is not { } radius || radius < minDist || radius > maxDist)
+                continue;
+
+            _ringScratch.Add((_transform.GetWorldPosition(xform), radius));
+        }
+    }
+
+    private static int DangerRank(List<ProtoId<NebulaWeatherPrototype>> weathers)
+    {
+        var top = 0;
+        var sum = 0;
+        foreach (var weather in weathers)
+        {
+            var rank = weather.Id switch
+            {
+                "NebulaVeil" => 1,
+                "NebulaEmpStorm" => 2,
+                "NebulaCorrosion" or "NebulaHeatWash" => 3,
+                _ => 4,
+            };
+            top = Math.Max(top, rank);
+            sum += rank;
+        }
+
+        return top * 10 + sum;
+    }
+
+    private void SortWeathersByDistance(List<(EntityUid Uid, AmbientSpaceFieldComponent Field)> farthestFirst, Vector2 center)
+    {
+        farthestFirst.Sort((a, b) =>
+            (_transform.GetWorldPosition(b.Uid) - center).LengthSquared().CompareTo((_transform.GetWorldPosition(a.Uid) - center).LengthSquared()));
+        var pool = new List<List<ProtoId<NebulaWeatherPrototype>>>(farthestFirst.Count);
+        foreach (var (_, field) in farthestFirst)
+        {
+            pool.Add(new List<ProtoId<NebulaWeatherPrototype>>(field.Weathers));
+        }
+
+        pool.Sort((a, b) => DangerRank(b).CompareTo(DangerRank(a)));
+        foreach (var (_, field) in farthestFirst)
+        {
+            var radiationAllowed = RadiationWeight(field.Radius / _radiusScale) > 0f;
+            var pick = pool.FindIndex(w => radiationAllowed || !w.Contains(RadiationFogWeather));
+            if (pick < 0)
+                pick = 0;
+
+            field.Weathers.Clear();
+            field.Weathers.AddRange(pool[pick]);
+            pool.RemoveAt(pick);
+        }
+    }
+    // LuaM-end
+
     private static bool OverlapsGrid(List<(Vector2 Pos, float Extent)> grids, Vector2 pos, float clearance)
     {
         foreach (var (gridPos, extent) in grids)
@@ -250,6 +473,7 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
         field.Radius = radius;
         field.Color = AmbientSpacePalette.ColorFromSeed(seed);
         field.Weathers.Clear();
+        radius /= _radiusScale; // LuaM
         if (!hasWeather || RollWeather(seed, radius) is not { } primaryWeather)
             return;
 

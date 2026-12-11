@@ -13,6 +13,7 @@ public partial class ShuttleNavControl
     private void DrawNebulae(DrawingHandleScreen handle, Matrix3x2 worldToView, MapCoordinates viewCenter)
     {
         var worldView = new Box2(viewCenter.Position - MaxRadarRangeVector, viewCenter.Position + MaxRadarRangeVector);
-        NebulaRadarDraw.Draw(handle, EntManager, viewCenter.MapId, worldToView, worldView, RadarBlipSize * UIScale * 1.7f);
+//        NebulaRadarDraw.Draw(handle, EntManager, viewCenter.MapId, worldToView, worldView, RadarBlipSize * UIScale * 1.7f); // Commented by LuaM
+        NebulaRadarDraw.Draw(handle, EntManager, viewCenter.MapId, worldToView, worldView, RadarBlipSize * UIScale * 1.7f, ScopeMouse); // LuaM: the edge shows under the mouse
     }
 }

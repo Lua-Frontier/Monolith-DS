@@ -56,7 +56,7 @@ namespace Content.Client._NF.Emp.Overlays
                 // In other words, specifically NOT IViewportControl.WorldToScreen (which uses outer coordinates).
                 var tempCoords = viewport.WorldToLocal(instance.CurrentMapCoords.Position);
                 tempCoords.Y = viewport.Size.Y - tempCoords.Y;
-                shd?.SetParameter("renderScale", viewport.RenderScale);
+                shd?.SetParameter("renderScale", viewport.RenderScale / (args.Viewport.Eye?.Zoom ?? Vector2.One)); // LuaM: eye zoom changes pixels per tile
                 shd?.SetParameter("positionInput", tempCoords);
                 shd?.SetParameter("range", instance.Range);
                 var life = (_gameTiming.RealTime - instance.Start).TotalSeconds / instance.Duration;
@@ -64,7 +64,7 @@ namespace Content.Client._NF.Emp.Overlays
 
                 // There's probably a very good reason not to do this.
                 // Oh well!
-                shd?.SetParameter("SCREEN_TEXTURE", viewport.RenderTarget.Texture);
+                shd?.SetParameter("SCREEN_TEXTURE", ScreenTexture); // LuaM: sample the copy, not the target being drawn to
 
                 worldHandle.UseShader(shd);
                 worldHandle.DrawRect(Box2.CenteredAround(instance.CurrentMapCoords.Position, new Vector2(instance.Range, instance.Range) * 2f), Color.White);

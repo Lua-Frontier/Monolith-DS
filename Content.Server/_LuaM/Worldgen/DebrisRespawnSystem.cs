@@ -4,6 +4,8 @@ using Content.Server.Worldgen.Components;
 using Content.Server.Worldgen.Components.Debris;
 using Content.Server.Worldgen.Systems;
 using Content.Server.Worldgen.Systems.Debris;
+using Content.Server.Shuttles.Components;
+using Content.Shared._NF.Atmos.Components;
 using Content.Shared.Chat;
 using Content.Shared.Ghost;
 using Content.Shared.Mind.Components;
@@ -146,6 +148,7 @@ public sealed partial class DebrisRespawnSystem : EntitySystem
     /// <summary>
     /// Grids someone's mind is on: players, including disconnected ones and the bodies they ghosted from.
     /// Their asteroid is kept so nobody is thrown into space. Mobs without a mind (fauna, NPCs) and ghosts don't count.
+    /// Asteroids with a docked shuttle or an anchored gas extractor are kept as well.
     /// </summary>
     private void CollectOccupiedGrids()
     {
@@ -158,6 +161,26 @@ public sealed partial class DebrisRespawnSystem : EntitySystem
                 continue;
 
             if (xform.GridUid is { } grid)
+                _occupiedGrids.Add(grid);
+        }
+
+        var docks = EntityQueryEnumerator<DockingComponent, TransformComponent>();
+        while (docks.MoveNext(out _, out var dock, out var xform))
+        {
+            if (dock.DockedWith is not { } other)
+                continue;
+
+            if (xform.GridUid is { } grid)
+                _occupiedGrids.Add(grid);
+
+            if (Transform(other).GridUid is { } otherGrid)
+                _occupiedGrids.Add(otherGrid);
+        }
+
+        var extractors = EntityQueryEnumerator<GasDepositExtractorComponent, TransformComponent>();
+        while (extractors.MoveNext(out _, out _, out var xform))
+        {
+            if (xform.Anchored && xform.GridUid is { } grid)
                 _occupiedGrids.Add(grid);
         }
     }

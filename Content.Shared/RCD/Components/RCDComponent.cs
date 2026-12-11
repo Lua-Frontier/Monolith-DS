@@ -1,3 +1,4 @@
+using Content.Shared.Atmos.Components; // LuaM
 using Content.Shared.RCD.Systems;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -67,6 +68,10 @@ public sealed partial class RCDComponent : Component
     }
 
     private Direction _constructionDirection = Direction.South;
+
+    // LuaM: pipe layer picked by the cursor, for prototypes with alternative layers
+    [DataField, AutoNetworkedField]
+    public AtmosPipeLayer ConstructionPipeLayer = AtmosPipeLayer.Primary;
 
     /// <summary>
     /// Returns a rotated transform based on the specified ConstructionDirection

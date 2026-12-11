@@ -33,12 +33,14 @@
     # LuaM-end
   # Lua-start: nebulae
   - type: AmbientSpaceFieldPlacerController
-    minCount: 80
-    maxCount: 110
-    minDistance: 1000
-    maxDistance: 28000
-    spacing: 200
-    dangerCount: 20 # LuaM: dangerChance 0.1 > always 20 nebulae with weather, never near the stations with NebulaWeatherExclusion
+    minCount: 14 # LuaM: 80 > 14, fewer but bigger nebulae
+    maxCount: 18 # LuaM: 110 > 18
+    minDistance: 2000 # LuaM: 1000 > 2000
+    maxDistance: 22000 # LuaM: 28000 > 22000
+    spacing: 1800 # LuaM: 200 > 1800
+    radiusScale: 4 # LuaM
+    gridClearance: 600 # LuaM
+    dangerCount: 7 # LuaM: dangerChance 0.1 > always 7 nebulae with weather, never near the stations with NebulaWeatherExclusion
     dangerClearance: 500
     fieldPrototype: AmbientSpaceFieldNebula
   # Lua-end

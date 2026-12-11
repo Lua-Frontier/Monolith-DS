@@ -1,4 +1,5 @@
 using Content.Shared.Access.Components;
+using Content.Shared.Atmos.Components; // LuaM
 using Content.Shared.Administration.Logs;
 using Content.Shared.Charges.Components;
 using Content.Shared.Charges.Systems;
@@ -50,6 +51,7 @@ public partial class RCDSystem : EntitySystem
     [Dependency] private TurfSystem _turf = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private IPrototypeManager _protoManager = default!;
+    [Dependency] private Content.Shared.Atmos.EntitySystems.SharedAtmosPipeLayersSystem _pipeLayers = default!; // LuaM
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TagSystem _tags = default!;
@@ -217,7 +219,7 @@ public partial class RCDSystem : EntitySystem
         _transform.SetParent(effect, gridData.GridUid);
         _transform.SetLocalPositionNoLerp(effect, gridData.Position + new Vector2(0.5f, 0.5f));
         // </Mono>
-        var ev = new RCDDoAfterEvent(GetNetCoordinates(mapGridData.Value.Location), component.ConstructionDirection, component.ProtoId, cost, GetNetEntity(effect));
+        var ev = new RCDDoAfterEvent(GetNetCoordinates(mapGridData.Value.Location), component.ConstructionDirection, component.ProtoId, cost, GetNetEntity(effect), component.ConstructionPipeLayer); // LuaM: pipe layer
 
         var doAfterArgs = new DoAfterArgs(EntityManager, user, delay*component.DelayMultiplier, ev, uid, target: args.Target, used: uid) // Mono - add delay multiplier.
         {
@@ -281,7 +283,7 @@ public partial class RCDSystem : EntitySystem
             return;
 
         // Finalize the operation
-        FinalizeRCDOperation(uid, component, mapGridData.Value, args.Direction, args.Target, args.User);
+        FinalizeRCDOperation(uid, component, mapGridData.Value, args.Direction, args.Target, args.User, args.PipeLayer); // LuaM: pipe layer
 
         // Play audio and consume charges
         _audio.PlayPredicted(component.SuccessSound, uid, args.User);
@@ -305,6 +307,7 @@ public partial class RCDSystem : EntitySystem
 
         // Update the construction direction
         rcd.ConstructionDirection = ev.Direction;
+        rcd.ConstructionPipeLayer = ev.PipeLayer; // LuaM
         Dirty(uid, rcd);
     }
 
@@ -528,7 +531,20 @@ public partial class RCDSystem : EntitySystem
 
     #region Entity construction/deconstruction
 
-    private void FinalizeRCDOperation(EntityUid uid, RCDComponent component, MapGridData mapGridData, Direction direction, EntityUid? target, EntityUid user)
+    // LuaM-start: the RPD places pipes and atmos devices on the layer picked by the cursor
+    public string GetLayeredPrototype(string prototype, AtmosPipeLayer layer)
+    {
+        if (layer == AtmosPipeLayer.Primary
+            || !_protoManager.TryIndex<EntityPrototype>(prototype, out var proto)
+            || !proto.TryGetComponent<AtmosPipeLayersComponent>(out var layers, EntityManager.ComponentFactory)
+            || !_pipeLayers.TryGetAlternativePrototype(layers, layer, out var alternative))
+            return prototype;
+
+        return alternative;
+    }
+    // LuaM-end
+
+    private void FinalizeRCDOperation(EntityUid uid, RCDComponent component, MapGridData mapGridData, Direction direction, EntityUid? target, EntityUid user, AtmosPipeLayer pipeLayer = AtmosPipeLayer.Primary) // LuaM: pipe layer
     {
         if (!_net.IsServer)
             return;
@@ -544,7 +560,7 @@ public partial class RCDSystem : EntitySystem
                 break;
 
             case RcdMode.ConstructObject:
-                var ent = Spawn(component.CachedPrototype.Prototype, _mapSystem.GridTileToLocal(mapGridData.GridUid, mapGridData.Component, mapGridData.Position));
+                var ent = Spawn(GetLayeredPrototype(component.CachedPrototype.Prototype, pipeLayer), _mapSystem.GridTileToLocal(mapGridData.GridUid, mapGridData.Component, mapGridData.Position)); // LuaM: pipe layer
 
                 switch (component.CachedPrototype.Rotation)
                 {
@@ -661,15 +677,20 @@ public sealed partial class RCDDoAfterEvent : DoAfterEvent
     [DataField("fx")]
     public NetEntity? Effect { get; private set; } = null;
 
+    // LuaM
+    [DataField]
+    public AtmosPipeLayer PipeLayer { get; private set; } = AtmosPipeLayer.Primary;
+
     private RCDDoAfterEvent() { }
 
-    public RCDDoAfterEvent(NetCoordinates location, Direction direction, ProtoId<RCDPrototype> startingProtoId, int cost, NetEntity? effect = null)
+    public RCDDoAfterEvent(NetCoordinates location, Direction direction, ProtoId<RCDPrototype> startingProtoId, int cost, NetEntity? effect = null, AtmosPipeLayer pipeLayer = AtmosPipeLayer.Primary) // LuaM
     {
         Location = location;
         Direction = direction;
         StartingProtoId = startingProtoId;
         Cost = cost;
         Effect = effect;
+        PipeLayer = pipeLayer; // LuaM
     }
 
     public override DoAfterEvent Clone() => this;

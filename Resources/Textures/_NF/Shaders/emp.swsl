@@ -43,10 +43,12 @@ void fragment() {
 	highp float distanceToCenter = length(finalCoords);
 	highp float nlife = pow(sin(clamp(life, 0.0, 1.0) * 3.141592), 0.5);
 	highp float on = ((range - distanceToCenter) / range);
+	highp float edge = smoothstep(1.0, 0.7, length(UV * 2.0 - 1.0)); // LuaM: fade to nothing before the quad edge, so the blast never shows as a square
 	highp float n = on;
 	highp vec2 fcOffset = vec2(fbm(finalCoords.xy + life / 2.0),fbm(finalCoords.yx + life / 2.0));
 	n *= fbm((finalCoords + fcOffset) / (nlife / (n * 1.5))) * 1.1;
 	n *= clamp(nlife, 0.0, 1.0);
+	n *= edge; // LuaM
 	highp float a = 0.0; // Alpha
 	highp float p = 0.0; // Position between L and R stops
 	lowp vec3 lCol = vec3(0.0); // Left stop color
@@ -81,7 +83,7 @@ void fragment() {
 
 	p = clamp(p, 0.0, 1.0);
 
-	highp vec4 warped = zTextureSpec(SCREEN_TEXTURE, (FRAGCOORD.xy*SCREEN_PIXEL_SIZE)+clamp(on*nlife*(fcOffset/8.0), 0.0, 1.0));
+	highp vec4 warped = zTextureSpec(SCREEN_TEXTURE, (FRAGCOORD.xy*SCREEN_PIXEL_SIZE)+clamp(on*edge*nlife*(fcOffset/8.0), 0.0, 1.0));
 
 	// Extremely hacky way to detect FoV cones
 	highp float osum = warped.r + warped.g + warped.b;

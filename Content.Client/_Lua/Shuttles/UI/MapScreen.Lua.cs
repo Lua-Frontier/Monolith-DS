@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Client._Lua.UserInterface;
 using Content.Client.Stylesheets;
+using Content.Client._LuaM.UserInterface.Hud; // LuaM
 using Content.Shared._LuaM.Shuttles; // LuaM
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared.Shuttles.UI.MapObjects;
@@ -191,25 +192,53 @@ public sealed partial class MapScreen
         return string.Compare(x.Name, y.Name, StringComparison.CurrentCultureIgnoreCase);
     }
 
+// LuaM-start: the same marks as on the sector map
     private Control CreateMapObjectIcon(IMapObject mapObj)
     {
-        if (mapObj is ShuttleBeaconObject)
-            return new MapObjectIconControl(MapObjectIconShape.Diamond, Color.FromHex("#7DDBA3"), false);
-        if (mapObj is ShuttleExclusionObject)
-            return new MapObjectIconControl(MapObjectIconShape.Diamond, Color.FromHex("#E07070"), false);
-        if (mapObj is GridMapObject grid)
+        return mapObj switch
         {
-            if (IsMaskedGrid(grid)) // LuaM: a signature must not tell a ship from a station
-                return new MapObjectIconControl(MapObjectIconShape.Hexagon, Color.FromHex("#8A96A8"), false);
-
-            if (IsStationMapObject(grid))
-                return new MapObjectIconControl(MapObjectIconShape.Hexagon, Color.FromHex("#5EC8E8"), true);
-
-            return new MapObjectIconControl(MapObjectIconShape.Triangle, Color.FromHex("#F0C674"), true);
-        }
-
-        return new MapObjectIconControl(MapObjectIconShape.Hexagon, Color.FromHex("#8A96A8"), false);
+            ShuttleBeaconObject => new MapObjectIconControl(MapGlyphKind.Beacon, HudPalette.Good),
+            ShuttleExclusionObject => new MapObjectIconControl(MapGlyphKind.Exclusion, HudPalette.Bad),
+            GridMapObject grid => CreateGridIcon(grid),
+            _ => new MapObjectIconControl(MapGlyphKind.Unknown, HudPalette.TextDim),
+        };
     }
+
+    private Control CreateGridIcon(GridMapObject grid)
+    {
+        var kind = MapGlyphs.Classify(_entManager, grid.Entity, _shuttleEntity, IsMaskedGrid(grid));
+        var color = kind switch
+        {
+            MapGlyphKind.Self => HudPalette.Fg,
+            MapGlyphKind.Station => HudPalette.Advisory,
+            MapGlyphKind.Ship => HudPalette.Caution,
+            _ => HudPalette.TextDim,
+        };
+
+        return new MapObjectIconControl(kind, color);
+    }
+// LuaM-end
+// LuaM-commented-start
+//  private Control CreateMapObjectIcon(IMapObject mapObj)
+//  {
+//      if (mapObj is ShuttleBeaconObject)
+//          return new MapObjectIconControl(MapObjectIconShape.Diamond, Color.FromHex("#7DDBA3"), false);
+//      if (mapObj is ShuttleExclusionObject)
+//          return new MapObjectIconControl(MapObjectIconShape.Diamond, Color.FromHex("#E07070"), false);
+//      if (mapObj is GridMapObject grid)
+//      {
+//          if (IsMaskedGrid(grid)) // LuaM: a signature must not tell a ship from a station
+//              return new MapObjectIconControl(MapObjectIconShape.Hexagon, Color.FromHex("#8A96A8"), false);
+//
+//          if (IsStationMapObject(grid))
+//              return new MapObjectIconControl(MapObjectIconShape.Hexagon, Color.FromHex("#5EC8E8"), true);
+//
+//          return new MapObjectIconControl(MapObjectIconShape.Triangle, Color.FromHex("#F0C674"), true);
+//      }
+//
+//      return new MapObjectIconControl(MapObjectIconShape.Hexagon, Color.FromHex("#8A96A8"), false);
+//  }
+// LuaM-commented-end
 
     /// <summary>
     /// Player shuttles carry a deed, anything else listed is a station or a point of interest.
@@ -226,17 +255,18 @@ public sealed partial class MapScreen
         Diamond,
     }
 
+// LuaM-start: draws a map glyph
     private sealed class MapObjectIconControl : Control
     {
-        private readonly MapObjectIconShape _shape;
+        private readonly MapGlyphKind _kind;
         private readonly Color _color;
-        private readonly bool _filled;
+        private readonly List<Vector2> _fill = new();
+        private readonly List<Vector2> _line = new();
 
-        public MapObjectIconControl(MapObjectIconShape shape, Color color, bool filled)
+        public MapObjectIconControl(MapGlyphKind kind, Color color)
         {
-            _shape = shape;
+            _kind = kind;
             _color = color;
-            _filled = filled;
             MinSize = new Vector2(12f, 12f);
             MaxSize = new Vector2(12f, 12f);
             HorizontalAlignment = HAlignment.Center;
@@ -247,28 +277,62 @@ public sealed partial class MapScreen
         {
             base.Draw(handle);
 
+            _fill.Clear();
+            _line.Clear();
             var center = new Vector2(PixelWidth * 0.5f, PixelHeight * 0.5f);
-            var radius = MathF.Min(PixelWidth, PixelHeight) * 0.46f;
-            var sides = _shape switch
-            {
-                MapObjectIconShape.Triangle => 3,
-                MapObjectIconShape.Hexagon => 6,
-                _ => 4,
-            };
-            const float angleOffset = -MathF.PI / 2f;
-            var vertices = new Vector2[sides];
+            MapGlyphs.Append(_fill, _line, _kind, center, MathF.Min(PixelWidth, PixelHeight) * 0.42f, new Vector2(0f, -1f));
 
-            for (var i = 0; i < sides; i++)
-            {
-                var angle = angleOffset + MathF.Tau * i / sides;
-                vertices[i] = center + new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * radius;
-            }
-
-            handle.DrawPrimitives(
-                _filled ? DrawPrimitiveTopology.TriangleFan : DrawPrimitiveTopology.LineLoop,
-                vertices,
-                _color);
+            if (_fill.Count > 0)
+                handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_fill), _color);
+            if (_line.Count > 0)
+                handle.DrawPrimitives(DrawPrimitiveTopology.LineList, System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_line), _color);
         }
     }
-
+// LuaM-end
+// LuaM-commented-start
+//  private sealed class MapObjectIconControl : Control
+//  {
+//      private readonly MapObjectIconShape _shape;
+//      private readonly Color _color;
+//      private readonly bool _filled;
+//
+//      public MapObjectIconControl(MapObjectIconShape shape, Color color, bool filled)
+//      {
+//          _shape = shape;
+//          _color = color;
+//          _filled = filled;
+//          MinSize = new Vector2(12f, 12f);
+//          MaxSize = new Vector2(12f, 12f);
+//          HorizontalAlignment = HAlignment.Center;
+//          VerticalAlignment = VAlignment.Center;
+//      }
+//
+//      protected override void Draw(DrawingHandleScreen handle)
+//      {
+//          base.Draw(handle);
+//
+//          var center = new Vector2(PixelWidth * 0.5f, PixelHeight * 0.5f);
+//          var radius = MathF.Min(PixelWidth, PixelHeight) * 0.46f;
+//          var sides = _shape switch
+//          {
+//              MapObjectIconShape.Triangle => 3,
+//              MapObjectIconShape.Hexagon => 6,
+//              _ => 4,
+//          };
+//          const float angleOffset = -MathF.PI / 2f;
+//          var vertices = new Vector2[sides];
+//
+//          for (var i = 0; i < sides; i++)
+//          {
+//              var angle = angleOffset + MathF.Tau * i / sides;
+//              vertices[i] = center + new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * radius;
+//          }
+//
+//          handle.DrawPrimitives(
+//              _filled ? DrawPrimitiveTopology.TriangleFan : DrawPrimitiveTopology.LineLoop,
+//              vertices,
+//              _color);
+//      }
+//  }
+// LuaM-commented-end
 }

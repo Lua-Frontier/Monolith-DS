@@ -275,7 +275,7 @@ public sealed partial class NebulaAvoidanceSystem : EntitySystem
 
     private static Vector2[] GetContour(AmbientSpaceFieldComponent field)
     {
-        return NebulaVeilHelpers.GetMidContour(field.Seed, MathF.Max(field.Radius, 1f), field.Density);
+        return NebulaVeilHelpers.GetMidContour(field.Seed, MathF.Max(field.Radius, 1f), field.Density, field.Shape);
     }
 
     private static float MaxLength(Vector2[] contour)

@@ -55,25 +55,31 @@ public sealed class WGPlanetScopeSprites
 
         var pixelsPerMetre = new Vector2(worldToView.M11, worldToView.M12).Length();
         var star = Vector2.Transform(system.Star.Position, worldToView);
+        var turn = MathF.Atan2(worldToView.M12, worldToView.M11); // LuaM: the plot turns with the ship
         foreach (var planet in system.Planets)
         {
             var metres = _radii.TryGetValue(planet, out var known) ? known : WGPlanetScanReader.ScopeRadius(planet, null);
             var radius = MathF.Max(metres * pixelsPerMetre, minRadius);
             var centre = Vector2.Transform(planet.Position, worldToView);
-            DrawBody(handle, system, planet, centre, radius, star, bounds);
+            DrawBody(handle, system, planet, centre, radius, star, bounds, turn); // LuaM: + turn
         }
 
         handle.UseShader(null);
     }
 
     private void DrawBody(DrawingHandleScreen handle, PlanetarySystem system, Planet planet, Vector2 centre, float radius,
-        Vector2 star, UIBox2 bounds)
+        Vector2 star, UIBox2 bounds, float turn) // LuaM: + turn
     {
         var reach = planet.Rings is { } rings ? MathF.Max(AtmosphereReach, rings.RadiusOuter + RingMargin) : AtmosphereReach;
         var half = radius * reach;
         var box = UIBox2.FromDimensions(centre - new Vector2(half), new Vector2(half * 2f));
-        if (!box.Intersects(bounds))
+// LuaM-start: a turned square reaches its corners further out
+        var corners = UIBox2.FromDimensions(centre - new Vector2(half * 1.42f), new Vector2(half * 2.84f));
+        if (!corners.Intersects(bounds))
             return;
+// LuaM-end
+//        if (!box.Intersects(bounds)) // Commented by LuaM
+//            return; // Commented by LuaM
 
         if (!_shaders.TryGetValue(planet, out var shader))
         {
@@ -94,13 +100,24 @@ public sealed class WGPlanetScopeSprites
         shader.SetParameter("viewportMin", planet.Position - new Vector2(reach));
         shader.SetParameter("viewportSize", new Vector2(reach * 2f));
 
-        // Lit from where the star lies on this plot, which turns with the ship; the shader's y runs up the screen.
-        var toStar = star - centre;
-        var light = toStar.LengthSquared() > 0.01f ? Vector2.Normalize(new Vector2(toStar.X, -toStar.Y)) : Vector2.UnitX;
+//        // Lit from where the star lies on this plot, which turns with the ship; the shader's y runs up the screen.
+//        var toStar = star - centre;
+//        var light = toStar.LengthSquared() > 0.01f ? Vector2.Normalize(new Vector2(toStar.X, -toStar.Y)) : Vector2.UnitX;
+// Commented by LuaM: the body is turned with the plot, so it is lit from the star's world direction
+// LuaM-start
+        var toStar = system.Star.Position - planet.Position;
+        var light = toStar.LengthSquared() > 0.0001f ? Vector2.Normalize(toStar) : Vector2.UnitX;
+// LuaM-end
         shader.SetParameter("starPos", planet.Position + light * 1000f);
 
         handle.UseShader(shader);
+// LuaM-start: the surface turns with the plot around the body's centre
+        var oldTransform = handle.GetTransform();
+        handle.SetTransform(Matrix3x2.CreateRotation(turn, centre) * oldTransform);
         handle.DrawRect(box, Color.White);
+        handle.SetTransform(oldTransform);
+// LuaM-end
+//        handle.DrawRect(box, Color.White); // Commented by LuaM
         handle.UseShader(null);
     }
 }

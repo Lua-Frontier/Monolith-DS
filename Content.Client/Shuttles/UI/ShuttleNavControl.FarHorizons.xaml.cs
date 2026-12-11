@@ -40,7 +40,8 @@ public partial class ShuttleNavControl
     // code stolen from IFF beacon rendering code for grids
     private void DrawIFFBeacons(DrawingHandleScreen handle, Matrix3x2 worldToView, MapCoordinates mapPos, EntityUid? mapUid)
     {
-        if (!ShowIFF || mapUid == null)
+//        if (!ShowIFF || mapUid == null) // Commented by LuaM: IFF off hides only the labels
+        if (mapUid == null) // LuaM
             return;
 
         _beaconBlips.Clear();
@@ -67,6 +68,8 @@ public partial class ShuttleNavControl
             var uiXOffset = uiPosition.X - uiXCentre;
             var uiYOffset = uiPosition.Y - uiYCentre;
             var uiDistance = (int)Math.Sqrt(Math.Pow(uiXOffset, 2) + Math.Pow(uiYOffset, 2));
+            if (uiDistance == 0) // LuaM: div by zero fix
+                uiDistance = 1;
             var uiX = uiXCentre * uiXOffset / uiDistance;
             var uiY = uiYCentre * uiYOffset / uiDistance;
 
@@ -82,34 +85,50 @@ public partial class ShuttleNavControl
             // WOLFGATE(PlanetScan): a world on the scope has its sprite and hover scan instead of a blip and label.
             if (!isOutsideRadarCircle && WgIsScopePlanet(uid, uiPosition)) continue;
 
-            NfAddBlipToList(_beaconBlips, isOutsideRadarCircle, uiPosition, uiXCentre, uiYCentre, color);
-
+// LuaM-start: beacons are scope contacts, the label goes through the shared layout
             var distance = Vector2.Distance(worldPos, mapPos.Position);
-            var displayedDistance = distance < 50f ? $"{distance:0.0}" : distance < 1000 ? $"{distance:0}" : $"{distance / 1000:0.0}k";
-
-            var lines = Loc.GetString("shuttle-console-iff-label", ("name", label), ("distance", displayedDistance)).Split('\n');
-            var mainLabel = lines[0];
-
-            var labelOffset = new Vector2(blipSize, -handle.GetDimensions(Font, mainLabel, 0.9f).Y * 0.5f);
-            handle.DrawString(Font, (uiPosition + labelOffset) * UIScale, mainLabel, UIScale * 0.9f, color);
-            WgBeginTag(uiPosition * UIScale, (uiPosition + labelOffset) * UIScale); // LuaM: без раскладки тегов RadarLabels
-            WgDrawPlanetSignalTag(handle, uid, uiPosition, labelOffset, mainLabel); // WOLFGATE(PlanetSignals): what a world holds, over its name.
-
-            if (!ShowIFFDetailed)
+            var beaconName = label.Split('\n')[0];
+            var beacon = AddScopeContact(Vector2.Transform(worldPos, worldToView), distance, beaconName, color, color, ScopeKind.Station, ScopeMarker.Beacon);
+            beacon.Coords = worldPos;
+            beacon.ShowLabel = ShowIFF;
+            if (!ShowIFF)
                 continue;
 
-            var stackOffset = labelOffset.Y + handle.GetDimensions(Font, mainLabel, 0.9f).Y;
-
-            if (lines.Length > 1)
-            {
-                handle.DrawString(Font, (uiPosition + new Vector2(labelOffset.X, stackOffset)) * UIScale, lines[1], UIScale * 0.7f, color);
-                stackOffset += handle.GetDimensions(Font, lines[1], 0.7f).Y;
-            }
-
-            var coordsText = $"({worldPos.X:0.0}, {worldPos.Y:0.0})";
-            handle.DrawString(Font, (uiPosition + new Vector2(labelOffset.X, stackOffset)) * UIScale, coordsText, UIScale * 0.7f, color);
+            var tagOffset = new Vector2(blipSize, -handle.GetDimensions(Font, beaconName, 0.9f).Y * 0.5f);
+            WgBeginTag(uiPosition * UIScale, (uiPosition + tagOffset) * UIScale);
+            WgDrawPlanetSignalTag(handle, uid, uiPosition, tagOffset, beaconName); // WOLFGATE(PlanetSignals): what a world holds, over its name.
         }
-
-        NfDrawBlips(handle, _beaconBlips);
+// LuaM-end
+// LuaM-commented-start
+//          NfAddBlipToList(_beaconBlips, isOutsideRadarCircle, uiPosition, uiXCentre, uiYCentre, color);
+//
+//          var distance = Vector2.Distance(worldPos, mapPos.Position);
+//          var displayedDistance = distance < 50f ? $"{distance:0.0}" : distance < 1000 ? $"{distance:0}" : $"{distance / 1000:0.0}k";
+//
+//          var lines = Loc.GetString("shuttle-console-iff-label", ("name", label), ("distance", displayedDistance)).Split('\n');
+//          var mainLabel = lines[0];
+//
+//          var labelOffset = new Vector2(blipSize, -handle.GetDimensions(Font, mainLabel, 0.9f).Y * 0.5f);
+//          handle.DrawString(Font, (uiPosition + labelOffset) * UIScale, mainLabel, UIScale * 0.9f, color);
+//          WgBeginTag(uiPosition * UIScale, (uiPosition + labelOffset) * UIScale); // LuaM: без раскладки тегов RadarLabels
+//          WgDrawPlanetSignalTag(handle, uid, uiPosition, labelOffset, mainLabel); // WOLFGATE(PlanetSignals): what a world holds, over its name.
+//
+//          if (!ShowIFFDetailed)
+//              continue;
+//
+//          var stackOffset = labelOffset.Y + handle.GetDimensions(Font, mainLabel, 0.9f).Y;
+//
+//          if (lines.Length > 1)
+//          {
+//              handle.DrawString(Font, (uiPosition + new Vector2(labelOffset.X, stackOffset)) * UIScale, lines[1], UIScale * 0.7f, color);
+//              stackOffset += handle.GetDimensions(Font, lines[1], 0.7f).Y;
+//          }
+//
+//          var coordsText = $"({worldPos.X:0.0}, {worldPos.Y:0.0})";
+//          handle.DrawString(Font, (uiPosition + new Vector2(labelOffset.X, stackOffset)) * UIScale, coordsText, UIScale * 0.7f, color);
+//      }
+//
+//      NfDrawBlips(handle, _beaconBlips);
+// LuaM-commented-end
     }
 }
