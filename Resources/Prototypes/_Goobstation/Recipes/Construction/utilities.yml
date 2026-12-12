@@ -6,13 +6,24 @@
   startNode: start
   targetNode: inline_filter
   category: construction-category-utilities
-  placementMode: SnapgridCenter
+  placementMode: AlignAtmosPipeLayers # LuaM
   canBuildInImpassable: false
   icon:
     sprite: _Goobstation/Structures/Piping/inlinegasfilter.rsi
     state: gasFilter
   conditions:
   - !type:NoUnstackableInTile
+  # LuaM-start
+  layers:
+  - sprite: Structures/Piping/Atmospherics/pipe.rsi
+    state: pipeTrinaryConnectors
+  - sprite: _Goobstation/Structures/Piping/inlinegasfilter.rsi
+    state: gasFilter
+  alternativePrototypes:
+  - GasFilterInline
+  - GasFilterInlineAlt1
+  - GasFilterInlineAlt2
+  # LuaM-end
 
 - type: construction
   id: HeatExchangerInline

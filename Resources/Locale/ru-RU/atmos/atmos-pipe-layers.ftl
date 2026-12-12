@@ -7,4 +7,4 @@ atmos-pipe-layers-component-current-layer = Находится в конфигу
 atmos-pipe-layers-component-select-layer = Конфигурация { CAPITALIZE($layerName) }
 atmos-pipe-layers-component-tool-missing = Требуется { INDEFINITE($toolName) } { $toolName }
 atmos-pipe-layers-component-pipes-are-covered = Трубы покрыты
-atmos-pipe-layers-component-cannot-adjust-pipes = Сначала нужно снять покрытие с труб, чтобы их можно было настроить.
+atmos-pipe-layers-component-cannot-adjust-pipes = Снимите покрытие, чтобы настроить трубу
