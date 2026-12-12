@@ -1,5 +1,7 @@
 using Content.Server.Popups;
 using Content.Shared.ActionBlocker;
+using Content.Shared.Atmos.Components; // LuaM
+using Content.Shared.Atmos.EntitySystems; // LuaM
 using Content.Shared.Input;
 using Content.Shared.Interaction;
 using Content.Shared.Rotatable;
@@ -22,6 +24,7 @@ namespace Content.Server.Rotatable
         [Dependency] private ActionBlockerSystem _actionBlocker = default!;
         [Dependency] private SharedInteractionSystem _interaction = default!;
         [Dependency] private SharedTransformSystem _transform = default!;
+        [Dependency] private SharedAtmosPipeLayersSystem _pipeLayers = default!; // LuaM
 
         public override void Initialize()
         {
@@ -114,6 +117,10 @@ namespace Content.Server.Rotatable
             var newTransform = Comp<TransformComponent>(entity);
             _transform.SetLocalRotation(entity, oldTransform.LocalRotation, newTransform);
             _transform.Unanchor(entity, newTransform);
+            // LuaM-start: keep the pipe layer when flipping
+            if (TryComp<AtmosPipeLayersComponent>(uid, out var oldLayers) && TryComp<AtmosPipeLayersComponent>(entity, out var newLayers))
+                _pipeLayers.SetPipeLayer((entity, newLayers), oldLayers.CurrentPipeLayer);
+            // LuaM-end
             Del(uid);
         }
 

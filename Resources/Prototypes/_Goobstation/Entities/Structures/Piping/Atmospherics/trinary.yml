@@ -4,6 +4,13 @@
   name: inline gas filter
   description: Filters gases from a pipenet without splitting it in two.
   components:
+  # LuaM-start
+  - type: AtmosPipeLayers
+    alternativePrototypes:
+      Primary: GasFilterInline
+      Secondary: GasFilterInlineAlt1
+      Tertiary: GasFilterInlineAlt2
+  # LuaM-end
   - type: Sprite
     sprite: _Goobstation/Structures/Piping/inlinegasfilter.rsi
   - type: GasFilter

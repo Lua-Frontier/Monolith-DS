@@ -6,6 +6,18 @@
   components:
   - type: AtmosPipeLayers
     pipeLayer: 1
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - sprite: Structures/Piping/Atmospherics/pipe_alt1.rsi
+      state: pipeUnaryConnectors
+      map: [ "enum.PipeVisualLayers.Pipe" ]
+    - sprite: _NF/Structures/Piping/Atmospherics/scrubber.rsi
+      state: scrub_off
+      map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
+  - type: Construction
+    node: ventscrubberAlt1
+  # LuaM-end
 
 - type: entity
   parent: [GasVentScrubber]
@@ -14,6 +26,18 @@
   components:
   - type: AtmosPipeLayers
     pipeLayer: 2
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - sprite: Structures/Piping/Atmospherics/pipe_alt2.rsi
+      state: pipeUnaryConnectors
+      map: [ "enum.PipeVisualLayers.Pipe" ]
+    - sprite: _NF/Structures/Piping/Atmospherics/scrubber.rsi
+      state: scrub_off
+      map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
+  - type: Construction
+    node: ventscrubberAlt2
+  # LuaM-end
 
 # Vent Pumps
 
@@ -24,6 +48,18 @@
   components:
   - type: AtmosPipeLayers
     pipeLayer: 1
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - sprite: Structures/Piping/Atmospherics/pipe_alt1.rsi
+      state: pipeUnaryConnectors
+      map: [ "enum.PipeVisualLayers.Pipe" ]
+    - sprite: _NF/Structures/Piping/Atmospherics/vent.rsi
+      state: vent_off
+      map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
+  - type: Construction
+    node: ventpumpAlt1
+  # LuaM-end
 
 - type: entity
   parent: [GasVentPump]
@@ -32,3 +68,15 @@
   components:
   - type: AtmosPipeLayers
     pipeLayer: 2
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - sprite: Structures/Piping/Atmospherics/pipe_alt2.rsi
+      state: pipeUnaryConnectors
+      map: [ "enum.PipeVisualLayers.Pipe" ]
+    - sprite: _NF/Structures/Piping/Atmospherics/vent.rsi
+      state: vent_off
+      map: [ "enum.SubfloorLayers.FirstLayer", "enabled" ]
+  - type: Construction
+    node: ventpumpAlt2
+  # LuaM-end
