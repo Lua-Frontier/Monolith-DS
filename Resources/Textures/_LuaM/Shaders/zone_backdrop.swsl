@@ -1,0 +1,29 @@
+// Smooth (bicubic B-spline) sampling for the zone backgrounds: stretched texels turn into an even gradient.
+// The texture has to be loaded with filter: true and wrap: repeat.
+light_mode unshaded;
+
+void fragment() {
+    highp vec2 st = UV / TEXTURE_PIXEL_SIZE - 0.5;
+    highp vec2 base = floor(st);
+    highp vec2 f = st - base;
+    highp vec2 inv = 1.0 - f;
+
+    highp vec2 w0 = inv * inv * inv / 6.0;
+    highp vec2 w1 = (4.0 - 6.0 * f * f + 3.0 * f * f * f) / 6.0;
+    highp vec2 w3 = f * f * f / 6.0;
+    highp vec2 g0 = w0 + w1;
+    highp vec2 g1 = 1.0 - g0;
+
+    highp vec2 low = (base - 0.5 + w1 / g0) * TEXTURE_PIXEL_SIZE;
+    highp vec2 high = (base + 1.5 + w3 / g1) * TEXTURE_PIXEL_SIZE;
+
+    highp vec4 color = mix(
+        mix(zTexture(high), zTexture(vec2(low.x, high.y)), g0.x),
+        mix(zTexture(vec2(high.x, low.y)), zTexture(low), g0.x),
+        g0.y);
+
+    // Half a color step of noise per screen pixel hides the bands in dark gradients.
+    highp float noise = fract(52.9829189 * fract(dot(FRAGCOORD.xy, vec2(0.06711056, 0.00583715)))) - 0.5;
+    highp vec3 tone = max(sqrt(max(color.rgb, 0.0)) + noise / 255.0, 0.0);
+    COLOR = vec4(tone * tone, color.a);
+}

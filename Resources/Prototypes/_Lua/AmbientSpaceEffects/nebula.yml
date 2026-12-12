@@ -13,6 +13,16 @@
   lowerParallax: 0.85
   upperParallax: 1.15
   flowSpeed: 0.20
+  # LuaM-start: background per cloud color, same order as AmbientSpacePalette.Colors
+  parallaxes:
+  - LuaMZoneNebulaBlue
+  - LuaMZoneNebulaTeal
+  - LuaMZoneNebulaGreen
+  - LuaMZoneNebulaGold
+  - LuaMZoneNebulaRed
+  - LuaMZoneNebulaViolet
+  - LuaMZoneNebulaOrange
+  # LuaM-end
 
 # Size, color and weather are rolled by AmbientSpaceFieldPlacerController, see the worldgen config.
 - type: entity
