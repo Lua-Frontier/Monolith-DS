@@ -1,0 +1,29 @@
+- type: shader
+  id: LuaMZoneBackdrop
+  kind: source
+  path: "/Textures/_LuaM/Shaders/zone_backdrop.swsl"
+
+- type: shader
+  id: LuaMZoneStars
+  kind: source
+  path: "/Textures/_LuaM/Shaders/zone_stars.swsl"
+  params:
+    tile: 48.0
+    seed: 3.0
+    cells: 251.0
+    chance: 0.46
+    fluxMin: 0.022
+    fluxMax: 0.9
+    glow: 0.08
+    starSize: 0.0046
+
+- type: shader
+  id: LuaMZoneStarsBaked
+  kind: canvas
+  light_mode: unshaded
+  blend_mode: Add
+
+- type: shader
+  id: LuaMZoneRocks
+  kind: source
+  path: "/Textures/_LuaM/Shaders/zone_rocks.swsl"

@@ -35,4 +35,7 @@ public sealed partial class AmbientSpaceEffectPrototype : IPrototype
 
     [DataField]
     public float FlowSpeed { get; private set; } = 0.2f;
+
+    [DataField]
+    public List<string> Parallaxes { get; private set; } = new(); // LuaM
 }

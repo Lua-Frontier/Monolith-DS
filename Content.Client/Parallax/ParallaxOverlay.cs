@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Client.Parallax.Managers;
 using Content.Client.Viewport; // CrystallEdge
 using Content.Client._WG.Caverns; // WOLFGATE(Caverns)
+using Content.Client._LuaM.Parallax; // LuaM
 using Content.Shared._CE.ZLevels.Core.Components; // CrystallEdge
 using Content.Shared._CE.ZLevels.Core.EntitySystems; // CrystallEdge
 using Content.Shared.CCVar;
@@ -68,9 +69,31 @@ public sealed partial class ParallaxOverlay : Overlay
         var position = args.Viewport.Eye?.Position.Position ?? Vector2.Zero;
         var worldHandle = args.WorldHandle;
 
-        var layers = _parallax.GetParallaxLayers(args.MapId);
         var realTime = (float) _timing.RealTime.TotalSeconds;
 
+        // LuaM-start
+        if (_entManager.System<ZoneParallaxSystem>().TryGetBlend(args.MapUid, out var blend, out var underlay))
+        {
+            if (underlay)
+                DrawLayers(worldHandle, args.WorldAABB, _parallax.GetParallaxLayers(args.MapId), position, realTime, 1f);
+
+            foreach (var (id, alpha) in blend)
+            {
+                DrawLayers(worldHandle, args.WorldAABB, _manager.GetParallaxLayers(id), position, realTime, alpha);
+            }
+
+            worldHandle.UseShader(null);
+            return;
+        }
+
+        DrawLayers(worldHandle, args.WorldAABB, _parallax.GetParallaxLayers(args.MapId), position, realTime, 1f);
+        worldHandle.UseShader(null);
+    }
+
+    private void DrawLayers(DrawingHandleWorld worldHandle, Box2 worldAABB, ParallaxLayerPrepared[] layers, Vector2 position, float realTime, float alpha)
+    {
+        Color? modulate = alpha < 1f ? Color.White.WithAlpha(alpha) : null;
+        // LuaM-end
         foreach (var layer in layers)
         {
             ShaderInstance? shader;
@@ -85,6 +108,11 @@ public sealed partial class ParallaxOverlay : Overlay
 
             // Size of the texture in world units.
             var size = (tex.Size / (float) EyeManager.PixelsPerMeter) * layer.Config.Scale;
+
+            // LuaM-start
+            if (layer.Config.Bake is { } bake)
+                tex = _entManager.System<ParallaxBakeSystem>().GetTexture(worldHandle, bake, tex, size.X);
+            // LuaM-end
 
             // The "home" position is the effective origin of this layer.
             // Parallax shifting is relative to the home, and shifts away from the home and towards the Eye centre.
@@ -109,7 +137,7 @@ public sealed partial class ParallaxOverlay : Overlay
             if (layer.Config.Tiled)
             {
                 // Remove offset so we can floor.
-                var flooredBL = args.WorldAABB.BottomLeft - originBL;
+                var flooredBL = worldAABB.BottomLeft - originBL;
 
                 // Floor to background size.
                 flooredBL = (flooredBL / size).Floored() * size;
@@ -117,21 +145,19 @@ public sealed partial class ParallaxOverlay : Overlay
                 // Re-offset.
                 flooredBL += originBL;
 
-                for (var x = flooredBL.X; x < args.WorldAABB.Right; x += size.X)
+                for (var x = flooredBL.X; x < worldAABB.Right; x += size.X)
                 {
-                    for (var y = flooredBL.Y; y < args.WorldAABB.Top; y += size.Y)
+                    for (var y = flooredBL.Y; y < worldAABB.Top; y += size.Y)
                     {
-                        worldHandle.DrawTextureRect(tex, Box2.FromDimensions(new Vector2(x, y), size));
+                        worldHandle.DrawTextureRect(tex, Box2.FromDimensions(new Vector2(x, y), size), modulate); // LuaM: modulate
                     }
                 }
             }
             else
             {
-                worldHandle.DrawTextureRect(tex, Box2.FromDimensions(originBL, size));
+                worldHandle.DrawTextureRect(tex, Box2.FromDimensions(originBL, size), modulate); // LuaM: modulate
             }
         }
-
-        worldHandle.UseShader(null);
     }
 }
 

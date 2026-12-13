@@ -1,0 +1,95 @@
+// Procedural star field. ParallaxBakeSystem renders it once per screen density, one quad is one seamless tile.
+// The result is plain light on black, meant to be added to the background.
+light_mode unshaded;
+blend_mode none;
+
+// Tile size in meters.
+uniform highp float tile;
+uniform highp float seed;
+// Cells per tile side, a whole number, and the chance of a star in a cell of a dense area.
+uniform highp float cells;
+uniform highp float chance;
+// Peak light of the dimmest and the brightest star.
+uniform highp float fluxMin;
+uniform highp float fluxMax;
+uniform highp float glow;
+// Radius of a star in meters.
+uniform highp float starSize;
+
+highp vec4 hash42(highp vec2 p) {
+    highp vec4 p4 = fract(p.xyxy * vec4(0.1031, 0.1030, 0.0973, 0.1099));
+    p4 += dot(p4, p4.wzxy + 33.33);
+    return fract((p4.xxyz + p4.yzzw) * p4.zywx);
+}
+
+// Value noise that repeats after "period" cells, so the density has no seam between tiles.
+highp float tileNoise(highp vec2 uv, highp float period, highp float salt) {
+    highp vec2 p = uv * period;
+    highp vec2 i = floor(p);
+    highp vec2 f = p - i;
+    f = f * f * (3.0 - 2.0 * f);
+    highp float a = hash42(mod(i, period) + salt).x;
+    highp float b = hash42(mod(i + vec2(1.0, 0.0), period) + salt).x;
+    highp float c = hash42(mod(i + vec2(0.0, 1.0), period) + salt).x;
+    highp float d = hash42(mod(i + vec2(1.0, 1.0), period) + salt).x;
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+// Light of the star in one cell.
+highp vec3 starLight(highp vec2 grid, highp vec2 corner, highp float count, highp float salt) {
+    highp vec2 id = mod(corner, count);
+    highp vec4 look = hash42(id + salt + 71.0);
+    if (look.x > chance) {
+        return vec3(0.0);
+    }
+
+    highp vec4 place = hash42(id + salt);
+    highp float cellSize = tile / count;
+    highp float reach = 0.5 * cellSize;
+    highp float dist = length(grid - corner - place.xy) * cellSize;
+    if (dist > reach) {
+        return vec3(0.0);
+    }
+
+    // Clusters and voids.
+    highp vec2 center = (id + 0.5) / count;
+    highp float density = tileNoise(center, 5.0, seed + 11.0) * 0.5 + tileNoise(center, 11.0, seed + 29.0) * 0.3 + tileNoise(center, 31.0, seed + 47.0) * 0.2;
+    if (look.x > chance * mix(0.12, 1.0, smoothstep(0.3, 0.68, density))) {
+        return vec3(0.0);
+    }
+
+    // One continuous range of brightness: many dim stars, few bright ones.
+    highp float slope = 1.6;
+    highp float flux = fluxMin * pow(1.0 - place.z * (1.0 - pow(fluxMin / fluxMax, slope)), -1.0 / slope);
+
+    // The size is fixed in meters and stays below a screen pixel at the usual zoom. A pixel takes the light at its
+    // center, so a star between pixels is dim or lost, and the field looks the same before and after a new bake.
+    highp float grow = smoothstep(0.2, 1.0, flux / fluxMax);
+    highp float size = starSize * (1.0 + 0.4 * grow);
+    highp float light = flux * exp(-dist * dist / (2.0 * size * size));
+
+    highp float soft = dist / (starSize * 2.8);
+    light += glow * flux * smoothstep(0.5, 1.0, flux / fluxMax) * exp(-soft * soft * 0.5);
+    light *= 1.0 - smoothstep(0.6, 1.0, dist / reach);
+
+    highp vec3 tint = look.y < 0.12
+        ? mix(vec3(1.0, 0.82, 0.64), vec3(1.0, 0.95, 0.9), look.y / 0.12)
+        : mix(vec3(0.95, 0.98, 1.0), vec3(0.7, 0.85, 1.0), smoothstep(0.4, 1.0, look.y));
+    return tint * light;
+}
+
+// A star may lie anywhere in its cell, so the four nearest cells are checked.
+highp vec3 starGrid(highp vec2 uv, highp float count, highp float salt) {
+    highp vec2 grid = uv * count;
+    highp vec2 base = floor(grid - 0.5);
+    return starLight(grid, base, count, salt)
+        + starLight(grid, base + vec2(1.0, 0.0), count, salt)
+        + starLight(grid, base + vec2(0.0, 1.0), count, salt)
+        + starLight(grid, base + vec2(1.0, 1.0), count, salt);
+}
+
+void fragment() {
+    // Two grids of different pitch hide the order of a single one.
+    highp vec3 light = starGrid(UV2, cells, seed) + starGrid(UV2, cells + 31.0, seed + 131.0);
+    COLOR = vec4(1.0 - exp(-light), 1.0);
+}
