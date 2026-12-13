@@ -200,7 +200,7 @@ public sealed partial class PathfindingSystem
                     if (index != it1)
                         return;
 
-                    ClearOldPolys(chunk);
+                    ClearOldPolys(uid, chunk); // LuaM
                 });
             }
 
@@ -519,10 +519,7 @@ public sealed partial class PathfindingSystem
         var available = new HashSet<EntityUid>(); // LuaM
         var chunkPolys = chunk.BufferPolygons;
 
-        for (var i = 0; i < chunkPolys.Length; i++)
-        {
-            chunkPolys[i].Clear();
-        }
+        chunkPolys.Clear(); // LuaM
 
         var tilePolys = new ValueList<Box2i>(SubStep);
 
@@ -741,8 +738,7 @@ public sealed partial class PathfindingSystem
                     }
                 }
 
-                // TODO: Can store a hash for each tile and check if the breadcrumbs match and avoid allocating these at all.
-                var tilePoly = chunkPolys[x * ChunkSize + y];
+                var tileIndex = GetIndex(x, y); // LuaM
                 var polyOffset = gridOrigin + new Vector2(x, y);
 
                 foreach (var poly in tilePolys)
@@ -751,7 +747,7 @@ public sealed partial class PathfindingSystem
                         (Vector2) (poly.TopRight + Vector2i.One) / SubStep + polyOffset);
                     var polyData = points[x * SubStep + poly.Left, y * SubStep + poly.Bottom].Data;
 
-                    tilePoly.Add(new PathPoly(grid, chunk.Origin, GetIndex(x, y), box, polyData)); // Mono - neighbors optional field, don't make it unless necessary
+                    chunkPolys.Add((tileIndex, box, polyData)); // LuaM
                 }
             }
         }
@@ -788,59 +784,48 @@ public sealed partial class PathfindingSystem
         }
         // If any paths have a ref to it let them know that the class is no longer a valid node.
         poly.Data.Flags = PathfindingBreadcrumbFlag.Invalid;
-        poly.Neighbors.Clear();
+        // LuaM: avoid materializing a new neighbor set for an isolated poly.
     }
 
-    private void ClearOldPolys(GridPathfindingChunk chunk)
+    // LuaM-start: this phase runs after the parallel geometry pass, before rebuilding edges.
+    private void ClearOldPolys(EntityUid grid, GridPathfindingChunk chunk)
     {
-        // Can't do this in BuildBreadcrumbs because it mutates neighbors
-        // but also we need this entirely done before BuildNavmesh
-        var chunkPolys = chunk.Polygons;
-        var bufferPolygons = chunk.BufferPolygons;
-
-        for (var x = 0; x < ChunkSize; x++)
+        var buffer = CollectionsMarshal.AsSpan(chunk.BufferPolygons);
+        var end = 0;
+        for (var index = 0; index < chunk.Polygons.Length; index++)
         {
-            for (var y = 0; y < ChunkSize; y++)
+            var start = end;
+            while (end < buffer.Length && buffer[end].Tile == index)
+                end++;
+
+            var next = buffer[start..end];
+            var existing = chunk.Polygons[index];
+            var equivalent = existing.Count == next.Length;
+            for (var i = 0; equivalent && i < next.Length; i++)
             {
-                var index = x * ChunkSize + y;
-                var polys = bufferPolygons[index];
-                var existing = chunkPolys[index];
-
-                var isEquivalent = true;
-
-                if (polys.Count == existing.Count)
-                {
-                    // May want to update damage or the likes if it's different but not invalidate the ref.
-                    for (var i = 0; i < existing.Count; i++)
-                    {
-                        var ePoly = existing[i];
-                        var poly = polys[i];
-
-                        if (!ePoly.IsEquivalent(poly))
-                        {
-                            isEquivalent = false;
-                            break;
-                        }
-
-                        ePoly.Data.Damage = poly.Data.Damage;
-                    }
-
-                    if (isEquivalent)
-                        continue;
-                }
-
-                ClearTilePolys(existing);
-                existing.AddRange(polys);
+                var old = existing[i];
+                equivalent = old.Box.Equals(next[i].Box) && old.Data.IsEquivalent(next[i].Data);
             }
+
+            // Grid, chunk and tile are implicit in the owning list. Only damage may
+            // change without invalidating nodes held by a running path request.
+            if (equivalent)
+            {
+                for (var i = 0; i < next.Length; i++)
+                    existing[i].Data.Damage = next[i].Data.Damage;
+                continue;
+            }
+
+            ClearTilePolys(existing);
+            foreach (ref readonly var poly in next)
+                existing.Add(new PathPoly(grid, chunk.Origin, poly.Tile, poly.Box, poly.Data));
         }
     }
+    // LuaM-end
 
     private void BuildNavmesh(GridPathfindingChunk chunk, Entity<GridPathfindingComponent> pathfinding)
     {
-        var sw = new Stopwatch();
-        sw.Start();
-
-        var chunkPolys = chunk.Polygons;
+        var chunkPolys = chunk.Polygons; // LuaM: timing is already collected by UpdateGrid
         var component = pathfinding.Comp;
         component.Chunks.TryGetValue(chunk.Origin + new Vector2i(-1, 0), out var leftChunk);
         component.Chunks.TryGetValue(chunk.Origin + new Vector2i(0, -1), out var bottomChunk);
@@ -874,13 +859,17 @@ public sealed partial class PathfindingSystem
                         AddNeighbors(poly, neighbor);
                     }
 
-                    // TODO: Get neighbor tile polys
+                    // LuaM: same-tile pairs were linked above. Internal pairs are bidirectional,
+                    // but all four chunk borders must work when only this chunk is rebuilt.
                     for (var ix = -1; ix <= 1; ix++)
                     {
                         for (var iy = -1; iy <= 1; iy++)
                         {
-                            if (ix != 0 && iy != 0)
+                            // LuaM-start
+                            if ((ix == 0 && iy == 0) || (ix != 0 && iy != 0)
+                                || (ix == -1 && x != 0) || (iy == -1 && y != 0))
                                 continue;
+                            // LuaM-end
 
                             var neighborX = x + ix;
                             var neighborY = y + iy;
@@ -946,7 +935,6 @@ public sealed partial class PathfindingSystem
             }
         }
 
-        // Log.Debug($"Built navmesh in {sw.Elapsed.TotalMilliseconds}ms");
         SendPolys(chunk, pathfinding, chunkPolys);
     }
 

@@ -29,6 +29,12 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
 
+    // LuaM-start
+    private List<Entity<MapGridComponent>> _grids = new();
+    private Vector2[] _polygonVertices = Array.Empty<Vector2>();
+    [Dependency] private Robust.Shared.Profiling.ProfManager _prof = default!;
+    // LuaM-end
+
     private IRenderTexture? _aoTarget;
 
     // Couldn't figure out a way to avoid this so if you can then please do.
@@ -64,7 +70,6 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
         var lightScale = target.Size / (Vector2) viewport.Size;
         var scale = viewport.RenderScale / (Vector2.One / lightScale);
         var maps = _entManager.System<SharedMapSystem>();
-        var lookups = _entManager.System<EntityLookupSystem>();
         var query = _entManager.System<OccluderSystem>();
         var xformSystem = _entManager.System<SharedTransformSystem>();
         var turfSystem = _entManager.System<TurfSystem>();
@@ -112,7 +117,11 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                     }
                     center /= polygon.Length;
 
-                    var vertices = new Vector2[polygon.Length];
+                    // LuaM-start
+                    if (_polygonVertices.Length < polygon.Length)
+                        _polygonVertices = new Vector2[polygon.Length];
+                    var vertices = _polygonVertices.AsSpan(0, polygon.Length);
+                    // LuaM-end
                     for (var i = 0; i < polygon.Length; i++)
                     {
                         vertices[i] = polygon[i] + Vector2.Normalize(polygon[i] - center) * MathF.Sqrt(2f) * distance / EyeManager.PixelsPerMeter;
@@ -123,7 +132,8 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                 }
             }, Color.Transparent);
 
-        _clyde.BlurRenderTarget(viewport, _aoTarget, _aoTarget, viewport.Eye!, 14f);
+        using (_prof.Group("AO blur submission")) // LuaM
+            _clyde.BlurRenderTarget(viewport, _aoTarget, _aoTarget, viewport.Eye!, 14f);
 
         // Need to do stencilling after blur as it will nuke it.
         // Draw stencil for the grid so we don't draw in space.
@@ -133,24 +143,39 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                 // Don't want lighting affecting it.
                 worldHandle.UseShader(_proto.Index<ShaderPrototype>(UnshadedShader).Instance());
 
-                var grids = new List<Entity<MapGridComponent>>();
-                _mapManager.FindGridsIntersecting(mapId, worldBounds, ref grids);
-                foreach (var grid in grids)
+                // LuaM-start: TilesEnumerator advances Y first and skips empty tiles.
+                using var mask = _prof.Group("AO floor mask");
+                _grids.Clear();
+                _mapManager.FindGridsIntersecting(mapId, worldBounds, ref _grids);
+                foreach (var grid in _grids)
                 {
                     var transform = xformSystem.GetWorldMatrix(grid.Owner);
                     var worldToTextureMatrix = Matrix3x2.Multiply(transform, invMatrix);
                     var tiles = maps.GetTilesIntersecting(grid.Owner, grid, worldBounds);
                     worldHandle.SetTransform(worldToTextureMatrix);
+                    var tileSize = grid.Comp.TileSize;
+                    Vector2i? first = null;
+                    var last = Vector2i.Zero;
                     while (tiles.MoveNext(out var tileRef))
                     {
                         if (turfSystem.IsSpace(tileRef))
                             continue;
 
-                        var bounds = lookups.GetLocalBounds(tileRef, grid.Comp.TileSize);
-                        worldHandle.DrawRect(bounds, Color.White);
-                    }
-                }
+                        var cell = tileRef.GridIndices;
+                        if (first is { } start && (cell.X != last.X || cell.Y != last.Y + 1))
+                        {
+                            worldHandle.DrawRect(new Box2(start * tileSize, (last + 1) * tileSize), Color.White);
+                            first = null;
+                        }
 
+                        first ??= cell;
+                        last = cell;
+                    }
+
+                    if (first is { } tail)
+                        worldHandle.DrawRect(new Box2(tail * tileSize, (last + 1) * tileSize), Color.White);
+                }
+                // LuaM-end
             }, Color.Transparent);
 
         // Draw the stencil texture to depth buffer.

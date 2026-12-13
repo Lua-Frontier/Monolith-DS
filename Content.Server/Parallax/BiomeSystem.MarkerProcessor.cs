@@ -54,9 +54,8 @@ public sealed partial class BiomeSystem
 
             Parallel.ForEach(_markerToBuild, new ParallelOptions() { MaxDegreeOfParallelism = _parallel.ParallelProcessCount }, chunk => // LuaM
             {
-                if (loadedMarkers.TryGetValue(layer, out var mobChunks) && mobChunks.Contains(chunk))
-                    return;
-
+                // LuaM: unique, unbuilt chunks were selected before the parallel loop.
+                // Other workers may already be writing to loadedMarkers.
                 var forced = component.ForcedMarkerLayers.Contains(layer);
 
                 // Make a temporary version and copy back in later.
@@ -73,7 +72,7 @@ public sealed partial class BiomeSystem
                 count = Math.Min(count, layerProto.MaxCount);
 
                 GetMarkerNodes(gridUid, component, grid, layerProto, forced, bounds, count, rand,
-                    out var spawnSet, out var existing);
+                    out var spawnSet, out var existing, collectMasks: false); // LuaM: only keys are used here
 
                 // Forcing markers to spawn so delete any that were found to be in the way.
                 if (forced && existing.Count > 0)
@@ -159,12 +158,15 @@ public sealed partial class BiomeSystem
         Random rand,
         out Dictionary<Vector2i, string?> spawnSet,
         out HashSet<EntityUid> existingEnts,
-        bool emptyTiles = true)
+        bool emptyTiles = true,
+        bool collectMasks = true) // LuaM: dungeon generation also consumes the masks
     {
         DebugTools.Assert(count > 0);
         var remainingTiles = _tilePool.Get();
-        var nodeEntities = new Dictionary<Vector2i, EntityUid?>();
-        var nodeMask = new Dictionary<Vector2i, string?>();
+        // LuaM-start: only forced layers can replace existing entities.
+        Dictionary<Vector2i, EntityUid>? nodeEntities = null;
+        Dictionary<Vector2i, string>? nodeMask = null;
+        // LuaM-end
 
         // Okay so originally we picked a random tile and BFS outwards
         // the problem is if you somehow get a cooked frontier then it might drop entire veins
@@ -206,8 +208,12 @@ public sealed partial class BiomeSystem
 
                 DebugTools.Assert(layerProto.EntityMask.Count == 0 || !string.IsNullOrEmpty(proto));
                 remainingTiles.Add(node);
-                nodeEntities.Add(node, existing);
-                nodeMask.Add(node, proto);
+                // LuaM-start
+                if (existing is { } uid)
+                    (nodeEntities ??= new()).Add(node, uid);
+                if (collectMasks && proto != null)
+                    (nodeMask ??= new()).Add(node, proto);
+                // LuaM-end
             }
         }
 
@@ -255,14 +261,12 @@ public sealed partial class BiomeSystem
                     }
 
                     // Tile valid salad so add it.
-                    var mask = nodeMask[node];
-                    spawnSet.Add(node, mask);
+                    // LuaM-start
+                    spawnSet.Add(node, nodeMask?.GetValueOrDefault(node));
                     groupSize--;
-
-                    if (nodeEntities.TryGetValue(node, out var existing) && existing != null) // LuaM
-                    {
-                        existingEnts.Add(existing.Value); // LuaM
-                    }
+                    if (nodeEntities != null && nodeEntities.TryGetValue(node, out var existing))
+                        existingEnts.Add(existing);
+                    // LuaM-end
                 }
             }
 

@@ -61,6 +61,10 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private int _summaryGen0;
     private int _summaryGen1;
     private int _summaryGen2;
+    private long _summaryAllocStart;
+    private long _loneBodies;
+    private long _missingChunkProbes;
+    private int _physicsSteps;
 
     public override void Initialize()
     {
@@ -159,6 +163,10 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _summaryBusy = 0;
         _summaryMaxBusy = 0;
         _summaryOverBudget = 0;
+        _summaryAllocStart = GC.GetTotalAllocatedBytes();
+        _loneBodies = 0;
+        _missingChunkProbes = 0;
+        _physicsSteps = 0;
         _summaryPauseStart = GC.GetTotalPauseDuration();
         _summaryGen0 = GC.CollectionCount(0);
         _summaryGen1 = GC.CollectionCount(1);
@@ -200,6 +208,12 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _sb.Append($"load {100.0 * _summaryBusy / (_timing.RealTime - _summaryStart).TotalMilliseconds:F0}%");
         _sb.Append($", GC pause {pause.TotalMilliseconds:F0} ms gen0/1/2 +{GC.CollectionCount(0) - _summaryGen0}/+{GC.CollectionCount(1) - _summaryGen1}/+{GC.CollectionCount(2) - _summaryGen2}");
         _sb.Append($", heap {GC.GetTotalMemory(false) / (1024 * 1024)} MB, {EntityManager.EntityCount} entities, {_players.PlayerCount} players");
+
+        _sb.Append($", process alloc {(GC.GetTotalAllocatedBytes() - _summaryAllocStart) / (1024 * 1024)} MiB");
+        if (_missingChunkProbes > 0)
+            _sb.Append($", locality misses {_missingChunkProbes}");
+        if (_physicsSteps > 0)
+            _sb.Append($", lone bodies {(double) _loneBodies / _physicsSteps:F1}/substep");
 
         _sorted.Clear();
         _sorted.AddRange(_summaryTotals);
@@ -348,7 +362,22 @@ public sealed partial class SlowTickReportSystem : EntitySystem
             }
 
             if (value.Type != ProfValueType.TimeAllocSample)
+            {
+                if (value.Type == ProfValueType.Int32 && ReferenceEquals(totals, _summaryTotals))
+                {
+                    switch (_prof.GetString(id))
+                    {
+                        case "Lone island bodies":
+                            _loneBodies += value.Int32;
+                            _physicsSteps++;
+                            break;
+                        case "Locality missing chunk probes":
+                            _missingChunkProbes += value.Int32;
+                            break;
+                    }
+                }
                 continue;
+            }
 
             ref var entry = ref CollectionsMarshal.GetValueRefOrAddDefault(totals, id, out _);
             entry.Time += value.TimeAllocSample.Time;
