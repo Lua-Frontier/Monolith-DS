@@ -5,7 +5,7 @@
   - For munitions that accelerate over time (such as missiles), range is a rough estimate.
   - For munitions that are fired at a static speed (such as normal weapons), range is simply just the launch velocity * projectile lifetime.
   - RPS may not be accurate due to it being capped by server tick speed (usually 20 or 30 ticks/second).
-  - Rare guns such as ADS/NT/Syndicate shipguns will not be included.
+  - Rare guns such as ADS/legacy/Syndicate shipguns will not be included.
 
   ## Specifications (as of 24-Oct-2025)
   <Table Columns="7">

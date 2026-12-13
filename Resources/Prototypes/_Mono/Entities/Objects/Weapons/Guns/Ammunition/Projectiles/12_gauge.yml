@@ -367,8 +367,13 @@
     damage:
       types:
         Piercing: 7
-        Structural: 40
+        Structural: 12 # LuaM
     armorPenetration: 0.6
+    # LuaM-start
+    penetrationThreshold: 105
+    penetrateMobs: true
+    penetrateMaxThickness: 5
+    # LuaM-end
   - type: Tracer
     color: "#6f7c82ff"
     length: 3

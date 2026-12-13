@@ -352,7 +352,7 @@
   id: BookSpaceLaw
   parent: BaseGuidebook
   name: space law
-  description: A set of Nanotrasen guidelines for keeping law and order on their space stations.
+  description: The rules NanoTrasen used to keep order on its stations before the corporation folded. # LuaM
   components:
   - type: Sprite
     layers:

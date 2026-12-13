@@ -34,9 +34,36 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: LuaMViperGroupVet
-  price: 75000
+  price: 100000
   inhand:
   - WeaponCaseLongAK12Registered
+
+- type: loadoutEffectGroup
+  id: LuaMViperGroupVet15h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: ViperGroup
+      time: 54000 # 15 hrs
+
+- type: loadout
+  id: ContractorSpecialGunSaiga
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LuaMViperGroupVet15h
+  price: 100000
+  inhand:
+  - WeaponCaseLongSaigaRegistered
+
+- type: loadout
+  id: ContractorSpecialGunKedr
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: LuaMViperGroupVet15h
+  price: 100000
+  inhand:
+  - WeaponCaseLongKedrRegistered
 
 - type: loadout
   id: ContractorAkmLoadout

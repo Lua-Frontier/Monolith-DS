@@ -1527,7 +1527,7 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-- proto: Akiplushie12
+- proto: PlushieSealPirate
   entities:
   - uid: 512
     components:
@@ -1537,7 +1537,7 @@ entities:
       parent: 1
     - type: CEZPhysics
       velocity: 0.9024379
-- proto: Akiplushie6
+- proto: PlushieCrystal
   entities:
   - uid: 666
     components:

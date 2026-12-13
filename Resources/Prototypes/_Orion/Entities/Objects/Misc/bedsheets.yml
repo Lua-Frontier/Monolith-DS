@@ -53,7 +53,7 @@
   parent: DoubleBedsheetBase
   id: DoubleBedsheetCaptain
   name: captain's double bedsheet
-  description: A large bedsheet with Nanotrasen emblem, woven from revolutionary thread with 0.01% permeability.
+  description: A large bedsheet with an old NanoTrasen emblem, woven from revolutionary thread with 0.01% permeability. # LuaM
   components:
   - type: Sprite
     state: double_sheetcaptain
@@ -176,7 +176,7 @@
   parent: DoubleBedsheetBase
   id: DoubleBedsheetNT
   name: NT double bedsheet
-  description: It has the Nanotrasen logo on it and an aura of duty.
+  description: It has the NanoTrasen logo on it and an aura of duty. # LuaM
   components:
   - type: Sprite
     state: double_sheetnt

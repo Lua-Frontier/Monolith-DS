@@ -1517,14 +1517,14 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 2
-- proto: Akiplushie12
+- proto: PlushieSealPirate
   entities:
   - uid: 512
     components:
     - type: Transform
       pos: -2.4220314,4.5264783
       parent: 1
-- proto: Akiplushie6
+- proto: PlushieCrystal
   entities:
   - uid: 666
     components:

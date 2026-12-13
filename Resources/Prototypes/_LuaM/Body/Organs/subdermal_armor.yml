@@ -51,7 +51,7 @@
           Slash: 3.5
           Piercing: 3.5
   - type: CyberwareHumanity
-    cost: 1
+    cost: 0
   - type: Tag
     tags:
     - SafetyDepositBlacklist

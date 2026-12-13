@@ -69,6 +69,12 @@
   id: RCDChrono
   description: A tool that can build a station from scratch in minutes.
   components:
+  # LuaM-start
+  - type: Tag
+    tags:
+    - RapidConstructionTool
+    - SafetyDepositBlacklist
+  # LuaM-end
   - type: LimitedCharges
     maxCharges: 100
     charges: 100

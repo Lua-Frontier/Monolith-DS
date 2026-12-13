@@ -166,8 +166,8 @@
   parent: JobIcon
   id: JobIconSheriff
   icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
-    state: nfsdsheriff
+    sprite: /Textures/_LuaM/Interface/Misc/job_icons.rsi # LuaM
+    state: tsf_colonel # LuaM
   jobName: job-name-sheriff
 #  allowSelection: false # Frontier: no impersonating command staff, literally 1984 - Mono Revert
 

@@ -345,7 +345,7 @@
   parent: BaseSubdermalImplant
   id: FakeMindShieldImplant
   name: fake mindshield implant
-  description: This implant allows the implanter to produce a fake signal that NT security huds use to identify individuals implanted with a mindshield.
+  description: This implant allows the implanter to produce a fake signal that legacy NanoTrasen security HUDs use to identify individuals implanted with a mindshield. # LuaM
   categories: [ HideSpawnMenu ]
   components:
       - type: SubdermalImplant

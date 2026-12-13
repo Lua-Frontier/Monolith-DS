@@ -1,3 +1,4 @@
+using Content.Shared.Silicons.Borgs.Components; // LuaM
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared.ActionBlocker;
@@ -152,7 +153,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         // Goobstation - Multishot - Ensures that guns shooting at same time.
         var gunUid = GetEntity(msg.Gun);
 
-        if (HasComp<MultishotComponent>(gunUid))
+        if (HasComp<MultishotComponent>(gunUid) && !HasComp<BorgChassisComponent>(args.SenderSession.AttachedEntity)) // LuaM
             return;
         // Goobstation - End
         var user = args.SenderSession.AttachedEntity;

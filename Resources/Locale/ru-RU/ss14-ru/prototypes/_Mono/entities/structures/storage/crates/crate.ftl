@@ -1,9 +1,9 @@
 ent-CrateTradeSecureSalvage = заброшенный грузовой ящик
     .desc = Забытый груз из давно ушедшей эпохи. Прочный корпус сохранил содержимое пригодным к продаже, несмотря на бесчисленные циклы солнечной радиации. На маркировке указана пятикратная надбавка к фрахту при доставке.
-ent-CrateNanotrasen = ящик Nanotrasen
-    .desc = Бело-синий ящик с символом Nanotrasen.
-ent-CrateNanotrasenDS = зловещий ящик Nanotrasen
-    .desc = Красно-чёрный ящик с пугающей аурой - от одного взгляда по спине пробегает холод.
+ent-CrateNanotrasen = ящик NanoTrasen
+    .desc = Бело-синий ящик с эмблемой NanoTrasen. Когда-то он принадлежал этой корпорации, давно прекратившей существование.
+ent-CrateNanotrasenDS = зловещий ящик NanoTrasen
+    .desc = Красно-чёрный ящик из бывших запасов NanoTrasen. Корпорации давно нет, но от одного взгляда на ящик по спине пробегает холод.
 ent-CrateMilitaryEquipment = ящик военного снаряжения
     .desc = { ent-CrateGenericSteel.desc }
 ent-CratePDVEquippment = ящик снаряжения Авангарда

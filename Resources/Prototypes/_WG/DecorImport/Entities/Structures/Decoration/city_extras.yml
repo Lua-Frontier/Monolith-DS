@@ -943,7 +943,7 @@
 - type: entity
   parent: BaseTgRoadsideBillboard
   id: TgBillboardNanotrasen
-  suffix: Nanotrasen
+  suffix: NanoTrasen # LuaM
   components:
   - type: Sprite
     layers:

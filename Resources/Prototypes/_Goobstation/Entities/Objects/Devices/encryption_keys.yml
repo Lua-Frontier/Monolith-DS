@@ -4,6 +4,11 @@
   name: futuristic encryption key
   description: whiskey echo... what's next?
   components:
+  # LuaM-start
+  - type: Tag
+    tags:
+    - SafetyDepositBlacklist
+  # LuaM-end
   - type: EncryptionKey
     channels:
     - Common

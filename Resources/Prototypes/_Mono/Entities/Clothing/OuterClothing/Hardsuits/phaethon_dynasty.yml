@@ -222,8 +222,8 @@
   - type: Item
     size: Huge
   - type: ClothingSpeedModifier
-    walkModifier: 0.9 # LuaM: 1.0 > 0.9, TSF and PDV suits are 10% slower
-    sprintModifier: 0.9
+    walkModifier: 0.8 # LuaM: 1.0 > 0.8
+    sprintModifier: 0.8 # LuaM: 0.9 > 0.8
   - type: Tag
     tags:
     - RogueHardsuit

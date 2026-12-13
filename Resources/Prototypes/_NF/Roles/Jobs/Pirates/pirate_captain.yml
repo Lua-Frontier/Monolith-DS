@@ -15,7 +15,7 @@
       - Heretic
       - FederationWanted # LuaM
   enforcedPlayTime: true #Monolith
-  whitelisted: false # LuaM: true > false
+  whitelisted: true # LuaM
   startingGear: PirateCaptainNFGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true

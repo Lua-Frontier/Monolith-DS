@@ -569,7 +569,7 @@ entities:
     - type: Transform
       pos: -0.5,-27.5
       parent: 1
-- proto: Akiplushie16
+- proto: PlushieZakusik
   entities:
   - uid: 676
     components:

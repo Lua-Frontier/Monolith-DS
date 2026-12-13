@@ -2,7 +2,7 @@
   parent: PosterBase
   id: PosterLegitDejaVu
   name: "Deja Vu Area"
-  description: "This is your first time here. If this station feels familiar, immediately alert a NanoTrasen employee."
+  description: "An old NanoTrasen notice instructs new arrivals to alert an employee if the station seems familiar." # LuaM
   components:
   - type: Sprite
     sprite: Nyanotrasen/Structures/Wallmounts/Posters/Vordenburg.rsi

@@ -13,7 +13,7 @@ pirate-bounty-console-manifest-entry =    { $amount ->
 pirate-bounty-console-manifest-reward = Награда: { $reward } чипов.
 pirate-bounty-console-description-label = [color=gray]{ $description }[/color]
 pirate-bounty-console-id-label = { $id }
-pirate-bounty-console-flavor-left = Вперёд, на добычу, морские волки! Долой NT!
+pirate-bounty-console-flavor-left = Вперёд, на добычу, морские волки! Долой корпорации!
 pirate-bounty-console-flavor-right = v0.0.1a
 pirate-bounty-chest-name = ящик для контрабанды ({ $id })
 pirate-bounty-chest-description-start = На сундуке выгравированы следующие слова:

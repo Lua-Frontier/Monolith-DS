@@ -488,7 +488,7 @@
   parent: ClothingMaskGasERT
   id: ClothingMaskGasDeathSquad
   name: death squad gas mask
-  description: A unique gas mask for the NT's most elite squad.
+  description: A unique gas mask once issued to NanoTrasen's most elite squad. # LuaM
   components:
   - type: Sprite
     sprite: Clothing/Mask/squadron.rsi

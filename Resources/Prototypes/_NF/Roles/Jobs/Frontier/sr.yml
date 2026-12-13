@@ -23,7 +23,7 @@
       traits:
       - Heretic
       - FederationWanted # LuaM
-  whitelisted: false
+  whitelisted: true # LuaM
   startingGear: SrGear
   alwaysUseSpawner: true
   assignedCompany: Colonial

@@ -627,6 +627,10 @@
 
   - Magazine4_gaugeBuckshot
   - AmmoBox23x75mmBuckshot
+  - Magazine762x25mmKedrEmpty # LuaM
+  - Magazine762x25mmKedrFMJ # LuaM
+  - MagazineSaigaEmpty # LuaM
+  - MagazineSaigaBuckshot # LuaM
   - Magazine12_gaugeBuckshot
   - AmmoBox12_gaugeBuckshot
   - Magazine762x51mmFMJ

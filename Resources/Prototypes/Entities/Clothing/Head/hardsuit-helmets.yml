@@ -375,7 +375,7 @@
   parent: [ ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase ]
   id: ClothingHeadHelmetHardsuitSecurityRed
   name: head of security's hardsuit helmet
-  description: Security hardsuit helmet with the latest top secret NT-HUD software. Belongs to the HoS.
+  description: Security hardsuit helmet with classified NT-HUD software developed before NanoTrasen folded. Belongs to the HoS. # LuaM
   components:
   - type: Sprite
     sprite: Clothing/Head/Hardsuits/security-red.rsi

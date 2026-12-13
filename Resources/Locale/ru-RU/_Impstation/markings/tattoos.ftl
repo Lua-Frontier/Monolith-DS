@@ -1,5 +1,5 @@
-marking-TattooNanotrasenChest-tattoo_nanotrasen_chest = Татуировка на груди (NanoTrasen)
-marking-TattooNanotrasenChest = Татуировка на груди (NanoTrasen)
+marking-TattooNanotrasenChest-tattoo_nanotrasen_chest = Татуировка на груди (корпоративная)
+marking-TattooNanotrasenChest = Татуировка на груди (корпоративная)
 
 marking-ArmDollJointsTattooLeft-l_arm_doll = Татуировка сочленений куклы (Левая рука)
 marking-ArmDollJointsTattooLeft = Татуировка сочленений куклы (Левая рука)

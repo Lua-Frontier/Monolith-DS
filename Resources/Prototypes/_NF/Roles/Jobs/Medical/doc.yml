@@ -3,6 +3,7 @@
   name: job-name-doc
   description: job-description-doc
   playTimeTracker: JobDirectorOfCare
+  whitelisted: true # LuaM
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 162000 # mono - 45 hours

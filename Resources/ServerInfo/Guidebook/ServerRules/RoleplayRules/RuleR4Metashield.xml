@@ -37,9 +37,9 @@
   Implanters themselves and un-implanted implants are not shielded. This prohibits implant checking.
 
   The revealing condition for this shield is any of the following:
-  - discovering a non-NT implanter, used or unused
-  - discovering a non-NT implant box
-  - discovering use of a non-NT implant by anyone
+  - discovering an unauthorized implanter, used or unused
+  - discovering an unauthorized implant box
+  - discovering use of an unauthorized implant by anyone
   - experiencing a situation where absolutely no other explanation is possible
   - discovering an unlocked uplink
 
@@ -98,7 +98,7 @@
   - Items that are of high value or are desired by the Syndicate, and therefore are likely targets of theft.
   - The idea that any Syndicate agent or other bad actor has goals or objectives that they are attempting to accomplish.
   - The number of goals or objectives that a Syndicate agent or other bad actor has.
-  - The fact that the Syndicate are enemies of Nanotrasen and the TSF, and that they regularly attempt to send covert agents to spy on, sabotage, or attack in the colonial space.
+  - The fact that the Syndicate are enemies of the TSF, and that they regularly attempt to send covert agents to spy on, sabotage, or attack in the colonial space.
   - A character's typical appearance. Though you should keep in mind that multiple characters can share the same name.
   - The fact that the Syndicate have covert items capable of getting items to them, and that these items are known as uplinks.
 </Document>

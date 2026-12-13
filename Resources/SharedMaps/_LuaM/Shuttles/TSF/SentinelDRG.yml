@@ -1059,7 +1059,7 @@ entities:
     - type: Transform
       pos: -1.5,-27.5
       parent: 1
-- proto: Akiplushie16
+- proto: PlushieZakusik
   entities:
   - uid: 760
     components:

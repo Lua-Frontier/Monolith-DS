@@ -4,6 +4,12 @@
   name: futuristic PDA
   description: A powerful quantum computer disguised as a regular pda for disguise.
   components:
+  # LuaM-start
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+    - SafetyDepositBlacklist
+  # LuaM-end
   - type: Sprite
     sprite: _Goobstation/Objects/Devices/pda.rsi
   - type: Appearance
