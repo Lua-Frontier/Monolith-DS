@@ -1583,28 +1583,81 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
             if (shieldFixture == null || shieldFixture.Shape is not ChainShape)
                 continue;
 
-            ChainShape chain = (ChainShape)shieldFixture.Shape;
-
+            // LuaM-start: project the actual shield loop once, keeping the radar visibility checks above.
+            var chain = (ChainShape)shieldFixture.Shape;
             var count = chain.Count;
-            var verticies = chain.Vertices;
+            if (count < 3)
+                continue;
 
-            var center = _transform.WithEntityId(xform.Coordinates, xform.GridUid.Value).Position;
-            var parentMatrix = _transform.GetWorldMatrix(parentXform); // LuaM: once per shield, was looked up twice per vertex
-
-            for (int i = 1; i < count; i++)
+            var center = _transform.WithEntityId(xform.Coordinates, parentUid).Position;
+            var toView = _transform.GetWorldMatrix(parentXform) * matrix;
+            if (_shieldPoints.Length < count + 1)
             {
-                var v1 = Vector2.Add(center, verticies[i - 1]);
-                v1 = Vector2.Transform(v1, parentMatrix); // transform to world matrix // LuaM: parentMatrix
-                v1 = Vector2.Transform(v1, matrix); // get back to local matrix for drawing
-                v1.Y = -v1.Y;
-                v1 = ScalePosition(v1);
-                var v2 = Vector2.Add(center, verticies[i]);
-                v2 = Vector2.Transform(v2, parentMatrix); // LuaM: parentMatrix
-                v2 = Vector2.Transform(v2, matrix);
-                v2.Y = -v2.Y;
-                v2 = ScalePosition(v2);
-                handle.DrawLine(v1, v2, visuals.ShieldColor);
+                _shieldPoints = new Vector2[count + 1];
+                _shieldStrip = new DrawVertexUV2DColor[(count + 1) * 2];
             }
+
+            for (var i = 0; i < count; i++)
+            {
+                var point = Vector2.Transform(center + chain.Vertices[i], toView);
+                _shieldPoints[i] = ScalePosition(new Vector2(point.X, -point.Y));
+            }
+
+            if (_shieldPoints[count - 1] == _shieldPoints[0])
+                count--;
+            if (count >= 3)
+                DrawShieldEdge(handle, count, visuals);
+            // LuaM-end
         }
     }
+
+    // LuaM-start: a single narrow strip per shield, with a continuous seam at the first vertex.
+    private static readonly ProtoId<ShaderPrototype> ShieldEdgeShader = "LuaMShieldEdge"; // LuaM
+
+    private ShaderInstance? _shieldEdgeShader;
+    private Vector2[] _shieldPoints = Array.Empty<Vector2>();
+    private DrawVertexUV2DColor[] _shieldStrip = Array.Empty<DrawVertexUV2DColor>();
+
+    private void DrawShieldEdge(DrawingHandleScreen handle, int count, ShipShieldVisualsComponent visuals)
+    {
+        _shieldPoints[count] = _shieldPoints[0];
+        var perimeter = 0f;
+        for (var i = 0; i < count; i++)
+            perimeter += Vector2.Distance(_shieldPoints[i], _shieldPoints[i + 1]);
+        if (perimeter < 1f)
+            return;
+
+        var detail = Math.Clamp((perimeter - 90f) / 260f, 0f, 1f);
+        var cells = MathF.Max(6f, MathF.Round(perimeter / 10f));
+        var color = visuals.ShieldColor * handle.Modulate;
+        if (ShipShieldVisualsProgress.IsVisible(visuals))
+        {
+            var progress = ShipShieldVisualsProgress.GetShaderProgress(visuals, Timing.CurTime);
+            color = color.WithAlpha(color.A * (1f - MathF.Abs(progress - 1f)));
+        }
+
+        var distance = 0f;
+        for (var i = 0; i <= count; i++)
+        {
+            var point = _shieldPoints[i];
+            var previous = _shieldPoints[i == 0 ? count - 1 : i - 1];
+            var tangent = _shieldPoints[i == count ? 1 : i + 1] - previous;
+            // The fixture is counterclockwise in world space, clockwise after the screen Y flip.
+            var outward = new Vector2(-tangent.Y, tangent.X) / MathF.Max(0.001f, tangent.Length());
+            if (i > 0)
+                distance += Vector2.Distance(previous, point);
+            var uv = new Vector2(distance / perimeter, cells);
+            var inside = 1.5f + detail * 9f;
+            _shieldStrip[2 * i] = new DrawVertexUV2DColor(point - outward * inside, uv, color)
+                { UV2 = new Vector2(-inside, detail) };
+            _shieldStrip[2 * i + 1] = new DrawVertexUV2DColor(point + outward * 4f, uv, color)
+                { UV2 = new Vector2(4f, detail) };
+        }
+
+        _shieldEdgeShader ??= IoCManager.Resolve<IPrototypeManager>().Index(ShieldEdgeShader).Instance();
+        handle.UseShader(_shieldEdgeShader);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleStrip, Texture.White, _shieldStrip.AsSpan(0, (count + 1) * 2));
+        handle.UseShader(null);
+    }
+    // LuaM-end
 }

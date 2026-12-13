@@ -59,9 +59,6 @@
     driftGripDegrees: 150
   - type: VehicleSeats
     lockable: false
-    seats:
-    - Driver
-    - Passenger
     driverActions:
     - ActionLuaMVehicleHorn
     - ActionLuaMVehicleSpotlight

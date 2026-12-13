@@ -1,5 +1,5 @@
 - type: material
-  parent: Steel # TODO: Materials
+  parent: Steel
   id: Bohrum
   name: materials-bohrum
   color: "#566558"
@@ -13,9 +13,9 @@
 
 - type: material
   id: Cerenkite
-  stackEntity: SheetUranium1 # TODO: Materials
+  stackEntity: SheetUranium1
   name: materials-cerenkite
-  icon: { sprite: Objects/Materials/Sheets/other.rsi, state: uranium } # TODO: Materials
+  icon: { sprite: Objects/Materials/Sheets/other.rsi, state: uranium }
   color: "#828aa4"
   price: 0.65 # $65 for 1 unit, arbitrary
   properties:

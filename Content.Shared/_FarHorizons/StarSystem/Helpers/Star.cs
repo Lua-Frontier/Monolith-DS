@@ -10,6 +10,7 @@ public sealed partial class Star
     [ViewVariables] public float SolarMass;
     [ViewVariables] public float Luminocity;
     [ViewVariables] public float Radius;
+    [ViewVariables] public float VisualRadius; // LuaM
     [ViewVariables] public float Temperature;
     [ViewVariables] public string Shader;
     [ViewVariables(VVAccess.ReadWrite)] public Color Color;
@@ -33,6 +34,7 @@ public sealed partial class Star
 
         Temperature = MathF.Pow(Luminocity / MathF.Pow(Radius, 2f), 0.25f) * 5778f;
 
+        VisualRadius = Radius * proto.VisualScale; // LuaM: keep lighting independent of sprite size
         Name = proto.Name;
         Color = proto.Color;
         Shader = proto.Shader;

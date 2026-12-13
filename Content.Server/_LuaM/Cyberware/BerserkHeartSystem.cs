@@ -1,4 +1,3 @@
-using Content.Server._LuaM.Hearing;
 using Content.Server.Body.Systems;
 using Content.Shared._LuaM.Cyberware;
 using Content.Shared._LuaM.Weapons;
@@ -21,15 +20,12 @@ public sealed partial class BerserkHeartSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private DamageableSystem _damageable = default!;
-    [Dependency] private DeafnessSystem _deafness = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private MobThresholdSystem _thresholds = default!;
     [Dependency] private MovementSpeedModifierSystem _movement = default!;
     [Dependency] private MeleeDamageMultiplierSystem _multiplier = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IGameTiming _timing = default!;
-
-    private const string DeafSource = "BerserkHeart";
 
     public override void Initialize()
     {
@@ -147,12 +143,10 @@ public sealed partial class BerserkHeartSystem : EntitySystem
         comp.OldCritThreshold = RaiseThreshold(ent, MobState.Critical, comp.CritThreshold);
         comp.OldDeadThreshold = RaiseThreshold(ent, MobState.Dead, comp.DeadThreshold);
 
-        _deafness.AddSource(ent, DeafSource, comp.MuffledSoundVolume);
-
         Dirty(ent);
         _movement.RefreshMovementSpeedModifiers(ent);
 
-        _audio.PlayPvs(comp.ActivateSound, ent);
+        _audio.PlayGlobal(comp.ActivateSound, ent.Owner); // LuaM
         _popup.PopupEntity(Loc.GetString("berserk-heart-on"), ent, ent, PopupType.MediumCaution);
     }
 
@@ -177,14 +171,12 @@ public sealed partial class BerserkHeartSystem : EntitySystem
         comp.OldCritThreshold = null;
         comp.OldDeadThreshold = null;
 
-        _deafness.RemoveSource(ent, DeafSource);
-
         _movement.RefreshMovementSpeedModifiers(ent);
 
         if (!playSound)
             return;
 
-        _audio.PlayPvs(comp.DeactivateSound, ent);
+        _audio.PlayGlobal(comp.DeactivateSound, ent.Owner); // LuaM
         _popup.PopupEntity(Loc.GetString("berserk-heart-off"), ent, ent, PopupType.Medium);
     }
 

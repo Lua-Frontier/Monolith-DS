@@ -15,6 +15,11 @@ public sealed partial class DeafSystem : EntitySystem
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IPlayerManager _player = default!;
 
+    // LuaM-start
+    [Dependency] private Robust.Shared.Timing.IGameTiming _timing = default!;
+    private float _heartGain = 1f;
+    private EntityUid? _listener;
+    // LuaM-end
     private bool _deaf;
 
     public override void Shutdown()
@@ -33,12 +38,26 @@ public sealed partial class DeafSystem : EntitySystem
 
         // The engine sets the gain back when the window regains focus or the volume setting changes,
         // so it is held down every frame instead of only once.
-        if (deaf)
-            _audio.SetMasterGain(_cfg.GetCVar(CVars.AudioMasterVolume) * Math.Clamp(comp!.SoundVolume, 0f, 1f));
+        // LuaM-start: retain combat cues and respect stronger independent deafness.
+        if (_listener != _player.LocalEntity)
+        {
+            _listener = _player.LocalEntity;
+            _heartGain = 1f;
+        }
+
+        var target = 1f;
+        if (TryComp<Content.Shared._LuaM.Cyberware.BerserkHeartComponent>(_listener, out var heart))
+            target -= (1f - Math.Clamp(heart.MuffledSoundVolume, 0f, 1f)) * heart.Progress(_timing.CurTime);
+
+        _heartGain += Math.Clamp(target - _heartGain, -frameTime, frameTime * 0.16f);
+        var gain = Math.Min(_heartGain, deaf ? Math.Clamp(comp!.SoundVolume, 0f, 1f) : 1f);
+        if (gain < 1f)
+            _audio.SetMasterGain(_cfg.GetCVar(CVars.AudioMasterVolume) * gain);
         else if (_deaf)
             Restore();
 
-        _deaf = deaf;
+        _deaf = gain < 1f;
+        // LuaM-end
     }
 
     private void Restore()

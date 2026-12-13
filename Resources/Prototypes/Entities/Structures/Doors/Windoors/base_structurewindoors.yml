@@ -177,7 +177,7 @@
     containers:
     - board
   - type: StaticPrice
-    price: 100 # Frontier: 150<100 - TODO: material value rework
+    price: 100 # Frontier: 150<100
   - type: PryUnpowered
   # Mono
   - type: ShipRepairable
@@ -252,7 +252,7 @@
     minPressureDelta: 2500
     scalingType: Threshold
   - type: StaticPrice
-    price: 200 # Frontier: 350<200 - TODO: material value rework
+    price: 200 # Frontier: 350<200
   - type: Tag
     tags:
       - SecureWindoor
@@ -325,7 +325,7 @@
     minPressureDelta: 12500
     scalingType: Threshold
   - type: StaticPrice
-    price: 170 # Frontier: 500<170 - TODO: material value rework
+    price: 170 # Frontier: 500<170
   - type: RadiationBlocker
     resistance: 2
   - type: HitscanDiffractTarget # Mono - Causes diffraction
@@ -471,7 +471,7 @@
     graph: Windoor
     node: uwindoor
   - type: StaticPrice
-    price: 180 # Frontier: 560<180 - TODO: material value rework
+    price: 180 # Frontier: 560<180
   - type: RadiationBlocker
     resistance: 3
 
@@ -541,7 +541,7 @@
     graph: Windoor
     node: uwindoorSecure
   - type: StaticPrice
-    price: 462 # Frontier: 750<462 - TODO: material value rework
+    price: 462 # Frontier: 750<462
   - type: RadiationBlocker
     resistance: 5
   - type: Tag

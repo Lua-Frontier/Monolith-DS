@@ -218,7 +218,6 @@
         emote: Laugh
         probability: 0.05
 
-  # TODO: cause some brain damage when woundmed, and generally reduce the stutter/scrambledaccent unless high doses
 
 - type: reagent
   id: Mercury

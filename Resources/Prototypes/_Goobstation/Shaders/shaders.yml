@@ -3,13 +3,6 @@
   kind: source
   path: "/Textures/_Goobstation/Shaders/colored_screen_border_wide.swsl"
 
-- type: shader # Goobstation port
-  id: SandevistanGlitch
-  kind: source
-  path: "/Textures/_Goobstation/Shaders/sandevistan_glitch.swsl"
-  params:
-    intensity: 1.0
-
 - type: shader # Goobstation port, thermal vision
   id: ThermalVision
   kind: source

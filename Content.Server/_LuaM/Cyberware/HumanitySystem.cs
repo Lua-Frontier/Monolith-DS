@@ -277,7 +277,7 @@ public sealed partial class HumanitySystem : EntitySystem
         if (ent.Comp.Viewer is { } viewer && !TerminatingOrDeleted(viewer))
             QueueDel(viewer);
 
-        if (!TerminatingOrDeleted(uid))
+        if (!TerminatingOrDeleted(uid) && !_mobState.IsDead(uid)) // LuaM
             _popup.PopupEntity(Loc.GetString("cyberpsychosis-end"), uid, uid, PopupType.Large);
     }
 }

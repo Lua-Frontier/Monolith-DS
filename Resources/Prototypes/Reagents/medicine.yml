@@ -208,7 +208,6 @@
             # this is a little arbitrary but they gotta be pretty cold
             max: 213.0
           damage:
-          # todo scale with temp like SS13
             Airloss: -3
             Brute: -2
             Burn: -2

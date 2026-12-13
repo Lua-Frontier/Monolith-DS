@@ -1,9 +1,31 @@
 light_mode unshaded;
 
+// LuaM-start
 uniform highp float fadeStrength;
+uniform sampler2D wetMask;
+uniform highp float wetStrength;
 
-// -- Силуэт из атласа теней: чёрный по альфе спрайта; у отброшенной тени дальний конец светлее (UV2.y = 0 у ног)
 void fragment() {
-    highp float fade = 1.0 - fadeStrength * smoothstep(0.0, 1.0, UV2.y);
-    COLOR = vec4(0.0, 0.0, 0.0, zTexture(UV).a * fade);
+    highp float alpha = zTexture(UV).a;
+    if (fadeStrength > 0.0) {
+        // UV2 starts at the soles. Keep all taps inside the current atlas cell.
+        highp float distanceFade = smoothstep(0.0, 0.68, UV2.y);
+        highp vec2 edge = min(UV2, 1.0 - UV2);
+        highp float spread = 0.65 + 1.85 * distanceFade;
+        highp vec2 radius = min(edge * vec2(63.0, 34.0), vec2(spread)) * TEXTURE_PIXEL_SIZE;
+        highp vec2 dx = vec2(radius.x, 0.0);
+        highp vec2 dy = vec2(0.0, radius.y);
+        // Include diagonals to soften sloped edges. The weights sum to one.
+        highp float sides = zTexture(UV + dx).a + zTexture(UV - dx).a
+            + zTexture(UV + dy).a + zTexture(UV - dy).a;
+        highp float corners = zTexture(UV + dx + dy).a + zTexture(UV - dx - dy).a
+            + zTexture(UV + dx - dy).a + zTexture(UV - dx + dy).a;
+        alpha = 0.20 * alpha + 0.13 * sides + 0.07 * corners;
+        alpha *= 1.0 - fadeStrength * distanceFade;
+    }
+    if (wetStrength > 0.0) {
+        alpha *= 1.0 - wetStrength * texture2D(wetMask, FRAGCOORD.xy * SCREEN_PIXEL_SIZE).r;
+    }
+    COLOR = vec4(0.0, 0.0, 0.0, alpha);
 }
+// LuaM-end

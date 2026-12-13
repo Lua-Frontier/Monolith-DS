@@ -9,6 +9,10 @@
   name: humvee
   description: A fast armored utility vehicle outfitted for patrols and support.
   components:
+  # LuaM-start
+  - type: VehicleCrewProtection
+    explosionDamageCoefficient: 0
+  # LuaM-end
   - type: LuaMWaterVehicle
     foam:
       sprite: _LuaM/Effects/Water/vehicle_foam96.rsi
@@ -56,12 +60,7 @@
     - -0.23, 0.36
     - 0, 0.34
   - type: VehicleSeats
-    seats:
-    - Driver
-    - Passenger
-    - Passenger
-    - Passenger
-    - Gunner
+    gunnerSeat: 4 # LuaM
     driverActions:
     - ActionLuaMVehicleHorn
     - ActionLuaMVehicleOvercharge
@@ -176,11 +175,7 @@
         volume: 2.5
     unbuckleSound: /Audio/_LuaM/Vehicles/vehicle_door_close.ogg
   - type: VehicleSeats
-    seats:
-    - Driver
-    - Passenger
-    - Passenger
-    - Passenger
+    gunnerSeat: -1 # LuaM
     driverActions:
     - ActionLuaMVehicleHorn
     - ActionLuaMVehicleOvercharge
@@ -265,12 +260,6 @@
   description: A humvee configured as an armored reconnaissance carrier. It has to be deployed to use its cannon.
   components:
   - type: VehicleSeats
-    seats:
-    - Driver
-    - Passenger
-    - Passenger
-    - Passenger
-    - Gunner
     driverActions:
     - ActionLuaMVehicleHorn
     - ActionLuaMVehicleOvercharge

@@ -26,6 +26,7 @@ public partial class ShuttleNavControl
         None,
         Blip,
         Beacon,
+        Star, // LuaM
         Reticle,
     }
 
@@ -312,6 +313,7 @@ public partial class ShuttleNavControl
                 fills.Add(p + new Vector2(-s, 0f));
                 break;
             }
+            case ScopeMarker.Star: // LuaM
             case ScopeMarker.Beacon:
             {
                 var lines = _scopeLines.Get(contact.Color);
@@ -445,6 +447,25 @@ public partial class ShuttleNavControl
             var labelSize = new Vector2(MathF.Max(nameSize.X, distanceSize.X), nameSize.Y + distanceSize.Y);
             var anchor = contact.Anchor;
             var area = contact.Box;
+
+            // LuaM-start: keep the name centred above the star marker and the range below it.
+            if (contact.Marker == ScopeMarker.Star)
+            {
+                var top = anchor.Y - gap - nameSize.Y;
+                var box = UIBox2.FromDimensions(new Vector2(anchor.X - labelSize.X * 0.5f, top),
+                    labelSize + new Vector2(0f, gap * 2f));
+                if (box.Left >= bounds.Left && box.Right <= bounds.Right && box.Top >= bounds.Top && box.Bottom <= bounds.Bottom)
+                {
+                    _scopeTaken.Add(box);
+                    contact.LabelBox = box;
+                    ScopeText(handle, new Vector2(anchor.X - nameSize.X * 0.5f, top), contact.Name,
+                        ScopeFade(contact.NameColor, contact.Distance), true);
+                    ScopeText(handle, new Vector2(anchor.X - distanceSize.X * 0.5f, anchor.Y + gap),
+                        distance, ScopeFade(HudPalette.TextDim, contact.Distance));
+                    continue;
+                }
+            }
+            // LuaM-end
 
             for (var side = 0; side < 4; side++)
             {

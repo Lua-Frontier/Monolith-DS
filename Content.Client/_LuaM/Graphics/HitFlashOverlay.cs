@@ -20,6 +20,7 @@ public sealed partial class HitFlashOverlay : Overlay
     private static readonly ProtoId<ShaderPrototype> Shader = "LuaMHitFlash";
     private static readonly Color MobTint = Color.FromHex("#ff3d2e");
 
+    [Dependency] private Robust.Client.Player.IPlayerManager _viewer = default!; // LuaM
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IEntityManager _entities = default!;
@@ -103,6 +104,10 @@ public sealed partial class HitFlashOverlay : Overlay
                 continue;
             }
 
+            // LuaM-start: this atlas contains the original sprite, including clothing.
+            if (Content.Shared.IdentityManagement.Identity.HiddenByFrenzy(flash.Uid, _entities, _viewer.LocalEntity))
+                continue;
+            // LuaM-end
             if (xform.MapID != args.MapId || !sprite.Visible || sprite.ContainerOccluded || !FitsCell(flash.Uid, sprite))
                 continue;
 

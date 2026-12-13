@@ -5,7 +5,7 @@
     sprite: Objects/Materials/Sheets/other.rsi
     state: uranium_3
   product: CrateMaterialUranium
-  cost: 7000 # TODO: Lower the cost back when possible
+  cost: 7000
   category: cargoproduct-category-name-materials
   group: market
 

@@ -97,7 +97,17 @@
       60: 0.7
       80: 0.5
   - type: Fixtures
-    fixtures: # TODO: This needs a second fixture just for mob collisions.
+    fixtures:
+      # LuaM-start
+      mobPush:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 0
+        hard: false
+        mask:
+        - MobPushTarget
+      # LuaM-end
       fix1:
         shape:
           !type:PhysShapeCircle

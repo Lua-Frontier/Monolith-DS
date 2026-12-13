@@ -18,6 +18,27 @@ namespace Content.Server.Construction
         {
         }
 
+        // LuaM-start
+        public bool TryBreakAirlock(EntityUid uid, string node)
+        {
+            if (!TryComp<ConstructionComponent>(uid, out var construction))
+                return false;
+
+            if (construction.Graph.Id == "LuaMWideAirlock" && construction.Node.EndsWith("Airlock", StringComparison.Ordinal))
+                node = construction.Node[..^"Airlock".Length] + "Assembly";
+
+            // The bare frame requires a fresh board. Leave the old one in the destroyed door.
+            var hadBoard = construction.Containers.Remove("board");
+            if (ChangeNode(uid, null, node, true, construction))
+                return true;
+
+            if (hadBoard)
+                construction.Containers.Add("board");
+
+            return false;
+        }
+        // LuaM-end
+
         /// <summary>
         ///     Sets a container on an entity as being handled by Construction. This essentially means that it will
         ///     be transferred if the entity prototype changes. <seealso cref="ChangeEntity"/>

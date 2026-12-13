@@ -15,7 +15,7 @@ namespace Content.Client._LuaM.SectorAnomaly;
 
 public sealed partial class SectorAnomalyBackdropOverlay : Overlay
 {
-    public const int BackdropZIndex = ParallaxSystem.ParallaxZIndex + 2;
+    public const int BackdropZIndex = ParallaxSystem.ParallaxZIndex + 3; // LuaM: above normal stars and bodies.
 
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEntityManager _entManager = default!;

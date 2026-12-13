@@ -15,7 +15,7 @@
     tags:
     - TimerSignalElectronics
   - type: StaticPrice
-    price: 15 # Frontier: 30<15 - TODO: material value rework
+    price: 15 # Frontier: 30<15
 
 - type: entity
   id: ScreenTimerElectronics

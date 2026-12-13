@@ -56,6 +56,9 @@
                 <CheckBox Name="DustMotesCheckBox"
                           Text="{Loc 'ui-options-luam-dust-motes'}"
                           ToolTip="{Loc 'ui-options-luam-dust-motes-tooltip'}" />
+                <CheckBox Name="PuddleReflectionsCheckBox"
+                          Text="{Loc 'ui-options-luam-puddle-reflections'}"
+                          ToolTip="{Loc 'ui-options-luam-puddle-reflections-tooltip'}" />
                 <CheckBox Name="EntityShadowsCheckBox"
                           Text="{Loc 'ui-options-luam-entity-shadows'}"
                           ToolTip="{Loc 'ui-options-luam-entity-shadows-tooltip'}" />

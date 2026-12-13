@@ -57,6 +57,7 @@ namespace Content.Client.Chat.UI
         /// </summary>
         public const float SpeechMaxWidth = 256;
 
+        internal ChatChannel Channel { get; } // LuaM
         private readonly EntityUid _senderEntity;
 
         // Die() can be queued from several frames before it runs, the bubble must only report its death once.
@@ -105,6 +106,7 @@ namespace Content.Client.Chat.UI
         public SpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null, bool showSpeaker = true) // LuaM
         {
             IoCManager.InjectDependencies(this);
+            Channel = message.Channel; // LuaM
             _senderEntity = senderEntity;
             _transformSystem = _entityManager.System<SharedTransformSystem>();
 

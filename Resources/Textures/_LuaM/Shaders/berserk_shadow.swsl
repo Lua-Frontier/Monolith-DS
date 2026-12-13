@@ -1,7 +1,24 @@
-// A creature seen by a berserk in frenzy: only a black shadow of its shape.
-// The sprite's own alpha is kept, so anything invisible stays invisible.
+// LuaM-start
+uniform highp float loss;
+uniform highp float detail;
+uniform highp vec2 trail;
+
 void fragment()
 {
     highp vec4 sprite = zTexture(UV);
-    COLOR = vec4(0.0, 0.0, 0.0, sprite.a);
+    highp float lum = dot(sprite.rgb, vec3(0.299, 0.587, 0.114));
+    highp float line = fract(floor(FRAGCOORD.y * 0.5) * 0.618 + floor(TIME * 12.0) * 0.37);
+    highp float ash = 0.61 + detail * (step(0.91, line) - 0.09) * 0.034;
+    highp vec3 faded = mix(sprite.rgb, vec3(lum), min(1.0, loss * 1.45));
+    highp float mask = smoothstep(0.48, 1.0, loss);
+    highp float alpha = sprite.a;
+    if (mask > 0.0 && dot(trail, trail) > 0.01 && alpha < 1.0)
+        alpha = max(alpha, zTexture(UV + trail * TEXTURE_PIXEL_SIZE.xy).a * 0.16 * mask);
+    // The source is already lit. On hover Pos belongs to the intermediate target,
+    // while SCREEN_UV still points at this sprite in the world light map.
+    highp float light = dot(texture2D(lightMap, SCREEN_UV).rgb, vec3(0.299, 0.587, 0.114));
+    highp vec3 silhouette = vec3(0.94, 1.0, 1.06) * (ash * alpha * min(light, 1.0));
+    COLOR = vec4(mix(faded, silhouette, mask), alpha);
+    lightSample = vec3(1.0);
 }
+// LuaM-end

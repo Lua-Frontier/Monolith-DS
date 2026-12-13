@@ -112,7 +112,7 @@
     stateDoorOpen: generic_open
     stateDoorClosed: generic_door
   - type: StaticPrice
-    price: 50 # Frontier: 75<50 - TODO: material value rework
+    price: 50 # Frontier: 75<50
 
 # steel closet base (that can be constructed/deconstructed)
 - type: entity
@@ -141,7 +141,7 @@
   - type: WallMount
     arc: 175
   - type: StaticPrice
-    price: 50 # Frontier: 75<50 - TODO: material value rework
+    price: 50 # Frontier: 75<50
   - type: Transform
     noRot: false
   - type: Sprite

@@ -49,6 +49,36 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
         SpawnEntities(ent);
     }
 
+    // LuaM-start
+    /// <summary>Changes the visible star live, preserving planets and existing navigation entities.</summary>
+    public bool SetStar(Entity<StarSystemMapComponent> ent, ProtoId<StarTypePrototype> star)
+    {
+        if (ent.Comp.System is not { } system || !_protoMan.HasIndex(star) ||
+            BuildPlanetarySystem(system, star) is not { } replacement)
+            return false;
+
+        ent.Comp.Star = star;
+        if (ent.Comp.StarSystem is { } current)
+        {
+            current.Star = replacement.Star;
+            current.AsteroidBelt = replacement.AsteroidBelt;
+        }
+        else
+        {
+            ent.Comp.StarSystem = replacement;
+        }
+        Dirty(ent);
+
+        var query = EntityQueryEnumerator<MetaDataComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var metadata, out var transform))
+        {
+            if (transform.MapUid == ent.Owner && metadata.EntityPrototype?.ID == Star.STAR_ENTITY)
+                _metadata.SetEntityName(uid, replacement.Star.Name, metadata);
+        }
+        return true;
+    }
+    // LuaM-end
+
     private void SpawnEntities(Entity<StarSystemMapComponent> ent)
     {
         if (ent.Comp.StarSystem == null)

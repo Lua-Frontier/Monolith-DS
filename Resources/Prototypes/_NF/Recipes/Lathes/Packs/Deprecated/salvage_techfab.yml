@@ -1,5 +1,4 @@
 # The salvage techfab made into packs.
-# TODO: Reorganize these into common packs.
 
 - type: latheRecipePack
   id: NFSalvageTechfabDeprecatedStatic

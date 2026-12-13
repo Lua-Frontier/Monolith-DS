@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "XM-25 sprite artwork by c_quarian (discord). Detail/style reference: Earlier Viper palette reference: MEDUSA by Ghost581 (discord).",
+  "size": {
+    "x": 48,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "mag-0"
+    },
+    {
+      "name": "bolt-closed"
+    },
+    {
+      "name": "icon"
+    }
+  ]
+}

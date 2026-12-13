@@ -286,6 +286,8 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 continue;
 
             var mapCoords = _shuttles.GetMapCoordinates(mapObj);
+            if (mapObj is ShuttleBeaconObject beacon) // LuaM
+                mapCoords = BeaconDisplayPosition(beacon, mapCoords);
 
             var relativePos = Vector2.Transform(mapCoords.Position, matty);
             relativePos = relativePos with { Y = -relativePos.Y };
@@ -330,8 +332,8 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         var viewportObjects = GetViewportMapObjects(matty, mapObjects);
         _viewportExclusions.Clear();
 
+        DrawStarSystem(handle, matty); // LuaM: stellar background below map zones and contacts
         DrawMapZones(handle, matty, viewBox); // LuaM
-        DrawStarSystem(handle, matty);
         DrawRadiusIndicators(handle, matty, viewBox); // LuaM
         DrawNebulae(handle, matty, viewBox); // Lua
 
@@ -643,7 +645,11 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                     gridPos = Maps.GetGridPosition(_shuttleEntity.Value, gridPos, gridRot);
 
                     // do NOT apply LocalCenter operation here because it will be adjusted in FTLFree.
-                    var mouseMapPos = InverseMapPosition(mouseLocalPos);
+                    // LuaM-start: the preview checks the physical destination even when the icon is offset.
+                    var mouseMapPos = foundBeacon != default
+                        ? _xformSystem.ToMapCoordinates(EntManager.GetCoordinates(foundBeacon.Coordinates)).Position
+                        : InverseMapPosition(mouseLocalPos);
+                    // LuaM-end
 
                     var ftlFree = (!beaconsOnly || foundBeacon != default) &&
                                   _shuttles.FTLFree(_shuttleEntity.Value, new EntityCoordinates(viewedMapUid, mouseMapPos), _ftlAngle, _viewportExclusions)
@@ -744,6 +750,20 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     /// <summary>
     /// Returns the beacons that intersect the viewport.
     /// </summary>
+    // LuaM-start: use the same visual anchor for culling, drawing and picking the stellar beacon.
+    private MapCoordinates BeaconDisplayPosition(ShuttleBeaconObject beacon, MapCoordinates coords)
+    {
+        if (!EntManager.TryGetEntity(beacon.Entity, out var uid) ||
+            !EntManager.TryGetComponent<MetaDataComponent>(uid, out var meta) ||
+            meta.EntityPrototype?.ID != Content.Shared._FarHorizons.StarSystem.Helpers.Star.STAR_ENTITY ||
+            !EntManager.TryGetComponent<TransformComponent>(uid, out var transform))
+            return coords;
+
+        var centre = Content.Client._LuaM.StarSystem.StarScopeSprite.DisplayCentre(EntManager, transform.MapUid, coords.Position);
+        return new MapCoordinates(centre, coords.MapId);
+    }
+    // LuaM-end
+
     private IEnumerable<(string Beacon, MapCoordinates Coordinates, IMapObject MapObject)> GetBeacons(List<IMapObject> mapObjs, Matrix3x2 mapTransform, UIBox2i area)
     {
         foreach (var mapO in mapObjs)
@@ -752,6 +772,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 continue;
 
             var beaconCoords = _xformSystem.ToMapCoordinates(EntManager.GetCoordinates(beacon.Coordinates));
+            beaconCoords = BeaconDisplayPosition(beacon, beaconCoords); // LuaM
             var position = Vector2.Transform(beaconCoords.Position, mapTransform);
             var localPos = ScalePosition(position with {Y = -position.Y});
 
@@ -803,6 +824,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 continue;
 
             var beaconCoords = _xformSystem.ToMapCoordinates(EntManager.GetCoordinates(beaconObj.Coordinates));
+            beaconCoords = BeaconDisplayPosition(beaconObj, beaconCoords); // LuaM
 
             if (beaconCoords.MapId != ViewingMap)
                 continue;

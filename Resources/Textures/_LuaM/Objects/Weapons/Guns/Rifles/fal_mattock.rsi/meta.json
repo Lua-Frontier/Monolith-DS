@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original pixel art by c_quarian (discord). FN FAL / Mattock visual concept; WL-02 Ajax palette reference.",
+  "size": {
+    "x": 80,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "bolt-closed"
+    },
+    {
+      "name": "mag-0"
+    },
+    {
+      "name": "icon"
+    }
+  ]
+}

@@ -18,7 +18,7 @@ public sealed class PlanetOverlay : Overlay
 
     public PlanetOverlay(IEntityManager entMan, IPrototypeManager protoMan)
     {
-        ZIndex = ParallaxSystem.ParallaxZIndex + 1;
+        ZIndex = ParallaxSystem.ParallaxZIndex + 2; // LuaM: draw after stellar background lensing.
         _entMan = entMan;
         _protoMan = protoMan;
     }

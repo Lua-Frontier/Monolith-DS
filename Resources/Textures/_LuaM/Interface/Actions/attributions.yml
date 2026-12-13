@@ -1,0 +1,8 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+- files: ["black_flash.png", "black_flash_on.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Original pixel art by c_quarian (discord)"
+  source: "https://github.com/CQuarian-dev/Monolith-DS"

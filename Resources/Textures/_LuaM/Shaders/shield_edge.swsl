@@ -1,0 +1,35 @@
+// LuaCorp - AGPLv3, Copyright (c) 2026 LuaCorp Contributors.
+preset raw;
+light_mode unshaded;
+
+varying highp vec4 vColor;
+
+void vertex() {
+    VERTEX = apply_mvp(VERTEX);
+    vColor = zFromSrgb(modulate);
+}
+
+void fragment() {
+    // UV.x wraps once around the hull. UV2.x is signed distance in screen pixels.
+    highp float d = UV2.x;
+    highp float detail = UV2.y;
+    highp float sweep = pow(0.5 + 0.5 * cos(UV.x * 12.56637 - TIME * 1.35), 9.0) * detail;
+    highp float rim = 1.0 - smoothstep(0.10, 1.15 + sweep * 0.45, abs(d));
+    highp float halo = exp(-d * d * 0.22) * detail;
+    highp float field = 0.0;
+    if (d < 0.0 && detail > 0.0) {
+        // Stagger rows by half a cell and keep the number of cells integral at the seam.
+        highp vec2 p = vec2(UV.x * UV.y, d * 0.1);
+        highp vec2 pitch = vec2(1.0, 1.73205);
+        highp vec2 a = (fract(p / pitch) - 0.5) * pitch;
+        highp vec2 b = (fract(p / pitch + 0.5) - 0.5) * pitch;
+        highp vec2 cell = abs(dot(a, a) < dot(b, b) ? a : b);
+        highp float hex = max(cell.x, dot(cell, vec2(0.5, 0.866025)));
+        highp float wire = smoothstep(0.39, 0.49, hex);
+        highp float fade = 1.0 - smoothstep(0.0, 1.5 + detail * 9.0, -d);
+        field = detail * fade * (0.12 + wire * (0.35 + sweep * 0.28));
+    }
+    highp float alpha = max(rim * 0.95, field + halo * (0.26 + sweep * 0.23));
+    highp vec3 lit = mix(vColor.rgb, vec3(1.0), rim * (0.06 + 0.37 * sweep));
+    COLOR = vec4(lit, vColor.a * min(1.0, alpha));
+}

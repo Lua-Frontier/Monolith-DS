@@ -275,6 +275,9 @@ public abstract partial class SharedGunSystem : EntitySystem
             gunComp = overrideComp;
             return true;
         }
+
+        if (luamGun.BlockFallback)
+            return false;
         // LuaM-end
 
         if (TryComp(entity, out HandsComponent? hands) &&

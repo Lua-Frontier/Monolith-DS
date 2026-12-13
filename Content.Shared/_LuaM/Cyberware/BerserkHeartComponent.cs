@@ -54,14 +54,14 @@ public sealed partial class BerserkHeartComponent : Component
     /// <summary>
     /// How long the heart runs before the user stops telling friend from foe.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField] // LuaM
     public TimeSpan FrenzyAfter = TimeSpan.FromSeconds(30);
 
     /// <summary>
-    /// How much of the normal volume sounds keep while the heart is on. Speech and radio are not heard at all.
+    /// Minimum mix gain in frenzy. Speech is distorted separately on the client.
     /// </summary>
-    [DataField]
-    public float MuffledSoundVolume = 0.15f;
+    [DataField, AutoNetworkedField]
+    public float MuffledSoundVolume = 0.72f; // LuaM
 
     /// <summary>
     /// How long the heart can not be turned on again after it turns off, for any reason.
@@ -79,13 +79,30 @@ public sealed partial class BerserkHeartComponent : Component
     public bool Active;
 
     /// <summary>
-    /// The user sees everyone as black shadows and can not tell names or job icons.
+    /// The user sees everyone as ash silhouettes and can not tell names or job icons.
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool Frenzy;
 
-    [ViewVariables]
+    // LuaM-start
+    [ViewVariables, AutoNetworkedField]
     public TimeSpan ActivatedAt;
+
+    public float Progress(TimeSpan now)
+    {
+        if (!Active)
+            return 0f;
+        if (Frenzy)
+            return 1f;
+
+        var duration = Math.Max(0.01f, (float) FrenzyAfter.TotalSeconds);
+        var elapsed = Math.Clamp((float) (now - ActivatedAt).TotalSeconds, 0f, duration);
+        var onset = Math.Min(10f, duration / 2f);
+        return elapsed < onset
+            ? 0.4f * elapsed / onset
+            : 0.4f + 0.6f * (elapsed - onset) / (duration - onset);
+    }
+    // LuaM-end
 
     [ViewVariables]
     public TimeSpan NextDamage;

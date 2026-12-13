@@ -386,7 +386,6 @@
         type: Add
         time: 10
         refresh: false
-  # TODO: PROPER hallucinations
 
 - type: reagent
   id: Histamine
@@ -403,7 +402,6 @@
         damage:
           groups:
             Brute: 2
-      # todo: cough, sneeze
       - !type:HealthChange
         conditions:
         - !type:OrganType # Goobstation - Yowie

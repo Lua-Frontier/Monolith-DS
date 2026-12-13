@@ -23,5 +23,5 @@
     node: glassAirlock
     containers:
     - board
-  # - type: StaticPrice # Frontier - TODO: material value rework
+  # - type: StaticPrice # Frontier
   #   price: 165 # Frontier

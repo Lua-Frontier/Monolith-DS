@@ -11,6 +11,7 @@ using Content.Shared._LuaM.Weapons;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Popups;
 using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Events; // LuaM
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
@@ -39,6 +40,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
 
         SubscribeNetworkEvent<VehicleTurretAimEvent>(OnAim);
         SubscribeLocalEvent<VehicleOccupantComponent, LuaMGetGunEvent>(OnGetGun);
+        SubscribeLocalEvent<VehicleOccupantComponent, ShotAttemptedEvent>(OnShotAttempted); // LuaM
         SubscribeLocalEvent<VehicleOccupantComponent, LuaMGetShootOriginEvent>(OnOccupantShootOrigin);
         SubscribeLocalEvent<VehicleTurretComponent, LuaMGetShootOriginEvent>(OnTurretShootOrigin);
         SubscribeLocalEvent<HardpointItemComponent, AttemptShootEvent>(OnAttemptShoot);
@@ -271,7 +273,8 @@ public sealed partial class VehicleTurretSystem : EntitySystem
             return;
         }
 
-        args.Origin = GetHullExit(vehicle, ent, args.Target);
+        if (!HasComp<VehicleCrewProtectionComponent>(vehicle)) // LuaM
+            args.Origin = GetHullExit(vehicle, ent, args.Target);
     }
 
     private EntityCoordinates? GetHullExit(EntityUid vehicle, EntityUid shooter, EntityCoordinates target)
@@ -344,14 +347,31 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         return _hardpoints.TryGetWeapon(vehicle, other, out weapon, out gun);
     }
 
+    // LuaM-start
+    private EntityUid? GetCrewGun(Entity<VehicleOccupantComponent> ent)
+    {
+        if (IsGunner(ent) && TryComp<VehicleTurretComponent>(ent.Comp.Vehicle, out var turret) &&
+            TryGetSelectedWeapon(ent.Comp.Vehicle, turret, out var weapon, out _))
+            return weapon;
+
+        return null;
+    }
+
     private void OnGetGun(Entity<VehicleOccupantComponent> ent, ref LuaMGetGunEvent args)
     {
-        if (!IsGunner(ent) || !TryComp<VehicleTurretComponent>(ent.Comp.Vehicle, out var turret))
-            return;
-
-        if (TryGetSelectedWeapon(ent.Comp.Vehicle, turret, out var weapon, out _))
-            args.Gun = weapon;
+        args.BlockFallback = HasComp<VehicleCrewProtectionComponent>(ent.Comp.Vehicle);
+        if (GetCrewGun(ent) is { } gun)
+            args.Gun = gun;
     }
+
+    // Проверяем и сам выстрел, в том числе если очередь началась до посадки.
+    private void OnShotAttempted(Entity<VehicleOccupantComponent> ent, ref ShotAttemptedEvent args)
+    {
+        if (args.User == ent.Owner && HasComp<VehicleCrewProtectionComponent>(ent.Comp.Vehicle) &&
+            GetCrewGun(ent) != args.Used.Owner)
+            args.Cancel();
+    }
+    // LuaM-end
 
     private bool IsGunner(Entity<VehicleOccupantComponent> ent)
     {

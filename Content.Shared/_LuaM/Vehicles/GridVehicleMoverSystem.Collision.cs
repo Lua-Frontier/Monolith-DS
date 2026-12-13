@@ -54,8 +54,8 @@ public sealed partial class GridVehicleMoverSystem
 
     private readonly List<EntityUid> _expiredHits = new();
     private readonly List<(EntityUid Target, VehicleSmashRulePrototype Rule)> _smashes = new();
-    private EntityUid? _lastBlocker;
-    private EntityUid? _ignoreInProbe;
+    private readonly List<EntityUid> _mobs = new();
+    private readonly List<Entity<VehicleCrushableComponent>> _crushables = new();
 
     // -- То, что не меняется между пробами одного тика: считается один раз, а не на каждую пробу
     private readonly record struct Hull(
@@ -87,7 +87,9 @@ public sealed partial class GridVehicleMoverSystem
         in Hull hullData,
         Vector2 localPos,
         Angle localRot,
-        bool applyEffects)
+        bool applyEffects,
+        Vector2 pushDelta = default,
+        EntityUid? ignore = null)
     {
         if (hullData.Fixtures is not { } fixtures)
             return true;
@@ -100,34 +102,30 @@ public sealed partial class GridVehicleMoverSystem
         _intersecting.Clear();
         _lookup.GetEntitiesIntersecting(hullData.Map, hull, _intersecting, LookupFlags.Dynamic | LookupFlags.Static);
 
-        var blocked = false;
-        _lastBlocker = null;
+        // LuaM-start
+        // Сначала собираем контакты. Проверка выхода из стены и инерционный ход
+        // требуют уже свободного места и не могут снести препятствие.
+        EntityUid? blocker = null;
+        var multiple = false;
         _smashes.Clear();
+        _mobs.Clear();
+        _crushables.Clear();
         foreach (var (other, otherBody) in _intersecting)
         {
-            if (other == uid || other == grid || other == _ignoreInProbe || !otherBody.CanCollide ||
+            if (other == uid || other == grid || other == ignore || !otherBody.CanCollide ||
                 TerminatingOrDeleted(other) || EntityManager.IsQueuedForDeletion(other))
-            {
-                continue;
-            }
-
-            if (TryComp<VehicleOccupantComponent>(other, out var occupant) && occupant.Vehicle == uid)
                 continue;
 
             var otherXform = Transform(other);
-            if (otherXform.ParentUid == uid)
-                continue;
-
-            if (!otherXform.Anchored && HasComp<ItemComponent>(other))
-                continue;
-
-            if (!_fixturesQuery.TryComp(other, out var otherFixtures) || !IsHardAgainst(fixtures, otherFixtures))
+            if (otherXform.ParentUid == uid || !otherXform.Anchored && HasComp<ItemComponent>(other) ||
+                !_fixturesQuery.TryComp(other, out var otherFixtures) || !IsHardAgainst(fixtures, otherFixtures))
                 continue;
 
             if (TryComp<MobStateComponent>(other, out var mobState))
             {
-                if (applyEffects && !_mobState.IsDead(other, mobState) && !_standing.IsDown(other))
-                    HitMob(uid, mover, other, worldPos, worldRot);
+                if (applyEffects && !HasComp<VehicleOccupantComponent>(other) &&
+                    !_mobState.IsDead(other, mobState) && !_standing.IsDown(other))
+                    _mobs.Add(other);
 
                 continue;
             }
@@ -135,28 +133,22 @@ public sealed partial class GridVehicleMoverSystem
             if (IsMobPassable(otherFixtures))
                 continue;
 
-            // -- Незакреплённое машина расталкивает, а то, что подходит под правило (шкаф, ящик), сносит
             if (!otherXform.Anchored && otherBody.BodyType != BodyType.Static && !HasComp<GridVehicleMoverComponent>(other))
             {
-                if (TryGetSmash(mover, other, out var looseRule))
+                if (applyEffects && TryGetSmash(mover, other, out var looseRule))
                     _smashes.Add((other, looseRule));
 
                 continue;
             }
 
-            if (TryComp<DoorComponent>(other, out var door) && seats.Driver is { } driver && applyEffects && !_net.IsClient)
-            {
-                if (door.State == DoorState.Closed && door.BumpOpen)
-                    _door.TryOpen(other, door, driver);
-            }
+            if (!applyEffects)
+                return false;
 
             if (TryComp<VehicleCrushableComponent>(other, out var crushable))
             {
                 if (MathF.Abs(mover.CurrentSpeed) >= crushable.MinSpeed * mover.CrushMinSpeedScale)
                 {
-                    if (applyEffects)
-                        Crush(uid, mover, (other, crushable));
-
+                    _crushables.Add((other, crushable));
                     continue;
                 }
             }
@@ -166,32 +158,48 @@ public sealed partial class GridVehicleMoverSystem
                 continue;
             }
 
-            blocked = true;
-            _lastBlocker = other;
-            if (applyEffects)
-                Ram(uid, mover, other);
-
-            break;
+            // При одновременном контакте с машиной и стеной приоритет у стены.
+            multiple |= blocker != null;
+            if (blocker == null || HasComp<GridVehicleMoverComponent>(blocker) && !HasComp<GridVehicleMoverComponent>(other))
+                blocker = other;
         }
 
-        if (blocked)
-            return false;
+        if (!applyEffects)
+            return true;
 
-        // -- Сносим только когда больше ничто не держит машину: иначе решётка под окном, которое машине не по силам,
-        // -- разлетится, а само окно останется висеть
+        if (blocker is { } obstacle)
+        {
+            if (!_net.IsClient && seats.Driver is { } driver &&
+                TryComp<DoorComponent>(obstacle, out var door) && door.State == DoorState.Closed && door.BumpOpen)
+                _door.TryOpen(obstacle, door, driver);
+
+            // Вложенная проверка толкаемой машины переиспользует пустые списки.
+            if (!multiple && pushDelta != Vector2.Zero && _smashes.Count == 0 &&
+                _crushables.Count == 0 && _mobs.Count == 0 && TryPush(uid, mover, obstacle, pushDelta))
+                return true;
+
+            Ram(uid, mover, obstacle);
+            return false;
+        }
+
+        var canContinue = true;
         foreach (var (target, rule) in _smashes)
         {
-            if (applyEffects)
-                Smash(uid, mover, target, rule);
-
-            if (mover.WeightClass < rule.MinContinueWeightClass)
-            {
-                blocked = true;
-                _lastBlocker = target;
-            }
+            Smash(uid, mover, target, rule);
+            canContinue &= mover.WeightClass >= rule.MinContinueWeightClass;
         }
 
-        return !blocked;
+        if (!canContinue)
+            return false;
+
+        foreach (var target in _crushables)
+            Crush(uid, mover, target);
+
+        foreach (var mob in _mobs)
+            HitMob(uid, mover, mob, worldPos, worldRot);
+
+        return true;
+        // LuaM-end
     }
 
     private bool TryGetSmash(GridVehicleMoverComponent mover, EntityUid target, [NotNullWhen(true)] out VehicleSmashRulePrototype? rule)
@@ -268,11 +276,11 @@ public sealed partial class GridVehicleMoverSystem
 
         var hull = GetHull(target, grid, targetXform);
         var position = targetXform.LocalPosition + delta;
-        _ignoreInProbe = uid;
-        var free = CanOccupy(target, pushed, pushedSeats, hull, position, targetXform.LocalRotation, false);
-        _ignoreInProbe = null;
-        if (!free)
+        if (!CanOccupy(target, pushed, pushedSeats, hull, position, targetXform.LocalRotation, false, ignore: uid))
             return false;
+
+        if (_net.IsClient)
+            return true;
 
         _transform.SetLocalPositionNoLerp(target, position, targetXform);
         _physics.WakeBody(target);
@@ -354,22 +362,39 @@ public sealed partial class GridVehicleMoverSystem
         var position = xform.LocalPosition;
         var rotation = xform.LocalRotation;
 
-        var target = position + mover.ImpactVelocity * frameTime;
-        if (CanOccupy(uid, mover, seats, hull, target, rotation, false))
+        // LuaM-start
+        var delta = mover.ImpactVelocity * frameTime;
+        var turn = mover.ImpactSpinDegrees * frameTime;
+        var steps = ProbeCount(mover, hull, delta.Length(), turn);
+        for (var i = 0; i < steps; i++)
         {
-            position = target;
-            _transform.SetLocalPositionNoLerp(uid, position, xform);
-        }
-        else
-        {
-            mover.ImpactVelocity = Vector2.Zero;
+            if (delta != Vector2.Zero)
+            {
+                var target = position + delta / steps;
+                if (CanOccupy(uid, mover, seats, hull, target, rotation, false))
+                    position = target;
+                else
+                    delta = mover.ImpactVelocity = Vector2.Zero;
+            }
+
+            if (turn != 0f)
+            {
+                var desired = rotation + Angle.FromDegrees(turn / steps);
+                if (CanOccupy(uid, mover, seats, hull, position, desired, false))
+                    rotation = desired;
+                else
+                    turn = mover.ImpactSpinDegrees = 0f;
+            }
+
+            if (delta == Vector2.Zero && turn == 0f)
+                break;
         }
 
-        var desired = rotation + Angle.FromDegrees(mover.ImpactSpinDegrees * frameTime);
-        if (mover.ImpactSpinDegrees != 0f && CanOccupy(uid, mover, seats, hull, position, desired, false))
-            _transform.SetLocalRotationNoLerp(uid, desired, xform);
-        else
-            mover.ImpactSpinDegrees = 0f;
+        if (position != xform.LocalPosition)
+            _transform.SetLocalPositionNoLerp(uid, position, xform);
+        if (rotation != xform.LocalRotation)
+            _transform.SetLocalRotationNoLerp(uid, rotation, xform);
+        // LuaM-end
 
         mover.ImpactVelocity *= MathF.Exp(-ImpactVelocityDamping * frameTime);
         if (mover.ImpactVelocity.LengthSquared() < MinImpactVelocity * MinImpactVelocity)

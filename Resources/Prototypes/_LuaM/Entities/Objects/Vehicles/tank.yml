@@ -4,6 +4,10 @@
   name: FV150 Hobelar light tank
   description: A light cavalry tank with a fully traversable turret. The gunner aims the turret, the driver keeps it moving.
   components:
+  # LuaM-start
+  - type: VehicleCrewProtection
+    explosionDamageCoefficient: 0
+  # LuaM-end
   - type: LuaMWaterVehicle
     foam:
       sprite: _LuaM/Effects/Water/vehicle_foam96.rsi
@@ -58,11 +62,7 @@
     - -0.03, 0.69
   - type: VehicleSeats
     blockAllHands: true
-    seats:
-    - Driver
-    - Gunner
-    - Passenger
-    - Passenger
+    gunnerSeat: 1 # LuaM
     driverActions:
     - ActionLuaMVehicleHorn
     - ActionLuaMVehicleSpotlight

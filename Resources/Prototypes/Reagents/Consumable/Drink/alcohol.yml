@@ -2468,7 +2468,7 @@
         factor: 3
       - !type:AdjustReagent
         reagent: Ethanol
-        amount: 0.45 # TODO: Figure out why setting this to 0 means this does more damage... WHAT BUG IS THIS?!!
+        amount: 0.45
     Alcohol:
       effects:
       - !type:Drunk
@@ -2482,7 +2482,7 @@
           shouldHave: false
         damage:
           types:
-            Poison: 2 # TODO: Figure out poison amount. Ethanol does 1, this does 2 but also metabolises almost 3 to 4 times as fast as ethanol. This would be more Liver damage when that time arrives.
+            Poison: 2
       - !type:HealthChange
         conditions:
         - !type:ReagentThreshold
@@ -2491,9 +2491,9 @@
           type: Dwarf
         damage:
           types:
-            Poison: 0.4 # TODO: Might increase this, even though it's just double of ethanol from 0.2 to 0.4
+            Poison: 0.4
       - !type:ChemVomit
-        probability: 0.1 #TODO: Tweak vomit probability, maybe make this more violent and poisonous but the body aggressively purges it...
+        probability: 0.1
         conditions:
         - !type:ReagentThreshold
           reagent: BacchusBlessing

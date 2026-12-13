@@ -326,7 +326,6 @@
       effects:
       - !type:SatiateThirst
         factor: 2
-        # TODO heal mimes
 
 - type: reagent
   id: NuclearCola

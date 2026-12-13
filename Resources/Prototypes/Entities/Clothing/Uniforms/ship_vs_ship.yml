@@ -88,7 +88,7 @@
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitChiefEngineerSyndie
   name: syndicate chief engineer jumpsuit
-  description: An evil-looking jumpsuit with a reflective vest & red undershirt. #TODO: Write a better description for this once Ship vs. Ship is real and actual player habits begin forming
+  description: A red undershirt and reflective vest make the chief engineer easy to spot, even in a dark maintenance tunnel. # LuaM
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpsuit/ce_syndie.rsi

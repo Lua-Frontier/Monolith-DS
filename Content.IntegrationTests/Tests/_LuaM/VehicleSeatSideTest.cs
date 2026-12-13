@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._LuaM.Buckle;
 using Content.Shared._LuaM.Vehicles.Components;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
@@ -27,15 +28,12 @@ public sealed class VehicleSeatSideTest
                 if (proto.Abstract ||
                     !proto.TryComp<VehicleRiderVisualsComponent>(out var riders, factory) ||
                     !proto.TryComp<VehicleSeatsComponent>(out var seats, factory) ||
-                    seats.Seats.Count != 2)
+                    !proto.TryComp<StrapSlotsComponent>(out var slots, factory) || slots.Offsets.Count != 2)
                 {
                     continue;
                 }
 
-                var driver = seats.Seats.IndexOf(VehicleSeatRole.Driver);
-                if (driver < 0)
-                    continue;
-
+                var driver = seats.DriverSeat;
                 var other = 1 - driver;
 
                 // -- Посадка друг за другом (квадроцикл): борта у мест общие, правило не применимо

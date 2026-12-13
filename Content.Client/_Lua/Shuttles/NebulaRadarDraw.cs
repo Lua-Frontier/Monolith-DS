@@ -18,6 +18,8 @@ namespace Content.Client._Lua.Shuttles;
 
 public static class NebulaRadarDraw
 {
+    private static readonly ProtoId<ShaderPrototype> NebulaCloudShader = "NebulaCloud"; // LuaM
+
     private const float OutlineAlpha = 0.85f;
     private const int MaxCachedFills = 512;
     private const int FillVertexCount = AmbientSpaceNebulaNoise.NavContourSegments * 9;
@@ -140,7 +142,7 @@ public static class NebulaRadarDraw
         if (_cloudShader != null)
             return _cloudShader;
 
-        if (!IoCManager.Resolve<IPrototypeManager>().TryIndex<ShaderPrototype>("NebulaCloud", out var proto))
+        if (!IoCManager.Resolve<IPrototypeManager>().TryIndex<ShaderPrototype>(NebulaCloudShader, out var proto))
             return null;
 
         _cloudShader = proto.Instance();

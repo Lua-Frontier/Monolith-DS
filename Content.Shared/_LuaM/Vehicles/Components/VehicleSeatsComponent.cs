@@ -13,12 +13,27 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._LuaM.Vehicles.Components;
 
-// -- Порядок мест совпадает с порядком смещений в StrapSlots
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class VehicleSeatsComponent : Component
 {
-    [DataField(required: true)]
-    public List<VehicleSeatRole> Seats = new();
+    // LuaM-start
+    // Индексы в StrapSlots. Остальные места пассажирские.
+    [DataField]
+    public int DriverSeat;
+
+    [DataField]
+    public int GunnerSeat = -1;
+
+    public VehicleSeatRole RoleAt(int index)
+    {
+        if (index == DriverSeat)
+            return VehicleSeatRole.Driver;
+
+        return !DriverIsGunner && index >= 0 && index == GunnerSeat
+            ? VehicleSeatRole.Gunner
+            : VehicleSeatRole.Passenger;
+    }
+    // LuaM-end
 
     [DataField, AutoNetworkedField]
     public EntityUid? Driver;

@@ -1,6 +1,8 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
 - type: shader
-  id: CyberpsychosisGlitch
+  id: LuaMCyberwareGlitch
   kind: source
-  path: "/Textures/_LuaM/Shaders/cyberpsychosis_glitch.swsl"
-  params:
-    intensity: 1.0
+  path: "/Textures/_LuaM/Shaders/cyberware_glitch.swsl"

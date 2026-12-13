@@ -1,6 +1,42 @@
-- files: ["paper_heading_nanotask.svg, paper_heading_nanotask.svg.96dpi.png"]
+# LuaM-start
+- files:
+    - paper_background_black.svg.96dpi.png
+    - paper_heading_syndicate_logo.svg.96dpi.png
   license: "CC-BY-SA-3.0"
-  copyright: "Created by moomoobeef"
-  source: "https://github.com/moomoobeef"
+  copyright: "Contributed by pofitlo"
+  source: "https://github.com/space-wizards/space-station-14/commit/2f286afd956899ab480a875e10c93ed085f8bf43"
 
-  # TODO: need attributions for the rest of these files.
+- files:
+    - paper_background_book.svg.96dpi.png
+    - paper_background_default.svg.96dpi.png
+    - paper_background_dotmatrix.svg.96dpi.png
+    - paper_background_perforated.svg.96dpi.png
+    - paper_content_dotmatrix.svg.96dpi.png
+    - paper_content_lined.svg.96dpi.png
+    - paper_heading_artifact_analyzer.svg.96dpi.png
+    - paper_heading_captains_thoughts.svg.96dpi.png
+    - paper_heading_cargo_invoice.svg.96dpi.png
+    - paper_heading_virus.svg.96dpi.png
+  license: "CC-BY-SA-3.0"
+  copyright: "Contributed by eoineoineoin"
+  source: "https://github.com/space-wizards/space-station-14/commit/bda5f8248fec17960c290e5e07ff2ccfa1666541"
+
+- files:
+    - paper_heading_forensic_scanner.svg.96dpi.png
+  license: "CC-BY-SA-3.0"
+  copyright: "Contributed by eoineoineoin"
+  source: "https://github.com/space-wizards/space-station-14/commit/c8a2fb6cd4129fb02656bb36965566713fef1a6d"
+
+- files:
+    - paper_heading_postage_stamp.svg.96dpi.png
+  license: "CC-BY-SA-3.0"
+  copyright: "Contributed by themias"
+  source: "https://github.com/space-wizards/space-station-14/commit/85e36266fa5d24dd742b050e2a64c0a68cdc66db"
+
+- files:
+    - paper_stamp_border.svg.96dpi.png
+  license: "CC-BY-SA-3.0"
+  copyright: "Contributed by eoineoineoin"
+  source: "https://github.com/space-wizards/space-station-14/commit/4ccc8a04bea393042eb81ceaecbcbbcb8d6be000"
+
+# LuaM-end
