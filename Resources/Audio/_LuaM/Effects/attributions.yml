@@ -10,3 +10,7 @@
   license: "Custom"
   copyright: "from free audio library, converted from MP3 to mono OGG"
   source: "https://zvukogram.com/"
+- files: ["armor_plate_crack.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original procedural sound effect for Monolith-DS, generated with Codex in 2026."
+  source: "Synthesized from filtered noise and damped oscillators, no external samples."
