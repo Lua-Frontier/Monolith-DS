@@ -38,10 +38,11 @@ highp vec4 renderStarRingPass(highp vec2 offset, highp float coreRadius, highp v
     highp float gap = smoothstep(0.009, 0.022, abs(t - 0.66));
     highp float dust = fbm(vec2(t * 34.0, 3.2));
     highp float phase = t * ringsBandFrequency * 6.283185;
-#ifdef HAS_DFDX
-    highp float fine = 1.0 - smoothstep(0.7, 2.8, fwidth(phase) * 3.4);
-#else
     highp float fine = 0.55;
+#ifdef FRAGMENT_SHADER
+#ifdef HAS_DFDX
+    fine = 1.0 - smoothstep(0.7, 2.8, fwidth(phase) * 3.4);
+#endif
 #endif
     highp float bands = 0.56 + 0.16 * sin(phase) + dust * 0.32;
     bands += fine * (0.13 * sin(phase * 3.4 + dust) + 0.09 * sin(phase * 1.8));
