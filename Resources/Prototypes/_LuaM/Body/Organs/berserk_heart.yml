@@ -59,7 +59,7 @@
     - id: Narcotic
   - type: Cybernetics
   - type: CyberwareHumanity
-    cost: 4
+    cost: 2
   - type: Gibbable
   - type: Item
     size: Small
