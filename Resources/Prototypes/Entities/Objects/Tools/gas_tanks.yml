@@ -49,7 +49,7 @@
     materialComposition:
       Steel: 185
   - type: StaticPrice
-    price: 20 # Frontier: 30<20 - TODO: material value rework
+    price: 20 # Frontier: 30<20
 
 - type: entity
   abstract: true

@@ -1,0 +1,20 @@
+uniform sampler2D atlasTexture;
+uniform highp vec2 atlasCenter;
+uniform highp float atlasScale;
+uniform highp vec2 feet;
+uniform highp vec2 metersPerPixel;
+uniform highp float footOffset;
+uniform highp float height;
+
+void fragment() {
+    // All tiles share the same origin at the mob's feet. Only the liquid mask uses tile UVs.
+    highp vec2 delta = (FRAGCOORD.xy - feet) * metersPerPixel;
+    highp vec2 local = delta - vec2(0.0, footOffset);
+    highp float mask = zTexture(UV).a;
+    if (delta.y < 0.0 || delta.y >= height || abs(local.x) >= 1.0 || abs(local.y) >= 1.0 || mask <= 0.0) {
+        discard;
+    }
+    highp vec4 mob = zTextureSpec(atlasTexture, atlasCenter + local * atlasScale);
+    highp float fade = 1.0 - smoothstep(0.05, 1.0, delta.y / height);
+    COLOR = vec4(mob.rgb, mob.a * mask * 0.46 * fade);
+}

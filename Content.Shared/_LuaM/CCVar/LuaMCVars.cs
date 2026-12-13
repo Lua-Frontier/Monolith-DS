@@ -98,6 +98,9 @@ public sealed class LuaMCVars
     public static readonly CVarDef<bool> DustMotes =
         CVarDef.Create("luam.dust_motes", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
+    public static readonly CVarDef<bool> PuddleReflections =
+        CVarDef.Create("luam.puddle_reflections", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+
     public static readonly CVarDef<bool> EntityShadows =
         CVarDef.Create("luam.entity_shadows", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 

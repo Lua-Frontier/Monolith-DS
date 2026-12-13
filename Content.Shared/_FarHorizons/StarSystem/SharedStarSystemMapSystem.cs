@@ -15,10 +15,11 @@ public abstract partial class SharedStarSystemMapSystem : EntitySystem
             !_protoMan.TryIndex(proto.Star, out var starProto))
             return null;
 
-        // LuaM-start: the round's star type keeps the system star's name
-        var star = starOverride is { } overrideId && _protoMan.TryIndex(overrideId, out var overrideProto)
-            ? new Star(overrideProto, _protoMan) { Name = starProto.Name }
-            : new Star(starProto, _protoMan);
+        // LuaM-start: each round variant keeps its own name and optional debris disk
+        var selectedStar = starOverride is { } overrideId && _protoMan.TryIndex(overrideId, out var overrideProto)
+            ? overrideProto
+            : starProto;
+        var star = new Star(selectedStar, _protoMan);
         // LuaM-end
 
         var planets = new List<Planet>();
@@ -32,7 +33,8 @@ public abstract partial class SharedStarSystemMapSystem : EntitySystem
         }
 
         AsteroidBelt? belt = null;
-        if (proto.AsteroidBelt is { } beltDef && _protoMan.TryIndex(beltDef.Type, out var beltProto))
+        // LuaM: a star-specific disk overrides the system belt.
+        if ((selectedStar.AsteroidBelt ?? proto.AsteroidBelt) is { } beltDef && _protoMan.TryIndex(beltDef.Type, out var beltProto))
             belt = new AsteroidBelt(beltDef, beltProto, star.Position);
 
         return new PlanetarySystem(star, planets, belt);

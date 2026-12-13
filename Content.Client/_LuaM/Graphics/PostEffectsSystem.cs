@@ -46,6 +46,7 @@ public sealed partial class PostEffectsSystem : EntitySystem
     private SpeedStreaksOverlay? _speedStreaks;
     private ScreenFilmOverlay? _film;
     private DustMotesOverlay? _dust;
+    private PuddleReflectionOverlay? _reflections;
     private EntityShadowOverlay? _shadows;
     private LaserEffectsOverlay? _lasers;
     private ThrusterPlumeOverlay? _plumes;
@@ -72,6 +73,7 @@ public sealed partial class PostEffectsSystem : EntitySystem
         Subs.CVar(_cfg, LuaMCVars.DamageAberration, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.FilmGrain, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.DustMotes, _ => UpdateOverlays());
+        Subs.CVar(_cfg, LuaMCVars.PuddleReflections, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.EntityShadows, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.LaserEffects, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.ThrusterEffects, _ => UpdateOverlays());
@@ -93,6 +95,7 @@ public sealed partial class PostEffectsSystem : EntitySystem
         Remove(ref _speedStreaks);
         Remove(ref _film);
         Remove(ref _dust);
+        Remove(ref _reflections);
         Remove(ref _shadows);
         Remove(ref _lasers);
         Remove(ref _plumes);
@@ -117,6 +120,7 @@ public sealed partial class PostEffectsSystem : EntitySystem
         Set(ref _trails, _cfg.GetCVar(LuaMCVars.ProjectileTrails), static () => new TrailOverlay());
         Set(ref _speedStreaks, motion && _cfg.GetCVar(LuaMCVars.SpeedBlur), static () => new SpeedStreaksOverlay());
         Set(ref _dust, motion && _cfg.GetCVar(LuaMCVars.DustMotes), static () => new DustMotesOverlay());
+        Set(ref _reflections, _cfg.GetCVar(LuaMCVars.PuddleReflections), static () => new PuddleReflectionOverlay());
         Set(ref _shadows, _cfg.GetCVar(LuaMCVars.EntityShadows), static () => new EntityShadowOverlay());
         Set(ref _lasers, _cfg.GetCVar(LuaMCVars.LaserEffects), static () => new LaserEffectsOverlay());
         Set(ref _plumes, _cfg.GetCVar(LuaMCVars.ThrusterEffects), static () => new ThrusterPlumeOverlay());

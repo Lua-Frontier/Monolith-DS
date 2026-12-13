@@ -59,7 +59,7 @@
         acts: [ "Destruction" ]
   - type: Climbable
   - type: StaticPrice
-    price: 22 # Frontier: 30<22 - TODO: material value rework
+    price: 22 # Frontier: 30<22
   # Mono
   - type: ShipRepairable
     repairTime: 1
@@ -83,7 +83,7 @@
     snapCardinals: true
   - type: Climbable
   - type: StaticPrice
-    price: 22 # Frontier: 30<22 - TODO: material value rework
+    price: 22 # Frontier: 30<22
   # Mono
   - type: ShipRepairable
     repairTime: 1

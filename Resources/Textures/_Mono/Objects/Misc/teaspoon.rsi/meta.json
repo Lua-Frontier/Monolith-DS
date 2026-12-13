@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Made by BeeRobyn / @robynthewarcrime at Monolith Discord",
+    "copyright": "Made by BeeRobyn / @robynthewarcrime at Monolith Discord; in-hand sprites by c_quarian (discord)",
     "size": {
         "x": 32,
         "y": 32
@@ -15,6 +15,22 @@
         },
         {
             "name": "teaspoon1"
+        },
+        {
+            "name": "inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "inhand-left-fill-1",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right",
+            "directions": 4
+        },
+        {
+            "name": "inhand-right-fill-1",
+            "directions": 4
         }
     ]
 }

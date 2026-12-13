@@ -50,7 +50,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     private const float MinSpeed = 0.01f;
     private const float MinMove = 0.0001f;
     private static readonly TimeSpan UnstickRetryDelay = TimeSpan.FromSeconds(2);
-    private static readonly float[] UnstickSteps = { 0.05f, 0.1f, 0.2f, 0.3f };
+    private static readonly float[] UnstickSteps = { 0.05f, 0.1f, 0.2f, 0.3f, 0.4f, 0.5f };
     private static readonly Vector2[] UnstickDirections =
     {
         new(1f, 0f), new(-1f, 0f), new(0f, 1f), new(0f, -1f),
@@ -266,6 +266,21 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         return (throttle, steering, (buttons & MoveButtons.Walk) != 0);
     }
 
+    // LuaM-start
+    // Ограничиваем путь самой удалённой точки корпуса, включая поворот на месте.
+    private static int ProbeCount(GridVehicleMoverComponent mover, in Hull hull, float travel, float degrees)
+    {
+        if (degrees != 0f)
+        {
+            var bounds = hull.Bounds;
+            var radius = (Vector2.Abs(bounds.Center) + bounds.Size * 0.5f).Length();
+            travel += radius * MathF.Abs(MathHelper.DegreesToRadians(degrees));
+        }
+
+        return Math.Max(1, (int) MathF.Ceiling(travel / Math.Clamp(mover.ProbeStep, 0.02f, 0.5f)));
+    }
+    // LuaM-end
+
     private void Step(
         Entity<GridVehicleMoverComponent, TransformComponent> ent,
         VehicleSeatsComponent seats,
@@ -313,19 +328,27 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         var turned = 0f;
         if (MathF.Abs(mover.AngularVelocityDegrees) > 0.001f)
         {
-            var desired = rotation + Angle.FromDegrees(mover.AngularVelocityDegrees * dt);
-            if (CanOccupy(uid, mover, seats, hull, position, desired, true))
+            // LuaM-start
+            var turn = mover.AngularVelocityDegrees * dt;
+            var probes = ProbeCount(mover, hull, 0f, turn);
+            for (var i = 0; i < probes; i++)
             {
-                turned = mover.AngularVelocityDegrees * dt;
+                var desired = rotation + Angle.FromDegrees(turn / probes);
+                if (!CanOccupy(uid, mover, seats, hull, position, desired, true))
+                {
+                    mover.AngularVelocityDegrees = 0f;
+                    if (TryUnstick(uid, mover, seats, hull, ref position, rotation))
+                        _transform.SetLocalPositionNoLerp(uid, position, xform);
+                    break;
+                }
+
+                turned += turn / probes;
                 rotation = desired;
+            }
+
+            if (turned != 0f)
                 _transform.SetLocalRotationNoLerp(uid, rotation, xform);
-            }
-            else
-            {
-                mover.AngularVelocityDegrees = 0f;
-                if (TryUnstick(uid, mover, seats, hull, ref position, rotation))
-                    _transform.SetLocalPositionNoLerp(uid, position, xform);
-            }
+            // LuaM-end
         }
 
         UpdateDrift(mover, steering, handbrake, turned, dt);
@@ -374,14 +397,14 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         var heading = rotation - Angle.FromDegrees(mover.DriftDegrees);
         var forward = heading.ToWorldVec() * MathF.Sign(mover.CurrentSpeed);
         var start = position;
-        var steps = Math.Max(1, (int) MathF.Ceiling(travel / Math.Clamp(mover.ProbeStep, 0.02f, 0.5f)));
+        var steps = ProbeCount(mover, hull, travel, 0f);
         var lastGood = start;
         var blocked = false;
 
         for (var i = 1; i <= steps; i++)
         {
             var candidate = start + forward * (travel * i / steps);
-            if (!CanOccupy(uid, mover, seats, hull, candidate, rotation, true))
+            if (!CanOccupy(uid, mover, seats, hull, candidate, rotation, true, candidate - lastGood))
             {
                 blocked = true;
                 break;
@@ -390,8 +413,18 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             lastGood = candidate;
         }
 
-        if (blocked && lastGood == start)
-            TryUnstick(uid, mover, seats, hull, ref lastGood, rotation);
+        // LuaM-start
+        if (blocked && lastGood == start && !TryUnstick(uid, mover, seats, hull, ref lastGood, rotation) &&
+            steering != 0f && throttle != 0f && !handbrake && turned == 0f &&
+            mover.PivotRotationSpeedDegrees == 0f && MathF.Abs(mover.CurrentSpeed) < 0.5f)
+        {
+            // В тесном углу ход сбрасывается раньше, чем руль успевает повернуть корпус.
+            var correction = steering * throttle * MathF.Min(15f, mover.MaxRotationSpeedDegrees) * dt;
+            var desired = rotation + Angle.FromDegrees(correction);
+            if (CanOccupy(uid, mover, seats, hull, position, desired, false))
+                _transform.SetLocalRotationNoLerp(uid, desired, xform);
+        }
+        // LuaM-end
 
         if (lastGood != start)
             _transform.SetLocalPositionNoLerp(uid, lastGood, xform);
@@ -434,12 +467,19 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         {
             foreach (var direction in UnstickDirections)
             {
-                var candidate = position + rotation.RotateVec(direction) * distance;
+                // LuaM-start
+                // Стены ориентированы по гриду, а не по осям повёрнутого корпуса.
+                var candidate = position + direction * distance;
                 if (!CanOccupy(uid, mover, seats, hull, candidate, rotation, false))
-                    continue;
+                {
+                    candidate = position + rotation.RotateVec(direction) * distance;
+                    if (!CanOccupy(uid, mover, seats, hull, candidate, rotation, false))
+                        continue;
+                }
 
                 position = candidate;
                 return true;
+                // LuaM-end
             }
         }
 

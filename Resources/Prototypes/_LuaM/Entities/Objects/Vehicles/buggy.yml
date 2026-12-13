@@ -66,9 +66,7 @@
       - 5, 2
       - 5, 16
   - type: VehicleSeats
-    seats:
-    - Driver
-    - Gunner
+    gunnerSeat: 1 # LuaM
     driverActions:
     - ActionLuaMVehicleHorn
     - ActionLuaMVehicleOvercharge
@@ -162,9 +160,6 @@
   components:
   - type: VehicleSeats
     driverIsGunner: true
-    seats:
-    - Driver
-    - Passenger
     driverActions:
     - ActionLuaMVehicleHorn
     - ActionLuaMVehicleOvercharge

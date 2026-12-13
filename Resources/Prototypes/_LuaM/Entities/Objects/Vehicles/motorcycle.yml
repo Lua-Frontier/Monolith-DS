@@ -53,8 +53,6 @@
       - 1, 6
   - type: VehicleSeats
     lockable: false
-    seats:
-    - Driver
     driverActions:
     - ActionLuaMVehicleHorn
     - ActionLuaMVehicleSpotlight

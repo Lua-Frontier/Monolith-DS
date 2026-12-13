@@ -1,5 +1,4 @@
 # The service techfab made into packs.
-# TODO: Reorganize these into common packs.
 
 - type: latheRecipePack
   id: NFServiceTechfabDeprecatedStatic

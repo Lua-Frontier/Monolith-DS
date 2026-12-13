@@ -28,81 +28,75 @@ uniform highp float perspectiveStrength;
 
 // Rings around a star are lit from its centre, so there is no shadow to cast and no softness to pass.
 highp vec4 renderStarRingPass(highp vec2 offset, highp float coreRadius, highp vec3 light, bool foreground) {
-    return renderRingPass(
-        offset, coreRadius, vec3(0.0), light,
-        ringsRadiusInner, ringsRadiusOuter, axialPitch, rotationAngle,
-        ringsColor1, ringsColor2, ringsColor3,
-        ringDensity, ringsBandFrequency, 0.0, perspectiveStrength, foreground, true
-    );
+    // LuaM-start: warm translucent dust with a narrow division and diffused edges.
+    highp vec3 pos = transformToWorld3DRingSpace(offset, coreRadius, axialPitch, rotationAngle, perspectiveStrength);
+    highp float t = (length(pos.xy) / coreRadius - ringsRadiusInner) / (ringsRadiusOuter - ringsRadiusInner);
+    if (t <= 0.0 || t >= 1.0 || (pos.z >= 0.0) != foreground) {
+        return vec4(0.0);
+    }
+    highp float edge = smoothstep(0.0, 0.036, t) * (1.0 - smoothstep(0.945, 1.0, t));
+    highp float gap = smoothstep(0.009, 0.022, abs(t - 0.66));
+    highp float dust = fbm(vec2(t * 34.0, 3.2));
+    highp float phase = t * ringsBandFrequency * 6.283185;
+#ifdef HAS_DFDX
+    highp float fine = 1.0 - smoothstep(0.7, 2.8, fwidth(phase) * 3.4);
+#else
+    highp float fine = 0.55;
+#endif
+    highp float bands = 0.56 + 0.16 * sin(phase) + dust * 0.32;
+    bands += fine * (0.13 * sin(phase * 3.4 + dust) + 0.09 * sin(phase * 1.8));
+    highp vec3 tint = mix(vec3(1.0, 0.72, 0.46), vec3(0.58, 0.34, 0.2), t);
+    highp float depth = pos.z / max(length(pos.xy), 0.001);
+    highp float transmission = mix(1.0, 0.72, smoothstep(-0.65, 0.65, depth));
+    return vec4(tint * (light + vec3(0.4)), clamp(edge * bands * gap * ringDensity * transmission, 0.0, 0.86));
+    // LuaM-end
 }
 
+// LuaM-start: keep the original stellar radius and navigation footprint.
 highp vec4 renderStarSurface(highp vec2 offset, highp float coreRadius, highp float dist) {
     highp float r = dist / coreRadius;
+    highp vec2 p = offset / coreRadius;
+    highp vec2 radial = offset / max(dist, 0.0001);
+    highp vec2 tangent = vec2(-radial.y, radial.x);
+    // Redder stars have larger, slower convection cells and a more ragged corona.
+    highp float activity = clamp(1.15 - starColor.g - 0.55 * starColor.b, 0.0, 1.0);
+    highp float time = TIME * mix(0.105, 0.065, activity);
+    highp float seed = dot(starColor, vec3(7.0, 19.0, 31.0));
+    highp vec2 drift = vec2(time + seed, -time * 0.63);
+    highp float depth = sqrt(max(0.0, 1.0 - r * r));
+    highp vec2 sphere = p * (1.0 + 0.38 * (1.0 - depth));
+    highp float flow = fbm(sphere * 2.8 + drift);
+    highp float cells = fbm(sphere * mix(10.0, 5.0, activity) + tangent * flow * r + drift * 0.7);
+    highp float eddies = noise(sphere * 21.0 + cells * 1.4 - drift);
+    highp float plasma = flow * 0.48 + cells * 0.36 + eddies * 0.10;
+    highp float warmth = clamp(0.48 + plasma, 0.0, 1.0);
+    highp float lum = clamp(log2(1.0 + max(starLuminosity, 0.0)) * 0.12, 0.0, 1.0);
 
-    highp float animSpeed = TIME * 0.25;
+    // Work in the same sRGB palette as the star prototypes, then convert once.
+    highp vec3 hue = starColor;
+    highp vec3 hot = mix(hue, vec3(1.0, 0.99, 0.94), 0.86 - 0.26 * activity);
+    highp vec3 ember = hue * vec3(0.88, 0.52, 0.40);
+    highp float limb = smoothstep(0.55, 1.04, r + plasma * 0.09);
+    highp vec3 surface = mix(hue, hot, clamp(0.15 + 0.64 * depth + plasma * 0.55, 0.0, 1.0));
+    surface = mix(surface, ember, limb * (0.75 - warmth * 0.48));
+    surface *= 0.92 + 0.17 * warmth + 0.05 * lum;
+    surface += hot * (0.08 + activity * 0.09) * smoothstep(0.58, 0.88, warmth);
 
-    highp float lumFactor = clamp(log2(max(starLuminosity, 1.0)) * 0.15, 0.0, 1.0);
-    highp vec3 deepBlue = vec3(0.1, 0.4, 1.0);
-    highp vec3 baseHue = mix(starColor, deepBlue, lumFactor);
-
-    // surface
-    highp vec2 st = offset / coreRadius;
-    highp float detailScale = 80.0;
-
-    highp float n1 = fbm(st * detailScale + vec2(animSpeed * 0.4, animSpeed * 0.2));
-    highp vec2 warp = vec2(n1, fbm(st * (detailScale * 1.5) - animSpeed * 0.3));
-    highp float plasma = fbm(st * (detailScale * 2.0) + warp * 2.0 + animSpeed * 0.1);
-    plasma = plasma * 0.5 + 0.5;
-
-    highp float microDetail = fbm(st * (detailScale * 5.0) - animSpeed * 0.5) * 0.5 + 0.5;
-    plasma = mix(plasma, microDetail, 0.25);
-
-    highp vec3 darkSpot = baseHue * 0.35;
-    highp vec3 brightSpot = baseHue * 1.75;
-    highp vec3 surfaceColor = mix(darkSpot, brightSpot, plasma);
-
-    highp float limb = mix(1.0, 0.35, pow(clamp(r, 0.0, 1.0), 2.0));
-    highp vec3 coreColor = surfaceColor * limb;
-
-    highp float coreMask = smoothstep(1.0, 0.99, r);
-
-    // corona
-    highp float angle = atan(offset.y, offset.x);
-    highp vec2 angleDir = offset / max(dist, 0.0001);
-
-    highp float spikeAngle = angle * 8.0;
-    highp float angleWarp = fbm(angleDir * 2.0 + vec2(animSpeed * 0.4)) * 1.5;
-    highp float spikes = pow(abs(sin(spikeAngle + angleWarp)), 4.0);
-
-    highp vec2 polarUV = angleDir * 2.0 + vec2(r * 2.5 - animSpeed * 0.5);
-    highp float baseCoronaNoise = fbm(polarUV) * 0.5 + 0.5;
-
-    highp float stormPulse = sin(angle * 4.0 + animSpeed * 2.5) * 0.5 + 0.5;
-    highp float flareStructure = (spikes * 1.2 * stormPulse) + (baseCoronaNoise * 0.35);
-
-    highp float coronaDist = max(r - 0.98, 0.0);
-    highp float coronaFalloff = exp(-5.5 * coronaDist);
-    highp float rimGlow = exp(-28.0 * abs(r - 1.0)) * 2.5;
-
-    highp float whiteHotFactor = clamp(log2(max(starLuminosity, 1.0)) * 0.25, 0.0, 1.0);
-    highp vec3 peakSpikeColor = mix(baseHue * 2.5, vec3(1.2, 1.1, 1.0), whiteHotFactor);
-
-    highp vec3 hotGlow = mix(baseHue * 1.8, peakSpikeColor, spikes * 0.7);
-    highp vec3 coronaHue = mix(hotGlow, baseHue * 0.6, coronaDist);
-
-    highp vec3 coronaColor = coronaHue * ((coronaFalloff * flareStructure * 1.8) + rimGlow);
-
-    // composition
-    highp vec3 finalColor = mix(coronaColor, coreColor, coreMask);
-
-    highp float brightnessBoost = 1.0 + log2(max(starLuminosity, 1.0)) * 0.2;
-    finalColor *= brightnessBoost;
-
-    highp float coronaAlpha = (coronaFalloff * flareStructure * 1.4) + (rimGlow * 0.8);
-    highp float alpha = max(coreMask, clamp(coronaAlpha, 0.0, 1.0) * smoothstep(1.45, 1.0, r));
-
-    return vec4(finalColor, alpha);
+    // Advect bright filaments outward without a polar seam or periodic spikes.
+    highp float h = max(0.0, r - 0.98);
+    highp float plume = fbm(radial * 6.0 + tangent * flow * 0.55 + drift * 0.45);
+    highp float threads = noise(radial * 24.0 + tangent * plume + vec2(h * 6.0 - time, seed));
+    highp float flare = smoothstep(0.06, 0.60, plume + threads * 0.21);
+    highp float reach = 0.055 + flare * (0.10 + activity * 0.065);
+    highp float veil = exp(-h / reach);
+    highp float rim = exp(-abs(r - 0.995 + cells * 0.015) * 44.0);
+    highp vec3 corona = mix(ember, hue, veil) + hot * (rim * 0.36 + flare * veil * 0.38);
+    highp float disk = 1.0 - smoothstep(0.96, 1.02, r + cells * 0.016);
+    highp vec3 rgb = mix(corona, surface + hot * rim * 0.20, disk);
+    highp float alpha = mix(veil * (1.0 - smoothstep(1.22, 1.45, r)), 1.0, disk);
+    return vec4(zFromSrgb(vec4(clamp(rgb, 0.0, 1.0), 1.0)).rgb, alpha);
 }
+// LuaM-end
 
 void fragment() {
     // LuaM-start: the sky is behind the near face. The final FOV pass uses the far face

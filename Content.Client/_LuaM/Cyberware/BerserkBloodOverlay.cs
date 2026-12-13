@@ -1,4 +1,3 @@
-using Content.Shared._LuaM.Cyberware;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
@@ -6,53 +5,56 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client._LuaM.Cyberware;
 
-/// <summary>
-/// Screen effect of a running berserk heart: the view goes red and blood creeps in from the edges.
-/// </summary>
+// LuaM-start
 public sealed partial class BerserkBloodOverlay : Overlay
 {
-    private static readonly ProtoId<ShaderPrototype> Shader = "BerserkBlood";
-
-    private const float ActiveIntensity = 0.6f;
-    private const float FrenzyIntensity = 1f;
+    private static readonly ProtoId<ShaderPrototype> BloodShader = "BerserkBlood";
 
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IPlayerManager _player = default!;
-    [Dependency] private IEntityManager _entMan = default!;
+    [Dependency] private IEntityManager _entities = default!;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => true;
-
     private readonly ShaderInstance _shader;
 
     public BerserkBloodOverlay()
     {
         IoCManager.InjectDependencies(this);
-        _shader = _proto.Index(Shader).InstanceUnique();
+        ZIndex = 85;
+        _shader = _proto.Index(BloodShader).InstanceUnique();
+    }
+
+    public void UpdateEffect(float strength, float pulse, float fault, bool reduced)
+    {
+        _shader.SetParameter("intensity", strength * (reduced ? 0.42f : 1f));
+        _shader.SetParameter("pulse", reduced ? 0f : pulse);
+        _shader.SetParameter("fault", reduced ? 0f : fault);
+        _shader.SetParameter("detail", reduced ? 0f : 1f);
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        if (!_entMan.TryGetComponent(_player.LocalEntity, out EyeComponent? eyeComp))
-            return false;
-
-        if (args.Viewport.Eye != eyeComp.Eye)
-            return false;
-
-        return _entMan.TryGetComponent(_player.LocalEntity, out BerserkHeartComponent? heart) && heart.Active;
+        return _entities.TryGetComponent(_player.LocalEntity, out EyeComponent? eye)
+            && args.Viewport.Eye == eye.Eye;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (ScreenTexture == null
-            || !_entMan.TryGetComponent(_player.LocalEntity, out BerserkHeartComponent? heart))
+        if (ScreenTexture == null)
             return;
 
-        var handle = args.WorldHandle;
         _shader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
-        _shader.SetParameter("intensity", heart.Frenzy ? FrenzyIntensity : ActiveIntensity);
+        var handle = args.WorldHandle;
         handle.UseShader(_shader);
         handle.DrawRect(args.WorldBounds, Color.White);
         handle.UseShader(null);
     }
+
+    protected override void DisposeBehavior()
+    {
+        _shader.Dispose();
+        base.DisposeBehavior();
+    }
 }
+// LuaM-end

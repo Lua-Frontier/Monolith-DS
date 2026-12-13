@@ -87,7 +87,7 @@
       paper_label: !type:ContainerSlot
   - type: ItemSlots
   - type: StaticPrice
-    price: 50 # Frontier: 75<50 - TODO: material value rework
+    price: 50 # Frontier: 75<50
   - type: Construction
     graph: CrateGenericSteel
     node: crategenericsteel

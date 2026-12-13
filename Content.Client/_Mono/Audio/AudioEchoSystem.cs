@@ -34,6 +34,7 @@ public sealed partial class AreaEchoSystem : EntitySystem
     [Dependency] private MapSystem _mapSystem = default!;
     [Dependency] private SharedPhysicsSystem _physicsSystem = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
+    [Dependency] private Content.Client.Corvax.TTS.TTSSystem _tts = default!; // LuaM
     [Dependency] private AudioEffectSystem _audioEffectSystem = default!;
     [Dependency] private RoofSystem _roofSystem = default!;
     [Dependency] private TurfSystem _turfSystem = default!;
@@ -438,6 +439,10 @@ public sealed partial class AreaEchoSystem : EntitySystem
 
     private void ProcessAudioEntity(Entity<AudioComponent> entity, TransformComponent transformComponent, float minimumMagnitude, float maximumMagnitude)
     {
+        // LuaM-start: the heart owns the auxiliary send for distorted voices.
+        if (_tts.HasVoiceEffect(entity))
+            return;
+        // LuaM-end
         TryProcessAreaSpaceMagnitude((entity, transformComponent), maximumMagnitude, out var echoMagnitude);
 
         if (echoMagnitude > minimumMagnitude)

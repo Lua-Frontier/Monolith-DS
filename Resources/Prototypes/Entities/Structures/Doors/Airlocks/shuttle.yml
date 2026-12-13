@@ -68,7 +68,7 @@
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
-      # TODO this should go to the broken node first
+        brokenNode: assembly # LuaM
       - !type:PlaySoundBehavior
         sound:
           collection: MetalSlam

@@ -317,7 +317,6 @@
             Cold: -0.1
             Radiation: -0.1
 
-# TODO: Replace these nonstandardized effects with generic brain damage
 - type: reagent
   id: Impedrezene
   name: reagent-name-impedrezene

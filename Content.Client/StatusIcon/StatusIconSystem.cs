@@ -57,6 +57,11 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
     public List<StatusIconData> GetStatusIcons(EntityUid uid, MetaDataComponent? meta = null)
     {
         var list = new List<StatusIconData>();
+        // LuaM-start
+        if (_playerManager.LocalEntity is { } viewer && uid != viewer &&
+            TryComp<BerserkHeartComponent>(viewer, out var heart) && heart.Frenzy)
+            return list;
+        // LuaM-end
         if (!Resolve(uid, ref meta))
             return list;
 

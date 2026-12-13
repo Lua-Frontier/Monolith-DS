@@ -132,3 +132,13 @@
   abstract: true
   components:
   - type: HoverVehicle
+  # LuaM-start
+  - type: CEZPhysics
+    gravityMultiplier: 0
+
+# Заглушка для лётной техники. Сканер масс и управление высотой пока не реализованы.
+- type: entity
+  parent: LuaMHoverVehicleBase
+  id: LuaMFlightVehicleBase
+  abstract: true
+# LuaM-end

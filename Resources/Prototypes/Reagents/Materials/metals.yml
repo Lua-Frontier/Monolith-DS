@@ -18,7 +18,7 @@
   unit: materials-unit-bar
   icon: { sprite: Objects/Materials/ingots.rsi, state: gold }
   color: "#FFD700"
-  price: 0.2 # $75 for 1 unit # Frontier: 0.75<0.2 - TODO: material rework
+  price: 0.2 # $75 for 1 unit # Frontier: 0.75<0.2
   properties: # FH edit
     electrical: 7
     thermal: 7
@@ -34,7 +34,7 @@
   unit: materials-unit-bar
   icon: { sprite: Objects/Materials/ingots.rsi, state: silver }
   color: "#C0C0C0"
-  price: 0.15 # $60 for 1 unit # Frontier: 0.6<0.15 - TODO: material rework
+  price: 0.15 # $60 for 1 unit # Frontier: 0.6<0.15
   properties: # FH edit
     electrical: 6
     thermal: 6
@@ -49,7 +49,7 @@
   name: materials-brass
   icon: { sprite: Objects/Materials/Sheets/metal.rsi, state: brass }
   color: "#b18b25"
-  price: 0.1 # $30 for 1 unit # Frontier: 0.30<0.1 - TODO: material rework
+  price: 0.1 # $30 for 1 unit # Frontier: 0.30<0.1
   properties: # FH edit
     electrical: 6
     thermal: 7

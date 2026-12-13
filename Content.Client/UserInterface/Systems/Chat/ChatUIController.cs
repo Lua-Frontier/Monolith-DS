@@ -675,8 +675,50 @@ public sealed partial class ChatUIController : UIController
         }
     }
 
+    // LuaM-start
+    private bool _wasInFrenzy;
+    private bool InFrenzy => _ent.TryGetComponent<Content.Shared._LuaM.Cyberware.BerserkHeartComponent>(
+        _player.LocalEntity, out var heart) && heart.Frenzy;
+
+    private static bool IsSpeech(ChatChannel channel) => channel is ChatChannel.Local or ChatChannel.Whisper
+        or ChatChannel.Radio or ChatChannel.Emotes or ChatChannel.CollectiveMind;
+
     public override void FrameUpdate(FrameEventArgs delta)
     {
+        var frenzy = InFrenzy;
+        if (frenzy && !_wasInFrenzy)
+        {
+            foreach (var (uid, queue) in _queuedSpeechBubbles)
+            {
+                if (uid == _player.LocalEntity)
+                    continue;
+                var count = queue.MessageQueue.Count;
+                for (var i = 0; i < count; i++)
+                {
+                    var item = queue.MessageQueue.Dequeue();
+                    if (!IsSpeech(item.Message.Channel))
+                        queue.MessageQueue.Enqueue(item);
+                }
+            }
+
+            foreach (var (uid, bubbles) in _activeSpeechBubbles.ToArray())
+            {
+                if (uid == _player.LocalEntity)
+                    continue;
+                foreach (var bubble in bubbles.ToArray())
+                {
+                    if (IsSpeech(bubble.Channel))
+                        RemoveSpeechBubble(uid, bubble);
+                }
+                if (_speakerHeaders.TryGetValue(uid, out var headers))
+                {
+                    foreach (var header in headers)
+                        header.Visible = false;
+                }
+            }
+        }
+        _wasInFrenzy = frenzy;
+        // LuaM-end
         UpdateQueuedSpeechBubbles(delta);
     }
 
@@ -965,6 +1007,11 @@ public sealed partial class ChatUIController : UIController
 
     public void ProcessChatMessage(ChatMessage msg, bool speechBubble = true)
     {
+        // LuaM-start: suppress before history, highlights, sounds and bubbles.
+        if (IsSpeech(msg.Channel) && InFrenzy && _ent.GetEntity(msg.SenderEntity) != _player.LocalEntity)
+            return;
+        // LuaM-end
+
         // color the name unless it's something like "the old man"
         if ((msg.Channel == ChatChannel.Local || msg.Channel == ChatChannel.Whisper) && _chatNameColorsEnabled)
         {

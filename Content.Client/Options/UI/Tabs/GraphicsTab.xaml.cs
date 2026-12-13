@@ -98,6 +98,7 @@ public sealed partial class GraphicsTab : Control
         Control.AddOptionCheckBox(LuaMCVars.DamageAberration, DamageAberrationCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.FilmGrain, FilmGrainCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.DustMotes, DustMotesCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.PuddleReflections, PuddleReflectionsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.EntityShadows, EntityShadowsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.BloodEffects, BloodEffectsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.LaserEffects, LaserEffectsCheckBox);

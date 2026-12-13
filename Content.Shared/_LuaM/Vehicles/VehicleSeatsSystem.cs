@@ -11,6 +11,8 @@ using Content.Shared.Actions;
 using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Examine;
+using Content.Shared.Strip;
+using Content.Shared.Strip.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction.Components;
@@ -63,18 +65,38 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         SubscribeLocalEvent<VehicleOccupantComponent, MobStateChangedEvent>(OnOccupantMobStateChanged);
 
         SubscribeLocalEvent<VehicleOccupantComponent, PreventCollideEvent>(OnOccupantPreventCollide);
+        SubscribeLocalEvent<VehicleOccupantComponent, StripAccessAttemptEvent>(OnStripAccess);
+        SubscribeLocalEvent<VehicleOccupantComponent, BoundUserInterfaceCheckRangeEvent>(OnUiRange);
         SubscribeLocalEvent<VehicleOccupantComponent, AttackAttemptEvent>(OnOccupantAttackAttempt);
         SubscribeLocalEvent<VehicleOccupantComponent, GetMeleeWeaponEvent>(OnOccupantGetMeleeWeapon);
     }
 
+    // LuaM-start
+    private void OnStripAccess(Entity<VehicleOccupantComponent> ent, ref StripAccessAttemptEvent args)
+    {
+        if (!IsAboard(ent.Comp.Vehicle, args.User))
+            args.Cancelled = true;
+    }
+
+    private void OnUiRange(Entity<VehicleOccupantComponent> ent, ref BoundUserInterfaceCheckRangeEvent args)
+    {
+        if (args.UiKey is StrippingUiKey.Key && !IsAboard(ent.Comp.Vehicle, args.Actor))
+            args.Result = BoundUserInterfaceRangeResult.Fail;
+    }
+    // LuaM-end
+
     private void OnStrapAttempt(Entity<VehicleSeatsComponent> ent, ref StrapAttemptEvent args)
     {
-        if (_net.IsClient)
+        // LuaM-start
+        if (_net.IsClient || !TryComp<StrapSlotsComponent>(ent, out var slots) ||
+            args.Strap.Comp.BuckledEntities.Count >= slots.Offsets.Count ||
+            slots.Requested.TryGetValue(args.Buckle.Owner, out var seat) && !IsSeatFree(ent, seat))
         {
             args.Cancelled = true;
             return;
         }
 
+        // LuaM-end
         if (!ent.Comp.Locked)
             return;
 
@@ -244,7 +266,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
     private void Seat(Entity<VehicleSeatsComponent> ent, EntityUid occupant, int seat)
     {
-        var role = seat >= 0 && seat < ent.Comp.Seats.Count ? ent.Comp.Seats[seat] : VehicleSeatRole.Passenger;
+        var role = ent.Comp.RoleAt(seat);
 
         // -- Без установленного оружия стрелок остаётся обычным пассажиром и стреляет из своего
         var allHands = ShouldBlockAllHands(ent, role);
@@ -361,7 +383,8 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
     public bool IsSeatFree(Entity<VehicleSeatsComponent> ent, int seat)
     {
-        if (!TryComp<StrapComponent>(ent, out var strap))
+        if (!TryComp<StrapSlotsComponent>(ent, out var slots) || seat < 0 || seat >= slots.Offsets.Count ||
+            !TryComp<StrapComponent>(ent, out var strap))
             return false;
 
         foreach (var buckled in strap.BuckledEntities)
@@ -375,8 +398,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
     public bool SwitchSeat(Entity<VehicleSeatsComponent> ent, EntityUid occupant, int seat)
     {
-        if (!TryComp<StrapSlotsComponent>(ent, out var slots) ||
-            seat < 0 || seat >= slots.Offsets.Count ||
+        if (!IsAboard(ent, occupant) || !TryComp<StrapSlotsComponent>(ent, out var slots) ||
             !IsSeatFree(ent, seat))
         {
             return false;
@@ -385,6 +407,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         Unseat(ent, occupant);
         _transform.SetLocalPositionNoLerp(occupant, slots.Offsets[seat]);
         Seat(ent, occupant, seat);
+        ReleaseLockIfNoCrew(ent); // LuaM
         return true;
     }
 
@@ -413,9 +436,9 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
             return;
 
         var passenger = 0;
-        for (var i = 0; i < ent.Comp.Seats.Count && i < slots.Offsets.Count; i++)
+        for (var i = 0; i < slots.Offsets.Count; i++)
         {
-            var role = ent.Comp.Seats[i];
+            var role = ent.Comp.RoleAt(i);
             var name = role switch
             {
                 VehicleSeatRole.Driver => Loc.GetString("luam-vehicle-seat-driver"),

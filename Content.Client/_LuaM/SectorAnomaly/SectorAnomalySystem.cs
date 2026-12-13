@@ -139,9 +139,15 @@ public sealed partial class SectorAnomalySystem : EntitySystem
             Apply();
 
             _music = _audio.Stop(_music);
+            // LuaM-start: restore brightness ordering before removal re-sorts the overlays.
+            if (_anomaly == Anomaly.Brightness)
+                SetStarSystemZIndex(false, false);
+
             _overlays.RemoveOverlay(_darkness);
             _overlays.RemoveOverlay(_backdrop);
-            SetStarSystemZIndex(false, false);
+            if (_anomaly != Anomaly.Brightness)
+                SetStarSystemZIndex(false, false);
+            // LuaM-end
             _contentAudio.SetMusicSuppressed(nameof(SectorAnomalySystem), false);
         }
 
@@ -174,9 +180,14 @@ public sealed partial class SectorAnomalySystem : EntitySystem
                 return;
         }
 
+        // LuaM-start: ZIndex changes take effect when AddOverlay re-sorts the overlays.
+        if (anomaly == Anomaly.Brightness)
+            SetStarSystemZIndex(true, true);
+
         _overlays.AddOverlay(_backdrop);
-        // -- в темноте звезда остаётся под фоном и пропадает, планеты и пояса рисуются поверх
-        SetStarSystemZIndex(true, anomaly == Anomaly.Brightness);
+        if (anomaly == Anomaly.Darkness)
+            SetStarSystemZIndex(true, false);
+        // LuaM-end
         _contentAudio.SetMusicSuppressed(nameof(SectorAnomalySystem), true);
     }
 
@@ -240,10 +251,10 @@ public sealed partial class SectorAnomalySystem : EntitySystem
         var normalZIndex = ParallaxSystem.ParallaxZIndex + 1;
 
         if (_overlays.TryGetOverlay<PlanetOverlay>(out var planets))
-            planets.ZIndex = raised ? raisedZIndex : normalZIndex;
+            planets.ZIndex = (raised ? raisedZIndex : normalZIndex) + 1; // LuaM: bodies stay above lensing.
 
         if (_overlays.TryGetOverlay<AsteroidBeltOverlay>(out var belts))
-            belts.ZIndex = raised ? raisedZIndex : normalZIndex;
+            belts.ZIndex = (raised ? raisedZIndex : normalZIndex) + 1; // LuaM
 
         if (_overlays.TryGetOverlay<StarOverlay>(out var stars))
             stars.ZIndex = raised && star ? raisedZIndex : normalZIndex;

@@ -1,5 +1,4 @@
 using Content.Shared._Goobstation.Sandevistan;
-using Content.Shared._Goobstation.Wizard.Projectiles;
 using Content.Shared._LuaM.Sandevistan; // LuaM
 using Content.Shared.Damage; // LuaM
 using Content.Server._LuaM.Cyberware; // LuaM
@@ -7,7 +6,6 @@ using Content.Shared.Projectiles; // LuaM
 using Content.Shared.Standing; // LuaM
 using Content.Shared.Stunnable; // LuaM
 using Robust.Shared.Random; // LuaM
-using Content.Shared.Abilities;
 using Content.Shared.Actions;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Systems;
@@ -126,13 +124,18 @@ public sealed partial class SandevistanSystem : EntitySystem
             if (comp.OverloadAt != null
                 && _timing.CurTime >= comp.OverloadAt)
             {
-                if (!comp.OverloadWarned && comp.OverloadWarnings) // LuaM: && comp.OverloadWarnings
+                // LuaM-start: silent implants still have a configured overload intensity.
+                if (!comp.OverloadWarned)
                 {
                     comp.OverloadWarned = true;
-                    _popup.PopupEntity(Loc.GetString("sandevistan-overload"), uid, uid, PopupType.LargeCaution);
-                    _audio.PlayEntity(comp.OverloadWarningSound, uid, uid);
                     SetGlitch(uid, comp.OverloadGlitchIntensity);
+                    if (comp.OverloadWarnings)
+                    {
+                        _popup.PopupEntity(Loc.GetString("sandevistan-overload"), uid, uid, PopupType.LargeCaution);
+                        _audio.PlayEntity(comp.OverloadWarningSound, uid, uid);
+                    }
                 }
+                // LuaM-end
 
                 if (_timing.CurTime >= comp.NextOverloadDamage)
                 {
@@ -149,14 +152,6 @@ public sealed partial class SandevistanSystem : EntitySystem
                 }
             }
             // LuaM end
-
-            // Update visual trail.
-            if (comp.Trail != null)
-            {
-                comp.Trail.Color = Color.FromHsv(new System.Numerics.Vector4(comp.ColorAccumulator % 100f / 100f, 1, 1, 1));
-                comp.ColorAccumulator++;
-                Dirty(uid, comp.Trail);
-            }
         }
     }
 
@@ -172,7 +167,7 @@ public sealed partial class SandevistanSystem : EntitySystem
         // Currently active: turn it off.
         if (ent.Comp.Active != null)
         {
-            _audio.Stop(ent.Comp.RunningSound);
+            // LuaM: Disable stops the running sound.
             _audio.PlayEntity(ent.Comp.EndSound, ent, ent);
             Disable(ent, ent.Comp);
             return;
@@ -216,27 +211,7 @@ public sealed partial class SandevistanSystem : EntitySystem
 
         _speed.RefreshMovementSpeedModifiers(ent);
 
-        // Add trail.
-        if (!HasComp<TrailComponent>(ent))
-        {
-            var trail = AddComp<TrailComponent>(ent);
-
-            trail.RenderedEntity = ent;
-            trail.LerpTime = 0.1f;
-            trail.LerpDelay = TimeSpan.FromSeconds(4);
-            trail.Lifetime = 10;
-            trail.Frequency = 0.07f;
-            trail.AlphaLerpAmount = 0.2f;
-            trail.MaxParticleAmount = 25;
-
-            ent.Comp.Trail = trail;
-        }
-
-        // Add dog vision.
-        if (!HasComp<DogVisionComponent>(ent))
-            ent.Comp.Overlay = AddComp<DogVisionComponent>(ent);
-
-        // Play activation sound.
+        // LuaM: clients capture the trail directly from SandevistanGlitchComponent.
         var audio = _audio.PlayEntity(
             ent.Comp.StartSound,
             ent,
@@ -301,26 +276,11 @@ public sealed partial class SandevistanSystem : EntitySystem
         comp.OverloadAt = null; // LuaM: DisableAt > OverloadAt
         RemComp<SandevistanGunBlockComponent>(uid); // LuaM
         RemComp<SandevistanGlitchComponent>(uid); // LuaM
-        comp.ColorAccumulator = 0;
         _audio.Stop(comp.RunningSound);
         comp.RunningSound = null;
         _speed.RefreshMovementSpeedModifiers(uid);
         // Start recharge when the Sandevistan shuts down.
         comp.RechargeAt = _timing.CurTime + comp.RechargeDuration;
-
-        // Remove dog vision.
-        if (comp.Overlay != null)
-        {
-            RemComp<DogVisionComponent>(uid);
-            comp.Overlay = null;
-        }
-
-        // Remove trail.
-        if (comp.Trail != null)
-        {
-            RemComp<TrailComponent>(uid);
-            comp.Trail = null;
-        }
     }
 
     // LuaM start

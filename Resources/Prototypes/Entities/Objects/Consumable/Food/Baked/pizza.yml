@@ -480,7 +480,7 @@
     - Slice
 # Tastes like crust, tomato, cheese, pineapple, ham.
 
-#TODO: This is a meme pizza from /tg/. It has specially coded mechanics.
+# This is a meme pizza from /tg/. It has specially coded mechanics.
 - type: entity
   name: Arnold's pizza
   parent: FoodPizzaBase
@@ -557,7 +557,6 @@
     - Slice
 # Tastes like crust, tomato, cheese, pepperoni, 9 millimeter bullets.
 
-#TODO: Make this do poison damage and make cut pizza slices eventually rot into this.
 - type: entity
   name: slice of moldy pizza
   parent: FoodPizzaSliceBase

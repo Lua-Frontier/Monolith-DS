@@ -1,0 +1,54 @@
+// LuaCorp - This file is licensed under AGPLv3.
+// Copyright (c) 2026 LuaCorp Contributors. See AGPLv3.txt.
+light_mode unshaded;
+
+#include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
+#include "/Textures/_FarHorizons/Shaders/StarSystem/planet_rings.swsl"
+const highp float g_MinVariance = 0.0;
+#include "/Shaders/Internal/shadow_cast_shared.swsl"
+uniform sampler2D fovDepth;
+uniform bool useFov;
+uniform highp vec2 starWorldPos;
+uniform highp float starRadius;
+uniform highp vec3 starColor;
+uniform highp float starLuminosity;
+uniform highp float rotationAngle;
+uniform highp vec2 viewportMin;
+uniform highp vec2 viewportSize;
+uniform highp vec2 parallaxCenter;
+uniform highp float parallaxFactor;
+uniform highp float solarRadiusFactor;
+#include "/Textures/_LuaM/Shaders/proteus_palette.swsl"
+
+
+void fragment() {
+    highp vec2 worldPos = viewportMin + UV * viewportSize;
+    if (useFov) {
+        if (doesOcclude(worldPos - parallaxCenter, fovDepth, 0.25, 0.0)) {
+            discard;
+        }
+    }
+    highp vec2 center = starWorldPos + (parallaxCenter - starWorldPos) * (1.0 - parallaxFactor);
+    highp float radius = max(starRadius * solarRadiusFactor, 0.001);
+    highp vec2 p = (worldPos - center) / radius;
+    highp float r = length(p);
+    if (r > 2.6) {
+        discard;
+    }
+    highp float time = TIME * 0.12;
+    highp float grain = fbm(p * 7.0 + vec2(time, -time));
+    highp float plasma = fbm(p * 3.0 - vec2(time, time * 0.6));
+    highp float d = r + (grain * 0.06 + plasma * 0.08) * smoothstep(0.05, 0.45, r);
+    // Radial sRGB samples from the reference, normalized to the orange limb.
+    highp vec3 rgb = mix(vec3(251.0, 255.0, 255.0), vec3(250.0, 217.0, 154.0), smoothstep(0.06, 0.22, d));
+    rgb = mix(rgb, vec3(251.0, 156.0, 66.0), smoothstep(0.22, 0.45, d));
+    rgb += vec3(0.0, 36.0, 18.0) * smoothstep(0.45, 0.79, d);
+    rgb = mix(rgb, vec3(235.0, 129.0, 48.0), smoothstep(0.8, 1.0, d));
+    rgb = mix(rgb, vec3(203.0, 82.0, 25.0), smoothstep(1.0, 1.11, d));
+    rgb = mix(rgb, vec3(133.0, 49.0, 15.0), smoothstep(1.11, 1.27, d));
+    rgb = mix(rgb, vec3(101.0, 28.0, 11.0), smoothstep(1.27, 1.48, d));
+    rgb = mix(rgb, vec3(64.0, 29.0, 25.0), smoothstep(1.48, 2.4, d));
+    rgb += vec3(8.0, 48.0, 26.0) * grain * smoothstep(0.15, 0.4, r) * (1.0 - smoothstep(0.85, 1.12, r));
+    highp float opacity = 1.0 - smoothstep(1.3, 2.6, r);
+    COLOR = vec4(proteusLinear(rgb / 255.0), opacity);
+}

@@ -1,4 +1,9 @@
 - type: shader
+  id: LuaMPuddleReflection
+  kind: source
+  path: "/Textures/_LuaM/Shaders/puddle_reflection.swsl"
+
+- type: shader
   id: LuaMGlowPrefilter
   kind: source
   path: "/Textures/_LuaM/Shaders/glow_prefilter.swsl"

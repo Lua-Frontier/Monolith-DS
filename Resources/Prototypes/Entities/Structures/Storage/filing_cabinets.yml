@@ -58,7 +58,7 @@
           SheetSteel1:
             min: 1
             max: 2
-  # - type: StaticPrice # Frontier: TODO - material value rework
+  # - type: StaticPrice # Frontier:
   #   price: 80 # Frontier
   - type: Construction
     graph: FilingCabinet

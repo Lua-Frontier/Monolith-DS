@@ -754,7 +754,7 @@
       materialComposition:
         Steel: 500
     - type: StaticPrice
-      price: 60 # Frontier: 125<60 - TODO: material value rework
+      price: 60 # Frontier: 125<60
 
 - type: entity
   parent: GasCanisterBrokenBase

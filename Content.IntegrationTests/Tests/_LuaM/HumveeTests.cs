@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
+using Content.Shared._CE.ZLevels.Core.Components; // LuaM
 using Content.Shared._LuaM.Buckle;
 using Content.Shared._LuaM.Vehicles;
 using Content.Shared._LuaM.Vehicles.Components;
@@ -15,6 +16,9 @@ using Content.Shared._White.Standing;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Damage;
+using Content.Shared.Explosion;
+using Content.Server.Strip;
+using Content.Shared.Strip.Components;
 using Content.Shared.FixedPoint;
 using Content.Shared.Pulling.Events;
 using Content.Shared.Movement.Components;
@@ -30,6 +34,7 @@ using Content.Shared.Tiles;
 using Content.Shared.Verbs;
 using Robust.Shared.Localization;
 using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Events; // LuaM
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.GameObjects;
@@ -43,6 +48,167 @@ namespace Content.IntegrationTests.Tests._LuaM;
 [TestFixture]
 public sealed class HumveeTests
 {
+    // LuaM-start
+    [TestCase("LuaMVehicleHumvee", true)]
+    [TestCase("LuaMVehicleSPPVanOneMan", true)]
+    [TestCase("LuaMVehicleTank", true)]
+    [TestCase("LuaMVehicleBuggy", false)]
+    public async Task CrewProtectionFollowsSeat(string proto, bool protectedCrew)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.ResolveDependency<IEntityManager>();
+        var buckle = server.System<SharedBuckleSystem>();
+        var strip = server.System<StrippableSystem>();
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var vehicle = entities.SpawnEntity(proto, map.GridCoords);
+            var driver = Seat(entities, buckle, vehicle, 0);
+            var rider = Seat(entities, buckle, vehicle, 1);
+            var outsider = entities.SpawnEntity("MobHuman", map.GridCoords);
+            var target = entities.GetComponent<StrippableComponent>(rider);
+
+            float Exposure(EntityUid uid)
+            {
+                var ev = new GetExplosionResistanceEvent("Default");
+                entities.EventBus.RaiseLocalEvent(uid, ref ev);
+                return ev.DamageCoefficient;
+            }
+
+            Assert.That(strip.TryOpenStrippingUi(outsider, (rider, target), true), Is.False);
+            Assert.That(strip.CanAccessStrip(driver, rider), Is.True);
+            Assert.That(Exposure(vehicle), Is.Positive);
+            Assert.That(Exposure(rider), Is.EqualTo(protectedCrew ? 0f : 1f));
+            buckle.Unbuckle(rider, null);
+            Assert.That(strip.CanAccessStrip(outsider, rider), Is.True);
+            Assert.That(Exposure(rider), Is.Positive);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task HoverProtectionIsIndependentOfMovement()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.ResolveDependency<IEntityManager>();
+        var buckle = server.System<SharedBuckleSystem>();
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var bike = entities.SpawnEntity("VehicleLuaMHoverbike", map.GridCoords);
+            var rider = Seat(entities, buckle, bike, 0);
+            var outsider = entities.SpawnEntity("MobHuman", map.GridCoords);
+            Assert.That(entities.HasComponent<VehicleCrewProtectionComponent>(bike), Is.False);
+            var protection = entities.EnsureComponent<VehicleCrewProtectionComponent>(bike);
+            protection.ExplosionDamageCoefficient = 0.25f;
+            protection.Modifiers = new DamageModifierSet();
+            protection.Modifiers.Coefficients["Blunt"] = 0.5f;
+
+            var explosion = new GetExplosionResistanceEvent("Default");
+            entities.EventBus.RaiseLocalEvent(rider, ref explosion);
+            Assert.That(explosion.DamageCoefficient, Is.EqualTo(0.25f));
+
+            FixedPoint2 BluntFrom(EntityUid source)
+            {
+                var damage = new DamageSpecifier();
+                damage.DamageDict["Blunt"] = 10;
+                var ev = new DamageModifyEvent(damage, source);
+                entities.EventBus.RaiseLocalEvent(rider, ev);
+                return ev.Damage.GetTotal();
+            }
+
+            Assert.That(BluntFrom(outsider), Is.EqualTo(FixedPoint2.New(5)));
+            Assert.That(BluntFrom(rider), Is.EqualTo(FixedPoint2.New(10)));
+            buckle.Unbuckle(rider, null);
+            Assert.That(BluntFrom(outsider), Is.EqualTo(FixedPoint2.New(10)));
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task FullVehicleCannotReplaceDriverAndEmptyCrewUnlocksDoors()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.ResolveDependency<IEntityManager>();
+        var buckle = server.System<SharedBuckleSystem>();
+        var seats = server.System<VehicleSeatsSystem>();
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var vehicle = entities.SpawnEntity("LuaMVehicleBuggyOneMan", map.GridCoords);
+            var driver = Seat(entities, buckle, vehicle, 0);
+            var passenger = Seat(entities, buckle, vehicle, 1);
+            var outsider = entities.SpawnEntity("MobHuman", map.GridCoords);
+            var layout = entities.GetComponent<VehicleSeatsComponent>(vehicle);
+            Assert.That(buckle.TryBuckle(outsider, outsider, vehicle), Is.False);
+            Assert.That(layout.Driver, Is.EqualTo(driver));
+
+            buckle.Unbuckle(passenger, null);
+            Assert.That(seats.SwitchSeat((vehicle, layout), outsider, 1), Is.False);
+            entities.EventBus.RaiseLocalEvent(vehicle, new VehicleLockActionEvent { Performer = driver });
+            Assert.That(layout.Locked, Is.True);
+            Assert.That(seats.SwitchSeat((vehicle, layout), driver, 1), Is.True);
+            Assert.That(layout.Locked, Is.False);
+            Assert.That(layout.Driver, Is.Null);
+            Assert.That(layout.Gunner, Is.Null);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task HumveeReversesAfterDriftingIntoWallAt45Degrees()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.ResolveDependency<IEntityManager>();
+        var buckle = server.System<SharedBuckleSystem>();
+        var timing = server.ResolveDependency<IGameTiming>();
+        var map = await pair.CreateTestMap();
+        EntityUid vehicle = default;
+        EntityUid driver = default;
+        await server.WaitPost(() =>
+        {
+            PrepareFloor(entities, map);
+            vehicle = entities.SpawnEntity("LuaMVehicleHumvee", new EntityCoordinates(map.Grid, Vector2.Zero));
+            driver = Seat(entities, buckle, vehicle, 0);
+            for (var x = -6; x <= 6; x++)
+                entities.SpawnEntity("WallSolid", new EntityCoordinates(map.Grid, new Vector2(x + 0.5f, -2.5f)));
+
+            server.System<SharedTransformSystem>().SetLocalRotation(vehicle, Angle.FromDegrees(45));
+            StartEngine(entities, timing, vehicle);
+            var mover = entities.GetComponent<GridVehicleMoverComponent>(vehicle);
+            mover.CurrentSpeed = 12f;
+            mover.DriftDegrees = 40f;
+        });
+
+        await pair.RunTicksSync(timing.TickRate / 2);
+        var stopped = 0f;
+        await server.WaitAssertion(() =>
+        {
+            stopped = entities.GetComponent<TransformComponent>(vehicle).LocalPosition.Y;
+            Assert.That(stopped, Is.InRange(-0.71f, -0.3f));
+            Assert.That(entities.GetComponent<GridVehicleMoverComponent>(vehicle).CurrentSpeed, Is.Zero);
+            entities.GetComponent<InputMoverComponent>(driver).HeldMoveButtons = MoveButtons.Down;
+        });
+
+        await pair.RunTicksSync(timing.TickRate);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.GetComponent<TransformComponent>(vehicle).LocalPosition.Y, Is.GreaterThan(stopped + 0.5f));
+        });
+        await pair.CleanReturnAsync();
+    }
+    // LuaM-end
+
     [Test]
     public async Task BaseHumveeHasNoTurret()
     {
@@ -63,10 +229,11 @@ public sealed class HumveeTests
         await pair.CleanReturnAsync();
     }
 
-    [TestCase("LuaMVehicleHumveeARC", 1, 4, 0.65f, 1.5f)]
-    [TestCase("LuaMVehicleSPPVan", 1, 2, 0.6f, 1.5f)]
-    [TestCase("LuaMVehicleTank", 2, 1, 0.8f, 2f)]
-    public async Task ShotsStartAtMuzzleAndOutsideHull(string proto, int passengerSeat, int gunnerSeat, float halfWidth, float maxMuzzle)
+    // LuaM-start
+    [TestCase("LuaMVehicleHumveeARC", 1, 4, 1.5f)]
+    [TestCase("LuaMVehicleSPPVan", 1, 2, 1.5f)]
+    [TestCase("LuaMVehicleTank", 2, 1, 2f)]
+    public async Task ProtectedCrewCanOnlyFireSelectedTurret(string proto, int passengerSeat, int gunnerSeat, float maxMuzzle)
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -83,13 +250,31 @@ public sealed class HumveeTests
             var gunner = Seat(entMan, buckle, vehicle, gunnerSeat);
             var target = new EntityCoordinates(map.MapUid, new Vector2(10f, 0f));
 
-            var passengerEv = new LuaMGetShootOriginEvent(passenger, target);
-            entMan.EventBus.RaiseLocalEvent(passenger, ref passengerEv);
-            Assert.That(passengerEv.Origin, Is.Not.Null);
-            var exit = xformSys.ToMapCoordinates(passengerEv.Origin!.Value).Position;
-            Assert.That(exit.X, Is.GreaterThan(halfWidth));
+            var personal = entMan.SpawnEntity("WeaponPistolViper", map.GridCoords);
+            var personalGun = entMan.GetComponent<GunComponent>(personal);
+            foreach (var user in new[] { passenger, gunner })
+            {
+                var shot = new ShotAttemptedEvent { User = user, Used = (personal, personalGun) };
+                entMan.EventBus.RaiseLocalEvent(user, ref shot);
+                Assert.That(shot.Cancelled, Is.True);
+            }
 
-            Assert.That(hardpoints.TryGetWeapon(vehicle, HardpointType.Cannon, out var cannon, out _), Is.True);
+            var passengerEv = new LuaMGetShootOriginEvent(personal, target);
+            entMan.EventBus.RaiseLocalEvent(passenger, ref passengerEv);
+            Assert.That(passengerEv.Origin, Is.Null);
+            var selection = new LuaMGetGunEvent();
+            entMan.EventBus.RaiseLocalEvent(passenger, ref selection);
+            Assert.That(selection.BlockFallback, Is.True);
+            Assert.That(selection.Gun, Is.Null);
+
+            Assert.That(hardpoints.TryGetWeapon(vehicle, HardpointType.Cannon, out var cannon, out var gun), Is.True);
+            var attempt = new ShotAttemptedEvent { User = passenger, Used = (cannon!.Value, gun!) };
+            entMan.EventBus.RaiseLocalEvent(passenger, ref attempt);
+            Assert.That(attempt.Cancelled, Is.True);
+            var allowed = new ShotAttemptedEvent { User = gunner, Used = attempt.Used };
+            entMan.EventBus.RaiseLocalEvent(gunner, ref allowed);
+            Assert.That(allowed.Cancelled, Is.False);
+            // LuaM-end
             var gunnerEv = new LuaMGetShootOriginEvent(cannon!.Value, target);
             entMan.EventBus.RaiseLocalEvent(gunner, ref gunnerEv);
             Assert.That(gunnerEv.Origin, Is.Not.Null);
@@ -703,7 +888,7 @@ public sealed class HumveeTests
             }
 
             var bike = entMan.SpawnEntity(proto, map.GridCoords);
-            Assert.That(entMan.GetComponent<VehicleSeatsComponent>(bike).Seats, Has.Count.EqualTo(seats));
+            Assert.That(entMan.GetComponent<StrapSlotsComponent>(bike).Offsets, Has.Count.EqualTo(seats));
             for (var i = 0; i < seats; i++)
             {
                 riders.Add(Seat(entMan, buckle, bike, i));
@@ -803,6 +988,7 @@ public sealed class HumveeTests
             var bike = entMan.SpawnEntity(proto, new MapCoordinates(Vector2.Zero, map.MapId));
             Assert.That(entMan.HasComponent<GridVehicleMoverComponent>(bike), Is.True);
             Assert.That(entMan.HasComponent<HoverVehicleComponent>(bike), Is.True);
+            Assert.That(entMan.GetComponent<CEZPhysicsComponent>(bike).GravityMultiplier, Is.Zero); // LuaM
             Assert.That(entMan.HasComponent<VehicleFuelComponent>(bike), Is.True);
             entMan.DeleteEntity(bike);
         });
@@ -826,7 +1012,7 @@ public sealed class HumveeTests
         {
             var vehicle = entMan.SpawnEntity(proto, new MapCoordinates(Vector2.Zero, map.MapId));
             var seats = entMan.GetComponent<VehicleSeatsComponent>(vehicle);
-            Assert.That(seats.Seats, Does.Not.Contain(VehicleSeatRole.Gunner));
+            Assert.That(seats.DriverIsGunner, Is.True);
 
             var driver = Seat(entMan, buckle, vehicle, 0);
             Assert.That(seats.Driver, Is.EqualTo(driver));

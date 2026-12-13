@@ -1,0 +1,99 @@
+light_mode unshaded;
+blend_mode none;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp float intensity;
+uniform highp float opacity;
+uniform highp float psychosis;
+
+highp float hashRow(highp float n)
+{
+    highp float p = fract(n * 0.1031);
+    p *= p + 33.33;
+    return fract(p * (p + p));
+}
+
+highp vec3 packetNoise(highp vec2 key)
+{
+    highp vec3 v = fract(key.xyx * vec3(0.1031, 0.1030, 0.0973));
+    v += dot(v, v.yzx + 33.33);
+    return fract((v.xxy + v.yzz) * v.zyx);
+}
+
+highp vec3 readScene(highp vec2 uv)
+{
+    highp vec2 pad = SCREEN_PIXEL_SIZE.xy * 0.5;
+    return texture2D(SCREEN_TEXTURE, clamp(uv, pad, 1.0 - pad)).rgb;
+}
+
+void fragment()
+{
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE.xy;
+    highp vec2 radial = uv - 0.5;
+    highp float edge = smoothstep(0.13, 0.51, max(abs(radial.x), abs(radial.y)));
+    highp float time = mod(TIME, 180.0) * (1.25 + 0.54 * psychosis);
+    // Give each group its own lifetime, sweep direction and horizontal spacing.
+    highp float groupY = uv.y * 37.0;
+    highp float row = floor(groupY);
+    highp vec3 seed = packetNoise(vec2(row, 17.0));
+    highp float clock = time * (1.45 + seed.x * 2.45) + seed.y;
+    highp float cycle = floor(clock);
+    highp float age = fract(clock);
+    highp float envelope = smoothstep(0.0, 0.13, age) * (1.0 - smoothstep(0.5, 1.0, age));
+    highp vec3 groupSeed = packetNoise(vec2(row + 41.0, cycle));
+    highp float speed = (groupSeed.x - 0.5) * 1.38;
+    highp float x = uv.x * (2.1 + 4.3 * groupSeed.y) + groupSeed.z - speed * age;
+    highp vec3 packet = packetNoise(vec2(floor(x) + cycle * 9.0, row + 31.0));
+    highp float live = envelope * smoothstep(0.39 - psychosis * 0.17, 0.88, packet.x);
+
+    // Interrupted runs share a parent displacement but have distinct endpoints.
+    highp float stripe = fract(groupY) * (2.0 + floor(packet.y * 6.0));
+    highp vec3 run = packetNoise(vec2(floor(stripe) + row * 8.0, floor(x) + cycle * 13.0));
+    highp float line = run.x;
+    highp float band = groupSeed.x;
+    highp float offset = fract(x) - 0.5 + (run.y - 0.5) * 0.22;
+    highp float span = 0.044 + 0.32 * run.z;
+    highp float thickness = abs(fract(stripe) - 0.5);
+    highp float body = step(abs(offset), span) * step(thickness, 0.12 + 0.35 * line);
+    highp float chip = hashRow(floor(offset * (8.0 + 26.0 * run.y)) + 53.0 * line);
+    highp float broken = live * (1.0 - smoothstep(span, span + 0.12, abs(offset)));
+    highp float shard = broken * body * smoothstep(0.12, 0.65, chip);
+    highp float sweep = abs(uv.y - (fract(time * 0.69) * 1.45 - 0.22));
+    highp float wave = 1.0 - smoothstep(0.0, 0.21, sweep);
+    highp float beat = fract(time + 0.09 * sin(time * 2.7));
+    highp float burst = smoothstep(0.0, 0.09, beat) * (1.0 - smoothstep(0.11, 0.64, beat));
+    highp float strength = sqrt(intensity) * (0.025 + edge * 0.975);
+    highp float kick = (broken + wave * 0.52) * (0.37 + 0.63 * burst);
+    highp float slip = (chip - 0.57) * shard * strength * (1.0 + psychosis * 0.65);
+    highp vec2 pos = uv + vec2((line - 0.45) * 0.028 * kick * strength + slip * 0.025, 0.0);
+    highp vec3 scene = readScene(pos);
+
+    // Time echoes follow actual silhouettes, expanding away from the player.
+    highp vec2 delta = radial * strength * (0.016 + 0.048 * burst + 0.055 * kick);
+    delta.x += slip * 0.012 + (band - 0.5) * kick * 0.026 * strength;
+    highp vec3 first = readScene(pos - delta);
+    highp vec3 second = readScene(pos - 2.25 * delta);
+    highp vec3 third = readScene(pos - 3.8 * delta);
+    highp vec3 weights = vec3(0.26, 0.62, 0.12);
+    highp float luma = dot(scene, weights);
+    highp float nearEdge = dot(abs(first - scene), weights);
+    highp float midEdge = dot(abs(second - first), weights);
+    highp float farEdge = dot(abs(third - second), weights);
+    highp vec3 lime = mix(vec3(0.37, 1.0, 0.005), vec3(1.0, 0.06, 0.012), psychosis);
+    highp vec3 mint = mix(vec3(0.005, 1.0, 0.42), vec3(1.0, 0.015, 0.28), psychosis);
+    highp vec3 ice = mix(vec3(0.025, 0.45, 1.0), vec3(0.35, 0.035, 1.0), psychosis);
+    highp vec3 echoes = lime * nearEdge + mint * midEdge * 0.72 + ice * farEdge * 0.56;
+    highp float pulse = strength * (0.34 + 0.45 * burst + 0.43 * wave + 0.5 * broken);
+    highp vec3 tint = mix(ice, mint, 0.68 + 0.29 * sin(uv.y * 9.0 + time * 3.0));
+    highp vec3 rgb = mix(scene, tint * luma * 1.45, min(0.82, 0.65 * pulse));
+    rgb += echoes * pulse * 1.78;
+    highp float cut = step(thickness, 0.08 + 0.1 * run.y) * body;
+    highp float bars = shard * (0.23 + 0.77 * cut);
+    rgb += mix(ice, mint, run.y) * pulse * bars * (0.13 + 0.1 * psychosis);
+    highp float trace = min(0.65, nearEdge + midEdge + farEdge);
+    rgb += mix(ice, lime, chip) * trace * strength * (0.22 * cut + shard * (0.44 + cut));
+    rgb += mint * shard * cut * pulse * 0.058;
+    if (opacity < 1.0)
+        rgb = mix(readScene(uv), rgb, opacity);
+    COLOR = vec4(rgb, 1.0);
+}

@@ -2,49 +2,36 @@
 
 - type: starType
   id: TypeMStar
-  name: Red Dwarf
+  name: Арктур # LuaM
   shader: MainSequenceStar
   solarMass: 0.26
   color: '#E62A10'
 
 - type: starType
   id: TypeKStar
-  name: Orange Dwarf
+  name: Поллукс # LuaM
   shader: MainSequenceStar
   solarMass: 0.62
   color: '#FF8A1C'
 
 - type: starType
   id: TypeGStar
-  name: Yellow Dwarf
+  name: Центаври # LuaM
   shader: MainSequenceStar
   solarMass: 0.92
   color: '#FFD13B'
 
 - type: starType
   id: TypeFStar
-  name: Yellow-White Dwarf
+  name: Эридани # LuaM
   shader: MainSequenceStar
   solarMass: 1.22
-  color: '#F2FAFF'
+  color: '#B8A078' # LuaM: muted, darker beige
 
-- type: starType
-  id: TypeAStar
-  name: White Star
-  shader: MainSequenceStar
-  solarMass: 1.75
-  color: '#70BDFF'
-
-- type: starType
-  id: TypeBStar
-  name: Blue Star
-  shader: MainSequenceStar
-  solarMass: 5.0
-  color: '#2B62FF'
-
+# LuaM: unused white and blue star prototypes removed.
 - type: starType
   id: StarKyphrus
-  name: Kyphrus
+  name: Кипрус # LuaM
   shader: MainSequenceStar
   solarMass: 0.62
   color: '#FFD2A1'
