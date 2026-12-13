@@ -157,7 +157,7 @@ public sealed partial class SandevistanUserComponent : Component
     public float MovementSpeedModifier = 2f;
 
     [DataField]
-    public float AttackSpeedModifier = 2f;
+    public float AttackSpeedModifier = 1.25f; // LuaM
 
     [DataField]
     public SoundSpecifier? StartSound = new SoundPathSpecifier("/Audio/_Goobstation/Misc/sande_start.ogg");
