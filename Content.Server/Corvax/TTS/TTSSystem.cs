@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.Chat.Systems;
+using Content.Server.NPC.HTN; // LuaM
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
@@ -78,12 +79,17 @@ public sealed partial class TTSSystem : EntitySystem
         RaiseNetworkEvent(new PlayTTSEvent(soundData), Filter.SinglePlayer(args.SenderSession));
     }
 
+    // LuaM-start
+    public bool IsAiSpeaker(EntityUid uid)
+        => HasComp<HTNComponent>(uid) && !HasComp<ActorComponent>(uid);
+    // LuaM-end
+
     private void OnEntitySpoke(EntityUid uid, TTSComponent component, EntitySpokeEvent args)
     {
         var voiceId = component.VoicePrototypeId;
         if (!_isEnabled ||
             args.Message.Length > MaxMessageChars ||
-            voiceId == null)
+            voiceId == null || IsAiSpeaker(uid)) // LuaM
             return;
 
         var voiceEv = new TransformSpeakerVoiceEvent(uid, voiceId);
@@ -107,7 +113,7 @@ public sealed partial class TTSSystem : EntitySystem
         var voiceId = component.VoicePrototypeId;
         if (!_isEnabled ||
             args.Message.Length > MaxMessageChars ||
-            voiceId == null)
+            voiceId == null || IsAiSpeaker(uid)) // LuaM
             return;
 
         var voiceEv = new TransformSpeakerVoiceEvent(uid, voiceId);
@@ -128,7 +134,7 @@ public sealed partial class TTSSystem : EntitySystem
             return;
 
         var voiceId = component.VoicePrototypeId;
-        if (voiceId == null)
+        if (voiceId == null || IsAiSpeaker(args.Source)) // LuaM
             return;
 
         var voiceEv = new TransformSpeakerVoiceEvent(args.Source, voiceId);
@@ -151,6 +157,9 @@ public sealed partial class TTSSystem : EntitySystem
 
         if (args.Source is { Valid: true } source)
         {
+            if (IsAiSpeaker(source)) // LuaM
+                return;
+
             var voiceEv = new TransformSpeakerVoiceEvent(source, voiceId);
             RaiseLocalEvent(source, voiceEv);
             voiceId = voiceEv.VoiceId;
