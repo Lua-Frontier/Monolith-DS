@@ -51,6 +51,17 @@ public sealed partial class VoiceMaskNameChangeWindow : FancyWindow
 // Corvax-TTS-end.
     }
 
+    /* LuaCorp - Vocal cord surgery - Reuse the voice picker without mask settings.
+     * This code is licensed under AGPLv3. See AGPLv3.txt.
+     */
+    // LuaM-start
+    public void ShowVoicePickerOnly()
+    {
+        MaskSettings.Visible = false;
+        Title = Loc.GetString("throat-surgery-voice-picker");
+    }
+    // LuaM-end
+
     public void ReloadVerbs(IPrototypeManager proto)
     {
         foreach (var verb in proto.EnumeratePrototypes<SpeechVerbPrototype>())

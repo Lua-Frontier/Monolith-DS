@@ -18,6 +18,7 @@ using Content.Server.Speech.EntitySystems;
 using Content.Server.Station.Components;
 using Content.Server.Station.Systems;
 using Content.Shared.ActionBlocker;
+using Content.Shared._LuaM.ThroatSurgery; // LuaM
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
@@ -581,6 +582,17 @@ public sealed partial class ChatSystem : SharedChatSystem
     {
         if (!_actionBlocker.CanSpeak(source) && !ignoreActionBlocker)
             return;
+
+        /* LuaCorp - Vocal cord damage - Route impaired speech through whisper.
+         * This code is licensed under AGPLv3. See AGPLv3.txt.
+         */
+        // LuaM-start
+        if (HasComp<VocalCordsDamagedComponent>(source))
+        {
+            SendEntityWhisper(source, originalMessage, range, null, nameOverride, language, hideLog, ignoreActionBlocker);
+            return;
+        }
+        // LuaM-end
 
         // The Original Message [-] Einstein Engines - Language
         var message = TransformSpeech(source, originalMessage, language);

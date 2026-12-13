@@ -174,6 +174,13 @@
   # LuaM-end
   - type: Sprite
     state: tongue
+  # LuaCorp - Tongue surgery - Identifies tongues for extraction and transplantation.
+  # This code is licensed under AGPLv3. See LICENSE.
+  # LuaM-start
+  - type: Organ
+    slotId: tongue
+  - type: SurgicalTongue
+  # LuaM-end
 
 - type: entity
   id: OrganHumanAppendix

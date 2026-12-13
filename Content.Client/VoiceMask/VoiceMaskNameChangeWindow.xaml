@@ -3,15 +3,19 @@
                Title="{Loc 'voice-mask-name-change-window'}"
                MinSize="5 30">
     <BoxContainer Orientation="Vertical" Margin="5">
-        <Label Text="{Loc 'voice-mask-name-change-info'}" />
-        <BoxContainer Orientation="Horizontal" Margin="5">
-            <LineEdit Name="NameSelector" HorizontalExpand="True" />
-            <Button Name="NameSelectorSet" Text="{Loc 'voice-mask-name-change-set'}" />
+        <!-- LuaM-start: The surgery picker only displays the voice list. -->
+        <BoxContainer Name="MaskSettings" Orientation="Vertical">
+            <Label Text="{Loc 'voice-mask-name-change-info'}" />
+            <BoxContainer Orientation="Horizontal" Margin="5">
+                <LineEdit Name="NameSelector" HorizontalExpand="True" />
+                <Button Name="NameSelectorSet" Text="{Loc 'voice-mask-name-change-set'}" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal" Margin="5">
+                <Label Text="{Loc 'voice-mask-name-change-speech-style'}" />
+                <OptionButton Name="SpeechVerbSelector" /> <!-- Populated in LoadVerbs -->
+            </BoxContainer>
         </BoxContainer>
-        <BoxContainer Orientation="Horizontal" Margin="5">
-            <Label Text="{Loc 'voice-mask-name-change-speech-style'}" />
-            <OptionButton Name="SpeechVerbSelector" /> <!-- Populated in LoadVerbs -->
-        </BoxContainer>
+        <!-- LuaM-end -->
         <BoxContainer Orientation="Horizontal" Visible="False" Name="TTSContainer" Margin="5">
             <Label Text="{Loc 'voice-mask-voice-change-info'}" />
             <OptionButton Name="VoiceSelector" Filterable="True" /> <!-- LuaM: Filterable -->

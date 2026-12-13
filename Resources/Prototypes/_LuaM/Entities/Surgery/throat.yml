@@ -1,0 +1,405 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  id: SurgeryRemoveTongue
+  parent: SurgeryBase
+  name: Remove tongue
+  components:
+  - type: Surgery
+    steps:
+    - SurgeryStepInciseTongue
+    - SurgeryStepClampTongueBleeders
+    - SurgeryStepExtractTongue
+  - type: SurgeryPartCondition
+    part: Head
+  - type: ThroatSurgeryCondition
+  - type: SurgeryOrganSlotCondition
+    organSlot: tongue
+  - type: SurgeryOrganCondition
+    organ:
+    - type: SurgicalTongue
+
+- type: entity
+  id: SurgeryOpenThroat
+  parent: SurgeryBase
+  name: Open throat
+  components:
+  - type: Surgery
+    steps:
+    - SurgeryStepInciseThroat
+    - SurgeryStepRetractThroat
+    - SurgeryStepClampThroatBleeders
+  - type: SurgeryPartCondition
+    part: Head
+  - type: ThroatSurgeryCondition
+  - type: SurgeryOrganSlotCondition
+    organSlot: tongue
+  - type: SurgeryOrganCondition
+    organ:
+    - type: SurgicalTongue
+    inverse: true
+
+- type: entity
+  id: SurgeryDamageVocalCords
+  parent: SurgeryBase
+  name: Damage vocal cords
+  components:
+  - type: Surgery
+    steps:
+    - SurgeryStepCutVocalCords
+  - type: SurgeryPartCondition
+    part: Head
+  - type: ThroatSurgeryCondition
+  - type: SurgeryOrganSlotCondition
+    organSlot: tongue
+  - type: SurgeryPartComponentCondition
+    components:
+    - type: ThroatRetracted
+    - type: ThroatBleedersClamped
+  - type: SurgeryBodyComponentCondition
+    components:
+    - type: VocalCordsDamaged
+    inverse: true
+
+- type: entity
+  id: SurgeryRepairVocalCords
+  parent: SurgeryBase
+  name: Repair vocal cords
+  components:
+  - type: Surgery
+    steps:
+    - SurgeryStepInciseVocalCordsForRepair
+    - SurgeryStepReconnectVocalCords
+  - type: SurgeryPartCondition
+    part: Head
+  - type: ThroatSurgeryCondition
+  - type: SurgeryOrganSlotCondition
+    organSlot: tongue
+  - type: SurgeryPartComponentCondition
+    components:
+    - type: ThroatRetracted
+    - type: ThroatBleedersClamped
+  - type: SurgeryBodyComponentCondition
+    components:
+    - type: VocalCordsDamaged
+
+- type: entity
+  id: SurgeryTuneVocalCords
+  parent: SurgeryBase
+  name: Tune vocal cords
+  components:
+  - type: Surgery
+    steps:
+    - SurgeryStepInciseVocalCordsForTuning
+    - SurgeryStepSelectSurgicalVoice
+    - SurgeryStepFixSurgicalVoice
+  - type: SurgeryPartCondition
+    part: Head
+  - type: ThroatSurgeryCondition
+    tuning: true
+  - type: SurgeryOrganSlotCondition
+    organSlot: tongue
+  - type: SurgeryPartComponentCondition
+    components:
+    - type: ThroatRetracted
+    - type: ThroatBleedersClamped
+  - type: SurgeryBodyComponentCondition
+    components:
+    - type: VocalCordsDamaged
+    inverse: true
+
+- type: entity
+  id: SurgeryCloseThroat
+  parent: SurgeryBase
+  name: Close throat
+  components:
+  - type: Surgery
+    steps:
+    - SurgeryStepDrawThroatSkinTogether
+    - SurgeryStepSealThroat
+  - type: SurgeryPartCondition
+    part: Head
+  - type: ThroatSurgeryCondition
+  - type: SurgeryOrganSlotCondition
+    organSlot: tongue
+  - type: SurgeryPartComponentCondition
+    components:
+    - type: ThroatIncision
+
+- type: entity
+  id: SurgeryReattachTongue
+  parent: SurgeryBase
+  name: Reattach tongue
+  components:
+  - type: Surgery
+    steps:
+    - SurgeryStepInciseTongue
+    - SurgeryStepClampTongueBleeders
+    - SurgeryStepInsertTongue
+    - SurgeryStepAffixTongue
+  - type: SurgeryPartCondition
+    part: Head
+  - type: ThroatSurgeryCondition
+  - type: SurgeryOrganSlotCondition
+    organSlot: tongue
+  - type: SurgeryOrganCondition
+    organ:
+    - type: SurgicalTongue
+    inverse: true
+    reattaching: true
+  - type: SurgeryPartComponentCondition
+    components:
+    - type: ThroatIncision
+    inverse: true
+
+- type: entity
+  id: SurgeryStepInciseTongue
+  parent: SurgeryStepBase
+  name: Make an incision at the base of the tongue
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 2
+    add:
+    - type: TongueIncision
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: SurgeryStepEmoteEffect
+
+- type: entity
+  id: SurgeryStepClampTongueBleeders
+  parent: SurgeryStepBase
+  name: Clamp the blood vessels of the tongue
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Hemostat
+    duration: 2
+    add:
+    - type: TongueBleedersClamped
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+
+- type: entity
+  id: SurgeryStepExtractTongue
+  parent: SurgeryStepRemoveOrgan
+  name: Extract the tongue
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Hemostat
+    duration: 5
+    remove:
+    - type: TongueIncision
+    - type: TongueBleedersClamped
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+
+- type: entity
+  id: SurgeryStepInciseThroat
+  parent: SurgeryStepBase
+  name: Make a throat incision
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 2
+    add:
+    - type: ThroatIncision
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: SurgeryStepEmoteEffect
+
+- type: entity
+  id: SurgeryStepRetractThroat
+  parent: SurgeryStepBase
+  name: Retract the tissue
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Retractor
+    duration: 2
+    add:
+    - type: ThroatRetracted
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/retractor.rsi
+    state: retractor
+
+- type: entity
+  id: SurgeryStepClampThroatBleeders
+  parent: SurgeryStepBase
+  name: Clamp the blood vessels of the throat
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Hemostat
+    duration: 2
+    add:
+    - type: ThroatBleedersClamped
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+
+- type: entity
+  id: SurgeryStepCutVocalCords
+  parent: SurgeryStepBase
+  name: Cut the vocal cords
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 2
+    remove:
+    - type: VocalCordsTuningIncision
+    - type: VocalCordsVoiceSelected
+    bodyAdd:
+    - type: VocalCordsDamaged
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: SurgeryStepEmoteEffect
+
+- type: entity
+  id: SurgeryStepInciseVocalCordsForRepair
+  parent: SurgeryStepBase
+  name: Prepare the vocal cords for repair
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 2
+    add:
+    - type: VocalCordsRepairIncision
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+
+- type: entity
+  id: SurgeryStepReconnectVocalCords
+  parent: SurgeryStepBase
+  name: Bring the vocal cords together
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Retractor
+    duration: 2
+    remove:
+    - type: VocalCordsRepairIncision
+    bodyRemove:
+    - type: VocalCordsDamaged
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/retractor.rsi
+    state: retractor
+
+- type: entity
+  id: SurgeryStepInciseVocalCordsForTuning
+  parent: SurgeryStepBase
+  name: Prepare the vocal cords for tuning
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 2
+    add:
+    - type: VocalCordsTuningIncision
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+
+- type: entity
+  id: SurgeryStepSelectSurgicalVoice
+  parent: SurgeryStepBase
+  name: Stretch the vocal cords and choose a voice
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Retractor
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/retractor.rsi
+    state: retractor
+  - type: VocalCordsSelectVoiceStep
+
+- type: entity
+  id: SurgeryStepFixSurgicalVoice
+  parent: SurgeryStepBase
+  name: Fix the vocal cords in place
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Cautery
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/cautery.rsi
+    state: cautery
+  - type: VocalCordsFixVoiceStep
+
+- type: entity
+  id: SurgeryStepDrawThroatSkinTogether
+  parent: SurgeryStepBase
+  name: Draw the edges of the incision together
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Hemostat
+    duration: 2
+    remove:
+    - type: ThroatRetracted
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+
+- type: entity
+  id: SurgeryStepSealThroat
+  parent: SurgeryStepBase
+  name: Seal the throat incision
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Cautery
+    duration: 2
+    remove:
+    - type: ThroatIncision
+    - type: ThroatBleedersClamped
+    - type: VocalCordsRepairIncision
+    - type: VocalCordsTuningIncision
+    - type: VocalCordsVoiceSelected
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/cautery.rsi
+    state: cautery
+
+- type: entity
+  id: SurgeryStepInsertTongue
+  parent: SurgeryStepInsertOrgan
+  name: Insert the tongue
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: SurgicalTongue
+    duration: 5
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/manipulation.rsi
+    state: insertion
+
+- type: entity
+  id: SurgeryStepAffixTongue
+  parent: SurgeryStepSealOrganWound
+  name: Seal the incision at the base of the tongue
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Cautery
+    duration: 2
+    remove:
+    - type: TongueIncision
+    - type: TongueBleedersClamped
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/cautery.rsi
+    state: cautery

@@ -9,6 +9,7 @@
       - torso
       organs:
         brain: OrganHumanBrain
+        tongue: OrganHumanTongue # LuaM: add a tongue slot for surgery
         eyes: OrganTajaranEyes # LuaM - OrganHumanEyes -> OrganTajaranEyes
     torso:
       part: TorsoHuman

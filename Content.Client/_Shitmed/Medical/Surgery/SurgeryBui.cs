@@ -268,7 +268,7 @@ public sealed partial class SurgeryBui : BoundUserInterface
         View(ViewType.Surgeries);
     }
 
-    private void RefreshUI()
+    internal void RefreshUI() // LuaM: also refresh when the client receives a selected surgical voice.
     {
         if (_window == null
             || !_window.IsOpen
