@@ -10,10 +10,11 @@ uniform highp float protostarCoreScale;
 highp float protostarCoreVisibility(highp vec2 p) {
     highp float projectedRadius = length(vec2(p.x, p.y * axialScale));
     highp float coreRadius = max(starRadius * protostarCoreScale, 0.001);
-#ifdef HAS_DFDX
-    highp float feather = max(fwidth(projectedRadius), coreRadius * 0.001);
-#else
     highp float feather = coreRadius * 0.006;
+#ifdef FRAGMENT_SHADER
+#ifdef HAS_DFDX
+    feather = max(fwidth(projectedRadius), coreRadius * 0.001);
+#endif
 #endif
     // Clip only at the actual sphere: the filaments continue beneath it without a gap.
     return smoothstep(coreRadius - feather, coreRadius, projectedRadius);
