@@ -2554,28 +2554,28 @@ entities:
     - type: Transform
       pos: 9.5,2.5
       parent: 1
-- proto: Akiplushie10
+- proto: PlushieSealMoth
   entities:
   - uid: 27
     components:
     - type: Transform
       pos: -11.685188,10.487504
       parent: 1
-- proto: Akiplushie16
+- proto: PlushieZakusik
   entities:
   - uid: 1828
     components:
     - type: Transform
       pos: -10.493403,0.7319789
       parent: 1
-- proto: Akiplushie20
+- proto: PlushieSealBee
   entities:
   - uid: 1826
     components:
     - type: Transform
       pos: -9.529107,1.5182323
       parent: 1
-- proto: Akiplushie6
+- proto: PlushieCrystal
   entities:
   - uid: 1827
     components:

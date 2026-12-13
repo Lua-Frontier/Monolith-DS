@@ -11,7 +11,7 @@
         Structural: 100
     armorPenetration: 0.4
     # LuaM-start: passes through people and walls up to reinforced ones, like the .357
-    penetrationThreshold: 495
+    penetrationThreshold: 105
     penetrateMobs: true
     penetrateMaxThickness: 5
     # LuaM-end

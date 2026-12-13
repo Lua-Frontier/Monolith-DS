@@ -93,6 +93,11 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Projectile
+    # LuaM-start
+    penetrationThreshold: 105
+    penetrateMobs: true
+    penetrateMaxThickness: 5
+    # LuaM-end
     damage:
       types:
         Piercing: 10

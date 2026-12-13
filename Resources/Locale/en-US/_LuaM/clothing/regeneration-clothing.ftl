@@ -1,1 +1,1 @@
-﻿regeneration-clothing-started = The heart of the suit starts closing your wounds!
+﻿regeneration-clothing-started = The heart of the suit injects you with ichor!

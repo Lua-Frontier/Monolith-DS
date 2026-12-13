@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "copyright": "Discord: ahirennui_oryp4ik",
+    "license": "Unknown",
+    "states": [
+        {
+            "name": "good_bedhead",
+            "directions": 4
+        }
+    ]
+}

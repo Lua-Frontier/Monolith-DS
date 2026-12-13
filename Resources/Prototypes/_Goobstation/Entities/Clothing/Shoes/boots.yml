@@ -16,6 +16,7 @@
   - type: NoSlip
   - type: Tag
     tags:
+    - SafetyDepositBlacklist # LuaM
     - WhitelistChameleon
   # LuaM: the own heavy step sound is removed, so it does not override the suit steps
   # - type: FootstepModifier

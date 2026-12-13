@@ -1363,63 +1363,63 @@ entities:
     - type: Transform
       parent: 1
       pos: 1.5,-11.5
-- proto: Akiplushie1
+- proto: PlushieSealWhite
   entities:
   - uid: 68
     components:
     - type: Transform
       parent: 1
       pos: -0.45854998,8.5719795
-- proto: Akiplushie11
+- proto: PlushieSealGreen
   entities:
   - uid: 69
     components:
     - type: Transform
       parent: 1
       pos: -1.4231477,-7.489513
-- proto: Akiplushie14
+- proto: PlushieSealEggplant
   entities:
   - uid: 70
     components:
     - type: Transform
       parent: 1
       pos: -3.4168591,-5.110521
-- proto: Akiplushie15
+- proto: PlushieSealBanana
   entities:
   - uid: 71
     components:
     - type: Transform
       parent: 1
       pos: -0.48580718,3.581365
-- proto: Akiplushie3
+- proto: PlushieSealBrown
   entities:
   - uid: 72
     components:
     - type: Transform
       parent: 1
       pos: 6.5862274,-2.3005614
-- proto: Akiplushie5
+- proto: PlushieSealOrange
   entities:
   - uid: 73
     components:
     - type: Transform
       parent: 1
       pos: 3.5809758,-8.204271
-- proto: Akiplushie7
+- proto: PlushieSealBlack
   entities:
   - uid: 74
     components:
     - type: Transform
       parent: 1
       pos: 2.54145,8.5719795
-- proto: Akiplushie8
+- proto: PlushieSealHellish
   entities:
   - uid: 75
     components:
     - type: Transform
       parent: 1
       pos: 9.508437,2.2029428
-- proto: Akiplushie9
+- proto: PlushieSealTurquoise
   entities:
   - uid: 76
     components:

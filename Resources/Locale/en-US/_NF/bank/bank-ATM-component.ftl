@@ -35,7 +35,7 @@ station-bank-assets-sold = Assets Sold
 station-bank-required = (Required)
 station-bank-other = Other
 
-station-bank-requires-reason = NT Requires transaction details
+station-bank-requires-reason = The bank requires transaction details
 station-bank-unauthorized = Unauthorized!
 bank-atm-menu-cash-error = ERR: INVALID
 

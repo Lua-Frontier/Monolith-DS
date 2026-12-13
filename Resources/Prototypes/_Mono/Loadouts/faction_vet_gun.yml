@@ -27,6 +27,8 @@
   # - ContractorSpecialWeapon101 # LuaM # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
   - ContractorSpecialGunIroh # LuaM
   - ContractorSpecialGunAK12 # LuaM
+  - ContractorSpecialGunSaiga # LuaM
+  - ContractorSpecialGunKedr # LuaM
 # TSF playtime weapons
 
 - type: loadout

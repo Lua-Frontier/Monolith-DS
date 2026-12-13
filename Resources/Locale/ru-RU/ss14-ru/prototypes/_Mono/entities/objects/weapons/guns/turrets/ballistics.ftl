@@ -1,6 +1,6 @@
 ent-BallisticTurretHeavyBase = тяжёлая баллистическая турель
     .desc = Мощно бронированная турель, ведущая шквальный огонь патронами 8x65мм СКР, разрывающими цели. Горе глупцу, что окажется перед ней.
-ent-WeaponTurretHeavyNanoTrasen = баллистическая турель NanoTrasen
+ent-WeaponTurretHeavyNanoTrasen = баллистическая турель времён NanoTrasen
     .desc = Мощно бронированная турель, ведущая шквальный огонь патронами 7,62×51 мм, разрывающими цели. Горе глупцу, что окажется перед ней.
     .suffix = NanoTrasen
 ent-WeaponTurretHeavyHostile = баллистическая турель

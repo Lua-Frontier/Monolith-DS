@@ -262,7 +262,7 @@
     dynamicPacks:
     - LuaMShipGunAssemblyCivilian # LuaM
     - NFMercenaryTechfabDeprecated
-    #- DynamicAmmoRecipePack
+    - DynamicAmmoRecipePack # LuaM
     # Mono start
     # - MonoTSFWeaponsDynamicMelee
     # # - MonoTSFWeaponsDynamicRanged
@@ -341,7 +341,7 @@
     dynamicPacks:
     - LuaMShipGunAssemblyCivilian # LuaM
     - NFHackedMercenaryTechfabDeprecated
-   # - DynamicAmmoRecipePack
+    - DynamicAmmoRecipePack # LuaM
     - SmartGun # Goobstation
     # Mono start
     - MonoTSFWeaponsDynamicMelee

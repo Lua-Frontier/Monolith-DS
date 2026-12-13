@@ -10,6 +10,7 @@
   - MachineGCSLowCircuitboard
   - MachineGCSMediumCircuitboard
   - MachineGCSHighCircuitboard
+  - MilitaryTechfabMachineCircuitboard # LuaM
   - AdvancedRadarConsoleCircuitboard
   # - ComputerIFFCircuitboard # LuaM: only VG and Syndicate ships have this console
   - MachineShieldMS100Circuitboard

@@ -1,7 +1,7 @@
 ent-AltarBase = алтарь
     .desc = Алтарь богов.
-ent-AltarNanotrasen = алтарь Nanotrasen
-    .desc = { ent-AltarBase.desc }
+ent-AltarNanotrasen = алтарь NanoTrasen
+    .desc = { ent-AltarBase.desc } На алтаре сохранился символ ныне не существующей корпорации NanoTrasen.
 ent-AltarChaos = алтарь хаоса
     .desc = { ent-AltarNanotrasen.desc }
 ent-AltarDruid = алтарь друидов

@@ -147,7 +147,7 @@
     sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: vizierbase
-    - state: id_vizier
+    - state: id_grand_vizier # LuaM
 
 - type: entity
   parent: PirateIDCard
@@ -160,7 +160,7 @@
     sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: vizierbase
-    - state: id_vizier
+    - state: id_ambassador # LuaM
 
 - type: entity
   parent: PirateIDCard
@@ -173,7 +173,7 @@
     sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: vizierbase
-    - state: id_vizier
+    - state: id_prince # LuaM
 
 - type: entity
   parent: PirateIDCard
@@ -181,12 +181,16 @@
   name: PDV tarkhan ID card
   components:
   - type: PresetIdCard
-    job: PirateCaptain
+    job: PDVTarkhan # LuaM
   - type: Sprite
     sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: vizierbase
-    - state: id_vizier
+    # LuaM-start
+    - sprite: _LuaM/Interface/Misc/job_icons_pdv.rsi
+      state: PDVTarkhan
+      offset: "-0.09375, 0.0625"
+    # LuaM-end
 
 - type: entity
   name: spasaka ID card
@@ -205,7 +209,7 @@
     sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
     layers:
     - state: base
-    - state: id_rakhshan
+    - state: id_spasaka # LuaM
   - type: Tag
     tags:
     - DoorBumpOpener

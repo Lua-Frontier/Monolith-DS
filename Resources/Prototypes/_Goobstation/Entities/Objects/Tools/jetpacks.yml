@@ -4,6 +4,12 @@
   name: futuristic jetpack
   description: Magnetically attached jetpack that holds extreme amount of gas. It is used as an oxygen cylinder.
   components:
+  # LuaM-start
+  - type: Tag
+    tags:
+    - GasTank
+    - SafetyDepositBlacklist
+  # LuaM-end
   - type: Item
     sprite: _Goobstation/Objects/Tanks/chronojet.rsi
   - type: Sprite

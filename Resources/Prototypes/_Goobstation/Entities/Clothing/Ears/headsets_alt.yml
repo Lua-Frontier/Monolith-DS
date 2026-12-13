@@ -4,6 +4,12 @@
   name: futuristic over-ear headset
   description: A headset from the future that can pick up most station frequencies.
   components:
+  # LuaM-start
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - SafetyDepositBlacklist
+  # LuaM-end
   - type: ContainerFill
     containers:
       key_slots:

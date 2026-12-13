@@ -21,8 +21,8 @@
 - type: entity
   parent: BaseFlag
   id: NTFlag
-  name: Nanotrasen flag
-  description: Glory to NT! Wait, they really made a flag for a corporation?
+  name: NanoTrasen flag # LuaM
+  description: The flag still reads “Glory to NanoTrasen!” It outlasted the corporation. # LuaM
   components:
   - type: Sprite
     state: NT_flag
@@ -31,7 +31,7 @@
   parent: BaseFlag
   id: SyndieFlag
   name: syndicate flag
-  description: Smells bloody. Death to NT!
+  description: Smells bloody. An old slogan reads “Death to NanoTrasen!” # LuaM
   components:
   - type: Sprite
     state: syndie_flag

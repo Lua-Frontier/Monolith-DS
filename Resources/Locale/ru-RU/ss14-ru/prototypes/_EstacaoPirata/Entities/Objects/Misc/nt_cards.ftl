@@ -1,6 +1,6 @@
 ent-CardBaseNanotrasen = карта
 ent-CardBoxNanotrasen = колода карт NanoTrasen
-    .desc = { ent-CardBoxBase.desc }
+    .desc = { ent-CardBoxBase.desc } На коробке сохранилась эмблема давно распавшейся корпорации NanoTrasen.
 ent-CardDeckNanotrasen = колода карт NanoTrasen
 ent-CardSc2OfClubsNanotrasen = { ent-CardBaseNanotrasen }
 ent-CardSc3OfClubsNanotrasen = { ent-CardBaseNanotrasen }

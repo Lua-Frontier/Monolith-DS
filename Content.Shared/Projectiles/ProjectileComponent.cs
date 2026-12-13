@@ -105,6 +105,11 @@ public sealed partial class ProjectileComponent : Component
     /// </summary>
     [DataField]
     public int? PenetrateMaxThickness;
+
+    // Server-only. Keep target IDs so multiple fixtures cannot consume extra hits.
+    public EntityUid? PiercedStructure;
+    public EntityUid? FirstPiercedMob;
+    public EntityUid? SecondPiercedMob;
     // LuaM-end
 
     /// <summary>

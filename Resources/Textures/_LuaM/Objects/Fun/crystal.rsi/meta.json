@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "license": "All-Rights-Reserved",
+  "copyright": "BlueStarwing, 2026",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon",
+      "directions": 1,
+      "delays": [
+        [
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "equipped-HELMET",
+      "directions": 4,
+      "delays": [
+        [
+          0.1
+        ],
+        [
+          0.1
+        ],
+        [
+          0.1
+        ],
+        [
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4,
+      "delays": [
+        [
+          0.1
+        ],
+        [
+          0.1
+        ],
+        [
+          0.1
+        ],
+        [
+          0.1
+        ]
+      ]
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4,
+      "delays": [
+        [
+          0.1
+        ],
+        [
+          0.1
+        ],
+        [
+          0.1
+        ],
+        [
+          0.1
+        ]
+      ]
+    }
+  ],
+  "license_note": "Proprietary assets. Redistribution, modification, or reuse on other servers without written permission is strictly prohibited."
+}

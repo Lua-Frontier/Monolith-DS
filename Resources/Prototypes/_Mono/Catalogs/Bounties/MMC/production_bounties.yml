@@ -232,7 +232,7 @@
     whitelist:
       tags:
       - ElectromagnetEconomy3
-  - name: mmc-bounty-name-armor-t4
+  - name: mmc-bounty-name-armor-t3 # LuaM
     amount: 10
     whitelist:
       tags:

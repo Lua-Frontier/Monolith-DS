@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+using Content.Shared.Silicons.Borgs.Components; // LuaM
 using System.Linq;
 using Content.Goobstation.Common.Weapons.Multishot;
 using Content.Goobstation.Shared.Weapons.MissChance;
@@ -181,9 +182,14 @@ public sealed partial class SharedMultishotSystem : EntitySystem
     /// </summary>
     private List<(EntityUid, GunComponent, MultishotComponent)> GetMultishotGuns(EntityUid entity)
     {
-        var handsItems = _handsSystem.EnumerateHeld(entity);
         var itemList = new List<(EntityUid, GunComponent, MultishotComponent)>();
 
+        // LuaM-start
+        if (HasComp<BorgChassisComponent>(entity))
+            return itemList;
+
+        var handsItems = _handsSystem.EnumerateHeld(entity);
+        // LuaM-end
         if (!handsItems.Any())
             return itemList;
 

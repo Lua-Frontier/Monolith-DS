@@ -29,9 +29,6 @@
       "name": "seal_deval"
     },
     {
-      "name": "Plushie_Crystal"
-    },
-    {
       "name": "Blue_Seal"
     },
     {
@@ -81,6 +78,150 @@
     },
     {
       "name": "seal_bread"
+    },
+    {
+      "name": "seal_white-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_white-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_leopard-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_leopard-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_brown-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_brown-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_cream-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_cream-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_orange-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_orange-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_black-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_black-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_deval-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_deval-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "Blue_Seal-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "Blue_Seal-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_agony-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_agony-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_green-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_green-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_pirate-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_pirate-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_ice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_ice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_eggplant-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_eggplant-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_banana-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_banana-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "Zakysik-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "Zakysik-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "Nauch_seal-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "Nauch_seal-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_Bee-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_Bee-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_bread-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_bread-inhand-right",
+      "directions": 4
     }
   ]
 }

@@ -89,7 +89,7 @@
 #TSF
 
 - type: entity
-  parent: BaseSecurityPDA
+  parent: BaseTSFPDA # LuaM
   id: TsfEngiPDA
   name: TSFMC engineer PDA
   description: A standard TSFMC personal computer.
@@ -100,12 +100,12 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-lifesupporttech
+        pda-engineer # LuaM
   - type: PdaBorderColor
     borderColor: "#edb015"
     accentHColor: "#ed2715"
   - type: Icon
-    state: pda-lifesupporttech
+    state: pda-engineer # LuaM
   - type: Geiger # Mono
     showExamine: true
     showControl: true
@@ -120,6 +120,15 @@
   components:
   - type: Pda
     id: TsfMarsocIDCard
+  # LuaM-start
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-marsoc
+  - type: Icon
+    state: pda-marsoc
+  # LuaM-end
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
     preinstalled:
@@ -178,6 +187,10 @@
   components:
   - type: Pda
     id: PDVRakhshanIDCard
+  # LuaM-start
+  - type: Icon
+    state: pda-rakhshan
+  # LuaM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
@@ -199,6 +212,10 @@
   components:
   - type: Pda
     id: PDVGrandVizierIDCard
+  # LuaM-start
+  - type: Icon
+    state: pda-grand-vizier
+  # LuaM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
@@ -230,11 +247,15 @@
   components:
   - type: Pda
     id: PDVAmbassadorIDCard
+  # LuaM-start
+  - type: Icon
+    state: pda-ambassador
+  # LuaM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-grand-vizier
+        pda-ambassador # LuaM
   - type: Geiger # Mono
     showExamine: true
     showControl: true
@@ -261,11 +282,15 @@
   components:
   - type: Pda
     id: PDVPrinceIDCard
+  # LuaM-start
+  - type: Icon
+    state: pda-prince
+  # LuaM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-grand-vizier
+        pda-prince # LuaM
   - type: Geiger # Mono
     showExamine: true
     showControl: true
@@ -292,6 +317,10 @@
   components:
   - type: Pda
     id: PDVTarkhanIDCard
+  # LuaM-start
+  - type: Icon
+    state: pda-tarkhan
+  # LuaM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
@@ -324,6 +353,10 @@
   components:
   - type: Pda
     id: PDVAsvaranIDCard
+  # LuaM-start
+  - type: Icon
+    state: pda-asvaran
+  # LuaM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
@@ -346,11 +379,15 @@
   components:
   - type: Pda
     id: PDVSpasakaIDCard
+  # LuaM-start
+  - type: Icon
+    state: pda-spasaka
+  # LuaM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-rakhshan
+        pda-spasaka # LuaM
   - type: Geiger # Mono
     showExamine: true
     showControl: true
@@ -367,6 +404,10 @@
   components:
   - type: Pda
     id: PDVDenasvarIDCard
+  # LuaM-start
+  - type: Icon
+    state: pda-denasvar
+  # LuaM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:

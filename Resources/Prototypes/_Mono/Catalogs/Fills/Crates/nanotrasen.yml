@@ -3,7 +3,7 @@
   parent: CrateNanotrasen
   suffix: Filled, Lootbox, T1
   name: wayward equipment crate
-  description: A white and blue crate embossed with the letters "NT". Ominous.
+  description: A white and blue crate once owned by the now-defunct NanoTrasen corporation. The letters "NT" are still visible. # LuaM
   components:
   - type: EntityTableContainerFill
     containers:
@@ -15,7 +15,7 @@
   parent: CrateNanotrasen
   suffix: Filled, Lootbox, T2
   name: wayward equipment crate
-  description: A white and blue crate embossed with the letters "NT". Ominous.
+  description: A white and blue crate once owned by the now-defunct NanoTrasen corporation. The letters "NT" are still visible. # LuaM
   components:
    - type: EntityTableContainerFill
      containers:
@@ -27,7 +27,7 @@
   parent: CrateNanotrasenDS
   suffix: Filled, Lootbox, T3
   name: wayward equipment crate
-  description: A white and blue crate embossed with the letters "NT". Ominous.
+  description: A white and blue crate once owned by the now-defunct NanoTrasen corporation. The letters "NT" are still visible. # LuaM
   components:
    - type: EntityTableContainerFill
      containers:

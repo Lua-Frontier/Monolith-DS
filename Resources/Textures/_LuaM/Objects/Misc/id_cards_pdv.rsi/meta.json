@@ -26,12 +26,24 @@
       "name": "id_vizier"
     },
     {
+      "name": "id_grand_vizier"
+    },
+    {
       "name": "default-inhand-left",
       "directions": 4
     },
     {
       "name": "default-inhand-right",
       "directions": 4
+    },
+    {
+      "name": "id_spasaka"
+    },
+    {
+      "name": "id_ambassador"
+    },
+    {
+      "name": "id_prince"
     }
   ]
 }

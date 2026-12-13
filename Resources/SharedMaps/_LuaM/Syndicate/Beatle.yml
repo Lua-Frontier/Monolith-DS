@@ -1234,7 +1234,7 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 8
-- proto: Akiplushie10
+- proto: PlushieSealMoth
   entities:
   - uid: 28
     components:

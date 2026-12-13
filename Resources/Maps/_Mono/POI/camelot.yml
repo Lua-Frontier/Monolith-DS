@@ -8594,14 +8594,14 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 88
-- proto: Akiplushie16
+- proto: PlushieZakusik
   entities:
   - uid: 11055
     components:
     - type: Transform
       pos: -25.661148,53.750164
       parent: 1
-- proto: Akiplushie6
+- proto: PlushieCrystal
   entities:
   - uid: 11054
     components:

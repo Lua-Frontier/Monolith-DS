@@ -692,7 +692,7 @@
   parent: [BaseStructureIndestructible, BaseComputerAiAccess] # Frontier: added BaseStructureIndestructible
   id: ComputerId
   name: ID card computer
-  description: Terminal for programming Nanotrasen employee ID cards to access parts of the station.
+  description: A terminal once used to program NanoTrasen employee ID cards to access parts of the station. # LuaM
   components:
   - type: IdCardConsole
     privilegedIdSlot:

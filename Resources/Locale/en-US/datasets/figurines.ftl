@@ -32,7 +32,7 @@ figurines-boxer-2 = We settle this in the ring, alright?
 figurines-boxer-3 = I. AM. THE. CHAMPION!!
 figurines-boxer-4 = Don't look at me, he was shot, not punched.
 
-figurines-captain-1 = Glory to NT!
+figurines-captain-1 = Glory to the station!
 figurines-captain-2 = How did I get hired? Yes.
 figurines-captain-3 = The nuclear disk is secure. Where? Somewhere.
 
