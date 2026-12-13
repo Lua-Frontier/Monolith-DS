@@ -28,7 +28,7 @@ public sealed partial class MoverController : SharedMoverController
     [Dependency] private ThrusterSystem _thruster = default!;
     [Dependency] private Content.Server._Lua.SpaceHazards.NebulaEnvironmentSystem _nebulaEnvironment = default!; // Lua
 
-    private Dictionary<EntityUid, (ShuttleComponent, List<(EntityUid, PilotComponent, InputMoverComponent, TransformComponent)>)> _shuttlePilots = new();
+    private readonly List<(EntityUid Shuttle, EntityUid Pilot)> _shuttlePilots = new(); // LuaM
 
     [Dependency] private EntityQuery<ActiveInputMoverComponent> _activeQuery = default!;
     [Dependency] private Content.Server._WG.Dormancy.WGDormancySystem _wgDormancy = default!; // WOLFGATE(Dormancy): skips movers at rest nobody is near
@@ -206,21 +206,19 @@ public sealed partial class MoverController : SharedMoverController
             if (IsPaused(uid) && !_ghostQuery.HasComp(uid)) // Frontier: Skip processing paused entities. Ghosts are excepted for mapping reasons
                 continue; // Frontier
 
-            // WOLFGATE(Dormancy) START: an NPC at rest with no input on planet ground no player is near has nothing to move
-            if (activeComp.RelayedFrom == null && moverComp.HeldMoveButtons == MoveButtons.None && _wgDormancy.MoverSleeps(uid))
-                continue;
-            // WOLFGATE END
-
-            // LuaM-start
+            // LuaM-start: check the cheap idle case before resolving the planet network.
             if (activeComp.RelayedFrom == null
                 && moverComp.HeldMoveButtons == MoveButtons.None
-                && (Timing.CurTick > moverComp.LastInputTick
-                    || (moverComp.CurTickWalkMovement == Vector2.Zero && moverComp.CurTickSprintMovement == Vector2.Zero))
-                && !_actorQuery.HasComp(uid)
                 && PhysicsQuery.TryComp(uid, out var idleBody)
                 && !idleBody.Awake)
             {
-                continue;
+                if ((Timing.CurTick > moverComp.LastInputTick
+                        || (moverComp.CurTickWalkMovement == Vector2.Zero && moverComp.CurTickSprintMovement == Vector2.Zero))
+                    && !_actorQuery.HasComp(uid))
+                    continue;
+
+                if (!_wgDormancy.IsActive(uid))
+                    continue;
             }
             // LuaM-end
 
@@ -239,7 +237,7 @@ public sealed partial class MoverController : SharedMoverController
             HandleMobMovement(ent, frameTime);
         }
 
-        HandleShuttlePilot(frameTime);
+        HandleShuttlePilot(); // LuaM
 
         HandleShuttleMovement(frameTime);
         return;
@@ -746,13 +744,13 @@ public sealed partial class MoverController : SharedMoverController
         }
     }
 
-    private void HandleShuttlePilot(float frameTime)
+    private void HandleShuttlePilot() // LuaM
     {
-        var newPilots = new Dictionary<EntityUid, (ShuttleComponent Shuttle, List<(EntityUid PilotUid, PilotComponent Pilot, InputMoverComponent Mover, TransformComponent ConsoleXform)>)>();
+        _shuttlePilots.Clear(); // LuaM
 
         // We just mark off their movement and the shuttle itself does its own movement
         var activePilotQuery = EntityQueryEnumerator<PilotComponent, InputMoverComponent>();
-        while (activePilotQuery.MoveNext(out var uid, out var pilot, out var mover))
+        while (activePilotQuery.MoveNext(out var uid, out var pilot, out _)) // LuaM
         {
             var consoleEnt = pilot.Console;
 
@@ -770,27 +768,14 @@ public sealed partial class MoverController : SharedMoverController
                 !shuttleComponent.Enabled)
                 continue;
 
-            if (!newPilots.TryGetValue(gridId.Value, out var pilots))
-            {
-                pilots = (shuttleComponent, new List<(EntityUid, PilotComponent, InputMoverComponent, TransformComponent)>());
-                newPilots[gridId.Value] = pilots;
-            }
-
-            pilots.Item2.Add((uid, pilot, mover, xform));
+            // LuaM-start: AddPilot only needs the pair. Keep the per-shuttle pilot order
+            // and finish enumerating before adding components.
+            _shuttlePilots.Add((gridId.Value, uid));
         }
 
-        _shuttlePilots = newPilots;
-
-
-        // Collate all of the linear / angular velocites for a shuttle
-        // then do the movement input once for it.
-        foreach (var (shuttleUid, (shuttle, pilots)) in _shuttlePilots)
-        {
-            foreach (var (pilotUid, _, _, _) in pilots)
-            {
-                AddPilot(shuttleUid, pilotUid);
-            }
-        }
+        foreach (var (shuttleUid, pilotUid) in _shuttlePilots)
+            AddPilot(shuttleUid, pilotUid);
+        // LuaM-end
     }
 
     /// <summary>

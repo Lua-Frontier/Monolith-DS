@@ -45,6 +45,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     public MapId? ShipyardMap { get; private set; }
     private float _shuttleIndex;
     private const float ShuttleSpawnBuffer = 1f;
+    [Dependency] private Robust.Shared.Profiling.ProfManager _shipyardProfiler = default!; // LuaM
     private ISawmill _sawmill = default!;
     private bool _enabled;
     private float _baseSaleRate;
@@ -155,7 +156,9 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return false;
         }
 
-        var price = _pricing.AppraiseGrid(shuttleGrid, null);
+        double price;
+        using (_shipyardProfiler.Group("Shipyard: appraisal"))
+            price = _pricing.AppraiseGrid(shuttleGrid, null);
         var targetGrid = _station.GetLargestGrid((stationUid, stationData));
 
         if (targetGrid == null) //how are we even here with no station grid
@@ -169,7 +172,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         var ev = new ShipBoughtEvent();
         RaiseLocalEvent(shuttleGrid, ev);
         //can do TryFTLDock later instead if we need to keep the shipyard map paused
-        _shuttle.TryFTLDock(shuttleGrid, shuttleComponent, targetGrid.Value);
+        using (_shipyardProfiler.Group("Shipyard: dock"))
+            _shuttle.TryFTLDock(shuttleGrid, shuttleComponent, targetGrid.Value);
         shuttleEntityUid = shuttleGrid;
         return true;
     }
@@ -187,6 +191,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (ShipyardMap == null)
             return false;
 
+        using var load = _shipyardProfiler.Group("Shipyard: load grid"); // LuaM
         if (!_mapLoader.TryLoadGrid(ShipyardMap.Value, shuttlePath, out var grid, offset: new Vector2(500f + _shuttleIndex, 1f)))
         {
             _sawmill.Error($"Unable to spawn shuttle {shuttlePath}");

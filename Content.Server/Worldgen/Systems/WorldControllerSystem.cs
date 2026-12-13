@@ -221,6 +221,13 @@ public sealed partial class WorldControllerSystem : EntitySystem
         }
     }
 
+    // LuaM-start: locality checks must not spawn a nullspace entity or roll a biome.
+    public static bool TryGetChunk(WorldControllerComponent controller, Vector2i coordinates, out EntityUid chunk)
+    {
+        return controller.Chunks.TryGetValue(coordinates, out chunk);
+    }
+    // LuaM-end
+
     /// <summary>
     ///     Attempts to get a chunk, creating it if it doesn't exist.
     /// </summary>

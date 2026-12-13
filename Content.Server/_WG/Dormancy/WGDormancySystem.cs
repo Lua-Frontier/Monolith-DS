@@ -9,7 +9,6 @@ using Content.Shared._WG.Planets;
 using Content.Shared._LuaM.CCVar; // LuaM
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
-using Robust.Shared.Physics.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -57,7 +56,6 @@ public sealed partial class WGDormancySystem : EntitySystem
     private EntityQuery<TransformComponent> _xformQuery;
     private EntityQuery<OrganComponent> _organQuery;
     private EntityQuery<MindContainerComponent> _mindQuery;
-    private EntityQuery<PhysicsComponent> _physicsQuery;
 
     public override void Initialize()
     {
@@ -69,7 +67,6 @@ public sealed partial class WGDormancySystem : EntitySystem
         _xformQuery = GetEntityQuery<TransformComponent>();
         _organQuery = GetEntityQuery<OrganComponent>();
         _mindQuery = GetEntityQuery<MindContainerComponent>();
-        _physicsQuery = GetEntityQuery<PhysicsComponent>();
         _ftlQuery = GetEntityQuery<FTLComponent>();
 
         Subs.CVar(_cfg, LuaMCVars.OffPlanetDormancy /* LuaM: WolfmedCVars */, value => _offPlanetDormancy = value, true);
@@ -149,11 +146,7 @@ public sealed partial class WGDormancySystem : EntitySystem
         return !_mobState.IsCritical(uid) && !(TryComp<Content.Server.Body.Components.BloodstreamComponent>(uid, out var blood) && blood.BleedAmount > 0f) /* LuaM: Wolfmed bleed rate */;
     }
 
-    /// <summary>Whether a mover's body is at rest on planet ground no player is near, so its movement needs no handling.</summary>
-    public bool MoverSleeps(EntityUid uid)
-    {
-        return _physicsQuery.TryComp(uid, out var body) && !body.Awake && !IsActive(uid);
-    }
+    // LuaM: MoverController checks the existing physics query before calling IsActive.
 
     /// <summary>Whether any player is anywhere on the planet a map belongs to; true off-planet.</summary>
     public bool IsMapActive(EntityUid map)
