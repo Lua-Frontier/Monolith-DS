@@ -5,6 +5,8 @@
 light_mode unshaded;
 
 #include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
+// LuaM: distance filtering for rotating dust.
+#include "/Textures/_LuaM/Shaders/orbital_dust.swsl"
 #include "/Textures/_FarHorizons/Shaders/StarSystem/planet_rings.swsl"
 const highp float g_MinVariance = 0.0;
 #include "/Shaders/Internal/shadow_cast_shared.swsl"
@@ -132,6 +134,7 @@ void fragment() {
     highp vec2 plane = projected.xy / radius;
     highp float nearSide = 1.0 - smoothstep(-1.45, 1.45, plane.y);
     highp float orbit = length(plane);
+    highp float footprint = dustFootprint(plane);
     highp float shoulder = exp(-3.2 * (x - 1.48) * (x - 1.48));
     highp float fade = 1.0 - smoothstep(1.55, effectRadius, r);
     if (orbit > 1.10 && orbit < 4.65) {
@@ -147,6 +150,15 @@ void fragment() {
         highp vec3 gas = mix(dust * 0.32, pearl, clamp(hot, 0.0, 1.0));
         highp float energy = (0.32 + threads) * (0.64 + 0.36 * nearSide + 0.26 * shoulder);
         composite = compositeOver(composite, vec4(gas * energy, density * exposed * fade));
+
+        // Proteus dust: 100 world units at specksScale 2.5, normalized to this disk.
+        highp float turn = TIME * rotationSpeed;
+        highp vec2 axis = vec2(cos(turn), sin(turn));
+        highp vec2 rotating = vec2(dot(plane, axis), dot(plane, vec2(-axis.y, axis.x)));
+        highp float specks = orbitalSpecks(rotating, 250.0 / 4.65, footprint);
+        highp float belt = clamp((orbit - 1.10) / 3.55, 0.0, 1.0);
+        highp float feather = pow(max(0.0, sin(belt * 3.14159265)), 0.6);
+        composite = compositeOver(composite, vec4(pearl, specks * feather * exposed * fade));
     }
 
     COLOR = composite;

@@ -43,7 +43,19 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private long _tickEnd;
     private long _frameStart;
     private TimeSpan _tickInput;
-    private TimeSpan _lastFrame;
+    // LuaM-start
+    private TimeSpan _lastFrame = TimeSpan.MinValue;
+    private TimeSpan _pendingInput;
+    private long? _logEnd;
+    private Samples _summaryLone;
+    private Samples _summaryParse;
+    private static readonly string[] MapPhases =
+    [
+        "Bluespace read file", "Bluespace prepare grid", "Bluespace load grid", "Map load: read", "Map load: process",
+        "Map load: create", "Map load: merge", "Map load: set id", "Map load: transform",
+        "Map load: start", "Map load: merged MapInit", "Map load: staged MapInit", "Map load: immediate MapInit"
+    ];
+    // LuaM-end
     private long _logStart;
     private TimeSpan _pauseStart;
     private int _gen0;
@@ -54,6 +66,26 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private TimeSpan _summaryPeriod;
     private TimeSpan _summaryStart;
     private int _summaryTicks;
+    // LuaM-start
+    private double _summaryInputMs;
+    private double _summaryEngineMs;
+    private int _summaryOverflows;
+    private static readonly string[] EnginePhases =
+    [
+        "Server timers", "Server tasks", "Systems", "Events", "QueueDel", "ComponentCull", "Server state"
+    ];
+    private static readonly string[] PvsPhases =
+    [
+        "PVS sync", "PVS sessions", "PVS evict", "PVS prepare", "PVS visible", "PVS chunks",
+        "PVS serialize", "PVS enqueue", "PVS send", "PVS finish", "PVS leave"
+    ];
+    private static readonly string[] PhysicsPhases =
+    [
+        "PhysicsSystem", "PreSolve", "MoverController", "Mover mobs", "Mover pilots", "Mover shuttles",
+        "TileFrictionController", "Broadphase", "Collide", "Generate Manifolds", "Solve", "Build Islands",
+        "Solve Islands", "PostSolve"
+    ];
+    // LuaM-end
     private double _summaryBusy;
     private double _summaryMaxBusy;
     private int _summaryOverBudget;
@@ -108,24 +140,24 @@ public sealed partial class SlowTickReportSystem : EntitySystem
             return;
         }
 
+        // LuaM-start
         var now = Stopwatch.GetTimestamp();
+        CaptureInput();
         if (_started)
         {
-            var total = Stopwatch.GetElapsedTime(_tickStart, now);
+            var busy = _tickInput + Stopwatch.GetElapsedTime(_tickStart, _frameStart > _tickEnd ? _frameStart : now);
             if (_summaryPeriod > TimeSpan.Zero)
-                AddToSummary(now);
-            if (total.TotalSeconds >= _thresholdSeconds)
-                Report(now, total);
+                AddToSummary(busy);
+            if (busy.TotalSeconds >= _thresholdSeconds)
+                Report(busy);
         }
 
-        // -- Input (пакеты, подключения, консоль) идёт в начале кадра до тика: считаем его частью этого тика
-        var frame = _timing.FrameStartTime;
-        _tickInput = frame != _lastFrame ? _timing.RealTime - frame : TimeSpan.Zero;
-        _lastFrame = frame;
-
+        _tickInput = _pendingInput;
+        _pendingInput = TimeSpan.Zero;
+        _logEnd = null;
+        // LuaM-end
         _started = true;
-        _tickStart = now;
-        _tickEnd = now;
+        _tickStart = _tickEnd = Stopwatch.GetTimestamp(); // LuaM
         _frameStart = 0;
         _logStart = _prof.Buffer.LogWriteOffset;
         _pauseStart = GC.GetTotalPauseDuration();
@@ -140,27 +172,65 @@ public sealed partial class SlowTickReportSystem : EntitySystem
             _tickEnd = Stopwatch.GetTimestamp();
     }
 
-    public void FramePreEngine()
+    // LuaM-start
+    // Input runs once per frame, even when there are zero or multiple simulation ticks.
+    private void CaptureInput()
     {
-        if (!_started)
+        var frame = _timing.FrameStartTime;
+        if (_lastFrame == frame)
             return;
 
-        if (_timing.Paused)
+        _lastFrame = frame;
+        if (_prof.IsEnabled && _prof.GetStringIdx("Input") is { } input)
+        {
+            var buffer = _prof.Buffer;
+            var start = Math.Max(0, buffer.LogWriteOffset - buffer.LogBuffer.LongLength);
+            var marker = _prof.GetStringIdx("Start Frame");
+            for (var i = buffer.LogWriteOffset - 1; i >= start; i--)
+            {
+                ref var log = ref buffer.Log(i);
+                if (log.Type == ProfLogType.Value && log.Value.StringId == marker)
+                    break;
+                if (log.Type != ProfLogType.GroupEnd || log.GroupEnd.StringId != input
+                    || log.GroupEnd.Value.Type != ProfValueType.TimeAllocSample)
+                    continue;
+
+                _pendingInput += TimeSpan.FromSeconds(log.GroupEnd.Value.TimeAllocSample.Time);
+                return;
+            }
+        }
+
+        // Without profiling, estimate before formatting any reports.
+        _pendingInput += _timing.RealTime - frame;
+    }
+
+    public void FramePreEngine()
+    {
+        if (_timing.Paused || _thresholdSeconds <= 0)
         {
             _started = false;
+            _pendingInput = TimeSpan.Zero;
             return;
         }
 
-        if (_frameStart == 0)
+        CaptureInput();
+        if (_started && _frameStart == 0)
+        {
             _frameStart = Stopwatch.GetTimestamp();
+            _logEnd = _prof.Buffer.LogWriteOffset;
+        }
     }
+    // LuaM-end
 
     private void ResetSummary()
     {
         _summaryTotals.Clear();
+        _summaryLone = _summaryParse = default; // LuaM
         _summaryStart = _timing.RealTime;
         _summaryTicks = 0;
         _summaryBusy = 0;
+        _summaryInputMs = _summaryEngineMs = 0; // LuaM
+        _summaryOverflows = 0; // LuaM
         _summaryMaxBusy = 0;
         _summaryOverBudget = 0;
         _summaryAllocStart = GC.GetTotalAllocatedBytes();
@@ -177,15 +247,14 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     /// Busy time of the finished tick: the input processed before it, the tick itself and the game state sent after it,
     /// without the idle wait for the next tick.
     /// </summary>
-    private void AddToSummary(long now)
+    private void AddToSummary(TimeSpan busy) // LuaM
     {
-        var busy = _tickInput + (_frameStart > _tickEnd
-            ? Stopwatch.GetElapsedTime(_tickStart, _frameStart)
-            : Stopwatch.GetElapsedTime(_tickStart, now));
         var ms = busy.TotalMilliseconds;
 
         _summaryTicks++;
         _summaryBusy += ms;
+        _summaryInputMs += _tickInput.TotalMilliseconds; // LuaM
+        _summaryEngineMs += Stopwatch.GetElapsedTime(_tickStart, _tickEnd).TotalMilliseconds; // LuaM
         _summaryMaxBusy = Math.Max(_summaryMaxBusy, ms);
         if (busy > _timing.TickPeriod)
             _summaryOverBudget++;
@@ -193,8 +262,12 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         if (_prof.IsEnabled)
         {
             var buffer = _prof.Buffer;
-            var end = buffer.LogWriteOffset;
-            Accumulate(_summaryTotals, Math.Max(_logStart, end - buffer.LogBuffer.LongLength), end);
+            // LuaM-start
+            var start = Math.Max(_logStart, buffer.LogWriteOffset - buffer.LogBuffer.LongLength);
+            if (start > _logStart)
+                _summaryOverflows++;
+            Accumulate(_summaryTotals, start, _logEnd ?? buffer.LogWriteOffset, ref _summaryLone, ref _summaryParse);
+            // LuaM-end
         }
 
         if (_timing.RealTime - _summaryStart < _summaryPeriod)
@@ -209,11 +282,28 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _sb.Append($", GC pause {pause.TotalMilliseconds:F0} ms gen0/1/2 +{GC.CollectionCount(0) - _summaryGen0}/+{GC.CollectionCount(1) - _summaryGen1}/+{GC.CollectionCount(2) - _summaryGen2}");
         _sb.Append($", heap {GC.GetTotalMemory(false) / (1024 * 1024)} MB, {EntityManager.EntityCount} entities, {_players.PlayerCount} players");
 
+<<<<<<< Updated upstream
         _sb.Append($", process alloc {(GC.GetTotalAllocatedBytes() - _summaryAllocStart) / (1024 * 1024)} MiB");
         if (_missingChunkProbes > 0)
             _sb.Append($", locality misses {_missingChunkProbes}");
         if (_physicsSteps > 0)
             _sb.Append($", lone bodies {(double) _loneBodies / _physicsSteps:F1}/substep");
+=======
+        // LuaM-start
+        var seconds = (_timing.RealTime - _summaryStart).TotalSeconds;
+        _sb.Append($", {ticks / seconds:F2} TPS");
+        var afterMs = _summaryBusy - _summaryInputMs - _summaryEngineMs;
+        _sb.Append($"\n  busy ms/tick: input {_summaryInputMs / ticks:F2}, engine {_summaryEngineMs / ticks:F2}, after {afterMs / ticks:F2}");
+        if (_summaryOverflows > 0)
+            _sb.Append($", incomplete profiles {_summaryOverflows}");
+        if (_summaryOverflows == 0 && _prof.GetStringIdx("Systems") is { } idSystems
+            && _summaryTotals.TryGetValue(idSystems, out var systems) && systems.Count == ticks)
+            _sb.Append($", engine outside Systems {(_summaryEngineMs - systems.Time * 1000) / ticks:F2}");
+        AppendPhases(_summaryTotals, ticks);
+        AppendSamples(_summaryLone, _summaryParse);
+        AppendPhysics();
+        // LuaM-end
+>>>>>>> Stashed changes
 
         _sorted.Clear();
         _sorted.AddRange(_summaryTotals);
@@ -231,27 +321,17 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         ResetSummary();
     }
 
-    private void Report(long now, TimeSpan total)
+    // LuaM-start
+    private void Report(TimeSpan total)
     {
         var systems = Stopwatch.GetElapsedTime(_tickStart, _tickEnd);
-        TimeSpan state;
-        TimeSpan rest;
-        if (_frameStart > _tickEnd)
-        {
-            state = Stopwatch.GetElapsedTime(_tickEnd, _frameStart);
-            rest = Stopwatch.GetElapsedTime(_frameStart, now);
-        }
-        else
-        {
-            state = Stopwatch.GetElapsedTime(_tickEnd, now);
-            rest = TimeSpan.Zero;
-        }
-
+        var state = total - systems - _tickInput;
+        // LuaM-end
         var pause = GC.GetTotalPauseDuration() - _pauseStart;
 
         _sb.Clear();
         _sb.Append($"Slow tick {_timing.CurTick.Value - 1}: {total.TotalMilliseconds:F0} ms");
-        _sb.Append($" (tick {systems.TotalMilliseconds:F0}, after tick {state.TotalMilliseconds:F0}, next frame {rest.TotalMilliseconds:F0})");
+        _sb.Append($" (tick {systems.TotalMilliseconds:F0}, after tick {state.TotalMilliseconds:F0}, input {_tickInput.TotalMilliseconds:F0})");
         _sb.Append($", GC pause {pause.TotalMilliseconds:F0} ms");
         _sb.Append($" gen0/1/2 +{GC.CollectionCount(0) - _gen0}/+{GC.CollectionCount(1) - _gen1}/+{GC.CollectionCount(2) - _gen2}");
         _sb.Append($", heap {GC.GetTotalMemory(false) / (1024 * 1024)} MB");
@@ -262,6 +342,34 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         Log.Warning(_sb.ToString());
     }
 
+    // LuaM-start
+    private void AppendPhases(Dictionary<int, Entry> totals, int ticks)
+    {
+        if (totals.Count == 0)
+            return;
+
+        AppendGroup("engine", EnginePhases);
+        AppendGroup("PVS", PvsPhases);
+        AppendGroup("physics", PhysicsPhases);
+        AppendGroup("maps", MapPhases);
+
+        void AppendGroup(string label, string[] names)
+        {
+            var first = true;
+            foreach (var name in names)
+            {
+                if (_prof.GetStringIdx(name) is not { } id || !totals.TryGetValue(id, out var entry))
+                    continue;
+
+                if (first)
+                    _sb.Append($"\n  {label} inclusive ms/tick:");
+                first = false;
+                _sb.Append($" {name}={entry.Time * 1000 / ticks:F2}");
+            }
+        }
+    }
+    // LuaM-end
+
     private void AppendPhysics()
     {
         _awakeByParent.Clear();
@@ -269,13 +377,35 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         var weld = 0;
         var distance = 0;
         var otherJoints = 0;
-        foreach (var (uid, _, xform) in _physics.AwakeBodies)
+        // LuaM-start
+        var candidates = 0;
+        var contactEnds = 0;
+        var maxContacts = 0;
+        var busiest = EntityUid.Invalid;
+        foreach (var (uid, body, xform) in _physics.AwakeBodies)
         {
-            var parent = xform.GridUid ?? xform.MapUid ?? EntityUid.Invalid;
-            CollectionsMarshal.GetValueRefOrAddDefault(_awakeByParent, parent, out _)++;
+            if (!TryComp(uid, out MetaDataComponent? meta))
+                continue;
 
-            if (MetaData(uid).EntityPaused)
+            if (meta.EntityPaused)
                 paused++;
+
+            // Same initial eligibility as BuildIslands. Contact counts are endpoints, not unique pairs.
+            if (xform.MapUid != null && (!meta.EntityPaused || body.IgnorePaused)
+                && body.CanCollide && body.BodyType != BodyType.Static)
+            {
+                candidates++;
+                contactEnds += body.ContactCount;
+                if (body.ContactCount > maxContacts)
+                {
+                    maxContacts = body.ContactCount;
+                    busiest = uid;
+                }
+
+                var parent = xform.GridUid ?? xform.MapUid.Value;
+                CollectionsMarshal.GetValueRefOrAddDefault(_awakeByParent, parent, out _)++;
+            }
+            // LuaM-end
 
             if (!TryComp<JointComponent>(uid, out var joints))
                 continue;
@@ -298,6 +428,12 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         }
 
         _sb.Append($"\n  awake bodies {_physics.AwakeBodies.Count} (paused {paused}, joints weld {weld} distance {distance} other {otherJoints})");
+        // LuaM-start
+        _sb.Append($", snapshot: island candidates {candidates}, contact ends {contactEnds}");
+        if (maxContacts > 0)
+            _sb.Append($", max {maxContacts} on {ToPrettyString(busiest)}");
+        _sb.Append(", candidates by parent");
+        // LuaM-end
         _awakeSorted.Clear();
         _awakeSorted.AddRange(_awakeByParent);
         _awakeSorted.Sort((a, b) => b.Value.CompareTo(a.Value));
@@ -310,22 +446,27 @@ public sealed partial class SlowTickReportSystem : EntitySystem
 
     private void AppendProfile()
     {
-        if (!_prof.IsEnabled || _top <= 0)
+        if (!_prof.IsEnabled) // LuaM
             return;
 
         var buffer = _prof.Buffer;
-        var end = buffer.LogWriteOffset;
-        var start = Math.Max(_logStart, end - buffer.LogBuffer.LongLength);
+        // LuaM-start
+        var end = _logEnd ?? buffer.LogWriteOffset;
+        var start = Math.Max(_logStart, buffer.LogWriteOffset - buffer.LogBuffer.LongLength);
+        Samples lone = default, parse = default;
 
         _totals.Clear();
-        Accumulate(_totals, start, end);
+        Accumulate(_totals, start, end, ref lone, ref parse);
+        AppendSamples(lone, parse);
+        // LuaM-end
+        AppendPhases(_totals, 1); // LuaM
 
         _sorted.Clear();
         _sorted.AddRange(_totals);
         _sorted.Sort((a, b) => b.Value.Time.CompareTo(a.Value.Time));
 
         if (start > _logStart)
-            _sb.Append($"\n  profiler buffer overflowed, only the last {end - start} entries; raise prof.buffer_size");
+            _sb.Append($"\n  profiler buffer overflowed, only the last {Math.Max(0, end - start)} entries; raise prof.buffer_size");
 
         for (var i = 0; i < _sorted.Count && i < _top; i++)
         {
@@ -339,8 +480,34 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         }
     }
 
-    private void Accumulate(Dictionary<int, Entry> totals, long start, long end)
+    // LuaM-start
+    private struct Samples
     {
+        public long Sum;
+        public long Max;
+        public int Count;
+
+        public void Add(long value)
+        {
+            Count++;
+            Sum += value;
+            Max = Math.Max(Max, value);
+        }
+    }
+
+    private void AppendSamples(Samples lone, Samples parse)
+    {
+        if (lone.Count > 0)
+            _sb.Append($"\n  Lone island bodies: avg {(double) lone.Sum / lone.Count:F1}, max {lone.Max}, substeps {lone.Count}");
+        if (parse.Count > 0)
+            _sb.Append($"\n  Bluespace background YAML: {parse.Count} files, avg {parse.Sum / 1000d / parse.Count:F2} ms, max {parse.Max / 1000d:F2} ms (outside tick)");
+    }
+
+    private void Accumulate(Dictionary<int, Entry> totals, long start, long end, ref Samples lone, ref Samples parse)
+    {
+        var loneId = _prof.GetStringIdx("Lone island bodies");
+        var parseId = _prof.GetStringIdx("Bluespace parse us");
+        // LuaM-end
         var buffer = _prof.Buffer;
         for (var i = start; i < end; i++)
         {
@@ -361,6 +528,12 @@ public sealed partial class SlowTickReportSystem : EntitySystem
                     continue;
             }
 
+            // LuaM-start
+            if (value.Type == ProfValueType.Int32 && id == loneId)
+                lone.Add(value.Int32);
+            else if (value.Type == ProfValueType.Int64 && id == parseId)
+                parse.Add(value.Int64);
+            // LuaM-end
             if (value.Type != ProfValueType.TimeAllocSample)
             {
                 if (value.Type == ProfValueType.Int32 && ReferenceEquals(totals, _summaryTotals))

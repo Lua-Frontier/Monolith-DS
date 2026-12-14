@@ -33,6 +33,7 @@ public sealed partial class CEZLevelsSystem
     private TimeSpan _nextZLevelViewerUpdate = TimeSpan.Zero;
 
     private readonly HashSet<EntityUid> _dirtyViewers = new();
+    private bool _refreshAllViewers; // LuaM
 
     private void InitView()
     {
@@ -84,17 +85,24 @@ public sealed partial class CEZLevelsSystem
         return Math.Max(zoom.X, zoom.Y);
     }
 
+    // LuaM-start
     private void QueueAllViewerUpdates()
     {
-        var query = AllEntityQuery<CEZLevelViewerComponent>();
-        while (query.MoveNext(out var uid, out _))
-        {
-            _dirtyViewers.Add(uid);
-        }
+        _refreshAllViewers = true;
     }
 
     private void UpdateDirtyViewers()
     {
+        // A convoy can create and retire several transit maps before one view update.
+        if (_refreshAllViewers)
+        {
+            _refreshAllViewers = false;
+            var query = AllEntityQuery<CEZLevelViewerComponent>();
+            while (query.MoveNext(out var uid, out _))
+                _dirtyViewers.Add(uid);
+        }
+        // LuaM-end
+
         if (_dirtyViewers.Count == 0)
             return;
 
@@ -147,20 +155,35 @@ public sealed partial class CEZLevelsSystem
     private void UpdateViewer(Entity<CEZLevelViewerComponent> ent)
     {
         var eyes = ent.Comp.Eyes;
-        foreach (var eye in ent.Comp.Eyes)
-        {
-            QueueDel(eye);
-        }
-        eyes.Clear();
-
-        if (!TryComp<ActorComponent>(ent, out var actor))
-            return;
-
+        // LuaM-start
         var xform = Transform(ent);
         var map = xform.MapUid;
-
-        if (map is null)
+        if (map is null || !TryComp<ActorComponent>(ent, out var actor))
+        {
+            foreach (var eye in eyes)
+                QueueDel(eye);
+            eyes.Clear();
             return;
+        }
+
+        Dictionary<EntityUid, EntityUid>? previous = null;
+        if (eyes.Count > 0)
+        {
+            previous = new(eyes.Count);
+            foreach (var eye in eyes)
+            {
+                if (TerminatingOrDeleted(eye) || EntityManager.IsQueuedForDeletion(eye))
+                    continue;
+
+                if (!actor.PlayerSession.ViewSubscriptions.Contains(eye)
+                    || Transform(eye).MapUid is not { } parent
+                    || Transform(eye).ParentUid != parent
+                    || !previous.TryAdd(parent, eye))
+                    QueueDel(eye);
+            }
+            eyes.Clear();
+        }
+        // LuaM-end
 
         var globalPos = _transform.GetWorldPosition(xform);
         var pvsScale = TryComp<EyeComponent>(ent, out var srcEye)
@@ -177,7 +200,7 @@ public sealed partial class CEZLevelsSystem
             if (!TryMapOffset(map.Value, -i, out var mapUidBelow))
                 break;
 
-            SpawnViewerEye(eyes, actor, map.Value, mapUidBelow, globalPos, pvsScale);
+            EnsureViewerEye(previous, eyes, actor, map.Value, mapUidBelow, globalPos, pvsScale);
             coveredMaps.Add(mapUidBelow);
             wgAbove = mapUidBelow; // WOLFGATE(Caverns): track the level above the next eye.
         }
@@ -185,7 +208,7 @@ public sealed partial class CEZLevelsSystem
         // We constantly load the upper z-level for the client so that you can quickly look up and climb stairs without PVS lag.
         if (TryMapUp(map.Value, out var aboveMapUid))
         {
-            SpawnViewerEye(eyes, actor, map.Value, aboveMapUid, globalPos, pvsScale);
+            EnsureViewerEye(previous, eyes, actor, map.Value, aboveMapUid, globalPos, pvsScale);
             coveredMaps.Add(aboveMapUid);
         }
 
@@ -202,13 +225,30 @@ public sealed partial class CEZLevelsSystem
             if (transitComp.LowerMap is { } transitLower && coveredMaps.Contains(transitLower) ||
                 transitComp.UpperMap is { } transitUpper && coveredMaps.Contains(transitUpper))
             {
-                SpawnViewerEye(eyes, actor, map.Value, transitUid, globalPos, pvsScale);
+                EnsureViewerEye(previous, eyes, actor, map.Value, transitUid, globalPos, pvsScale);
             }
+        }
+
+        // LuaM-start
+        if (previous != null)
+        {
+            foreach (var stale in previous.Values)
+                QueueDel(stale);
         }
     }
 
-    private void SpawnViewerEye(HashSet<EntityUid> eyes, ActorComponent actor, EntityUid viewerMap, EntityUid targetMap, Vector2 globalPos, float pvsScale)
+    private void EnsureViewerEye(Dictionary<EntityUid, EntityUid>? previous, HashSet<EntityUid> eyes,
+        ActorComponent actor, EntityUid viewerMap, EntityUid targetMap, Vector2 globalPos, float pvsScale)
     {
+        if (previous != null && previous.Remove(targetMap, out var existing))
+        {
+            _transform.SetWorldPosition(existing, globalPos);
+            _eyeSystem.SetPvsScale(existing, GetZEyePvsScale(viewerMap, targetMap, pvsScale));
+            eyes.Add(existing);
+            return;
+        }
+        // LuaM-end
+
         var newEye = SpawnAtPosition(_zEyeProto, new EntityCoordinates(targetMap, globalPos));
 
         Transform(newEye).GridTraversal = false;

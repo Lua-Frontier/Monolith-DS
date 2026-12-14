@@ -24,11 +24,19 @@ public sealed partial class MoverController : SharedMoverController
         "physics_active_mover_count",
         "Amount of ActiveInputMovers being processed by MoverController");
 
+    [Dependency] private Robust.Shared.Profiling.ProfManager _tickProfiler = default!; // LuaM
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ThrusterSystem _thruster = default!;
     [Dependency] private Content.Server._Lua.SpaceHazards.NebulaEnvironmentSystem _nebulaEnvironment = default!; // Lua
 
+<<<<<<< Updated upstream
     private readonly List<(EntityUid Shuttle, EntityUid Pilot)> _shuttlePilots = new(); // LuaM
+=======
+    // LuaM-start
+    private readonly Dictionary<EntityUid, List<EntityUid>> _shuttlePilots = new();
+    private readonly Stack<List<EntityUid>> _pilotLists = new();
+    // LuaM-end
+>>>>>>> Stashed changes
 
     [Dependency] private EntityQuery<ActiveInputMoverComponent> _activeQuery = default!;
     [Dependency] private Content.Server._WG.Dormancy.WGDormancySystem _wgDormancy = default!; // WOLFGATE(Dormancy): skips movers at rest nobody is near
@@ -232,14 +240,23 @@ public sealed partial class MoverController : SharedMoverController
 
         ActiveMoverGauge.Set(_moversToUpdate.Count);
 
-        foreach (var ent in _moversToUpdate)
+        // LuaM-start
+        using (_tickProfiler.Group("Mover mobs"))
         {
-            HandleMobMovement(ent, frameTime);
+            foreach (var ent in _moversToUpdate)
+                HandleMobMovement(ent, frameTime);
         }
 
+<<<<<<< Updated upstream
         HandleShuttlePilot(); // LuaM
+=======
+        using (_tickProfiler.Group("Mover pilots"))
+            HandleShuttlePilot(frameTime);
+>>>>>>> Stashed changes
 
-        HandleShuttleMovement(frameTime);
+        using (_tickProfiler.Group("Mover shuttles"))
+            HandleShuttleMovement(frameTime);
+        // LuaM-end
         return;
 
         // When we insert a chain of relay sources we have to flip its ordering
@@ -746,7 +763,18 @@ public sealed partial class MoverController : SharedMoverController
 
     private void HandleShuttlePilot() // LuaM
     {
+<<<<<<< Updated upstream
         _shuttlePilots.Clear(); // LuaM
+=======
+        // LuaM-start
+        foreach (var list in _shuttlePilots.Values)
+        {
+            list.Clear();
+            _pilotLists.Push(list);
+        }
+        _shuttlePilots.Clear();
+        // LuaM-end
+>>>>>>> Stashed changes
 
         // We just mark off their movement and the shuttle itself does its own movement
         var activePilotQuery = EntityQueryEnumerator<PilotComponent, InputMoverComponent>();
@@ -768,6 +796,7 @@ public sealed partial class MoverController : SharedMoverController
                 !shuttleComponent.Enabled)
                 continue;
 
+<<<<<<< Updated upstream
             // LuaM-start: AddPilot only needs the pair. Keep the per-shuttle pilot order
             // and finish enumerating before adding components.
             _shuttlePilots.Add((gridId.Value, uid));
@@ -775,6 +804,24 @@ public sealed partial class MoverController : SharedMoverController
 
         foreach (var (shuttleUid, pilotUid) in _shuttlePilots)
             AddPilot(shuttleUid, pilotUid);
+=======
+            // LuaM-start
+            if (!_shuttlePilots.TryGetValue(gridId.Value, out var pilots))
+            {
+                pilots = _pilotLists.TryPop(out var list) ? list : new List<EntityUid>();
+                _shuttlePilots.Add(gridId.Value, pilots);
+            }
+
+            pilots.Add(uid);
+        }
+
+        // Preserve shuttle and pilot order. AddPilot can add components, so finish the query first.
+        foreach (var (shuttleUid, pilots) in _shuttlePilots)
+        {
+            foreach (var pilotUid in pilots)
+                AddPilot(shuttleUid, pilotUid);
+        }
+>>>>>>> Stashed changes
         // LuaM-end
     }
 

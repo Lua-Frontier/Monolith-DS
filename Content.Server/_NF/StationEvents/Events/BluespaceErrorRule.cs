@@ -32,7 +32,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using Content.Shared.GameTicking;
 using Robust.Shared.ContentPack;
-using Robust.Shared.EntitySerialization;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Profiling;
 using Robust.Shared.Serialization.Markdown;
@@ -198,11 +197,39 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
             if (pending.Parsing)
                 return;
 
+            // LuaM-start
+            // Publish on the main thread after the volatile read. Worker time is outside the tick budget.
+            if (pending.ParseMicroseconds > 0)
+            {
+                _prof.WriteValue("Bluespace parse us", pending.ParseMicroseconds);
+                pending.ParseMicroseconds = 0;
+            }
+            // LuaM-end
+
             if (component.SpawnMap is not { } mapId || !_mapSystem.MapExists(mapId))
             {
                 FinishSpawning(component);
                 return;
             }
+
+            // LuaM-start
+            // Prepare YAML on a separate tick. No ECS entities exist yet if the rule ends here.
+            if (pending.Parsed is { } data && pending.Path is { } path)
+            {
+                pending.Parsed = null;
+                using (_prof.Group("Bluespace prepare grid"))
+                {
+                    if (_loader.TryPrepareGrid(data, path.ToString(), out pending.Prepared))
+                        return;
+                }
+
+                Log.Error($"Failed to prepare bluespace grid {path}");
+                component.PendingSpawns.Dequeue();
+                if (component.PendingSpawns.Count == 0)
+                    FinishSpawning(component);
+                return;
+            }
+            // LuaM-end
 
             if (SpawnFromGroup(uid, component, pending, out var spawned)
                 && (pending.PreInitMap != null || NeedsAppraisal(uid, component) || component.ExtendIfPopulated))
@@ -278,6 +305,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     // -- Файл читается в основном потоке: менеджер ресурсов не потокобезопасен, в фоне только разбор YAML
     private void StartParsing(PendingBluespaceSpawn pending, ResPath path)
     {
+        using var profile = _prof.Group("Bluespace read file"); // LuaM
         if (!_resources.TryContentFileRead(path.ToRootedPath(), out var stream))
             return;
 
@@ -288,6 +316,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         pending.Parsing = true;
         Task.Run(() =>
         {
+            var started = System.Diagnostics.Stopwatch.GetTimestamp(); // LuaM
             try
             {
                 var documents = DataNodeParser.ParseYamlStream(new StringReader(text)).ToArray();
@@ -299,6 +328,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
             }
             finally
             {
+                pending.ParseMicroseconds = (long) System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMicroseconds; // LuaM
                 pending.Parsing = false;
             }
         });
@@ -333,9 +363,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
 
                 break;
             case BluespaceGridSpawnGroup grid:
-                var parsed = pending.Parsed;
-                pending.Parsed = null;
-                if (pending.Path is not { } path || !TryGridSpawn(spawnCoords, uid, pending, path, parsed, grid, out spawned))
+                if (pending.Path is not { } path || !TryGridSpawn(spawnCoords, uid, pending, path, grid, out spawned))
                 {
                     spawned = EntityUid.Invalid;
                     return false;
@@ -436,7 +464,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
 
     // LuaM-start: the path is picked in Started, the file may already be parsed in the background
     // -- Грид грузится на карту без map init, а инициализация и прыжок к сектору идут следующим тиком (FinishGridSpawn)
-    private bool TryGridSpawn(EntityCoordinates spawnCoords, EntityUid stationUid, PendingBluespaceSpawn pending, ResPath path, MappingDataNode? parsed, BluespaceGridSpawnGroup group, out EntityUid spawned)
+    private bool TryGridSpawn(EntityCoordinates spawnCoords, EntityUid stationUid, PendingBluespaceSpawn pending, ResPath path, BluespaceGridSpawnGroup group, out EntityUid spawned)
     {
         spawned = EntityUid.Invalid;
 
@@ -444,26 +472,14 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         Entity<MapGridComponent>? ent = null;
         using (_prof.Group("Bluespace load grid"))
         {
-            if (parsed == null)
+            if (pending.Prepared is { } prepared)
             {
-                _loader.TryLoadGrid(mapId, path, out ent);
+                pending.Prepared = null;
+                _loader.TryFinishGrid(prepared, mapId, out ent);
             }
             else
             {
-                var options = new MapLoadOptions
-                {
-                    MergeMap = mapId,
-                    DeserializationOptions = DeserializationOptions.Default,
-                    ExpectedCategory = FileCategory.Grid,
-                };
-
-                if (_loader.TryLoadGeneric(parsed, path.ToString(), out var result, options))
-                {
-                    if (result.Grids.Count == 1)
-                        ent = result.Grids.Single();
-                    else
-                        _loader.Delete(result);
-                }
+                _loader.TryLoadGrid(mapId, path, out ent);
             }
         }
 

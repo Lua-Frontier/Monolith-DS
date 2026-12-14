@@ -13,6 +13,7 @@ namespace Content.Server._LuaM.Maps;
 public sealed partial class StagedMapInitSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private Robust.Shared.Profiling.ProfManager _prof = default!; // LuaM
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private GradualMapDeletionSystem _deletion = default!;
 
@@ -39,7 +40,8 @@ public sealed partial class StagedMapInitSystem : EntitySystem
 
         if (_budget <= TimeSpan.Zero)
         {
-            _map.InitializeMap(map);
+            using (_prof.Group("Map load: immediate MapInit")) // LuaM
+                _map.InitializeMap(map);
             return;
         }
 
@@ -53,6 +55,7 @@ public sealed partial class StagedMapInitSystem : EntitySystem
         if (_pending.Count == 0)
             return;
 
+        using var profile = _prof.Group("Map load: staged MapInit"); // LuaM
         var started = Stopwatch.GetTimestamp();
         _maps.Clear();
         _maps.AddRange(_pending.Keys);

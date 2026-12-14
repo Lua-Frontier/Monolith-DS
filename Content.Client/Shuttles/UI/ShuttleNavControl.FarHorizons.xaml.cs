@@ -43,6 +43,8 @@ public partial class ShuttleNavControl
         // Accounts for the shared 1.65x scale and the faint outer dust beyond the band.
         if (starSystem.StarSystem.Star.Shader == "ProteusStar" && starSystem.StarSystem.AsteroidBelt != null)
             starRadius *= 3.2f;
+        else if (starSystem.StarSystem.Star.Shader == "SupernovaStar")
+            starRadius *= 2f;
 
         _starScopeSprite ??= new StarScopeSprite(IoCManager.Resolve<IPrototypeManager>());
         _starScopeSprite.Draw(handle, starSystem.StarSystem, starPos, starRadius,

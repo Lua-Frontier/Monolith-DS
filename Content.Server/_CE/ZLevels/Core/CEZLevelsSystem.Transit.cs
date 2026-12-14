@@ -350,6 +350,7 @@ public sealed partial class CEZLevelsSystem
     /// </summary>
     private void MoveGridSetToMap(HashSet<EntityUid> movedGrids, EntityUid targetMap, int offset, int depth)
     {
+        using var moveProfile = _ceProfile.Group("CEZ move set"); // LuaM
         WgAdoptStanders(movedGrids); // WOLFGATE(Planets): crates and players the ground layer still owns ride the hull off the planet.
 
         foreach (var gridUid in movedGrids)
@@ -364,7 +365,8 @@ public sealed partial class CEZLevelsSystem
             var worldPos = _transform.GetWorldPosition(xform);
             var worldRot = _transform.GetWorldRotation(xform);
 
-            WgDestroyRiderContacts(gridUid); // WOLFGATE(Planets): riders' contacts with the old map must not survive the move.
+            using (_ceProfile.Group("CEZ contacts")) // LuaM
+                WgDestroyRiderContacts(gridUid); // WOLFGATE(Planets): riders' contacts with the old map must not survive the move.
             // The map change wipes joints and can reset momentum, so save and restore it.
             var linVel = Vector2.Zero;
             var angVel = 0f;
@@ -375,7 +377,8 @@ public sealed partial class CEZLevelsSystem
                 angVel = body.AngularVelocity;
             }
 
-            _transform.SetCoordinates(gridUid, xform, new EntityCoordinates(targetMap, worldPos), rotation: worldRot);
+            using (_ceProfile.Group("CEZ coordinates")) // LuaM
+                _transform.SetCoordinates(gridUid, xform, new EntityCoordinates(targetMap, worldPos), rotation: worldRot);
 
             if (body != null)
             {
@@ -387,11 +390,17 @@ public sealed partial class CEZLevelsSystem
         var ev = new CEZLevelMapMoveEvent(offset, depth);
         foreach (var gridUid in movedGrids)
         {
-            _dockSystem.RedockDocks(gridUid);
-            _console.RefreshShuttleConsoles(gridUid);
+            // LuaM-start
+            using (_ceProfile.Group("CEZ docking"))
+            {
+                _dockSystem.RedockDocks(gridUid);
+                _console.RefreshShuttleConsoles(gridUid);
+            }
+            // LuaM-end
 
             RaiseLocalEvent(gridUid, ref ev);
-            RaiseZMoveEventOnPassengers(gridUid, ref ev);
+            using (_ceProfile.Group("CEZ passengers")) // LuaM
+                RaiseZMoveEventOnPassengers(gridUid, ref ev);
         }
     }
 
