@@ -17,6 +17,8 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
 {
     [Dependency] private IPrototypeManager _prototypeMan = default!;
 
+    internal bool MedicalHudActive => IsActive; // LuaM
+
     [ViewVariables]
     public HashSet<string> DamageContainers = new();
 
@@ -32,6 +34,7 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
     {
         base.UpdateInternal(component);
 
+        DamageContainers.Clear(); // LuaM: rebuild from the currently equipped HUDs.
         foreach (var damageContainerId in component.Components.SelectMany(x => x.DamageContainers))
         {
             DamageContainers.Add(damageContainerId);
@@ -52,39 +55,16 @@ public sealed partial class ShowHealthIconsSystem : EquipmentHudSystem<ShowHealt
 
     private void OnGetStatusIconsEvent(Entity<DamageableComponent> entity, ref GetStatusIconsEvent args)
     {
-        if (!IsActive)
+        // LuaM-start: append directly to the event instead of allocating a list per mob.
+        var damage = entity.Comp;
+        if (!IsActive || damage.DamageContainerID != "Biological" ||
+            !DamageContainers.Contains("Biological") || !TryComp<MobStateComponent>(entity, out var state))
             return;
 
-        var healthIcons = DecideHealthIcons(entity);
-
-        args.StatusIcons.AddRange(healthIcons);
-    }
-
-    private IReadOnlyList<HealthIconPrototype> DecideHealthIcons(Entity<DamageableComponent> entity)
-    {
-        var damageableComponent = entity.Comp;
-
-        if (damageableComponent.DamageContainerID == null ||
-            !DamageContainers.Contains(damageableComponent.DamageContainerID))
-        {
-            return Array.Empty<HealthIconPrototype>();
-        }
-
-        var result = new List<HealthIconPrototype>();
-
-        // Here you could check health status, diseases, mind status, etc. and pick a good icon, or multiple depending on whatever.
-        if (damageableComponent?.DamageContainerID == "Biological")
-        {
-            if (TryComp<MobStateComponent>(entity, out var state))
-            {
-                // Since there is no MobState for a rotting mob, we have to deal with this case first.
-                if (HasComp<RottingComponent>(entity) && _prototypeMan.TryIndex(damageableComponent.RottingIcon, out var rottingIcon))
-                    result.Add(rottingIcon);
-                else if (damageableComponent.HealthIcons.TryGetValue(state.CurrentState, out var value) && _prototypeMan.TryIndex(value, out var icon))
-                    result.Add(icon);
-            }
-        }
-
-        return result;
+        if (HasComp<RottingComponent>(entity) && _prototypeMan.TryIndex(damage.RottingIcon, out var rottingIcon))
+            args.StatusIcons.Add(rottingIcon);
+        else if (damage.HealthIcons.TryGetValue(state.CurrentState, out var value) && _prototypeMan.TryIndex(value, out var icon))
+            args.StatusIcons.Add(icon);
+        // LuaM-end
     }
 }

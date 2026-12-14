@@ -5,6 +5,9 @@ namespace Content.Shared._LuaM.CCVar;
 [CVarDefs]
 public sealed class LuaMCVars
 {
+    public static readonly CVarDef<int> MedicalHudStyle =
+        CVarDef.Create("luam.medical_hud_style", 0, CVar.ARCHIVE | CVar.CLIENTONLY);
+
     // LuaM: local testing of repeated zone placement.
     public static readonly CVarDef<bool> NoFlyCooldown =
         CVarDef.Create("luam.no_fly_cooldown", true, CVar.SERVER | CVar.REPLICATED);
