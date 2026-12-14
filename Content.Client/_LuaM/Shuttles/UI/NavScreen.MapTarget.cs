@@ -12,7 +12,6 @@ public sealed partial class NavScreen
 
     private void InitializeTargetControls()
     {
-        TargetAutopilot.OnPressed += _ => AutopilotToTarget();
         TargetClear.OnPressed += _ => ClearTarget();
     }
 

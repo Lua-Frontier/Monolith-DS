@@ -20,12 +20,21 @@ public abstract partial class SharedShuttleSystem
             return IFFComponent.SelfColor;
         }
 
+        // LuaM-start: один источник цвета: компания грида, иначе IFF, сведённый к палитре кита
+        if (TryComp<CompanyComponent>(gridUid, out var company)
+            && company.CompanyName != CompanyPrototype.NoCompany
+            && IoCManager.Resolve<IPrototypeManager>().TryIndex(company.CompanyName, out var companyProto))
+        {
+            return companyProto.Color;
+        }
+        // LuaM-end
+
         if (!Resolve(gridUid, ref component, false))
         {
             return IFFComponent.IFFColor;
         }
 
-        return component.Color;
+        return Content.Shared._LuaM.Shuttles.FactionPalette.Tone(component.Color); // LuaM: component.Color > Tone
     }
 
     public string? GetIFFLabel(EntityUid gridUid, bool self = false, IFFComponent? component = null, bool ignoreHidden = false) // LuaM: ignoreHidden

@@ -187,5 +187,6 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         DockContainer.UpdateState(coordinates?.EntityId, cState.DockState);
         NavContainer.UpdateWeapons(cState.FireControlConnected, cState.FireControllables); // Lua
         MapContainer.UpdateMapTarget(cState.NavState); // LuaM
+        MapContainer.SetFollowing(_entManager.GetEntity(cState.NavState.Following)); // LuaM
     }
 }

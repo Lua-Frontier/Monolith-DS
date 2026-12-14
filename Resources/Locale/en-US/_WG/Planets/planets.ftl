@@ -6,7 +6,8 @@ wg-planet-air-map-name = { $planet } airspace { $level }
 wg-planet-cloud-map-name = { $planet } cloud deck
 wg-planet-lower-map-name = { $planet } lower level { $level }
 wg-shuttle-map-surface = { $name } (surface)
-wg-shuttle-map-sector = { $name } (sector space)
+# LuaM: no "(sector space)"
+wg-shuttle-map-sector = { $name }
 wg-shuttle-map-transit = Between levels
 wg-shuttle-map-level = Level { $level }
 wg-planet-asclepiu-surface = Verda

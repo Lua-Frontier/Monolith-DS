@@ -11,6 +11,16 @@ public sealed partial class MapRadiusIndicatorSystem : EntitySystem
 {
     [Dependency] private RadarStealthFieldSystem _stealthField = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private Content.Shared.Shuttles.Systems.SharedShuttleSystem _shuttle = default!;
+
+    // -- зона рисуется цветом своей станции: тот же, что у имени и значка; заливка 6%, контур 25%
+    public (Color Fill, Color Outline) GetColors(EntityUid uid, MapRadiusIndicatorComponent indicator)
+    {
+        var color = HasComp<Content.Shared.Shuttles.Components.IFFComponent>(uid) || HasComp<Content.Shared._Mono.Company.CompanyComponent>(uid)
+            ? _shuttle.GetIFFColor(uid)
+            : FactionPalette.Tone(indicator.Color);
+        return (color.WithAlpha(MathF.Min(indicator.FillAlpha, 0.06f)), color.WithAlpha(MathF.Min(indicator.OutlineAlpha, 0.25f)));
+    }
 
     /// <summary>
     /// World position of the circle center: the set center, or the center of mass of the entity, so the circle

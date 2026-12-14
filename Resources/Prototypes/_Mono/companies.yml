@@ -11,7 +11,7 @@
 - type: company
   id: TSF
   name: Корпус Морпехов ТСФ # LuaM: TSF > Корпус Морпехов ТСФ
-  color: "#047ABD"
+  color: "#5FA8D3" # LuaM: #047ABD > #5FA8D3 (kit palette)
   friendlyIffGroup: TSF # LuaM: sees own hidden-IFF shuttles
   wallStyle: TSF # LuaM: faction walls on bought shuttles
   disabled: true
@@ -20,14 +20,14 @@
 - type: company
   id: TSFCivilian
   name: Trans-Solarian Federation
-  color: "#047ABD"
+  color: "#7FB6D6" # LuaM: #047ABD > #7FB6D6 (kit palette)
   disabled: true
   companyUplinkCurrency: FederationMilitaryCredit
 
 - type: company
   id: PDV
   name: Авангард «Нордфолл» # LuaM: PDV > Vanguard Nordfall Locale: «Авангард Нордфолл»
-  color: "#E03131FF" # LuaM: #D2B48C > #E03131FF
+  color: "#E5533D" # LuaM: #D2B48C > #E5533D (kit palette)
   friendlyIffGroup: PDV # LuaM: sees own hidden-IFF shuttles
   wallStyle: PDV # LuaM: faction walls on bought shuttles
   disabled: true
@@ -36,21 +36,21 @@
 - type: company
   id: PDVCivilian
   name: Phaethon Dynasty
-  color: "#D2B48C"
+  color: "#C9A57E" # LuaM: #D2B48C > #C9A57E (kit palette)
   disabled: true
   companyUplinkCurrency: Doubloon
 
 - type: company
   id: MD
   name: Медицинский Персонал # LuaM: MED > Медицинский Персонал
-  color: "#3B8EEA"
+  color: "#5FA8D3" # LuaM: #3B8EEA > #5FA8D3 (kit palette)
   friendlyIffGroup: MD # LuaM: sees own hidden-IFF shuttles
   disabled: true
 
 - type: company
   id: Colonial
   name: Персонал Колосса # LuaM: Colonial Staff > Персонал Колосса
-  color: "#279659"
+  color: "#6FBF73" # LuaM: #279659 > #6FBF73 (kit palette)
   friendlyIffGroup: Colonial # LuaM: sees own hidden-IFF shuttles
   wallStyle: Colossus # LuaM: faction walls on bought shuttles
   disabled: true
@@ -59,7 +59,7 @@
   id: TSFHighComm
   name: Winter Solstice
   description: winter-solstice-description
-  color: "#008CE3"
+  color: "#4F95C9" # LuaM: #008CE3 > #4F95C9 (kit palette)
   friendlyIffGroup: TSF # LuaM: sees own hidden-IFF shuttles
   wallStyle: TSF # LuaM: faction walls on bought shuttles
   disabled: true
@@ -69,7 +69,7 @@
   id: PDVHighComm
   name: Dynasty High Command
   description: pdv-highcomm-description
-  color: "#D2B48C"
+  color: "#D9B98F" # LuaM: #D2B48C > #D9B98F (kit palette)
   friendlyIffGroup: PDV # LuaM: sees own hidden-IFF shuttles
   wallStyle: PDV # LuaM: faction walls on bought shuttles
   disabled: true
@@ -84,21 +84,21 @@
   id: DrakeIndustries
   name: Drake Industries
   description: drake-industries-description
-  color: "#C97D7D"
+  color: "#C9807A" # LuaM: #C97D7D > #C9807A (kit palette)
   image: /Textures/_Mono/Companies/drake_industries.png
 
 - type: company
   id: SteelHammerManufacturing
   name: Steel Hammer Manufacturing
   description: steel-hammer-description
-  color: "#92a2a1"
+  color: "#8FA3A1" # LuaM: #92a2a1 > #8FA3A1 (kit palette)
   image: /Textures/_Mono/Companies/steel_hammer.png
 
 - type: company
   id: HarmonyMedicalEnterprises
   name: Harmony Medical Enterprises
   description: harmony-medical-enterprises-description
-  color: "#FC7303"
+  color: "#E0965A" # LuaM: #FC7303 > #E0965A (kit palette)
   image: /Textures/_Mono/Companies/HME.png
 
 # LuaM-start: removed from selection
@@ -113,7 +113,7 @@
 - type: company
   id: USSP
   name: USSP
-  color: "#B01340"
+  color: "#C4475E" # LuaM: #B01340 > #C4475E (kit palette)
   friendlyIffGroup: USSP # LuaM: sees own hidden-IFF shuttles, allied with Viper Group
   disabled: true # USSP are now USSP-pilled.
   description: ussp-description
@@ -122,7 +122,7 @@
 - type: company
   id: MMC
   name: Mieyo Manufacturing Concern
-  color: "#fca503" # LuaM: #EEEEEE > #fca503 (Mieyo radio color)
+  color: "#E8833D" # LuaM: #EEEEEE > #E8833D (kit palette)
   friendlyIffGroup: MMC # LuaM: sees own hidden-IFF shuttles
   disabled: true
 
@@ -132,7 +132,7 @@
   id: DarkMatterEnterprises
   name: Dark Matter Enterprises
   description: dark-matter-enterprises-description
-  color: "#BF00B9"
+  color: "#B565B8" # LuaM: #BF00B9 > #B565B8 (kit palette)
   image: /Textures/_Mono/Companies/dme.png #DME Logo
 
 # LuaM-start: removed from selection
@@ -147,7 +147,7 @@
   id: HorizonEnergy
   name: Horizon Energy
   description: horizon-energy-description
-  color: "#69E37F"
+  color: "#8CCB6E" # LuaM: #69E37F > #8CCB6E (kit palette)
   image: /Textures/_Mono/Companies/horizon_energy.png
 
 
@@ -166,7 +166,7 @@
   id: CivilDefenseMilita
   name: Civil Defense Militia
   description: civil-defense-milita-description
-  color: "#666600"
+  color: "#A8A35A" # LuaM: #666600 > #A8A35A (kit palette)
 
 # LuaM-start: removed from selection
 #- type: company
@@ -188,7 +188,7 @@
   id: blackhawkpmc
   name: Blackhawk Military Contracting
   description: blackhawkpmc-description
-  color: "#419E23"
+  color: "#5E9E4A" # LuaM: #419E23 > #5E9E4A (kit palette)
   image: /Textures/_Mono/Companies/BMC.png
 
 
@@ -211,7 +211,7 @@
   id: TheHive
   name: The Hive
   description: The-Hive-description
-  color: "#5918a8"
+  color: "#8A6BC4" # LuaM: #5918a8 > #8A6BC4 (kit palette)
   disabled: true # LuaM add
 
 # Black Market Companies
@@ -220,13 +220,13 @@
   id: paycheckbratva
   name: Пайчек Братва # LuaM: Paycheck Bratva > Пайчек Братва
   description: paycheck-bratva-description
-  color: "#7a0303"
+  color: "#B8473A" # LuaM: #7a0303 > #B8473A (kit palette)
 
 - type: company
   id: CerberusSurplusProvisions
   name: Cerberus Surplus Provisions
   description: cerberus-surplus-provisions
-  color: "#aa1010"
+  color: "#D0614F" # LuaM: #aa1010 > #D0614F (kit palette)
   image: /Textures/_Mono/Companies/CSP.png
   whitelisted: true
 
@@ -234,7 +234,7 @@
   id: TheViperGroup
   name: Viper Group
   description: viper-group-description
-  color: "#B82121"
+  color: "#C94B4B" # LuaM: #B82121 > #C94B4B (kit palette)
   friendlyIffGroup: USSP # LuaM: sees own hidden-IFF shuttles, allied with USSP
   wallStyle: ViperGroup # LuaM: faction walls on bought shuttles
   image: /Textures/_Mono/Companies/thevipergroup.png # Example
@@ -244,7 +244,7 @@
   id: RedSailCorsairs
   name: RedSail Corsairs
   description: redsail-corsairs-description
-  color: "#930000"
+  color: "#E5533D" # LuaM: #930000 > #E5533D (kit palette)
   image: /Textures/_Mono/Companies/redsailcorsairs.png
   whitelisted: true
 
@@ -252,6 +252,6 @@
   id: PLXCOR
   name: PLXCOR
   description: plxcor-description
-  color: "#B500B5"
+  color: "#C47AB0" # LuaM: #B500B5 > #C47AB0 (kit palette)
   image: /Textures/_Mono/Companies/PLXCOR.png
   whitelisted: true
