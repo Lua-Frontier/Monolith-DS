@@ -13,6 +13,7 @@
   - BlackHoleC
   - StarProteus # LuaM
   - StarPulsar # LuaM
+  - StarPulsarRentgen # LuaM
   - StarSupernova # LuaM
   planets:
     - planet: PlanetFervidus

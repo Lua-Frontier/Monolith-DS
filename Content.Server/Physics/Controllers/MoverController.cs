@@ -24,6 +24,7 @@ public sealed partial class MoverController : SharedMoverController
         "physics_active_mover_count",
         "Amount of ActiveInputMovers being processed by MoverController");
 
+    [Dependency] private Robust.Shared.Profiling.ProfManager _tickProfiler = default!; // LuaM
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ThrusterSystem _thruster = default!;
     [Dependency] private Content.Server._Lua.SpaceHazards.NebulaEnvironmentSystem _nebulaEnvironment = default!; // Lua
@@ -232,14 +233,19 @@ public sealed partial class MoverController : SharedMoverController
 
         ActiveMoverGauge.Set(_moversToUpdate.Count);
 
-        foreach (var ent in _moversToUpdate)
+        // LuaM-start
+        using (_tickProfiler.Group("Mover mobs"))
         {
-            HandleMobMovement(ent, frameTime);
+            foreach (var ent in _moversToUpdate)
+                HandleMobMovement(ent, frameTime);
         }
 
-        HandleShuttlePilot(); // LuaM
+        using (_tickProfiler.Group("Mover pilots"))
+            HandleShuttlePilot();
 
-        HandleShuttleMovement(frameTime);
+        using (_tickProfiler.Group("Mover shuttles"))
+            HandleShuttleMovement(frameTime);
+        // LuaM-end
         return;
 
         // When we insert a chain of relay sources we have to flip its ordering

@@ -24,6 +24,60 @@ public sealed class BluespaceGridCleanupTests
             groups: {}
         """;
 
+    // LuaM-start
+    [TestCase(true)]
+    [TestCase(false)]
+    public async Task GridPreparationCanBeCancelledBeforeSpawn(bool cancel)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var ticker = server.System<GameTicker>();
+        var maps = server.System<SharedMapSystem>();
+        var loader = server.System<Robust.Shared.EntitySerialization.Systems.MapLoaderSystem>();
+        var path = new Robust.Shared.Utility.ResPath("/SharedMaps/_Mono/Shuttles/CivilianExp/pelican.yml");
+        var pending = new PendingBluespaceSpawn(new BluespaceGridSpawnGroup { NameWarp = false }, 0) { Path = path };
+        EntityUid rule = default;
+        BluespaceErrorRuleComponent component = default!;
+
+        await server.WaitAssertion(() =>
+        {
+            rule = ticker.AddGameRule("LuaMTestBluespaceCleanupRule");
+            ticker.StartGameRule(rule);
+            component = server.EntMan.GetComponent<BluespaceErrorRuleComponent>(rule);
+            maps.CreateMap(out var mapId);
+            Assert.That(loader.TryReadFile(path, out pending.Parsed), Is.True);
+#pragma warning disable RA0002
+            component.SpawnMap = mapId;
+            component.PendingSpawns.Enqueue(pending);
+#pragma warning restore RA0002
+        });
+
+        await server.WaitRunTicks(1);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(pending.Prepared, Is.Not.Null);
+            Assert.That(pending.Spawned, Is.Null);
+            Assert.That(pending.PreInitMap, Is.Null);
+            if (cancel)
+                Assert.That(ticker.EndGameRule(rule), Is.True);
+        });
+        await server.WaitRunTicks(1);
+        await server.WaitAssertion(() =>
+        {
+            if (!cancel)
+            {
+                Assert.That(pending.Prepared, Is.Null);
+                Assert.That(pending.Spawned, Is.Not.Null);
+                Assert.That(pending.PreInitMap, Is.Not.Null);
+                Assert.That(ticker.EndGameRule(rule), Is.True);
+            }
+            Assert.That(component.PendingSpawns, Is.Empty);
+            Assert.That(component.GridsUid, Is.Empty);
+        });
+        await pair.CleanReturnAsync();
+    }
+    // LuaM-end
+
     [TestCase(false, false, TestName = "UnclaimedEventGridIsRemoved")]
     [TestCase(true, false, TestName = "GridClaimedBeforeEventEndsSurvives")]
     [TestCase(false, true, TestName = "GridClaimedDuringDeferredCleanupSurvives")]

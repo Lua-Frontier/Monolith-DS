@@ -29,6 +29,55 @@ namespace Content.IntegrationTests.Tests._WG.Planets;
 public sealed class ZLevelImpactTests
 {
     // LuaM-start
+    [Test]
+    public async Task RefreshKeepsSubscribedEyeUntilViewerLeavesNetwork()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var levels = server.System<CEZLevelsSystem>();
+        var maps = server.System<SharedMapSystem>();
+        var session = pair.Player!;
+        EntityUid viewer = default, eye = default, outside = default;
+
+        await server.WaitAssertion(() =>
+        {
+            var bottom = maps.CreateMap(out _);
+            var top = maps.CreateMap(out _);
+            outside = maps.CreateMap(out _);
+            var network = levels.CreateMapNetwork();
+            Assert.That(levels.TryAddMapsIntoNetwork(network, new Dictionary<EntityUid, int>
+            {
+                [top] = 1,
+                [bottom] = 0
+            }), Is.True);
+
+            viewer = entities.SpawnEntity("MobObserver", new EntityCoordinates(bottom, Vector2.Zero));
+            server.PlayerMan.SetAttachedEntity(session, viewer);
+            eye = session.ViewSubscriptions.Single(uid =>
+                entities.GetComponent<TransformComponent>(uid).MapUid == top);
+            levels.WgQueueViewerUpdate(viewer);
+        });
+
+        await pair.RunTicksSync(2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(session.ViewSubscriptions.Contains(eye), Is.True);
+            Assert.That(entities.EntityExists(eye), Is.True);
+            server.System<SharedTransformSystem>().SetParent(viewer, outside);
+        });
+        await pair.RunTicksSync(3);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(session.ViewSubscriptions.Contains(eye), Is.False);
+            Assert.That(entities.EntityExists(eye), Is.False);
+            server.PlayerMan.SetAttachedEntity(session, null);
+        });
+        await pair.CleanReturnAsync();
+    }
+    // LuaM-end
+
+    // LuaM-start
     [TestCase(false, false)]
     [TestCase(true, false)]
     [TestCase(false, true)]

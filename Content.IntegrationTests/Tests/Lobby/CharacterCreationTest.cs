@@ -11,6 +11,33 @@ namespace Content.IntegrationTests.Tests.Lobby
     [TestOf(typeof(ServerPreferencesManager))]
     public sealed class CharacterCreationTest
     {
+        // LuaM-start
+        [Test]
+        public async Task LobbyRefreshWaitsForFinishLoad()
+        {
+            await using var pair = await PoolManager.GetServerClient(new PoolSettings { InLobby = true, Dirty = true });
+            var server = pair.Server;
+            var prefs = server.ResolveDependency<IServerPreferencesManager>();
+            var session = pair.Player!;
+            Task load = null;
+            await server.WaitPost(() => { load = prefs.LoadData(session, default); });
+            await PoolManager.WaitUntil(server, () => load.IsCompleted, 600);
+            await load;
+
+            await server.WaitAssertion(() =>
+            {
+                var initial = prefs.GetPreferences(session.UserId);
+                Assert.That(prefs.HavePreferencesLoaded(session), Is.False);
+                Assert.That(prefs.RefreshPreferencesAsync(session, default).IsCompletedSuccessfully, Is.True);
+                Assert.That(prefs.GetPreferences(session.UserId), Is.SameAs(initial));
+
+                prefs.FinishLoad(session);
+                Assert.That(prefs.HavePreferencesLoaded(session), Is.True);
+            });
+            await pair.CleanReturnAsync();
+        }
+        // LuaM-end
+
         [Test]
         public async Task CreateDeleteCreateTest()
         {

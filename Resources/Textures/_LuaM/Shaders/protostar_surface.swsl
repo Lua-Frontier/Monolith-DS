@@ -49,6 +49,14 @@ void fragment() {
     rgb = mix(rgb, vec3(101.0, 28.0, 11.0), smoothstep(1.27, 1.48, d));
     rgb = mix(rgb, vec3(64.0, 29.0, 25.0), smoothstep(1.48, 2.4, d));
     rgb += vec3(8.0, 48.0, 26.0) * grain * smoothstep(0.15, 0.4, r) * (1.0 - smoothstep(0.85, 1.12, r));
+    // Slight limb shading and foreshortened cells around the original white core.
+    if (r < 0.88) {
+        highp float depth = sqrt(max(0.0, 1.0 - dot(p, p) / 0.64));
+        highp vec2 sphere = p * (1.0 + 0.32 * (1.0 - depth));
+        highp float cells = fbm(sphere * 16.0 + vec2(time * 0.45, plasma * 0.52));
+        highp float shell = smoothstep(0.10, 0.26, r) * (1.0 - smoothstep(0.73, 0.88, r));
+        rgb += vec3(11.0, 28.0, 17.0) * shell * (cells + depth - 0.65);
+    }
     highp float opacity = 1.0 - smoothstep(1.3, 2.6, r);
     COLOR = vec4(proteusLinear(rgb / 255.0), opacity);
 }

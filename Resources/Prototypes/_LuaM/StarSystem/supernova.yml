@@ -8,7 +8,7 @@
   shader: SupernovaStar
   solarMass: 0.62
   visualScale: 1.4
-  color: '#FF970C'
+  color: '#63B6FF'
 
 - type: shader
   id: SupernovaStar

@@ -1,0 +1,93 @@
+// LuaCorp - This file is licensed under AGPLv3.
+// Copyright (c) 2026 LuaCorp Contributors. See AGPLv3.txt.
+light_mode unshaded;
+
+#include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
+#include "/Textures/_FarHorizons/Shaders/StarSystem/planet_rings.swsl"
+const highp float g_MinVariance = 0.0;
+#include "/Shaders/Internal/shadow_cast_shared.swsl"
+uniform sampler2D fovDepth;
+uniform bool useFov;
+uniform highp vec2 starWorldPos;
+uniform highp float starRadius;
+uniform highp vec3 starColor;
+uniform highp float starLuminosity;
+uniform highp float rotationAngle;
+uniform highp vec2 viewportMin;
+uniform highp vec2 viewportSize;
+uniform highp vec2 parallaxCenter;
+uniform highp float parallaxFactor;
+uniform highp float solarRadiusFactor;
+
+highp float xrayGlow(highp float d, highp float width) {
+    highp float v = d / width;
+    return exp(-v * v);
+}
+
+// Each pair of magnetic loops meets the beam at the poles.
+highp float xrayLoops(highp vec2 q, highp float size, highp float width, highp float drift) {
+    highp vec2 v = vec2(q.x + q.y * 0.24, abs(q.y) - size);
+    highp float d = length(v) - size - drift;
+    highp float thin = xrayGlow(d, width * 0.21);
+    highp float haze = xrayGlow(d, width * (1.42 - 0.52 * smoothstep(-width, width, d)));
+    return thin * 0.32 + haze * 0.68;
+}
+
+void fragment() {
+    highp vec2 worldPos = viewportMin + UV * viewportSize;
+    if (useFov) {
+        if (doesOcclude(worldPos - parallaxCenter, fovDepth, 0.25, 0.0)) {
+            discard;
+        }
+    }
+    highp vec2 center = starWorldPos + (parallaxCenter - starWorldPos) * (1.0 - parallaxFactor);
+    highp vec2 p = (worldPos - center) / max(starRadius * solarRadiusFactor, 0.001);
+    highp float r = length(p);
+    if (r > 1.44) {
+        discard;
+    }
+
+    highp vec2 axis = vec2(cos(rotationAngle), sin(rotationAngle));
+    highp vec2 q = vec2(dot(axis, p), dot(vec2(-axis.y, axis.x), p));
+    highp float pulse = 0.5 + 0.5 * sin(TIME * 2.6);
+    highp float wave = 0.5 + 0.5 * sin(TIME * 2.6 - r * 9.0);
+    highp float fade = 1.0 - smoothstep(0.82, 1.42, r);
+    highp float mist = fbm(p * 4.1 + vec2(0.0, TIME * 0.028));
+    highp float drift = 0.006 * mist + wave * 0.003;
+    // Seven equal intervals in 30 seconds. Each handoff has zero slope at both ends.
+    highp float phase = mod(TIME, 30.0) * (7.0 / 30.0);
+    highp float toMiddle = 0.5 - 0.5 * cos(min(phase, 3.0) * 1.04719755);
+    highp float toOuter = smoothstep(3.0, 5.0, phase);
+    highp float toInner = smoothstep(5.0, 7.0, phase);
+    toOuter *= toOuter;
+    toInner *= toInner;
+    highp vec3 weights = vec3(1.0 - toMiddle + toInner, toMiddle - toOuter, toOuter - toInner);
+    weights = mix(vec3(0.30), vec3(1.0), weights);
+    highp float loops = weights.x * xrayLoops(q, 0.224, 0.038, drift)
+        + weights.y * xrayLoops(q, 0.381, 0.057, drift)
+        + weights.z * xrayLoops(q, 0.543, 0.078, drift);
+    highp float pole = xrayGlow(q.y, 0.153) * xrayGlow(q.x, 0.32);
+    highp float veil = xrayGlow(r - 0.53, 0.42) * (0.30 + 0.12 * mist);
+    highp vec4 result = vec4(vec3(0.046, 0.106, 0.32), veil * fade);
+    highp vec3 ice = vec3(0.91, 0.82, 1.0);
+    highp vec3 blue = vec3(0.14, 0.28, 0.68);
+    highp float field = loops * 0.75 * (1.0 - smoothstep(1.14, 1.42, r)) + pole * (0.46 + 0.10 * pulse);
+    highp vec3 tint = mix(blue, ice, clamp(0.76 * pole + 0.38 * loops + 0.06, 0.0, 1.0));
+    result = compositeOver(result, vec4(tint, min(1.0, field)));
+    // Both jets share a straight axis. The wide halo dies away before the spine.
+    highp float beam = (1.0 - smoothstep(0.38, 1.415, abs(q.x))) * (0.87 + 0.13 * wave);
+    highp float halo = xrayGlow(q.y, 0.057) * 0.48 + xrayGlow(q.y, 0.19) * 0.17;
+    result = compositeOver(result, vec4(blue, halo * beam * beam));
+    highp float spine = xrayGlow(q.y, 0.0065) * 0.83 + xrayGlow(q.y, 0.019) * 0.25;
+    result = compositeOver(result, vec4(ice, min(1.0, spine * beam)));
+    highp float bloom = xrayGlow(max(0.0, r - 0.126), 0.048 + pulse * 0.009);
+    result = compositeOver(result, vec4(ice, bloom * 0.69));
+    if (r < 0.139) {
+        highp vec2 surface = p * 32.0 + vec2(TIME * 0.085, 0.0);
+        highp float grain = fbm(surface) + 0.43 * fbm(surface * 4.5 + mist);
+        highp float heat = clamp(0.87 + 0.17 * grain + 0.09 * pulse - 0.13 * r / 0.13, 0.0, 1.0);
+        highp vec3 core = mix(vec3(0.47, 0.53, 0.97), vec3(1.0, 0.935, 1.0), heat);
+        result = compositeOver(result, vec4(core, 1.0 - smoothstep(0.125, 0.136, r)));
+    }
+    COLOR = result;
+}

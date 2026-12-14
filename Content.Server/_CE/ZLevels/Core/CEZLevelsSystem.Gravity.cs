@@ -104,11 +104,13 @@ public sealed partial class CEZLevelsSystem
     private void UpdateGridGravity(float frameTime)
     {
         CollectPilotVerticalInputs();
-        UpdateTakeoffSpool();
+        using (_ceProfile.Group("CEZ spool")) // LuaM
+            UpdateTakeoffSpool();
 
         // Throttle checking for grid gravity so the server doesn't set itself on fire.
         if (_timing.CurTime >= _nextGravityCheckTime)
         {
+            using var scan = _ceProfile.Group("CEZ support"); // LuaM
             _nextGravityCheckTime = _timing.CurTime + _gravityCheckTimer;
 
             _gravityQueue.Clear();
@@ -198,12 +200,16 @@ public sealed partial class CEZLevelsSystem
             _gravityQueue.Add((primary, primaryGrid));
         }
 
-        foreach (var grid in _gravityQueue)
+        // LuaM-start
+        using (_ceProfile.Group("CEZ transit"))
         {
-            IntegrateFallingGrid(grid, frameTime);
+            foreach (var grid in _gravityQueue)
+                IntegrateFallingGrid(grid, frameTime);
         }
+        // LuaM-end
 
-        CheckTransitCollisions();
+        using (_ceProfile.Group("CEZ collisions")) // LuaM
+            CheckTransitCollisions();
     }
 
     private readonly List<(EntityUid Map, CEZTransitMapComponent Transit, EntityUid Primary, float Progress)> _transitCollisionScan = new();

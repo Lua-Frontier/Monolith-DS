@@ -82,7 +82,9 @@ public sealed class PendingBluespaceSpawn(IBluespaceSpawnGroup group, int index)
     public readonly int Index = index;
     public ResPath? Path;
     public volatile bool Parsing;
+    public long ParseMicroseconds; // LuaM
     public MappingDataNode? Parsed;
+    public Robust.Shared.EntitySerialization.Systems.MapLoaderSystem.PreparedGrid? Prepared; // LuaM
     public EntityUid? Spawned;
 
     /// <summary>

@@ -155,11 +155,11 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         if (!TryStartDoAfter(doAfter, out var id, component))
             return DoAfterStatus.Cancelled;
 
-        if (doAfter.Delay <= TimeSpan.Zero)
-        {
-            Log.Warning("Awaited instant DoAfters are not supported fully supported");
+        // LuaM-start
+        // Instant actions (including InstantDoAfters) already raised their events and have no pending entry.
+        if (!component.DoAfters.ContainsKey(id.Value.Index))
             return DoAfterStatus.Finished;
-        }
+        // LuaM-end
 
         var tcs = new TaskCompletionSource<DoAfterStatus>();
         component.AwaitedDoAfters.Add(id.Value.Index, tcs);
