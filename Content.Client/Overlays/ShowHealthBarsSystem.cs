@@ -1,3 +1,5 @@
+using Content.Shared._LuaM.CCVar; // LuaM
+using Robust.Shared.Configuration; // LuaM
 using Content.Shared.Inventory.Events;
 using Content.Shared.Overlays;
 using Robust.Client.Graphics;
@@ -15,6 +17,8 @@ public sealed partial class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealth
     [Dependency] private IOverlayManager _overlayMan = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
 
+    [Dependency] private IConfigurationManager _cfg = default!; // LuaM
+
     private EntityHealthBarOverlay _overlay = default!;
 
     public override void Initialize()
@@ -24,6 +28,7 @@ public sealed partial class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealth
         SubscribeLocalEvent<ShowHealthBarsComponent, AfterAutoHandleStateEvent>(OnHandleState);
 
         _overlay = new(EntityManager, _prototype);
+        Subs.CVar(_cfg, LuaMCVars.MedicalHudStyle, value => _overlay.Style = (MedicalHudStyle) value, true); // LuaM
     }
 
     private void OnHandleState(Entity<ShowHealthBarsComponent> ent, ref AfterAutoHandleStateEvent args)
@@ -35,6 +40,10 @@ public sealed partial class ShowHealthBarsSystem : EquipmentHudSystem<ShowHealth
     {
         base.UpdateInternal(component);
 
+        // LuaM-start: a refresh can remove one HUD while another remains equipped.
+        _overlay.DamageContainers.Clear();
+        _overlay.StatusIcon = null;
+        // LuaM-end
         foreach (var comp in component.Components)
         {
             foreach (var damageContainerId in comp.DamageContainers)

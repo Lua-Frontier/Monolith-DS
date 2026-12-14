@@ -1,3 +1,4 @@
+using Content.Client.Overlays; // LuaM
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Robust.Client.GameObjects;
@@ -17,6 +18,9 @@ public sealed partial class StatusIconOverlay : Overlay
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IGameTiming _timing = default!;
 
+    [Dependency] private IOverlayManager _overlays = default!; // LuaM
+
+    private readonly List<StatusIconData> _icons = new(); // LuaM
     private readonly SpriteSystem _sprite;
     private readonly TransformSystem _transform;
     private readonly StatusIconSystem _statusIcon;
@@ -37,11 +41,13 @@ public sealed partial class StatusIconOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var handle = args.WorldHandle;
+        var hideLeft = _entity.System<ShowHealthIconsSystem>().MedicalHudActive; // LuaM
+        _overlays.TryGetOverlay<EntityHealthBarOverlay>(out var bars); // LuaM
 
         var eyeRot = args.Viewport.Eye?.Rotation ?? default;
 
         var xformQuery = _entity.GetEntityQuery<TransformComponent>();
-        var scaleMatrix = Matrix3Helpers.CreateScale(new Vector2(1, 1));
+        var curTime = _timing.RealTime; // LuaM
         var rotationMatrix = Matrix3Helpers.CreateRotation(-eyeRot);
 
         var query = _entity.AllEntityQueryEnumerator<StatusIconComponent, SpriteComponent, TransformComponent, MetaDataComponent>();
@@ -58,14 +64,11 @@ public sealed partial class StatusIconOverlay : Overlay
             if (!bounds.Translated(worldPos).Intersects(args.WorldAABB))
                 continue;
 
-            var icons = _statusIcon.GetStatusIcons(uid, meta);
+            var icons = _statusIcon.GetStatusIcons(uid, meta, _icons); // LuaM
             if (icons.Count == 0)
                 continue;
 
-            var worldMatrix = Matrix3Helpers.CreateTranslation(worldPos);
-            var scaledWorld = Matrix3x2.Multiply(scaleMatrix, worldMatrix);
-            var matty = Matrix3x2.Multiply(rotationMatrix, scaledWorld);
-            handle.SetTransform(matty);
+            handle.SetTransform(rotationMatrix * Matrix3x2.CreateTranslation(worldPos)); // LuaM
 
             var countL = 0;
             var countR = 0;
@@ -75,20 +78,18 @@ public sealed partial class StatusIconOverlay : Overlay
 
             foreach (var proto in icons)
             {
-                if (!_statusIcon.IsVisible((uid, meta), proto))
+                // LuaM-start: skip hidden icons before visibility checks and texture lookups.
+                var left = proto.LocationPreference == StatusIconLocationPreference.Left ||
+                           proto.LocationPreference == StatusIconLocationPreference.None && countL <= countR;
+                if ((left && hideLeft) || !_statusIcon.IsVisible((uid, meta), proto))
                     continue;
 
-                var curTime = _timing.RealTime;
                 var texture = _sprite.GetFrame(proto.Icon, curTime);
-
                 float yOffset;
                 float xOffset;
-
-                // the icons are ordered left to right, top to bottom.
-                // extra icons that don't fit are just cut off.
-                if (proto.LocationPreference == StatusIconLocationPreference.Left ||
-                    proto.LocationPreference == StatusIconLocationPreference.None && countL <= countR)
+                if (left)
                 {
+                    // LuaM-end
                     if (accOffsetL + texture.Height > spriteBounds.Height * EyeManager.PixelsPerMeter)
                         break;
                     if (proto.Layer == StatusIconLayer.Base)
@@ -113,6 +114,15 @@ public sealed partial class StatusIconOverlay : Overlay
                     xOffset = (bounds.Width + sprite.Offset.X) / 2f - (float) texture.Width / EyeManager.PixelsPerMeter;
 
                 }
+
+                // LuaM-start
+                if (proto is JobIconPrototype && bars != null && bars.ShowsBar(uid, meta))
+                {
+                    xOffset = (float) bars.JobIconLeft / EyeManager.PixelsPerMeter;
+                    yOffset = (EntityHealthBarOverlay.BarCenterY(comp.Bounds, bounds) - texture.Height / 2f)
+                              / EyeManager.PixelsPerMeter;
+                }
+                // LuaM-end
 
                 if (proto.IsShaded)
                     handle.UseShader(null);
