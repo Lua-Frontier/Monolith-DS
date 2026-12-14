@@ -1,7 +1,7 @@
 - type: startingGear
   id: MarsocOperativeGear
   equipment:
-    jumpsuit: ClothingUniformTsfmcMopp
+    jumpsuit: ClothingUniformTSFMC # LuaM: ClothingUniformTsfmcMopp > ClothingUniformTSFMC
     back: ClothingBackpackHolding # LuaM: ClothingBackpackERTLeader > ClothingBackpackHolding
     eyes: ClothingEyesHudNfsd
     ears: ClothingHeadsetAltTsfmcMarsoc
@@ -40,6 +40,8 @@
     - ArmorPlateStorageBlueSpace
     - ArmorPlateStorageBlueSpace
     - CQCManual
+    - PowerCellAntiqueProto
+    - PowerCellAntiqueProto
     # LuaM-end
     belt:
     - Magazine8x65mmSKR

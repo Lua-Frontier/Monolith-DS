@@ -13,6 +13,8 @@ public sealed partial class ShowJobIconsSystem : EquipmentHudSystem<ShowJobIcons
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private AccessReaderSystem _accessReader = default!;
 
+    internal bool ShowsJobIcons => IsActive; // LuaM
+
     private static readonly ProtoId<JobIconPrototype> JobIconForNoId = "JobIconNoId";
 
     public override void Initialize()

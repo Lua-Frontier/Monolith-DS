@@ -49,14 +49,41 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
             shield.Runtime.Charge <= 0f || !_inventory.InSlotWithFlags(ent.Owner, shield.Shield.RequiredSlot))
             return;
 
+        // LuaM-start
+        var blocked = args.Damage;
+        DamageSpecifier? bypass = null;
+        if (blocked.DamageDict.ContainsKey("Asphyxiation")
+            || blocked.DamageDict.ContainsKey("Bloodloss")
+            || blocked.DamageDict.ContainsKey("Poison")
+            || blocked.DamageDict.ContainsKey("Cellular"))
+        {
+            blocked = new DamageSpecifier(args.Damage);
+            blocked.DamageDict.Remove("Asphyxiation");
+            blocked.DamageDict.Remove("Bloodloss");
+            blocked.DamageDict.Remove("Poison");
+            blocked.DamageDict.Remove("Cellular");
+            if (!blocked.AnyPositive())
+                return;
+
+            bypass = new DamageSpecifier(args.Damage);
+            foreach (var type in blocked.DamageDict.Keys)
+                bypass.DamageDict.Remove(type);
+        }
+        // LuaM-end
+
         var forceShatter = args.Tool is { } tool && HasComp<PersonalShieldBreakerComponent>(tool);
-        var incoming = DamageSpecifier.ApplyModifierSet(args.Damage, shield.Shield.BlockDamageModifier)
+        var incoming = DamageSpecifier.ApplyModifierSet(blocked, shield.Shield.BlockDamageModifier) // LuaM
             .GetTotal().Float();
         if (incoming <= 0f && !forceShatter)
             return;
 
         shield.Runtime.Charge = forceShatter ? 0f : MathF.Max(shield.Runtime.Charge - incoming, 0f);
-        args.Cancelled = true;
+        // LuaM-start
+        if (bypass == null)
+            args.Cancelled = true;
+        else
+            args.Damage = bypass;
+        // LuaM-end
 
         if (shield.Runtime.Charge <= 0f)
             Fracture(ent);
@@ -199,15 +226,18 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
                 shield.Runtime.Recovering = false; // LuaM AutoRecover
                 shield.Runtime.Form = MathF.Min(shield.Runtime.Form + step, 1f);
 
-                shield.Runtime.Charge = before.Form < 1f
-                    ? shield.Shield.MaxCharge * shield.Runtime.Form
-                    : MathF.Min(shield.Runtime.Charge + stats.RegenRate * frameTime, stats.MaxCharge);
+                // LuaM-start
+                // Only a new or fractured shield starts empty. Cycling power preserves damage.
+                if (before.Form >= 1f)
+                    shield.Runtime.Charge = MathF.Min(shield.Runtime.Charge + stats.RegenRate * frameTime, stats.MaxCharge);
+                else if (shield.IsUp && shield.Runtime.Charge <= 0f)
+                    shield.Runtime.Charge = shield.Shield.MaxCharge;
             }
             else if (shield.Runtime.Form > 0f)
             {
                 shield.Runtime.Form = MathF.Max(shield.Runtime.Form - step, 0f);
-                shield.Runtime.Charge = stats.MaxCharge * shield.Runtime.Form;
             }
+            // LuaM-end
 
             DirtyIfChanged(ent, before);
         }

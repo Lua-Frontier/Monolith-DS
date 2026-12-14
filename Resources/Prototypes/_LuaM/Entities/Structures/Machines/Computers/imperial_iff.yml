@@ -19,10 +19,14 @@
     - map: ["computerLayerKeyboard"]
       sprite: Structures/Machines/computers.rsi
       state: generic_keyboard
+    # LuaM-start
     - map: ["computerLayerScreen"]
-      state: comm_rogue
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_iff
     - map: ["computerLayerKeys"]
-      state: rogue_key
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_keys
+    # LuaM-end
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: Computer
@@ -30,7 +34,7 @@
   - type: PointLight
     radius: 1.5
     energy: 1.6
-    color: "#D2B48C"
+    color: "#FA4647" # LuaM
 
 - type: entity
   parent: [BaseStructureComputerTabletop, ComputerIFFImperial]
@@ -48,12 +52,14 @@
     - map: ["computerLayerKeyboard"]
       sprite: _NF/Structures/Machines/computer_tabletop.rsi
       state: generic_keyboard_tabletop
+    # LuaM-start
     - map: ["computerLayerScreen"]
-      sprite: _Mono/Structures/Machines/computers.rsi
-      state: comm_rogue
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_iff
     - map: ["computerLayerKeys"]
-      sprite: _Mono/Structures/Machines/computers.rsi
-      state: rogue_key
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_keys
+    # LuaM-end
 
 - type: entity
   parent: BaseComputerCircuitboard

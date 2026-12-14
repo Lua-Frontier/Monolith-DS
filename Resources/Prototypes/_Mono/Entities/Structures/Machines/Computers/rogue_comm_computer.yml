@@ -13,10 +13,14 @@
     - map: ["computerLayerKeyboard"]
       sprite: Structures/Machines/computers.rsi # LuaM
       state: generic_keyboard # LuaM
+    # LuaM-start
     - map: ["computerLayerScreen"]
-      state: comm_rogue
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_comms
     - map: ["computerLayerKeys"]
-      state: rogue_key
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_keys
+    # LuaM-end
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: AccessReader
@@ -37,4 +41,4 @@
   - type: PointLight
     radius: 1.5
     energy: 1.6
-    color: "#D2B48C"
+    color: "#FA4647" # LuaM

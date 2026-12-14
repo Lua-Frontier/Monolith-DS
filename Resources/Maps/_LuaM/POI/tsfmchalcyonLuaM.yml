@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 10/23/2026 15:04:15
-  entityCount: 10470
+  entityCount: 10471
 maps: []
 grids:
 - 1
@@ -48347,6 +48347,18 @@ entities:
       rot: 3.141592653589793 rad
       pos: 29.5,33.5
       parent: 1
+    - type: ApcPowerReceiver
+      powerLoad: 5
+    - type: Battery
+      startingCharge: 0
+- proto: LuaMNoFlyConsoleTsf
+  entities:
+  - uid: 10511
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: 5.5,33.5
     - type: ApcPowerReceiver
       powerLoad: 5
     - type: Battery

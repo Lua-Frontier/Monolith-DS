@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/28/2026 21:45:00
-  entityCount: 8785
+  entityCount: 8786
 maps: []
 grids:
 - 1
@@ -41680,6 +41680,18 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.7008939,16.09009
+- proto: LuaMNoFlyConsoleNordfall
+  entities:
+  - uid: 8798
+    components:
+    - type: Transform
+      parent: 1
+      rot: -1.5707963267948966 rad
+      pos: -1.5,41.5
+    - type: ApcPowerReceiver
+      powerLoad: 5
+    - type: Battery
+      startingCharge: 0
 - proto: MachineCentrifuge
   entities:
   - uid: 6073

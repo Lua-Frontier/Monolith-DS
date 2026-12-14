@@ -1890,11 +1890,9 @@
   - type: Item
     inhandVisuals:
       left:
-      - state: generic-pink-inhand-left
-        color: "#D127A7"
+      - state: dragon-cooked-inhand-left # LuaM
       right:
-      - state: generic-pink-inhand-right
-        color: "#D127A7"
+      - state: dragon-cooked-inhand-right # LuaM
 
 - type: entity
   name: dragon cutlet
@@ -1929,10 +1927,8 @@
   - type: Item
     inhandVisuals:
       left:
-      - state: generic-pink-inhand-left
-        color: "#7A1763"
+      - state: dragon-cooked-inhand-left # LuaM
       right:
-      - state: generic-pink-inhand-right
-        color: "#7A1763"
+      - state: dragon-cooked-inhand-right # LuaM
 
 # Lua end

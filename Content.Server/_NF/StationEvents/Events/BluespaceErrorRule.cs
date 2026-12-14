@@ -27,6 +27,8 @@ using Newtonsoft.Json;
 using Robust.Server.Physics; // LuaM
 // LuaM-start
 using Content.Server._LuaM.Maps;
+using Content.Server._LuaM.Shuttles;
+using Content.Shared._LuaM.Shuttles;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -62,6 +64,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     [Dependency] private AutoExtendRuleSystem _autoExtend = default!;
     [Dependency] private CurrencyInjectionSystem _currencyInjection = default!;
     // LuaM-start
+    [Dependency] private NoFlyZoneSystem _noFlyZones = default!;
     [Dependency] private ProfManager _prof = default!;
     [Dependency] private IResourceManager _resources = default!;
     [Dependency] private DockingSystem _docking = default!;
@@ -252,8 +255,11 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
                     _mapSystem.InitializeMap(preInitMap);
             }
 
-            if (HasComp<ShuttleComponent>(grid))
-                _shuttle.TryFTLProximity(grid, pending.SpawnCoords);
+            // LuaM-start: announce the actual arrival coordinates, never the temporary loading map.
+            if (HasComp<ShuttleComponent>(grid) && _shuttle.TryFTLProximity(grid, pending.SpawnCoords) &&
+                TryComp<NoFlyZoneComponent>(grid, out var zone))
+                _noFlyZones.ActivateVaultZone((grid, zone));
+            // LuaM-end
         }
 
         // -- Если прыжок не удался, грид остаётся на этой карте и удаляется вместе с ней, как раньше со SpawnMap

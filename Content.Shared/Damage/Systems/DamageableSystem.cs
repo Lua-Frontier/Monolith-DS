@@ -246,6 +246,8 @@ namespace Content.Shared.Damage
             if (before.Cancelled)
                 return null;
 
+            damage = before.Damage; // LuaM: personal shields can absorb only part of a hit.
+
             // LuaM-start: some bodies heal worse from any source, like IPCs with the complex construction trait
             if (_healingModifierQuery.TryComp(uid.Value, out var healingModifier))
                 damage = ScaleHealing(damage, healingModifier.Multiplier);

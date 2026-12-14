@@ -103,10 +103,6 @@ public sealed partial class ShipyardPreviewView : Control
             _shown = entry;
             FitWhole();
         }
-        else if (IsInsideTree)
-        {
-            _render.Request(_path, this, _wallStyle);
-        }
 
         StateChanged?.Invoke();
     }

@@ -75,6 +75,8 @@
           preventArtifactTriggers: true
         - type: PreventPilot
         - type: ForceAnchor
+        - type: NoFlyZone # LuaM
+          faction: Tsf
         paths:
         - /Maps/_NF/Bluespace/vault.yml
     rewardAccounts:
@@ -122,6 +124,8 @@
           preventArtifactTriggers: true
         - type: PreventPilot
         - type: ForceAnchor
+        - type: NoFlyZone # LuaM
+          faction: Tsf
         paths:
         - /Maps/_NF/Bluespace/vaultsmall.yml
     rewardAccounts:
