@@ -1,18 +1,14 @@
-# Author Info
-# GitHub: OneZerooo0
-# Discord: onezero00
+# Remapped by Maksimvini (Discord)
 
-# Shuttle Notes:
-#
 - type: vessel
-  id: Judiciary
+  id: Judiclarry
   parent: BaseVessel
-  name: vessel-judiciary-name # LuaM-locale
-  description: vessel-judiciary-desc # LuaM-locale
-  price: 65000 # appraised at ~56258
+  name: NXL Judiclarry
+  description: Known design, rewamped means, Judiclarry is just a destiny itself... what left of it.
+  price: 93000
   category: Medium
   group: Expedition
-  shuttlePath: /SharedMaps/_LuaM/Shuttles/Expedition/judiciary.yml
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/Expedition/Judiclarry.yml
   guidebookPage: null
   class:
   - Expedition
@@ -20,16 +16,16 @@
   - AME
 
 - type: gameMap
-  id: Judiciary
-  mapName: 'Judiciary'
-  mapPath: /SharedMaps/_LuaM/Shuttles/Expedition/judiciary.yml
+  id: Judiclarry
+  mapName: 'Judiclarry'
+  mapPath: /SharedMaps/_LuaM/Shuttles/Expedition/Judiclarry.yml
   minPlayers: 0
   stations:
-    Judiciary:
+    Judiclarry:
       stationProto: StandardFrontierExpeditionVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Judiciary EXP{1}'
+          mapNameTemplate: 'NXL Judiclarry EXP{1}'
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'
