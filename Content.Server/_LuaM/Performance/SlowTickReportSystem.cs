@@ -94,9 +94,7 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private int _summaryGen1;
     private int _summaryGen2;
     private long _summaryAllocStart;
-    private long _loneBodies;
     private long _missingChunkProbes;
-    private int _physicsSteps;
 
     public override void Initialize()
     {
@@ -234,9 +232,7 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _summaryMaxBusy = 0;
         _summaryOverBudget = 0;
         _summaryAllocStart = GC.GetTotalAllocatedBytes();
-        _loneBodies = 0;
         _missingChunkProbes = 0;
-        _physicsSteps = 0;
         _summaryPauseStart = GC.GetTotalPauseDuration();
         _summaryGen0 = GC.CollectionCount(0);
         _summaryGen1 = GC.CollectionCount(1);
@@ -282,13 +278,9 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _sb.Append($", GC pause {pause.TotalMilliseconds:F0} ms gen0/1/2 +{GC.CollectionCount(0) - _summaryGen0}/+{GC.CollectionCount(1) - _summaryGen1}/+{GC.CollectionCount(2) - _summaryGen2}");
         _sb.Append($", heap {GC.GetTotalMemory(false) / (1024 * 1024)} MB, {EntityManager.EntityCount} entities, {_players.PlayerCount} players");
 
-<<<<<<< Updated upstream
         _sb.Append($", process alloc {(GC.GetTotalAllocatedBytes() - _summaryAllocStart) / (1024 * 1024)} MiB");
         if (_missingChunkProbes > 0)
             _sb.Append($", locality misses {_missingChunkProbes}");
-        if (_physicsSteps > 0)
-            _sb.Append($", lone bodies {(double) _loneBodies / _physicsSteps:F1}/substep");
-=======
         // LuaM-start
         var seconds = (_timing.RealTime - _summaryStart).TotalSeconds;
         _sb.Append($", {ticks / seconds:F2} TPS");
@@ -303,7 +295,6 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         AppendSamples(_summaryLone, _summaryParse);
         AppendPhysics();
         // LuaM-end
->>>>>>> Stashed changes
 
         _sorted.Clear();
         _sorted.AddRange(_summaryTotals);
@@ -506,6 +497,9 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private void Accumulate(Dictionary<int, Entry> totals, long start, long end, ref Samples lone, ref Samples parse)
     {
         var loneId = _prof.GetStringIdx("Lone island bodies");
+        var localityId = ReferenceEquals(totals, _summaryTotals)
+            ? _prof.GetStringIdx("Locality missing chunk probes")
+            : null;
         var parseId = _prof.GetStringIdx("Bluespace parse us");
         // LuaM-end
         var buffer = _prof.Buffer;
@@ -533,24 +527,11 @@ public sealed partial class SlowTickReportSystem : EntitySystem
                 lone.Add(value.Int32);
             else if (value.Type == ProfValueType.Int64 && id == parseId)
                 parse.Add(value.Int64);
+            else if (value.Type == ProfValueType.Int32 && id == localityId)
+                _missingChunkProbes += value.Int32;
             // LuaM-end
             if (value.Type != ProfValueType.TimeAllocSample)
-            {
-                if (value.Type == ProfValueType.Int32 && ReferenceEquals(totals, _summaryTotals))
-                {
-                    switch (_prof.GetString(id))
-                    {
-                        case "Lone island bodies":
-                            _loneBodies += value.Int32;
-                            _physicsSteps++;
-                            break;
-                        case "Locality missing chunk probes":
-                            _missingChunkProbes += value.Int32;
-                            break;
-                    }
-                }
                 continue;
-            }
 
             ref var entry = ref CollectionsMarshal.GetValueRefOrAddDefault(totals, id, out _);
             entry.Time += value.TimeAllocSample.Time;
