@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._LuaM.Shuttles; // LuaM
 using Content.Shared._Mono.Ships;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Power.EntitySystems;
@@ -19,6 +20,26 @@ public abstract partial class SharedShuttleSystem : EntitySystem
     [Dependency] protected SharedTransformSystem XformSystem = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private SharedPowerReceiverSystem _powerReceiverSystem = default!;
+
+    // LuaM-start
+    [Dependency] private MapRadiusIndicatorSystem _zoneIndicators = default!;
+
+    public bool IsInsideNoFlyZone(MapCoordinates mapCoordinates)
+    {
+        var zones = EntityQueryEnumerator<NoFlyZoneComponent, MapRadiusIndicatorComponent, TransformComponent>();
+        while (zones.MoveNext(out var uid, out _, out var circle, out var zoneXform))
+        {
+            if (zoneXform.MapID != mapCoordinates.MapId)
+                continue;
+
+            var center = _zoneIndicators.GetCenter(uid, circle, zoneXform);
+            if ((mapCoordinates.Position - center).LengthSquared() <= circle.Radius * circle.Radius)
+                return true;
+        }
+
+        return false;
+    }
+    // LuaM-end
 
     public const float FTLRange = 0f;
     public const float FTLBufferRange = 20f;
@@ -261,6 +282,11 @@ public abstract partial class SharedShuttleSystem : EntitySystem
         {
             return false;
         }
+
+        // LuaM-start: temporary zones are globally replicated, including to already open consoles.
+        if (IsInsideNoFlyZone(mapCoordinates))
+            return false;
+        // LuaM-end
 
         // Check exclusion zones.
         // This needs to be passed in manually due to PVS.

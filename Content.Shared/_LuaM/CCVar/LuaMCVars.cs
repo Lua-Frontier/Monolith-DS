@@ -5,6 +5,10 @@ namespace Content.Shared._LuaM.CCVar;
 [CVarDefs]
 public sealed class LuaMCVars
 {
+    // LuaM: local testing of repeated zone placement.
+    public static readonly CVarDef<bool> NoFlyCooldown =
+        CVarDef.Create("luam.no_fly_cooldown", true, CVar.SERVER | CVar.REPLICATED);
+
     public const float DefaultScreenAnnouncementX = 0.5f;
     public const float DefaultScreenAnnouncementY = 0.024074074f;
     public const float DefaultLocationAnnouncementX = 0.5f;

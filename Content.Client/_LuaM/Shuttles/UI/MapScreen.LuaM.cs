@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._LuaM.Shuttles; // LuaM
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.UI.MapObjects;
@@ -23,6 +24,23 @@ public sealed partial class MapScreen
     public event Action<NetEntity?, bool>? OnSetHideTarget;
     public event Action? OnClearTarget;
 
+    // LuaM-start
+    internal MapCoordinates ZoneCenter => new(MapRadar.Offset, MapRadar.ViewingMap);
+
+    internal void SetZonePreview(NoFlyFaction? faction) => MapRadar.NoFlyPreview = faction;
+
+    internal void SetupZoneMap(EntityUid console, EntityUid? grid, MapCoordinates coords)
+    {
+        _state = Content.Shared.Shuttles.Systems.FTLState.Available;
+        SetConsole(console);
+        SetShuttle(grid);
+        RightDisplayMap.Visible = false;
+        Visible = true;
+        SetMap(coords.MapId, coords.Position);
+        MapRadar.WorldRange = 2400;
+    }
+    // LuaM-end
+
     private void InitializeMapTarget()
     {
         MapTargetSet.AddChild(new MapTargetIcon());
@@ -31,7 +49,7 @@ public sealed partial class MapScreen
         MapTargetX.OnTextEntered += _ => SetMapTarget();
         MapTargetY.OnTextEntered += _ => SetMapTarget();
         MapTargetSet.OnPressed += _ => SetMapTarget();
-        MapTargetHide.OnPressed += _ => OnSetHideTarget?.Invoke(GetShuttleNetEntity(), !MapTargetHide.Pressed); // -- Кнопка «Показ»: нажата = метка видна
+        MapTargetHide.OnPressed += _ => OnSetHideTarget?.Invoke(GetShuttleNetEntity(), !MapTargetHide.Pressed); // -- РљРЅРѕРїРєР° В«РџРѕРєР°Р·В»: РЅР°Р¶Р°С‚Р° = РјРµС‚РєР° РІРёРґРЅР°
         MapTargetAutopilot.OnPressed += _ => AutopilotToMapTarget();
         MapTargetClear.OnPressed += _ => ClearMapTarget();
     }

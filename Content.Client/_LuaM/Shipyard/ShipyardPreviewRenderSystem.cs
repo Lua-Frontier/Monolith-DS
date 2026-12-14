@@ -17,6 +17,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Markdown.Mapping;
 using Robust.Shared.Serialization.Markdown.Sequence;
 using Robust.Shared.Serialization.Markdown.Value;
+using Robust.Shared.Timing;
 
 namespace Content.Client._LuaM.Shipyard;
 
@@ -57,6 +58,9 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private SpriteSystem _sprite = default!;
 
+    [Dependency] private IGameTiming _timing = default!;
+
+    private const float SelectionDelay = 0.15f;
     private const long CacheBudgetBytes = 96L * 1024 * 1024;
     private const long MaxEntryBytes = 32L * 1024 * 1024;
     private const int MaxTextureSide = 4096;
@@ -84,6 +88,7 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
     private enum Stage : byte
     {
         Queued,
+        Building,
         Settling,
         Ready,
     }
@@ -93,10 +98,12 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
         public required string Key;
         public required string Path;
         public ProtoId<WallStylePrototype>? Style;
+        public MappingDataNode? Data;
         public LoadResult? Loaded;
         public string Error = string.Empty;
         public Stage Stage;
         public int Frames;
+        public float Delay = SelectionDelay;
         public EntityUid Map;
         public MapId MapId;
         public Box2 Bounds;
@@ -166,10 +173,23 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
         if (_cache.TryGetValue(key, out var entry) && entry.Failed) _cache.Remove(key);
     }
 
+    private void QueueCleanup(LoadResult loaded)
+    {
+        // Map deletion cascades to children. Include detached entities even if startup changed their parent.
+        var map = loaded.Maps.Single().Owner;
+        QueueDel(map);
+
+        foreach (var uid in loaded.Entities)
+        {
+            if (TryComp(uid, out TransformComponent? transform) && transform.MapUid != map)
+                QueueDel(uid);
+        }
+    }
+
     public void Cancel()
     {
         if (_job?.Loaded is { } loaded)
-            foreach (var uid in loaded.Entities) QueueDel(uid);
+            QueueCleanup(loaded);
         _job = null;
     }
 
@@ -215,12 +235,10 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
 
         switch (job.Stage)
         {
-            // -- Кадр паузы: надпись загрузки успевает отрисоваться до пролага от загрузки грида
-            case Stage.Queued when job.Frames == 0:
-                job.Frames++;
-                break;
             case Stage.Queued:
-                Load(job);
+            case Stage.Building:
+                if (job.Stage == Stage.Building || (job.Delay -= frameTime) <= 0)
+                    Load(job);
                 break;
             case Stage.Settling:
                 // -- Сглаживание стен и визуалайзеры обновляются в FrameUpdate, без ожидания снимок выйдет "сырым"
@@ -242,7 +260,20 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
     {
         try
         {
-            if (!TryBuildMapCore(job.Path, out job.Map, out job.MapId, out job.Bounds, out job.Info, out job.Loaded))
+            // Yield between YAML parsing and ECS creation. Cancel can discard the data without spawning anything.
+            if (job.Stage == Stage.Queued)
+            {
+                job.Data = ReadPreview(job.Path);
+                if (job.Data == null)
+                    Fail(job);
+                else
+                    job.Stage = Stage.Building;
+                return;
+            }
+
+            var data = job.Data;
+            job.Data = null;
+            if (!TryBuildMapCore(job.Path, data, out job.Map, out job.MapId, out job.Bounds, out job.Info, out job.Loaded))
             {
                 Fail(job);
                 return;
@@ -268,9 +299,24 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
         => TryBuildMap(vessel.ShuttlePath.ToRootedPath().ToString(), out map, out mapId, out bounds, out info);
 
     public bool TryBuildMap(string path, out EntityUid map, out MapId mapId, out Box2 bounds, out ShipyardPreviewInfo? info)
-        => TryBuildMapCore(path, out map, out mapId, out bounds, out info, out _);
+        => TryBuildMapCore(path, ReadPreview(path), out map, out mapId, out bounds, out info, out _);
 
-    private bool TryBuildMapCore(string path, out EntityUid map, out MapId mapId, out Box2 bounds,
+    private MappingDataNode? ReadPreview(string path)
+    {
+        var started = _timing.RealTime;
+        if (!(path.StartsWith("/Maps/", StringComparison.Ordinal) || path.StartsWith("/SharedMaps/", StringComparison.Ordinal))
+            || path.Contains("..", StringComparison.Ordinal) || !_loader.TryReadFile(new(path), out var data))
+            return null;
+
+        var parsed = _timing.RealTime;
+        if (!PrepareEntities(data))
+            return null;
+
+        Log.Debug($"Preview {path} ms: read={(parsed - started).TotalMilliseconds:F1} strip={(_timing.RealTime - parsed).TotalMilliseconds:F1}");
+        return data;
+    }
+
+    private bool TryBuildMapCore(string path, MappingDataNode? data, out EntityUid map, out MapId mapId, out Box2 bounds,
         out ShipyardPreviewInfo? info, out LoadResult? loaded)
     {
         loaded = null;
@@ -279,39 +325,37 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
         bounds = default;
         info = null;
 
-        if (!(path.StartsWith("/Maps/", StringComparison.Ordinal) || path.StartsWith("/SharedMaps/", StringComparison.Ordinal))
-            || path.Contains("..", StringComparison.Ordinal) || !_loader.TryReadFile(new(path), out var data))
+        if (data == null)
             return false;
 
-        // Bound entity creation before deserialization; resolution alone cannot bound RAM/loading work.
-        if (!data.TryGet("entities", out SequenceDataNode? savedGroups)
-            || savedGroups.OfType<MappingDataNode>().Sum(g => g.Get<SequenceDataNode>("entities").Count) > 50000)
-            return false;
-        StripServerComponents(data);
-
+        var started = _timing.RealTime;
         var read = new BeforeEntityReadEvent();
         RaiseLocalEvent(read);
 
         // -- Свой проход вместо TryLoadGrid: спрайты чинятся между созданием и стартом сущностей
         var deserializer = new EntityDeserializer(_deps,
             data,
-            new DeserializationOptions { LogOrphanedGrids = false },
+            new DeserializationOptions { LogOrphanedGrids = false, PauseMaps = true },
             read.RenamedPrototypes,
             read.DeletedPrototypes);
 
         if (!deserializer.TryProcessData())
             return false;
 
+        var prepared = _timing.RealTime;
         var result = deserializer.Result;
         try
         {
             deserializer.CreateEntities();
+            var created = _timing.RealTime;
             foreach (var uid in result.Entities)
             {
                 RestoreSprite(uid);
             }
 
+            var restored = _timing.RealTime;
             deserializer.StartEntities();
+            var running = _timing.RealTime;
             if (result.Grids.Count == 0 || result.Maps.Count != 1)
             {
                 _loader.Delete(result);
@@ -333,6 +377,11 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
             bounds = combined!.Value;
             info = new ShipyardPreviewInfo(new Vector2i((int)MathF.Ceiling(bounds.Width), (int)MathF.Ceiling(bounds.Height)), tiles, result.Grids.Count);
             loaded = result;
+            var done = _timing.RealTime;
+            Log.Debug($"Preview {path} ({result.Entities.Count} entities), ms: " +
+                      $"prepare={(prepared - started).TotalMilliseconds:F1} create={(created - prepared).TotalMilliseconds:F1} " +
+                      $"sprites={(restored - created).TotalMilliseconds:F1} start={(running - restored).TotalMilliseconds:F1} " +
+                      $"bounds={(done - running).TotalMilliseconds:F1} build={(done - started).TotalMilliseconds:F1}");
             return true;
         }
         catch (Exception e)
@@ -383,19 +432,25 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
     /// <summary>
     /// Drops components the client does not know from the map data.
     /// </summary>
-    private void StripServerComponents(MappingDataNode data)
+    private bool PrepareEntities(MappingDataNode data)
     {
         // -- Клиент игнорирует серверные компоненты в прототипах, но загрузчик карт пишет на каждый ошибку: вырезаем их заранее
         if (!data.TryGet("entities", out SequenceDataNode? groups))
-            return;
+            return false;
 
-        foreach (var group in groups.Sequence.OfType<MappingDataNode>())
+        var remaining = 50000;
+        foreach (var node in groups.Sequence)
         {
-            if (!group.TryGet("entities", out SequenceDataNode? entities))
-                continue;
+            if (node is not MappingDataNode group || !group.TryGet("entities", out SequenceDataNode? entities)
+                || entities.Count > remaining)
+                return false;
 
-            foreach (var entity in entities.Sequence.OfType<MappingDataNode>())
+            remaining -= entities.Count;
+            foreach (var item in entities.Sequence)
             {
+                if (item is not MappingDataNode entity)
+                    return false;
+
                 if (!entity.TryGet("components", out SequenceDataNode? components))
                     continue;
 
@@ -410,6 +465,8 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
                 }
             }
         }
+
+        return true;
     }
 
     /// <summary>
@@ -443,6 +500,7 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
             }
             _cache.Remove(oldest.Key); _cacheBytes -= oldest.Bytes; oldest.Texture?.Dispose();
         }
+        var renderStart = _timing.RealTime;
         IClydeViewport? viewport = null;
         IRenderTexture? texture = null;
         try
@@ -485,6 +543,7 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
             viewport?.Dispose();
         }
 
+        Log.Debug($"Preview {job.Path} render CPU={(_timing.RealTime - renderStart).TotalMilliseconds:F1} ms");
         Finish(job, texture, pixelsPerTile, pixelSize);
     }
 
@@ -519,7 +578,7 @@ public sealed partial class ShipyardPreviewRenderSystem : EntitySystem
     private void Finish(Job job, IRenderTexture? texture, int pixelsPerTile, Vector2i pixelSize)
     {
         if (job.Loaded is { } loaded)
-            foreach (var uid in loaded.Entities) QueueDel(uid);
+            QueueCleanup(loaded);
 
         if (_job == job)
             _job = null;

@@ -7,6 +7,7 @@
   name: wg-city-crocus
   # The map's boundary rock and walls are indestructible on Crocus; here the whole city can be broken into.
   replace:
+    CEWaterCrocus: CEWater # LuaM: use Verda lake water in the city
     N14WallRockIndestructible: WallRock
     WallConcreteIndestructible: WallConcrete
     N14WallRoughScrapSlantedIndestructible: N14WallRoughScrapSlanted

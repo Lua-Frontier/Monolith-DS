@@ -1,0 +1,149 @@
+/*
+ * LuaCorp - This file is licensed under AGPLv3
+ * Copyright (c) 2026 LuaCorp Contributors
+ * See AGPLv3.txt for details.
+ */
+
+using System.Numerics;
+using Content.Server.Chat.Systems;
+using Content.Shared._LuaM.Announcements;
+using Content.Shared._LuaM.CCVar;
+using Content.Shared._LuaM.Shuttles;
+using Content.Shared.Access.Systems;
+using Content.Shared.GameTicking;
+using Content.Shared.Power.EntitySystems;
+using Robust.Server.GameStates;
+using Robust.Shared.Configuration;
+using Robust.Shared.Map;
+using Robust.Shared.Map.Components;
+using Robust.Shared.Timing;
+
+namespace Content.Server._LuaM.Shuttles;
+
+public sealed partial class NoFlyZoneSystem : EntitySystem
+{
+    [Dependency] private MapRadiusIndicatorSystem _indicators = default!;
+    [Dependency] private ChatSystem _chat = default!;
+    [Dependency] private IConfigurationManager _config = default!;
+    [Dependency] private SharedGameTicker _ticker = default!;
+    [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private AccessReaderSystem _access = default!;
+    [Dependency] private SharedPowerReceiverSystem _power = default!;
+    [Dependency] private PvsOverrideSystem _pvs = default!;
+
+    // Extraction moves the vault to a disposal map before deleting it. Keep the announced sector coordinates.
+    private readonly Dictionary<EntityUid, Vector2> _vaultCenters = new();
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<NoFlyConsoleComponent, DeclareNoFlyZoneMessage>(OnDeclare);
+        SubscribeLocalEvent<NoFlyZoneComponent, EntParentChangedMessage>(OnMapChanged);
+        SubscribeLocalEvent<NoFlyZoneComponent, EntityTerminatingEvent>(OnTerminating);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _vaultCenters.Clear());
+    }
+
+    private void OnDeclare(Entity<NoFlyConsoleComponent> ent, ref DeclareNoFlyZoneMessage args)
+    {
+        var xform = Transform(ent);
+        var center = args.Center;
+        if (!xform.Anchored || xform.MapUid is not { } map || center.MapId != xform.MapID ||
+            center.MapId == MapId.Nullspace || !float.IsFinite(center.Position.LengthSquared()) ||
+            args.Minutes is < NoFlyZoneComponent.MinMinutes or > NoFlyZoneComponent.MaxMinutes ||
+            !_power.IsPowered(ent.Owner) || !_access.IsAllowed(args.Actor, ent.Owner))
+            return;
+
+        var now = _timing.CurTime;
+        var cooldown = _config.GetCVar(LuaMCVars.NoFlyCooldown);
+        if (cooldown && _ticker.RoundDuration() < NoFlyZoneComponent.Cooldown)
+            return;
+
+        var query = AllEntityQuery<NoFlyZoneComponent>();
+        while (cooldown && query.MoveNext(out _, out var other))
+        {
+            if (other.Faction == ent.Comp.Faction && other.ReadyAt > now)
+                return;
+        }
+
+        var uid = Spawn("LuaMNoFlyZone", new EntityCoordinates(map, center.Position));
+        var zone = Comp<NoFlyZoneComponent>(uid);
+        zone.Faction = ent.Comp.Faction;
+        zone.EndsAt = now + TimeSpan.FromMinutes(args.Minutes);
+        zone.ReadyAt = cooldown ? now + NoFlyZoneComponent.Cooldown : now;
+        Dirty(uid, zone);
+
+        var circle = Comp<MapRadiusIndicatorComponent>(uid);
+        circle.Center = center.Position;
+        circle.Radius = NoFlyZoneComponent.Radius;
+        Dirty(uid, circle);
+        _pvs.AddGlobalOverride(uid);
+
+        Announce(zone.Faction, "no-fly-announcement", center.Position, args.Minutes);
+    }
+
+    public void ActivateVaultZone(Entity<NoFlyZoneComponent> vault)
+    {
+        if (HasComp<MapRadiusIndicatorComponent>(vault))
+            return;
+
+        var circle = AddComp<MapRadiusIndicatorComponent>(vault);
+        circle.Radius = NoFlyZoneComponent.Radius;
+        Dirty(vault.Owner, circle);
+        var center = _indicators.GetCenter(vault, circle, Transform(vault));
+        _vaultCenters[vault.Owner] = center;
+        Announce(vault.Comp.Faction, "no-fly-vault-announcement", center);
+    }
+
+    private void OnMapChanged(Entity<NoFlyZoneComponent> ent, ref EntParentChangedMessage args)
+    {
+        if (args.OldMapId != args.Transform.MapUid)
+            EndVaultZone(ent);
+    }
+
+    private void OnTerminating(Entity<NoFlyZoneComponent> ent, ref EntityTerminatingEvent args)
+    {
+        EndVaultZone(ent);
+    }
+
+    private void EndVaultZone(Entity<NoFlyZoneComponent> vault)
+    {
+        if (_vaultCenters.Remove(vault.Owner, out var center))
+            Announce(vault.Comp.Faction, "no-fly-vault-ended", center);
+    }
+
+    private void Announce(NoFlyFaction faction, string messageKey, Vector2 center, int minutes = 0)
+    {
+        var tsf = faction == NoFlyFaction.Tsf;
+        var title = Loc.GetString(tsf ? "comms-console-announcement-title-tsf" : "comms-console-announcement-title-rogue");
+        var message = Loc.GetString(messageKey,
+            ("x", (int) center.X),
+            ("y", (int) center.Y),
+            ("radius", NoFlyZoneComponent.Radius / 1000f),
+            ("minutes", minutes));
+        _chat.DispatchGlobalAnnouncement(message, title,
+            colorOverride: Color.FromHex(tsf ? "#5ABEFF" : "#F26868"),
+            style: tsf ? ScreenAnnouncementStyle.Tsf : ScreenAnnouncementStyle.Vanguard);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+        var query = EntityQueryEnumerator<NoFlyZoneComponent>();
+        while (query.MoveNext(out var uid, out var zone))
+        {
+            // Vault zones belong to the event grid. Only standalone console markers expire here.
+            if (HasComp<MapGridComponent>(uid) || _timing.CurTime < zone.EndsAt)
+                continue;
+
+            if (TryComp<MapRadiusIndicatorComponent>(uid, out var circle))
+            {
+                var center = _indicators.GetCenter(uid, circle, Transform(uid));
+                RemComp<MapRadiusIndicatorComponent>(uid);
+                Announce(zone.Faction, "no-fly-ended", center);
+            }
+
+            if (_timing.CurTime >= zone.ReadyAt)
+                QueueDel(uid);
+        }
+    }
+}

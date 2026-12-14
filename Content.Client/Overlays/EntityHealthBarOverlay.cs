@@ -12,7 +12,6 @@ using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
-using static Robust.Shared.Maths.Color;
 
 namespace Content.Client.Overlays;
 
@@ -51,6 +50,7 @@ public sealed class EntityHealthBarOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var handle = args.WorldHandle;
+        var showJobs = _entManager.System<ShowJobIconsSystem>().ShowsJobIcons; // LuaM
         var rotation = args.Viewport.Eye?.Rotation ?? Angle.Zero;
         var xformQuery = _entManager.GetEntityQuery<TransformComponent>();
 
@@ -78,7 +78,8 @@ public sealed class EntityHealthBarOverlay : Overlay
                 continue;
 
             // we use the status icon component bounds if specified otherwise use sprite
-            var bounds = _entManager.GetComponentOrNull<StatusIconComponent>(uid)?.Bounds ?? _sprite.GetLocalBounds((uid, spriteComponent));
+            var statusIcons = _entManager.GetComponentOrNull<StatusIconComponent>(uid); // LuaM
+            var bounds = statusIcons?.Bounds ?? _sprite.GetLocalBounds((uid, spriteComponent));
             var worldPos = _transform.GetWorldPosition(xform, xformQuery);
 
             if (!bounds.Translated(worldPos).Intersects(args.WorldAABB))
@@ -97,32 +98,64 @@ public sealed class EntityHealthBarOverlay : Overlay
             handle.SetTransform(matty);
 
             var yOffset = bounds.Height * EyeManager.PixelsPerMeter / 2 - 3f;
-            var widthOfMob = bounds.Width * EyeManager.PixelsPerMeter;
 
-            var position = new Vector2(-widthOfMob / EyeManager.PixelsPerMeter / 2, yOffset / EyeManager.PixelsPerMeter);
-            var color = GetProgressColor(deathProgress.ratio, deathProgress.inCrit);
+            // LuaM-start
+            var xOffset = 0f;
+            if (showJobs && statusIcons != null)
+            {
+                // Match StatusIconOverlay's right edge and leave a pixel before the 8px job icon.
+                var right = (bounds.Width + spriteComponent.Offset.X) * EyeManager.PixelsPerMeter / 2f;
+                xOffset = MathF.Min(0f, MathF.Floor(right) - 8 - 1 - (BarWidth / 2 + 1));
+            }
 
-            // Hardcoded width of the progress bar because it doesn't match the texture.
-            const float startX = 8f;
-            var endX = widthOfMob - 8f;
-
-            var xProgress = (endX - startX) * deathProgress.ratio + startX;
-
-            var boxBackground = new Box2(new Vector2(startX, 0f) / EyeManager.PixelsPerMeter, new Vector2(endX, 3f) / EyeManager.PixelsPerMeter);
-            boxBackground = boxBackground.Translated(position);
-            handle.DrawRect(boxBackground, Black.WithAlpha(192));
-
-            var boxMain = new Box2(new Vector2(startX, 0f) / EyeManager.PixelsPerMeter, new Vector2(xProgress, 3f) / EyeManager.PixelsPerMeter);
-            boxMain = boxMain.Translated(position);
-            handle.DrawRect(boxMain, color);
-
-            var pixelDarken = new Box2(new Vector2(startX, 2f) / EyeManager.PixelsPerMeter, new Vector2(xProgress, 3f) / EyeManager.PixelsPerMeter);
-            pixelDarken = pixelDarken.Translated(position);
-            handle.DrawRect(pixelDarken, Black.WithAlpha(128));
+            DrawHealthBar(handle, xOffset, yOffset, deathProgress.ratio, deathProgress.inCrit,
+                _mobStateSystem.IsDead(uid, mobStateComponent));
+            // LuaM-end
         }
 
         handle.SetTransform(Matrix3x2.Identity);
     }
+
+    // LuaM-start
+    private static readonly Color MedicalFrame = Color.FromHex("#080E18");
+    private static readonly Color MedicalTrack = Color.FromHex("#465368");
+    private static readonly Color CriticalFill = Color.FromHex("#FF385D");
+    private static readonly Color LowHealth = Color.FromHex("#FF6043");
+    private static readonly Color HalfHealth = Color.FromHex("#FFD579");
+    private static readonly Color FullHealth = Color.FromHex("#85F6DC");
+
+    private const int BarWidth = 22;
+
+    private void DrawHealthBar(DrawingHandleWorld handle, float xOffset, float y, float ratio, bool critical, bool dead)
+    {
+        const int width = BarWidth;
+        const int left = -width / 2;
+        void Rect(int x, int bottom, int w, int h, Color color)
+        {
+            const float pixel = 1f / EyeManager.PixelsPerMeter;
+            handle.DrawRect(new Box2((xOffset + x) * pixel, (y + bottom) * pixel,
+                (xOffset + x + w) * pixel, (y + bottom + h) * pixel), color);
+        }
+
+        Rect(left - 1, -1, width + 2, 4, MedicalFrame);
+        Rect(left, 0, width, 2, MedicalTrack);
+
+        if (dead)
+            return;
+
+        ratio = Math.Clamp(ratio, 0f, 1f);
+        var fill = GetProgressColor(ratio, critical);
+        var length = Math.Max(1, (int) MathF.Round(width * ratio));
+        Rect(left, 0, length, 2, fill);
+
+        if (critical)
+        {
+            Rect(-3, 5, 5, 1, CriticalFill);
+            Rect(-2, 4, 3, 1, CriticalFill);
+            Rect(-1, 3, 1, 1, CriticalFill);
+        }
+    }
+    // LuaM-end
 
     /// <summary>
     /// Returns a ratio between 0 and 1, and whether the entity is in crit.
@@ -158,11 +191,18 @@ public sealed class EntityHealthBarOverlay : Overlay
         return (0, true);
     }
 
+    // LuaM-start
     public Color GetProgressColor(float progress, bool crit)
     {
-        if (crit)
-            progress = 0;
+        if (_progressColor.ColorBlindFriendly)
+            return _progressColor.GetProgressColor(crit ? 0f : progress);
 
-        return _progressColor.GetProgressColor(progress);
+        if (crit)
+            return CriticalFill;
+
+        return progress < 0.5f
+            ? Color.InterpolateBetween(LowHealth, HalfHealth, progress * 2)
+            : Color.InterpolateBetween(HalfHealth, FullHealth, progress * 2 - 1);
     }
+    // LuaM-end
 }

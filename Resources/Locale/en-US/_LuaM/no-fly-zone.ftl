@@ -1,0 +1,14 @@
+﻿no-fly-help = Pan the map to select the center. Radius is 1 km. FTL jumps into marked zones are blocked.
+no-fly-center = Zone center    X { $x }    Y { $y }
+no-fly-no-cooldown = Cooldown disabled. You can declare another zone immediately.
+no-fly-initial = First declaration available in { $ready }.
+no-fly-ready = Ready. Your faction can declare another zone one hour after activation.
+no-fly-duration = Duration · { $minutes } min
+no-fly-declare = Declare no-fly zone
+no-fly-cooldown = Zone remaining { $active }    Cooldown { $ready }
+no-fly-tsf = TSF · No FTL
+no-fly-nordfall = Nordfall Vanguard · No FTL
+no-fly-vault-announcement = A no-fly zone is in effect around the TSF vault until extraction. Center X { $x }, Y { $y }. Radius { $radius } km. FTL jumps into the zone are prohibited.
+no-fly-announcement = A no-fly zone has been declared for { $minutes } min. Center X { $x }, Y { $y }. Radius { $radius } km. FTL jumps into the zone are prohibited.
+no-fly-ended = The no-fly zone centered at X { $x }, Y { $y } has expired and is no longer in effect.
+no-fly-vault-ended = The TSF vault has left the sector. The no-fly zone centered at X { $x }, Y { $y } has been lifted.

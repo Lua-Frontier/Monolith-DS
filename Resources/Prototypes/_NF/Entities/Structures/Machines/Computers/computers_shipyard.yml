@@ -196,10 +196,16 @@
     - map: ["computerLayerKeyboard"]
       sprite: Structures/Machines/computers.rsi # LuaM
       state: generic_keyboard # LuaM
+    # LuaM-start
     - map: ["computerLayerScreen"]
-      state: shipyard_pdv # Mono
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_shipyard
     - map: ["computerLayerKeys"]
-      state: telesci_key # Mono
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_keys
+    # LuaM-end
+  - type: PointLight # LuaM
+    color: "#FA4647" # LuaM
   - type: ShipyardConsole
     shipyardChannel: Traffic # compromised comms shouldn't doxx PDV members. knowing Helios's locations and doing recon work near it is more fair.
     secretShipyardChannel: Nfsd
