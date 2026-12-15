@@ -7,19 +7,18 @@ uniform highp float liquidSpecularity;
 uniform bool isLiquidEmissive;
 uniform highp float liquidEmission;
 
-highp float getRiverMask(highp vec2 uv) {
-    if (riverFrequency <= 0.0 || riverThreshold <= 0.0) return 0.0;
+// LuaM-start
+// A low pass between two drainage basins forms a valley. Keep only
+// low-lying reaches, widening them where they meet the sea.
+highp float getRiverMask(highp float valley, highp float height) {
+    if (riverFrequency <= 0.0 || riverThreshold <= 0.0 || liquidLevel <= 0.0)
+        return 0.0;
 
-    highp vec2 warp = vec2(fbm(uv * 1.5), fbm(uv * 1.5 + vec2(4.3, 1.7))) * 0.2;
-    highp vec2 warpedUV = (uv + warp) * riverFrequency;
-
-    highp float n = fbm(warpedUV);
-    highp float lineVal = abs(sin(n * 3.1415926));
-
-    highp float river = smoothstep(riverThreshold, 0.0, lineVal);
-
-    return river;
+    highp float lowland = 1.0 - smoothstep(0.03, 0.24, height - liquidLevel);
+    highp float width = riverThreshold * lowland * 0.16;
+    return lowland * (1.0 - smoothstep(width * 0.5, width + 0.008, valley));
 }
+// LuaM-end
 
 highp vec3 shadeLiquid(
     highp float liquidDepth,
@@ -45,12 +44,13 @@ highp vec3 shadeLiquid(
 
     litLiquid += specColor;
 
+    // LuaM-start: retain the liquid hue on the night side without a neon rim.
     if (isLiquidEmissive) {
-        highp float heatGlow = mix(1.5, 1.0, liquidDepth);
-        highp vec3 emission = baseCol * liquidEmission * heatGlow;
-        
-        litLiquid = max(litLiquid, emission);
+        highp vec3 molten = mix(liquidColor, liquidShallowColor, 0.68 - 0.48 * liquidDepth);
+        highp vec3 glow = mix(molten, vec3(1.0), 0.105) * liquidEmission;
+        litLiquid = litLiquid * 0.57 + glow * (1.22 - 0.32 * liquidDepth);
     }
+    // LuaM-end
 
     return litLiquid;
 }

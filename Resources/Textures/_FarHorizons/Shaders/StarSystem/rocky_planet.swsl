@@ -33,22 +33,45 @@ highp vec2 getTerrainUV(highp vec2 sphereCoord) {
     return vec2(longitude * 0.8 + TIME * rotationSpeed, latitudeCurve * 1.5);
 }
 
-highp float getElevation(highp vec2 uv) {
-    highp vec2 scaledUV = (uv + planetPos / 1000.0) * terrainScale;
+// LuaM-start
+// Height, distance to a valley floor and fine rock texture. Reuse the
+// same samples for drainage, relief and colour instead of separate maps.
+highp vec3 rockyTerrain(highp vec2 p, highp float distant, highp float fineDetail) {
+    highp float continent = fbm(p * macroFrequency * 0.39);
+    highp float hills = noise(p * detailFrequency);
+    highp float crags = noise(p * detailFrequency * 3.7);
+    highp float gravel = noise(p * detailFrequency * 12.7);
+    highp float fine = noise(mat2(0.6, -0.8, 0.8, 0.6) * p * detailFrequency * 44.0);
+    // Fade grain before larger folds as their projected size drops below a pixel.
+    crags *= 1.0 - 0.32 * distant;
+    gravel *= 1.0 - 0.89 * distant;
+    highp float grain = gravel + fine * 0.52 * fineDetail;
+    highp float detail = hills * 0.45 + crags * (0.21 - 0.09 * distant) + grain * 0.09;
 
-    highp float macro = (fbm(scaledUV * macroFrequency) + 0.5) * macroAmplitude;
-
-    highp float rNoise = fbm(scaledUV * ridgeFrequency);
-    highp float ridges = 1.0 - abs(rNoise * 2.0 - 1.0);
-    ridges = pow(ridges, 3.0);
-    highp float mountainLayer = ridges * ridgeAmplitude;
-
-    highp float detail = (fbm(scaledUV * detailFrequency) - 0.5) * detailAmplitude;
-
-    highp float finalHeight = macro + (mountainLayer * smoothstep(0.1, 0.6, macro)) + detail;
-
-    return clamp(finalHeight, 0.0, 1.0);
+    highp float folds = noise(p * ridgeFrequency * 3.1) + detail;
+    highp float ridge = max(0.0, 1.0 - abs(folds) * 2.2);
+    highp float land = 0.44 + continent * macroAmplitude;
+    highp float mountains = ridge * ridge * ridgeAmplitude * 0.032 * smoothstep(0.4, 0.74, land);
+    highp float height = land + mountains + detail * detailAmplitude;
+    highp float valley = 1.0;
+    if (riverFrequency > 0.0 && riverThreshold > 0.0 && liquidLevel > 0.0) {
+        highp float basin = noise(p * riverFrequency * 0.47 + vec2(3.1, 1.7));
+        valley = abs(basin + hills * 0.23 + crags * 0.075 + gravel * 0.019);
+        height -= (1.0 - smoothstep(0.0, 0.19, valley)) * 0.065;
+    }
+    // Keep resolved rock faces visible when the finest grains fade.
+    return vec3(height, valley, grain + crags * distant * 0.78);
 }
+
+highp float rockyCloud(highp vec2 uv, highp float farCloud) {
+    highp vec2 p = (uv + planetPos / 1000.0 + vec2(6.7, 2.8)) * cloudScale * vec2(2.4, 1.45);
+    highp vec2 q = p + vec2(noise(p), noise(p + vec2(5.1, 2.3))) * 0.105;
+    highp float wisps = fbm(q * 5.3) * mix(0.54, 0.46, farCloud);
+    highp float vapor = fbm(q) + wisps + 0.16 * (1.0 - 0.78 * farCloud) * noise(q * 40.0);
+    highp float cutoff = 0.99 - cloudCoverage;
+    return smoothstep(cutoff - 0.12, cutoff + 0.32, vapor) * cloudDensity * 0.8;
+}
+// LuaM-end
 
 void fragment() {
     highp vec2 offset;
@@ -100,52 +123,37 @@ void fragment() {
 
         highp vec2 uv = getTerrainUV(sphereCoord);
 
-        highp float rawH = getElevation(uv);
-        highp float riverVal = getRiverMask(uv);
-        highp float carvedH = mix(rawH, min(rawH, liquidLevel - 0.02), riverVal);
+        // LuaM-start
+        highp vec2 p = (uv * vec2(1.0, 0.65) + planetPos / 1000.0 + vec2(3.2, 8.7)) * terrainScale;
+        highp float pixelSpan = abs(viewportSize.x * SCREEN_PIXEL_SIZE.x) / max(coreRadius, 0.0001);
+        highp float footprint = pixelSpan / max(z, 0.4);
+        highp float distant = smoothstep(0.0018, 0.008, footprint * terrainScale);
+        highp float fineDetail = 1.0 - smoothstep(0.0008, 0.003, footprint * terrainScale);
+        highp vec3 surface = rockyTerrain(p, distant, fineDetail);
+        highp float river = getRiverMask(surface.y, surface.x);
+        highp float riverGlow = getRiverMask(surface.y * 0.27, surface.x);
+        river = mix(river, riverGlow * 0.34, isLiquidEmissive ? distant * 0.68 : 0.0);
+        highp float shore = 0.009 + (isLiquidEmissive ? 0.029 * distant : 0.0);
+        highp float ocean = 1.0 - smoothstep(-shore, shore, max(0.0, surface.x) - liquidLevel);
+        highp float liquidMask = max(ocean, river);
+        highp float carvedH = clamp(mix(surface.x, min(surface.x, liquidLevel - 0.045), river), 0.0, 1.0);
 
-        highp float eps = 0.005;
-        
-        highp vec2 rightCoord = sphereCoord + vec2(eps, 0.0);
-        if(length(rightCoord) >= 1.0) rightCoord = normalize(rightCoord) * 0.99;
-        highp vec2 uvRight = getTerrainUV(rightCoord);
-        highp float hRight = mix(getElevation(uvRight), min(getElevation(uvRight), liquidLevel - 0.02), getRiverMask(uvRight));
-
-        highp vec2 upCoord = sphereCoord + vec2(0.0, eps);
-        if(length(upCoord) >= 1.0) upCoord = normalize(upCoord) * 0.99;
-        highp vec2 uvUp = getTerrainUV(upCoord);
-        highp float hUp = mix(getElevation(uvUp), min(getElevation(uvUp), liquidLevel - 0.02), getRiverMask(uvUp));
-
-        highp float dx = clamp((hRight - carvedH) * roughness, -0.75, 0.75);
-        highp float dy = clamp((hUp - carvedH) * roughness, -0.75, 0.75);
-        
-        highp vec3 terrainNormal = baseNormal;
-        terrainNormal.x -= dx;
-        terrainNormal.y -= dy;
-        terrainNormal = normalize(terrainNormal);
-
-        highp float liquidMask = smoothstep(liquidLevel + 0.005, liquidLevel - 0.005, carvedH);
-        highp vec3 finalNormal = mix(terrainNormal, baseNormal, liquidMask);
-
-        highp float NdotL = dot(terrainNormal, lightDir3D); 
-        
-        highp float slopeShadow = smoothstep(-shadowSoftness - 0.2, shadowSoftness + 0.3, NdotL);
+        // Only the slope towards the sun is needed for diffuse shading.
+        highp float c = cos(rotationAngle);
+        highp float s = sin(rotationAngle);
+        highp vec2 sun = mat2(c, -s, s, c) * lightDir2D;
+        highp float nearby = rockyTerrain(p + sun * 0.0024, distant, fineDetail).x;
+        highp float relief = clamp((surface.x - nearby) * (4.0 + 5.0 * roughness), -0.46, 0.4);
         highp float baseNdotL = dot(baseNormal, lightDir3D);
-        highp float terminatorMask = smoothstep(-shadowSoftness - 0.05, shadowSoftness + 0.05, baseNdotL);
-        highp float shadowFactor = slopeShadow * terminatorMask;
-
-        highp float slope = 1.0 - clamp(dot(terrainNormal, baseNormal), 0.0, 1.0);
-        slope = smoothstep(0.01, 0.2, slope);
-
-        highp float mineralNoise = (fbm(uv * 2.5) - 0.5) * 0.35;
-        highp float paletteIndex = carvedH + mineralNoise;
-        paletteIndex = mix(paletteIndex, 0.0, slope * 0.9);
-        paletteIndex = clamp(paletteIndex, 0.0, 1.0) * 0.75;
-
-        highp vec3 landColor = samplePlanetPalette(paletteIndex);
+        highp float shadowFactor = smoothstep(-shadowSoftness - 0.05, shadowSoftness + 0.16, baseNdotL);
+        highp float elevation = max(0.0, surface.x - max(0.0, liquidLevel));
+        highp float flecks = noise(p * detailFrequency * 126.0) * fineDetail;
+        highp float paletteIndex = 0.19 + elevation * 0.94 + surface.z * 0.073 + flecks * 0.04;
+        highp vec3 landColor = samplePlanetPalette(clamp(paletteIndex, 0.0, 0.94));
+        landColor *= (1.14 + surface.z * 0.145 + flecks * 0.115 + relief * (1.0 + 0.22 * distant)) * (0.72 + 0.38 * max(0.0, baseNdotL));
+        // LuaM-end
         highp vec3 capColor = samplePlanetPalette(polarCapColor);
         landColor = applyPolarCaps(landColor, capColor, sphereCoord, z, carvedH);
-        landColor *= mix(0.7, 1.0, 1.0 - slope);
 
         landColor = applyColorShifts(
             landColor, hueShift, saturationShift, 
@@ -163,23 +171,39 @@ void fragment() {
 
         highp float liquidDepth = clamp((liquidLevel - carvedH) / max(0.01, liquidLevel), 0.0, 1.0);
         highp vec3 litLiquid = shadeLiquid(
-            liquidDepth, finalNormal, viewDir, 
+            liquidDepth, baseNormal, viewDir, // LuaM
             lightDir3D, incomingLight, shadowFactor
         );
 
         highp vec3 litColor = mix(litLand, litLiquid, liquidMask);
 
+        // LuaM-start: approximate light spill from the same basin and coast
+        // fields as the liquid. No extra terrain samples or blur pass.
+        if (isLiquidEmissive && liquidLevel > 0.0) {
+            highp float bank = max(0.0, surface.x - liquidLevel);
+            highp float lakeGlow = 1.0 - smoothstep(0.0, 0.11 - distant * 0.04, bank);
+            highp float spill = max(lakeGlow, riverGlow) * (1.0 - liquidMask);
+            highp vec3 tint = mix(liquidColor, liquidShallowColor, 0.66);
+            litColor += tint * liquidEmission * spill * (0.51 - 0.19 * distant);
+        }
+        // LuaM-end
+
         if (hasAtmosphere) {
-            highp float cloudShadow = calculateCloudShadow(sphereCoord, z, lightDir3D);
-            litColor *= cloudShadow;
-
-            highp vec4 clouds = renderCloudLayer(sphereCoord, z, lightDir3D, incomingLight, baseNormal);
-            litColor = mix(litColor, clouds.rgb, clouds.a);
-
+            // LuaM-start
+            if (cloudCoverage > 0.01) {
+                highp vec2 cloudUV = getCloudUV(sphereCoord, z);
+                highp float farCloud = smoothstep(0.001, 0.006, footprint * cloudScale);
+                highp float clouds = rockyCloud(cloudUV, farCloud);
+                highp float shade = rockyCloud(cloudUV + lightDir2D * cloudHeight * 0.55, farCloud);
+                litColor *= 1.0 - shade * cloudShadowStrength;
+                highp vec3 sunlight = incomingLight * smoothstep(-0.15, 0.65, baseNdotL);
+                litColor = mix(litColor, cloudColor * (sunlight + vec3(0.035)), clouds);
+            }
             litColor = applySurfaceAtmosphere(
                 litColor, z, carvedH, lightDir3D, incomingLight,
-                baseNormal, atmosphereColor, atmosphereDensity, atmosphereSunScattering
+                baseNormal, atmosphereColor, atmosphereDensity * (0.24 + 0.55 * rim), atmosphereSunScattering
             );
+            // LuaM-end
         }
 
         finalComposite.rgb = mix(finalComposite.rgb, litColor, 1.0 - finalComposite.a * 0.0);
