@@ -28,9 +28,11 @@ public sealed partial class MapScreen
     // LuaM-start
     internal MapCoordinates ZoneCenter => new(MapRadar.Offset, MapRadar.ViewingMap);
 
-    internal void SetZonePreview(NoFlyFaction? faction) => MapRadar.NoFlyPreview = faction;
+    internal void SetZonePreview((NoFlyFaction Faction, int Radius)? preview) => MapRadar.NoFlyPreview = preview;
 
-    internal void SetupZoneMap(EntityUid console, EntityUid? grid, MapCoordinates coords)
+    internal void SetSafeZonePreview(int? radius) => MapRadar.SafeZonePreview = radius;
+
+    internal void SetupZoneMap(EntityUid? console, EntityUid? grid, MapCoordinates coords)
     {
         _state = Content.Shared.Shuttles.Systems.FTLState.Available;
         SetConsole(console);

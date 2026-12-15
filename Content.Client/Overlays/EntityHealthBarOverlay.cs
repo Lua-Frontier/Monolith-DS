@@ -134,14 +134,26 @@ public sealed class EntityHealthBarOverlay : Overlay
     internal static float BarCenterY(Box2? fixedBounds, Box2 bounds)
         => fixedBounds != null ? 20f : bounds.Height * EyeManager.PixelsPerMeter / 2 - 2f;
 
-    internal bool ShowsBar(EntityUid uid, MetaDataComponent meta)
+    private int BarTop => Style switch
     {
+        MedicalHudStyle.Pulse or MedicalHudStyle.Reticle => 5,
+        MedicalHudStyle.Hearts => 4,
+        _ => 3,
+    };
+
+    internal bool ShowsBar(EntityUid uid, MetaDataComponent meta) => ShowsBar(uid, meta, out _);
+
+    internal bool ShowsBar(EntityUid uid, MetaDataComponent meta, out int heightAboveCenter)
+    {
+        heightAboveCenter = 0;
         if (!_entManager.TryGetComponent<DamageableComponent>(uid, out var damage) ||
             damage.DamageContainerID == null || !DamageContainers.Contains(damage.DamageContainerID) ||
             !_entManager.TryGetComponent<MobStateComponent>(uid, out var state) ||
             !_entManager.HasComponent<MobThresholdsComponent>(uid) || !MeetsThreshold(state, damage))
             return false;
 
+        // Drawing starts one pixel below center. The critical marker adds three rows.
+        heightAboveCenter = BarTop - 1 + (state.CurrentState == MobState.Critical ? 3 : 0);
         return !_prototype.TryIndex(StatusIcon, out var icon) || _statusIconSystem.IsVisible((uid, meta), icon);
     }
 
@@ -281,12 +293,7 @@ public sealed class EntityHealthBarOverlay : Overlay
 
         if (critical && !dead)
         {
-            var top = Style switch
-            {
-                MedicalHudStyle.Pulse or MedicalHudStyle.Reticle => 5,
-                MedicalHudStyle.Hearts => 4,
-                _ => 3,
-            };
+            var top = BarTop;
             Rect(-3, top + 2, 5, 1, CriticalFill);
             Rect(-2, top + 1, 3, 1, CriticalFill);
             Rect(-1, top, 1, 1, CriticalFill);

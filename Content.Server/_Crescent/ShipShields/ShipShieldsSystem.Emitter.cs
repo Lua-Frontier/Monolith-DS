@@ -1,5 +1,6 @@
 using Content.Server._Crescent.ShipShields.Components;
 using Content.Shared._Crescent.ShipShields;
+using Content.Server.Construction; // LuaM
 using Content.Server.Power.Components;
 using Content.Shared.Projectiles;
 using Robust.Shared.Physics.Components;
@@ -26,8 +27,17 @@ public partial class ShipShieldsSystem
         SubscribeLocalEvent<ShipShieldEmitterComponent, ShieldDeflectedEvent>(OnShieldDeflected);
         SubscribeLocalEvent<ShipShieldEmitterComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<ShipShieldEmitterComponent, ComponentRemove>(OnRemoved);
+        SubscribeLocalEvent<ShipShieldEmitterComponent, GetConstructionToolUseDurationEvent>(OnShieldDeconstruction); // LuaM
     }
 
+
+    // LuaM-start
+    private void OnShieldDeconstruction(Entity<ShipShieldEmitterComponent> ent, ref GetConstructionToolUseDurationEvent args)
+    {
+        if (args.Edge.Target == "machineFrame")
+            args.Duration = TimeSpan.FromSeconds(60);
+    }
+    // LuaM-end
 
     private void OnRemoved(Entity<ShipShieldEmitterComponent> owner, ref ComponentRemove remove)
     {

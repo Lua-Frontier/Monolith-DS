@@ -240,7 +240,9 @@ public sealed partial class ExplosionSystem
         _map.GetAnchoredEntities(grid, tile, _anchored);
         foreach (var entity in _anchored)
         {
-            processed.Add(entity);
+            if (!processed.Add(entity)) // LuaM - anchored lookup and multiple fixtures can repeat a target.
+                continue;
+
             ProcessEntity(entity, epicenter, damage, throwForce, id, null, fireStacks, cause);
         }
 
@@ -335,7 +337,9 @@ public sealed partial class ExplosionSystem
 
         foreach (var (uid, xform) in state.Item1)
         {
-            processed.Add(uid);
+            if (!processed.Add(uid)) // LuaM - anchored lookup and multiple fixtures can repeat a target.
+                continue;
+
             ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause);
         }
 

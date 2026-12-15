@@ -40,6 +40,10 @@ public sealed partial class NoFlyConsoleWindow : FancyWindow
     private readonly Label _status = new();
     private readonly Button _declare = new();
     private readonly Label _duration = new();
+    private readonly Label _radiusLabel = new();
+    private readonly Button _smaller = new() { Text = "−" };
+    private readonly Button _larger = new() { Text = "+" };
+    private int _radius = NoFlyZoneComponent.MinRadius;
     private NoFlyFaction _faction;
     private int _minutes = NoFlyZoneComponent.MinMinutes;
 
@@ -51,11 +55,20 @@ public sealed partial class NoFlyConsoleWindow : FancyWindow
         ContentsContainer.AddChild(body);
         body.AddChild(new Label { Text = Loc.GetString("no-fly-help") });
         body.AddChild(_map);
-        body.AddChild(_position);
+        var location = new BoxContainer { SeparationOverride = 8 };
+        body.AddChild(location);
+        _position.HorizontalExpand = true;
+        location.AddChild(_position);
+        location.AddChild(_smaller);
+        location.AddChild(_radiusLabel);
+        location.AddChild(_larger);
+        _smaller.OnPressed += _ => SetRadius(_radius - NoFlyZoneComponent.RadiusStep);
+        _larger.OnPressed += _ => SetRadius(_radius + NoFlyZoneComponent.RadiusStep);
+        SetRadius(_radius);
         body.AddChild(_status);
         var row = new BoxContainer { SeparationOverride = 8 };
         body.AddChild(row);
-        var decrease = new Button { Text = "РІв‚¬вЂ™" };
+        var decrease = new Button { Text = "−" };
         var increase = new Button { Text = "+" };
         row.AddChild(decrease);
         row.AddChild(_duration);
@@ -66,6 +79,14 @@ public sealed partial class NoFlyConsoleWindow : FancyWindow
         decrease.OnPressed += _ => SetDuration(_minutes - 1);
         increase.OnPressed += _ => SetDuration(_minutes + 1);
         SetDuration(_minutes);
+    }
+
+    private void SetRadius(int value)
+    {
+        _radius = Math.Clamp(value, NoFlyZoneComponent.MinRadius, NoFlyZoneComponent.MaxRadius);
+        _radiusLabel.Text = Loc.GetString("no-fly-radius", ("radius", _radius));
+        _smaller.Disabled = _radius == NoFlyZoneComponent.MinRadius;
+        _larger.Disabled = _radius == NoFlyZoneComponent.MaxRadius;
     }
 
     private void SetDuration(int value)
@@ -80,7 +101,7 @@ public sealed partial class NoFlyConsoleWindow : FancyWindow
         Title = Loc.GetString(_faction == NoFlyFaction.Tsf ? "ent-LuaMNoFlyConsoleTsf" : "ent-LuaMNoFlyConsoleNordfall");
         var coords = _entities.System<SharedTransformSystem>().GetMapCoordinates(console);
         _map.SetupZoneMap(console, _entities.GetComponent<TransformComponent>(console).GridUid, coords);
-        _declare.OnPressed += _ => send(new DeclareNoFlyZoneMessage(_map.ZoneCenter, _minutes));
+        _declare.OnPressed += _ => send(new DeclareNoFlyZoneMessage(_map.ZoneCenter, _minutes, _radius));
     }
 
     private static string FormatRemaining(TimeSpan time)
@@ -119,7 +140,7 @@ public sealed partial class NoFlyConsoleWindow : FancyWindow
             return;
         }
 
-        _map.SetZonePreview(_faction);
+        _map.SetZonePreview((_faction, _radius));
         _declare.Disabled = false;
         _status.Text = Loc.GetString(cooldown ? "no-fly-ready" : "no-fly-no-cooldown");
     }

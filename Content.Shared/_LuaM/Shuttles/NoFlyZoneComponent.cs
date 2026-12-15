@@ -29,7 +29,10 @@ public enum NoFlyFaction : byte
 public sealed partial class NoFlyZoneComponent : Component
 {
     public static readonly TimeSpan Cooldown = TimeSpan.FromHours(1);
-    public const float Radius = 1000f;
+    public const int MinRadius = 1000;
+    public const int MaxRadius = 2000;
+    public const int RadiusStep = 100;
+    public const int VaultRadius = 1000;
     public const int MinMinutes = 10;
     public const int MaxMinutes = 40;
 
@@ -45,8 +48,9 @@ public enum NoFlyConsoleUiKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class DeclareNoFlyZoneMessage(MapCoordinates center, int minutes) : BoundUserInterfaceMessage
+public sealed class DeclareNoFlyZoneMessage(MapCoordinates center, int minutes, int radius) : BoundUserInterfaceMessage
 {
     public readonly MapCoordinates Center = center;
     public readonly int Minutes = minutes;
+    public readonly int Radius = radius;
 }

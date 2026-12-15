@@ -553,6 +553,14 @@ public abstract partial class InventorySystem
             return false;
         }
 
+        // LuaM-start
+        if (slot == "jumpsuit" && TryGetSlotEntity(target, "outerClothing", out _, inventory))
+        {
+            reason = "inventory-component-remove-outer-clothing-first";
+            return false;
+        }
+        // LuaM-end
+
         var attemptEvent = new IsUnequippingAttemptEvent(actor, target, itemUid, slotDefinition);
         RaiseLocalEvent(target, attemptEvent, true);
         if (attemptEvent.Cancelled)

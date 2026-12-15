@@ -9,6 +9,7 @@
   addComponents:
   - type: MapRadiusIndicator
     radius: 500
+    stationFaction: Medical # LuaM
     color: "#00b7eb"
     fillAlpha: 0.15
     outlineAlpha: 0.35

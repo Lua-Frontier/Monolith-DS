@@ -8,7 +8,9 @@ namespace Content.Client.Shuttles.UI;
 // LuaM
 public sealed partial class ShuttleMapControl
 {
-    internal NoFlyFaction? NoFlyPreview; // LuaM
+    internal (NoFlyFaction Faction, int Radius)? NoFlyPreview; // LuaM
+
+    internal int? SafeZonePreview; // LuaM
 
     private readonly NoFlyZoneRenderer _noFlyRenderer = new(); // LuaM
 
@@ -18,8 +20,10 @@ public sealed partial class ShuttleMapControl
     private void DrawRadiusIndicators(DrawingHandleScreen handle, Matrix3x2 matty, Box2 viewBox)
     {
         // LuaM-start
-        if (NoFlyPreview is { } faction)
-            _noFlyRenderer.Draw(handle, MidPointVector, NoFlyZoneComponent.Radius * MinimapScale, faction, preview: true);
+        if (NoFlyPreview is { } preview)
+            _noFlyRenderer.Draw(handle, MidPointVector, preview.Radius * MinimapScale, preview.Faction, Font, PixelSize, preview: true);
+        if (SafeZonePreview is { } safeRadius)
+            _noFlyRenderer.DrawSafeZonePreview(handle, MidPointVector, safeRadius * MinimapScale);
         // LuaM-end
         var indicators = EntManager.System<MapRadiusIndicatorSystem>();
 
@@ -49,14 +53,13 @@ public sealed partial class ShuttleMapControl
             // LuaM-start
             if (EntManager.TryGetComponent<NoFlyZoneComponent>(uid, out var zone))
             {
-                var accent = _noFlyRenderer.Draw(handle, uiPos, radius, zone.Faction);
-                var label = Loc.GetString(zone.Faction == NoFlyFaction.Tsf ? "no-fly-tsf" : "no-fly-nordfall");
-                var size = handle.GetDimensions(_font, label, 1f);
-                var pos = uiPos - size / 2;
-                var padding = new Vector2(6, 3);
-                handle.DrawRect(new UIBox2(pos - padding, pos + size + padding), Color.Black.WithAlpha(0.78f));
-                handle.DrawLine(pos - padding, pos - padding + new Vector2(0, size.Y + 6), accent);
-                handle.DrawString(_font, pos, label, accent);
+                _noFlyRenderer.Draw(handle, uiPos, radius, zone.Faction, Font, PixelSize);
+                continue;
+            }
+
+            if (indicator.StationFaction is { } stationFaction)
+            {
+                _noFlyRenderer.DrawStation(handle, uiPos, radius, stationFaction, indicator, Font, PixelSize);
                 continue;
             }
             // LuaM-end
