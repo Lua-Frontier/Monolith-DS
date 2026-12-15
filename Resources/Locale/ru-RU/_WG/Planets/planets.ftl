@@ -5,7 +5,8 @@ wg-planet-air-map-name = Воздушное пространство { $planet }
 wg-planet-cloud-map-name = Облачный слой { $planet }
 wg-planet-lower-map-name = { $planet }, нижний уровень { $level }
 wg-shuttle-map-surface = { $name } (поверхность)
-wg-shuttle-map-sector = { $name } (космос сектора)
+# LuaM: без «(космос сектора)»
+wg-shuttle-map-sector = { $name }
 wg-shuttle-map-transit = Между уровнями
 wg-shuttle-map-level = Уровень { $level }
 wg-planet-asclepiu-surface = Верда

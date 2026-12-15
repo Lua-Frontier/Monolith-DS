@@ -18,10 +18,15 @@ public sealed partial class ShuttleMapControl
     private EntityUid? _mapZoneHovered;
     private Vector2 _mapZonePinnedAt;
 
+    public bool ShowZones = true;
+
     private void DrawMapZones(DrawingHandleScreen handle, Matrix3x2 matty, Box2 viewBox)
     {
         _mapZones.Clear();
         _mapZoneHovered = null;
+        if (!ShowZones)
+            return;
+
         var protos = IoCManager.Resolve<IPrototypeManager>();
         var query = EntManager.EntityQueryEnumerator<SpaceBiomeSourceComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var source, out var xform))

@@ -77,6 +77,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     public bool ShowIFF { get; set; } = true;
     public bool ShowIFFDetailed { get; set; } = true;
     public bool ShowDocks { get; set; } = true;
+    public List<DockingPortState>? GetDocks(NetEntity grid) => _docks.GetValueOrDefault(grid); // LuaM: карта берёт порты отсюда
 
     public float MaximumIFFDistance { get; set; } = 3000f; // Frontier // Mono - 3000 by default to not gigaclutter
 
@@ -514,6 +515,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         _isMouseDown = true;
         _lastMousePos = args.RelativePosition;
+        ScopePress(args.RelativePixelPosition); // LuaM
         _wgPressedAt = args.RelativePixelPosition; // WOLFGATE(PlanetSignals): where a click on a world began.
         TryFireAtPosition(args.RelativePosition);
     }
@@ -526,6 +528,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
             return;
 
         _isMouseDown = false;
+        ScopeRelease(args.RelativePixelPosition); // LuaM
 
         // WOLFGATE(PlanetSignals): a click on a world lists its signals.
         if (WgTryOpenPlanetSignals(args.RelativePixelPosition, args.RelativePosition))
@@ -991,6 +994,8 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
                 var detectionLevel = GetFrameGridDetected(grid.Owner); // LuaM: cached for the frame
                 var detected = detectionLevel != DetectionLevel.Undetected || !hideLabel;
                 var blipOnly = detectionLevel != DetectionLevel.Detected; // don't show outline outside of detection radius even if IFF on
+                if (blipOnly && !hideLabel && ShuttleContacts.OutlineCold(EntManager, gUid, _transform.GetWorldPosition(gUid), _frameRadarPos.Position)) // LuaM
+                    blipOnly = false;
                 if (!detected)
                     continue;
 
@@ -1026,7 +1031,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
                     var anchor = gridUiPosition * UIScale;
                     var hullBox = blipOnly ? (Box2?) null : curGridToView.TransformBox(grid.Comp.LocalAABB);
                     var displayColor = !hideLabel && label!.CompanyColor is { } companyColor ? companyColor : labelColor;
-                    var kind = IsHostileColor(labelColor) ? ScopeKind.Enemy
+                    var kind = ShuttleContacts.IsHostile(labelColor) ? ScopeKind.Enemy
                         : friendly ? ScopeKind.Friendly
                         : !hideLabel && EntManager.HasComponent<StationMemberComponent>(gUid) && (iff == null || (iff.Flags & IFFFlags.IsPlayerShuttle) == 0x0) ? ScopeKind.Station
                         : ScopeKind.Neutral;
@@ -1050,6 +1055,9 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
                     contact.Company = hideLabel ? Loc.GetString("shuttle-console-company-unknown") : label.ScopeCompany;
                     contact.Coords = gridMapPos;
+                    contact.Glyph = label.Glyph;
+                    contact.Priority = ShuttleContacts.Priority(label.Glyph, kind == ScopeKind.Enemy, selected);
+                    contact.ShowLabel = ShowIFF && ShuttleContacts.HasLabel(label.Glyph, selected);
                 }
 // LuaM-end
 
@@ -1066,15 +1074,18 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
                 // Mono
                 if (!blipOnly)
                 {
-// LuaM-start: one pass for fill and outline, tiny grids are a dot
+// LuaM-start: one pass for fill and outline; up to DetailRange from the radar a grid is its outline with docks,
+// further away only big grids keep the outline and the rest are a dot
                     var screenSize = MathF.Max(gridAABB.Width, gridAABB.Height) * MinimapScale;
-                    if (screenSize < GridDotThreshold * UIScale)
+                    var near = Vector2.Distance(gridMapPos, _frameRadarPos.Position) <= ShuttleContacts.DetailRange;
+                    if (screenSize < ShuttleContacts.MinOutlinePixels * UIScale || !near && screenSize < GridDotThreshold * UIScale)
                     {
                         DrawGridDot(handle, Vector2.Transform(gridBody.LocalCenter, curGridToView), labelColor);
                         continue;
                     }
 
                     DrawGridFilled(handle, curGridToView, grid, GetGridFillColor(labelColor, 0.01f), labelColor);
+                    if (near)
 // LuaM-end
                     DrawDocks(handle, gUid, curGridToView);
                 }
@@ -1155,6 +1166,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         public string CompanyLabel = string.Empty;
         public string ScopeName = string.Empty; // LuaM
         public string ScopeCompany = string.Empty; // LuaM
+        public MapGlyphKind Glyph = MapGlyphKind.Ship; // LuaM
         public Vector2 LabelSize;
         public Vector2 MainLabelSize;
         public Vector2 CompanyLabelSize;
@@ -1264,6 +1276,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         {
             label.CompanyColor = prototype.Color;
         }
+
+        // LuaM-start
+        label.Glyph = MapGlyphs.Classify(EntManager, grid, null, hideLabel);
+        // LuaM-end
 
         // the text has to be rebuilt with the new name
         label.TextName = null;
@@ -1446,6 +1462,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     private void DrawDocks(DrawingHandleScreen handle, EntityUid uid, Matrix3x2 gridToView)
     {
         if (!ShowDocks)
+            return;
+
+        // LuaM: издалека порты не рисуются, чтобы не закрывать края грида
+        if (MinimapScale < 0.625f / 3f * UIScale)
             return;
 
         const float DockScale = 0.6f;

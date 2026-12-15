@@ -20,6 +20,9 @@ public static class ConsoleStyles
     public const string Input = "LuaMConsoleInput";
     public const string Thin = "LuaMConsoleThin";
     public const string Toggle = "LuaMConsoleToggle";
+    public const string Stick = "LuaMConsoleStick";
+    public const string StickToggle = "LuaMConsoleStickToggle";
+    public const string StickTab = "LuaMConsoleStickTab";
     public const string Caption = "LuaMConsoleCaption";
     public const string Key = "LuaMConsoleKey";
     public const string Value = "LuaMConsoleValue";
@@ -82,8 +85,8 @@ public static class ConsoleStyles
             Element<PanelContainer>().Class(Header)
                 .Prop(PanelContainer.StylePropertyPanel, header),
             Element<Label>().Class(HeaderLabel)
-                .Prop(Label.StylePropertyFont, LobbyHudStyles.MonoMediumFont(resCache, 12))
-                .Prop(Label.StylePropertyFontColor, HudPalette.Advisory),
+                .Prop(Label.StylePropertyFont, LobbyHudStyles.UiFont(resCache, 9))
+                .Prop(Label.StylePropertyFontColor, HudPalette.Fg),
 
             Element<LineEdit>().Class(Input)
                 .Prop(LineEdit.StylePropertyStyleBox, input)
@@ -135,6 +138,16 @@ public static class ConsoleStyles
         var thin = LobbyHudStyles.MonoFont(resCache, 11);
         AddThin(rules, Thin, HudPalette.Fg, thin, false);
         AddThin(rules, Toggle, HudPalette.Fg, thin, true);
+        // -- кегль как в ките: 11 px капсом, вкладки окна 14 px
+        var stick = LobbyHudStyles.MonoFont(resCache, 8, true);
+        AddStick(rules, Stick, null, HudPalette.Fg, stick, false);
+        AddStick(rules, StickToggle, null, HudPalette.Fg, stick, true);
+        AddStick(rules, StickTab, null, HudPalette.Fg, LobbyHudStyles.UiFont(resCache, 10), true);
+        foreach (var (cls, color) in Lamps)
+        {
+            AddStick(rules, Stick, cls, color, stick, false);
+            AddStick(rules, StickToggle, cls, color, stick, true);
+        }
         foreach (var (cls, color) in Guns)
         {
             AddThin(rules, cls, color, thin, true, Label.AlignMode.Left);
@@ -144,13 +157,13 @@ public static class ConsoleStyles
         rules.AddRange(new StyleRule[]
         {
             Element<Label>().Class(Caption)
-                .Prop(Label.StylePropertyFont, LobbyHudStyles.UiFont(resCache, 10))
+                .Prop(Label.StylePropertyFont, LobbyHudStyles.MonoFont(resCache, 8))
                 .Prop(Label.StylePropertyFontColor, HudPalette.TextDim),
             Element<Label>().Class(Key)
-                .Prop(Label.StylePropertyFont, LobbyHudStyles.UiFont(resCache, 10))
-                .Prop(Label.StylePropertyFontColor, HudPalette.FgLabel),
+                .Prop(Label.StylePropertyFont, LobbyHudStyles.MonoFont(resCache, 8))
+                .Prop(Label.StylePropertyFontColor, HudPalette.TextDim),
             Element<Label>().Class(Value)
-                .Prop(Label.StylePropertyFont, LobbyHudStyles.MonoMediumFont(resCache, 11))
+                .Prop(Label.StylePropertyFont, LobbyHudStyles.MonoMediumFont(resCache, 9))
                 .Prop(Label.StylePropertyFontColor, HudPalette.Cream),
             Element<Label>().Class(Readout)
                 .Prop(Label.StylePropertyFont, LobbyHudStyles.MonoMediumFont(resCache, 30))
@@ -297,6 +310,44 @@ public static class ConsoleStyles
                 align is { } mode
                     ? new[] { new StyleProperty(Label.StylePropertyFontColor, label), new StyleProperty(Label.StylePropertyFont, font), new StyleProperty(Label.StylePropertyAlignMode, mode) }
                     : new[] { new StyleProperty(Label.StylePropertyFontColor, label), new StyleProperty(Label.StylePropertyFont, font) }));
+        }
+    }
+
+    // -- кнопка кита: прямоугольник и светящаяся палочка слева; у переключателя палочка серая, пока он выключен
+    private static void AddStick(List<StyleRule> rules, string cls, string? lamp, Color accent, Font font, bool toggle)
+    {
+        var normal = new StyleBoxThin(true) { Background = HudPalette.Background, Strip = toggle ? HudPalette.Offline : accent, Glow = !toggle };
+        var hover = new StyleBoxThin(true) { Background = HudPalette.Background, Border = HudPalette.BorderBright, Strip = toggle ? HudPalette.Offline : accent, Glow = !toggle };
+        var pressed = new StyleBoxThin(true)
+        {
+            Background = StyleBoxLamp.Mix(accent, HudPalette.Background, 0.1f),
+            Border = StyleBoxLamp.Mix(accent, HudPalette.Border, 0.6f),
+            Strip = accent,
+            Glow = true,
+        };
+        var disabled = new StyleBoxThin(true) { Background = HudPalette.Background, Border = HudPalette.LineDim, Strip = HudPalette.LineDim };
+        var classes = lamp == null ? new[] { cls } : new[] { cls, lamp };
+
+        foreach (var (pseudo, box, label) in new[]
+                 {
+                     (ContainerButton.StylePseudoClassNormal, normal, HudPalette.Text),
+                     (ContainerButton.StylePseudoClassHover, hover, HudPalette.Cream),
+                     (ContainerButton.StylePseudoClassPressed, pressed, HudPalette.Cream),
+                     (ContainerButton.StylePseudoClassDisabled, disabled, HudPalette.Offline),
+                 })
+        {
+            var selector = Element<ContainerButton>().Class(ContainerButton.StyleClassButton).Class(cls);
+            if (lamp != null)
+                selector = selector.Class(lamp);
+
+            rules.Add(selector.Pseudo(pseudo)
+                .Prop(ContainerButton.StylePropertyStyleBox, box)
+                .Prop(Control.StylePropertyModulateSelf, Color.White));
+
+            rules.Add(new StyleRule(new SelectorChild(
+                    new SelectorElement(typeof(ContainerButton), classes, null, new[] { pseudo }),
+                    new SelectorElement(typeof(Label), null, null, null)),
+                new[] { new StyleProperty(Label.StylePropertyFontColor, label), new StyleProperty(Label.StylePropertyFont, font) }));
         }
     }
 

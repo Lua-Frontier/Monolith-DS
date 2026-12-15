@@ -17,6 +17,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface
             return;
 
         _window.OnClearTarget += () => SendMessage(new ShuttleConsoleClearTargetMessage());
+        _window.OnAutopilotStop += () => SendMessage(new ShuttleConsoleStopAutopilotMessage());
         _window.OnHoloCommsPressed += () => SendMessage(new HoloCommsToggleWindowMessage());
         _window.OnRadarMenuRequest += grid => SendMessage(new ShuttleRadarMenuRequestMessage(grid));
         _window.OnRadarFollow += grid => SendMessage(new ShuttleRadarFollowMessage(grid));

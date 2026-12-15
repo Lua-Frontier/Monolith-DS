@@ -20,13 +20,13 @@ public sealed partial class MapScreen
     private Font _mapObjectFont = default!;
     private Font _mapCompactFont = default!;
 
-    private readonly record struct MapObjectSortKey(int Group, string Name);
+    private readonly record struct MapObjectSortKey(int Group, string Name, bool Header = false); // LuaM: + Header
 
     private void InitializeLuaMap()
     {
         var cache = IoCManager.Resolve<IResourceCache>();
-        _mapObjectFont = new VectorFont(cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 9);
-        _mapCompactFont = new VectorFont(cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 10);
+        _mapObjectFont = LobbyHudStyles.MonoFont(cache, 9); // LuaM: NotoSans 9 > IBM Plex Mono 9
+        _mapCompactFont = LobbyHudStyles.MonoFont(cache, 9); // LuaM: NotoSans 10 > IBM Plex Mono 9
 
         MapZoomSlider.OnValueChanged += range => SetMapZoom(range.Value);
         MapRadar.WorldRangeChanged += _ => UpdateMapZoomDisplay();
@@ -54,7 +54,7 @@ public sealed partial class MapScreen
                 case Label label:
                     label.AddStyleClass(StyleNano.StyleClassLabelSmall);
                     break;
-                case Button button when !button.HasStyleClass(ConsoleStyles.Thin) && !button.HasStyleClass(ConsoleStyles.Toggle): // LuaM: thin buttons keep their mono font
+                case Button button when !button.HasStyleClass(ConsoleStyles.Thin) && !button.HasStyleClass(ConsoleStyles.Toggle) && !button.HasStyleClass(ConsoleStyles.Stick) && !button.HasStyleClass(ConsoleStyles.StickToggle): // LuaM: thin and stick buttons keep their mono font
                     button.Label.FontOverride = _mapCompactFont;
                     break;
                 case Slider slider:
@@ -121,6 +121,8 @@ public sealed partial class MapScreen
         gridButton.AddStyleClass(HudThemeStyles.ListRow);
         gridButton.Label.ClipText = true;
         gridButton.Label.Align = Label.AlignMode.Left;
+        gridButton.Label.FontColorOverride = GetMapObjectColor(mapObj); // LuaM: имя в цвете объекта
+        gridButton.Label.FontOverride = _mapCompactFont; // LuaM: строка списка моноширинным, как в ките
         gridButton.OnPressed += _ => OnMapObjectPress(mapObj);
         Content.Client._LuaM.UserInterface.Hud.HudMarquee.Attach(gridButton); // LuaM
 
@@ -158,11 +160,15 @@ public sealed partial class MapScreen
             };
             trackButton.AddStyleClass(ConsoleStyles.Button); // LuaM: ButtonSquare > console button
             trackButton.AddChild(new MapTargetIcon()); // LuaM
-            trackButton.OnPressed += _ => OnMapObjectTrackPress(mapObj);
+            trackButton.OnPressed += _ =>
+            {
+                CentreMapOn(mapObj);
+                OnMapObjectPress(mapObj);
+            }; // LuaM: OnMapObjectTrackPress > the crosshair centres the map and selects the object
             row.AddChild(trackButton);
         }
 
-        return row;
+        return WrapMapListRow(mapObj, row); // LuaM: row > WrapMapListRow
     }
 
     private MapObjectSortKey GetMapObjectSortKey(IMapObject mapObj)
@@ -180,6 +186,7 @@ public sealed partial class MapScreen
             _ => 7,
         };
 
+        group = MapKindGroup(GetMapObjectKind(mapObj)); // LuaM: groups by the kind of the object, with a caption each
         return new MapObjectSortKey(group, mapObj.Name);
     }
 
@@ -189,6 +196,9 @@ public sealed partial class MapScreen
         if (groupCompare != 0)
             return groupCompare;
 
+        if (x.Header != y.Header) // LuaM: the group caption goes first
+            return x.Header ? -1 : 1;
+
         return string.Compare(x.Name, y.Name, StringComparison.CurrentCultureIgnoreCase);
     }
 
@@ -197,25 +207,17 @@ public sealed partial class MapScreen
     {
         return mapObj switch
         {
-            ShuttleBeaconObject => new MapObjectIconControl(MapGlyphKind.Beacon, HudPalette.Good),
-            ShuttleExclusionObject => new MapObjectIconControl(MapGlyphKind.Exclusion, HudPalette.Bad),
             GridMapObject grid => CreateGridIcon(grid),
-            _ => new MapObjectIconControl(MapGlyphKind.Unknown, HudPalette.TextDim),
+            _ => new MapGlyphIcon(GetMapObjectKind(mapObj), GetMapObjectColor(mapObj)),
         };
     }
 
     private Control CreateGridIcon(GridMapObject grid)
     {
         var kind = MapGlyphs.Classify(_entManager, grid.Entity, _shuttleEntity, IsMaskedGrid(grid));
-        var color = kind switch
-        {
-            MapGlyphKind.Self => HudPalette.Fg,
-            MapGlyphKind.Station => HudPalette.Advisory,
-            MapGlyphKind.Ship => HudPalette.Caution,
-            _ => HudPalette.TextDim,
-        };
+        var color = GetMapObjectColor(grid);
 
-        return new MapObjectIconControl(kind, color);
+        return new MapGlyphIcon(kind, color);
     }
 // LuaM-end
 // LuaM-commented-start
@@ -255,40 +257,7 @@ public sealed partial class MapScreen
         Diamond,
     }
 
-// LuaM-start: draws a map glyph
-    private sealed class MapObjectIconControl : Control
-    {
-        private readonly MapGlyphKind _kind;
-        private readonly Color _color;
-        private readonly List<Vector2> _fill = new();
-        private readonly List<Vector2> _line = new();
-
-        public MapObjectIconControl(MapGlyphKind kind, Color color)
-        {
-            _kind = kind;
-            _color = color;
-            MinSize = new Vector2(12f, 12f);
-            MaxSize = new Vector2(12f, 12f);
-            HorizontalAlignment = HAlignment.Center;
-            VerticalAlignment = VAlignment.Center;
-        }
-
-        protected override void Draw(DrawingHandleScreen handle)
-        {
-            base.Draw(handle);
-
-            _fill.Clear();
-            _line.Clear();
-            var center = new Vector2(PixelWidth * 0.5f, PixelHeight * 0.5f);
-            MapGlyphs.Append(_fill, _line, _kind, center, MathF.Min(PixelWidth, PixelHeight) * 0.42f, new Vector2(0f, -1f));
-
-            if (_fill.Count > 0)
-                handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_fill), _color);
-            if (_line.Count > 0)
-                handle.DrawPrimitives(DrawPrimitiveTopology.LineList, System.Runtime.InteropServices.CollectionsMarshal.AsSpan(_line), _color);
-        }
-    }
-// LuaM-end
+// LuaM: the glyph control moved to MapGlyphIcon
 // LuaM-commented-start
 //  private sealed class MapObjectIconControl : Control
 //  {

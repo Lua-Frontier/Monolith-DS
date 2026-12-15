@@ -45,8 +45,9 @@ public partial class ShuttleNavControl
                 continue;
             }
             // LuaM-end
-            handle.DrawCircle(uiPos, radius, indicator.Color.WithAlpha(indicator.FillAlpha));
-            handle.DrawCircle(uiPos, radius, (indicator.OutlineColor ?? indicator.Color).WithAlpha(indicator.OutlineAlpha), filled: false);
+            var (fill, outline) = indicators.GetColors(uid, indicator);
+            handle.DrawCircle(uiPos, radius, fill);
+            handle.DrawCircle(uiPos, radius, outline, filled: false);
         }
     }
 }

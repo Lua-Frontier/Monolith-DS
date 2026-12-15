@@ -65,6 +65,7 @@ public sealed partial class NavScreen
         UpdateHoloCommsButton();
         UpdateRadarMenu();
         UpdateNebulaWarning();
+        UpdateTargetBlock();
 
         if (_reloadBars.Count == 0)
             return;

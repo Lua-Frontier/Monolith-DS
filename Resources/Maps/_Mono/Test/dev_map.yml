@@ -34,7 +34,7 @@ entities:
     - type: Broadphase
     - type: OccluderTree
     - type: Parallax
-      parallax: SnowballStation
+      parallax: LuaMZoneSpaceDeep
   - uid: 2
     components:
     - type: MetaData

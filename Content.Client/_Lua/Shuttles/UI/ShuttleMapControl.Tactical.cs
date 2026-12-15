@@ -16,7 +16,7 @@ public sealed partial class ShuttleMapControl
         var bounds = UIBox2.FromDimensions(Vector2.Zero, PixelSize);
 //        handle.DrawRect(bounds, Color.FromHex("#0B0F14")); // Commented by LuaM
 //        handle.DrawRect(bounds, Color.FromHex("#243041").WithAlpha(0.7f), filled: false); // Commented by LuaM
-        handle.DrawRect(bounds, HudPalette.Background); // LuaM
+        handle.DrawRect(bounds, MapBackgroundColor); // LuaM
         handle.DrawRect(bounds, HudPalette.LineDim, filled: false); // LuaM
         DrawMapStars(handle); // LuaM
 
