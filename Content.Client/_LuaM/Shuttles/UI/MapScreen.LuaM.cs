@@ -3,6 +3,7 @@ using Content.Shared._LuaM.Shuttles; // LuaM
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.UI.MapObjects;
+using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Map;
 
@@ -27,9 +28,11 @@ public sealed partial class MapScreen
     // LuaM-start
     internal MapCoordinates ZoneCenter => new(MapRadar.Offset, MapRadar.ViewingMap);
 
-    internal void SetZonePreview(NoFlyFaction? faction) => MapRadar.NoFlyPreview = faction;
+    internal void SetZonePreview((NoFlyFaction Faction, int Radius)? preview) => MapRadar.NoFlyPreview = preview;
 
-    internal void SetupZoneMap(EntityUid console, EntityUid? grid, MapCoordinates coords)
+    internal void SetSafeZonePreview(int? radius) => MapRadar.SafeZonePreview = radius;
+
+    internal void SetupZoneMap(EntityUid? console, EntityUid? grid, MapCoordinates coords)
     {
         _state = Content.Shared.Shuttles.Systems.FTLState.Available;
         SetConsole(console);
@@ -90,14 +93,32 @@ public sealed partial class MapScreen
         foreach (var contents in _mapHeadings.Values)
         {
             var anyVisible = false;
+            Control? header = null;
+            var headerVisible = false;
             foreach (var row in contents.Children)
             {
-                var visible = !searching
-                              || _mapObjectControls.TryGetValue(row, out var key)
-                              && key.Name.Contains(_mapSearch, StringComparison.CurrentCultureIgnoreCase);
+                if (!_mapObjectControls.TryGetValue(row, out var key))
+                    continue;
+
+                // -- подпись группы видна, пока видна хоть одна её строка
+                if (key.Header)
+                {
+                    if (header != null)
+                        header.Visible = headerVisible;
+
+                    header = row;
+                    headerVisible = false;
+                    continue;
+                }
+
+                var visible = MapRowVisible(row, key);
                 row.Visible = visible;
                 anyVisible |= visible;
+                headerVisible |= visible;
             }
+
+            if (header != null)
+                header.Visible = headerVisible;
 
             if (contents.Parent?.Parent is not Collapsible collapsible)
                 continue;

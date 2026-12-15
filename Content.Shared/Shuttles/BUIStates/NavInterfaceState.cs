@@ -57,6 +57,11 @@ public sealed class NavInterfaceState
     public ShipShieldState ShieldState;
     // Forge-Change-End
 
+    // LuaM-start: the autopilot block lights its lamps from these
+    public bool Autopilot;
+    public NetEntity? Following;
+    // LuaM-end
+
     public NavInterfaceState(
         float maxRange,
         NetCoordinates? coordinates,

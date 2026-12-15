@@ -29,6 +29,9 @@ public sealed partial class NavScreen
 
     public void ShowRadarMenu(ShuttleRadarMenuMessage msg)
     {
+        if (TakeTargetAnswer(msg))
+            return;
+
         if (msg.Grid != _radarMenuGrid ||
             _radarMenu != null ||
             !_entManager.TryGetEntity(msg.Grid, out var grid) ||

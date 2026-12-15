@@ -56,7 +56,14 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
 
     public List<StatusIconData> GetStatusIcons(EntityUid uid, MetaDataComponent? meta = null)
     {
-        var list = new List<StatusIconData>();
+        return GetStatusIcons(uid, meta, new List<StatusIconData>()); // LuaM
+    }
+
+    // LuaM-start: the world overlay owns a reusable buffer. Other callers keep their own lists.
+    internal List<StatusIconData> GetStatusIcons(EntityUid uid, MetaDataComponent? meta, List<StatusIconData> list)
+    {
+        list.Clear();
+        // LuaM-end
         // LuaM-start
         if (_playerManager.LocalEntity is { } viewer && uid != viewer &&
             TryComp<BerserkHeartComponent>(viewer, out var heart) && heart.Frenzy)

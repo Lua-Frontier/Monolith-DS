@@ -26,7 +26,9 @@ public sealed partial class SectorLandmarkSystem : EntitySystem
 
         foreach (var grid in ev.Grids)
         {
-            EnsureComp<SectorLandmarkComponent>(grid);
+            var landmark = EnsureComp<SectorLandmarkComponent>(grid);
+            landmark.Station = true;
+            Dirty(grid, landmark);
         }
     }
 }

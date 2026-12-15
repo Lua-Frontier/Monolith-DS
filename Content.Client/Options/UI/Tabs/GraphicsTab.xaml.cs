@@ -1,3 +1,5 @@
+using System.Linq; // LuaM
+using Content.Client.Overlays; // LuaM
 using Content.Shared._FarHorizons.CCVar; // Far Horizons
 using Content.Shared._Lua.CCVar; // Lua
 using Content.Shared._LuaM.CCVar; // LuaM
@@ -23,6 +25,14 @@ public sealed partial class GraphicsTab : Control
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
         HudLayoutButton.OnPressed += _ => new HudLayoutEditor().OpenFullScreen(); // LuaM
+
+        // LuaM-start
+        var medicalStyles = Enum.GetValues<MedicalHudStyle>()
+            .Select(style => new OptionDropDownCVar<int>.ValueOption((int) style,
+                Loc.GetString($"ui-options-medical-hud-{style.ToString().ToLowerInvariant()}")))
+            .ToArray();
+        Control.AddOptionDropDown(LuaMCVars.MedicalHudStyle, DropDownMedicalHud, medicalStyles);
+        // LuaM-end
 
         Control.AddOptionCheckBox(CVars.DisplayVSync, VSyncCheckBox);
         Control.AddOptionCheckBox(CCVars.AmbientOcclusion, AmbientOcclusionCheckBox);

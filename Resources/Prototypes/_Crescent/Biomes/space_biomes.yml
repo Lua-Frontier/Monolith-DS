@@ -13,6 +13,7 @@
 #ftl biome - hardcoded in ShuttleSystem.FasterThanLight.cs
 - type: ambientSpaceBiome
   id: BiomeFTL
+  parallax: LuaMZoneNebulaViolet # LuaM
   name: Гиперпространство # LuaM: Hyperspace > Гиперпространство
   description: "Отдалённый слой космоса, соприкасающийся с блюспейс-простарнством." # LuaM: "Upon the pale horse, with Hell behind you." > "Отдалённый слой космоса, соприкасающийся с блюспейс-простарнством."
 

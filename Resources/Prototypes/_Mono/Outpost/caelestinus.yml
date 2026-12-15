@@ -13,6 +13,15 @@
       - type: IFF
         color: "#37946e"
         readOnly: true # mono
+      # LuaM-start
+      - type: MapRadiusIndicator
+        radius: 1000
+        stationFaction: Colossus
+        color: "#37946e"
+        outlineColor: "#64C692"
+        fillAlpha: 0
+        outlineAlpha: 0.9
+      # LuaM-end
       - type: Company # LuaM: faction outpost
         companyName: Colonial
       - type: StationCargoOrderDatabase

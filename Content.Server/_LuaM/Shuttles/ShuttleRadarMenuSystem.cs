@@ -116,6 +116,8 @@ public sealed partial class ShuttleRadarMenuSystem : EntitySystem
         foreach (var console in _stoppedFollows)
         {
             _follows.Remove(console);
+            if (Transform(console).GridUid is { } stoppedGrid)
+                _console.RefreshShuttleConsoles(stoppedGrid);
         }
     }
 
@@ -147,6 +149,16 @@ public sealed partial class ShuttleRadarMenuSystem : EntitySystem
         }
 
         return true;
+    }
+
+    public EntityUid? GetFollowing(EntityUid console)
+    {
+        return _follows.TryGetValue(console, out var follow) ? follow.Grid : null;
+    }
+
+    public void StopFollowing(EntityUid console)
+    {
+        _follows.Remove(console);
     }
 
     private bool CanFollow(EntityUid console, EntityUid grid)

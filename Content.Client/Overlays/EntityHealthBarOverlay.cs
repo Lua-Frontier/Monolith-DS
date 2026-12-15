@@ -2,7 +2,6 @@ using System.Numerics;
 using Content.Client.StatusIcon;
 using Content.Client.UserInterface.Systems;
 using Content.Shared.Damage;
-using Content.Shared.FixedPoint;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -15,6 +14,19 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Client.Overlays;
 
+// LuaM-start
+// Values are persisted in the client configuration.
+internal enum MedicalHudStyle
+{
+    Thread = 0,
+    Pulse = 1,
+    Capsules = 2,
+    Edge = 3,
+    Hearts = 4,
+    Reticle = 5,
+}
+// LuaM-end
+
 /// <summary>
 /// Overlay that shows a health bar on mobs.
 /// </summary>
@@ -25,7 +37,6 @@ public sealed class EntityHealthBarOverlay : Overlay
 
     private readonly SharedTransformSystem _transform;
     private readonly SpriteSystem _sprite;
-    private readonly MobStateSystem _mobStateSystem;
     private readonly MobThresholdSystem _mobThresholdSystem;
     private readonly StatusIconSystem _statusIconSystem;
     private readonly ProgressColorSystem _progressColor;
@@ -41,7 +52,6 @@ public sealed class EntityHealthBarOverlay : Overlay
         _prototype = prototype;
         _transform = _entManager.System<SharedTransformSystem>();
         _sprite = _entManager.System<SpriteSystem>();
-        _mobStateSystem = _entManager.System<MobStateSystem>();
         _mobThresholdSystem = _entManager.System<MobThresholdSystem>();
         _statusIconSystem = _entManager.System<StatusIconSystem>();
         _progressColor = _entManager.System<ProgressColorSystem>();
@@ -50,12 +60,9 @@ public sealed class EntityHealthBarOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var handle = args.WorldHandle;
-        var showJobs = _entManager.System<ShowJobIconsSystem>().ShowsJobIcons; // LuaM
         var rotation = args.Viewport.Eye?.Rotation ?? Angle.Zero;
         var xformQuery = _entManager.GetEntityQuery<TransformComponent>();
 
-        const float scale = 1f;
-        var scaleMatrix = Matrix3Helpers.CreateScale(new Vector2(scale, scale));
         var rotationMatrix = Matrix3Helpers.CreateRotation(-rotation);
         _prototype.TryIndex(StatusIcon, out var statusIcon);
 
@@ -66,9 +73,6 @@ public sealed class EntityHealthBarOverlay : Overlay
             out var damageableComponent,
             out var spriteComponent))
         {
-            if (statusIcon != null && !_statusIconSystem.IsVisible((uid, _entManager.GetComponent<MetaDataComponent>(uid)), statusIcon))
-                continue;
-
             // We want the stealth user to still be able to see his health bar himself
             if (!xformQuery.TryGetComponent(uid, out var xform) ||
                 xform.MapID != args.MapId)
@@ -85,31 +89,18 @@ public sealed class EntityHealthBarOverlay : Overlay
             if (!bounds.Translated(worldPos).Intersects(args.WorldAABB))
                 continue;
 
-            // we are all progressing towards death every day
-            if (CalcProgress(uid, mobStateComponent, damageableComponent, mobThresholdsComponent) is not { } deathProgress)
+            // LuaM-start: cull off-screen targets before resolving status visibility.
+            if (!MeetsThreshold(mobStateComponent, damageableComponent))
                 continue;
 
-            var worldPosition = _transform.GetWorldPosition(xform);
-            var worldMatrix = Matrix3Helpers.CreateTranslation(worldPosition);
+            if (statusIcon != null && !_statusIconSystem.IsVisible((uid, _entManager.GetComponent<MetaDataComponent>(uid)), statusIcon))
+                continue;
 
-            var scaledWorld = Matrix3x2.Multiply(scaleMatrix, worldMatrix);
-            var matty = Matrix3x2.Multiply(rotationMatrix, scaledWorld);
-
-            handle.SetTransform(matty);
-
-            var yOffset = bounds.Height * EyeManager.PixelsPerMeter / 2 - 3f;
-
-            // LuaM-start
-            var xOffset = 0f;
-            if (showJobs && statusIcons != null)
-            {
-                // Match StatusIconOverlay's right edge and leave a pixel before the 8px job icon.
-                var right = (bounds.Width + spriteComponent.Offset.X) * EyeManager.PixelsPerMeter / 2f;
-                xOffset = MathF.Min(0f, MathF.Floor(right) - 8 - 1 - (BarWidth / 2 + 1));
-            }
-
-            DrawHealthBar(handle, xOffset, yOffset, deathProgress.ratio, deathProgress.inCrit,
-                _mobStateSystem.IsDead(uid, mobStateComponent));
+            var state = mobStateComponent.CurrentState;
+            var ratio = CalcProgress(uid, state, damageableComponent, mobThresholdsComponent);
+            handle.SetTransform(rotationMatrix * Matrix3x2.CreateTranslation(worldPos));
+            var center = BarCenterY(statusIcons?.Bounds, bounds);
+            DrawHealthBar(handle, center - 1f, ratio, state == MobState.Critical, state == MobState.Dead);
             // LuaM-end
         }
 
@@ -125,73 +116,213 @@ public sealed class EntityHealthBarOverlay : Overlay
     private static readonly Color FullHealth = Color.FromHex("#85F6DC");
 
     private const int BarWidth = 22;
-
-    private void DrawHealthBar(DrawingHandleWorld handle, float xOffset, float y, float ratio, bool critical, bool dead)
+    internal MedicalHudStyle Style { get; set; }
+    internal int JobIconLeft => Style switch
     {
-        const int width = BarWidth;
-        const int left = -width / 2;
+        MedicalHudStyle.Pulse or MedicalHudStyle.Reticle => 14,
+        MedicalHudStyle.Edge or MedicalHudStyle.Capsules => 12,
+        _ => BarWidth / 2 + 2,
+    };
+
+    private static readonly Color PulseColor = Color.FromHex("#59CAFF");
+    private static readonly Color CapsuleColor = Color.FromHex("#B1EE78");
+    private static readonly Color EdgeColor = Color.FromHex("#E6FBFF");
+    private static readonly Color HeartColor = Color.FromHex("#FF719C");
+    private static readonly Color ReticleColor = Color.FromHex("#74E2FC");
+
+    // Keep the bar and job icon at the same height for all player sizes.
+    internal static float BarCenterY(Box2? fixedBounds, Box2 bounds)
+        => fixedBounds != null ? 20f : bounds.Height * EyeManager.PixelsPerMeter / 2 - 2f;
+
+    private int BarTop => Style switch
+    {
+        MedicalHudStyle.Pulse or MedicalHudStyle.Reticle => 5,
+        MedicalHudStyle.Hearts => 4,
+        _ => 3,
+    };
+
+    internal bool ShowsBar(EntityUid uid, MetaDataComponent meta) => ShowsBar(uid, meta, out _);
+
+    internal bool ShowsBar(EntityUid uid, MetaDataComponent meta, out int heightAboveCenter)
+    {
+        heightAboveCenter = 0;
+        if (!_entManager.TryGetComponent<DamageableComponent>(uid, out var damage) ||
+            damage.DamageContainerID == null || !DamageContainers.Contains(damage.DamageContainerID) ||
+            !_entManager.TryGetComponent<MobStateComponent>(uid, out var state) ||
+            !_entManager.HasComponent<MobThresholdsComponent>(uid) || !MeetsThreshold(state, damage))
+            return false;
+
+        // Drawing starts one pixel below center. The critical marker adds three rows.
+        heightAboveCenter = BarTop - 1 + (state.CurrentState == MobState.Critical ? 3 : 0);
+        return !_prototype.TryIndex(StatusIcon, out var icon) || _statusIconSystem.IsVisible((uid, meta), icon);
+    }
+
+    private static bool MeetsThreshold(MobStateComponent state, DamageableComponent damage)
+    {
+        return state.CurrentState != MobState.Alive || damage.HealthBarThreshold is not { } threshold ||
+               damage.TotalDamage >= threshold;
+    }
+
+    private void DrawHealthBar(DrawingHandleWorld handle, float y, float ratio, bool critical, bool dead)
+    {
+        ratio = Math.Clamp(ratio, 0f, 1f);
+        var fill = dead ? MedicalTrack : GetProgressColor(ratio, critical);
+
+        int Length(int width) => dead ? 0 : Math.Max(1, (int) MathF.Round(width * ratio));
+
         void Rect(int x, int bottom, int w, int h, Color color)
         {
+            if (w <= 0)
+                return;
+
             const float pixel = 1f / EyeManager.PixelsPerMeter;
-            handle.DrawRect(new Box2((xOffset + x) * pixel, (y + bottom) * pixel,
-                (xOffset + x + w) * pixel, (y + bottom + h) * pixel), color);
+            handle.DrawRect(new Box2(x * pixel, (y + bottom) * pixel,
+                (x + w) * pixel, (y + bottom + h) * pixel), color);
         }
 
-        Rect(left - 1, -1, width + 2, 4, MedicalFrame);
-        Rect(left, 0, width, 2, MedicalTrack);
-
-        if (dead)
-            return;
-
-        ratio = Math.Clamp(ratio, 0f, 1f);
-        var fill = GetProgressColor(ratio, critical);
-        var length = Math.Max(1, (int) MathF.Round(width * ratio));
-        Rect(left, 0, length, 2, fill);
-
-        if (critical)
+        void Track(int left, int width)
         {
-            Rect(-3, 5, 5, 1, CriticalFill);
-            Rect(-2, 4, 3, 1, CriticalFill);
-            Rect(-1, 3, 1, 1, CriticalFill);
+            Rect(left - 1, -1, width + 2, 4, MedicalFrame);
+            var length = Length(width);
+            Rect(left, 0, length, 2, fill);
+            Rect(left + length, 0, width - length, 2, MedicalTrack);
+        }
+
+        switch (Style)
+        {
+            case MedicalHudStyle.Pulse:
+                Track(-2, 14);
+                Rect(-13, -1, 10, 3, MedicalFrame);
+                if (dead)
+                {
+                    Rect(-13, 0, 10, 1, MedicalTrack);
+                    break;
+                }
+
+                // Outline the ECG trace against bright backgrounds.
+                Rect(-11, 0, 3, 3, MedicalFrame);
+                Rect(-10, 1, 3, 4, MedicalFrame);
+                Rect(-9, -2, 3, 5, MedicalFrame);
+                Rect(-8, -3, 3, 4, MedicalFrame);
+                Rect(-7, -1, 3, 4, MedicalFrame);
+                Rect(-13, 0, 3, 1, fill);
+                Rect(-10, 1, 1, 1, fill);
+                Rect(-9, 2, 1, 2, fill);
+                Rect(-8, 0, 1, 2, fill);
+                Rect(-7, -2, 1, 2, fill);
+                Rect(-6, 0, 1, 2, fill);
+                Rect(-5, 0, 2, 1, fill);
+                break;
+
+            case MedicalHudStyle.Capsules:
+                Rect(-11, -1, 22, 4, MedicalFrame);
+                var remaining = Length(16);
+                var start = -10;
+                for (var i = 0; i < 5; i++)
+                {
+                    // One extra pixel in the middle keeps the five cells centered.
+                    var cellWidth = i == 2 ? 4 : 3;
+                    var filled = Math.Clamp(remaining, 0, cellWidth);
+                    Rect(start, 0, filled, 2, fill);
+                    Rect(start + filled, 0, cellWidth - filled, 2, MedicalTrack);
+                    start += cellWidth + 1;
+                    remaining -= cellWidth;
+                }
+                break;
+
+            case MedicalHudStyle.Edge:
+                for (var row = 0; row < 2; row++)
+                {
+                    var x = -11 + row;
+                    Rect(x, 2 * row - 1, 18, 2, MedicalFrame);
+                    Rect(x + 19, 2 * row - 1, 2, 2, fill);
+                    Rect(x + 1, row, 16, 1, MedicalTrack);
+                    Rect(x + 1, row, Length(16), 1, fill);
+                }
+                break;
+
+            case MedicalHudStyle.Hearts:
+                var units = Length(20);
+                Rect(-13, 0, 25, 3, MedicalFrame);
+                for (var i = 0; i < 4; i++)
+                {
+                    // Five colored columns per heart, with a shared outline between neighbors.
+                    var x = -12 + i * 6;
+                    var amount = Math.Clamp(units - i * 5, 0, 5);
+                    Rect(x, 3, 2, 1, MedicalFrame);
+                    Rect(x + 3, 3, 2, 1, MedicalFrame);
+                    Rect(x, -1, 5, 1, MedicalFrame);
+                    Rect(x + 1, -2, 3, 1, MedicalFrame);
+                    if (amount is 0 or 5)
+                    {
+                        var color = amount == 0 ? MedicalTrack : fill;
+                        Rect(x, 1, 2, 2, color);
+                        Rect(x + 3, 1, 2, 2, color);
+                        Rect(x + 1, 0, 3, 1, color);
+                        Rect(x + 2, -1, 1, 3, color);
+                        continue;
+                    }
+
+                    for (var col = 0; col < 5; col++)
+                    {
+                        var bottom = Math.Abs(col - 2) - 1;
+                        var topPixel = col == 2 ? 1 : 2;
+                        Rect(x + col, bottom, 1, topPixel - bottom + 1, col < amount ? fill : MedicalTrack);
+                    }
+                }
+                break;
+
+            case MedicalHudStyle.Reticle:
+                Rect(-11, -1, 22, 4, MedicalFrame);
+                Rect(-10, 0, 20, 2, MedicalTrack);
+                var radius = Length(10);
+                Rect(-radius, 0, radius * 2, 2, fill);
+                for (var side = -1; side <= 1; side += 2)
+                {
+                    var x = side < 0 ? -13 : 9;
+                    Rect(x, -3, 4, 1, fill);
+                    Rect(x, 4, 4, 1, fill);
+                    Rect(side < 0 ? -13 : 12, -2, 1, 6, fill);
+                }
+                break;
+
+            default:
+                Track(-BarWidth / 2, BarWidth);
+                break;
+        }
+
+        if (critical && !dead)
+        {
+            var top = BarTop;
+            Rect(-3, top + 2, 5, 1, CriticalFill);
+            Rect(-2, top + 1, 3, 1, CriticalFill);
+            Rect(-1, top, 1, 1, CriticalFill);
         }
     }
     // LuaM-end
 
-    /// <summary>
-    /// Returns a ratio between 0 and 1, and whether the entity is in crit.
-    /// </summary>
-    private (float ratio, bool inCrit)? CalcProgress(EntityUid uid, MobStateComponent component, DamageableComponent dmg, MobThresholdsComponent thresholds)
+    // LuaM-start
+    private float CalcProgress(EntityUid uid, MobState state, DamageableComponent damage, MobThresholdsComponent thresholds)
     {
-        if (_mobStateSystem.IsAlive(uid, component))
+        if (state == MobState.Alive)
         {
-            if (dmg.HealthBarThreshold != null && dmg.TotalDamage < dmg.HealthBarThreshold)
-                return null;
+            if (!_mobThresholdSystem.TryGetIncapThreshold(uid, out var limit, thresholds) || limit.Value <= 0)
+                return 1f;
 
-            if (!_mobThresholdSystem.TryGetThresholdForState(uid, MobState.Critical, out var threshold, thresholds) &&
-                !_mobThresholdSystem.TryGetThresholdForState(uid, MobState.Dead, out threshold, thresholds))
-                return (1, false);
-
-            var ratio = 1 - ((FixedPoint2) (dmg.TotalDamage / threshold)).Float();
-            return (ratio, false);
+            return 1f - (damage.TotalDamage / limit.Value).Float();
         }
 
-        if (_mobStateSystem.IsCritical(uid, component))
-        {
-            if (!_mobThresholdSystem.TryGetThresholdForState(uid, MobState.Critical, out var critThreshold, thresholds) ||
-                !_mobThresholdSystem.TryGetThresholdForState(uid, MobState.Dead, out var deadThreshold, thresholds))
-            {
-                return (1, true);
-            }
+        if (state != MobState.Critical)
+            return 0f;
 
-            var ratio = 1 - ((dmg.TotalDamage - critThreshold) / (deadThreshold - critThreshold)).Value.Float();
+        if (!_mobThresholdSystem.TryGetThresholdForState(uid, MobState.Critical, out var crit, thresholds) ||
+            !_mobThresholdSystem.TryGetThresholdForState(uid, MobState.Dead, out var dead, thresholds) ||
+            dead.Value <= crit.Value)
+            return 1f;
 
-            return (ratio, true);
-        }
-
-        return (0, true);
+        return 1f - ((damage.TotalDamage - crit.Value) / (dead.Value - crit.Value)).Float();
     }
 
-    // LuaM-start
     public Color GetProgressColor(float progress, bool crit)
     {
         if (_progressColor.ColorBlindFriendly)
@@ -200,9 +331,19 @@ public sealed class EntityHealthBarOverlay : Overlay
         if (crit)
             return CriticalFill;
 
+        var healthy = Style switch
+        {
+            MedicalHudStyle.Pulse => PulseColor,
+            MedicalHudStyle.Capsules => CapsuleColor,
+            MedicalHudStyle.Edge => EdgeColor,
+            MedicalHudStyle.Hearts => HeartColor,
+            MedicalHudStyle.Reticle => ReticleColor,
+            _ => FullHealth,
+        };
+
         return progress < 0.5f
             ? Color.InterpolateBetween(LowHealth, HalfHealth, progress * 2)
-            : Color.InterpolateBetween(HalfHealth, FullHealth, progress * 2 - 1);
+            : Color.InterpolateBetween(HalfHealth, healthy, progress * 2 - 1);
     }
     // LuaM-end
 }

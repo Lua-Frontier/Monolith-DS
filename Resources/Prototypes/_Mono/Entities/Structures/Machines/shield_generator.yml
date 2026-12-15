@@ -5,6 +5,8 @@
   name: Shield Generator
   abstract: true
   components:
+  - type: Anchorable # LuaM
+    unanchorDelay: 60 # LuaM
   - type: AmbientOnPowered
   - type: AmbientSound
     volume: -5

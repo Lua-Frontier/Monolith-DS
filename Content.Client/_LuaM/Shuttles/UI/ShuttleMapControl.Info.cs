@@ -1,53 +1,60 @@
 using System.Numerics;
-using Content.Client._WG.AsteroidMining;
-using Content.Client._WG.CombatConsole;
+using Content.Client._LuaM.UserInterface.Hud;
+using Content.Shared._WG.PlanetScan;
 using Robust.Client.Graphics;
-using Robust.Client.ResourceManagement;
 using Robust.Shared.Physics.Components;
 
 namespace Content.Client.Shuttles.UI;
 
-// LuaM
+// LuaM: a click on a sector map object selects it: a reticle around it and its details in the target block of the console column; a click on a world does the same
 public sealed partial class ShuttleMapControl
 {
     private const float MapInfoRefresh = 0.1f;
     private const float MapInfoLockTime = 0.25f;
-    private const float MapInfoRevealRate = 45f;
-    private const float MapInfoMinWidth = 180f;
-    private const float MapInfoMaxWidth = 320f;
-    private const float MapInfoPadding = 7f;
-    private const float MapInfoColumnGap = 12f;
     private const float MapInfoClickSlack = 5f;
 
-    private enum MapInfoLineKind : byte
-    {
-        Title,
-        Pair,
-        Warning,
-        Divider,
-    }
-
-    private readonly record struct MapInfoLine(MapInfoLineKind Kind, string Left, string Right = "", Color? Color = null);
-
-    private readonly List<MapInfoLine> _mapInfoLines = new();
     private EntityUid? _mapInfoTarget;
     private TimeSpan _mapInfoOpened;
-    private TimeSpan _mapInfoNextRefresh;
     private Vector2? _mapClickStart;
-    private bool _mapInfoButtonDown;
     private bool _mapInfoCanAutopilot;
-    private UIBox2? _mapInfoButton;
-    private UIBox2? _mapInfoBox;
-    private Font? _mapInfoTitleFont;
-    private Font? _mapInfoTextFont;
+    private readonly ContactPanel _mapPanel = new();
+    private readonly Vector2[] _mapArrow = new Vector2[4];
+    private readonly WGPlanetScanReading _mapPlanetReading = new();
+    private bool _mapInfoPlanet;
 
-    public event Action<EntityUid>? OnMapInfoAutopilot;
+    public ContactPanel? InfoPanel => _mapPanel.Entity != null ? _mapPanel : null;
+    public bool InfoCanAutopilot => _mapInfoCanAutopilot;
+    public Vector2? MarkerTarget => _mapTargetHidden ? null : _mapTarget;
+    public (Vector2 Centre, float Radius)? InfoPlanet => _mapInfoPlanet && _mapPanel.Entity != null ? (_mapPlanetReading.Centre, _mapPlanetReading.Radius) : null;
+
+    public void ClearInfo()
+    {
+        CloseMapInfo();
+    }
+
+    public EntityUid? InfoTarget => _mapInfoTarget;
+
+    // -- выбор из списка объектов: тип и имя берутся из списка, пока значок за краем карты
+    public void SelectInfo(EntityUid entity, string name, MapGlyphKind kind, Color color)
+    {
+        if (_mapInfoTarget == entity)
+            return;
+
+        _mapInfoTarget = entity;
+        _mapInfoPlanet = false;
+        _mapInfoOpened = _timing.RealTime;
+        _mapPanel.Clear();
+        _mapPanel.Title = name;
+        _mapPanel.Kind = MapInfoKind(kind);
+        _mapPanel.Accent = color;
+        _mapPanel.Glyph = kind;
+        _mapZonePinned = null;
+    }
 
     private bool StartMapInfoClick(Vector2 position)
     {
         _mapClickStart = position;
-        _mapInfoButtonDown = _mapInfoButton is { } button && button.Contains(position);
-        return _mapInfoButtonDown;
+        return false;
     }
 
     private void FinishMapInfoClick(Vector2 position)
@@ -56,28 +63,20 @@ public sealed partial class ShuttleMapControl
             return;
 
         _mapClickStart = null;
-        if (_mapInfoButtonDown)
-        {
-            _mapInfoButtonDown = false;
-            if (_mapInfoButton is { } button && button.Contains(position) && _mapInfoTarget is { } grid)
-                OnMapInfoAutopilot?.Invoke(grid);
-            return;
-        }
-
         if ((position - start).Length() > MapInfoClickSlack * UIScale)
             return;
 
         var target = FindMapInfoIcon(position);
-        if (target?.Entity is { } entity)
+        var planet = target == null ? _wgScanner?.Hovered : null;
+        if ((target?.Entity ?? planet) is { } entity)
         {
             if (_mapInfoTarget == entity)
                 return;
 
             _mapInfoTarget = entity;
+            _mapInfoPlanet = planet != null;
             _mapInfoOpened = _timing.RealTime;
-            _mapInfoNextRefresh = TimeSpan.Zero;
-            _mapInfoLines.Clear();
-            _mapInfoButton = null;
+            _mapPanel.Clear();
             _mapZonePinned = null;
             return;
         }
@@ -89,25 +88,23 @@ public sealed partial class ShuttleMapControl
     private void CloseMapInfo()
     {
         _mapInfoTarget = null;
-        _mapInfoButton = null;
-        _mapInfoBox = null;
-        _mapInfoLines.Clear();
+        _mapInfoPlanet = false;
+        _mapPanel.Clear();
     }
 
     private MapIcon? FindMapInfoIcon(Vector2 position)
     {
-        var glyph = MapGlyphRadius * UIScale;
         MapIcon? best = null;
         var bestDistance = float.MaxValue;
         for (var i = 0; i < _mapIconCount; i++)
         {
             var icon = _mapIcons[i];
-            if (icon.Entity == null || icon.Cluster != null && icon.Cluster != icon)
+            if (icon.Entity == null)
                 continue;
 
-            var reach = MathF.Max(MapIconHoverRadius * UIScale, icon.ClusterCount > 1 ? glyph * 1.6f : glyph + 3f * UIScale);
             var distance = Vector2.Distance(position, icon.Position);
-            if (distance > reach || distance >= bestDistance)
+            var hit = distance <= MapIconHoverRadius * UIScale || icon.Area.Contains(position) || icon.LabelBox?.Contains(position) == true;
+            if (!hit || distance >= bestDistance)
                 continue;
 
             best = icon;
@@ -117,57 +114,20 @@ public sealed partial class ShuttleMapControl
         return best;
     }
 
-    // -- Карточка открывается наведением, как у планет, и держится, пока курсор на значке или на ней
-    private void UpdateMapInfoHover()
-    {
-        if (FtlMode)
-            return;
-
-        var screen = _inputs.MouseScreenPosition;
-        var over = screen.IsValid && screen.Window == Window?.Id && VisibleInTree
-                   && UserInterfaceManager.MouseGetControl(screen) == this;
-        if (!over)
-        {
-            if (_mapClickStart == null)
-                CloseMapInfo();
-            return;
-        }
-
-        var mouse = GetLocalPosition(screen);
-        if (FindMapInfoIcon(mouse)?.Entity is { } entity)
-        {
-            if (_mapInfoTarget == entity)
-                return;
-
-            _mapInfoTarget = entity;
-            _mapInfoOpened = _timing.RealTime;
-            _mapInfoNextRefresh = TimeSpan.Zero;
-            _mapInfoLines.Clear();
-            _mapInfoButton = null;
-            _mapInfoBox = null;
-            return;
-        }
-
-        if (_mapInfoTarget == null)
-            return;
-
-        var reach = new Vector2(24f * UIScale);
-        if (_mapInfoBox is { } box && new UIBox2(box.TopLeft - reach, box.BottomRight + reach).Contains(mouse))
-            return;
-
-        CloseMapInfo();
-    }
-
     private void DrawMapInfo(DrawingHandleScreen handle)
     {
-        UpdateMapInfoHover();
-        _mapInfoButton = null;
         if (_mapInfoTarget is not { } target)
             return;
 
-        if (!EntManager.EntityExists(target))
+        if (!EntManager.EntityExists(target) || FtlMode)
         {
             CloseMapInfo();
+            return;
+        }
+
+        if (_mapInfoPlanet)
+        {
+            DrawMapPlanetInfo(handle, target);
             return;
         }
 
@@ -181,230 +141,152 @@ public sealed partial class ShuttleMapControl
             break;
         }
 
-        if (icon == null || FtlMode)
-            return;
-
+        var accent = icon != null && icon.Hostile ? HudPalette.Bad : HudPalette.Good;
         var now = _timing.RealTime;
-        if (now >= _mapInfoNextRefresh || _mapInfoLines.Count == 0)
+
+        if (icon != null)
+            ContactHud.Reticle(handle, icon.Area, icon.Hostile ? HudPalette.Bad : MapGlyphs.SelectColor, UIScale, ContactHud.LockIn(now - _mapInfoOpened, MapInfoLockTime));
+        else
+            DrawMapInfoArrow(handle, target, accent);
+
+        // -- данные обновляются и когда цель за краем карты; значок нужен только для имени и типа
+        if (now >= _mapPanel.NextRefresh || _mapPanel.Entity == null)
         {
-            _mapInfoNextRefresh = now + TimeSpan.FromSeconds(MapInfoRefresh);
-            BuildMapInfoLines(target, icon);
+            _mapPanel.NextRefresh = now + TimeSpan.FromSeconds(MapInfoRefresh);
+            if (icon != null || _mapPanel.Entity != null || !string.IsNullOrEmpty(_mapPanel.Title))
+                BuildMapInfoPanel(target, icon, accent);
         }
-
-        if (_mapInfoTitleFont == null)
-        {
-            var cache = IoCManager.Resolve<IResourceCache>();
-            _mapInfoTitleFont = new VectorFont(cache.GetResource<FontResource>("/Fonts/RobotoMono/RobotoMono-Bold.ttf"), 11);
-            _mapInfoTextFont = new VectorFont(cache.GetResource<FontResource>("/Fonts/RobotoMono/RobotoMono-Bold.ttf"), 10);
-        }
-
-        var skin = WGInstrumentTheme.Skin;
-        var age = (float) (now - _mapInfoOpened).TotalSeconds;
-        var lockIn = MapInfoEase(Math.Clamp(age / MapInfoLockTime, 0f, 1f));
-        var anchor = icon.Cluster is { } cluster ? cluster.Position : icon.Position;
-        var half = MapGlyphRadius * UIScale * (1.6f + 0.9f * (1f - lockIn)) + 4f * UIScale;
-        WGMiningGauges.Brackets(handle, anchor, half, (1f - lockIn) * MathF.PI / 4f, skin.Accent.WithAlpha(0.4f + 0.6f * lockIn), UIScale);
-
-        if (lockIn < 0.6f)
-            return;
-
-        var shown = Math.Min(_mapInfoLines.Count, (int) ((age - MapInfoLockTime * 0.6f) * MapInfoRevealRate) + 1);
-        DrawMapInfoCallout(handle, anchor, half, shown);
     }
 
-    private void BuildMapInfoLines(EntityUid target, MapIcon icon)
+    private void DrawMapInfoArrow(DrawingHandleScreen handle, EntityUid target, Color color)
     {
-        var skin = WGInstrumentTheme.Skin;
-        _mapInfoLines.Clear();
+        if (_xformSystem.GetMapId(target) != ViewingMap)
+            return;
 
-        var kind = icon.Kind switch
+        var local = Vector2.Transform(_xformSystem.GetWorldPosition(target), Matrix3Helpers.CreateInverseTransform(Offset, Angle.Zero));
+        var position = ScalePosition(local with { Y = -local.Y });
+        var center = MidPointVector;
+        var offset = position - center;
+        if (offset.LengthSquared() < 1f)
+            return;
+
+        var direction = Vector2.Normalize(offset);
+        var edge = new Vector2(PixelWidth * 0.5f - 14f * UIScale, PixelHeight * 0.5f - 14f * UIScale);
+        var reachX = MathF.Abs(direction.X) > 0.0001f ? edge.X / MathF.Abs(direction.X) : float.MaxValue;
+        var reachY = MathF.Abs(direction.Y) > 0.0001f ? edge.Y / MathF.Abs(direction.Y) : float.MaxValue;
+        ContactHud.EdgeArrow(handle, center + direction * MathF.Min(reachX, reachY), direction, color, UIScale, _mapArrow);
+    }
+
+    private void BuildMapInfoPanel(EntityUid target, MapIcon? icon, Color accent)
+    {
+        var panel = _mapPanel;
+        if (icon != null)
         {
-            MapGlyphKind.Self => "shuttle-map-info-kind-self",
-            MapGlyphKind.Station => "shuttle-map-info-kind-station",
-            MapGlyphKind.Ship => "shuttle-map-info-kind-ship",
-            MapGlyphKind.Debris => "shuttle-map-info-kind-debris",
-            _ => "shuttle-map-info-kind-unknown",
-        };
-        var name = string.IsNullOrEmpty(icon.Name) ? "?" : icon.Name;
-        _mapInfoLines.Add(new MapInfoLine(MapInfoLineKind.Title, name.ToUpperInvariant(), Loc.GetString(kind), icon.Color));
+            panel.Title = string.IsNullOrEmpty(icon.Name) ? "?" : icon.Name;
+            panel.Kind = MapInfoKind(icon.Kind);
+            panel.Accent = icon.Color;
+            panel.Glyph = icon.Kind;
+        }
+        else if (panel.Glyph == null)
+        {
+            panel.Accent = accent;
+        }
 
-        if (!icon.Hidden && icon.Company != null)
-            _mapInfoLines.Add(new MapInfoLine(MapInfoLineKind.Pair, Loc.GetString("shuttle-map-info-company"), icon.Company));
+        panel.Entity = target;
+        panel.Rows.Clear();
+
+        if (icon is { Hidden: false } && (icon.CompanyName ?? icon.Company) is { } companyName)
+            panel.Rows.Add(new ContactPanel.Row(Loc.GetString("shuttle-map-info-company"), companyName, icon.CompanyName != null ? icon.CompanyColor : icon.LabelColor));
 
         var position = _xformSystem.GetWorldPosition(target);
-        if (EntManager.TryGetComponent<PhysicsComponent>(target, out var physics))
+        EntManager.TryGetComponent<PhysicsComponent>(target, out var physics);
+        if (physics != null)
             position = Vector2.Transform(physics.LocalCenter, _xformSystem.GetWorldMatrix(target));
 
         _mapInfoCanAutopilot = false;
-        if (icon.Kind != MapGlyphKind.Self && _shuttleEntity is { } shuttle && EntManager.EntityExists(shuttle))
+        var self = target == _shuttleEntity;
+        if (!self && _shuttleEntity is { } shuttle && EntManager.EntityExists(shuttle))
         {
             var own = _xformSystem.GetWorldPosition(shuttle);
-            _mapInfoLines.Add(new MapInfoLine(MapInfoLineKind.Pair, Loc.GetString("shuttle-map-info-range"), MapInfoDistance((position - own).Length())));
+            panel.Rows.Add(new ContactPanel.Row(Loc.GetString("shuttle-map-info-range"), ContactHud.Distance((position - own).Length()), null));
             _mapInfoCanAutopilot = _xformSystem.GetMapId(shuttle) == _xformSystem.GetMapId(target);
         }
 
-        _mapInfoLines.Add(new MapInfoLine(MapInfoLineKind.Pair, Loc.GetString("shuttle-map-info-coords"), $"{position.X:0}, {position.Y:0}"));
+        panel.Rows.Add(new ContactPanel.Row(Loc.GetString("shuttle-map-info-coords"), $"{position.X:0}, {position.Y:0}", null));
 
-        if (!icon.BlipOnly && physics != null)
+        if (icon is not { BlipOnly: true } && physics != null)
         {
-            _mapInfoLines.Add(new MapInfoLine(MapInfoLineKind.Pair, Loc.GetString("shuttle-map-info-speed"),
-                Loc.GetString("shuttle-map-info-speed-value", ("speed", physics.LinearVelocity.Length().ToString("0.0")))));
+            panel.Rows.Add(new ContactPanel.Row(Loc.GetString("shuttle-map-info-speed"),
+                Loc.GetString("shuttle-map-info-speed-value", ("speed", physics.LinearVelocity.Length().ToString("0.0"))), null));
         }
 
-        if (!icon.Hidden && !icon.BlipOnly && icon.Kind != MapGlyphKind.Self && _friendlyIff.IsFriendlyToLocalPlayer(target))
+        if (icon is { Hidden: false, BlipOnly: false } && !self && _friendlyIff.IsFriendlyToLocalPlayer(target))
+            panel.Rows.Add(new ContactPanel.Row(Loc.GetString("shuttle-map-info-friendly"), string.Empty, HudPalette.Good));
+    }
+
+    // -- выбранная планета: рамка вокруг неё, сводка скана в блоке цели
+    private void DrawMapPlanetInfo(DrawingHandleScreen handle, EntityUid body)
+    {
+        var reading = _mapPlanetReading;
+        var now = _timing.RealTime;
+        if (now >= _mapPanel.NextRefresh || _mapPanel.Entity == null)
         {
-            _mapInfoLines.Add(new MapInfoLine(MapInfoLineKind.Divider, string.Empty));
-            _mapInfoLines.Add(new MapInfoLine(MapInfoLineKind.Warning, Loc.GetString("shuttle-map-info-friendly"), Color: skin.Good));
-        }
-    }
-
-    private static string MapInfoDistance(float metres)
-    {
-        return metres < 1000f
-            ? Loc.GetString("wg-planet-scan-metres", ("metres", (int) MathF.Round(metres)))
-            : Loc.GetString("wg-planet-scan-kilometres", ("kilometres", (metres / 1000f).ToString("0.0")));
-    }
-
-    private static float MapInfoEase(float t)
-    {
-        return 1f - (1f - t) * (1f - t) * (1f - t);
-    }
-
-    private void DrawMapInfoCallout(DrawingHandleScreen handle, Vector2 center, float half, int shown)
-    {
-        var skin = WGInstrumentTheme.Skin;
-        var scale = UIScale;
-        var titleFont = _mapInfoTitleFont!;
-        var textFont = _mapInfoTextFont!;
-        var pad = MapInfoPadding * scale;
-        var column = MapInfoColumnGap * scale;
-        var maxInner = MapInfoMaxWidth * scale - pad * 2f;
-        var titleHeight = titleFont.GetLineHeight(scale) + 5f * scale;
-        var textHeight = (float) textFont.GetLineHeight(scale);
-        var dividerHeight = 7f * scale;
-
-        var inner = MapInfoMinWidth * scale - pad * 2f;
-        var height = pad * 2f;
-        foreach (var line in _mapInfoLines)
-        {
-            switch (line.Kind)
+            if (_wgScanner == null || !_wgScanner.TryReadBody(body, reading) || reading.Map != ViewingMap)
             {
-                case MapInfoLineKind.Title:
-                    var tag = handle.GetDimensions(textFont, line.Right, scale).X;
-                    var title = handle.GetDimensions(titleFont, line.Left, scale).X;
-                    inner = MathF.Max(inner, MathF.Min(title, maxInner * 0.7f) + column + tag);
-                    height += titleHeight;
-                    break;
-                case MapInfoLineKind.Divider:
-                    height += dividerHeight;
-                    break;
-                case MapInfoLineKind.Warning:
-                    inner = MathF.Max(inner, handle.GetDimensions(textFont, line.Left, scale).X);
-                    height += textHeight;
-                    break;
-                default:
-                    inner = MathF.Max(inner, handle.GetDimensions(textFont, line.Left, scale).X + column
-                                             + handle.GetDimensions(textFont, line.Right, scale).X);
-                    height += textHeight;
-                    break;
+                CloseMapInfo();
+                return;
             }
+
+            _mapPanel.NextRefresh = now + TimeSpan.FromSeconds(MapInfoRefresh);
+            BuildMapPlanetPanel(body, reading);
         }
 
-        inner = MathF.Min(inner, maxInner);
-        var buttonText = Loc.GetString("shuttle-map-info-autopilot");
-        var buttonHeight = textHeight + 8f * scale;
-        var hasButton = _mapInfoCanAutopilot && OnMapInfoAutopilot != null;
-        if (hasButton)
-            height += buttonHeight + 6f * scale;
+        var view = WgWorldToView();
+        var centre = Vector2.Transform(reading.Centre, view);
+        var radius = MathF.Max(reading.Radius * MinimapScale, WgScopeMinRadius * UIScale);
+        var area = new UIBox2(centre - new Vector2(radius), centre + new Vector2(radius));
+        if (area.Intersects(new UIBox2(Vector2.Zero, PixelSize)))
+            ContactHud.Reticle(handle, area, MapGlyphs.SelectColor, UIScale, ContactHud.LockIn(now - _mapInfoOpened, MapInfoLockTime));
+    }
 
-        var width = inner + pad * 2f;
-        var gap = 18f * scale;
-        var right = center.X + half + gap + width <= PixelWidth - 4f * scale || center.X < PixelWidth / 2f;
-        var left = right ? center.X + half + gap : center.X - half - gap - width;
-        left = Math.Clamp(left, 4f * scale, MathF.Max(4f * scale, PixelWidth - width - 4f * scale));
-        var top = Math.Clamp(center.Y - half, 4f * scale, MathF.Max(4f * scale, PixelHeight - height - 4f * scale));
-        var box = UIBox2.FromDimensions(new Vector2(left, top), new Vector2(width, height));
-        _mapInfoBox = box;
+    private void BuildMapPlanetPanel(EntityUid body, WGPlanetScanReading reading)
+    {
+        var panel = _mapPanel;
+        panel.Entity = body;
+        panel.Title = reading.Name;
+        panel.Kind = Loc.GetString(!reading.Surface ? "wg-planet-scan-tag-body"
+            : reading.Sanctioned ? "wg-planet-scan-tag" : "wg-planet-scan-tag-unsanctioned");
+        panel.Accent = reading.Sanctioned ? MapGlyphs.PlanetColor : HudPalette.Bad;
+        panel.Glyph = MapGlyphKind.Planet;
+        panel.Rows.Clear();
 
-        var corner = center + new Vector2(right ? half : -half, -half);
-        var elbow = new Vector2(right ? box.Left - 6f * scale : box.Right + 6f * scale, box.Top + 10f * scale);
-        var leader = skin.Accent.WithAlpha(0.7f);
-        handle.DrawLine(corner, elbow, leader);
-        handle.DrawLine(elbow, new Vector2(right ? box.Left : box.Right, elbow.Y), leader);
+        if (reading.Range is { } range)
+            panel.Rows.Add(new ContactPanel.Row(Loc.GetString("shuttle-map-info-range"), ContactHud.Distance(range), null));
+        panel.Rows.Add(new ContactPanel.Row(Loc.GetString("shuttle-map-info-coords"), $"{reading.Centre.X:0}, {reading.Centre.Y:0}", null));
+        _mapInfoCanAutopilot = reading.Range != null;
 
-        WGConsoleDigital.Panel(handle, box, scale, skin.Glass.WithAlpha(0.88f), skin.EdgeSoft);
-
-        var x = box.Left + pad;
-        var edge = box.Right - pad;
-        var y = box.Top + pad;
-        for (var i = 0; i < shown; i++)
-        {
-            var line = _mapInfoLines[i];
-            switch (line.Kind)
-            {
-                case MapInfoLineKind.Title:
-                    var tagWidth = MapInfoText(handle, textFont, line.Right, inner * 0.4f, scale, out var tag);
-                    handle.DrawString(textFont, new Vector2(edge - tagWidth, y + scale), tag, scale, line.Color ?? skin.Text);
-                    MapInfoText(handle, titleFont, line.Left, inner - tagWidth - column, scale, out var title);
-                    handle.DrawString(titleFont, new Vector2(x, y), title, scale, skin.Accent);
-                    handle.DrawLine(new Vector2(x, y + titleHeight - 3f * scale), new Vector2(edge, y + titleHeight - 3f * scale), skin.EdgeSoft);
-                    y += titleHeight;
-                    break;
-                case MapInfoLineKind.Divider:
-                    handle.DrawLine(new Vector2(x, y + dividerHeight / 2f), new Vector2(edge, y + dividerHeight / 2f), skin.EdgeSoft);
-                    y += dividerHeight;
-                    break;
-                case MapInfoLineKind.Warning:
-                    MapInfoText(handle, textFont, line.Left, inner, scale, out var warning);
-                    handle.DrawString(textFont, new Vector2(x, y), warning, scale, line.Color ?? skin.Text);
-                    y += textHeight;
-                    break;
-                default:
-                    var figureWidth = MapInfoText(handle, textFont, line.Right, inner * 0.65f, scale, out var figure);
-                    handle.DrawString(textFont, new Vector2(edge - figureWidth, y), figure, scale, line.Color ?? skin.Text);
-                    MapInfoText(handle, textFont, line.Left, inner - figureWidth - column, scale, out var label);
-                    handle.DrawString(textFont, new Vector2(x, y), label, scale, skin.TextMuted);
-                    y += textHeight;
-                    break;
-            }
-        }
-
-        if (shown < _mapInfoLines.Count)
-        {
-            handle.DrawLine(new Vector2(box.Left + 2f * scale, y), new Vector2(box.Right - 2f * scale, y), skin.Accent.WithAlpha(0.8f));
-            return;
-        }
-
-        if (!hasButton)
+        if (!reading.Surface)
             return;
 
-        var button = UIBox2.FromDimensions(new Vector2(x, y + 6f * scale), new Vector2(inner, buttonHeight));
-        var mouse = GetLocalPosition(_inputs.MouseScreenPosition);
-        var hover = button.Contains(mouse);
-        handle.DrawRect(button, skin.Good.WithAlpha(hover ? 0.22f : 0.08f));
-        handle.DrawRect(button, skin.Good.WithAlpha(hover ? 0.9f : 0.55f), false);
-        var buttonWidth = MapInfoText(handle, textFont, buttonText, inner - 8f * scale, scale, out var shownText);
-        handle.DrawString(textFont, new Vector2(button.Center.X - buttonWidth / 2f, button.Top + 4f * scale), shownText, scale,
-            hover ? skin.Text : skin.Good);
-        _mapInfoButton = button;
+        panel.Rows.Add(new ContactPanel.Row(Loc.GetString("wg-planet-scan-gravity"),
+            Loc.GetString("wg-planet-scan-gravity-value", ("gravity", reading.Gravity.ToString("0.0#"))),
+            reading.Gravity >= 1.5f ? HudPalette.Caution : null));
+        panel.Rows.Add(new ContactPanel.Row(Loc.GetString("wg-planet-scan-air"),
+            Loc.GetString("shuttle-map-info-air-value", ("pressure", (int) MathF.Round(reading.Pressure))),
+            reading.Breathable ? HudPalette.Good : HudPalette.Caution));
+        panel.Rows.Add(new ContactPanel.Row(Loc.GetString("wg-planet-scan-temperature"),
+            Loc.GetString("wg-planet-scan-temperature-value", ("celsius", (int) MathF.Round(reading.Temperature - 273.15f))), null));
+        panel.Rows.Add(reading.Hazards.Count == 0
+            ? new ContactPanel.Row(Loc.GetString("shuttle-map-info-hazards"), Loc.GetString("shuttle-map-info-hazards-none"), HudPalette.Good)
+            : new ContactPanel.Row(Loc.GetString("shuttle-map-info-hazards"), Loc.GetString(reading.Hazards[0])
+                + (reading.Hazards.Count > 1 ? $" +{reading.Hazards.Count - 1}" : string.Empty), HudPalette.Caution));
     }
 
-    private static float MapInfoText(DrawingHandleScreen handle, Font font, string text, float width, float scale, out string fitted)
+    // -- в шапке блока категория объекта, у своего шаттла своя подпись
+    private static string MapInfoKind(MapGlyphKind kind)
     {
-        fitted = text;
-        var measured = handle.GetDimensions(font, text, scale).X;
-        if (measured <= width)
-            return measured;
-
-        for (var length = text.Length - 1; length > 0; length--)
-        {
-            fitted = text[..length].TrimEnd() + "…";
-            measured = handle.GetDimensions(font, fitted, scale).X;
-            if (measured <= width)
-                return measured;
-        }
-
-        fitted = string.Empty;
-        return 0f;
+        return kind == MapGlyphKind.Self
+            ? Loc.GetString(ShuttleNavControl.ContactKindKey(kind))
+            : Loc.GetString(MapGlyphs.CategoryName(MapGlyphs.Category(kind))).ToUpperInvariant();
     }
 }

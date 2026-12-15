@@ -20,6 +20,7 @@ public sealed partial class ShuttleConsoleAutopilotSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ShuttleSystem _shuttle = default!; // LuaM
+    [Dependency] private ShuttleConsoleSystem _consoleSystem = default!; // LuaM
     [Dependency] private Content.Server.NPC.Systems.NPCSystem _npc = default!; // LuaM
 
     public override void Initialize()
@@ -63,11 +64,17 @@ public sealed partial class ShuttleConsoleAutopilotSystem : EntitySystem
 
         var steerer = EnsureComp<ShipSteererComponent>(ent.Owner);
         steerer.MaxVelocity = ent.Comp.AutopilotMaxSpeed;
+
+        if (Transform(ent).GridUid is { } grid)
+            _consoleSystem.RefreshShuttleConsoles(grid);
     }
     // LuaM-end
 
     private void OnSteeringDone(Entity<ShuttleConsoleComponent> ent, ref SteeringDoneEvent args)
     {
+        if (Transform(ent).GridUid is { } doneGrid) // LuaM: the console block shows the autopilot off
+            _consoleSystem.RefreshShuttleConsoles(doneGrid);
+
         if (ent.Comp.AutopilotStopping) // LuaM: stopped, not arrived
             return;
 

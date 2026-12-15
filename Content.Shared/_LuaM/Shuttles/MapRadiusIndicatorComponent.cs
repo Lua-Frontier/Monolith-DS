@@ -1,5 +1,6 @@
 using System.Numerics;
 using Robust.Shared.GameStates;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._LuaM.Shuttles;
 
@@ -14,6 +15,10 @@ public sealed partial class MapRadiusIndicatorComponent : Component
     /// </summary>
     [DataField(required: true), AutoNetworkedField]
     public float Radius;
+
+    /// <summary>Optional faction markings for station perimeters.</summary>
+    [DataField, AutoNetworkedField]
+    public StationRingStyle? StationFaction;
 
     /// <summary>
     /// Absolute map position of the circle center. If null, the entity's own center is used.
@@ -48,4 +53,16 @@ public sealed partial class MapRadiusIndicatorComponent : Component
     /// </summary>
     [DataField, AutoNetworkedField]
     public bool HideWithRadarStealth;
+}
+
+// Station markings are independent of which factions can declare no-fly zones.
+[Serializable, NetSerializable]
+public enum StationRingStyle : byte
+{
+    Tsf,
+    Nordfall,
+    Medical,
+    Mmc,
+    Camelot,
+    Colossus,
 }
