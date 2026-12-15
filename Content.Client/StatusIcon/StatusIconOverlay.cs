@@ -74,6 +74,7 @@ public sealed partial class StatusIconOverlay : Overlay
             var countR = 0;
             var accOffsetL = 8; // Frontier: 0<8 - do not overlap the speech bubble
             var accOffsetR = 0;
+            Vector2? jobPosition = null; // LuaM
             icons.Sort();
 
             foreach (var proto in icons)
@@ -116,11 +117,18 @@ public sealed partial class StatusIconOverlay : Overlay
                 }
 
                 // LuaM-start
+                var position = new Vector2(xOffset, yOffset);
                 if (proto is JobIconPrototype && bars != null && bars.ShowsBar(uid, meta))
                 {
-                    xOffset = (float) bars.JobIconLeft / EyeManager.PixelsPerMeter;
-                    yOffset = (EntityHealthBarOverlay.BarCenterY(comp.Bounds, bounds) - texture.Height / 2f)
-                              / EyeManager.PixelsPerMeter;
+                    position = new Vector2(bars.JobIconLeft,
+                        EntityHealthBarOverlay.BarCenterY(comp.Bounds, bounds) - texture.Height / 2f)
+                        / EyeManager.PixelsPerMeter;
+                    jobPosition = position;
+                }
+                else if (proto is SecurityIconPrototype { Layer: StatusIconLayer.Mod } && jobPosition is { } job)
+                {
+                    // The mind shield frames the job icon even when the medical HUD moves it.
+                    position = job;
                 }
                 // LuaM-end
 
@@ -129,7 +137,6 @@ public sealed partial class StatusIconOverlay : Overlay
                 else
                     handle.UseShader(_unshadedShader);
 
-                var position = new Vector2(xOffset, yOffset);
                 handle.DrawTexture(texture, position);
             }
 
