@@ -36,6 +36,7 @@ using Content.Shared.GameTicking;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Profiling;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Serialization.Markdown;
 using Robust.Shared.Serialization.Markdown.Mapping;
 using Robust.Shared.Utility;
@@ -283,7 +284,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
             }
 
             // LuaM-start: announce the actual arrival coordinates, never the temporary loading map.
-            if (HasComp<ShuttleComponent>(grid) && _shuttle.TryFTLProximity(grid, pending.SpawnCoords) &&
+            if (HasComp<ShuttleComponent>(grid) && TryPlaceEventGrid(grid, pending) &&
                 TryComp<NoFlyZoneComponent>(grid, out var zone))
                 _noFlyZones.ActivateVaultZone((grid, zone));
             // LuaM-end
@@ -292,6 +293,89 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         // -- Если прыжок не удался, грид остаётся на этой карте и удаляется вместе с ней, как раньше со SpawnMap
         _gradualMapDeletion.QueueDelete(preInitMap);
     }
+
+    // LuaM-start
+    private const float OutpostClearance = 2500f;
+
+    private List<Vector2> GetOutpostCenters(EntityUid map)
+    {
+        var centers = new List<Vector2>();
+        var query = EntityQueryEnumerator<SectorLandmarkComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var xform))
+        {
+            if (xform.MapUid != map)
+                continue;
+
+            // Match the center shown by the shuttle radar, including mobile outposts.
+            var local = TryComp<PhysicsComponent>(uid, out var body) ? body.LocalCenter : Vector2.Zero;
+            centers.Add(Vector2.Transform(local, _transform.GetWorldMatrix(xform)));
+        }
+
+        return centers;
+    }
+
+    private static bool IsClearOfOutposts(List<Vector2> centers, Vector2 position)
+    {
+        foreach (var center in centers)
+        {
+            if (Vector2.DistanceSquared(center, position) < OutpostClearance * OutpostClearance)
+                return false;
+        }
+
+        return true;
+    }
+
+    private bool TryPickEventPosition(IBluespaceSpawnGroup group, List<Vector2> centers, ref EntityCoordinates target)
+    {
+        var min = group.MinimumDistance;
+        var max = group.MaximumDistance;
+        // Some salvage events normally spawn entirely within 2 km of the sector station.
+        // Exhaust the configured annulus first, then search two wider rings.
+        for (var ring = 0; ring < 3; ring++)
+        {
+            for (var i = 0; max > min && i < 32; i++)
+            {
+                var point = _random.NextVector2(min, max);
+                if (!IsClearOfOutposts(centers, point))
+                    continue;
+
+                target = target.WithPosition(point);
+                return true;
+            }
+
+            min = MathF.Max(max, OutpostClearance);
+            max = min + OutpostClearance;
+        }
+
+        return false;
+    }
+
+    private bool TryPlaceEventGrid(EntityUid grid, PendingBluespaceSpawn pending)
+    {
+        var target = pending.SpawnCoords;
+        // Map initialization can span multiple ticks. Recheck moving stations and the
+        // actual destination after FTL collision avoidance, before publishing the grid.
+        var centers = GetOutpostCenters(target.EntityId);
+        var local = TryComp<PhysicsComponent>(grid, out var body) ? body.LocalCenter : Vector2.Zero;
+        for (var attempt = 0; attempt < 8; attempt++)
+        {
+            if (attempt > 0 && !TryPickEventPosition(pending.Group, centers, ref target))
+                break;
+
+            if (!_shuttle.TryGetFTLProximity(grid, target, out var coords, out var angle))
+                return false;
+
+            if (!IsClearOfOutposts(centers, coords.Position + angle.RotateVec(local)))
+                continue;
+
+            _transform.SetCoordinates(grid, Transform(grid), coords, rotation: angle);
+            return true;
+        }
+
+        Log.Warning($"No arrival point clear of outposts for {ToPrettyString(grid)}");
+        return false;
+    }
+    // LuaM-end
 
     private void FinishSpawning(BluespaceErrorRuleComponent component)
     {
@@ -355,11 +439,20 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         var i = pending.Index;
         var spawnCoords = component.SpawnCoords;
 
-        if (group.MinimumDistance > 0f)
+        // LuaM-start
+        var centers = GetOutpostCenters(spawnCoords.EntityId);
+        if (group.MinimumDistance > 0f || !IsClearOfOutposts(centers, spawnCoords.Position))
         {
-            spawnCoords = spawnCoords.WithPosition(_random.NextVector2(group.MinimumDistance, group.MaximumDistance));
+            if (!TryPickEventPosition(group, centers, ref spawnCoords))
+            {
+                Log.Warning($"No event location clear of outposts for {ToPrettyString(uid)}");
+                spawned = EntityUid.Invalid;
+                return false;
+            }
+
             component.SpawnCoords = spawnCoords;
         }
+        // LuaM-end
 
         switch (group)
         {

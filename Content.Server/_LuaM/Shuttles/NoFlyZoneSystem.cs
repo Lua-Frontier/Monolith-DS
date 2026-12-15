@@ -50,6 +50,8 @@ public sealed partial class NoFlyZoneSystem : EntitySystem
         if (!xform.Anchored || xform.MapUid is not { } map || center.MapId != xform.MapID ||
             center.MapId == MapId.Nullspace || !float.IsFinite(center.Position.LengthSquared()) ||
             args.Minutes is < NoFlyZoneComponent.MinMinutes or > NoFlyZoneComponent.MaxMinutes ||
+            args.Radius is < NoFlyZoneComponent.MinRadius or > NoFlyZoneComponent.MaxRadius ||
+            (args.Radius - NoFlyZoneComponent.MinRadius) % NoFlyZoneComponent.RadiusStep != 0 ||
             !_power.IsPowered(ent.Owner) || !_access.IsAllowed(args.Actor, ent.Owner))
             return;
 
@@ -74,11 +76,11 @@ public sealed partial class NoFlyZoneSystem : EntitySystem
 
         var circle = Comp<MapRadiusIndicatorComponent>(uid);
         circle.Center = center.Position;
-        circle.Radius = NoFlyZoneComponent.Radius;
+        circle.Radius = args.Radius;
         Dirty(uid, circle);
         _pvs.AddGlobalOverride(uid);
 
-        Announce(zone.Faction, "no-fly-announcement", center.Position, args.Minutes);
+        Announce(zone.Faction, "no-fly-announcement", center.Position, args.Minutes, args.Radius);
     }
 
     public void ActivateVaultZone(Entity<NoFlyZoneComponent> vault)
@@ -87,7 +89,7 @@ public sealed partial class NoFlyZoneSystem : EntitySystem
             return;
 
         var circle = AddComp<MapRadiusIndicatorComponent>(vault);
-        circle.Radius = NoFlyZoneComponent.Radius;
+        circle.Radius = NoFlyZoneComponent.VaultRadius;
         Dirty(vault.Owner, circle);
         var center = _indicators.GetCenter(vault, circle, Transform(vault));
         _vaultCenters[vault.Owner] = center;
@@ -111,14 +113,14 @@ public sealed partial class NoFlyZoneSystem : EntitySystem
             Announce(vault.Comp.Faction, "no-fly-vault-ended", center);
     }
 
-    private void Announce(NoFlyFaction faction, string messageKey, Vector2 center, int minutes = 0)
+    private void Announce(NoFlyFaction faction, string messageKey, Vector2 center, int minutes = 0, int radius = NoFlyZoneComponent.VaultRadius)
     {
         var tsf = faction == NoFlyFaction.Tsf;
         var title = Loc.GetString(tsf ? "comms-console-announcement-title-tsf" : "comms-console-announcement-title-rogue");
         var message = Loc.GetString(messageKey,
             ("x", (int) center.X),
             ("y", (int) center.Y),
-            ("radius", NoFlyZoneComponent.Radius / 1000f),
+            ("radius", radius / 1000f),
             ("minutes", minutes));
         _chat.DispatchGlobalAnnouncement(message, title,
             colorOverride: Color.FromHex(tsf ? "#5ABEFF" : "#F26868"),

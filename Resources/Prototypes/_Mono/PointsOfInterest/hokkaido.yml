@@ -12,6 +12,7 @@
   addComponents:
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
     radius: 500
+    stationFaction: Mmc # LuaM
     color: "#fca503"
     fillAlpha: 0.15
     outlineAlpha: 0.35

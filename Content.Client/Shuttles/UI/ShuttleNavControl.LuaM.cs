@@ -41,7 +41,13 @@ public partial class ShuttleNavControl
             // LuaM-start
             if (EntManager.TryGetComponent<NoFlyZoneComponent>(uid, out var zone))
             {
-                _noFlyRenderer.Draw(handle, uiPos, radius, zone.Faction);
+                _noFlyRenderer.Draw(handle, uiPos, radius, zone.Faction, Font, PixelSize);
+                continue;
+            }
+
+            if (indicator.StationFaction is { } stationFaction)
+            {
+                _noFlyRenderer.DrawStation(handle, uiPos, radius, stationFaction, indicator, Font, PixelSize);
                 continue;
             }
             // LuaM-end
