@@ -1,0 +1,23 @@
+luam-surgery-ui-window-title-patient = Surgery — { $patient }
+luam-surgery-ui-doll-hint = Click a body part
+luam-surgery-ui-no-part = No body part selected
+luam-surgery-ui-operations = Operations
+luam-surgery-ui-operations-part = Operations: { $part }
+luam-surgery-ui-pick-part = Pick a body part on the doll to the left.
+luam-surgery-ui-no-operations = No operations are available for this body part right now.
+luam-surgery-ui-requirement = First: { $surgery }
+luam-surgery-ui-requirement-done = ✓ { $surgery }
+
+luam-surgery-tool-none = hands
+luam-surgery-tool-scalpel = scalpel
+luam-surgery-tool-hemostat = hemostat
+luam-surgery-tool-retractor = retractor
+luam-surgery-tool-cautery = cautery
+luam-surgery-tool-bonesaw = bone saw
+luam-surgery-tool-bonegel = bone gel
+luam-surgery-tool-bonesetter = bone setter
+luam-surgery-tool-drill = drill
+luam-surgery-tool-tweezers = tweezers
+luam-surgery-tool-tending = wound tender
+luam-surgery-tool-bodypart = body part
+luam-surgery-tool-organ = organ

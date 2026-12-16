@@ -1,0 +1,23 @@
+luam-surgery-ui-window-title-patient = Операция — { $patient }
+luam-surgery-ui-doll-hint = Нажмите на часть тела
+luam-surgery-ui-no-part = Часть тела не выбрана
+luam-surgery-ui-operations = Операции
+luam-surgery-ui-operations-part = Операции: { $part }
+luam-surgery-ui-pick-part = Выберите часть тела на кукле слева.
+luam-surgery-ui-no-operations = Для этой части тела сейчас нет доступных операций.
+luam-surgery-ui-requirement = Сначала: { $surgery }
+luam-surgery-ui-requirement-done = ✓ { $surgery }
+
+luam-surgery-tool-none = руки
+luam-surgery-tool-scalpel = скальпель
+luam-surgery-tool-hemostat = гемостат
+luam-surgery-tool-retractor = ретрактор
+luam-surgery-tool-cautery = термокаутер
+luam-surgery-tool-bonesaw = пила для костей
+luam-surgery-tool-bonegel = костный гель
+luam-surgery-tool-bonesetter = костоправ
+luam-surgery-tool-drill = хирургическая дрель
+luam-surgery-tool-tweezers = пинцет
+luam-surgery-tool-tending = зажим для ран
+luam-surgery-tool-bodypart = часть тела
+luam-surgery-tool-organ = орган
