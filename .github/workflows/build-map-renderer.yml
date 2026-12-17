@@ -6,7 +6,7 @@ on:
   merge_group:
   pull_request:
     types: [ opened, reopened, synchronize, ready_for_review ]
-    branches: [ main, staging, stable ]
+    branches: [ master, main, staging, stable ] # LuaM: added master
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
