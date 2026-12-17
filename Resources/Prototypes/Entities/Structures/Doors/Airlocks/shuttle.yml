@@ -68,7 +68,6 @@
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
-        brokenNode: assembly # LuaM
       - !type:PlaySoundBehavior
         sound:
           collection: MetalSlam
