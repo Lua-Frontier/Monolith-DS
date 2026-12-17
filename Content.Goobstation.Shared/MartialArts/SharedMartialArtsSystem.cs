@@ -95,6 +95,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         SubscribeLocalEvent<GrantMartialArtKnowledgeComponent, UseInHandEvent>(OnGrantUse);
         SubscribeLocalEvent<GrantMartialArtKnowledgeComponent, MapInitEvent>(OnGrantMapInit);
 
+        SubscribeLocalEvent<MartialArtsKnowledgeComponent, ToggleMartialArtsActionEvent>(OnToggleMartialArts); // LuaM
         SubscribeLocalEvent<MartialArtsKnowledgeComponent, ComponentShutdown>(OnKnowledgeShutdown);
 
         SubscribeLocalEvent<MartialArtModifiersComponent, GetMeleeAttackRateEvent>(OnGetMeleeAttackRate);
@@ -235,34 +236,16 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
 
         var knowledge = EnsureComp<MartialArtsKnowledgeComponent>(user);
         knowledge.MartialArtsForm = form;
-        knowledge.OriginalFistDamage = new DamageSpecifier(melee.Damage);
+        // LuaM-start
+        if (form != MartialArtsForms.SleepingCarp)
+        {
+            knowledge.ToggleAction = _actions.AddAction(user, "ActionToggleMartialArts");
+            _actions.SetToggled(knowledge.ToggleAction, true);
+        }
+
+        EnableArt(user, knowledge, art, melee);
         Dirty(user, knowledge);
-
-        var combo = EnsureComp<CanPerformComboComponent>(user);
-        combo.AllowedCombos.Clear();
-        if (_proto.TryIndex(art.RoundstartCombos, out var comboList))
-            combo.AllowedCombos.AddRange(comboList.Combos);
-        combo.LastAttacks.Clear();
-        combo.CurrentTarget = null;
-        Dirty(user, combo);
-
-        if (art.BaseDamageModifier > FixedPoint2.Zero)
-        {
-            var bonus = new DamageSpecifier();
-            bonus.DamageDict.Add(art.DamageModifierType, art.BaseDamageModifier);
-            melee.Damage += bonus;
-            Dirty(user, melee);
-        }
-
-        switch (form)
-        {
-            case MartialArtsForms.KungFuDragon:
-                EnsureComp<DragonKungFuTimerComponent>(user);
-                break;
-            case MartialArtsForms.Ninjutsu:
-                EnsureComp<NinjutsuSneakAttackComponent>(user);
-                break;
-        }
+        // LuaM-end
 
         if (popup && learnMessage != null)
             _popup.PopupEntity(Loc.GetString(learnMessage.Value), user, user);
@@ -285,6 +268,76 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         if (_net.IsClient || TerminatingOrDeleted(ent))
             return;
 
+        // LuaM-start
+        _actions.RemoveAction(ent.Owner, ent.Comp.ToggleAction);
+        if (ent.Comp.Enabled)
+            DisableArt(ent);
+        RemCompDeferred<NinjutsuSneakAttackComponent>(ent);
+    }
+
+    private void OnToggleMartialArts(Entity<MartialArtsKnowledgeComponent> ent, ref ToggleMartialArtsActionEvent args)
+    {
+        if (args.Handled || _net.IsClient || ent.Comp.MartialArtsForm == MartialArtsForms.SleepingCarp
+            || !TryGetArt(ent.Comp.MartialArtsForm, out var art)
+            || !TryComp<MeleeWeaponComponent>(ent, out var melee))
+            return;
+
+        args.Handled = true;
+        if (ent.Comp.Enabled)
+            DisableArt(ent);
+        else
+            EnableArt(ent.Owner, ent.Comp, art, melee);
+
+        ent.Comp.Enabled = !ent.Comp.Enabled;
+        // Keep the surprise cooldown running while the style is disabled.
+        if (TryComp<NinjutsuSneakAttackComponent>(ent, out var sneak))
+        {
+            if (!ent.Comp.Enabled)
+                _alerts.ClearAlertCategory(ent, NinjutsuAlertCategory);
+            else if (_status.TryGetTime(ent, LossOfSurpriseKey, out var cooldown))
+                _alerts.ShowAlert(ent, LossOfSurpriseKey, null, cooldown.Value);
+            else
+                _alerts.ShowAlert(ent, sneak.Alert);
+        }
+
+        Dirty(ent);
+        _actions.SetToggled(ent.Comp.ToggleAction, ent.Comp.Enabled);
+        _popup.PopupEntity(Loc.GetString(ent.Comp.Enabled ? "martial-arts-enabled" : "martial-arts-disabled"), ent, ent);
+    }
+
+    private void EnableArt(EntityUid user, MartialArtsKnowledgeComponent knowledge, MartialArtPrototype art, MeleeWeaponComponent melee)
+    {
+        knowledge.OriginalFistDamage = new DamageSpecifier(melee.Damage);
+
+        var combo = EnsureComp<CanPerformComboComponent>(user);
+        combo.AllowedCombos.Clear();
+        if (_proto.TryIndex(art.RoundstartCombos, out var comboList))
+            combo.AllowedCombos.AddRange(comboList.Combos);
+        combo.LastAttacks.Clear();
+        combo.CurrentTarget = null;
+        Dirty(user, combo);
+
+        if (art.BaseDamageModifier > FixedPoint2.Zero)
+        {
+            var bonus = new DamageSpecifier();
+            bonus.DamageDict.Add(art.DamageModifierType, art.BaseDamageModifier);
+            melee.Damage += bonus;
+            Dirty(user, melee);
+        }
+
+        switch (knowledge.MartialArtsForm)
+        {
+            case MartialArtsForms.KungFuDragon:
+                EnsureComp<DragonKungFuTimerComponent>(user).LastMoveTime = _timing.CurTime;
+                break;
+            case MartialArtsForms.Ninjutsu:
+                EnsureComp<NinjutsuSneakAttackComponent>(user);
+                break;
+        }
+    }
+
+    private void DisableArt(Entity<MartialArtsKnowledgeComponent> ent)
+    {
         if (ent.Comp.OriginalFistDamage is { } original
             && TryComp<MeleeWeaponComponent>(ent, out var melee))
         {
@@ -292,13 +345,27 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
             Dirty(ent, melee);
         }
 
-        RemCompDeferred<CanPerformComboComponent>(ent);
-        RemCompDeferred<DragonKungFuTimerComponent>(ent);
-        RemCompDeferred<NinjutsuSneakAttackComponent>(ent);
+        // Keep slowdowns inflicted by other fighters when clearing the style's bonuses.
+        if (TryComp<MartialArtModifiersComponent>(ent, out var modifiers)
+            && modifiers.Data.RemoveAll(m => (m.Type & MartialArtModifierType.Slowdown) == 0) > 0)
+        {
+            if (modifiers.Data.Count == 0)
+                RemComp<MartialArtModifiersComponent>(ent);
+            else
+                Dirty(ent, modifiers);
+
+            _movementSpeed.RefreshMovementSpeedModifiers(ent);
+        }
+
+        RemComp<CanPerformComboComponent>(ent);
+        RemComp<DragonKungFuTimerComponent>(ent);
+        if (ent.Comp.MartialArtsForm == MartialArtsForms.KungFuDragon)
+            _status.TryRemoveStatusEffect(ent, DragonPowerKey);
 
         if (ent.Comp.MartialArtsForm == MartialArtsForms.SleepingCarp)
-            RemCompDeferred<AutoDodgeComponent>(ent);
+            RemComp<AutoDodgeComponent>(ent);
     }
+    // LuaM-end
 
     #endregion
 
@@ -511,7 +578,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
                 args.ModifiersList.Add(GetDamageModifierSet(args.BaseDamage, mult, mod));
         }
 
-        if (_net.IsClient || !TryComp<MartialArtsKnowledgeComponent>(user, out var knowledge))
+        if (_net.IsClient || !TryComp<MartialArtsKnowledgeComponent>(user, out var knowledge) || !knowledge.Enabled) // LuaM
             return;
 
         switch (knowledge.MartialArtsForm)
@@ -571,6 +638,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         if (ent.Comp.CurrentTarget is not { } currentTarget
             || TerminatingOrDeleted(currentTarget)
             || !TryComp<MartialArtsKnowledgeComponent>(ent, out var knowledge)
+            || !knowledge.Enabled // LuaM
             || knowledge.MartialArtsForm != proto.MartialArtsForm)
             return false;
 
