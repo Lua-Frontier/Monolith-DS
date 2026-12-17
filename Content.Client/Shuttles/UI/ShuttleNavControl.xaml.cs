@@ -1057,7 +1057,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
                     contact.Coords = gridMapPos;
                     contact.Glyph = label.Glyph;
                     contact.Priority = ShuttleContacts.Priority(label.Glyph, kind == ScopeKind.Enemy, selected);
-                    contact.ShowLabel = ShowIFF && ShuttleContacts.HasLabel(label.Glyph, selected);
+                    contact.ShowLabel = ShowIFF && (kind == ScopeKind.Enemy || ShuttleContacts.HasLabel(label.Glyph, selected));
                 }
 // LuaM-end
 

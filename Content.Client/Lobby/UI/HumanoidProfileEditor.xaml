@@ -219,6 +219,7 @@
                     <hud:HudIcon Kind="Shirt" SetSize="20 20" />
                 </Button>
                 <Button Name="HeightResetButton" Text="{Loc 'humanoid-profile-editor-size-reset'}" SetHeight="34" />
+                <Button Name="RandomAppearanceButton" Text="{Loc 'humanoid-profile-editor-random-appearance'}" SetHeight="34" />
                 <Button Name="WidthResetButton" Visible="False" />
             </BoxContainer>
         </BoxContainer>

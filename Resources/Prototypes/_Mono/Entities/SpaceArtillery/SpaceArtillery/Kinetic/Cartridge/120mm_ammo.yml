@@ -66,6 +66,7 @@
   - type: TimedDespawn
     lifetime: 5.76 # LuaM: 8 > 5.76, same range at the faster muzzle speed
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM

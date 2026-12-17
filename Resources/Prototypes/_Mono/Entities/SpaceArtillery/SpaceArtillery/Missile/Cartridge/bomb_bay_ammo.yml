@@ -115,6 +115,7 @@
   - type: TimedDespawn
     lifetime: 10
   - type: PointLight
+    castShadows: false # LuaM
     radius: 5
     color: orange
     energy: 2
@@ -216,6 +217,7 @@
   - type: TimedDespawn
     lifetime: 1.2
   - type: PointLight
+    castShadows: false # LuaM
     radius: 5
     color: green
     energy: 2

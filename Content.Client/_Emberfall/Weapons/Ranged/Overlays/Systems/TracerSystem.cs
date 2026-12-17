@@ -44,6 +44,10 @@ public sealed partial class TracerSystem : EntitySystem
     {
         base.Update(frameTime);
 
+        // LuaM: re-predicted ticks would add the same positions again
+        if (!_timing.IsFirstTimePredicted)
+            return;
+
         var curTime = _timing.CurTime;
         var query = EntityQueryEnumerator<TracerComponent, TransformComponent>();
 
@@ -58,11 +62,19 @@ public sealed partial class TracerSystem : EntitySystem
             var currentPos = _transform.GetWorldPosition(xform);
             tracer.Data.PositionHistory.Add(currentPos);
 
-            while (tracer.Data.PositionHistory.Count > 2 &&
-                   GetTrailLength(tracer.Data.PositionHistory) > tracer.Length)
+            // LuaM-start: the length is summed once, not again after every removed point
+            var history = tracer.Data.PositionHistory;
+            var length = GetTrailLength(history);
+            var drop = 0;
+            while (history.Count - drop > 2 && length > tracer.Length)
             {
-                tracer.Data.PositionHistory.RemoveAt(0);
+                length -= Vector2.Distance(history[drop], history[drop + 1]);
+                drop++;
             }
+
+            if (drop > 0)
+                history.RemoveRange(0, drop);
+            // LuaM-end
         }
     }
 

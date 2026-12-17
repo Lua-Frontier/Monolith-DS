@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 11/15/2026 11:08:28
-  entityCount: 10412
+  entityCount: 10411
 maps:
 - 1
 grids:
@@ -70685,13 +70685,6 @@ entities:
     - type: Transform
       parent: 2
       pos: -0.5,14.5
-- proto: WarpPointAdmin
-  entities:
-  - uid: 9733
-    components:
-    - type: Transform
-      parent: 2
-      pos: -0.5,15.5
 - proto: WaterCooler
   entities:
   - uid: 9734

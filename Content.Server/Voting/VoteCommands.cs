@@ -87,6 +87,15 @@ namespace Content.Server.Voting
         {
             _sawmill = Logger.GetSawmill("vote");
 
+            // LuaM-start: optional duration in seconds as the first argument
+            var duration = 30;
+            if (args.Length > 0 && int.TryParse(args[0], out var seconds) && seconds > 0)
+            {
+                duration = seconds;
+                args = args[1..];
+            }
+            // LuaM-end
+
             if (args.Length < 3 || args.Length > MaxArgCount)
             {
                 shell.WriteError(Loc.GetString("shell-need-between-arguments",("lower", 3), ("upper", 10)));
@@ -98,7 +107,7 @@ namespace Content.Server.Voting
             var options = new VoteOptions
             {
                 Title = title,
-                Duration = TimeSpan.FromSeconds(30),
+                Duration = TimeSpan.FromSeconds(duration), // LuaM
             };
 
             for (var i = 1; i < args.Length; i++)
