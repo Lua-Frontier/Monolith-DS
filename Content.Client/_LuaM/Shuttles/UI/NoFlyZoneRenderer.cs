@@ -24,12 +24,12 @@ internal sealed class NoFlyZoneRenderer
     private readonly RadarPrimitiveBatch _batch = new(DrawPrimitiveTopology.TriangleList);
 
     public Color Draw(DrawingHandleScreen handle, Vector2 center, float radius, NoFlyFaction faction,
-        Font font, Vector2 viewport, bool preview = false)
+        Font font, Vector2 viewport, bool preview = false, Color? custom = null, string? caption = null) // LuaM
     {
         var style = faction == NoFlyFaction.Tsf ? StationRingStyle.Tsf : StationRingStyle.Nordfall;
-        var edge = Draw(handle, center, radius, style, null, preview);
+        var edge = Draw(handle, center, radius, style, null, preview, custom); // LuaM
         if (radius >= 80f && float.IsFinite(radius))
-            DrawPerimeterText(handle, center, radius, font, viewport, edge, "no-fly-perimeter");
+            DrawPerimeterText(handle, center, radius, font, viewport, edge, caption ?? Loc.GetString("no-fly-perimeter")); // LuaM
         return edge;
     }
 
@@ -53,22 +53,118 @@ internal sealed class NoFlyZoneRenderer
         handle.DrawLine(center - Vector2.UnitY * 9, center + Vector2.UnitY * 9, SafeZonePreview);
     }
 
+    public void DrawIndicator(DrawingHandleScreen handle, Vector2 center, float radius,
+        Color fill, Color outline, bool asteroidField)
+    {
+        if (!asteroidField || radius < 10f)
+        {
+            handle.DrawCircle(center, radius, fill);
+            handle.DrawCircle(center, radius, outline, filled: false);
+            return;
+        }
+
+        // Keep the field clear of false radar contacts. Confine the fragments to the rim.
+        var groups = Math.Clamp((int) (radius / 22f), 4, 48);
+        var steps = groups * 16;
+        var rim = _batch.Get(outline.WithAlpha(outline.A * 2.4f));
+        var band = _batch.Get(outline.WithAlpha(outline.A * 0.65f));
+        var fragments = _batch.Get(outline.WithAlpha(outline.A * 3.8f));
+        var surface = _batch.Get(fill);
+        var depth = MathF.Min(7f, radius * 0.12f);
+        var a = Vector2.UnitX;
+        for (var i = 0; i < steps; i++)
+        {
+            var angle = (i + 1) * MathF.Tau / steps;
+            var b = new Vector2(MathF.Cos(angle), MathF.Sin(angle));
+            var outerA = center + a * radius;
+            var outerB = center + b * radius;
+            surface.Add(center);
+            surface.Add(outerA);
+            surface.Add(outerB);
+            Quad(rim, outerA, outerB, outerB - b * 1.3f, outerA - a * 1.3f);
+
+            if (radius >= 24f && i % 16 is >= 2 and < 14)
+                Quad(band, outerA - a * 1.3f, outerB - b * 1.3f, outerB - b * depth, outerA - a * depth);
+
+            if (radius >= 48f && i % 16 == 0)
+            {
+                var group = i / 16;
+                var scale = MathF.Min(1f, radius / 72f);
+                var tangent = new Vector2(-a.Y, a.X);
+                var p = outerA - a * (2f + 6f * scale);
+                var size = 0.8f + group * 3 % 5 * 0.08f;
+                DrawRock(fragments, group, p, tangent, a, scale * size);
+
+                var side = group % 2 == 0 ? 1f : -1f;
+                var offset = tangent * (9f * side) - a * (group % 3 - 1) * 2f;
+                DrawRock(fragments, group + 2, p + offset * scale, a, tangent, scale * (0.4f + group % 3 * 0.08f));
+                if (group % 3 == 0)
+                    DrawRock(fragments, group + 1, p - tangent * (9f * side * scale), tangent, a, scale * 0.32f);
+            }
+
+            a = b;
+        }
+
+        _batch.Draw(handle);
+    }
+
+    // Convex silhouettes in screen pixels. Keep the pattern stable between frames.
+    private static readonly Vector2[][] RockShapes =
+    [
+        [new(-5, -1), new(-3, -4), new(1, -5), new(5, -2), new(4, 2), new(0, 4), new(-4, 3)],
+        [new(-6, 0), new(-2, -3), new(3, -3), new(5, 1), new(1, 4), new(-4, 2)],
+        [new(-4, -3), new(1, -5), new(4, -1), new(3, 4), new(-2, 5), new(-5, 1)],
+        [new(-5, -2), new(0, -4), new(5, -1), new(3, 3), new(-3, 4)],
+    ];
+
+    private static void DrawRock(List<Vector2> vertices, int index, Vector2 center, Vector2 x, Vector2 y, float scale)
+    {
+        var shape = RockShapes[index % RockShapes.Length];
+        Vector2 Point(Vector2 v) => center + (x * v.X + y * v.Y) * scale;
+
+        var first = Point(shape[0]);
+        var previous = Point(shape[1]);
+        for (var i = 2; i < shape.Length; i++)
+        {
+            var next = Point(shape[i]);
+            vertices.Add(first);
+            vertices.Add(previous);
+            vertices.Add(next);
+            previous = next;
+        }
+    }
+
     public void DrawStation(DrawingHandleScreen handle, Vector2 center, float radius, StationRingStyle style,
         MapRadiusIndicatorComponent station, Font font, Vector2 viewport)
     {
         var edge = Draw(handle, center, radius, style, station);
-        if (style == StationRingStyle.Colossus && radius >= 80f && float.IsFinite(radius))
-            DrawPerimeterText(handle, center, radius, font, viewport, edge, "safe-zone-perimeter");
+        // LuaM-start
+        if (radius < 80f || !float.IsFinite(radius))
+            return;
+
+        var key = style switch
+        {
+            StationRingStyle.Colossus => "safe-zone-perimeter",
+            StationRingStyle.Tsf => "station-perimeter-tsf",
+            StationRingStyle.Nordfall => "station-perimeter-vanguard",
+            StationRingStyle.Medical => "station-perimeter-medical",
+            StationRingStyle.Mmc => "station-perimeter-mmc",
+            StationRingStyle.Camelot => "station-perimeter-camelot",
+            _ => null,
+        };
+
+        if (key != null)
+            DrawPerimeterText(handle, center, radius, font, viewport, edge, Loc.GetString(key));
+        // LuaM-end
     }
 
     private static void DrawPerimeterText(DrawingHandleScreen handle, Vector2 center, float radius,
-        Font font, Vector2 viewport, Color color, string labelKey)
+        Font font, Vector2 viewport, Color color, string text) // LuaM
     {
         // Leave the outer rail and the inward-facing chevrons clear.
         const float scale = 0.9f;
         const float tracking = 1f;
         var path = radius - 30f;
-        var text = Loc.GetString(labelKey);
         var length = handle.GetDimensions(font, text, scale).X + (text.Length - 1) * tracking;
         if (length <= 0 || length > path * 2.5f)
             return;
@@ -117,18 +213,18 @@ internal sealed class NoFlyZoneRenderer
     }
 
     private Color Draw(DrawingHandleScreen handle, Vector2 center, float radius, StationRingStyle style,
-        MapRadiusIndicatorComponent? station, bool preview = false)
+        MapRadiusIndicatorComponent? station, bool preview = false, Color? custom = null) // LuaM
     {
         var tsf = style == StationRingStyle.Tsf;
         var restricted = station == null;
-        var tint = station?.Color ?? (tsf ? Tsf : Nordfall);
+        var tint = custom ?? station?.Color ?? (tsf ? Tsf : Nordfall); // LuaM
         var edge = style switch
         {
             StationRingStyle.Medical => MedicalEdge,
             StationRingStyle.Mmc => MmcEdge,
             StationRingStyle.Camelot => CamelotGold,
             StationRingStyle.Colossus => station?.OutlineColor ?? tint,
-            _ => tsf ? TsfEdge : NordfallEdge,
+            _ => custom ?? (tsf ? TsfEdge : NordfallEdge), // LuaM
         };
         var outline = station?.OutlineColor ?? edge;
         if (radius < 1f || !float.IsFinite(radius))

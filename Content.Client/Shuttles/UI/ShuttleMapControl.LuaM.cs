@@ -8,7 +8,7 @@ namespace Content.Client.Shuttles.UI;
 // LuaM
 public sealed partial class ShuttleMapControl
 {
-    internal (NoFlyFaction Faction, int Radius)? NoFlyPreview; // LuaM
+    internal (NoFlyFaction Faction, int Radius, Color? Tint, string? Caption)? NoFlyPreview; // LuaM
 
     internal int? SafeZonePreview; // LuaM
 
@@ -21,7 +21,8 @@ public sealed partial class ShuttleMapControl
     {
         // LuaM-start
         if (NoFlyPreview is { } preview)
-            _noFlyRenderer.Draw(handle, MidPointVector, preview.Radius * MinimapScale, preview.Faction, Font, PixelSize, preview: true);
+            _noFlyRenderer.Draw(handle, MidPointVector, preview.Radius * MinimapScale, preview.Faction, Font, PixelSize, preview: true,
+                custom: preview.Tint, caption: preview.Caption);
         if (SafeZonePreview is { } safeRadius)
             _noFlyRenderer.DrawSafeZonePreview(handle, MidPointVector, safeRadius * MinimapScale);
         // LuaM-end
@@ -53,7 +54,8 @@ public sealed partial class ShuttleMapControl
             // LuaM-start
             if (EntManager.TryGetComponent<NoFlyZoneComponent>(uid, out var zone))
             {
-                _noFlyRenderer.Draw(handle, uiPos, radius, zone.Faction, Font, PixelSize);
+                _noFlyRenderer.Draw(handle, uiPos, radius, zone.Faction, Font, PixelSize,
+                    custom: zone.Faction == NoFlyFaction.Admin ? indicator.Color : null, caption: zone.Caption);
                 continue;
             }
 
@@ -62,10 +64,10 @@ public sealed partial class ShuttleMapControl
                 _noFlyRenderer.DrawStation(handle, uiPos, radius, stationFaction, indicator, Font, PixelSize);
                 continue;
             }
-            // LuaM-end
+
             var (fill, outline) = indicators.GetColors(uid, indicator);
-            handle.DrawCircle(uiPos, radius, fill);
-            handle.DrawCircle(uiPos, radius, outline, filled: false);
+            _noFlyRenderer.DrawIndicator(handle, uiPos, radius, fill, outline, indicator.Center != null);
+            // LuaM-end
         }
     }
 }

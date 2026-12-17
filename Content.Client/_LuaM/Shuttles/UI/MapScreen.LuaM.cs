@@ -28,7 +28,7 @@ public sealed partial class MapScreen
     // LuaM-start
     internal MapCoordinates ZoneCenter => new(MapRadar.Offset, MapRadar.ViewingMap);
 
-    internal void SetZonePreview((NoFlyFaction Faction, int Radius)? preview) => MapRadar.NoFlyPreview = preview;
+    internal void SetZonePreview((NoFlyFaction Faction, int Radius, Color? Tint, string? Caption)? preview) => MapRadar.NoFlyPreview = preview;
 
     internal void SetSafeZonePreview(int? radius) => MapRadar.SafeZonePreview = radius;
 

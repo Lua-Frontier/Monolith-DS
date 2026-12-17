@@ -22,6 +22,7 @@ public enum NoFlyFaction : byte
 {
     Tsf,
     Nordfall,
+    Admin, // LuaM
 }
 
 // Remains after the circle expires so rebuilding a console cannot reset the faction timer.
@@ -37,6 +38,7 @@ public sealed partial class NoFlyZoneComponent : Component
     public const int MaxMinutes = 40;
 
     [DataField, AutoNetworkedField] public NoFlyFaction Faction;
+    [AutoNetworkedField] public string? Caption; // LuaM
     [AutoNetworkedField] public TimeSpan EndsAt;
     [AutoNetworkedField] public TimeSpan ReadyAt;
 }
@@ -53,4 +55,11 @@ public sealed class DeclareNoFlyZoneMessage(MapCoordinates center, int minutes, 
     public readonly MapCoordinates Center = center;
     public readonly int Minutes = minutes;
     public readonly int Radius = radius;
+}
+
+// LuaM
+[Serializable, NetSerializable]
+public sealed class CancelNoFlyZoneMessage(NetEntity zone) : BoundUserInterfaceMessage
+{
+    public readonly NetEntity Zone = zone;
 }

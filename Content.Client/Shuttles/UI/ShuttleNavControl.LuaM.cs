@@ -41,7 +41,8 @@ public partial class ShuttleNavControl
             // LuaM-start
             if (EntManager.TryGetComponent<NoFlyZoneComponent>(uid, out var zone))
             {
-                _noFlyRenderer.Draw(handle, uiPos, radius, zone.Faction, Font, PixelSize);
+                _noFlyRenderer.Draw(handle, uiPos, radius, zone.Faction, Font, PixelSize,
+                    custom: zone.Faction == NoFlyFaction.Admin ? indicator.Color : null, caption: zone.Caption);
                 continue;
             }
 
@@ -50,10 +51,10 @@ public partial class ShuttleNavControl
                 _noFlyRenderer.DrawStation(handle, uiPos, radius, stationFaction, indicator, Font, PixelSize);
                 continue;
             }
-            // LuaM-end
+
             var (fill, outline) = indicators.GetColors(uid, indicator);
-            handle.DrawCircle(uiPos, radius, fill);
-            handle.DrawCircle(uiPos, radius, outline, filled: false);
+            _noFlyRenderer.DrawIndicator(handle, uiPos, radius, fill, outline, indicator.Center != null);
+            // LuaM-end
         }
     }
 }
