@@ -1,4 +1,3 @@
-using System.Linq;
 using Content.Shared.Instruments;
 using Robust.Shared.Audio.Midi;
 
@@ -6,27 +5,16 @@ namespace Content.Client.Instruments;
 
 public sealed partial class InstrumentSystem
 {
-    /// <summary>
-    /// Tries to parse the input data as a midi and set the channel names respectively.
-    /// </summary>
-    /// <remarks>
-    /// Thank you to http://www.somascape.org/midi/tech/mfile.html for providing an awesome resource for midi files.
-    /// </remarks>
-    /// <remarks>
-    /// This method has exception tolerance and does not throw, even if the midi file is invalid.
-    /// </remarks>
-    private bool TrySetChannels(EntityUid uid, byte[] data)
+    // LuaM-start
+    private void SetChannels(EntityUid uid, MidiTrack[] tracks)
     {
-        if (!MidiParser.MidiParser.TryGetMidiTracks(data, out var tracks, out var error))
-        {
-            Log.Error(error);
-            return false;
-        }
-
         var resolvedTracks = new List<MidiTrack?>();
-        for (var index = 0; index < tracks.Length; index++)
+        for (var index = 0; index < tracks.Length && resolvedTracks.Count < RobustMidiEvent.MaxChannels; index++)
         {
             var midiTrack = tracks[index];
+            if (midiTrack.ProgramName is { } key)
+                midiTrack.ProgramName = Loc.GetString(key);
+            // LuaM-end
             if (midiTrack is { TrackName: null, ProgramName: null, InstrumentName: null})
                 continue;
 
@@ -43,12 +31,9 @@ public sealed partial class InstrumentSystem
                     break;
             }
 
-            Log.Debug($"Channel name: {resolvedTracks.Last()}");
         }
 
-        RaiseNetworkEvent(new InstrumentSetChannelsEvent(GetNetEntity(uid), resolvedTracks.Take(RobustMidiEvent.MaxChannels).ToArray()));
+        RaiseNetworkEvent(new InstrumentSetChannelsEvent(GetNetEntity(uid), resolvedTracks.ToArray())); // LuaM
         Log.Debug($"Resolved {resolvedTracks.Count} channels.");
-
-        return true;
     }
 }

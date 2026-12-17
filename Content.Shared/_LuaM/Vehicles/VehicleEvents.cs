@@ -26,6 +26,17 @@ public sealed partial class VehicleSwitchShellActionEvent : InstantActionEvent;
 
 public sealed partial class VehicleLockActionEvent : InstantActionEvent;
 
+public sealed partial class VehicleWindowsActionEvent : InstantActionEvent;
+
+public sealed partial class VehicleCursorSteeringActionEvent : InstantActionEvent;
+
+[Serializable, NetSerializable]
+public sealed class VehicleSteeringEvent(NetEntity vehicle, float? heading) : EntityEventArgs
+{
+    public readonly NetEntity Vehicle = vehicle;
+    public readonly float? Heading = heading;
+}
+
 [Serializable, NetSerializable]
 public sealed partial class HardpointInstallDoAfterEvent : DoAfterEvent
 {

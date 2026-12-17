@@ -5,9 +5,6 @@
   description: A light single-seat bike. Fast and nimble, but hit a wall at speed and you are going over the handlebars.
   components:
   - type: LuaMWaterVehicle
-    foam:
-      sprite: _LuaM/Effects/Water/vehicle_foam32.rsi
-      state: motorcycle
   - type: Sprite
     drawdepth: Objects
     noRot: true
@@ -25,10 +22,17 @@
   - type: Fixtures
     fixtures:
       hull:
-        shape:
-          !type:PhysShapeAabb
-          bounds: -0.3,-0.45,0.3,0.45
-        density: 400
+        shape: !type:PolygonShape
+          vertices:
+          - "-0.22,-0.45"
+          - "0.22,-0.45"
+          - "0.3,-0.37"
+          - "0.3,0.37"
+          - "0.22,0.45"
+          - "-0.22,0.45"
+          - "-0.3,0.37"
+          - "-0.3,-0.37"
+        density: 409.71168 # масса 216 кг с учётом срезов
         mask:
         - LargeMobMask
         layer:

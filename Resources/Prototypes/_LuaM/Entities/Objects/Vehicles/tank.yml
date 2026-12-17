@@ -14,9 +14,6 @@
     explosionDamageCoefficient: 0
   # LuaM-end
   - type: LuaMWaterVehicle
-    foam:
-      sprite: _LuaM/Effects/Water/vehicle_foam96.rsi
-      state: tank
   - type: Sprite
     drawdepth: OverMobs
     sprite: _LuaM/Structures/Vehicles/Tank/tank.rsi
@@ -48,10 +45,17 @@
   - type: Fixtures
     fixtures:
       hull:
-        shape:
-          !type:PhysShapeAabb
-          bounds: -0.8,-1.2,0.8,1.2
-        density: 2500
+        shape: !type:PolygonShape
+          vertices:
+          - "-0.65,-1.2"
+          - "0.65,-1.2"
+          - "0.8,-1.05"
+          - "0.8,1.05"
+          - "0.65,1.2"
+          - "-0.65,1.2"
+          - "-0.8,1.05"
+          - "-0.8,-1.05"
+        density: 2529.64427 # масса 9600 кг с учётом срезов
         mask:
         - LargeMobMask
         layer:

@@ -78,3 +78,5 @@ luam-vehicle-trunk-close = Закрыть багажник
 luam-vehicle-exit-blocked = Выход заблокирован. Вокруг машины нет свободного места.
 luam-vehicle-ejected-you = Вас высадили из { $vehicle }.
 luam-vehicle-ejected-other = { CAPITALIZE($target) } высажен.
+luam-vehicle-windows-down = Опустить окна
+luam-vehicle-windows-up = Поднять окна

@@ -1,6 +1,7 @@
 using Content.Shared.Actions;
 using Content.Shared.Mobs.Components;
 using Robust.Shared.Network; // LuaM
+using Robust.Shared.Player; // LuaM
 
 namespace Content.Shared.Mobs.Systems;
 
@@ -12,13 +13,60 @@ public sealed partial class MobStateActionsSystem : EntitySystem
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private INetManager _net = default!; // LuaM
 
+    // LuaM-start
+    [Dependency] private ActionContainerSystem _containers = default!;
+    private readonly Queue<EntityUid> _prepareCrit = new();
+    private const int OwnersPerTick = 2;
+    // LuaM-end
+
     /// <inheritdoc/>
     public override void Initialize()
     {
-        SubscribeLocalEvent<MobStateActionsComponent, ComponentShutdown>(OnShutdown); // LuaM
+        // LuaM-start
+        if (_net.IsServer)
+            SubscribeLocalEvent<MobStateActionsComponent, PlayerAttachedEvent>(OnPlayerAttached);
+        SubscribeLocalEvent<MobStateActionsComponent, ComponentShutdown>(OnShutdown);
+        // LuaM-end
         SubscribeLocalEvent<MobStateActionsComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<MobStateComponent, ComponentInit>(OnMobStateComponentInit);
     }
+
+    // LuaM-start
+    private static bool IsStandardCritAction(string id) =>
+        id is "ActionCritSuccumb" or "ActionCritFakeDeath" or "ActionCritLastWords";
+
+    private void OnPlayerAttached(Entity<MobStateActionsComponent> ent, ref PlayerAttachedEvent args)
+    {
+        if (ent.Comp.Actions.ContainsKey(MobState.Critical))
+            _prepareCrit.Enqueue(ent.Owner);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        // Spread the first spawn across ticks. An earlier crit uses the normal synchronous path.
+        for (var i = 0; i < OwnersPerTick && _prepareCrit.TryDequeue(out var uid); i++)
+        {
+            if (!HasComp<ActorComponent>(uid) || !HasComp<ActionsComponent>(uid) ||
+                !TryComp<MobStateComponent>(uid, out var state) || state.CurrentState != MobState.Alive ||
+                !TryComp<MobStateActionsComponent>(uid, out var states) ||
+                !states.Actions.TryGetValue(MobState.Critical, out var ids) ||
+                TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
+                continue;
+
+            foreach (var id in ids)
+            {
+                if (!IsStandardCritAction(id) || states.InactiveCritActions?.ContainsKey(id) == true)
+                    continue;
+
+                // Only store the action. Attachment and StartDelay belong to the actual transition.
+                if (_containers.AddAction(uid, id) is { } action)
+                    (states.InactiveCritActions ??= new()).Add(id, action);
+            }
+        }
+    }
+    // LuaM-end
 
     private void OnMobStateChanged(EntityUid uid, MobStateActionsComponent component, MobStateChangedEvent args)
     {
@@ -55,7 +103,7 @@ public sealed partial class MobStateActionsSystem : EntitySystem
                 data.AttachedEntity == uid && data.Container == uid &&
                 !data.Temporary && data.Charges == null && !EntityManager.IsQueuedForDeletion(act) &&
                 MetaData(act).EntityPrototype?.ID is { } id &&
-                id is "ActionCritSuccumb" or "ActionCritFakeDeath" or "ActionCritLastWords" &&
+                IsStandardCritAction(id) &&
                 (component.InactiveCritActions ??= new()).TryAdd(id, act))
             {
                 _actions.RemoveAction(uid, act, actions, data);

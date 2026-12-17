@@ -5,7 +5,7 @@ meta:
   forkId: wolfgate-mapping
   forkVersion: 20261023-201310-d5515d3-tm231-b5e79818
   time: 10/23/2026 21:24:12
-  entityCount: 134
+  entityCount: 132
 maps: []
 grids:
 - 1
@@ -548,18 +548,13 @@ entities:
     - type: Transform
       parent: 1
       pos: 10.2812605,9.496843
-- proto: SpawnVehicleATV
+- proto: LuaMVehicleBuggy
   entities:
   - uid: 71
     components:
     - type: Transform
       parent: 1
-      pos: 6.5,-1.5
-  - uid: 72
-    components:
-    - type: Transform
-      parent: 1
-      pos: 7.5,-1.5
+      pos: 7,-0.75
 - proto: TableCounterMetal
   entities:
   - uid: 32

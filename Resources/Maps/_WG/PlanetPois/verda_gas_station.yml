@@ -5,7 +5,7 @@ meta:
   forkId: wolfgate-test
   forkVersion: 20261018-053733-c3db022-tm231-fdfea942
   time: 10/18/2026 06:41:32
-  entityCount: 107
+  entityCount: 106
 maps: []
 grids:
 - 1
@@ -694,4 +694,11 @@ entities:
       pos: 1.5,-3.5
     - type: DeltaPressure
       gridUid: 1
+- proto: LuaMSpawnerVehicleSportsCar
+  entities:
+  - uid: 108
+    components:
+    - type: Transform
+      parent: 1
+      pos: 2.5,-6.5
 ...

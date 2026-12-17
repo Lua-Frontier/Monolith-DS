@@ -78,3 +78,5 @@ luam-vehicle-trunk-close = Close trunk
 luam-vehicle-exit-blocked = Exit blocked. There is no room around the vehicle.
 luam-vehicle-ejected-you = You were thrown out of { $vehicle }.
 luam-vehicle-ejected-other = { CAPITALIZE($target) } was thrown out.
+luam-vehicle-windows-down = Lower windows
+luam-vehicle-windows-up = Raise windows

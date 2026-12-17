@@ -296,6 +296,13 @@ public sealed partial class ShuttleSystem
         lookup.DynamicTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
         lookup.SundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
 
+        // LuaM-start
+        // The impact vector and speed limit are shared by all objects in this impact.
+        var shouldThrow = direction.LengthSquared() > minsq;
+        var capped = shouldThrow ? CapImpactThrow(direction) : Vector2.Zero;
+        var speed = capped.Length();
+        // LuaM-end
+
         foreach (var ent in list)
         {
             // don't throw if buckled
@@ -306,11 +313,10 @@ public sealed partial class ShuttleSystem
             if (movedByPressureQuery.TryComp(ent, out var moved) && !moved.Enabled)
                 continue;
 
-            if (direction.LengthSquared() > minsq)
+            if (shouldThrow) // LuaM
             {
                 _stuns.TryKnockdown(ent.Owner, knockdownTime, true);
-                var capped = CapImpactThrow(direction); // LuaM
-                _throwing.TryThrow(ent, capped, ent.Comp, Transform(ent), _projQuery, capped.Length(), playSound: false); // LuaM
+                _throwing.TryThrow(ent, capped, ent.Comp, Transform(ent), _projQuery, speed, playSound: false); // LuaM
             }
             else
             {

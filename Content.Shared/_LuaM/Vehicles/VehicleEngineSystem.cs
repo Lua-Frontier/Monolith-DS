@@ -197,7 +197,7 @@ public sealed partial class VehicleEngineSystem : EntitySystem
 
         ent.Comp.EngineOn = true;
         ent.Comp.ReadyAt = _timing.CurTime + ent.Comp.StartDelay;
-        ent.Comp.StartStream = _audio.PlayPvs(ent.Comp.StartSound, ent)?.Entity;
+        ent.Comp.StartStream = _audio.PlayPvs(ent.Comp.StartSound, ent, ent.Comp.EngineParams(ent.Comp.StartSound))?.Entity; // LuaM
         Dirty(ent);
     }
 
@@ -213,6 +213,6 @@ public sealed partial class VehicleEngineSystem : EntitySystem
             return;
 
         ent.Comp.StartStream = _audio.Stop(ent.Comp.StartStream);
-        _audio.PlayPvs(ent.Comp.StopSound, ent);
+        _audio.PlayPvs(ent.Comp.StopSound, ent, ent.Comp.EngineParams(ent.Comp.StopSound)); // LuaM
     }
 }

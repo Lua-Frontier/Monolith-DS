@@ -139,18 +139,26 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         instrument.SequenceDelay = 0;
         instrument.SequenceStartTick = 0;
+        // LuaM-start
+        var start = _gameTiming.RealTime;
         instrument.Renderer = _midiManager.GetNewRenderer();
+        ReportSlowMidi("synth setup", start);
+        if (instrument.Renderer is not { } current)
+            return;
+        // LuaM-end
 
-        if (instrument.Renderer != null)
+        current.SendMidiEvent(RobustMidiEvent.SystemReset(current.SequencerTick));
+        UpdateRenderer(uid, instrument);
+        current.OnMidiPlayerFinished += () =>
         {
-            instrument.Renderer.SendMidiEvent(RobustMidiEvent.SystemReset(instrument.Renderer.SequencerTick));
-            UpdateRenderer(uid, instrument);
-            instrument.Renderer.OnMidiPlayerFinished += () =>
-            {
-                instrument.PlaybackEndedInvoke();
-                EndRenderer(uid, fromStateChange, instrument);
-            };
-        }
+            // LuaM-start
+            // The old synth can finish on the audio thread after a new track has started.
+            if (instrument.Renderer != current)
+                return;
+            // LuaM-end
+            instrument.PlaybackEndedInvoke();
+            EndRenderer(uid, fromStateChange, instrument);
+        };
 
         if (!fromStateChange)
         {
@@ -224,6 +232,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (instrument.Renderer is { } renderer)
         {
+            renderer.OnMidiEvent -= instrument.MidiEventBuffer.Add; // LuaM
             renderer.Master = null;
             renderer.SystemReset();
             renderer.ClearAllEvents();
@@ -270,6 +279,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         SetMaster(uid, null);
         instrument.MidiEventBuffer.Clear();
+        instrument.Renderer.OnMidiEvent -= instrument.MidiEventBuffer.Add; // LuaM
         instrument.Renderer.OnMidiEvent += instrument.MidiEventBuffer.Add;
         return true;
 
@@ -283,20 +293,49 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
     public bool OpenMidi(EntityUid uid, byte[] data, InstrumentComponent? instrument = null)
     {
+        // LuaM-start
+        if (data.Length is 0 or > MidiParser.MidiParser.FileSizeLimit)
+            return false;
+
+        MidiParser.MidiParser.TryGetMidiTracks(data, out var tracks, out _);
+        return OpenPreparedMidi(uid, data, tracks, instrument);
+    }
+
+    internal bool OpenPreparedMidi(EntityUid uid, byte[] data, MidiTrack[]? tracks, InstrumentComponent? instrument)
+    {
         if (!Resolve(uid, ref instrument))
             return false;
 
         SetupRenderer(uid, false, instrument);
-
-        if (instrument.Renderer == null || !instrument.Renderer.OpenMidi(data))
+        if (instrument.Renderer is not { } renderer)
             return false;
 
-        SetMaster(uid, null);
-        TrySetChannels(uid, data);
+        var start = _gameTiming.RealTime;
+        var opened = renderer.OpenMidi(data);
+        ReportSlowMidi("open file in synthesizer", start);
+        if (!opened)
+        {
+            EndRenderer(uid, false, instrument);
+            return false;
+        }
 
-        instrument.Renderer.OnMidiEvent += instrument.MidiEventBuffer.Add;
+        SetMaster(uid, null);
+        if (tracks != null)
+            SetChannels(uid, tracks);
+
+        instrument.MidiEventBuffer.Clear();
+        renderer.OnMidiEvent -= instrument.MidiEventBuffer.Add;
+        renderer.OnMidiEvent += instrument.MidiEventBuffer.Add;
         return true;
     }
+
+    internal void ReportSlowMidi(string stage, TimeSpan start)
+    {
+        var elapsed = _gameTiming.RealTime - start;
+        if (elapsed.TotalMilliseconds >= 100)
+            Log.Warning($"Slow MIDI {stage} ({elapsed.TotalMilliseconds:F0} ms)");
+    }
+    // LuaM-end
 
     public bool CloseInput(EntityUid uid, bool fromStateChange, InstrumentComponent? instrument = null)
     {
@@ -336,6 +375,11 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         MaxMidiEventsPerBatch = obj;
     }
 
+    // LuaM-start
+    internal static bool IsResetOnly(RobustMidiEvent[] events) =>
+        events is [{ Status: 0xFF, Data1: 0, Data2: 0 }];
+    // LuaM-end
+
     private void OnMidiEventRx(InstrumentMidiEventEvent midiEv)
     {
         var uid = GetEntity(midiEv.Uid);
@@ -343,26 +387,23 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        var renderer = instrument.Renderer;
-
-        if (renderer != null)
-        {
-            // If we're the ones sending the MidiEvents, we ignore this message.
-            if (instrument.IsInputOpen || instrument.IsMidiOpen)
-                return;
-        }
-        else
-        {
-            // if we haven't started or finished some sequence
-            if (instrument.SequenceStartTick == 0)
-            {
-                // we may have arrived late
-                SetupRenderer(uid, true, instrument);
-            }
-
-            // might be our own notes after we already finished playing
+        // LuaM-start
+        if (midiEv.MidiEvent.Length == 0 || instrument.IsInputOpen || instrument.IsMidiOpen)
             return;
+
+        if (instrument.Renderer == null)
+        {
+            // The global stop includes a reset for puppet instruments. An idle client has nothing to reset.
+            if (instrument.SequenceStartTick != 0 || IsResetOnly(midiEv.MidiEvent))
+                return;
+
+            // The first batch can arrive before the Playing state. Schedule that batch too.
+            SetupRenderer(uid, true, instrument);
         }
+
+        if (instrument.Renderer is not { } renderer)
+            return;
+        // LuaM-end
 
         if (instrument.SequenceStartTick <= 0)
         {
@@ -470,16 +511,19 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
                 ? instrument.Renderer!.SequencerTick - bufferTicks
                 : int.MaxValue;
 
-            // TODO: Remove LINQ brain-rot.
-            var events = instrument.MidiEventBuffer
-                .TakeWhile(x => x.Tick < bufferedTick)
-                .Take(max)
-                .ToArray();
-
-            var eventCount = events.Length;
+            // LuaM-start
+            var buffer = instrument.MidiEventBuffer;
+            var count = Math.Min(max, buffer.Count);
+            var eventCount = 0;
+            while (eventCount < count && buffer[eventCount].Tick < bufferedTick)
+                eventCount++;
 
             if (eventCount == 0)
                 continue;
+
+            var events = new RobustMidiEvent[eventCount];
+            buffer.CopyTo(0, events, 0, eventCount);
+            // LuaM-end
 
             RaiseNetworkEvent(new InstrumentMidiEventEvent(GetNetEntity(uid), events));
 

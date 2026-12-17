@@ -9,9 +9,6 @@
   description: A light two-seat off-road buggy with a roll cage. Faster than a humvee, but it protects its crew only from rolling over. The cage has a mount for a turret.
   components:
   - type: LuaMWaterVehicle
-    foam:
-      sprite: _LuaM/Effects/Water/vehicle_foam96.rsi
-      state: buggy
   - type: Sprite
     drawdepth: Objects
     sprite: _LuaM/Structures/Vehicles/Buggy/buggy.rsi
@@ -31,10 +28,17 @@
   - type: Fixtures
     fixtures:
       hull:
-        shape:
-          !type:PhysShapeAabb
-          bounds: -0.7,-1.1,0.7,1.1
-        density: 600
+        shape: !type:PolygonShape
+          vertices:
+          - "-0.55,-1.1"
+          - "0.55,-1.1"
+          - "0.7,-0.95"
+          - "0.7,0.95"
+          - "0.55,1.1"
+          - "-0.55,1.1"
+          - "-0.7,0.95"
+          - "-0.7,-0.95"
+        density: 608.89621 # масса 1848 кг с учётом срезов
         mask:
         - LargeMobMask
         layer:
@@ -79,9 +83,9 @@
     acceleration: 7.5
     reverseAcceleration: 4.5
     deceleration: 10
-    maxRotationSpeedDegrees: 135
-    rotationAccelerationDegrees: 270
-    rotationDecelerationDegrees: 330
+    maxRotationSpeedDegrees: 155
+    rotationAccelerationDegrees: 520
+    rotationDecelerationDegrees: 540
     alignmentAssistDegrees: 8
     ramMinSpeed: 3
     ramStructureDamage: 8
@@ -91,7 +95,7 @@
     mobCollisionHullDamage: 4
     speedAtZeroIntegrity: 0.6
     driftMinSpeed: 10
-    driftGripDegrees: 70
+    driftGripDegrees: 82
     driftRecoverDegrees: 240
     driftMaxDegrees: 50
     driftDrag: 9

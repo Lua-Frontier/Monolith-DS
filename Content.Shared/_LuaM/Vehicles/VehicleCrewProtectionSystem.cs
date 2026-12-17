@@ -30,9 +30,16 @@ public sealed partial class VehicleCrewProtectionSystem : EntitySystem
         return CompOrNull<VehicleCrewProtectionComponent>(vehicle);
     }
 
+    public bool BlocksPersonalGun(EntityUid vehicle)
+    {
+        return HasComp<VehicleCrewProtectionComponent>(vehicle) &&
+               !(TryComp<VehicleWindowsComponent>(vehicle, out var windows) && windows.Open);
+    }
+
     private void OnExplosion(Entity<VehicleOccupantComponent> ent, ref GetExplosionResistanceEvent args)
     {
-        if (GetProtection(ent, ent.Comp.Vehicle) is { } protection)
+        if (GetProtection(ent, ent.Comp.Vehicle) is { } protection &&
+            !(TryComp<VehicleWindowsComponent>(ent.Comp.Vehicle, out var windows) && windows.Open))
             args.DamageCoefficient *= protection.ExplosionDamageCoefficient;
     }
 

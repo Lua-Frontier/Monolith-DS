@@ -67,6 +67,16 @@ public sealed partial class VehicleSeatsComponent : Component
     public EntProtoId LockAction = "ActionLuaMVehicleLock";
 
     [DataField]
+    public EntProtoId SteeringAction = "ActionLuaMVehicleCursorSteering";
+
+    [DataField, AutoNetworkedField]
+    public bool CursorSteering;
+
+    // Эфемерный ввод водителя. Остальным клиентам достаточно трансформа машины.
+    public Angle? CursorHeading;
+    public TimeSpan CursorExpires;
+
+    [DataField]
     public SoundSpecifier? LockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_on.ogg");
 
     [DataField]

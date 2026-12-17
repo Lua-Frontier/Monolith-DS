@@ -12,7 +12,17 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._LuaM.Vehicles.Components;
 
-[RegisterComponent, NetworkedComponent] // LuaM
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class VehicleWindowsComponent : Component
+{
+    [DataField, AutoNetworkedField]
+    public bool Open;
+
+    [DataField]
+    public EntProtoId Action = "ActionLuaMVehicleWindows";
+}
+
+[RegisterComponent, NetworkedComponent]
 public sealed partial class VehicleSoundComponent : Component
 {
     [DataField]
@@ -84,6 +94,14 @@ public sealed partial class VehicleEngineComponent : Component
     [DataField]
     public float SkidVolume = -2f;
 
+    // LuaM-start
+    [DataField]
+    public float BasePitch = 1f;
+
+    public AudioParams? EngineParams(SoundSpecifier? sound) =>
+        sound == null ? null : sound.Params.WithPitchScale(sound.Params.Pitch * BasePitch);
+    // LuaM-end
+
     [DataField]
     public float PitchRange = 0.45f;
 
@@ -128,6 +146,10 @@ public sealed partial class VehicleCrushableComponent : Component
 
     [DataField]
     public EntProtoId? Drop;
+
+    // При таране остаток должен пропускать машину. При посадке шаттла сохраняется обычный Drop.
+    [DataField]
+    public EntProtoId? RamDrop;
 
     [DataField]
     public SoundSpecifier? Sound;

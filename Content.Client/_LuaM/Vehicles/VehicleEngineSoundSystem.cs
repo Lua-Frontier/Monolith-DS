@@ -171,7 +171,10 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
             _audio.SetVolume(stream, volume, comp);
         }
 
-        var pitch = Math.Clamp(1f + (audio.Rpm - Centers[index]) * engine.PitchRange * 2f, 0.7f, 1.5f);
+        // LuaM-start
+        var pitch = Math.Clamp(engine.BasePitch * (1f + (audio.Rpm - Centers[index]) * engine.PitchRange * 2f),
+            0.7f, 1.5f);
+        // LuaM-end
         if (MathHelper.CloseTo(audio.Pitches[index], pitch, 0.002f))
             return;
 

@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Vehicles.Components; // LuaM
 using Content.Server.Atmos.Piping.Components;
 using Content.Server.Atmos.Piping.EntitySystems;
 using Content.Shared.DoAfter;
@@ -21,9 +22,58 @@ public sealed partial class SprayPainterSystem : SharedSprayPainterSystem
 
         SubscribeLocalEvent<SprayPainterComponent, SprayPainterPipeDoAfterEvent>(OnPipeDoAfter);
 
+        // LuaM-start
+        SubscribeLocalEvent<VehiclePaintComponent, InteractUsingEvent>(OnVehicleInteract);
+        SubscribeLocalEvent<SprayPainterComponent, PaintVehicleDoAfterEvent>(OnVehiclePainted);
+        // LuaM-end
         SubscribeLocalEvent<AtmosPipeColorComponent, InteractUsingEvent>(OnPipeInteract);
         SubscribeLocalEvent<SprayPainterComponent, AfterInteractEvent>(OnFloorAfterInteract); // LuaM
     }
+
+    // LuaM-start
+    private void OnVehicleInteract(Entity<VehiclePaintComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || !TryComp<SprayPainterComponent>(args.Used, out var painter))
+            return;
+
+        args.Handled = true;
+        if (painter.VehicleColor is not { } tint)
+        {
+            _popup.PopupEntity(Loc.GetString("spray-painter-vehicle-unset"), ent, args.User);
+            return;
+        }
+
+        if (ent.Comp.Tint == tint)
+        {
+            _popup.PopupEntity(Loc.GetString("spray-painter-vehicle-same"), ent, args.User);
+            return;
+        }
+
+        if (!HasPaint(args.Used, painter.VehicleChargeCost, args.User, predicted: false))
+            return;
+
+        DoAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, args.User, painter.VehicleSprayTime,
+            new PaintVehicleDoAfterEvent { Tint = tint }, args.Used, target: ent, used: args.Used)
+        {
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            NeedHand = true,
+        });
+    }
+
+    private void OnVehiclePainted(Entity<SprayPainterComponent> ent, ref PaintVehicleDoAfterEvent args)
+    {
+        if (args.Handled || args.Cancelled || args.Args.Target is not { } target ||
+            !TryComp<VehiclePaintComponent>(target, out var paint) || paint.Tint == args.Tint ||
+            !TryUsePaint(ent, ent.Comp.VehicleChargeCost))
+            return;
+
+        args.Handled = true;
+        paint.Tint = args.Tint;
+        Dirty(target, paint);
+        Audio.PlayPvs(ent.Comp.SpraySound, ent);
+    }
+    // LuaM-end
 
     private void OnPipeDoAfter(Entity<SprayPainterComponent> ent, ref SprayPainterPipeDoAfterEvent args)
     {

@@ -14,9 +14,6 @@
     explosionDamageCoefficient: 0
   # LuaM-end
   - type: LuaMWaterVehicle
-    foam:
-      sprite: _LuaM/Effects/Water/vehicle_foam96.rsi
-      state: humvee
   - type: Sprite
     drawdepth: OverMobs
     sprite: _LuaM/Structures/Vehicles/Humvee/humvee.rsi
@@ -58,10 +55,17 @@
   - type: Fixtures
     fixtures:
       hull:
-        shape:
-          !type:PhysShapeAabb
-          bounds: -0.65,-1.2,0.65,1.2
-        density: 1000
+        shape: !type:PolygonShape
+          vertices:
+          - "-0.5,-1.2"
+          - "0.5,-1.2"
+          - "0.65,-1.05"
+          - "0.65,1.05"
+          - "0.5,1.2"
+          - "-0.5,1.2"
+          - "-0.65,1.05"
+          - "-0.65,-1.05"
+        density: 1014.63415 # масса 3120 кг с учётом срезов
         mask:
         - LargeMobMask
         layer:
