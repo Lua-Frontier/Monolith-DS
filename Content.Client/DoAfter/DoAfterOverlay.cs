@@ -154,6 +154,23 @@ public sealed class DoAfterOverlay : Overlay
 
                 var elapsed = time - doAfter.StartTime;
 
+                // LuaM-start
+                if (doAfter.Args.Event is Content.Shared.Exchanger.ExchangerDoAfterEvent &&
+                    doAfter.Args.DistanceThreshold != null && doAfter.CancelledTime == null &&
+                    elapsed > TimeSpan.Zero && elapsed < doAfter.Args.Delay &&
+                    doAfter.Args.Target is { } target && xformQuery.TryGetComponent(target, out var machine) &&
+                    machine.MapID == args.MapId)
+                {
+                    handle.SetTransform(Matrix3x2.Identity);
+                    handle.UseShader(_unshadedShader);
+                    DrawExchange(handle, worldPosition, _transform.GetWorldPosition(machine, xformQuery),
+                        (float)(elapsed / doAfter.Args.Delay));
+                    handle.SetTransform(matty);
+                    if (uid != localEnt)
+                        handle.UseShader(null);
+                }
+                // LuaM-end
+
                 var alpha = MathHelper.Lerp(0f, maxAlpha, (float)Math.Clamp(elapsed / MaxAlphaTime, 0.0, 1.0));
                 // fade out if doafter finished
                 if (elapsed >= doAfter.Args.Delay)
@@ -205,6 +222,37 @@ public sealed class DoAfterOverlay : Overlay
         handle.UseShader(null);
         handle.SetTransform(Matrix3x2.Identity);
     }
+
+    // LuaM-start
+    private static void DrawExchange(DrawingHandleWorld handle, Vector2 start, Vector2 end, float progress)
+    {
+        var delta = end - start;
+        if (delta.LengthSquared() < 0.01f)
+            return;
+
+        var normal = Vector2.Normalize(new Vector2(-delta.Y, delta.X));
+        var fade = MathF.Min(1f, 10f * MathF.Min(progress, 1f - progress));
+        var phase = progress * 4f;
+        handle.DrawLine(start, end, Color.Cyan.WithAlpha(0.35f * fade));
+
+        // Counter-flowing streams of incoming and recovered parts.
+        for (var side = -1; side <= 1; side += 2)
+        {
+            var color = side > 0 ? Color.Cyan : Color.FromHex("#9885FF");
+            for (var i = 0; i < 3; i++)
+            {
+                var t = (phase + i / 3f) % 1f;
+                var point = Vector2.Lerp(start, end, side > 0 ? t : 1f - t)
+                    + normal * (side * 0.14f * MathF.Sin(MathF.PI * t));
+                handle.DrawCircle(point, 0.1f, color.WithAlpha(0.24f * fade));
+                handle.DrawCircle(point, 0.045f, color.WithAlpha(fade));
+            }
+        }
+
+        var pulse = phase % 1f;
+        handle.DrawCircle(end, 0.18f + 0.4f * pulse, Color.Cyan.WithAlpha((1f - pulse) * fade), false);
+    }
+    // LuaM-end
 
     public Color GetProgressColor(float progress, float alpha = 1f)
     {

@@ -19,6 +19,7 @@
   - UtilityBeltChiefEngineer
   - FireExtinguisherBluespace # Delta-V # Uncommented by LuaM
   - RPED
+  - BluespaceRPED # LuaM
   - AdvancedCapacitorStockPart
   - AdvancedMatterBinStockPart
   - NanoManipulatorStockPart

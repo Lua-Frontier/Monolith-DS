@@ -11,16 +11,13 @@ public sealed partial class PartExchangerComponent : Component
     [DataField("exchangeDuration")]
     public float ExchangeDuration = 3;
 
-    /// <summary>
-    /// Whether or not the distance check is needed.
-    /// Good for BRPED.
-    /// </summary>
-    /// <remarks>
-    /// I fucking hate BRPED and if you ever add it
-    /// i will personally kill your dog.
-    /// </remarks>
-    [DataField("doDistanceCheck")]
-    public bool DoDistanceCheck = true;
+    // LuaM-start
+    [DataField]
+    public float? RemoteRange;
+
+    [DataField]
+    public bool BypassPanel;
+    // LuaM-end
 
     [DataField("exchangeSound")]
     public SoundSpecifier ExchangeSound = new SoundPathSpecifier("/Audio/Items/rped.ogg");
