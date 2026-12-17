@@ -18,6 +18,7 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
+using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 
@@ -91,6 +92,24 @@ public sealed class CritAndLimbTest
             });
         }
 
+        await server.WaitAssertion(() =>
+        {
+            var stored = server.System<SharedContainerSystem>().GetContainer(human, ActionsContainerComponent.ContainerId);
+            original = stored.ContainedEntities
+                .Where(id => entities.GetComponent<MetaDataComponent>(id).EntityPrototype?.ID is { } proto && CritIds.Contains(proto))
+                .ToArray();
+            Assert.That(original, Has.Length.EqualTo(3));
+            foreach (var id in original)
+            {
+                var action = entities.GetComponent<InstantActionComponent>(id);
+                Assert.That(action.AttachedEntity, Is.Null);
+                Assert.That(action.Cooldown, Is.Null);
+            }
+            actions.GrantContainedAction(human, human, original[0]);
+            CheckActions(entities, human, false);
+        });
+        await CheckClient(false);
+
         for (var cycle = 0; cycle < 2; cycle++)
         {
             await server.WaitAssertion(() =>
@@ -98,9 +117,7 @@ public sealed class CritAndLimbTest
                 SetDamage(101);
                 CheckActions(entities, human, true);
                 var granted = entities.GetComponent<MobStateActionsComponent>(human).GrantedActions;
-                if (cycle == 0)
-                    original = granted.ToArray();
-                Assert.That(granted, Is.EqualTo(original));
+                Assert.That(granted, Is.EquivalentTo(original));
                 foreach (var id in granted)
                 {
                     var action = entities.GetComponent<InstantActionComponent>(id);
@@ -160,6 +177,59 @@ public sealed class CritAndLimbTest
             life.ChangeMobState(human, MobState.Dead);
             foreach (var id in second)
                 Assert.That(entities.EntityExists(id), Is.False);
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task SynchronizedSelfHealingSpreadsUpdatesWithoutChangingDose()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var body = server.System<SharedBodySystem>();
+        var damage = server.System<DamageableSystem>();
+
+        await server.WaitAssertion(() =>
+        {
+            var parts = Enumerable.Range(0, 52)
+                .SelectMany(i => body.GetBodyChildren(entities.SpawnAtPosition("MobHuman",
+                    new EntityCoordinates(map.MapUid, i * 2, 0))))
+                .ToArray();
+            Assert.That(parts.Length, Is.GreaterThan(512));
+            void Wound(EntityUid uid) => damage.TryChangeDamage(uid,
+                new DamageSpecifier { DamageDict = { ["Blunt"] = 10 } }, ignoreResistances: true, canSever: false);
+            float Total(EntityUid uid) => entities.GetComponent<DamageableComponent>(uid).TotalDamage.Float();
+
+            // Compare against a single direct dose with the normal modifiers for each body part.
+            var control = entities.SpawnAtPosition("MobHuman", new EntityCoordinates(map.MapUid, -2, 0));
+            var expected = body.GetBodyChildren(control).ToDictionary(
+                p => (p.Component.PartType, p.Component.Symmetry),
+                p =>
+                {
+                    Wound(p.Id);
+                    damage.TryChangeDamage(p.Id, body.GetHealingSpecifier(p.Component),
+                        canSever: false, targetPart: body.GetTargetBodyPart(p.Component));
+                    Assert.That(Total(p.Id), Is.InRange(0.01f, 9.99f));
+                    return Total(p.Id);
+                });
+
+            foreach (var (uid, part) in parts)
+            {
+                Wound(uid);
+                part.HealingTimer = part.HealingTime;
+            }
+
+            // Advance only this system, so atmosphere and other sources cannot change the dose.
+            int Healed() => parts.Count(p => Total(p.Id) == expected[(p.Component.PartType, p.Component.Symmetry)]);
+            body.Update(0f);
+            Assert.That(Healed(), Is.Zero);
+            body.Update(0f);
+            Assert.That(Healed(), Is.InRange(1, 512));
+            for (var i = 0; i < 20; i++)
+                body.Update(0f);
+            Assert.That(Healed(), Is.EqualTo(parts.Length));
         });
         await pair.CleanReturnAsync();
     }

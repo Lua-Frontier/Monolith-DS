@@ -5,7 +5,6 @@
  */
 using System.Collections.Generic;
 using System.Linq;
-using System.Reflection;
 using Content.Server._LuaM.Guidebook;
 using Content.Shared._LuaM.Guidebook;
 using Content.Shared.Damage.Prototypes;
@@ -60,8 +59,15 @@ public sealed class GuidebookEquipmentTests
                 new("GunneryServerStation", "/Maps/test-station.yml", "Station", null),
                 new("GunneryServerStation", "/Maps/test-override.yml", "Override", stationOverride)
             };
-            var build = typeof(GuidebookCatalogSystem).GetMethod("BuildEquipment", BindingFlags.Instance | BindingFlags.NonPublic)!;
-            var entries = (List<GuidebookEquipmentEntry>) build.Invoke(system, new object[] { mapped })!;
+            // LuaM-start
+            var snapshot = new GuidebookCatalog();
+            using var build = system.BuildEquipment(mapped, snapshot).GetEnumerator();
+            Assert.That(build.MoveNext(), Is.True);
+            Assert.That(snapshot.Equipment, Is.Empty, "Do not publish an incomplete list of equipment.");
+            while (build.MoveNext())
+                Assert.That(build.Current, Is.True);
+            var entries = snapshot.Equipment;
+            // LuaM-end
             var autocannon = entries.Single(e => e.PrototypeId == "WeaponTurretAK570" && e.Locations.ContainsKey("/Maps/test-vessel.yml"));
             Assert.That(autocannon.Stats.Single(s => s.Label == "Теоретический цикл очереди").Value, Is.EqualTo("0.8 с"));
             Assert.That(autocannon.Stats.Single(s => s.Label == "Теоретический средний темп очередями").Value, Is.EqualTo("2.5 выстр./с"));

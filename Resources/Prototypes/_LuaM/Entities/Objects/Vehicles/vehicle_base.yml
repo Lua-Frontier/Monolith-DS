@@ -52,9 +52,9 @@
     acceleration: 6
     reverseAcceleration: 4
     deceleration: 10
-    maxRotationSpeedDegrees: 120
-    rotationAccelerationDegrees: 240
-    rotationDecelerationDegrees: 300
+    maxRotationSpeedDegrees: 140
+    rotationAccelerationDegrees: 460
+    rotationDecelerationDegrees: 480
     alignmentAssistDegrees: 8
     ramMinSpeed: 3
     ramStructureDamage: 12
@@ -64,7 +64,7 @@
     mobCollisionHullDamage: 4
     speedAtZeroIntegrity: 0.6
     driftMinSpeed: 9
-    driftGripDegrees: 70
+    driftGripDegrees: 82
     driftRecoverDegrees: 240
     driftMaxDegrees: 50
     driftDrag: 10
@@ -157,9 +157,33 @@
   - type: CEZPhysics
     gravityMultiplier: 0
 
-# Заглушка для лётной техники. Сканер масс и управление высотой пока не реализованы.
+# Р—Р°РіР»СѓС€РєР° РґР»СЏ Р»С‘С‚РЅРѕР№ С‚РµС…РЅРёРєРё. РЎРєР°РЅРµСЂ РјР°СЃСЃ Рё СѓРїСЂР°РІР»РµРЅРёРµ РІС‹СЃРѕС‚РѕР№ РїРѕРєР° РЅРµ СЂРµР°Р»РёР·РѕРІР°РЅС‹.
 - type: entity
   parent: LuaMHoverVehicleBase
   id: LuaMFlightVehicleBase
   abstract: true
 # LuaM-end
+
+- type: entity
+  id: ActionLuaMVehicleWindows
+  name: Toggle door windows
+  description: Lower both windows to fire personal weapons. Closed windows reduce explosion damage to occupants by 25%.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    useDelay: 0.4
+    icon: { sprite: _LuaM/Structures/Vehicles/controls.rsi, state: windows }
+    iconOn: { sprite: _LuaM/Structures/Vehicles/controls.rsi, state: windows_on }
+    event: !type:VehicleWindowsActionEvent
+
+- type: entity
+  id: ActionLuaMVehicleCursorSteering
+  name: Steer toward cursor
+  description: In combat mode, turn toward the cursor. A and D override the cursor. Throttle and brakes remain manual.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    useDelay: 0.4
+    icon: { sprite: _LuaM/Structures/Vehicles/controls.rsi, state: cursor }
+    iconOn: { sprite: _LuaM/Structures/Vehicles/controls.rsi, state: cursor_on }
+    event: !type:VehicleCursorSteeringActionEvent

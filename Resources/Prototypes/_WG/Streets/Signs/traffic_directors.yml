@@ -109,6 +109,15 @@
   suffix: Tune to Freq 91.7am
   description: A Traffic Director.
   components:
+  # LuaM-start
+  - type: VehicleCrushable
+    minSpeed: 8
+    hullDamage: 30
+    speedMultiplier: 0.6
+    drop: SheetSteel1
+    sound:
+      collection: MetalBreak
+  # LuaM-end
   - type: Sprite
     state: traffic_4
   - type: Clickable

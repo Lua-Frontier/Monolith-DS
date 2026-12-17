@@ -14,15 +14,11 @@ using Content.Shared.Popups;
 using Content.Shared.Standing;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Targeting.Events;
-using Robust.Shared.CPUJob.JobQueues;
-using Robust.Shared.CPUJob.JobQueues.Queues;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using Content.Shared.Inventory;
 
 // Namespace has set accessors, leaving it on the default.
@@ -37,31 +33,14 @@ public partial class SharedBodySystem
 
     [Dependency] private SharedPopupSystem _popup = default!;
     private readonly string[] _severingDamageTypes = { "Slash", "Piercing", "Blunt" };
-    private const double IntegrityJobTime = 0.005;
-    private readonly JobQueue _integrityJobQueue = new(IntegrityJobTime);
-    public sealed class IntegrityJob : Job<object>
-    {
-        private readonly SharedBodySystem _self;
-        private readonly Entity<BodyPartComponent> _ent;
-        public IntegrityJob(SharedBodySystem self, Entity<BodyPartComponent> ent, double maxTime, CancellationToken cancellation = default) : base(maxTime, cancellation)
-        {
-            _self = self;
-            _ent = ent;
-        }
-
-        public IntegrityJob(SharedBodySystem self, Entity<BodyPartComponent> ent, double maxTime, IStopwatch stopwatch, CancellationToken cancellation = default) : base(maxTime, stopwatch, cancellation)
-        {
-            _self = self;
-            _ent = ent;
-        }
-
-        protected override Task<object?> Process()
-        {
-            _self.ProcessIntegrityTick(_ent);
-
-            return Task.FromResult<object?>(null);
-        }
-    }
+    // LuaM-start
+    // Each check is synchronous. Keep FIFO order and the original 5 ms budget,
+    // but also bound the healing updates that will need replication after this system runs.
+    private const int MaxHealingUpdatesPerTick = 512;
+    private static readonly TimeSpan HealingBudget = TimeSpan.FromMilliseconds(5);
+    private readonly Queue<Entity<BodyPartComponent>> _pendingHealing = new();
+    private readonly Stopwatch _healingTimer = new();
+    // LuaM-end
 
     private EntityQuery<TargetingComponent> _queryTargeting;
     private void InitializeIntegrityQueue()
@@ -73,10 +52,28 @@ public partial class SharedBodySystem
         SubscribeLocalEvent<BodyPartComponent, DamageChangedEvent>(OnDamageChanged);
     }
 
-    private void ProcessIntegrityTick(Entity<BodyPartComponent> entity)
+    // LuaM-start
+    private void ProcessPendingHealing()
     {
-        if (!TryComp<DamageableComponent>(entity, out var damageable))
+        if (_pendingHealing.Count == 0)
             return;
+
+        _healingTimer.Restart();
+        var remaining = _net.IsServer ? MaxHealingUpdatesPerTick : int.MaxValue;
+        while (_pendingHealing.TryDequeue(out var part))
+        {
+            if (ProcessIntegrityTick(part))
+                remaining--;
+
+            if (remaining == 0 || _healingTimer.Elapsed >= HealingBudget)
+                break;
+        }
+    }
+
+    private bool ProcessIntegrityTick(Entity<BodyPartComponent> entity)
+    {
+        if (entity.Comp.Deleted || !TryComp<DamageableComponent>(entity, out var damageable))
+            return false;
 
         var damage = damageable.TotalDamage;
 
@@ -85,13 +82,19 @@ public partial class SharedBodySystem
             && damage <= entity.Comp.IntegrityThresholds[TargetIntegrity.HeavilyWounded]
             && _queryTargeting.HasComp(body)
             && !_mobState.IsDead(body))
+        {
             Damageable.TryChangeDamage(entity, GetHealingSpecifier(entity), canSever: false, targetPart: GetTargetBodyPart(entity));
+            return true;
+        }
+
+        return false;
     }
+    // LuaM-end
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        _integrityJobQueue.Process();
+        ProcessPendingHealing(); // LuaM
 
         if (!_timing.IsFirstTimePredicted)
             return;
@@ -104,7 +107,7 @@ public partial class SharedBodySystem
             if (part.HealingTimer >= part.HealingTime)
             {
                 part.HealingTimer = 0;
-                _integrityJobQueue.EnqueueJob(new IntegrityJob(this, (ent, part), IntegrityJobTime));
+                _pendingHealing.Enqueue((ent, part)); // LuaM
             }
         }
     }

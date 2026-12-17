@@ -172,16 +172,6 @@ public sealed partial class GridVehicleMoverComponent : Component
         : MaxSpeed > 0f ? Math.Clamp(MathF.Abs(CurrentSpeed) / MaxSpeed, 0f, 1f) : 0f;
     // LuaM-end
 
-    // -- Поза, в которой уже проверяли, не залез ли корпус в стену: пока машина в ней стоит, проверка не повторяется
-    [ViewVariables]
-    public Vector2 UnstickCheckedPosition;
-
-    [ViewVariables]
-    public Angle UnstickCheckedRotation;
-
-    [ViewVariables]
-    public TimeSpan UnstickRetryAt;
-
     [ViewVariables]
     public Dictionary<EntityUid, TimeSpan> HitCooldowns = new();
 
@@ -202,12 +192,33 @@ public sealed partial class GridVehicleMoverComponent : Component
 
     [AutoNetworkedField]
     public float ImpactSpinDegrees;
+}
 
-    [ViewVariables]
+// Редкие изменения контактов не нужно передавать с каждым обновлением скорости.
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class VehicleRamContactsComponent : Component
+{
+    [AutoNetworkedField]
     public float SmashSlowMultiplier = 1f;
 
-    [ViewVariables]
+    [AutoNetworkedField]
     public TimeSpan SmashSlowUntil;
+
+    [AutoNetworkedField]
+    public Dictionary<NetEntity, TimeSpan> MobHits = new();
+
+    // Повторная проверка тупика должна откатываться вместе с позой водителя.
+    [AutoNetworkedField]
+    public NetEntity UnstickGrid;
+
+    [AutoNetworkedField]
+    public Vector2 UnstickCheckedPosition;
+
+    [AutoNetworkedField]
+    public Angle UnstickCheckedRotation;
+
+    [AutoNetworkedField]
+    public TimeSpan UnstickRetryAt;
 }
 
 [Serializable, NetSerializable]

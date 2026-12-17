@@ -129,35 +129,36 @@ namespace Content.Client.Instruments.UI
             // or focus the previously-opened window.
             _isMidiFileDialogueWindowOpen = true;
 
-            await using var file = await _dialogs.OpenFile(filters, FileAccess.Read);
-
-            _isMidiFileDialogueWindowOpen = false;
-
-            // did the instrument menu get closed while waiting for the user to select a file?
-            if (Disposed)
-                return;
-
-            // The following checks are only in place to prevent players from playing MIDI songs locally.
-            // There are equivalents for these checks on the server.
-
-            if (file == null)
-                return;
-
-            if (!PlayCheck())
-                return;
-
-            if (!_entManager.TryGetComponent<InstrumentComponent>(Entity, out var instrument))
+            // LuaM-start
+            (byte[] Data, Content.Shared.Instruments.MidiTrack[]? Tracks) prepared;
+            try
             {
+                await using var file = await _dialogs.OpenFile(filters, FileAccess.Read);
+                if (file == null || Disposed || !PlayCheck())
+                    return;
+
+                // Only stream access and metadata decoding run off the game thread.
+                var watch = new Stopwatch();
+                watch.Start();
+                prepared = await Task.Run(() => MidiParser.MidiParser.ReadFile(file));
+                if (watch.Elapsed.TotalMilliseconds >= 100)
+                    Logger.GetSawmill("midi").Warning($"Slow MIDI background read and parse ({watch.Elapsed.TotalMilliseconds:F0} ms)");
+            }
+            catch (Exception ex)
+            {
+                Logger.GetSawmill("midi").Warning($"Could not read MIDI file ({ex.GetType().Name}).");
                 return;
             }
-
-            if (!_entManager.System<InstrumentSystem>()
-                    .OpenMidi(Entity,
-                        file.CopyToArray(),
-                    instrument))
+            finally
             {
-                return;
+                _isMidiFileDialogueWindowOpen = false;
             }
+
+            if (Disposed || !PlayCheck() ||
+                !_entManager.TryGetComponent<InstrumentComponent>(Entity, out var instrument) ||
+                !_entManager.System<InstrumentSystem>().OpenPreparedMidi(Entity, prepared.Data, prepared.Tracks, instrument))
+                return;
+            // LuaM-end
 
             MidiPlaybackSetButtonsDisabled(false);
             if (InputButton.Pressed)

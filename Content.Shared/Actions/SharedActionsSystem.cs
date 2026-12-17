@@ -796,6 +796,13 @@ public abstract partial class SharedActionsSystem : EntitySystem
         if (!ResolveActionData(actionId, ref action))
             return false;
 
+        // LuaM-start
+        // Single and bulk grants must both leave dormant crit actions alone.
+        if (_net.IsServer && TryComp<MobStateActionsComponent>(action.Container, out var states) &&
+            states.InactiveCritActions?.ContainsValue(actionId) == true)
+            return false;
+        // LuaM-end
+
         DebugTools.Assert(_net.IsClient || action.Container == null ||
                           (TryComp(action.Container, out ActionsContainerComponent? containerComp)
                            && containerComp.Container.Contains(actionId)));
@@ -857,15 +864,8 @@ public abstract partial class SharedActionsSystem : EntitySystem
 
         performer.Comp ??= EnsureComp<ActionsComponent>(performer);
 
-        // LuaM-start
-        // Bulk grants (e.g. upgrades) must not enable stored crit actions while conscious.
-        TryComp<MobStateActionsComponent>(container.Owner, out var states);
         foreach (var actionId in container.Comp.Container.ContainedEntities)
         {
-            if (states?.InactiveCritActions?.ContainsValue(actionId) == true)
-                continue;
-            // LuaM-end
-
             if (TryGetActionData(actionId, out var action))
                 AddActionDirect(performer, actionId, performer.Comp, action);
         }

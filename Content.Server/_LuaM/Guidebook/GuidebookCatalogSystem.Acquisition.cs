@@ -60,9 +60,14 @@ public sealed partial class GuidebookCatalogSystem
     private static readonly HashSet<string> AcquisitionComponents = new()
     { "Lathe", "ResearchServer", "TechnologyDatabase", "VendingMachine", "Store", "ContainerFill", "StorageFill", "SuitStorage", "Clothing", "Gun", "Armor", "ArmorPlateItem", "CartridgeAmmo", "BallisticAmmoProvider", "SeedExtractor", "PlantHolder", "FuelGenerator", "NFSolarPanel", "TegGenerator", "Rtg", "PowerSupplier", "Generator", "Turbine", "Organ", "BodyPart", "SubdermalImplant", "AutoSurgeon", "Flatpack" };
 
-    private List<GuidebookAcquisitionEntry> BuildAcquisitions(List<GuidebookMappedEntity> entities, Dictionary<string, List<string>> storeListings,
-        HashSet<string>? obtainable = null)
+    // LuaM-start
+    private IEnumerable<bool> BuildAcquisitions(List<GuidebookMappedEntity> entities,
+        GuidebookCatalog result, HashSet<string> obtainable)
     {
+        var storeListings = result.StoreListings;
+        var descriptions = new List<(EntityPrototype Item, GuidebookAcquisitionEntry Entry, bool Weapon, bool Armor, bool Implant)>();
+        var scanned = 0;
+        // LuaM-end
         var currentFaction = "Наёмники";
         var found = new Dictionary<string, GuidebookAcquisitionEntry>();
         var processed = new HashSet<string>();
@@ -83,6 +88,8 @@ public sealed partial class GuidebookCatalogSystem
         var mapDisciplines = new Dictionary<string, HashSet<string>>();
         foreach (var mapped in entities)
         {
+            if (++scanned % 64 == 0) // LuaM
+                yield return true;
             if (!_prototype.TryIndex<EntityPrototype>(mapped.PrototypeId, out var source)
                 || !source.Components.TryGetValue("TechnologyDatabase", out var dbEntry)
                 || dbEntry.Component is not TechnologyDatabaseComponent database) continue;
@@ -105,6 +112,8 @@ public sealed partial class GuidebookCatalogSystem
         }
         foreach (var mapped in entities)
         {
+            if (++scanned % 64 == 0) // LuaM
+                yield return true;
             if (!_prototype.TryIndex<EntityPrototype>(mapped.PrototypeId, out var source)) continue;
             foreach (var faction in FactionsFor(source, mapped.MapId))
             {
@@ -114,55 +123,74 @@ public sealed partial class GuidebookCatalogSystem
                 var signature = currentFaction + source.ID + (mapped.Components == null ? "" : string.Join("", mapped.Components.OfType<MappingDataNode>()
                     .Where(n => Scalar(n, "type") is { } name && AcquisitionComponents.Contains(name)).Select(CanonicalNode)));
                 if (!processed.Add(signature)) continue;
-                var components = raw.ToDictionary(p => p.Key, p => p.Value.Copy());
+                // LuaM-start
+                // Only these three components use instance overrides here. Visit reads the
+                // unmodified prototype, and the signature still distinguishes all overrides.
+                var components = raw.Where(p => p.Key is "Lathe" or "VendingMachine" or "Store")
+                    .ToDictionary(p => p.Key, p => p.Value.Copy());
                 if (mapped.Components != null)
                 foreach (var node in mapped.Components.OfType<MappingDataNode>())
                 {
-                    if (Scalar(node, "type") is not { } type || !AcquisitionComponents.Contains(type)) continue;
+                    if (Scalar(node, "type") is not { } type || type is not ("Lathe" or "VendingMachine" or "Store"))
+                        continue;
                     var combined = components.GetValueOrDefault(type) ?? new MappingDataNode();
                     foreach (var (key, value) in node) { if (key == "type") continue; combined.Remove(key); combined.Add(key, value.Copy()); }
                     components[type] = combined;
                 }
                 Visit(source.ID, source.ID, source.Name, "map", "На действующей карте: " + mapped.MapName, new HashSet<string>());
                 if (components.TryGetValue("Lathe", out var lathe))
-                foreach (var field in new[] { "staticPacks", "dynamicPacks" })
-                foreach (var packId in Values(Node(lathe, field)))
                 {
-                    if (!_prototype.TryIndex<LatheRecipePackPrototype>(packId, out var pack)) continue;
-                    foreach (var recipeId in pack.GetRecipes(_configuration))
+                    var supported = new HashSet<string>();
+                    if (disciplines.TryGetValue(currentFaction, out var own)) supported.UnionWith(own);
+                    if (mapDisciplines.TryGetValue(mapped.MapId, out var local)) supported.UnionWith(local);
+                    if (supported.Count == 0 && disciplines.TryGetValue("Наёмники", out var common)) supported.UnionWith(common);
+                    var initial = startingRecipes.GetValueOrDefault(currentFaction);
+
+                    foreach (var field in new[] { "staticPacks", "dynamicPacks" })
+                    foreach (var packId in Values(Node(lathe, field)))
                     {
-                        if (!_prototype.TryIndex(recipeId, out var recipe) || recipe.Result is not { } product) continue;
-                        var research = field == "dynamicPacks" ? techByRecipe.GetValueOrDefault(recipe.ID) : null;
-                        if (field == "dynamicPacks")
+                        if (!_prototype.TryIndex<LatheRecipePackPrototype>(packId, out var pack)) continue;
+                        foreach (var recipeId in pack.GetRecipes(_configuration))
                         {
-                            var supported = new HashSet<string>();
-                            if (disciplines.TryGetValue(currentFaction, out var own)) supported.UnionWith(own);
-                            if (mapDisciplines.TryGetValue(mapped.MapId, out var local)) supported.UnionWith(local);
-                            if (supported.Count == 0 && disciplines.TryGetValue("Наёмники", out var common)) supported.UnionWith(common);
-                            research = research?.Where(t => supported != null && t.GetAllDisciplines().Any(d => supported.Contains(d.Id))).ToList();
-                            var initiallyUnlocked = startingRecipes.GetValueOrDefault(currentFaction)?.Contains(recipe.ID) == true;
-                            if (!initiallyUnlocked && (research == null || research.Count == 0)) continue;
+                            if (++scanned % 16 == 0)
+                                yield return true;
+                            if (!_prototype.TryIndex(recipeId, out var recipe) || recipe.Result is not { } product) continue;
+                            if (field == "dynamicPacks" && initial?.Contains(recipe.ID) != true &&
+                                (!techByRecipe.TryGetValue(recipe.ID, out var research)
+                                 || !research.Any(t => t.GetAllDisciplines().Any(d => supported.Contains(d.Id)))))
+                                continue;
+
+                            Visit(product.Id, source.ID, source.Name, "fabricator", "", new HashSet<string>());
                         }
-                        Visit(product.Id, source.ID, source.Name, "fabricator", "", new HashSet<string>());
                     }
                 }
+                // LuaM-end
                 if (components.TryGetValue("VendingMachine", out var vending) && Scalar(vending, "pack") is { } inventoryId
                     && _prototype.TryIndex<VendingMachineInventoryPrototype>(inventoryId, out var inventory))
                 {
                     foreach (var (id, count) in inventory.StartingInventory.Where(p => p.Value > 0))
+                    {
+                        if (++scanned % 16 == 0) // LuaM
+                            yield return true;
                         Visit(id.Id, source.ID, source.Name, "vendor", "В автомате: " + count + " шт.; цена указана в его меню", new HashSet<string>());
+                    }
                     if (inventory.ContrabandInventory != null)
                         foreach (var (id, count) in inventory.ContrabandInventory.Where(p => p.Value > 0))
                             Visit(id.Id, source.ID, source.Name, "vendor", "Скрытый ассортимент автомата", new HashSet<string>());
                 }
-                Store(source, components);
+                if (GuideStores.ContainsKey(source.ID)) // LuaM
+                {
+                    foreach (var step in Store(source, components))
+                        yield return step;
+                }
             }
         }
         // All four documented stores are included even if their portable counterpart
         // is supplied inside a locker instead of being placed directly on a map.
         foreach (var id in GuideStores.Keys)
             if (_prototype.TryIndex<EntityPrototype>(id, out var storeSource))
-                Store(storeSource, Data(storeSource));
+                foreach (var step in Store(storeSource, Data(storeSource))) // LuaM
+                    yield return step;
         var factionDepartments = new HashSet<string>
         { "PMC", "NFSecurity", "NFPirate", "Pirate", "TSFMC", "PDV", "UnionOfSovietSocialistPlanets", "ViperGroup", "MieyoManufacturingConcern" };
         var factionRoles = _prototype.EnumeratePrototypes<DepartmentPrototype>()
@@ -180,32 +208,98 @@ public sealed partial class GuidebookCatalogSystem
                     Visit(implantId, "role:" + job.ID, Loc.GetString(job.Name), "loadout",
                         "Установлен при выборе доступной роли", new HashSet<string>());
         }
+        // LuaM-start
         foreach (var roleId in factionRoles)
         {
-            if (!_prototype.TryIndex<JobPrototype>(roleId, out var role)) continue;
+            yield return true;
+            if (!_prototype.TryIndex<JobPrototype>(roleId, out var role))
+                continue;
+
             currentFaction = FactionFor("", role.ID);
-            void Gear(StartingGearPrototype gear)
-            {
-                foreach (var product in gear.Equipment.Values.Concat(gear.Inhand).Concat(gear.Storage.Values.SelectMany(x => x)))
-                    Visit(product.Id, "role:" + role.ID, Loc.GetString(role.Name), "loadout", "Стартовое снаряжение", new HashSet<string>());
-            }
-            if (role.StartingGear is { } gearId && _prototype.TryIndex(gearId, out var gear)) Gear(gear);
-            if (!_prototype.TryIndex<RoleLoadoutPrototype>("Job" + role.ID, out var choices)) continue;
+            var sourceId = "role:" + role.ID;
+            string? sourceName = null;
             var visitedGroups = new HashSet<string>();
-            void Group(string id)
+
+            if (role.StartingGear is { } gearId && _prototype.TryIndex(gearId, out var gear))
             {
-                if (!visitedGroups.Add(id) || !_prototype.TryIndex<LoadoutGroupPrototype>(id, out var group)) return;
+                foreach (var step in Gear(gear, "Стартовое снаряжение"))
+                    yield return step;
+            }
+
+            if (!_prototype.TryIndex<RoleLoadoutPrototype>("Job" + role.ID, out var choices))
+                continue;
+
+            foreach (var group in choices.Groups)
+            foreach (var step in Group(group.Id))
+                yield return step;
+
+            IEnumerable<bool> Gear(IEquipmentLoadout equipment, string detail)
+            {
+                foreach (var product in equipment.Equipment.Values.Concat(equipment.Inhand).Concat(equipment.Storage.Values.SelectMany(x => x)))
+                {
+                    if (++scanned % 16 == 0)
+                        yield return true;
+
+                    sourceName ??= Loc.GetString(role.Name);
+                    Visit(product.Id, sourceId, sourceName, "loadout", detail, new HashSet<string>());
+                }
+            }
+
+            IEnumerable<bool> Group(string id)
+            {
+                if (!visitedGroups.Add(id) || !_prototype.TryIndex<LoadoutGroupPrototype>(id, out var group))
+                    yield break;
+
                 foreach (var loadoutId in group.Loadouts.Concat(group.Fallbacks).Distinct())
                 {
-                    if (!_prototype.TryIndex(loadoutId, out var loadout)) continue;
-                    if (loadout.StartingGear is { } preset && _prototype.TryIndex(preset, out var presetGear)) Gear(presetGear);
-                    foreach (var product in loadout.Equipment.Values.Concat(loadout.Inhand).Concat(loadout.Storage.Values.SelectMany(x => x)))
-                        Visit(product.Id, "role:" + role.ID, Loc.GetString(role.Name), "loadout", "Выбор экипировки в лобби", new HashSet<string>());
+                    if (++scanned % 16 == 0)
+                        yield return true;
+                    if (!_prototype.TryIndex(loadoutId, out var loadout))
+                        continue;
+
+                    if (loadout.StartingGear is { } preset && _prototype.TryIndex(preset, out var presetGear))
+                    {
+                        foreach (var step in Gear(presetGear, "Стартовое снаряжение"))
+                            yield return step;
+                    }
+
+                    foreach (var step in Gear(loadout, "Выбор экипировки в лобби"))
+                        yield return step;
                 }
-                foreach (var child in group.Subgroups) Group(child.Id);
+
+                foreach (var child in group.Subgroups)
+                foreach (var step in Group(child.Id))
+                    yield return step;
             }
-            foreach (var group in choices.Groups) Group(group.Id);
         }
+        // LuaM-end
+        // LuaM-start
+        // Stats depend only on the resolved prototype. Defer them until all offers are
+        // collected so even a large first recipe pack can be processed incrementally.
+        var ammunition = new Dictionary<string, Dictionary<string, MappingDataNode>>();
+        foreach (var (item, entry, weapon, armor, implant) in descriptions)
+        {
+            yield return true;
+            if (weapon && item.Components.ContainsKey("Gun"))
+                AddHandheldStats(item, entry.Stats, ammunition);
+            if (armor && item.Components.ContainsKey("PersonalShield"))
+                AddPersonalShieldStats(item, entry.ShieldStats);
+            if (implant && entry.Stats.Count == 0)
+            {
+                entry.IdentityKey = item.ID;
+                AddMedicalStats(item, entry.Stats);
+                continue;
+            }
+
+            var identity = Data(item).Where(p => p.Key.Contains("Ammo") || p.Key.Contains("Projectile") ||
+                p.Key.Contains("Shield") || p.Key is "Armor" or "ArmorPlateItem" or "Gun" or "MeleeWeapon" or
+                    "Battery" or "ClothingSpeedModifier" or "Sprite" ||
+                item.Components.ContainsKey("PersonalShield") && p.Key is "BatterySelfRecharger" or "ArmorPlateHolder" or "Storage");
+            var signature = string.Join("|", identity.OrderBy(p => p.Key).Select(p => p.Key + CanonicalNode(p.Value)));
+            entry.IdentityKey = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(item.Name + "|" + signature)));
+        }
+        // LuaM-end
+
         // Common stock is a category of its own, even when identical items are issued
         // by a faction. Contravend loot alone must not reclassify exclusive faction gear.
         foreach (var group in found.Values.GroupBy(e => e.IdentityKey))
@@ -231,7 +325,8 @@ public sealed partial class GuidebookCatalogSystem
                 }
             }
         }
-        return found.Values.OrderBy(e => EquipmentName(e.PrototypeId)).ToList();
+        result.Acquisitions = found.Values.OrderBy(e => EquipmentName(e.PrototypeId)).ToList();
+        yield return true; // LuaM
 
         IReadOnlyDictionary<string, MappingDataNode> Data(EntityPrototype proto)
         {
@@ -247,15 +342,19 @@ public sealed partial class GuidebookCatalogSystem
             }
             return new[] { FactionFor(path, source.ID) };
         }
-        void Store(EntityPrototype source, IReadOnlyDictionary<string, MappingDataNode> data)
+        // LuaM-start
+        IEnumerable<bool> Store(EntityPrototype source, IReadOnlyDictionary<string, MappingDataNode> data)
         {
-            if (!GuideStores.TryGetValue(source.ID, out var sourceName)) return;
-            if (!data.TryGetValue("Store", out var store)) return;
+            if (!GuideStores.TryGetValue(source.ID, out var sourceName)) yield break;
+            if (!data.TryGetValue("Store", out var store)) yield break;
             var faction = sourceName == "Контравенд" ? "Наёмники" : sourceName;
             var stock = storeListings.TryGetValue(source.ID, out var existingStock) ? existingStock : storeListings[source.ID] = new();
             var categories = Values(Node(store, "categories")).ToHashSet();
             foreach (var listing in listings.Where(l => l.Categories.Any(c => categories.Contains(c.Id))))
             {
+                if (++scanned % 16 == 0)
+                    yield return true;
+                // LuaM-end
                 if (listing.Conditions?.OfType<StoreWhitelistCondition>().Any(c =>
                     c.Whitelist != null && !MatchesWhitelist(source, c.Whitelist) || c.Blacklist != null && MatchesWhitelist(source, c.Blacklist)) == true) continue;
                 if (!stock.Contains(listing.ID)) stock.Add(listing.ID);
@@ -287,7 +386,7 @@ public sealed partial class GuidebookCatalogSystem
         {
             faction ??= currentFaction;
             if (!visited.Add(id) || !_prototype.TryIndex<EntityPrototype>(id, out var item)) return;
-            obtainable?.Add(id);
+            obtainable.Add(id);
             var combatClothing = id.StartsWith("ClothingOuterHardsuit") || id.StartsWith("ClothingOuterArmor") || id.StartsWith("ClothingHeadHelmet");
             var armor = !item.Components.ContainsKey("MobState") &&
                 ((combatClothing && item.Components.ContainsKey("Armor")) || item.Components.ContainsKey("ArmorPlateItem") || item.Components.ContainsKey("PersonalShield"));
@@ -298,27 +397,20 @@ public sealed partial class GuidebookCatalogSystem
                 || item.Components.ContainsKey("BodyPart");
             if (armor || weapon || implant)
             {
-                if (!found.TryGetValue(id, out var entry)) found[id] = entry = new GuidebookAcquisitionEntry
-                { PrototypeId = id, Kind = implant ? "implant" : armor ? "armor" : weapon ? "weapon" : "item",
-                    IdentityKey = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(item.Name + "|" + string.Join("|", Data(item)
-                        .Where(p => p.Key.Contains("Ammo") || p.Key.Contains("Projectile") || p.Key.Contains("Shield") || new[] { "Armor", "ArmorPlateItem", "Gun", "MeleeWeapon", "Battery", "ClothingSpeedModifier", "Sprite" }.Contains(p.Key)
-                            || item.Components.ContainsKey("PersonalShield") && p.Key is "BatterySelfRecharger" or "ArmorPlateHolder" or "Storage")
-                        .OrderBy(p => p.Key).Select(p => p.Key + CanonicalNode(p.Value)))))) };
+                // LuaM-start
+                if (!found.TryGetValue(id, out var entry))
+                {
+                    found[id] = entry = new GuidebookAcquisitionEntry
+                    {
+                        PrototypeId = id,
+                        Kind = implant ? "implant" : armor ? "armor" : weapon ? "weapon" : "item",
+                    };
+                    descriptions.Add((item, entry, weapon, armor, implant));
+                }
+                // LuaM-end
                 if (!entry.Offers.Any(o => o.SourceId == sourceId && o.Method == method && o.Detail == detail && o.CategoryId == categoryId && o.Faction == faction))
                     entry.Offers.Add(new() { SourceId = sourceId, SourceName = sourceName, Method = method, Detail = detail,
                         CategoryId = categoryId, CategoryName = categoryName, Faction = faction });
-                if (weapon && entry.Stats.Count == 0 && item.Components.ContainsKey("Gun"))
-                {
-                    AddHandheldStats(item, entry.Stats);
-                }
-                if (armor && item.Components.ContainsKey("PersonalShield") && entry.ShieldStats.Count == 0)
-                    AddPersonalShieldStats(item, entry.ShieldStats);
-                if (implant && entry.Stats.Count == 0)
-                {
-                    // Different organ/upgrade effects must never collapse just because their names/icons match.
-                    entry.IdentityKey = id;
-                    AddMedicalStats(item, entry.Stats);
-                }
             }
             var raw = Data(item);
             // Follow only medical flatpacks here; the weapon catalogue is unchanged.
@@ -344,7 +436,13 @@ public sealed partial class GuidebookCatalogSystem
             if (raw.TryGetValue("SuitStorage", out var suits))
                 foreach (var field in new[] { "suit", "helmet", "suitProto", "helmetProto" })
                     if (Scalar(suits, field) is { } child) Visit(child, sourceId, sourceName, method, detail, visited, categoryId, categoryName, faction);
-            if (id != sourceId && method != "store" && raw.ContainsKey("Store")) Store(item, raw);
+            // LuaM-start
+            // A portable store found via a container is part of this source's traversal.
+            if (id != sourceId && method != "store" && raw.ContainsKey("Store"))
+            {
+                foreach (var _ in Store(item, raw)) { }
+            }
+            // LuaM-end
         }
     }
     private static IEnumerable<string> Values(Robust.Shared.Serialization.Markdown.DataNode? node)

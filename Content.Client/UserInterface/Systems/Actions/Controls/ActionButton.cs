@@ -117,7 +117,8 @@ public sealed class ActionButton : Control, IEntityControl
         {
             HorizontalExpand = true,
             VerticalExpand = true,
-            Stretch = StretchMode.Scale,
+            CanShrink = true,
+            Stretch = StretchMode.KeepAspectCentered,
             Visible = false
         };
         // LuaM-end

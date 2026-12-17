@@ -1,17 +1,62 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
+using System.IO; // LuaM
 using Content.Shared.Instruments;
 
 namespace Content.Client.Instruments.MidiParser;
 
 public static class MidiParser
 {
+    // LuaM-start
+    internal const int FileSizeLimit = 2_000_000; // Same limit as the signed client engine.
+
+    internal static (byte[] Data, MidiTrack[]? Tracks) ReadFile(Stream file)
+    {
+        var length = file.Length - file.Position;
+        if (length is <= 0 or > FileSizeLimit)
+            throw new InvalidDataException("MIDI file is empty or exceeds 2 MB.");
+
+        var data = new byte[(int)length];
+        var offset = 0;
+        while (offset < data.Length)
+        {
+            var count = file.Read(data, offset, data.Length - offset);
+            if (count == 0)
+                throw new InvalidDataException("Incomplete MIDI file.");
+            offset += count;
+        }
+
+        // Track names are optional. FluidSynth also accepts files our metadata reader cannot parse.
+        TryGetMidiTracks(data, out var tracks, out _);
+        return (data, tracks);
+    }
+    // LuaM-end
+
     // Thanks again to http://www.somascape.org/midi/tech/mfile.html
     public static bool TryGetMidiTracks(
         byte[] data,
         [NotNullWhen(true)] out MidiTrack[]? tracks,
         [NotNullWhen(false)] out string? error)
     {
+        // LuaM-start
+        try
+        {
+            return TryParseTracks(data, out tracks, out error);
+        }
+        catch (InvalidDataException ex)
+        {
+            tracks = null;
+            error = ex.Message;
+            return false;
+        }
+    }
+
+    private static bool TryParseTracks(
+        byte[] data,
+        [NotNullWhen(true)] out MidiTrack[]? tracks,
+        [NotNullWhen(false)] out string? error)
+    {
+        // LuaM-end
         tracks = null;
         error = null;
 
@@ -31,6 +76,10 @@ public static class MidiParser
         stream.Skip(2); // time div
 
         // We now skip ahead if we still have any header length left
+        // LuaM-start
+        if (headerLength < 6 || headerLength > data.Length - 8)
+            throw new InvalidDataException("Invalid MIDI header length.");
+        // LuaM-end
         stream.Skip((int)(headerLength - 6));
 
         var parsedTracks = new List<MidiTrack>();
@@ -48,6 +97,10 @@ public static class MidiParser
 
             var trackLength = stream.ReadUInt32();
             var trackEnd = stream.StreamPosition + trackLength;
+            // LuaM-start
+            if (trackEnd > data.Length)
+                throw new InvalidDataException("Incomplete MIDI track.");
+            // LuaM-end
             var hasMidiEvent = false;
             byte? lastStatusByte = null;
 
@@ -91,17 +144,21 @@ public static class MidiParser
                     {
                         var metaType = stream.ReadByte();
                         var metaLength = stream.ReadVariableLengthQuantity();
-                        var metaData = stream.ReadBytes((int)metaLength);
-                        if (metaType == 0x00) // SequenceNumber event
-                            continue;
+                        // LuaM-start
+                        lastStatusByte = null;
+                        if (metaLength > trackEnd - stream.StreamPosition)
+                            throw new InvalidDataException("MIDI metadata exceeds track length.");
 
-                        // Meta event types 01 through 0F are reserved for text and all follow the basic FF 01 len text format
-                        if (metaType is < 0x01 or > 0x0F)
+                        // Skip lyrics, markers and duplicate names without allocating or decoding text.
+                        if (!(metaType == 0x03 && track.TrackName == null ||
+                              metaType == 0x04 && track.InstrumentName == null))
+                        {
+                            stream.Skip((int)metaLength);
                             break;
+                        }
 
-                        // 0x03 is TrackName,
-                        // 0x04 is InstrumentName
-
+                        var metaData = stream.ReadBytes((int)metaLength);
+                        // LuaM-end
                         // This string can potentially contain control characters, including 0x00 which can cause problems if it ends up in database entries via admin logs
                         // we sanitize TrackName and InstrumentName after they have been send to the server
                         var text = Encoding.ASCII.GetString(metaData, 0, (int)metaLength);
@@ -142,7 +199,7 @@ public static class MidiParser
                                 if (track.ProgramName == null)
                                 {
                                     if (programNumber < Enum.GetValues<MidiInstrument>().Length)
-                                        track.ProgramName = Loc.GetString($"instruments-component-menu-midi-channel-{((MidiInstrument)programNumber).GetStringRep()}");
+                                        track.ProgramName = $"instruments-component-menu-midi-channel-{((MidiInstrument)programNumber).GetStringRep()}"; // LuaM: resolve on the game thread.
                                 }
                                 break;
                             }
@@ -175,6 +232,10 @@ public static class MidiParser
             }
 
 
+            // LuaM-start
+            if (stream.StreamPosition != trackEnd)
+                throw new InvalidDataException("MIDI event exceeds track length.");
+            // LuaM-end
             if (hasMidiEvent)
                 parsedTracks.Add(track);
         }

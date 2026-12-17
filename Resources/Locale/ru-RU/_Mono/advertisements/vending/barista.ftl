@@ -27,5 +27,5 @@ wayward-comments-ads-5 = Где... Ты?
 wayward-comments-ads-6 = Помоги...Помоги!..
 wayward-comments-ads-7 = Прекрати.. Это...
 wayward-comments-ads-8 = Уходи... Прошу!..
-wayward-comments-ads-9 = Прошу, добей!..
+wayward-comments-ads-9 = Прошу... Убей!..
 wayward-comments-ads-10 = Нам... Нужно это...

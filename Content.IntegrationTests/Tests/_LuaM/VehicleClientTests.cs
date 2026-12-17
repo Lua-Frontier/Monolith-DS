@@ -12,6 +12,9 @@ using Content.Shared.Buckle.Components; // LuaM
 using Robust.Client.Graphics; // LuaM
 using Robust.Shared.Audio.Components; // LuaM
 using Content.Shared.Mind;
+using Content.Shared.Damage;
+using Content.Shared.Damage.Components;
+using Content.Shared.Tiles;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
 using Robust.Server.Player;
@@ -122,6 +125,300 @@ public sealed class VehicleClientTests
     }
 
     // LuaM-start
+    [TestCase("FloraRockSolid", 6f, 8f)]
+    [TestCase("FloraTree", 6f, 8f)]
+    [TestCase("RMCStreetlight", 7.6f, 9.6f)]
+    [TestCase("WallSolid", 13.5f, 14f)]
+    [TestCase("VehicleLuaMMotorcycle", 0f, 0f)]
+    [TestCase("MobHuman", 12f, 12.5f)]
+    [TestCase("Table", 13f, 14f)]
+    [TestCase("LuaMVehicleHumvee", 0f, 0f)]
+    public async Task DriverPredictsRamBeforeServerResponse(string prototype, float minSpeed, float maxSpeed)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        var (server, client) = pair;
+        var driver = await PlaceRiderOnTestGrid(pair);
+        var map = pair.TestMap!;
+        var entities = server.EntMan;
+        var pushing = prototype == "LuaMVehicleHumvee";
+        var grazing = prototype == "WallSolid";
+        var obstacleY = pushing ? -1.97f : -2.5f;
+        EntityUid car = default;
+        EntityUid obstacle = default;
+        await server.WaitAssertion(() =>
+        {
+            // Угол Sport перекрывает край стены на 0,072 тайла. До контакта проходят два сетевых тика.
+            car = entities.SpawnEntity(pushing ? "LuaMVehicleHumvee" : "LuaMVehicleSport",
+                new EntityCoordinates(map.Grid, grazing ? 0.39f : 0.5f, grazing ? 0.7f : 0.5f));
+            obstacle = entities.SpawnEntity(prototype, new EntityCoordinates(map.Grid, grazing ? 1.5f : 0.5f, obstacleY));
+            Assert.That(server.System<SharedBuckleSystem>().TryBuckle(driver, driver, car));
+        });
+
+        await pair.RunTicksSync(12);
+        var netCar = entities.GetNetEntity(car);
+        var netObstacle = entities.GetNetEntity(obstacle);
+        await server.WaitPost(() =>
+        {
+            var mover = entities.GetComponent<GridVehicleMoverComponent>(car);
+            mover.CurrentSpeed = pushing ? 1.5f : 16f;
+            entities.Dirty(car, mover);
+        });
+
+        // Оставляем клиент без новых состояний сервера на время контакта.
+        await pair.RunTicksSync(2);
+        await server.WaitAssertion(() => Assert.That(entities.EntityExists(obstacle)));
+        var predictedSpeed = 0f;
+        var predictedPosition = Vector2.Zero;
+        var pushedY = obstacleY;
+        var slowUntil = TimeSpan.Zero;
+        await client.WaitRunTicks(4);
+        await client.WaitAssertion(() =>
+        {
+            var uid = client.EntMan.GetEntity(netCar);
+            var mover = client.EntMan.GetComponent<GridVehicleMoverComponent>(uid);
+            predictedSpeed = mover.CurrentSpeed;
+            Assert.That(predictedSpeed, Is.InRange(minSpeed, maxSpeed));
+
+            // Во время интерполяции LocalPosition ещё показывает начало шага водителя.
+            var xform = client.EntMan.GetComponent<TransformComponent>(uid);
+            predictedPosition = xform.ActivelyLerping && xform.PredictedLerp && xform.LerpParent == xform.ParentUid
+                ? xform.NextPosition ?? xform.LocalPosition
+                : xform.LocalPosition;
+            if (pushing)
+            {
+                pushedY = client.EntMan.GetComponent<TransformComponent>(client.EntMan.GetEntity(netObstacle)).LocalPosition.Y;
+                Assert.That(pushedY, Is.LessThan(obstacleY - 0.01f));
+            }
+            if (prototype == "Table")
+            {
+                slowUntil = client.EntMan.GetComponent<VehicleRamContactsComponent>(uid).SmashSlowUntil;
+                Assert.That(slowUntil, Is.GreaterThan(client.ResolveDependency<IGameTiming>().CurTime));
+            }
+        });
+
+        // За первый синхронный тик клиент ещё не получил скорость. Сравниваем обе стороны после пяти тиков хода.
+        await server.WaitRunTicks(3);
+        await server.WaitAssertion(() =>
+        {
+            if (pushing)
+                Assert.That(entities.GetComponent<TransformComponent>(obstacle).LocalPosition.Y, Is.EqualTo(pushedY).Within(0.005f));
+            else if (grazing)
+            {
+                Assert.That(predictedPosition.X, Is.InRange(0.18f, 0.32f));
+                Assert.That(predictedPosition.Y, Is.LessThan(-0.9f));
+                Assert.That(entities.GetComponent<DamageableComponent>(obstacle).TotalDamage.Float(), Is.Zero);
+            }
+            else if (prototype == "VehicleLuaMMotorcycle")
+                Assert.That(entities.GetComponent<TransformComponent>(obstacle).LocalPosition.Y, Is.LessThan(obstacleY));
+            else if (prototype != "MobHuman")
+                Assert.That(entities.EntityExists(obstacle), Is.False);
+            if (prototype == "Table")
+                Assert.That(entities.GetComponent<VehicleRamContactsComponent>(car).SmashSlowUntil, Is.EqualTo(slowUntil));
+
+            Assert.That(entities.GetComponent<GridVehicleMoverComponent>(car).CurrentSpeed, Is.EqualTo(predictedSpeed).Within(0.01f));
+            var position = entities.GetComponent<TransformComponent>(car).LocalPosition;
+            Assert.That(Vector2.Distance(position, predictedPosition), Is.LessThan(0.01f));
+        });
+
+        // Доставляем задержанные состояния и даём клиенту переиграть ввод.
+        if (grazing || pushing || prototype is "Table" or "MobHuman")
+        {
+            await pair.RunTicksSync(grazing ? 3 : 5);
+            await client.WaitAssertion(() =>
+            {
+                if (grazing)
+                {
+                    var vehicle = client.EntMan.GetEntity(netCar);
+                    Assert.That(client.EntMan.GetComponent<GridVehicleMoverComponent>(vehicle).CurrentSpeed, Is.Positive);
+                    Assert.That(client.EntMan.GetComponent<TransformComponent>(vehicle).LocalPosition.X, Is.EqualTo(predictedPosition.X).Within(0.01f));
+                    return;
+                }
+
+                if (pushing)
+                {
+                    var target = client.EntMan.GetEntity(netObstacle);
+                    Assert.That(client.EntMan.GetComponent<TransformComponent>(target).LocalPosition.Y, Is.EqualTo(pushedY).Within(0.005f));
+                    return;
+                }
+
+                var contacts = client.EntMan.GetComponent<VehicleRamContactsComponent>(client.EntMan.GetEntity(netCar));
+                if (prototype == "Table")
+                    Assert.That(contacts.SmashSlowUntil, Is.EqualTo(slowUntil));
+                else
+                    Assert.That(contacts.MobHits.ContainsKey(netObstacle), Is.True);
+            });
+        }
+        await pair.CleanReturnAsync();
+    }
+
+    [TestCase("RMCStreetlight", true)]
+    [TestCase("Table", true)]
+    [TestCase("Table", false)]
+    [TestCase("Table", false, true)]
+    public async Task DriverPredictsBlockedRam(string prototype, bool protectedGrid, bool adjacentTable = false)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        var (server, client) = pair;
+        var driver = await PlaceRiderOnTestGrid(pair);
+        var map = pair.TestMap!;
+        var entities = server.EntMan;
+        EntityUid car = default, obstacle = default, adjacent = default;
+        await server.WaitAssertion(() =>
+        {
+            car = entities.SpawnEntity("LuaMVehicleSport", new EntityCoordinates(map.Grid, adjacentTable ? 0f : 0.5f, 0.5f));
+            obstacle = entities.SpawnEntity(prototype, new EntityCoordinates(map.Grid, 0.5f, -2.5f));
+            if (adjacentTable)
+                adjacent = entities.SpawnEntity("Table", new EntityCoordinates(map.Grid, -0.5f, -2.5f));
+            if (protectedGrid)
+            {
+                var protection = entities.EnsureComponent<ProtectedGridComponent>(map.Grid);
+                protection.PreventExplosions = true;
+                entities.Dirty(map.Grid, protection);
+            }
+            else
+                entities.EnsureComponent<GodmodeComponent>(obstacle);
+
+            Assert.That(server.System<SharedBuckleSystem>().TryBuckle(driver, driver, car));
+        });
+
+        await pair.RunTicksSync(12);
+        var netCar = entities.GetNetEntity(car);
+        var netObstacle = entities.GetNetEntity(obstacle);
+        await server.WaitPost(() =>
+        {
+            var mover = entities.GetComponent<GridVehicleMoverComponent>(car);
+            mover.CurrentSpeed = 16f;
+            entities.Dirty(car, mover);
+        });
+
+        await pair.RunTicksSync(2);
+        await server.WaitAssertion(() => Assert.That(entities.GetComponent<GridVehicleMoverComponent>(car).CurrentSpeed, Is.GreaterThan(8f)));
+
+        Vector2 CheckStop(IEntityManager manager, EntityUid vehicle, EntityUid target)
+        {
+            Assert.That(manager.GetComponent<GridVehicleMoverComponent>(vehicle).CurrentSpeed, Is.Zero);
+            Assert.That(manager.GetComponent<TransformComponent>(target).GridUid, Is.Not.Null);
+            if (manager.TryGetComponent<DamageableComponent>(target, out var damage))
+                Assert.That(damage.TotalDamage.Float(), Is.Zero);
+            // Замедление появляется только при сносе второго, обычного стола.
+            var slowed = manager.TryGetComponent<VehicleRamContactsComponent>(vehicle, out var contacts) &&
+                         contacts.SmashSlowUntil > TimeSpan.Zero;
+            Assert.That(slowed, Is.EqualTo(adjacentTable));
+
+            var pose = manager.GetComponent<TransformComponent>(vehicle);
+            return pose.ActivelyLerping && pose.PredictedLerp && pose.LerpParent == pose.ParentUid
+                ? pose.NextPosition ?? pose.LocalPosition
+                : pose.LocalPosition;
+        }
+
+        // Машина должна остановиться на клиенте до получения ответа об ударе.
+        await client.WaitRunTicks(4);
+        var predicted = Vector2.Zero;
+        await client.WaitAssertion(() =>
+        {
+            var manager = client.EntMan;
+            predicted = CheckStop(manager, manager.GetEntity(netCar), manager.GetEntity(netObstacle));
+            Assert.That(predicted.Y, Is.InRange(-1.1f, -0.4f));
+        });
+
+        await server.WaitRunTicks(3);
+        await server.WaitAssertion(() =>
+        {
+            if (adjacentTable)
+                Assert.That(entities.EntityExists(adjacent), Is.False);
+            Assert.That(Vector2.Distance(CheckStop(entities, car, obstacle), predicted), Is.LessThan(0.01f));
+            Assert.That(entities.GetComponent<DamageableComponent>(car).TotalDamage.Float(), Is.Positive);
+        });
+
+        await pair.RunTicksSync(5);
+        await client.WaitAssertion(() =>
+        {
+            var manager = client.EntMan;
+            var corrected = CheckStop(manager, manager.GetEntity(netCar), manager.GetEntity(netObstacle));
+            Assert.That(Vector2.Distance(corrected, predicted), Is.LessThan(0.01f));
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task ReplayingDriverTickRepeatsSuccessfulUnstick()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        var (server, client) = pair;
+        var driver = await PlaceRiderOnTestGrid(pair);
+        var map = pair.TestMap!;
+        var start = new Vector2(0.5f, 1.05f);
+        EntityUid car = default;
+        await server.WaitAssertion(() =>
+        {
+            car = server.EntMan.SpawnEntity("LuaMVehicleHumvee", new EntityCoordinates(map.Grid, start));
+            server.EntMan.SpawnEntity("WallSolid", new EntityCoordinates(map.Grid, 0.5f, -0.5f));
+            Assert.That(server.System<SharedBuckleSystem>().TryBuckle(driver, driver, car));
+        });
+
+        await pair.RunTicksSync(12);
+        var netCar = server.EntMan.GetNetEntity(car);
+        await client.WaitAssertion(() =>
+        {
+            var uid = client.EntMan.GetEntity(netCar);
+            var mover = client.EntMan.GetComponent<GridVehicleMoverComponent>(uid);
+            var xform = client.EntMan.GetComponent<TransformComponent>(uid);
+            var timing = client.ResolveDependency<Robust.Client.Timing.IClientGameTiming>();
+            using var replay = timing.StartPastPredictionArea();
+            Vector2 Replay()
+            {
+                client.System<SharedTransformSystem>().SetLocalPositionNoLerp(uid, start, xform);
+                mover.CurrentSpeed = 1f;
+                client.System<GridVehicleMoverSystem>().Update(1f / 60f);
+                return xform.LocalPosition;
+            }
+
+            var first = Replay();
+            Assert.That(first.Y, Is.GreaterThan(start.Y + 0.1f));
+            Assert.That(Replay(), Is.EqualTo(first));
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [TestCase("LuaMVehicleSport")]
+    [TestCase("LuaMVehicleCoupe")]
+    public async Task LoweredWindowsRevealCrewWithoutHover(string prototype)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        var (server, client) = pair;
+        var driver = await PlaceRiderOnTestGrid(pair);
+        EntityUid car = default, passenger = default;
+        await server.WaitAssertion(() =>
+        {
+            var coords = server.EntMan.GetComponent<TransformComponent>(driver).Coordinates;
+            car = server.EntMan.SpawnEntity(prototype, coords);
+            passenger = server.EntMan.SpawnEntity("MobHuman", coords);
+            var buckle = server.System<SharedBuckleSystem>();
+            Assert.That(buckle.TryBuckle(driver, driver, car));
+            Assert.That(buckle.TryBuckle(passenger, passenger, car));
+        });
+
+        var riders = new[] { server.EntMan.GetNetEntity(driver), server.EntMan.GetNetEntity(passenger) };
+        async Task Check(bool open)
+        {
+            await pair.RunTicksSync(12);
+            await client.WaitAssertion(() =>
+            {
+                client.System<Content.Client._LuaM.Vehicles.VehicleVisualsSystem>().FrameUpdate(0.5f);
+                foreach (var rider in riders)
+                    Assert.That(client.EntMan.GetComponent<SpriteComponent>(client.EntMan.GetEntity(rider)).Visible,
+                        Is.EqualTo(open));
+            });
+        }
+
+        await Check(false);
+        await server.WaitPost(() => server.EntMan.EventBus.RaiseLocalEvent(car, new VehicleWindowsActionEvent { Performer = passenger }));
+        await Check(true);
+        await server.WaitPost(() => server.EntMan.EventBus.RaiseLocalEvent(car, new VehicleWindowsActionEvent { Performer = driver }));
+        await Check(false);
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task DriverStaysAboardAcrossDockAndImpact()
     {

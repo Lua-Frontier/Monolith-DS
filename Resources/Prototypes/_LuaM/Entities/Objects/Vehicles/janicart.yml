@@ -5,9 +5,6 @@
   description: The janitor's trusty steed. Carries a mop bucket, a trash bag and the rest of the cleaning kit.
   components:
   - type: LuaMWaterVehicle
-    foam:
-      sprite: _LuaM/Effects/Water/vehicle_foam32.rsi
-      state: janicart
   - type: Sprite
     drawdepth: Objects
     noRot: true
@@ -25,10 +22,17 @@
   - type: Fixtures
     fixtures:
       hull:
-        shape:
-          !type:PhysShapeAabb
-          bounds: -0.35,-0.4,0.35,0.4
-        density: 400
+        shape: !type:PolygonShape
+          vertices:
+          - "-0.27,-0.4"
+          - "0.27,-0.4"
+          - "0.35,-0.32"
+          - "0.35,0.32"
+          - "0.27,0.4"
+          - "-0.27,0.4"
+          - "-0.35,0.32"
+          - "-0.35,-0.32"
+        density: 409.35673 # масса 224 кг с учётом срезов
         mask:
         - LargeMobMask
         layer:

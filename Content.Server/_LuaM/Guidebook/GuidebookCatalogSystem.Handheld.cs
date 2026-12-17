@@ -10,7 +10,8 @@ namespace Content.Server._LuaM.Guidebook;
 
 public sealed partial class GuidebookCatalogSystem
 {
-    private void AddHandheldStats(EntityPrototype item, List<GuidebookCatalogStat> stats)
+    private void AddHandheldStats(EntityPrototype item, List<GuidebookCatalogStat> stats,
+        Dictionary<string, Dictionary<string, MappingDataNode>> ammunition) // LuaM
     {
         var components = EquipmentComponents(item);
         var gun = Component(components, "Gun");
@@ -28,7 +29,10 @@ public sealed partial class GuidebookCatalogSystem
         var pellets = 1.0;
         while (ammo != null && visited.Add(ammo) && _prototype.TryIndex<EntityPrototype>(ammo, out var prototype))
         {
-            var data = EquipmentComponents(prototype);
+            // LuaM-start
+            if (!ammunition.TryGetValue(ammo, out var data))
+                ammunition[ammo] = data = EquipmentComponents(prototype);
+            // LuaM-end
             foreach (var component in new[] { "Projectile", "HitscanBasicDamage" })
             {
                 if (Node(Component(data, component), "damage") is not { } damage) continue;

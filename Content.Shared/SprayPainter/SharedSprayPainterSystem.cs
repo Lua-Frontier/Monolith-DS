@@ -45,6 +45,7 @@ public abstract partial class SharedSprayPainterSystem : EntitySystem
             subs.Event<SprayPainterSpritePickedMessage>(OnSpritePicked);
             subs.Event<SprayPainterColorPickedMessage>(OnColorPicked);
             // LuaM-start
+            subs.Event<SprayPainterVehicleColorMessage>(OnVehicleColor);
             subs.Event<SprayPainterSetDecalMessage>(OnSetDecal);
             subs.Event<SprayPainterSetDecalColorMessage>(OnSetDecalColor);
             subs.Event<SprayPainterSetDecalAngleMessage>(OnSetDecalAngle);
@@ -119,6 +120,26 @@ public abstract partial class SharedSprayPainterSystem : EntitySystem
     }
 
     #endregion
+
+    // LuaM-start
+    private void OnVehicleColor(Entity<SprayPainterComponent> ent, ref SprayPainterVehicleColorMessage args)
+    {
+        Color? tint = null;
+        if (args.Hex is { } hex)
+        {
+            if (!SprayPainterVehicleColorMessage.TryParse(hex, out var color))
+                return;
+
+            tint = color;
+        }
+
+        if (ent.Comp.VehicleColor == tint)
+            return;
+
+        ent.Comp.VehicleColor = tint;
+        Dirty(ent);
+    }
+    // LuaM-end
 
     private void OnAirlockInteract(Entity<PaintableAirlockComponent> ent, ref InteractUsingEvent args)
     {

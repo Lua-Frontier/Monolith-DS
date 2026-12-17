@@ -40,7 +40,6 @@ public sealed partial class LuaMWaterVisualsSystem : EntitySystem
 
     private static readonly ProtoId<ShaderPrototype> WaterShader = "LuaMWaterSubmersion";
     private static readonly EntProtoId WakeVisual = "LuaMWaterWake";
-    private static readonly EntProtoId FoamVisual = "LuaMWaterVehicleFoam";
     private const float SinkRate = 4f;
     private const float RiseRate = 12f;
     private const float ImmersedDepth = 18f;
@@ -186,9 +185,9 @@ public sealed partial class LuaMWaterVisualsSystem : EntitySystem
             if (MathF.Abs(visual.Depth - visual.TargetDepth) < 0.01f)
                 visual.Depth = visual.TargetDepth;
 
-            if (TryComp<LuaMWaterVehicleComponent>(uid, out var vehicle))
+            if (HasComp<LuaMWaterVehicleComponent>(uid))
             {
-                UpdateFoam((uid, visual), sprite, vehicle, visual.TargetDepth > 0);
+                UpdateWadeSound((uid, visual), visual.TargetDepth > 0);
                 continue;
             }
 
@@ -311,33 +310,6 @@ public sealed partial class LuaMWaterVisualsSystem : EntitySystem
         _sprite.RemovePostShader((ent.Owner, sprite), ContentPostShaderIds.WaterSubmersion);
         if (sprite.Offset == ent.Comp.LastOffset)
             _sprite.SetOffset((ent.Owner, sprite), ent.Comp.BaseOffset);
-    }
-
-    // -- Пена дочерняя к машине и вращается вместе с ней: движок выбирает ей тот же ракурс, что и кузову
-    private void UpdateFoam(Entity<LuaMWaterVisualsComponent> ent, SpriteComponent sprite, LuaMWaterVehicleComponent vehicle, bool visible)
-    {
-        UpdateWadeSound(ent, visible);
-        if (!visible)
-        {
-            if (ent.Comp.Splash != null)
-                QueueDel(ent.Comp.Splash);
-            ent.Comp.Splash = null;
-            return;
-        }
-
-        if (ent.Comp.Splash is not { } foam || !Exists(foam))
-        {
-            foam = SpawnAttachedTo(FoamVisual, new EntityCoordinates(ent, Vector2.Zero));
-            ent.Comp.Splash = foam;
-            _sprite.LayerSetSprite(foam, 0, vehicle.Foam);
-        }
-
-        var foamSprite = Comp<SpriteComponent>(foam);
-        // -- Мелкая техника не вращается спрайтом, а только меняет ракурс: пена должна вести себя так же
-        foamSprite.NoRotation = sprite.NoRotation;
-        _sprite.SetSnapCardinals((foam, foamSprite), sprite.SnapCardinals);
-        _sprite.SetDrawDepth((foam, foamSprite), sprite.DrawDepth + 1);
-        _sprite.SetVisible((foam, foamSprite), sprite.Visible);
     }
 
     private void OnBeforeShader(Entity<LuaMWaterVisualsComponent> ent, ref BeforePostShaderRenderEvent args)

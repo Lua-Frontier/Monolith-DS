@@ -9,6 +9,9 @@ using Content.Shared.Tag;
 using Content.Shared.Whitelist;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.Markdown.Mapping;
+using Robust.Shared.Serialization.Markdown.Sequence;
+using Robust.Shared.Serialization.Markdown.Value;
 
 namespace Content.Shared._LuaM.Vehicles;
 
@@ -20,7 +23,7 @@ public sealed partial class VehicleSmashRuleSystem : EntitySystem
     private static readonly string[] NeverParents = { "BaseWall", "BaseWallIndestructible", "BaseStructureIndestructible" };
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
 
-    // -- Destructible есть только у сервера: клиент, проверяя его, упирался бы во всё, что сервер сносит
+    // На клиенте Destructible отсутствует в реестре компонентов, но доступен в исходных данных прототипа.
     private const string ServerOnlyComponent = "Destructible";
 
     private List<VehicleSmashRulePrototype>? _rules;
@@ -85,10 +88,31 @@ public sealed partial class VehicleSmashRuleSystem : EntitySystem
         foreach (var rule in GetRules())
         {
             if (Matches(rule, proto, tags))
-                return rule;
+                return !_net.IsClient || HasDestructibleMapping() ? rule : null;
         }
 
         return null;
+    }
+
+    // Игнорируемые клиентом компоненты не наследуются при слиянии YAML. Проверяем также
+    // абстрактных родителей. Результат Resolve кэшируется до перезагрузки прототипов.
+    private bool HasDestructibleMapping()
+    {
+        foreach (var id in _parents)
+        {
+            if (!_proto.TryGetMapping<EntityPrototype>(id, out var mapping) ||
+                !mapping.TryGet<SequenceDataNode>("components", out var components))
+                continue;
+
+            foreach (var entry in components)
+            {
+                if (entry is MappingDataNode component &&
+                    component.TryGet<ValueDataNode>("type", out var type) && type.Value == ServerOnlyComponent)
+                    return true;
+            }
+        }
+
+        return false;
     }
 
     private List<VehicleSmashRulePrototype> GetRules()

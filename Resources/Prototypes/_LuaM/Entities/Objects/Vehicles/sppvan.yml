@@ -9,9 +9,6 @@
     explosionDamageCoefficient: 0
   # LuaM-end
   - type: LuaMWaterVehicle
-    foam:
-      sprite: _LuaM/Effects/Water/vehicle_foam96.rsi
-      state: sppvan
   - type: VehicleEngine
     startSound: /Audio/_LuaM/Vehicles/vehicle_start.ogg
     stopSound: /Audio/_LuaM/Vehicles/vehicle_turned_off.ogg
@@ -44,10 +41,17 @@
   - type: Fixtures
     fixtures:
       hull:
-        shape:
-          !type:PhysShapeAabb
-          bounds: -0.6,-1.2,0.6,1.5
-        density: 1200
+        shape: !type:PolygonShape
+          vertices:
+          - "-0.45,-1.2"
+          - "0.45,-1.2"
+          - "0.6,-1.05"
+          - "0.6,1.35"
+          - "0.45,1.5"
+          - "-0.45,1.5"
+          - "-0.6,1.35"
+          - "-0.6,-1.05"
+        density: 1216.90141 # масса 3888 кг с учётом срезов
         mask:
         - LargeMobMask
         layer:
@@ -86,9 +90,9 @@
     acceleration: 4.5
     reverseAcceleration: 3.5
     deceleration: 10
-    maxRotationSpeedDegrees: 100
-    rotationAccelerationDegrees: 200
-    rotationDecelerationDegrees: 280
+    maxRotationSpeedDegrees: 115
+    rotationAccelerationDegrees: 360
+    rotationDecelerationDegrees: 400
     alignmentAssistDegrees: 8
     ramMinSpeed: 3
     ramStructureDamage: 16
@@ -98,7 +102,7 @@
     mobCollisionHullDamage: 3
     speedAtZeroIntegrity: 0.5
     driftMinSpeed: 10
-    driftGripDegrees: 70
+    driftGripDegrees: 82
     driftRecoverDegrees: 220
     driftMaxDegrees: 40
     driftDrag: 10

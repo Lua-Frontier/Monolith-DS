@@ -23,6 +23,7 @@ namespace Content.Shared._LuaM.Vehicles;
 public sealed partial class VehicleTurretSystem : EntitySystem
 {
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
+    [Dependency] private VehicleCrewProtectionSystem _protection = default!;
     [Dependency] private HardpointSystem _hardpoints = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
@@ -273,7 +274,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
             return;
         }
 
-        if (!HasComp<VehicleCrewProtectionComponent>(vehicle)) // LuaM
+        if (!_protection.BlocksPersonalGun(vehicle)) // LuaM
             args.Origin = GetHullExit(vehicle, ent, args.Target);
     }
 
@@ -359,7 +360,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
 
     private void OnGetGun(Entity<VehicleOccupantComponent> ent, ref LuaMGetGunEvent args)
     {
-        args.BlockFallback = HasComp<VehicleCrewProtectionComponent>(ent.Comp.Vehicle);
+        args.BlockFallback = _protection.BlocksPersonalGun(ent.Comp.Vehicle);
         if (GetCrewGun(ent) is { } gun)
             args.Gun = gun;
     }
@@ -367,7 +368,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
     // Проверяем и сам выстрел, в том числе если очередь началась до посадки.
     private void OnShotAttempted(Entity<VehicleOccupantComponent> ent, ref ShotAttemptedEvent args)
     {
-        if (args.User == ent.Owner && HasComp<VehicleCrewProtectionComponent>(ent.Comp.Vehicle) &&
+        if (args.User == ent.Owner && _protection.BlocksPersonalGun(ent.Comp.Vehicle) &&
             GetCrewGun(ent) != args.Used.Owner)
             args.Cancel();
     }

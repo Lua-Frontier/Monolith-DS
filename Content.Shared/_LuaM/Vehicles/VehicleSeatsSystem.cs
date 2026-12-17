@@ -72,6 +72,9 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         SubscribeLocalEvent<VehicleSeatsComponent, PreventCollideEvent>(OnVehiclePreventCollide);
         SubscribeLocalEvent<VehicleSeatsComponent, UnstrapAttemptEvent>(OnUnstrapAttempt);
         SubscribeLocalEvent<VehicleSeatsComponent, VehicleLockActionEvent>(OnLockAction);
+        SubscribeLocalEvent<VehicleSeatsComponent, VehicleCursorSteeringActionEvent>(OnCursorSteering);
+        SubscribeLocalEvent<VehicleWindowsComponent, VehicleWindowsActionEvent>(OnWindowsAction);
+        SubscribeLocalEvent<VehicleWindowsComponent, GetVerbsEvent<Verb>>(OnWindowVerbs);
         SubscribeLocalEvent<VehicleSeatsComponent, ExaminedEvent>(OnSeatsExamined);
         SubscribeLocalEvent<VehicleSeatsComponent, HardpointsChangedEvent>(OnHardpointsChanged);
         SubscribeLocalEvent<VehicleOccupantComponent, GetVerbsEvent<AlternativeVerb>>(OnOccupantGetVerbs);
@@ -122,6 +125,60 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     private static bool IsCrew(VehicleSeatsComponent seats, EntityUid user)
     {
         return seats.Driver == user || seats.Gunner == user;
+    }
+
+    private void OnCursorSteering(Entity<VehicleSeatsComponent> ent, ref VehicleCursorSteeringActionEvent args)
+    {
+        if (args.Handled || ent.Comp.Driver != args.Performer || !HasComp<GridVehicleMoverComponent>(ent) ||
+            !IsAboard(ent, args.Performer))
+            return;
+
+        args.Handled = true;
+        ent.Comp.CursorSteering = !ent.Comp.CursorSteering;
+        ent.Comp.CursorHeading = null;
+        Dirty(ent);
+        _actions.SetToggled(args.Action, ent.Comp.CursorSteering);
+    }
+
+    private void OnWindowsAction(Entity<VehicleWindowsComponent> ent, ref VehicleWindowsActionEvent args)
+    {
+        if (!args.Handled)
+            args.Handled = SetWindows(ent, args.Performer, !ent.Comp.Open);
+    }
+
+    private void OnWindowVerbs(Entity<VehicleWindowsComponent> ent, ref GetVerbsEvent<Verb> args)
+    {
+        var user = args.User;
+        if (!args.CanAccess || !args.CanInteract || !IsAboard(ent, user))
+            return;
+
+        var open = !ent.Comp.Open;
+        args.Verbs.Add(new Verb
+        {
+            Text = Loc.GetString(open ? "luam-vehicle-windows-down" : "luam-vehicle-windows-up"),
+            Act = () => SetWindows(ent, user, open),
+        });
+    }
+
+    private bool SetWindows(Entity<VehicleWindowsComponent> ent, EntityUid user, bool open)
+    {
+        if (ent.Comp.Open == open || !IsAboard(ent, user) ||
+            !TryComp<VehicleOccupantComponent>(user, out var rider) || rider.Vehicle != ent.Owner ||
+            !_actionBlocker.CanConsciouslyPerformAction(user) || !TryComp<StrapComponent>(ent, out var strap))
+            return false;
+
+        ent.Comp.Open = open;
+        Dirty(ent);
+        foreach (var passenger in strap.BuckledEntities)
+        {
+            foreach (var (action, comp) in _actions.GetActions(passenger))
+            {
+                if (comp.Container == ent.Owner && comp is InstantActionComponent { Event: VehicleWindowsActionEvent })
+                    _actions.SetToggled(action, open);
+            }
+        }
+
+        return true;
     }
 
     private void OnLockAction(Entity<VehicleSeatsComponent> ent, ref VehicleLockActionEvent args)
@@ -399,12 +456,17 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
                 }
 
                 AddActions(ent, occupant, ent.Comp.DriverActions);
+                if (HasComp<GridVehicleMoverComponent>(ent))
+                    _actions.AddAction(occupant, ent.Comp.SteeringAction, ent);
                 break;
             case VehicleSeatRole.Gunner:
                 ent.Comp.Gunner = occupant;
                 AddActions(ent, occupant, ent.Comp.GunnerActions);
                 break;
         }
+
+        if (TryComp<VehicleWindowsComponent>(ent, out var windows))
+            _actions.SetToggled(_actions.AddAction(occupant, windows.Action, ent), windows.Open);
 
         if (ent.Comp.Lockable && role is VehicleSeatRole.Driver or VehicleSeatRole.Gunner)
         {
@@ -427,7 +489,11 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         _virtualItem.DeleteInHandsMatching(occupant, ent);
 
         if (ent.Comp.Driver == occupant)
+        {
             ent.Comp.Driver = null;
+            ent.Comp.CursorSteering = false;
+            ent.Comp.CursorHeading = null;
+        }
 
         if (ent.Comp.Gunner == occupant)
             ent.Comp.Gunner = null;
@@ -647,15 +713,19 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
     private void OnOccupantAttackAttempt(Entity<VehicleOccupantComponent> ent, ref AttackAttemptEvent args)
     {
-        if (args.Target == ent.Comp.Vehicle)
+        if (args.Target == ent.Comp.Vehicle ||
+            ((args.Weapon != null || args.Disarm) && HasComp<VehicleCrewProtectionComponent>(ent.Comp.Vehicle)))
             args.Cancel();
     }
 
     // -- С занятыми руками движок берёт кулак как оружие, и стрелок бил ЛКМ и толкался ПКМ прямо из машины
     private void OnOccupantGetMeleeWeapon(Entity<VehicleOccupantComponent> ent, ref GetMeleeWeaponEvent args)
     {
-        if (ent.Comp.HandsBlocked)
+        if (ent.Comp.HandsBlocked || HasComp<VehicleCrewProtectionComponent>(ent.Comp.Vehicle))
+        {
+            args.Weapon = null;
             args.Handled = true;
+        }
     }
 
     public bool TryGetDriver(EntityUid vehicle, out EntityUid driver)
