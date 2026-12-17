@@ -1,10 +1,10 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "drawn by c_quarian (discord) in the buggy palette; side view shapes based on the proto-kinetic accelerator icon by RiceMar1244 based on tgstation at https://github.com/tgstation/tgstation/commit/8b7f8ba6a3327c7381967c550f185dffafd11a57",
+  "copyright": "Original drawn by c_quarian (discord) in the buggy palette; side view shapes based on the proto-kinetic accelerator icon by RiceMar1244 based on tgstation at https://github.com/tgstation/tgstation/commit/8b7f8ba6a3327c7381967c550f185dffafd11a57. Redrawn for the KTA buggy using the Humvee ARC palette. Gunnery sprites generated with OpenAI ImageGen and adapted for Monolith-DS from the buggy art by c_quarian (discord).",
   "size": {
-    "x": 32,
-    "y": 32
+    "x": 48,
+    "y": 48
   },
   "states": [
     {
@@ -13,6 +13,13 @@
     },
     {
       "name": "pka_turret_icon"
+    },
+    {
+      "name": "gunnery",
+      "directions": 4
+    },
+    {
+      "name": "gunnery_icon"
     }
   ]
 }

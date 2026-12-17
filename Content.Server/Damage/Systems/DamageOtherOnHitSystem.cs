@@ -43,6 +43,12 @@ namespace Content.Server.Damage.Systems
             if (dmg != null && HasComp<MobStateComponent>(args.Target))
                 _adminLogger.Add(LogType.ThrowHit, $"{ToPrettyString(args.Target):target} received {dmg.GetTotal():damage} damage from collision");
 
+            // LuaM-start
+            // Damage callbacks may remove the target before the visual effects query its transform.
+            if (TerminatingOrDeleted(args.Target) || !HasComp<TransformComponent>(args.Target))
+                return;
+            // LuaM-end
+
             if (dmg is { Empty: false })
             {
                 _color.RaiseEffect(Color.Red, new List<EntityUid>() { args.Target }, Filter.Pvs(args.Target, entityManager: EntityManager));

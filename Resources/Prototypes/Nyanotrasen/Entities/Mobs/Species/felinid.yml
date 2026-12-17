@@ -4,6 +4,7 @@
   id: MobFelinidBase
   abstract: true
   components:
+  - type: Wagging # LuaM
   - type: Sprite
     scale: 0.8, 0.8
   - type: HumanoidAppearance

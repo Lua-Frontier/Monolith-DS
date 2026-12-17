@@ -1,5 +1,6 @@
 - type: reagent
   id: Fentanyl
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-fent
   group: Narcotics
   desc: reagent-desc-fent

@@ -52,10 +52,11 @@ namespace Content.Client.Administration.UI.Tabs.AdminbusTab
             // LuaM-start
             SafeZonesButton.Disabled = !adminManager.HasFlag(AdminFlags.Admin);
             NoFlyZonesButton.Disabled = !adminManager.HasFlag(AdminFlags.Admin);
-            if (NoFlyZonesButton.Disabled)
-                IoCManager.Resolve<IEntityManager>().System<AdminNoFlyZoneSystem>().Close();
-            if (SafeZonesButton.Disabled)
-                IoCManager.Resolve<IEntityManager>().System<AdminSafeZoneSystem>().Close();
+            // The admin status also arrives while connecting, before the client has any entity systems.
+            if (SafeZonesButton.Disabled && IoCManager.Resolve<IEntityManager>().TrySystem(out AdminSafeZoneSystem? safeZones))
+                safeZones.Close();
+            if (NoFlyZonesButton.Disabled && IoCManager.Resolve<IEntityManager>().TrySystem(out AdminNoFlyZoneSystem? noFlyZones))
+                noFlyZones.Close();
             // LuaM-end
             LoadGamePrototypeButton.Disabled = !adminManager.CanCommand("loadprototype");
             LoadBlueprintsButton.Disabled = !adminManager.CanCommand("loadgrid");

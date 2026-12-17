@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client.Parallax;
+using Content.Client._LuaM.Parallax; // LuaM
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Robust.Client.Graphics;
@@ -27,8 +28,8 @@ public sealed class StarOverlay : Overlay
     private const float BlackHoleRadius = 12f;
     private const float BlackHoleEffectRadius = 5.2f;
 
-    private static bool IsBlackHole(Star? star) =>
-        star?.Shader is "BlackHoleG" or "BlackHoleB" or "BlackHoleC";
+    internal static bool IsBlackHole(Star? star) =>
+        star?.Shader is "BlackHoleG" or "BlackHoleB" or "BlackHoleC" or "BlackHoleDebris";
 
     // One unit matches the bright Proteus band (52 world units, ~303 on the scanner).
     private const float SupernovaRadius = 57.1f;
@@ -64,8 +65,9 @@ public sealed class StarOverlay : Overlay
         // LuaM-start: avoid a screen copy when the whole lensing field is offscreen.
         if (RefractsBackground(star))
         {
-            var center = star.Position + ((args.Viewport.Eye?.Position.Position ?? args.WorldAABB.Center) -
-                star.Position) * (1f - BackgroundParallax);
+            var eye = args.Viewport.Eye?.Position.Position ?? args.WorldAABB.Center;
+            var offset = _entMan.System<ZoneParallaxSystem>().GetSkyOffset(args);
+            var center = eye + (star.Position + offset - eye) * BackgroundParallax;
             var radius = star.VisualRadius * (IsBlackHole(star)
                 ? BlackHoleRadius * BlackHoleEffectRadius
                 : SupernovaRadius * SupernovaReach);
@@ -89,9 +91,10 @@ public sealed class StarOverlay : Overlay
         var handle = args.WorldHandle;
         var viewportBounds = args.WorldAABB;
 
-        _shaderInstance.SetParameter("viewportMin", viewportBounds.BottomLeft);
+        var view = _entMan.System<ZoneParallaxSystem>().GetSkyView(args); // LuaM
+        _shaderInstance.SetParameter("viewportMin", view.Min); // LuaM
         _shaderInstance.SetParameter("viewportSize", viewportBounds.Size);
-        _shaderInstance.SetParameter("parallaxCenter", args.Viewport.Eye?.Position.Position ?? viewportBounds.Center);
+        _shaderInstance.SetParameter("parallaxCenter", view.Center); // LuaM
         
         // LuaM-start: the depth map is current only when Clyde drew FOV for this eye.
         var useFov = _lights.Enabled && _lights.DrawHardFov &&
@@ -115,7 +118,9 @@ public sealed class StarOverlay : Overlay
             return;
 
         var blackHole = IsBlackHole(_star);
-        if (!blackHole)
+        if (blackHole)
+            _shaderInstance.SetParameter("scopePixelWidth", 0f);
+        else
             _shaderInstance.SetParameter("onScope", false);
         _shaderInstance.SetParameter("parallaxFactor", BackgroundParallax);
         _shaderInstance.SetParameter("solarRadiusFactor", blackHole ? BlackHoleRadius : SupernovaRadius);

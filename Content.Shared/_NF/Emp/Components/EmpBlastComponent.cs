@@ -28,11 +28,8 @@ public sealed partial class EmpBlastComponent : Component
     [DataField, AutoNetworkedField]
     public float VisualRange = 5f;
 
-    // Lua start
-    /// <summary>
-    ///     Shader prototype used to draw the blast. The default EMP shader when null.
-    /// </summary>
+    // LuaM-start
     [DataField, AutoNetworkedField]
-    public string? ShaderId;
-    // Lua end
+    public Color PulseColor = Color.FromHex("#4CAFFF");
+    // LuaM-end
 }

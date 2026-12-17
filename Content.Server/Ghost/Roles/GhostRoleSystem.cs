@@ -146,22 +146,34 @@ public sealed partial class GhostRoleSystem : EntitySystem
         if (session.AttachedEntity == null)
             return;
 
-        if (_openMakeGhostRoleUis.ContainsKey(session))
-            CloseEui(session);
+        CloseMakeGhostRoleEui(session); // LuaM
 
         var eui = _openMakeGhostRoleUis[session] = new MakeGhostRoleEui(EntityManager, GetNetEntity(uid));
         _euiManager.OpenEui(eui, session);
         eui.StateDirty();
     }
 
+    // LuaM-start
+    // Closed is also called on disconnect. Only forget the matching window, never send a second close.
+    internal void OnEuiClosed(GhostRolesEui ui)
+    {
+        if (_openUis.TryGetValue(ui.Player, out var current) && current == ui)
+            _openUis.Remove(ui.Player);
+    }
+
+    internal void OnEuiClosed(MakeGhostRoleEui ui)
+    {
+        if (_openMakeGhostRoleUis.TryGetValue(ui.Player, out var current) && current == ui)
+            _openMakeGhostRoleUis.Remove(ui.Player);
+    }
+    // LuaM-end
+
     public void CloseEui(ICommonSession session)
     {
-        if (!_openUis.ContainsKey(session))
-            return;
-
-        _openUis.Remove(session, out var eui);
-
-        eui?.Close();
+        // LuaM-start
+        if (_openUis.Remove(session, out var eui))
+            eui.Close();
+        // LuaM-end
     }
 
     public void CloseMakeGhostRoleEui(ICommonSession session)
@@ -294,6 +306,12 @@ public sealed partial class GhostRoleSystem : EntitySystem
 
     private void RemoveRaffleAndUpdateEui(EntityUid entityUid, GhostRoleRaffleComponent raffle)
     {
+        // LuaM-start
+        // A successful takeover may already have unregistered the role and removed its raffle.
+        if (raffle.Deleted)
+            return;
+        // LuaM-end
+
         _ghostRoleRaffles.Remove(raffle.Identifier);
         RemComp(entityUid, raffle);
         UpdateAllEui();

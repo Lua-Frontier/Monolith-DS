@@ -55,7 +55,7 @@ public sealed partial class BerserkHeartComponent : Component
     /// How long the heart runs before the user stops telling friend from foe.
     /// </summary>
     [DataField, AutoNetworkedField] // LuaM
-    public TimeSpan FrenzyAfter = TimeSpan.FromSeconds(30);
+    public TimeSpan FrenzyAfter = TimeSpan.FromSeconds(7); // LuaM
 
     /// <summary>
     /// Minimum mix gain in frenzy. Speech is distorted separately on the client.
@@ -96,11 +96,7 @@ public sealed partial class BerserkHeartComponent : Component
             return 1f;
 
         var duration = Math.Max(0.01f, (float) FrenzyAfter.TotalSeconds);
-        var elapsed = Math.Clamp((float) (now - ActivatedAt).TotalSeconds, 0f, duration);
-        var onset = Math.Min(10f, duration / 2f);
-        return elapsed < onset
-            ? 0.4f * elapsed / onset
-            : 0.4f + 0.6f * (elapsed - onset) / (duration - onset);
+        return Math.Clamp((float) (now - ActivatedAt).TotalSeconds / duration, 0f, 1f);
     }
     // LuaM-end
 

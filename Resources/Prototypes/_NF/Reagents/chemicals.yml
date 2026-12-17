@@ -1,5 +1,6 @@
 - type: reagent
   id: SalicylicAcid
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-salicylicacid
   desc: reagent-desc-salicylicacid
   physicalDesc: reagent-physical-desc-powdery

@@ -268,9 +268,13 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
 
     private void ApplyMarkingSet(HumanoidAppearanceComponent humanoid, Entity<SpriteComponent> sprite)
     {
-        // I am lazy and I CBF resolving the previous mess, so I'm just going to nuke the markings.
-        // Really, markings should probably be a separate component altogether.
-        ClearAllMarkings(humanoid, sprite);
+        // LuaM-start
+        /* LuaCorp - Tail animation - Keep unchanged tail layers across equipment updates.
+        This code is licensed under AGPLv3. See AGPLv3.txt */
+        var keepTail = humanoid.ClientOldMarkings.CategoryEquals(MarkingCategories.Tail, humanoid.MarkingSet);
+        ClearMarkings(humanoid.ClientOldMarkings, sprite, keepTail);
+        ClearMarkings(humanoid.MarkingSet, sprite, keepTail);
+        // LuaM-end
 
         foreach (var markingList in humanoid.MarkingSet.Markings.Values)
         {
@@ -284,34 +288,23 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         humanoid.ClientOldMarkings = new MarkingSet(humanoid.MarkingSet);
     }
 
-    private void ClearAllMarkings(HumanoidAppearanceComponent humanoid, Entity<SpriteComponent> sprite)
+    // LuaM-start
+    private void ClearMarkings(MarkingSet markings, Entity<SpriteComponent> sprite, bool keepTail)
     {
-        foreach (var markingList in humanoid.ClientOldMarkings.Markings.Values)
+        foreach (var (category, markingList) in markings.Markings)
         {
             foreach (var marking in markingList)
             {
-                ClearMarking(marking, sprite); // Forge-Change: RemoveMarking > ClearMarking
-            }
-        }
+                if (!keepTail || category != MarkingCategories.Tail)
+                    RemoveMarking(marking, sprite);
 
-        humanoid.ClientOldMarkings.Clear();
-
-        foreach (var markingList in humanoid.MarkingSet.Markings.Values)
-        {
-            foreach (var marking in markingList)
-            {
-                ClearMarking(marking, sprite); // Forge-Change: RemoveMarking > ClearMarking
+                RemoveAnimatedCounterpart(marking, sprite);
             }
         }
     }
+    // LuaM-end
 
     // Forge-Change-start: remove stale static/animated counterpart layers when refreshing markings.
-    private void ClearMarking(Marking marking, Entity<SpriteComponent> spriteComp)
-    {
-        RemoveMarking(marking, spriteComp);
-        RemoveAnimatedCounterpart(marking, spriteComp);
-    }
-
     private void RemoveAnimatedCounterpart(Marking marking, Entity<SpriteComponent> spriteComp)
     {
         var markingId = marking.MarkingId;
@@ -399,6 +392,16 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
                 var layer = _sprite.AddLayer(sprite.AsNullable(), markingSprite, targetLayer + j + 1 + displacementLayers); // LuaM: + displacementLayers
                 _sprite.LayerMapSet(sprite.AsNullable(), layerId, layer);
                 _sprite.LayerSetSprite(sprite.AsNullable(), layerId, rsi);
+
+                // LuaM-start
+                // Some feline tails share their animated RSI with humans. Rest on frame zero only for these species.
+                if (markingPrototype.MarkingCategory == MarkingCategories.Tail &&
+                    humanoid.Species.Id is "Felinid" or "Tajaran" &&
+                    !markingPrototype.ID.EndsWith(AnimatedMarkingSuffix, StringComparison.Ordinal))
+                {
+                    _sprite.LayerSetAutoAnimated(sprite.AsNullable(), layer, false);
+                }
+                // LuaM-end
 
                 // LuaM start
                 if (displacement != null

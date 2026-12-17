@@ -9,6 +9,7 @@ using Content.Server.EntityEffects.Effects;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.EntityEffects;
 using Content.Shared.Body.Systems;
+using Content.Shared._LuaM.Performance; // LuaM
 using Content.Shared.Alert;
 using Content.Shared.Atmos;
 using Content.Shared.Body.Components;
@@ -60,7 +61,8 @@ public sealed partial class RespiratorSystem : EntitySystem
 
     private void OnMapInit(Entity<RespiratorComponent> ent, ref MapInitEvent args)
     {
-        ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.UpdateInterval;
+        ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.UpdateInterval
+            - TickSpread.Offset(ent, ent.Comp.UpdateInterval); // LuaM: not all on the tick the round started
     }
 
     private void OnUnpaused(Entity<RespiratorComponent> ent, ref EntityUnpausedEvent args)

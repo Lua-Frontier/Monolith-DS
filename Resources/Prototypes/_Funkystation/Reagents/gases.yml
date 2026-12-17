@@ -2,6 +2,7 @@
 
 - type: reagent
   id: BZ
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-bz
   desc: reagent-desc-bz
   physicalDesc: reagent-physical-desc-gaseous
@@ -158,6 +159,7 @@
 
 - type: reagent
   id: Healium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-healium
   desc: reagent-desc-healium
   physicalDesc: reagent-physical-desc-gaseous
@@ -273,6 +275,7 @@
 
 - type: reagent
   id: Nitrium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-nitrium
   desc: reagent-desc-nitrium
   physicalDesc: reagent-physical-desc-gaseous
@@ -338,6 +341,7 @@
 
 - type: reagent
   id: Pluoxium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-pluoxium
   desc: reagent-desc-pluoxium
   physicalDesc: reagent-physical-desc-gaseous

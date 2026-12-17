@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client.Parallax;
+using Content.Client._LuaM.Parallax; // LuaM
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Robust.Client.Graphics;
@@ -59,11 +60,12 @@ public sealed class AsteroidBeltOverlay : Overlay
         
         var handle = args.WorldHandle;
         var viewportBounds = args.WorldAABB;
-        _shaderInstance.SetParameter("viewportMin", viewportBounds.BottomLeft);
+        var view = _entMan.System<ZoneParallaxSystem>().GetSkyView(args); // LuaM
+        _shaderInstance.SetParameter("viewportMin", view.Min); // LuaM
         _shaderInstance.SetParameter("viewportSize", viewportBounds.Size);
 
         // LuaM-start: match the star's camera position and wall-edge occlusion.
-        _shaderInstance.SetParameter("parallaxCenter", args.Viewport.Eye?.Position.Position ?? viewportBounds.Center);
+        _shaderInstance.SetParameter("parallaxCenter", view.Center); // LuaM
         var useFov = _lights.Enabled && _lights.DrawHardFov &&
             args.Viewport.Eye is { DrawFov: true, DrawLight: true } &&
             _entMan.TryGetComponent<MapComponent>(args.MapUid, out var map) && map.LightingEnabled;

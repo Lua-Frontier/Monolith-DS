@@ -25,7 +25,9 @@ public sealed class StellarVariantsTest
     {
         ("StarKyphrus", "Кипрус"), ("TypeKStar", "Поллукс"), ("TypeGStar", "Центаври"),
         ("TypeMStar", "Арктур"), ("TypeFStar", "Эридани"),
-        ("StarProteus", "Протеус"), ("BlackHoleG", "Гаргантюа"), ("BlackHoleB", "Тартар"), ("BlackHoleC", "Це-Кваринус")
+        ("StarProteus", "Протеус"), ("BlackHoleG", "Гаргантюа"), ("BlackHoleB", "Ральджин"), ("BlackHoleC", "Це-Кваринус"),
+        ("BlackHoleDebris", "Тартар"), ("StarPulsar", "Вела"), ("StarPulsarRentgen", "Даедалус"),
+        ("StarSupernova", "Супернова")
     };
 
     [Test]
@@ -69,7 +71,12 @@ public sealed class StellarVariantsTest
             Assert.That(sector.StarSystem.Planets, Is.SameAs(planets));
             Assert.That(stars.SetStar((map.MapUid, sector), "BlackHoleB"), Is.True);
             Assert.That(sector.StarSystem.AsteroidBelt, Is.Null);
+            Assert.That(sector.StarSystem.Star.Name, Is.EqualTo("Ральджин"));
+            var reference = sector.StarSystem.Star;
+            Assert.That(stars.SetStar((map.MapUid, sector), "BlackHoleDebris"), Is.True);
             Assert.That(sector.StarSystem.Star.Name, Is.EqualTo("Тартар"));
+            Assert.That(sector.StarSystem.Star.VisualRadius, Is.EqualTo(reference.VisualRadius * 0.5f));
+            Assert.That(sector.StarSystem.Star.SolarMass, Is.EqualTo(reference.SolarMass));
             Assert.That(pair.Server.EntMan.Count<Content.Server.Shuttles.Components.FTLBeaconComponent>(), Is.EqualTo(count));
         });
         await pair.Client.WaitAssertion(() =>
@@ -98,13 +105,16 @@ public sealed class StellarVariantsTest
                         ("SCREEN_TEXTURE", "Sampler2D"), ("hasBackground", "Bool"),
                         ("worldToScreenX", "Vec2"), ("worldToScreenY", "Vec2"),
                         ("parallaxFactor", "Float"), ("solarRadiusFactor", "Float"), ("effectRadius", "Float"),
-                        ("diskOuterColor", "Vec3"), ("diskInnerColor", "Vec3"));
+                        ("diskOuterColor", "Vec3"), ("diskInnerColor", "Vec3"),
+                        ("debrisField", "Bool"), ("scopePixelWidth", "Float"));
                 var overlay = new StarOverlay(pair.Client.EntMan, prototypes);
                 using var shader = (ShaderInstance?) typeof(StarOverlay)
                     .GetMethod("SetupStarShader", PrivateInstance)!.Invoke(overlay, new object[] { star });
                 Assert.That(shader, Is.Not.Null);
                 typeof(StarOverlay).GetField("_star", PrivateInstance)!.SetValue(overlay, star);
-                Assert.That(overlay.RequestScreenTexture, Is.EqualTo(lensing));
+                // Supernova copies the screen only during its moving pulse.
+                if (variant.Id != "StarSupernova")
+                    Assert.That(overlay.RequestScreenTexture, Is.EqualTo(lensing));
                 overlay.ResetShader();
                 Assert.That(overlay.RequestScreenTexture, Is.False);
                 overlay.Dispose();

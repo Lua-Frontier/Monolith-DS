@@ -125,17 +125,31 @@ void fragment() {
     highp float safeBandNoise = (bandNoiseScale <= 0.0) ? 2.5 : bandNoiseScale;
 
     highp float angle = atan(rawOffset.y, rawOffset.x);
-    highp float bandDistortion = fbm(vec2(t * safeBandNoise, angle * 3.0)) * 0.25;
+    // LuaM-start: the protostar's dust follows the gas across the angle seam.
+    highp float rotAngle = angle + (TIME * beltRotationSpeed);
+    highp vec2 beltFlow = vec2(cos(rotAngle), sin(rotAngle));
+    highp float bandDistortion;
+    if (protostarGlowStrength > 0.0) {
+        bandDistortion = noise(beltFlow * 2.3 + vec2(t * safeBandNoise, t * 9.0)) * 0.027;
+    } else {
+        bandDistortion = fbm(vec2(t * safeBandNoise, angle * 3.0)) * 0.25;
+    }
+    // LuaM-end
 
     highp float bandSine = sin((t + bandDistortion) * safeBandFreq * 3.14159265);
     highp float bandMask = smoothstep(-0.3, 0.5, bandSine); 
 
     // mist
-    highp float rotAngle = angle + (TIME * beltRotationSpeed);
-    highp vec2 rotatedOffset = vec2(cos(rotAngle), sin(rotAngle)) * dist;
+    highp vec2 rotatedOffset = beltFlow * dist; // LuaM
 
     highp float safeMistScale = (mistScale <= 0.0) ? 0.01 : mistScale;
-    highp float mistNoise = fbm(rotatedOffset * safeMistScale);
+    // LuaM-start: stretch the diffuse dust along the same inclined orbits.
+    highp vec2 mistUV = rotatedOffset * safeMistScale;
+    if (protostarGlowStrength > 0.0) {
+        mistUV = beltFlow * 2.7 + vec2(dist * safeMistScale * 2.1, t * 5.6);
+    }
+    highp float mistNoise = fbm(mistUV);
+    // LuaM-end
 
     highp float lowThreshold = mix(0.4, -0.2, mistCoverage); 
     highp float highThreshold = mix(0.8, 0.3, mistCoverage);
@@ -145,6 +159,11 @@ void fragment() {
     highp float mistDensityVal = expandedMist * bandMask * wideEdgeFeather;
     highp float safeMistDensity = (mistDensity <= 0.0) ? 1.0 : mistDensity;
     highp float mistAlpha = clamp(mistDensityVal * safeMistDensity, 0.0, 1.0);
+    // LuaM-start: leave the stream roots clear of the innermost dust band.
+    if (protostarGlowStrength > 0.0) {
+        mistAlpha *= smoothstep(0.21, 0.36, dist / max(asteroidBeltRadialSize.y, 0.001));
+    }
+    // LuaM-end
 
     // specks
     highp float safeSpecksMult = (specksSpeedMultiplier <= 0.0) ? 1.25 : specksSpeedMultiplier;
@@ -158,6 +177,7 @@ void fragment() {
     highp float specksMask = smoothstep(safeSpecksThresh, safeSpecksThresh + 0.1, rawSpeckNoise);
     
     highp float specksAlpha = specksMask * bandMask * wideEdgeFeather;
+    specksAlpha *= protostarGlowStrength > 0.0 ? proteusDustLane(dist) : 1.0; // LuaM
 
     // boulders
     highp float safeBoulderMult = (boulderSpeedMultiplier <= 0.0) ? 1.4 : boulderSpeedMultiplier;
@@ -176,7 +196,15 @@ void fragment() {
     highp float boulderAlpha = 0.0;
     highp vec3 boulderColor = vec3(0.0);
 
-    if (cellSeed < safeBoulderDensity && bandMask > 0.1 && wideEdgeFeather > 0.1) {
+    // LuaM-start: light solid protostar rocks separately from translucent dust.
+    highp vec4 rock = vec4(0.0);
+    if (protostarGlowStrength > 0.0) {
+        if (cellSeed < safeBoulderDensity) {
+            rock = proteusRock(cellId, cellUV, cellHash, TIME * beltRotationSpeed * safeBoulderMult,
+                safeGridScale, safeBoulderDensity, safeBandFreq);
+        }
+    } else if (cellSeed < safeBoulderDensity && bandMask > 0.1 && wideEdgeFeather > 0.1) {
+        // LuaM-end
         highp float maxR = (boulderMaxRadius <= 0.0) ? 2.0 : boulderMaxRadius;
         highp float sizeFactor = mix(0.4, 1.0, abs(cellHash.y) * 2.0);
         highp float targetRadius = maxR * sizeFactor;
@@ -209,11 +237,14 @@ void fragment() {
     // composite
     highp float finalAlpha = clamp(max(mistAlpha, max(specksAlpha, boulderAlpha)), 0.0, 1.0);
 
-    if (finalAlpha < 0.01 && gas.a < 0.01) { // LuaM
+    if (finalAlpha < 0.01 && gas.a < 0.01 && rock.a <= 0.0) { // LuaM
         discard;
     }
 
-    highp vec3 mistColor = samplePalette(mistDensityVal);
+    // LuaM: reserve the bright palette colour for specks on the protostar disk.
+    highp vec3 mistColor = protostarGlowStrength > 0.0
+        ? mix(color1, color4, expandedMist)
+        : samplePalette(mistDensityVal);
 
     highp vec3 mistWithSpecks = mix(mistColor, color2, specksAlpha);
 
@@ -223,6 +254,9 @@ void fragment() {
     highp vec4 result = vec4(finalColor, finalAlpha);
     if (protostarGlowStrength > 0.0) {
         result = protostarOver(gas, vec4(proteusLinear(finalColor), finalAlpha));
+        if (rock.a > 0.0) {
+            result = protostarOver(result, rock);
+        }
     }
     COLOR = vec4(result.rgb, result.a * coreVisibility);
     // LuaM-end

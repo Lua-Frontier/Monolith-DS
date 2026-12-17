@@ -1,6 +1,5 @@
 using System.Numerics;
 using Content.Client.Atmos.Components;
-using Content.Client.Shuttles;
 using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
@@ -20,7 +19,6 @@ namespace Content.Client._LuaM.Graphics;
 public sealed partial class HeatHazeOverlay : Overlay
 {
     private const int MaxSources = 1024;
-    private const float TimePeriod = 600f;
     private const float AmplitudeMeters = 0.09f;
     private const float HotGasMin = 340f;
     private const float HotGasMax = 900f;
@@ -36,12 +34,15 @@ public sealed partial class HeatHazeOverlay : Overlay
     private readonly SharedTransformSystem _transforms;
     private readonly SharedMapSystem _maps;
     private readonly SharedAppearanceSystem _appearance;
-    private readonly LuaMGyroscopeSystem _gyroscopes;
+    private readonly EffectSourcesSystem _effects;
     private readonly ShaderInstance _source;
     private readonly ShaderInstance _haze;
     private readonly List<HeatSource> _sources = new();
     private List<Entity<MapGridComponent>> _grids = new();
     private IRenderTexture? _mask;
+    private double _lastDraw;
+    private Vector2 _flow;
+    private Vector2 _detailFlow;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
     public override bool RequestScreenTexture => true;
@@ -52,7 +53,7 @@ public sealed partial class HeatHazeOverlay : Overlay
         _transforms = _entities.System<SharedTransformSystem>();
         _maps = _entities.System<SharedMapSystem>();
         _appearance = _entities.System<SharedAppearanceSystem>();
-        _gyroscopes = _entities.System<LuaMGyroscopeSystem>();
+        _effects = _entities.System<EffectSourcesSystem>();
         _source = _prototypes.Index(SourceShader).InstanceUnique();
         _haze = _prototypes.Index(HazeShader).InstanceUnique();
         ZIndex = 1000;
@@ -65,11 +66,14 @@ public sealed partial class HeatHazeOverlay : Overlay
             return false;
 
         var bounds = args.WorldAABB.Enlarged(2f);
-        CollectGas(args.MapId, args.WorldBounds, bounds);
-        CollectThrusters(args.MapId, bounds);
-        CollectBurning(args.MapId, bounds);
-        CollectReactors(args.MapId, bounds);
+        // Сначала редкие источники, чтобы большой горячий чанк не вытеснил их из маски.
         CollectExplosions(args.MapId, bounds);
+        CollectReactors(args.MapId, bounds);
+        CollectBurning(args.MapId, bounds);
+        if (_sources.Count < MaxSources)
+            CollectThrusters(args.MapId, bounds);
+        if (_sources.Count < MaxSources)
+            CollectGas(args.MapId, args.WorldBounds, args.WorldAABB);
         return _sources.Count > 0;
     }
 
@@ -90,7 +94,7 @@ public sealed partial class HeatHazeOverlay : Overlay
         }
 
         var worldToLocal = viewport.GetWorldToLocalMatrix();
-        var worldToMask = worldToLocal * Matrix3x2.CreateScale(0.5f);
+        var worldToMask = worldToLocal * Matrix3x2.CreateScale((Vector2) maskSize / (Vector2) viewport.Size);
         var world = args.WorldHandle;
         world.RenderInRenderTarget(_mask, () =>
         {
@@ -114,10 +118,22 @@ public sealed partial class HeatHazeOverlay : Overlay
         _haze.SetParameter("maskTexture", _mask.Texture);
         mapping.Apply(_haze);
         _haze.SetParameter("amplitude", AmplitudeMeters * mapping.PixelsPerMeter);
-        _haze.SetParameter("time", (float) (_timing.RealTime.TotalSeconds % TimePeriod));
+        // Поворот камеры меняет только направление следующего шага, а не весь накопленный сдвиг.
+        var now = _timing.RealTime.TotalSeconds;
+        var step = Vector2.Normalize(mapping.AxisY) * (float) Math.Clamp(now - _lastDraw, 0.0, 0.25);
+        _lastDraw = now;
+        _flow = WrapFlow(_flow + step * 0.9f);
+        _detailFlow = WrapFlow(_detailFlow + step * 1.7f);
+        _haze.SetParameter("flow", _flow);
+        _haze.SetParameter("detailFlow", _detailFlow);
         world.UseShader(_haze);
         world.DrawRect(args.WorldBounds, Color.White);
         world.UseShader(null);
+    }
+
+    private static Vector2 WrapFlow(Vector2 flow)
+    {
+        return new Vector2(flow.X % ScreenWorldMapping.Period, flow.Y % ScreenWorldMapping.Period);
     }
 
     private void Add(Vector2 center, float radius, float strength)
@@ -129,15 +145,17 @@ public sealed partial class HeatHazeOverlay : Overlay
     private void CollectGas(MapId mapId, Box2Rotated worldBounds, Box2 bounds)
     {
         _grids.Clear();
-        _maps.FindGridsIntersecting(mapId, bounds, ref _grids);
+        _maps.FindGridsIntersecting(mapId, bounds.Enlarged(2f), ref _grids);
         foreach (var grid in _grids)
         {
             if (!_entities.TryGetComponent(grid.Owner, out GasTileOverlayComponent? gas))
                 continue;
 
             var matrix = _transforms.GetWorldMatrix(grid.Owner);
-            var local = _transforms.GetInvWorldMatrix(grid.Owner).TransformBox(worldBounds).Enlarged(2f);
             var tileSize = grid.Comp.TileSize;
+            var radius = tileSize * 1.2f;
+            var local = _transforms.GetInvWorldMatrix(grid.Owner).TransformBox(worldBounds).Enlarged(radius);
+            var view = bounds.Enlarged(radius);
             var chunkSpan = SharedGasTileOverlaySystem.ChunkSize * tileSize;
             foreach (var chunk in gas.Chunks.Values)
             {
@@ -153,7 +171,14 @@ public sealed partial class HeatHazeOverlay : Overlay
                         continue;
 
                     var center = chunkOrigin + (new Vector2(tiles.X, tiles.Y) + new Vector2(0.5f)) * tileSize;
-                    Add(Vector2.Transform(center, matrix), tileSize * 1.2f, heat);
+                    if (!local.Contains(center))
+                        continue;
+
+                    var position = Vector2.Transform(center, matrix);
+                    if (view.Contains(position))
+                        Add(position, radius, heat);
+                    if (_sources.Count >= MaxSources)
+                        return;
                 }
             }
         }
@@ -173,10 +198,12 @@ public sealed partial class HeatHazeOverlay : Overlay
 
     private void CollectThrusters(MapId mapId, Box2 bounds)
     {
-        var query = _entities.EntityQueryEnumerator<ThrusterComponent, AppearanceComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var appearance, out var xform))
+        foreach (var (uid, xform) in _effects.Thrusters(mapId))
         {
-            if (xform.MapID != mapId || _gyroscopes.Is(uid)
+            if (_sources.Count >= MaxSources)
+                break;
+
+            if (!_entities.TryGetComponent(uid, out AppearanceComponent? appearance)
                 || !_appearance.TryGetData<bool>(uid, ThrusterVisualState.State, out var on, appearance) || !on
                 || !_appearance.TryGetData<bool>(uid, ThrusterVisualState.Thrusting, out var thrusting, appearance) || !thrusting)
                 continue;
@@ -194,7 +221,7 @@ public sealed partial class HeatHazeOverlay : Overlay
     private void CollectReactors(MapId mapId, Box2 bounds)
     {
         var query = _entities.EntityQueryEnumerator<NuclearReactorComponent, AppearanceComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var appearance, out var xform))
+        while (_sources.Count < MaxSources && query.MoveNext(out var uid, out _, out var appearance, out var xform))
         {
             if (xform.MapID != mapId
                 || !_appearance.TryGetData<ReactorStatusLights>(uid, ReactorVisuals.Status, out var status, appearance))
@@ -219,7 +246,7 @@ public sealed partial class HeatHazeOverlay : Overlay
     private void CollectBurning(MapId mapId, Box2 bounds)
     {
         var query = _entities.EntityQueryEnumerator<FireVisualsComponent, AppearanceComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out _, out var appearance, out var xform))
+        while (_sources.Count < MaxSources && query.MoveNext(out var uid, out _, out var appearance, out var xform))
         {
             if (xform.MapID != mapId
                 || !_appearance.TryGetData<bool>(uid, FireVisuals.OnFire, out var onFire, appearance) || !onFire)
@@ -237,7 +264,7 @@ public sealed partial class HeatHazeOverlay : Overlay
     private void CollectExplosions(MapId mapId, Box2 bounds)
     {
         var query = _entities.EntityQueryEnumerator<ExplosionVisualsComponent, AppearanceComponent>();
-        while (query.MoveNext(out var uid, out var visuals, out var appearance))
+        while (_sources.Count < MaxSources && query.MoveNext(out var uid, out var visuals, out var appearance))
         {
             if (visuals.Epicenter.MapId != mapId
                 || !_appearance.TryGetData<int>(uid, ExplosionAppearanceData.Progress, out var progress, appearance))

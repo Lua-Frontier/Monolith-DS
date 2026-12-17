@@ -14,12 +14,22 @@
 
 - type: starType
   id: BlackHoleB
-  name: Тартар
+  name: Ральджин
   shader: BlackHoleB
   solarMass: 0.62
   visualScale: 2.1
   color: '#55AFFF'
   rotation: 0.226893 # 13 degrees
+  rings: StandardRings
+
+- type: starType
+  id: BlackHoleDebris
+  name: Тартар
+  shader: BlackHoleDebris
+  solarMass: 0.62
+  visualScale: 1.05
+  color: '#FF6A16'
+  rotation: 0.0349066 # 2 degrees
   rings: StandardRings
 
 - type: starType

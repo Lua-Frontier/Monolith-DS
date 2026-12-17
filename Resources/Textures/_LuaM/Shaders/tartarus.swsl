@@ -1,0 +1,347 @@
+// LuaCorp - This file is licensed under AGPLv3.
+// Copyright (c) 2026 LuaCorp Contributors. See AGPLv3.txt.
+
+uniform bool showRearCloud;
+
+// Inverse rotation keeps wrecks rigid as they orbit in the inclined plane.
+highp vec2 wreckRotate(highp vec2 point, highp float angle) {
+    highp vec2 axis = vec2(cos(angle), sin(angle));
+    return vec2(dot(point, axis), dot(point, vec2(-axis.y, axis.x)));
+}
+
+highp float hullBox(highp vec2 p, highp vec2 extent) {
+    highp vec2 q = abs(p) - extent;
+    return max(q.x, q.y);
+}
+
+// The same local frame drives the fractures, plate seams and lighting as a hull tumbles.
+highp float wreckChip(highp vec2 q, highp vec2 id) {
+    highp float taper = abs(q.y + q.x * id.x * 0.18) + q.x * 0.13;
+    highp float cut = abs(q.x + q.y * id.y * 0.55) - 0.64;
+    highp float chip = max(taper - (0.17 + 0.17 * abs(id.y)), cut);
+    chip = max(chip, abs(q.x - q.y) - 0.88);
+    highp float notch = abs(q.x - id.y * 0.38 + 0.42 * q.y) + 0.45 * q.y;
+    if (id.x > 0.44) {
+        return min(hullBox(q, vec2(0.73, 0.071)), hullBox(q + vec2(0.37, 0.09), vec2(0.14, 0.18)));
+    }
+    if (id.x < -0.29) {
+        return max(chip, abs(q.x + q.y * 1.18) - 0.51);
+    }
+    return max(chip, 0.035 - notch);
+}
+
+// Spar with a buckled diagonal web and a broken end. Vary rib length along its span.
+highp float wreckTruss(highp vec2 p, highp float seed) {
+    highp float bay = p.x * 8.0 + seed;
+    highp float width = 0.108 + 0.041 * sin(floor(bay) * 3.73 + seed);
+    highp float rib = max(abs(fract(bay) - 0.5) * 0.125 - 0.010, abs(p.y) - width);
+    highp float brace = abs((abs(fract(bay * 0.5) - 0.5) - 0.25) * 0.32 - p.y) - 0.010;
+    highp float beam = abs(abs(p.y) - 0.081) - 0.013;
+    highp float endCut = p.x + 0.35 * p.y - 0.70 - 0.12 * sin(p.y * 27.0 + seed);
+    return max(min(rib, min(brace, beam)), max(-0.49 - p.x, endCut));
+}
+
+// Return the distance to the torn hull and the distance to its solar cell banks.
+highp vec2 wreckHull(highp vec2 q, highp float kind, highp float seed) {
+    highp vec2 p = vec2(q.x, q.y + max(0.0, q.x - 0.23) * (0.19 + 0.18 * sin(seed)));
+    highp float frame = wreckTruss(p, seed);
+    highp float deck = hullBox(p, vec2(0.73, 0.033));
+    highp float pod = hullBox(q + vec2(0.32, 0.0), vec2(0.21, 0.16));
+    highp float torn = 0.032 * sin(q.y * 47.0 + seed) + 0.018 * sin(q.y * 91.0);
+    highp float panels = 1.0;
+    highp float hull = min(frame, pod);
+    if (kind > 0.80) {
+        // Sheared prow, with the two skins pulled apart at the fracture.
+        highp float nose = max(abs(q.y + 0.04) + 0.20 * q.x - 0.23, abs(q.x) - 0.69);
+        nose = max(nose, -q.x - 0.46 + 0.55 * q.y + torn);
+        highp float split = abs(q.y + 0.16 * q.x + 0.021 * sin(13.0 * q.x)) - 0.048;
+        hull = min(frame, max(nose, -split));
+    } else if (kind > 0.59) {
+        // A torn panel and its still-attached neighbour break at different heights.
+        highp vec2 wing = vec2(q.x + 0.21, abs(q.y) - 0.33);
+        highp float side = sign(q.y);
+        wing.x += max(wing.y, 0.0) * side * 0.17;
+        highp float panel = hullBox(wing, vec2(0.35, 0.19));
+        highp float section = floor(wing.x * 17.0);
+        highp float breakLine = 0.21 + 0.071 * side + 0.31 * wing.x * side;
+        breakLine += 0.041 * sin(section * 7.3 + seed) + 0.015 * sin(85.0 * wing.x + seed);
+        highp float breach = abs(wing.x - 0.19 * side + 0.24 * wing.y) - 0.33 * (wing.y - 0.042);
+        panels = max(panel, max(wing.y - breakLine, 0.013 - abs(wing.x)));
+        panels = max(panels, -breach);
+        highp float bracket = hullBox(vec2(wing.x, abs(q.y)), vec2(0.042, 0.39));
+        highp float mast = hullBox(q + vec2(0.55, 0.0), vec2(0.34, 0.019));
+        highp float hub = hullBox(q + vec2(0.22, 0.0), vec2(0.13, 0.155));
+        hull = min(min(frame, deck), min(bracket, min(mast, hub)));
+    } else if (kind < 0.15) {
+        highp float bay = abs(hullBox(q + vec2(0.06, 0.0), vec2(0.48, 0.26))) - 0.045;
+        bay = max(bay, min(q.x - 0.17 + torn, q.y + 0.11));
+        hull = min(hull, min(bay, deck));
+    } else if (kind < 0.33) {
+        highp vec2 ducts = vec2(q.x + 0.54, abs(q.y) - 0.135);
+        highp float engines = hullBox(ducts, vec2(0.25, 0.087));
+        engines = max(engines, -q.x - 0.71 + 0.39 * q.y + torn);
+        hull = min(hull, min(engines, deck));
+    } else {
+        highp float armour = hullBox(q - vec2(0.026, -0.07), vec2(0.45, 0.17));
+        armour = max(armour, q.x + 0.61 * q.y - 0.19 + torn);
+        highp float tower = hullBox(q + vec2(0.17, -0.16), vec2(0.067, 0.21));
+        highp float bridge = hullBox(q + vec2(0.23, -0.31), vec2(0.17, 0.046));
+        hull = min(hull, min(armour, min(tower, bridge)));
+    }
+    return vec2(min(hull, panels), panels);
+}
+
+highp vec3 wreckPlating(highp vec2 q, highp float seed, highp float panels, highp float aa) {
+    highp vec2 uv = q * vec2(6.0, 12.0);
+    uv.x += 0.37 * floor(uv.y);
+    highp vec2 plate = hash(floor(uv) + seed);
+    highp vec2 border = (0.5 - abs(fract(uv) - 0.5)) / vec2(6.0, 12.0);
+    highp float seam = 1.0 - smoothstep(0.002, 0.005 + aa, min(border.x, border.y));
+    highp float scoring = noise(q * vec2(12.0, 57.0) + seed);
+    highp float metal = (0.021 + 0.015 * plate.x + 0.011 * scoring) * (1.0 - 0.81 * seam);
+    highp vec3 paint = mix(vec3(0.46, 0.53, 0.67), diskOuterColor, 0.43 + 0.33 * plate.y);
+    highp vec3 surface = paint * max(metal, 0.001);
+    highp float bolt = 1.0 - smoothstep(0.002, 0.005 + aa, length(border - vec2(0.013)));
+    surface += diskOuterColor * (0.070 * bolt * (1.0 - smoothstep(0.003, 0.010, aa)));
+    if (panels < 0.0) {
+        highp vec2 cells = (q + vec2(0.21, 0.0)) * vec2(12.0, 23.0);
+        highp vec2 tile = abs(fract(cells) - 0.5);
+        highp float grid = smoothstep(0.40, 0.49, max(tile.x, tile.y)) * (1.0 - smoothstep(0.007, 0.022, aa));
+        highp float frame = 1.0 - smoothstep(0.005, 0.017 + aa, -panels);
+        highp float cell = hash(floor(cells) + seed).y;
+        highp vec3 glass = vec3(0.007, 0.009, 0.018) * (1.0 + 0.62 * cell);
+        glass += diskOuterColor * (0.012 + 0.009 * scoring) * smoothstep(0.14, 0.48, abs(q.y));
+        surface = mix(glass, surface + diskOuterColor * 0.048, max(grid * 0.49, frame));
+    }
+    return surface;
+}
+
+// One bounded object per cell. The cell ID travels with the whole belt.
+highp vec4 wreckLayer(highp vec2 disk, highp float t, highp float pitch,
+    highp float scale, highp float pixel, highp float seed, highp float density, bool detailed) {
+    highp vec2 orbit = vec2(disk.x, disk.y / pitch);
+    highp float distanceToOrbit = length(orbit);
+    highp float span = pixel * scale;
+    if (distanceToOrbit > effectRadius || span >= 0.66) {
+        return vec4(0.0);
+    }
+    highp vec2 grid = wreckRotate(orbit, t) * scale + seed;
+    highp vec2 cell = floor(grid);
+    highp vec2 id = hash(cell);
+    highp float pick = fract(dot(id, vec2(5.37, 9.83)));
+    if (pick > density) {
+        return vec4(0.0);
+    }
+    highp vec2 scatter = hash(cell + vec2(17.2, 6.8));
+    highp float size = 0.124 + 0.256 * abs(id.x);
+    // Thin out the belt by whole objects, using their invariant orbital radius.
+    highp vec2 center = vec2(0.5) + scatter * (0.475 - size);
+    highp float track = length(cell + center - seed) / scale;
+    highp float band = smoothstep(1.50, 2.45, track) * (1.0 - smoothstep(3.75, 4.93, track));
+    highp float reach = size / scale;
+    if (pick >= density * band || (track - reach) * pitch < 1.06 || track + reach > effectRadius) {
+        return vec4(0.0);
+    }
+    highp vec2 local = fract(grid) - center;
+    if (dot(local, local) > (size + span) * (size + span)) {
+        return vec4(0.0);
+    }
+    highp float spin = scatter.x * 3.14 + t * scatter.y * 1.8;
+    highp vec2 q = wreckRotate(local, spin) / size;
+    highp float aa = max(0.001, span / size * 0.78);
+    highp float shape = wreckChip(q, id);
+    highp float lit = 0.0;
+    highp vec3 metal = vec3(0.006, 0.002, 0.0015);
+    highp vec2 towards = wreckRotate(-orbit / distanceToOrbit, t + spin);
+    if (detailed && aa < 0.58) {
+        highp float kind = 0.5 + 0.5 * id.y;
+        highp float patternSeed = 13.0 * scatter.y;
+        highp vec2 hull = wreckHull(q, kind, patternSeed);
+        highp float lod = 1.0 - smoothstep(0.21, 0.58, aa);
+        shape = mix(shape, hull.x, lod);
+        highp float bevel = max(0.012, aa);
+        if (hull.x > -1.5 * bevel && hull.x < aa) {
+            highp float facing = wreckHull(q + towards * bevel, kind, patternSeed).x;
+            lit = smoothstep(0.0, bevel, facing - hull.x) * smoothstep(-1.5 * bevel, 0.0, hull.x) * lod;
+        }
+        // A short extrusion in hull space exposes a cut edge without moving the plates.
+        if (aa < 0.050 && shape < 0.090) {
+            highp float closeup = 1.0 - smoothstep(0.011, 0.050, aa);
+            if (shape > -aa) {
+                highp vec2 depth = vec2(0.012, 0.019) * closeup;
+                shape = min(shape, wreckHull(q + depth, kind, patternSeed).x);
+            }
+            if (shape < aa) {
+                highp vec3 plating = wreckPlating(q, patternSeed, hull.y, aa);
+                highp float side = smoothstep(-aa, aa, hull.x);
+                highp float glint = max(0.0, -dot(towards, vec2(0.51, 0.86)));
+                highp float facet = 0.55 + 0.45 * sin(59.0 * q.x + 17.0 * q.y);
+                highp vec3 cut = diskOuterColor * (0.003 + glint * (0.18 + 0.34 * facet));
+                metal = mix(metal, mix(plating, cut, side), closeup);
+                lit *= 1.0 - 0.75 * side;
+            }
+        }
+    } else if (!detailed && aa < 0.24) {
+        highp float bevel = max(0.04, aa);
+        highp float facing = wreckChip(q + towards * bevel, id);
+        lit = smoothstep(0.0, bevel, facing - shape) * smoothstep(-bevel, 0.0, shape) * 0.52 * (1.0 - smoothstep(0.15, 0.24, aa));
+    }
+    highp float mask = 1.0 - smoothstep(-aa, aa, shape);
+    metal += diskOuterColor * (0.003 * abs(id.y) + 0.76 * lit);
+    // Only the contour and subpixel fragments need fractional coverage.
+    highp float illumination = 1.0 - 0.72 * smoothstep(2.6, 4.86, track);
+    return vec4(metal * illumination, mask * (1.0 - smoothstep(0.70, 1.35, aa)));
+}
+
+// Four corners of one lattice face, evaluated together without texture lookups.
+highp vec4 gasHash(highp vec4 cells) {
+    highp vec4 h = fract(cells * 0.1031);
+    h *= h + 33.33;
+    return fract(h * (h + h));
+}
+
+highp float gasNoise(highp vec3 p) {
+    highp vec3 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    highp float cell = dot(floor(p), vec3(1.0, 57.0, 113.0));
+    highp vec4 face = cell + vec4(0.0, 1.0, 57.0, 58.0);
+    highp vec4 values = mix(gasHash(face), gasHash(face + 113.0), f.z);
+    highp vec2 row = mix(values.xy, values.zw, f.y);
+    return mix(row.x, row.y, f.x);
+}
+
+// Integrate front to back through an inclined volume. Rotate the sample positions
+// in the flattened cloud so knots move through depth as well as across the sky.
+highp vec4 tartarusCloud(highp vec2 disk, highp float time, highp float pixel, highp float tilt,
+    highp vec3 ember, highp vec3 smoke) {
+    highp float aspect = 0.49;
+    highp vec2 uv = vec2(disk.x, disk.y / aspect);
+    if (dot(uv, uv) >= effectRadius * effectRadius) {
+        return vec4(0.0);
+    }
+    highp float pitch = cos(tilt);
+    highp float depth = sin(tilt);
+    highp vec3 origin = vec3(uv.x, uv.y * pitch, uv.y * depth);
+    highp vec3 ray = vec3(0.0, -depth, pitch);
+    highp float angle = time * 0.58;
+    origin.xy = wreckRotate(origin.xy, angle);
+    ray.xy = wreckRotate(ray.xy, angle);
+    highp vec3 drift = vec3(sin(0.57 * time), cos(0.63 * time), sin(0.45 * time));
+    highp float fine = 1.0 - smoothstep(0.009, 0.027, pixel);
+    highp float closeDetail = 1.0 - smoothstep(0.002, 0.008, pixel);
+    highp float stride = effectRadius * 0.25;
+    highp vec3 light = vec3(0.0);
+    highp float transmission = 1.0;
+    // Six central samples. The outer two eighths contain only the faded fringe.
+    for (highp int i = 0; i < 6; i++) {
+        highp vec3 p = origin + ray * ((2.5 - float(i)) * stride);
+        highp float radius = length(p);
+        highp float envelope = (1.0 - smoothstep(2.94, effectRadius, radius)) *
+            (1.0 - smoothstep(1.85, 4.88, abs(p.z)));
+        if (envelope <= 0.0) {
+            continue;
+        }
+        highp vec3 base = p * 0.94 + vec3(3.2, 1.4, 6.7);
+        highp float mass = gasNoise(base);
+        highp vec3 folds = base.yzx * 2.56 + drift * 0.36 + mass * vec3(1.23, -1.12, 0.86);
+        highp float detail = gasNoise(folds);
+        highp float grain = gasNoise(folds.zxy * 2.74 + detail * 1.58 - drift * 0.51);
+        highp float cloud = mass * 0.55 + detail * 0.29 + grain * 0.16;
+        highp float wisp = 0.0;
+        if (fine > 0.0 && cloud > 0.36) {
+            highp vec3 frost = folds * 8.3 + grain * 2.0;
+            wisp = (gasNoise(frost) - 0.5) * fine;
+            if (closeDetail > 0.0) {
+                wisp += (gasNoise(frost.yzx * 3.28 + wisp * 1.3) - 0.5) * 0.46 * closeDetail;
+            }
+            cloud += wisp * 0.11;
+        }
+        highp float density = smoothstep(0.45, 0.76, cloud) * envelope;
+        if (density <= 0.0) {
+            continue;
+        }
+        highp float alpha = 1.0 - exp(-density * stride * 1.84);
+        // A denser pocket between this sample and the disk softens its illumination.
+        highp float inner = gasNoise(base - p * 0.12);
+        highp float shade = gasNoise(folds - p.yzx * 0.14);
+        highp float exposure = clamp(0.42 + (mass - inner) * 2.15 + (detail - shade) * 1.1
+            + wisp * 0.36 - 0.60 * density, 0.0, 1.0);
+        highp float flux = exp(-0.83 * max(radius - 1.0, 0.0));
+        highp float pulse = smoothstep(0.47, 0.99, sin(2.7 * time + dot(p, vec3(2.8, 1.4, 2.1))));
+        highp float storm = pulse * smoothstep(0.45, 0.88, detail) * smoothstep(0.48, 0.92, grain + wisp * 0.30);
+        highp vec3 gas = smoke * (0.06 + exposure * 0.42) + ember * flux * (0.06 + 3.85 * exposure * exposure);
+        gas += diskOuterColor * (0.34 + flux) * storm * 0.95;
+        gas += ember * (0.024 + 0.49 * flux) * smoothstep(0.33, 0.63, cloud) * (1.0 - density);
+        light += transmission * alpha * gas;
+        transmission *= 1.0 - alpha;
+    }
+    highp float opacity = 1.0 - transmission;
+    return vec4(light / max(0.0001, opacity), opacity);
+}
+
+highp vec4 tartarus(highp vec4 background, highp vec2 disk, highp float r, highp float pixel, highp float tilt) {
+    highp vec3 ember = zFromSrgb(vec4(starColor, 1.0)).rgb;
+    highp vec3 smoke = vec3(0.07421, 0.01764, 0.00802); // #4D2416
+    highp float time = TIME * rotationSpeed;
+    highp float edge = r - 1.0;
+    highp float extent = 1.0 - smoothstep(3.02, effectRadius, r);
+    highp vec2 dir = disk / max(0.001, r);
+    highp float crest = clamp(0.48 + 0.48 * dir.y + 0.19 * dir.x, 0.0, 1.0);
+    highp vec4 field = vec4(0.0);
+    if (showRearCloud && edge > -pixel) {
+        field = tartarusCloud(disk, time, pixel, tilt, ember, smoke);
+    }
+
+    // The hot inner edge belongs to the disk, independent of the distant clouds.
+    highp float outer = max(0.0, edge);
+    highp float bloom = exp(-outer * 3.1) * (0.065 + 0.935 * crest * crest);
+    highp vec3 crown = mix(ember, diskInnerColor, crest * crest * exp(-outer * 1.9));
+    field = compositeOver(field, vec4(crown * 1.84, bloom));
+    highp float rim = exp(-abs(edge) / max(0.034, pixel));
+    highp vec3 shadow = vec3(0.01298, 0.00402, 0.00274) + ember * (0.004 + 0.34 * r * r * r * r * crest * crest);
+    field = compositeOver(field, vec4(shadow, 1.0 - smoothstep(-pixel, pixel, edge)));
+    field.rgb += diskInnerColor * rim * (0.26 + 0.97 * crest) * smoothstep(-0.9, -0.1, disk.y);
+
+    // Low orbital bands. Vary their emission far more than their radius.
+    highp vec2 plane = vec2(disk.x, disk.y / sin(tilt));
+    highp float orbit = length(plane);
+    highp float nearDust = 0.0;
+    if (orbit > 0.96 && orbit < effectRadius) {
+        highp vec2 along = wreckRotate(plane / orbit, time);
+        highp float broad = fbm(along * 2.25 + vec2(orbit * 1.75, orbit * 0.65));
+        highp float grain = noise(along * 4.6 + vec2(orbit * 8.5, orbit * 1.8) + broad * 0.16);
+        highp float threads = 0.0;
+        highp float detail = 1.0 - smoothstep(0.004, 0.020, pixel);
+        if (detail > 0.0) {
+            threads = noise(along * 7.1 + vec2(orbit * 32.0, orbit * 4.5) + grain * 0.21) * detail;
+        }
+        highp float radial = orbit + 0.052 * broad + 0.009 * grain;
+        highp float density = smoothstep(1.02, 1.57, radial) * (1.0 - smoothstep(2.55, 5.08, radial));
+        highp float front = 1.0 - smoothstep(-0.66, 0.17, plane.y);
+        highp float visible = mix(smoothstep(0.97, 1.32, r), 1.0, front);
+        highp float hot = 1.0 - smoothstep(1.36, 3.7, radial);
+        highp float structure = 0.54 * broad + 0.29 * grain + 0.19 * threads;
+        highp vec3 plasma = mix(ember * 0.68, diskOuterColor, hot);
+        plasma = mix(plasma, diskInnerColor, hot * hot * 0.52);
+        highp float coverage = visible * density * clamp(0.90 + structure * 0.26, 0.0, 1.0);
+        highp float nearSide = front * (1.0 - smoothstep(0.50, 2.50, r));
+        plasma = mix(plasma, ember * 0.48, nearSide * 0.82);
+        plasma *= max(0.16, 0.94 + structure);
+        nearDust = (0.49 + 0.57 * structure) * density;
+        field = compositeOver(field, vec4(plasma, coverage));
+    }
+    highp float veil = smoothstep(0.24, 0.71, -disk.y) * (1.0 - smoothstep(0.97, 1.83, r));
+    highp vec3 ash = mix(smoke * 0.25, ember * 0.57, nearDust);
+    field.rgb = mix(field.rgb, ash, veil);
+    field.a *= extent;
+    field = compositeOver(background, field);
+    if (r > 1.06 && length(vec2(disk.x, disk.y / 0.56)) < effectRadius) {
+        highp vec4 grit = wreckLayer(disk, time * 0.61, 0.36, 10.1, pixel, 7.2, 0.26, false);
+        highp vec4 pieces = wreckLayer(disk, time * 0.45, 0.43, 4.12, pixel, 31.7, 0.37, true);
+        highp vec4 hulls = wreckLayer(disk, time * 0.27, 0.56, 0.94, pixel, 12.9, 0.46, true);
+        field = compositeOver(field, grit);
+        field = compositeOver(field, pieces);
+        field = compositeOver(field, hulls);
+    }
+    return field;
+}

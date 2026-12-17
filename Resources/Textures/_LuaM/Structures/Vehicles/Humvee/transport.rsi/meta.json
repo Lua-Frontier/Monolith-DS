@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from CMSS13 https://github.com/cmss13-devs/cmss13/pull/11308. Wheels taken from the cmss13 humvee prop https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehices/humvee_prop.dmi and animated by c_quarian (Monolith-DS). Wheels taken from the cmss13 humvee prop https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehices/humvee_prop.dmi and animated by c_quarian (Monolith-DS)",
+  "copyright": "Taken from CMSS13 https://github.com/cmss13-devs/cmss13/pull/11308. Wheels taken from the cmss13 humvee prop https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehices/humvee_prop.dmi and animated by c_quarian (Monolith-DS). Wheels taken from the cmss13 humvee prop https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehices/humvee_prop.dmi and animated by c_quarian (Monolith-DS). Chassis and cabin cover separated from humvee_base by c_quarian (discord).",
   "size": {
     "x": 96,
     "y": 96
@@ -9,6 +9,14 @@
   "states": [
     {
       "name": "humvee_base",
+      "directions": 4
+    },
+    {
+      "name": "humvee_chassis",
+      "directions": 4
+    },
+    {
+      "name": "humvee_cover",
       "directions": 4
     },
     {

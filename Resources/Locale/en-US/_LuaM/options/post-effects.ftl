@@ -32,3 +32,7 @@ ui-options-luam-hit-flash = Hit flash
 ui-options-luam-hit-flash-tooltip = When damaged, a creature briefly glows red instead of turning red. Walls and items flash the old way.
 ui-options-luam-shader-fire = Live fire
 ui-options-luam-shader-fire-tooltip = Burning tiles glow with flame from edge to edge with a soft rim, coloured by temperature, and neighbouring tiles merge into one blaze. Turn it off to bring back the old fire texture.
+ui-options-luam-contact-shadows = Object contact shadows
+ui-options-luam-contact-shadows-tooltip = Soft shadows beneath furniture, machinery and items on the floor.
+ui-options-luam-item-glow = Item glow
+ui-options-luam-item-glow-tooltip = Colored halos around luminous details on items and machinery. Works even when global glow is off.

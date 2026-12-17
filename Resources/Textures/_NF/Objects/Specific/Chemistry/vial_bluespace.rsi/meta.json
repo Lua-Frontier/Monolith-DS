@@ -1,21 +1,16 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Drawn by Ubaser, taken inspiration by /tg/'s vials, Edited by Dusty Lens",
+  "copyright": "Drawn by Ubaser, taken inspiration by /tg/'s vials, Edited by Dusty Lens. Bluespace animation by c_quarian (discord)",
   "size": {
     "x": 32,
     "y": 32
   },
+    "metaAtlas": false,
     "states": [
-        {
-            "name": "vialbluespace",
-            "delays": [
-                [
-                    0.1,
-                    0.1
-                ]
-            ]
-        },
+    {
+      "name": "vialbluespace"
+    },
     {
       "name": "inhand-left",
       "directions": 4
@@ -56,15 +51,9 @@
       "name": "inhand-right-fill-4",
       "directions": 4
     },
-        {
-            "name": "vialbluespace-1",
-            "delays": [
-                [
-                    0.1,
-                    0.1
-                ]
-            ]
-        },
+    {
+      "name": "vialbluespace-1"
+    },
     {
       "name": "vial-1-1"
     },
@@ -82,6 +71,12 @@
     },
     {
       "name": "vial-1-6"
+    },
+    {
+      "name": "vial-unlit",
+      "delays": [
+        [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07]
+      ]
     }
   ]
 }

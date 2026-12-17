@@ -8,6 +8,7 @@ using Content.Shared.Throwing;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
+using Stopwatch = System.Diagnostics.Stopwatch; // LuaM
 
 namespace Content.Server._LuaM.Stacks;
 
@@ -39,6 +40,11 @@ public sealed partial class StackMagnetSystem : EntitySystem
     private static readonly TimeSpan SettleDelay = TimeSpan.FromSeconds(0.5);
 
     private const int MaxPerTick = 64;
+
+    /// <summary>
+    /// Time the queue may take per tick. At least one stack is always worked off, so it never stalls.
+    /// </summary>
+    private const double MaxMsPerTick = 2; // LuaM
 
     /// <summary>
     /// Merges shown as a stack flying into the pile, per pile. The rest just merge.
@@ -146,19 +152,28 @@ public sealed partial class StackMagnetSystem : EntitySystem
         base.Update(frameTime);
 
         var now = _timing.CurTime;
-        var pulled = 0;
-        while (pulled < MaxPerTick && _queue.TryPeek(out var uid, out var time) && time <= now)
-        {
-            _queue.Dequeue();
+        // LuaM-start
+        if (!_queue.TryPeek(out _, out var first) || first > now)
+            return;
 
-            // Queued again later; this entry is outdated.
+        var start = Stopwatch.GetTimestamp();
+        for (var processed = 0; processed < MaxPerTick; processed++)
+        {
+            // Always make progress. Stale entries also consume the budget.
+            if (processed > 0 && Stopwatch.GetElapsedTime(start).TotalMilliseconds >= MaxMsPerTick)
+                break;
+
+            if (!_queue.TryPeek(out var uid, out var time) || time > now)
+                break;
+
+            _queue.Dequeue();
             if (!_due.TryGetValue(uid, out var due) || due != time)
                 continue;
 
             _due.Remove(uid);
             Pull(uid, now);
-            pulled++;
         }
+        // LuaM-end
     }
 
     /// <summary>
@@ -185,8 +200,8 @@ public sealed partial class StackMagnetSystem : EntitySystem
         _nearby.Clear();
         _lookup.GetEntitiesInRange(xform.Coordinates, Radius, _nearby, LookupFlags.Dynamic | LookupFlags.Sundries);
 
+        // LuaM-start
         _group.Clear();
-        _group.Add((uid, stack));
         foreach (var other in _nearby)
         {
             // Cheapest checks first: most neighbours are other kinds of stacks.
@@ -195,42 +210,67 @@ public sealed partial class StackMagnetSystem : EntitySystem
                 || _stack.GetAvailableSpace(other.Comp) <= 0
                 || !_xformQuery.TryComp(other, out var otherXform)
                 || otherXform.ParentUid != xform.ParentUid
-                || !CanPull(other, otherXform, now)
-                // Last, being a raycast: no pulling through walls, windows or closed doors.
-                || !_interaction.InRangeUnobstructed((uid, xform), (other.Owner, otherXform), Radius + 0.1f))
+                || !CanPull(other, otherXform, now))
                 continue;
 
             _group.Add(other);
         }
 
-        if (_group.Count < 2)
+        if (_group.Count == 0)
             return;
 
-        _group.Sort((a, b) => a.Comp.Count != b.Comp.Count
-            ? b.Comp.Count.CompareTo(a.Comp.Count)
-            : a.Owner.CompareTo(b.Owner));
+        _group.Sort(BiggestFirst);
+
+        // The piles before this index are bigger than this one and take from it; it takes from the rest itself.
+        // Only this stack is tried against its neighbours, never the neighbours against each other: every one of them
+        // gets its own turn in the queue, and a few hundred stacks that refuse to merge (produce with different genes)
+        // used to cost hundreds of thousands of comparisons per pull.
+        Entity<StackComponent> self = (uid, stack);
+        var split = 0;
+        while (split < _group.Count && BiggestFirst(_group[split], self) < 0)
+        {
+            split++;
+        }
 
         var animations = 0;
-        for (var d = _group.Count - 1; d > 0; d--)
+        for (var i = 0; i < split && stack.Count > 0; i++)
         {
-            var donor = _group[d];
-            for (var r = 0; r < d && donor.Comp.Count > 0; r++)
-            {
-                var recipient = _group[r];
-                if (recipient.Comp.Count <= 0 || _stack.GetAvailableSpace(recipient.Comp) <= 0)
-                    continue;
+            TryMerge(self, _group[i], ref animations);
+        }
 
-                var donorXform = _xformQuery.GetComponent(donor);
-                var from = donorXform.Coordinates;
-                var rotation = donorXform.LocalRotation;
-                if (!_stack.TryAdd(donor, recipient, donor.Comp, recipient.Comp))
-                    continue;
-
-                if (donor.Comp.Count <= 0 && animations++ < MaxAnimations)
-                    _storage.PlayPickupAnimation(donor, from, _xformQuery.GetComponent(recipient).Coordinates, rotation);
-            }
+        for (var i = _group.Count - 1; i >= split && stack.Count > 0 && _stack.GetAvailableSpace(stack) > 0; i--)
+        {
+            TryMerge(_group[i], self, ref animations);
         }
     }
+
+    private static int BiggestFirst(Entity<StackComponent> a, Entity<StackComponent> b)
+    {
+        return a.Comp.Count != b.Comp.Count
+            ? b.Comp.Count.CompareTo(a.Comp.Count)
+            : a.Owner.CompareTo(b.Owner);
+    }
+
+    private void TryMerge(Entity<StackComponent> donor, Entity<StackComponent> recipient, ref int animations)
+    {
+        // Reject incompatible stacks before looking up transforms and raycasting.
+        if (!_stack.CanMerge(donor, recipient))
+            return;
+
+        var donorXform = _xformQuery.GetComponent(donor);
+        var recipientXform = _xformQuery.GetComponent(recipient);
+        if (!_interaction.InRangeUnobstructed((donor.Owner, donorXform), (recipient.Owner, recipientXform), Radius + 0.1f))
+            return;
+
+        var from = donorXform.Coordinates;
+        var rotation = donorXform.LocalRotation;
+        if (!_stack.TryAdd(donor, recipient, donor.Comp, recipient.Comp))
+            return;
+
+        if (donor.Comp.Count <= 0 && animations++ < MaxAnimations)
+            _storage.PlayPickupAnimation(donor, from, recipientXform.Coordinates, rotation);
+    }
+    // LuaM-end
 
     private bool CanPull(Entity<StackComponent> ent, TransformComponent xform, TimeSpan now)
     {

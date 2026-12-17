@@ -1,5 +1,6 @@
 - type: reagent
   id: EZNutrient
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-e-z-nutrient
   group: Botanical
   desc: reagent-desc-e-z-nutrient
@@ -19,6 +20,7 @@
 
 - type: reagent
   id: Left4Zed
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-left4-zed
   group: Botanical
   desc: reagent-desc-left4-zed

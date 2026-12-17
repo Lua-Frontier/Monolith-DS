@@ -1,5 +1,6 @@
 - type: reagent
   id: WhitePhosphorus
+  puddleReflectivity: 0 # LuaM
   parent: BasePyrotechnic
   name: reagent-name-white-phosphorus
   desc: reagent-desc-white-phosphorus

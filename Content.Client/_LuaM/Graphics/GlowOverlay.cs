@@ -37,7 +37,7 @@ public sealed partial class GlowOverlay : Overlay
 
     private readonly SharedTransformSystem _transforms;
     private readonly SpriteSystem _sprites;
-    private readonly LuaMGyroscopeSystem _gyroscopes;
+    private readonly EffectSourcesSystem _effects;
     private readonly ShaderInstance _prefilter;
     private readonly ShaderInstance _downsample;
     private readonly ShaderInstance _upsample;
@@ -49,8 +49,23 @@ public sealed partial class GlowOverlay : Overlay
     private IRenderTexture? _mask;
     private Vector2i _levelsFor;
 
+    private readonly Action _drawPass;
+    private DrawingHandleScreen? _passScreen;
+    private ShaderInstance? _passShader;
+    private Vector2i _passSize;
+    private bool _streaks = true;
+
     public float Intensity = 1f;
-    public bool Streaks = true;
+    public bool Streaks
+    {
+        get => _streaks;
+        set
+        {
+            _streaks = value;
+            if (!value)
+                DisposeStreakTargets();
+        }
+    }
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => true;
@@ -58,9 +73,10 @@ public sealed partial class GlowOverlay : Overlay
     public GlowOverlay()
     {
         IoCManager.InjectDependencies(this);
+        _drawPass = DrawPass;
         _transforms = _entities.System<SharedTransformSystem>();
         _sprites = _entities.System<SpriteSystem>();
-        _gyroscopes = _entities.System<LuaMGyroscopeSystem>();
+        _effects = _entities.System<EffectSourcesSystem>();
         _prefilter = _prototypes.Index(PrefilterShader).InstanceUnique();
         _downsample = _prototypes.Index(DownsampleShader).InstanceUnique();
         _upsample = _prototypes.Index(UpsampleShader).InstanceUnique();
@@ -136,7 +152,6 @@ public sealed partial class GlowOverlay : Overlay
         var transforms = _transforms;
         var shader = _maskSource;
         var sprites = _sprites;
-        var gyroscopes = _gyroscopes;
         world.RenderInRenderTarget(mask, () =>
         {
             world.SetTransform(worldToMask);
@@ -146,10 +161,8 @@ public sealed partial class GlowOverlay : Overlay
             while (drawn < MaxMaskSources && query.MoveNext(out var uid, out var light, out var sprite, out var xform))
             {
                 // -- Пули светятся своим спрайтом; метровое пятно маски делало их толстыми
-                if (entities.HasComponent<ProjectileComponent>(uid))
-                    continue;
-
-                if (!light.Enabled || !sprite.Visible || sprite.ContainerOccluded || xform.MapID != mapId)
+                if (!light.Enabled || !sprite.Visible || sprite.ContainerOccluded || xform.MapID != mapId
+                    || entities.HasComponent<ProjectileComponent>(uid))
                     continue;
 
                 var position = transforms.GetWorldPosition(xform);
@@ -164,10 +177,12 @@ public sealed partial class GlowOverlay : Overlay
             }
 
             // -- Факелы двигателей: у них нет своего источника света, а без маски на светлом фоне они не светятся
-            var thrusters = entities.EntityQueryEnumerator<ThrusterComponent, SpriteComponent, TransformComponent>();
-            while (drawn < MaxMaskSources && thrusters.MoveNext(out var uid, out _, out var sprite, out var xform))
+            foreach (var (uid, xform) in _effects.Thrusters(mapId))
             {
-                if (xform.MapID != mapId || !sprite.Visible || gyroscopes.Is(uid)
+                if (drawn >= MaxMaskSources)
+                    break;
+
+                if (!entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.Visible || sprite.ContainerOccluded
                     || !sprites.LayerMapTryGet((uid, sprite), ThrusterVisualLayers.ThrustingUnshaded, out var plumeIndex, false)
                     || sprite[plumeIndex] is not SpriteComponent.Layer { Visible: true } plume)
                 {
@@ -178,7 +193,7 @@ public sealed partial class GlowOverlay : Overlay
                 if (!bounds.Contains(position))
                     continue;
 
-                var center = position + rotation.RotateVec(sprite.Offset + plume.Offset);
+                var center = position + rotation.RotateVec((sprite.Offset + plume.Offset) * sprite.Scale);
                 world.DrawTextureRect(Texture.White, Box2.CenteredAround(center, new Vector2(MaskSourceSize)), Color.White);
                 drawn++;
             }
@@ -190,10 +205,12 @@ public sealed partial class GlowOverlay : Overlay
 
     private Texture? DrawStreaks(DrawingHandleScreen screen)
     {
-        if (_levels.Count <= StreakLevel || _streakTargets[0] is not { } first || _streakTargets[1] is not { } second)
+        if (_levels.Count <= StreakLevel)
             return null;
 
         var source = _levels[StreakLevel];
+        var first = _streakTargets[0] ??= CreateStreakTarget(source.Size, 0);
+        var second = _streakTargets[1] ??= CreateStreakTarget(source.Size, 1);
         IRenderTexture read = source;
         IRenderTexture write = first;
         for (var i = 0; i < StreakSteps.Length; i++)
@@ -218,15 +235,24 @@ public sealed partial class GlowOverlay : Overlay
         return !_entities.TryGetComponent(args.MapUid, out MapComponent? map) || map.LightingEnabled;
     }
 
-    private static void Pass(DrawingHandleScreen screen, IRenderTexture target, ShaderInstance shader, bool clear)
+    // RenderInRenderTarget вызывает делегат синхронно. Один делегат на все проходы пирамиды.
+    private void Pass(DrawingHandleScreen screen, IRenderTexture target, ShaderInstance shader, bool clear)
     {
-        screen.RenderInRenderTarget(target, () =>
-        {
-            screen.SetTransform(Matrix3x2.Identity);
-            screen.UseShader(shader);
-            screen.DrawRect(UIBox2.FromDimensions(Vector2.Zero, target.Size), Color.White);
-            screen.UseShader(null);
-        }, clear ? Color.Black : (Color?) null);
+        _passScreen = screen;
+        _passShader = shader;
+        _passSize = target.Size;
+        screen.RenderInRenderTarget(target, _drawPass, clear ? Color.Black : (Color?) null);
+        _passScreen = null;
+        _passShader = null;
+    }
+
+    private void DrawPass()
+    {
+        var screen = _passScreen!;
+        screen.SetTransform(Matrix3x2.Identity);
+        screen.UseShader(_passShader);
+        screen.DrawRect(UIBox2.FromDimensions(Vector2.Zero, _passSize), Color.White);
+        screen.UseShader(null);
     }
 
     private void EnsureTargets(Vector2i viewportSize)
@@ -250,12 +276,22 @@ public sealed partial class GlowOverlay : Overlay
 
         _mask = _clyde.CreateRenderTarget(_levels[0].Size,
             new RenderTargetFormatParameters(RenderTargetColorFormat.R8), sampling, "luam-glow-mask");
+    }
 
-        if (_levels.Count <= StreakLevel)
-            return;
+    private IRenderTexture CreateStreakTarget(Vector2i size, int index)
+    {
+        return _clyde.CreateRenderTarget(size,
+            new RenderTargetFormatParameters(RenderTargetColorFormat.R11FG11FB10F),
+            new TextureSampleParameters { Filter = true }, $"luam-glow-streak-{index}");
+    }
 
+    private void DisposeStreakTargets()
+    {
         for (var i = 0; i < _streakTargets.Length; i++)
-            _streakTargets[i] = _clyde.CreateRenderTarget(_levels[StreakLevel].Size, format, sampling, $"luam-glow-streak-{i}");
+        {
+            _streakTargets[i]?.Dispose();
+            _streakTargets[i] = null;
+        }
     }
 
     private void DisposeTargets()
@@ -263,11 +299,7 @@ public sealed partial class GlowOverlay : Overlay
         foreach (var level in _levels)
             level.Dispose();
         _levels.Clear();
-        for (var i = 0; i < _streakTargets.Length; i++)
-        {
-            _streakTargets[i]?.Dispose();
-            _streakTargets[i] = null;
-        }
+        DisposeStreakTargets();
         _mask?.Dispose();
         _mask = null;
         _levelsFor = default;

@@ -12,7 +12,7 @@
   class:
   - Civilian
   - Medical
-  - Salvage
+  - Chemistry
   engine:
   - Plasma
 

@@ -7,19 +7,23 @@ uniform highp float liquidSpecularity;
 uniform bool isLiquidEmissive;
 uniform highp float liquidEmission;
 
-highp float getRiverMask(highp vec2 uv) {
-    if (riverFrequency <= 0.0 || riverThreshold <= 0.0) return 0.0;
+// LuaM-start
+// x: channel, y: light spill. Filter both banks so subpixel rivers
+// lose peak brightness as they widen, preserving their integrated coverage.
+highp vec2 getRiverMasks(highp float valley, highp float height, highp float texelSpan) {
+    if (riverFrequency <= 0.0 || riverThreshold <= 0.0 || liquidLevel <= 0.0)
+        return vec2(0.0);
 
-    highp vec2 warp = vec2(fbm(uv * 1.5), fbm(uv * 1.5 + vec2(4.3, 1.7))) * 0.2;
-    highp vec2 warpedUV = (uv + warp) * riverFrequency;
-
-    highp float n = fbm(warpedUV);
-    highp float lineVal = abs(sin(n * 3.1415926));
-
-    highp float river = smoothstep(riverThreshold, 0.0, lineVal);
-
-    return river;
+    highp float lowland = 1.0 - smoothstep(0.03, 0.24, height - liquidLevel);
+    highp float width = riverThreshold * lowland * 0.16;
+    highp float radius = width * 0.75 + 0.004;
+    highp vec2 scale = vec2(1.0, 0.27);
+    highp vec2 distanceToCenter = valley * scale;
+    highp vec2 blur = max(vec2(width * 0.25 + 0.004), scale * min(1.35 * texelSpan, 0.24));
+    return lowland * (smoothstep(-blur, blur, distanceToCenter + radius)
+                    - smoothstep(-blur, blur, distanceToCenter - radius));
 }
+// LuaM-end
 
 highp vec3 shadeLiquid(
     highp float liquidDepth,
@@ -45,12 +49,13 @@ highp vec3 shadeLiquid(
 
     litLiquid += specColor;
 
+    // LuaM-start: retain the liquid hue on the night side without a neon rim.
     if (isLiquidEmissive) {
-        highp float heatGlow = mix(1.5, 1.0, liquidDepth);
-        highp vec3 emission = baseCol * liquidEmission * heatGlow;
-        
-        litLiquid = max(litLiquid, emission);
+        highp vec3 molten = mix(liquidColor, liquidShallowColor, 0.68 - 0.48 * liquidDepth);
+        highp vec3 glow = mix(molten, vec3(1.0), 0.105) * liquidEmission;
+        litLiquid = litLiquid * 0.57 + glow * (1.22 - 0.32 * liquidDepth);
     }
+    // LuaM-end
 
     return litLiquid;
 }
