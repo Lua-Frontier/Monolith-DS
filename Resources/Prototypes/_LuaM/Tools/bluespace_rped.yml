@@ -9,6 +9,9 @@
     state: icon
   - type: Item
     sprite: _LuaM/Objects/Tools/phase_rped.rsi
+  - type: Tag
+    tags:
+    - SafetyDepositBlacklist
   - type: PartExchanger
     remoteRange: 6
     bypassPanel: true
