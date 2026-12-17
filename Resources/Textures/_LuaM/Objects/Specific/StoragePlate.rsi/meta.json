@@ -1,11 +1,12 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Sprite by almaz3200 (discord)",
+  "copyright": "Sprite by almaz3200 (discord). Bluespace animation by c_quarian (discord)",
   "size": {
     "x": 32,
     "y": 32
   },
+  "metaAtlas": false,
   "states": [
     {
       "name": "icon"
@@ -35,6 +36,12 @@
     {
       "name": "inhand-right",
       "directions": 4
+    },
+    {
+      "name": "plate-box-unlit",
+      "delays": [
+        [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07]
+      ]
     }
   ]
 }

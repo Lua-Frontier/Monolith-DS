@@ -73,7 +73,7 @@ public sealed partial class GridVehicleMoverSystem
             !_fixturesQuery.TryComp(uid, out var fixtures) ||
             !TryGetLocalBounds(fixtures, out var localBounds))
         {
-            return default;
+            return new Hull(null, default, grid, default, default, xform.MapID); // LuaM: отсутствие коллизий не меняет родителя
         }
 
         var (gridPos, gridRot) = _transform.GetWorldPositionRotation(grid);
@@ -251,7 +251,7 @@ public sealed partial class GridVehicleMoverSystem
         if (rule.SmashSound != null)
             _audio.PlayPvs(rule.SmashSound, coords);
 
-        PlayCollisionSound(uid);
+        PlayCollisionSound(uid, target, coords); // LuaM
     }
 
     private bool CanPush(GridVehicleMoverComponent mover, GridVehicleMoverComponent pushed)
@@ -303,8 +303,11 @@ public sealed partial class GridVehicleMoverSystem
             return;
 
         var normal = Vector2.Normalize(delta);
-        var velocity = GetLocalVelocity(mover, xform);
-        var closing = Vector2.Dot(velocity - GetLocalVelocity(struck.Comp, otherXform), normal);
+        // LuaM-start
+        var parentRot = _transform.GetWorldRotation(xform) - xform.LocalRotation;
+        var velocity = GetLocalVelocity(mover, xform, parentRot);
+        var closing = Vector2.Dot(velocity - GetLocalVelocity(struck.Comp, otherXform, parentRot), normal);
+        // LuaM-end
         if (closing <= 0.05f || !TryStartHit(mover, struck))
             return;
 
@@ -318,8 +321,8 @@ public sealed partial class GridVehicleMoverSystem
         var contact = xform.LocalPosition + heading.ToWorldVec() * sign * reach;
         var crashDirection = _transform.GetWorldRotation(uid).ToWorldVec() * sign;
 
-        struck.Comp.ImpactVelocity += impulse / otherMass;
-        mover.ImpactVelocity = velocity - impulse / mass;
+        struck.Comp.ImpactVelocity += parentRot.RotateVec(impulse / otherMass); // LuaM
+        mover.ImpactVelocity = parentRot.RotateVec(velocity - impulse / mass); // LuaM
         mover.CurrentSpeed = 0f;
         mover.DriftDegrees = 0f;
 
@@ -337,9 +340,8 @@ public sealed partial class GridVehicleMoverSystem
         damage.DamageDict["Structural"] = closing * mover.RamStructureDamage * heavier * _hardpoints.GetStructureDamageMultiplier(uid);
         _damageable.TryChangeDamage(struck, damage, true, origin: uid);
         DamageHull(uid, closing * mover.RamHullDamage / heavier, struck);
-        PlayCollisionSound(uid);
+        PlayCollisionSound(uid, struck.Owner); // LuaM
 
-        var parentRot = _transform.GetWorldRotation(xform) - xform.LocalRotation;
         var crash = new VehicleCrashEvent(closing, crashDirection);
         RaiseLocalEvent(uid, ref crash);
 
@@ -363,7 +365,7 @@ public sealed partial class GridVehicleMoverSystem
         var rotation = xform.LocalRotation;
 
         // LuaM-start
-        var delta = mover.ImpactVelocity * frameTime;
+        var delta = (-hull.GridRot).RotateVec(mover.ImpactVelocity) * frameTime;
         var turn = mover.ImpactSpinDegrees * frameTime;
         var steps = ProbeCount(mover, hull, delta.Length(), turn);
         for (var i = 0; i < steps; i++)
@@ -392,7 +394,7 @@ public sealed partial class GridVehicleMoverSystem
 
         if (position != xform.LocalPosition)
             _transform.SetLocalPositionNoLerp(uid, position, xform);
-        if (rotation != xform.LocalRotation)
+        if (xform.ParentUid == hull.Grid && rotation != xform.LocalRotation)
             _transform.SetLocalRotationNoLerp(uid, rotation, xform);
         // LuaM-end
 
@@ -408,10 +410,10 @@ public sealed partial class GridVehicleMoverSystem
         return true;
     }
 
-    private static Vector2 GetLocalVelocity(GridVehicleMoverComponent mover, TransformComponent xform)
+    private static Vector2 GetLocalVelocity(GridVehicleMoverComponent mover, TransformComponent xform, Angle parentRot) // LuaM
     {
         var heading = xform.LocalRotation - Angle.FromDegrees(mover.DriftDegrees);
-        return heading.ToWorldVec() * mover.CurrentSpeed + mover.ImpactVelocity;
+        return heading.ToWorldVec() * mover.CurrentSpeed + (-parentRot).RotateVec(mover.ImpactVelocity); // LuaM
     }
 
     private (float Mass, float Inertia, float Reach) GetBodyMetrics(EntityUid uid)
@@ -451,7 +453,7 @@ public sealed partial class GridVehicleMoverSystem
         }
 
         DamageHull(uid, speed * mover.RamHullDamage, target);
-        PlayCollisionSound(uid);
+        PlayCollisionSound(uid, target); // LuaM
 
         var crash = new VehicleCrashEvent(speed, _transform.GetWorldRotation(uid).ToWorldVec() * MathF.Sign(mover.CurrentSpeed));
         RaiseLocalEvent(uid, ref crash);
@@ -471,7 +473,7 @@ public sealed partial class GridVehicleMoverSystem
 
         QueueDel(target);
         DamageHull(uid, target.Comp.HullDamage * mover.CrushHullDamageScale, target);
-        PlayCollisionSound(uid, true);
+        PlayCollisionSound(uid, target.Owner, coords); // LuaM
     }
 
     private void HitMob(EntityUid uid, GridVehicleMoverComponent mover, EntityUid mob, Vector2 hullPos, Angle hullRot)
@@ -513,16 +515,20 @@ public sealed partial class GridVehicleMoverSystem
             _audio.PlayPvs(sound.MobCollisionSound, uid);
     }
 
+    // LuaM-start
     private bool TryStartHit(GridVehicleMoverComponent mover, EntityUid target)
+        => TryStartCooldown(mover.HitCooldowns, target, HitCooldown);
+
+    private bool TryStartCooldown(Dictionary<EntityUid, TimeSpan> cooldowns, EntityUid target, TimeSpan delay)
     {
         var now = _timing.CurTime;
-        if (mover.HitCooldowns.TryGetValue(target, out var until) && now < until)
+        if (cooldowns.TryGetValue(target, out var until) && now < until)
             return false;
 
-        if (mover.HitCooldowns.Count >= HitCooldownPruneCount)
+        if (cooldowns.Count >= HitCooldownPruneCount)
         {
             _expiredHits.Clear();
-            foreach (var (hit, end) in mover.HitCooldowns)
+            foreach (var (hit, end) in cooldowns)
             {
                 if (now >= end)
                     _expiredHits.Add(hit);
@@ -530,13 +536,14 @@ public sealed partial class GridVehicleMoverSystem
 
             foreach (var hit in _expiredHits)
             {
-                mover.HitCooldowns.Remove(hit);
+                cooldowns.Remove(hit);
             }
         }
 
-        mover.HitCooldowns[target] = now + HitCooldown;
+        cooldowns[target] = now + delay;
         return true;
     }
+    // LuaM-end
 
     private void DamageHull(EntityUid uid, float amount, EntityUid origin)
     {
@@ -548,18 +555,19 @@ public sealed partial class GridVehicleMoverSystem
         _damageable.TryChangeDamage(uid, hull, true, origin: origin);
     }
 
-    private void PlayCollisionSound(EntityUid uid, bool force = false)
+    // LuaM-start
+    private void PlayCollisionSound(EntityUid uid, EntityUid target, EntityCoordinates? position = null)
     {
-        if (_net.IsClient || !TryComp<VehicleSoundComponent>(uid, out var sound) || sound.CollisionSound == null)
+        if (_net.IsClient || !TryComp<VehicleSoundComponent>(uid, out var sound) || sound.CollisionSound == null ||
+            !TryStartCooldown(sound.CollisionSoundCooldowns, target, TimeSpan.FromSeconds(sound.CollisionSoundCooldown)))
             return;
 
-        var now = _timing.CurTime;
-        if (!force && now < sound.NextCollisionSound)
-            return;
-
-        sound.NextCollisionSound = now + TimeSpan.FromSeconds(sound.CollisionSoundCooldown);
-        _audio.PlayPvs(sound.CollisionSound, uid);
+        if (position is { } coords)
+            _audio.PlayPvs(sound.CollisionSound, coords);
+        else
+            _audio.PlayPvs(sound.CollisionSound, uid);
     }
+    // LuaM-end
 
     internal static bool TryGetLocalBounds(FixturesComponent fixtures, out Box2 bounds)
     {

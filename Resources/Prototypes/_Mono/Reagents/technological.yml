@@ -1,5 +1,6 @@
 - type: reagent
   id: NaniteFuel
+  puddleReflectivity: 0.9 # LuaM
   name: reagent-name-nanite-fuel
   desc: reagent-desc-nanite-fuel
   physicalDesc: reagent-physical-desc-oily

@@ -65,7 +65,7 @@
         Structural: 2500
         Blunt: 75
         Heat: 35
-        Pierce: 50
+        Piercing: 50 # LuaM
   - type: Sprite
     sprite: _Mono/Objects/SpaceArtillery/mini_rocket.rsi
     layers:

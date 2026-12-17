@@ -1,5 +1,6 @@
 using Content.Shared.Actions;
 using Content.Shared.Mobs.Components;
+using Robust.Shared.Network; // LuaM
 
 namespace Content.Shared.Mobs.Systems;
 
@@ -9,17 +10,19 @@ namespace Content.Shared.Mobs.Systems;
 public sealed partial class MobStateActionsSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private INetManager _net = default!; // LuaM
 
     /// <inheritdoc/>
     public override void Initialize()
     {
+        SubscribeLocalEvent<MobStateActionsComponent, ComponentShutdown>(OnShutdown); // LuaM
         SubscribeLocalEvent<MobStateActionsComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<MobStateComponent, ComponentInit>(OnMobStateComponentInit);
     }
 
     private void OnMobStateChanged(EntityUid uid, MobStateActionsComponent component, MobStateChangedEvent args)
     {
-        ComposeActions(uid, component, args.NewMobState);
+        ComposeActions(uid, component, args.NewMobState, args.OldMobState); // LuaM
     }
 
     private void OnMobStateComponentInit(EntityUid uid, MobStateComponent component, ComponentInit args)
@@ -33,25 +36,93 @@ public sealed partial class MobStateActionsSystem : EntitySystem
     /// <summary>
     /// Adds or removes actions from a mob based on mobstate.
     /// </summary>
-    private void ComposeActions(EntityUid uid, MobStateActionsComponent component, MobState newMobState)
+    // LuaM-start
+    private void ComposeActions(EntityUid uid, MobStateActionsComponent component, MobState newMobState,
+        MobState oldMobState = MobState.Invalid)
     {
-        if (!TryComp<ActionsComponent>(uid, out var action))
+        if (!TryComp<ActionsComponent>(uid, out var actions))
+        {
+            DeleteInactiveActions(uid, component);
             return;
+        }
 
+        // Keep only the body's own standard crit actions, and only while recovering.
+        var recovering = _net.IsServer && oldMobState == MobState.Critical && newMobState == MobState.Alive;
         foreach (var act in component.GrantedActions)
         {
+            if (recovering &&
+                TryComp<InstantActionComponent>(act, out var data) &&
+                data.AttachedEntity == uid && data.Container == uid &&
+                !data.Temporary && data.Charges == null && !EntityManager.IsQueuedForDeletion(act) &&
+                MetaData(act).EntityPrototype?.ID is { } id &&
+                id is "ActionCritSuccumb" or "ActionCritFakeDeath" or "ActionCritLastWords" &&
+                (component.InactiveCritActions ??= new()).TryAdd(id, act))
+            {
+                _actions.RemoveAction(uid, act, actions, data);
+                continue;
+            }
+
             Del(act);
         }
         component.GrantedActions.Clear();
 
-        if (!component.Actions.TryGetValue(newMobState, out var toGrant))
+        if (component.Actions.TryGetValue(newMobState, out var toGrant))
+        {
+            foreach (var id in toGrant)
+            {
+                EntityUid? act = newMobState == MobState.Critical ? TakeCritAction(uid, component, id) : null;
+                if (_actions.AddAction(uid, ref act, id, uid, actions))
+                    component.GrantedActions.Add(act.Value);
+            }
+        }
+
+        // Death and changes to the configured set must not leave unused actions behind.
+        if (newMobState != MobState.Alive)
+            DeleteInactiveActions(uid, component);
+    }
+
+    private EntityUid? TakeCritAction(EntityUid uid, MobStateActionsComponent component, string id)
+    {
+        if (component.InactiveCritActions == null || !component.InactiveCritActions.Remove(id, out var act) ||
+            !TryComp<InstantActionComponent>(act, out var data) || data.Container != uid ||
+            data.AttachedEntity != null || TerminatingOrDeleted(act) || EntityManager.IsQueuedForDeletion(act))
+            return null;
+
+        var prototype = MetaData(act).EntityPrototype;
+        if (prototype?.ID != id || !prototype.TryComp(out InstantActionComponent? defaults, Factory) ||
+            data.Temporary || data.Charges != null || defaults.Charges != null)
+        {
+            Del(act);
+            return null;
+        }
+
+        // AddAction dirties the component and reapplies StartDelay, including on the same tick.
+        data.Enabled = defaults.Enabled;
+        data.Toggled = defaults.Toggled;
+        data.UseDelay = defaults.UseDelay;
+        data.StartDelay = defaults.StartDelay;
+        data.Cooldown = null;
+        return act;
+    }
+
+    private void OnShutdown(Entity<MobStateActionsComponent> ent, ref ComponentShutdown args)
+    {
+        if (!TerminatingOrDeleted(ent.Owner))
+            DeleteInactiveActions(ent.Owner, ent.Comp);
+    }
+
+    private void DeleteInactiveActions(EntityUid uid, MobStateActionsComponent component)
+    {
+        if (component.InactiveCritActions is not { Count: > 0 } inactive)
             return;
 
-        foreach (var id in toGrant)
+        foreach (var act in inactive.Values)
         {
-            EntityUid? act = null;
-            if (_actions.AddAction(uid, ref act, id, uid, action))
-                component.GrantedActions.Add(act.Value);
+            if (TryComp<InstantActionComponent>(act, out var data) && data.Container == uid && data.AttachedEntity == null)
+                Del(act);
         }
+
+        inactive.Clear();
     }
+    // LuaM-end
 }

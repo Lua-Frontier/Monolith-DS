@@ -60,7 +60,6 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     private const float Clearance = PhysicsConstants.PolygonRadius * 0.75f;
     private const int MobPassMask = (int) CollisionGroup.MobMask;
     private const int MobPassLayer = (int) CollisionGroup.MobLayer;
-    private static readonly TimeSpan FloatCheckInterval = TimeSpan.FromSeconds(0.25);
     private const float LandingSpeed = 0.5f;
 
     private EntityQuery<FixturesComponent> _fixturesQuery;
@@ -127,27 +126,21 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        var now = _timing.CurTime;
         var query = EntityQueryEnumerator<GridVehicleMoverComponent, VehicleSeatsComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var mover, out var seats, out var xform))
         {
-            if (!_net.IsClient && now >= mover.NextFloatCheck)
-            {
-                mover.NextFloatCheck = now + FloatCheckInterval;
-                UpdateFloating((uid, mover, xform));
-            }
-
-            if (mover.Floating)
-                continue;
-
+            // LuaM-start
             if (_net.IsClient && (!_timing.InPrediction || seats.Driver == null || seats.Driver != _player.LocalEntity))
                 continue;
 
-            if (xform.GridUid is not { } grid || xform.ParentUid != grid)
-                continue;
-
-            if (_net.IsClient)
+            if (_net.IsClient && !mover.Floating)
                 ResetDriverLerp(uid, xform);
+
+            // При посадке и смене гравитации режим меняется до первого шага.
+            UpdateFloating((uid, mover, xform));
+            if (mover.Floating || xform.GridUid is not { } grid || xform.ParentUid != grid)
+                continue;
+            // LuaM-end
 
             var (throttle, steering, handbrake) = GetInput(uid, seats);
 
@@ -173,17 +166,38 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             var stepTime = frameTime / steps;
             var hull = GetHull(uid, grid, xform);
             var speedMultiplier = GetSpeedMultiplier(uid, mover);
+            // LuaM-start
             for (var i = 0; i < steps; i++)
             {
                 Step((uid, mover, xform), seats, hull, speedMultiplier, throttle, steering, handbrake, stepTime);
+                if (xform.ParentUid == hull.Grid)
+                    continue;
+
+                // GridTraversal может сменить родителя прямо внутри SetLocalPositionNoLerp.
+                // Следующая проба уже должна быть в системе координат нового грида.
+                if (xform.GridUid is not { } nextGrid || xform.ParentUid != nextGrid || IsFloating(uid, xform))
+                    break;
+
+                hull = GetHull(uid, nextGrid, xform);
             }
 
-            var hadImpact = AdvanceImpact(uid, mover, seats, hull, xform, frameTime);
-
-            if (_net.IsClient)
+            var hadImpact = xform.ParentUid == hull.Grid && AdvanceImpact(uid, mover, seats, hull, xform, frameTime);
+            if (xform.ParentUid != grid)
+            {
+                // На границе космоса передаём ход физике в том же тике.
+                // Стартовую позу старого грида нельзя подставлять в новый.
+                xform.ActivelyLerping = false;
+                UpdateFloating((uid, mover, xform));
+            }
+            else if (_net.IsClient)
+            {
                 LerpDriverPrediction(uid, xform, startPosition, startRotation);
+            }
+            // LuaM-end
 
             mover.IsMoving = MathF.Abs(mover.CurrentSpeed) > MinSpeed;
+            // LuaM — в Step отпускание газа и нажатие против хода тормозят до остановки.
+            mover.Braking = mover.IsMoving && throttle * mover.CurrentSpeed <= 0f;
             if (mover.IsMoving != wasMoving)
             {
                 var ev = new SpriteMoveEvent(mover.IsMoving);
@@ -202,13 +216,14 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         if (!xform.ActivelyLerping)
             return;
 
-        if (xform.PredictedLerp && _timing.IsFirstTimePredicted)
+        if (xform.PredictedLerp && xform.LerpParent == xform.ParentUid && _timing.IsFirstTimePredicted) // LuaM
         {
             var position = xform.NextPosition ?? xform.LocalPosition;
             var rotation = xform.NextRotation ?? xform.LocalRotation;
             xform.ActivelyLerping = false;
             _transform.SetLocalPositionNoLerp(uid, position, xform);
-            _transform.SetLocalRotationNoLerp(uid, rotation, xform);
+            if (xform.LerpParent == xform.ParentUid) // LuaM
+                _transform.SetLocalRotationNoLerp(uid, rotation, xform);
         }
 
         xform.ActivelyLerping = false;
@@ -338,7 +353,11 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
                 {
                     mover.AngularVelocityDegrees = 0f;
                     if (TryUnstick(uid, mover, seats, hull, ref position, rotation))
+                    {
                         _transform.SetLocalPositionNoLerp(uid, position, xform);
+                        if (xform.ParentUid != hull.Grid)
+                            return;
+                    }
                     break;
                 }
 
@@ -547,7 +566,11 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         var heading = _transform.GetWorldRotation(xform) - Angle.FromDegrees(mover.DriftDegrees);
         if (floating)
         {
-            _physics.SetLinearVelocity(uid, heading.ToWorldVec() * mover.CurrentSpeed, body: body);
+            // LuaM-start
+            // При смене родителя физика уже учла скорость точки на движущемся шаттле.
+            var velocity = body.LinearVelocity + heading.ToWorldVec() * mover.CurrentSpeed + mover.ImpactVelocity;
+            _physics.SetLinearVelocity(uid, velocity, body: body);
+            // LuaM-end
             mover.CurrentSpeed = 0f;
         }
         else
@@ -564,6 +587,13 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
         mover.AngularVelocityDegrees = 0f;
         mover.DriftDegrees = 0f;
+        // LuaM-start
+        // У корпуса фиксировано вращение. Остаток наземного удара при посадке не воспроизводим.
+        mover.ImpactVelocity = Vector2.Zero;
+        mover.ImpactSpinDegrees = 0f;
+        mover.HoverThrusting = false;
+        mover.Braking = false; // LuaM
+        // LuaM-end
         mover.Floating = floating;
         mover.IsMoving = MathF.Abs(mover.CurrentSpeed) > MinSpeed;
         _physics.SetAngularVelocity(uid, 0f, body: body);
@@ -589,6 +619,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             return;
 
         mover.CurrentSpeed = 0f;
+        mover.Braking = false; // LuaM
         mover.AngularVelocityDegrees = 0f;
         mover.DriftDegrees = 0f;
         Dirty(uid, mover);

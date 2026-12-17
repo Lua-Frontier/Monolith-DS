@@ -1,0 +1,28 @@
+// LuaCorp - This file is licensed under AGPLv3
+// Copyright (c) 2026 LuaCorp Contributors
+// See AGPLv3.txt for details.
+
+uniform sampler2D displacementMap;
+uniform highp float displacementSize;
+uniform highp vec4 displacementUV;
+varying highp vec2 displacementUVOut;
+
+void vertex() {
+    displacementUVOut = mix(displacementUV.xy, displacementUV.zw, tCoord2);
+}
+
+void fragment() {
+    highp vec4 map = texture2D(displacementMap, displacementUVOut);
+    highp vec2 offset = (map.rg * 255.0 - vec2(128.0)) * (displacementSize / 127.0);
+    COLOR = zTexture(UV + offset * TEXTURE_PIXEL_SIZE * vec2(1.0, -1.0));
+
+    // Blue marks the snout edge. Keep opaque details here, but extend the
+    // helmet under transparent pixels and light halos to cover the snout.
+    if (map.b > 0.5) {
+        highp vec4 original = zTexture(UV);
+        if (original.a >= 1.0)
+            COLOR = original;
+    }
+
+    COLOR.a *= map.a;
+}

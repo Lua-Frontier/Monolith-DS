@@ -21,10 +21,27 @@
   components:
   - type: Sprite
     sprite: _NF/Objects/Tanks/bluespace_air_tank.rsi
+    # LuaM-start
+    layers:
+    - state: icon
+    - state: tank-unlit
+      shader: unshaded
+    # LuaM-end
   - type: Item
     sprite: _NF/Objects/Tanks/bluespace_air_tank.rsi
   - type: Clothing
     sprite: _NF/Objects/Tanks/bluespace_air_tank.rsi
+    # LuaM-start
+    clothingVisuals:
+      back:
+      - state: equipped-BACKPACK
+      - state: equipped-BACKPACK-unlit
+        shader: unshaded
+      suitstorage:
+      - state: equipped-SUITSTORAGE
+      - state: equipped-SUITSTORAGE-unlit
+        shader: unshaded
+    # LuaM-end
   - type: GasTank
     outputPressure: 21.3
     air:
@@ -39,6 +56,12 @@
   components:
   - type: Sprite
     sprite: _NF/Objects/Tanks/bluespace_pocket_tank.rsi
+    # LuaM-start
+    layers:
+    - state: icon
+    - state: pocket-tank-unlit
+      shader: unshaded
+    # LuaM-end
   - type: Item
     sprite: _NF/Objects/Tanks/bluespace_pocket_tank.rsi
   - type: GasTank

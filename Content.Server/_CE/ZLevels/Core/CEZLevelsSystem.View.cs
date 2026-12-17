@@ -8,6 +8,7 @@ using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared._WG.Planets; // WOLFGATE(Planets)
 using Content.Shared.Actions;
+using Content.Shared._LuaM.Vehicles.Components; // LuaM
 using Content.Shared.IdentityManagement;
 using Content.Shared.Movement.Components;
 using Content.Shared.Popups;
@@ -79,6 +80,12 @@ public sealed partial class CEZLevelsSystem
 
     private float GetViewerZoom(EntityUid uid, EyeComponent srcEye)
     {
+        // LuaM-start
+        // У экипажа масштаб камеры уже включён в PvsScale основного глаза.
+        if (HasComp<VehicleOccupantComponent>(uid))
+            return 1f;
+        // LuaM-end
+
         var zoom = TryComp<ContentEyeComponent>(uid, out var contentEye)
             ? contentEye.TargetZoom
             : srcEye.Zoom;

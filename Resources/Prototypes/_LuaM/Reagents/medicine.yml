@@ -1,5 +1,6 @@
 - type: reagent
   id: Naltrexone
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-naltrexone
   group: Medicine
   desc: reagent-desc-naltrexone

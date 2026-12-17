@@ -12,21 +12,26 @@ void vertex() {
 void fragment() {
     // UV.x wraps once around the hull. UV2.x is signed distance in screen pixels.
     highp float d = UV2.x;
-    highp float detail = UV2.y;
+    highp float cellPixels = max(UV2.y, 0.001);
+    highp float perimeter = UV.y * cellPixels;
+    highp float detail = clamp((perimeter - 90.0) / 260.0, 0.0, 1.0);
     highp float sweep = pow(0.5 + 0.5 * cos(UV.x * 12.56637 - TIME * 1.35), 9.0) * detail;
     highp float rim = 1.0 - smoothstep(0.10, 1.15 + sweep * 0.45, abs(d));
     highp float halo = exp(-d * d * 0.22) * detail;
     highp float field = 0.0;
     if (d < 0.0 && detail > 0.0) {
         // Stagger rows by half a cell and keep the number of cells integral at the seam.
-        highp vec2 p = vec2(UV.x * UV.y, d * 0.1);
+        highp vec2 p = vec2(UV.x * UV.y, d / cellPixels);
         highp vec2 pitch = vec2(1.0, 1.73205);
         highp vec2 a = (fract(p / pitch) - 0.5) * pitch;
         highp vec2 b = (fract(p / pitch + 0.5) - 0.5) * pitch;
         highp vec2 cell = abs(dot(a, a) < dot(b, b) ? a : b);
         highp float hex = max(cell.x, dot(cell, vec2(0.5, 0.866025)));
-        highp float wire = smoothstep(0.39, 0.49, hex);
-        highp float fade = 1.0 - smoothstep(0.0, 1.5 + detail * 9.0, -d);
+        // Distance to the nearest wall in pixels. Keep a crisp stroke as the hull grows.
+        highp float wall = (0.5 - hex) * cellPixels;
+        highp float wire = (1.0 - smoothstep(0.08, 1.05, wall)) * smoothstep(3.0, 8.0, cellPixels);
+        highp float depth = min(1.15 * cellPixels, 0.05 * perimeter);
+        highp float fade = 1.0 - smoothstep(0.0, depth, -d);
         field = detail * fade * (0.12 + wire * (0.35 + sweep * 0.28));
     }
     highp float alpha = max(rim * 0.95, field + halo * (0.26 + sweep * 0.23));

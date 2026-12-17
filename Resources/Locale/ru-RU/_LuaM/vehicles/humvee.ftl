@@ -73,5 +73,8 @@ luam-vehicle-doors-unlocked = Двери разблокированы.
 luam-vehicle-doors-locked-cannot-enter = Двери заблокированы изнутри.
 luam-vehicle-examine-locked = Двери [color=yellow]заблокированы[/color].
 luam-vehicle-verb-eject = Высадить: { $target }
+luam-vehicle-trunk-open = Открыть багажник
+luam-vehicle-trunk-close = Закрыть багажник
+luam-vehicle-exit-blocked = Выход заблокирован. Вокруг машины нет свободного места.
 luam-vehicle-ejected-you = Вас высадили из { $vehicle }.
 luam-vehicle-ejected-other = { CAPITALIZE($target) } высажен.

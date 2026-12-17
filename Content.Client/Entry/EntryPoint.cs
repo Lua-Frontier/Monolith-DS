@@ -76,6 +76,7 @@ namespace Content.Client.Entry
         [Dependency] private IReplayLoadManager _replayLoad = default!;
         [Dependency] private ILogManager _logManager = default!;
         [Dependency] private DebugMonitorManager _debugMonitorManager = default!;
+        [Dependency] private Content.Client._LuaM.Graphics.BluespaceAtlas _bluespaceAtlas = default!; // LuaM
         [Dependency] private TitleWindowManager _titleWindowManager = default!;
         [Dependency] private IEntitySystemManager _entitySystemManager = default!;
         [Dependency] private CompanyManager _companyManager = default!; // Mono
@@ -156,11 +157,13 @@ namespace Content.Client.Entry
         {
             base.Shutdown();
             _titleWindowManager.Shutdown();
+            _bluespaceAtlas.Dispose(); // LuaM
         }
 
         public override void PostInit()
         {
             base.PostInit();
+            _bluespaceAtlas.Upload(); // LuaM
 
             _stylesheetManager.Initialize();
 

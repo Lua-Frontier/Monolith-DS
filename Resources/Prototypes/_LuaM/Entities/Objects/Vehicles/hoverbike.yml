@@ -61,23 +61,7 @@
     startDelay: 1
     exitDelay: 1
     volume: 0
-  - type: Storage
-    clickInsert: false
-    grid:
-    - 0,0,1,3
-    - 3,0,6,3
-    - 8,0,9,3
-    maxItemSize: Huge
-    blacklist:
-      components:
-      - HumanoidAppearance
-  - type: UserInterface
-    interfaces:
-      enum.StorageUiKey.Key:
-        type: StorageBoundUserInterface
-  - type: ContainerContainer
-    containers:
-      storagebase: !type:Container
+  # LuaM: багажник наследуется от LuaMVehicleBase.
   - type: SolutionContainerManager
     solutions:
       fuel:
@@ -192,14 +176,7 @@
   name: pirate hoverbike
   description: Yarr! Dis be me sovereign space shuttle. Now, whaur me rum?
   components:
-  - type: Storage
-    clickInsert: false
-    grid:
-    - 0,0,5,3
-    maxItemSize: Huge
-    blacklist:
-      components:
-      - HumanoidAppearance
+  # LuaM: багажник наследуется от LuaMVehicleBase.
   - type: Sprite
     drawdepth: Objects
     sprite: _NF/Objects/Vehicles/hoverbike.rsi
@@ -237,13 +214,7 @@
   name: syndicate hoverbike
   description: This thing screams style. And war crimes.
   components:
-  - type: Storage
-    clickInsert: false
-    grid:
-    - 0,0,8,4
-    blacklist:
-      components:
-      - HumanoidAppearance
+  # LuaM: багажник наследуется от LuaMVehicleBase.
   - type: Sprite
     drawdepth: Objects
     sprite: _NF/Objects/Vehicles/hoverbike.rsi

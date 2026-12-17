@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Performance; // LuaM
 using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
@@ -34,7 +35,7 @@ public sealed partial class TemperatureSystem : EntitySystem
 
     public float UpdateInterval = 1.0f;
 
-    private float _accumulatedFrametime;
+    private float _accumulatedFrametime = 1f - TickSpread.ExposureDelay; // LuaM
 
     public static readonly ProtoId<AlertCategoryPrototype> TemperatureAlertCategory = "Temperature";
 

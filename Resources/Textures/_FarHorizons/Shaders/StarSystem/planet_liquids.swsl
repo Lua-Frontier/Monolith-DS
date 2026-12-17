@@ -8,15 +8,20 @@ uniform bool isLiquidEmissive;
 uniform highp float liquidEmission;
 
 // LuaM-start
-// A low pass between two drainage basins forms a valley. Keep only
-// low-lying reaches, widening them where they meet the sea.
-highp float getRiverMask(highp float valley, highp float height) {
+// x: channel, y: light spill. Filter both banks so subpixel rivers
+// lose peak brightness as they widen, preserving their integrated coverage.
+highp vec2 getRiverMasks(highp float valley, highp float height, highp float texelSpan) {
     if (riverFrequency <= 0.0 || riverThreshold <= 0.0 || liquidLevel <= 0.0)
-        return 0.0;
+        return vec2(0.0);
 
     highp float lowland = 1.0 - smoothstep(0.03, 0.24, height - liquidLevel);
     highp float width = riverThreshold * lowland * 0.16;
-    return lowland * (1.0 - smoothstep(width * 0.5, width + 0.008, valley));
+    highp float radius = width * 0.75 + 0.004;
+    highp vec2 scale = vec2(1.0, 0.27);
+    highp vec2 distanceToCenter = valley * scale;
+    highp vec2 blur = max(vec2(width * 0.25 + 0.004), scale * min(1.35 * texelSpan, 0.24));
+    return lowland * (smoothstep(-blur, blur, distanceToCenter + radius)
+                    - smoothstep(-blur, blur, distanceToCenter - radius));
 }
 // LuaM-end
 

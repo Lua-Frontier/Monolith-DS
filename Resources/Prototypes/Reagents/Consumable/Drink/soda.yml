@@ -97,6 +97,7 @@
 
 - type: reagent
   id: IceCream
+  puddleReflectivity: 0.1 # LuaM
   name: reagent-name-ice-cream
   parent: BaseSoda
   desc: reagent-desc-ice-cream
@@ -157,6 +158,7 @@
 
 - type: reagent
   id: RootBeerFloat
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-root-beer-float
   parent: BaseSoda
   desc: reagent-desc-root-beer-float

@@ -72,11 +72,13 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private int _summaryOverflows;
     private static readonly string[] EnginePhases =
     [
-        "Server timers", "Server tasks", "Systems", "Events", "QueueDel", "ComponentCull", "Server state"
+        "Server CVars", "Server commands", "Server timers", "Server tasks", "Entity network dispatch", // LuaM
+        "Systems", "Events", "QueueDel", "ComponentCull", "Server PostEngine", "Server EUI", "Server votes", "Server state",
+        "Server encryption wait" // LuaM
     ];
     private static readonly string[] PvsPhases =
     [
-        "PVS sync", "PVS sessions", "PVS evict", "PVS prepare", "PVS visible", "PVS chunks",
+        "PVS sync", "PVS full", "PVS sessions", "PVS evict", "PVS prepare", "PVS visible", "PVS chunks",
         "PVS serialize", "PVS enqueue", "PVS send", "PVS finish", "PVS leave"
     ];
     private static readonly string[] PhysicsPhases =
@@ -220,7 +222,7 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     }
     // LuaM-end
 
-    private void ResetSummary()
+    private void ResetSummary(long? allocationBoundary = null) // LuaM
     {
         _summaryTotals.Clear();
         _summaryLone = _summaryParse = default; // LuaM
@@ -231,7 +233,7 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _summaryOverflows = 0; // LuaM
         _summaryMaxBusy = 0;
         _summaryOverBudget = 0;
-        _summaryAllocStart = GC.GetTotalAllocatedBytes();
+        _summaryAllocStart = allocationBoundary ?? GC.GetTotalAllocatedBytes(precise: true); // LuaM
         _missingChunkProbes = 0;
         _summaryPauseStart = GC.GetTotalPauseDuration();
         _summaryGen0 = GC.CollectionCount(0);
@@ -278,7 +280,11 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _sb.Append($", GC pause {pause.TotalMilliseconds:F0} ms gen0/1/2 +{GC.CollectionCount(0) - _summaryGen0}/+{GC.CollectionCount(1) - _summaryGen1}/+{GC.CollectionCount(2) - _summaryGen2}");
         _sb.Append($", heap {GC.GetTotalMemory(false) / (1024 * 1024)} MB, {EntityManager.EntityCount} entities, {_players.PlayerCount} players");
 
-        _sb.Append($", process alloc {(GC.GetTotalAllocatedBytes() - _summaryAllocStart) / (1024 * 1024)} MiB");
+        // LuaM-start
+        // Sample once per summary, never per tick. The approximate counter can stay flat across intervals.
+        var allocationBoundary = GC.GetTotalAllocatedBytes(precise: true);
+        _sb.Append($", process alloc {(allocationBoundary - _summaryAllocStart) / (1024 * 1024)} MiB");
+        // LuaM-end
         if (_missingChunkProbes > 0)
             _sb.Append($", locality misses {_missingChunkProbes}");
         // LuaM-start
@@ -309,7 +315,7 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         }
 
         Log.Info(_sb.ToString());
-        ResetSummary();
+        ResetSummary(allocationBoundary); // LuaM
     }
 
     // LuaM-start

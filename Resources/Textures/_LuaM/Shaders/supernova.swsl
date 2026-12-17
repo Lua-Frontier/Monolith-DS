@@ -22,6 +22,7 @@ uniform highp float parallaxFactor;
 uniform highp float solarRadiusFactor;
 uniform highp float effectRadius;
 uniform bool onScope;
+uniform highp float scopePixelWidth;
 uniform bool hasBackground;
 uniform sampler2D SCREEN_TEXTURE;
 uniform highp vec2 worldToScreenX;
@@ -44,22 +45,26 @@ void fragment() {
     highp vec2 offset = viewportMin + UV * viewportSize - center;
     highp vec2 p = offset / radius;
     highp float r = length(p);
-    highp float pixelWidth = 0.006;
-#ifdef FRAGMENT_SHADER
-#ifdef HAS_DFDX
-    pixelWidth = max(length(fwidth(p)), 0.001);
-#endif
-#endif
+    // Navigation draws a separate quad whose size is independent of the screen.
+    highp float pixelWidth = max(0.0001, viewportSize.y * SCREEN_PIXEL_SIZE.y / radius);
+    if (onScope && scopePixelWidth > 0.0) {
+        pixelWidth = scopePixelWidth;
+    }
+    highp float resolve = 1.0 - smoothstep(0.004, 0.016, pixelWidth);
 
     // One 36 s cycle shared by the world and navigation views. The star survives each pulse.
     highp float t = mod(TIME, 36.0);
     highp float charge = smoothstep(0.0, 4.0, t) * (1.0 - smoothstep(4.0, 5.3, t));
     highp float flash = smoothstep(4.0, 4.98, t) * (1.0 - smoothstep(4.98, 6.4, t));
     highp float launch = smoothstep(4.2, 5.15, t) * (1.0 - smoothstep(5.15, 7.3, t));
-    highp float ignition = novaBand(t - 5.19, 0.34);
+    highp float ignition = smoothstep(4.67, 5.04, t) * (1.0 - smoothstep(5.14, 5.76, t));
     highp float ejection = smoothstep(4.95, 5.58, t) * (1.0 - smoothstep(5.58, 7.65, t));
-    highp float core = 0.12;
-    // Gather a hot shell on the moving photosphere. Ease out of contact before accelerating.
+    // A small compression followed by one quick rebound. Only the photosphere and its limb move.
+    highp float rebound = smoothstep(4.83, 5.12, t);
+    highp float squeeze = smoothstep(4.23, 4.83, t) * (1.0 - rebound);
+    highp float expansion = rebound * (1.0 - smoothstep(5.12, 5.95, t));
+    highp float core = 0.12 * (1.0 - 0.035 * squeeze + 0.075 * expansion);
+    // Let the hot shell follow the limb until it detaches.
     highp float age = clamp((t - 5.0) / 15.0, 0.0, 1.0);
     highp float releasePhase = smoothstep(5.0, 5.95, t);
     highp float separation = age * (2.0 - age) * (1.0 - exp(-age * 26.0));
@@ -90,7 +95,11 @@ void fragment() {
     // Shredded gas at two smaller scales. Filter the finest wisps at scanner zoom.
     highp vec2 folds = fold * 17.0 + vec2(detail, eddy) * 1.4;
     highp float wispsFine = fbm(folds + drift);
-    highp float flecks = noise(folds * 5.3 + wispsFine * 1.7) * (1.0 - smoothstep(0.002, 0.007, pixelWidth));
+    highp float flecks = 0.0;
+    if (pixelWidth < 0.006 && !onScope) {
+        flecks = noise(folds * 5.3 + wispsFine * 1.7) * (1.0 - smoothstep(0.002, 0.006, pixelWidth));
+    }
+    wispsFine *= mix(0.28, 1.0, resolve);
     highp float dust = wispsFine + flecks * 0.33;
     highp float shell = gasRadius + eddy * 0.085 + detail * 0.052 + dust * 0.021;
     highp float ribs = novaBand(shell - 0.52, 0.086) + 0.56 * novaBand(shell - 0.335, 0.058);
@@ -106,44 +115,46 @@ void fragment() {
     highp float innerGas = (1.0 - smoothstep(0.17, 0.39, r)) * clamp(0.63 + 0.23 * eddy + 0.31 * detail + 0.13 * dust, 0.28, 0.91);
     highp float nebula = mix(clouds, 1.0, innerGas) * (1.0 - smoothstep(0.65, 0.90, r));
 
-    highp float roughness = noise(dir * 5.0 + drift) * 0.026 + detail * 0.019;
+    // Lift broad patches of the limb at slightly different times. The gas keeps its own orbit.
     highp float shock = smoothstep(0.0, 0.16, age);
-    highp float ripple = shock * (0.011 * detail + 0.005 * dust + 0.008 * eddy);
-    highp float delta = r - front - roughness * age - launch * lobe * 0.009 - ripple;
-    highp float width = max(pixelWidth * 0.74, 0.006 + 0.027 * age * age + 0.001 * launch);
-    // Thin leading edge with an uneven, wider layer of compressed gas on the inside.
-    highp float ridge = width * clamp(0.82 + detail * 0.69 + dust * 0.58, 0.43, 1.5);
-    highp float crest = novaBand(delta, ridge) * activeWave;
-    highp float trail = novaBand(delta + 0.063 * age, width + 0.075 * age) * activeWave;
-    // Both fronts continue outwards as the slower inner shock falls behind.
-    highp float lag = separation * (0.045 + 0.35 * separation);
-    highp float inner = delta + lag + ripple * 1.52;
-    highp float echoLife = shock * (1.0 - smoothstep(14.0, 21.0, t));
-    highp float echo = novaBand(inner, ridge * 0.92) * echoLife;
-    highp float compressed = novaBand(delta + width, width * 2.6) * activeWave
-        + novaBand(inner + width, width * 2.1) * echoLife;
-    highp float shadow = novaBand(delta - width * 1.9, width * 2.3) * activeWave
-        + novaBand(inner - width * 1.8, width * 2.0) * echoLife;
-    // The shock lights up a diffuse wake behind it, continuous with the outer nebula.
+    highp float knot = smoothstep(-0.45, 0.46, eddy + 0.65 * detail + 0.32 * dust + 0.29 * pocket);
+    highp float lift = smoothstep(4.93, 5.64, t + 0.36 * eddy + 0.22 * lobe);
+    highp float bulge = (0.046 * lobe + 0.021 * eddy) * shock;
+    highp float ripple = (detail * 0.014 + dust * 0.005 * resolve) * shock;
+    highp float delta = r - mix(core + 0.002, front, lift) - bulge - ripple
+        - launch * lift * (0.023 * eddy + 0.012 * detail);
+    highp float width = 0.0065 + 0.025 * age * age + 0.0015 * launch;
+    highp float ridge = max(pixelWidth * 0.91, width * (0.63 + 0.91 * knot));
+    highp float foam = clamp(0.54 + eddy * 0.45 + detail * 0.76 + dust * 0.58, 0.06, 1.0);
+    highp float material = smoothstep(0.12, 0.84, 0.50 * knot + 0.30 * gaps + 0.35 * nebula + 0.19 * lace);
+    highp float coverage = mix(0.85, 0.09 + 0.91 * material, shock);
+    highp float crest = novaBand(delta, ridge) * activeWave * coverage;
+    highp float trail = novaBand(delta + 0.055 * age, ridge + 0.079 * age) * activeWave * coverage;
+    highp float compressed = novaBand(delta + ridge, ridge * 2.5) * activeWave * coverage;
+    highp float shadow = novaBand(delta - ridge * 1.9, ridge * 2.4) * activeWave * coverage;
+
+    // Behind the front dense strands stay hot longer. No second radial crest.
+    highp float crossed = 1.0 - smoothstep(-ridge * 2.0, ridge, delta);
+    highp float persistence = clamp(0.51 * knot + 0.31 * gaps + 0.35 * clouds, 0.0, 1.0);
+    highp float cooling = smoothstep(10.0 + 7.0 * persistence, 18.0 + 12.0 * persistence, t);
+    highp float afterglow = crossed * shock * (1.0 - cooling);
+    highp float strands = clamp(1.38 * filaments + 0.53 * clouds * knot, 0.0, 1.0);
+    highp float echo = afterglow * strands * smoothstep(0.012, 0.116, -delta + 0.065 * eddy);
+    highp float illumination = novaBand(delta + 0.052, 0.103) * activeWave * coverage;
     highp float ash = 0.0;
     highp float wakeDensity = 0.0;
-    if (wake > 0.0 && r > 0.52) {
-        highp float cooling = smoothstep(15.0, 30.0, t);
-        highp float height = r - 0.68;
-        highp vec2 flow = gasPoint - gasDir * (0.32 * height + 0.14 * cooling);
+    if (wake > 0.0 && r > 0.52 && crossed > 0.0) {
+        highp vec2 flow = gasPoint - gasDir * (0.32 * (r - 0.68) + 0.10 * smoothstep(15.0, 30.0, t));
         highp float streak = fbm(flow * 6.5 + vec2(eddy, detail) * 0.37);
         wakeDensity = smoothstep(-0.49, 0.61, streak + 0.46 * lobe + 0.28 * detail + 0.22 * dust);
-        highp float limit = front + 0.10 * cooling + 0.08 * lobe + 0.06 * streak;
-        highp float spread = 1.0 - smoothstep(limit - 0.29, limit + 0.06, r);
-        highp float erosion = smoothstep(0.0, 0.78, wakeDensity + 0.28 - 0.52 * cooling);
-        ash = wake * spread * erosion * smoothstep(0.52, 0.77, r);
+        highp float erosion = smoothstep(0.0, 0.78, wakeDensity + 0.28 - 0.62 * cooling);
+        ash = wake * crossed * erosion * smoothstep(0.52, 0.77, r);
         ash *= 1.0 - smoothstep(0.78, effectRadius, r);
     }
-    highp float illumination = novaBand(delta + 0.075, 0.14) * activeWave;
 
     // Refract only the background under the moving pressure front.
     highp vec4 composite = vec4(0.0);
-    if (hasBackground && t >= 4.9 && trail > 0.001) {
+    if (!onScope && hasBackground && t >= 4.9 && trail > 0.001) {
         highp vec2 screenUv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
         highp vec2 axis = worldToScreenX * dir.x + worldToScreenY * dir.y;
         highp vec2 shift = axis / max(length(axis), 0.001) * SCREEN_PIXEL_SIZE * 3.5 * trail * releasePhase;
@@ -155,7 +166,6 @@ void fragment() {
     // Linear RGB. Ionized blue cavity surrounded by cooling ejecta.
     highp vec3 orange = vec3(1.0, 0.225, 0.004);
     highp vec3 gold = vec3(1.0, 0.63, 0.018);
-    highp vec3 lemon = vec3(1.0, 0.91, 0.32);
     highp float intensity = onScope ? 0.52 : 1.0;
     highp float lit = illumination * (0.47 + 0.53 * clouds);
     highp float zone = mix(gasRadius, shell, 0.51) + detail * 0.028 + dust * 0.022;
@@ -163,25 +173,23 @@ void fragment() {
     gas = mix(gas, vec3(0.95, 0.76, 0.51), smoothstep(0.315, 0.506, zone));
     gas = mix(gas, vec3(1.0, 0.32, 0.043), smoothstep(0.445, 0.63, zone));
     gas = mix(gas, vec3(0.71, 0.034, 0.018), smoothstep(0.55, 0.72, zone));
-    highp float foam = clamp(0.58 + eddy * 0.45 + detail * 0.76 + dust * 0.70, 0.06, 1.0);
-    highp float pressure = clamp(compressed * (0.32 + foam * 0.68), 0.0, 1.0);
-    // Sample the shell at the pixel, so the two shocks warm independently.
+    highp float pressure = compressed * (0.42 + foam * 0.58);
     highp float warmthAtRadius = smoothstep(0.28, 0.61, mix(r, zone, 0.73));
     highp vec3 ice = vec3(0.76, 0.93, 1.0);
     highp vec3 hot = mix(ice, vec3(1.0, 0.91, 0.57), warmthAtRadius);
     highp vec3 wakeColor = mix(vec3(0.065, 0.37, 1.0), orange, warmthAtRadius);
     highp vec3 edgeColor = mix(vec3(0.27, 0.69, 1.0), gold, warmthAtRadius);
-    gas *= 1.0 - 0.52 * min(shadow, 1.0) * shock;
-    gas = mix(gas, hot, clamp(0.24 * lit + 0.19 * filaments + pressure * 0.59, 0.0, 1.0));
+    // Make room for the flash in linear light and preserve the original cloud filigree.
+    highp float headroom = 1.0 - 0.79 * smoothstep(0.16, 0.75, dot(gas, vec3(0.213, 0.715, 0.072)) * nebula);
+    gas *= 1.0 - 0.39 * shadow * shock;
+    gas = mix(gas, hot, clamp(0.19 * filaments + headroom * (0.34 * lit + 0.43 * pressure), 0.0, 1.0));
+    gas = mix(gas, edgeColor, echo * 0.52 * headroom);
     highp vec3 embers = mix(vec3(0.31, 0.048, 0.085), vec3(1.0, 0.39, 0.15), wakeDensity * wake);
-    composite = compositeOver(composite, vec4(embers, 0.15 * ash * intensity));
-    highp float opacity = nebula * (0.68 + 0.21 * lit + 0.34 * pressure);
-    composite = compositeOver(composite, vec4(gas, clamp(opacity * intensity, 0.0, 1.0)));
-    highp float plasma = trail * foam * 0.48 + pressure * 0.37;
-    composite = compositeOver(composite, vec4(mix(wakeColor, edgeColor, pressure), min(1.0, plasma) * intensity));
-    highp float scattering = smoothstep(0.05, 0.59, nebula);
-    highp vec3 reflected = mix(mix(wakeColor, edgeColor, foam), hot, scattering * 0.82);
-    composite = compositeOver(composite, vec4(reflected, echo * intensity * (0.25 + 0.65 * foam)));
+    composite = compositeOver(composite, vec4(embers, 0.19 * ash * intensity));
+    highp float opacity = nebula * (0.68 + headroom * (0.22 * lit + 0.28 * pressure + 0.26 * echo));
+    composite = compositeOver(composite, vec4(gas, min(opacity * intensity, 1.0)));
+    highp float plasma = (trail * foam * 0.48 + pressure * 0.37 + echo * 0.14) * headroom;
+    composite = compositeOver(composite, vec4(mix(wakeColor, edgeColor, pressure), plasma * intensity));
 
     if (r < 0.54) {
         // Match the projected convection cells of main_sequence_star.
@@ -197,8 +205,9 @@ void fragment() {
         highp float outside = max(limb, 0.0);
         highp float rim = exp(-abs(limb + 0.0006) / (0.0027 + 0.002 * charge));
         // A continuous falloff lets the nebula show through the corona.
-        highp float halo = exp(-outside / (0.019 + 0.034 * flash)) * (1.0 - smoothstep(0.28, 0.54, r));
-        highp float aura = halo * (0.58 + 0.16 * charge);
+        highp float halo = exp(-outside / (0.019 + 0.034 * flash + 0.016 * charge * knot)) * (1.0 - smoothstep(0.28, 0.54, r));
+        highp float aura = halo * (0.58 + charge * (0.05 + 0.35 * knot));
+        aura *= 1.0 - 0.32 * ejection * lift;
         // Lift irregular patches of the corona into the wake, without radial spokes.
         highp float ejecta = 0.0;
         if (ejection > 0.0 && outside > 0.0 && delta < 0.006) {
@@ -206,12 +215,15 @@ void fragment() {
             highp vec2 curl = vec2(-dir.y, dir.x) * (eddy + detail * 0.32);
             highp float swirl = fbm(p * 12.0 + curl * 0.63 - drift * t * 0.26);
             highp float density = smoothstep(-0.15, 0.48, swirl + detail * 0.48 + dust * 0.21);
-            highp float breakup = 1.0 - smoothstep(5.72, 6.95, t + 0.85 * lobe + detail * 0.46);
-            ejecta = density * breakup * ejection * (1.0 - smoothstep(0.32, 1.0, h));
+            highp float breakup = 1.0 - smoothstep(5.68, 6.83, t + 0.92 * eddy + detail * 0.46);
+            ejecta = density * breakup * ejection * lift * (1.0 - smoothstep(0.60, 1.05, h));
         }
         highp vec3 corona = mix(vec3(0.032, 0.206, 0.70), vec3(0.18, 0.57, 1.0), 0.48 * halo + 0.52 * rim);
         corona = mix(corona, ice, clamp(rim * (0.72 + 0.28 * charge) + ejecta * 0.32, 0.0, 1.0));
-        composite = compositeOver(composite, vec4(corona, min(1.0, aura + 0.29 * ejecta + 0.54 * rim) * intensity));
+        // A tight white bloom fades through the irregular blue corona.
+        corona = mix(corona, vec3(1.0), ignition * halo);
+        aura = mix(aura, 1.0, ignition * halo * (0.50 + 0.32 * knot));
+        composite = compositeOver(composite, vec4(corona, min(1.0, aura + 0.59 * ejecta + 0.54 * rim) * intensity));
         // Use the prototype's sRGB hue for the quiet star, then add the flash in linear light.
         highp float plasmaHeat = convection * 0.48 + grain * 0.36 + cells * 0.10;
         highp float warmth = clamp(0.48 + plasmaHeat, 0.0, 1.0);
@@ -222,24 +234,24 @@ void fragment() {
         surface *= 0.92 + 0.17 * warmth;
         surface += bright * (0.11 * smoothstep(0.58, 0.88, warmth) + rim * 0.24);
         surface = zFromSrgb(vec4(clamp(surface, 0.0, 1.0), 1.0)).rgb;
-        surface = mix(surface, vec3(1.0), clamp(flash * 0.72 + charge * warmth * 0.34 + 0.22 * ignition, 0.0, 1.0));
+        highp float heating = charge * warmth * 0.31 + flash * (0.18 + 0.24 * warmth);
+        surface = mix(surface, vec3(0.52, 0.80, 1.0), heating);
+        highp float whiteout = ignition * (1.0 + (1.0 - ignition) * (0.55 * depth + 0.32 * warmth));
+        surface = mix(surface, vec3(1.0), whiteout);
         highp float feather = max(pixelWidth * 0.72, 0.0028);
         highp float disk = 1.0 - smoothstep(-feather, feather, limb);
-        composite = compositeOver(composite, vec4(surface, disk * (onScope ? 0.82 : 1.0)));
+        composite = compositeOver(composite, vec4(surface, disk * (onScope ? 0.82 + 0.16 * ignition : 1.0)));
     }
-    // The light flares without pulling the surrounding gas inward.
-    highp float glare = novaBand(p.y, 0.002 + 0.007 * flash) * novaBand(p.x, 0.51)
-        + 0.52 * novaBand(p.x, 0.002 + 0.003 * flash) * novaBand(p.y, 0.32);
-    glare += 0.32 * novaBand(p.y, 0.043) * novaBand(p.x, 0.30);
-    highp vec2 diagonal = vec2(p.x + p.y, p.x - p.y) * 0.707107;
-    glare += ignition * (0.62 * novaBand(min(abs(diagonal.x), abs(diagonal.y)), 0.006) * novaBand(r, 0.36)
-        + 0.64 * novaBand(r, 0.31));
-    glare *= 1.0 - smoothstep(0.62, 0.89, r);
-    composite = compositeOver(composite, vec4(ice, min(1.0, glare * (0.12 * charge + 0.85 * flash)) * intensity));
-    // The shock and its wake share the local temperature.
-    highp float flare = novaBand(delta, 0.004 + 0.002 * foam) + 0.52 * novaBand(delta + 0.009, 0.021);
-    composite = compositeOver(composite, vec4(hot, min(1.0, flare * (launch + ejection * 0.35)) * intensity));
-    // Draw the shell last so its ignition remains visible through the corona.
-    composite = compositeOver(composite, vec4(mix(mix(edgeColor, mix(ice, lemon, warmthAtRadius), foam), hot, max(scattering * 0.79, launch * 0.64)), crest * intensity * (0.28 + 0.72 * foam)));
+    // Scatter the flash into nearby gas without drawing rays across the disk.
+    highp float glow = novaBand(r - core, 0.075 + flash * 0.093) * (0.07 * charge + 0.20 * flash + 0.46 * ignition);
+    highp float outsideDisk = smoothstep(core - 0.025, core + 0.010, r);
+    glow *= 0.12 + 0.88 * outsideDisk;
+    highp float flare = novaBand(delta + ridge, 2.6 * ridge) * launch * (0.26 + 0.46 * knot) * outsideDisk;
+    highp vec3 flashColor = mix(ice, vec3(1.0), ignition * (1.0 - smoothstep(core, core + 0.10, r)));
+    composite = compositeOver(composite, vec4(flashColor, (glow + (1.0 - glow) * flare) * intensity * headroom));
+    highp vec3 leading = mix(edgeColor, hot, 0.37 + 0.41 * foam + 0.17 * launch);
+    leading = mix(leading, flashColor, ignition);
+    highp float edgeLight = crest * (0.55 + 0.45 * foam) * mix(0.49, 1.0, headroom);
+    composite = compositeOver(composite, vec4(leading, edgeLight * (onScope ? 0.74 : 1.0)));
     COLOR = composite;
 }

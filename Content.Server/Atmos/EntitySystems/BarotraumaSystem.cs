@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Performance; // LuaM
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.Components;
@@ -21,7 +22,7 @@ namespace Content.Server.Atmos.EntitySystems
         [Dependency] private InventorySystem _inventorySystem = default!;
 
         private const float UpdateTimer = 1f;
-        private float _timer;
+        private float _timer = UpdateTimer - TickSpread.ExposureDelay; // LuaM
 
         public override void Initialize()
         {

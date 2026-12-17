@@ -99,8 +99,15 @@ public sealed partial class SpeedStreaksOverlay : Overlay
         var frameTime = Math.Clamp(now - _lastDraw, 0f, 0.25f);
         _lastDraw = now;
 
-        _velocity = _player.LocalEntity is { } local ? _physics.GetMapLinearVelocity(local) : Vector2.Zero;
-        var target = Math.Clamp((_velocity.Length() - MinSpeed) / (FullSpeed - MinSpeed), 0f, 1f);
+        var velocity = _player.LocalEntity is { } local ? _physics.GetMapLinearVelocity(local) : Vector2.Zero;
+        var speed = velocity.Length();
+        // При резкой остановке сохраняем направление до конца затухания.
+        if (speed >= MinSpeed)
+            _velocity = velocity;
+        else if (_strength > 0f)
+            _velocity *= MathF.Max(0f, 1f - FadeRate * frameTime / _strength);
+
+        var target = Math.Clamp((speed - MinSpeed) / (FullSpeed - MinSpeed), 0f, 1f);
         _strength = target > _strength
             ? MathF.Min(target, _strength + FadeRate * frameTime)
             : MathF.Max(target, _strength - FadeRate * frameTime);

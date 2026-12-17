@@ -7,6 +7,8 @@ using Content.Shared._LuaM.Nebula;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Map;
+using Robust.Shared.Physics.Components; // LuaM
+using Robust.Shared.Physics.Systems; // LuaM
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -20,6 +22,7 @@ public sealed partial class ZoneParallaxSystem : EntitySystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedPhysicsSystem _physics = default!; // LuaM
 
     private const float BiomeFadeTime = 6f;
     private const float NebulaFadeSpeed = 0.3f;
@@ -35,10 +38,12 @@ public sealed partial class ZoneParallaxSystem : EntitySystem
     private float _nebulaGoal;
     private EntityUid? _map;
     private TimeSpan _nextCheck;
+    private GridParallaxTransition _transition; // LuaM
 
     public override void Initialize()
     {
         base.Initialize();
+        UpdatesAfter.Add(typeof(SharedEyeSystem)); // LuaM
         SubscribeLocalEvent<SpaceBiomeSwapMessage>(OnBiomeSwap);
     }
 
@@ -61,6 +66,7 @@ public sealed partial class ZoneParallaxSystem : EntitySystem
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
+        UpdateSkyOffset(frameTime); // LuaM
 
         if (_biomeTarget == null)
             return;
@@ -77,6 +83,47 @@ public sealed partial class ZoneParallaxSystem : EntitySystem
         Step(_biomes, _biomeTarget, 1f, frameTime / BiomeFadeTime);
         Step(_nebulae, _nebulaTarget, _nebulaGoal, frameTime * NebulaFadeSpeed);
     }
+
+    // LuaM-start
+    private void UpdateSkyOffset(float frameTime)
+    {
+        if (_player.LocalEntity is not { } player || !TryComp<EyeComponent>(player, out var eye) ||
+            eye.Eye != _eye.CurrentEye || !TryComp(eye.Target ?? player, out TransformComponent? transform))
+        {
+            _transition = default;
+            return;
+        }
+
+        var camera = _eye.CurrentEye.Position;
+        var target = eye.Target ?? player;
+        if (transform.GridUid is not { } grid || !TryComp(grid, out TransformComponent? deck) ||
+            deck.ParentUid != transform.MapUid)
+        {
+            _transition.Update(target, camera.MapId, null, default, default, frameTime);
+            return;
+        }
+
+        var local = Vector2.Transform(camera.Position, deck.InvLocalMatrix);
+        // При низком FPS за кадр может пройти несколько тиков обычного полёта.
+        var travel = TryComp<PhysicsComponent>(grid, out var body)
+            ? _physics.GetLinearVelocity(grid, local, body, deck).Length() *
+                MathF.Max(frameTime, (float) _timing.TickPeriod.TotalSeconds)
+            : 0f;
+        _transition.Update(target, camera.MapId, grid, deck.LocalMatrix, local, frameTime, travel);
+    }
+
+    public Vector2 GetSkyOffset(in OverlayDrawArgs args)
+        => args.Viewport.Eye == _eye.CurrentEye ? _transition.Offset : Vector2.Zero;
+
+    // Обе координаты сдвигаются одинаково, поэтому в шейдере вектор
+    // от глаза до пикселя для проверки видимости остаётся прежним.
+    public (Vector2 Min, Vector2 Center) GetSkyView(in OverlayDrawArgs args)
+    {
+        var offset = GetSkyOffset(args);
+        var center = args.Viewport.Eye?.Position.Position ?? args.WorldAABB.Center;
+        return (args.WorldAABB.BottomLeft - offset, center - offset);
+    }
+    // LuaM-end
 
     public bool TryGetBlend(EntityUid mapUid, out List<(string Id, float Alpha)> blend, out bool underlay)
     {

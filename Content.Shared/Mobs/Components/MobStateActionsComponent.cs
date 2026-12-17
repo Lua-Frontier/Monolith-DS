@@ -26,4 +26,8 @@ public sealed partial class MobStateActionsComponent : Component
     public Dictionary<MobState, List<string>> Actions = new();
 
     [DataField] public List<EntityUid> GrantedActions = new();
+
+    // LuaM-start
+    [DataField] internal Dictionary<string, EntityUid>? InactiveCritActions;
+    // LuaM-end
 }

@@ -13,7 +13,11 @@ namespace Content.Client.Radiation.Overlays
 {
     public sealed partial class RadiationPulseOverlay : Overlay
     {
-        private static readonly ProtoId<ShaderPrototype> RadiationShader = "Radiation";
+        /* LuaCorp - LuaM - Share the EMP wave with radiation pulses.
+        This code is licensed under AGPLv3. See AGPLv3.txt */
+        private static readonly ProtoId<ShaderPrototype> EmpShader = "Emp";
+        private static readonly Color PulseColor = Color.FromHex("#70FF4D");
+        // Конец изменённого кода
 
         [Dependency] private IEntityManager _entityManager = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
@@ -31,7 +35,10 @@ namespace Content.Client.Radiation.Overlays
         public RadiationPulseOverlay()
         {
             IoCManager.InjectDependencies(this);
-            _baseShader = _prototypeManager.Index<ShaderPrototype>(RadiationShader).Instance().Duplicate();
+            // LuaM-start
+            _baseShader = _prototypeManager.Index(EmpShader).InstanceUnique();
+            _baseShader.SetParameter("pulseColor", PulseColor);
+            // LuaM-end
         }
 
         protected override bool BeforeDraw(in OverlayDrawArgs args)
@@ -57,15 +64,13 @@ namespace Content.Client.Radiation.Overlays
                 // In other words, specifically NOT IViewportControl.WorldToScreen (which uses outer coordinates).
                 var tempCoords = viewport.WorldToLocal(instance.CurrentMapCoords.Position);
                 tempCoords.Y = viewport.Size.Y - tempCoords.Y;
-                shd?.SetParameter("renderScale", viewport.RenderScale);
+                shd?.SetParameter("renderScale", viewport.RenderScale / (viewport.Eye?.Zoom ?? Vector2.One)); // LuaM
                 shd?.SetParameter("positionInput", tempCoords);
                 shd?.SetParameter("range", instance.Range);
                 var life = (_gameTiming.RealTime - instance.Start).TotalSeconds / instance.Duration;
                 shd?.SetParameter("life", (float)life);
 
-                // There's probably a very good reason not to do this.
-                // Oh well!
-                shd?.SetParameter("SCREEN_TEXTURE", viewport.RenderTarget.Texture);
+                shd?.SetParameter("SCREEN_TEXTURE", ScreenTexture); // LuaM
 
                 worldHandle.UseShader(shd);
                 worldHandle.DrawRect(Box2.CenteredAround(instance.CurrentMapCoords.Position, new Vector2(instance.Range, instance.Range) * 2f), Color.White);

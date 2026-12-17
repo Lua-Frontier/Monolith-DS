@@ -37,6 +37,7 @@
 
 - type: reagent
   id: BubbleTea
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-bubbletea
   parent: BaseDrink
   desc: reagent-desc-bubbletea

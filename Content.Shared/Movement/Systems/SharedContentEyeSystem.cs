@@ -126,8 +126,14 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
 
     public void ResetZoom(EntityUid uid, ContentEyeComponent? component = null)
     {
-        _eye.SetPvsScale(uid, 1);
         SetZoom(uid, DefaultZoom, eye: component);
+        // LuaM-start
+        // Сброс масштаба камеры не должен отключать активные модификаторы видимости.
+        if (Resolve(uid, ref component, false) && TryComp<EyeComponent>(uid, out var eye))
+            UpdatePvsScale(uid, component, eye);
+        else
+            _eye.SetPvsScale(uid, 1);
+        // LuaM-end
     }
 
     public void SetMaxZoom(EntityUid uid, Vector2 value, ContentEyeComponent? component = null)

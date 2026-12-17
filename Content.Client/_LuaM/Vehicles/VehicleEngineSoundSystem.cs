@@ -112,7 +112,7 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
 
             audio.Seen = true;
             var speed = MathF.Abs(mover.CurrentSpeed);
-            var target = mover.MaxSpeed > 0f ? Math.Clamp(speed / mover.MaxSpeed, 0f, 1f) : 0f;
+            var target = mover.EngineLoad; // LuaM
             audio.Rpm += (target - audio.Rpm) * Math.Clamp(frameTime * RpmSmoothing, 0f, 1f);
 
             UpdateLayer(uid, engine, audio, 0, engine.IdleSound, gain);

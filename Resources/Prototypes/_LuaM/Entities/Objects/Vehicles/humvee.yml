@@ -21,8 +21,22 @@
     drawdepth: OverMobs
     sprite: _LuaM/Structures/Vehicles/Humvee/humvee.rsi
     layers:
+    # LuaM-start
     - map: [ base ]
-      state: humvee_base
+      state: humvee_chassis
+    - map: [ cabin-cover ]
+      state: humvee_cover
+    - map: [ headlights ]
+      sprite: _LuaM/Structures/Vehicles/Humvee/humvee.rsi
+      state: headlights
+      shader: unshaded
+      visible: false
+    - map: [ taillights ]
+      sprite: _LuaM/Structures/Vehicles/Humvee/humvee.rsi
+      state: taillights
+      shader: unshaded
+      visible: false
+    # LuaM-end
     - map: [ damaged ]
       state: damaged_frame
       visible: false
@@ -91,34 +105,37 @@
       roof: !type:ContainerSlot
       front: !type:ContainerSlot
       wheel: !type:ContainerSlot
+  # LuaM-start
   - type: VehicleInterior
     sprite: _LuaM/Structures/Vehicles/Humvee/interior.rsi
     state: humvee
+    fadeLayers: [ cabin-cover, support ]
     seatOffsets:
       South:
-      - 6.5, -4.5
-      - -7.5, -4.5
-      - 6.5, 11.5
-      - -7.5, 11.5
-      - 0, 11
+      - 9.5, 2.5
+      - -10.5, 2.5
+      - 9.5, 19.5
+      - -10.5, 19.5
+      - -0.5, 10.5
       North:
-      - -6.5, 3.5
-      - 7.5, 3.5
-      - -6.5, -12.5
-      - 7.5, -12.5
-      - 0, 3.5
+      - -10.5, 3.5
+      - 9.5, 3.5
+      - -10.5, -13.5
+      - 9.5, -13.5
+      - -0.5, -4.5
       East:
-      - 6.5, 4.5
-      - 6.5, -9.5
-      - -9.5, 4.5
-      - -9.5, -9.5
-      - -4.5, 13
+      - 3.5, 7.5
+      - 2.5, -5.5
+      - -18.5, 7.5
+      - -19.5, -5.5
+      - -7.5, 2.5
       West:
-      - -6.5, 4.5
-      - -6.5, -9.5
-      - 9.5, 4.5
-      - 9.5, -9.5
-      - 5.5, 13
+      - -2.5, -5.5
+      - -3.5, 7.5
+      - 19.5, -5.5
+      - 18.5, 7.5
+      - 7.5, 2.5
+  # LuaM-end
 
 - type: entity
   parent: LuaMVehicleHumveeBase
@@ -198,27 +215,29 @@
   - type: VehicleInterior
     sprite: _LuaM/Structures/Vehicles/Humvee/interior.rsi
     state: medical
+    # LuaM-start
     seatOffsets:
       South:
-      - 6.5, -4.5
-      - -7.5, -4.5
-      - 6.5, 11.5
-      - -7.5, 11.5
+      - 9.5, 2.5
+      - -10.5, 2.5
+      - 9.5, 19.5
+      - -10.5, 19.5
       North:
-      - -6.5, 3.5
-      - 7.5, 3.5
-      - -6.5, -12.5
-      - 7.5, -12.5
+      - -10.5, 3.5
+      - 9.5, 3.5
+      - -10.5, -13.5
+      - 9.5, -13.5
       East:
-      - 6.5, 4.5
-      - 6.5, -9.5
-      - -9.5, 4.5
-      - -9.5, -9.5
+      - 3.5, 7.5
+      - 2.5, -5.5
+      - -18.5, 7.5
+      - -19.5, -5.5
       West:
-      - -6.5, 4.5
-      - -6.5, -9.5
-      - 9.5, 4.5
-      - 9.5, -9.5
+      - -2.5, -5.5
+      - -3.5, 7.5
+      - 19.5, -5.5
+      - 18.5, 7.5
+    # LuaM-end
 
 - type: entity
   parent: LuaMVehicleHumveeMedical
@@ -226,35 +245,19 @@
   name: humvee (transport)
   description: A transport humvee configured for passenger movement.
   components:
+  # LuaM-start
+  - type: Storage
+    grid:
+    - 0,0,15,7
+  # LuaM-end
   - type: Sprite
     sprite: _LuaM/Structures/Vehicles/Humvee/transport.rsi
   - type: VehicleInterior
     sprite: _LuaM/Structures/Vehicles/Humvee/interior.rsi
-    state: transport
-    seatOffsets:
-      South:
-      - 6.5, -4.5
-      - -7.5, -4.5
-      - 6.5, 11.5
-      - -7.5, 11.5
-      North:
-      - -6.5, 3.5
-      - 7.5, 3.5
-      - -6.5, -12.5
-      - 7.5, -12.5
-      East:
-      - 6.5, 4.5
-      - 6.5, -9.5
-      - -9.5, 4.5
-      - -9.5, -9.5
-      West:
-      - -6.5, 4.5
-      - -6.5, -9.5
-      - 9.5, 4.5
-      - 9.5, -9.5
+    state: transport # LuaM — позиции четырёх кресел наследуются от HumveeMedical.
 
 - type: entity
-  parent: LuaMVehicleHumveeBase
+  parent: LuaMVehicleHumvee # LuaM — общий кузов и салон
   id: LuaMVehicleHumveeARC
   name: humvee (ARC)
   description: A humvee configured as an armored reconnaissance carrier. It has to be deployed to use its cannon.

@@ -84,7 +84,7 @@
   - type: Sprite
     scale: 1, 1.1
   - type: Inventory
-    speciesId: reptilian
+    speciesId: ariral # LuaM
     femaleDisplacements:
       jumpsuit:
         sizeMaps:
@@ -102,10 +102,23 @@
             sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
             state: outerClothing
       head:
+        shaderOverride: HelmetDisplacement # LuaM
         sizeMaps:
           32:
             sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
             state: head
+      # LuaM-start
+      mask:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
+            state: head
+      balaclava:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
+            state: head
+      # LuaM-end
     displacements:
       jumpsuit:
         sizeMaps:
@@ -123,10 +136,23 @@
             sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
             state: outerClothing
       head:
+        shaderOverride: HelmetDisplacement # LuaM
         sizeMaps:
           32:
             sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
             state: head
+      # LuaM-start
+      mask:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
+            state: head
+      balaclava:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
+            state: head
+      # LuaM-end
 
 - type: entity
   save: false
@@ -139,7 +165,7 @@
   - type: Sprite
     scale: 1, 1.1
   - type: Inventory
-    speciesId: reptilian
+    speciesId: ariral # LuaM
     femaleDisplacements:
       jumpsuit:
         sizeMaps:
@@ -157,10 +183,23 @@
             sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
             state: outerClothing
       head:
+        shaderOverride: HelmetDisplacement # LuaM
         sizeMaps:
           32:
             sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
             state: head
+      # LuaM-start
+      mask:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
+            state: head
+      balaclava:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
+            state: head
+      # LuaM-end
     displacements:
       jumpsuit:
         sizeMaps:
@@ -178,7 +217,20 @@
             sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
             state: outerClothing
       head:
+        shaderOverride: HelmetDisplacement # LuaM
         sizeMaps:
           32:
             sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
             state: head
+      # LuaM-start
+      mask:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
+            state: head
+      balaclava:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Ariral/displacement.rsi
+            state: head
+      # LuaM-end

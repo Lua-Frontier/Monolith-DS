@@ -1,4 +1,5 @@
 ﻿using Content.Shared.Chat;
+using Content.Server._LuaM.Chat; // LuaM
 
 namespace Content.Server.Chat;
 
@@ -18,6 +19,8 @@ public sealed class ChatUser
     ///     <see cref="MsgDeleteChatMessagesBy"/>.
     /// </summary>
     public readonly HashSet<NetEntity> Entities = new();
+
+    public readonly SpeechSpamFilter SpeechFilter = new(); // LuaM
 
     public ChatUser(int key)
     {

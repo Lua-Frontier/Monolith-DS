@@ -8,6 +8,7 @@ using Content.Shared.Hands;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mind;
+using Content.Shared.Mobs.Components; // LuaM
 using Content.Shared.Rejuvenate;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
@@ -856,8 +857,15 @@ public abstract partial class SharedActionsSystem : EntitySystem
 
         performer.Comp ??= EnsureComp<ActionsComponent>(performer);
 
+        // LuaM-start
+        // Bulk grants (e.g. upgrades) must not enable stored crit actions while conscious.
+        TryComp<MobStateActionsComponent>(container.Owner, out var states);
         foreach (var actionId in container.Comp.Container.ContainedEntities)
         {
+            if (states?.InactiveCritActions?.ContainsValue(actionId) == true)
+                continue;
+            // LuaM-end
+
             if (TryGetActionData(actionId, out var action))
                 AddActionDirect(performer, actionId, performer.Comp, action);
         }

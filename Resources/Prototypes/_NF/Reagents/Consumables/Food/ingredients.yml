@@ -1,5 +1,6 @@
 - type: reagent
   id: CoffeeGrounds
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-coffeegrounds
   group: Foods
   desc: reagent-desc-coffeegrounds
@@ -17,6 +18,7 @@
 
 - type: reagent
   id: OilVegetable
+  puddleReflectivity: 0.9 # LuaM
   name: reagent-name-oil-vegetable
   group: Foods
   desc: reagent-desc-oil-vegetable
@@ -39,6 +41,7 @@
 
 - type: reagent
   id: Honey
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-honey
   group: Foods
   desc: reagent-desc-honey
@@ -66,6 +69,7 @@
 
 - type: reagent
   id: Everyspice
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-everyspice
   group: Foods
   desc: reagent-desc-everyspice

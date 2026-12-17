@@ -1623,10 +1623,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
                 _shieldPoints[i] = ScalePosition(new Vector2(point.X, -point.Y));
             }
 
-            if (_shieldPoints[count - 1] == _shieldPoints[0])
+            if (chain.Vertices[count - 1] == chain.Vertices[0])
                 count--;
             if (count >= 3)
-                DrawShieldEdge(handle, count, visuals);
+                DrawShieldEdge(handle, chain.Vertices.AsSpan(0, count), visuals);
             // LuaM-end
         }
     }
@@ -1638,17 +1638,21 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     private Vector2[] _shieldPoints = Array.Empty<Vector2>();
     private DrawVertexUV2DColor[] _shieldStrip = Array.Empty<DrawVertexUV2DColor>();
 
-    private void DrawShieldEdge(DrawingHandleScreen handle, int count, ShipShieldVisualsComponent visuals)
+    private void DrawShieldEdge(DrawingHandleScreen handle, ReadOnlySpan<Vector2> hull, ShipShieldVisualsComponent visuals)
     {
+        var count = hull.Length;
         _shieldPoints[count] = _shieldPoints[0];
         var perimeter = 0f;
         for (var i = 0; i < count; i++)
-            perimeter += Vector2.Distance(_shieldPoints[i], _shieldPoints[i + 1]);
-        if (perimeter < 1f)
+            perimeter += Vector2.Distance(hull[i], hull[(i + 1) % count]);
+        if (perimeter * MinimapScale < 1f)
             return;
 
-        var detail = Math.Clamp((perimeter - 90f) / 260f, 0f, 1f);
-        var cells = MathF.Max(6f, MathF.Round(perimeter / 10f));
+        // Keep both axes of the lattice in hull coordinates, with a whole number of cells at the seam.
+        const float cellMeters = 5f;
+        var cells = MathF.Max(6f, MathF.Round(perimeter / cellMeters));
+        var pitch = perimeter * MinimapScale / cells;
+        var inside = MathF.Max(4f, MathF.Min(1.15f * pitch, perimeter * MinimapScale * 0.05f));
         var color = visuals.ShieldColor * handle.Modulate;
         if (ShipShieldVisualsProgress.IsVisible(visuals))
         {
@@ -1665,13 +1669,12 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
             // The fixture is counterclockwise in world space, clockwise after the screen Y flip.
             var outward = new Vector2(-tangent.Y, tangent.X) / MathF.Max(0.001f, tangent.Length());
             if (i > 0)
-                distance += Vector2.Distance(previous, point);
+                distance += Vector2.Distance(hull[i - 1], hull[i % count]);
             var uv = new Vector2(distance / perimeter, cells);
-            var inside = 1.5f + detail * 9f;
             _shieldStrip[2 * i] = new DrawVertexUV2DColor(point - outward * inside, uv, color)
-                { UV2 = new Vector2(-inside, detail) };
+                { UV2 = new Vector2(-inside, pitch) };
             _shieldStrip[2 * i + 1] = new DrawVertexUV2DColor(point + outward * 4f, uv, color)
-                { UV2 = new Vector2(4f, detail) };
+                { UV2 = new Vector2(4f, pitch) };
         }
 
         _shieldEdgeShader ??= IoCManager.Resolve<IPrototypeManager>().Index(ShieldEdgeShader).Instance();

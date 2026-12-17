@@ -101,6 +101,7 @@ public sealed partial class GraphicsTab : Control
         var glow = Control.AddOptionCheckBox(LuaMCVars.GlowEnabled, GlowCheckBox);
         Control.AddOptionPercentSlider(LuaMCVars.GlowIntensity, GlowIntensitySlider, min: 0.1f, max: 1f);
         Control.AddOptionCheckBox(LuaMCVars.GlowStreaks, GlowStreaksCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.ItemGlow, ItemGlowCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.HeatHazeEnabled, HeatHazeCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.Shockwaves, ShockwavesCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.ProjectileTrails, ProjectileTrailsCheckBox);
@@ -110,6 +111,7 @@ public sealed partial class GraphicsTab : Control
         Control.AddOptionCheckBox(LuaMCVars.DustMotes, DustMotesCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.PuddleReflections, PuddleReflectionsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.EntityShadows, EntityShadowsCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.ContactShadows, ContactShadowsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.BloodEffects, BloodEffectsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.LaserEffects, LaserEffectsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.ThrusterEffects, ThrusterEffectsCheckBox);
