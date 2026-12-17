@@ -1,13 +1,22 @@
-using Content.Client._Shitmed.Xenonids.UI;
-using Content.Client.Administration.UI.CustomControls;
+// LuaM: surgery window rework - doll part picker + operation list with required tools, in the look of the shuttle console
+using System.Linq;
+using System.Numerics;
+using Content.Client._LuaM.Surgery;
+using Content.Client._LuaM.UserInterface.Hud;
+using Content.Client.Stylesheets;
 using Content.Shared._Shitmed.Medical.Surgery;
-using Content.Shared.Body.Components;
+using Content.Shared._Shitmed.Medical.Surgery.Steps;
 using Content.Shared.Body.Part;
+using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Prototypes;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
+using Robust.Client.Graphics;
 using Robust.Client.Player;
+using Robust.Client.ResourceManagement;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility;
 
 namespace Content.Client._Shitmed.Medical.Surgery;
 
@@ -16,23 +25,34 @@ public sealed partial class SurgeryBui : BoundUserInterface
 {
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IPlayerManager _player = default!;
+    [Dependency] private ILocalizationManager _loc = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IResourceCache _resources = default!;
 
     private readonly SurgerySystem _system;
+
     [ViewVariables]
-    private SurgeryWindow? _window;
+    private SurgeryOperationWindow? _window;
     private EntityUid? _part;
-    private bool _isBody;
-    private (EntityUid Ent, EntProtoId Proto)? _surgery;
-    private readonly List<EntProtoId> _previousSurgeries = new();
+    private EntProtoId? _expanded;
+    private Dictionary<NetEntity, List<EntProtoId>> _choices = new();
+    private readonly List<(Button Button, EntityUid Part)> _extraButtons = new();
+    private readonly List<EntityUid> _started = new();
+
+    private Font? _nameFont;
+    private Font? _monoFont;
+
     public SurgeryBui(EntityUid owner, Enum uiKey) : base(owner, uiKey) => _system = _entities.System<SurgerySystem>();
+
+    private Font NameFont => _nameFont ??= LobbyHudStyles.UiFont(_resources, 11, "Medium");
+    private Font MonoFont => _monoFont ??= LobbyHudStyles.MonoFont(_resources, 8);
 
     protected override void ReceiveMessage(BoundUserInterfaceMessage message)
     {
-        if (_window is null
-            || message is not SurgeryBuiRefreshMessage)
+        if (_window is null || message is not SurgeryBuiRefreshMessage)
             return;
 
-        RefreshUI();
+        RebuildOperations();
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
@@ -50,303 +70,500 @@ public sealed partial class SurgeryBui : BoundUserInterface
             _window?.Orphan();
     }
 
+    private bool CanOperate()
+    {
+        return _entities.TryGetComponent(_player.LocalEntity, out SurgeryTargetComponent? target) && target.CanOperate;
+    }
+
     private void Update(SurgeryBuiState state)
     {
-        if (!_entities.TryGetComponent(_player.LocalEntity, out SurgeryTargetComponent? surgeryTargetComp)
-            || !surgeryTargetComp.CanOperate)
+        if (!CanOperate())
             return;
+
+        _choices = state.Choices;
 
         if (_window == null)
         {
-            _window = new SurgeryWindow();
+            var patient = _entities.GetComponent<MetaDataComponent>(Owner).EntityName;
+            _window = new SurgeryOperationWindow();
             _window.OnClose += Close;
-            _window.Title = Loc.GetString("surgery-ui-window-title");
-
-            _window.PartsButton.OnPressed += _ =>
-            {
-                _part = null;
-                _isBody = false;
-                _surgery = null;
-                _previousSurgeries.Clear();
-                View(ViewType.Parts);
-            };
-
-            _window.SurgeriesButton.OnPressed += _ =>
-            {
-                _surgery = null;
-                _previousSurgeries.Clear();
-
-                if (!_entities.TryGetNetEntity(_part, out var netPart)
-                    || State is not SurgeryBuiState s
-                    || !s.Choices.TryGetValue(netPart.Value, out var surgeries))
-                    return;
-
-                OnPartPressed(netPart.Value, surgeries);
-            };
-
-            _window.StepsButton.OnPressed += _ =>
-            {
-                if (!_entities.TryGetNetEntity(_part, out var netPart)
-                    || _previousSurgeries.Count == 0)
-                    return;
-
-                var last = _previousSurgeries[^1];
-                _previousSurgeries.RemoveAt(_previousSurgeries.Count - 1);
-
-                if (_system.GetSingleton(last) is not { } previousId
-                    || !_entities.TryGetComponent(previousId, out SurgeryComponent? previous))
-                    return;
-
-                OnSurgeryPressed((previousId, previous), netPart.Value, last);
-            };
+            _window.Title = Loc.GetString("luam-surgery-ui-window-title-patient", ("patient", patient)).ToUpperInvariant();
+            _window.PatientName.Text = patient;
+            _window.PatientInfo.Text = PatientInfo().ToUpperInvariant();
+            _window.Doll.PartClicked += SelectPart;
+            _window.Doll.HoverChanged += _ => UpdatePartLabel();
         }
 
-        _window.Surgeries.RemoveAllChildren();
-        _window.Steps.RemoveAllChildren();
-        _window.Parts.RemoveAllChildren();
-        View(ViewType.Parts);
-
-        var oldSurgery = _surgery;
-        var oldPart = _part;
-        _part = null;
-        _surgery = null;
-
-        var options = new List<(NetEntity netEntity, EntityUid entity, string Name, BodyPartType? PartType)>();
-        foreach (var choice in state.Choices.Keys)
-            if (_entities.TryGetEntity(choice, out var ent))
-            {
-                if (_entities.TryGetComponent(ent, out BodyPartComponent? part))
-                    options.Add((choice, ent.Value, _entities.GetComponent<MetaDataComponent>(ent.Value).EntityName, part.PartType));
-                else if (_entities.TryGetComponent(ent, out BodyComponent? body))
-                    options.Add((choice, ent.Value, _entities.GetComponent<MetaDataComponent>(ent.Value).EntityName, null));
-            }
-
-        options.Sort((a, b) =>
+        var parts = new List<EntityUid>();
+        foreach (var netPart in _choices.Keys)
         {
-            int GetScore(BodyPartType? partType)
-            {
-                return partType switch
-                {
-                    BodyPartType.Head => 1,
-                    BodyPartType.Torso => 2,
-                    BodyPartType.Arm => 3,
-                    BodyPartType.Hand => 4,
-                    BodyPartType.Leg => 5,
-                    BodyPartType.Foot => 6,
-                    // BodyPartType.Tail => 7, No tails yet!
-                    BodyPartType.Other => 8,
-                    _ => 9
-                };
-            }
+            if (_entities.TryGetEntity(netPart, out var part) && _entities.HasComponent<BodyPartComponent>(part))
+                parts.Add(part.Value);
+        }
+        parts.Sort((a, b) => PartScore(a) - PartScore(b));
 
-            return GetScore(a.PartType) - GetScore(b.PartType);
-        });
-
-        foreach (var (netEntity, entity, partName, _) in options)
+        if (_part != null && !parts.Contains(_part.Value))
         {
-            //var netPart = _entities.GetNetEntity(part.Owner);
-            var surgeries = state.Choices[netEntity];
-            var partButton = new XenoChoiceControl();
-
-            partButton.Set(partName, null);
-            partButton.Button.OnPressed += _ => OnPartPressed(netEntity, surgeries);
-
-            _window.Parts.AddChild(partButton);
-
-            foreach (var surgeryId in surgeries)
-            {
-                if (_system.GetSingleton(surgeryId) is not { } surgery ||
-                    !_entities.TryGetComponent(surgery, out SurgeryComponent? surgeryComp))
-                    continue;
-
-                if (oldPart == entity && oldSurgery?.Proto == surgeryId)
-                    OnSurgeryPressed((surgery, surgeryComp), netEntity, surgeryId);
-            }
-
-            if (oldPart == entity && oldSurgery == null)
-                OnPartPressed(netEntity, surgeries);
+            _part = null;
+            _expanded = null;
         }
 
+        _window.Doll.Rebuild(Owner, parts);
+        _window.Doll.Selected = _part;
+
+        _window.ExtraParts.RemoveAllChildren();
+        _extraButtons.Clear();
+        foreach (var part in parts)
+        {
+            if (_window.Doll.HasZone(part))
+                continue;
+
+            var button = new Button
+            {
+                Text = (_window.Doll.ShortName(part) ?? PartName(part)).ToUpperInvariant(),
+                ToolTip = PartName(part),
+                ToggleMode = true,
+                Pressed = part == _part,
+                MinHeight = 22,
+                StyleClasses = { ConsoleStyles.StickToggle },
+            };
+            button.OnPressed += _ => SelectPart(part);
+            _window.ExtraParts.AddChild(button);
+            _extraButtons.Add((button, part));
+        }
+        _window.ExtraBox.Visible = _extraButtons.Count > 0;
+
+        UpdatePartLabel();
+        RebuildOperations();
 
         if (!_window.IsOpen)
             _window.OpenCentered();
     }
 
-    private void AddStep(EntProtoId stepId, NetEntity netPart, EntProtoId surgeryId)
+    private string PatientInfo()
     {
-        if (_window == null
-            || _system.GetSingleton(stepId) is not { } step)
-            return;
+        if (_entities.TryGetComponent(Owner, out HumanoidAppearanceComponent? humanoid)
+            && _prototypes.TryIndex(humanoid.Species, out var species))
+            return Loc.GetString("luam-surgery-ui-patient-species", ("species", Loc.GetString(species.Name)));
 
-        var stepName = new FormattedMessage();
-        stepName.AddText(_entities.GetComponent<MetaDataComponent>(step).EntityName);
-        var stepButton = new SurgeryStepButton { Step = step };
-        stepButton.Button.OnPressed += _ => SendMessage(new SurgeryStepChosenBuiMsg(netPart, surgeryId, stepId, _isBody));
-
-        _window.Steps.AddChild(stepButton);
+        return Loc.GetString("luam-surgery-ui-patient");
     }
 
-    private void OnSurgeryPressed(Entity<SurgeryComponent> surgery, NetEntity netPart, EntProtoId surgeryId)
+    private int PartScore(EntityUid part)
     {
-        if (_window == null)
-            return;
-
-        _part = _entities.GetEntity(netPart);
-        _isBody = _entities.HasComponent<BodyComponent>(_part);
-        _surgery = (surgery, surgeryId);
-
-        _window.Steps.RemoveAllChildren();
-
-        // This apparently does not consider if theres multiple surgery requirements in one surgery. Maybe thats fine.
-        if (surgery.Comp.Requirement is { } requirementId && _system.GetSingleton(requirementId) is { } requirement)
+        var comp = _entities.GetComponent<BodyPartComponent>(part);
+        return comp.PartType switch
         {
-            var label = new XenoChoiceControl();
-            label.Button.OnPressed += _ =>
-            {
-                _previousSurgeries.Add(surgeryId);
-
-                if (_entities.TryGetComponent(requirement, out SurgeryComponent? requirementComp))
-                    OnSurgeryPressed((requirement, requirementComp), netPart, requirementId);
-            };
-
-            var msg = new FormattedMessage();
-            var surgeryName = _entities.GetComponent<MetaDataComponent>(requirement).EntityName;
-            msg.AddMarkupOrThrow($"[bold]{Loc.GetString("surgery-ui-window-require")}: {surgeryName}[/bold]");
-            label.Set(msg, null);
-
-            _window.Steps.AddChild(label);
-            _window.Steps.AddChild(new HSeparator { Margin = new Thickness(0, 0, 0, 1) });
-        }
-        foreach (var stepId in surgery.Comp.Steps)
-            AddStep(stepId, netPart, surgeryId);
-
-        View(ViewType.Steps);
-        RefreshUI();
+            BodyPartType.Head => 1,
+            BodyPartType.Torso => 2,
+            BodyPartType.Arm => 3,
+            BodyPartType.Hand => 4,
+            BodyPartType.Leg => 5,
+            BodyPartType.Foot => 6,
+            BodyPartType.Tail => 7,
+            _ => 8,
+        } * 3 + (int) comp.Symmetry;
     }
 
-    private void OnPartPressed(NetEntity netPart, List<EntProtoId> surgeryIds)
+    private string PartName(EntityUid part) => _entities.GetComponent<MetaDataComponent>(part).EntityName;
+
+    private void SelectPart(EntityUid part)
     {
         if (_window == null)
             return;
 
-        _part = _entities.GetEntity(netPart);
-        _isBody = _entities.HasComponent<BodyComponent>(_part);
-        _window.Surgeries.RemoveAllChildren();
+        if (_part != part)
+            _expanded = null;
+
+        _part = part;
+        _window.Doll.Selected = part;
+        foreach (var (button, buttonPart) in _extraButtons)
+        {
+            button.Pressed = buttonPart == part;
+        }
+
+        UpdatePartLabel();
+        RebuildOperations();
+    }
+
+    private void UpdatePartLabel()
+    {
+        if (_window == null)
+            return;
+
+        var shown = _window.Doll.Hovered ?? _part;
+        _window.PartLabel.Text = (shown != null ? PartName(shown.Value) : Loc.GetString("luam-surgery-ui-doll-hint")).ToUpperInvariant();
+        _window.PartLabel.FontColorOverride = shown != null ? HudPalette.Fg : HudPalette.TextDim;
+    }
+
+    private (int Done, SurgeryProgress Progress) Progress(EntityUid part, Entity<SurgeryComponent> surgery)
+    {
+        var next = _system.GetNextStep(Owner, part, surgery);
+        if (next == null)
+            return (surgery.Comp.Steps.Count, SurgeryProgress.Finished);
+
+        if (next.Value.Surgery.Owner != surgery.Owner)
+            return (0, SurgeryProgress.None);
+
+        return (next.Value.Step, next.Value.Step > 0 ? SurgeryProgress.Started : SurgeryProgress.None);
+    }
+
+    private void UpdateStarted()
+    {
+        if (_window == null)
+            return;
+
+        _started.Clear();
+        foreach (var (netPart, surgeryIds) in _choices)
+        {
+            if (!_entities.TryGetEntity(netPart, out var part))
+                continue;
+
+            foreach (var surgeryId in surgeryIds)
+            {
+                if (_system.GetSingleton(surgeryId) is not { } surgery
+                    || !_entities.TryGetComponent(surgery, out SurgeryComponent? comp)
+                    || Progress(part.Value, (surgery, comp)).Progress != SurgeryProgress.Started)
+                    continue;
+
+                _started.Add(part.Value);
+                break;
+            }
+        }
+
+        _window.Doll.SetStarted(_started);
+    }
+
+    private void RebuildOperations()
+    {
+        if (_window == null)
+            return;
+
+        UpdateStarted();
+
+        var list = _window.Operations;
+        list.RemoveAllChildren();
+
+        if (_part is not { } part
+            || !_entities.TryGetNetEntity(part, out var netPart)
+            || !_choices.TryGetValue(netPart.Value, out var surgeryIds))
+        {
+            _window.OperationsHeader.Text = Loc.GetString("luam-surgery-ui-no-part").ToUpperInvariant();
+            _window.OperationsHeader.FontColorOverride = HudPalette.TextDim;
+            _window.AvailableLabel.Visible = false;
+            list.AddChild(Notice(Loc.GetString("luam-surgery-ui-pick-part")));
+            return;
+        }
+
+        _window.OperationsHeader.Text = PartName(part).ToUpperInvariant();
+        _window.OperationsHeader.FontColorOverride = null;
 
         var surgeries = new List<(Entity<SurgeryComponent> Ent, EntProtoId Id, string Name)>();
         foreach (var surgeryId in surgeryIds)
         {
-            if (_system.GetSingleton(surgeryId) is not { } surgery ||
-                !_entities.TryGetComponent(surgery, out SurgeryComponent? surgeryComp))
-            {
+            if (_system.GetSingleton(surgeryId) is not { } surgery
+                || !_entities.TryGetComponent(surgery, out SurgeryComponent? comp))
                 continue;
-            }
 
-            var name = _entities.GetComponent<MetaDataComponent>(surgery).EntityName;
-            surgeries.Add(((surgery, surgeryComp), surgeryId, name));
+            surgeries.Add(((surgery, comp), surgeryId, _entities.GetComponent<MetaDataComponent>(surgery).EntityName));
         }
 
         surgeries.Sort((a, b) =>
         {
             var priority = a.Ent.Comp.Priority.CompareTo(b.Ent.Comp.Priority);
-            if (priority != 0)
-                return priority;
-
-            return string.Compare(a.Name, b.Name, StringComparison.Ordinal);
+            return priority != 0 ? priority : string.Compare(a.Name, b.Name, StringComparison.Ordinal);
         });
+
+        _window.AvailableLabel.Visible = true;
+        _window.AvailableLabel.Text = Loc.GetString("luam-surgery-ui-available", ("count", surgeries.Count)).ToUpperInvariant();
+
+        if (surgeries.Count == 0)
+        {
+            list.AddChild(Notice(Loc.GetString("luam-surgery-ui-no-operations")));
+            return;
+        }
 
         foreach (var surgery in surgeries)
         {
-            var surgeryButton = new XenoChoiceControl();
-            surgeryButton.Set(surgery.Name, null);
+            var expanded = _expanded == surgery.Id;
+            var (done, progress) = Progress(part, surgery.Ent);
+            var accent = expanded
+                ? HudPalette.Fg
+                : progress switch
+                {
+                    SurgeryProgress.Finished => HudPalette.Good,
+                    SurgeryProgress.Started => HudPalette.Caution,
+                    _ => HudPalette.Offline,
+                };
 
-            surgeryButton.Button.OnPressed += _ => OnSurgeryPressed(surgery.Ent, netPart, surgery.Id);
-            _window.Surgeries.AddChild(surgeryButton);
+            var header = new ContainerButton
+            {
+                ToggleMode = true,
+                Pressed = expanded,
+                HorizontalExpand = true,
+                MinHeight = 32,
+                StyleClasses = { ConsoleStyles.Thin },
+            };
+            var headerBox = new BoxContainer
+            {
+                Orientation = BoxContainer.LayoutOrientation.Horizontal,
+                SeparationOverride = 8,
+                VerticalAlignment = Control.VAlignment.Center,
+            };
+            headerBox.AddChild(Lamp(accent, 14));
+            headerBox.AddChild(new Label
+            {
+                Text = surgery.Name,
+                FontOverride = NameFont,
+                FontColorOverride = expanded ? HudPalette.Cream : HudPalette.Text,
+                HorizontalExpand = true,
+                ClipText = true,
+                VAlign = Label.VAlignMode.Center,
+            });
+            headerBox.AddChild(new Label
+            {
+                Text = $"{done}/{surgery.Ent.Comp.Steps.Count}",
+                FontOverride = MonoFont,
+                FontColorOverride = progress == SurgeryProgress.None && !expanded ? HudPalette.TextDim : accent,
+                VAlign = Label.VAlignMode.Center,
+            });
+            headerBox.AddChild(ToolStrip(surgery.Ent.Comp.Steps));
+            header.AddChild(headerBox);
+
+            var id = surgery.Id;
+            header.OnPressed += _ =>
+            {
+                _expanded = _expanded == id ? (EntProtoId?) null : id;
+                RebuildOperations();
+            };
+            list.AddChild(header);
+
+            if (!expanded)
+                continue;
+
+            var body = new BoxContainer
+            {
+                Orientation = BoxContainer.LayoutOrientation.Vertical,
+                Margin = new Thickness(8, 1, 0, 6),
+            };
+            AddSurgerySteps(body, part, netPart.Value, surgery.Ent, surgery.Id, 0);
+            list.AddChild(body);
         }
-
-        RefreshUI();
-        View(ViewType.Surgeries);
     }
 
-    private void RefreshUI()
+    private Label Notice(string text)
     {
-        if (_window == null
-            || !_window.IsOpen
-            || _part == null
-            || !_entities.HasComponent<SurgeryComponent>(_surgery?.Ent)
-            || !_entities.TryGetComponent(_player.LocalEntity ?? EntityUid.Invalid, out SurgeryTargetComponent? surgeryComp)
-            || !surgeryComp.CanOperate)
-            return;
-
-        var next = _system.GetNextStep(Owner, _part.Value, _surgery.Value.Ent);
-        var i = 0;
-        foreach (var child in _window.Steps.Children)
+        return new Label
         {
-            if (child is not SurgeryStepButton stepButton)
+            Text = text,
+            FontOverride = NameFont,
+            FontColorOverride = HudPalette.TextDim,
+            Margin = new Thickness(6, 8),
+        };
+    }
+
+    private static PanelContainer Lamp(Color color, float height)
+    {
+        return new PanelContainer
+        {
+            SetSize = new Vector2(4, height),
+            VerticalAlignment = Control.VAlignment.Center,
+            PanelOverride = new StyleBoxFlat { BackgroundColor = color },
+        };
+    }
+
+    private void AddSurgerySteps(BoxContainer container, EntityUid part, NetEntity netPart, Entity<SurgeryComponent> surgery, EntProtoId surgeryId, int depth)
+    {
+        var next = _system.GetNextStep(Owner, part, surgery);
+
+        if (depth < 4
+            && surgery.Comp.Requirement is { } requirementId
+            && _system.GetSingleton(requirementId) is { } requirement
+            && _entities.TryGetComponent(requirement, out SurgeryComponent? requirementComp))
+        {
+            var requirementName = _entities.GetComponent<MetaDataComponent>(requirement).EntityName;
+            var requirementDone = _system.GetNextStep(Owner, part, requirement) == null;
+
+            var line = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+            line.AddChild(new SurgeryTimelineMarker());
+            if (!requirementDone)
+                line.AddChild(new HudShape { Status = HudStatus.Caution, SetSize = new Vector2(9, 9) });
+            line.AddChild(new Label
+            {
+                Text = (requirementDone
+                    ? Loc.GetString("luam-surgery-ui-requirement-done", ("surgery", requirementName))
+                    : Loc.GetString("luam-surgery-ui-requirement", ("surgery", requirementName))).ToUpperInvariant(),
+                FontOverride = MonoFont,
+                FontColorOverride = requirementDone ? HudPalette.Good : HudPalette.Caution,
+                ClipText = true,
+                HorizontalExpand = true,
+                Margin = new Thickness(0, 5),
+            });
+            container.AddChild(line);
+
+            if (!requirementDone)
+            {
+                var nested = new BoxContainer
+                {
+                    Orientation = BoxContainer.LayoutOrientation.Vertical,
+                    Margin = new Thickness(14, 0, 0, 2),
+                };
+                AddSurgerySteps(nested, part, netPart, (requirement, requirementComp), requirementId, depth + 1);
+                container.AddChild(nested);
+            }
+        }
+
+        var total = surgery.Comp.Steps.Count;
+        for (var i = 0; i < total; i++)
+        {
+            var stepId = surgery.Comp.Steps[i];
+            if (_system.GetSingleton(stepId) is not { } step)
                 continue;
 
             var status = StepStatus.Incomplete;
             if (next == null)
                 status = StepStatus.Complete;
-            else if (next.Value.Surgery.Owner != _surgery.Value.Ent)
+            else if (next.Value.Surgery.Owner != surgery.Owner)
                 status = StepStatus.Incomplete;
             else if (next.Value.Step == i)
                 status = StepStatus.Next;
             else if (i < next.Value.Step)
                 status = StepStatus.Complete;
 
-            stepButton.Button.Disabled = status != StepStatus.Next;
-
-            var stepName = new FormattedMessage();
-            stepName.AddText(_entities.GetComponent<MetaDataComponent>(stepButton.Step).EntityName);
-
-            if (status == StepStatus.Complete)
-                stepButton.Button.Modulate = Color.Green;
-            else
-            {
-                stepButton.Button.Modulate = Color.White;
-                if (_player.LocalEntity is { } player
-                    && status == StepStatus.Next
-                    && !_system.CanPerformStep(player, Owner, _part.Value, stepButton.Step, false, out var popup, out var reason, out _))
-                    stepButton.ToolTip = popup;
-            }
-
-            var texture = _entities.GetComponentOrNull<SpriteComponent>(stepButton.Step)?.Icon?.Default;
-            stepButton.Set(stepName, texture);
-            i++;
+            container.AddChild(StepRow(step, stepId, i + 1, total, status, part, netPart, surgeryId));
         }
     }
 
-    private void View(ViewType type)
+    private Control StepRow(EntityUid step, EntProtoId stepId, int number, int total, StepStatus status, EntityUid part, NetEntity netPart, EntProtoId surgeryId)
     {
-        if (_window == null)
-            return;
+        var (accent, text, border, background) = status switch
+        {
+            StepStatus.Complete => (HudPalette.Good, HudPalette.Good, StyleBoxLamp.Mix(HudPalette.Good, HudPalette.LineDim, 0.35f), HudPalette.Background),
+            StepStatus.Next => (HudPalette.Fg, HudPalette.Cream, StyleBoxLamp.Mix(HudPalette.Fg, HudPalette.Border, 0.45f), StyleBoxLamp.Mix(HudPalette.Fg, HudPalette.Background, 0.08f)),
+            _ => (HudPalette.Offline, HudPalette.TextDim, HudPalette.LineDim, HudPalette.Background),
+        };
 
-        _window.PartsButton.Parent!.Margin = new Thickness(0, 0, 0, 10);
+        var panel = new PanelContainer
+        {
+            HorizontalExpand = true,
+            MinHeight = 38,
+            Margin = new Thickness(0, 2),
+            PanelOverride = new StyleBoxFlat
+            {
+                BackgroundColor = background,
+                BorderColor = border,
+                BorderThickness = new Thickness(1),
+            },
+        };
 
-        _window.Parts.Visible = type == ViewType.Parts;
-        _window.PartsButton.Disabled = type == ViewType.Parts;
+        var row = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 8 };
+        row.AddChild(new PanelContainer
+        {
+            SetWidth = 2,
+            VerticalExpand = true,
+            PanelOverride = new StyleBoxFlat { BackgroundColor = status == StepStatus.Next ? HudPalette.Fg : Color.Transparent },
+        });
+        row.AddChild(new Label
+        {
+            Text = status == StepStatus.Complete ? "✓" : $"{number:00}/{total:00}",
+            FontOverride = MonoFont,
+            FontColorOverride = text,
+            MinWidth = 34,
+            VAlign = Label.VAlignMode.Center,
+        });
+        row.AddChild(new TextureRect
+        {
+            Texture = StepIcon(step),
+            Stretch = TextureRect.StretchMode.KeepAspectCentered,
+            SetSize = new Vector2(32, 32),
+            VerticalAlignment = Control.VAlignment.Center,
+            Modulate = status == StepStatus.Incomplete ? new Color(1f, 1f, 1f, 0.55f) : Color.White,
+        });
+        row.AddChild(new Label
+        {
+            Text = _entities.GetComponent<MetaDataComponent>(step).EntityName,
+            FontOverride = NameFont,
+            FontColorOverride = text,
+            HorizontalExpand = true,
+            ClipText = true,
+            VAlign = Label.VAlignMode.Center,
+        });
+        row.AddChild(new Label
+        {
+            Text = ToolName(step).ToUpperInvariant(),
+            FontOverride = MonoFont,
+            FontColorOverride = status == StepStatus.Incomplete ? HudPalette.Offline : HudPalette.TextDim,
+            SetWidth = 118,
+            ClipText = true,
+            VAlign = Label.VAlignMode.Center,
+            Margin = new Thickness(0, 0, status == StepStatus.Next ? 0 : 8, 0),
+        });
 
-        _window.Surgeries.Visible = type == ViewType.Surgeries;
-        _window.SurgeriesButton.Disabled = type != ViewType.Steps;
+        if (status == StepStatus.Next)
+        {
+            var perform = new Button
+            {
+                Text = Loc.GetString("luam-surgery-ui-perform").ToUpperInvariant(),
+                ToggleMode = true,
+                Pressed = true,
+                VerticalAlignment = Control.VAlignment.Center,
+                Margin = new Thickness(0, 0, 6, 0),
+                StyleClasses = { ConsoleStyles.Button, ConsoleStyles.Green },
+            };
 
-        _window.Steps.Visible = type == ViewType.Steps;
-        _window.StepsButton.Disabled = type != ViewType.Steps || _previousSurgeries.Count == 0;
+            if (_player.LocalEntity is { } player
+                && !_system.CanPerformStep(player, Owner, part, step, false, out var popup, out _, out _))
+                perform.ToolTip = popup;
 
-        if (_entities.TryGetComponent(_part, out MetaDataComponent? partMeta) &&
-            _entities.TryGetComponent(_surgery?.Ent, out MetaDataComponent? surgeryMeta))
-            _window.Title = Loc.GetString("luam-surgery-ui-window-title-part-surgery", ("part", partMeta.EntityName), ("surgery", surgeryMeta.EntityName)); // LuaM: hardcoded "Surgery - ..." > Loc
-        else if (partMeta != null)
-            _window.Title = Loc.GetString("luam-surgery-ui-window-title-part", ("part", partMeta.EntityName)); // LuaM: hardcoded "Surgery - ..." > Loc
-        else
-            _window.Title = Loc.GetString("surgery-ui-window-title"); // LuaM: "Surgery" > surgery-ui-window-title
+            perform.OnPressed += _ =>
+            {
+                perform.Pressed = true;
+                SendMessage(new SurgeryStepChosenBuiMsg(netPart, surgeryId, stepId, false));
+            };
+            row.AddChild(perform);
+        }
+
+        panel.AddChild(row);
+
+        var line = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, SeparationOverride = 6 };
+        line.AddChild(new SurgeryTimelineMarker { Marker = accent });
+        line.AddChild(panel);
+        return line;
     }
 
-    private enum ViewType
+    private Control ToolStrip(List<EntProtoId> steps)
     {
-        Parts,
-        Surgeries,
-        Steps
+        var strip = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, VerticalAlignment = Control.VAlignment.Center };
+        foreach (var stepId in steps)
+        {
+            if (_system.GetSingleton(stepId) is not { } step || StepIcon(step) is not { } icon)
+                continue;
+
+            strip.AddChild(new TextureRect
+            {
+                Texture = icon,
+                Stretch = TextureRect.StretchMode.KeepAspectCentered,
+                SetSize = new Vector2(22, 22),
+                ToolTip = ToolName(step),
+                MouseFilter = Control.MouseFilterMode.Pass,
+            });
+        }
+        return strip;
+    }
+
+    private Texture? StepIcon(EntityUid step)
+    {
+        return _entities.TryGetComponent(step, out SpriteComponent? sprite) ? sprite.Icon?.Default : null;
+    }
+
+    private string ToolName(EntityUid step)
+    {
+        if (!_entities.TryGetComponent(step, out SurgeryStepComponent? comp) || comp.Tool == null || comp.Tool.Count == 0)
+            return Loc.GetString("luam-surgery-tool-none");
+
+        var names = comp.Tool.Keys.Select(key =>
+            _loc.TryGetString($"luam-surgery-tool-{key.ToLowerInvariant()}", out var name) ? name : key);
+        return string.Join(" / ", names);
     }
 
     private enum StepStatus
@@ -354,5 +571,12 @@ public sealed partial class SurgeryBui : BoundUserInterface
         Next,
         Complete,
         Incomplete
+    }
+
+    private enum SurgeryProgress
+    {
+        None,
+        Started,
+        Finished,
     }
 }

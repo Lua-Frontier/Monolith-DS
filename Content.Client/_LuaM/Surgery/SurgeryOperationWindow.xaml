@@ -1,0 +1,57 @@
+<controls:SurgeryOperationWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client._LuaM.Surgery"
+    MinSize="720 480"
+    SetSize="820 560">
+    <!-- LuaM: the look of the shuttle console, the window shell is set in code -->
+    <BoxContainer Orientation="Horizontal" Margin="8 6 8 8" SeparationOverride="6">
+        <BoxContainer Orientation="Vertical" SetWidth="300" SeparationOverride="6">
+            <PanelContainer StyleClasses="LuaMConsoleSection">
+                <BoxContainer Orientation="Horizontal" Margin="4" SeparationOverride="8">
+                    <PanelContainer StyleClasses="LuaMConsoleInset" SetSize="34 34" VerticalAlignment="Center">
+                        <TextureRect Name="PatientIcon" Access="Public" SetSize="32 32" Stretch="KeepAspectCentered"
+                                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </PanelContainer>
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
+                        <Label Name="PatientName" Access="Public" StyleClasses="LuaMHudBodyBold" ClipText="True" />
+                        <Label Name="PatientInfo" Access="Public" StyleClasses="LuaMConsoleCaption" ClipText="True" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+            <PanelContainer Name="ScannerPanel" VerticalExpand="True">
+                <controls:SurgeryDollControl Name="Doll" Access="Public" HorizontalExpand="True" VerticalExpand="True" />
+                <Label Text="{Loc 'luam-surgery-ui-scan'}" StyleClasses="LuaMConsoleCaption"
+                       HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14 7 0 0" />
+                <Label Name="PartLabel" Access="Public" StyleClasses="LuaMConsoleCaption" ClipText="True" MaxWidth="170"
+                       HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 7 14 0" />
+            </PanelContainer>
+            <BoxContainer Name="ExtraBox" Access="Public" Orientation="Horizontal" SeparationOverride="8" Margin="4 0">
+                <Label Text="{Loc 'luam-surgery-ui-other'}" StyleClasses="LuaMConsoleCaption" VerticalAlignment="Center" />
+                <BoxContainer Name="ExtraParts" Access="Public" Orientation="Horizontal" SeparationOverride="4" />
+            </BoxContainer>
+        </BoxContainer>
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+            <PanelContainer StyleClasses="LuaMConsoleSection">
+                <BoxContainer Orientation="Horizontal" Margin="4" SeparationOverride="8">
+                    <PanelContainer StyleClasses="LuaMConsoleInset" SetSize="34 34" VerticalAlignment="Center">
+                        <TextureRect Name="PartIcon" Access="Public" SetSize="32 32" Stretch="KeepAspectCentered"
+                                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </PanelContainer>
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
+                        <Label Text="{Loc 'luam-surgery-ui-operations'}" StyleClasses="LuaMConsoleCaption" />
+                        <Label Name="OperationsHeader" Access="Public" StyleClasses="LuaMHudLabel" ClipText="True" />
+                    </BoxContainer>
+                    <Label Name="AvailableLabel" Access="Public" StyleClasses="LuaMConsoleCaption"
+                           VerticalAlignment="Center" Margin="0 0 6 0" />
+                </BoxContainer>
+            </PanelContainer>
+            <PanelContainer StyleClasses="LuaMConsoleInset" VerticalExpand="True">
+                <ScrollContainer HScrollEnabled="False" VerticalExpand="True" HorizontalExpand="True">
+                    <BoxContainer Name="Operations" Access="Public" Orientation="Vertical" HorizontalExpand="True"
+                                  Margin="4 4 10 4" SeparationOverride="3" />
+                </ScrollContainer>
+            </PanelContainer>
+            <Label Text="{Loc 'luam-surgery-ui-hint'}" StyleClasses="LuaMConsoleCaption" HorizontalAlignment="Center" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:SurgeryOperationWindow>

@@ -138,6 +138,7 @@ character-setup-gui-file-menu = Import, export and images
 character-setup-gui-close = Close and return to the lobby
 humanoid-profile-editor-section-colors = Colors
 humanoid-profile-editor-size-reset = Reset size
+humanoid-profile-editor-random-appearance = Random appearance
 humanoid-profile-editor-height-short = HEIGHT
 humanoid-profile-editor-width-short = WIDTH
 humanoid-profile-editor-name-random-tooltip = Random name

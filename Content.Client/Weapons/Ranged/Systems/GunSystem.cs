@@ -443,11 +443,16 @@ public sealed partial class GunSystem : SharedGunSystem
         var flashed = new GunMuzzleFlashedEvent(message.Angle);
         RaiseLocalEvent(gunUid, ref flashed);
 
+        // LuaM: the flash already lights itself, a second light on the gun only costs another light pass
+        if (HasComp<PointLightComponent>(ent))
+            return;
+
         if (!TryComp(gunUid, out PointLightComponent? light))
         {
             light = Factory.GetComponent<PointLightComponent>();
             light.NetSyncEnabled = false;
             AddComp(gunUid, light);
+            Lights.SetCastShadows(gunUid, false, light); // LuaM
         }
 
         Lights.SetEnabled(gunUid, true, light);

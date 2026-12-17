@@ -169,6 +169,35 @@ namespace Content.Client.Clickable
         }
         // LuaM-end
 
+        // LuaM-start
+        public bool IsOccludingExact(Texture texture, Vector2i pos)
+        {
+            return _textureMaps.TryGetValue(texture, out var clickMap)
+                   && SampleExact(clickMap, pos, clickMap.Size, Vector2i.Zero);
+        }
+
+        public bool IsOccludingExact(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos)
+        {
+            if (!_rsiMaps.TryGetValue(rsi, out var rsiData)
+                || !rsiData.Offsets.TryGetValue(state, out var stateDat)
+                || stateDat.Length <= (int) dir
+                || stateDat[(int) dir].Length <= frame)
+            {
+                return false;
+            }
+
+            return SampleExact(rsiData.ClickMap, pos, rsi.Size, stateDat[(int) dir][frame]);
+        }
+
+        private static bool SampleExact(ClickMap map, Vector2i pos, Vector2i bounds, Vector2i offset)
+        {
+            if (pos.X < 0 || pos.Y < 0 || pos.X >= bounds.X || pos.Y >= bounds.Y)
+                return false;
+
+            return map.IsOccluded(pos + offset);
+        }
+        // LuaM-end
+
         private static bool SampleClickMap(ClickMap map, Vector2i pos, Vector2i bounds, Vector2i offset)
         {
             var (width, height) = bounds;
@@ -289,5 +318,11 @@ namespace Content.Client.Clickable
         (Box2 Bounds, Vector2[] Outline) GetOpaqueFrame(Texture texture, RSI? rsi, RSI.StateId state, RsiDirection dir, int frame, Span<int> rowCoverage = default); // LuaM
 
         public bool IsOccluding(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos);
+
+        // LuaM-start
+        public bool IsOccludingExact(Texture texture, Vector2i pos);
+
+        public bool IsOccludingExact(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos);
+        // LuaM-end
     }
 }
