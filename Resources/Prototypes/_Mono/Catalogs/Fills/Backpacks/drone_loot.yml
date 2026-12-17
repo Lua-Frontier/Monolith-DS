@@ -119,6 +119,10 @@
     - id: RogueSiliconResearchDisk50000
       prob: 0.67 # LuaM
     # Tech disk
+    # LuaM-start
+    - id: TechDiskBluespaceRPED
+      prob: 0.05
+    # LuaM-end
     - id: SpawnLootTechDisksT2Mech
       prob: 0.5
     sound:

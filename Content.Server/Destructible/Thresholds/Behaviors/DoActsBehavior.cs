@@ -1,6 +1,4 @@
-﻿using Content.Server.Construction.Components; // LuaM
-
-namespace Content.Server.Destructible.Thresholds.Behaviors
+﻿namespace Content.Server.Destructible.Thresholds.Behaviors
 {
     [Serializable]
     [DataDefinition]
@@ -11,8 +9,6 @@ namespace Content.Server.Destructible.Thresholds.Behaviors
         /// </summary>
         [DataField("acts")]
         public ThresholdActs Acts { get; set; }
-
-        [DataField] public string? BrokenNode; // LuaM
 
         public bool HasAct(ThresholdActs act)
         {
@@ -28,10 +24,6 @@ namespace Content.Server.Destructible.Thresholds.Behaviors
 
             if (HasAct(ThresholdActs.Destruction))
             {
-                // LuaM-start
-                if (BrokenNode != null && system.ConstructionSystem.TryBreakAirlock(owner, BrokenNode))
-                    return;
-                // LuaM-end
                 system.DestroyEntity(owner);
             }
         }

@@ -38,7 +38,7 @@ public sealed partial class HydrakinSystem : EntitySystem
 
     private void OnCoolOff(EntityUid uid, HydrakinComponent component, HydrakinCoolOffActionEvent args)
     {
-        var doafter = new DoAfterArgs(EntityManager, uid, TimeSpan.FromSeconds(3), new CoolOffDoAfterEvent(), uid){
+        var doafter = new DoAfterArgs(EntityManager, uid, TimeSpan.FromSeconds(1.5), new CoolOffDoAfterEvent(), uid){ // LuaM
             NeedHand = false,
             RequireCanInteract = false,
             BreakOnHandChange = false

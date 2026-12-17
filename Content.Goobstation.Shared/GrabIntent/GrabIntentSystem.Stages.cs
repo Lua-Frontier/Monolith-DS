@@ -53,7 +53,7 @@ public sealed partial class GrabIntentSystem
 
         // Martial artists grab the downed ones firmly right away
         if (newStage == GrabStage.Soft
-            && HasComp<MartialArtsKnowledgeComponent>(pullerUid)
+            && TryComp<MartialArtsKnowledgeComponent>(pullerUid, out var knowledge) && knowledge.Enabled // LuaM
             && _standing.IsDown(pullableUid))
             newStage = GrabStage.Hard;
 

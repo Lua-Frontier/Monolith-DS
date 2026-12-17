@@ -68,6 +68,9 @@
             Poison: 1.5
       - !type:GenericStatusEffect
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: BZ
           min: 0.3
@@ -211,6 +214,9 @@
           Brute: -15
       - !type:PopupMessage
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Healium
           min: 4
@@ -223,6 +229,9 @@
         probability: 0.01
       - !type:GenericStatusEffect
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Healium
           min: 8
@@ -233,6 +242,9 @@
       - !type:Drunk
         boozePower: 45
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Healium
           min: 4
@@ -302,6 +314,9 @@
         amount: 2.5
       - !type:GenericStatusEffect
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Nitrium
           min: 8

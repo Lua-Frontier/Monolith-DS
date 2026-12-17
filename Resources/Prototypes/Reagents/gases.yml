@@ -247,6 +247,9 @@
       - !type:HealthChange
       # LuaM-port-original-Shitmed-content-start:
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
@@ -459,6 +462,9 @@
           min: 0.05
       - !type:Emote
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: NitrousOxide
           min: 0.2
@@ -476,6 +482,9 @@
         probability: 0.1
       - !type:PopupMessage
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: NitrousOxide
           min: 0.5

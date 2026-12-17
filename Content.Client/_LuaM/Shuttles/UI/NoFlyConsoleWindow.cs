@@ -4,6 +4,7 @@
  * See AGPLv3.txt for details.
  */
 
+using System.Linq;
 using System.Numerics;
 using Content.Client.Shuttles.UI;
 using Content.Client.UserInterface.Controls;
@@ -43,6 +44,12 @@ public sealed partial class NoFlyConsoleWindow : FancyWindow
     private readonly Label _radiusLabel = new();
     private readonly Button _smaller = new() { Text = "−" };
     private readonly Button _larger = new() { Text = "+" };
+    // LuaM-start
+    private readonly OptionButton _active = new() { HorizontalExpand = true };
+    private readonly Button _cancel = new() { Text = Loc.GetString("no-fly-cancel") };
+    private readonly List<NetEntity> _markers = new();
+    private TimeSpan _refresh;
+    // LuaM-end
     private int _radius = NoFlyZoneComponent.MinRadius;
     private NoFlyFaction _faction;
     private int _minutes = NoFlyZoneComponent.MinMinutes;
@@ -79,6 +86,13 @@ public sealed partial class NoFlyConsoleWindow : FancyWindow
         decrease.OnPressed += _ => SetDuration(_minutes - 1);
         increase.OnPressed += _ => SetDuration(_minutes + 1);
         SetDuration(_minutes);
+        // LuaM-start
+        var actions = new BoxContainer { SeparationOverride = 8 };
+        body.AddChild(actions);
+        actions.AddChild(_active);
+        actions.AddChild(_cancel);
+        _active.OnItemSelected += args => _active.SelectId(args.Id);
+        // LuaM-end
     }
 
     private void SetRadius(int value)
@@ -95,14 +109,56 @@ public sealed partial class NoFlyConsoleWindow : FancyWindow
         _duration.Text = Loc.GetString("no-fly-duration", ("minutes", _minutes));
     }
 
-    public void Setup(EntityUid console, Action<DeclareNoFlyZoneMessage> send)
+    public void Setup(EntityUid console, Action<BoundUserInterfaceMessage> send) // LuaM
     {
         _faction = _entities.GetComponent<NoFlyConsoleComponent>(console).Faction;
         Title = Loc.GetString(_faction == NoFlyFaction.Tsf ? "ent-LuaMNoFlyConsoleTsf" : "ent-LuaMNoFlyConsoleNordfall");
         var coords = _entities.System<SharedTransformSystem>().GetMapCoordinates(console);
         _map.SetupZoneMap(console, _entities.GetComponent<TransformComponent>(console).GridUid, coords);
         _declare.OnPressed += _ => send(new DeclareNoFlyZoneMessage(_map.ZoneCenter, _minutes, _radius));
+        // LuaM-start
+        _cancel.OnPressed += _ =>
+        {
+            if (_active.SelectedId is { } id && id >= 0 && id < _markers.Count)
+                send(new CancelNoFlyZoneMessage(_markers[id]));
+        };
     }
+
+    private void RefreshZones()
+    {
+        if (_timing.CurTime < _refresh)
+            return;
+
+        _refresh = _timing.CurTime + TimeSpan.FromSeconds(1);
+        var query = _entities.EntityQueryEnumerator<NoFlyZoneComponent, MapRadiusIndicatorComponent, TransformComponent>();
+        var next = new List<NetEntity>();
+        var labels = new List<string>();
+        while (query.MoveNext(out var uid, out var zone, out var circle, out var xform))
+        {
+            if (zone.Faction != _faction || xform.MapID != _map.ZoneCenter.MapId ||
+                zone.EndsAt <= _timing.CurTime || circle.Center is not { } center)
+                continue;
+
+            next.Add(_entities.GetNetEntity(uid));
+            labels.Add(Loc.GetString("admin-safe-zone-entry", ("index", next.Count),
+                ("x", (int) center.X), ("y", (int) center.Y), ("radius", (int) circle.Radius)));
+        }
+
+        _cancel.Disabled = _active.Disabled = next.Count == 0;
+        if (_markers.SequenceEqual(next))
+            return;
+
+        var selected = _active.SelectedId is { } id && id >= 0 && id < _markers.Count
+            ? next.IndexOf(_markers[id]) : -1;
+        _markers.Clear();
+        _markers.AddRange(next);
+        _active.Clear();
+        for (var i = 0; i < labels.Count; i++)
+            _active.AddItem(labels[i], i);
+        if (next.Count > 0)
+            _active.SelectId(Math.Max(selected, 0));
+    }
+    // LuaM-end
 
     private static string FormatRemaining(TimeSpan time)
     {
@@ -113,6 +169,7 @@ public sealed partial class NoFlyConsoleWindow : FancyWindow
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+        RefreshZones(); // LuaM
         var center = _map.ZoneCenter.Position;
         _position.Text = Loc.GetString("no-fly-center", ("x", (int) center.X), ("y", (int) center.Y));
         var cooldown = _config.GetCVar(LuaMCVars.NoFlyCooldown);
@@ -140,7 +197,7 @@ public sealed partial class NoFlyConsoleWindow : FancyWindow
             return;
         }
 
-        _map.SetZonePreview((_faction, _radius));
+        _map.SetZonePreview((_faction, _radius, null, null)); // LuaM
         _declare.Disabled = false;
         _status.Text = Loc.GetString(cooldown ? "no-fly-ready" : "no-fly-no-cooldown");
     }

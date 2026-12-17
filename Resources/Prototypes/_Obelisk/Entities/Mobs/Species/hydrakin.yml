@@ -146,6 +146,7 @@
   - type: TypingIndicator
     proto: hydrakin
   - type: Hydrakin
+    coolOffCoefficient: 0.4 # LuaM
 
 - type: entity
   parent: BaseSpeciesDummy

@@ -37,6 +37,7 @@ public sealed partial class NoFlyZoneSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        SubscribeLocalEvent<NoFlyConsoleComponent, CancelNoFlyZoneMessage>(OnCancel); // LuaM
         SubscribeLocalEvent<NoFlyConsoleComponent, DeclareNoFlyZoneMessage>(OnDeclare);
         SubscribeLocalEvent<NoFlyZoneComponent, EntParentChangedMessage>(OnMapChanged);
         SubscribeLocalEvent<NoFlyZoneComponent, EntityTerminatingEvent>(OnTerminating);
@@ -83,6 +84,39 @@ public sealed partial class NoFlyZoneSystem : EntitySystem
         Announce(zone.Faction, "no-fly-announcement", center.Position, args.Minutes, args.Radius);
     }
 
+    // LuaM-start
+    private void OnCancel(Entity<NoFlyConsoleComponent> ent, ref CancelNoFlyZoneMessage args)
+    {
+        var xform = Transform(ent);
+        if (!xform.Anchored || !_power.IsPowered(ent.Owner) || !_access.IsAllowed(args.Actor, ent.Owner) ||
+            !TryGetEntity(args.Zone, out var uid) || !TryComp<NoFlyZoneComponent>(uid, out var zone) ||
+            zone.Faction != ent.Comp.Faction || zone.Faction == NoFlyFaction.Admin ||
+            Transform(uid.Value).MapID != xform.MapID)
+            return;
+
+        Cancel(uid.Value, zone);
+    }
+
+    public bool Cancel(EntityUid uid, NoFlyZoneComponent zone)
+    {
+        if (MetaData(uid).EntityPrototype?.ID != "LuaMNoFlyZone" || zone.EndsAt <= _timing.CurTime ||
+            !TryComp<MapRadiusIndicatorComponent>(uid, out var circle))
+            return false;
+
+        // Keep the marker until ReadyAt so cancellation cannot bypass the faction cooldown.
+        zone.EndsAt = _timing.CurTime;
+        Dirty(uid, zone);
+        RemComp<MapRadiusIndicatorComponent>(uid);
+        Announce(zone.Faction, "no-fly-cancelled", circle.Center ?? Vector2.Zero, caption: zone.Caption);
+        return true;
+    }
+
+    public void AnnounceCustom(string caption, Vector2 center, int minutes, int radius)
+    {
+        Announce(NoFlyFaction.Admin, "no-fly-announcement", center, minutes, radius, caption);
+    }
+    // LuaM-end
+
     public void ActivateVaultZone(Entity<NoFlyZoneComponent> vault)
     {
         if (HasComp<MapRadiusIndicatorComponent>(vault))
@@ -113,7 +147,7 @@ public sealed partial class NoFlyZoneSystem : EntitySystem
             Announce(vault.Comp.Faction, "no-fly-vault-ended", center);
     }
 
-    private void Announce(NoFlyFaction faction, string messageKey, Vector2 center, int minutes = 0, int radius = NoFlyZoneComponent.VaultRadius)
+    private void Announce(NoFlyFaction faction, string messageKey, Vector2 center, int minutes = 0, int radius = NoFlyZoneComponent.VaultRadius, string? caption = null) // LuaM
     {
         var tsf = faction == NoFlyFaction.Tsf;
         var title = Loc.GetString(tsf ? "comms-console-announcement-title-tsf" : "comms-console-announcement-title-rogue");
@@ -122,6 +156,13 @@ public sealed partial class NoFlyZoneSystem : EntitySystem
             ("y", (int) center.Y),
             ("radius", radius / 1000f),
             ("minutes", minutes));
+        // LuaM-start
+        if (faction == NoFlyFaction.Admin)
+        {
+            _chat.DispatchGlobalAnnouncement(message, caption);
+            return;
+        }
+        // LuaM-end
         _chat.DispatchGlobalAnnouncement(message, title,
             colorOverride: Color.FromHex(tsf ? "#5ABEFF" : "#F26868"),
             style: tsf ? ScreenAnnouncementStyle.Tsf : ScreenAnnouncementStyle.Vanguard);
@@ -141,7 +182,7 @@ public sealed partial class NoFlyZoneSystem : EntitySystem
             {
                 var center = _indicators.GetCenter(uid, circle, Transform(uid));
                 RemComp<MapRadiusIndicatorComponent>(uid);
-                Announce(zone.Faction, "no-fly-ended", center);
+                Announce(zone.Faction, "no-fly-ended", center, caption: zone.Caption); // LuaM
             }
 
             if (_timing.CurTime >= zone.ReadyAt)

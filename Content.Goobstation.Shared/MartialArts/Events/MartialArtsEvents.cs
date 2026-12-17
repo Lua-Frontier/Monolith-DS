@@ -8,6 +8,8 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Goobstation.Shared.MartialArts.Events;
 
+public sealed partial class ToggleMartialArtsActionEvent : InstantActionEvent; // LuaM
+
 /// <summary>
 /// Selects a Krav Maga move for the next unarmed hit.
 /// </summary>

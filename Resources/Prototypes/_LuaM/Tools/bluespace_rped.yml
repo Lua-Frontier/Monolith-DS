@@ -1,0 +1,41 @@
+- type: entity
+  parent: RPED
+  id: BluespaceRPED
+  name: bluespace RPED
+  description: Exchanges machine parts through closed maintenance panels at up to six tiles away. Holds three times as much as a standard RPED.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Objects/Tools/phase_rped.rsi
+    state: icon
+  - type: Item
+    sprite: _LuaM/Objects/Tools/phase_rped.rsi
+  - type: Tag
+    tags:
+    - SafetyDepositBlacklist
+  - type: PartExchanger
+    remoteRange: 6
+    bypassPanel: true
+  - type: Storage
+    grid:
+    - 0,0,7,5
+
+- type: latheRecipe
+  id: BluespaceRPED
+  parent: NFBaseToolsRecipe
+  result: BluespaceRPED
+  completetime: 2
+  materials:
+    Steel: 1500
+    Plastic: 1000
+    Silver: 500
+    Bluespace: 200
+
+- type: entity
+  parent: TechDiskBase
+  id: TechDiskBluespaceRPED
+  name: bluespace RPED tech disk
+  description: Adds the bluespace RPED recipe to a research server.
+  components:
+  - type: TechnologyDisk
+    recipes:
+    - BluespaceRPED
