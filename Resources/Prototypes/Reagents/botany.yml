@@ -219,8 +219,15 @@
             Caustic: 1
     Gas:
       effects:
+      - !type:Oxygenate # LuaM
+        conditions:
+        - !type:OrganType
+          type: Hydrakin
       - !type:HealthChange
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:OrganType # Goobstation - Yowie
           type: Yowie
           shouldHave: false
@@ -237,6 +244,9 @@
       - !type:ChemVomit
         probability: 0.12
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:OrganType # Goobstation - Yowie
           type: Yowie
           shouldHave: false
@@ -255,6 +265,9 @@
         messages: [ "ammonia-smell" ]
         probability: 0.1
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Ammonia
           min: 0.25
