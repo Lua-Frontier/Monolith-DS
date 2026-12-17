@@ -34,6 +34,16 @@ namespace Content.Server.GameTicking
             IoCManager.Resolve<IStatusHost>().OnStatusRequest += GetStatusResponse;
         }
 
+        // LuaM-start
+        private int GetReportedPlayerCount()
+        {
+            var count = _playerManager.PlayerCount;
+            return _cfg.GetCVar(CCVars.AdminsCountInReportedPlayerCount)
+                ? count
+                : count - _adminManager.ActiveAdmins.Count();
+        }
+        // LuaM-end
+
         private void GetStatusResponse(JsonNode jObject)
         {
             var preset = CurrentPreset ?? Preset;
@@ -44,9 +54,7 @@ namespace Content.Server.GameTicking
                 jObject["name"] = _baseServer.ServerName;
                 jObject["map"] = _gameMapManager.GetSelectedMap()?.MapName;
                 jObject["round_id"] = _gameTicker.RoundId;
-                jObject["players"] = _cfg.GetCVar(CCVars.AdminsCountInReportedPlayerCount)
-                    ? _playerManager.PlayerCount
-                    : _playerManager.PlayerCount - _adminManager.ActiveAdmins.Count();
+                jObject["players"] = GetReportedPlayerCount(); // LuaM
                 jObject["soft_max_players"] = _cfg.GetCVar(CCVars.SoftMaxPlayers);
                 jObject["panic_bunker"] = _cfg.GetCVar(CCVars.PanicBunkerEnabled);
                 jObject["run_level"] = (int) _runLevel;
