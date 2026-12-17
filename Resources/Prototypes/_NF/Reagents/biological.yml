@@ -51,6 +51,7 @@
 
 - type: reagent
   id: Primatine
+  puddleReflectivity: 0.1 # LuaM
   name: reagent-name-primatine
   desc: reagent-desc-primatine
   flavor: hairy

@@ -12,6 +12,8 @@ void fragment() {
     highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
     highp vec3 scene = zTextureSpec(sceneTexture, uv).rgb;
     highp vec3 glow = texture2D(glowTexture, uv).rgb * intensity;
-    highp vec3 streak = texture2D(streakTexture, uv).rgb * streakTint * streakIntensity;
-    COLOR = vec4(scene + glow + streak, 1.0);
+    highp vec3 color = scene + glow;
+    if (streakIntensity > 0.0)
+        color += texture2D(streakTexture, uv).rgb * streakTint * streakIntensity;
+    COLOR = vec4(color, 1.0);
 }

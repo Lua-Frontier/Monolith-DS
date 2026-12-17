@@ -36,6 +36,7 @@ public sealed partial class WatcherScareSystem : EntitySystem
 
     [Dependency] private IConfigurationManager _config = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private IEyeManager _eye = default!; // LuaM
     [Dependency] private IOverlayManager _overlays = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private SpriteSystem _sprite = default!;
@@ -93,7 +94,7 @@ public sealed partial class WatcherScareSystem : EntitySystem
 
             var texture = _sprite.Frame0(Portrait);
             var shader = _prototypes.Index(InterferenceShader);
-            _overlay = new ScareOverlay(texture, shader.InstanceUnique(), shader.InstanceUnique())
+            _overlay = new ScareOverlay(texture, shader.InstanceUnique(), shader.InstanceUnique(), _eye) // LuaM
             {
                 ZIndex = 40,
                 ReducedMotion = _config.GetCVar(CCVars.ReducedMotion),
@@ -168,7 +169,7 @@ public sealed partial class WatcherScareSystem : EntitySystem
         }
     }
 
-    private sealed class ScareOverlay(Texture portrait, ShaderInstance shader, ShaderInstance screenShader) : Overlay
+    private sealed class ScareOverlay(Texture portrait, ShaderInstance shader, ShaderInstance screenShader, IEyeManager eye) : Overlay // LuaM
     {
         public const float ScareDuration = WatcherScareEvent.ScareDuration;
 
@@ -213,7 +214,16 @@ public sealed partial class WatcherScareSystem : EntitySystem
         public float BlindTime;
         public bool ReducedMotion;
 
-        public override OverlaySpace Space => OverlaySpace.ScreenSpace;
+        // LuaM-start
+        public override OverlaySpace Space => OverlaySpace.WorldSpace;
+        public override bool RequestScreenTexture => true;
+
+        protected override bool BeforeDraw(in OverlayDrawArgs args)
+        {
+            return ScareTime <= 0f && (Interference > 0f || Appearance > 0f)
+                && args.Viewport.Eye != null && args.Viewport.Eye == eye.CurrentEye;
+        }
+        // LuaM-end
 
         protected override void DisposeBehavior()
         {
@@ -224,8 +234,18 @@ public sealed partial class WatcherScareSystem : EntitySystem
 
         protected override void Draw(in OverlayDrawArgs args)
         {
-            DrawStatic(args.ScreenHandle, (UIBox2) args.ViewportBounds, shader,
-                MathF.Max(Interference, Appearance * 0.54f));
+            // LuaM-start
+            if (ScreenTexture == null)
+                return;
+
+            SetInterference(shader, MathF.Max(Interference, Appearance * 0.54f));
+            shader.SetParameter("staticOnly", 0f);
+            shader.SetParameter("SCREEN_TEXTURE", ScreenTexture);
+            var handle = args.WorldHandle;
+            handle.UseShader(shader);
+            handle.DrawRect(args.WorldBounds, Color.White);
+            handle.UseShader(null);
+            // LuaM-end
         }
 
         public void DrawScreen(DrawingHandleScreen handle, UIBox2 bounds)
@@ -238,20 +258,25 @@ public sealed partial class WatcherScareSystem : EntitySystem
             else
                 return;
 
-            if (scareStatic > 0f)
-                DrawStatic(handle, bounds, screenShader, MathF.Max(Interference, scareStatic));
-        }
+            // LuaM-start: the UI layer only adds static over the portrait or blackout.
+            if (scareStatic <= 0f)
+                return;
 
-        // -- Свой экземпляр шейдера на каждый слой: параметры одного экземпляра за кадр не меняют
-        private void DrawStatic(DrawingHandleScreen handle, UIBox2 bounds, ShaderInstance instance, float strength)
-        {
-            instance.SetParameter("intensity", strength);
-            instance.SetParameter("motion", ReducedMotion ? 0f : 1f);
-            instance.SetParameter("tracking", Appearance);
-            handle.UseShader(instance);
+            SetInterference(screenShader, MathF.Max(Interference, scareStatic));
+            screenShader.SetParameter("staticOnly", 1f);
+            screenShader.SetParameter("SCREEN_TEXTURE", Texture.White);
+            handle.UseShader(screenShader);
             handle.DrawRect(bounds, Color.White);
             handle.UseShader(null);
         }
+
+        private void SetInterference(ShaderInstance instance, float strength)
+        {
+            instance.SetParameter("intensity", strength);
+            instance.SetParameter("motion", ReducedMotion ? 0f : 1f);
+            instance.SetParameter("tracking", ReducedMotion ? 0f : Appearance);
+        }
+        // LuaM-end
 
         // -- Ослеплён: чернота держится, потом сквозь затухающие помехи проступает мир, где он уже лежит
         private float DrawBlind(DrawingHandleScreen handle, UIBox2 bounds)

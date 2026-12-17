@@ -53,7 +53,9 @@ public sealed partial class DustMotesOverlay : Overlay
     {
         _shader.SetParameter("lightTexture", args.Viewport.LightRenderTarget.Texture);
         _shader.SetParameter("pixelsPerMeter", _mapping.PixelsPerMeter);
-        _shader.SetParameter("time", (float) (_timing.RealTime.TotalSeconds % TimePeriod));
+        var seconds = _timing.RealTime.TotalSeconds;
+        _shader.SetParameter("time", (float) (seconds % TimePeriod));
+        _shader.SetParameter("epoch", (float) Math.Floor(seconds / TimePeriod));
         var ambient = Color.FromSrgb(_clyde.GetClearColor(args.MapUid));
         _shader.SetParameter("ambient", 0.2126f * ambient.R + 0.7152f * ambient.G + 0.0722f * ambient.B);
         // -- Пыль только над полом гридов: в космосе карта освещения светлая, и полноэкранный проход сыпал пыль в пустоту

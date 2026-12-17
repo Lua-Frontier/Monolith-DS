@@ -1,101 +1,77 @@
-// From https://godotshaders.com/snippet/2d-noise/
+// LuaM-start
+// LuaCorp - AGPLv3, Copyright (c) 2026 LuaCorp Contributors.
+light_mode unshaded;
+blend_mode mix;
 
 uniform sampler2D SCREEN_TEXTURE;
 uniform highp vec2 positionInput;
 uniform highp vec2 renderScale;
 uniform highp float life;
 uniform highp float range;
+uniform highp vec4 pulseColor;
 
-highp vec2 random(highp vec2 uv){
-    uv = vec2( dot(uv, vec2(127.1,311.7) ),
-               dot(uv, vec2(269.5,183.3) ) );
-    return -1.0 + 2.0 * fract(sin(uv) * 43758.5453123);
-}
-
-highp float noise(highp vec2 uv) {
-    highp vec2 uv_index = floor(uv);
-    highp vec2 uv_fract = fract(uv);
-
-    highp vec2 blur = smoothstep(0.0, 1.0, uv_fract);
-
-    return mix( mix( dot( random(uv_index + vec2(0.0,0.0) ), uv_fract - vec2(0.0,0.0) ),
-                     dot( random(uv_index + vec2(1.0,0.0) ), uv_fract - vec2(1.0,0.0) ), blur.x),
-                mix( dot( random(uv_index + vec2(0.0,1.0) ), uv_fract - vec2(0.0,1.0) ),
-                     dot( random(uv_index + vec2(1.0,1.0) ), uv_fract - vec2(1.0,1.0) ), blur.x), blur.y) * 0.5 + 0.5;
-}
-
-highp float fbm(highp vec2 uv) {
-    const int octaves = 6;
-    highp float amplitude = 0.5;
-    highp float frequency = 3.0;
-    highp float value = 0.0;
-
-    for(int i = 0; i < octaves; i++) {
-        value += amplitude * noise(frequency * uv);
-        amplitude *= 0.5;
-        frequency *= 2.0;
-    }
-    return value;
+// Piecewise linear noise keeps the bends of a discharge sharp.
+highp float arcNoise(highp vec2 p) {
+    highp vec2 cell = floor(p);
+    highp vec2 f = fract(p);
+    highp vec4 h = fract(dot(cell, vec2(0.1031, 0.1379)) + vec4(0.0, 0.1031, 0.1379, 0.2410));
+    h = fract(h * (h + 31.32) * 13.13);
+    return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y) - 0.5;
 }
 
 void fragment() {
-	highp vec2 finalCoords = (FRAGCOORD.xy - positionInput) / (renderScale * 32.0);
-	highp float distanceToCenter = length(finalCoords);
-	highp float nlife = pow(sin(clamp(life, 0.0, 1.0) * 3.141592), 0.5);
-	highp float on = ((range - distanceToCenter) / range);
-	highp float edge = smoothstep(1.0, 0.7, length(UV * 2.0 - 1.0)); // LuaM: fade to nothing before the quad edge, so the blast never shows as a square
-	highp float n = on;
-	highp vec2 fcOffset = vec2(fbm(finalCoords.xy + life / 2.0),fbm(finalCoords.yx + life / 2.0));
-	n *= fbm((finalCoords + fcOffset) / (nlife / (n * 1.5))) * 1.1;
-	n *= clamp(nlife, 0.0, 1.0);
-	n *= edge; // LuaM
-	highp float a = 0.0; // Alpha
-	highp float p = 0.0; // Position between L and R stops
-	lowp vec3 lCol = vec3(0.0); // Left stop color
-	lowp vec3 rCol = vec3(0.0); // Right stop color
+    highp float t = clamp(life, 0.0, 1.0);
+    highp vec2 radius = max(renderScale * (32.0 * range), vec2(1.0));
+    highp vec2 p = (FRAGCOORD.xy - positionInput) / radius;
+    highp float r = length(p);
+    highp float pixel = 1.0 / min(radius.x, radius.y);
+    highp vec2 dir = p / max(r, pixel);
+    highp float envelope = smoothstep(0.0, 0.034, t) * (1.0 - smoothstep(0.58, 1.0, t));
+    envelope *= 1.0 - smoothstep(0.93, 1.0, r);
 
-	if (n <= 0.05) {
-		p = 0.0;
-		a = 0.0;
-		lCol = vec3(0.0);
-		rCol = vec3(0.0);
-	} else if (n < 0.132) {
-		p = (n - 0.05) / (0.132 - 0.05);
-		a = p;
-		lCol = vec3(0.0);
-		rCol = vec3(0.098, 0.112, 0.406);
-	} else if (n < 0.186) {
-		p = (n - 0.132) / (0.186 - 0.132);
-		a = 1.0;
-		lCol = vec3(0.098, 0.112, 0.406);
-		rCol = vec3(0.168, 0.288, 1.000);
-	} else if (n < 0.388) {
-		p = (n - 0.186) / (0.388 - 0.186);
-		a = 1.0;
-		lCol = vec3(0.168, 0.288, 1.000);
-		rCol = vec3(0.583, 0.640, 1.000);
-	} else if (n >= 0.388) {
-		p = (n - 0.388) / 0.5;
-		a = 1.0;
-		lCol = vec3(0.583, 0.640, 1.000);
-		rCol = vec3(1.000, 1.000, 1.000);
-	}
+    // Accelerate out of the flash, then let the outer wave slow and dissipate.
+    highp float front = t * (1.87 - 0.89 * t);
+    highp float d = r - front;
+    highp float width = max(pixel * 1.25, 0.004);
+    highp float rim = 1.0 - smoothstep(0.0, width * 1.6, abs(d));
+    highp float halo = exp(-abs(d) * 32.0);
+    highp float wake = exp(-abs(d + 0.07) * 10.0) * (1.0 - smoothstep(-0.02, 0.06, d));
+    highp float echo = 1.0 - smoothstep(0.0, width * 1.5, abs(d + 0.12 * front));
+    highp float flash = (1.0 - smoothstep(0.035, 0.27, t)) * exp(-r * max(7.0, range * 0.9));
+    highp float arc = 0.0;
+    highp float corona = 0.0;
 
-	p = clamp(p, 0.0, 1.0);
+    if (abs(d + 0.06) < 0.19) {
+        // Use the unit circle instead of an angle so the filaments meet at the seam.
+        highp vec2 q = dir * (3.0 + 8.0 * front) + vec2(t * 3.0, -t * 5.0);
+        highp float charge = smoothstep(-0.27, 0.24, arcNoise(q * 0.43));
+        highp float bend = arcNoise(q) * 0.12 + arcNoise(q * 3.7) * 0.052
+            + arcNoise(q * 12.0) * 0.022 + arcNoise(q * 27.0) * 0.009;
+        highp float bolt = abs(d + 0.043 + bend);
+        highp float branch = abs(d + 0.072 - bend * 0.6 + arcNoise(q * 7.0) * 0.04);
+        highp float dist = min(bolt, branch * 1.55);
+        arc = (1.0 - smoothstep(0.0, width * 1.65, dist)) * charge;
+        corona = exp(-dist * 75.0) * charge;
+    }
 
-	highp vec4 warped = zTextureSpec(SCREEN_TEXTURE, (FRAGCOORD.xy*SCREEN_PIXEL_SIZE)+clamp(on*edge*nlife*(fcOffset/8.0), 0.0, 1.0));
+    // Local ionisation remains visible when the generator's radius dwarfs the viewport.
+    highp vec2 tile = p * range;
+    highp float residual = arcNoise(tile * 0.72 + vec2(t, -t)) + 0.38 * arcNoise(tile * 3.1);
+    highp float sparks = 1.0 - smoothstep(0.0, 0.045, abs(residual));
+    highp float afterglow = (1.0 - smoothstep(0.0, 0.62, -d)) * (1.0 - smoothstep(-0.02, 0.0, d));
+    afterglow *= 0.042 + 0.075 * abs(residual) + 0.14 * sparks;
 
-	// Extremely hacky way to detect FoV cones
-	highp float osum = warped.r + warped.g + warped.b;
-	highp float osr = osum > 0.1 ? 1.0 : 10.0 * osum;
-
-	// Apply overlay
-	// FYI: If you want a smoother mix, swap lCol and rCol.
-	warped += mix(
-		vec4(0.0),
-		vec4(mix(rCol, lCol, vec3(p)), a),
-		osr
-	);
-
-	COLOR = warped;
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec2 pad = SCREEN_PIXEL_SIZE * 0.5;
+    highp vec3 scene = zTextureSpec(SCREEN_TEXTURE, uv).rgb;
+    highp float visible = smoothstep(0.0, 0.065, scene.r + scene.g + scene.b);
+    highp vec2 shift = dir * SCREEN_PIXEL_SIZE * (halo * 3.0 - wake * 1.5);
+    highp vec3 warped = zTextureSpec(SCREEN_TEXTURE, clamp(uv + shift, pad, 1.0 - pad)).rgb;
+    highp float light = flash * 0.82 + rim * 0.52 + halo * 0.30 + echo * 0.14
+        + wake * 0.13 + arc * 0.85 + corona * 0.45 + afterglow;
+    highp float core = arc * 0.52 + rim * 0.10 + flash * 0.35;
+    highp vec3 glow = pulseColor.rgb * light + vec3(core);
+    highp float weight = clamp(light * 12.0 + halo, 0.0, 1.0);
+    COLOR = vec4(warped + glow / max(weight, 0.001), weight * visible * envelope * pulseColor.a);
 }
+// LuaM-end

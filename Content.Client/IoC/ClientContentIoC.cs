@@ -44,6 +44,8 @@ namespace Content.Client.IoC
             collection.Register<IScreenshotHook, ScreenshotHook>();
             collection.Register<FullscreenHook, FullscreenHook>();
             collection.Register<IClickMapManager, ClickMapManager>();
+            collection.Register<Content.Client._LuaM.Graphics.ThrusterPlumeColors>(); // LuaM
+            collection.Register<Content.Client._LuaM.Graphics.BluespaceAtlas>(); // LuaM
             collection.Register<IClientAdminManager, ClientAdminManager>();
             collection.Register<ISharedAdminManager, ClientAdminManager>();
             collection.Register<EuiManager, EuiManager>();

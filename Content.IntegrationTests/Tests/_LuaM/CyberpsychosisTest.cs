@@ -42,11 +42,16 @@ public sealed class CyberpsychosisTest
             var limit = entities.GetComponent<HumanityComponent>(human);
             var damage = entities.System<DamageableSystem>();
 
-            void Install(string slot, string prototype)
+            // LuaM-start
+            void Install(string slot, string prototype, float cost)
             {
                 body.TryCreateOrganSlot(torso, slot, out _);
-                Assert.That(body.InsertOrgan(torso, entities.SpawnEntity(prototype, map.GridCoords), slot));
+                var organ = entities.SpawnEntity(prototype, map.GridCoords);
+                // Keep the guaranteed trigger independent of implant balance changes.
+                entities.GetComponent<CyberwareHumanityComponent>(organ).Cost = cost;
+                Assert.That(body.InsertOrgan(torso, organ, slot));
             }
+            // LuaM-end
 
             void Hit(string type)
             {
@@ -55,14 +60,14 @@ public sealed class CyberpsychosisTest
                 Assert.That(delta?.GetTotal().Float(), Is.Positive);
             }
 
-            Install("cns", "OrganCNSSandevistan");
+            Install("cns", "OrganCNSSandevistan", 3f); // LuaM
             Assert.That(humanity.GetMaxHumanity((human, limit)), Is.EqualTo(5f));
             Assert.That(humanity.GetUsedHumanity(human), Is.EqualTo(3f));
             Hit("Blunt");
             Assert.That(entities.HasComponent<CyberpsychosisComponent>(human), Is.False);
 
             // Chrome intolerance sets the limit to zero. Four excess points guarantee a proc.
-            Install("subdermal", "OrganDermalArmor");
+            Install("subdermal", "OrganDermalArmor", 1f); // LuaM
             entities.EnsureComponent<ChromeIntoleranceComponent>(human);
             Assert.That(humanity.GetUsedHumanity(human), Is.EqualTo(4f));
             Assert.That(humanity.GetMaxHumanity((human, limit)), Is.Zero);

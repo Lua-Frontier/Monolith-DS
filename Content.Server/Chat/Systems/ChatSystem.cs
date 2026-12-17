@@ -80,6 +80,8 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private AnnouncementAudioSystem _announcementAudio = default!; // LuaM
     [Dependency] private DeafSpeechSystem _deafSpeech = default!; // LuaM
 
+    [Dependency] private Robust.Shared.Timing.IGameTiming _timing = default!; // LuaM
+
     public const int VoiceRange = 10; // how far voice goes in world units
     public const int WhisperClearRange = 2; // how far whisper goes while still being understandable, in world units
     public const int WhisperMuffledRange = 5; // how far whisper goes at all, in world units
@@ -232,7 +234,23 @@ public sealed partial class ChatSystem : SharedChatSystem
         // todo free me from chat code
         if (player != null)
         {
-            _chatManager.EnsurePlayer(player.UserId).AddEntity(GetNetEntity(source));
+            // LuaM-start
+            /* LuaCorp - IC spam filter - Check player input before radio routing and shorthand emotes.
+            This code is licensed under AGPLv3. See AGPLv3.txt */
+            if (BlockRestrictedText(player, message))
+                return;
+
+            var user = _chatManager.EnsurePlayer(player.UserId);
+            user.AddEntity(GetNetEntity(source));
+            var result = user.SpeechFilter.CheckRepeat(message.Trim(), _timing.RealTime);
+            if (result != SpeechSpamFilter.Result.Allow)
+            {
+                if (result == SpeechSpamFilter.Result.Cough)
+                    TryEmoteWithChat(source, "Cough", range, forceEmote: true);
+
+                return;
+            }
+            // LuaM-end
         }
 
         if (desiredType == InGameICChatType.Speak && message.StartsWith(LocalPrefix))
@@ -354,6 +372,9 @@ public sealed partial class ChatSystem : SharedChatSystem
         switch (sendType)
         {
             case InGameOOCChatType.Dead:
+                if (BlockRestrictedText(player, message)) // LuaM
+                    return;
+
                 SendDeadChat(source, player, message, hideChat);
                 break;
             case InGameOOCChatType.Looc:
@@ -1048,6 +1069,19 @@ public sealed partial class ChatSystem : SharedChatSystem
 
         _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));
     }
+
+    // LuaM-start
+    internal bool BlockRestrictedText(ICommonSession player, string message)
+    {
+        if (!SpeechSpamFilter.ContainsBlockedText(message))
+            return false;
+
+        var warning = Loc.GetString("luam-chat-cannot-say");
+        _chatManager.ChatMessageToOne(ChatChannel.Server, warning, warning, EntityUid.Invalid, false,
+            player.Channel, colorOverride: Color.Orange);
+        return true;
+    }
+    // LuaM-end
 
     /// <summary>
     ///     Returns true if the given player is 'allowed' to send the given message, false otherwise.

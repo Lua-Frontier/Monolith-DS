@@ -35,14 +35,6 @@
   path: "/Textures/Shaders/singularity.swsl"
 
 - type: shader
-  id: Radiation
-  kind: source
-  path: "/Textures/Shaders/radiation.swsl"
-  params:
-    positionInput: 0,0
-    life: 0
-
-- type: shader
   id: Rainbow
   kind: source
   path: "/Textures/Shaders/rainbow.swsl"

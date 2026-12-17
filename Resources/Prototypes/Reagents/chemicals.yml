@@ -33,6 +33,7 @@
 
 - type: reagent
   id: Charcoal
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-charcoal
   desc: reagent-desc-charcoal
   physicalDesc: reagent-physical-desc-porous
@@ -51,6 +52,7 @@
 
 - type: reagent
   id: Ash
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-ash
   desc: reagent-desc-ash
   physicalDesc: reagent-physical-desc-powdery
@@ -58,6 +60,7 @@
 
 - type: reagent
   id: SodiumCarbonate
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-sodium-carbonate
   desc: reagent-desc-sodium-carbonate
   physicalDesc: reagent-physical-desc-powdery
@@ -90,6 +93,7 @@
 - type: reagent
   parent: Artifexium
   id: ArtifactGlue
+  puddleReflectivity: 0.1 # LuaM
   name: reagent-name-artifact-glue
   desc: reagent-desc-artifact-glue
   flavor: artifactglue
@@ -162,6 +166,7 @@
 
 - type: reagent
   id: Fersilicite
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-fersilicite
   desc: reagent-desc-fersilicite
   physicalDesc: reagent-physical-desc-crystalline
@@ -172,6 +177,7 @@
 
 - type: reagent
   id: SodiumPolyacrylate
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-sodium-polyacrylate
   desc: reagent-desc-sodium-polyacrylate
   flavor: bitter
@@ -190,6 +196,7 @@
 
 - type: reagent
   id: Cellulose
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-cellulose
   group: Biological
   desc: reagent-desc-cellulose

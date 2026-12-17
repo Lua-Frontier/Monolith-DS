@@ -134,6 +134,12 @@ public sealed partial class GridVehicleMoverComponent : Component
     [AutoNetworkedField]
     public bool Handbrake;
 
+    // LuaM-start
+    // У наблюдателей нет ввода водителя, поэтому передаём состояние рабочего тормоза.
+    [AutoNetworkedField]
+    public bool Braking;
+    // LuaM-end
+
     // -- Ограничитель скорости водителя, доля от MaxSpeed
     [DataField, AutoNetworkedField]
     public float SpeedLimit = 1f;
@@ -157,8 +163,14 @@ public sealed partial class GridVehicleMoverComponent : Component
     [AutoNetworkedField]
     public bool Floating;
 
-    [ViewVariables]
-    public TimeSpan NextFloatCheck;
+    // LuaM-start
+    [AutoNetworkedField]
+    public bool HoverThrusting;
+
+    public float EngineLoad => Floating
+        ? (HoverThrusting ? 1f : 0f)
+        : MaxSpeed > 0f ? Math.Clamp(MathF.Abs(CurrentSpeed) / MaxSpeed, 0f, 1f) : 0f;
+    // LuaM-end
 
     // -- Поза, в которой уже проверяли, не залез ли корпус в стену: пока машина в ней стоит, проверка не повторяется
     [ViewVariables]
@@ -184,7 +196,7 @@ public sealed partial class GridVehicleMoverComponent : Component
     [DataField]
     public float PushMaxSpeed = 1.5f;
 
-    // -- Отлёт и закрут после удара о машину, в осях грида; гаснут сами
+    // LuaM — Скорость от удара хранится в мировых осях, в том числе при смене грида.
     [AutoNetworkedField]
     public Vector2 ImpactVelocity;
 

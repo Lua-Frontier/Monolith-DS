@@ -15,6 +15,7 @@
 
 - type: reagent
   id: Thermite
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-thermite
   parent: BasePyrotechnic
   desc: reagent-desc-thermite
@@ -48,6 +49,7 @@
 
 - type: reagent
   id: Napalm
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-napalm
   parent: BasePyrotechnic
   desc: reagent-desc-napalm
@@ -181,6 +183,7 @@
 
 - type: reagent
   id: FoamingAgent
+  puddleReflectivity: 0.1 # LuaM
   name: reagent-name-foaming-agent
   parent: BasePyrotechnic
   desc: reagent-desc-foaming-agent
@@ -192,6 +195,7 @@
 
 - type: reagent
   id: WeldingFuel
+  puddleReflectivity: 0.9 # LuaM
   name: reagent-name-welding-fuel
   parent: BasePyrotechnic
   desc: reagent-desc-welding-fuel
@@ -234,6 +238,7 @@
 
 - type: reagent
   id: Fluorosurfactant
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-fluorosurfactant
   parent: BasePyrotechnic
   desc: reagent-desc-fluorosurfactant

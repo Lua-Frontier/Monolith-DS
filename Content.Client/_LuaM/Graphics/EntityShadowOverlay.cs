@@ -5,10 +5,10 @@
  */
 using System.Numerics;
 using Content.Shared.Buckle.Components;
-using Content.Shared.Fluids.Components; // LuaM
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Rotation;
 using Content.Shared.Standing;
 using Content.Shared.Stealth.Components;
 using Robust.Client.ComponentTrees;
@@ -30,7 +30,7 @@ namespace Content.Client._LuaM.Graphics;
 
 // -- Тени существ: пятно под ногами и силуэт спрайта, положенный на пол в сторону от ближайших ламп и солнца.
 // -- Силуэты рендерятся в общий атлас (как SpriteView), затем рисуются перекошенными квадами.
-// -- Тень ложится на жидкость до отражения и до предметов.
+// -- Тень лежит на полу под жидкостью. Отражение рисуется поверх самой лужи.
 public sealed partial class EntityShadowOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded"; // LuaM
@@ -53,11 +53,9 @@ public sealed partial class EntityShadowOverlay : Overlay
     private const int CellPixels = 64;
     private const float CellHalfMeters = CellPixels / 2f / EyeManager.PixelsPerMeter;
     private const float AtlasInterval = 1f / 30f;
-    private const float TiltedRotation = 0.15f;
-    private const float FlatOffset = 0.12f;
+    private const float FlatOffset = 0.085f;
     private const float IndoorAmbient = 0.03f;
     private const float FadeRate = 2f;
-    private const float TiltRate = 4f;
     private const int TextureSize = 64;
     // LuaM-start
     private const float SurfaceCheckInterval = 0.1f;
@@ -97,13 +95,31 @@ public sealed partial class EntityShadowOverlay : Overlay
     private readonly List<LampCandidate> _candidates = new();
     private readonly List<EntityUid> _expired = new();
 
+    private MapId _lastMap;
     private float _nextRefresh;
     private float _lastDraw;
 
     // LuaM-start
-    private readonly HashSet<Entity<PuddleComponent>> _puddles = new();
-    private IRenderTexture? _wetMask;
+    private readonly ShaderInstance _unshaded;
     public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
+
+    // Оба слоя следуют за анимацией RotationVisualizerSystem, включая прерванное вставание.
+    internal static float GroundTilt(IEntityManager entities, EntityUid uid, SpriteComponent sprite)
+    {
+        if (entities.TryGetComponent(uid, out RotationVisualsComponent? rotation))
+        {
+            var range = Math.Abs(Angle.ShortestDistance(rotation.VerticalRotation, rotation.HorizontalRotation).Theta);
+            if (range > 0.001)
+            {
+                var angle = Math.Abs(Angle.ShortestDistance(rotation.VerticalRotation, sprite.Rotation).Theta);
+                var t = (float) Math.Clamp(angle / range, 0.0, 1.0);
+                return t * t * (3f - 2f * t);
+            }
+        }
+
+        return entities.TryGetComponent(uid, out StandingStateComponent? state) &&
+               state.CurrentState != StandingState.Standing ? 1f : 0f;
+    }
 
     internal static float FootOffset(SpriteComponent sprite, Box2 bounds)
     {
@@ -123,12 +139,16 @@ public sealed partial class EntityShadowOverlay : Overlay
         _lightTree = _entities.System<LightTreeSystem>();
         _occluders = _entities.System<OccluderSystem>();
         _sprites = _entities.System<SpriteSystem>();
-        ZIndex = (int) Content.Shared.DrawDepth.DrawDepth.Puddles + 1; // LuaM
+        // Clyde рисует оверлей перед спрайтами равной глубины, но после FloorObjects.
+        ZIndex = (int) Content.Shared.DrawDepth.DrawDepth.Puddles;
+        _unshaded = _prototypes.Index(UnshadedShader).Instance();
         _texture = CreateTexture();
         _silhouette = _prototypes.Index(SilhouetteShader).InstanceUnique();
         _silhouetteFlat = _prototypes.Index(SilhouetteShader).InstanceUnique();
         _silhouette.SetParameter("fadeStrength", 0.65f);
+        _silhouette.SetParameter("blurPixels", 0f);
         _silhouetteFlat.SetParameter("fadeStrength", 0f);
+        _silhouetteFlat.SetParameter("blurPixels", 1.45f);
         for (var cell = AtlasCells * AtlasCells - 1; cell >= 0; cell--)
             _freeCells.Push(cell);
         _atlas = _clyde.CreateRenderTarget(new Vector2i(AtlasCells * CellPixels, AtlasCells * CellPixels),
@@ -168,60 +188,15 @@ public sealed partial class EntityShadowOverlay : Overlay
         return !_entities.TryGetComponent(args.MapUid, out MapComponent? map) || map.LightingEnabled;
     }
 
-    // LuaM-start
-    private void PrepareWetMask(in OverlayDrawArgs args)
-    {
-        _puddles.Clear();
-        _lookup.GetEntitiesIntersecting(args.MapId, args.WorldAABB, _puddles, LookupFlags.Uncontained);
-        var wet = _puddles.Count != 0;
-        if (wet)
-        {
-            var viewport = args.Viewport;
-            var size = Vector2i.ComponentMax(viewport.Size / 2, Vector2i.One);
-            if (_wetMask == null || _wetMask.Size != size)
-            {
-                _wetMask?.Dispose();
-                _wetMask = _clyde.CreateRenderTarget(size,
-                    new RenderTargetFormatParameters(RenderTargetColorFormat.R8),
-                    new TextureSampleParameters { Filter = true }, "luam-shadow-wet-mask");
-            }
-
-            var toMask = viewport.GetWorldToLocalMatrix() *
-                Matrix3x2.CreateScale((float) size.X / viewport.Size.X, (float) size.Y / viewport.Size.Y);
-            var tile = Box2.CenteredAround(Vector2.Zero, Vector2.One);
-            var world = args.WorldHandle;
-            world.RenderInRenderTarget(_wetMask, () =>
-            {
-                world.UseShader(_prototypes.Index<ShaderPrototype>(UnshadedShader).Instance());
-                foreach (var puddle in _puddles)
-                {
-                    if (PuddleReflectionOverlay.GetMask(puddle.Owner, _entities, _sprites) is not { } mask)
-                        continue;
-
-                    world.SetTransform(_transforms.GetWorldMatrix(puddle.Owner) * toMask);
-                    world.DrawTextureRect(mask, tile, Color.White);
-                }
-                world.SetTransform(Matrix3x2.Identity);
-                world.UseShader(null);
-            }, Color.Black);
-        }
-
-        var texture = wet ? _wetMask!.Texture : Texture.White;
-        _silhouette.SetParameter("wetMask", texture);
-        _silhouetteFlat.SetParameter("wetMask", texture);
-        _silhouette.SetParameter("wetStrength", wet ? 0.45f : 0f);
-        _silhouetteFlat.SetParameter("wetStrength", wet ? 0.45f : 0f);
-    }
-    // LuaM-end
-
     protected override void Draw(in OverlayDrawArgs args)
     {
         var now = (float) _timing.RealTime.TotalSeconds;
         var frameTime = Math.Clamp(now - _lastDraw, 0f, 0.25f);
         _lastDraw = now;
 
-        if (now >= _nextRefresh)
+        if (args.MapId != _lastMap || now >= _nextRefresh)
         {
+            _lastMap = args.MapId;
             _nextRefresh = now + RefreshInterval;
             Refresh(now, args.MapId, args.MapUid, args.WorldAABB.Enlarged(2f));
         }
@@ -229,7 +204,6 @@ public sealed partial class EntityShadowOverlay : Overlay
         // LuaM-start
         if (_shadows.Count == 0)
             return;
-        PrepareWetMask(args);
         // LuaM-end
 
         // -- Экранные оси в мировых координатах: спрайты рисуются стоя относительно экрана при любом повороте камеры
@@ -244,7 +218,7 @@ public sealed partial class EntityShadowOverlay : Overlay
         var fade = FadeRate * frameTime;
         _silhouettes.Clear();
         var world = args.WorldHandle;
-        world.UseShader(_silhouetteFlat); // LuaM
+        world.UseShader(_unshaded);
         foreach (var (uid, shadow) in _shadows)
         {
             if (!_entities.TryGetComponent(uid, out TransformComponent? xform) || xform.MapID != args.MapId
@@ -277,21 +251,20 @@ public sealed partial class EntityShadowOverlay : Overlay
                 lit |= cast.Alpha > MinVisibleAlpha;
             }
 
-            // -- Падающий или лежащий спрайт повёрнут, и его границы без поворота врут: тень кладём под тело целиком, без растяжки.
-            // -- Переход между стоячей и лежачей тенью плавный: длинная тень укорачивается и гаснет, плоская проявляется
-            var tilted = shadow.Lying || Math.Abs(sprite.Rotation.Reduced().Theta) > TiltedRotation;
-            shadow.Tilt = MoveTowards(shadow.Tilt, tilted ? 1f : 0f, TiltRate * frameTime);
+            var tilt = GroundTilt(_entities, uid, sprite);
+            if (tilt != shadow.Tilt && shadow.Cell >= 0)
+                _atlasDirty = true;
+            shadow.Tilt = tilt;
             var bounds = _sprites.GetLocalBounds((uid, sprite)).Translated(sprite.Offset);
-            var footOffset = FootOffset(sprite, bounds); // LuaM
-            var feet = position - screenUp * (footOffset * (1f - shadow.Tilt));
-
-            // LuaM-start
+            var footOffset = FootOffset(sprite, bounds) * (1f - tilt);
+            var feet = position - screenUp * footOffset;
             UpdateSurfaceLimits(shadow, feet, xform, now);
-            var contact = shadow.Width * (0.8f + 0.3f * shadow.Tilt);
-            world.DrawTextureRect(_texture,
-                Box2.CenteredAround(feet, new Vector2(contact, contact)),
+
+            // При падении опора плавно переходит от ступней к корпусу.
+            var contact = shadow.Width * new Vector2(0.8f + 0.9f * tilt, 0.8f - 0.12f * tilt);
+            var footprint = Box2.CenteredAround(feet, contact);
+            world.DrawTextureRect(_texture, new Box2Rotated(footprint, -eyeRotation, feet),
                 Color.Black.WithAlpha(ContactAlpha));
-            // LuaM-end
 
             var radius = MathF.Max(MathF.Max(-bounds.Left, bounds.Right), MathF.Max(-bounds.Bottom, bounds.Top));
             // -- Повёрнутый спрайт занимает в ячейке больше места; часть, которая не влезла, рисуется пятном с тем же весом
@@ -345,7 +318,8 @@ public sealed partial class EntityShadowOverlay : Overlay
                     renderHandle.SetScissor(new UIBox2i((int) center.X - CellPixels / 2, (int) center.Y - CellPixels / 2,
                         (int) center.X + CellPixels / 2, (int) center.Y + CellPixels / 2));
                     screen.DrawEntity(item.Uid, center, Vector2.One,
-                        transforms.GetWorldRotation(item.Xform), eyeRotation, null, item.Sprite, item.Xform, transforms);
+                        transforms.GetWorldRotation(item.Xform) + eyeRotation, Angle.Zero,
+                        item.Sprite.EnableDirectionOverride ? item.Sprite.DirectionOverride : null, item.Sprite, item.Xform, transforms);
                     renderHandle.SetScissor(null);
                     // LuaM-end
                 }
@@ -382,10 +356,11 @@ public sealed partial class EntityShadowOverlay : Overlay
 
                 if (flat)
                 {
-                    var shift = item.Feet + direction * FlatOffset;
+                    // Атлас уже содержит наклон тела. Его центр остаётся на самом персонаже.
+                    var shift = item.Shadow.Center + direction * MathF.Min(FlatOffset, length);
                     world.SetTransform(new Matrix3x2(screenRight.X, screenRight.Y, screenUp.X, screenUp.Y, shift.X, shift.Y));
                     world.DrawTextureRectRegion(_atlas.Texture, new Box2(-halfMeters, -halfMeters, halfMeters, halfMeters),
-                        Color.White.WithAlpha(alpha * 0.8f), region);
+                        Color.White.WithAlpha(alpha * 0.65f), region);
                     continue;
                 }
 
@@ -547,13 +522,12 @@ public sealed partial class EntityShadowOverlay : Overlay
                 shadow.NextLampCheck = 0f;
                 shadow.Cell = -1;
                 shadow.NextSurfaceCheck = 0f;
-                shadow.Tilt = _entities.TryGetComponent(uid, out StandingStateComponent? fresh) && !fresh.Standing ? 1f : 0f;
+                shadow.Tilt = 0f;
                 _shadows[uid] = shadow;
             }
 
             count++;
             shadow.Seen = true;
-            shadow.Lying = _entities.TryGetComponent(uid, out StandingStateComponent? standing) && !standing.Standing;
 
             // -- Состав ламп и видимость обновляются редко; положение и яркость выбранных ламп — каждый кадр.
             var position = _transforms.GetWorldPosition(xform);
@@ -885,7 +859,6 @@ public sealed partial class EntityShadowOverlay : Overlay
 
     protected override void DisposeBehavior()
     {
-        _wetMask?.Dispose(); // LuaM
         _texture.Dispose();
         _atlas.Dispose();
         _silhouette.Dispose();
@@ -926,7 +899,6 @@ public sealed partial class EntityShadowOverlay : Overlay
         public readonly List<Cast> Casts = new();
         public Vector2 Center; // LuaM
         public float Width;
-        public bool Lying;
         public float Tilt;
         public bool Seen;
         public bool Indoors;

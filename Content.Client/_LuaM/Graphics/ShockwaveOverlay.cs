@@ -49,27 +49,34 @@ public sealed partial class ShockwaveOverlay : Overlay
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        var now = (float) _timing.RealTime.TotalSeconds;
-        TrackExplosions(now);
-        for (var i = _waves.Count - 1; i >= 0; i--)
-        {
-            if (now - _waves[i].Start >= Duration)
-                _waves.RemoveAt(i);
-        }
-
         if (args.Viewport.Eye == null || args.Viewport.Eye != _eye.CurrentEye)
             return false;
 
+        var now = (float) _timing.RealTime.TotalSeconds;
+        for (var i = _waves.Count - 1; i >= 0; i--)
+        {
+            if (_waves[i].Map != args.MapId || now - _waves[i].Start >= Duration)
+                _waves.RemoveAt(i);
+        }
+
+        TrackExplosions(now, args.MapId, args.WorldAABB);
         foreach (var wave in _waves)
         {
-            if (wave.Map == args.MapId && args.WorldAABB.Enlarged(wave.Radius).Contains(wave.Center))
+            if (TouchesView(wave, now, args.WorldAABB))
                 return true;
         }
 
         return false;
     }
 
-    private void TrackExplosions(float now)
+    private static bool TouchesView(in Wave wave, float now, Box2 bounds)
+    {
+        var t = Math.Clamp((now - wave.Start) / Duration, 0f, 1f);
+        var extent = wave.Radius * (1f - MathF.Pow(1f - t, 3f)) + ThicknessMeters * (0.6f + 0.4f * t) * 3f;
+        return bounds.Enlarged(extent).Contains(wave.Center);
+    }
+
+    private void TrackExplosions(float now, MapId map, Box2 bounds)
     {
         _alive.Clear();
         var query = _entities.EntityQueryEnumerator<ExplosionVisualsComponent>();
@@ -79,13 +86,13 @@ public sealed partial class ShockwaveOverlay : Overlay
                 continue;
 
             _alive.Add(uid);
-            if (_seen.Contains(uid) || _waves.Count >= MaxWaves)
+            // Даже пропущенная волна уже началась. Не перезапускаем её при освобождении слота.
+            if (!_seen.Add(uid) || visuals.Epicenter.MapId != map || _waves.Count >= MaxWaves)
                 continue;
 
-            _seen.Add(uid);
-
             var radius = Math.Clamp(visuals.Intensity.Count * 0.9f + 3f, MinRadius, MaxRadius);
-            _waves.Add(new Wave(visuals.Epicenter.MapId, visuals.Epicenter.Position, radius, now));
+            if (bounds.Enlarged(radius + ThicknessMeters * 3f).Contains(visuals.Epicenter.Position))
+                _waves.Add(new Wave(map, visuals.Epicenter.Position, radius, now));
         }
 
         _seen.IntersectWith(_alive);

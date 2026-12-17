@@ -1,3 +1,4 @@
+using System.Numerics; // LuaM
 using System.Text;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -94,6 +95,79 @@ namespace Content.Client.Clickable
             var offset = dirDat[frame];
             return SampleClickMap(rsiData.ClickMap, pos, rsi.Size, offset);
         }
+
+        // LuaM-start
+        // At any rotation, the projected extrema lie on the two ends of an opaque row.
+        // Use the raw mask without the extra hit radius used by clicks.
+        public (Box2 Bounds, Vector2[] Outline) GetOpaqueFrame(Texture texture, RSI? rsi, RSI.StateId state,
+            RsiDirection dir, int frame, Span<int> rowCoverage = default)
+        {
+            var offset = Vector2i.Zero;
+            ClickMap map;
+            if (rsi != null && _rsiMaps.TryGetValue(rsi, out var data) &&
+                data.Offsets.TryGetValue(state, out var directions) && (uint) dir < directions.Length &&
+                (uint) frame < directions[(int) dir].Length)
+            {
+                offset = directions[(int) dir][frame];
+                map = data.ClickMap;
+            }
+            else if (_textureMaps.TryGetValue(texture, out var raw))
+                map = raw;
+            else
+                return (default, Array.Empty<Vector2>());
+
+            var (width, height) = texture.Size;
+            if (offset.X < 0 || offset.Y < 0 || offset.X + width > map.Width || offset.Y + height > map.Height)
+                return (default, Array.Empty<Vector2>());
+
+            rowCoverage.Clear();
+            var left = width;
+            var top = height;
+            var right = 0;
+            var bottom = 0;
+            var outline = new Vector2[height * 2];
+            var count = 0;
+            for (var y = 0; y < height; y++)
+            {
+                var first = 0;
+                while (first < width && !map.IsOccluded(offset.X + first, offset.Y + y))
+                    first++;
+                if (first == width)
+                    continue;
+
+                var last = width - 1;
+                while (last > first && !map.IsOccluded(offset.X + last, offset.Y + y))
+                    last--;
+
+                // Keep gaps between disconnected feet or projections out of the occupied width.
+                if (y < rowCoverage.Length)
+                {
+                    var occupied = 0;
+                    for (var x = first; x <= last; x++)
+                    {
+                        if (map.IsOccluded(offset.X + x, offset.Y + y))
+                            occupied++;
+                    }
+                    rowCoverage[y] = occupied;
+                }
+
+                left = Math.Min(left, first);
+                right = Math.Max(right, last + 1);
+                top = Math.Min(top, y);
+                bottom = y + 1;
+                var row = height / 2f - y - 0.5f;
+                outline[count++] = new Vector2(first + 0.5f - width / 2f, row);
+                if (last != first)
+                    outline[count++] = new Vector2(last + 0.5f - width / 2f, row);
+            }
+
+            if (count == 0)
+                return (default, Array.Empty<Vector2>());
+
+            Array.Resize(ref outline, count);
+            return (new Box2(left - width / 2f, height / 2f - bottom, right - width / 2f, height / 2f - top), outline);
+        }
+        // LuaM-end
 
         // LuaM-start
         public bool IsOccludingExact(Texture texture, Vector2i pos)
@@ -240,6 +314,8 @@ namespace Content.Client.Clickable
     public interface IClickMapManager
     {
         public bool IsOccluding(Texture texture, Vector2i pos);
+
+        (Box2 Bounds, Vector2[] Outline) GetOpaqueFrame(Texture texture, RSI? rsi, RSI.StateId state, RsiDirection dir, int frame, Span<int> rowCoverage = default); // LuaM
 
         public bool IsOccluding(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos);
 

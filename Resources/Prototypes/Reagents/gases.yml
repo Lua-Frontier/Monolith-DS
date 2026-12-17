@@ -1,5 +1,6 @@
 - type: reagent
   id: Oxygen
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-oxygen
   desc: reagent-desc-oxygen
   physicalDesc: reagent-physical-desc-gaseous
@@ -87,6 +88,7 @@
 
 - type: reagent
   id: Plasma
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-plasma
   desc: reagent-desc-plasma
   physicalDesc: reagent-physical-desc-gaseous
@@ -198,6 +200,7 @@
 
 - type: reagent
   id: Tritium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-tritium
   desc: reagent-desc-tritium
   physicalDesc: reagent-physical-desc-ionizing
@@ -289,6 +292,7 @@
 
 - type: reagent
   id: CarbonDioxide
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-carbon-dioxide
   desc: reagent-desc-carbon-dioxide
   physicalDesc: reagent-physical-desc-odorless
@@ -358,6 +362,7 @@
 
 - type: reagent
   id: Nitrogen
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-nitrogen
   desc: reagent-desc-nitrogen
   physicalDesc: reagent-physical-desc-gaseous
@@ -423,6 +428,7 @@
 
 - type: reagent
   id: NitrousOxide
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-nitrous-oxide
   desc: reagent-desc-nitrous-oxide
   physicalDesc: reagent-physical-desc-gaseous
@@ -561,6 +567,7 @@
 
 - type: reagent
   id: Frezon
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-frezon
   desc: reagent-desc-frezon
   physicalDesc: reagent-physical-desc-gaseous

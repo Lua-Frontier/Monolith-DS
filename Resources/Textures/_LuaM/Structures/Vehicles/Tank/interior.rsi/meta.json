@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Driver station, floor and wall props taken from the CMSS13 tank interior (https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehicles/interiors/tank.dmi and general.dmi) via Wolfgate, fitted to the FV150 hull silhouette of every direction by cutting whole rows and columns without resampling, seats, humvee palette and Syndicate recolors by c_quarian (discord)",
+  "copyright": "Driver station, floor and wall props taken from the CMSS13 tank interior (https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehicles/interiors/tank.dmi and general.dmi) via Wolfgate, fitted to the FV150 hull silhouette of every direction by cutting whole rows and columns without resampling, seats, humvee palette and Syndicate recolors by c_quarian (discord). FV150 standard and Syndicate interiors updated with hull and treads from CMSS13-PvE https://github.com/cmss13-devs/cmss13-pve/pull/1276 by CactusMouth via RussianCM, recolored by c_quarian. Seats and console adapted from Humvee/interior.rsi (AI-assisted draft).",
   "size": {
     "x": 96,
     "y": 96

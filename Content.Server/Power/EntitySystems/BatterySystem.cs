@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Performance; // LuaM
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.Cargo.Systems;
 using Content.Shared.Emp;
@@ -25,7 +26,7 @@ namespace Content.Server.Power.EntitySystems
 
         // Mono
         private float _updateInterval = 1f;
-        private float _updateAccumulator = 0f;
+        private float _updateAccumulator = 1f - TickSpread.PowerDelay; // LuaM
 
         public override void Initialize()
         {

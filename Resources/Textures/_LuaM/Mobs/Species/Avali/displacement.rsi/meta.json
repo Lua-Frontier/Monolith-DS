@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "By Pofitlo, modified by HacksLua",
+    "copyright": "By Pofitlo, modified by HacksLua. Neck map bounds, outer clothing fit for Avali feet and helmet centering by c_quarian (discord).",
     "size": {
         "x": 32,
         "y": 32

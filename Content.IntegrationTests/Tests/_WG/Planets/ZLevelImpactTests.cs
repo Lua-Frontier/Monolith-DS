@@ -30,6 +30,45 @@ public sealed class ZLevelImpactTests
 {
     // LuaM-start
     [Test]
+    public async Task LayerEventSkipsRemovedEntriesAndKeepsLiveOnes()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        await EnableFeature(pair);
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var levels = server.System<CEZLevelsSystem>();
+        await server.WaitAssertion(() =>
+        {
+            var lower = maps.CreateMap(out _);
+            var upper = maps.CreateMap(out var upperId);
+            entities.AddComponent<WGPlanetLayerComponent>(upper);
+            Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(),
+                new Dictionary<EntityUid, int> { [lower] = 0, [upper] = 1 }), Is.True);
+
+            var grid = maps.CreateGridEntity(upperId);
+            var tile = new Tile(server.ResolveDependency<ITileDefinitionManager>()[FloorTile].TileId);
+            maps.SetTile(grid, grid.Comp, Vector2i.Zero, tile);
+            var source = entities.SpawnEntity(null, new EntityCoordinates(grid.Owner, Vector2.Zero));
+            entities.AddComponent<Content.Server._Mono.FireControl.FireControllableComponent>(source);
+            var coords = new EntityCoordinates(upper, Vector2.Zero);
+            var removed = entities.SpawnEntity(null, coords);
+            var queued = entities.SpawnEntity(null, coords);
+            var live = entities.SpawnEntity(null, coords);
+            entities.DeleteEntity(removed);
+            entities.QueueDeleteEntity(queued);
+
+            entities.EventBus.RaiseLocalEvent(source, new Content.Shared.Weapons.Ranged.Events.AmmoShotEvent
+            {
+                FiredProjectiles = [removed, queued, live]
+            });
+            Assert.That(entities.HasComponent<LuaMShipShotComponent>(queued), Is.False);
+            Assert.That(entities.HasComponent<LuaMShipShotComponent>(live), Is.True);
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
     public async Task RefreshKeepsSubscribedEyeUntilViewerLeavesNetwork()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });

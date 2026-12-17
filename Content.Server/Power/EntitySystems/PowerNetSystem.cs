@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Performance; // LuaM
 using System; // Mono
 using System.Linq;
 using Content.Server.NodeContainer.EntitySystems;
@@ -38,7 +39,7 @@ namespace Content.Server.Power.EntitySystems
 
         // Mono
         private TimeSpan _updateInterval = TimeSpan.FromSeconds(0.5);
-        private TimeSpan _updateAccumulator = TimeSpan.FromSeconds(0);
+        private TimeSpan _updateAccumulator = TimeSpan.FromSeconds(0.5 - TickSpread.PowerDelay); // LuaM
 
         public override void Initialize()
         {

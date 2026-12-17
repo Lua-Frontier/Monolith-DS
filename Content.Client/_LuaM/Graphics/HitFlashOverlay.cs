@@ -66,8 +66,8 @@ public sealed partial class HitFlashOverlay : Overlay
             if (_flashes[i].Uid != uid)
                 continue;
 
-            _flashes[i] = new Flash(uid, tint, now);
-            return true;
+            _flashes.RemoveAt(i);
+            break;
         }
 
         if (_flashes.Count >= AtlasCells * AtlasCells)
@@ -121,16 +121,29 @@ public sealed partial class HitFlashOverlay : Overlay
 
         var viewport = args.Viewport;
         var eyeRotation = viewport.Eye?.Rotation ?? Angle.Zero;
-        var screen = args.RenderHandle.DrawingHandleScreen;
+        var handle = args.RenderHandle;
+        var screen = handle.DrawingHandleScreen;
         var drawn = _drawn;
         var transforms = _transforms;
         screen.RenderInRenderTarget(_atlas, () =>
         {
             screen.SetTransform(Matrix3x2.Identity);
-            foreach (var item in drawn)
+            try
             {
-                screen.DrawEntity(item.Uid, CellCenter(item.Cell), Vector2.One,
-                    transforms.GetWorldRotation(item.Xform), eyeRotation, null, item.Sprite, item.Xform, transforms);
+                foreach (var item in drawn)
+                {
+                    var center = CellCenter(item.Cell);
+                    var halfCell = CellPixels / 2;
+                    handle.SetScissor(new UIBox2i((int) center.X - halfCell, (int) center.Y - halfCell,
+                        (int) center.X + halfCell, (int) center.Y + halfCell));
+                    screen.DrawEntity(item.Uid, center, Vector2.One,
+                        transforms.GetWorldRotation(item.Xform) + eyeRotation, Angle.Zero,
+                        item.Sprite.EnableDirectionOverride ? item.Sprite.DirectionOverride : null, item.Sprite, item.Xform, transforms);
+                }
+            }
+            finally
+            {
+                handle.SetScissor(null);
             }
         }, Color.Transparent);
 

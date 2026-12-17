@@ -65,6 +65,7 @@
             sprite: _LuaM/Mobs/Species/Protogen/displacement.rsi
             state: mask
       head: # LuaM
+        shaderOverride: HelmetDisplacement # LuaM
         sizeMaps:
           32:
             sprite: _LuaM/Mobs/Species/Protogen/displacement.rsi
@@ -77,6 +78,7 @@
             sprite: _LuaM/Mobs/Species/Protogen/displacement.rsi
             state: mask
       head: # LuaM
+        shaderOverride: HelmetDisplacement # LuaM
         sizeMaps:
           32:
             sprite: _LuaM/Mobs/Species/Protogen/displacement.rsi
@@ -123,6 +125,7 @@
             sprite: _LuaM/Mobs/Species/Protogen/displacement.rsi
             state: mask
       head: # LuaM
+        shaderOverride: HelmetDisplacement # LuaM
         sizeMaps:
           32:
             sprite: _LuaM/Mobs/Species/Protogen/displacement.rsi
@@ -135,6 +138,7 @@
             sprite: _LuaM/Mobs/Species/Protogen/displacement.rsi
             state: mask
       head: # LuaM
+        shaderOverride: HelmetDisplacement # LuaM
         sizeMaps:
           32:
             sprite: _LuaM/Mobs/Species/Protogen/displacement.rsi

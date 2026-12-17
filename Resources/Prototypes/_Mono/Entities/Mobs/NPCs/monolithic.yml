@@ -500,7 +500,7 @@
       damage:
         types:
           Slash: 5
-          Pierce: 3
+          Piercing: 3 # LuaM
           Heat: 3
           Structural: 30
       altDisarm: false

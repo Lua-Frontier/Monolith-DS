@@ -1,5 +1,6 @@
 - type: reagent
   id: AriralBlood
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-ariral-blood
   group: Biological
   desc: reagent-desc-ariral-blood
@@ -71,6 +72,7 @@
 
 - type: reagent
   id: AriralSweat
+  puddleReflectivity: 0.9 # LuaM
   name: reagent-name-ariral-sweat
   group: Biological
   desc: reagent-desc-ariral-sweat

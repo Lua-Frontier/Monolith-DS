@@ -7,7 +7,7 @@ namespace Content.Client._LuaM.Graphics;
 public readonly record struct ScreenWorldMapping(Vector2 Origin, Vector2 AxisX, Vector2 AxisY, float PixelsPerMeter)
 {
     // -- Начало координат заворачивается с этим периодом: большие координаты сектора ломают точность шума в шейдере
-    private const float Period = 64f;
+    internal const float Period = 64f;
 
     public static ScreenWorldMapping From(IClydeViewport viewport)
     {

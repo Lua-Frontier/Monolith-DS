@@ -11,9 +11,11 @@ using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
+using Content.Shared.Tag; // LuaM
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
+using Robust.Shared.Prototypes; // LuaM
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Serialization.TypeSerializers.Implementations;
 using Robust.Shared.Utility;
@@ -55,6 +57,9 @@ public sealed partial class ClientClothingSystem : ClothingSystem
     [Dependency] private InventorySystem _inventorySystem = default!;
     [Dependency] private DisplacementMapSystem _displacement = default!;
     [Dependency] private SpriteSystem _sprite = default!;
+    [Dependency] private TagSystem _tags = default!; // LuaM
+
+    private static readonly ProtoId<TagPrototype> HardsuitTag = "Hardsuit"; // LuaM
 
     public override void Initialize()
     {
@@ -367,6 +372,22 @@ public sealed partial class ClientClothingSystem : ClothingSystem
                     break;
             }
         }
+
+        // LuaM-start: closed suits cover hands and feet that regular outerwear leaves exposed.
+        if (slot == "outerClothing" &&
+            inventory.Displacements.GetValueOrDefault("hardsuit") is { } hardsuitMap &&
+            _tags.HasTag(equipment, HardsuitTag))
+        {
+            displacementData = hardsuitMap;
+        }
+        else if (slot == "head" &&
+                 inventory.Displacements.GetValueOrDefault("hardsuitHelmet") is { } helmetMap &&
+                 TryComp<AttachedClothingComponent>(equipment, out var attached) &&
+                 _tags.HasTag(attached.AttachedUid, HardsuitTag))
+        {
+            displacementData = helmetMap;
+        }
+        // LuaM-end
 
         // add the new layers
         foreach (var (key, layerData) in ev.Layers)

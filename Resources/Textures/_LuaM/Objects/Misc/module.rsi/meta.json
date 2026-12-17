@@ -1,17 +1,21 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Original sprite taken from https://github.com/tgstation/tgstation, modified by MrFolium",
+  "copyright": "Original sprite taken from https://github.com/tgstation/tgstation, modified by MrFolium. Bluespace animation by c_quarian (discord)",
   "size": {
     "x": 32,
     "y": 32
   },
+  "metaAtlas": false,
   "states": [
     {
-      "name": "bluespace_electronics",
+      "name": "bluespace_electronics"
+    },
+    {
+      "name": "electronics-unlit",
       "delays": [
-        [0.12, 0.12, 0.12, 0.12]
+        [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07]
       ]
     }
-  ]  
+  ]
 }

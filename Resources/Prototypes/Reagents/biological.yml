@@ -1,5 +1,6 @@
 - type: reagent
   id: Blood
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-blood
   group: Biological
   desc: reagent-desc-blood
@@ -77,6 +78,7 @@
 
 - type: reagent
   id: Slime
+  puddleReflectivity: 0.1 # LuaM
   name: reagent-name-slime
   group: Biological
   desc: reagent-desc-slime
@@ -100,6 +102,7 @@
 
 - type: reagent
   id: Sap
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-sap
   group: Biological
   desc: reagent-desc-sap
@@ -147,6 +150,7 @@
 
 - type: reagent
   id: ZombieBlood
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-zombie-blood
   group: Biological
   desc: reagent-desc-zombie-blood
@@ -178,6 +182,7 @@
 
 - type: reagent
   id: Ichor
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-ichor
   group: Biological
   desc: reagent-desc-ichor
@@ -217,6 +222,7 @@
 
 - type: reagent
   id: Fat
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-fat
   group: Biological
   desc: reagent-desc-fat
@@ -230,6 +236,7 @@
 
 - type: reagent
   id: Vomit
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-vomit
   group: Biological
   desc: reagent-desc-vomit
@@ -254,6 +261,7 @@
 
 - type: reagent
   id: GreyMatter
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-grey-matter
   group: Biological
   desc: reagent-desc-grey-matter

@@ -60,7 +60,7 @@ public sealed partial class TrailOverlay : Overlay
             return false;
 
         var now = (float) _timing.RealTime.TotalSeconds;
-        if (now != _now)
+        if (now != _now || args.MapId != _frameMap)
         {
             _now = now;
             UpdateFrame(args.Viewport.Eye.Position);
@@ -84,13 +84,25 @@ public sealed partial class TrailOverlay : Overlay
 
     private void Sample()
     {
-        foreach (var trail in _trails.Values)
-            trail.Seen = false;
+        // Освобождаем места до записи новых следов, в том числе при смене карты.
+        _expired.Clear();
+        foreach (var (uid, trail) in _trails)
+        {
+            trail.DropOlderThan(_now - Lifetime);
+            if (trail.Map != _frameMap || trail.Count == 0)
+                _expired.Add(uid);
+        }
+
+        foreach (var uid in _expired)
+        {
+            _pool.Push(_trails[uid]);
+            _trails.Remove(uid);
+        }
 
         var projectiles = _entities.EntityQueryEnumerator<ProjectileComponent, TransformComponent>();
         while (projectiles.MoveNext(out var uid, out var projectile, out var xform))
         {
-            if (projectile.ProjectileSpent)
+            if (projectile.ProjectileSpent || xform.MapID != _frameMap)
                 continue;
 
             Record(uid, xform, ProjectileWidth, LightColor(uid) ?? ProjectileColor);
@@ -100,20 +112,6 @@ public sealed partial class TrailOverlay : Overlay
         while (thrown.MoveNext(out var uid, out _, out var xform))
         {
             Record(uid, xform, ThrownWidth, ThrownColor);
-        }
-
-        _expired.Clear();
-        foreach (var (uid, trail) in _trails)
-        {
-            trail.DropOlderThan(_now - Lifetime);
-            if (!trail.Seen && trail.Count == 0)
-                _expired.Add(uid);
-        }
-
-        foreach (var uid in _expired)
-        {
-            _pool.Push(_trails[uid]);
-            _trails.Remove(uid);
         }
     }
 
@@ -128,7 +126,7 @@ public sealed partial class TrailOverlay : Overlay
 
     private void Record(EntityUid uid, TransformComponent xform, float width, Color color)
     {
-        if (xform.MapID == MapId.Nullspace || xform.MapUid == null)
+        if (xform.MapID != _frameMap || xform.MapID == MapId.Nullspace || xform.MapUid == null)
             return;
 
         if (!_trails.TryGetValue(uid, out var trail))
@@ -141,7 +139,6 @@ public sealed partial class TrailOverlay : Overlay
             _trails[uid] = trail;
         }
 
-        trail.Seen = true;
         trail.Width = width;
         trail.Color = color;
         var frame = FrameFor(xform);
@@ -244,7 +241,6 @@ public sealed partial class TrailOverlay : Overlay
         public EntityUid Frame;
         public float Width;
         public Color Color;
-        public bool Seen;
         public float CommitTime;
 
         public Vector2 Last => Points[Count - 1];
@@ -278,10 +274,6 @@ public sealed partial class TrailOverlay : Overlay
 
             if (drop == 0)
                 return;
-
-            // -- Голову оставляем, пока снаряд жив: иначе у медленно летящего предмета след мигает
-            if (Seen && drop == Count)
-                drop--;
 
             Array.Copy(Points, drop, Points, 0, Count - drop);
             Array.Copy(Times, drop, Times, 0, Count - drop);

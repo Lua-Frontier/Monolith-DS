@@ -72,25 +72,27 @@ public sealed partial class ParallaxOverlay : Overlay
         var realTime = (float) _timing.RealTime.TotalSeconds;
 
         // LuaM-start
-        if (_entManager.System<ZoneParallaxSystem>().TryGetBlend(args.MapUid, out var blend, out var underlay))
+        var zones = _entManager.System<ZoneParallaxSystem>();
+        var skyOffset = zones.GetSkyOffset(args);
+        if (zones.TryGetBlend(args.MapUid, out var blend, out var underlay))
         {
             if (underlay)
-                DrawLayers(worldHandle, args.WorldAABB, _parallax.GetParallaxLayers(args.MapId), position, realTime, 1f);
+                DrawLayers(worldHandle, args.WorldAABB, _parallax.GetParallaxLayers(args.MapId), position, skyOffset, realTime, 1f);
 
             foreach (var (id, alpha) in blend)
             {
-                DrawLayers(worldHandle, args.WorldAABB, _manager.GetParallaxLayers(id), position, realTime, alpha);
+                DrawLayers(worldHandle, args.WorldAABB, _manager.GetParallaxLayers(id), position, skyOffset, realTime, alpha);
             }
 
             worldHandle.UseShader(null);
             return;
         }
 
-        DrawLayers(worldHandle, args.WorldAABB, _parallax.GetParallaxLayers(args.MapId), position, realTime, 1f);
+        DrawLayers(worldHandle, args.WorldAABB, _parallax.GetParallaxLayers(args.MapId), position, skyOffset, realTime, 1f);
         worldHandle.UseShader(null);
     }
 
-    private void DrawLayers(DrawingHandleWorld worldHandle, Box2 worldAABB, ParallaxLayerPrepared[] layers, Vector2 position, float realTime, float alpha)
+    private void DrawLayers(DrawingHandleWorld worldHandle, Box2 worldAABB, ParallaxLayerPrepared[] layers, Vector2 position, Vector2 skyOffset, float realTime, float alpha)
     {
         Color? modulate = alpha < 1f ? Color.White.WithAlpha(alpha) : null;
         // LuaM-end
@@ -120,6 +122,8 @@ public sealed partial class ParallaxOverlay : Overlay
             // (For values 0.0 to 1.0 this is in effect a lerp, but it's deliberately unclamped.)
             // The ParallaxAnchor adapts the parallax for station positioning and possibly map-specific tweaks.
             var home = layer.Config.WorldHomePosition + _manager.ParallaxAnchor;
+            if (layer.Config.Slowness != 0f) // LuaM: слой с нулевым параллаксом закреплён в мире
+                home += skyOffset;
             var scrolled = layer.Config.Scrolling * realTime;
 
             // Origin - start with the parallax shift itself.

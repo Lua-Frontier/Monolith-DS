@@ -324,13 +324,13 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         if (uiOpen)
         {
-            verb.Text = Loc.GetString("comp-storage-verb-close-storage");
+            verb.Text = Loc.GetString(component.CloseVerb); // LuaM
             verb.Icon = new SpriteSpecifier.Texture(
                 new("/Textures/Interface/VerbIcons/close.svg.192dpi.png"));
         }
         else
         {
-            verb.Text = Loc.GetString("comp-storage-verb-open-storage");
+            verb.Text = Loc.GetString(component.OpenVerb); // LuaM
             verb.Icon = new SpriteSpecifier.Texture(
                 new("/Textures/Interface/VerbIcons/open.svg.192dpi.png"));
         }

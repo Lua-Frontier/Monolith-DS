@@ -1,11 +1,12 @@
 {
   "version": 1,
   "license": "CC-BY-SA-4.0",
-  "copyright": "Created by MrFolium (github) for Space Station 14.",
+  "copyright": "Created by MrFolium (github) for Space Station 14. Bluespace animation by c_quarian (discord)",
   "size": {
     "x": 32,
     "y": 32
   },
+  "metaAtlas": false,
   "states": [
     {
       "name": "icon"
@@ -20,16 +21,10 @@
       "name": "base_dark"
     },
     {
-      "name": "closed",
-      "delays": [
-        [0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12]
-      ]
+      "name": "closed"
     },
     {
-      "name": "closed_dark",
-      "delays": [
-        [0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12]
-      ]
+      "name": "closed_dark"
     },
     {
       "name": "open"
@@ -44,6 +39,18 @@
       "name": "sparking",
       "delays": [
         [0.1, 0.1, 0.1, 0.1, 0.1, 0.1]
+      ]
+    },
+    {
+      "name": "crate-unlit",
+      "delays": [
+        [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07]
+      ]
+    },
+    {
+      "name": "crate-open-unlit",
+      "delays": [
+        [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07]
       ]
     }
   ]

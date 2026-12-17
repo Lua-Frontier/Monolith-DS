@@ -56,6 +56,12 @@ public sealed partial class LuaMShipFireLayersSystem : EntitySystem
 
         foreach (var shot in args.FiredProjectiles)
         {
+            // LuaM-start
+            // The event holds a snapshot. Earlier callbacks may already have removed an entry.
+            if (TerminatingOrDeleted(shot) || EntityManager.IsQueuedForDeletion(shot))
+                continue;
+            // LuaM-end
+
             var comp = EnsureComp<LuaMShipShotComponent>(shot);
             comp.Altitude = altitude;
             comp.Shooter = shooter;

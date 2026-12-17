@@ -5,6 +5,20 @@ uniform highp vec2 feet;
 uniform highp vec2 metersPerPixel;
 uniform highp float footOffset;
 uniform highp float height;
+uniform highp float prone;
+
+// LuaM-start
+// Clamp each tap inside its own 64x64 atlas cell, even at the edge of a wide sprite.
+highp vec4 bodyColor(highp vec2 point) {
+    highp vec2 safePoint = clamp(point, -31.5 / 32.0, 31.5 / 32.0);
+    highp vec4 sampleColor = zTextureSpec(atlasTexture, atlasCenter + safePoint * atlasScale);
+    return vec4(sampleColor.rgb * sampleColor.a, sampleColor.a);
+}
+
+highp vec4 diffuseColumn(highp float x) {
+    return bodyColor(vec2(x, -0.10)) + bodyColor(vec2(x, 0.0)) + bodyColor(vec2(x, 0.10));
+}
+// LuaM-end
 
 void fragment() {
     // All tiles share the same origin at the mob's feet. Only the liquid mask uses tile UVs.
@@ -14,7 +28,20 @@ void fragment() {
     if (delta.y < 0.0 || delta.y >= height || abs(local.x) >= 1.0 || abs(local.y) >= 1.0 || mask <= 0.0) {
         discard;
     }
-    highp vec4 mob = zTextureSpec(atlasTexture, atlasCenter + local * atlasScale);
-    highp float fade = 1.0 - smoothstep(0.05, 1.0, delta.y / height);
-    COLOR = vec4(mob.rgb, mob.a * mask * 0.46 * fade);
+    // LuaM-start
+    highp float depth = delta.y / height;
+    highp float blend = smoothstep(0.0, 0.95, prone);
+    highp vec4 reflection = vec4(0.0);
+    if (blend < 1.0) {
+        reflection = bodyColor(local) * (0.46 * (1.0 - smoothstep(0.05, 1.0, depth)));
+    }
+    if (blend > 0.0) {
+        // A body resting in the water leaves only a soft tint. No vertical copy of the face.
+        highp vec4 tint = diffuseColumn(local.x - 0.14) + 2.0 * diffuseColumn(local.x)
+            + diffuseColumn(local.x + 0.14);
+        highp float falloff = smoothstep(0.0, 0.24, depth) * (1.0 - smoothstep(0.18, 1.0, depth));
+        reflection = mix(reflection, tint * (0.105 / 12.0 * falloff), blend);
+    }
+    COLOR = vec4(reflection.rgb / max(reflection.a, 0.0001), reflection.a * mask);
+    // LuaM-end
 }

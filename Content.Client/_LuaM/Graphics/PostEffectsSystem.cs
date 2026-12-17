@@ -48,6 +48,9 @@ public sealed partial class PostEffectsSystem : EntitySystem
     private DustMotesOverlay? _dust;
     private PuddleReflectionOverlay? _reflections;
     private EntityShadowOverlay? _shadows;
+    private ObjectEffectSources? _objects;
+    private ContactShadowOverlay? _contacts;
+    private ItemGlowOverlay? _itemGlow;
     private LaserEffectsOverlay? _lasers;
     private ThrusterPlumeOverlay? _plumes;
     private HitFlashOverlay? _hitFlash;
@@ -75,6 +78,8 @@ public sealed partial class PostEffectsSystem : EntitySystem
         Subs.CVar(_cfg, LuaMCVars.DustMotes, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.PuddleReflections, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.EntityShadows, _ => UpdateOverlays());
+        Subs.CVar(_cfg, LuaMCVars.ContactShadows, _ => UpdateOverlays());
+        Subs.CVar(_cfg, LuaMCVars.ItemGlow, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.LaserEffects, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.ThrusterEffects, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.HitFlash, _ => UpdateOverlays());
@@ -97,6 +102,9 @@ public sealed partial class PostEffectsSystem : EntitySystem
         Remove(ref _dust);
         Remove(ref _reflections);
         Remove(ref _shadows);
+        Remove(ref _contacts);
+        Remove(ref _itemGlow);
+        _objects = null;
         Remove(ref _lasers);
         Remove(ref _plumes);
         Remove(ref _hitFlash);
@@ -126,6 +134,22 @@ public sealed partial class PostEffectsSystem : EntitySystem
         Set(ref _plumes, _cfg.GetCVar(LuaMCVars.ThrusterEffects), static () => new ThrusterPlumeOverlay());
         Set(ref _hitFlash, _cfg.GetCVar(LuaMCVars.HitFlash), static () => new HitFlashOverlay());
         Set(ref _fire, _cfg.GetCVar(LuaMCVars.ShaderFire), static () => new FireOverlay());
+
+        var contacts = _cfg.GetCVar(LuaMCVars.ContactShadows);
+        var itemGlow = _cfg.GetCVar(LuaMCVars.ItemGlow);
+        if (contacts || itemGlow)
+        {
+            var objects = _objects ??= new ObjectEffectSources();
+            objects.SetEnabled(contacts, itemGlow);
+            Set(ref _contacts, contacts, () => new ContactShadowOverlay(objects));
+            Set(ref _itemGlow, itemGlow, () => new ItemGlowOverlay(objects));
+        }
+        else
+        {
+            Remove(ref _contacts);
+            Remove(ref _itemGlow);
+            _objects = null;
+        }
 
         var film = _cfg.GetCVar(LuaMCVars.FilmGrain);
         var aberration = motion && _cfg.GetCVar(LuaMCVars.DamageAberration);

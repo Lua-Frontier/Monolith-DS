@@ -334,7 +334,12 @@
   components:
   - type: Sprite
     sprite: _LuaM/Objects/Specific/StoragePlate.rsi
-    state: icon-BS
+    # LuaM-start
+    layers:
+    - state: icon-BS
+    - state: plate-box-unlit
+      shader: unshaded
+    # LuaM-end
   - type: ContainerContainer # LuaM
     containers:
       plate1: !type:ContainerSlot
