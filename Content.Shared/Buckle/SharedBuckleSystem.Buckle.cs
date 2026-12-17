@@ -1,6 +1,11 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared.Alert;
+// LuaM-start
+using Content.Shared._LuaM.Buckle;
+using Content.Shared._LuaM.Vehicles;
+using Content.Shared._LuaM.Vehicles.Components;
+// LuaM-end
 using Content.Shared.Buckle.Components;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Database;
@@ -22,6 +27,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
+using Robust.Shared.Network; // LuaM
 using Robust.Shared.Physics; // LuaM
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
@@ -35,6 +41,8 @@ public abstract partial class SharedBuckleSystem
     public static ProtoId<AlertCategoryPrototype> BuckledAlertCategory = "Buckled";
 
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+    [Dependency] private VehicleSeatsSystem _vehicleSeats = default!; // LuaM
+    [Dependency] private INetManager _vehicleNet = default!; // LuaM
 
     private void InitializeBuckle()
     {
@@ -134,6 +142,22 @@ public abstract partial class SharedBuckleSystem
             SetBuckledTo(buckle, null);
             return;
         }
+
+        // LuaM-start
+        // Номер места задаёт посадка. Ближайшее кресло после толчка может быть чужим.
+        if (xform.ParentUid == strapUid && TryComp<VehicleOccupantComponent>(buckle, out var rider) &&
+            rider.Vehicle == strapUid && TryComp<StrapSlotsComponent>(strapUid, out var slots) &&
+            rider.Seat >= 0 && rider.Seat < slots.Offsets.Count && !_container.IsEntityInContainer(buckle))
+        {
+            var seat = slots.Offsets[rider.Seat];
+            xform.ActivelyLerping = false;
+            if (!xform.LocalPosition.EqualsApprox(seat))
+                _transform.SetLocalPositionNoLerp(buckle, seat, xform);
+            if (!xform.LocalRotation.EqualsApprox(Angle.Zero))
+                _transform.SetLocalRotationNoLerp(buckle, Angle.Zero, xform);
+            return;
+        }
+        // LuaM-end
 
         if (xform.ParentUid != strapUid || _container.IsEntityInContainer(buckle))
         {
@@ -458,11 +482,10 @@ public abstract partial class SharedBuckleSystem
         if (!CanUnbuckle(buckle, user, popup, out var strap))
             return false;
 
-        Unbuckle(buckle!, strap, user);
-        return true;
+        return Unbuckle(buckle!, strap, user, requireFreeExit: true); // LuaM
     }
 
-    public void Unbuckle(Entity<BuckleComponent?> buckle, EntityUid? user)
+    public void Unbuckle(Entity<BuckleComponent?> buckle, EntityUid? user, bool requireFreeExit = false) // LuaM
     {
         if (!Resolve(buckle.Owner, ref buckle.Comp, false))
             return;
@@ -477,17 +500,44 @@ public abstract partial class SharedBuckleSystem
             return;
         }
 
-        Unbuckle(buckle!, (strap, strapComp), user);
+        Unbuckle(buckle!, (strap, strapComp), user, requireFreeExit); // LuaM
     }
 
-    private void Unbuckle(Entity<BuckleComponent> buckle, Entity<StrapComponent> strap, EntityUid? user)
+    // LuaM-start
+    private bool Unbuckle(Entity<BuckleComponent> buckle, Entity<StrapComponent> strap, EntityUid? user, bool requireFreeExit = false)
     {
+        EntityCoordinates? exit = null;
+        var vehicle = HasComp<VehicleSeatsComponent>(strap);
+        if (vehicle && !TerminatingOrDeleted(strap) && !TerminatingOrDeleted(buckle))
+        {
+            // До подтверждения сервером прогноз движения не должен высаживать экипаж
+            // и проигрывать звук двери, в том числе при временной смене родителя.
+            if (_vehicleNet.IsClient)
+                return false;
+
+            if (Transform(buckle).ParentUid == strap.Owner)
+            {
+                exit = _vehicleSeats.FindExit(strap, buckle);
+                if (exit == null && requireFreeExit)
+                {
+                    _popup.PopupEntity(Loc.GetString("luam-vehicle-exit-blocked"), strap, user ?? buckle.Owner);
+                    return false;
+                }
+            }
+        }
+        // LuaM-end
+
         if (user == buckle.Owner)
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"{user} unbuckled themselves from {strap}");
         else if (user != null)
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"{user} unbuckled {buckle} from {strap}");
 
-        _audio.PlayPredicted(strap.Comp.UnbuckleSound, strap, user);
+        // LuaM-start
+        if (!vehicle)
+            _audio.PlayPredicted(strap.Comp.UnbuckleSound, strap, user);
+        else if (_vehicleNet.IsServer)
+            _audio.PlayPvs(strap.Comp.UnbuckleSound, strap);
+        // LuaM-end
 
         SetBuckledTo(buckle, null);
 
@@ -496,20 +546,26 @@ public abstract partial class SharedBuckleSystem
 
         if (buckleXform.ParentUid == strap.Owner && !Terminating(buckleXform.ParentUid) && !Terminating(buckle))
         {
-            var slotOffset = GetBuckleOffset(strap, strap.Comp, buckleXform.LocalPosition); // LuaM
-            _transform.PlaceNextTo((buckle, buckleXform), (strap.Owner, oldBuckledXform));
-            buckleXform.ActivelyLerping = false;
-
-            var oldBuckledToWorldRot = _transform.GetWorldRotation(strap);
-            _transform.SetWorldRotationNoLerp((buckle, buckleXform), oldBuckledToWorldRot);
-
-            // TODO: This is doing 4 moveevents this is why I left the warning in, if you're going to remove it make it only do 1 moveevent.
-            if (HasComp<_LuaM.Buckle.StrapSlotsComponent>(strap)) // LuaM
-                _transform.SetCoordinates(buckle, buckleXform, oldBuckledXform.Coordinates.Offset(oldBuckledXform.LocalRotation.RotateVec(slotOffset))); // LuaM
-            else if (strap.Comp.BuckleOffset != Vector2.Zero) // LuaM: else
+            // LuaM-start
+            if (exit is { } destination)
             {
-                _transform.SetCoordinates(buckle, buckleXform, oldBuckledXform.Coordinates.Offset(strap.Comp.BuckleOffset));
+                _transform.SetCoordinates(buckle, buckleXform, destination);
+                buckleXform.ActivelyLerping = false;
             }
+            else
+            {
+                var slotOffset = GetBuckleOffset(strap, strap.Comp, buckleXform.LocalPosition);
+                _transform.PlaceNextTo((buckle, buckleXform), (strap.Owner, oldBuckledXform));
+                buckleXform.ActivelyLerping = false;
+
+                var oldBuckledToWorldRot = _transform.GetWorldRotation(strap);
+                _transform.SetWorldRotationNoLerp((buckle, buckleXform), oldBuckledToWorldRot);
+                if (HasComp<StrapSlotsComponent>(strap))
+                    _transform.SetCoordinates(buckle, buckleXform, oldBuckledXform.Coordinates.Offset(oldBuckledXform.LocalRotation.RotateVec(slotOffset)));
+                else if (strap.Comp.BuckleOffset != Vector2.Zero)
+                    _transform.SetCoordinates(buckle, buckleXform, oldBuckledXform.Coordinates.Offset(strap.Comp.BuckleOffset));
+            }
+            // LuaM-end
         }
 
         _rotationVisuals.ResetHorizontalAngle(buckle.Owner);
@@ -528,6 +584,7 @@ public abstract partial class SharedBuckleSystem
 
         var strapEv = new UnstrappedEvent(strap, buckle);
         RaiseLocalEvent(strap, ref strapEv);
+        return true; // LuaM
     }
 
     public bool CanUnbuckle(Entity<BuckleComponent?> buckle, EntityUid user, bool popup)

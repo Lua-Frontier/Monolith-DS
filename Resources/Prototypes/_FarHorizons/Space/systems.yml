@@ -11,6 +11,7 @@
   - BlackHoleG
   - BlackHoleB
   - BlackHoleC
+  - BlackHoleDebris # LuaM
   - StarProteus # LuaM
   - StarPulsar # LuaM
   - StarPulsarRentgen # LuaM

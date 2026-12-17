@@ -12,7 +12,6 @@ using Content.Shared._WG.LandingGuide; // LuaM
 using Content.Shared._WG.PlanetCities; // LuaM
 using Content.Shared._WG.Planets; // LuaM
 using Content.Shared.Light.Components; // LuaM
-using Robust.Server.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics; // LuaM
@@ -27,7 +26,6 @@ public sealed partial class CEZLevelsSystem
     [Dependency] private DockingSystem _dockSystem = default!;
     [Dependency] private ShuttleConsoleSystem _console = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
-    [Dependency] private PvsOverrideSystem _pvsOverride = default!;
 
     private void InitializeTransit()
     {
@@ -518,8 +516,8 @@ public sealed partial class CEZLevelsSystem
                 var zPhys = EnsureComp<CEZPhysicsComponent>(gridUid);
                 SetZPosition((gridUid, zPhys), progress);
 
-                // Everyone gets to watch, not just PVS neighbours.
-                _pvsOverride.AddGlobalOverride(gridUid); // LuaM: WOLFGATE(Performance) replaces this with its own force-send, which we don't port
+                // LuaM: the engine manages hull visibility. Nearby viewers use transit eyes, without
+                // broadcasting the entire contents of the ship to everyone.
 
                 // In transit = airborne: engines are live regardless of direction. Grids mapped
                 // in Static (station anchors and the like) need this to fly at all.
@@ -929,8 +927,6 @@ public sealed partial class CEZLevelsSystem
                     SetZPosition((gridUid, zPhys), 0f);
                     SetZVelocity((gridUid, zPhys), 0f);
                 }
-
-                _pvsOverride.RemoveGlobalOverride(gridUid); // LuaM
 
                 // LuaM-start: без механик #4690 корабль на земле паркуется, как раньше
                 if (!_luamGridNetworks && WgIsGroundUnder(gridUid, destination)) // and on a city roof

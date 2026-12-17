@@ -61,6 +61,21 @@
   path: "/Textures/_LuaM/Shaders/trail.swsl"
 
 - type: shader
+  id: LuaMContactShadow
+  kind: source
+  path: "/Textures/_LuaM/Shaders/contact_shadow.swsl"
+
+- type: shader
+  id: LuaMItemGlowSource
+  kind: source
+  path: "/Textures/_LuaM/Shaders/item_glow_source.swsl"
+
+- type: shader
+  id: LuaMItemGlow
+  kind: source
+  path: "/Textures/_LuaM/Shaders/item_glow.swsl"
+
+- type: shader
   id: LuaMShadowSilhouette
   kind: source
   path: "/Textures/_LuaM/Shaders/shadow_silhouette.swsl"

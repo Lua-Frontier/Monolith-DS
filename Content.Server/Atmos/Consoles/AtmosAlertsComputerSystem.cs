@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Performance; // LuaM
 using Content.Server.Atmos.Monitor.Components;
 using Content.Server.DeviceNetwork.Systems;
 using Content.Server.Pinpointer;
@@ -41,7 +42,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
     private const float UpdateTime = 1.0f;
 
     // Note: this data does not need to be saved
-    private float _updateTimer = 1.0f;
+    private float _updateTimer = UpdateTime - TickSpread.GridDelay; // LuaM
     private readonly Dictionary<EntityUid, GridAlarmEntries> _gridAlarmEntries = new(); // LuaM
 
     public override void Initialize()

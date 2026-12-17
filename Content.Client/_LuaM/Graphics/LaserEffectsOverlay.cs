@@ -99,6 +99,7 @@ public sealed partial class LaserEffectsOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var now = Now;
+        var bounds = args.WorldAABB.Enlarged(HaloWidth);
         var world = args.WorldHandle;
         world.UseShader(_shader);
 
@@ -118,6 +119,9 @@ public sealed partial class LaserEffectsOverlay : Overlay
             var matrix = _transforms.GetWorldMatrix(relative);
             var from = Vector2.Transform(beam.From, matrix);
             var to = Vector2.Transform(beam.To, matrix);
+            if (!bounds.Intersects(new Box2(Vector2.Min(from, to), Vector2.Max(from, to))))
+                continue;
+
             var fade = 1f - age;
             fade *= fade;
             DrawLine(world, from, to, HaloWidth, beam.Color.WithAlpha(0.35f * fade));
@@ -142,6 +146,9 @@ public sealed partial class LaserEffectsOverlay : Overlay
             var decay = MathF.Exp(-SparkDrag * time);
             var position = spark.Origin + spark.Velocity * ((1f - decay) / SparkDrag);
             var tail = position - spark.Velocity * (decay * 0.035f);
+            if (!bounds.Contains(position) && !bounds.Contains(tail))
+                continue;
+
             var color = Color.InterpolateBetween(Color.White, spark.Color, age);
             DrawLine(world, tail, position, 0.05f, color.WithAlpha(1f - age));
         }

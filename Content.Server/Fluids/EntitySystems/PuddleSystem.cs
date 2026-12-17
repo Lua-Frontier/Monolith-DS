@@ -305,11 +305,27 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
         var volume = FixedPoint2.Zero;
         Color color = Color.White;
+        byte reflectivity = 0; // LuaM
 
         if (_solutionContainerSystem.ResolveSolution(uid, puddleComponent.SolutionName, ref puddleComponent.Solution,
                 out var solution))
         {
             volume = solution.Volume / puddleComponent.OverflowVolume;
+
+            // LuaM-start
+            // Use the real composition before highlighting blood in the display color.
+            if (solution.Volume > FixedPoint2.Zero)
+            {
+                var reflected = 0f;
+                foreach (var (reagent, quantity) in solution.Contents)
+                {
+                    var strength = _prototypeManager.Index<ReagentPrototype>(reagent.Prototype).PuddleReflectivity;
+                    reflected += quantity.Float() * Math.Clamp(strength, 0f, 1f);
+                }
+
+                reflectivity = (byte) MathF.Round(255f * Math.Clamp(reflected / solution.Volume.Float(), 0f, 1f));
+            }
+            // LuaM-end
 
             // Make blood stand out more
             // Kinda EH
@@ -332,6 +348,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
         _appearance.SetData(uid, PuddleVisuals.CurrentVolume, volume.Float(), appearance);
         _appearance.SetData(uid, PuddleVisuals.SolutionColor, color, appearance);
+        _appearance.SetData(uid, PuddleVisuals.Reflectivity, reflectivity, appearance); // LuaM
     }
     private void UpdateFlammability(Entity<PuddleComponent?> entity, Solution? solution)
     {

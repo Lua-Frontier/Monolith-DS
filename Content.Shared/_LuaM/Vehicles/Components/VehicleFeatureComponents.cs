@@ -12,7 +12,7 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._LuaM.Vehicles.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
+[RegisterComponent, NetworkedComponent] // LuaM
 public sealed partial class VehicleSoundComponent : Component
 {
     [DataField]
@@ -27,8 +27,11 @@ public sealed partial class VehicleSoundComponent : Component
     [DataField]
     public SoundSpecifier? MobCollisionSound;
 
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
-    public TimeSpan NextCollisionSound;
+    // LuaM-start
+    // Звуки столкновений создаёт сервер. Повтор ограничиваем для пары машина — препятствие.
+    [ViewVariables]
+    public readonly Dictionary<EntityUid, TimeSpan> CollisionSoundCooldowns = new();
+    // LuaM-end
 }
 
 // -- Двигатель заводит только водитель-игрок; звук мотора клиент собирает из слоёв по скорости
@@ -221,6 +224,12 @@ public sealed partial class VehicleInteriorComponent : Component
 
     [DataField(required: true)]
     public string State = string.Empty;
+
+    // LuaM-start
+    // Ключи слоёв, закрывающих салон. У машин без разделения прозрачность меняется у всего кузова.
+    [DataField]
+    public string[] FadeLayers = [];
+    // LuaM-end
 
     [DataField]
     public float FadedAlpha = 0.3f;

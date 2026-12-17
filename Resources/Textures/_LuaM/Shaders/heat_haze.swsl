@@ -7,10 +7,24 @@ uniform highp vec2 worldOrigin;
 uniform highp vec2 worldAxisX;
 uniform highp vec2 worldAxisY;
 uniform highp float amplitude;
-uniform highp float time;
+uniform highp vec2 flow;
+uniform highp vec2 detailFlow;
 
-highp vec2 wobble(highp vec2 p) {
-    return vec2(zNoise(p), zNoise(p + vec2(17.3, 9.1))) - 0.5;
+// Та же градиентная решётка, что в zNoise. Замыкаем все четыре угла на границе 64 м.
+highp float heatNoise(highp vec2 p, highp float cells) {
+    highp vec2 f = fract(p);
+    // Делим по центру клетки, чтобы округление на границе периода не меняло ключ хеша.
+    highp vec2 cell = floor(p);
+    highp vec2 a = cell - floor((cell + 0.5) / cells) * cells;
+    highp vec2 b = a + 1.0 - step(vec2(cells - 1.0), a) * cells;
+    highp vec2 w = smoothstep(0.0, 1.0, f);
+    highp float lo = mix(dot(zRandom(a), f), dot(zRandom(vec2(b.x, a.y)), f - vec2(1.0, 0.0)), w.x);
+    highp float hi = mix(dot(zRandom(vec2(a.x, b.y)), f - vec2(0.0, 1.0)), dot(zRandom(b), f - 1.0), w.x);
+    return mix(lo, hi, w.y) * 0.5;
+}
+
+highp vec2 wobble(highp vec2 p, highp float cells) {
+    return vec2(heatNoise(p, cells), heatNoise(p + vec2(17.3, 9.1), cells));
 }
 
 void fragment() {
@@ -20,9 +34,8 @@ void fragment() {
     if (heat > 0.004) {
         // -- Шум привязан к миру, а не к экрану: марево не плывёт вместе с камерой и поднимается вверх по экрану
         highp vec2 world = worldOrigin + worldAxisX * FRAGCOORD.x + worldAxisY * FRAGCOORD.y;
-        highp vec2 up = normalize(worldAxisY);
-        highp vec2 n = wobble((world - up * time * 0.9) * 2.2);
-        n += wobble((world - up * time * 1.7) * 5.0 + vec2(3.7, -8.2)) * 0.5;
+        highp vec2 n = wobble((world - flow) * (141.0 / 64.0), 141.0);
+        n += wobble((world - detailFlow) * 5.0 + vec2(3.7, -8.2), 320.0) * 0.5;
         offset = n * amplitude * heat * SCREEN_PIXEL_SIZE * 2.0;
     }
     COLOR = zTextureSpec(sceneTexture, uv + offset);

@@ -119,6 +119,9 @@ public sealed partial class VehicleTurretComponent : Component
     public bool RequiresDeployed;
 
     [DataField]
+    public float FadedAlpha = 0.6f; // LuaM
+
+    [DataField]
     public Dictionary<Direction, Vector2> PixelOffsets = new();
 
     [DataField]

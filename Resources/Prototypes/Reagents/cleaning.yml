@@ -1,5 +1,6 @@
 - type: reagent
   id: Bleach
+  puddleReflectivity: 0.9 # LuaM
   name: reagent-name-bleach
   desc: reagent-desc-bleach
   physicalDesc: reagent-physical-desc-strong-smelling
@@ -34,6 +35,7 @@
 
 - type: reagent
   id: SpaceCleaner
+  puddleReflectivity: 0.9 # LuaM
   name: reagent-name-space-cleaner
   desc: reagent-desc-space-cleaner
   physicalDesc: reagent-physical-desc-lemony-fresh
@@ -48,6 +50,7 @@
 
 - type: reagent
   id: SoapReagent
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-soap
   desc: reagent-desc-soap
   physicalDesc: reagent-physical-desc-soapy
@@ -80,6 +83,7 @@
 
 - type: reagent
   id: SpaceLube
+  puddleReflectivity: 0.9 # LuaM
   name: reagent-name-space-lube
   desc: reagent-desc-space-lube
   slipData:
@@ -97,6 +101,7 @@
 
 - type: reagent
   id: SpaceGlue
+  puddleReflectivity: 0.1 # LuaM
   name: reagent-name-space-glue
   desc: reagent-desc-space-glue
   physicalDesc: reagent-physical-desc-sticky

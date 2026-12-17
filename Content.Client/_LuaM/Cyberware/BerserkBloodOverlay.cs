@@ -25,9 +25,11 @@ public sealed partial class BerserkBloodOverlay : Overlay
         _shader = _proto.Index(BloodShader).InstanceUnique();
     }
 
-    public void UpdateEffect(float strength, float pulse, float fault, bool reduced)
+    public void UpdateEffect(float strength, float loss, float pulse, float fault, float stun, bool reduced)
     {
         _shader.SetParameter("intensity", strength * (reduced ? 0.42f : 1f));
+        _shader.SetParameter("loss", loss);
+        _shader.SetParameter("stun", reduced ? 0f : stun);
         _shader.SetParameter("pulse", reduced ? 0f : pulse);
         _shader.SetParameter("fault", reduced ? 0f : fault);
         _shader.SetParameter("detail", reduced ? 0f : 1f);

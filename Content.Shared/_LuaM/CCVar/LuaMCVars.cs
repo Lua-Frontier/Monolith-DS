@@ -5,6 +5,10 @@ namespace Content.Shared._LuaM.CCVar;
 [CVarDefs]
 public sealed class LuaMCVars
 {
+    // LuaM: account IDs sharing this client installation.
+    public static readonly CVarDef<string> TraitWarningOptOut =
+        CVarDef.Create("luam.trait_warning_opt_out", string.Empty, CVar.ARCHIVE | CVar.CLIENTONLY);
+
     public static readonly CVarDef<int> MedicalHudStyle =
         CVarDef.Create("luam.medical_hud_style", 0, CVar.ARCHIVE | CVar.CLIENTONLY);
 
@@ -110,6 +114,12 @@ public sealed class LuaMCVars
 
     public static readonly CVarDef<bool> EntityShadows =
         CVarDef.Create("luam.entity_shadows", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> ContactShadows =
+        CVarDef.Create("luam.contact_shadows", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> ItemGlow =
+        CVarDef.Create("luam.item_glow", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
     public static readonly CVarDef<bool> BloodEffects =
         CVarDef.Create("luam.blood_effects", true, CVar.ARCHIVE | CVar.CLIENTONLY);

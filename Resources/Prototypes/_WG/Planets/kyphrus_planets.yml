@@ -268,7 +268,7 @@
     - planet: PlanetMerak
       distance: 9400
       angle: 1.15
-    - planet: PlanetAsclepiu
+    - planet: PlanetTypeHabitable
       name: Verda
       distance: 11500
       angle: 2.4

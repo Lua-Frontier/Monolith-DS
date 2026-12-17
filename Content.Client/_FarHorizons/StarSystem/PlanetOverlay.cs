@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client.Parallax;
+using Content.Client._LuaM.Parallax; // LuaM
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Robust.Client.Graphics;
@@ -45,7 +46,7 @@ public sealed class PlanetOverlay : Overlay
             }
         }
 
-        var origin = args.WorldAABB.Center;
+        var origin = args.WorldAABB.Center - _entMan.System<ZoneParallaxSystem>().GetSkyOffset(args); // LuaM
 
         _shaders.Sort((a, b) =>
             (origin - b.Planet.Position).LengthSquared().CompareTo((origin - a.Planet.Position).LengthSquared()));
@@ -57,12 +58,12 @@ public sealed class PlanetOverlay : Overlay
     {
         var handle = args.WorldHandle;
         var viewportBounds = args.WorldAABB;
-        var parallaxCenter = args.Viewport.Eye?.Position.Position ?? viewportBounds.Center;
+        var view = _entMan.System<ZoneParallaxSystem>().GetSkyView(args); // LuaM
         foreach (var (_, shader) in _shaders)
         {
-            shader.SetParameter("viewportMin", viewportBounds.BottomLeft);
+            shader.SetParameter("viewportMin", view.Min); // LuaM
             shader.SetParameter("viewportSize", viewportBounds.Size);
-            shader.SetParameter("parallaxCenter", parallaxCenter);
+            shader.SetParameter("parallaxCenter", view.Center); // LuaM
 
             handle.UseShader(shader);
             handle.DrawRect(viewportBounds, Color.White);

@@ -70,7 +70,7 @@ public sealed class StarScopeSprite : IDisposable
         if (_shader == null)
             return;
 
-        var blackHole = star.Shader is "BlackHoleG" or "BlackHoleB" or "BlackHoleC";
+        var blackHole = StarOverlay.IsBlackHole(star); // LuaM
         var supernova = star.Shader == "SupernovaStar";
         var reach = blackHole ? BlackHoleReach : MathF.Max(CoronaReach, (star.Rings?.RadiusOuter ?? 0f) + 0.15f);
         // Fit the whole dust envelope in the same footprint and share the core scale.
@@ -94,6 +94,7 @@ public sealed class StarScopeSprite : IDisposable
         _shader.SetParameter("useFov", false);
         if (blackHole || supernova)
         {
+            _shader.SetParameter("scopePixelWidth", reach / radius); // LuaM
             _shader.SetParameter("effectRadius", reach);
             _shader.SetParameter("hasBackground", false);
             _shader.SetParameter("worldToScreenX", Vector2.Zero);

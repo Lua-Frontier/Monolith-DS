@@ -7,14 +7,17 @@
 using System.Numerics;
 using Content.Shared._LuaM.Buckle;
 using Content.Shared._LuaM.Vehicles.Components;
+using Content.Shared.ActionBlocker; // LuaM
 using Content.Shared.Actions;
 using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components;
+using Content.Shared.Camera; // LuaM
 using Content.Shared.Examine;
 using Content.Shared.Strip;
 using Content.Shared.Strip.Components;
 using Content.Shared.Hands.Components;
 using Content.Shared.IdentityManagement;
+using Content.Shared.Interaction; // LuaM
 using Content.Shared.Interaction.Components;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Mobs;
@@ -28,6 +31,12 @@ using Content.Shared.Verbs;
 using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Network;
+// LuaM-start
+using Robust.Shared.Map;
+using Robust.Shared.Physics;
+using Robust.Shared.Physics.Components;
+using Content.Shared.Physics;
+// LuaM-end
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 
@@ -35,16 +44,20 @@ namespace Content.Shared._LuaM.Vehicles;
 
 public sealed partial class VehicleSeatsSystem : EntitySystem
 {
+    [Dependency] private ActionBlockerSystem _actionBlocker = default!; // LuaM
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
     [Dependency] private SharedContentEyeSystem _eye = default!;
     [Dependency] private VehicleEngineSystem _engine = default!;
     [Dependency] private HardpointSystem _hardpoints = default!;
+    [Dependency] private SharedInteractionSystem _interaction = default!; // LuaM
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!; // LuaM
+    [Dependency] private SharedMapSystem _maps = default!; // LuaM
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedVirtualItemSystem _virtualItem = default!;
 
@@ -62,6 +75,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         SubscribeLocalEvent<VehicleSeatsComponent, ExaminedEvent>(OnSeatsExamined);
         SubscribeLocalEvent<VehicleSeatsComponent, HardpointsChangedEvent>(OnHardpointsChanged);
         SubscribeLocalEvent<VehicleOccupantComponent, GetVerbsEvent<AlternativeVerb>>(OnOccupantGetVerbs);
+        SubscribeLocalEvent<VehicleOccupantComponent, GetEyePvsScaleEvent>(OnGetPvsScale); // LuaM
         SubscribeLocalEvent<VehicleOccupantComponent, MobStateChangedEvent>(OnOccupantMobStateChanged);
 
         SubscribeLocalEvent<VehicleOccupantComponent, PreventCollideEvent>(OnOccupantPreventCollide);
@@ -187,30 +201,36 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
     private void AddEjectVerb(Entity<VehicleSeatsComponent> ent, EntityUid user, EntityUid target, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!CanEject(ent.Comp, user, target) ||
+        if (!args.CanAccess || !args.CanInteract || !CanEject(ent.Comp, user, target) || // LuaM
             !TryComp<BuckleComponent>(target, out var buckle) || buckle.BuckledTo != ent.Owner)
         {
             return;
         }
 
+        var via = args.Target; // LuaM
         args.Verbs.Add(new AlternativeVerb
         {
             Text = Loc.GetString("luam-vehicle-verb-eject", ("target", Identity.Entity(target, EntityManager))),
             Category = VerbCategory.Unbuckle,
             Priority = -20,
-            Act = () => Eject(ent, user, target),
+            Act = () => Eject(ent, user, target, via), // LuaM
         });
     }
 
-    private void Eject(Entity<VehicleSeatsComponent> ent, EntityUid user, EntityUid target)
+    // LuaM-start
+    private void Eject(Entity<VehicleSeatsComponent> ent, EntityUid user, EntityUid target, EntityUid via)
     {
-        if (_net.IsClient || !CanEject(ent.Comp, user, target) ||
+        // Повторно проверяем доступ через тот же объект, на котором открыли меню.
+        if (_net.IsClient || !CanEject(ent.Comp, user, target) || !IsAboard(ent, user) ||
+            !_actionBlocker.CanInteract(user, via) || !_interaction.InRangeAndAccessible(user, via) ||
             !TryComp<BuckleComponent>(target, out var buckle) || buckle.BuckledTo != ent.Owner)
         {
             return;
         }
 
-        _buckle.Unbuckle((target, buckle), null);
+        // Высадка из меню требует свободного места даже при наличии прав экипажа.
+        _buckle.Unbuckle((target, buckle), user, requireFreeExit: true);
+        // LuaM-end
         if (buckle.Buckled)
             return;
 
@@ -257,6 +277,88 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         var seat = _buckle.GetSlotIndex(ent, Transform(occupant).LocalPosition);
         Seat(ent, occupant, seat);
     }
+
+    // LuaM-start
+    internal EntityCoordinates? FindExit(EntityUid vehicle, EntityUid rider)
+    {
+        var hull = Transform(vehicle);
+        if (hull.MapUid is not { } map || !TryComp<FixturesComponent>(vehicle, out var fixtures) ||
+            !GridVehicleMoverSystem.TryGetLocalBounds(fixtures, out var bounds))
+            return hull.Coordinates;
+
+        var seat = Transform(rider).LocalPosition;
+        var radius = 0.35f;
+        if (TryComp<FixturesComponent>(rider, out var body) &&
+            GridVehicleMoverSystem.TryGetLocalBounds(body, out var size))
+            radius = MathF.Max(size.Width, size.Height) * 0.5f;
+
+        var edge = bounds.Enlarged(radius + 0.08f);
+        var primary = seat.X < bounds.Center.X ? edge.Left : edge.Right;
+        var other = primary == edge.Left ? edge.Right : edge.Left;
+        var matrix = _transform.GetWorldMatrix(hull);
+        var rotation = _transform.GetWorldRotation(vehicle);
+        var origin = new MapCoordinates(Vector2.Transform(seat, matrix), hull.MapID);
+        EntityCoordinates? space = null;
+        var nearby = new HashSet<Entity<PhysicsComponent>>();
+
+        // Сперва свой борт, затем противоположный, корма и нос. На краю палубы
+        // предпочитаем любой доступный пол выходу в пустоту.
+        foreach (var local in new Vector2[]
+        {
+            new(primary, seat.Y), new(other, seat.Y),
+            new(primary, bounds.Center.Y), new(other, bounds.Center.Y),
+            new(seat.X, edge.Top), new(seat.X, edge.Bottom),
+            new(primary, bounds.Top), new(other, bounds.Top),
+            new(primary, bounds.Bottom), new(other, bounds.Bottom),
+        })
+        {
+            var point = Vector2.Transform(local, matrix);
+            var target = new MapCoordinates(point, hull.MapID);
+            // Сам персонаж может поместиться в щели у стены, но остаться зажатым.
+            // Проверяем весь путь на тайл от корпуса или вдоль него.
+            var side = local.X == primary || local.X == other;
+            var outward = side
+                ? Vector2.UnitX * MathF.Sign(local.X - bounds.Center.X)
+                : Vector2.UnitY * MathF.Sign(local.Y - bounds.Center.Y);
+            var along = side ? Vector2.UnitY : Vector2.UnitX;
+            if (!HasRoom(local, outward) && !HasRoom(local, along) && !HasRoom(local, -along))
+                continue;
+
+            if (!_interaction.InRangeUnobstructed(origin, target, range: 0f,
+                    collisionMask: CollisionGroup.MobMask, predicate: uid => uid == vehicle || uid == rider))
+                continue;
+
+            if (_maps.TryFindGridAt(target, out var grid, out _))
+                return _transform.ToCoordinates(grid, target);
+
+            space ??= new EntityCoordinates(map, point);
+        }
+
+        return space;
+
+        bool HasRoom(Vector2 local, Vector2 step)
+        {
+            var center = Vector2.Transform(local + step * 0.5f, matrix);
+            var box = Box2.CenteredAround(center, new Vector2(2f * radius) + Vector2.Abs(step));
+            nearby.Clear();
+            _lookup.GetEntitiesIntersecting(hull.MapID, new Box2Rotated(box, rotation, center), nearby,
+                LookupFlags.Static | LookupFlags.Dynamic);
+            foreach (var (uid, physics) in nearby)
+            {
+                if (uid == vehicle || uid == rider || !physics.CanCollide || Transform(uid).ParentUid == vehicle ||
+                    !TryComp<FixturesComponent>(uid, out var obstacle))
+                    continue;
+
+                if (body != null && !_physics.IsHardCollidable(body, obstacle))
+                    continue;
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+    // LuaM-end
 
     private void OnUnstrapped(Entity<VehicleSeatsComponent> ent, ref UnstrappedEvent args)
     {
@@ -334,8 +436,8 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         if (comp.PreviousMaxZoom is { } maxZoom)
             _eye.SetMaxZoom(occupant, maxZoom);
 
-        _eye.ResetZoom(occupant);
         RemComp<VehicleOccupantComponent>(occupant);
+        _eye.ResetZoom(occupant); // LuaM: пересчитываем дальность уже без места в машине
         _physics.RegenerateContacts(occupant);
 
         var ev = new VehicleSeatsChangedEvent(occupant, role, false);
@@ -359,7 +461,21 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         var max = Vector2.Max(comp.PreviousMaxZoom.Value, ent.Comp.Zoom);
         _eye.SetMaxZoom(occupant, max, eye);
         _eye.SetZoom(occupant, ent.Comp.Zoom, eye: eye);
+        // LuaM-start
+        if (!_net.IsClient)
+            _eye.UpdatePvsScale(occupant, eye);
     }
+
+    private void OnGetPvsScale(Entity<VehicleOccupantComponent> ent, ref GetEyePvsScaleEvent args)
+    {
+        if (!TryComp<VehicleSeatsComponent>(ent.Comp.Vehicle, out var seats))
+            return;
+
+        // Загружаем объекты за краем кадра до того, как машина до них доедет.
+        var zoom = MathF.Max(seats.Zoom.X, seats.Zoom.Y);
+        args.Scale += MathF.Max(0f, zoom * 1.15f - 1f);
+    }
+    // LuaM-end
 
     // -- Водитель держит руль одной рукой и второй может стрелять, у стрелка заняты обе; выбросить блокировку нельзя
     private void BlockHands(EntityUid vehicle, EntityUid occupant, int count)
@@ -396,13 +512,18 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         return true;
     }
 
+    // LuaM-start
+    private bool CanSwitchSeat(Entity<VehicleSeatsComponent> ent, EntityUid occupant, int seat)
+    {
+        return !_net.IsClient && IsAboard(ent, occupant) && IsSeatFree(ent, seat) &&
+               _actionBlocker.CanInteract(occupant, ent);
+    }
+
     public bool SwitchSeat(Entity<VehicleSeatsComponent> ent, EntityUid occupant, int seat)
     {
-        if (!IsAboard(ent, occupant) || !TryComp<StrapSlotsComponent>(ent, out var slots) ||
-            !IsSeatFree(ent, seat))
-        {
+        if (!CanSwitchSeat(ent, occupant, seat) || !TryComp<StrapSlotsComponent>(ent, out var slots))
             return false;
-        }
+        // LuaM-end
 
         Unseat(ent, occupant);
         _transform.SetLocalPositionNoLerp(occupant, slots.Offsets[seat]);
@@ -413,8 +534,14 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
     public void RequestSwitchSeat(Entity<VehicleSeatsComponent> ent, EntityUid occupant, int seat)
     {
-        if (ent.Comp.Driver != occupant || !_engine.TryDelaySeatSwitch(ent, occupant, seat))
-            SwitchSeat(ent, occupant, seat);
+        // LuaM-start
+        // Проверяем место до остановки двигателя и ещё раз после задержки.
+        if (ent.Comp.Driver == occupant &&
+            (!CanSwitchSeat(ent, occupant, seat) || _engine.TryDelaySeatSwitch(ent, occupant, seat)))
+            return;
+
+        SwitchSeat(ent, occupant, seat);
+        // LuaM-end
     }
 
     private void OnGetVerbs(Entity<VehicleSeatsComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
@@ -491,8 +618,13 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
     private void OnOccupantPreventCollide(Entity<VehicleOccupantComponent> ent, ref PreventCollideEvent args)
     {
-        if (args.OtherEntity == ent.Comp.Vehicle || IsAboard(ent.Comp.Vehicle, args.OtherEntity) || IsOwnShot(ent.Comp.Vehicle, args.OtherEntity))
+        // LuaM-start
+        // Твёрдые контакты принимает корпус. Сохраняем сенсоры и попадания по открытому экипажу.
+        if (args.OtherEntity == ent.Comp.Vehicle || IsAboard(ent.Comp.Vehicle, args.OtherEntity) ||
+            IsOwnShot(ent.Comp.Vehicle, args.OtherEntity) ||
+            args.OurFixture.Hard && args.OtherFixture.Hard && !HasComp<ProjectileComponent>(args.OtherEntity))
             args.Cancelled = true;
+        // LuaM-end
     }
 
     private bool IsAboard(EntityUid vehicle, EntityUid other)

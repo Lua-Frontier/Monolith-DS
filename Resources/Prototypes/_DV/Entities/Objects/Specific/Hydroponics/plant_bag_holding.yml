@@ -17,6 +17,13 @@
     # End Frontier: magnet toggle layer
   - type: Clothing
     sprite: _DV/Objects/Specific/Hydroponics/plant_bag_holding.rsi
+    # LuaM-start
+    clothingVisuals:
+      belt:
+      - state: equipped-BELT
+      - state: equipped-BELT-unlit
+        shader: unshaded
+    # LuaM-end
   - type: Storage
     grid:
     - 0,0,19,9

@@ -1,0 +1,95 @@
+// LuaM-start
+light_mode unshaded;
+
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp float injury;
+uniform highp float focusLoss;
+uniform highp float pulse;
+
+highp float washNoise(highp vec2 p)
+{
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    highp vec4 h = fract(dot(floor(p), vec2(0.1031, 0.1379)) + vec4(0.0, 0.1031, 0.1379, 0.2410));
+    h = fract(h * (h + 31.32) * 13.13);
+    return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
+}
+
+highp vec4 injuryMask(highp vec2 p, highp vec2 pixel, highp float level)
+{
+    highp vec2 q = p * p;
+    highp float radius = q.x + q.y - 0.54 * q.x * q.y;
+    highp float beat = pulse * level;
+    highp float start = 0.79 - 0.49 * level - 0.028 * beat;
+    if (radius < start - 0.12)
+        return vec4(0.0);
+
+    // Fixed paper grain and curved cuts. Only the wash expands with the heartbeat.
+    highp float cloud = washNoise(p * vec2(4.5, 3.2));
+    highp float fleck = washNoise(p * vec2(18.0, 12.0));
+    highp float warp = (cloud - 0.5) * 0.15 + (fleck - 0.5) * 0.055;
+    highp float d = radius + warp;
+    highp float veil = smoothstep(start, 1.18, d);
+    highp float corners = smoothstep(0.87, 1.53, radius);
+    highp float ridge = veil * (1.0 - veil) * 4.0;
+    highp float pitch = max(4.5, 0.0065 / SCREEN_PIXEL_SIZE.y);
+    highp vec2 paper = pixel / pitch;
+    highp float cut = abs(fract(dot(paper, vec2(0.62, 0.78)) + 6.0 * warp + 1.7 * q.x) - 0.5);
+    highp float crossCut = abs(fract(dot(paper, vec2(-0.74, 0.56)) - 4.0 * warp) - 0.5);
+    highp float hatch = (1.0 - smoothstep(0.03, 0.22, cut)) * smoothstep(0.22, 0.76, fleck);
+    highp float etched = (1.0 - smoothstep(0.02, 0.19, crossCut)) * corners;
+    highp float grain = fract(52.982 * fract(dot(pixel, vec2(0.06711, 0.00584)))) - 0.5;
+
+    highp vec3 ink = mix(vec3(0.29, 0.018, 0.035), vec3(0.046, 0.006, 0.023), corners);
+    ink += vec3(0.20, 0.034, 0.021) * ridge * (0.32 + hatch);
+    ink *= 0.84 + cloud * 0.26 - etched * 0.27;
+    highp float amount = 0.46 * level + 0.11 * sqrt(level) + 0.055 * beat;
+    highp float alpha = amount * (veil * (0.86 + 0.20 * cloud + 0.10 * grain)
+        + 0.22 * hatch * ridge + 0.13 * etched);
+    return vec4(ink, min(0.68, alpha));
+}
+
+// Keep the centre crisp and pull the outer scene towards it, beneath the ink.
+highp vec3 injuryFocus(highp vec2 uv, highp float strength)
+{
+    highp vec2 direction = vec2(0.5) - uv;
+    highp float edge = smoothstep(0.055, 0.43, length(direction));
+    highp vec3 base = zTextureSpec(SCREEN_TEXTURE, uv).rgb;
+    highp vec3 scene = base;
+    if (edge > 0.01)
+    {
+        highp vec2 stepUv = direction * (0.0042 * strength * edge);
+        for (int i = 1; i < 6; i++)
+        {
+            scene += zTextureSpec(SCREEN_TEXTURE, uv + float(i) * stepUv).rgb;
+        }
+        scene *= 1.0 / 6.0;
+    }
+    if (edge < 0.99)
+    {
+        highp vec2 px = SCREEN_PIXEL_SIZE.xy;
+        highp vec3 neighbours = zTextureSpec(SCREEN_TEXTURE, uv + vec2(px.x, 0.0)).rgb
+            + zTextureSpec(SCREEN_TEXTURE, uv - vec2(px.x, 0.0)).rgb
+            + zTextureSpec(SCREEN_TEXTURE, uv + vec2(0.0, px.y)).rgb
+            + zTextureSpec(SCREEN_TEXTURE, uv - vec2(0.0, px.y)).rgb;
+        scene += (base - neighbours * 0.25) * (0.62 * strength * (1.0 - edge));
+    }
+    return clamp(scene, 0.0, 1.0);
+}
+
+void fragment()
+{
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE.xy;
+    highp float level = clamp(injury, 0.0, 1.0);
+    highp vec4 ink = injuryMask(uv * 2.0 - 1.0, FRAGCOORD.xy, level);
+    if (level > focusLoss)
+    {
+        highp vec3 scene = injuryFocus(uv, level - focusLoss);
+        COLOR = vec4(mix(scene, ink.rgb, ink.a), 1.0);
+    }
+    else
+    {
+        COLOR = ink;
+    }
+}
+// LuaM-end

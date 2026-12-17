@@ -27,4 +27,7 @@ public sealed partial class VehicleFuelComponent : Component
 
     [ViewVariables]
     public float Accumulator;
+
+    [ViewVariables]
+    public float PendingConsumption; // LuaM
 }

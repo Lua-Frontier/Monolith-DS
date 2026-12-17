@@ -23,13 +23,22 @@ public sealed partial class HoverVehicleSystem : EntitySystem
         var query = EntityQueryEnumerator<HoverVehicleComponent, GridVehicleMoverComponent, VehicleSeatsComponent, PhysicsComponent>();
         while (query.MoveNext(out var uid, out var hover, out var mover, out var seats, out var body))
         {
-            if (!mover.Floating || seats.Driver is not { } driver)
+            // LuaM-start
+            if (!mover.Floating || (_net.IsClient &&
+                (!_timing.InPrediction || seats.Driver == null || seats.Driver != _player.LocalEntity || !body.Predict)))
+            {
                 continue;
-
-            if (_net.IsClient && (!_timing.InPrediction || driver != _player.LocalEntity || !body.Predict))
-                continue;
+            }
 
             var (throttle, steering, brake) = _mover.GetInput(uid, seats);
+            var thrusting = throttle != 0f || (brake && body.LinearVelocity.LengthSquared() > 0.0001f);
+            if (mover.HoverThrusting != thrusting)
+            {
+                mover.HoverThrusting = thrusting;
+                Dirty(uid, mover);
+            }
+            // LuaM-end
+
             if (throttle == 0f && steering == 0f && !brake)
                 continue;
 

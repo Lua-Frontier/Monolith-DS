@@ -1,0 +1,18 @@
+light_mode unshaded;
+
+uniform bool vehicle;
+
+void fragment() {
+    highp vec2 p = abs(UV2 * 2.0 - 1.0);
+    if (vehicle) {
+        // A single soft footprint spans the chassis and both sets of wheels.
+        highp vec2 corner = max(p - vec2(0.58), vec2(0.0));
+        COLOR = vec4(0.0, 0.0, 0.0, 1.0 - smoothstep(0.04, 0.42, length(corner)));
+    } else {
+        // Broad penumbra around a denser line at the point of contact.
+        highp float r = dot(p, p);
+        highp float soft = max(0.0, 1.0 - r);
+        highp float base = (1.0 - smoothstep(0.40, 0.78, p.x)) * (1.0 - smoothstep(0.0, 0.54, p.y));
+        COLOR = vec4(0.0, 0.0, 0.0, 0.62 * soft * soft + 0.38 * base);
+    }
+}

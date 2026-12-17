@@ -52,19 +52,21 @@
     frontDrawDepth: Objects
     overlayVisual: LuaMVehicleBuggyOverlayVisual
     interiorVisual: LuaMVehicleBuggyInteriorVisual
+    # LuaM-start
     seatOffsets:
       South:
-      - 10, 10
-      - -9, 10
+      - 9.5, 4.5
+      - -9.5, 4.5
       North:
-      - -10, 2
-      - 9, 2
+      - -9.5, -2.5
+      - 9.5, -2.5
       East:
-      - -5, 16
-      - -5, 2
+      - -2.5, 6.5
+      - -2.5, -1.5
       West:
-      - 5, 2
-      - 5, 16
+      - 2.5, -1.5
+      - 2.5, 6.5
+    # LuaM-end
   - type: VehicleSeats
     gunnerSeat: 1 # LuaM
     driverActions:
@@ -117,11 +119,13 @@
     turretSlot: turret
     sprite: _LuaM/Structures/Vehicles/Buggy/turret.rsi
     rotationSpeedDegrees: 240
+    # LuaM-start
     pixelOffsets:
-      South: 0, 17.5
-      North: -1, 6.5
-      East: -6, 32
-      West: 4.5, 32
+      South: 0, 20.5
+      North: 0, 11
+      East: -6, 21
+      West: 6, 21
+    # LuaM-end
   - type: VehicleIntegrity
     maxIntegrity: 600
   - type: Destructible
@@ -208,6 +212,29 @@
   - type: StaticPrice
     price: 1500
 
+# LuaM-start
+- type: entity
+  parent: LuaMHumveeARCCannon
+  id: LuaMBuggyTurretGunnery
+  name: buggy ballistic turret
+  description: A compact burst-fire ARC variant for the buggy's roof mount.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Structures/Vehicles/Buggy/turret.rsi
+    state: gunnery_icon
+  - type: HardpointItem
+    hardpointType: Cannon
+    family: Buggy
+    visualState: gunnery
+    muzzleOffsets:
+      South: -0.5, -8
+      North: -0.5, 21
+      East: 15, 6.5
+      West: -15, 6.5
+  - type: StaticPrice
+    price: 1500
+# LuaM-end
+
 - type: entity
   id: LuaMVehicleBuggyOverlayVisual
   categories: [ HideSpawnMenu ]
@@ -221,6 +248,16 @@
     sprite: _LuaM/Structures/Vehicles/Buggy/buggy.rsi
     layers:
     - state: buggy_body
+    # LuaM-start
+    - state: buggy_headlights
+      map: [ headlights ]
+      shader: unshaded
+      visible: false
+    - state: buggy_taillights
+      map: [ taillights ]
+      shader: unshaded
+      visible: false
+    # LuaM-end
     - state: buggy_cage
 
 - type: entity

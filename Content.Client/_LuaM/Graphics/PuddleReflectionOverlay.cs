@@ -4,17 +4,14 @@
  * See AGPLv3.txt for details.
  */
 using System.Numerics;
-using Content.Shared.Fluids.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
-using Content.Shared.Standing;
 using Content.Shared.Stealth.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Utility;
 using Robust.Shared.Enums;
 using Robust.Shared.Graphics;
-using Robust.Shared.Graphics.RSI;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
@@ -28,7 +25,8 @@ public sealed partial class PuddleReflectionOverlay : Overlay
     private const int Cell = 64;
     private const int AtlasSize = Columns * Cell;
     private const float Ppm = EyeManager.PixelsPerMeter;
-    private const float Compression = 0.85f;
+    private const float StandingCompression = 0.85f;
+    private const float ProneCompression = 0.38f;
     private static readonly Box2 Tile = Box2.CenteredAround(Vector2.Zero, Vector2.One);
 
     [Dependency] private Robust.Client.Player.IPlayerManager _viewer = default!; // LuaM
@@ -40,13 +38,12 @@ public sealed partial class PuddleReflectionOverlay : Overlay
     private readonly EntityLookupSystem _lookup;
     private readonly SharedTransformSystem _transforms;
     private readonly SpriteSystem _sprites;
+    private readonly EffectSourcesSystem _sources;
     private readonly SharedInteractionSystem _interaction;
     private readonly HashSet<Entity<MobStateComponent>> _mobs = new();
     private readonly List<Reflection> _reflections = new();
     private readonly List<ShaderInstance> _shaders = new();
     private IRenderTexture? _atlas;
-    private readonly HashSet<Entity<PuddleComponent>> _puddles = new();
-    private readonly List<(Texture Mask, Matrix3x2 Matrix)> _visible = new();
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
 
@@ -56,39 +53,16 @@ public sealed partial class PuddleReflectionOverlay : Overlay
         _lookup = _entities.System<EntityLookupSystem>();
         _transforms = _entities.System<SharedTransformSystem>();
         _sprites = _entities.System<SpriteSystem>();
+        _sources = _entities.System<EffectSourcesSystem>();
         _interaction = _entities.System<SharedInteractionSystem>();
-        ZIndex = (int) Content.Shared.DrawDepth.DrawDepth.Puddles + 2; // LuaM: above wet shadows
+        ZIndex = (int) Content.Shared.DrawDepth.DrawDepth.Puddles + 1; // LuaM: above the liquid
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        _visible.Clear();
-        if (args.Viewport.Eye == null || args.Viewport.Eye != _eye.CurrentEye)
-            return false;
-
-        _puddles.Clear();
-        _lookup.GetEntitiesIntersecting(args.MapId, args.WorldAABB, _puddles, LookupFlags.Uncontained);
-        foreach (var puddle in _puddles)
-        {
-            var uid = puddle.Owner;
-            if (GetMask(uid, _entities, _sprites) is { } mask)
-                _visible.Add((mask, _transforms.GetWorldMatrix(uid)));
-        }
-
-        return _visible.Count != 0;
+        return args.Viewport.Eye != null && args.Viewport.Eye == _eye.CurrentEye &&
+               _sources.Puddles(args).Count != 0;
     }
-
-    // LuaM-start: reflections and shadows follow the same smoothed spill outline.
-    internal static Texture? GetMask(EntityUid uid, IEntityManager entities, SpriteSystem sprites)
-    {
-        if (!entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.AddToTree ||
-            sprite.Color.A <= 0f || !sprites.TryGetLayer((uid, sprite), 0, out var layer, false) ||
-            !layer.Visible || layer.ActualState is not { } state)
-            return null;
-
-        return state.GetFrame(RsiDirection.South, layer.AnimationFrame);
-    }
-    // LuaM-end
 
     protected override void Draw(in OverlayDrawArgs args)
     {
@@ -96,15 +70,19 @@ public sealed partial class PuddleReflectionOverlay : Overlay
             return;
 
         var view = args.Viewport.GetWorldToLocalMatrix();
-        var scale = Vector2.TransformNormal(Vector2.UnitX, view).Length();
-        if (scale <= 0f)
+        var right = new Vector2(view.M11, view.M21);
+        var up = new Vector2(-view.M12, -view.M22);
+        var scaleX = right.Length();
+        var scaleY = up.Length();
+        if (scaleX <= 0f || scaleY <= 0f)
             return;
 
-        var up = new Vector2(-view.M12, -view.M22) / scale;
-        var right = new Vector2(up.Y, -up.X);
+        right /= scaleX;
+        up /= scaleY;
+        var visible = _sources.Puddles(args);
         _reflections.Clear();
         _mobs.Clear();
-        _lookup.GetEntitiesIntersecting(args.MapId, args.WorldAABB, _mobs, LookupFlags.Uncontained);
+        _lookup.GetEntitiesIntersecting(args.MapId, args.WorldAABB.Enlarged(2f), _mobs, LookupFlags.Uncontained);
         foreach (var mob in _mobs)
         {
             var uid = mob.Owner;
@@ -113,37 +91,44 @@ public sealed partial class PuddleReflectionOverlay : Overlay
                 continue;
             // LuaM-end
             if (!_entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.AddToTree ||
-                sprite.Color.A <= 0f || Math.Abs(sprite.Rotation.Reduced().Theta) > 0.15f ||
-                _entities.TryGetComponent(uid, out StealthComponent? stealth) && stealth.Enabled ||
-                _entities.TryGetComponent(uid, out StandingStateComponent? standing) && !standing.Standing)
+                sprite.Color.A <= 0f ||
+                _entities.TryGetComponent(uid, out StealthComponent? stealth) && stealth.Enabled)
                 continue;
 
             var xform = _entities.GetComponent<TransformComponent>(uid);
             var position = _transforms.GetWorldPosition(xform);
             var bounds = _sprites.GetLocalBounds((uid, sprite)).Translated(sprite.Offset);
-            var offset = EntityShadowOverlay.FootOffset(sprite, bounds); // LuaM
+            // Отражаем экранный силуэт по вертикали. У лежащего опора у нижнего края корпуса.
+            var tilt = EntityShadowOverlay.GroundTilt(_entities, uid, sprite);
+            var sole = EntityShadowOverlay.FootOffset(sprite, bounds);
+            var side = Math.Clamp(0.16f * MathF.Abs(sprite.Scale.X), 0.05f, 0.45f);
+            var offset = sole + (side - sole) * tilt;
+            var compression = StandingCompression + (ProneCompression - StandingCompression) * tilt;
             var feet = position - up * offset;
-            var height = Math.Clamp(bounds.Top + offset, 0.3f, 1.9f);
-            var center = feet - up * (height * Compression * 0.5f);
-            var halfWidth = Math.Clamp(MathF.Max(-bounds.Left, bounds.Right), 0.1f, 1f);
-            var halfHeight = height * Compression * 0.5f;
+            var top = bounds.Top + (MathF.Max(-bounds.Left, bounds.Right) - bounds.Top) * tilt;
+            var height = Math.Clamp(top + offset, 0.3f, 1.9f);
+            var halfHeight = height * compression * 0.5f;
+            var center = feet - up * halfHeight;
+            var halfWidth = tilt > 0f ? 1f : Math.Clamp(MathF.Max(-bounds.Left, bounds.Right), 0.1f, 1f);
             var extent = Vector2.Abs(right) * halfWidth + Vector2.Abs(up) * halfHeight;
             var area = Box2.CenteredAround(center, extent * 2f).Enlarged(0.71f);
-            if (!TouchesSpill(area))
+            if (!TouchesSpill(area, visible))
                 continue;
 
             // FOV clips the destination later. Check the source too, especially around corners.
             if (eye.DrawFov && !_interaction.InRangeUnobstructed(eye.Position, new MapCoordinates(position, args.MapId), 0f))
                 continue;
 
-            _reflections.Add(new Reflection(uid, sprite, xform, feet, offset, height, area,
+            _reflections.Add(new Reflection(uid, sprite, xform, feet, offset, height, compression, tilt, area,
                 Vector2.DistanceSquared(position, eye.Position.Position)));
         }
 
         if (_reflections.Count == 0)
             return;
 
-        _reflections.Sort(static (a, b) => a.Distance.CompareTo(b.Distance));
+        _reflections.Sort(static (a, b) => a.Distance != b.Distance
+            ? a.Distance.CompareTo(b.Distance)
+            : a.Uid.CompareTo(b.Uid));
         var count = Math.Min(_reflections.Count, Columns * Columns);
         _atlas ??= _clyde.CreateRenderTarget(new Vector2i(AtlasSize, AtlasSize),
             new RenderTargetFormatParameters(RenderTargetColorFormat.Rgba8),
@@ -151,6 +136,8 @@ public sealed partial class PuddleReflectionOverlay : Overlay
 
         var handle = args.RenderHandle;
         var screen = handle.DrawingHandleScreen;
+        // DrawEntity поворачивает вид в обратную сторону. Передаём готовый экранный угол
+        // для выбора кадра RSI и нулевой угол камеры. Отражение по Y выполняет только шейдер.
         var rotation = eye.Rotation;
         screen.RenderInRenderTarget(_atlas, () =>
         {
@@ -164,7 +151,8 @@ public sealed partial class PuddleReflectionOverlay : Overlay
                     var y = i / Columns * Cell;
                     handle.SetScissor(new UIBox2i(x, y, x + Cell, y + Cell));
                     screen.DrawEntity(item.Uid, new Vector2(x + Cell / 2, y + Cell / 2), Vector2.One,
-                        _transforms.GetWorldRotation(item.Transform), rotation, null, item.Sprite, item.Transform, _transforms);
+                        _transforms.GetWorldRotation(item.Transform) + rotation, Angle.Zero,
+                        item.Sprite.EnableDirectionOverride ? item.Sprite.DirectionOverride : null, item.Sprite, item.Transform, _transforms);
                 }
             }
             finally
@@ -189,17 +177,18 @@ public sealed partial class PuddleReflectionOverlay : Overlay
             shader.SetParameter("atlasCenter", cellCenter / AtlasSize);
             shader.SetParameter("atlasScale", Ppm / AtlasSize);
             shader.SetParameter("feet", feet);
-            shader.SetParameter("metersPerPixel", new Vector2(1f / scale, -1f / (scale * Compression)));
+            shader.SetParameter("metersPerPixel", new Vector2(1f / scaleX, -1f / (scaleY * item.Compression)));
+            shader.SetParameter("prone", item.Tilt);
             shader.SetParameter("footOffset", item.Offset);
             shader.SetParameter("height", item.Height);
             world.UseShader(shader);
-            foreach (var (mask, matrix) in _visible)
+            foreach (var (mask, matrix, tint) in visible)
             {
                 if (!item.Area.Contains(matrix.Translation))
                     continue;
 
                 world.SetTransform(matrix);
-                world.DrawTextureRect(mask, Tile, Color.White);
+                world.DrawTextureRect(mask, Tile, tint);
             }
         }
 
@@ -207,9 +196,9 @@ public sealed partial class PuddleReflectionOverlay : Overlay
         world.UseShader(null);
     }
 
-    private bool TouchesSpill(Box2 area)
+    private static bool TouchesSpill(Box2 area, List<(Texture Mask, Matrix3x2 Matrix, Color Tint)> visible)
     {
-        foreach (var (_, matrix) in _visible)
+        foreach (var (_, matrix, _) in visible)
         {
             if (area.Contains(matrix.Translation))
                 return true;
@@ -227,5 +216,5 @@ public sealed partial class PuddleReflectionOverlay : Overlay
     }
 
     private readonly record struct Reflection(EntityUid Uid, SpriteComponent Sprite, TransformComponent Transform,
-        Vector2 Feet, float Offset, float Height, Box2 Area, float Distance);
+        Vector2 Feet, float Offset, float Height, float Compression, float Tilt, Box2 Area, float Distance);
 }

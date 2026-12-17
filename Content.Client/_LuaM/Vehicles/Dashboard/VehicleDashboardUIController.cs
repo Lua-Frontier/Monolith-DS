@@ -171,17 +171,18 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
             starting = engine.EngineOn && now < engine.ReadyAt;
         }
 
-        var load = mover.MaxSpeed > 0f ? Math.Clamp(speed / mover.MaxSpeed, 0f, 1f) : 0f;
+        var load = mover.EngineLoad; // LuaM
         var tach = !engineOn ? 0f : starting ? 2.5f + MathF.Sin((float) now.TotalSeconds * 18f) * 0.6f : 0.9f + load * 5.2f;
 
         // -- Тяга турбин: на газу почти полная, накатом держит только парение
-        var hover = _entMan.HasComponent<HoverVehicleComponent>(vehicle);
+        var hover = _entMan.TryGetComponent<HoverVehicleComponent>(vehicle, out var hoverComp); // LuaM
         var thrust = 0f;
         if (hover && engineOn && _entMan.TryGetComponent<VehicleSeatsComponent>(vehicle, out var seats))
         {
-            var throttle = _entMan.System<GridVehicleMoverSystem>().GetInput(vehicle, seats).Throttle;
+            var underThrust = mover.Floating ? mover.HoverThrusting // LuaM
+                : _entMan.System<GridVehicleMoverSystem>().GetInput(vehicle, seats).Throttle != 0f;
             thrust = starting ? 0.3f + MathF.Sin((float) now.TotalSeconds * 12f) * 0.05f
-                : throttle != 0f ? MathF.Max(0.75f, load) : 0.15f + load * 0.45f;
+                : underThrust ? MathF.Max(0.75f, load) : 0.15f + load * 0.45f;
         }
 
         var fuel = 1f;
@@ -213,7 +214,7 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
         panel.Boost = _entMan.TryGetComponent<VehicleOverchargeComponent>(vehicle, out var boost) && now < boost.ActiveUntil;
         panel.Locked = GetLocked(vehicle);
         panel.Gear = mover.CurrentSpeed < -0.05f ? "R" : speed > 0.05f ? "D" : "N";
-        panel.MaxSpeed = mover.MaxSpeed * KmhPerTile;
+        panel.MaxSpeed = (mover.Floating && hoverComp != null ? hoverComp.MaxSpeed : mover.MaxSpeed) * KmhPerTile; // LuaM
         if (snap)
             panel.Title = _entMan.GetComponent<MetaDataComponent>(vehicle).EntityName;
     }

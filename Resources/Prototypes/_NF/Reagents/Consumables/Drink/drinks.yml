@@ -1,5 +1,6 @@
 - type: reagent
   id: PumpkinSpiceLatte
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-pumpkin-spice-latte
   parent: BaseDrink
   desc: reagent-desc-pumpkin-spice-latte
@@ -26,6 +27,7 @@
 
 - type: reagent
   id: CucumberWater
+  puddleReflectivity: 1 # LuaM
   name: reagent-name-cucumber-water
   parent: BaseDrink
   desc: reagent-desc-cucumber-water
@@ -201,6 +203,7 @@
 
 - type: reagent
   id: WassailMulledAle
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-wassail
   parent: BaseAlcohol
   desc: reagent-desc-wassail
@@ -225,6 +228,7 @@
 
 - type: reagent
   id: Eggnog
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-eggnog
   parent: BaseAlcohol
   desc: reagent-desc-eggnog
@@ -242,6 +246,7 @@
 
 - type: reagent
   id: TheMadgob
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-the-madgob
   parent: BaseDrink
   desc: reagent-desc-the-madgob

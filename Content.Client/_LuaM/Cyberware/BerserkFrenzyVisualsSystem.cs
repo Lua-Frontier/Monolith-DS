@@ -102,6 +102,7 @@ public sealed partial class BerserkFrenzyVisualsSystem : EntitySystem
         _reduced = _config.GetCVar(CCVars.ReducedMotion);
         _impact = Math.Max(0f, _impact - frameTime * 2.8f);
         _fault = Math.Max(0f, _fault - frameTime * 7f);
+        var stun = 0f;
         if (active)
         {
             var progress = heart!.Progress(_timing.CurTime);
@@ -119,7 +120,7 @@ public sealed partial class BerserkFrenzyVisualsSystem : EntitySystem
                 _hum = _audio.PlayGlobal(Hum, Filter.Local(), false,
                     AudioParams.Default.WithLoop(true).WithVolume(-24f))?.Entity;
                 _phase = 1f;
-                _nextFault = 7f;
+                _nextFault = 4.5f;
                 _damage = damage;
             }
 
@@ -128,7 +129,14 @@ public sealed partial class BerserkFrenzyVisualsSystem : EntitySystem
                 _impact = Math.Min(1f, (damage - _damage) / 30f);
             _damage = damage;
             _strength = 0.26f + 0.74f * progress;
-            _loss = heart.Frenzy ? 1f : progress * 0.90f;
+            _loss = progress;
+            if (heart.Frenzy)
+            {
+                // Short radial impulse anchored to the server transition, including late arrivals.
+                var age = (float) (_timing.CurTime - heart.ActivatedAt - heart.FrenzyAfter).TotalSeconds;
+                stun = Math.Clamp(1f - age / 0.55f, 0f, 1f);
+                stun *= stun;
+            }
             var transition = heart.Frenzy && !_frenzy;
             _frenzy = heart.Frenzy;
             var bpm = _frenzy ? 180f : progress < 0.4f
@@ -182,7 +190,7 @@ public sealed partial class BerserkFrenzyVisualsSystem : EntitySystem
 
         _active = active;
         var pulse = active ? MathF.Exp(-_phase * 10f) + 0.45f * MathF.Exp(-MathF.Abs(_phase - 0.32f) * 15f) : 0f;
-        _overlay.UpdateEffect(_strength, pulse + _impact, _fault, _reduced);
+        _overlay.UpdateEffect(_strength, _loss, pulse + _impact, _fault, stun, _reduced);
         _shadow.SetParameter("loss", _loss);
         _shadow.SetParameter("detail", _reduced ? 0f : 1f);
     }

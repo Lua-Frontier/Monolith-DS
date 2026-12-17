@@ -1,23 +1,15 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from tgstation from https://github.com/tgstation/tgstation/blob/b633d06b824366184563914fca48d6d9a75f4bfc/icons/obj/medical/chemical.dmi, sprites in hands by @mishutka09 (Discord)",
+    "copyright": "Taken from tgstation from https://github.com/tgstation/tgstation/blob/b633d06b824366184563914fca48d6d9a75f4bfc/icons/obj/medical/chemical.dmi, sprites in hands by @mishutka09 (Discord). Bluespace animation by c_quarian (discord)",
     "size": {
         "x": 32,
         "y": 32
     },
+    "metaAtlas": false,
     "states": [
         {
-            "name": "beakerbluespace",
-            "delays": [
-                [
-                    0.1,
-                    0.1,
-                    0.1,
-                    0.1,
-                    0.1
-                ]
-            ]
+            "name": "beakerbluespace"
         },
         {
             "name": "inhand-left",
@@ -26,6 +18,12 @@
         {
             "name": "inhand-right",
             "directions": 4
+        },
+        {
+            "name": "beaker-unlit",
+            "delays": [
+                [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07]
+            ]
         }
     ]
 }

@@ -3,6 +3,27 @@
   abstract: true
   components:
   - type: Clickable
+  # LuaM-start
+  - type: Storage
+    clickInsert: false
+    openOnActivate: false
+    openVerb: luam-vehicle-trunk-open
+    closeVerb: luam-vehicle-trunk-close
+    grid:
+    - 0,0,9,7
+    maxItemSize: Huge
+    blacklist:
+      components:
+      - HumanoidAppearance
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+        interactionRange: 2
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  # LuaM-end
   - type: InteractionOutline
   - type: Appearance
   - type: GenericVisualizer

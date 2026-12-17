@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Chassis taken from CMSS13 https://github.com/cmss13-devs/cmss13/pull/11308, fitted to the hull silhouette of every direction by cutting whole rows and columns without resampling, seats redrawn by c_quarian (Monolith-DS)",
+  "copyright": "Chassis taken from CMSS13 https://github.com/cmss13-devs/cmss13/pull/11308, fitted to the hull silhouette of every direction by cutting whole rows and columns without resampling, seats redrawn by c_quarian (Monolith-DS). humvee, medical and transport use their respective humvee_base sprites from CMSS13 and wheels by c_quarian (discord). New pixel interior adapted from an AI-assisted draft. Shared Humvee and ARC cabin and separate medical and transport cabins by c_quarian (discord).",
   "size": {
     "x": 96,
     "y": 96
