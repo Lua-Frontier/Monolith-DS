@@ -20,11 +20,11 @@
   id: BluespaceRPED
   parent: NFBaseToolsRecipe
   result: BluespaceRPED
-  completetime: 15
+  completetime: 2
   materials:
-    Steel: 650
-    Plastic: 150
-    Gold: 100
+    Steel: 1500
+    Plastic: 1000
+    Silver: 500
     Bluespace: 200
 
 - type: entity
