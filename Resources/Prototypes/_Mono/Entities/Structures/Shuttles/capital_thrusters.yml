@@ -42,6 +42,8 @@
     damage:
       types:
         Heat: 120
+  - type: IconSmooth # LuaM: faction style
+    mode: NoSprite
   - type: Sprite
     sprite: _Mono/Structures/Shuttles/thruster_large.rsi
     offset: 0.5,-0.5
@@ -97,11 +99,3 @@
   - type: Machine
     partOverrides:
       Capacitor: AdvancedCapacitorStockPart
-
-- type: entity
-  id: ThrusterLargeSecurity #Wasn't sure if it was better to make a file for one thruster.
-  parent: ThrusterLarge
-  suffix: Security
-  components:
-  - type: Sprite
-    sprite: _LuaM/Structures/Shuttles/thruster_colossus_large.rsi # LuaM: the style of the Colossus walls

@@ -4957,7 +4957,7 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 2.5,10.5
-- proto: ThrusterLargeRogue
+- proto: ThrusterLarge
   entities:
   - uid: 742
     components:
@@ -4993,7 +4993,7 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 9.5,-1.5
-- proto: ThrusterRogue
+- proto: Thruster
   entities:
   - uid: 748
     components:

@@ -5693,7 +5693,7 @@ entities:
     - type: Transform
       pos: -1.5,11.5
       parent: 1
-- proto: ThrusterLargeNfsd
+- proto: ThrusterLarge
   entities:
   - uid: 782
     components:
@@ -5733,7 +5733,7 @@ entities:
       parent: 1
     - type: ApcPowerReceiver
       powerLoad: 1
-- proto: ThrusterNfsd
+- proto: Thruster
   entities:
   - uid: 807
     components:

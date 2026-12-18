@@ -4731,7 +4731,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -2.5,16.5
-- proto: ThrusterXenoborg
+- proto: Thruster
   entities:
   - uid: 99
     components:

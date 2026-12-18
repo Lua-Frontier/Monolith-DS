@@ -1,6 +1,8 @@
 ﻿using Content.Server.Administration;
+using Content.Server.Administration.Logs; // LuaM
 using Content.Server.Roles.Jobs;
 using Content.Shared.Administration;
+using Content.Shared.Database; // LuaM
 using Content.Shared.Players;
 using Content.Shared.Roles;
 using Robust.Server.Player;
@@ -15,6 +17,7 @@ namespace Content.Server.Roles
         [Dependency] private IPlayerManager _playerManager = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private JobSystem _jobSystem = default!;
+        [Dependency] private IAdminLogManager _adminLogger = default!; // LuaM
 
         public override string Command => "addrole";
 
@@ -47,13 +50,21 @@ namespace Content.Server.Roles
                 return;
             }
 
-            if (_jobSystem.MindHasJobWithId(mind, jobPrototype.Name))
+            if (_jobSystem.MindHasJobWithId(mind, jobPrototype.ID)) // LuaM
             {
                 shell.WriteLine(Loc.GetString($"cmd-addrole-mind-already-has-role"));
                 return;
             }
 
-            _jobSystem.MindAddJob(mind.Value, args[1]);
+            // LuaM-start
+            _jobSystem.MindAddJob(mind.Value, jobPrototype.ID);
+            if (_jobSystem.MindHasJobWithId(mind, jobPrototype.ID))
+            {
+                var actor = shell.Player?.Name ?? "Server console";
+                _adminLogger.Add(LogType.AdminCommands, LogImpact.Medium,
+                    $"{actor} assigned job {jobPrototype.ID} to {args[0]} via addrole");
+            }
+            // LuaM-end
         }
     }
 }

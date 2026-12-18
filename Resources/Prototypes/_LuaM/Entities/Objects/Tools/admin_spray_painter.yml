@@ -1,0 +1,15 @@
+- type: entity
+  parent: BaseItem
+  id: AdminSprayPainter
+  name: admin spray painter
+  suffix: Admin, Infinite
+  description: Right-click to select a faction style and paint one structure or the entire grid. Never runs out of paint.
+  components:
+  - type: Sprite
+    sprite: Objects/Tools/spray_painter.rsi
+    state: spray_painter
+    color: "#CE98FF"
+  - type: Item
+    sprite: Objects/Tools/spray_painter.rsi
+  - type: AdminSprayPainter
+    style: TSF

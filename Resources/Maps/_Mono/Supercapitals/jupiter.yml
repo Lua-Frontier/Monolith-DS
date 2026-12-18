@@ -32401,7 +32401,7 @@ entities:
     - type: Transform
       pos: 0.23858428,46.66355
       parent: 1
-- proto: ThrusterLargeRogue
+- proto: ThrusterLarge
   entities:
   - uid: 4735
     components:
