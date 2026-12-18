@@ -1347,7 +1347,7 @@ entities:
     - type: Transform
       pos: 0.5,2.5
       parent: 2
-- proto: ThrusterNfsd
+- proto: Thruster
   entities:
   - uid: 129
     components:

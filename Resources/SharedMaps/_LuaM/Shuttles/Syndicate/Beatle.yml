@@ -9420,7 +9420,7 @@ entities:
     - type: Transform
       pos: 10.5,5.5
       parent: 1
-- proto: ThrusterLargeUSSP
+- proto: ThrusterLarge
   entities:
   - uid: 1387
     components:
@@ -9444,7 +9444,7 @@ entities:
     - type: Transform
       pos: -0.5,9.5
       parent: 1
-- proto: ThrusterUSSP
+- proto: Thruster
   entities:
   - uid: 1391
     components:

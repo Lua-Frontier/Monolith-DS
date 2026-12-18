@@ -66,8 +66,12 @@ public sealed partial class AdminStationJobsSystem : EntitySystem
         if (!_jobs.TryAdjustJobSlot(station.Value, job.ID, ev.Amount, false, true, stationJobs))
             return Loc.GetString("luam-admin-jobs-error-unavailable");
 
-        _adminLogger.Add(LogType.Action, LogImpact.Medium,
-            $"{player.Name} changed the {job.ID} slots of {ToPrettyString(station.Value):station} by {ev.Amount} from the admin panel, it had {slots}");
+        var updatedSlots = _jobs.GetJobs(station.Value, stationJobs)[job.ID];
+        if (updatedSlots == slots)
+            return null;
+
+        _adminLogger.Add(LogType.AdminCommands, LogImpact.Medium,
+            $"{player.Name} changed the {job.ID} slots of {ToPrettyString(station.Value):station} from {slots} to {updatedSlots} via the admin panel");
         return null;
     }
 

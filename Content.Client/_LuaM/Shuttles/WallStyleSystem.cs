@@ -55,6 +55,14 @@ public sealed partial class WallStyleSystem : EntitySystem
 
     private void UpdateGrid(EntityUid grid)
     {
+        // LuaM-start: a painted structure has its own style override.
+        if (HasComp<IconSmoothComponent>(grid))
+        {
+            _iconSmooth.QueueUpdate(grid);
+            return;
+        }
+        // LuaM-end
+
         var smoothQuery = GetEntityQuery<IconSmoothComponent>();
         var children = Transform(grid).ChildEnumerator;
         while (children.MoveNext(out var child))
@@ -69,7 +77,10 @@ public sealed partial class WallStyleSystem : EntitySystem
     /// </summary>
     public void UpdateWall(Entity<SpriteComponent> wall, IconSmoothComponent smooth, EntityUid? grid)
     {
-        _styleQuery.TryComp(grid, out var comp);
+        // LuaM-start
+        if (!_styleQuery.TryComp(wall.Owner, out var comp))
+            _styleQuery.TryComp(grid, out comp);
+        // LuaM-end
 
         // nothing to apply and nothing to take off
         if (comp == null && smooth.UnstyledRsi == null)

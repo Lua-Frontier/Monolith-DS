@@ -3855,7 +3855,7 @@ entities:
     - type: Transform
       pos: -1.5,-25.5
       parent: 1
-- proto: ThrusterSecurity
+- proto: Thruster
   entities:
   - uid: 2
     components:

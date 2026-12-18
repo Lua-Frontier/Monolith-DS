@@ -1,9 +1,3 @@
-ent-ThrusterNfsd = { ent-ThrusterSecurity }
-    .suffix = ТСФ
-    .desc = { ent-ThrusterSecurity.desc }
-ent-DebugThrusterNfsd = { ent-DebugThrusterSecurity }
-    .suffix = ДЕБАГ, ТСФ
-    .desc = { ent-DebugThrusterSecurity.desc }
 ent-GyroscopeNfsd = { ent-GyroscopeSecurity }
     .suffix = ТСФ
     .desc = { ent-GyroscopeSecurity.desc }

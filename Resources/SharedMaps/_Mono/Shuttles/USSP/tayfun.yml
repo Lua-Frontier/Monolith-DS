@@ -3148,7 +3148,7 @@ entities:
     - type: Transform
       pos: 4.5,-7.5
       parent: 1
-- proto: ThrusterUSSP
+- proto: Thruster
   entities:
   - uid: 430
     components:

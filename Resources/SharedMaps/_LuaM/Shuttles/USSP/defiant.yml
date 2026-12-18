@@ -10422,7 +10422,7 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -3.5,7.5
-- proto: ThrusterLargeUSSP
+- proto: ThrusterLarge
   entities:
   - uid: 1473
     components:
