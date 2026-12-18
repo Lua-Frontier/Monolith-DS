@@ -4,6 +4,7 @@
   groups:
   - TsfmcHead
   - TsfmcNeck
+  - TsfmcBodycam # LuaM
   - TsfmcJumpsuit
   - TsfmcGloves
   - TsfmcBackpack
@@ -26,6 +27,9 @@
   - TsfmcFirearm
   - TsfmcMag
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 #  - TsfmcRanksEnlisted # Commented by LuaM: chat ranks are off for now
   canCustomizeName: true # pseudonym?
 
@@ -34,6 +38,7 @@
   groups:
   - TsfmcHead
   - TsfmcNeck
+  - TsfmcBodycam # LuaM
   - TsfmcJumpsuit
   - TsfmcGloves
   - TsfmcBackpack
@@ -57,6 +62,9 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 #  - TsfmcRanksEnlisted # Commented by LuaM: chat ranks are off for now
   canCustomizeName: true
 
@@ -65,6 +73,7 @@
   groups:
   - TsfmcHeadMedic
   - TsfmcNeckMedic
+  - TsfmcBodycam # LuaM
   - TsfmcJumpsuit
   - TsfmcBrigmedicGloves
   - TsfmcBackpack
@@ -88,6 +97,9 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 #  - TsfnRanksCorpsmen # Commented by LuaM: chat ranks are off for now
   canCustomizeName: true
 
@@ -96,6 +108,7 @@
   groups:
   - TsfmcHead
   - TsfmcNeckCaptain
+  - TsfmcBodycam # LuaM
   - TsfmcJumpsuit
   - TsfmcGloves
   - TsfmcBackpack
@@ -119,6 +132,9 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 #  - TsfmcRanksCaptain # Commented by LuaM: chat ranks are off for now
   canCustomizeName: true
 
@@ -127,6 +143,7 @@
   groups:
   - TsfmcHead
   - TsfmcNeckFTL
+  - TsfmcBodycam # LuaM
   - TsfmcJumpsuit
   - TsfmcGloves
   - TsfmcBackpack
@@ -150,6 +167,9 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 #  - TsfmcRanksFTL # Commented by LuaM: chat ranks are off for now
   canCustomizeName: true
 
@@ -158,6 +178,7 @@
   groups:
   - TsfmcHead
   - TsfmcNeckCommander
+  - TsfmcBodycam # LuaM
   - TsfmcJumpsuit
   - TsfmcGloves
   - TsfmcBackpackColonel # LuaM: TsfmcBackpack > TsfmcBackpackColonel, only the former MARSOC bag
@@ -181,6 +202,9 @@
   - TsfmcSidearmAmmo
   - FactionArmorPlates
   - TSFColonelImplants # LuaM: reflective dermal armor autosurgeon
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 #  - TsfmcRanksColonel # Commented by LuaM: chat ranks are off for now
   canCustomizeName: true
 
@@ -189,6 +213,7 @@
   groups:
   - TsfmcHeadEngi
   - TsfmcNeckEngi
+  - TsfmcBodycam # LuaM
   - TsfmcJumpsuitEngi
   - TsfmcGloves
   - TsfmcEngiModsuit
@@ -210,6 +235,9 @@
   - TsfmcSidearm
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 #  - TsfnRanksEngineers # Commented by LuaM: chat ranks are off for now
   canCustomizeName: true
 
@@ -227,6 +255,9 @@
   - TsfmcSidearm
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
   canCustomizeName: true
 
 # Commented by LuaM: TSF civilian role is disabled

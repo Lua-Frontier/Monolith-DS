@@ -40,9 +40,19 @@ public sealed partial class ContentAudioSystem
     [Dependency] private CombatModeSystem _combatModeSystem = default!; //CLIENT ONE. WHY ARE THERE 3???
 
     //options menu ---
-    private static float _volumeSliderAmbient;
-    private static float _volumeSliderCombat;
-    private static bool _combatMusicToggle;
+    // LuaM-start
+    private enum MusicChannel : byte { None, Ambient, Combat }
+
+    // The queued track can belong to a different channel than the current stream.
+    private MusicChannel _playingChannel;
+    private MusicChannel SelectedChannel => _isCombatMusicPlaying ? MusicChannel.Combat : MusicChannel.Ambient;
+    private float _ambientGain;
+    private float _combatGain;
+    private bool _combatMusicToggle;
+    private bool _musicPending;
+    private AmbientMusicPrototype? _playingPrototype;
+    private float MusicGain => _isCombatMusicPlaying ? _combatGain : _ambientGain;
+    // LuaM-end
     //options menu ---
 
     private const string NpcFactionPDV = "PirateNF"; //we should really fucking change these on monolith. wtf
@@ -127,11 +137,12 @@ public sealed partial class ContentAudioSystem
             _initialStationMusicTimer += frameTime;
             if (_initialStationMusicTimer > InitialStationMusicTimeToDrop) // LuaM
             {
-                if (_currentlyPlaying != MusicType.Combat) // LuaM
+                // LuaM-start: use the spawn timer only if playback never started.
+                if (_currentlyPlaying != MusicType.Combat && !_musicPending && !Exists(_ambientMusicStream))
                     ReplayAmbientMusic();
                 _initialStationMusicBool = false;
                 _initialStationMusicTimer = 0;
-                _replayAmbientMusicTimer = 0;
+                // LuaM-end
             }
         }
         if (_replayAmbientMusicBool)
@@ -163,6 +174,11 @@ public sealed partial class ContentAudioSystem
                 _combatWindDownTimer = 0;
             }
         }
+
+        // LuaM-start: a grid and a biome can change during the same update.
+        if (_musicPending && MusicGain > 0f)
+            StartPendingMusic();
+        // LuaM-end
     }
 
     private void InitializeAmbientMusic()
@@ -228,15 +244,7 @@ public sealed partial class ContentAudioSystem
             _lastBiome = _proto.Index<SpaceBiomePrototype>(_defaultBiomeProto);
         }
 
-        SoundCollectionPrototype soundcol = _proto.Index<SoundCollectionPrototype>(_musicProto.ID);
-
-        string path = _random.Pick(soundcol.PickFiles).ToString(); //picks a random track. if someone really cared we could make it make sure it doesnt play the same track twice
-
-        // LuaM start
-        // -- Перезапуск во время боя должен идти с громкостью боевой музыки, а не музыки окружения
-        var combat = _currentlyPlaying == MusicType.Combat;
-        PlayMusicTrack(path, _musicProto.Sound.Params.Volume, combat ? _combatMusicFadeInTime : _ambientMusicFadeInTime, combat);
-        // LuaM end
+        QueueMusicTrack(restart: true); // LuaM
     }
 
     private void OnBiomeChange(ref SpaceBiomeSwapMessage ev)
@@ -322,9 +330,7 @@ public sealed partial class ContentAudioSystem
 
                 _currentlyPlaying = MusicType.Combat;
 
-                SoundCollectionPrototype soundcol = _proto.Index<SoundCollectionPrototype>(_musicProto.ID);
-                string path = _random.Pick(soundcol.PickFiles).ToString();
-                PlayMusicTrack(path, _musicProto.Sound.Params.Volume, _combatMusicFadeInTime, true);
+                QueueMusicTrack(); // LuaM
                 return;
             }
             else
@@ -356,9 +362,7 @@ public sealed partial class ContentAudioSystem
                 _currentlyPlaying = MusicType.Grid;
 
                 _musicProto = _proto.Index<AmbientMusicPrototype>(music.AmbientMusicPrototype);
-                SoundCollectionPrototype soundcol = _proto.Index<SoundCollectionPrototype>(_musicProto.ID);
-                string path = _random.Pick(soundcol.PickFiles).ToString();
-                PlayMusicTrack(path, _musicProto.Sound.Params.Volume, _ambientMusicFadeInTime, false);
+                QueueMusicTrack(); // LuaM
                 return;
             }
             else
@@ -406,9 +410,7 @@ public sealed partial class ContentAudioSystem
             _lastGrid = newGrid;
             _currentlyPlaying = MusicType.Biome;
 
-            SoundCollectionPrototype soundcol = _proto.Index<SoundCollectionPrototype>(_musicProto.ID);
-            string path = _random.Pick(soundcol.PickFiles).ToString();
-            PlayMusicTrack(path, _musicProto.Sound.Params.Volume, _ambientMusicFadeInTime, false);
+            QueueMusicTrack(); // LuaM
             return;
         }
         else
@@ -422,59 +424,66 @@ public sealed partial class ContentAudioSystem
     }
 
 
-    /// <summary>
-    /// Helper function that sets up parameters, audio stream, fadein, and music volume.
-    /// </summary>
-    /// <param name="path"> Path to music to play.</param>
-    /// <param name="volume"> Volume modifier (put 0 to keep original volume).</param>
-    /// <param name="fadein"> Seconds for the music to fade in. Put 0 for no fadein. </param>
-    private void PlayMusicTrack(string path, float volume, float fadein, bool combatMode)
+    // LuaM-start
+    private void QueueMusicTrack(bool restart = false)
     {
-        // LuaM start
-        if (_musicSuppressed || _state.CurrentState is not GameplayState)
+        _isCombatMusicPlaying = _currentlyPlaying == MusicType.Combat;
+        if (_musicSuppressed || _state.CurrentState is not GameplayState ||
+            (!_isCombatMusicPlaying && WgOnPlanet()))
         {
             DisableAmbientMusic();
             return;
         }
-        // LuaM end
 
-        // WOLFGATE(Planets) START: no ordinary ambient music on a planet, whether a biome, grid, timer or combat-exit request asked.
-        if (!combatMode && WgOnPlanet())
+        // Different biome IDs may resolve to the same fallback collection.
+        if (!restart && _playingChannel == SelectedChannel && _playingPrototype == _musicProto && Exists(_ambientMusicStream))
         {
-            DisableAmbientMusic();
-            _isCombatMusicPlaying = false;
-            _replayAmbientMusicBool = false;
+            _musicPending = false;
             return;
         }
-        // WOLFGATE END
 
-        _isCombatMusicPlaying = combatMode;
-        FadeOut(_ambientMusicStream);
-
-        if (combatMode)
-        {
-            volume += _volumeSliderCombat;
-            _replayAmbientMusicBool = false;
-        }
-        else
-        {
-            volume += _volumeSliderAmbient;
-            _replayAmbientMusicBool = true;
-        }
-
-        var strim = _audio.PlayGlobal(
-            new ResolvedPathSpecifier(path),
-            Filter.Local(),
-            false,
-            AudioParams.Default.WithVolume(volume))!;
-
-        _ambientMusicStream = strim.Value.Entity; //this plays it immediately, but fadein function later makes it actually fade in.
-
-        if (fadein != 0)
-            FadeIn(_ambientMusicStream, strim.Value.Component, fadein);
-
-        _timeUntilNextAmbientTrack = (float)_audio.GetAudioLength(new ResolvedPathSpecifier(path)).TotalSeconds;
+        _musicPending = true;
+        if (MusicGain <= 0f)
+            StopMutedMusic();
     }
+
+    private void StartPendingMusic()
+    {
+        _musicPending = false;
+        if (_musicProto == null || _musicSuppressed || (!_isCombatMusicPlaying && WgOnPlanet()))
+            return;
+
+        var tracks = _proto.Index<SoundCollectionPrototype>(_musicProto.ID);
+        var path = new ResolvedPathSpecifier(_random.Pick(tracks.PickFiles).ToString());
+        var volume = _musicProto.Sound.Params.Volume + SharedAudioSystem.GainToVolume(MusicGain);
+        if (_audio.PlayGlobal(path, Filter.Local(), false, AudioParams.Default.WithVolume(volume)) is not { } track)
+            return;
+
+        FadeOut(_ambientMusicStream);
+        _ambientMusicStream = track.Entity;
+        _playingChannel = SelectedChannel;
+        _playingPrototype = _musicProto;
+        FadeIn(track.Entity, track.Component, _isCombatMusicPlaying ? _combatMusicFadeInTime : _ambientMusicFadeInTime);
+        _replayAmbientMusicTimer = 0f;
+        _replayAmbientMusicBool = !_isCombatMusicPlaying;
+        _timeUntilNextAmbientTrack = (float)_audio.GetAudioLength(path).TotalSeconds;
+    }
+
+    private void StopMutedMusic()
+    {
+        if (_ambientMusicStream is { } stream)
+        {
+            SilenceMusicStream(stream);
+            _ambientMusicStream = null;
+        }
+
+        _playingPrototype = null;
+        _replayAmbientMusicBool = false;
+        _replayAmbientMusicTimer = 0f;
+        // Keep only the selected context until the volume is raised.
+        _musicPending = true;
+    }
+    // LuaM-end
 
     /// <summary>
     /// Helper function that fetches music tracks to set up the list to pull from on initialize.
@@ -499,29 +508,45 @@ public sealed partial class ContentAudioSystem
 
         return musictracks;
     }
-    private void AmbienceCVarChanged(float obj)
+    // LuaM-start
+    private void AmbienceCVarChanged(float gain)
     {
-        _volumeSliderAmbient = SharedAudioSystem.GainToVolume(obj);
-
-        //this changes the music volume live, while the music is playing. otherwise, the line above that changes the slider is the one that matters.
-
-        if (_ambientMusicStream != null && _musicProto != null && !_isCombatMusicPlaying)
-        {
-            _audio.SetVolume(_ambientMusicStream, _musicProto.Sound.Params.Volume + _volumeSliderAmbient);
-        }
+        _ambientGain = NormalizeMusicGain(gain, AmbientMusicMultiplier);
+        ApplyMusicVolume(MusicChannel.Ambient, _ambientGain);
     }
 
-    private void CombatCVarChanged(float obj)
+    private void CombatCVarChanged(float gain)
     {
-        _volumeSliderCombat = SharedAudioSystem.GainToVolume(obj);
-
-        //this changes the music volume live, while the music is playing. otherwise, the line above that changes the slider is the one that matters.
-
-        if (_ambientMusicStream != null && _musicProto != null && _isCombatMusicPlaying)
-        {
-            _audio.SetVolume(_ambientMusicStream, _musicProto.Sound.Params.Volume + _volumeSliderCombat);
-        }
+        _combatGain = NormalizeMusicGain(gain, CombatMultiplier);
+        ApplyMusicVolume(MusicChannel.Combat, _combatGain);
     }
+
+    private void ApplyMusicVolume(MusicChannel channel, float gain)
+    {
+        // Previous tracks can still be fading after a switch or suppression.
+        if (gain <= 0f)
+        {
+            foreach (var (uid, fade) in _fadingOut)
+            {
+                if (fade.Channel == channel)
+                    SilenceMusicStream(uid);
+            }
+        }
+
+        if (_playingChannel != channel || _ambientMusicStream is not { } stream || _playingPrototype == null)
+            return;
+
+        if (gain <= 0f)
+        {
+            StopMutedMusic();
+            return;
+        }
+
+        _fadingIn.Remove(stream);
+        _audio.SetVolume(stream, _playingPrototype.Sound.Params.Volume + SharedAudioSystem.GainToVolume(gain));
+    }
+    // LuaM-end
+
     private void CombatWindUpChanged(int obj)
     {
         _combatMusicTimeToStart = obj;
@@ -585,21 +610,29 @@ public sealed partial class ContentAudioSystem
         _currentlyPlaying = MusicType.None;
         _lastGrid = null;
         _lastBiome = null;
+        _musicProto = null;
         // LuaM end
     }
 
     private void OnRoundEndMessage(RoundEndMessageEvent ev)
     {
-        if (_ambientMusicStream == null)
-        {
-            //_sawmill.Debug("AMBIENT MUSIC STREAM WAS NULL? FROM OnRoundEndMessage()");
-            return;
-        }
+        // LuaM-start
+        _musicPending = false;
+        _initialStationMusicBool = false;
+        _replayAmbientMusicBool = false;
+        _playingPrototype = null;
+        // LuaM-end
         // If scoreboard shows then just stop the music
         _ambientMusicStream = _audio.Stop(_ambientMusicStream);
     }
     public void DisableAmbientMusic()
     {
+        // LuaM-start
+        _musicPending = false;
+        _playingPrototype = null;
+        _replayAmbientMusicBool = false;
+        _replayAmbientMusicTimer = 0f;
+        // LuaM-end
         if (_ambientMusicStream == null)
         {
             return;

@@ -108,7 +108,7 @@
     selectedMode: FullAuto
     availableModes:
     - FullAuto
-    soundGunshot: /Audio/_LuaM/Vehicles/sound_weapons_humvee_cannon.ogg
+    soundGunshot: /Audio/_LuaM/Vehicles/Misc/sound_weapons_humvee_cannon.ogg
     cameraRecoilScalar: 0
     minAngle: 2
     maxAngle: 8
@@ -135,7 +135,7 @@
     selectedMode: Burst
     availableModes:
     - Burst
-    soundGunshot: /Audio/_LuaM/Vehicles/sound_weapons_humvee_cannon.ogg
+    soundGunshot: /Audio/_LuaM/Vehicles/Misc/sound_weapons_humvee_cannon.ogg
     cameraRecoilScalar: 0
     minAngle: 2
     maxAngle: 8

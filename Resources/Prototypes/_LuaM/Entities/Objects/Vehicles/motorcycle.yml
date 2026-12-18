@@ -61,7 +61,7 @@
     - ActionLuaMVehicleHorn
     - ActionLuaMVehicleSpotlight
   - type: GridVehicleMover
-    maxSpeed: 17
+    maxSpeed: 13.077
     weightClass: Weak
     maxReverseSpeed: 3
     acceleration: 8
@@ -81,7 +81,7 @@
     mobCollisionHullDamage: 2
     mobThrowMaxDistance: 2.5
     speedAtZeroIntegrity: 0.5
-    driftMinSpeed: 14
+    driftMinSpeed: 10.769
     driftGripDegrees: 150
     driftRecoverDegrees: 260
     driftMaxDegrees: 35

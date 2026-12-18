@@ -29,8 +29,8 @@ public sealed partial class LoadoutEditor : BoxContainer
     private const string BagKind = "#bag";
     private const float MiniSize = 40;
 
-    private static readonly string[] LeftSlotOrder = { "head", "eyes", "mask", "balaclava", "ears", "neck", "jumpsuit" };
-    private static readonly string[] RightSlotOrder = { "outerClothing", "suitstorage", "gloves", "belt", "back", "shoes", "id" };
+    private static readonly string[] LeftSlotOrder = { "head", "eyes", "mask", "balaclava", "ears", "neck", "jumpsuit", "underweart", "underwearb" }; // LuaM
+    private static readonly string[] RightSlotOrder = { "outerClothing", "suitstorage", "gloves", "belt", "back", "shoes", "socks", "id", "bodycam" }; // LuaM
 
     private static readonly Dictionary<string, string> SlotTextures = new()
     {
@@ -38,6 +38,8 @@ public sealed partial class LoadoutEditor : BoxContainer
         { "ears", "ears" }, { "neck", "neck" }, { "jumpsuit", "uniform" }, { "outerClothing", "suit" },
         { "suitstorage", "suit_storage" }, { "gloves", "gloves" }, { "belt", "belt" }, { "back", "back" },
         { "shoes", "shoes" }, { "id", "id" },
+        { "underweart", "underweart" }, { "underwearb", "underwearb" }, // LuaM
+        { "socks", "socks" }, { "bodycam", "bodycam" }, // LuaM
     };
 
     private static readonly List<LocId> WeaponOrder = new()

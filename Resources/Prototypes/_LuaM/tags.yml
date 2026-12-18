@@ -36,6 +36,9 @@
   id: Fence
 
 - type: Tag
+  id: FittedBra # LuaM
+
+- type: Tag
   id: GrenadeLauncher
 
 - type: Tag

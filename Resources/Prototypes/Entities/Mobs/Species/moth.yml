@@ -100,16 +100,20 @@
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
       - map: [ "enum.HumanoidVisualLayers.LLeg" ]
+      - map: [ "underwearb" ] # LuaM
+      - map: [ "underweart" ] # LuaM
+      - map: [ "enum.HumanoidVisualLayers.LFoot" ]
+      - map: [ "enum.HumanoidVisualLayers.RFoot" ]
+      - map: [ "socks" ] # LuaM
       - map: [ "jumpsuit" ]
       - map: [ "enum.HumanoidVisualLayers.LHand" ]
       - map: [ "enum.HumanoidVisualLayers.RHand" ]
-      - map: [ "enum.HumanoidVisualLayers.LFoot" ]
-      - map: [ "enum.HumanoidVisualLayers.RFoot" ]
       - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
         color: "#ffffff"
         sprite: Objects/Misc/handcuffs.rsi
         state: body-overlay-2
         visible: false
+      - map: [ "finger" ] # LuaM
       - map: [ "gloves" ]
       - map: [ "ears" ]
       - map: [ "id" ] # Mono - move from between belt and back
@@ -125,10 +129,12 @@
       - map: [ "enum.HumanoidVisualLayers.Hair" ]
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
       - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
+      - map: [ "earring" ] # LuaM
+      - map: [ "hairpin" ] # LuaM
       - map: [ "head" ]
+      - map: [ "necklace" ] # LuaM
+      - map: [ "bodycam" ] # LuaM
       - map: [ "neck" ]
-      - map: [ "neck2" ]
-      - map: [ "neck3" ]
       - map: [ "helmetcover" ]
       - map: [ "helmetattachment" ]
       - map: [ "pocket1" ]
@@ -138,6 +144,14 @@
         state: "creampie_moth"
         visible: false
   - type: Inventory
+    # LuaM-start
+    maleDisplacements:
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: narrow-bra
+    # LuaM-end
     femaleDisplacements:
       jumpsuit:
         sizeMaps:
@@ -154,6 +168,14 @@
   - type: HumanoidAppearance
     species: Moth
   - type: Inventory
+    # LuaM-start
+    maleDisplacements:
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: narrow-bra
+    # LuaM-end
     femaleDisplacements:
       jumpsuit:
         sizeMaps:

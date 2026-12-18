@@ -9,6 +9,7 @@ using Content.Client.Gameplay;
 using Content.Shared._LuaM.Vehicles;
 using Content.Shared._LuaM.Vehicles.Components;
 using Content.Shared.Buckle.Components;
+using Robust.Client.Audio;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Input;
@@ -16,6 +17,7 @@ using Robust.Client.State;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.CustomControls;
 using Robust.Shared.Map;
+using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -23,6 +25,7 @@ namespace Content.Client._LuaM.Vehicles;
 
 public sealed partial class VehicleVisualsSystem : EntitySystem
 {
+    [Dependency] private AudioSystem _audio = default!;
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private HardpointSystem _hardpoints = default!;
     [Dependency] private IInputManager _input = default!;
@@ -62,6 +65,8 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         public bool HasTailLights;
         public float TailLightAlpha;
         public float WindowProgress;
+        public bool? WindowTarget;
+        public EntityUid? WindowStream;
         // LuaM-end
         public EntityUid? Turret;
         public float Fade;
@@ -146,6 +151,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         if (!_states.Remove(ent, out var state))
             return;
 
+        _audio.Stop(state.WindowStream);
         if (state.Interior is { } interior && !TerminatingOrDeleted(interior))
             QueueDel(interior);
 
@@ -251,7 +257,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
             // LuaM-start
             UpdateLights(uid, uid, state);
             if (TryComp<VehicleWindowsComponent>(uid, out var windows))
-                UpdateWindows(uid, sprite, state, windows.Open, frameTime);
+                UpdateWindows(uid, sprite, state, windows, frameTime);
 
             var shown = UpdateFade(uid, sprite, state, interior.FadeRate, interior.FadedAlpha, frameTime, interior.FadeLayers);
             // LuaM-end
@@ -328,11 +334,31 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         return shown;
     }
 
-    private void UpdateWindows(EntityUid uid, SpriteComponent sprite, VisualState state, bool open, float frameTime)
+    private void UpdateWindows(EntityUid uid, SpriteComponent sprite, VisualState state, VehicleWindowsComponent windows, float frameTime)
     {
         const int steps = 4;
+        const float duration = 0.4f;
+        var open = windows.Open;
         var previous = (int) MathF.Round(state.WindowProgress);
-        state.WindowProgress = Math.Clamp(state.WindowProgress + (open ? 1f : -1f) * frameTime * 10f, 0f, steps);
+
+        // При первом появлении машины сразу показываем положение стекла без звука.
+        if (state.WindowTarget == null)
+            state.WindowProgress = open ? steps : 0f;
+        else if (state.WindowTarget != open)
+        {
+            state.WindowStream = _audio.Stop(state.WindowStream);
+            var sound = open ? windows.LowerSound : windows.RaiseSound;
+            // При реверсе оставляем только часть записи до конца хода.
+            var offset = (open ? state.WindowProgress : steps - state.WindowProgress) * duration / steps;
+            if (sound != null && offset < duration)
+            {
+                var parameters = sound.Params.WithPlayOffset(offset).WithMaxDistance(6f);
+                state.WindowStream = _audio.PlayEntity(sound, Filter.Local(), uid, false, parameters)?.Entity;
+            }
+        }
+
+        state.WindowTarget = open;
+        state.WindowProgress = Math.Clamp(state.WindowProgress + (open ? 1f : -1f) * frameTime * steps / duration, 0f, steps);
         var current = (int) MathF.Round(state.WindowProgress);
         if (previous != current && _sprite.LayerMapTryGet((uid, sprite), "windows", out var layer, false))
             _sprite.LayerSetRsiState((uid, sprite), layer, $"window_{current}");

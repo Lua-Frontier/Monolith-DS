@@ -26,11 +26,15 @@
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-    - map: ["jumpsuit"]
+    - map: [ "underwearb" ] # LuaM
+    - map: [ "underweart" ] # LuaM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
+    - map: [ "socks" ] # LuaM
+    - map: ["jumpsuit"]
     - map: ["enum.HumanoidVisualLayers.LHand"]
     - map: ["enum.HumanoidVisualLayers.RHand"]
+    - map: [ "finger" ] # LuaM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "id" ] # Mono - move from between belt and back
@@ -47,10 +51,12 @@
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "enum.HumanoidVisualLayers.Wings" ] # For IPC wings porting from SimpleStation
+    - map: [ "earring" ] # LuaM
+    - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
+    - map: [ "necklace" ] # LuaM
+    - map: [ "bodycam" ] # LuaM
     - map: [ "neck" ]
-    - map: [ "neck2" ]
-    - map: [ "neck3" ]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
     - map: [ "pocket1" ]
@@ -366,10 +372,13 @@
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-    - map: ["jumpsuit"]
-    - map: [ "balaclava" ]
+    - map: [ "underwearb" ] # LuaM
+    - map: [ "underweart" ] # LuaM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
+    - map: [ "socks" ] # LuaM
+    - map: ["jumpsuit"]
+    - map: [ "balaclava" ]
     - map: ["enum.HumanoidVisualLayers.LHand"]
     - map: ["enum.HumanoidVisualLayers.RHand"]
     - map: ["enum.HumanoidVisualLayers.Handcuffs"]
@@ -377,6 +386,7 @@
       sprite: Objects/Misc/handcuffs.rsi
       state: body-overlay-2
       visible: false
+    - map: [ "finger" ] # LuaM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ] # mono - i hate you upstream
@@ -385,6 +395,8 @@
     - map: [ "belt" ]
     - map: [ "id" ]
     - map: [ "back" ]
+    - map: [ "necklace" ] # LuaM
+    - map: [ "bodycam" ] # LuaM
     - map: [ "neck" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "mask" ]
@@ -394,6 +406,8 @@
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
+    - map: [ "earring" ] # LuaM
+    - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
     - map: [ "pocket1" ]
     - map: [ "pocket2" ]

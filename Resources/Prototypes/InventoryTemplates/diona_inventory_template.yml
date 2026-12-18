@@ -16,6 +16,75 @@
       uiWindowPos: 1,1
       strippingWindowPos: 1,2
       displayName: Suit
+    # LuaM-start
+    - name: finger
+      slotTexture: finger
+      slotFlags: FINGER
+      stripTime: 2
+      uiWindowPos: 3,1
+      compact: true
+      strippingWindowPos: 4,1
+      displayName: Finger
+    - name: necklace
+      slotTexture: necklace
+      slotFlags: NECKLACE
+      stripTime: 2
+      uiWindowPos: 3,1.5
+      compact: true
+      strippingWindowPos: 4,0
+      displayName: Necklace
+    - name: earring
+      slotTexture: earring
+      slotFlags: EARRING
+      stripTime: 2
+      uiWindowPos: 3,2
+      compact: true
+      strippingWindowPos: 4,2
+      displayName: Earring
+    - name: hairpin
+      slotTexture: hairpin
+      slotFlags: HAIRPIN
+      stripTime: 2
+      uiWindowPos: 3,2.5
+      compact: true
+      strippingWindowPos: 4,3
+      displayName: Hairpin
+    - name: bodycam
+      slotTexture: bodycam
+      slotFlags: BODYCAM
+      stripTime: 3
+      uiWindowPos: 3,0.5
+      compact: true
+      strippingWindowPos: 4,4
+      displayName: Body camera
+    - name: socks
+      slotTexture: socks
+      slotFlags: SOCKS
+      stripTime: 6
+      uiWindowPos: 2,0
+      compact: true
+      strippingWindowPos: 0,6
+      displayName: Socks
+      stripHidden: true
+    - name: underwearb
+      slotTexture: underwearb
+      slotFlags: UNDERWEARB
+      stripTime: 6
+      uiWindowPos: 2,0.5
+      compact: true
+      strippingWindowPos: 1,6
+      displayName: Panties
+      stripHidden: true
+    - name: underweart
+      slotTexture: underweart
+      slotFlags: UNDERWEART
+      stripTime: 6
+      uiWindowPos: 2.5,0.5
+      compact: true
+      strippingWindowPos: 2,6
+      displayName: Bra
+      stripHidden: true
+    # LuaM-end
     - name: gloves
       slotTexture: gloves
       slotFlags: GLOVES
@@ -28,18 +97,6 @@
       uiWindowPos: 0,2
       strippingWindowPos: 0,1
       displayName: Neck
-    - name: neck2
-      slotTexture: neck
-      slotFlags: NECK
-      uiWindowPos: 3,4
-      strippingWindowPos: 3,4
-      displayName: Neck2
-    - name: neck3
-      slotTexture: neck
-      slotFlags: NECK
-      uiWindowPos: 3,5
-      strippingWindowPos: 3,5
-      displayName: Neck3
     - name: mask
       slotTexture: mask
       slotFlags: MASK
@@ -132,7 +189,8 @@
       slotTexture: wallet
       slotFlags: WALLET
       stripTime: 6
-      uiWindowPos: 2,0
+      uiWindowPos: 2.5,0 # LuaM
+      compact: true # LuaM
       strippingWindowPos: 3,5
       dependsOn: jumpsuit
       displayName: Wallet
@@ -142,28 +200,32 @@
       slotTexture: balaclava
       slotFlags: BALACLAVA
       stripTime: 6
-      uiWindowPos: 2,4
+      uiWindowPos: 3,3 # LuaM
+      compact: true # LuaM
       strippingWindowPos: 3,0
       displayName: Balaclava
     - name: leftarmband
       slotTexture: armband_left
       slotFlags: ARMBANDLEFT
       stripTime: 6
-      uiWindowPos: 2,2
+      uiWindowPos: 2,3 # LuaM
+      compact: true # LuaM
       strippingWindowPos: 3,1
       displayName: Left_armband
     - name: rightarmband
       slotTexture: armband_right
       slotFlags: ARMBANDRIGHT
       stripTime: 6
-      uiWindowPos: 0,2
+      uiWindowPos: 2.5,3 # LuaM
+      compact: true # LuaM
       strippingWindowPos: 3,2
       displayName: Right_armband
     - name: helmetcover
       slotTexture: helmet_cover
       slotFlags: HELMETCOVER
       stripTime: 3
-      uiWindowPos: 1,5
+      uiWindowPos: 2.5,3.5 # LuaM
+      compact: true # LuaM
       strippingWindowPos: 3,3
       dependsOn: head
       displayName: Helmet cover
@@ -171,7 +233,8 @@
       slotTexture: helmet_attachment
       slotFlags: HELMETATTACHMENT
       stripTime: 3
-      uiWindowPos: 0,5
+      uiWindowPos: 2,3.5 # LuaM
+      compact: true # LuaM
       strippingWindowPos: 3,4
       dependsOn: head
       displayName: Helmet_attachment

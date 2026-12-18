@@ -18,13 +18,16 @@
             HorizontalExpand="False"
             VerticalExpand="False"
             ButtonTexturePath="Slots/toggle"/>
-        <inventory:ItemSlotButtonContainer
+        <!-- LuaM -->
+        <inventory:InventoryDisplay
             Name="InventoryHotbar"
             Access="Public"
             Visible="False"
-            MaxColumns="3"
-            SlotGroup="Default"
-            ExpandBackwards="True"
+            VerticalAlignment="Bottom"
+            InvertY="True"
+            CellSize="64"
+            ButtonSpacing="0"
+            MarginThickness="0"
             VerticalExpand="True"
             HorizontalAlignment="Center"
         />

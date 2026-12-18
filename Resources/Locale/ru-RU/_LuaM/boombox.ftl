@@ -1,0 +1,17 @@
+﻿luam-boombox-title = Бумбокс
+luam-boombox-eject = Извлечь
+luam-boombox-search = Поиск треков...
+luam-boombox-previous = Пред.
+luam-boombox-play = Играть
+luam-boombox-stop = Стоп
+luam-boombox-next = Далее
+luam-boombox-pause = Пауза
+luam-boombox-volume = Громкость
+luam-boombox-empty = Вставьте музыкальный чип
+luam-boombox-no-tracks = Нет треков
+luam-boombox-cycle = Сменить режим воспроизведения
+luam-boombox-single = Один трек и стоп
+luam-boombox-playlist = До конца плейлиста
+luam-boombox-repeat = Повтор текущего трека
+luam-boombox-slot = Музыкальный чип
+luam-vehicle-radio-title = Радио

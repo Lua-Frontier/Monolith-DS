@@ -4,7 +4,8 @@ uniform sampler2D lightTexture;
 uniform highp float pixelsPerMeter;
 uniform highp float time;
 uniform highp float epoch;
-uniform highp float ambient;
+uniform sampler2D backgroundTexture;
+uniform highp vec2 backgroundScale;
 
 const highp float Tau = 6.2831853;
 // -- Все периоды делят 600 с (период времени из оверлея), а сдвиг поля за 600 с кратен клетке — шва при переполнении нет
@@ -43,18 +44,18 @@ highp float dustLayer(highp vec2 world, highp float cell, highp vec2 drift, high
     return spot * fade * min(1.0, radius * pixelsPerMeter / 0.7);
 }
 
-// -- Пыль только в ярком свете ламп, заметно ярче общего света карты (днём на улице её нет)
+// Use the local background so daylight suppresses dust outside but not under a roof.
 void fragment() {
     highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
+    highp vec2 baseUv = (uv - 0.5) * backgroundScale + 0.5;
+    highp float ambient = zGrayscale(texture2D(backgroundTexture, baseUv).rgb);
     highp vec3 light = texture2D(lightTexture, uv).rgb;
-    highp float lum = zGrayscale(light);
-    highp float lit = smoothstep(ambient + 0.3, ambient + 1.0, lum);
+    highp float contrast = max(0.0, zGrayscale(light) - ambient);
+    highp float lit = smoothstep(0.045, 0.50, contrast) * (1.0 - smoothstep(0.045, 0.42, ambient));
     highp float alpha = 0.0;
     if (lit > 0.0) {
-        // -- UV — координаты грида (см. DustMotesOverlay): пыль движется вместе с шаттлом
-        highp vec2 world = UV;
-        highp float fine = dustLayer(world, 0.6, vec2(-30.0, 40.0), 0.3, 0.014, 3.0);
-        highp float near = dustLayer(world, 1.0, vec2(30.0, 20.0), 0.14, 0.03, 11.0);
+        highp float fine = dustLayer(UV, 0.6, vec2(-30.0, 40.0), 0.15, 0.014, 3.0);
+        highp float near = dustLayer(UV, 1.0, vec2(30.0, 20.0), 0.07, 0.03, 11.0);
         alpha = (fine * 0.16 + near * 0.26) * lit;
     }
     highp vec3 tint = light / max(max(light.r, max(light.g, light.b)), 0.001);

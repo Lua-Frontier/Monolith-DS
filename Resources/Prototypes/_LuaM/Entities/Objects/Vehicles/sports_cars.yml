@@ -4,16 +4,18 @@
 
 - type: entity
   abstract: true
-  parent: LuaMVehicleBase
+  parent: [ LuaMVehicleBase, LuaMVehicleRadio ] # LuaM
   id: LuaMVehicleSportsCarBase
   components:
   - type: LuaMWaterVehicle
   - type: VehicleCrewProtection
     explosionDamageCoefficient: 0.75
   - type: VehicleWindows
+    lowerSound: /Audio/_LuaM/Vehicles/Misc/window_down.ogg
+    raiseSound: /Audio/_LuaM/Vehicles/Misc/window_up.ogg
   - type: VehicleEngine
-    startSound: /Audio/_LuaM/Vehicles/sports_start.ogg
-    stopSound: /Audio/_LuaM/Vehicles/sports_stop.ogg
+    startSound: /Audio/_LuaM/Vehicles/Misc/sports_start.ogg
+    stopSound: /Audio/_LuaM/Vehicles/Misc/sports_stop.ogg
   - type: VehiclePaint
     layers: [ paint, cover_paint, door_paint ]
     accentLayers: [ accent, cover_accent ]
@@ -139,14 +141,14 @@
       - 7, -1
       - 10, 6
   - type: GridVehicleMover
-    maxSpeed: 24
+    maxSpeed: 18.462
     acceleration: 10
   - type: VehicleEngine
     basePitch: 1.26
-    idleSound: /Audio/_LuaM/Vehicles/sport_idle.ogg
-    slowSound: /Audio/_LuaM/Vehicles/sport_slow.ogg
-    mediumSound: /Audio/_LuaM/Vehicles/sport_med.ogg
-    fastSound: /Audio/_LuaM/Vehicles/sport_fast.ogg
+    idleSound: /Audio/_LuaM/Vehicles/Sport/sport_idle.ogg
+    slowSound: /Audio/_LuaM/Vehicles/Sport/sport_slow.ogg
+    mediumSound: /Audio/_LuaM/Vehicles/Sport/sport_med.ogg
+    fastSound: /Audio/_LuaM/Vehicles/Sport/sport_fast.ogg
     startDelay: 1.03
   - type: VehicleIntegrity
     maxIntegrity: 600
@@ -175,19 +177,19 @@
     state: icon
   - type: StrapSlots
     offsets:
-    - 0.275, -0.176
-    - -0.308, -0.176
+    - 0.275, -0.10725
+    - -0.308, -0.10725
   - type: VehicleInterior
     sprite: _LuaM/Structures/Vehicles/SportsCars/coupe.rsi
     state: interior
     fadeLayers: [ cover, windows, cover_accent, cover_paint, door_paint, damaged-cover ]
     seatOffsets:
       South:
-      - 8, -3
-      - -9, -3
+      - 8, -1
+      - -9, -1
       North:
-      - -9, 9
-      - 8, 9
+      - -9, 7
+      - 8, 7
       East:
       - 2, 6
       - 5, -1.5
@@ -195,14 +197,14 @@
       - -5, -1.5
       - -2, 6
   - type: GridVehicleMover
-    maxSpeed: 22
+    maxSpeed: 16.923
     acceleration: 9
   - type: VehicleEngine
     basePitch: 1.12
-    idleSound: /Audio/_LuaM/Vehicles/coupe_idle.ogg
-    slowSound: /Audio/_LuaM/Vehicles/coupe_slow.ogg
-    mediumSound: /Audio/_LuaM/Vehicles/coupe_med.ogg
-    fastSound: /Audio/_LuaM/Vehicles/coupe_fast.ogg
+    idleSound: /Audio/_LuaM/Vehicles/Coupe/coupe_idle.ogg
+    slowSound: /Audio/_LuaM/Vehicles/Coupe/coupe_slow.ogg
+    mediumSound: /Audio/_LuaM/Vehicles/Coupe/coupe_med.ogg
+    fastSound: /Audio/_LuaM/Vehicles/Coupe/coupe_fast.ogg
     startDelay: 1.16
   - type: VehicleIntegrity
     maxIntegrity: 700

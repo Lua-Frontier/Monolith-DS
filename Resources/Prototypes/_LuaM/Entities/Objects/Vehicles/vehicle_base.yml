@@ -42,12 +42,12 @@
     buckleDoafterTime: 1
     unbuckleDistanceSquared: 0.09
     buckleSound:
-      path: /Audio/_LuaM/Vehicles/vehicle_door_open.ogg
+      path: /Audio/_LuaM/Vehicles/Misc/vehicle_door_open.ogg
       params:
         volume: 2.5
-    unbuckleSound: /Audio/_LuaM/Vehicles/vehicle_door_close.ogg
+    unbuckleSound: /Audio/_LuaM/Vehicles/Misc/vehicle_door_close.ogg
   - type: GridVehicleMover
-    maxSpeed: 15
+    maxSpeed: 11.538
     maxReverseSpeed: 4
     acceleration: 6
     reverseAcceleration: 4
@@ -71,9 +71,9 @@
   - type: VehicleOvercharge
     speedMultiplier: 1.3
     duration: 3
-    sound: /Audio/_LuaM/Vehicles/overdrive_activate.ogg
+    sound: /Audio/_LuaM/Vehicles/Misc/overdrive_activate.ogg
   - type: VehicleSound
-    hornSound: /Audio/_LuaM/Vehicles/sound_vehicles_humvee_horn.ogg
+    hornSound: /Audio/_LuaM/Vehicles/Misc/sound_vehicles_humvee_horn.ogg
     collisionSound:
       collection: LuaMVehicleCrash
       params:
@@ -84,16 +84,15 @@
       params:
         volume: 4
   - type: VehicleEngine
-    startSound: /Audio/_LuaM/Vehicles/vehicle_start.ogg
-    stopSound: /Audio/_LuaM/Vehicles/vehicle_turned_off.ogg
-    idleSound: /Audio/_LuaM/Vehicles/vehicle_idle.ogg
-    slowSound: /Audio/_LuaM/Vehicles/vehicle_slow.ogg
-    mediumSound: /Audio/_LuaM/Vehicles/vehicle_med.ogg
-    fastSound: /Audio/_LuaM/Vehicles/vehicle_fast.ogg
-    skidStartSound: /Audio/_LuaM/Vehicles/vehicle_skid_1.ogg
-    skidSound: /Audio/_LuaM/Vehicles/vehicle_skid_2.ogg
+    startSound: /Audio/_LuaM/Vehicles/Misc/vehicle_start.ogg
+    stopSound: /Audio/_LuaM/Vehicles/Misc/vehicle_turned_off.ogg
+    idleSound: /Audio/_LuaM/Vehicles/Humvee/vehicle_idle.ogg
+    slowSound: /Audio/_LuaM/Vehicles/Humvee/vehicle_slow.ogg
+    mediumSound: /Audio/_LuaM/Vehicles/Humvee/vehicle_med.ogg
+    fastSound: /Audio/_LuaM/Vehicles/Humvee/vehicle_fast.ogg
+    skidStartSound: /Audio/_LuaM/Vehicles/Misc/vehicle_skid_1.ogg
+    skidSound: /Audio/_LuaM/Vehicles/Misc/vehicle_skid_2.ogg
     startDelay: 1.3
-    exitDelay: 2.3
   - type: VehicleSpotlight
     radius: 24
     energy: 4

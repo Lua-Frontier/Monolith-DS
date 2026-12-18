@@ -67,7 +67,7 @@
       params:
         volume: -3
   - type: GridVehicleMover
-    maxSpeed: 8
+    maxSpeed: 6.154
     weightClass: Weak
     maxReverseSpeed: 3
     acceleration: 4

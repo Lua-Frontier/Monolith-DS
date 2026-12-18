@@ -45,14 +45,14 @@
       - 1, 6
       - 7, 7
   - type: GridVehicleMover
-    maxSpeed: 10
+    maxSpeed: 7.692
     weightClass: Weak
     acceleration: 4
     maxRotationSpeedDegrees: 190
     pivotRotationSpeedDegrees: 190
     rotationAccelerationDegrees: 100000
     rotationDecelerationDegrees: 100000
-    driftMinSpeed: 9
+    driftMinSpeed: 6.923
     driftGripDegrees: 150
   - type: VehicleSeats
     lockable: false

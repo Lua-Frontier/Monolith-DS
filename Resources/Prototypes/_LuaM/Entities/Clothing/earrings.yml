@@ -1,0 +1,20 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  parent: BaseItem
+  id: ClothingEarringBasicSilver
+  name: silver earring
+  description: A simple silver earring.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _LuaM/Clothing/Ears/Earrings/basic.rsi
+    state: icon
+  - type: Clothing
+    slots: [ earring ]
+    sprite: _LuaM/Clothing/Ears/Earrings/basic.rsi
+  - type: StaticPrice
+    price: 50

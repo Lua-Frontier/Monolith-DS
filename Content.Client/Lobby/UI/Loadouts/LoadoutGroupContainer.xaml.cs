@@ -138,6 +138,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
             return;
         }
 
+        var preferred = _groupProto.GetFallbacks(loadout.Role, includeOptional: true); // LuaM
         var pinDirect = _groupProto.Subgroups.Count > 0 && entries.Count(e => e.Direct) <= PinnedLimit;
         var categorizer = new LoadoutCategorizer(protoMan, loadoutSystem);
         var pinned = new List<Func<LoadoutContainer>>();
@@ -145,7 +146,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
 
         foreach (var entry in entries)
         {
-            if (entry.Direct && pinDirect || _groupProto.Fallbacks.Contains(entry.Proto.ID))
+            if (entry.Direct && pinDirect || preferred.Contains(entry.Proto.ID)) // LuaM
             {
                 pinned.Add(entry.Create);
                 continue;

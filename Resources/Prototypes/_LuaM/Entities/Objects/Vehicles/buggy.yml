@@ -78,7 +78,7 @@
     - ActionLuaMVehicleOvercharge
     - ActionLuaMVehicleSpotlight
   - type: GridVehicleMover
-    maxSpeed: 18
+    maxSpeed: 13.846
     maxReverseSpeed: 5
     acceleration: 7.5
     reverseAcceleration: 4.5
@@ -100,16 +100,15 @@
     driftMaxDegrees: 50
     driftDrag: 9
   - type: VehicleEngine
-    startSound: /Audio/_LuaM/Vehicles/vehicle_start.ogg
-    stopSound: /Audio/_LuaM/Vehicles/vehicle_turned_off.ogg
+    startSound: /Audio/_LuaM/Vehicles/Misc/vehicle_start.ogg
+    stopSound: /Audio/_LuaM/Vehicles/Misc/vehicle_turned_off.ogg
     idleSound: /Audio/_LuaM/Vehicles/Buggy/buggy_idle.ogg
     slowSound: /Audio/_LuaM/Vehicles/Buggy/buggy_med2.ogg
     mediumSound: /Audio/_LuaM/Vehicles/Buggy/buggy_med.ogg
     fastSound: /Audio/_LuaM/Vehicles/Buggy/buggy_fast.ogg
-    skidStartSound: /Audio/_LuaM/Vehicles/vehicle_skid_1.ogg
-    skidSound: /Audio/_LuaM/Vehicles/vehicle_skid_2.ogg
+    skidStartSound: /Audio/_LuaM/Vehicles/Misc/vehicle_skid_1.ogg
+    skidSound: /Audio/_LuaM/Vehicles/Misc/vehicle_skid_2.ogg
     startDelay: 1.3
-    exitDelay: 2.3
   - type: HardpointSlots
     family: Buggy
     slots:

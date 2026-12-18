@@ -354,8 +354,6 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         {
             var reversing = mover.CurrentSpeed < -MinSpeed;
             var target = (reversing ? -steering : steering) * mover.MaxRotationSpeedDegrees;
-            if (handbrake)
-                target *= mover.HandbrakeTurnMultiplier;
 
             var accel = steering == 0f ? mover.RotationDecelerationDegrees : mover.RotationAccelerationDegrees;
             mover.AngularVelocityDegrees = StepTowards(mover.AngularVelocityDegrees, target, accel * dt);
@@ -418,30 +416,24 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
         float targetSpeed;
         float rate;
-        // С газом ручник срывает заднюю ось в занос, без газа плавно гасит ход.
-        if (handbrake && throttle == 0f)
+        if (throttle == 0f || throttle * mover.CurrentSpeed < 0f)
         {
             targetSpeed = 0f;
-            rate = mover.HandbrakeDeceleration;
-        }
-        else if (throttle > 0f)
-        {
-            targetSpeed = mover.CurrentSpeed < 0f ? 0f : maxSpeed;
-            rate = mover.CurrentSpeed < 0f ? mover.Deceleration : mover.Acceleration;
-        }
-        else if (throttle < 0f)
-        {
-            targetSpeed = mover.CurrentSpeed > 0f ? 0f : -maxReverse;
-            rate = mover.CurrentSpeed > 0f ? mover.Deceleration : mover.ReverseAcceleration;
+            rate = mover.Deceleration + (handbrake ? mover.HandbrakeDeceleration : 0f);
         }
         else
         {
-            targetSpeed = 0f;
-            rate = mover.Deceleration;
-        }
+            targetSpeed = throttle > 0f ? maxSpeed : -maxReverse;
+            rate = throttle > 0f ? mover.Acceleration : mover.ReverseAcceleration;
+            if (handbrake)
+            {
+                targetSpeed *= mover.HandbrakeSpeedScale;
+                rate *= mover.HandbrakeAccelerationScale;
+            }
 
-        if (MathF.Abs(mover.CurrentSpeed) > MathF.Abs(targetSpeed) && throttle != 0f && MathF.Sign(mover.CurrentSpeed) == MathF.Sign(targetSpeed))
-            rate = mover.Deceleration;
+            if (MathF.Abs(mover.CurrentSpeed) > MathF.Abs(targetSpeed))
+                rate = handbrake ? mover.HandbrakeDeceleration : mover.Deceleration;
+        }
 
         mover.CurrentSpeed = StepTowards(mover.CurrentSpeed, targetSpeed, rate * dt);
 
@@ -556,18 +548,27 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     // -- Занос: при резком повороте на скорости или с ручником корпус поворачивается быстрее, чем меняется направление движения
     private static void UpdateDrift(GridVehicleMoverComponent mover, float steering, bool handbrake, float turned, float dt)
     {
+        var speed = MathF.Abs(mover.CurrentSpeed);
         var minSpeed = handbrake ? mover.HandbrakeDriftMinSpeed : mover.DriftMinSpeed;
-        var sliding = mover.DriftMinSpeed > 0f &&
-                      steering != 0f &&
-                      MathF.Abs(mover.CurrentSpeed) >= minSpeed &&
-                      (handbrake || MathF.Abs(mover.AngularVelocityDegrees) >= mover.MaxRotationSpeedDegrees * HardTurnFraction);
+        var sliding = mover.DriftMinSpeed > 0f && steering != 0f && speed > minSpeed &&
+                      MathF.Abs(mover.AngularVelocityDegrees) >= mover.MaxRotationSpeedDegrees * HardTurnFraction;
 
         if (!sliding && mover.DriftDegrees == 0f)
             return;
 
-        var grip = !sliding ? mover.DriftRecoverDegrees : handbrake ? mover.HandbrakeGripDegrees : mover.DriftGripDegrees;
+        var grip = sliding ? mover.DriftGripDegrees : mover.DriftRecoverDegrees;
+        var limit = mover.DriftMaxDegrees;
+        if (sliding && handbrake)
+        {
+            // На малом ходу колёса держат курс. С ростом скорости разрешаем больший снос.
+            var slip = Math.Clamp((speed - minSpeed) / MathF.Max(1f, mover.DriftMinSpeed - minSpeed), 0f, 1f);
+            grip = float.Lerp(mover.MaxRotationSpeedDegrees, mover.DriftGripDegrees * 0.75f, slip);
+            // Не обрываем уже начавшийся занос при нажатии ручника.
+            limit = MathF.Max(limit * 0.6f * slip, MathF.Abs(mover.DriftDegrees) - mover.DriftRecoverDegrees * dt);
+        }
+
         var drift = StepTowards(mover.DriftDegrees + turned, 0f, grip * dt);
-        mover.DriftDegrees = Math.Clamp(drift, -mover.DriftMaxDegrees, mover.DriftMaxDegrees);
+        mover.DriftDegrees = Math.Clamp(drift, -limit, limit);
 
         if (MathF.Abs(mover.CurrentSpeed) <= MinSpeed)
             mover.DriftDegrees = 0f;

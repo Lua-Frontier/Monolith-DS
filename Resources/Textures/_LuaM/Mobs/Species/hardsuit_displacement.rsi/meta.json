@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Hardsuit displacement maps by c_quarian (discord), adapted from Hydrakin by Zethine / @synthetic_086 (discord) and @thoughtlessuser (Discord), and Vox by PJB3005, Flareguy and TheShuEd.",
+    "copyright": "Hardsuit displacement maps by c_quarian (discord), adapted from Hydrakin by Zethine / @synthetic_086 (discord) and @thoughtlessuser (Discord), and Vox by PJB3005, Flareguy and TheShuEd. Additional suit and helmet maps by c_quarian (discord), adapted from Litogin, Null, Huaqas (GitHub), Pofitlo, Salem and Davyei (GitHub).",
     "size": {
         "x": 32,
         "y": 32
@@ -24,6 +24,34 @@
         },
         {
             "name": "vox-helmet",
+            "directions": 4
+        },
+        {
+            "name": "digitigrade",
+            "directions": 4
+        },
+        {
+            "name": "asakim",
+            "directions": 4
+        },
+        {
+            "name": "harpy",
+            "directions": 4
+        },
+        {
+            "name": "resomi",
+            "directions": 4
+        },
+        {
+            "name": "resomi-helmet",
+            "directions": 4
+        },
+        {
+            "name": "asakim-helmet",
+            "directions": 4
+        },
+        {
+            "name": "ariral-helmet",
             "directions": 4
         }
     ]

@@ -593,7 +593,7 @@ public sealed class HumveeTests
             while (query.MoveNext(out _, out var audio, out var transform))
             {
                 var file = audio.FileName;
-                if (transform.GridUid == map.Grid.Owner && file.Contains("/Vehicles/vehicle_crash_"))
+                if (transform.GridUid == map.Grid.Owner && file.Contains("/vehicle_crash_"))
                     impacts.Add(transform.LocalPosition.X);
             }
 
@@ -622,14 +622,23 @@ public sealed class HumveeTests
             entities.GetComponent<InputMoverComponent>(driver).HeldMoveButtons = MoveButtons.Walk | MoveButtons.Up | MoveButtons.Left;
         });
 
-        await pair.RunTicksSync(timing.TickRate);
+        var first = timing.TickRate / 3;
+        await pair.RunTicksSync(first);
+        await server.WaitAssertion(() =>
+        {
+            var mover = entities.GetComponent<GridVehicleMoverComponent>(car);
+            Assert.That(mover.CurrentSpeed, Is.Positive);
+            Assert.That(mover.DriftDegrees, Is.Zero);
+        });
+        await pair.RunTicksSync(timing.TickRate - first);
         var speed = 0f;
         await server.WaitAssertion(() =>
         {
             var mover = entities.GetComponent<GridVehicleMoverComponent>(car);
             speed = mover.CurrentSpeed;
-            Assert.That(speed, Is.GreaterThan(2.5f));
-            Assert.That(MathF.Abs(mover.DriftDegrees), Is.Positive);
+            Assert.That(speed, Is.InRange(3.5f, mover.Acceleration * 0.8f));
+            Assert.That(MathF.Abs(mover.AngularVelocityDegrees), Is.LessThanOrEqualTo(mover.MaxRotationSpeedDegrees));
+            Assert.That(MathF.Abs(mover.DriftDegrees), Is.InRange(0.1f, 25f));
             entities.GetComponent<InputMoverComponent>(driver).HeldMoveButtons = MoveButtons.Walk;
         });
         await pair.RunTicksSync(1);
@@ -640,7 +649,22 @@ public sealed class HumveeTests
             entities.GetComponent<InputMoverComponent>(driver).HeldMoveButtons = MoveButtons.Walk | MoveButtons.Down;
         });
         await pair.RunTicksSync(timing.TickRate * 2);
-        await server.WaitAssertion(() => Assert.That(entities.GetComponent<GridVehicleMoverComponent>(car).CurrentSpeed, Is.Negative));
+        await server.WaitAssertion(() =>
+        {
+            var mover = entities.GetComponent<GridVehicleMoverComponent>(car);
+            Assert.That(mover.CurrentSpeed, Is.InRange(-mover.MaxReverseSpeed * 0.75f, -0.5f));
+            Assert.That(mover.DriftDegrees, Is.Zero);
+
+            // На полном ходу ручник должен гасить скорость даже под газом, но без рывка.
+            mover.CurrentSpeed = mover.MaxSpeed;
+            entities.GetComponent<InputMoverComponent>(driver).HeldMoveButtons = MoveButtons.Walk | MoveButtons.Up;
+        });
+        await pair.RunTicksSync(first);
+        await server.WaitAssertion(() =>
+        {
+            var mover = entities.GetComponent<GridVehicleMoverComponent>(car);
+            Assert.That(mover.CurrentSpeed, Is.InRange(mover.MaxSpeed * 0.8f, mover.MaxSpeed - 0.5f));
+        });
         await pair.CleanReturnAsync();
     }
 

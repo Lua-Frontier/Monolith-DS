@@ -1,0 +1,43 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+- type: boomboxPlaylist
+  id: forgotten
+  tracks:
+  - name: "Aristo Playa - schizophrenia mind"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/aristo_playa_schizophrenia_mind.ogg }
+  - name: "Dexiz Playa - Chaser 2"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/dexiz_playa_chaser_2.ogg }
+  - name: "Dexiz Playa - Endless 2"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/dexiz_playa_endless_2.ogg }
+  - name: "Dexiz Playa - Endless 3"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/dexiz_playa_endless_3.ogg }
+  - name: "Dexiz Playa - Meaningless 3"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/dexiz_playa_meaningless_3.ogg }
+  - name: "embriONE - In That Club 1994"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/embrione_in_that_club_1994.ogg }
+  - name: "Kadxver - Night Snowfall"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/kadxver_night_snowfall.ogg }
+  - name: "Kadxver - Not a Sound"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/kadxver_not_a_sound.ogg }
+  - name: "KEKBIN XF - Ded"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/kekbin_xf_ded.ogg }
+  - name: "Memortal - Eternal"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/memortal_eternal.ogg }
+  - name: "Memortal - Hardway"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/memortal_hardway.ogg }
+  - name: "Memortal - Just Waiting For You"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/memortal_just_waiting_for_you.ogg }
+  - name: "Memortal - Useless"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/memortal_useless.ogg }
+  - name: "Mista Playa - House Party Illusion"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/mista_playa_house_party_illusion.ogg }
+  - name: "Nissan Playa - Takeover"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/nissan_playa_takeover.ogg }
+  - name: "stealth - cold"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/stealth_cold.ogg }
+  - name: "stealth - kill 2"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/stealth_kill_2.ogg }
+  - name: "stealth - night ride 2"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/stealth_night_ride_2.ogg }

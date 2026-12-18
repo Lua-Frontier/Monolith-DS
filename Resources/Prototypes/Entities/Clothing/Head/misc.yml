@@ -55,6 +55,8 @@
     slots:
     - HEAD
     - neck
+    - hairpin # LuaM
+    - necklace # LuaM
   - type: Construction
     graph: flowerwreath
     node: flowerwreath
@@ -368,6 +370,7 @@
     sprite: Clothing/Head/Misc/hairflower.rsi
   - type: Clothing
     sprite: Clothing/Head/Misc/hairflower.rsi
+    slots: [ head, hairpin ] # LuaM
   - type: Tag
     tags:
     - PetWearable

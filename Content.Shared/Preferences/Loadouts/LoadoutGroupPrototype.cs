@@ -38,6 +38,8 @@ public sealed partial class LoadoutGroupPrototype : IPrototype
     [DataField(required: true)]
     public List<ProtoId<LoadoutPrototype>> Loadouts = new();
 
+    [DataField] public List<ProtoId<LoadoutGroupPrototype>>? MigrateFrom; // LuaM
+
     // Frontier: loadout redundancy
     /// <summary>
     /// Loadout subgroups - will be appended to loadout list.
@@ -54,4 +56,23 @@ public sealed partial class LoadoutGroupPrototype : IPrototype
     [DataField]
     public List<ProtoId<LoadoutPrototype>> Fallbacks = new();
     // End Frontier
+
+    // LuaM-start
+    /// <summary>
+    /// Pins one item for this role in the shared group. Only mandatory groups also
+    /// use it for new selections and when the player cannot afford their choice.
+    /// </summary>
+    [DataField]
+    public Dictionary<ProtoId<RoleLoadoutPrototype>, ProtoId<LoadoutPrototype>>? RolePreferences;
+
+    public IReadOnlyList<ProtoId<LoadoutPrototype>> GetFallbacks(ProtoId<RoleLoadoutPrototype> role, bool includeOptional = false)
+    {
+        if ((MinLimit > 0 || includeOptional) &&
+            RolePreferences != null && RolePreferences.TryGetValue(role, out var item) &&
+            Loadouts.Contains(item))
+            return [item];
+
+        return Fallbacks;
+    }
+    // LuaM-end
 }

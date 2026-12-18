@@ -66,10 +66,10 @@
     buckleDoafterTime: 1.5
     unbuckleDistanceSquared: 0.09
     buckleSound:
-      path: /Audio/_LuaM/Vehicles/vehicle_door_open.ogg
+      path: /Audio/_LuaM/Vehicles/Misc/vehicle_door_open.ogg
       params:
         volume: 2.5
-    unbuckleSound: /Audio/_LuaM/Vehicles/vehicle_door_close.ogg
+    unbuckleSound: /Audio/_LuaM/Vehicles/Misc/vehicle_door_close.ogg
   - type: StrapSlots
     offsets:
     - 0.2, -0.64
@@ -124,13 +124,12 @@
         volume: 4
   - type: VehicleEngine
     startSound: /Audio/_LuaM/Vehicles/Tank/TankStart.ogg
-    stopSound: /Audio/_LuaM/Vehicles/vehicle_turned_off.ogg
+    stopSound: /Audio/_LuaM/Vehicles/Misc/vehicle_turned_off.ogg
     idleSound: /Audio/_LuaM/Vehicles/Tank/TankIdle.ogg
     slowSound: /Audio/_LuaM/Vehicles/Tank/TankIdle.ogg
     mediumSound: /Audio/_LuaM/Vehicles/Tank/TankIdle.ogg
     fastSound: /Audio/_LuaM/Vehicles/Tank/TankIdle.ogg
     startDelay: 2.05
-    exitDelay: 2.3
     volume: 0
   - type: VehicleIntegrity
     maxIntegrity: 2500

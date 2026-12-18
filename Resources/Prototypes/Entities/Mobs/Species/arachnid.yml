@@ -89,11 +89,15 @@
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
       - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - map: ["jumpsuit"]
+      - map: [ "underwearb" ] # LuaM
+      - map: [ "underweart" ] # LuaM
       - map: ["enum.HumanoidVisualLayers.LFoot"]
       - map: ["enum.HumanoidVisualLayers.RFoot"]
+      - map: [ "socks" ] # LuaM
+      - map: ["jumpsuit"]
       - map: ["enum.HumanoidVisualLayers.LHand"]
       - map: ["enum.HumanoidVisualLayers.RHand"]
+      - map: [ "finger" ] # LuaM
       - map: [ "gloves" ]
       - map: [ "ears" ]
       - map: [ "id" ] # Mono - move from between belt and back
@@ -109,10 +113,12 @@
       - map: [ "enum.HumanoidVisualLayers.Hair" ] # Do these need to be here? (arachnid hair arachnid hair)
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
       - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
+      - map: [ "earring" ] # LuaM
+      - map: [ "hairpin" ] # LuaM
       - map: [ "head" ]
+      - map: [ "necklace" ] # LuaM
+      - map: [ "bodycam" ] # LuaM
       - map: [ "neck" ]
-      - map: [ "neck2" ]
-      - map: [ "neck3" ]
       - map: [ "helmetcover" ]
       - map: [ "helmetattachment" ]
       - map: [ "pocket1" ]
@@ -127,6 +133,14 @@
         state: "creampie_arachnid"
         visible: false
   - type: Inventory
+    # LuaM-start
+    displacements:
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: arachnid-bra
+    # LuaM-end
     templateId: arachnid
   - type: Carriable # Frontier: Carrying system from nyanotrasen.
 
@@ -136,6 +150,15 @@
   id: MobArachnidDummy
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Inventory
+    displacements:
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: arachnid-bra
+  # LuaM-end
   - type: HumanoidAppearance
     species: Arachnid
 

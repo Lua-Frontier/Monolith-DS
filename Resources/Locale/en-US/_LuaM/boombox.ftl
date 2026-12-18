@@ -1,0 +1,17 @@
+﻿luam-boombox-title = Boombox
+luam-boombox-eject = Eject
+luam-boombox-search = Search tracks...
+luam-boombox-previous = Previous
+luam-boombox-play = Play
+luam-boombox-stop = Stop
+luam-boombox-next = Next
+luam-boombox-pause = Pause
+luam-boombox-volume = Volume
+luam-boombox-empty = No chip inserted
+luam-boombox-no-tracks = No tracks
+luam-boombox-cycle = Change playback mode
+luam-boombox-single = One track, then stop
+luam-boombox-playlist = Play to the end of the playlist
+luam-boombox-repeat = Repeat current track
+luam-boombox-slot = Music chip
+luam-vehicle-radio-title = Radio

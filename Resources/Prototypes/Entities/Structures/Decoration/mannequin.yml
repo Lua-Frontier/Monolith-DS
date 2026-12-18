@@ -13,12 +13,16 @@
     - map: [ "mannequin" ]
       sprite: Structures/Decoration/mannequin.rsi
       state: mannequin
+    - map: [ "finger" ] # LuaM
     - map: [ "jumpsuit" ]
     - map: [ "outerClothing" ]
     - map: [ "eyes" ]
+    - map: [ "necklace" ] # LuaM
     - map: [ "neck" ]
     - map: [ "back" ]
     - map: [ "mask" ]
+    - map: [ "earring" ] # LuaM
+    - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
   - type: Rotatable
   - type: Fixtures

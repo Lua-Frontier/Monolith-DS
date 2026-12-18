@@ -253,7 +253,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
                 if (_prototypeManager.TryIndex(group.Key, out var groupPrototype) &&
                     equippedItems.Count < groupPrototype.MinLimit)
                 {
-                    foreach (var fallback in groupPrototype.Fallbacks)
+                    foreach (var fallback in groupPrototype.GetFallbacks(loadout.Role)) // LuaM
                     {
                         // Do not duplicate items in loadout
                         if (equippedItems.Contains(fallback))

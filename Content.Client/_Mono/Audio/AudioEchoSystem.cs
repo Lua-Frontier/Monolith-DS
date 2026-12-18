@@ -3,6 +3,7 @@ using System.Linq;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using Content.Client.Light.EntitySystems;
+using Content.Shared._LuaM.Boombox; // LuaM
 using Content.Shared._Mono.CCVar;
 using Content.Shared.Light.Components;
 using Content.Shared.Maps;
@@ -440,7 +441,9 @@ public sealed partial class AreaEchoSystem : EntitySystem
     private void ProcessAudioEntity(Entity<AudioComponent> entity, TransformComponent transformComponent, float minimumMagnitude, float maximumMagnitude)
     {
         // LuaM-start: the heart owns the auxiliary send for distorted voices.
-        if (_tts.HasVoiceEffect(entity))
+        // Cabin music must not leak a second, unfiltered signal through the room reverb.
+        if (_tts.HasVoiceEffect(entity) ||
+            TryComp<BoomboxPlaybackComponent>(transformComponent.ParentUid, out var playback) && playback.Vehicle)
             return;
         // LuaM-end
         TryProcessAreaSpaceMagnitude((entity, transformComponent), maximumMagnitude, out var echoMagnitude);

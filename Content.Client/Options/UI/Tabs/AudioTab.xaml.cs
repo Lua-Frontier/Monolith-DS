@@ -25,6 +25,11 @@ public sealed partial class AudioTab : Control
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
 
+        // LuaM-start: snap before the options row reads the label and saved value.
+        SliderVolumeAmbientMusic.Slider.OnValueChanged += SnapMusicVolume;
+        SliderVolumeCombatMusic.Slider.OnValueChanged += SnapMusicVolume;
+        // LuaM-end
+
         var masterVolume = Control.AddOptionPercentSlider(
             CVars.AudioMasterVolume,
             SliderVolumeMaster,
@@ -113,6 +118,14 @@ public sealed partial class AudioTab : Control
 
         Control.Initialize();
     }
+
+    // LuaM-start
+    private static void SnapMusicVolume(Robust.Client.UserInterface.Controls.Range slider)
+    {
+        if (ContentAudioSystem.NormalizeMusicGain(slider.Value, 1f) == 0f)
+            slider.SetValueWithoutEvent(0f);
+    }
+    // LuaM-end
 
     protected override void EnteredTree()
     {

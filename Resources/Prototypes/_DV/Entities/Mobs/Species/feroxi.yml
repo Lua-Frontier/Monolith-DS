@@ -47,26 +47,30 @@
         # its fine, but its still very stupid that it has to be done like this instead of allowing sprites to just directly insert a stencil clear.
         # sprite refactor when
         state: l_leg
+      - map: [ "underwearb" ] # LuaM
+      - map: [ "underweart" ] # LuaM
+      - map: [ "enum.HumanoidVisualLayers.LFoot" ]
+      - map: [ "enum.HumanoidVisualLayers.RFoot" ]
+      - map: [ "socks" ] # LuaM
       - map: [ "jumpsuit" ]
       - map: [ "enum.HumanoidVisualLayers.LHand" ]
       - map: [ "enum.HumanoidVisualLayers.RHand" ]
-      - map: [ "enum.HumanoidVisualLayers.LFoot" ]
-      - map: [ "enum.HumanoidVisualLayers.RFoot" ]
       - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
         color: "#ffffff"
         sprite: Objects/Misc/handcuffs.rsi
         state: body-overlay-2
         visible: false
       - map: [ "id" ]
+      - map: [ "finger" ] # LuaM
       - map: [ "gloves" ]
       - map: [ "ears" ]
       - map: [ "outerClothing" ]
       - map: [ "shoes" ]
       - map: [ "belt" ]
       - map: [ "eyes" ]
+      - map: [ "necklace" ] # LuaM
+      - map: [ "bodycam" ] # LuaM
       - map: [ "neck" ]
-      - map: [ "neck2" ]
-      - map: [ "neck3" ]
       - map: [ "back" ]
       - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
       - map: [ "mask" ]
@@ -74,6 +78,8 @@
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
       - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
       - map: [ "enum.HumanoidVisualLayers.Tail" ]
+      - map: [ "earring" ] # LuaM
+      - map: [ "hairpin" ] # LuaM
       - map: [ "head" ]
       - map: [ "pocket1" ]
       - map: [ "pocket2" ]
@@ -137,26 +143,30 @@
       # its fine, but its still very stupid that it has to be done like this instead of allowing sprites to just directly insert a stencil clear.
       # sprite refactor when
       state: l_leg
+    - map: [ "underwearb" ] # LuaM
+    - map: [ "underweart" ] # LuaM
+    - map: [ "enum.HumanoidVisualLayers.LFoot" ]
+    - map: [ "enum.HumanoidVisualLayers.RFoot" ]
+    - map: [ "socks" ] # LuaM
     - map: [ "jumpsuit" ]
     - map: [ "enum.HumanoidVisualLayers.LHand" ]
     - map: [ "enum.HumanoidVisualLayers.RHand" ]
-    - map: [ "enum.HumanoidVisualLayers.LFoot" ]
-    - map: [ "enum.HumanoidVisualLayers.RFoot" ]
     - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
       color: "#ffffff"
       sprite: Objects/Misc/handcuffs.rsi
       state: body-overlay-2
       visible: false
     - map: [ "id" ]
+    - map: [ "finger" ] # LuaM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ]
     - map: [ "shoes" ]
     - map: [ "eyes" ]
     - map: [ "belt" ]
+    - map: [ "necklace" ] # LuaM
+    - map: [ "bodycam" ] # LuaM
     - map: [ "neck" ]
-    - map: [ "neck2" ]
-    - map: [ "neck3" ]
     - map: [ "back" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "mask" ]
@@ -164,6 +174,8 @@
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
+    - map: [ "earring" ] # LuaM
+    - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
     - map: [ "pocket1" ]
     - map: [ "pocket2" ]

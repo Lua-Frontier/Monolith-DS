@@ -3,7 +3,7 @@
 # See AGPLv3.txt for details.
 
 - type: entity
-  parent: LuaMVehicleBase
+  parent: [ LuaMVehicleBase, LuaMVehicleRadio ] # LuaM
   id: LuaMVehicleHumveeBase
   abstract: true
   name: humvee
@@ -191,10 +191,10 @@
     buckleDoafterTime: 1
     unbuckleDistanceSquared: 0.09
     buckleSound:
-      path: /Audio/_LuaM/Vehicles/vehicle_door_open.ogg
+      path: /Audio/_LuaM/Vehicles/Misc/vehicle_door_open.ogg
       params:
         volume: 2.5
-    unbuckleSound: /Audio/_LuaM/Vehicles/vehicle_door_close.ogg
+    unbuckleSound: /Audio/_LuaM/Vehicles/Misc/vehicle_door_close.ogg
   - type: VehicleSeats
     gunnerSeat: -1 # LuaM
     driverActions:
@@ -347,8 +347,8 @@
 - type: soundCollection
   id: LuaMVehicleCrash
   files:
-  - /Audio/_LuaM/Vehicles/vehicle_crash_1.ogg
-  - /Audio/_LuaM/Vehicles/vehicle_crash_2.ogg
+  - /Audio/_LuaM/Vehicles/Misc/vehicle_crash_1.ogg
+  - /Audio/_LuaM/Vehicles/Misc/vehicle_crash_2.ogg
 
 - type: damageModifierSet
   id: LuaMVehicleFrameHumvee

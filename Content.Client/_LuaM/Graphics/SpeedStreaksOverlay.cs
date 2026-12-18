@@ -5,6 +5,7 @@ using Robust.Client.Player;
 using Robust.Client.Utility;
 using Robust.Shared.Enums;
 using Robust.Shared.Graphics;
+using Robust.Shared.Map;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -17,7 +18,7 @@ namespace Content.Client._LuaM.Graphics;
 
 // -- Ощущение скорости в космосе: резкие полосы-пылинки на разной глубине, вытянутые вдоль движения.
 // -- Размытие всего фона на пиксель-арте выглядит грязно, поэтому вместо него — отдельные штрихи, как в Endless Sky.
-// -- Пылинки живут в периодической решётке вокруг камеры: сдвиг камеры двигает их с параллаксом, без спавна и удаления
+// -- Each streak keeps its launch velocity in camera-relative, world-aligned coordinates.
 public sealed partial class SpeedStreaksOverlay : Overlay
 {
     private const int Count = 80;
@@ -43,9 +44,10 @@ public sealed partial class SpeedStreaksOverlay : Overlay
     private readonly ShaderInstance _shader;
     private readonly OwnedTexture _line;
     private readonly Mote[] _motes = new Mote[Count];
-    private Vector2 _velocity;
+    private MapId _map;
+    private EntityUid? _viewer;
     private float _strength;
-    private float _lastDraw;
+    private double _lastDraw;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
 
@@ -62,7 +64,8 @@ public sealed partial class SpeedStreaksOverlay : Overlay
             _motes[i] = new Mote(
                 new Vector2(_random.NextFloat(0f, Cell), _random.NextFloat(0f, Cell)),
                 depth,
-                _random.NextFloat(0.35f, 1f) * (0.4f + depth * 0.6f));
+                _random.NextFloat(0.35f, 1f) * (0.4f + depth * 0.6f),
+                _random.NextFloat(0.25f, 0.38f));
         }
     }
 
@@ -95,60 +98,78 @@ public sealed partial class SpeedStreaksOverlay : Overlay
         if (args.Viewport.Eye == null || args.Viewport.Eye != _eye.CurrentEye)
             return false;
 
-        var now = (float) _timing.RealTime.TotalSeconds;
-        var frameTime = Math.Clamp(now - _lastDraw, 0f, 0.25f);
+        var now = _timing.RealTime.TotalSeconds;
+        var dt = (float) (now - _lastDraw);
         _lastDraw = now;
+        var viewer = _player.LocalEntity;
+        if (_map != args.MapId || _viewer != viewer || dt > 0.25f || dt < 0f)
+        {
+            _map = args.MapId;
+            _viewer = viewer;
+            _strength = 0f;
+            dt = 0f;
+        }
 
-        var velocity = _player.LocalEntity is { } local ? _physics.GetMapLinearVelocity(local) : Vector2.Zero;
+        var velocity = viewer is { } local ? _physics.GetMapLinearVelocity(local) : Vector2.Zero;
         var speed = velocity.Length();
-        // При резкой остановке сохраняем направление до конца затухания.
-        if (speed >= MinSpeed)
-            _velocity = velocity;
-        else if (_strength > 0f)
-            _velocity *= MathF.Max(0f, 1f - FadeRate * frameTime / _strength);
-
         var target = Math.Clamp((speed - MinSpeed) / (FullSpeed - MinSpeed), 0f, 1f);
-        _strength = target > _strength
-            ? MathF.Min(target, _strength + FadeRate * frameTime)
-            : MathF.Max(target, _strength - FadeRate * frameTime);
-        return _strength > 0.01f;
+        var starting = _strength <= 0.01f;
+        _strength += Math.Clamp(target - _strength, -FadeRate * dt, FadeRate * dt);
+        if (_strength <= 0.01f)
+            return false;
+
+        var eye = args.Viewport.Eye.Position.Position;
+        for (var i = 0; i < _motes.Length; i++)
+        {
+            ref var mote = ref _motes[i];
+            mote.Age += dt;
+            if (!starting && mote.Age < mote.Lifetime)
+                continue;
+
+            // Stagger births. Only a new streak picks up a turn, even during a reversal.
+            mote.Age = starting ? mote.Lifetime * i / Count : mote.Age - mote.Lifetime;
+            mote.Length = speed > MinSpeed ? MathF.Min(speed * mote.Depth * StreakTime, MaxLength) : 0f;
+            if (mote.Length <= 0f)
+                continue;
+
+            mote.Velocity = -velocity * mote.Depth;
+            mote.Angle = new Angle(MathF.Atan2(mote.Velocity.Y, mote.Velocity.X));
+            // The periodic field sets the initial position only. The bright tip then leads the tail.
+            mote.Origin = mote.Seed - eye * mote.Depth - mote.Velocity * mote.Age;
+        }
+        return true;
     }
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        var speed = _velocity.Length();
-        if (speed < 0.01f)
-            return;
-
-        var direction = _velocity / speed;
-        var angle = new Angle(MathF.Atan2(direction.Y, direction.X));
         var eye = args.Viewport.Eye!.Position.Position;
         var bounds = args.WorldAABB;
         var world = args.WorldHandle;
         world.UseShader(_shader);
 
-        foreach (var mote in _motes)
+        foreach (ref readonly var mote in _motes.AsSpan())
         {
-            // -- Пылинка на глубине d отстаёт от камеры на долю d: дальние ползут медленно и короче.
-            // -- На экране она уплывает назад, поэтому яркая голова сзади, а хвост тянется вперёд, откуда она пришла
-            var length = MathF.Min(speed * mote.Depth * StreakTime, MaxLength);
+            var length = mote.Length;
             if (length < 0.05f)
                 continue;
 
-            var anchor = mote.Position + eye * (1f - mote.Depth);
+            var age = mote.Age / mote.Lifetime;
+            var fade = MathF.Min(1f, MathF.Min(age / 0.16f, (1f - age) / 0.28f));
+            var anchor = eye + mote.Origin + mote.Velocity * mote.Age;
             var startX = anchor.X + MathF.Ceiling((bounds.Left - length - anchor.X) / Cell) * Cell;
             var startY = anchor.Y + MathF.Ceiling((bounds.Bottom - length - anchor.Y) / Cell) * Cell;
-            var color = StreakColor.WithAlpha(_strength * mote.Brightness * 0.36f);
+            var color = StreakColor.WithAlpha(_strength * mote.Brightness * fade * 0.36f);
             var width = 0.03f + mote.Depth * 0.03f;
+            var half = Vector2.Normalize(mote.Velocity) * (length / 2f);
 
             for (var x = startX; x <= bounds.Right + length; x += Cell)
             {
                 for (var y = startY; y <= bounds.Top + length; y += Cell)
                 {
                     var head = new Vector2(x, y);
-                    var center = head - direction * (length / 2f);
+                    var center = head - half;
                     var box = Box2.CenteredAround(center, new Vector2(length, width));
-                    world.DrawTextureRect(_line, new Box2Rotated(box, angle, center), color);
+                    world.DrawTextureRect(_line, new Box2Rotated(box, mote.Angle, center), color);
                 }
             }
         }
@@ -162,5 +183,16 @@ public sealed partial class SpeedStreaksOverlay : Overlay
         base.DisposeBehavior();
     }
 
-    private readonly record struct Mote(Vector2 Position, float Depth, float Brightness);
+    private struct Mote(Vector2 seed, float depth, float brightness, float lifetime)
+    {
+        public readonly Vector2 Seed = seed;
+        public readonly float Depth = depth;
+        public readonly float Brightness = brightness;
+        public readonly float Lifetime = lifetime;
+        public float Age;
+        public Vector2 Origin;
+        public Vector2 Velocity;
+        public Angle Angle;
+        public float Length;
+    }
 }

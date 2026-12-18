@@ -118,18 +118,18 @@ public sealed partial class GridVehicleMoverComponent : Component
     [DataField]
     public float DriftDrag = 10f;
 
-    // -- Ручник на кнопке ходьбы: тормозит и срывает машину в занос даже на небольшой скорости
+    // Ручник ограничивает тягу в обоих направлениях и плавно гасит превышение скорости.
     [DataField]
     public float HandbrakeDeceleration = 5f;
 
     [DataField]
-    public float HandbrakeGripDegrees = 25f;
+    public float HandbrakeAccelerationScale = 0.7f;
 
     [DataField]
-    public float HandbrakeTurnMultiplier = 1.4f;
+    public float HandbrakeSpeedScale = 0.55f;
 
     [DataField]
-    public float HandbrakeDriftMinSpeed = 2.5f;
+    public float HandbrakeDriftMinSpeed = 3.5f;
 
     [AutoNetworkedField]
     public bool Handbrake;

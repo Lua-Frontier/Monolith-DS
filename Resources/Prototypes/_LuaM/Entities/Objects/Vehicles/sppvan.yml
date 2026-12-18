@@ -10,16 +10,15 @@
   # LuaM-end
   - type: LuaMWaterVehicle
   - type: VehicleEngine
-    startSound: /Audio/_LuaM/Vehicles/vehicle_start.ogg
-    stopSound: /Audio/_LuaM/Vehicles/vehicle_turned_off.ogg
-    idleSound: /Audio/_LuaM/Vehicles/SPP_idle.ogg
-    slowSound: /Audio/_LuaM/Vehicles/SPP_slow.ogg
-    mediumSound: /Audio/_LuaM/Vehicles/SPP_med.ogg
-    fastSound: /Audio/_LuaM/Vehicles/SPP_fast.ogg
-    skidStartSound: /Audio/_LuaM/Vehicles/vehicle_skid_1.ogg
-    skidSound: /Audio/_LuaM/Vehicles/vehicle_skid_2.ogg
+    startSound: /Audio/_LuaM/Vehicles/Misc/vehicle_start.ogg
+    stopSound: /Audio/_LuaM/Vehicles/Misc/vehicle_turned_off.ogg
+    idleSound: /Audio/_LuaM/Vehicles/SPPVan/SPP_idle.ogg
+    slowSound: /Audio/_LuaM/Vehicles/SPPVan/SPP_slow.ogg
+    mediumSound: /Audio/_LuaM/Vehicles/SPPVan/SPP_med.ogg
+    fastSound: /Audio/_LuaM/Vehicles/SPPVan/SPP_fast.ogg
+    skidStartSound: /Audio/_LuaM/Vehicles/Misc/vehicle_skid_1.ogg
+    skidSound: /Audio/_LuaM/Vehicles/Misc/vehicle_skid_2.ogg
     startDelay: 1.3
-    exitDelay: 2.3
   - type: Sprite
     drawdepth: OverMobs
     sprite: _LuaM/Structures/Vehicles/SPPVan/sppvan.rsi
@@ -62,10 +61,10 @@
     buckleDoafterTime: 1
     unbuckleDistanceSquared: 0.09
     buckleSound:
-      path: /Audio/_LuaM/Vehicles/vehicle_door_open.ogg
+      path: /Audio/_LuaM/Vehicles/Misc/vehicle_door_open.ogg
       params:
         volume: 2.5
-    unbuckleSound: /Audio/_LuaM/Vehicles/vehicle_door_close.ogg
+    unbuckleSound: /Audio/_LuaM/Vehicles/Misc/vehicle_door_close.ogg
   - type: StrapSlots
     offsets:
     - -0.02, -0.73
@@ -269,7 +268,7 @@
     selectedMode: FullAuto
     availableModes:
     - FullAuto
-    soundGunshot: /Audio/_LuaM/Vehicles/sound_weapons_humvee_cannon.ogg
+    soundGunshot: /Audio/_LuaM/Vehicles/Misc/sound_weapons_humvee_cannon.ogg
     cameraRecoilScalar: 0
     minAngle: 2
     maxAngle: 7

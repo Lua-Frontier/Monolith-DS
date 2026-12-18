@@ -22,6 +22,9 @@
   - RogueMag
   - RoguePistolMag
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
   canCustomizeName: true
 
 - type: roleLoadout
@@ -48,6 +51,9 @@
   - RogueCommandMag
   - RoguePistolMag
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
   canCustomizeName: true
 
 - type: roleLoadout
@@ -62,6 +68,7 @@
   - PDVShoesVizier
   - PDVFace
   - PDVCommanderNeck
+  - PDVNeck # LuaM: body camera
   - ContractorBoxSurvival
   - GrandVizierPDA
   - NFSpeciesSpecific
@@ -74,6 +81,9 @@
   - RogueCommandMag
   - FactionArmorPlates
   - PDVCommanderImplants # LuaM: E-SAPI dermal armor autosurgeon
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
   canCustomizeName: true
 
 - type: roleLoadout
@@ -98,6 +108,9 @@
   - RogueFirearm
   - RogueMag
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
   canCustomizeName: true
 
 - type: roleLoadout
@@ -124,6 +137,9 @@
   - RogueCommandMag
   - RoguePistolMag
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
   canCustomizeName: true
 
 - type: roleLoadout
@@ -139,6 +155,9 @@
   - RogueSidearm
   - RoguePistolMag
   - FactionArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
   canCustomizeName: true
 
 - type: roleLoadout
@@ -172,6 +191,9 @@
   - RogueSidearm
   - RogueCommandMag
   - RoguePistolMag
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
   canCustomizeName: true
 
 # Commented by LuaM: infantry roles and Crocus mode are disabled

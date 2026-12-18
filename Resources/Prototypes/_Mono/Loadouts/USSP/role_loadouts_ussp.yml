@@ -29,6 +29,9 @@
   - ContractorFullPistol # LuaM
   - UsspMag
   - CivGunCaseSpecial # LuaM
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 #  - UsspRanksRifleman # Commented by LuaM: chat ranks are off for now
 
 - type: roleLoadout
@@ -62,6 +65,9 @@
   - ContractorFullPistol # LuaM
   - UsspMag
   - CivGunCaseSpecial # LuaM
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 #  - UsspRanksSerzhant # Commented by LuaM: chat ranks are off for now
 
 - type: roleLoadout
@@ -95,4 +101,7 @@
   - ContractorFullPistol # LuaM
   - UsspMag
   - CivGunCaseSpecial # LuaM
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 #  - UsspRanksCommissar # Commented by LuaM: chat ranks are off for now

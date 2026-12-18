@@ -19,6 +19,12 @@ public sealed partial class VehicleWindowsComponent : Component
     public bool Open;
 
     [DataField]
+    public SoundSpecifier? LowerSound;
+
+    [DataField]
+    public SoundSpecifier? RaiseSound;
+
+    [DataField]
     public EntProtoId Action = "ActionLuaMVehicleWindows";
 }
 
@@ -76,7 +82,7 @@ public sealed partial class VehicleEngineComponent : Component
     public TimeSpan StartDelay = TimeSpan.FromSeconds(1.3);
 
     [DataField]
-    public TimeSpan ExitDelay = TimeSpan.FromSeconds(2.3);
+    public TimeSpan ExitDelay = TimeSpan.FromSeconds(2);
 
     // -- После глушения гул ещё звучит и плавно затихает
     [DataField]
