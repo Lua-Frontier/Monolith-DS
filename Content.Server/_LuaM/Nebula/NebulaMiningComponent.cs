@@ -1,6 +1,6 @@
 /*
- * LuaCorp - This file is licensed under AGPLv3
- * Copyright (c) 2026 LuaCorp Contributors
+ * Monolith-DS - This file is licensed under AGPLv3
+ * Copyright (c) 2026 Monolith-DS Contributors
  * See AGPLv3.txt for details.
  */
 
