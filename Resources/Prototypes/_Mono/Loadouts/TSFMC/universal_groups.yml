@@ -179,6 +179,7 @@
   loadouts:
   - TsfmcGaiter
   - TsfmcGasmask
+  - TsfmcVeteranGasmask # LuaM
   fallbacks:
   - TsfmcGaiter
 

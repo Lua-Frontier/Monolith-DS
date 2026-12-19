@@ -1,0 +1,12 @@
+- type: loadout
+  id: TsfmcVeteranGasmask
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: Security
+      time: 360000 # 100 hours
+  price: 450
+  storage:
+    back:
+    - ClothingMaskGasTsfVeteran
