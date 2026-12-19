@@ -1,0 +1,93 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Original pixel art and animation for Monolith-DS, 2026.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "intake"
+        },
+        {
+            "name": "intake-active",
+            "delays": [
+                [
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08,
+                    0.08
+                ]
+            ]
+        },
+        {
+            "name": "compressor"
+        },
+        {
+            "name": "compressor-active",
+            "delays": [
+                [
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16
+                ]
+            ]
+        },
+        {
+            "name": "analyzer"
+        },
+        {
+            "name": "console"
+        },
+        {
+            "name": "analyzer-lit"
+        },
+        {
+            "name": "analyzer-lit-active",
+            "delays": [
+                [
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16
+                ]
+            ]
+        },
+        {
+            "name": "console-lit"
+        },
+        {
+            "name": "console-lit-active",
+            "delays": [
+                [
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16,
+                    0.16
+                ]
+            ]
+        },
+        {
+            "name": "pipe",
+            "directions": 4
+        }
+    ]
+}

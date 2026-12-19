@@ -17,6 +17,13 @@
   - IndustryDrilling
   - ColossusLaserDrill
   - GasMining
+  - NebulaGasMining
+
+- type: guideEntry
+  id: NebulaGasMining
+  name: guide-entry-nebula-gas-mining
+  text: /ServerInfo/_LuaM/Guidebook/Engineering/Atmos/NebulaGasMining.xml
+  priority: 11
 
 - type: guideEntry
   id: ColossusLaserDrill

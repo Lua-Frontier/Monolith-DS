@@ -40,7 +40,7 @@ runTestsYAML.bat                        # YAML-линтер, лог в Scripts/l
 
 - `Content.Shared` / `Content.Server` / `Content.Client` — основной код; плюс проекты `Content.Goobstation.*`.
 - Код других форков лежит в папках с префиксом: `_Mono`, `_NF`, `_Goobstation`, `_DeadSpace` и т.д.
-- Собственный код LuaCorp — папки `_Lua` и `_LuaM`; **новое добавляется в `_LuaM`** (`Content.*/_LuaM`, `Resources/Prototypes/_LuaM`, `Resources/Audio/_LuaM` …).
+- Собственный код Monolith-DS — папки `_Lua` и `_LuaM`; **новое добавляется в `_LuaM`** (`Content.*/_LuaM`, `Resources/Prototypes/_LuaM`, `Resources/Audio/_LuaM` …).
 - Локализация: основная `Resources/Locale/ru-RU` (автопереводы прототипов — `ru-RU/ss14-ru/prototypes/...`), запасная `en-US`.
 
 ## Правила

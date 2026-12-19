@@ -30,6 +30,12 @@
 - type: latheRecipePack
   id: MonoMMCUtilityResearch
   recipes:
+  # LuaM-start
+  - NebulaIntakeFlatpack
+  - NebulaCompressorFlatpack
+  - NebulaAnalyzerFlatpack
+  - NebulaConsoleFlatpack
+  # LuaM-end
   - NaniteApplicatorMMC
   - ShipRepairDeviceMMC
   - ShipRepairDeviceAmmo
