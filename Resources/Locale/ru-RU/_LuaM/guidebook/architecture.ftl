@@ -1,4 +1,5 @@
 guide-architecture-colossus-money = Деньги
+guide-entry-nebula-gas-mining = Добыча газа из туманностей
 guide-architecture-colossus-extraction = Добыча
 guide-architecture-colossus-laser-drill = Лазерный бур
 guide-architecture-colossus-expedition-enemies = Противники
