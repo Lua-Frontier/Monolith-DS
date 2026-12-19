@@ -41,6 +41,7 @@
       - EncryptionKeyCommon
       - EncryptionKeyNfsd
       - EncryptionKeyCommand
+      - EncryptionKeyTraffic # LuaM: short-range channel
   - type: Sprite
     sprite: _Mono/Clothing/Ears/Headsets/tsf.rsi
   - type: Clothing
