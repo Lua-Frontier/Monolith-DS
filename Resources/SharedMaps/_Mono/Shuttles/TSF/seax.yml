@@ -3421,7 +3421,7 @@ entities:
     - type: Transform
       pos: 3.5,-8.5
       parent: 1
-- proto: ThrusterLargeNfsd
+- proto: ThrusterLarge
   entities:
   - uid: 343
     components:
@@ -3435,7 +3435,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: 1.5,-19.5
       parent: 1
-- proto: ThrusterNfsd
+- proto: Thruster
   entities:
   - uid: 156
     components:

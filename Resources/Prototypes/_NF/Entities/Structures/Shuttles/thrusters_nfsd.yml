@@ -1,24 +1,4 @@
 - type: entity
-  id: ThrusterNfsd
-  parent: ThrusterSecurity
-  suffix: TSFMC
-  components:
-  - type: Sprite
-    sprite: _NF/Structures/Shuttles/thrusternfsd.rsi
-  - type: Machine
-    board: ThrusterNfsdMachineCircuitboard
-
-- type: entity
-  id: DebugThrusterNfsd
-  parent: DebugThrusterSecurity
-  suffix: DEBUG, TSFMC
-  components:
-  - type: Sprite
-    sprite: _NF/Structures/Shuttles/thrusternfsd.rsi
-  - type: Machine
-    board: ThrusterNfsdMachineCircuitboard
-
-- type: entity
   id: GyroscopeNfsd
   parent: GyroscopeSecurity
   suffix: TSFMC

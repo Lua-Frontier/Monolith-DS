@@ -11,3 +11,19 @@
   technologyPrerequisites:
   - MieyoMedicalGear
   position: 2, 6
+
+- type: technology
+  id: NebulaGasMining
+  name: research-technology-nebula-gas-mining
+  entityIcon: NebulaIntake
+  discipline: Mieyo
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - NebulaIntakeFlatpack
+  - NebulaCompressorFlatpack
+  - NebulaAnalyzerFlatpack
+  - NebulaConsoleFlatpack
+  technologyPrerequisites:
+  - MieyoShipworking
+  position: 7, 8

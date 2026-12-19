@@ -147,3 +147,24 @@ TechDiskHristov: null
 WeaponCaseLongHristovExpedition: null
 BriefcaseSyndieSniperBundleFilled: null
 # LuaM-end
+
+# LuaM-start: faction thrusters now use the grid style
+ThrusterSecurity: Thruster
+DebugThrusterSecurity: DebugThruster
+ThrusterLargeSecurity: ThrusterLarge
+ThrusterSecurityMachineCircuitboard: ThrusterMachineCircuitboard
+ThrusterNfsd: Thruster
+DebugThrusterNfsd: DebugThruster
+ThrusterLargeNfsd: ThrusterLarge
+ThrusterNfsdMachineCircuitboard: ThrusterMachineCircuitboard
+ThrusterRogue: Thruster
+DebugThrusterRogue: DebugThruster
+ThrusterLargeRogue: ThrusterLarge
+ThrusterRogueMachineCircuitboard: ThrusterMachineCircuitboard
+ThrusterUSSP: Thruster
+DebugThrusterUSSP: DebugThruster
+ThrusterLargeUSSP: ThrusterLarge
+ThrusterUSSPMachineCircuitboard: ThrusterMachineCircuitboard
+ThrusterNfsdStealh: ThrusterStealth
+ThrusterRogueStealth: ThrusterStealth
+# LuaM-end

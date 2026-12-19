@@ -42,6 +42,7 @@
 
 - type: company
   id: MD
+  wallStyle: MD # LuaM
   name: Медицинский Персонал # LuaM: MED > Медицинский Персонал
   color: "#5FA8D3" # LuaM: #3B8EEA > #5FA8D3 (kit palette)
   friendlyIffGroup: MD # LuaM: sees own hidden-IFF shuttles
@@ -112,6 +113,7 @@
 
 - type: company
   id: USSP
+  wallStyle: USSP # LuaM
   name: USSP
   color: "#C4475E" # LuaM: #B01340 > #C4475E (kit palette)
   friendlyIffGroup: USSP # LuaM: sees own hidden-IFF shuttles, allied with Viper Group
@@ -121,6 +123,7 @@
 
 - type: company
   id: MMC
+  wallStyle: MMC # LuaM
   name: Mieyo Manufacturing Concern
   color: "#E8833D" # LuaM: #EEEEEE > #E8833D (kit palette)
   friendlyIffGroup: MMC # LuaM: sees own hidden-IFF shuttles

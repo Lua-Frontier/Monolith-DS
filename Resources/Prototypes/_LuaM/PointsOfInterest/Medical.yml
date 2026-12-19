@@ -7,6 +7,8 @@
   spawnGroup: Required
   gridPath: /Maps/_LuaM/POI/MedicalLuaM.yml
   addComponents:
+  - type: WallStyle # LuaM
+    style: MD # LuaM
   - type: MapRadiusIndicator
     radius: 500
     stationFaction: Medical # LuaM

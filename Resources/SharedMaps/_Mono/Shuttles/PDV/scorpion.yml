@@ -4402,7 +4402,7 @@ entities:
     - type: Transform
       pos: -1.5,3.5
       parent: 1
-- proto: ThrusterRogue
+- proto: Thruster
   entities:
   - uid: 596
     components:

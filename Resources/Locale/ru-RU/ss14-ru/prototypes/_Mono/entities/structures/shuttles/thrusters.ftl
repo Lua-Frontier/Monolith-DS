@@ -1,5 +1,5 @@
-ent-ThrusterDebugStrength = { ent-ThrusterSecurity }
-    .desc = { ent-ThrusterSecurity.desc }
+ent-ThrusterDebugStrength = { ent-Thruster }
+    .desc = { ent-Thruster.desc }
     .suffix = Debug Strength
 ent-GyroscopeDebugStrength = { ent-GyroscopeSecurity }
     .desc = { ent-GyroscopeSecurity.desc }

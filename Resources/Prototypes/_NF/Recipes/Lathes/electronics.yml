@@ -62,38 +62,6 @@
 
 # Thrusters
 - type: latheRecipe
-  id: ThrusterSecurityMachineCircuitboard
-  parent: BaseCircuitboardRecipe
-  result: ThrusterSecurityMachineCircuitboard
-  materials:
-    Steel: 400
-    Glass: 900
-
-- type: latheRecipe
-  id: ThrusterNfsdMachineCircuitboard
-  parent: BaseCircuitboardRecipe
-  result: ThrusterNfsdMachineCircuitboard
-  materials:
-    Steel: 400
-    Glass: 900
-
-- type: latheRecipe
-  id: ThrusterUSSPMachineCircuitboard
-  parent: BaseCircuitboardRecipe
-  result: ThrusterUSSPMachineCircuitboard
-  materials:
-    Steel: 400
-    Glass: 900
-
-- type: latheRecipe
-  id: ThrusterRogueMachineCircuitboard
-  parent: BaseCircuitboardRecipe
-  result: ThrusterRogueMachineCircuitboard
-  materials:
-    Steel: 400
-    Glass: 900
-
-- type: latheRecipe
   id: SmallThrusterMachineCircuitboard
   parent: BaseCircuitboardRecipe
   result: SmallThrusterMachineCircuitboard

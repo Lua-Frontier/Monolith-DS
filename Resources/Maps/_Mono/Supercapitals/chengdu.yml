@@ -22740,7 +22740,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: -2.5,-39.5
       parent: 1
-- proto: ThrusterLargeNfsd
+- proto: ThrusterLarge
   entities:
   - uid: 3419
     components:
@@ -22870,7 +22870,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -11.5,-68.5
       parent: 1
-- proto: ThrusterNfsd
+- proto: Thruster
   entities:
   - uid: 3441
     components:
