@@ -1,0 +1,34 @@
+# Nimbus gas harvesting refit of HES Arribane (original hull by crazy1112345).
+- type: vessel
+  id: Nimbus
+  parent: BaseVessel
+  name: HES Nimbus
+  locName: vessel-nimbus-name
+  description: Nebular gas harvester with four external intakes, two compressors and a four-canister filling rack.
+  locDescription: vessel-nimbus-desc
+  price: 115000
+  category: Large
+  group: Shipyard
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/Civilian/nimbus.yml
+  guidebookPage: NebulaGasMining
+  class:
+  - Atmospherics
+  engine:
+  - AME
+
+- type: gameMap
+  id: Nimbus
+  mapName: HES Nimbus
+  mapPath: /SharedMaps/_LuaM/Shuttles/Civilian/nimbus.yml
+  minPlayers: 0
+  stations:
+    Nimbus:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Nimbus CIV{1}'
+        nameGenerator: !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          Contractor: [ 0, 0 ]
