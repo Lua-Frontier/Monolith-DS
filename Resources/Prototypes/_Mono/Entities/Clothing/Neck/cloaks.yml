@@ -81,7 +81,7 @@
   description: A more subtle TSFMC cloak for an officer to blend in while still appearing commanding.
   components:
   - type: Sprite
-    sprite: _Mono/Clothing/Neck/Cloaks/tsfcloak.rsi
+    sprite: _LuaM/Clothing/Neck/Cloaks/tsfofficerscloak.rsi # LuaM
 
 - type: entity
   parent: ClothingNeckBase
