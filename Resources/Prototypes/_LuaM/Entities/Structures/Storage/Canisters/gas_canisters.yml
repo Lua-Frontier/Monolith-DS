@@ -1,0 +1,56 @@
+- type: entity
+  parent: StorageCanister
+  id: PlastitaniumStorageCanister
+  name: plastitanium canister
+  description: Stores 3000 L of gas. Use a wrench to attach it to a connector port.
+  components:
+  - type: Sprite
+    layers:
+    - state: storage
+    - sprite: _LuaM/Structures/Storage/canisters.rsi
+      state: plastitanium
+  - type: GasCanister
+    gasMixture:
+      volume: 3000
+      temperature: 293.15
+  - type: Construction
+    graph: AdvancedStorageCanister
+    node: plastitanium
+
+- type: entity
+  parent: StorageCanister
+  id: BluespaceStorageCanister
+  name: bluespace canister
+  description: Stores 6000 L of gas. Use a wrench to attach it to a connector port.
+  components:
+  - type: Sprite
+    layers:
+    - state: storage
+    - sprite: _LuaM/Structures/Storage/canisters.rsi
+      state: bluespace
+  - type: GasCanister
+    gasMixture:
+      volume: 6000
+      temperature: 293.15
+  - type: Construction
+    graph: AdvancedStorageCanister
+    node: bluespace
+
+- type: entity
+  parent: StorageCanister
+  id: BluespaceIriditeStorageCanister
+  name: bluespace-iridite canister
+  description: Stores 12000 L of gas. Use a wrench to attach it to a connector port.
+  components:
+  - type: Sprite
+    layers:
+    - state: storage
+    - sprite: _LuaM/Structures/Storage/canisters.rsi
+      state: bluespace-iridite
+  - type: GasCanister
+    gasMixture:
+      volume: 12000
+      temperature: 293.15
+  - type: Construction
+    graph: AdvancedStorageCanister
+    node: bluespaceIridite

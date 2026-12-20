@@ -1,6 +1,7 @@
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server._Mono.Radar;
+using Content.Shared._LuaM.Clothing.ModsuitModules; // LuaM
 using Content.Shared._CE.ZLevels.Core.Components; // LuaM
 using Content.Shared._WG.Planets.Jetpack; // WOLFGATE(Planets)
 using Content.Shared.Atmos.Components;
@@ -27,15 +28,31 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
         SubscribeLocalEvent<ActiveJetpackComponent, ComponentShutdown>(OnJetpackDeactivated);
     }
 
+    // LuaM-start: modsuit propulsion belongs to the pack, but the removable module owns the gas.
+    private EntityUid? FuelTank(EntityUid pack)
+    {
+        if (TryComp<ModsuitSocketsComponent>(pack, out var sockets) &&
+            sockets.Sockets.TryGetValue("mod_jet", out var slot))
+            return slot.Item;
+
+        return pack;
+    }
+    // LuaM-end
+
     protected override bool CanEnable(EntityUid uid, EntityUid user, JetpackComponent component)
     {
+        // LuaM-start
+        if (TryComp<ModsuitControllerComponent>(uid, out var suit) && suit.ActiveWearer != user)
+            return false;
+        // LuaM-end
+
         // WOLFGATE(Planets) START: an atmospheric pack burns welding fuel from a solution, not gas from a tank.
         if (TryComp<WGAtmosphericJetpackComponent>(uid, out var wgAtmospheric))
             return base.CanEnable(uid, user, component) && _wgAtmosphericJetpack.CanFly((uid, wgAtmospheric), user);
         // WOLFGATE END
 
         return base.CanEnable(uid, user, component) &&
-               TryComp<GasTankComponent>(uid, out var gasTank) &&
+               TryComp<GasTankComponent>(FuelTank(uid), out var gasTank) && // LuaM
                !(gasTank.Air.TotalMoles < component.MoleUsage);
     }
 
@@ -65,25 +82,26 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        UpdateThrust(); // LuaM
 
         var toDisable = new ValueList<(EntityUid Uid, JetpackComponent Component)>();
-        var query = EntityQueryEnumerator<ActiveJetpackComponent, JetpackComponent, GasTankComponent>();
+        var query = EntityQueryEnumerator<ActiveJetpackComponent, JetpackComponent>(); // LuaM
 
-        while (query.MoveNext(out var uid, out var active, out var comp, out var gasTankComp))
+        while (query.MoveNext(out var uid, out var active, out var comp)) // LuaM
         {
             if (_timing.CurTime < active.TargetTime)
                 continue;
 
-            // WOLFGATE(Planets) START: a wearer carried below orbit on a hull never changes parent, so the pack is cut here.
-            // An atmospheric pack has no gas tank, so it never reaches this loop; WGAtmosphericJetpackFuelSystem burns it.
-            if (comp.JetpackUser is { } wearer && WgInAtmosphere(wearer, uid))
+            // LuaM-start
+            if (FuelTank(uid) is not { } tankUid || !TryComp<GasTankComponent>(tankUid, out var gasTankComp))
             {
-                toDisable.Add((uid, comp));
+                if (HasComp<ModsuitControllerComponent>(uid))
+                    toDisable.Add((uid, comp));
                 continue;
             }
-            // WOLFGATE END
+            // LuaM-end
 
-            var gasTank = (uid, gasTankComp);
+            var gasTank = (tankUid, gasTankComp); // LuaM
             active.TargetTime = _timing.CurTime + TimeSpan.FromSeconds(active.EffectCooldown);
             // LuaM-start: the flag is only updated on z-level maps and may stay set after leaving one
             var climbing = comp.IsZMoving && HasComp<CEZMapComponent>(Transform(uid).MapUid);

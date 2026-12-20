@@ -65,6 +65,9 @@
   cost: 15000
   recipeUnlocks:
   - ModsuitStorageModuleAdvanced
+  - ModsuitModuleCarrier
+  - ModsuitModuleShield
+  - ModsuitModuleJetpack
   technologyPrerequisites:
   - HardsuitsSpecialized
   position: 9, 8

@@ -242,7 +242,12 @@ public sealed partial class GunSystem : SharedGunSystem
             // LuaM-end
 
             MuzzleFlash(gunUid, muzzle, mapDirection.ToAngle(), user);
-            Audio.PlayPredicted(sound ?? gun.SoundGunshotModified, gunUid, user);
+            // LuaM-start: glove shots originate on the server, so the wearer needs the sound too.
+            if (user is { } wearer && HasComp<Content.Shared._LuaM.Clothing.ModsuitModules.ModsuitModuleComponent>(gunUid))
+                Audio.PlayPvs(sound ?? gun.SoundGunshotModified, wearer);
+            else
+                Audio.PlayPredicted(sound ?? gun.SoundGunshotModified, gunUid, user);
+            // LuaM-end
         }
     }
 

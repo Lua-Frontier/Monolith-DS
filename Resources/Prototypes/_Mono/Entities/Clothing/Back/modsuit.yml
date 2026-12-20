@@ -60,7 +60,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitRogue
   name: RX-01 hardsuit control unit
-  description: Core control unit for the RX-01. Survives power spikes, hull breaches, and black market ingenuity. Somehow. Also has built in experimental voidboots.
+  description: The RX-01 control unit comes with an advanced storage expansion module. # LuaM
   components:
   - type: Sprite
     sprite: _LuaM/Clothing/Back/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
@@ -107,7 +107,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitVolta
   name: TSF Volta Experimental Modsuit
-  description: A modified sidegrade of the sapper modsuit model for TSFMC, featuring improved ballistic plates and explosion deflecting systems.
+  description: A TSFMC modification of the sapper modsuit. # LuaM
   components:
   - type: Sprite
     sprite: _Mono/Clothing/Back/Modsuits/tsfmc-volta.rsi
@@ -149,7 +149,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitMercenary
   name: mercenary gallóglach hardsuit control unit
-  description: A modular hardsuit control module unit equipped with enhanced actuators in the legs to allow for rapid assault or retreat actions.
+  description: A modular control unit with separate jetpack and storage sockets. # LuaM
   components:
   - type: Sprite
     sprite: _Mono/Clothing/Back/Modsuits/mercenary.rsi

@@ -61,6 +61,12 @@
   - ClothingOuterHardsuitUsspM10USSP
   - ClothingModsuitUSSPVaryagUSSP
   - ClothingModsuitUSSPZastavnikUSSP
+  # LuaM-start
+  - ModsuitModuleShieldImproved
+  - ModsuitModuleGauge12
+  - ModsuitModuleMagnum
+  - ModsuitModuleGauge4
+  # LuaM-end
 
 - type: latheRecipePack
   id: MonoUSSPVouchersDynamic

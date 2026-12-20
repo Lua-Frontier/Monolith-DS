@@ -37,6 +37,12 @@
   recipeUnlocks:
   - ClothingModsuitUSSPVaryagUSSP
   - ClothingModsuitUSSPZastavnikUSSP
+  # LuaM-start
+  - ModsuitModuleShieldImproved
+  - ModsuitModuleGauge12
+  - ModsuitModuleMagnum
+  - ModsuitModuleGauge4
+  # LuaM-end
   technologyPrerequisites:
   - UsspMediumSuits
   position: 4, 6 # LuaM 12, 13 > 4, 6
