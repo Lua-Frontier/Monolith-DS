@@ -15,12 +15,12 @@
 - type: technology
   id: UsspMediumShips
   name: research-technology-ussp-ships-medium
-  entityIcon: ShipVoucherDrakon
+  entityIcon: ShipVoucherDragooner
   discipline: Ussp
   tier: 2
   cost: 65000
   recipeUnlocks:
-  - ShipVoucherUsspDrakon
+  - ShipVoucherUsspDragooner
   - ShipVoucherUsspTayfun
   # LuaM-start:
   - ShipVoucherUsspArchonM2
