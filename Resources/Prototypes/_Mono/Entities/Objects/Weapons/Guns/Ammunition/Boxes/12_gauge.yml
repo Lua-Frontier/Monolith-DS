@@ -6,10 +6,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugeBeanbag
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: beanbag
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-bb
+      # LuaM-end
 
 - type: entity
   name: shotgun shell box (12 gauge blanks)
@@ -19,9 +23,14 @@
   - type: BallisticAmmoProvider
     proto: ShellShotgun12_gaugeBlank
   - type: Sprite
+    # LuaM-start
     layers:
-    - state: base
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-12g
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-blk
+    # LuaM-end
 
 - type: entity
   name: shotgun shell box (12 gauge buckshot)
@@ -31,10 +40,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugeBuckshot
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: lethal
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-bk
+      # LuaM-end
 
 - type: entity
   name: shotgun shell box (12 gauge slug)
@@ -44,10 +57,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugeSlug
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: slug
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-sl
+      # LuaM-end
 
 - type: entity
   name: flare shell box (12 gauge flare)
@@ -57,10 +74,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugeFlare
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: flare
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-flr
+      # LuaM-end
 
 - type: entity
   name: shotgun shell box (12 gauge incendiary)
@@ -70,10 +91,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugeIncendiary
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: incendiary
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-inc
+      # LuaM-end
 
 - type: entity
   name: shotgun shell box (12 gauge uranium)
@@ -83,10 +108,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugeUranium
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: uranium
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-u
+      # LuaM-end
 
 - type: entity
   name: shotgun shell box (12 gauge practice)
@@ -96,10 +125,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugePractice
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: practice
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-tr
+      # LuaM-end
 
 - type: entity
   name: shotgun shell box (12 gauge tranquilizer)
@@ -109,10 +142,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugeTranquilizer
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: tranquilizer
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-trq
+      # LuaM-end
 
 # Mono AP syst
 #anti-flesh:
@@ -124,10 +161,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugeOOBuckshot
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: magnum-buckshot
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-00
+      # LuaM-end
 
 - type: entity
   name: shotgun shell box (12 gauge RIP)
@@ -137,10 +178,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugeSlugRIP
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: slugRIP
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-rip
+      # LuaM-end
 
 #armor-piercing:
 - type: entity
@@ -151,10 +196,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugeSlugAP
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: slugAP
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-ap
+      # LuaM-end
 
 - type: entity
   name: shotgun shell box (12 gauge flechette)
@@ -164,7 +213,11 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun12_gaugeFlechette
     - type: Sprite
+      # LuaM-start
       layers:
-      - state: base
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+        state: box-12g
         map: ["enum.GunVisualLayers.Base"]
-      - state: flechette
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+        state: box-fl
+      # LuaM-end

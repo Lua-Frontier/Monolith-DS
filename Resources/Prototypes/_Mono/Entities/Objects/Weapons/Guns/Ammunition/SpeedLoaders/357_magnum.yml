@@ -28,11 +28,16 @@
     proto: Cartridge357_magnumFMJ
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/357_magnum/357_magnum_speed_loader.rsi
+    # LuaM-start
     layers:
-      - state: base
-        map: [ "enum.GunVisualLayers.Base" ]
-      - state: base-6
-        map: [ "enum.GunVisualLayers.Mag" ]
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 357_magnum_speed_loader
+      color: "#54ddff"
+    - state: base-6
+      map: ["enum.GunVisualLayers.Mag"]
+    # LuaM-end
   - type: MagazineVisuals
     magState: base
     steps: 7
@@ -64,6 +69,17 @@
   components:
   - type: BallisticAmmoProvider
     proto: Cartridge357_magnumIncendiary
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 357_magnum_speed_loader
+      color: "#ff5348"
+    - state: base-6
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end
 
 - type: entity
   id: SpeedLoader357_magnumPractice
@@ -74,11 +90,16 @@
     proto: Cartridge357_magnumPractice
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/357_magnum/357_magnum_speed_loader.rsi
+    # LuaM-start
     layers:
-      - state: base
-        map: [ "enum.GunVisualLayers.Base" ]
-      - state: practice-6
-        map: [ "enum.GunVisualLayers.Mag" ]
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 357_magnum_speed_loader
+      color: "#61edcf"
+    - state: practice-6
+      map: ["enum.GunVisualLayers.Mag"]
+    # LuaM-end
   - type: MagazineVisuals
     magState: practice
     steps: 7
@@ -116,11 +137,16 @@
     proto: Cartridge357_magnumUranium
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/357_magnum/357_magnum_speed_loader.rsi
+    # LuaM-start
     layers:
-      - state: base
-        map: [ "enum.GunVisualLayers.Base" ]
-      - state: uranium-6
-        map: [ "enum.GunVisualLayers.Mag" ]
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 357_magnum_speed_loader
+      color: "#8df34a"
+    - state: uranium-6
+      map: ["enum.GunVisualLayers.Mag"]
+    # LuaM-end
   - type: MagazineVisuals
     magState: uranium
     steps: 7
@@ -136,11 +162,16 @@
     proto: Cartridge357_magnumRubber
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/357_magnum/357_magnum_rubber_speed_loader.rsi
+    # LuaM-start
     layers:
-      - state: base
-        map: [ "enum.GunVisualLayers.Base" ]
-      - state: rubber-6
-        map: [ "enum.GunVisualLayers.Mag" ]
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 357_magnum_speed_loader
+      color: "#719bff"
+    - state: rubber-6
+      map: ["enum.GunVisualLayers.Mag"]
+    # LuaM-end
   - type: MagazineVisuals
     magState: rubber
     steps: 7
@@ -158,11 +189,16 @@
     proto: Cartridge357_magnumHP
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/357_magnum/357_magnum_speed_loader.rsi
+    # LuaM-start
     layers:
-      - state: base
-        map: [ "enum.GunVisualLayers.Base" ]
-      - state: piercing-6
-        map: [ "enum.GunVisualLayers.Mag" ]
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 357_magnum_speed_loader
+      color: "#ffb43e"
+    - state: piercing-6
+      map: ["enum.GunVisualLayers.Mag"]
+    # LuaM-end
   - type: MagazineVisuals
     magState: piercing
     steps: 7
@@ -202,11 +238,16 @@
     proto: Cartridge357_magnumPlasteelAP
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/357_magnum/357_magnum_speed_loader.rsi
+    # LuaM-start
     layers:
-      - state: base
-        map: [ "enum.GunVisualLayers.Base" ]
-      - state: piercing-6
-        map: [ "enum.GunVisualLayers.Mag" ]
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 357_magnum_speed_loader
+      color: "#f3f6ff"
+    - state: piercing-6
+      map: ["enum.GunVisualLayers.Mag"]
+    # LuaM-end
   - type: MagazineVisuals
     magState: piercing
     steps: 7

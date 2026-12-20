@@ -102,6 +102,9 @@
   categories: [ HideSpawnMenu ]
   components:
   # LuaM-start
+  - type: ClothingSpeedModifier
+    walkModifier: 0.77
+    sprintModifier: 0.77
   - type: ExplosionResistance
     damageCoefficient: 0.4
   - type: StaminaDamageResistance
@@ -150,6 +153,9 @@
   categories: [ HideSpawnMenu ]
   components:
   # LuaM-start
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
   - type: ExplosionResistance
     damageCoefficient: 0.4
   - type: StaminaDamageResistance
@@ -197,6 +203,9 @@
   categories: [ HideSpawnMenu ]
   components:
   # LuaM-start
+  - type: ClothingSpeedModifier
+    walkModifier: 0.95
+    sprintModifier: 0.95
   - type: ExplosionResistance
     damageCoefficient: 1
   - type: Armor
@@ -235,6 +244,9 @@
   categories: [ HideSpawnMenu ]
   components:
   # LuaM-start
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
   - type: ExplosionResistance
     damageCoefficient: 0.25 # Mono
   - type: Armor
@@ -273,6 +285,9 @@
   categories: [ HideSpawnMenu ]
   components:
   # LuaM-start
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85
   - type: ExplosionResistance
     damageCoefficient: 0.6
   - type: Armor
@@ -311,6 +326,9 @@
   categories: [ HideSpawnMenu ]
   components:
   # LuaM-start
+  - type: ClothingSpeedModifier
+    walkModifier: 0.75
+    sprintModifier: 0.75
   - type: ExplosionResistance
     damageCoefficient: 0.1
   - type: Armor
@@ -349,6 +367,9 @@
   categories: [ HideSpawnMenu ]
   components:
   # LuaM-start
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: Armor

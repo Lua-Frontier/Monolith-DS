@@ -42,9 +42,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmFMJ
   - type: Sprite
+    # LuaM-start
     layers:
-    - state: base
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-7_62x39
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-fmj
+    # LuaM-end
 
 - type: entity
   parent: BaseAmmoBox762x39mm
@@ -54,10 +59,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmPractice
   - type: Sprite
+    # LuaM-start
     layers:
-    - state: base
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-tr
+    # LuaM-end
 
 - type: entity
   parent: BaseAmmoBox762x39mm
@@ -67,10 +76,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmIncendiary
   - type: Sprite
+    # LuaM-start
     layers:
-    - state: base
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-inc
+    # LuaM-end
 
 - type: entity
   id: AmmoBox762x39mmUranium
@@ -80,10 +93,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmUranium
   - type: Sprite
+    # LuaM-start
     layers:
-    - state: base
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-u
+    # LuaM-end
 
 # Upstream
 - type: entity
@@ -94,10 +111,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmRubber
   - type: Sprite
+    # LuaM-start
     layers:
-    - state: base
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: rubber
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-rb
+    # LuaM-end
 
 # Mono AP syst
 #anti-flesh:
@@ -109,10 +130,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmHP
   - type: Sprite
+    # LuaM-start
     layers:
-    - state: base
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-hp
+    # LuaM-end
 
 - type: entity
   parent: BaseAmmoBox762x39mm
@@ -122,10 +147,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmRIP
   - type: Sprite
+    # LuaM-start
     layers:
-    - state: base
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: RIP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-rip
+    # LuaM-end
 
 #armor-piercing:
 
@@ -137,10 +166,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmPlasteelAP
   - type: Sprite
+    # LuaM-start
     layers:
-    - state: base
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasteelAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-ap
+    # LuaM-end
 
 - type: entity
   parent: BaseAmmoBox762x39mm
@@ -155,9 +188,14 @@
       tags:
         - Cartridge762x39mmSubsonic
   - type: Sprite
+    # LuaM-start
     layers:
-    - state: base
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-7_62x39
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-sub
+    # LuaM-end
 
 #big ammo boxes
 - type: entity
@@ -173,7 +211,12 @@
     capacity: 210 # 7 rifle mags
     proto: Cartridge762x39mmFMJ
   - type: Sprite
+    # LuaM-start
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x39
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-fmj
+    # LuaM-end
   - type: Appearance

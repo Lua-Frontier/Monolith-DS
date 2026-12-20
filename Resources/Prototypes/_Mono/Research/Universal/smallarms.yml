@@ -11,6 +11,7 @@
   recipeUnlocks:
   - Magazine762x51mmPlasteelAP
   - Magazine8x65mmSKRBox # LuaM: the 8x65mm SAW box
+  - BoxMagazine8x65mmSAWFMJ # LuaM
   - AmmoBox762x51mmPlasteelAP
   - Magazine762x54mmRPlasteelAP
   - AmmoBox762x54mmRPlasteelAP
@@ -51,6 +52,11 @@
   - AmmoBox556x45mmBigPlasteelAP
   - AmmoBox762x39mmBigPlasteelAP
   - AmmoBox762x51mmBigPlasteelAP
+  - Magazine8x65mmSKRPlasteelAP # LuaM
+  - Magazine8x65mmSKRBoxPlasteelAP # LuaM
+  - BoxMagazine8x65mmSAWPlasteelAP # LuaM
+  - AmmoBox8x65mmSKRPlasteelAP # LuaM
+  - AmmoBox8x65mmSKRBigPlasteelAP # LuaM
   - AmmoBox762x54mmRBigPlasteelAP
   - AmmoBox635x40mmCaselessBigAP
   - AmmoBox12_gaugeBigSlugAP
@@ -151,6 +157,7 @@
   - AmmoBox762x54mmRIncendiary
   - Magazine8x65mmSKRIncendiary
   - Magazine8x65mmSKRBoxIncendiary # LuaM
+  - BoxMagazine8x65mmSAWIncendiary # LuaM
   - AmmoBox8x65mmSKRIncendiary
   - Magazine556x45mmIncendiary
   - SpeedLoader556x45mmIncendiary
@@ -239,6 +246,11 @@
   - AmmoBox556x45mmBigUranium
   - AmmoBox762x39mmBigUranium
   - AmmoBox762x51mmBigUranium
+  - Magazine8x65mmSKRUranium # LuaM
+  - Magazine8x65mmSKRBoxUranium # LuaM
+  - BoxMagazine8x65mmSAWUranium # LuaM
+  - AmmoBox8x65mmSKRUranium # LuaM
+  - AmmoBox8x65mmSKRBigUranium # LuaM
   - AmmoBox762x54mmRBigUranium
   - AmmoBox12_gaugeBigUranium
   - AmmoBox23x75mmBigUranium

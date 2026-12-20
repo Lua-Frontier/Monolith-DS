@@ -1,0 +1,103 @@
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPFullyPoweredMagazineRecipe
+  id: Magazine8x65mmSKRPlasteelAP
+  result: Magazine8x65mmSKRPlasteelAP
+
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPFullyPoweredMagazineRecipe
+  id: Magazine8x65mmSKRBoxPlasteelAP
+  result: Magazine8x65mmSKRBoxPlasteelAP
+  materials:
+    Steel: 600
+    Plasteel: 1700
+
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPFullyPoweredAmmoBoxRecipe
+  id: AmmoBox8x65mmSKRPlasteelAP
+  result: AmmoBox8x65mmSKRPlasteelAP
+
+- type: latheRecipe
+  parent: BaseAmmoPlasteelAPFullyPoweredBigAmmoBoxRecipe
+  id: AmmoBox8x65mmSKRBigPlasteelAP
+  result: AmmoBox8x65mmSKRBigPlasteelAP
+
+- type: latheRecipe
+  parent: BaseAmmoUraniumFullyPoweredMagazineRecipe
+  id: Magazine8x65mmSKRUranium
+  result: Magazine8x65mmSKRUranium
+
+- type: latheRecipe
+  parent: BaseAmmoUraniumFullyPoweredMagazineRecipe
+  id: Magazine8x65mmSKRBoxUranium
+  result: Magazine8x65mmSKRBoxUranium
+  materials:
+    Steel: 800
+    UraniumDepleted: 400
+
+- type: latheRecipe
+  parent: BaseAmmoUraniumFullyPoweredAmmoBoxRecipe
+  id: AmmoBox8x65mmSKRUranium
+  result: AmmoBox8x65mmSKRUranium
+
+- type: latheRecipe
+  parent: BaseAmmoUraniumFullyPoweredBigAmmoBoxRecipe
+  id: AmmoBox8x65mmSKRBigUranium
+  result: AmmoBox8x65mmSKRBigUranium
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: Magazine8x65mmSKRPlasma
+  result: Magazine8x65mmSKRPlasma
+  categories: [ Ammo ]
+  materials:
+    Steel: 300
+    Plasma: 350
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: Magazine8x65mmSKRBoxPlasma
+  result: Magazine8x65mmSKRBoxPlasma
+  categories: [ Ammo ]
+  materials:
+    Steel: 1200
+    Plasma: 1400
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBox8x65mmSKRPlasma
+  result: AmmoBox8x65mmSKRPlasma
+  categories: [ Ammo ]
+  materials:
+    Steel: 1500
+    Plasma: 1750
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBox8x65mmSKRBigPlasma
+  result: AmmoBox8x65mmSKRBigPlasma
+  categories: [ Ammo ]
+  materials:
+    Steel: 4500
+    Plasma: 5250
+
+- type: latheRecipe
+  parent: BaseAmmoHPFullyPoweredMagazineRecipe
+  id: Magazine8x65mmSKRHP
+  result: Magazine8x65mmSKRHP
+
+- type: latheRecipe
+  parent: BaseAmmoHPFullyPoweredMagazineRecipe
+  id: Magazine8x65mmSKRBoxHP
+  result: Magazine8x65mmSKRBoxHP
+  materials:
+    Steel: 2300
+
+- type: latheRecipe
+  parent: BaseAmmoHPFullyPoweredAmmoBoxRecipe
+  id: AmmoBox8x65mmSKRHP
+  result: AmmoBox8x65mmSKRHP
+
+- type: latheRecipe
+  parent: BaseAmmoHPFullyPoweredBigAmmoBoxRecipe
+  id: AmmoBox8x65mmSKRBigHP
+  result: AmmoBox8x65mmSKRBigHP

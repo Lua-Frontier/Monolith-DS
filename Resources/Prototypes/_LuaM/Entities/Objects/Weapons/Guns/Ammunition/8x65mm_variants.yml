@@ -1,0 +1,371 @@
+- type: entity
+  id: Bullet8x65mmSKRPlasteelAP
+  parent: BaseBullet
+  name: bullet (8x65mm SKR AP)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 27.5
+        Structural: 50
+    armorPenetration: 0.8
+    penetrationThreshold: 105
+    penetrateMobs: true
+    penetrateMaxThickness: 5
+
+- type: entity
+  id: Cartridge8x65mmSKRPlasteelAP
+  parent: BaseCartridge8x65mmSKR
+  name: cartridge (8x65mm SKR AP)
+  components:
+  - type: CartridgeAmmo
+    proto: Bullet8x65mmSKRPlasteelAP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: rifle
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#f3f6ff"
+
+- type: entity
+  id: Magazine8x65mmSKRPlasteelAP
+  parent: Magazine8x65mmSKR
+  name: STANAG magazine (8x65mm SKR AP)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRPlasteelAP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: band
+      color: "#f3f6ff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine8x65mmSKRBoxPlasteelAP
+  parent: Magazine8x65mmSKRBox
+  name: SAW box (8x65mm SKR AP)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRPlasteelAP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: saw
+      color: "#f3f6ff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: AmmoBox8x65mmSKRPlasteelAP
+  parent: AmmoBox8x65mmSKR
+  name: ammunition box (8x65mm SKR AP)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRPlasteelAP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: box-ap
+
+- type: entity
+  id: AmmoBox8x65mmSKRBigPlasteelAP
+  parent: AmmoBox8x65mmSKRBig
+  name: big ammunition box (8x65mm SKR AP)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRPlasteelAP
+  - type: Sprite
+    layers:
+    - state: base-b
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: big-ap
+
+- type: entity
+  id: Bullet8x65mmSKRUranium
+  parent: BaseBulletUranium
+  name: bullet (8x65mm SKR uranium)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 20
+        Radiation: 30
+    armorPenetration: 0.1
+
+- type: entity
+  id: Cartridge8x65mmSKRUranium
+  parent: BaseCartridge8x65mmSKR
+  name: cartridge (8x65mm SKR uranium)
+  components:
+  - type: CartridgeAmmo
+    proto: Bullet8x65mmSKRUranium
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: rifle
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#8df34a"
+
+- type: entity
+  id: Magazine8x65mmSKRUranium
+  parent: Magazine8x65mmSKR
+  name: STANAG magazine (8x65mm SKR uranium)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRUranium
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: band
+      color: "#8df34a"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine8x65mmSKRBoxUranium
+  parent: Magazine8x65mmSKRBox
+  name: SAW box (8x65mm SKR uranium)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRUranium
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: saw
+      color: "#8df34a"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: AmmoBox8x65mmSKRUranium
+  parent: AmmoBox8x65mmSKR
+  name: ammunition box (8x65mm SKR uranium)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRUranium
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: box-u
+
+- type: entity
+  id: AmmoBox8x65mmSKRBigUranium
+  parent: AmmoBox8x65mmSKRBig
+  name: big ammunition box (8x65mm SKR uranium)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRUranium
+  - type: Sprite
+    layers:
+    - state: base-b
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: big-u
+
+- type: entity
+  id: Bullet8x65mmSKRPlasma
+  parent: Bullet68x52mmCaselessPlasma
+  name: bullet (8x65mm SKR plasma)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Heat: 18
+        Structural: 35
+    armorPenetration: -0.1
+  # Match 12.7x99mm HE while keeping the plasma visuals and impact damage.
+  - type: ConcussiveExplosive
+    powerMultiplier: 0.2
+    minStrength: 0.05
+  - type: Explosive
+    maxIntensity: 2
+    intensitySlope: 2
+    totalIntensity: 18
+    maxTileBreak: 0
+
+- type: entity
+  id: Cartridge8x65mmSKRPlasma
+  parent: BaseCartridge8x65mmSKR
+  name: cartridge (8x65mm SKR plasma)
+  components:
+  - type: CartridgeAmmo
+    proto: Bullet8x65mmSKRPlasma
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: rifle
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#e885ff"
+
+- type: entity
+  id: Magazine8x65mmSKRPlasma
+  parent: Magazine8x65mmSKR
+  name: STANAG magazine (8x65mm SKR plasma)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRPlasma
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: band
+      color: "#e885ff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine8x65mmSKRBoxPlasma
+  parent: Magazine8x65mmSKRBox
+  name: SAW box (8x65mm SKR plasma)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRPlasma
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: saw
+      color: "#e885ff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: AmmoBox8x65mmSKRPlasma
+  parent: AmmoBox8x65mmSKR
+  name: ammunition box (8x65mm SKR plasma)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRPlasma
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: box-pl
+
+- type: entity
+  id: AmmoBox8x65mmSKRBigPlasma
+  parent: AmmoBox8x65mmSKRBig
+  name: big ammunition box (8x65mm SKR plasma)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRPlasma
+  - type: Sprite
+    layers:
+    - state: base-b
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: big-pl
+
+- type: entity
+  id: Bullet8x65mmSKRHP
+  parent: BaseBullet
+  name: bullet (8x65mm SKR hollow-point)
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 53
+        Slash: 7
+    armorPenetration: -0.5
+
+- type: entity
+  id: Cartridge8x65mmSKRHP
+  parent: BaseCartridge8x65mmSKR
+  name: cartridge (8x65mm SKR hollow-point)
+  components:
+  - type: CartridgeAmmo
+    proto: Bullet8x65mmSKRHP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: rifle
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#ffb43e"
+
+- type: entity
+  id: Magazine8x65mmSKRHP
+  parent: Magazine8x65mmSKR
+  name: STANAG magazine (8x65mm SKR hollow-point)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRHP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: band
+      color: "#ffb43e"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine8x65mmSKRBoxHP
+  parent: Magazine8x65mmSKRBox
+  name: SAW box (8x65mm SKR hollow-point)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRHP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: saw
+      color: "#ffb43e"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: AmmoBox8x65mmSKRHP
+  parent: AmmoBox8x65mmSKR
+  name: ammunition box (8x65mm SKR hollow-point)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRHP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: box-hp
+
+- type: entity
+  id: AmmoBox8x65mmSKRBigHP
+  parent: AmmoBox8x65mmSKRBig
+  name: big ammunition box (8x65mm SKR hollow-point)
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge8x65mmSKRHP
+  - type: Sprite
+    layers:
+    - state: base-b
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: big-hp

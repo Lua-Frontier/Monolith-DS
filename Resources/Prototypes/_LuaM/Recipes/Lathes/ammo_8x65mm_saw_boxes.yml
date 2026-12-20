@@ -1,0 +1,52 @@
+- type: latheRecipe
+  parent: Magazine8x65mmSKRBox
+  id: BoxMagazine8x65mmSAWFMJ
+  result: BoxMagazine8x65mmSAWFMJ
+  completetime: 20
+  materials:
+    Steel: 9200
+
+- type: latheRecipe
+  parent: Magazine8x65mmSKRBoxPlasteelAP
+  id: BoxMagazine8x65mmSAWPlasteelAP
+  result: BoxMagazine8x65mmSAWPlasteelAP
+  completetime: 20
+  materials:
+    Steel: 2400
+    Plasteel: 6800
+
+- type: latheRecipe
+  parent: Magazine8x65mmSKRBoxUranium
+  id: BoxMagazine8x65mmSAWUranium
+  result: BoxMagazine8x65mmSAWUranium
+  completetime: 20
+  materials:
+    Steel: 3200
+    UraniumDepleted: 1600
+
+- type: latheRecipe
+  parent: Magazine8x65mmSKRBoxIncendiary
+  id: BoxMagazine8x65mmSAWIncendiary
+  result: BoxMagazine8x65mmSAWIncendiary
+  completetime: 20
+  materials:
+    Steel: 1600
+    Plastic: 2800
+    Plasma: 4800
+
+- type: latheRecipe
+  parent: Magazine8x65mmSKRBoxPlasma
+  id: BoxMagazine8x65mmSAWPlasma
+  result: BoxMagazine8x65mmSAWPlasma
+  completetime: 20
+  materials:
+    Steel: 4800
+    Plasma: 5600
+
+- type: latheRecipe
+  parent: Magazine8x65mmSKRBoxHP
+  id: BoxMagazine8x65mmSAWHP
+  result: BoxMagazine8x65mmSAWHP
+  completetime: 20
+  materials:
+    Steel: 9200
