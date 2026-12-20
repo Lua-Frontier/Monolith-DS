@@ -268,8 +268,8 @@
 
 - type: latheRecipe
   parent: BaseVoucherRecipe
-  id: ShipVoucherUsspDrakon
-  result: ShipVoucherDrakon
+  id: ShipVoucherUsspDragooner
+  result: ShipVoucherDragooner
   completetime: 10
   materialDiscountScale: 0.2
   # LuaM-start: materials equalized with ShipVoucherTsfT2Recipe

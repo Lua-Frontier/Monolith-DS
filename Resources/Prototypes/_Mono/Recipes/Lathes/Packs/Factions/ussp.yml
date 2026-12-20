@@ -66,7 +66,7 @@
   id: MonoUSSPVouchersDynamic
   recipes:
   - ShipVoucherUsspT0Recipe
-  - ShipVoucherUsspDrakon
+  - ShipVoucherUsspDragooner
   - ShipVoucherUsspTayfun
   - ShipVoucherUsspBuran
   # LuaM-start:

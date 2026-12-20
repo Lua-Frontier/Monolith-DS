@@ -1,36 +1,36 @@
 #Author: Starch(!)
 
 - type: vessel
-  id: Drakon
+  id: Dragooner
   parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
-  name: NCS Drakon
+  name: NXL Dragooner
   description: A fast brawler with heavy armor and ballistic armaments.
-  locDescription: vessel-drakon-desc # LuaM
-  price: 88000 # LuaM: 112753 > 88000, appraised at ~75713
+  locDescription: vessel-Dragooner-desc # LuaM
+  price: 120000 # LuaM: 112753 > 88000, appraised at ~75713
   purchasable: false # voucher only
   category: Medium
   group: Ussp
   access: USSP
-  shuttlePath: /SharedMaps/_Mono/Shuttles/USSP/drakon.yml
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/USSP/Dragooner.yml
   guidebookPage: Null
   class:
   - Pursuit
   - Brawler
   - Corvette
   engine:
-  - AME
+  - Plasma
 
 - type: gameMap
-  id: Drakon
-  mapName: 'Drakon'
-  mapPath: /SharedMaps/_Mono/Shuttles/USSP/drakon.yml
+  id: Dragooner
+  mapName: 'Dragooner'
+  mapPath: /SharedMaps/_LuaM/Shuttles/USSP/Dragooner.yml
   minPlayers: 0
   stations:
-    Drakon:
+    Dragooner:
       stationProto: StandardFrontierVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Drakon USSP{1}'
+          mapNameTemplate: 'Dragooner USSP{1}'
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'

@@ -1,0 +1,36 @@
+- type: vessel
+  id: Rabotyaga
+  parent: BaseVessel
+  name: 22T Rabotyaga
+  description: 22T Rabotyaga - is a small, entry-level plasma-miner shuttle with a small, single and easy purpose - to mine and get some easy resources.
+  price: 65000
+  category: Small
+  group: USSP
+  access: USSP
+  shuttlePath: /SharedMaps/_LuaM/Shuttles/USSP/Rabotyaga.yml
+  guidebookPage: null
+  class:
+  - Civilian
+  - Salvage
+  engine:
+  - APU
+
+- type: gameMap
+  id: Rabotyaga
+  mapName: 'Rabotyaga'
+  mapPath: /SharedMaps/_LuaM/Shuttles/USSP/Rabotyaga.yml
+  minPlayers: 0
+  stations:
+    Rabotyaga:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: '22T Rabotyaga USSP{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            USSPSergeant: [ 0, 0 ]
+            USSPRifleman: [ 0, 0 ]
+
