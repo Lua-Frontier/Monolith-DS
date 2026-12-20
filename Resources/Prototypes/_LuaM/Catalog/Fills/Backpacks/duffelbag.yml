@@ -2,12 +2,8 @@
   parent: ClothingBackpackDuffelSyndicateMedicalBundle
   id: ClothingBackpackDuffelSyndicateFilledSurgery
   name: syndicate advanced surgical duffel bag
-  description: A large duffel bag containing a full suite of advanced surgical tools.
+  description: A large duffel bag containing a Syndicate surgical multitool.
   components:
   - type: StorageFill
     contents:
-      - id: ClothingHandsGlovesSurgical
-      - id: EnergyScalpel
-      - id: AdvancedRetractor
-      - id: EnergyCautery
-      - id: AdvancedBoneGel
+      - id: OmnimedToolSyndie

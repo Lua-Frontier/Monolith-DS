@@ -37,9 +37,19 @@
   parent: ClothingModsuitBootsBase
   id: ClothingModsuitBootsRogue
   name: RX-01 modsuit boots
-  description: RX-01 boots with a socket for a movement module. # LuaM
+  description: RX-01 boots with a standard voidboots module installed. # LuaM
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: ModsuitSockets
+    sockets:
+      mod_boots:
+        name: modsuit-module-boots
+        startingItem: ModsuitModuleVoid
+        swap: false
+        whitelist:
+          tags: [ ModsuitModuleBoots ]
+  # LuaM-end
   - type: Sprite
     sprite: _LuaM/Clothing/Shoes/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
   - type: SealableClothingVisuals

@@ -1,0 +1,73 @@
+- type: entity
+  parent: ClothingModsuitRogue
+  id: ClothingModsuitRogueEmpty
+  suffix: Empty
+  description: RX-01 control unit supplied without modules or a battery.
+  components:
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: ClothingModsuitHelmetRogue
+      gloves: ClothingModsuitGauntletsRogue
+      outerClothing: ClothingModsuitChestplateRogueEmpty
+      shoes: ClothingModsuitBootsRogueEmpty
+  - type: ModsuitStorageUpgrade
+    moduleSlot:
+      name: modsuit-storage-module-slot-name
+      startingItem: null
+      swap: false
+      whitelist:
+        components:
+        - ModsuitStorageModule
+
+- type: entity
+  parent: ClothingModsuitChestplateRogue
+  id: ClothingModsuitChestplateRogueEmpty
+  components:
+  - type: ModsuitSockets
+    sockets:
+      mod_chest:
+        name: modsuit-module-chest
+        startingItem: null
+        swap: false
+        whitelist:
+          tags: [ ModsuitModuleCarrier, ModsuitModuleChest ]
+
+- type: entity
+  parent: ClothingModsuitBootsRogue
+  id: ClothingModsuitBootsRogueEmpty
+  description: RX-01 boots with a socket for a movement module.
+  components:
+  - type: ModsuitSockets
+    sockets:
+      mod_boots:
+        name: modsuit-module-boots
+        startingItem: null
+        swap: false
+        whitelist:
+          tags: [ ModsuitModuleBoots ]
+
+- type: entity
+  parent: ClothingModsuitRoguePowerCell
+  id: ClothingModsuitRogueMedic
+  suffix: Medic, High-Capacity Battery
+  description: RX-01 control unit with an advanced storage expansion and a surgical module in the gauntlets.
+  components:
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: ClothingModsuitHelmetRogue
+      gloves: ClothingModsuitGauntletsRogueMedic
+      outerClothing: ClothingModsuitChestplateRogue
+      shoes: ClothingModsuitBootsRogue
+
+- type: entity
+  parent: ClothingModsuitGauntletsRogue
+  id: ClothingModsuitGauntletsRogueMedic
+  components:
+  - type: ModsuitSockets
+    sockets:
+      mod_gloves:
+        name: modsuit-module-gloves
+        startingItem: ModsuitModuleSurgical
+        swap: false
+        whitelist:
+          tags: [ ModsuitModuleGloves ]

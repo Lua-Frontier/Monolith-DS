@@ -12,6 +12,11 @@ namespace Content.Shared.PowerCell;
 public sealed partial class PowerCellComponent : Component
 {
     public const int PowerCellVisualsLevels = 2;
+
+    // LuaM-start
+    [DataField]
+    public bool MechOnly;
+    // LuaM-end
 }
 
 [Serializable, NetSerializable]

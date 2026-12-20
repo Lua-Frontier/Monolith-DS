@@ -23,6 +23,7 @@
   recipes:
   - ClothingOuterHardsuitSyndieRogue
   - ClothingOuterHardsuitSyndieEliteRogue
+  - ClothingModsuitRogue # LuaM
   - ClothingOuterHardsuitJuggernautRogue
   - ClothingOuterHardsuitCybersunStealthRogue
 # - ClothingOuterHardsuitSyndieCommanderRogue

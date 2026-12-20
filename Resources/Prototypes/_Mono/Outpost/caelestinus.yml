@@ -14,6 +14,8 @@
         color: "#37946e"
         readOnly: true # mono
       # LuaM-start
+      - type: WallStyle
+        style: Colossus
       - type: MapRadiusIndicator
         radius: 1000
         stationFaction: Colossus
