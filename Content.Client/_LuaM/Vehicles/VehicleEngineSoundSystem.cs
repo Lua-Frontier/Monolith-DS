@@ -112,7 +112,7 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
 
             audio.Seen = true;
             var speed = MathF.Abs(mover.CurrentSpeed);
-            var target = mover.MaxSpeed > 0f ? Math.Clamp(speed / mover.MaxSpeed, 0f, 1f) : 0f;
+            var target = mover.EngineLoad; // LuaM
             audio.Rpm += (target - audio.Rpm) * Math.Clamp(frameTime * RpmSmoothing, 0f, 1f);
 
             UpdateLayer(uid, engine, audio, 0, engine.IdleSound, gain);
@@ -171,7 +171,10 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
             _audio.SetVolume(stream, volume, comp);
         }
 
-        var pitch = Math.Clamp(1f + (audio.Rpm - Centers[index]) * engine.PitchRange * 2f, 0.7f, 1.5f);
+        // LuaM-start
+        var pitch = Math.Clamp(engine.BasePitch * (1f + (audio.Rpm - Centers[index]) * engine.PitchRange * 2f),
+            0.7f, 1.5f);
+        // LuaM-end
         if (MathHelper.CloseTo(audio.Pitches[index], pitch, 0.002f))
             return;
 

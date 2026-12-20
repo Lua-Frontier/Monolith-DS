@@ -1,6 +1,6 @@
 - type: entity
   id: OmniThrusterCicads
-  parent: [BaseThruster, ConstructibleMachine]
+  parent: BaseThruster # LuaM: sealed thruster, no machine parts or board
   name: omni thruster
   description: A compact multi-vector thruster that pushes the shuttle in every direction at once.
   placement:
@@ -9,20 +9,15 @@
   - type: Tag
     tags:
     - OmniBurnAlwaysOn
-  - type: Construction
-    graph: Machine
-    node: machine
-    containers:
-    - machine_parts
-    - machine_board
   - type: Machine
     board: OmnidirectionalThrusterMachineCircuitboard
+    sealed: true # LuaM
   - type: ApcPowerReceiver
     powerLoad: 10000
   - type: Thruster
     thrusterType: Omnidirectional
     baseThrust: 1000
-    thrust: 2400
+    thrust: 1000 # LuaM: match stock thrust previously set by RefreshParts
     angularThrustExtra: 2850
     burnShape: [] # LuaM: ["-0.3,0.5","0.7,2.2","1.7,2.2","2.3,0.5"] > [], no burn zone, it doesn't burn entities
 #    damage: # Commented by LuaM: it doesn't burn entities
@@ -86,8 +81,6 @@
         - !type:PlaySoundBehavior
           sound:
             collection: MetalBreak
-        - !type:ChangeConstructionNodeBehavior
-          node: machineFrame
   - type: Anchorable
     flags: None
   - type: StaticPrice

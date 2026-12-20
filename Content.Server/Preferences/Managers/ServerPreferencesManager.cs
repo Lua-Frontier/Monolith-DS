@@ -191,7 +191,7 @@ namespace Content.Server.Preferences.Managers
                 // Don't store data for guests.
                 var prefsData = new PlayerPrefData
                 {
-                    PrefsLoaded = true,
+                    // LuaM: FinishLoad marks guest profiles ready after play time loads too.
                     Prefs = new PlayerPreferences(
                         new[] {new KeyValuePair<int, ICharacterProfile>(0, HumanoidCharacterProfile.Random())},
                         0, Color.Transparent)
@@ -226,13 +226,7 @@ namespace Content.Server.Preferences.Managers
 
             prefsData.PrefsLoaded = true;
 
-            var msg = new MsgPreferencesAndSettings();
-            msg.Preferences = prefsData.Prefs;
-            msg.Settings = new GameSettings
-            {
-                MaxCharacterSlots = MaxCharacterSlots
-            };
-            _netManager.ServerSendMessage(msg, session.Channel);
+            SendPreferences(session, prefsData.Prefs); // LuaM
 
             // Frontier: notify other entities that your player data is loaded.
             if (session.AttachedEntity != null)
@@ -246,7 +240,7 @@ namespace Content.Server.Preferences.Managers
 
         public bool HavePreferencesLoaded(ICommonSession session)
         {
-            return _cachedPlayerPrefs.ContainsKey(session.UserId);
+            return _cachedPlayerPrefs.TryGetValue(session.UserId, out var data) && data.PrefsLoaded; // LuaM
         }
 
 
@@ -307,47 +301,36 @@ namespace Content.Server.Preferences.Managers
             return prefs;
         }
 
+        // LuaM-start
         public async Task RefreshPreferencesAsync(ICommonSession session, CancellationToken cancel)
         {
-            if (!_cachedPlayerPrefs.TryGetValue(session.UserId, out var prefsData))
+            // Lobby entry can precede play time loading. FinishLoad already sends the initial profile.
+            if (!_cachedPlayerPrefs.TryGetValue(session.UserId, out var data) ||
+                !data.PrefsLoaded || !ShouldStorePrefs(session.Channel.AuthType))
                 return;
 
-            var loadTask = LoadPrefs();
-            _cachedPlayerPrefs[session.UserId] = prefsData;
+            var previous = data.Prefs;
+            var prefs = await _db.GetPlayerPreferencesAsync(session.UserId, cancel);
+            if (prefs == null || cancel.IsCancellationRequested ||
+                !_cachedPlayerPrefs.TryGetValue(session.UserId, out var current) || current != data ||
+                !ReferenceEquals(data.Prefs, previous) ||
+                !_playerManager.TryGetSessionById(session.UserId, out var active) || !ReferenceEquals(active, session))
+                return;
 
-            await loadTask;
-            return;
-
-            async Task LoadPrefs()
-            {
-                var prefs = await _db.GetPlayerPreferencesAsync(session.UserId, cancel);
-
-                // LuaM-start
-                if (!_cachedPlayerPrefs.TryGetValue(session.UserId, out var current) || current != prefsData)
-                    return;
-                // LuaM-end
-
-                if (prefs != null)
-                {
-                    // LuaM: clean the refreshed copy like the first load does, or loadouts the game no longer allows come back
-                    prefs = SanitizePreferences(session, prefs, _dependencies);
-                    prefsData.Prefs = prefs;
-                    prefsData.PrefsLoaded = true;
-
-                    var msg = new MsgPreferencesAndSettings
-                    {
-                        Preferences = prefs,
-                        Settings = new GameSettings
-                        {
-                            MaxCharacterSlots = MaxCharacterSlots
-                        }
-                    };
-
-                    _netManager.ServerSendMessage(msg, session.Channel);
-                }
-            }
+            data.Prefs = SanitizePreferences(session, prefs, _dependencies);
+            SendPreferences(session, data.Prefs);
         }
 
+        private void SendPreferences(ICommonSession session, PlayerPreferences prefs)
+        {
+            var msg = new MsgPreferencesAndSettings
+            {
+                Preferences = prefs,
+                Settings = new GameSettings { MaxCharacterSlots = MaxCharacterSlots }
+            };
+            _netManager.ServerSendMessage(msg, session.Channel);
+        }
+        // LuaM-end
 
         private PlayerPreferences SanitizePreferences(ICommonSession session, PlayerPreferences prefs, IDependencyCollection collection)
         {

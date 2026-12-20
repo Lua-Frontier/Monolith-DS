@@ -1,0 +1,43 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+- type: starType
+  id: BlackHoleG
+  name: Гаргантюа
+  shader: BlackHoleG
+  solarMass: 0.62
+  visualScale: 2.1
+  color: '#FFB36A'
+  rotation: 0.226893 # 13 degrees
+  rings: StandardRings
+
+- type: starType
+  id: BlackHoleB
+  name: Ральджин
+  shader: BlackHoleB
+  solarMass: 0.62
+  visualScale: 2.1
+  color: '#55AFFF'
+  rotation: 0.226893 # 13 degrees
+  rings: StandardRings
+
+- type: starType
+  id: BlackHoleDebris
+  name: Тартар
+  shader: BlackHoleDebris
+  solarMass: 0.62
+  visualScale: 1.05
+  color: '#FF6A16'
+  rotation: 0.0349066 # 2 degrees
+  rings: StandardRings
+
+- type: starType
+  id: BlackHoleC
+  name: Це-Кваринус
+  shader: BlackHoleC
+  solarMass: 0.62
+  visualScale: 2.1
+  color: '#C8CDD2'
+  rotation: 0.226893 # 13 degrees
+  rings: StandardRings

@@ -53,7 +53,8 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
     [Dependency] private IGameMapManager _maps = default!;
 
     [Dependency] private IGameTiming _timing = default!;
-    private readonly HashSet<ICommonSession> _waiting = new();
+    private TimeSpan _nextDeliveryErrorLog; // LuaM
+    private readonly Queue<ICommonSession> _waiting = new(); // LuaM: oldest request first.
     private readonly Dictionary<NetUserId, TimeSpan> _lastRequest = new();
     [Dependency] private IResourceManager _resources = default!;
     private IEnumerator<bool>? _builder;
@@ -83,8 +84,20 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
     {
         _builder?.Dispose(); _builder = null; _building = null; _cached = null;
         _parseCancel?.Cancel(); _parseCancel = null;
-        if (dropWaiters) _waiting.Clear();
-        else _waiting.RemoveWhere(s => !s.Channel.IsConnected);
+        // LuaM-start
+        if (dropWaiters)
+            _waiting.Clear();
+        else
+        {
+            // Keep the relative order of clients waiting for the replacement snapshot.
+            for (var remaining = _waiting.Count; remaining > 0; remaining--)
+            {
+                var session = _waiting.Dequeue();
+                if (session.Channel.IsConnected)
+                    _waiting.Enqueue(session);
+            }
+        }
+        // LuaM-end
         _lastRequest.Clear();
     }
 
@@ -98,14 +111,20 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
     public override void Shutdown() { ResetCache(dropWaiters: true); base.Shutdown(); }
 
     private void OnRequest(RequestGuidebookCatalogEvent ev, EntitySessionEventArgs args)
+        => RequestCatalog(args.SenderSession); // LuaM
+
+    // LuaM-start
+    internal void RequestCatalog(ICommonSession session)
     {
-        var session = args.SenderSession;
         if (_lastRequest.TryGetValue(session.UserId, out var previous) && _timing.CurTime - previous < TimeSpan.FromSeconds(1)) return;
         EnsureSnapshot();
         _lastRequest[session.UserId] = _timing.CurTime;
-        if (_cached != null) { RaiseNetworkEvent(new UpdateGuidebookCatalogEvent(_cached), session); return; }
-        _waiting.Add(session);
+        // Cached replies still serialize the entire catalogue. Share the update budget
+        // with clients waiting for a rebuild, including retries of the same request.
+        if (!_waiting.Contains(session))
+            _waiting.Enqueue(session);
     }
+    // LuaM-end
 
     private void EnsureSnapshot()
     {
@@ -125,28 +144,73 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        if (_builder == null) return;
+        // LuaM-start
+        if (_builder == null && (_cached == null || _waiting.Count == 0))
+            return;
+
+        ProcessCatalog(RaiseNetworkEvent, ReportDeliveryFailure);
+    }
+
+    private void ReportDeliveryFailure(ICommonSession session, Exception exception)
+    {
+        // A broken serializer can fail for every recipient. Keep the first stack trace.
+        if (_timing.CurTime < _nextDeliveryErrorLog)
+            return;
+
+        _nextDeliveryErrorLog = _timing.CurTime + TimeSpan.FromSeconds(1);
+        Log.Error($"Guidebook delivery to {session.UserId} failed: {exception}");
+    }
+
+    internal void ProcessCatalog(Action<UpdateGuidebookCatalogEvent, ICommonSession> send,
+        Action<ICommonSession, Exception> reportFailure)
+    {
+        var budget = System.Diagnostics.Stopwatch.StartNew();
         try
         {
-            var budget = System.Diagnostics.Stopwatch.StartNew();
-            while (budget.Elapsed.TotalMilliseconds < 3)
+            while (_builder != null && budget.Elapsed.TotalMilliseconds < 3)
             {
                 if (_builder.MoveNext())
                 {
-                    if (!_builder.Current) break;
+                    if (!_builder.Current)
+                        return; // A background map read is still pending.
                     continue;
                 }
-                _builder.Dispose(); _builder = null;
-                _cached = _building; _building = null;
-                foreach (var session in _waiting.Where(s => s.Channel.IsConnected))
-                    RaiseNetworkEvent(new UpdateGuidebookCatalogEvent(_cached!), session);
-                _waiting.Clear();
-                break;
+
+                _builder.Dispose();
+                _builder = null;
+                _cached = _building;
+                _building = null;
             }
         }
         catch (Exception exception)
-        { Log.Error($"Guidebook catalogue failed: {exception}"); ResetCache(); }
+        {
+            Log.Error($"Guidebook catalogue failed: {exception}");
+            ResetCache();
+            return;
+        }
+
+        if (_cached == null || _waiting.Count == 0)
+            return;
+
+        var message = new UpdateGuidebookCatalogEvent(_cached);
+        while (budget.Elapsed.TotalMilliseconds < 3 && _waiting.TryDequeue(out var session))
+        {
+            if (!session.Channel.IsConnected)
+                continue;
+
+            try
+            {
+                send(message, session);
+            }
+            catch (Exception exception)
+            {
+                // Leave the snapshot and remaining requests intact. Limit failures to one per tick.
+                reportFailure(session, exception);
+                return;
+            }
+        }
     }
+    // LuaM-end
 
     // Synchronous entry point is only for tooling/tests. Player requests use the staged path.
     public GuidebookCatalog BuildSnapshot()
@@ -265,6 +329,7 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
             };
             result.Vessels.Add(entry);
             mapPaths.TryAdd(path, name);
+            yield return true; // LuaM
         }
 
         var preset = (_gameTicker.CurrentPreset ?? _gameTicker.Preset)?.ID ?? "MonoStandard";
@@ -308,7 +373,8 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
 
             result.MapNames[path] = name;
             if (sitePaths.TryGetValue(path, out var hidden)) result.Sites.Add(ReadSite(name, path, hidden, data));
-            ReadMapEntities(data, path, name, entities);
+            foreach (var step in ReadMapEntities(data, path, name, entities)) // LuaM
+                yield return step;
             yield return true;
         }
 
@@ -327,8 +393,11 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
         }
         var availableEntities = entities.Where(e => reachable.Contains(e.MapId)).ToList();
         var researchDisciplines = new HashSet<string>();
+        var scanned = 0; // LuaM
         foreach (var mapped in availableEntities)
         {
+            if (++scanned % 128 == 0) // LuaM
+                yield return true;
             if (_prototype.TryIndex<EntityPrototype>(mapped.PrototypeId, out var source)
                 && source.Components.TryGetValue("TechnologyDatabase", out var component)
                 && component.Component is TechnologyDatabaseComponent database)
@@ -337,11 +406,14 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
             if (configuration != null) researchDisciplines.UnionWith(Values(Node(configuration, "supportedDisciplines")));
         }
         result.ResearchDisciplines = researchDisciplines.Order().ToList();
-        result.Equipment = BuildEquipment(availableEntities);
+        // LuaM-start
         yield return true;
+        foreach (var step in BuildEquipment(availableEntities, result))
+            yield return step;
         var obtainable = new HashSet<string>();
-        result.Acquisitions = BuildAcquisitions(availableEntities, result.StoreListings, obtainable);
-        yield return true;
+        foreach (var step in BuildAcquisitions(availableEntities, result, obtainable))
+            yield return step;
+        // LuaM-end
         foreach (var step in BuildReferenceData(result, availableEntities, obtainable)) yield return step;
         foreach (var vessel in result.Vessels)
         foreach (var equipment in result.Equipment)
@@ -374,9 +446,10 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
         return fallback;
     }
 
-    private void ReadMapEntities(MappingDataNode data, string mapId, string mapName,
+    private IEnumerable<bool> ReadMapEntities(MappingDataNode data, string mapId, string mapName,
         List<GuidebookMappedEntity> entities)
     {
+        var scanned = 0; // LuaM
         foreach (var group in data.Get<SequenceDataNode>("entities").Cast<MappingDataNode>())
         {
             // Current map format groups serialized instances by their entity prototype.
@@ -387,6 +460,8 @@ public sealed partial class GuidebookCatalogSystem : EntitySystem
                 && (prototype.Components.ContainsKey("ShipGunType") || prototype.Components.ContainsKey("FireControlServer") || prototype.Components.ContainsKey("ShipyardConsole") || prototype.Components.Keys.Any(AcquisitionComponents.Contains));
             foreach (var instance in group.Get<SequenceDataNode>("entities").Cast<MappingDataNode>())
             {
+                if (++scanned % 256 == 0) // LuaM
+                    yield return true;
                 instance.TryGet("components", out SequenceDataNode? overrides);
                 if (!equipmentPrototype && !(overrides?.OfType<MappingDataNode>().Any(c =>
                         c.TryGet("type", out ValueDataNode? type)

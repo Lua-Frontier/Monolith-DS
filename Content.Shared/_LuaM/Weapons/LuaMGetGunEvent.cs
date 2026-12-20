@@ -8,4 +8,4 @@ namespace Content.Shared._LuaM.Weapons;
 
 // -- Позволяет подменить оружие стрелка (например, турель машины) до проверки рук
 [ByRefEvent]
-public record struct LuaMGetGunEvent(EntityUid? Gun = null);
+public record struct LuaMGetGunEvent(EntityUid? Gun = null, bool BlockFallback = false); // LuaM

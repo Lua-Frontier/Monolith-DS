@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 07/27/2026 22:34:19
-  entityCount: 3024
+  entityCount: 3022
 maps: []
 grids:
 - 1
@@ -15103,21 +15103,10 @@ entities:
       parent: 1
 - proto: SpawnMobSyndicateNavalGrenadier
   entities:
-  - uid: 2365
-    components:
-    - type: Transform
-      pos: -4.5,-7.5
-      parent: 1
   - uid: 2366
     components:
     - type: Transform
       pos: 7.5,-9.5
-      parent: 1
-  - uid: 2884
-    components:
-    - type: Transform
-      rot: -1.5707963267948966 rad
-      pos: -13.5,-2.5
       parent: 1
   - uid: 2885
     components:

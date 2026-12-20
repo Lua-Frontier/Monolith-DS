@@ -1,0 +1,12 @@
+﻿spray-painter-tab-vehicle = Транспорт
+spray-painter-vehicle-title = Цвет кузова
+spray-painter-vehicle-invalid = Введите шесть цифр HEX, например #8245D8.
+spray-painter-vehicle-brightness = Яркость
+spray-painter-vehicle-coupe = Купе
+spray-painter-vehicle-select = Выбрать цвет
+spray-painter-vehicle-clear = Сбросить
+spray-painter-vehicle-selected = Выбран цвет { $hex }
+spray-painter-vehicle-none = Цвет не выбран
+spray-painter-vehicle-help = Выберите цвет и примените краскопульт к машине.
+spray-painter-vehicle-unset = Выберите цвет во вкладке «Транспорт».
+spray-painter-vehicle-same = Кузов уже окрашен в этот цвет.

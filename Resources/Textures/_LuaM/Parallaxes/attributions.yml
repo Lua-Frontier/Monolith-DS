@@ -7,3 +7,13 @@
   license: "CC-BY-SA-3.0"
   copyright: "Taken from Lua-Frontier sector-frontier-14 (PR #631)"
   source: "https://github.com/Lua-Frontier/sector-frontier-14"
+
+- files: ["IceAsteroids.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Adapted from AsteroidsBack.png, created by BrennNight for Lua-Frontier sector-frontier-14 (PR #166). Icy recolor and soft pale-blue outlines using OpenAI image generation; by c_quarian (discord)."
+  source: "https://github.com/Lua-Frontier/sector-frontier-14"
+
+- files: ["DefaultViolet.png"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Purple and pink adaptation of the Default layer1.png parallax using OpenAI image generation, with seamless edge correction; by c_quarian (discord)."
+  source: "https://github.com/Lua-Frontier/Monolith-DS"

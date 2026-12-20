@@ -1,6 +1,4 @@
-using Content.Shared._Goobstation.Wizard.Projectiles;
 using Content.Shared._Goobstation.Sandevistan;
-using Content.Shared.Abilities;
 using Content.Shared.Actions;
 using Content.Shared.Damage; // LuaM
 using Robust.Shared.Audio;
@@ -157,7 +155,7 @@ public sealed partial class SandevistanUserComponent : Component
     public float MovementSpeedModifier = 2f;
 
     [DataField]
-    public float AttackSpeedModifier = 2f;
+    public float AttackSpeedModifier = 1.25f; // LuaM
 
     [DataField]
     public SoundSpecifier? StartSound = new SoundPathSpecifier("/Audio/_Goobstation/Misc/sande_start.ogg");
@@ -167,13 +165,4 @@ public sealed partial class SandevistanUserComponent : Component
 
     [ViewVariables(VVAccess.ReadOnly)]
     public EntityUid? RunningSound;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public DogVisionComponent? Overlay;
-
-    [ViewVariables(VVAccess.ReadOnly)]
-    public TrailComponent? Trail;
-
-    [ViewVariables(VVAccess.ReadWrite)]
-    public int ColorAccumulator = 0;
 }

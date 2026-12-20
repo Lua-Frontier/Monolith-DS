@@ -13,4 +13,7 @@ public sealed partial class SpaceBiomePrototype : IPrototype
 
     [DataField(required: false)]
     public string Description = "";
+
+    [DataField]
+    public string? Parallax; // LuaM
 }

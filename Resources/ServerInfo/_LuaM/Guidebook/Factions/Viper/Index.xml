@@ -4,6 +4,11 @@ Viper Group — частная военная компания, работающ
 
 <GuideEntityCards><GuideTexture Entity="CompanyLogoViperGroup" Caption="auto"/><GuideTexture Entity="ComputerShipyardViper" Powered="true" Caption="auto"/></GuideEntityCards>
 
+## История и связи
+Бывшие пираты Синдиката из Viper Group сохранили лояльность СССП, но действуют независимо от его командования. В Колоссе компания сотрудничает с Исследовательским корпусом СССП и враждует с Blackhawk и «Пайчек Братвой». Федерация объявила «Вайпер» вне закона.
+
+[textlink="История Viper Group и контракт «Красный террор»" link="LuaMLoreViper"]
+
 ## Должности «Камелота»
 - [bold]Командир «Viper Group»[/bold] — 1 — руководит компанией и организует её деловые связи.
 - [bold]Лейтенант «Viper Group»[/bold] — 2 — управляет отрядами пехотинцев и следит за выполнением стандартов.

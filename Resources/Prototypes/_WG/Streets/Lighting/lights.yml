@@ -212,6 +212,7 @@
     hullDamage: 30 # LuaM
     speedMultiplier: 0.6 # LuaM
     drop: RMCStreetlightBroken # LuaM
+    ramDrop: SheetSteel1 # LuaM: avoid a second collision with the solid stump
     sound: # LuaM
       collection: MetalGlassBreak # LuaM
 
@@ -327,7 +328,17 @@
   parent: RMCTrafficLightBase
   id: RMCTrafficLight
   categories: [ WGStreets, WGStreetsLighting ]
-  components: []
+  components:
+  # LuaM-start
+  - type: VehicleCrushable
+    minSpeed: 8
+    hullDamage: 30
+    speedMultiplier: 0.6
+    drop: RMCTrafficLightBroken
+    ramDrop: SheetSteel1
+    sound:
+      collection: MetalGlassBreak
+  # LuaM-end
 
 - type: entity
   parent: RMCStreetlightBroken

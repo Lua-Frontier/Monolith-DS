@@ -116,6 +116,8 @@ public abstract partial class SharedBiomeSystem : EntitySystem
         for (var i = layers.Count - 1; i >= 0; i--)
         {
             var layer = layers[i];
+            if (layer is not (BiomeTileLayer or BiomeMetaLayer)) // LuaM: only these can provide floor
+                continue;
             var noiseCopy = GetNoise(layer.Noise, seed);
 
             var invert = layer.Invert;
@@ -136,13 +138,11 @@ public abstract partial class SharedBiomeSystem : EntitySystem
                 continue;
             }
 
-            if (layer is not BiomeTileLayer tileLayer)
-                continue;
-
-            if (TryGetTile(indices, noiseCopy, tileLayer.Invert, tileLayer.Threshold, ProtoManager.Index(tileLayer.Tile), tileLayer.Variants, out tile))
-            {
-                return true;
-            }
+            // LuaM-start: the threshold was already tested above.
+            var tileLayer = (BiomeTileLayer) layer;
+            tile = MakeTile(indices, noiseCopy, ProtoManager.Index(tileLayer.Tile), tileLayer.Variants);
+            return true;
+            // LuaM-end
         }
 
         tile = null;
@@ -161,17 +161,9 @@ public abstract partial class SharedBiomeSystem : EntitySystem
     /// <summary>
     /// Gets the underlying biome tile, ignoring any existing tile that may be there.
     /// </summary>
-    private bool TryGetTile(Vector2i indices, FastNoiseLite noise, bool invert, float threshold, ContentTileDefinition tileDef, List<byte>? variants, [NotNullWhen(true)] out Tile? tile)
+    // LuaM-start
+    private Tile MakeTile(Vector2i indices, FastNoiseLite noise, ContentTileDefinition tileDef, List<byte>? variants)
     {
-        var found = noise.GetNoise(indices.X, indices.Y);
-        found = invert ? found * -1 : found;
-
-        if (found < threshold)
-        {
-            tile = null;
-            return false;
-        }
-
         byte variant = 0;
         var variantCount = variants?.Count ?? tileDef.Variants;
 
@@ -182,9 +174,9 @@ public abstract partial class SharedBiomeSystem : EntitySystem
             variant = _tile.PickVariant(tileDef, (int)variantValue);
         }
 
-        tile = new Tile(tileDef.TileId, variant);
-        return true;
+        return new Tile(tileDef.TileId, variant);
     }
+    // LuaM-end
 
     /// <summary>
     /// Tries to get the relevant entity for this tile.

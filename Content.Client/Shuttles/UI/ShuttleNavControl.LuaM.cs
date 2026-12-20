@@ -8,6 +8,8 @@ namespace Content.Client.Shuttles.UI;
 // LuaM
 public partial class ShuttleNavControl
 {
+    private readonly NoFlyZoneRenderer _noFlyRenderer = new(); // LuaM
+
     /// <summary>
     /// Draws the circles of <see cref="MapRadiusIndicatorComponent"/> on the radar.
     /// </summary>
@@ -36,8 +38,23 @@ public partial class ShuttleNavControl
             var uiPos = Vector2.Transform(center, worldToView);
             var radius = indicator.Radius * viewScale;
 
-            handle.DrawCircle(uiPos, radius, indicator.Color.WithAlpha(indicator.FillAlpha));
-            handle.DrawCircle(uiPos, radius, (indicator.OutlineColor ?? indicator.Color).WithAlpha(indicator.OutlineAlpha), filled: false);
+            // LuaM-start
+            if (EntManager.TryGetComponent<NoFlyZoneComponent>(uid, out var zone))
+            {
+                _noFlyRenderer.Draw(handle, uiPos, radius, zone.Faction, Font, PixelSize,
+                    custom: zone.Faction == NoFlyFaction.Admin ? indicator.Color : null, caption: zone.Caption);
+                continue;
+            }
+
+            if (indicator.StationFaction is { } stationFaction)
+            {
+                _noFlyRenderer.DrawStation(handle, uiPos, radius, stationFaction, indicator, Font, PixelSize);
+                continue;
+            }
+
+            var (fill, outline) = indicators.GetColors(uid, indicator);
+            _noFlyRenderer.DrawIndicator(handle, uiPos, radius, fill, outline, indicator.Center != null);
+            // LuaM-end
         }
     }
 }

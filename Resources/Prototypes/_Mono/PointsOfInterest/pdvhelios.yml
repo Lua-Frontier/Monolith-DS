@@ -21,9 +21,10 @@
     style: PDV
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
     radius: 500
-    color: "#DE9E59"
-    fillAlpha: 0.015
-    outlineAlpha: 0.15
+    stationFaction: Nordfall # LuaM
+    color: "#FF6500" # LuaM
+    fillAlpha: 0.15 # LuaM
+    outlineAlpha: 0.35 # LuaM
   - type: IFF
     color: "#DE9E59"
     readOnly: true # mono
@@ -108,9 +109,10 @@
     style: PDV
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
     radius: 500
-    color: "#DE9E59"
-    fillAlpha: 0.015
-    outlineAlpha: 0.15
+    stationFaction: Nordfall # LuaM
+    color: "#FF6500" # LuaM
+    fillAlpha: 0.15 # LuaM
+    outlineAlpha: 0.35 # LuaM
   - type: IFF
     color: "#DE9E59"
     readOnly: true # mono

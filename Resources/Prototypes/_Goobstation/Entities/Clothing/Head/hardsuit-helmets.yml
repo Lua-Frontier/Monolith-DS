@@ -6,6 +6,12 @@
   name: futuristic helmet
   description: The helmet of the fighters of the future, designed for special timeflow operations
   components:
+  # LuaM-start
+  - type: Tag
+    tags:
+    - WhitelistChameleon
+    - SafetyDepositBlacklist
+  # LuaM-end
   - type: BreathMask
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Hardsuits/chronolegioneer.rsi

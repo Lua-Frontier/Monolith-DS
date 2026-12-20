@@ -6,6 +6,13 @@
   name: futuristic hardsuit
   description: A hardsuit covered in an unknown material that protects against most material and temporal damage
   components:
+  # LuaM-start
+  - type: Tag
+    tags:
+    - Hardsuit
+    - WhitelistChameleon
+    - SafetyDepositBlacklist
+  # LuaM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Hardsuits/chronolegioneer.rsi
   - type: Clothing

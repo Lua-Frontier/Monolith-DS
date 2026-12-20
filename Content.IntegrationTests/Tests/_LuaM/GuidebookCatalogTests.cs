@@ -4,6 +4,12 @@
  * See AGPLv3.txt for details.
  */
 using System.Linq;
+// LuaM-start
+using System.Collections.Generic;
+using Moq;
+using Robust.Shared.Network;
+using Robust.Shared.Player;
+// LuaM-end
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
 using Content.Server._LuaM.Guidebook;
@@ -99,6 +105,106 @@ public sealed class GuidebookCatalogTests
         await pair.CleanReturnAsync();
     }
 
+    // LuaM-start
+    [Test]
+    public async Task CatalogQueuePreservesRecipientsAndCacheAfterFailedDelivery()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var system = pair.Server.System<GuidebookCatalogSystem>();
+
+        static ICommonSession Session()
+        {
+            var session = new Mock<ICommonSession>();
+            session.SetupGet(s => s.UserId).Returns(new NetUserId(Guid.NewGuid()));
+            session.SetupGet(s => s.Channel).Returns(Mock.Of<INetChannel>(c => c.IsConnected));
+            return session.Object;
+        }
+
+        var first = Session();
+        var disconnected = Session();
+        var last = Session();
+        var failing = Session();
+        var sent = new List<ICommonSession>();
+        var attempts = new List<ICommonSession>();
+        var failures = new List<(ICommonSession Session, Exception Error)>();
+        var error = new InvalidOperationException("Simulated guidebook send failure");
+        var snapshots = new List<GuidebookCatalog>();
+        var failOnce = true;
+
+        void Send(UpdateGuidebookCatalogEvent message, ICommonSession session)
+        {
+            attempts.Add(session);
+            snapshots.Add(message.Data);
+            if (session == failing && failOnce)
+            {
+                failOnce = false;
+                throw error;
+            }
+
+            sent.Add(session);
+        }
+
+        void Process() => system.ProcessCatalog(Send, (session, ex) => failures.Add((session, ex)));
+
+        await pair.Server.WaitAssertion(() =>
+        {
+            system.RequestCatalog(first);
+            system.RequestCatalog(disconnected);
+            system.RequestCatalog(last);
+            system.InvalidateResources();
+            // The reset clears the cooldown. The repeated request must retain its original place.
+            system.RequestCatalog(first);
+            Mock.Get(disconnected.Channel).SetupGet(c => c.IsConnected).Returns(false);
+
+            var deadline = DateTime.UtcNow + TimeSpan.FromSeconds(90);
+            while (attempts.Count == 0 && DateTime.UtcNow < deadline)
+            {
+                Process();
+                System.Threading.Thread.Sleep(1);
+            }
+
+            // Allow one update per recipient even when serialization consumes the whole budget.
+            for (var i = 0; i < 4; i++)
+                Process();
+
+            Assert.That(failures, Is.Empty);
+            Assert.That(sent, Is.EqualTo(new[] { first, last }));
+            Assert.That(snapshots[0].Vessels, Is.Not.Empty);
+        });
+
+        await pair.RunTicksSync(pair.Server.Timing.TickRate + 1);
+        await pair.Server.WaitAssertion(() =>
+        {
+            sent.Clear();
+            attempts.Clear();
+            system.RequestCatalog(first);
+            system.RequestCatalog(failing);
+            system.RequestCatalog(last);
+            Assert.That(attempts, Is.Empty);
+
+            for (var i = 0; i < 4; i++)
+                Process();
+
+            Assert.That(attempts, Is.EqualTo(new[] { first, failing, last }));
+            Assert.That(failures, Has.Count.EqualTo(1));
+            Assert.That(failures[0].Session, Is.SameAs(failing));
+            Assert.That(failures[0].Error, Is.SameAs(error));
+            Assert.That(sent, Is.EqualTo(new[] { first, last }));
+        });
+
+        await pair.RunTicksSync(pair.Server.Timing.TickRate + 1);
+        await pair.Server.WaitAssertion(() =>
+        {
+            system.RequestCatalog(failing);
+            Process();
+            Assert.That(sent, Is.EqualTo(new[] { first, last, failing }));
+            Assert.That(snapshots, Is.All.SameAs(snapshots[0]));
+            Assert.That(failures, Has.Count.EqualTo(1));
+        });
+        await pair.CleanReturnAsync();
+    }
+    // LuaM-end
+
     [Test]
     public async Task CatalogIsDeliveredToTheConnectedClient()
     {
@@ -148,7 +254,14 @@ public sealed class GuidebookCatalogTests
             Assert.That(entities.EntityCount, Is.EqualTo(before), "Closing catalogue pages releases their selected item sprites.");
         });
         GuidebookCatalog previous = null;
-        void ObserveRefresh() { }
+        // LuaM-start
+        var deliveries = 0;
+        void ObserveRefresh()
+        {
+            if (system.Catalog != null)
+                deliveries++;
+        }
+        // LuaM-end
         await pair.Client.WaitPost(() =>
         {
             previous = system.Catalog;
@@ -156,8 +269,13 @@ public sealed class GuidebookCatalogTests
         });
         try
         {
-            await pair.Server.WaitPost(() => pair.Server.ResolveDependency<IEntityManager>()
-                .System<GuidebookCatalogSystem>().InvalidateResources());
+            // LuaM-start
+            var catalog = pair.Server.System<GuidebookCatalogSystem>();
+            await pair.Server.WaitPost(catalog.InvalidateResources);
+            await pair.RunTicksSync(3);
+            // Cancel an unfinished rebuild with a client already waiting for it.
+            await pair.Server.WaitPost(catalog.InvalidateResources);
+            // LuaM-end
             var refreshDeadline = DateTime.UtcNow + TimeSpan.FromSeconds(90);
             while ((system.Catalog == null || ReferenceEquals(system.Catalog, previous)) && DateTime.UtcNow < refreshDeadline)
                 await pair.RunTicksSync(5);
@@ -166,7 +284,31 @@ public sealed class GuidebookCatalogTests
                 Assert.That(system.Catalog, Is.Not.Null);
                 Assert.That(system.Catalog, Is.Not.SameAs(previous),
                     "An open catalogue must refresh after a server-side resource invalidation.");
+                // LuaM-start
+                Assert.That(deliveries, Is.EqualTo(1));
+                Assert.That(system.Catalog.Equipment.Select(e => e.Id), Is.EqualTo(previous.Equipment.Select(e => e.Id)));
+                Assert.That(system.Catalog.Acquisitions.Select(e => (e.PrototypeId, e.IdentityKey, e.Offers.Count)),
+                    Is.EqualTo(previous.Acquisitions.Select(e => (e.PrototypeId, e.IdentityKey, e.Offers.Count))));
+                Assert.That(system.Catalog.Drones.Select(d => d.MapPath), Is.EqualTo(previous.Drones.Select(d => d.MapPath)));
+                // LuaM-end
             });
+
+            // LuaM-start
+            // A forced request after the cooldown must also drain the queue when no builder is active.
+            await pair.RunTicksSync((int) Math.Ceiling(pair.Client.Timing.TickRate * 1.1) + 1);
+            await pair.Client.WaitPost(() =>
+            {
+                previous = system.Catalog;
+                system.Request(force: true);
+            });
+            await pair.RunTicksSync(10);
+            await pair.Client.WaitAssertion(() =>
+            {
+                Assert.That(deliveries, Is.EqualTo(2));
+                Assert.That(system.Catalog, Is.Not.Null.And.Not.SameAs(previous));
+                Assert.That(system.Catalog.Vessels.Select(v => v.Id), Is.EqualTo(previous.Vessels.Select(v => v.Id)));
+            });
+            // LuaM-end
         }
         finally
         {

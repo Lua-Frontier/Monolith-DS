@@ -116,7 +116,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         _physicsQuery = EntManager.GetEntityQuery<PhysicsComponent>();
 
 //        _font = new VectorFont(cache.GetResource<FontResource>("/EngineFonts/NotoSans/NotoSans-Regular.ttf"), 10); // Commented by Lua
-        _font = new VectorFont(cache.GetResource<FontResource>("/Fonts/NotoSans/NotoSans-Regular.ttf"), 9); // Lua
+        _font = Content.Client.Stylesheets.LobbyHudStyles.MonoFont(cache, 8); // Lua // LuaM: NotoSans 9 > IBM Plex Mono 8
         WgAddPlanetScanner(); // WOLFGATE(PlanetScan): hovering a world opens its scan.
     }
 
@@ -148,12 +148,6 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     {
         if (TryRequestMapMenu(args))
             return;
-
-        if (!FtlMode && args.Function == EngineKeyFunctions.UIClick && _wgScanner?.TryPressAutopilot(args.RelativePixelPosition) == true)
-        {
-            args.Handle();
-            return;
-        }
 
         if (!FtlMode && args.Function == EngineKeyFunctions.UIClick && StartMapInfoClick(args.RelativePixelPosition))
         {
@@ -286,6 +280,8 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 continue;
 
             var mapCoords = _shuttles.GetMapCoordinates(mapObj);
+            if (mapObj is ShuttleBeaconObject beacon) // LuaM
+                mapCoords = BeaconDisplayPosition(beacon, mapCoords);
 
             var relativePos = Vector2.Transform(mapCoords.Position, matty);
             relativePos = relativePos with { Y = -relativePos.Y };
@@ -330,10 +326,12 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
         var viewportObjects = GetViewportMapObjects(matty, mapObjects);
         _viewportExclusions.Clear();
 
+        DrawStarSystem(handle, matty); // LuaM: stellar background below map zones and contacts
         DrawMapZones(handle, matty, viewBox); // LuaM
-        DrawStarSystem(handle, matty);
-        DrawRadiusIndicators(handle, matty, viewBox); // LuaM
-        DrawNebulae(handle, matty, viewBox); // Lua
+        if (ShowRings) // LuaM
+            DrawRadiusIndicators(handle, matty, viewBox); // LuaM
+        if (ShowNebulae) // LuaM
+            DrawNebulae(handle, matty, viewBox); // Lua
 
         // Draw our FTL range + no FTL zones
         // Do it up here because we want this layered below most things.
@@ -356,7 +354,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             }
         }
 
-        var exclusionColor = Color.Red;
+        var exclusionColor = MapExclusionColor; // LuaM: Red > kit red
 
         // Exclusions need a bumped range so we check all the ones on the map.
         foreach (var mapObj in mapObjects)
@@ -396,7 +394,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 
         if (ShowBeacons)
         {
-            var beaconColor = Color.AliceBlue;
+//          var beaconColor = Color.AliceBlue; // Commented by LuaM
 
             foreach (var (beaconName, coords, mapO) in GetBeacons(viewportObjects, matty, controlLocalBounds))
             {
@@ -405,15 +403,17 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 var beaconUiPos = ScalePosition(localPos);
 //              var mapObject = GetMapObject(localPos, Angle.Zero, scale: 0.75f, scalePosition: true); // Commented by LuaM
 
-                // Get company color if the beacon has it
-                var displayColor = beaconColor;
-                if (mapO is GridMapObject gridObj &&
-                    EntManager.TryGetComponent(gridObj.Entity, out Shared._Mono.Company.CompanyComponent? companyComp) &&
-                    !string.IsNullOrEmpty(companyComp.CompanyName) &&
-                    IoCManager.Resolve<IPrototypeManager>().TryIndex<CompanyPrototype>(companyComp.CompanyName, out var beaconCompanyProto))
-                {
-                    displayColor = Color.FromSrgb(beaconCompanyProto.Color);
-                }
+// LuaM-commented-start: the beacon icon takes the planet tone, the company color is not used
+//              // Get company color if the beacon has it
+//              var displayColor = beaconColor;
+//              if (mapO is GridMapObject gridObj &&
+//                  EntManager.TryGetComponent(gridObj.Entity, out Shared._Mono.Company.CompanyComponent? companyComp) &&
+//                  !string.IsNullOrEmpty(companyComp.CompanyName) &&
+//                  IoCManager.Resolve<IPrototypeManager>().TryIndex<CompanyPrototype>(companyComp.CompanyName, out var beaconCompanyProto))
+//              {
+//                  displayColor = Color.FromSrgb(beaconCompanyProto.Color);
+//              }
+// LuaM-commented-end
 
 // LuaM-commented-start: beacons are map icons
 //              var existingVerts = _verts.GetOrNew(displayColor);
@@ -427,10 +427,12 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 //              existingStrings.Add((beaconUiPos, beaconName, true, IsSelectedMapObject(mapO))); // LuaM: + selected
 // LuaM-commented-end
                 _beacons.Add(mapO); // LuaM
-                AddMapIcon(beaconUiPos, MapGlyphKind.Beacon, displayColor, displayColor, beaconName, null, IsSelectedMapObject(mapO)); // LuaM
+                var beaconTone = MapGlyphs.PlanetTone(beaconName); // LuaM
+                AddMapIcon(beaconUiPos, MapGlyphKind.Beacon, beaconTone, beaconTone, beaconName, null, IsSelectedMapObject(mapO)); // LuaM
             }
         }
 
+        Vector2? viewerPosition = _shuttleEntity is { } viewer && EntManager.EntityExists(viewer) ? _xformSystem.GetWorldPosition(viewer) : null; // LuaM
         foreach (var mapObj in viewportObjects)
         {
             if (mapObj is not GridMapObject gridObj || !EntManager.TryGetComponent(gridObj.Entity, out MapGridComponent? mapGrid))
@@ -462,6 +464,9 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             var detectionLevel = _console == null ? DetectionLevel.Detected : _detection.IsGridDetected(grid.Owner, _console.Value);
             var detected = detectionLevel != DetectionLevel.Undetected || !hideLabel;
             var blipOnly = detectionLevel != DetectionLevel.Detected;
+            if (blipOnly && !hideLabel && viewerPosition is { } viewerPos
+                && ShuttleContacts.OutlineCold(EntManager, grid.Owner, _xformSystem.GetWorldPosition(grid.Owner), viewerPos)) // LuaM
+                blipOnly = false;
             if (!detected)
                 continue;
 
@@ -482,14 +487,22 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
 //          var mapObject = GetMapObject(gridRelativePos, Angle.Zero, scalePosition: true);
 //          AddMapObject(existingEdges, existingVerts, mapObject);
 // LuaM-start: a fixed size icon by the kind of the grid
-            var glyphKind = MapGlyphs.Classify(EntManager, grid.Owner, _shuttleEntity, hideLabel);
-            var gridIcon = AddMapIcon(gridUiPos, glyphKind, grid.Owner == _shuttleEntity ? HudPalette.Fg : glyphKind == MapGlyphKind.Debris ? HudPalette.TextDim : gridColor,
+            var glyphKind = ClassifyMapGrid(grid.Owner, hideLabel);
+            var gridIcon = AddMapIcon(gridUiPos, glyphKind, MapGlyphs.KindColor(glyphKind) ?? gridColor,
                 gridColor, null, null, IsSelectedMapObject(gridObj));
             gridIcon.Entity = grid.Owner;
             gridIcon.Hidden = hideLabel;
             gridIcon.BlipOnly = blipOnly;
             var gridForward = gridRot.RotateVec(new Vector2(0f, 1f));
             gridIcon.Forward = new Vector2(gridForward.X, -gridForward.Y);
+            gridIcon.Grid = grid.Comp;
+            gridIcon.GridToView = _xformSystem.GetWorldMatrix(grid.Owner) * matty
+                                  * Matrix3x2.CreateScale(MinimapScale, -MinimapScale) * Matrix3x2.CreateTranslation(MidPointVector);
+            if (!hideLabel && ShuttleContacts.TryGetCompany(EntManager, PrototypeManager, grid.Owner, out var iconCompany))
+            {
+                gridIcon.CompanyColor = iconCompany.Color;
+                gridIcon.CompanyName = iconCompany.Name;
+            }
 // LuaM-end
             if (grid.Owner != _shuttleEntity && !blipOnly) // LuaM
                 _mapMenuTargets.Add((grid.Owner, gridUiPos));
@@ -523,6 +536,9 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
             gridIcon.Name = iffLines[0];
             gridIcon.LabelColor = grid.Owner == _shuttleEntity ? HudPalette.Fg : labelColor;
             gridIcon.Company = !hideLabel && iffLines.Length > 1 ? iffLines[1] : null;
+            gridIcon.Color = MapGlyphs.KindColor(glyphKind, gridIcon.Name) ?? gridIcon.LabelColor; // -- значок в цвет подписи
+            if (glyphKind is MapGlyphKind.Planet or MapGlyphKind.Star)
+                gridIcon.LabelColor = gridIcon.Color;
 // LuaM-end
         }
 
@@ -643,7 +659,11 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                     gridPos = Maps.GetGridPosition(_shuttleEntity.Value, gridPos, gridRot);
 
                     // do NOT apply LocalCenter operation here because it will be adjusted in FTLFree.
-                    var mouseMapPos = InverseMapPosition(mouseLocalPos);
+                    // LuaM-start: the preview checks the physical destination even when the icon is offset.
+                    var mouseMapPos = foundBeacon != default
+                        ? _xformSystem.ToMapCoordinates(EntManager.GetCoordinates(foundBeacon.Coordinates)).Position
+                        : InverseMapPosition(mouseLocalPos);
+                    // LuaM-end
 
                     var ftlFree = (!beaconsOnly || foundBeacon != default) &&
                                   _shuttles.FTLFree(_shuttleEntity.Value, new EntityCoordinates(viewedMapUid, mouseMapPos), _ftlAngle, _viewportExclusions)
@@ -744,6 +764,20 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
     /// <summary>
     /// Returns the beacons that intersect the viewport.
     /// </summary>
+    // LuaM-start: use the same visual anchor for culling, drawing and picking the stellar beacon.
+    private MapCoordinates BeaconDisplayPosition(ShuttleBeaconObject beacon, MapCoordinates coords)
+    {
+        if (!EntManager.TryGetEntity(beacon.Entity, out var uid) ||
+            !EntManager.TryGetComponent<MetaDataComponent>(uid, out var meta) ||
+            meta.EntityPrototype?.ID != Content.Shared._FarHorizons.StarSystem.Helpers.Star.STAR_ENTITY ||
+            !EntManager.TryGetComponent<TransformComponent>(uid, out var transform))
+            return coords;
+
+        var centre = Content.Client._LuaM.StarSystem.StarScopeSprite.DisplayCentre(EntManager, transform.MapUid, coords.Position);
+        return new MapCoordinates(centre, coords.MapId);
+    }
+    // LuaM-end
+
     private IEnumerable<(string Beacon, MapCoordinates Coordinates, IMapObject MapObject)> GetBeacons(List<IMapObject> mapObjs, Matrix3x2 mapTransform, UIBox2i area)
     {
         foreach (var mapO in mapObjs)
@@ -752,6 +786,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 continue;
 
             var beaconCoords = _xformSystem.ToMapCoordinates(EntManager.GetCoordinates(beacon.Coordinates));
+            beaconCoords = BeaconDisplayPosition(beacon, beaconCoords); // LuaM
             var position = Vector2.Transform(beaconCoords.Position, mapTransform);
             var localPos = ScalePosition(position with {Y = -position.Y});
 
@@ -803,6 +838,7 @@ public sealed partial class ShuttleMapControl : BaseShuttleControl
                 continue;
 
             var beaconCoords = _xformSystem.ToMapCoordinates(EntManager.GetCoordinates(beaconObj.Coordinates));
+            beaconCoords = BeaconDisplayPosition(beaconObj, beaconCoords); // LuaM
 
             if (beaconCoords.MapId != ViewingMap)
                 continue;

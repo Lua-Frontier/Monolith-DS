@@ -50,7 +50,13 @@ namespace Content.Client.Instruments.UI
             _instrumentMenu.OnCloseChannels += CloseChannelsMenu;
             _instrumentMenu.OnCloseBands += CloseBandMenu;
 
+            // LuaM-start
+            var watch = new Robust.Shared.Timing.Stopwatch();
+            watch.Start();
             _instrumentMenu.SetMIDI(MidiManager.IsAvailable);
+            if (watch.Elapsed.TotalMilliseconds >= 100)
+                Logger.GetSawmill("midi").Warning($"Slow MIDI initialization ({watch.Elapsed.TotalMilliseconds:F0} ms)");
+            // LuaM-end
 
             if (EntMan.TryGetComponent(Owner, out InstrumentComponent? instrument))
             {

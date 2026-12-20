@@ -4811,7 +4811,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -3.5,-3.5
-- proto: ThrusterLargeUSSP
+- proto: ThrusterLarge
   entities:
   - uid: 686
     components:
@@ -4849,7 +4849,7 @@ entities:
       pos: 14.5,-8.5
     - type: ApcPowerReceiver
       powerLoad: 1
-- proto: ThrusterUSSP
+- proto: Thruster
   entities:
   - uid: 692
     components:

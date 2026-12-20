@@ -3277,7 +3277,7 @@ entities:
     - type: Transform
       pos: 0.5,7.5
       parent: 1
-- proto: ThrusterRogue
+- proto: Thruster
   entities:
   - uid: 40
     components:

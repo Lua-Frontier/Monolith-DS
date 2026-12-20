@@ -23,19 +23,19 @@
                         HorizontalExpand="True"
                         VerticalExpand="True"
                         Text="NAV"
-                        StyleClasses="LuaMConsoleButton"/>
+                        StyleClasses="LuaMConsoleStickTab"/> <!-- LuaM: button > stick tab -->
                 <Button Name="MapModeButton"
                         ToggleMode="True"
                         HorizontalExpand="True"
                         VerticalExpand="True"
                         Text="MAP"
-                        StyleClasses="LuaMConsoleButton"/>
+                        StyleClasses="LuaMConsoleStickTab"/> <!-- LuaM: button > stick tab -->
                 <Button Name="DockModeButton"
                         ToggleMode="True"
                         HorizontalExpand="True"
                         VerticalExpand="True"
                         Text="DOCK"
-                        StyleClasses="LuaMConsoleButton"/>
+                        StyleClasses="LuaMConsoleStickTab"/> <!-- LuaM: button > stick tab -->
             </BoxContainer>
         </PanelContainer>
         <!-- Contents box -->

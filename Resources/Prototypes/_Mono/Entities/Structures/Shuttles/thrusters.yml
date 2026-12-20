@@ -1,6 +1,6 @@
 - type: entity
   id: ThrusterDebugStrength
-  parent: ThrusterSecurity
+  parent: Thruster
   suffix: Debug Strength
   components:
   - type: Thruster

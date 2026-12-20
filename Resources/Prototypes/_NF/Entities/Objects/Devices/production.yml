@@ -100,38 +100,6 @@
 
 # Thrusters
 - type: entity
-  id: ThrusterSecurityMachineCircuitboard
-  parent: ThrusterMachineCircuitboard
-  name: security thruster machine board
-  components:
-  - type: MachineBoard
-    prototype: ThrusterSecurity
-
-- type: entity
-  id: ThrusterNfsdMachineCircuitboard
-  parent: ThrusterMachineCircuitboard
-  name: TSFMC thruster machine board
-  components:
-  - type: MachineBoard
-    prototype: ThrusterNfsd
-
-- type: entity
-  id: ThrusterUSSPMachineCircuitboard
-  parent: ThrusterMachineCircuitboard
-  name: USSP thruster machine board
-  components:
-  - type: MachineBoard
-    prototype: ThrusterUSSP
-
-- type: entity
-  id: ThrusterRogueMachineCircuitboard
-  parent: ThrusterMachineCircuitboard
-  name: PDV thruster machine board
-  components:
-  - type: MachineBoard
-    prototype: ThrusterRogue
-
-- type: entity
   id: SmallThrusterMachineCircuitboard
   parent: BaseMachineCircuitboard
   name: small thruster machine board

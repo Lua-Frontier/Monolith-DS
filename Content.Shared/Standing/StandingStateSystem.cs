@@ -7,6 +7,7 @@ using Content.Shared._White;
 using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Hands.Components;
+using Content.Shared.Mobs.Systems; // LuaM
 using Content.Shared.Movement.Events; // LuaM
 using Content.Shared.Movement.Systems;
 using Content.Shared.Stunnable; // LuaM
@@ -35,6 +36,7 @@ public sealed partial class StandingStateSystem : EntitySystem
     [Dependency] private SharedBuckleSystem _buckle = default!; // WD EDIT
     [Dependency] private SharedTransformSystem _transform = default!; // Mono
     [Dependency] private IRobustRandom _random = default!; // Mono
+    [Dependency] private MobStateSystem _mobState = default!; // LuaM
     [Dependency] private INetManager _net = default!; // LuaM
     // LuaM-start
     [Dependency] private IGameTiming _timing = default!;
@@ -256,8 +258,12 @@ public sealed partial class StandingStateSystem : EntitySystem
         if (projectile.Shooter is { } shooter && _transform.InRange(shooter, ent.Owner, ent.Comp.HitRange))
             return;
 
-        if (ent.Comp.CurrentState != StandingState.Standing && _random.Prob(ent.Comp.LyingDodgeChance))
+        // LuaM-start: critical targets cannot dodge shots by lying down.
+        if (ent.Comp.CurrentState != StandingState.Standing &&
+            !_mobState.IsCritical(ent.Owner) &&
+            _random.Prob(ent.Comp.LyingDodgeChance))
             args.Cancelled = true;
+        // LuaM-end
     }
 }
 

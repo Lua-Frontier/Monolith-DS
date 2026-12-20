@@ -15,6 +15,14 @@ public sealed partial class MartialArtsKnowledgeComponent : Component
     [DataField, AutoNetworkedField]
     public MartialArtsForms MartialArtsForm = MartialArtsForms.CloseQuartersCombat;
 
+    // LuaM-start
+    [DataField, AutoNetworkedField]
+    public bool Enabled = true;
+
+    [DataField]
+    public EntityUid? ToggleAction;
+    // LuaM-end
+
     /// <summary>
     /// Unarmed damage before the art was learned, restored when it is lost.
     /// </summary>

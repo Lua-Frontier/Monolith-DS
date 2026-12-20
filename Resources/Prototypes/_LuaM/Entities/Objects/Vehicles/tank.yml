@@ -4,10 +4,16 @@
   name: FV150 Hobelar light tank
   description: A light cavalry tank with a fully traversable turret. The gunner aims the turret, the driver keeps it moving.
   components:
+  # LuaM-start
+  - type: Storage
+    grid:
+    - 0,0,15,7
+  # LuaM-end
+  # LuaM-start
+  - type: VehicleCrewProtection
+    explosionDamageCoefficient: 0
+  # LuaM-end
   - type: LuaMWaterVehicle
-    foam:
-      sprite: _LuaM/Effects/Water/vehicle_foam96.rsi
-      state: tank
   - type: Sprite
     drawdepth: OverMobs
     sprite: _LuaM/Structures/Vehicles/Tank/tank.rsi
@@ -19,6 +25,13 @@
       visible: false
     - map: [ wheels ]
       state: wheels_1
+    # LuaM-start
+    - map: [ headlights ]
+      sprite: _LuaM/Structures/Vehicles/Tank/tank.rsi
+      state: headlights
+      shader: unshaded
+      visible: false
+    # LuaM-end
   - type: Icon
     sprite: _LuaM/Structures/Vehicles/Tank/icon.rsi
     state: icon
@@ -32,10 +45,17 @@
   - type: Fixtures
     fixtures:
       hull:
-        shape:
-          !type:PhysShapeAabb
-          bounds: -0.8,-1.2,0.8,1.2
-        density: 2500
+        shape: !type:PolygonShape
+          vertices:
+          - "-0.65,-1.2"
+          - "0.65,-1.2"
+          - "0.8,-1.05"
+          - "0.8,1.05"
+          - "0.65,1.2"
+          - "-0.65,1.2"
+          - "-0.8,1.05"
+          - "-0.8,-1.05"
+        density: 2529.64427 # масса 9600 кг с учётом срезов
         mask:
         - LargeMobMask
         layer:
@@ -58,11 +78,7 @@
     - -0.03, 0.69
   - type: VehicleSeats
     blockAllHands: true
-    seats:
-    - Driver
-    - Gunner
-    - Passenger
-    - Passenger
+    gunnerSeat: 1 # LuaM
     driverActions:
     - ActionLuaMVehicleHorn
     - ActionLuaMVehicleSpotlight
@@ -173,27 +189,29 @@
   - type: VehicleInterior
     sprite: _LuaM/Structures/Vehicles/Tank/interior.rsi
     state: tank
+    # LuaM-start
     seatOffsets:
       South:
-      - -15.5, -7.5
-      - -16.5, 25.5
-      - -6.5, 25.5
-      - -26.5, 25.5
+      - 9.5, -13.5
+      - -10.5, 3.5
+      - 9.5, 7.5
+      - -0.5, 25.5
       North:
-      - 13.5, 13.5
-      - 14.5, -18.5
-      - 4.5, -18.5
-      - 24.5, -18.5
+      - -8.5, 18.5
+      - 10.5, 5.5
+      - -9.5, 1.5
+      - 0.5, -15.5
       East:
-      - 10.5, -9.5
-      - -22.5, -10.5
-      - -22.5, -0.5
-      - -22.5, -20.5
+      - 19.5, 11.5
+      - 0.5, -5.5
+      - -2.5, 11.5
+      - -23.5, 2.5
       West:
-      - -10.5, -9.5
-      - 22.5, -10.5
-      - 22.5, -0.5
-      - 22.5, -20.5
+      - -18.5, -5.5
+      - -1.5, 11.5
+      - 3.5, -5.5
+      - 23.5, 2.5
+    # LuaM-end
   - type: StaticPrice
     price: 60000
 

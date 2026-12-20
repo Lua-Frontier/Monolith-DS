@@ -17,6 +17,9 @@ public sealed partial class SafetyDepositRulesSystem : EntitySystem
 
     public bool CanStore(SafetyDepositBoxComponent box, EntityWhitelist? blacklist, EntityUid item)
     {
+        if (IsManuallyBlocked(item))
+            return false;
+
         if (IsException(box, item))
             return true;
 
@@ -35,6 +38,26 @@ public sealed partial class SafetyDepositRulesSystem : EntitySystem
         return HasComp<ClothingComponent>(item)
                && !_whitelist.IsBlacklistPass(box.ClothingReagentBlacklist, item)
                && !HoldsBlacklisted(box, blacklist, item);
+    }
+
+    public bool IsManuallyBlocked(EntityUid item)
+    {
+        if (HasComp<SafetyDepositBlockedComponent>(item))
+            return true;
+
+        if (!TryComp<ContainerManagerComponent>(item, out var manager))
+            return false;
+
+        foreach (var container in _container.GetAllContainers(item, manager))
+        {
+            foreach (var child in container.ContainedEntities)
+            {
+                if (IsManuallyBlocked(child))
+                    return true;
+            }
+        }
+
+        return false;
     }
 
     private bool IsException(SafetyDepositBoxComponent box, EntityUid item)

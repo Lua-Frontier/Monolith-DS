@@ -1,6 +1,10 @@
 - type: latheRecipePack
   id: LuaMMercenaryFMJAmmo
   recipes:
+  - Magazine762x25mmKedrEmpty
+  - Magazine762x25mmKedrFMJ
+  - MagazineSaigaEmpty
+  - MagazineSaigaBuckshot
   - Magazine762x51mmFMJ
   - AmmoBox762x51mmFMJ
   - Magazine762x54mmRFMJ

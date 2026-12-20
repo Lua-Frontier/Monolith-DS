@@ -246,7 +246,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
         NetEntity? target = null;
         if (_state.CurrentState is GameplayStateBase screen)
-            target = GetNetEntity(screen.GetDamageableClickedEntity(mousePos)); // Goob edit
+            target = GetNetEntity(screen.GetDamageableClickedEntity(mousePos, includeCriticalHitboxes: true)); // LuaM
 
         Log.Debug($"Sending shoot request tick {Timing.CurTick} / {Timing.CurTime}");
 
@@ -443,11 +443,16 @@ public sealed partial class GunSystem : SharedGunSystem
         var flashed = new GunMuzzleFlashedEvent(message.Angle);
         RaiseLocalEvent(gunUid, ref flashed);
 
+        // LuaM: the flash already lights itself, a second light on the gun only costs another light pass
+        if (HasComp<PointLightComponent>(ent))
+            return;
+
         if (!TryComp(gunUid, out PointLightComponent? light))
         {
             light = Factory.GetComponent<PointLightComponent>();
             light.NetSyncEnabled = false;
             AddComp(gunUid, light);
+            Lights.SetCastShadows(gunUid, false, light); // LuaM
         }
 
         Lights.SetEnabled(gunUid, true, light);

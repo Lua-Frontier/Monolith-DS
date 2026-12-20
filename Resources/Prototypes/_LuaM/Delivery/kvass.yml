@@ -5,6 +5,7 @@
 
 - type: reagent
   id: LuaMKvass
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-luam-kvass
   parent: BaseSoda
   desc: reagent-desc-luam-kvass

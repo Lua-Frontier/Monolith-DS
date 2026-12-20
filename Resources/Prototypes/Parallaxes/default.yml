@@ -6,9 +6,9 @@
   layers:
     - texture:
         !type:ImageParallaxTextureSource
-        path: "/Textures/Parallaxes/layer1.png"
+        path: "/Textures/_LuaM/Parallaxes/DefaultViolet.png" # LuaM
       slowness: 0.998046875
-      scale: "1, 1"
+      scale: "0.38277512, 0.38277512" # LuaM: preserve original layer dimensions.
     - texture:
         !type:GeneratedParallaxTextureSource
         id: "hq_wizard_stars"
@@ -29,12 +29,14 @@
         id: "hq_wizard_stars_dim_faster"
         configPath: "/Prototypes/Parallaxes/parallax_config_stars_dim-2.toml"
       slowness: 0.984352
+  # LuaM-start
   layersLQ:
     - texture:
-        !type:GeneratedParallaxTextureSource
-        id: ""
-        configPath: "/Prototypes/Parallaxes/parallax_config.toml"
-        slowness: 0.875
+        !type:ImageParallaxTextureSource
+        path: "/Textures/_LuaM/Parallaxes/DefaultViolet.png"
+      slowness: 0.998046875
+      scale: "0.38277512, 0.38277512"
+  # LuaM-end
   layersLQUseHQ: false
 
 # Because hyperspace and the menu need their own.

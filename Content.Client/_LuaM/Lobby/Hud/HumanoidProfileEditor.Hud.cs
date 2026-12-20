@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Client._LuaM.UserInterface.Hud;
 using Content.Client.Stylesheets;
+using Content.Shared.Preferences;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -47,7 +48,7 @@ public sealed partial class HumanoidProfileEditor
         SetHudClass(LobbyHudStyles.Positive, SaveButton);
         SetHudClass(LobbyHudStyles.Danger, ResetButton);
         SetHudClass(LobbyHudStyles.Command, ImportButton, ExportButton, ExportImageButton, OpenImagesButton);
-        SetHudClass(LobbyHudStyles.Button, RandomizeEverythingButton, HeightResetButton, VoicePlayButton);
+        SetHudClass(LobbyHudStyles.Button, RandomizeEverythingButton, HeightResetButton, RandomAppearanceButton, VoicePlayButton);
 
         NameEdit.AddStyleClass(LobbyHudStyles.Input);
         AgeEdit.AddStyleClass(LobbyHudStyles.Input);
@@ -86,10 +87,22 @@ public sealed partial class HumanoidProfileEditor
         footerParent.AddChild(FileMenu);
         FileMenu.SetPositionInParent(ProfileHighlight.GetPositionInParent());
         HeightResetButton.OnPressed += _ => ResetWidth();
+        RandomAppearanceButton.OnPressed += _ => RandomizeAppearance();
         WidthSlider.AddStyleClass(LobbyHudStyles.SliderClass);
 
         TabContainer.OnTabChanged += _ => UpdatePreviewVisibility();
         UpdatePreviewVisibility();
+    }
+
+    private void RandomizeAppearance()
+    {
+        if (Profile == null)
+            return;
+
+        var profile = HumanoidCharacterProfile.RandomWithSpecies(Profile.Species).WithBankBalance(Profile.BankBalance);
+        SetProfile(profile, CharacterSlot);
+        ClampSizeToSpecies();
+        SetDirty();
     }
 
     private static Control SoonButton()

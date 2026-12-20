@@ -138,6 +138,7 @@ character-setup-gui-file-menu = Импорт, экспорт и изображе
 character-setup-gui-close = Закрыть и вернуться в лобби
 humanoid-profile-editor-section-colors = Цвета
 humanoid-profile-editor-size-reset = Вернуть обычный размер
+humanoid-profile-editor-random-appearance = Случайная внешность
 humanoid-profile-editor-height-short = РОСТ
 humanoid-profile-editor-width-short = ШИРИНА
 humanoid-profile-editor-name-random-tooltip = Случайное имя

@@ -106,7 +106,7 @@
   id: CrateEngineeringElectricalSupplies
   parent: CrateElectrical
   name: electrical supplies crate
-  description: NT is not responsible for any workplace infighting relating to the insulated gloves included within these crates.
+  description: An old NanoTrasen disclaimer waives responsibility for workplace disputes over the insulated gloves included in these crates. # LuaM
   components:
   - type: StorageFill
     contents:

@@ -43,7 +43,15 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         if (component.ProjectileSpent)
             return null;
 
-        var otherName = ToPrettyString(target);
+        // LuaM-start
+        var limitedPenetration = component.PenetrateMobs || component.PenetrateMaxThickness != null;
+        if (limitedPenetration && (target == component.PiercedStructure ||
+                                   target == component.FirstPiercedMob ||
+                                   target == component.SecondPiercedMob))
+            return null;
+
+        var isMob = limitedPenetration && HasComp<MobStateComponent>(target);
+        // LuaM-end
         // Get damage required for destructible before base applies damage
         var damageRequired = FixedPoint2.Zero;
         if (TryComp<DamageableComponent>(target, out var damageableComponent))
@@ -74,7 +82,9 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         }
 
         // LuaM-start
-        if (component.PenetrateMobs && HasComp<MobStateComponent>(target)
+        if (limitedPenetration && (isMob ? component.SecondPiercedMob != null : component.PiercedStructure != null))
+            component.ProjectileSpent = true;
+        else if (component.PenetrateMobs && isMob
             || component.PenetrateMaxThickness is { } maxThickness && CanPassThrough(target, maxThickness))
             damageRequired = FixedPoint2.Min(damageRequired, modifiedDamage.GetTotal());
         // LuaM-end
@@ -119,6 +129,20 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         {
             component.ProjectileSpent = true;
         }
+
+        // LuaM-start
+        if (limitedPenetration && !component.ProjectileSpent)
+        {
+            if (!isMob)
+                component.PiercedStructure = target;
+            else if (component.FirstPiercedMob == null)
+                component.FirstPiercedMob = target;
+            else
+                component.SecondPiercedMob = target;
+
+            component.Damage *= 0.5f;
+        }
+        // LuaM-end
 
         // Mono
         if (component.ProjectileSpent)

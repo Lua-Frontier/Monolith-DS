@@ -313,3 +313,6 @@ Resources/MapImages
 # Link Files
 *.lnk
 
+
+# LuaM: local Codex files
+/.codex/

@@ -5,6 +5,12 @@
   suffix: Stazisium
   parent: MedkitCombat
   components:
+  # LuaM-start
+  - type: Tag
+    tags:
+    - Medkit
+    - SafetyDepositBlacklist
+  # LuaM-end
   - type: StorageFill
     contents:
       - id: StasiziumAutoInjector

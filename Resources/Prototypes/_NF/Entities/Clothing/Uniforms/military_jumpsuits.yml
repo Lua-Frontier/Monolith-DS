@@ -651,7 +651,7 @@
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitMilitaryContractor
   name: contractor jumpsuit
-  description: A sturdy jumpsuit, commonly issued to NT contractors.
+  description: A sturdy jumpsuit, once issued to NT contractors. # LuaM
   suffix: Military
   components:
   - type: Sprite
@@ -694,7 +694,7 @@
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitMilitaryContractorTac
   name: contractor jumpsuit
-  description: A sturdy jumpsuit, commonly issued to NT contractors.
+  description: A sturdy jumpsuit, once issued to NT contractors. # LuaM
   suffix: Military, Tac
   components:
   - type: Sprite

@@ -54,7 +54,7 @@
   parent: ClothingOuterHardsuitBaseNoPlateholder
   id: ClothingOuterHardsuitDragon
   name: ashen dragon hardsuit
-  description: The hide of a space dragon over a chitinous hardsuit, with its heart still beating inside. On command the heart closes the wounds of the wearer. There is no room for armor plates.
+  description: The hide of a space dragon over a chitinous hardsuit, with its heart still beating inside. The shell can fully absorb one bullet every 3 seconds. On command the heart injects ichor into the wearer. There is no room for armor plates.
   components:
   - type: Sprite
     sprite: _LuaM/Clothing/OuterClothing/Hardsuits/dragon.rsi
@@ -81,9 +81,12 @@
   - type: ClothingSpeedModifier
     walkModifier: 0.85
     sprintModifier: 1.0
+  - type: BulletAbsorb
+    cooldown: 3
+    readyPopup: null
   - type: RegenerationClothing
-    totalHealing: 50
-    duration: 5
+    reagent: Ichor
+    amount: 17
   - type: ActionGrant
     actions:
     - ActionActivateDragonRegeneration
@@ -106,11 +109,11 @@
 - type: entity
   id: ActionActivateDragonRegeneration
   name: Dragon Regeneration
-  description: The dragon heart of the suit heals 50 brute and burn damage over 5 seconds. It needs 2 minutes to recover.
+  description: The dragon heart injects 17 units of ichor into the wearer. It takes one minute to recharge.
   categories: [ HideSpawnMenu ]
   components:
   - type: InstantAction
-    useDelay: 120
+    useDelay: 60
     icon: { sprite: _LuaM/Objects/Misc/dragon_heart.rsi, state: heart-on }
     itemIconStyle: NoItem
     event: !type:ActivateClothingRegenerationEvent

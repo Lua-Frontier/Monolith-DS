@@ -278,7 +278,7 @@
   parent:
   - BallisticArtilleryBase # LuaM: BallisticArtilleryUnanchorable > BallisticArtilleryBase, its RequiresGrid deleted the gun once dragged off the grid
   - BallisticArtilleryTier5HP
-  description: A heavy artillery gun of syndicate origin, the leviathan is tyrannic testiment of Syndicate ingenuity, designed to send a message. Able to crack NanoTrasen battleships, and small fighters in a single shell. Loads with a similar mechanism as the anaconda handgun.
+  description: A heavy artillery gun of syndicate origin, the leviathan is tyrannic testiment of Syndicate ingenuity, designed to send a message. Able to crack old NanoTrasen battleships, and small fighters in a single shell. Loads with a similar mechanism as the anaconda handgun. # LuaM
   components:
   # LuaM-start: contextual guidebook route.
   - type: GuideHelp

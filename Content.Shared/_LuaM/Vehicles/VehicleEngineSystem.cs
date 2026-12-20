@@ -49,16 +49,18 @@ public sealed partial class VehicleEngineSystem : EntitySystem
                 continue;
 
             var seat = engine.ExitSeat;
-            engine.Exiting = null;
-            engine.ExitSeat = null;
-            Dirty(uid, engine);
+            ClearExit((uid, engine)); // LuaM
 
             if (!TryComp<BuckleComponent>(exiting, out var buckle) || buckle.BuckledTo != uid)
                 continue;
 
             if (seat == null)
             {
-                _buckle.Unbuckle((exiting, buckle), null);
+                // LuaM-start
+                // Пока глушили двигатель, выход мог перекрыться. Дадим водителю отъехать.
+                if (!_buckle.TryUnbuckle((exiting, buckle), null, false))
+                    TryStart(uid);
+                // LuaM-end
                 continue;
             }
 
@@ -79,14 +81,32 @@ public sealed partial class VehicleEngineSystem : EntitySystem
         if (!engine.EngineOn)
             return false;
 
-        Stop((vehicle, engine));
-        engine.Exiting = driver;
-        engine.ExitSeat = seat;
-        engine.ExitAt = _timing.CurTime + engine.ExitDelay;
-        Dirty(vehicle, engine);
-        _popup.PopupClient(Loc.GetString("luam-vehicle-engine-stopping"), vehicle, driver);
+        BeginExit((vehicle, engine), driver, seat); // LuaM
         return true;
     }
+
+    // LuaM-start
+    private void BeginExit(Entity<VehicleEngineComponent> ent, EntityUid driver, int? seat)
+    {
+        if (_net.IsClient)
+            return;
+
+        Stop(ent);
+        ent.Comp.Exiting = driver;
+        ent.Comp.ExitSeat = seat;
+        ent.Comp.ExitAt = _timing.CurTime + ent.Comp.ExitDelay;
+        Dirty(ent);
+        _popup.PopupEntity(Loc.GetString("luam-vehicle-engine-stopping"), ent, driver);
+    }
+
+    private void ClearExit(Entity<VehicleEngineComponent> ent)
+    {
+        ent.Comp.Exiting = null;
+        ent.Comp.ExitSeat = null;
+        ent.Comp.ExitAt = default;
+        Dirty(ent);
+    }
+    // LuaM-end
 
     public bool CanDrive(VehicleEngineComponent engine)
     {
@@ -107,11 +127,7 @@ public sealed partial class VehicleEngineSystem : EntitySystem
         }
 
         if (ent.Comp.Exiting == args.Occupant)
-        {
-            ent.Comp.Exiting = null;
-            ent.Comp.ExitSeat = null;
-            Dirty(ent);
-        }
+            ClearExit(ent); // LuaM
 
         Stop(ent);
     }
@@ -149,11 +165,7 @@ public sealed partial class VehicleEngineSystem : EntitySystem
             return;
 
         args.Cancelled = true;
-        Stop(ent);
-        ent.Comp.Exiting = occupant;
-        ent.Comp.ExitAt = _timing.CurTime + ent.Comp.ExitDelay;
-        Dirty(ent);
-        _popup.PopupClient(Loc.GetString("luam-vehicle-engine-stopping"), ent, occupant);
+        BeginExit(ent, occupant, null); // LuaM
     }
 
     // -- Уже работающий мотор повторно не заводим, иначе звук запуска ляжет поверх гула
@@ -175,7 +187,7 @@ public sealed partial class VehicleEngineSystem : EntitySystem
 
     private void Start(Entity<VehicleEngineComponent> ent, EntityUid driver)
     {
-        if (_net.IsClient || ent.Comp.EngineOn)
+        if (_net.IsClient || ent.Comp.EngineOn || ent.Comp.Exiting != null) // LuaM
             return;
 
         var attempt = new VehicleEngineStartAttemptEvent(driver);
@@ -184,9 +196,8 @@ public sealed partial class VehicleEngineSystem : EntitySystem
             return;
 
         ent.Comp.EngineOn = true;
-        ent.Comp.Exiting = null;
         ent.Comp.ReadyAt = _timing.CurTime + ent.Comp.StartDelay;
-        ent.Comp.StartStream = _audio.PlayPvs(ent.Comp.StartSound, ent)?.Entity;
+        ent.Comp.StartStream = _audio.PlayPvs(ent.Comp.StartSound, ent, ent.Comp.EngineParams(ent.Comp.StartSound))?.Entity; // LuaM
         Dirty(ent);
     }
 
@@ -202,6 +213,6 @@ public sealed partial class VehicleEngineSystem : EntitySystem
             return;
 
         ent.Comp.StartStream = _audio.Stop(ent.Comp.StartStream);
-        _audio.PlayPvs(ent.Comp.StopSound, ent);
+        _audio.PlayPvs(ent.Comp.StopSound, ent, ent.Comp.EngineParams(ent.Comp.StopSound)); // LuaM
     }
 }

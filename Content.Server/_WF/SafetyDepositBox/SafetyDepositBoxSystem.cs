@@ -9,6 +9,7 @@ using Content.Server.Hands.Systems;
 using Content.Server.Popups;
 using Content.Server.Preferences.Managers;
 using Content.Server._NF.Bank;
+using Content.Shared._LuaM.SafetyDepositBox; // LuaM
 using Content.Shared._NF.Bank.Components;
 using Content.Shared._WF.SafetyDepositBox.BUI;
 using Content.Shared._WF.SafetyDepositBox.Components;
@@ -41,6 +42,7 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private IServerDbManager _dbManager = default!;
+    [Dependency] private SafetyDepositRulesSystem _depositRules = default!; // LuaM
     [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private ItemSlotsSystem _itemSlots = default!;
     [Dependency] private SharedLabelSystem _label = default!; // Wicce: LabelSystem -> SharedLabelSystem
@@ -331,6 +333,18 @@ public sealed partial class SafetyDepositBoxSystem : EntitySystem
             PlayDenySound(uid, component);
             return;
         }
+
+        // LuaM-start
+        foreach (var item in storageComp.Container.ContainedEntities)
+        {
+            if (!_depositRules.IsManuallyBlocked(item))
+                continue;
+
+            ConsolePopup(player, Loc.GetString("safety-deposit-popup-blocked-item", ("item", item)));
+            PlayDenySound(uid, component);
+            return;
+        }
+        // LuaM-end
 
         DepositBoxAsync(uid, component, player, boxEntity.Value, boxComp, storageComp);
     }

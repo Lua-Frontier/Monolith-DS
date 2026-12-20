@@ -2,6 +2,7 @@
 
 - type: reagent
   id: BZ
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-bz
   desc: reagent-desc-bz
   physicalDesc: reagent-physical-desc-gaseous
@@ -67,6 +68,9 @@
             Poison: 1.5
       - !type:GenericStatusEffect
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: BZ
           min: 0.3
@@ -155,6 +159,7 @@
 
 - type: reagent
   id: Healium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-healium
   desc: reagent-desc-healium
   physicalDesc: reagent-physical-desc-gaseous
@@ -209,6 +214,9 @@
           Brute: -15
       - !type:PopupMessage
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Healium
           min: 4
@@ -221,6 +229,9 @@
         probability: 0.01
       - !type:GenericStatusEffect
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Healium
           min: 8
@@ -231,6 +242,9 @@
       - !type:Drunk
         boozePower: 45
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Healium
           min: 4
@@ -261,6 +275,7 @@
 
 - type: reagent
   id: Nitrium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-nitrium
   desc: reagent-desc-nitrium
   physicalDesc: reagent-physical-desc-gaseous
@@ -299,6 +314,9 @@
         amount: 2.5
       - !type:GenericStatusEffect
         conditions:
+        - !type:OrganType # LuaM
+          type: Hydrakin
+          shouldHave: false
         - !type:ReagentThreshold
           reagent: Nitrium
           min: 8
@@ -323,6 +341,7 @@
 
 - type: reagent
   id: Pluoxium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-pluoxium
   desc: reagent-desc-pluoxium
   physicalDesc: reagent-physical-desc-gaseous

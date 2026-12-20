@@ -6,4 +6,4 @@ ent-SpaceVillainArcadeFilled = { ent-SpaceVillainArcade }
     .suffix = Заполненный
     .desc = { ent-SpaceVillainArcade.desc }
 ent-BlockGameArcade = аркада NT-блоки
-    .desc = Игровой автомат со странно знакомой игрой.
+    .desc = Игровой автомат со странно знакомой игрой. Когда-то такие стояли в комнатах отдыха на станциях NanoTrasen.

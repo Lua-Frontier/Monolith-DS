@@ -99,6 +99,7 @@ public sealed partial class MapScreen : BoxContainer
         InitializeMapTarget(); // LuaM
         InitializeMapSearch(); // LuaM
         InitializeRadarMenu(); // LuaM
+        InitializeMapTargetBlock(); // LuaM
 
         OnVisibilityChanged += OnVisChange;
 
@@ -108,6 +109,7 @@ public sealed partial class MapScreen : BoxContainer
 //        _ftlStyle = new StyleBoxFlat(Color.LimeGreen); // Commented by Lua
 //        FTLBar.ForegroundStyleBoxOverride = _ftlStyle; // Commented by Lua
         InitializeLuaMap(); // Lua
+        InitializeMapNavigator(); // LuaM
 
         // Just pass it on up.
         MapRadar.RequestFTL += (coords, angle) =>
@@ -326,6 +328,7 @@ public sealed partial class MapScreen : BoxContainer
     private void ClearMapObjects()
     {
         _mapObjectControls.Clear();
+        ClearMapNavigatorRows(); // LuaM
         HyperspaceDestinations.RemoveAllChildren();
         _pendingMapObjects.Clear();
         _mapObjects.Clear();
@@ -548,6 +551,14 @@ public sealed partial class MapScreen : BoxContainer
         var coordinates = _shuttles.GetMapCoordinates(mapObject);
         MapRadar.SelectMapObject(mapObject); // LuaM: full size label for the picked object
 
+        // LuaM-start: a grid row selects the object for the target block, the crosshair button centres the map
+        if (mapObject is GridMapObject grid && coordinates.MapId == MapRadar.ViewingMap)
+        {
+            MapRadar.SelectInfo(grid.Entity, mapObject.Name, GetMapObjectKind(mapObject), GetMapObjectColor(mapObject));
+            return;
+        }
+        // LuaM-end
+
         // If it's our map then scroll, otherwise just set position there.
         MapRadar.SetMap(coordinates.MapId, coordinates.Position, recentering: true);
     }
@@ -632,6 +643,8 @@ public sealed partial class MapScreen : BoxContainer
         var gridContainer = CreateMapObjectRow(mapObj);
         _mapObjectControls.Add(gridContainer, GetMapObjectSortKey(mapObj));
         gridContents.AddChild(gridContainer);
+        if (_mapCategory >= 0 || _mapSearch.Length > 0) // LuaM
+            ApplyMapSearch();
 // Lua-end
 
         if (gridContents.ChildCount > 1)
@@ -669,6 +682,7 @@ public sealed partial class MapScreen : BoxContainer
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+        UpdateMapTargetBlock(); // LuaM
 
         var curTime = _timing.CurTime;
 
@@ -688,6 +702,7 @@ public sealed partial class MapScreen : BoxContainer
 //        }
 // LuaM-commented-end
         UpdateMapAutoRefresh(curTime); // LuaM
+        UpdateMapNavigator(curTime); // LuaM
 
         var progress = _ftlTime.ProgressAt(curTime);
         FTLBar.SetProgress(float.IsFinite(progress) ? progress : 1); // Lua

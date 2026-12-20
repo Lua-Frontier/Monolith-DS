@@ -79,12 +79,14 @@
     - map: ["computerLayerKeyboard"]
       sprite: _NF/Structures/Machines/computer_tabletop.rsi
       state: generic_keyboard_tabletop
+    # LuaM-start
     - map: ["computerLayerScreen"]
-      sprite: _NF/Structures/Machines/computers.rsi
-      state: shipyard_pdv # Mono
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_shipyard
     - map: ["computerLayerKeys"]
-      sprite: _NF/Structures/Machines/computers.rsi
-      state: telesci_key # Mono
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_keys
+    # LuaM-end
 
 - type: entity
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerShipyardExpedition]

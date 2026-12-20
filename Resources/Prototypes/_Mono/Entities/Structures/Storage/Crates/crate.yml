@@ -43,7 +43,7 @@
   parent: [CrateGenericSteel, BaseFactionGearOtherFactionT1]
   id: CrateNanotrasen
   name: wayward crate
-  description: A white and blue crate embossed with the letters "NT". Ominous.
+  description: A white and blue crate once owned by the now-defunct NanoTrasen corporation. The letters "NT" are still visible. # LuaM
   components:
   - type: Icon
     sprite: _Mono/Structures/Storage/Crates/nanotrasen.rsi

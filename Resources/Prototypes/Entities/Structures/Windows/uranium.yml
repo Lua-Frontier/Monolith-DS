@@ -53,7 +53,7 @@
     scalingType: Linear
     scalingPower: 0.0005
   - type: StaticPrice
-    price: 80 # Frontier: 200<80 - TODO: material value rework
+    price: 80 # Frontier: 200<80
   - type: RadiationBlocker
     resistance: 3
   - type: ShipRepairable
@@ -113,7 +113,7 @@
     minPressureDelta: 12500
     scalingType: Threshold
   - type: StaticPrice
-    price: 40 # Frontier: 100<40 - TODO: material value rework
+    price: 40 # Frontier: 100<40
   - type: RadiationBlocker
     resistance: 1.5
 

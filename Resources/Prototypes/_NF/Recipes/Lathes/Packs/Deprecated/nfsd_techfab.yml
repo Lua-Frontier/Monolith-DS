@@ -1,5 +1,4 @@
 # The TSFMC techfab made into packs.
-# TODO: Reorganize these into common packs.
 
 - type: latheRecipePack
   id: NFNfsdTechfabDeprecatedStatic
@@ -37,7 +36,6 @@
 #      - WeaponFlareGunSecurity
   - WeaponLaserCarbinePractice
   - Zipties
-  - ThrusterNfsdMachineCircuitboard
   - SmallThrusterMachineCircuitboard
   - GyroscopeNfsdMachineCircuitboard
   - SmallGyroscopeNfsdMachineCircuitboard

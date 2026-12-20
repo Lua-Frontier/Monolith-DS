@@ -79,12 +79,13 @@
 
                 <!-- Nav controls -->
                 <controls:PanelContainer StyleClasses="LuaMConsoleSection" VerticalExpand="True" HorizontalExpand="False">
+                <controls:ScrollContainer HScrollEnabled="False" VScrollEnabled="True" VerticalExpand="True" MinWidth="300"> <!-- LuaM: scrolls only with the sections unfolded -->
                 <!-- LuaM -->
                 <controls:BoxContainer Name="RightDisplayNav"
                       VerticalAlignment="Stretch"
                       HorizontalAlignment="Right"
                       VerticalExpand="True"
-                      MinWidth="292"
+                      MinWidth="280"
                       MaxWidth="292"
                       Margin="4"
                       SeparationOverride="4"
@@ -163,34 +164,35 @@
                     </controls:GridContainer>
                     </controls:BoxContainer>
                     </controls:PanelContainer>
-                    <controls:PanelContainer StyleClasses="LuaMConsoleHeader">
-                        <controls:Label Text="{controls:Loc 'shuttle-console-nav-settings'}"
-                               StyleClasses="LuaMConsoleHeaderLabel"
-                               HorizontalAlignment="Center"/>
-                    </controls:PanelContainer>
-                    <!-- LuaM: IFF and D.IFF side by side with short labels, like the gunnery console -->
-                    <controls:BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="4">
-                        <controls:Button Name="IFFToggle"
-                                Text="{controls:Loc 'shuttle-console-iff-toggle-short'}"
-                                TextAlign="Center"
-                                HorizontalExpand="True"
-                                StyleClasses="LuaMConsoleToggle"
-                                ToggleMode="True"/>
-                        <!-- Mono -->
-                        <controls:Button Name="IFFDetailedToggle"
-                                 Text="{controls:Loc 'shuttle-console-iff-detailed-short'}"
-                                 TextAlign="Center"
-                                 HorizontalExpand="True"
-                                 StyleClasses="LuaMConsoleToggle"
-                                 ToggleMode="True"/>
+                    <!-- LuaM-start: right column variant B: the selected target, one autopilot block, the marker, folding sections -->
+                    <ui:ContactTargetBlock Name="NavTargetBlock" Caption="{controls:Loc 'shuttle-console-target-header'}" EmptyText="{controls:Loc 'shuttle-console-target-none'}"/>
+                    <ui:ConsoleFold Foldable="False" Title="{controls:Loc 'shuttle-console-autopilot-header'}">
+                    <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+                    <controls:BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="3">
+                        <controls:Button Name="AutopilotSourceTarget"
+                                         Text="{controls:Loc 'shuttle-console-autopilot-source-target'}"
+                                         ToolTip="{controls:Loc 'shuttle-console-autopilot-source-target-description'}"
+                                         TextAlign="Center"
+                                         ToggleMode="True"
+                                         HorizontalExpand="True"
+                                         StyleClasses="LuaMConsoleToggle"/>
+                        <controls:Button Name="AutopilotSourceMarker"
+                                         Text="{controls:Loc 'shuttle-console-autopilot-source-marker'}"
+                                         ToolTip="{controls:Loc 'shuttle-console-autopilot-source-marker-description'}"
+                                         TextAlign="Center"
+                                         ToggleMode="True"
+                                         HorizontalExpand="True"
+                                         StyleClasses="LuaMConsoleToggle"/>
+                        <controls:Button Name="AutopilotSourceObject"
+                                         Visible="False"
+                                         Text="{controls:Loc 'shuttle-console-autopilot-source-object'}"
+                                         ToolTip="{controls:Loc 'shuttle-console-autopilot-source-object-description'}"
+                                         TextAlign="Center"
+                                         ToggleMode="True"
+                                         HorizontalExpand="True"
+                                         StyleClasses="LuaMConsoleToggle"/>
                     </controls:BoxContainer>
-                    <controls:Button Name="DockToggle"
-                            Text="{controls:Loc 'shuttle-console-dock-toggle'}"
-                            TextAlign="Center"
-                            StyleClasses="LuaMConsoleToggle"
-                            ToggleMode="True"/>
-                    <!-- WOLFGATE(Planets): enter/leave planet orbit, which needs no FTL drive (xmlns:wg above). -->
-                    <wg:WGOrbitButton Name="WgOrbitButton"/>
+                    <!-- LuaM-end -->
                     <!-- Frontier - Inertia dampener controls-->
                     <controls:BoxContainer Name="DampenerModeButtons"
                                   Orientation="Horizontal"
@@ -219,10 +221,28 @@
                                          StyleClasses="LuaMConsoleButton LuaMLampBlue"/> <!-- LuaM -->
                     </controls:BoxContainer>
                     <!-- End Frontier - Inertia dampener controls-->
+                    <!-- LuaM-start -->
+                    <controls:BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="3">
+                        <controls:Button Name="AutopilotStart"
+                                         Text="{controls:Loc 'shuttle-console-autopilot-start'}"
+                                         TextAlign="Center"
+                                         ToggleMode="True"
+                                         HorizontalExpand="True"
+                                         StyleClasses="LuaMConsoleButton LuaMLampGreen"/>
+                        <controls:Button Name="AutopilotStop"
+                                         Text="{controls:Loc 'shuttle-console-autopilot-stop'}"
+                                         ToolTip="{controls:Loc 'shuttle-console-autopilot-stop-description'}"
+                                         TextAlign="Center"
+                                         HorizontalExpand="True"
+                                         StyleClasses="LuaMConsoleThin"/>
+                    </controls:BoxContainer>
+                    </controls:BoxContainer>
+                    </ui:ConsoleFold>
+                    <!-- LuaM-end -->
 
                     <!-- Frontier - settable target -->
+                    <ui:ConsoleFold Foldable="False" Title="{controls:Loc 'shuttle-console-target'}"> <!-- LuaM: a kit panel -->
                     <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="TargetCoordsBox" SeparationOverride="3">
-                        <controls:Label Text="{controls:Loc 'shuttle-console-target'}" StyleClasses="LuaMConsoleCaption"/>
                         <controls:BoxContainer Orientation="Horizontal"
                                                HorizontalExpand="True"
                                                SeparationOverride="3">
@@ -244,69 +264,79 @@
                                             StyleClasses="LuaMConsoleToggle"/>
                             <!-- LuaM-end -->
                         </controls:BoxContainer>
-                        <!-- LuaM-start: autopilot to the marker and removing it -->
-                        <controls:BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="3">
-                            <controls:Button Name="TargetAutopilot"
-                                            Text="{controls:Loc 'shuttle-console-autopilot-button'}"
-                                            ToolTip="{controls:Loc 'shuttle-console-target-autopilot-description'}"
-                                            TextAlign="Center"
-                                            HorizontalExpand="True"
-                                            StyleClasses="LuaMConsoleButton LuaMLampGreen"/>
-                            <controls:Button Name="TargetClear"
-                                            Text="{controls:Loc 'shuttle-console-clear-target'}"
-                                            ToolTip="{controls:Loc 'shuttle-console-clear-target-description'}"
-                                            TextAlign="Center"
-                                            HorizontalExpand="True"
-                                            StyleClasses="LuaMConsoleThin"/>
-                        </controls:BoxContainer>
-                        <!-- LuaM-end -->
+                        <!-- LuaM: the autopilot to the marker moved into the autopilot block -->
+                        <controls:Button Name="TargetClear"
+                                        Text="{controls:Loc 'shuttle-console-clear-target'}"
+                                        ToolTip="{controls:Loc 'shuttle-console-clear-target-description'}"
+                                        TextAlign="Center"
+                                        HorizontalExpand="True"
+                                        StyleClasses="LuaMConsoleThin"/>
                     </controls:BoxContainer>
+                    </ui:ConsoleFold>
                     <!-- End Frontier - settable target -->
 
-                    <!-- Frontier - IFF search -->
-                    <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="IffSearchBox" SeparationOverride="3">
-                        <controls:Label Text="{controls:Loc 'shuttle-console-iff-search'}" StyleClasses="LuaMConsoleCaption"/>
-                        <controls:LineEdit Name="IffSearchCriteria" Access="Public" HorizontalExpand="True" StyleClasses="LuaMConsoleInput"/>
-                    </controls:BoxContainer>
-                    <!-- End Frontier - IFF search -->
-
-                    <!-- Frontier - Maximum IFF Distance -->
-                    <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="MaximumIFFDistanceBox">
-                        <controls:Label Text="{controls:Loc 'shuttle-console-maximum-iff-distance'}" StyleClasses="LuaMConsoleCaption"/>
-                        <controls:SliderIntInput Name="MaximumIFFDistanceValue"
-                                                 Access="Public"
-                                                 MinValue="0"
-                                                 MaxValue="30000"
-                                                 Value="3000"
-                                                 HorizontalExpand="True"/>
-                    </controls:BoxContainer>
-                    <!-- End Frontier - Maximum IFF Distance -->
-
-                    <!-- Frontier - Maximum Shuttle Speed -->
-                    <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="MaximumShuttleSpeedBox" SeparationOverride="3">
-                        <controls:Label Text="{controls:Loc 'shuttle-console-maximum-speed'}" StyleClasses="LuaMConsoleCaption"/>
-                        <controls:LineEdit Name="MaximumShuttleSpeedValue"
-                                           Access="Public"
-                                           HorizontalExpand="True"
-                                           StyleClasses="LuaMConsoleInput"/>
-                    </controls:BoxContainer>
-                    <!-- End Frontier - Maximum Shuttle Speed -->
-
-                    <!-- Network Port Buttons -->
-                    <!-- LuaM: plain 4x2 grid filling the panel, buttons go 1 3 5 7 / 2 4 6 8 like before -->
-                    <controls:PanelContainer StyleClasses="LuaMConsoleInset" HorizontalExpand="True" Margin="0 2 0 0">
-                        <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True">
-                            <controls:PanelContainer StyleClasses="LuaMConsoleHeader">
-                                <controls:Label Text="{controls:Loc 'shuttle-console-network-ports'}"
-                                       StyleClasses="LuaMConsoleHeaderLabel"
-                                       HorizontalAlignment="Center"/>
-                            </controls:PanelContainer>
-                            <controls:GridContainer Columns="4"
-                                                    HorizontalExpand="True"
-                                                    Name="NetworkPortsBox"
-                                                    Margin="4"
-                                                    HSeparationOverride="4"
-                                                    VSeparationOverride="4">
+                    <!-- LuaM-start: folding sections, folded by default -->
+                    <ui:ConsoleFold Name="DisplayFold" FoldKey="nav-display" Title="{controls:Loc 'shuttle-console-fold-display'}">
+                        <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="3">
+                            <controls:BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="3">
+                                <controls:Button Name="IFFToggle"
+                                        Text="{controls:Loc 'shuttle-console-iff-toggle-short'}"
+                                        TextAlign="Center"
+                                        HorizontalExpand="True"
+                                        StyleClasses="LuaMConsoleToggle"
+                                        ToggleMode="True"/>
+                                <controls:Button Name="IFFDetailedToggle"
+                                         Text="{controls:Loc 'shuttle-console-iff-detailed-short'}"
+                                         TextAlign="Center"
+                                         HorizontalExpand="True"
+                                         StyleClasses="LuaMConsoleToggle"
+                                         ToggleMode="True"/>
+                                <controls:Button Name="DockToggle"
+                                        Text="{controls:Loc 'shuttle-console-dock-toggle-ports'}"
+                                        ToolTip="{controls:Loc 'shuttle-console-dock-toggle'}"
+                                        TextAlign="Center"
+                                        HorizontalExpand="True"
+                                        StyleClasses="LuaMConsoleToggle"
+                                        ToggleMode="True"/>
+                            </controls:BoxContainer>
+                            <!-- Frontier - Maximum IFF Distance -->
+                            <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="MaximumIFFDistanceBox">
+                                <controls:Label Text="{controls:Loc 'shuttle-console-maximum-iff-distance'}" StyleClasses="LuaMConsoleCaption"/>
+                                <controls:SliderIntInput Name="MaximumIFFDistanceValue"
+                                                         Access="Public"
+                                                         MinValue="0"
+                                                         MaxValue="30000"
+                                                         Value="3000"
+                                                         HorizontalExpand="True"/>
+                            </controls:BoxContainer>
+                        </controls:BoxContainer>
+                    </ui:ConsoleFold>
+                    <ui:ConsoleFold Name="LimitsFold" FoldKey="nav-limits" Title="{controls:Loc 'shuttle-console-fold-limits'}">
+                        <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="3">
+                            <!-- Frontier - Maximum Shuttle Speed -->
+                            <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="MaximumShuttleSpeedBox" SeparationOverride="3">
+                                <controls:Label Text="{controls:Loc 'shuttle-console-maximum-speed'}" StyleClasses="LuaMConsoleCaption"/>
+                                <controls:LineEdit Name="MaximumShuttleSpeedValue"
+                                                   Access="Public"
+                                                   HorizontalExpand="True"
+                                                   StyleClasses="LuaMConsoleInput"/>
+                            </controls:BoxContainer>
+                            <!-- Frontier - IFF search -->
+                            <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="IffSearchBox" SeparationOverride="3">
+                                <controls:Label Text="{controls:Loc 'shuttle-console-iff-search'}" StyleClasses="LuaMConsoleCaption"/>
+                                <controls:LineEdit Name="IffSearchCriteria" Access="Public" HorizontalExpand="True" StyleClasses="LuaMConsoleInput"/>
+                            </controls:BoxContainer>
+                            <!-- WOLFGATE(Planets): enter/leave planet orbit, which needs no FTL drive (xmlns:wg above). -->
+                            <wg:WGOrbitButton Name="WgOrbitButton"/>
+                        </controls:BoxContainer>
+                    </ui:ConsoleFold>
+                    <ui:ConsoleFold Name="PortsFold" FoldKey="nav-ports" Title="{controls:Loc 'shuttle-console-network-ports'}">
+                        <!-- Network Port Buttons: plain 4x2 grid, buttons go 1 3 5 7 / 2 4 6 8 like before -->
+                        <controls:GridContainer Columns="4"
+                                                HorizontalExpand="True"
+                                                Name="NetworkPortsBox"
+                                                HSeparationOverride="4"
+                                                VSeparationOverride="4">
                             <controls:Button Name="DeviceButton1"
                                              Text="{controls:Loc 'shuttle-console-device-button-1'}"
                                              TextAlign="Center"
@@ -355,11 +385,11 @@
                                              StyleClasses="LuaMConsoleThin"
                                              ToolTip="{controls:Loc 'shuttle-console-network-connect-tooltip'}"
                                              HorizontalExpand="True"/>
-                            </controls:GridContainer>
-                        </controls:BoxContainer>
-                    </controls:PanelContainer>
-                    <!-- End Network Port Buttons -->
+                        </controls:GridContainer>
+                    </ui:ConsoleFold>
+                    <!-- LuaM-end -->
                 </controls:BoxContainer>
+                </controls:ScrollContainer>
                 </controls:PanelContainer>
                 <!-- Lua-end -->
 </controls:BoxContainer>

@@ -4,6 +4,7 @@ using Content.Server.EntityEffects.Effects;
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.Forensics;
 using Content.Server.Popups;
+using Content.Shared._LuaM.Performance; // LuaM
 using Content.Shared.Alert;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -64,7 +65,8 @@ public sealed partial class BloodstreamSystem : EntitySystem
 
     private void OnMapInit(Entity<BloodstreamComponent> ent, ref MapInitEvent args)
     {
-        ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.UpdateInterval;
+        ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.UpdateInterval
+            - TickSpread.Offset(ent, ent.Comp.UpdateInterval); // LuaM: not all on the tick the round started
     }
 
     private void OnUnpaused(Entity<BloodstreamComponent> ent, ref EntityUnpausedEvent args)

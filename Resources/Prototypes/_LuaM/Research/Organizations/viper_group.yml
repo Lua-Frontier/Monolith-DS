@@ -11,8 +11,6 @@
   - WeaponRifleS14
   - WeaponSubMachineGunKedr
   - WeaponShotgunSaiga
-  - Magazine762x25mmKedrFMJ
-  - Magazine762x25mmKedrEmpty
   - Magazine762x25mmKedrPractice
   - Magazine762x25mmKedrIncendiary
   - Magazine762x25mmKedrUranium
@@ -20,8 +18,6 @@
   - Magazine762x25mmKedrHP
   - Magazine762x25mmKedrRIP
   - Magazine762x25mmKedrPlasteelAP
-  - MagazineSaigaEmpty
-  - MagazineSaigaBuckshot
   - MagazineSaigaOOBuckshot
   - MagazineSaigaBeanbag
   - MagazineSaigaSlug

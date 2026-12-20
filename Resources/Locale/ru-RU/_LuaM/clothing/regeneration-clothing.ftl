@@ -1,1 +1,1 @@
-﻿regeneration-clothing-started = Сердце скафандра начинает затягивать ваши раны!
+﻿regeneration-clothing-started = Сердце скафандра вводит вам ихор!

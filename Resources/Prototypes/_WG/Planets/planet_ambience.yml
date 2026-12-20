@@ -3,7 +3,7 @@
 
 - type: wgPlanetAmbience
   id: WGPlanetAmbienceAsclepiu
-  planetType: PlanetAsclepiu
+  planetType: PlanetTypeHabitable # LuaM: Verda
   dayLoops:
   - path: /Audio/_WG/Planets/Worlds/asclepiu/asclepiu_ambience_day_loop_1.ogg
   nightLoops:

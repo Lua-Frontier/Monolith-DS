@@ -72,6 +72,8 @@ public sealed partial class ShuttleMapControl
         if (labelPos.X + labelSize.X > PixelWidth - 4f)
             labelPos.X = markerUi.X - 14f - labelSize.X;
         labelPos.Y = Math.Clamp(labelPos.Y, 4f, MathF.Max(4f, PixelHeight - labelSize.Y - 4f));
+        if (_mapLayout.TryPlace(new UIBox2(markerUi - new Vector2(12f), markerUi + new Vector2(12f)), labelSize, 2f, true, out var placed, out _)) // LuaM: keep clear of the contact labels
+            labelPos = placed.TopLeft;
 
         DrawSoftMapText(handle, label, labelPos, 1f, MapTargetColor.WithAlpha(0.92f), Color.Black.WithAlpha(0.5f));
     }

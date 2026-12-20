@@ -28,6 +28,7 @@
   - type: TimedDespawn
     lifetime: 10
   - type: PointLight
+    castShadows: false # LuaM
     radius: 3.5
     color: orange
     energy: 0.5
@@ -65,7 +66,7 @@
         Structural: 2500
         Blunt: 75
         Heat: 35
-        Pierce: 50
+        Piercing: 50 # LuaM
   - type: Sprite
     sprite: _Mono/Objects/SpaceArtillery/mini_rocket.rsi
     layers:
@@ -79,6 +80,7 @@
   - type: TimedDespawn
     lifetime: 10
   - type: PointLight
+    castShadows: false # LuaM
     radius: 3.5
     color: orange
     energy: 0.5

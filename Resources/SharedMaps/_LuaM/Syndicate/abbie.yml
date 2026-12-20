@@ -7336,7 +7336,7 @@ entities:
     - type: Transform
       parent: 1
       pos: -0.5,-8.5
-- proto: ThrusterLargeRogue
+- proto: ThrusterLarge
   entities:
   - uid: 6
     components:
@@ -7355,7 +7355,7 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: 2.5,-7.5
-- proto: ThrusterRogue
+- proto: Thruster
   entities:
   - uid: 9
     components:

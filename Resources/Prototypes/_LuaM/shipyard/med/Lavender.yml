@@ -2,8 +2,8 @@
   id: Lavender
   parent: BaseVessel
   name: 22T Lavender
-  description: Shuttle for long-range non-combatant operations, Lavender - is one of bestseller-shuttles by many medics!
-  price: 112000
+  description: Shuttle for long-range non-combatant operations, Lavender - is one of bestseller-shuttles by many medics! Armored with 1x Kargil, 2x Dravon
+  price: 122000
   category: Medium
   group: Medical
   shuttlePath: /SharedMaps/_LuaM/Shuttles/Med/Lavender.yml
@@ -24,7 +24,7 @@
       stationProto: StandardFrontierExpeditionVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: '22T Lavender MED{1}'
+          mapNameTemplate: '22T Lavender Paramedic{1}'
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'

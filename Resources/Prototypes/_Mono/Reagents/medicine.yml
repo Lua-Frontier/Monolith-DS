@@ -1,5 +1,6 @@
 - type: reagent
   id: Celoxradine
+  puddleReflectivity: 0.1 # LuaM
   name: reagent-name-celoxradine
   group: Medicine
   desc: reagent-desc-celoxradine
@@ -86,6 +87,7 @@
 
 - type: reagent
   id: Mesotaxinide
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-mesotaxinide
   group: Special
   desc: reagent-desc-mesotaxinide

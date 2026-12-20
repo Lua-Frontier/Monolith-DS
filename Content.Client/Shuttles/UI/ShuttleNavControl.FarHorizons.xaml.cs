@@ -1,8 +1,10 @@
 using System.Numerics;
+using Content.Client._LuaM.StarSystem; // LuaM
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Content.Shared.Shuttles.Components;
 using Robust.Client.Graphics;
+using Robust.Shared.Prototypes; // LuaM
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 
@@ -10,6 +12,17 @@ namespace Content.Client.Shuttles.UI;
 
 public partial class ShuttleNavControl
 {
+    // LuaM-start
+    private StarScopeSprite? _starScopeSprite;
+
+    protected override void ExitedTree()
+    {
+        _starScopeSprite?.Dispose();
+        _starScopeSprite = null;
+        base.ExitedTree();
+    }
+    // LuaM-end
+
     private readonly List<BlipData> _beaconBlips = new();
 
     private void DrawStarSystem(DrawingHandleScreen handle, Matrix3x2 worldToShuttle, Matrix3x2 shuttleToView, EntityUid? mapUid)
@@ -21,10 +34,22 @@ public partial class ShuttleNavControl
         var worldToView = worldToShuttle * shuttleToView;
         var viewScale = MathF.Sqrt((worldToView.M11 * worldToView.M11) + (worldToView.M12 * worldToView.M12));
 
-        var starPos = Vector2.Transform(starSystem.StarSystem.Star.Position, worldToView);
-        var starRadius = Star.NAV_PIXEL_SIZE * starSystem.StarSystem.Star.Radius * viewScale;
+        var centre = StarScopeSprite.DisplayCentre(EntManager, mapUid, starSystem.StarSystem.Star.Position); // LuaM
+        var starPos = Vector2.Transform(centre, worldToView);
+        var starRadius = Star.NAV_PIXEL_SIZE * starSystem.StarSystem.Star.VisualRadius * viewScale; // LuaM
 
-        handle.DrawCircle(starPos, starRadius, starSystem.StarSystem.Star.Color.WithAlpha(0.15f)); // LuaM: 0.5 > 0.15
+        // LuaM-start: the stellar body stays below planets, grids and contacts.
+        // Match the bright Proteus band to Vela's visible disk on the mass scanner only.
+        // Accounts for the shared 1.65x scale and the faint outer dust beyond the band.
+        if (starSystem.StarSystem.Star.Shader == "ProteusStar" && starSystem.StarSystem.AsteroidBelt != null)
+            starRadius *= 3.2f;
+        else if (starSystem.StarSystem.Star.Shader == "SupernovaStar")
+            starRadius *= 2f;
+
+        _starScopeSprite ??= new StarScopeSprite(IoCManager.Resolve<IPrototypeManager>());
+        _starScopeSprite.Draw(handle, starSystem.StarSystem, starPos, starRadius,
+            MathF.Atan2(worldToView.M12, worldToView.M11), new UIBox2(Vector2.Zero, PixelSize));
+        // LuaM-end
 
         // WOLFGATE(PlanetScan): worlds draw as their own planet sprite, at a size that reads as a world.
         if (WgDrawScopePlanets(handle, starSystem.StarSystem, worldToView, mapUid)) return;
@@ -63,7 +88,12 @@ public partial class ShuttleNavControl
 
             var color = _shuttles.GetIFFColor(uid, self: false, iff);
             var worldPos = _transform.GetWorldPosition(uid);
-            var uiPosition = Vector2.Transform(worldPos, worldToView) / UIScale;
+            // LuaM-start: project the star label with the sprite, retaining the actual beacon coordinates.
+            var isStar = EntManager.GetComponent<MetaDataComponent>(uid).EntityPrototype?.ID == Star.STAR_ENTITY;
+            var displayPos = isStar ? StarScopeSprite.DisplayCentre(EntManager, mapUid, worldPos) : worldPos;
+            var anchor = Vector2.Transform(displayPos, worldToView);
+            var uiPosition = anchor / UIScale;
+            // LuaM-end
 
             var uiXOffset = uiPosition.X - uiXCentre;
             var uiYOffset = uiPosition.Y - uiYCentre;
@@ -88,7 +118,8 @@ public partial class ShuttleNavControl
 // LuaM-start: beacons are scope contacts, the label goes through the shared layout
             var distance = Vector2.Distance(worldPos, mapPos.Position);
             var beaconName = label.Split('\n')[0];
-            var beacon = AddScopeContact(Vector2.Transform(worldPos, worldToView), distance, beaconName, color, color, ScopeKind.Station, ScopeMarker.Beacon);
+            var beacon = AddScopeContact(anchor, distance, beaconName, color, color, ScopeKind.Station,
+                isStar && ShowIFF ? ScopeMarker.Star : ScopeMarker.Beacon);
             beacon.Coords = worldPos;
             beacon.ShowLabel = ShowIFF;
             if (!ShowIFF)

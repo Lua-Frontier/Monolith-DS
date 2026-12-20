@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "courier icon by c_quarian (discord)",
+  "copyright": "courier icon by c_quarian (discord) TSF colonel eagle by LuaM.",
   "size": {
     "x": 8,
     "y": 8
@@ -9,6 +9,9 @@
   "states": [
     {
       "name": "courier"
+    },
+    {
+      "name": "tsf_colonel"
     }
   ]
 }

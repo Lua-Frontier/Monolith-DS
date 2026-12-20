@@ -19,6 +19,7 @@ namespace Content.Server._CE.ZLevels.Core;
 
 public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
 {
+    [Dependency] private Robust.Shared.Profiling.ProfManager _ceProfile = default!; // LuaM
     [Dependency] private MapSystem _map = default!;
     [Dependency] private IConfigurationManager _luamCfg = default!; // LuaM
     [Dependency] private Content.Server.Atmos.EntitySystems.AtmosphereSystem _luamAtmos = default!; // LuaM
@@ -141,18 +142,25 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
 
     public override void Update(float frameTime)
     {
-        base.Update(frameTime);
+        using (_ceProfile.Group("CEZ bodies")) // LuaM
+            base.Update(frameTime);
 
-        UpdateGridGravity(frameTime);
+        using (_ceProfile.Group("CEZ gravity")) // LuaM
+            UpdateGridGravity(frameTime);
         // LuaM-start
         if (_luamGridNetworks)
         {
-            UpdateGroundFriction();
-            UpdateWallCollision();
-            LuaMUpdateGapCollision(frameTime);
+            using (_ceProfile.Group("CEZ friction")) // LuaM
+                UpdateGroundFriction();
+            using (_ceProfile.Group("CEZ walls")) // LuaM
+                UpdateWallCollision();
+            using (_ceProfile.Group("CEZ gaps")) // LuaM
+                LuaMUpdateGapCollision(frameTime);
         }
         // LuaM-end
-        UpdateView(frameTime);
-        CleanupOrphanedTransitMaps();
+        using (_ceProfile.Group("CEZ view")) // LuaM
+            UpdateView(frameTime);
+        using (_ceProfile.Group("CEZ cleanup")) // LuaM
+            CleanupOrphanedTransitMaps();
     }
 }

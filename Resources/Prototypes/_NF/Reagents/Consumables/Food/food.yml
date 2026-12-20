@@ -1,5 +1,6 @@
 ﻿- type: reagent
   id: Flavorol #something magical a chef adds to a dish to make it better tm. Again, not doing a super in depth simulator just adding this to some of the higher end cooked meals to make it 'worth it' to seek out a chef.
+  puddleReflectivity: 0.1 # LuaM
   name: reagent-name-flavorol
   group: Foods
   desc: reagent-desc-flavorol
@@ -34,6 +35,7 @@
 
 - type: reagent
   id: Raisins
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-raisins
   group: Foods
   desc: reagent-desc-raisins

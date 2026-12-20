@@ -14,7 +14,6 @@
                 <ui:OptionDropDown Name="DropDownLightingQuality" Title="{Loc 'ui-options-lighting-label'}" />
                 <CheckBox Name="ViewportLowResCheckBox" Text="{Loc 'ui-options-vp-low-res'}" />
                 <CheckBox Name="ParallaxLowQualityCheckBox" Text="{Loc 'ui-options-parallax-low-quality'}" />
-                <CheckBox Name="AmbientOcclusionCheckBox" Text="{Loc 'ui-options-ambient-occlusion'}" />
                 <!-- Far Horizons start -->
                 <CheckBox Name="RenderStarSystemCheckBox" Text="{Loc 'ui-options-render-star-system'}" />
                 <!-- Far Horizons end -->
@@ -35,6 +34,9 @@
                 <CheckBox Name="GlowStreaksCheckBox"
                           Text="{Loc 'ui-options-luam-glow-streaks'}"
                           ToolTip="{Loc 'ui-options-luam-glow-streaks-tooltip'}" />
+                <CheckBox Name="ItemGlowCheckBox"
+                          Text="{Loc 'ui-options-luam-item-glow'}"
+                          ToolTip="{Loc 'ui-options-luam-item-glow-tooltip'}" />
                 <CheckBox Name="HeatHazeCheckBox"
                           Text="{Loc 'ui-options-luam-heat-haze'}"
                           ToolTip="{Loc 'ui-options-luam-heat-haze-tooltip'}" />
@@ -56,9 +58,16 @@
                 <CheckBox Name="DustMotesCheckBox"
                           Text="{Loc 'ui-options-luam-dust-motes'}"
                           ToolTip="{Loc 'ui-options-luam-dust-motes-tooltip'}" />
+                <CheckBox Name="PuddleReflectionsCheckBox"
+                          Text="{Loc 'ui-options-luam-puddle-reflections'}"
+                          ToolTip="{Loc 'ui-options-luam-puddle-reflections-tooltip'}" />
                 <CheckBox Name="EntityShadowsCheckBox"
                           Text="{Loc 'ui-options-luam-entity-shadows'}"
                           ToolTip="{Loc 'ui-options-luam-entity-shadows-tooltip'}" />
+                <CheckBox Name="AmbientOcclusionCheckBox" Text="{Loc 'ui-options-ambient-occlusion'}" />
+                <CheckBox Name="ContactShadowsCheckBox"
+                          Text="{Loc 'ui-options-luam-contact-shadows'}"
+                          ToolTip="{Loc 'ui-options-luam-contact-shadows-tooltip'}" />
                 <CheckBox Name="BloodEffectsCheckBox"
                           Text="{Loc 'ui-options-luam-blood-effects'}"
                           ToolTip="{Loc 'ui-options-luam-blood-effects-tooltip'}" />
@@ -77,9 +86,16 @@
                 <!-- LuaM-end -->
 
                 <!-- Interface -->
-                <Label Text="{Loc 'ui-options-interface-label'}" StyleClasses="LabelKeyText"/>
-                <!-- LuaM: client HUD layout editor -->
-                <Button Name="HudLayoutButton" Text="{Loc 'hud-layout-open'}" HorizontalAlignment="Left" />
+                <!-- LuaM-start -->
+                <BoxContainer Orientation="Horizontal" SeparationOverride="16">
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+                        <Label Text="{Loc 'ui-options-interface-label'}" StyleClasses="LabelKeyText"/>
+                        <Button Name="HudLayoutButton" Text="{Loc 'hud-layout-open'}" HorizontalAlignment="Left" />
+                    </BoxContainer>
+                    <ui:OptionDropDown Name="DropDownMedicalHud" Title="{Loc 'ui-options-medical-hud'}"
+                                       Stacked="True" MinWidth="190" />
+                </BoxContainer>
+                <!-- LuaM-end -->
                 <!-- LuaM-start: UI scale as a slider, OptionDropDown DropDownUIScale > slider + auto checkbox -->
                 <ui:OptionSlider Name="UIScaleSlider" Title="{Loc 'ui-options-scale-label'}" />
                 <CheckBox Name="UIScaleAutoCheckBox" />

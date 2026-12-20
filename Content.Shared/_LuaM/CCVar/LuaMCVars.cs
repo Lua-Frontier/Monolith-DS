@@ -5,6 +5,17 @@ namespace Content.Shared._LuaM.CCVar;
 [CVarDefs]
 public sealed class LuaMCVars
 {
+    // LuaM: account IDs sharing this client installation.
+    public static readonly CVarDef<string> TraitWarningOptOut =
+        CVarDef.Create("luam.trait_warning_opt_out", string.Empty, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<int> MedicalHudStyle =
+        CVarDef.Create("luam.medical_hud_style", 0, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    // LuaM: local testing of repeated zone placement.
+    public static readonly CVarDef<bool> NoFlyCooldown =
+        CVarDef.Create("luam.no_fly_cooldown", true, CVar.SERVER | CVar.REPLICATED);
+
     public const float DefaultScreenAnnouncementX = 0.5f;
     public const float DefaultScreenAnnouncementY = 0.024074074f;
     public const float DefaultLocationAnnouncementX = 0.5f;
@@ -98,8 +109,17 @@ public sealed class LuaMCVars
     public static readonly CVarDef<bool> DustMotes =
         CVarDef.Create("luam.dust_motes", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
+    public static readonly CVarDef<bool> PuddleReflections =
+        CVarDef.Create("luam.puddle_reflections", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+
     public static readonly CVarDef<bool> EntityShadows =
         CVarDef.Create("luam.entity_shadows", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> ContactShadows =
+        CVarDef.Create("luam.contact_shadows", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> ItemGlow =
+        CVarDef.Create("luam.item_glow", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
     public static readonly CVarDef<bool> BloodEffects =
         CVarDef.Create("luam.blood_effects", true, CVar.ARCHIVE | CVar.CLIENTONLY);

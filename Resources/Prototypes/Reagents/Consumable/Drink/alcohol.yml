@@ -27,6 +27,7 @@
 
 - type: reagent
   id: Ale
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-ale
   parent: BaseAlcohol
   desc: reagent-desc-ale
@@ -44,6 +45,7 @@
 
 - type: reagent
   id: Beer
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-beer
   parent: BaseAlcohol
   desc: reagent-desc-beer
@@ -151,6 +153,7 @@
 
 - type: reagent
   id: Ethanol
+  puddleReflectivity: 1 # LuaM
   name: reagent-name-ethanol
   parent: BaseAlcohol
   desc: reagent-desc-ethanol
@@ -232,6 +235,7 @@
 
 - type: reagent
   id: Gin
+  puddleReflectivity: 1 # LuaM
   name: reagent-name-gin
   parent: BaseAlcohol
   desc: reagent-desc-gin
@@ -256,6 +260,7 @@
 
 - type: reagent
   id: CoffeeLiqueur
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-coffeeliqueur
   parent: BaseAlcohol
   desc: reagent-desc-coffeeliqueur
@@ -405,6 +410,7 @@
 
 - type: reagent
   id: Vodka
+  puddleReflectivity: 1 # LuaM
   name: reagent-name-vodka
   parent: BaseAlcohol
   desc: reagent-desc-vodka
@@ -455,6 +461,7 @@
 
 - type: reagent
   id: Wine
+  puddleReflectivity: 0.65 # LuaM
   name: reagent-name-wine
   parent: BaseAlcohol
   desc: reagent-desc-wine
@@ -660,6 +667,7 @@
 
 - type: reagent
   id: BananaHonk
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-banana-honk
   parent: BaseAlcohol
   desc: reagent-desc-banana-honk
@@ -675,6 +683,7 @@
 
 - type: reagent
   id: Barefoot
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-barefoot
   parent: BaseAlcohol
   desc: reagent-desc-barefoot
@@ -737,6 +746,7 @@
 
 - type: reagent
   id: BloodyMary
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-bloody-mary
   parent: BaseAlcohol
   desc: reagent-desc-bloody-mary
@@ -752,6 +762,7 @@
 
 - type: reagent
   id:  Booger
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-booger
   parent: BaseAlcohol
   desc: reagent-desc-booger
@@ -854,6 +865,7 @@
 
 - type: reagent
   id: DemonsBlood
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-demons-blood
   parent: BaseAlcohol
   desc: reagent-desc-demons-blood
@@ -1049,6 +1061,7 @@
 
 - type: reagent
   id: Grog
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-grog
   parent: BaseAlcohol
   desc: reagent-desc-grog
@@ -1088,6 +1101,7 @@
 
 - type: reagent
   id: IcedBeer
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-iced-beer
   parent: BaseAlcohol
   desc: reagent-desc-iced-beer
@@ -1104,6 +1118,7 @@
 
 - type: reagent
   id: IrishSlammer
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-irish-slammer
   parent: BaseAlcohol
   desc: reagent-desc-irish-slammer
@@ -1127,6 +1142,7 @@
 
 - type: reagent
   id: IrishCream
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-irish-cream
   parent: BaseAlcohol
   desc: reagent-desc-irish-cream
@@ -1150,6 +1166,7 @@
 
 - type: reagent
   id: IrishCoffee
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-irish-coffee
   parent: BaseAlcohol
   desc: reagent-desc-irish-coffee
@@ -1411,6 +1428,7 @@
 
 - type: reagent
   id: RedMead
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-red-mead
   parent: BaseAlcohol
   desc: reagent-desc-red-mead
@@ -1427,6 +1445,7 @@
 
 - type: reagent
   id: PinaColada
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-pina-colada
   parent: BaseAlcohol
   desc: reagent-desc-pina-colada
@@ -1573,6 +1592,7 @@
 
 - type: reagent
   id: SyndicateBomb
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-syndicate-bomb
   parent: BaseAlcohol
   desc: reagent-desc-syndicate-bomb
@@ -1764,6 +1784,7 @@
 
 - type: reagent
   id: WhiteGilgamesh
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-white-gilgamesh
   parent: BaseDrink
   desc: reagent-desc-white-gilgamesh
@@ -1782,6 +1803,7 @@
 
 - type: reagent
   id: WhiteRussian
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-white-russian
   parent: BaseAlcohol
   desc: reagent-desc-white-russian
@@ -1836,6 +1858,7 @@
 
 - type: reagent
   id: XenoBasher
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-xeno-basher
   parent: BaseAlcohol
   desc: reagent-desc-xeno-basher
@@ -2016,6 +2039,7 @@
 
 - type: reagent
   id: AlienBrainHemorrhage
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-alien-brain-hemorrhage
   parent: BaseAlcohol
   desc: reagent-desc-alien-brain-hemorrhage
@@ -2279,6 +2303,7 @@
 
 - type: reagent
   id: Mayojito
+  puddleReflectivity: 0.25 # LuaM
   name: reagent-name-mayojito
   parent: BaseAlcohol
   desc: reagent-desc-mayojito
@@ -2357,6 +2382,7 @@
 
 - type: reagent
   id: EspressoMartini
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-espresso-martini
   parent: BaseAlcohol
   desc: reagent-desc-espresso-martini
@@ -2468,7 +2494,7 @@
         factor: 3
       - !type:AdjustReagent
         reagent: Ethanol
-        amount: 0.45 # TODO: Figure out why setting this to 0 means this does more damage... WHAT BUG IS THIS?!!
+        amount: 0.45
     Alcohol:
       effects:
       - !type:Drunk
@@ -2482,7 +2508,7 @@
           shouldHave: false
         damage:
           types:
-            Poison: 2 # TODO: Figure out poison amount. Ethanol does 1, this does 2 but also metabolises almost 3 to 4 times as fast as ethanol. This would be more Liver damage when that time arrives.
+            Poison: 2
       - !type:HealthChange
         conditions:
         - !type:ReagentThreshold
@@ -2491,9 +2517,9 @@
           type: Dwarf
         damage:
           types:
-            Poison: 0.4 # TODO: Might increase this, even though it's just double of ethanol from 0.2 to 0.4
+            Poison: 0.4
       - !type:ChemVomit
-        probability: 0.1 #TODO: Tweak vomit probability, maybe make this more violent and poisonous but the body aggressively purges it...
+        probability: 0.1
         conditions:
         - !type:ReagentThreshold
           reagent: BacchusBlessing

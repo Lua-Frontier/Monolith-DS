@@ -22,6 +22,7 @@ public sealed partial class ShuttleConsoleTargetSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ShuttleConsoleSystem _console = default!;
+    [Dependency] private ShuttleRadarMenuSystem _radarMenu = default!;
 
     /// <summary>
     /// How close the autopilot destination must be to the marker to count as flying to it.
@@ -35,6 +36,7 @@ public sealed partial class ShuttleConsoleTargetSystem : EntitySystem
         Subs.BuiEvents<ShuttleConsoleComponent>(ShuttleConsoleUiKey.Key, subs =>
         {
             subs.Event<ShuttleConsoleClearTargetMessage>(OnClearTarget);
+            subs.Event<ShuttleConsoleStopAutopilotMessage>(OnStopAutopilot);
         });
     }
 
@@ -55,6 +57,15 @@ public sealed partial class ShuttleConsoleTargetSystem : EntitySystem
         }
 
         _console.RefreshShuttleConsoles(grid);
+    }
+
+    private void OnStopAutopilot(EntityUid uid, ShuttleConsoleComponent component, ShuttleConsoleStopAutopilotMessage args)
+    {
+        _radarMenu.StopFollowing(uid);
+        StopAutopilot((uid, component));
+
+        if (Transform(uid).GridUid is { } grid)
+            _console.RefreshShuttleConsoles(grid);
     }
 
     private bool IsAutopilotFlyingToMarker(Entity<ShuttleConsoleComponent> console, RadarConsoleComponent radarConsole)

@@ -11,7 +11,7 @@ public sealed partial class NanotrasenNameGenerator : StationNameGenerator
     /// </summary>
     [DataField("prefixCreator")] public string PrefixCreator = default!;
 
-    private string Prefix => "NT";
+    private string Prefix => "SS"; // LuaM
     private string[] SuffixCodes => new []{ "" }; // MONO - custom ship designations
 
     public override string FormatName(string input)

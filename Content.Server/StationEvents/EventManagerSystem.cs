@@ -102,9 +102,7 @@ public sealed partial class EventManagerSystem : EntitySystem
 
         var selectedEvents = _entityTable.GetSpawns(limitedEventsTable);
 
-        if (selectedEvents.Any() != true) // This is here so if you fuck up the table it wont die.
-            return false;
-
+        // LuaM: GetSpawns is lazy. Enumerate once so the table is only rolled once.
         foreach (var eventid in selectedEvents)
         {
             if (!_prototype.TryIndex(eventid, out var eventproto))
@@ -128,10 +126,7 @@ public sealed partial class EventManagerSystem : EntitySystem
             limitedEvents.Add(eventproto, stationEvent);
         }
 
-        if (!limitedEvents.Any())
-            return false;
-
-        return true;
+        return limitedEvents.Count != 0; // LuaM
     }
 
     /// <summary>

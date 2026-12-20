@@ -10,6 +10,7 @@
     sprite: _Goobstation/Clothing/Eyes/Hud/chrono.rsi
   - type: Tag
     tags:
+    - SafetyDepositBlacklist # LuaM
     - PetWearable
     
 - type: entity
@@ -20,4 +21,5 @@
   - type: Unremoveable
   - type: Tag
     tags:
+    - SafetyDepositBlacklist # LuaM
     - PetWearable

@@ -1,0 +1,12 @@
+spray-painter-tab-vehicle = Vehicles
+spray-painter-vehicle-title = Body color
+spray-painter-vehicle-invalid = Enter six hex digits, e.g. #8245D8.
+spray-painter-vehicle-brightness = Brightness
+spray-painter-vehicle-coupe = Coupe
+spray-painter-vehicle-select = Select color
+spray-painter-vehicle-clear = Clear
+spray-painter-vehicle-selected = Selected color { $hex }
+spray-painter-vehicle-none = No color selected
+spray-painter-vehicle-help = Select a color and use the spray painter on the vehicle.
+spray-painter-vehicle-unset = Select a color in the Vehicles tab.
+spray-painter-vehicle-same = The vehicle is already this color.

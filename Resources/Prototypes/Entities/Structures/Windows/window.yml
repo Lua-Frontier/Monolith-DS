@@ -132,7 +132,7 @@
     node: tintedWindow
   - type: Occluder
   - type: StaticPrice
-    price: 35 # Frontier: 70<35 - TODO: material rebalance
+    price: 35 # Frontier: 70<35
   - type: ToggleableOccluder # Goob
     toggleSound: # LuaM
       path: /Audio/_LuaM/Effects/tintedwindowswitch.ogg

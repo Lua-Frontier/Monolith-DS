@@ -35,7 +35,6 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     private static readonly EntProtoId TurretVisual = "LuaMVehicleTurretVisual";
     private const float TurretVisualCatchUp = 1.5f;
     private const float TurretVisualSnapDegrees = 45f;
-    private const float TurretFadedAlpha = 0.6f;
     private const float HoverDelay = 0.15f;
     private const float HoverSearchRange = 5f;
 
@@ -44,7 +43,11 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     private readonly HashSet<EntityUid> _hovered = new();
 
     // -- Пассажиров прячем под непрозрачным кузовом и сдвигаем их спрайты к сиденьям текущего ракурса
-    private readonly Dictionary<EntityUid, Vector2> _shifted = new();
+    // LuaM-start
+    private readonly record struct RiderPose(Vector2 Offset, Angle Rotation, bool NoRotation,
+        bool OverrideDirection, Direction Direction);
+    private readonly Dictionary<EntityUid, RiderPose> _shifted = new();
+    // LuaM-end
     private readonly HashSet<EntityUid> _hidden = new();
     private readonly HashSet<EntityUid> _seen = new();
     private readonly List<EntityUid> _restore = new();
@@ -53,6 +56,13 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     {
         public EntityUid? Interior;
         public EntityUid? Overlay;
+        // LuaM-start
+        public bool HeadlightsEnabled;
+        public bool HasHeadlights;
+        public bool HasTailLights;
+        public float TailLightAlpha;
+        public float WindowProgress;
+        // LuaM-end
         public EntityUid? Turret;
         public float Fade;
         public float HoverTime;
@@ -68,6 +78,10 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 
         UpdatesAfter.Add(typeof(TransformSystem));
 
+        // LuaM-start
+        SubscribeLocalEvent<VehiclePaintComponent, ComponentStartup>(OnPaintStartup);
+        SubscribeLocalEvent<VehiclePaintComponent, AfterAutoHandleStateEvent>(OnPaintChanged);
+        // LuaM-end
         SubscribeLocalEvent<VehicleInteriorComponent, ComponentStartup>(OnInteriorStartup);
         SubscribeLocalEvent<VehicleInteriorComponent, ComponentShutdown>(OnInteriorShutdown);
         SubscribeLocalEvent<VehicleRiderVisualsComponent, ComponentStartup>(OnRiderStartup);
@@ -76,15 +90,46 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         SubscribeLocalEvent<HardpointSlotsComponent, ComponentStartup>(OnHardpointsStartup);
     }
 
+    // LuaM-start
+    private void OnPaintStartup(Entity<VehiclePaintComponent> ent, ref ComponentStartup args) => ApplyPaint(ent);
+
+    private void OnPaintChanged(Entity<VehiclePaintComponent> ent, ref AfterAutoHandleStateEvent args) => ApplyPaint(ent);
+
+    private void ApplyPaint(Entity<VehiclePaintComponent> ent)
+    {
+        if (!TryComp<SpriteComponent>(ent, out var sprite))
+            return;
+
+        Tint(ent.Comp.Layers, ent.Comp.Tint);
+        Tint(ent.Comp.AccentLayers, Color.InterpolateBetween(Color.White, ent.Comp.Tint, 0.75f));
+
+        void Tint(string[] layers, Color color)
+        {
+            foreach (var key in layers)
+            {
+                if (_sprite.TryGetLayer((ent.Owner, sprite), key, out var layer, true))
+                    _sprite.LayerSetColor(layer, color.WithAlpha(layer.Color.A));
+            }
+        }
+    }
+    // LuaM-end
+
     private void OnInteriorStartup(Entity<VehicleInteriorComponent> ent, ref ComponentStartup args)
     {
         var state = new VisualState();
         _states[ent] = state;
 
+        // LuaM-start
+        FindLights(ent, state);
+        // LuaM-end
+
         var coords = new EntityCoordinates(ent, Vector2.Zero);
         var interior = Spawn(InteriorVisual, coords);
         if (TryComp<SpriteComponent>(interior, out var interiorSprite))
         {
+            if (TryComp<SpriteComponent>(ent, out var hull))
+                _sprite.SetScale((interior, interiorSprite), hull.Scale);
+
             _sprite.LayerSetRsi((interior, interiorSprite), 0, new ResPath(ent.Comp.Sprite), ent.Comp.State);
             _sprite.SetVisible((interior, interiorSprite), false);
         }
@@ -118,8 +163,14 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         _riderStates[ent] = state;
         var coords = new EntityCoordinates(ent, Vector2.Zero);
 
+        // LuaM-start
         if (ent.Comp.OverlayVisual is { } overlayProto)
-            state.Overlay = Spawn(overlayProto, coords);
+        {
+            var overlay = Spawn(overlayProto, coords);
+            state.Overlay = overlay;
+            FindLights(overlay, state);
+        }
+        // LuaM-end
 
         if (ent.Comp.InteriorVisual is { } interiorProto)
         {
@@ -197,16 +248,22 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
             if (!_states.TryGetValue(uid, out var state))
                 continue;
 
-            var shown = UpdateFade(uid, sprite, state, interior.FadeRate, interior.FadedAlpha, frameTime);
+            // LuaM-start
+            UpdateLights(uid, uid, state);
+            if (TryComp<VehicleWindowsComponent>(uid, out var windows))
+                UpdateWindows(uid, sprite, state, windows.Open, frameTime);
+
+            var shown = UpdateFade(uid, sprite, state, interior.FadeRate, interior.FadedAlpha, frameTime, interior.FadeLayers);
+            // LuaM-end
 
             var (worldPos, worldRot) = _transform.GetWorldPositionRotation(xform);
             var hullDir = VehicleTurretSystem.GetSpriteDirection(worldRot + eyeRot, SpriteComponent.DirectionBias);
 
             if (state.Turret is { } turretEnt)
-                UpdateTurret(uid, xform, worldRot, state, turretEnt, hullDir, MathHelper.Lerp(1f, TurretFadedAlpha, state.Fade), frameTime);
+                UpdateTurret(uid, xform, worldRot, state, turretEnt, hullDir, frameTime); // LuaM
 
             if (TryComp<StrapComponent>(uid, out var strap) && strap.BuckledEntities.Count > 0)
-                UpdateOccupants(interior, strap, shown, worldPos, GetImageRotation(sprite, worldRot, hullDir, eyeRot), hullDir, eyeRot);
+                UpdateOccupants(interior, strap, shown, worldPos, sprite.Scale, GetImageRotation(sprite, worldRot, hullDir, eyeRot), hullDir, eyeRot);
         }
 
         UpdateRiders(eyeRot, frameTime);
@@ -214,7 +271,8 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     }
 
     // -- Пока машина поворачивается, её силуэт пробегает под курсором: короткие касания не должны мигать прозрачностью
-    private bool UpdateFade(EntityUid uid, SpriteComponent sprite, VisualState state, float fadeRate, float fadedAlpha, float frameTime)
+    private bool UpdateFade(EntityUid uid, SpriteComponent sprite, VisualState state, float fadeRate,
+        float fadedAlpha, float frameTime, string[]? fadeLayers = null) // LuaM
     {
         if (_hovered.Contains(uid))
         {
@@ -227,13 +285,30 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         }
 
         var target = state.HoverTime >= HoverDelay ? 1f : 0f;
+        var previousFade = state.Fade; // LuaM
         state.Fade = target > state.Fade
             ? MathF.Min(target, state.Fade + fadeRate * frameTime)
             : MathF.Max(target, state.Fade - fadeRate * frameTime);
 
         var hullAlpha = MathHelper.Lerp(1f, fadedAlpha, state.Fade);
-        if (!MathHelper.CloseTo(sprite.Color.A, hullAlpha))
+        // LuaM-start
+        if (fadeLayers is { Length: > 0 })
+        {
+            // Слои кузова и колёс остаются непрозрачными, в том числе во время движения.
+            if (previousFade != state.Fade)
+            {
+                foreach (var key in fadeLayers)
+                {
+                    if (_sprite.TryGetLayer((uid, sprite), key, out var layer, true))
+                        _sprite.LayerSetColor(layer, layer.Color.WithAlpha(hullAlpha));
+                }
+            }
+        }
+        else if (!MathHelper.CloseTo(sprite.Color.A, hullAlpha))
+        {
             _sprite.SetColor((uid, sprite), sprite.Color.WithAlpha(hullAlpha));
+        }
+        // LuaM-end
 
         if (state.Overlay is { } overlay && TryComp<SpriteComponent>(overlay, out var overlaySprite) &&
             !MathHelper.CloseTo(overlaySprite.Color.A, hullAlpha))
@@ -241,8 +316,8 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
             _sprite.SetColor((overlay, overlaySprite), overlaySprite.Color.WithAlpha(hullAlpha));
         }
 
-        // -- Интерьер совпадает с силуэтом кузова, поэтому сразу непрозрачный под ним: иначе при наведении мелькает пустой пол
-        var shown = state.Fade > 0f;
+        // LuaM — при открытых окнах салон и экипаж видны через проёмы. Крыша бледнеет только при наведении.
+        var shown = state.Fade > 0f || MathF.Round(state.WindowProgress) > 0f;
         if (state.Interior is { } interiorEnt && TryComp<SpriteComponent>(interiorEnt, out var interiorSprite) &&
             interiorSprite.Visible != shown)
         {
@@ -251,6 +326,16 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         }
 
         return shown;
+    }
+
+    private void UpdateWindows(EntityUid uid, SpriteComponent sprite, VisualState state, bool open, float frameTime)
+    {
+        const int steps = 4;
+        var previous = (int) MathF.Round(state.WindowProgress);
+        state.WindowProgress = Math.Clamp(state.WindowProgress + (open ? 1f : -1f) * frameTime * 10f, 0f, steps);
+        var current = (int) MathF.Round(state.WindowProgress);
+        if (previous != current && _sprite.LayerMapTryGet((uid, sprite), "windows", out var layer, false))
+            _sprite.LayerSetRsiState((uid, sprite), layer, $"window_{current}");
     }
 
     private static Angle GetImageRotation(SpriteComponent sprite, Angle worldRot, Direction hullDir, Angle eyeRot)
@@ -263,6 +348,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         StrapComponent strap,
         bool shown,
         Vector2 hullPos,
+        Vector2 hullScale,
         Angle imageRot,
         Direction hullDir,
         Angle eyeRot)
@@ -276,21 +362,14 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 
             _seen.Add(occupant);
 
-            if (!shown)
-            {
-                if (_hidden.Add(occupant))
-                    _sprite.SetVisible((occupant, sprite), false);
-            }
-            else if (_hidden.Remove(occupant))
-            {
-                _sprite.SetVisible((occupant, sprite), true);
-            }
-
-            ShiftToSeat(occupant, sprite, seats, hullPos, imageRot, eyeRot);
+            SetOccupantVisible(occupant, sprite, shown); // LuaM
+            ShiftToSeat(occupant, sprite, seats, hullPos, hullScale, imageRot, hullDir, eyeRot); // LuaM
         }
     }
 
-    private void ShiftToSeat(EntityUid occupant, SpriteComponent sprite, List<Vector2>? seats, Vector2 hullPos, Angle imageRot, Angle eyeRot)
+    // LuaM-start
+    private void ShiftToSeat(EntityUid occupant, SpriteComponent sprite, List<Vector2>? seats, Vector2 hullPos,
+        Vector2 hullScale, Angle imageRot, Direction hullDir, Angle eyeRot)
     {
         if (seats == null ||
             !TryComp<VehicleOccupantComponent>(occupant, out var seat) ||
@@ -301,17 +380,67 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 
         if (!_shifted.TryGetValue(occupant, out var original))
         {
-            original = sprite.Offset;
+            original = new RiderPose(sprite.Offset, sprite.Rotation, sprite.NoRotation,
+                sprite.EnableDirectionOverride, sprite.DirectionOverride);
             _shifted[occupant] = original;
         }
 
-        var target = hullPos + imageRot.RotateVec(seats[seat.Seat] / VehicleTurretSystem.PixelsPerMeter);
-        var (occupantPos, occupantRot) = _transform.GetWorldPositionRotation(occupant);
-        var spriteRot = sprite.NoRotation ? -eyeRot : occupantRot;
-        var offset = original + (-spriteRot).RotateVec(target - occupantPos);
-        if (!sprite.Offset.EqualsApprox(offset, 0.001))
+        // Берём тот же кадр RSI, что у корпуса. Доворачиваем его на остаточный угол
+        // вокруг центра сиденья, включая исходное смещение спрайта персонажа.
+        sprite.NoRotation = true;
+        sprite.EnableDirectionOverride = true;
+        sprite.DirectionOverride = hullDir;
+        var tilt = (imageRot + eyeRot).Reduced();
+        var target = hullPos + imageRot.RotateVec(seats[seat.Seat] * hullScale / VehicleTurretSystem.PixelsPerMeter + original.Offset);
+        var offset = eyeRot.RotateVec(target - _transform.GetWorldPosition(occupant));
+        if (!sprite.Offset.EqualsApprox(offset, 0.0001))
             _sprite.SetOffset((occupant, sprite), offset);
+        if (!sprite.Rotation.EqualsApprox(tilt + original.Rotation))
+            _sprite.SetRotation((occupant, sprite), tilt + original.Rotation);
     }
+    // LuaM-end
+
+    // LuaM-start
+    private void FindLights(EntityUid visual, VisualState state)
+    {
+        if (!TryComp<SpriteComponent>(visual, out var sprite))
+            return;
+
+        state.HasHeadlights = _sprite.LayerMapTryGet((visual, sprite), "headlights", out _, false);
+        state.HasTailLights = _sprite.LayerMapTryGet((visual, sprite), "taillights", out _, false);
+    }
+
+    private void UpdateLights(EntityUid vehicle, EntityUid visual, VisualState state)
+    {
+        if (!state.HasHeadlights && !state.HasTailLights)
+            return;
+
+        const float runningAlpha = 0.36f;
+        var enabled = TryComp<VehicleSpotlightComponent>(vehicle, out var light) && light.Enabled;
+        var braking = state.HasTailLights && TryComp<GridVehicleMoverComponent>(vehicle, out var mover) &&
+                      !mover.Floating && (mover.Braking || mover.Handbrake);
+        var tailAlpha = braking ? 1f : (enabled && state.HasTailLights ? runningAlpha : 0f);
+        if (state.HeadlightsEnabled == enabled && state.TailLightAlpha == tailAlpha)
+            return;
+
+        if (!TryComp<SpriteComponent>(visual, out var sprite))
+            return;
+
+        if (state.HasHeadlights && state.HeadlightsEnabled != enabled &&
+            _sprite.TryGetLayer((visual, sprite), "headlights", out var lamps, false))
+            _sprite.LayerSetVisible(lamps, enabled);
+
+        if (state.TailLightAlpha != tailAlpha &&
+            _sprite.TryGetLayer((visual, sprite), "taillights", out var rear, false))
+        {
+            _sprite.LayerSetColor(rear, rear.Color.WithAlpha(tailAlpha));
+            _sprite.LayerSetVisible(rear, tailAlpha > 0f);
+        }
+
+        state.HeadlightsEnabled = enabled;
+        state.TailLightAlpha = tailAlpha;
+    }
+    // LuaM-end
 
     private void UpdateRiders(Angle eyeRot, float frameTime)
     {
@@ -326,6 +455,11 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 
             if (_riderStates.TryGetValue(uid, out var state))
             {
+                // LuaM-start
+                if (state.Overlay is { } overlay)
+                    UpdateLights(uid, overlay, state);
+                // LuaM-end
+
                 if (state.Interior is { } interiorEnt)
                 {
                     UpdateFade(uid, sprite, state, riders.FadeRate, riders.FadedAlpha, frameTime);
@@ -334,7 +468,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
                 }
 
                 if (state.Turret is { } turretEnt)
-                    UpdateTurret(uid, xform, worldRot, state, turretEnt, hullDir, MathHelper.Lerp(1f, TurretFadedAlpha, state.Fade), frameTime);
+                    UpdateTurret(uid, xform, worldRot, state, turretEnt, hullDir, frameTime); // LuaM
             }
 
             if (!TryComp<StrapComponent>(uid, out var strap) || strap.BuckledEntities.Count == 0)
@@ -348,10 +482,27 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
                     continue;
 
                 _seen.Add(occupant);
-                ShiftToSeat(occupant, occupantSprite, seats, worldPos, imageRot, eyeRot);
+                SetOccupantVisible(occupant, occupantSprite, true); // LuaM
+                ShiftToSeat(occupant, occupantSprite, seats, worldPos, sprite.Scale, imageRot, hullDir, eyeRot); // LuaM
             }
         }
     }
+
+    // LuaM-start
+    private void SetOccupantVisible(EntityUid occupant, SpriteComponent sprite, bool visible)
+    {
+        if (visible)
+        {
+            if (_hidden.Remove(occupant))
+                _sprite.SetVisible((occupant, sprite), true);
+        }
+        else if (sprite.Visible)
+        {
+            _hidden.Add(occupant);
+            _sprite.SetVisible((occupant, sprite), false);
+        }
+    }
+    // LuaM-end
 
     private void RestoreUnseen()
     {
@@ -380,7 +531,15 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         {
             _shifted.Remove(occupant, out var original);
             if (TryComp<SpriteComponent>(occupant, out var sprite))
-                _sprite.SetOffset((occupant, sprite), original);
+            {
+                // LuaM-start
+                sprite.NoRotation = original.NoRotation;
+                sprite.EnableDirectionOverride = original.OverrideDirection;
+                sprite.DirectionOverride = original.Direction;
+                _sprite.SetRotation((occupant, sprite), original.Rotation);
+                _sprite.SetOffset((occupant, sprite), original.Offset);
+                // LuaM-end
+            }
         }
 
         _seen.Clear();
@@ -444,7 +603,6 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         VisualState state,
         EntityUid turretEnt,
         Direction hullDir,
-        float alpha,
         float frameTime)
     {
         if (!TryComp<VehicleTurretComponent>(vehicle, out var turret) ||
@@ -499,6 +657,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         if (!xform.LocalRotation.EqualsApprox(localRotation))
             _transform.SetLocalRotationNoLerp(turretEnt, localRotation, xform);
 
+        var alpha = MathHelper.Lerp(1f, Math.Clamp(turret.FadedAlpha, 0f, 1f), state.Fade); // LuaM
         if (!MathHelper.CloseTo(sprite.Color.A, alpha))
             _sprite.SetColor((turretEnt, sprite), sprite.Color.WithAlpha(alpha));
     }

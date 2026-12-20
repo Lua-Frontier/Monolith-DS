@@ -21,7 +21,12 @@
   components:
   - type: Sprite
     sprite: _LuaM/Objects/Misc/module.rsi
-    state: bluespace_electronics
+    # LuaM-start
+    layers:
+    - state: bluespace_electronics
+    - state: electronics-unlit
+      shader: unshaded
+    # LuaM-end
   - type: Tag
     tags:
     - CrateBluespaceElectronics

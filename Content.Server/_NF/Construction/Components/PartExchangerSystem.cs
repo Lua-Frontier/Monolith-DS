@@ -24,6 +24,7 @@ namespace Content.Server._NF.Construction;
 
 public sealed partial class PartExchangerSystem : EntitySystem
 {
+    [Dependency] private SharedInteractionSystem _interaction = default!; // LuaM
     [Dependency] private ConstructionSystem _construction = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -327,16 +328,21 @@ public sealed partial class PartExchangerSystem : EntitySystem
 
     private void OnAfterInteract(EntityUid uid, PartExchangerComponent component, AfterInteractEvent args)
     {
-        if (component.DoDistanceCheck && !args.CanReach)
+        // LuaM-start
+        if (args.Target is not { } target)
             return;
 
-        if (args.Target == null)
+        if (component.RemoteRange is { } range
+            ? !_interaction.InRangeUnobstructed(args.User, target, range)
+            : !args.CanReach)
             return;
 
+        // LuaM-end
         if (!HasComp<MachineComponent>(args.Target) && !HasComp<MachineFrameComponent>(args.Target))
             return;
 
-        if (!HasComp<DisableToolUseComponent>(args.Target) && TryComp<WiresPanelComponent>(args.Target, out var panel) && !panel.Open) // Mono: Check DisableToolUse
+        if (!component.BypassPanel && // LuaM
+            !HasComp<DisableToolUseComponent>(args.Target) && TryComp<WiresPanelComponent>(args.Target, out var panel) && !panel.Open) // Mono: Check DisableToolUse
         {
             _popup.PopupEntity(Loc.GetString("construction-step-condition-wire-panel-open"),
                 args.Target.Value);
@@ -351,6 +357,7 @@ public sealed partial class PartExchangerSystem : EntitySystem
 
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, args.User, component.ExchangeDuration, new ExchangerDoAfterEvent(), uid, target: args.Target, used: uid)
         {
+            DistanceThreshold = component.RemoteRange, // LuaM
             BreakOnDamage = true,
             BreakOnMove = true
         });

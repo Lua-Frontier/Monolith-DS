@@ -7,9 +7,6 @@ uniform highp float time;
 const highp float Spread = 0.3;
 // -- Запас яркости вспышки при загорании. Должно совпадать с FireOverlay.FlareBoost
 const highp float FlareBoost = 0.6;
-// -- Пикселей огня на сторону тайла и ступеней яркости
-const highp float PixelsPerTile = 16.0;
-const highp float Levels = 7.0;
 
 highp float fireHash(highp vec2 p) {
     highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
@@ -17,21 +14,25 @@ highp float fireHash(highp vec2 p) {
     return fract((p3.x + p3.y) * p3.z);
 }
 
-highp float fireNoise(highp vec2 p) {
+// Каждая октава смещается на целое число строк за 600 с. Обе строки интерполяции замыкаются.
+highp float fireNoise(highp vec2 p, highp float rows) {
+    p.y -= rows * (time / 600.0);
     highp vec2 i = floor(p);
     highp vec2 f = fract(p);
     f = f * f * (3.0 - 2.0 * f);
+    i.y -= floor((i.y + 0.5) / rows) * rows;
+    highp float nextRow = i.y + 1.0 - step(rows - 1.0, i.y) * rows;
     highp float a = fireHash(i);
     highp float b = fireHash(i + vec2(1.0, 0.0));
-    highp float c = fireHash(i + vec2(0.0, 1.0));
-    highp float d = fireHash(i + vec2(1.0, 1.0));
+    highp float c = fireHash(vec2(i.x, nextRow));
+    highp float d = fireHash(vec2(i.x + 1.0, nextRow));
     return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
 }
 
 highp float fireFbm(highp vec2 p) {
-    highp float v = fireNoise(p) * 0.5;
-    v += fireNoise(p * 2.03 + vec2(3.1, 7.7)) * 0.3;
-    v += fireNoise(p * 4.07 + vec2(9.2, 1.4)) * 0.2;
+    highp float v = fireNoise(p, 535.0) * 0.5;
+    v += fireNoise(p * 2.03 + vec2(3.1, 7.7), 1085.0) * 0.3;
+    v += fireNoise(p * 4.07 + vec2(9.2, 1.4), 2176.0) * 0.2;
     return v;
 }
 
@@ -57,20 +58,18 @@ void fragment() {
     highp float brightness = MODULATE.b * (1.0 + FlareBoost);
     MODULATE = vec4(1.0);
 
-    // -- Пиксель-арт: всё считается в центре пикселя сетки грида, и цвет ступенчатый.
-    // -- Ядро тоже берётся в центре пикселя: соседние тайлы видят одну и ту же точку, и сумма их вкладов остаётся 1
+    // LuaM-start: use continuous grid coordinates, including in overlapping tile margins.
     highp vec2 d = UV2 * (1.0 + 2.0 * Spread) - (0.5 + Spread);
-    highp vec2 center = UV - d;
-    highp vec2 p = (floor(UV * PixelsPerTile) + 0.5) / PixelsPerTile;
-    highp vec2 dq = p - center;
-    highp float k = fireKernel(dq.x) * fireKernel(dq.y);
-
-    // -- Без языков: крупный жар медленно поднимается, мелкая рябь мерцает поверх
-    highp float glow = fireFbm(p * 2.3 + vec2(0.0, -time * 0.9));
-    highp float ripple = fireNoise(p * 5.0 + vec2(time * 0.4, -time * 2.0));
-    highp float flicker = 0.9 + 0.1 * sin(time * 6.0 + fireNoise(p * 0.9) * 10.0);
-    highp float i = clamp((0.3 + 0.6 * glow + 0.22 * ripple) * strength * flicker, 0.0, 1.0);
-    i = (floor(i * Levels) + 0.5) / Levels;
+    highp float k = fireKernel(d.x) * fireKernel(d.y);
+    highp vec2 p = UV;
+    highp float drift = fireNoise(p * 1.35, 390.0) - 0.5;
+    highp vec2 flow = p + vec2(drift * 0.22, 0.0);
+    highp float glow = fireFbm(flow * vec2(2.85, 1.65));
+    highp float ripple = fireNoise(flow * vec2(6.6, 3.2) + vec2(glow * 1.7, 0.0), 1367.0);
+    highp float hot = smoothstep(0.46, 0.88, glow * 0.78 + ripple * 0.22);
+    highp float flicker = 0.94 + 0.06 * sin(time * (497.0 * 6.28318530718 / 600.0) + drift * 9.0);
+    highp float i = clamp((0.23 + 0.64 * glow + 0.16 * ripple + 0.21 * hot) * strength * flicker, 0.0, 1.0);
+    // LuaM-end
 
     highp vec3 col = fireRamp(i);
     highp float blue = max(0.0, heat - 0.6) / 0.4 * i;

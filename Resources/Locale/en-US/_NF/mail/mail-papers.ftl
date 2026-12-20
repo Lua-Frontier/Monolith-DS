@@ -77,7 +77,7 @@ paper-mail-nf-pwr-game-ad-content =
     {""}
                           {"["}head=1]Drink Pwr Game![/head]
 
-    {"["}head=3]Proud sponsor of the NT Block Game Championship.[/head]
+    {"["}head=3]Proud sponsor of the Orbital Block Game Championship.[/head]
 
 paper-mail-nf-red-bool-ad-content =
     {""}
@@ -111,14 +111,14 @@ paper-mail-nf-space-up-ad-content =
 
 paper-mail-nt-soap-ad1-content =
     {"["}head=3]Hello Valued Customer,[/head]
-    You have been selected to receive a complimentary sampler of scented soaps that Nanotrasen has to offer.
+    You have been selected to receive a complimentary sampler of scented soaps that our supplier has to offer.
 
     Why not enjoy a nice warm shower with our scented soaps?  Tested and effective vs. vent crud and mold.
 
     We hope you enjoy.
 
     Sincerely,
-          John Janitorial, Co-Vice President, TSF-NT Habs - Toiletries Dept.
+          John Janitorial, Co-Vice President, TSF Habs - Toiletries Dept.
 
 paper-mail-nt-soap-ad2-content =
     {"["}head=2]GREETINGS FRONTIER CITIZEN[/head]
@@ -196,7 +196,7 @@ paper-mail-nf-emp-preparedness-content =
     {""}
       {"["}head=1]EMP Preparedness Response[/head]
 
-    You have been selected to receive a NT EMP Preparedness kit as a test. Note that this is only a test. In a real emergency, follow the instructions of your vessel's command staff.
+    You have been selected to receive a standard EMP Preparedness kit as a test. Note that this is only a test. In a real emergency, follow the instructions of your vessel's command staff.
 
     As the recipient of this, please note [bold]any improvements[/bold] that could be made towards the EMP preparedness of the vessel you were aboard when opening and submit this form to your serving Captain or Station Representative.
 
@@ -246,11 +246,11 @@ paper-mail-nf-clurger-content =
     {""}
       {"["}head=1]Notice of Organic Upcycling[/head]
 
-    {"["}head=3]As part of Nanotrasen's sector-wide [color=#009900]Green Again[/color] policy, we have upcycled one of the station pets from a prior shift.
+    {"["}head=3]As part of the administration's sector-wide [color=#009900]Green Again[/color] policy, we have upcycled one of the station pets from a prior shift.
 
     Enclosed is an emergency sustenance ration.[/head]
 
-    {"["}bold]Subject:[/bold] NT-CAT-4183053 "Clippy"
+    {"["}bold]Subject:[/bold] CAT-4183053 "Clippy"
     {"["}bold]DNA:[/bold] AACATATTACCGGCAT
     {"["}bold]Repurposing:[/bold] Sustenance
 

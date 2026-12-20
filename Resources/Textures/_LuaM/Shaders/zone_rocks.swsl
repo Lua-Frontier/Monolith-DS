@@ -1,0 +1,27 @@
+// Pixel art that moves smoothly. The engine snaps every quad to whole screen pixels, so a slow layer jumps.
+// The lost part of a pixel goes back into the texture coordinates, and only the borders between texels are blended.
+// The texture has to be loaded with filter: true and wrap: repeat.
+light_mode unshaded;
+
+varying highp vec2 exactPos;
+
+void vertex() {
+    exactPos = VERTEX;
+}
+
+void fragment() {
+    highp vec2 lost = (exactPos + 1.0) / (SCREEN_PIXEL_SIZE * 2.0) - FRAGCOORD.xy;
+
+#ifdef HAS_DFDX
+    highp vec2 stepX = dFdx(UV);
+    highp vec2 stepY = dFdy(UV);
+    highp vec2 texel = (UV - stepX * lost.x - stepY * lost.y) / TEXTURE_PIXEL_SIZE;
+    highp vec2 width = max((abs(stepX) + abs(stepY)) / TEXTURE_PIXEL_SIZE, 0.0001);
+#else
+    highp vec2 texel = UV / TEXTURE_PIXEL_SIZE;
+    highp vec2 width = vec2(0.7);
+#endif
+
+    highp vec2 border = floor(texel + 0.5);
+    COLOR = zTexture((border + clamp((texel - border) / width, -0.5, 0.5)) * TEXTURE_PIXEL_SIZE);
+}

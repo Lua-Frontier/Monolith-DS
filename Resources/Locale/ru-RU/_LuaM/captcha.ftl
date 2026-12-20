@@ -1,0 +1,9 @@
+﻿luam-captcha-title = Проверка на бота
+luam-captcha-prompt = Чтобы войти, введите шесть цифр с картинки.
+luam-captcha-placeholder = Цифры с картинки
+luam-captcha-submit = Ответить
+luam-captcha-refresh = Другая картинка ({ $count })
+luam-captcha-tries = Осталось попыток: { $count }
+luam-captcha-time = Осталось времени: { $seconds } с
+luam-captcha-limit = Попытки закончились. Повторите вход через 3 минуты.
+luam-captcha-busy = Слишком много проверок. Попробуйте позже.

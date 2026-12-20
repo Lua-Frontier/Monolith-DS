@@ -46,6 +46,7 @@ namespace Content.Server.Entry
         internal const string ConfigPresetsDir = "/ConfigPresets/";
         private const string ConfigPresetsDirBuild = $"{ConfigPresetsDir}Build/";
 
+        private Robust.Shared.Profiling.ProfManager _prof = default!; // LuaM
         private EuiManager _euiManager = default!;
         private IVoteManager _voteManager = default!;
         private ServerUpdateManager _updateManager = default!;
@@ -63,6 +64,7 @@ namespace Content.Server.Entry
             var cfg = IoCManager.Resolve<IConfigurationManager>();
             var res = IoCManager.Resolve<IResourceManager>();
             var logManager = IoCManager.Resolve<ILogManager>();
+            _prof = IoCManager.Resolve<Robust.Shared.Profiling.ProfManager>(); // LuaM
 
             // LuaM: no grid splitting, shot-up ships stay one grid instead of spawning debris grids with their own physics.
             // Presets and server_config.toml can still turn it back on.
@@ -192,8 +194,12 @@ namespace Content.Server.Entry
 
                 case ModUpdateLevel.PostEngine:
                 {
-                    _euiManager.SendUpdates();
-                    _voteManager.Update();
+                    // LuaM-start
+                    using (_prof.Group("Server EUI"))
+                        _euiManager.SendUpdates();
+                    using (_prof.Group("Server votes"))
+                        _voteManager.Update();
+                    // LuaM-end
                     _sysMan?.GetEntitySystem<_LuaM.Performance.SlowTickReportSystem>().PostEngine(); // LuaM
                     break;
                 }

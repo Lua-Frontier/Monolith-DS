@@ -52,3 +52,41 @@
       amount: 2
     - id: AmmoBox762x39mmBigFMJ
       amount: 2
+
+- type: entity
+  parent: [WeaponLoadoutRegisteredBase, WeaponShotgunSaiga]
+  id: WeaponShotgunSaigaRegistered
+  suffix: Registered
+
+- type: entity
+  parent: WeaponCaseLong
+  id: WeaponCaseLongSaigaRegistered
+  suffix: Loadout, Saiga
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponShotgunSaigaRegistered
+      amount: 1
+    - id: MagazineSaigaBuckshot
+      amount: 2
+    - id: AmmoBox12_gaugeBigBuckshot
+      amount: 2
+
+- type: entity
+  parent: [WeaponLoadoutRegisteredBase, WeaponSubMachineGunKedr]
+  id: WeaponSubMachineGunKedrRegistered
+  suffix: Registered
+
+- type: entity
+  parent: WeaponCaseLong
+  id: WeaponCaseLongKedrRegistered
+  suffix: Loadout, Kedr
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponSubMachineGunKedrRegistered
+      amount: 1
+    - id: Magazine762x25mmKedrFMJ
+      amount: 2
+    - id: AmmoBox762x25mmBigFMJ
+      amount: 2

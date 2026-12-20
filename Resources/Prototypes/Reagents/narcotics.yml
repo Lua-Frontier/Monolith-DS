@@ -84,6 +84,7 @@
 
 - type: reagent
   id: Ephedrine
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-ephedrine
   group: Narcotics
   desc: reagent-desc-ephedrine
@@ -317,7 +318,6 @@
             Cold: -0.1
             Radiation: -0.1
 
-# TODO: Replace these nonstandardized effects with generic brain damage
 - type: reagent
   id: Impedrezene
   name: reagent-name-impedrezene
@@ -365,6 +365,7 @@
 
 - type: reagent
   id: SpaceDrugs
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-space-drugs
   group: Narcotics
   desc: reagent-desc-space-drugs
@@ -395,6 +396,7 @@
 
 - type: reagent
   id: Bananadine
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-bananadine
   group: Narcotics
   desc: reagent-desc-bananadine
@@ -426,6 +428,7 @@
 # Probably replace this one with sleeping chem when putting someone in a comatose state is easier
 - type: reagent
   id: Nocturine
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-nocturine
   group: Narcotics
   desc: reagent-desc-nocturine
@@ -451,6 +454,7 @@
 
 - type: reagent
   id: MuteToxin
+  puddleReflectivity: 0.45 # LuaM
   name: reagent-name-mute-toxin
   group: Narcotics
   desc: reagent-desc-mute-toxin
@@ -518,6 +522,7 @@
 
 - type: reagent
   id: TearGas
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-tear-gas
   group: Narcotics
   desc: reagent-desc-tear-gas

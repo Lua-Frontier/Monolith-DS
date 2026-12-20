@@ -1,0 +1,9 @@
+﻿luam-captcha-title = Bot check
+luam-captcha-prompt = Enter the six digits in the image to join.
+luam-captcha-placeholder = Digits from the image
+luam-captcha-submit = Submit
+luam-captcha-refresh = New image ({ $count })
+luam-captcha-tries = Attempts left: { $count }
+luam-captcha-time = Time left: { $seconds } s
+luam-captcha-limit = No attempts left. Try again in 3 minutes.
+luam-captcha-busy = Too many verification requests. Please try again later.

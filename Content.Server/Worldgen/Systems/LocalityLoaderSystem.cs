@@ -21,6 +21,7 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
 {
     [Dependency] private TransformSystem _xformSys = default!;
     [Dependency] private LinkedLifecycleGridSystem _linkedLifecycleGrid = default!;
+    [Dependency] private Robust.Shared.Profiling.ProfManager _prof = default!; // LuaM
     private EntityQuery<LoadedChunkComponent> _loadedQuery;
     private EntityQuery<WorldControllerComponent> _controllerQuery;
     private EntityQuery<ChunkLoaderComponent> _chunkLoaderQuery;
@@ -43,6 +44,7 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
         // LuaM-start
         var period = TickSpread.Period(_timing, 0.5f);
         var tick = _timing.CurTick;
+        var misses = 0;
         // LuaM-end
 
         while (e.MoveNext(out var uid, out var loadable, out var xform))
@@ -57,16 +59,22 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
                 continue;
             }
 
-            var coords = GetChunkCoords(uid, xform);
+            var worldPos = _xformSys.GetWorldPosition(xform);
+            var coords = WorldGen.WorldToChunkCoords(worldPos).Floored(); // LuaM
             var done = false;
-            var worldPos = _xformSys.GetWorldPosition(xform); // Mono
             for (var i = -1; i < 2 && !done; i++)
             {
                 for (var j = -1; j < 2 && !done; j++)
                 {
-                    var chunk = GetOrCreateChunk(coords + (i, j), xform.MapUid!.Value, controller);
+                    // LuaM-start
+                    if (!WorldControllerSystem.TryGetChunk(controller, coords + (i, j), out var chunk))
+                    {
+                        misses++;
+                        continue;
+                    }
                     if (!_loadedQuery.TryGetComponent(chunk, out var loaded) || loaded.Loaders is null)
                         continue;
+                    // LuaM-end
 
                     foreach (var loader in loaded.Loaders)
                     {
@@ -90,6 +98,9 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
                 }
             }
         }
+
+        if (misses > 0) // LuaM
+            _prof.WriteValue("Locality missing chunk probes", misses); // LuaM
     }
 
     // Frontier

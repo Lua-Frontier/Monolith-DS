@@ -2763,46 +2763,12 @@ entities:
       parent: 1
       rot: 3.141592653589793 rad
       pos: -7.5,-0.5
-- proto: ThrusterLarge
-  entities:
-  - uid: 123
-    components:
-    - type: Transform
-      parent: 1
-      pos: -8.5,6.5
-- proto: ThrusterLargeNfsd
-  entities:
-  - uid: 122
-    components:
-    - type: Transform
-      parent: 1
-      pos: 8.5,6.5
-- proto: ThrusterLargeRogue
-  entities:
-  - uid: 121
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: -5.5,-0.5
-- proto: ThrusterLargeSecurity
-  entities:
-  - uid: 120
-    components:
-    - type: Transform
-      parent: 1
-      rot: 3.141592653589793 rad
-      pos: 7.5,-0.5
-- proto: ThrusterNfsd
-  entities:
   - uid: 133
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 11.5,1.5
-- proto: ThrusterRogue
-  entities:
   - uid: 126
     components:
     - type: Transform
@@ -2815,16 +2781,12 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -6.5,8.5
-- proto: ThrusterSecurity
-  entities:
   - uid: 132
     components:
     - type: Transform
       parent: 1
       rot: -1.5707963267948966 rad
       pos: 11.5,2.5
-- proto: ThrusterUSSP
-  entities:
   - uid: 127
     components:
     - type: Transform
@@ -2837,6 +2799,30 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -6.5,7.5
+- proto: ThrusterLarge
+  entities:
+  - uid: 123
+    components:
+    - type: Transform
+      parent: 1
+      pos: -8.5,6.5
+  - uid: 122
+    components:
+    - type: Transform
+      parent: 1
+      pos: 8.5,6.5
+  - uid: 121
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: -5.5,-0.5
+  - uid: 120
+    components:
+    - type: Transform
+      parent: 1
+      rot: 3.141592653589793 rad
+      pos: 7.5,-0.5
 - proto: ThrusterXenoborg
   entities:
   - uid: 81

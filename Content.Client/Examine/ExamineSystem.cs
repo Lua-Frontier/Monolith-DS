@@ -90,6 +90,9 @@ namespace Content.Client.Examine
             if (!Resolve(examiner, ref examinerComp, false))
                 return false;
 
+            if (examined is { } mob && Identity.HiddenByFrenzy(mob, EntityManager, examiner)) // LuaM
+                return false;
+
             if (examinerComp.SkipChecks)
                 return true;
 
@@ -156,6 +159,8 @@ namespace Content.Client.Examine
             // opening at the old tooltip rather than the cursor/another entity,
             // since there's probably one open already if it's coming in from the server.
             var entity = GetEntity(ev.EntityUid);
+            if (Identity.HiddenByFrenzy(entity, EntityManager, player)) // LuaM: late response
+                return;
 
             OpenTooltip(player.Value, entity, ev.CenterAtCursor, ev.OpenAtOldTooltip, ev.KnowTarget);
             UpdateTooltipInfo(player.Value, entity, ev.Message, ev.Verbs);
@@ -163,6 +168,9 @@ namespace Content.Client.Examine
 
         public override void SendExamineTooltip(EntityUid player, EntityUid target, FormattedMessage message, bool getVerbs, bool centerAtCursor)
         {
+            if (Identity.HiddenByFrenzy(target, EntityManager, player)) // LuaM
+                return;
+
             OpenTooltip(player, target, centerAtCursor, false);
             UpdateTooltipInfo(player, target, message);
         }
@@ -351,7 +359,7 @@ namespace Content.Client.Examine
         public void DoExamine(EntityUid entity, bool centeredOnCursor = true, EntityUid? userOverride = null)
         {
             var playerEnt = userOverride ?? _playerManager.LocalEntity;
-            if (playerEnt == null)
+            if (playerEnt == null || Identity.HiddenByFrenzy(entity, EntityManager, playerEnt)) // LuaM
                 return;
 
             FormattedMessage message;

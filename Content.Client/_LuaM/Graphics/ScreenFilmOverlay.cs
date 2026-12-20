@@ -23,9 +23,21 @@ public sealed partial class ScreenFilmOverlay : Overlay
     private readonly ShaderInstance _shader;
     private float _pulse;
 
+    private bool _aberration;
+
     public bool Film;
-    public bool Aberration;
     public bool StaticGrain;
+
+    public bool Aberration
+    {
+        get => _aberration;
+        set
+        {
+            _aberration = value;
+            if (!value)
+                _pulse = 0f;
+        }
+    }
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
     public override bool RequestScreenTexture => true;

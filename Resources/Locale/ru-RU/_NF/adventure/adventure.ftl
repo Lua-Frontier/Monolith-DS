@@ -1,9 +1,9 @@
 ## UI
-adventure-list-start = [color=gold]Галактический Банк NT[/color]
+adventure-list-start = [color=gold]Галактический Банк[/color]
 adventure-list-profit = Прибыль составила: [color=#d19e5e]{$amount}[/color].
 adventure-list-loss = Убыток составил: [color=#659cc9]{$amount}[/color].
 
-adventure-webhook-list-start = Галактический Банк NT
+adventure-webhook-list-start = Галактический Банк
 adventure-webhook-list-high = Больше всего заработали:
 adventure-webhook-list-low = Больше всего потратили:
 adventure-webhook-top-profit = Прибыль составила: {$amount}.
@@ -36,7 +36,7 @@ multiauth-already-connected = Уже подключены к серверу Фр
 
 public-transit-shuttle-name = Автобус
 public-transit-departure = Следующая остановка: { $destination }. Ориентировочное время в пути: { $flytime } секунд.
-public-transit-arrival = Благодарим за выбор общественного транспорта NT. Следующий автобус до { $destination } отправляется через { $waittime } секунд.
+public-transit-arrival = Благодарим за выбор общественного транспорта сектора. Следующий автобус до { $destination } отправляется через { $waittime } секунд.
 public-transit-shuttle-screen-text = {" "}АВТОБУС {$number}{$suffix}
 
 nf-adventure-title = Приключение

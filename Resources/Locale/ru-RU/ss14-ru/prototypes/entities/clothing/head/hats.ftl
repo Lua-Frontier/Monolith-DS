@@ -161,6 +161,6 @@ ent-ClothingHeadHatStrawHat = соломенная шляпа
 ent-ClothingHeadHatBeretMedic = берет врача
     .desc = Белый берет, призывающий вас к чистоте.
 ent-ClothingHeadHatSecurityTrooper = шляпа патрульного
-    .desc = Широкополая шляпа Патрульных Nanotrasen, идёт в комплекте с чехлом, но вы его потеряли.
+    .desc = Широкополая шляпа из старой формы патрульных NanoTrasen. Корпорация давно распалась, а чехол от шляпы вы потеряли.
 ent-ClothingHeadHatHolyWatermelon = арбузный ореол
     .desc = Святые угодники.

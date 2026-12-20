@@ -14,15 +14,11 @@ using Content.Shared.Popups;
 using Content.Shared.Standing;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared._Shitmed.Targeting.Events;
-using Robust.Shared.CPUJob.JobQueues;
-using Robust.Shared.CPUJob.JobQueues.Queues;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
 using Content.Shared.Inventory;
 
 // Namespace has set accessors, leaving it on the default.
@@ -37,31 +33,14 @@ public partial class SharedBodySystem
 
     [Dependency] private SharedPopupSystem _popup = default!;
     private readonly string[] _severingDamageTypes = { "Slash", "Piercing", "Blunt" };
-    private const double IntegrityJobTime = 0.005;
-    private readonly JobQueue _integrityJobQueue = new(IntegrityJobTime);
-    public sealed class IntegrityJob : Job<object>
-    {
-        private readonly SharedBodySystem _self;
-        private readonly Entity<BodyPartComponent> _ent;
-        public IntegrityJob(SharedBodySystem self, Entity<BodyPartComponent> ent, double maxTime, CancellationToken cancellation = default) : base(maxTime, cancellation)
-        {
-            _self = self;
-            _ent = ent;
-        }
-
-        public IntegrityJob(SharedBodySystem self, Entity<BodyPartComponent> ent, double maxTime, IStopwatch stopwatch, CancellationToken cancellation = default) : base(maxTime, stopwatch, cancellation)
-        {
-            _self = self;
-            _ent = ent;
-        }
-
-        protected override Task<object?> Process()
-        {
-            _self.ProcessIntegrityTick(_ent);
-
-            return Task.FromResult<object?>(null);
-        }
-    }
+    // LuaM-start
+    // Each check is synchronous. Keep FIFO order and the original 5 ms budget,
+    // but also bound the healing updates that will need replication after this system runs.
+    private const int MaxHealingUpdatesPerTick = 512;
+    private static readonly TimeSpan HealingBudget = TimeSpan.FromMilliseconds(5);
+    private readonly Queue<Entity<BodyPartComponent>> _pendingHealing = new();
+    private readonly Stopwatch _healingTimer = new();
+    // LuaM-end
 
     private EntityQuery<TargetingComponent> _queryTargeting;
     private void InitializeIntegrityQueue()
@@ -73,10 +52,28 @@ public partial class SharedBodySystem
         SubscribeLocalEvent<BodyPartComponent, DamageChangedEvent>(OnDamageChanged);
     }
 
-    private void ProcessIntegrityTick(Entity<BodyPartComponent> entity)
+    // LuaM-start
+    private void ProcessPendingHealing()
     {
-        if (!TryComp<DamageableComponent>(entity, out var damageable))
+        if (_pendingHealing.Count == 0)
             return;
+
+        _healingTimer.Restart();
+        var remaining = _net.IsServer ? MaxHealingUpdatesPerTick : int.MaxValue;
+        while (_pendingHealing.TryDequeue(out var part))
+        {
+            if (ProcessIntegrityTick(part))
+                remaining--;
+
+            if (remaining == 0 || _healingTimer.Elapsed >= HealingBudget)
+                break;
+        }
+    }
+
+    private bool ProcessIntegrityTick(Entity<BodyPartComponent> entity)
+    {
+        if (entity.Comp.Deleted || !TryComp<DamageableComponent>(entity, out var damageable))
+            return false;
 
         var damage = damageable.TotalDamage;
 
@@ -85,13 +82,19 @@ public partial class SharedBodySystem
             && damage <= entity.Comp.IntegrityThresholds[TargetIntegrity.HeavilyWounded]
             && _queryTargeting.HasComp(body)
             && !_mobState.IsDead(body))
+        {
             Damageable.TryChangeDamage(entity, GetHealingSpecifier(entity), canSever: false, targetPart: GetTargetBodyPart(entity));
+            return true;
+        }
+
+        return false;
     }
+    // LuaM-end
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        _integrityJobQueue.Process();
+        ProcessPendingHealing(); // LuaM
 
         if (!_timing.IsFirstTimePredicted)
             return;
@@ -104,7 +107,7 @@ public partial class SharedBodySystem
             if (part.HealingTimer >= part.HealingTime)
             {
                 part.HealingTimer = 0;
-                _integrityJobQueue.EnqueueJob(new IntegrityJob(this, (ent, part), IntegrityJobTime));
+                _pendingHealing.Enqueue((ent, part)); // LuaM
             }
         }
     }
@@ -184,6 +187,27 @@ public partial class SharedBodySystem
         args.Damage *= GetPartDamageModifier(partEnt.Comp.PartType);
     }
 
+    // LuaM-start
+    private static readonly TargetBodyPart[] DamageTargets = SharedTargetingSystem.GetValidParts();
+
+    // Preserve the first match in body traversal order, including for duplicate limbs.
+    private EntityUid[] FindDamageTargets(EntityUid entity)
+    {
+        var parts = new EntityUid[DamageTargets.Length];
+        foreach (var (uid, part) in GetBodyChildren(entity))
+        {
+            if (GetTargetBodyPart(part) is not { } target ||
+                ConvertTargetBodyPart(target).Symmetry != part.Symmetry)
+                continue;
+
+            var index = Array.IndexOf(DamageTargets, target);
+            if (index >= 0 && !parts[index].IsValid())
+                parts[index] = uid;
+        }
+
+        return parts;
+    }
+
     private bool TryChangePartDamage(EntityUid entity,
         DamageSpecifier damage,
         bool ignoreResistances,
@@ -193,26 +217,36 @@ public partial class SharedBodySystem
         TargetBodyPart targetParts)
     {
         var landed = false;
-        var targets = SharedTargetingSystem.GetValidParts();
-        foreach (var target in targets)
+        var revision = _partTreeRevision;
+        var mask = (int) targetParts;
+        var parts = (mask & (mask - 1)) != 0 ? FindDamageTargets(entity) : null;
+
+        for (var i = 0; i < DamageTargets.Length; i++)
         {
+            var target = DamageTargets[i];
             if (!targetParts.HasFlag(target))
                 continue;
 
             var (targetType, targetSymmetry) = ConvertTargetBodyPart(target);
-            if (GetBodyChildrenOfType(entity, targetType, symmetry: targetSymmetry) is { } part)
-            {
-                if (canEvade && TryEvadeDamage(entity, GetEvadeChance(targetType)))
-                    continue;
+            // Roll even if the targeted limb is absent, as in the original lazy lookup.
+            if (canEvade && TryEvadeDamage(entity, GetEvadeChance(targetType)))
+                continue;
 
-                var damageResult = Damageable.TryChangeDamage(part.FirstOrDefault().Id, damage * partMultiplier, ignoreResistances, canSever: canSever);
-                if (damageResult != null && damageResult.GetTotal() != 0)
-                    landed = true;
-            }
+            // Damage callbacks can detach an entire subtree before the next target.
+            var part = parts != null && revision == _partTreeRevision
+                ? parts[i]
+                : GetBodyChildrenOfType(entity, targetType, symmetry: targetSymmetry).FirstOrDefault().Id;
+            if (!part.IsValid())
+                continue;
+
+            var damageResult = Damageable.TryChangeDamage(part, damage * partMultiplier, ignoreResistances, canSever: canSever);
+            if (damageResult != null && damageResult.GetTotal() != 0)
+                landed = true;
         }
 
         return landed;
     }
+    // LuaM-end
 
     // LuaM: the owner of the limb can make it harder to tear off
     private float GetSeverIntegrity(Entity<BodyPartComponent> part)
@@ -236,6 +270,7 @@ public partial class SharedBodySystem
         // LuaM-end
 
         if (args.CanSever
+            && !_timing.ApplyingState // LuaM: A damage snapshot cannot tell us whether the server severed the limb.
             && partEnt.Comp.CanSever
             && partIdSlot is not null
             && delta != null
@@ -247,10 +282,9 @@ public partial class SharedBodySystem
 
         CheckBodyPart(partEnt, GetTargetBodyPart(partEnt), severed, damageable);
 
+        // LuaM: Damageable tracks damage. Enable changes and detachment dirty the part themselves.
         if (severed)
             DropPart(partEnt);
-
-        Dirty(partEnt, partEnt.Comp);
     }
 
     /// <summary>
@@ -327,18 +361,28 @@ public partial class SharedBodySystem
         if (_queryTargeting.TryComp(partEnt.Comp.Body, out var targeting)
             && HasComp<MobStateComponent>(partEnt.Comp.Body))
         {
-            var newIntegrity = GetIntegrityThreshold(partEnt.Comp, integrity.Float(), severed);
-            // We need to check if the part is dead to prevent the UI from showing dead parts as alive.
-            if (targetPart is not null &&
-                targeting.BodyStatus.ContainsKey(targetPart.Value) &&
-                targeting.BodyStatus[targetPart.Value] != TargetIntegrity.Dead)
+            // LuaM-start
+            var status = targeting.BodyStatus;
+            if (targetPart is { } part && status.TryGetValue(part, out var previous) && previous != TargetIntegrity.Dead)
             {
-                targeting.BodyStatus[targetPart.Value] = newIntegrity;
-                if (targetPart.Value == TargetBodyPart.Torso)
-                    targeting.BodyStatus[TargetBodyPart.Groin] = newIntegrity;
+                var current = GetIntegrityThreshold(partEnt.Comp, integrity.Float(), severed);
+                var changed = previous != current;
+                if (changed)
+                    status[part] = current;
 
-                Dirty(partEnt.Comp.Body.Value, targeting);
+                // Groin mirrors the torso even if only the mirrored entry needs repair.
+                if (part == TargetBodyPart.Torso &&
+                    (!status.TryGetValue(TargetBodyPart.Groin, out var groin) || groin != current))
+                {
+                    status[TargetBodyPart.Groin] = current;
+                    changed = true;
+                }
+
+                if (changed)
+                    Dirty(partEnt.Comp.Body.Value, targeting);
             }
+            // LuaM-end
+
             // Revival events are handled by the server, so we end up being locked to a network event.
             // I hope you like the _net.IsServer, Remuchi :)
             if (_net.IsServer)

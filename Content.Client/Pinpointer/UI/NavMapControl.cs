@@ -67,6 +67,10 @@ public partial class NavMapControl : MapGridControl
     protected float ThinDoorThickness = 0.30f;
 
     // Local variables
+    // LuaM-start: draw calls consume the span before returning.
+    private ValueList<Vector2> _wallVertices;
+    private readonly Vector2[] _floorVertices = new Vector2[8];
+    // LuaM-end
     private float _updateTimer = 1.0f;
     private Dictionary<Color, Color> _sRGBLookUp = new();
     protected Color BackgroundColor;
@@ -306,7 +310,7 @@ public partial class NavMapControl : MapGridControl
         // Draw floor tiles
         if (TilePolygons.Any())
         {
-            Span<Vector2> verts = new Vector2[8];
+            Span<Vector2> verts = _floorVertices; // LuaM
 
             foreach (var (polygonVerts, polygonColor) in TilePolygons)
             {
@@ -339,7 +343,11 @@ public partial class NavMapControl : MapGridControl
         // Draw map lines
         if (TileLines.Any())
         {
-            var lines = new ValueList<Vector2>(TileLines.Count * 2);
+            // LuaM-start
+            ref var lines = ref _wallVertices;
+            lines.Clear();
+            lines.EnsureCapacity(TileLines.Count * 2);
+            // LuaM-end
 
             foreach (var (o, t) in TileLines)
             {
@@ -357,7 +365,11 @@ public partial class NavMapControl : MapGridControl
         // Draw map rects
         if (TileRects.Any())
         {
-            var rects = new ValueList<Vector2>(TileRects.Count * 8);
+            // LuaM-start
+            ref var rects = ref _wallVertices;
+            rects.Clear();
+            rects.EnsureCapacity(TileRects.Count * 8);
+            // LuaM-end
 
             foreach (var (lt, rb) in TileRects)
             {

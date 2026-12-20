@@ -36,25 +36,25 @@ public sealed partial class VehicleFuelSystem : EntitySystem
         var query = EntityQueryEnumerator<VehicleFuelComponent, VehicleEngineComponent, GridVehicleMoverComponent>();
         while (query.MoveNext(out var uid, out var fuel, out var engine, out var mover))
         {
+            // LuaM-start
             if (!fuel.Enabled || !engine.EngineOn)
-            {
-                fuel.Accumulator = 0f;
                 continue;
-            }
 
+            // Суммируем расход на каждом тике, раствор обновляем раз в интервал.
+            var load = fuel.IdleFraction + (1f - fuel.IdleFraction) * mover.EngineLoad;
+            fuel.PendingConsumption += fuel.ConsumptionPerMinute / 60f * load * frameTime;
             fuel.Accumulator += frameTime;
             if (fuel.Accumulator < fuel.UpdateInterval)
                 continue;
 
-            var elapsed = fuel.Accumulator;
             fuel.Accumulator = 0f;
-
-            var load = mover.MaxSpeed > 0f ? Math.Clamp(MathF.Abs(mover.CurrentSpeed) / mover.MaxSpeed, 0f, 1f) : 0f;
-            var rate = fuel.ConsumptionPerMinute / 60f * (fuel.IdleFraction + (1f - fuel.IdleFraction) * load);
             if (!_solution.TryGetSolution(uid, fuel.Solution, out var soln, out _))
                 continue;
 
-            _solution.RemoveReagent(soln.Value, fuel.Reagent, FixedPoint2.New(rate * elapsed));
+            var amount = FixedPoint2.New(fuel.PendingConsumption);
+            fuel.PendingConsumption -= amount.Float();
+            _solution.RemoveReagent(soln.Value, fuel.Reagent, amount);
+            // LuaM-end
             if (GetFuel(uid, fuel) > FixedPoint2.Zero)
                 continue;
 

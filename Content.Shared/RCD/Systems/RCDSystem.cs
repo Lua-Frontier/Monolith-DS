@@ -536,7 +536,7 @@ public partial class RCDSystem : EntitySystem
     {
         if (layer == AtmosPipeLayer.Primary
             || !_protoManager.TryIndex<EntityPrototype>(prototype, out var proto)
-            || !proto.TryGetComponent<AtmosPipeLayersComponent>(out var layers, EntityManager.ComponentFactory)
+            || !proto.TryComp<AtmosPipeLayersComponent>(out var layers, EntityManager.ComponentFactory)
             || !_pipeLayers.TryGetAlternativePrototype(layers, layer, out var alternative))
             return prototype;
 

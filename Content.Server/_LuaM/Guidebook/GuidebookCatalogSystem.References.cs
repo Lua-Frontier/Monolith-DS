@@ -24,28 +24,60 @@ public sealed partial class GuidebookCatalogSystem
     {
         // Calibres belonging to the server's numeric ammunition families, with a
         // real acquisition chain. Generic upstream ammunition is not a fallback.
-        result.Ammunition = obtainable.Where(id => _prototype.TryIndex<EntityPrototype>(id, out var p)
-            && p.Components.ContainsKey("CartridgeAmmo") && _prototype.GetPrototypeData(p).TryGetValue("Tag", out var tags)
-            && Values(Node(tags, "tags")).Any(t => (t.StartsWith("Cartridge") || t.StartsWith("Shell")) && t.Any(char.IsDigit)))
-            .OrderBy(EquipmentName).ToList();
-        result.Generators = obtainable.Where(id => _prototype.TryIndex<EntityPrototype>(id, out var p)
-            && (p.Components.Keys.Any(k => k is "FuelGenerator" or "TegGenerator" or "NFSolarPanel")
-                || p.Components.ContainsKey("PowerSupplier") && !p.Components.ContainsKey("PowerNetworkBattery")
-                && !p.Components.ContainsKey("Battery") && _prototype.GetPrototypeData(p).TryGetValue("PowerSupplier", out var power)
-                && Numeric(power, "supplyRate") > 0))
-            .OrderBy(EquipmentName).ToList();
-        foreach (var id in result.Generators) result.GeneratorStats[id] = GeneratorStats(_prototype.Index<EntityPrototype>(id));
-        foreach (var group in mapped.Where(e => _prototype.TryIndex<EntityPrototype>(e.PrototypeId, out var p)
-                     && p.Components.ContainsKey("PlantHolder")).GroupBy(e => e.MapId))
-            result.Hydroponics[group.Key] = group.Select(e => e.PrototypeId).ToList();
-        yield return true;
+        // LuaM-start
+        var scanned = 0;
+        foreach (var id in obtainable)
+        {
+            if (++scanned % 128 == 0)
+                yield return true;
+            if (!_prototype.TryIndex<EntityPrototype>(id, out var prototype))
+                continue;
+            var components = prototype.Components;
+            if (components.ContainsKey("CartridgeAmmo") && _prototype.GetPrototypeData(prototype).TryGetValue("Tag", out var tags)
+                && Values(Node(tags, "tags")).Any(t => (t.StartsWith("Cartridge") || t.StartsWith("Shell")) && t.Any(char.IsDigit)))
+                result.Ammunition.Add(id);
+            if (components.ContainsKey("FuelGenerator") || components.ContainsKey("TegGenerator") || components.ContainsKey("NFSolarPanel")
+                || components.ContainsKey("PowerSupplier") && !components.ContainsKey("PowerNetworkBattery")
+                && !components.ContainsKey("Battery") && _prototype.GetPrototypeData(prototype).TryGetValue("PowerSupplier", out var power)
+                && Numeric(power, "supplyRate") > 0)
+                result.Generators.Add(id);
+        }
 
+        result.Ammunition = result.Ammunition.OrderBy(EquipmentName).ToList();
+        result.Generators = result.Generators.OrderBy(EquipmentName).ToList();
+        foreach (var id in result.Generators)
+        {
+            yield return true;
+            result.GeneratorStats[id] = GeneratorStats(_prototype.Index<EntityPrototype>(id));
+        }
+
+        foreach (var entity in mapped)
+        {
+            if (++scanned % 128 == 0)
+                yield return true;
+            if (!_prototype.TryIndex<EntityPrototype>(entity.PrototypeId, out var prototype) || !prototype.Components.ContainsKey("PlantHolder"))
+                continue;
+            if (!result.Hydroponics.TryGetValue(entity.MapId, out var plants))
+                result.Hydroponics[entity.MapId] = plants = new();
+            plants.Add(entity.PrototypeId);
+        }
+
+        yield return true;
+        // LuaM-end
         var drones = new Dictionary<string, GuidebookDroneEntry>();
         var minerals = new Dictionary<string, GuidebookOreTable>();
         if (!_prototype.TryIndex<WorldgenConfigPrototype>(_configuration.GetCVar(CCVars.WorldgenConfig), out var config)) yield break;
-        var biomeIds = config.Components.Values.Select(c => (MappingDataNode) _serialization.WriteValue(c.Component.GetType(), c.Component, alwaysWrite: true))
-            .SelectMany(n => Values(Node(n, "biomes"))).Distinct().ToList();
-        foreach (var biomeId in biomeIds)
+        // LuaM-start
+        var tableReferences = new Dictionary<string, string[]>();
+        var biomeIds = new List<string>();
+        foreach (var entry in config.Components.Values)
+        {
+            var node = (MappingDataNode) _serialization.WriteValue(entry.Component.GetType(), entry.Component, alwaysWrite: true);
+            biomeIds.AddRange(Values(Node(node, "biomes")));
+            yield return true;
+        }
+        // LuaM-end
+        foreach (var biomeId in biomeIds.Distinct())
         {
             if (!_prototype.TryIndex<BiomePrototype>(biomeId, out var biome) || biome.Abstract) continue;
             var area = biome.DistanceRange is { } distance ? $"{distance.X:0}–{distance.Y:0} м от центра" :
@@ -55,7 +87,12 @@ public sealed partial class GuidebookCatalogSystem
             foreach (var component in biome.ChunkComponents.Values)
             {
                 var node = (MappingDataNode) _serialization.WriteValue(component.Component.GetType(), component.Component, alwaysWrite: true);
-                foreach (var id in References(node)) Walk(id, area, visited, "#aaaaaa");
+                // LuaM-start
+                yield return true;
+                foreach (var id in References(node))
+                foreach (var step in Walk(id, area, visited, "#aaaaaa"))
+                    yield return step;
+                // LuaM-end
             }
             yield return true;
         }
@@ -87,9 +124,10 @@ public sealed partial class GuidebookCatalogSystem
         }
         result.OreTables = minerals.Values.OrderBy(m => m.Name).ThenBy(m => m.Grade).ToList();
 
-        void Walk(string id, string area, HashSet<string> visited, string color)
+        IEnumerable<bool> Walk(string id, string area, HashSet<string> visited, string color)
         {
-            if (!visited.Add(id)) return;
+            if (!visited.Add(id)) yield break;
+            yield return true; // LuaM
             if (_prototype.TryIndex<EntityTablePrototype>(id, out var table))
             {
                 if (id.Contains("Mineral") && !minerals.ContainsKey(id))
@@ -118,10 +156,21 @@ public sealed partial class GuidebookCatalogSystem
                     }
                     minerals[id] = oreTable;
                 }
-                foreach (var child in References(_serialization.WriteValue(table.Table.GetType(), table.Table, alwaysWrite: true))) Walk(child, area, visited, color);
-                return;
+                // LuaM-start
+                // The same table can be referenced by multiple biomes. Keep traversal
+                // and visited sets local to the biome, reuse only the child IDs.
+                if (!tableReferences.TryGetValue(id, out var children))
+                {
+                    var serialized = _serialization.WriteValue(table.Table.GetType(), table.Table, alwaysWrite: true);
+                    tableReferences[id] = children = References(serialized).ToArray();
+                }
+                foreach (var child in children)
+                foreach (var step in Walk(child, area, visited, color))
+                    yield return step;
+                // LuaM-end
+                yield break;
             }
-            if (!_prototype.TryIndex<EntityPrototype>(id, out var proto)) return;
+            if (!_prototype.TryIndex<EntityPrototype>(id, out var proto)) yield break;
             var data = _prototype.GetPrototypeData(proto);
             if (data.TryGetValue("IFF", out var iff)) color = Scalar(iff, "color") ?? color;
             if (data.TryGetValue("GridSpawner", out var spawner) && Scalar(spawner, "path") is { } path)
@@ -130,11 +179,13 @@ public sealed partial class GuidebookCatalogSystem
                     drones[path] = drone = new() { PrototypeId = id, MapPath = path,
                         Name = Path.GetFileNameWithoutExtension(path).Replace('_', ' ') };
                 if (!drone.Areas.Contains(area)) drone.Areas.Add(area);
-                return;
+                yield break;
             }
             foreach (var name in new[] { "SimpleFloorPlanPopulator", "RandomSpawner", "EntityTableSpawner" })
                 if (data.TryGetValue(name, out var node))
-                    foreach (var child in References(node)) Walk(child, area, visited, color);
+                    foreach (var child in References(node))
+                    foreach (var step in Walk(child, area, visited, color))
+                        yield return step; // LuaM
         }
     }
 

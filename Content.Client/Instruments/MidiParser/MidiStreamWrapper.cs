@@ -25,6 +25,10 @@ public sealed class MidiStreamWrapper
         if (count == 0)
             return;
 
+        // LuaM-start
+        if (_stream.Position + count < 0 || count > _stream.Length - _stream.Position)
+            throw new InvalidDataException("Invalid MIDI stream offset.");
+        // LuaM-end
         _stream.Seek(count, SeekOrigin.Current);
     }
 
@@ -32,7 +36,7 @@ public sealed class MidiStreamWrapper
     {
         var b = _stream.ReadByte();
         if (b == -1)
-            throw new Exception("Unexpected end of stream");
+            throw new InvalidDataException("Unexpected end of stream"); // LuaM
 
         return (byte)b;
     }
@@ -42,6 +46,10 @@ public sealed class MidiStreamWrapper
     /// </summary>
     public byte[] ReadBytes(int count)
     {
+        // LuaM-start
+        if (count < 0 || count > _stream.Length - _stream.Position)
+            throw new InvalidDataException("Invalid MIDI data length.");
+        // LuaM-end
         if (_buffer.Length < count)
         {
             Array.Resize(ref _buffer, count);
@@ -49,7 +57,7 @@ public sealed class MidiStreamWrapper
 
         var read = _stream.Read(_buffer, 0, count);
         if (read != count)
-            throw new Exception("Unexpected end of stream");
+            throw new InvalidDataException("Unexpected end of stream"); // LuaM
 
         return _buffer;
     }
@@ -88,16 +96,16 @@ public sealed class MidiStreamWrapper
         // variable-length-quantities encode ints using 7 bits per byte
         // the highest bit (7) is used for a continuation flag. We read until the high bit is 0
 
-        while (true)
+        for (var i = 0; i < 4; i++) // LuaM: a MIDI VLQ has at most four bytes.
         {
             var b = ReadByte();
             value = (value << 7) | (uint)(b & 0x7f); // Shift current value and add 7 bits
             // value << 7, make room for the next 7 bits
             // b & 0x7F mask out the high bit to just get the 7 bit payload
             if ((b & 0x80) == 0)
-                break; // This was the last bit.
+                return value; // LuaM
         }
 
-        return value;
+        throw new InvalidDataException("Invalid MIDI variable length."); // LuaM
     }
 }

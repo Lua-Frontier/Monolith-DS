@@ -7,7 +7,7 @@
     "y": 32
   },
   "states": [
-        {
+    {
       "name": "plushie_Bomidor"
     },
     {
@@ -28,8 +28,72 @@
     {
       "name": "plushie_maksimvini"
     },
-	{
+    {
       "name": "plushie_WeaverUSSP"
-	}
+    },
+    {
+      "name": "plushie_maksimvini-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "plushie_maksimvini-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "plushie_AziDragon-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "plushie_AziDragon-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "plushie_Meowonty-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "plushie_Meowonty-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "plushie_Bomidor-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "plushie_Bomidor-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "plushie_Kard-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "plushie_Kard-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "plushie_HeadWalker-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "plushie_HeadWalker-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "plushie_PurpleGhost-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "plushie_PurpleGhost-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "plushie_WeaverUSSP-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "plushie_WeaverUSSP-inhand-right",
+      "directions": 4
+    }
   ]
 }

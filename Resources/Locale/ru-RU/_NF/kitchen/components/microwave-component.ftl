@@ -13,7 +13,7 @@ assembler-bound-user-interface-cook-time-label = Времени осталось
 
 microwave-menu-range-title = Электрическая плита
 
-microwave-menu-range-footer-flavor-left = NT не несёт ответственности за ущерб, возникший в результате пожара на кухне.
+microwave-menu-range-footer-flavor-left = Производитель не несёт ответственности за ущерб, возникший в результате пожара на кухне.
 
 assembler-menu-title = Фуд-О-Мат
 assembler-menu-medical-title = Мед-О-Мат

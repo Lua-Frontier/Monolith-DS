@@ -1,0 +1,11 @@
+﻿ent-AdminSprayPainter = админский краскопульт
+    .suffix = Админ, бесконечный
+    .desc = Нажмите ПКМ по краскопульту, чтобы выбрать стиль и режим покраски одной конструкции или всего грида. Краска никогда не заканчивается.
+admin-painter-style = Стиль — { $style }
+admin-painter-reset = Вернуть стиль корабля
+admin-painter-unsupported = К этой конструкции нельзя применить выбранный режим.
+admin-painter-grid = Режим — весь грид
+admin-painter-single = Режим — одна конструкция
+admin-painter-clear-grid = Снять стиль со всего грида
+admin-painter-no-grid = Нажмите на конструкцию или пол грида.
+admin-painter-examine-faction = Фракция — { $faction }

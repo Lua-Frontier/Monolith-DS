@@ -107,6 +107,9 @@ public sealed partial class FireOverlay : Overlay
                         continue;
 
                     var tile = chunk.Origin + new Vector2i(enumerator.X, enumerator.Y);
+                    if (!tracked.Contains(((Vector2) tile + new Vector2(0.5f)) * tileSize))
+                        continue;
+
                     if (!fires.Tiles.TryGetValue(tile, out var fire))
                     {
                         fire = new FireTile { Ignited = now, Out = -1, Flare = true };
@@ -131,9 +134,12 @@ public sealed partial class FireOverlay : Overlay
             _outTiles.Clear();
             foreach (var (tile, fire) in fires.Tiles)
             {
-                // -- Тайлы вдали от вида не обновлялись в этот кадр: их состояние просто ждёт
-                if (!tracked.Contains(new Vector2(tile.X + 0.5f, tile.Y + 0.5f) * tileSize))
+                // Запаса в 16 тайлов хватает для плавного входа в кадр. За ним запись устаревает.
+                if (fire.Frame != _frame && !tracked.Contains(((Vector2) tile + new Vector2(0.5f)) * tileSize))
+                {
+                    _outTiles.Add(tile);
                     continue;
+                }
 
                 if (fire.Frame != _frame && fire.Out < 0)
                     fire.Out = now;
@@ -228,6 +234,12 @@ public sealed partial class FireOverlay : Overlay
 
         var kelvin = temperature * ThermalByte.TempDegreeResolution;
         return Math.Clamp((kelvin - CoolKelvin) / (HotKelvin - CoolKelvin), 0f, 1f);
+    }
+
+    protected override void DisposeBehavior()
+    {
+        _fire.Dispose();
+        base.DisposeBehavior();
     }
 
     private sealed class GridFire

@@ -48,6 +48,7 @@ public sealed partial class NavScreen : BoxContainer
         InitializeHoloComms(); // LuaM
         InitializeRadarMenu(); // LuaM
         InitializeConsoleLook(); // LuaM
+        InitializeAutopilotBlock(); // LuaM
     }
 
     // Frontier - IFF search
@@ -135,6 +136,7 @@ public sealed partial class NavScreen : BoxContainer
         ShieldBar.SetState(scc.ShieldState);
         // Forge-Change-End
         UpdateWeaponsPanelVisibility(); // Lua: the shield sits in the gunnery panel now
+        UpdateAutopilotState(scc); // LuaM
 
         NfUpdateState(scc); // Frontier Update State
     }

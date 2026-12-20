@@ -12,7 +12,17 @@ using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom;
 
 namespace Content.Shared._LuaM.Vehicles.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class VehicleWindowsComponent : Component
+{
+    [DataField, AutoNetworkedField]
+    public bool Open;
+
+    [DataField]
+    public EntProtoId Action = "ActionLuaMVehicleWindows";
+}
+
+[RegisterComponent, NetworkedComponent]
 public sealed partial class VehicleSoundComponent : Component
 {
     [DataField]
@@ -27,8 +37,11 @@ public sealed partial class VehicleSoundComponent : Component
     [DataField]
     public SoundSpecifier? MobCollisionSound;
 
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
-    public TimeSpan NextCollisionSound;
+    // LuaM-start
+    // Звуки столкновений создаёт сервер. Повтор ограничиваем для пары машина — препятствие.
+    [ViewVariables]
+    public readonly Dictionary<EntityUid, TimeSpan> CollisionSoundCooldowns = new();
+    // LuaM-end
 }
 
 // -- Двигатель заводит только водитель-игрок; звук мотора клиент собирает из слоёв по скорости
@@ -81,6 +94,14 @@ public sealed partial class VehicleEngineComponent : Component
     [DataField]
     public float SkidVolume = -2f;
 
+    // LuaM-start
+    [DataField]
+    public float BasePitch = 1f;
+
+    public AudioParams? EngineParams(SoundSpecifier? sound) =>
+        sound == null ? null : sound.Params.WithPitchScale(sound.Params.Pitch * BasePitch);
+    // LuaM-end
+
     [DataField]
     public float PitchRange = 0.45f;
 
@@ -125,6 +146,10 @@ public sealed partial class VehicleCrushableComponent : Component
 
     [DataField]
     public EntProtoId? Drop;
+
+    // При таране остаток должен пропускать машину. При посадке шаттла сохраняется обычный Drop.
+    [DataField]
+    public EntProtoId? RamDrop;
 
     [DataField]
     public SoundSpecifier? Sound;
@@ -221,6 +246,12 @@ public sealed partial class VehicleInteriorComponent : Component
 
     [DataField(required: true)]
     public string State = string.Empty;
+
+    // LuaM-start
+    // Ключи слоёв, закрывающих салон. У машин без разделения прозрачность меняется у всего кузова.
+    [DataField]
+    public string[] FadeLayers = [];
+    // LuaM-end
 
     [DataField]
     public float FadedAlpha = 0.3f;

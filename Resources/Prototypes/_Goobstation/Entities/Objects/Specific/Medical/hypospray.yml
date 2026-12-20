@@ -24,7 +24,8 @@
         - ReagentId: Stasizium
           Quantity: 10
   - type: Tag
-    tags: []
+    tags:
+    - SafetyDepositBlacklist # LuaM
 
 - type: entity
   name: centcomm advanced stimulant

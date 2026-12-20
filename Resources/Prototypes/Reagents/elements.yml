@@ -1,5 +1,6 @@
 - type: reagent
   id: Aluminium # We use real words here.
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-aluminium # -we use real words here.
   group: Elements
   desc: reagent-desc-aluminium # -we use real words here.
@@ -11,6 +12,7 @@
 
 - type: reagent
   id: Carbon
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-carbon
   group: Elements
   desc: reagent-desc-carbon
@@ -22,6 +24,7 @@
 
 - type: reagent
   id: Chlorine
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-chlorine
   group: Elements
   desc: reagent-desc-chlorine
@@ -53,6 +56,7 @@
 
 - type: reagent
   id: Copper
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-copper
   group: Elements
   desc: reagent-desc-copper
@@ -87,6 +91,7 @@
 
 - type: reagent
   id: Fluorine
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-fluorine
   group: Elements
   desc: reagent-desc-fluorine
@@ -119,6 +124,7 @@
 
 - type: reagent
   id: Gold
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-gold
   group: Elements
   desc: reagent-desc-gold
@@ -130,6 +136,7 @@
 
 - type: reagent
   id: Hydrogen
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-hydrogen
   group: Elements
   desc: reagent-desc-hydrogen
@@ -153,6 +160,7 @@
 
 - type: reagent
   id: Iron
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-iron
   group: Elements
   desc: reagent-desc-iron
@@ -187,6 +195,7 @@
 
 - type: reagent
   id: Lithium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-lithium
   group: Elements
   desc: reagent-desc-lithium
@@ -218,10 +227,10 @@
         emote: Laugh
         probability: 0.05
 
-  # TODO: cause some brain damage when woundmed, and generally reduce the stutter/scrambledaccent unless high doses
 
 - type: reagent
   id: Mercury
+  puddleReflectivity: 1 # LuaM
   name: reagent-name-mercury
   group: Elements
   desc: reagent-desc-mercury
@@ -247,6 +256,7 @@
 
 - type: reagent
   id: Potassium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-potassium
   group: Elements
   desc: reagent-desc-potassium
@@ -258,6 +268,7 @@
 
 - type: reagent
   id: Phosphorus
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-phosphorus
   group: Elements
   desc: reagent-desc-phosphorus
@@ -276,6 +287,7 @@
 
 - type: reagent
   id: Radium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-radium
   group: Elements
   parent: Uranium
@@ -288,6 +300,7 @@
 
 - type: reagent
   id: Silicon
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-silicon
   group: Elements
   desc: reagent-desc-silicon
@@ -310,6 +323,7 @@
 
 - type: reagent
   id: Silver
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-silver
   group: Elements
   desc: reagent-desc-silver
@@ -321,6 +335,7 @@
 
 - type: reagent
   id: Sulfur
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-sulfur
   group: Elements
   desc: reagent-desc-sulfur
@@ -339,6 +354,7 @@
 
 - type: reagent
   id: Sodium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-sodium
   group: Elements
   desc: reagent-desc-sodium
@@ -350,6 +366,7 @@
 
 - type: reagent
   id: Uranium
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-uranium
   group: Elements
   desc: reagent-desc-uranium
@@ -378,6 +395,7 @@
 
 - type: reagent
   id: Zinc
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-zinc
   group: Elements
   desc: reagent-desc-zinc

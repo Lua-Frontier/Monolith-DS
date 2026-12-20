@@ -36,5 +36,33 @@
             </BoxContainer>
         </BoxContainer>
         <luam:SprayPainterDecalsControl Name="DecalsTab" />
+        <!-- LuaM-start -->
+        <BoxContainer Name="VehicleTab" Orientation="Vertical" Margin="12" SeparationOverride="10">
+            <Label Text="{Loc 'spray-painter-vehicle-title'}" StyleClasses="LabelHeading" />
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <Label Text="HEX" VerticalAlignment="Center" />
+                <LineEdit Name="VehicleHex" PlaceHolder="#RRGGBB" HorizontalExpand="True" />
+                <PanelContainer Name="VehicleSwatch" MinSize="76 32" />
+            </BoxContainer>
+            <Label Name="VehicleError" Text="{Loc 'spray-painter-vehicle-invalid'}" Visible="False" />
+            <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="8">
+                <luam:VehicleColorWheel Name="VehicleWheel" SetSize="192 192" VerticalAlignment="Center" />
+                <BoxContainer Orientation="Vertical">
+                    <Control Name="CoupePreview" SetSize="192 192" />
+                    <Label Text="{Loc 'spray-painter-vehicle-coupe'}" HorizontalAlignment="Center" />
+                </BoxContainer>
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <Label Text="{Loc 'spray-painter-vehicle-brightness'}" VerticalAlignment="Center" />
+                <ColorableSlider Name="VehicleBrightness" HorizontalExpand="True" MaxValue="1" Value="1" />
+            </BoxContainer>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <Button Name="SelectVehicleColor" Text="{Loc 'spray-painter-vehicle-select'}" HorizontalExpand="True" />
+                <Button Name="ClearVehicleColor" Text="{Loc 'spray-painter-vehicle-clear'}" />
+            </BoxContainer>
+            <Label Name="SelectedVehicleColor" />
+            <Label Text="{Loc 'spray-painter-vehicle-help'}" StyleClasses="LabelSubText" />
+        </BoxContainer>
+        <!-- LuaM-end -->
     </TabContainer>
 </DefaultWindow>

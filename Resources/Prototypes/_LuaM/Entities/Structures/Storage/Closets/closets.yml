@@ -12,6 +12,11 @@
       map: ["enum.StorageVisualLayers.Base"]
     - state: bluespace_door
       map: ["enum.StorageVisualLayers.Door"]
+    # LuaM-start
+    - state: closet-unlit
+      shader: unshaded
+      map: ["bluespace-source"]
+    # LuaM-end
     - state: welded
       visible: false
       map: ["enum.WeldableLayers.BaseWelded"]
@@ -19,6 +24,26 @@
       visible: false
       sprite: Structures/Storage/closet_labels.rsi
       map: ["enum.PaperLabelVisuals.Layer"]
+  # LuaM-start
+  - type: GenericVisualizer
+    visuals:
+      enum.PaperLabelVisuals.HasLabel:
+        enum.PaperLabelVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+      enum.StorageVisuals.Open:
+        enum.PaperLabelVisuals.Layer:
+          True: { visible: false }
+        bluespace-source:
+          True: { state: closet-open-unlit }
+          False: { state: closet-unlit }
+      enum.PaperLabelVisuals.LabelType:
+        enum.PaperLabelVisuals.Layer:
+          Paper: { state: paper }
+          Bounty: { state: bounty }
+          CaptainsPaper: { state: captains_paper }
+          Invoice: { state: invoice }
+  # LuaM-end
   - type: EntityStorage
     capacity: 120
   - type: EntityStorageVisuals
@@ -62,6 +87,11 @@
       map: ["enum.StorageVisualLayers.Base"]
     - state: bluespace_door_dark
       map: ["enum.StorageVisualLayers.Door"]
+    # LuaM-start
+    - state: closet-unlit
+      shader: unshaded
+      map: ["bluespace-source"]
+    # LuaM-end
     - state: welded
       visible: false
       map: ["enum.WeldableLayers.BaseWelded"]

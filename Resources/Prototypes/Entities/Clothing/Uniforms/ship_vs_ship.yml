@@ -41,7 +41,7 @@
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitRepairmanSyndie
   name: syndicate repairman jumpsuit
-  description: Functional, fashionable, and badass. Nanotrasen's engineers wish they could look as good as this.
+  description: Functional, fashionable, and badass. NanoTrasen's engineers once wished they could look as good as this. # LuaM
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpsuit/repairman_syndie.rsi
@@ -53,7 +53,7 @@
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitParamedicNT
   name: paramedic jumpsuit
-  description: A basic white & blue jumpsuit made for Nanotrasen paramedics stationed in combat sectors.
+  description: A basic white & blue jumpsuit made for NanoTrasen paramedics stationed in combat sectors. # LuaM
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpsuit/paramedic_nt.rsi
@@ -88,7 +88,7 @@
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitChiefEngineerSyndie
   name: syndicate chief engineer jumpsuit
-  description: An evil-looking jumpsuit with a reflective vest & red undershirt. #TODO: Write a better description for this once Ship vs. Ship is real and actual player habits begin forming
+  description: A red undershirt and reflective vest make the chief engineer easy to spot, even in a dark maintenance tunnel. # LuaM
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpsuit/ce_syndie.rsi

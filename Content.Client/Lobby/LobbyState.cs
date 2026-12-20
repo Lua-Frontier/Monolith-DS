@@ -1,3 +1,4 @@
+using Content.Client._LuaM.Lobby.Traits; // LuaM
 using Content.Client._NF.LateJoin;
 using Content.Client.Audio;
 using Content.Client.Eui;
@@ -37,6 +38,7 @@ namespace Content.Client.Lobby
 
         // Frontier - save pickerwindow so it opens only once
         private PickerWindow? _pickerWindow = null;
+        private TraitWarningSystem _traitWarnings = default!; // LuaM
 
         protected override void Startup()
         {
@@ -49,6 +51,7 @@ namespace Content.Client.Lobby
 
             var chatController = _userInterfaceManager.GetUIController<ChatUIController>();
             _gameTicker = _entityManager.System<ClientGameTicker>();
+            _traitWarnings = _entityManager.System<TraitWarningSystem>(); // LuaM
             _contentAudioSystem = _entityManager.System<ContentAudioSystem>();
             _contentAudioSystem.LobbySoundtrackChanged += UpdateLobbySoundtrackInfo;
 
@@ -94,6 +97,8 @@ namespace Content.Client.Lobby
             Lobby!.CharacterPreview.CharacterSetupButton.OnPressed -= OnSetupPressed;
             Lobby!.ReadyButton.OnPressed -= OnReadyPressed;
             Lobby!.ReadyButton.OnToggled -= OnReadyToggled;
+            _traitWarnings.Close(); // LuaM
+            _pickerWindow?.Close(); // LuaM
             ShutdownLuaMLobby(); // LuaM
 
             Lobby = null;
@@ -107,6 +112,8 @@ namespace Content.Client.Lobby
 
         private void OnSetupPressed(BaseButton.ButtonEventArgs args)
         {
+            _traitWarnings.Close(); // LuaM
+            _pickerWindow?.Close(); // LuaM
             SetReady(false);
             Lobby?.SwitchState(LobbyGui.LobbyGuiState.CharacterSetup);
         }
@@ -117,6 +124,18 @@ namespace Content.Client.Lobby
             {
                 return;
             }
+            // LuaM-start
+            /* LuaCorp - Trait warning - Confirm the selected profile before opening late join.
+            This code is licensed under AGPLv3. See AGPLv3.txt */
+            _traitWarnings.RequestJoin(OpenSpawnPicker);
+        }
+
+        private void OpenSpawnPicker()
+        {
+            if (Lobby == null || !_gameTicker.IsGameStarted || _gameTicker.DisallowedLateJoin)
+                return;
+            // LuaM-end
+
             // Frontier to downstream: if you want to skip the first window and go straight to station picker,
             // simply change the enum to station or crew in the PickerWindow constructor.
             _pickerWindow ??= new PickerWindow();

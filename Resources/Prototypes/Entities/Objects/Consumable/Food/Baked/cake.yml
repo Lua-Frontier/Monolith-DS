@@ -629,7 +629,7 @@
     state: vanilla
   - type: SliceableFood
     slice: FoodCakeVanillaSlice
-  - type: SolutionContainerManager #TODO Sprinkles
+  - type: SolutionContainerManager
     solutions:
       food:
         maxVol: 65
@@ -680,7 +680,7 @@
     state: clown
   - type: SliceableFood
     slice: FoodCakeClownSlice
-  - type: SolutionContainerManager #TODO Sprinkles
+  - type: SolutionContainerManager
     solutions:
       food:
         maxVol: 65

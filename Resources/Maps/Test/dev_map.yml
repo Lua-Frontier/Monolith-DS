@@ -8352,7 +8352,7 @@ entities:
     - type: Transform
       pos: -14.256703,4.7913895
       parent: 2
-- proto: ThrusterNfsd
+- proto: Thruster
   entities:
   - uid: 1268
     components:

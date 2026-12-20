@@ -1,80 +1,81 @@
-// Screen effect of the berserk heart: the view is washed in red and blood creeps in from the edges,
-// pulsing with a heartbeat. intensity goes from about 0.6 (heart on) to 1.0 (frenzy).
+// LuaM-start
+light_mode unshaded;
+blend_mode none;
+
 uniform sampler2D SCREEN_TEXTURE;
 uniform highp float intensity;
+uniform highp float pulse;
+uniform highp float loss;
+uniform highp float stun;
+uniform highp float fault;
+uniform highp float detail;
 
-highp float hash2(highp vec2 p)
+// Two soft scales of drifting density break up the oval without a noise texture.
+highp float density(highp vec2 point)
 {
-    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-}
-
-highp float noise(highp vec2 p)
-{
-    highp vec2 i = floor(p);
-    highp vec2 f = fract(p);
-    highp vec2 u = f * f * (3.0 - 2.0 * f);
-
-    highp float a = hash2(i);
-    highp float b = hash2(i + vec2(1.0, 0.0));
-    highp float c = hash2(i + vec2(0.0, 1.0));
-    highp float d = hash2(i + vec2(1.0, 1.0));
-
-    return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
-}
-
-highp float fbm(highp vec2 p)
-{
-    highp float value = 0.0;
-    highp float amp = 0.5;
-    for (int k = 0; k < 4; k++)
-    {
-        value += amp * noise(p);
-        p *= 2.03;
-        amp *= 0.5;
-    }
-
-    return value;
+    highp vec2 cell = floor(point);
+    highp vec2 f = fract(point);
+    f = f * f * (3.0 - 2.0 * f);
+    highp vec4 h = fract(dot(cell, vec2(0.1031, 0.1379)) + vec4(0.0, 0.1031, 0.1379, 0.2410));
+    h = fract(h * (h + 31.32) * 13.13);
+    return mix(mix(h.x, h.y, f.x), mix(h.z, h.w, f.x), f.y);
 }
 
 void fragment()
 {
-    highp vec2 uv = UV;
-    highp float t = TIME;
-    highp float i = intensity;
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE.xy;
+    highp vec2 p = uv * 2.0 - 1.0;
+    highp float radius = dot(p * p, vec2(0.81, 1.06));
+    highp float drift = TIME * 0.09 * detail;
+    highp float haze = density(p * vec2(3.2, 2.3) + vec2(drift, -drift));
+    highp float wisps = density(p * vec2(9.0, 5.0) + vec2(-drift, drift * 1.6));
+    highp float textureAmount = 0.7 * haze + 0.3 * wisps;
+    highp float edge = radius * (0.82 + 0.36 * textureAmount + 0.055 * pulse);
+    highp float rim = smoothstep(0.09, 1.22, edge);
+    highp float veil = smoothstep(0.38, 1.16, edge) * (0.4 + 0.6 * textureAmount);
+    highp float grain = fract(52.982 * fract(dot(FRAGCOORD.xy, vec2(0.06711, 0.00584)) + floor(TIME * 18.0) * 0.137));
+    highp float band = fract(floor(uv.y * 68.0) * 0.618 + floor(TIME * 24.0) * 0.31);
+    highp vec2 pad = SCREEN_PIXEL_SIZE.xy * 0.5;
+    uv.x += step(0.94, band) * fault * rim * 3.0 * SCREEN_PIXEL_SIZE.x;
+    uv = clamp(uv, pad, 1.0 - pad);
+    highp vec3 src = texture2D(SCREEN_TEXTURE, uv).rgb;
+    highp float lum = dot(src, vec3(0.299, 0.587, 0.114));
 
-    highp vec3 base = texture2D(SCREEN_TEXTURE, uv).rgb;
+    // Protect cool ash without exempting neutral floor tiles and walls.
+    highp vec2 slope = (src.gb - src.rg) / max(src.g, 0.05);
+    highp vec2 error = abs(slope - vec2(0.06));
+    highp float ash = 1.0 - smoothstep(0.018, 0.052, max(error.x, error.y));
+    ash *= smoothstep(0.055, 0.14, lum);
+    if (rim > 0.18 && detail > 0.0)
+    {
+        highp vec2 shift = p * SCREEN_PIXEL_SIZE.xy * (1.45 * intensity * rim);
+        src.r = mix(src.r, texture2D(SCREEN_TEXTURE, clamp(uv + shift, pad, 1.0 - pad)).r, 0.48);
+        src.b = mix(src.b, texture2D(SCREEN_TEXTURE, clamp(uv - shift, pad, 1.0 - pad)).b, 0.48);
+    }
 
-    // Heartbeat: two quick thumps, then a pause.
-    highp float beat = fract(t * 1.3);
-    highp float thump = exp(-beat * 9.0) + 0.6 * exp(-abs(beat - 0.28) * 14.0);
+    // Two inward taps only during the transition. Keep the crosshair and nearby tiles sharp.
+    if (stun > 0.0 && radius > 0.10)
+    {
+        highp float weight = smoothstep(0.10, 0.92, radius);
+        highp vec2 pull = p * min(0.009, 7.0 * SCREEN_PIXEL_SIZE.y) * stun * weight;
+        highp vec3 smear = texture2D(SCREEN_TEXTURE, uv - pull).rgb
+                         + texture2D(SCREEN_TEXTURE, uv - 2.0 * pull).rgb;
+        src = mix(src, smear * 0.5, 0.48 * weight * stun);
+        lum = dot(src, vec3(0.299, 0.587, 0.114));
+    }
 
-    // Distance to the nearest edge, the sides count as further away so the blood there is thinner.
-    highp vec2 e = min(uv, 1.0 - uv);
-    highp float dEdge = min(e.x * 1.4, e.y);
-
-    // Ragged border that slowly shifts, with vertical runs like blood streaking down glass.
-    highp float rag = fbm(uv * vec2(6.0, 4.0) + vec2(0.0, t * 0.03));
-    highp float streak = noise(vec2(uv.x * 60.0, uv.y * 2.5 + 3.7));
-    streak *= streak;
-
-    highp float reach = 0.10 + 0.10 * i + 0.02 * thump;
-    highp float depth = reach * (0.55 + 0.9 * rag) + 0.10 * i * streak;
-    highp float blood = 1.0 - smoothstep(depth * 0.55, depth, dEdge);
-
-    // Thicker and darker towards the very edge, with a few wet highlights.
-    highp float thick = 1.0 - smoothstep(0.0, depth, dEdge);
-    highp vec3 bloodColor = mix(vec3(0.55, 0.02, 0.03), vec3(0.16, 0.0, 0.01), thick);
-    highp float wet = smoothstep(0.72, 0.9, fbm(uv * vec2(22.0, 14.0)));
-    bloodColor += vec3(0.25, 0.05, 0.05) * wet * 0.5;
-
-    // The whole view goes red, harder on every thump.
-    highp float lum = dot(base, vec3(0.299, 0.587, 0.114));
-    highp vec3 tinted = mix(base, vec3(lum * 1.15, lum * 0.18, lum * 0.16), (0.35 + 0.08 * thump) * i);
-
-    // Soft red haze towards the corners.
-    highp float vig = smoothstep(0.25, 0.75, length(uv - vec2(0.5)));
-    tinted = mix(tinted, vec3(0.45, 0.0, 0.02), vig * (0.30 + 0.15 * thump) * i);
-
-    highp vec3 color = mix(tinted, bloodColor, blood * 0.92);
+    // Deep wine shadows, scarlet midtones and readable highlights.
+    highp float mid = lum * (1.0 - lum);
+    highp vec3 blood = vec3(lum + mid * 0.98, lum * 0.24, lum * 0.25);
+    blood.gb += vec2(0.55, 0.49) * smoothstep(0.55, 1.0, lum);
+    highp vec3 color = mix(src, blood, intensity * (0.47 + rim * 0.37));
+    // Colour drains from the scene as recognition fades. Leave the pulse at the periphery.
+    highp float grey = smoothstep(0.15, 1.0, loss);
+    color = mix(color, vec3(lum) * vec3(1.015, 1.0, 0.99), grey * (0.94 - 0.22 * rim));
+    color *= 1.0 - intensity * (0.32 * rim + 0.28 * veil + pulse * rim * 0.07);
+    color += vec3(0.085, 0.004, 0.009) * veil * intensity * (1.0 + 0.18 * pulse);
+    color = mix(color, vec3(lum * (1.0 - 0.28 * intensity * rim)), ash * intensity);
+    color += (grain - 0.5) * intensity * detail * (0.010 + 0.024 * rim);
     COLOR = vec4(clamp(color, 0.0, 1.0), 1.0);
 }
+// LuaM-end

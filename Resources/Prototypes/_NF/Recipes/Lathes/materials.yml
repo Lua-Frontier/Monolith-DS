@@ -9,7 +9,7 @@
     Plastic: 100
     Cloth: 100
 
-- type: latheRecipe # TODO: move somewhere else
+- type: latheRecipe
   id: PaperFromSheetPaper
   result: Paper
   parent: BaseMaterialsNoDiscountRecipe

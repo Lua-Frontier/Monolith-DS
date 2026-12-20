@@ -1,3 +1,4 @@
+using System.Linq; // LuaM
 using Content.Shared.DoAfter;
 using Robust.Shared.Serialization;
 
@@ -8,6 +9,24 @@ public enum SprayPainterUiKey
 {
     Key,
 }
+
+// LuaM-start
+[Serializable, NetSerializable]
+public sealed class SprayPainterVehicleColorMessage(string? hex) : BoundUserInterfaceMessage
+{
+    public readonly string? Hex = hex;
+
+    public static bool TryParse(string hex, out Color color)
+    {
+        color = default;
+        if (hex.Length == 7 && hex[0] == '#')
+            hex = hex[1..];
+
+        return hex.Length == 6 && hex.All(char.IsAsciiHexDigit)
+            && Color.TryFromHex("#" + hex, out color);
+    }
+}
+// LuaM-end
 
 [Serializable, NetSerializable]
 public sealed class SprayPainterSpritePickedMessage : BoundUserInterfaceMessage

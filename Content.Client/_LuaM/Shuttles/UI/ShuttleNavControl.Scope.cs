@@ -3,6 +3,7 @@ using Content.Client._LuaM.UserInterface.Hud;
 using Content.Client.Stylesheets;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
+using Robust.Shared.Physics.Components;
 
 namespace Content.Client.Shuttles.UI;
 
@@ -11,6 +12,10 @@ public partial class ShuttleNavControl
 {
     private const float ScopeEdgeInset = 10f;
     private const int ScopeTextCacheLimit = 2048;
+    private const float ScopeGroupRadius = 40f;
+    private const float ScopeClickSlack = 5f;
+    private const float ScopeLockTime = 0.25f;
+    private static readonly TimeSpan ScopePanelRefresh = TimeSpan.FromSeconds(0.1);
 
     private enum ScopeKind : byte
     {
@@ -26,6 +31,7 @@ public partial class ShuttleNavControl
         None,
         Blip,
         Beacon,
+        Star, // LuaM
         Reticle,
     }
 
@@ -40,6 +46,8 @@ public partial class ShuttleNavControl
         public Color Color;
         public ScopeKind Kind;
         public ScopeMarker Marker;
+        public MapGlyphKind Glyph;
+        public int Priority;
         public bool ShowLabel;
         public bool Menu;
         public Box2? Hull;
@@ -52,6 +60,8 @@ public partial class ShuttleNavControl
         public Vector2 Direction;
         public Vector2 Chevron;
         public UIBox2? LabelBox;
+        public ContactLabelLayout.Side LabelSide;
+        public int Grouped;
     }
 
     private Font? _scopeFont;
@@ -64,7 +74,6 @@ public partial class ShuttleNavControl
     private readonly Dictionary<string, Vector2> _scopeTextSizes = new();
     private readonly Dictionary<string, Vector2> _scopeNameSizes = new();
     private readonly Dictionary<int, string> _scopeDistances = new();
-    private readonly (string Text, Color Color, bool Name)[] _scopeCardLines = new (string, Color, bool)[6];
 
     private readonly RadarPrimitiveBatch _scopeLines = new(DrawPrimitiveTopology.LineList);
     private readonly RadarPrimitiveBatch _scopeFills = new(DrawPrimitiveTopology.TriangleList);
@@ -72,13 +81,48 @@ public partial class ShuttleNavControl
     private readonly List<ScopeContact> _scopeContacts = new();
     private int _scopeContactCount;
     private readonly List<ScopeContact> _scopeOrder = new();
-    private readonly List<UIBox2> _scopeTaken = new();
+    private readonly ContactLabelLayout _scopeLayout = new();
     private (Vector2 Position, string Name, float Distance)? _scopeDockHover;
+
+    // -- цель, выбранная кликом по радару (только у себя, сервер о ней не знает)
+    private EntityUid? _scopeInspected;
+    private EntityUid? _scopeDismissed;
+
+    public ContactPanel? FocusPanel => _scopePanel.Entity != null ? _scopePanel : null;
+
+    // -- выбор пилота кликом или крестиком; карта выбирает то же
+    public event Action<EntityUid?>? OnInspect;
+
+    public void DismissFocus()
+    {
+        _scopeDismissed = _scopeFocus;
+        _scopeInspected = null;
+        OnInspect?.Invoke(null);
+    }
+
+    // -- выбор пришёл с карты; цель вне радара ждёт, пока не появится
+    public void Inspect(EntityUid? entity)
+    {
+        if (entity == null)
+        {
+            _scopeDismissed = _scopeFocus;
+            _scopeInspected = null;
+            return;
+        }
+
+        _scopeDismissed = null;
+        _scopeInspected = entity;
+    }
+    private EntityUid? _scopeFocus;
+    private TimeSpan _scopeFocusSince;
+    private Vector2? _scopePressedAt;
+    private readonly ContactPanel _scopePanel = new();
+    private readonly Vector2[] _scopeArrow = new Vector2[4];
 
     private static readonly Comparison<ScopeContact> ScopeOrder = (a, b) =>
     {
-        var kind = a.Kind.CompareTo(b.Kind);
-        return kind != 0 ? kind : a.Distance.CompareTo(b.Distance);
+        var priority = b.Priority.CompareTo(a.Priority);
+        return priority != 0 ? priority : a.Distance.CompareTo(b.Distance);
     };
 
     private UIBox2 ScopeBounds
@@ -91,6 +135,9 @@ public partial class ShuttleNavControl
     }
 
     private Vector2? ScopeMouse => _isMouseInside ? _lastMousePos * UIScale : null;
+
+    // -- при прицеливании и стрельбе подсказки не всплывают
+    private bool ScopeAiming => _isMouseDown || _gunneryControllables != null && _gunnerySelected.Count > 0;
 
     private void EnsureScopeFonts()
     {
@@ -120,7 +167,7 @@ public partial class ShuttleNavControl
         }
     }
 
-    // -- Ближние контакты подписаны ярко, дальние гаснут
+    // -- тускнеет только строка дистанции у дальних контактов, имя и тег остаются яркими
     private static Color ScopeFade(Color color, float distance)
     {
         var t = Math.Clamp((distance - 1500f) / 23500f, 0f, 1f);
@@ -181,6 +228,8 @@ public partial class ShuttleNavControl
         contact.Color = color;
         contact.Kind = kind;
         contact.Marker = marker;
+        contact.Glyph = kind == ScopeKind.Station ? MapGlyphKind.Beacon : MapGlyphKind.Ship;
+        contact.Priority = ShuttleContacts.Priority(contact.Glyph, kind == ScopeKind.Enemy, kind == ScopeKind.Target);
         contact.ShowLabel = true;
         contact.Menu = false;
         contact.Hull = null;
@@ -190,6 +239,8 @@ public partial class ShuttleNavControl
         contact.Outside = false;
         contact.Suppressed = false;
         contact.LabelBox = null;
+        contact.LabelSide = ContactLabelLayout.Side.Right;
+        contact.Grouped = 0;
         return contact;
     }
 
@@ -214,11 +265,6 @@ public partial class ShuttleNavControl
         contact.ShowLabel = !onContact;
         contact.Selected = !onContact;
         contact.Coords = HideCoords ? null : target;
-    }
-
-    private static bool IsHostileColor(Color color)
-    {
-        return color.R > 0.6f && color.G < 0.45f && color.B < 0.45f;
     }
 
     private const float ScopeRingFirst = 64f;
@@ -281,20 +327,6 @@ public partial class ShuttleNavControl
         }
     }
 
-    private bool ScopeFits(UIBox2 box, UIBox2 bounds)
-    {
-        if (box.Left < bounds.Left || box.Top < bounds.Top || box.Right > bounds.Right || box.Bottom > bounds.Bottom)
-            return false;
-
-        foreach (var taken in _scopeTaken)
-        {
-            if (taken.Intersects(box))
-                return false;
-        }
-
-        return true;
-    }
-
     private void DrawScopeMarker(ScopeContact contact)
     {
         var p = contact.Anchor;
@@ -312,6 +344,7 @@ public partial class ShuttleNavControl
                 fills.Add(p + new Vector2(-s, 0f));
                 break;
             }
+            case ScopeMarker.Star: // LuaM
             case ScopeMarker.Beacon:
             {
                 var lines = _scopeLines.Get(contact.Color);
@@ -344,6 +377,13 @@ public partial class ShuttleNavControl
         }
     }
 
+    private Vector2 ScopeLabelSize(DrawingHandleScreen handle, ScopeContact contact, out Vector2 nameSize, out Vector2 distanceSize)
+    {
+        nameSize = ScopeMeasure(handle, contact.Name, true);
+        distanceSize = ScopeMeasure(handle, FormatScopeDistance(contact.Distance));
+        return new Vector2(MathF.Max(nameSize.X, distanceSize.X), nameSize.Y + distanceSize.Y);
+    }
+
     private void DrawScopeContacts(DrawingHandleScreen handle)
     {
         var center = MidPointVector;
@@ -353,7 +393,7 @@ public partial class ShuttleNavControl
         var gap = 4f * UIScale;
 
         _scopeOrder.Clear();
-        _scopeTaken.Clear();
+        _scopeLayout.Begin(bounds);
 
         for (var i = 0; i < _scopeContactCount; i++)
         {
@@ -385,7 +425,7 @@ public partial class ShuttleNavControl
 
             DrawScopeMarker(contact);
             if (contact.Marker != ScopeMarker.None)
-                _scopeTaken.Add(contact.Box);
+                _scopeLayout.Reserve(contact.Box);
         }
 
         _scopeFills.Draw(handle);
@@ -393,93 +433,49 @@ public partial class ShuttleNavControl
 
         _scopeOrder.Sort(ScopeOrder);
 
+        // -- сначала раскладка: важные подписи первыми, остальные прячутся или уходят в «+N» к соседу
         foreach (var contact in _scopeOrder)
         {
-            if (contact.Outside)
-            {
-                if (!contact.ShowLabel)
-                    continue;
-
-                // -- Имя и дистанция сбоку от стрелки, к центру экрана
-                var text = FormatScopeDistance(contact.Distance);
-                var size = ScopeMeasure(handle, text);
-                var outName = contact.Name;
-                var outNameSize = outName.Length > 0 ? ScopeMeasure(handle, outName, true) : Vector2.Zero;
-                var block = new Vector2(MathF.Max(size.X, outNameSize.X), size.Y + outNameSize.Y);
-                var chevron = contact.Chevron;
-                var inwardX = chevron.X > center.X ? -1f : 1f;
-                var inwardY = chevron.Y > center.Y ? -1f : 1f;
-                var near = 9f * UIScale;
-                for (var option = 0; option < 4; option++)
-                {
-                    var topLeft = option switch
-                    {
-                        0 => new Vector2(inwardX > 0 ? chevron.X + near : chevron.X - near - block.X, chevron.Y - block.Y * 0.5f),
-                        1 => new Vector2(inwardX > 0 ? chevron.X - near - block.X : chevron.X + near, chevron.Y - block.Y * 0.5f),
-                        2 => new Vector2(chevron.X - block.X * 0.5f, inwardY > 0 ? chevron.Y + near : chevron.Y - near - block.Y),
-                        _ => new Vector2(inwardX > 0 ? chevron.X + near : chevron.X - near - block.X, inwardY > 0 ? chevron.Y + near : chevron.Y - near - block.Y),
-                    };
-                    topLeft = Vector2.Clamp(topLeft, bounds.TopLeft, Vector2.Max(bounds.TopLeft, bounds.BottomRight - block));
-                    var box = UIBox2.FromDimensions(topLeft, block);
-                    if (!ScopeFits(box, bounds))
-                        continue;
-
-                    _scopeTaken.Add(box);
-                    contact.LabelBox = box;
-                    var alignRight = box.Center.X < chevron.X;
-                    if (outName.Length > 0)
-                        ScopeText(handle, new Vector2(alignRight ? box.Right - outNameSize.X : box.Left, box.Top), outName, ScopeFade(contact.NameColor, contact.Distance), true);
-                    ScopeText(handle, new Vector2(alignRight ? box.Right - size.X : box.Left, box.Top + outNameSize.Y), text, ScopeFade(HudPalette.TextDim, contact.Distance));
-                    break;
-                }
-
-                continue;
-            }
-
             if (!contact.ShowLabel || contact.Name.Length == 0)
                 continue;
 
-            var distance = FormatScopeDistance(contact.Distance);
-            var nameSize = ScopeMeasure(handle, contact.Name, true);
-            var distanceSize = ScopeMeasure(handle, distance);
-            var labelSize = new Vector2(MathF.Max(nameSize.X, distanceSize.X), nameSize.Y + distanceSize.Y);
-            var anchor = contact.Anchor;
-            var area = contact.Box;
+            var important = contact.Priority >= ShuttleContacts.ImportantPriority;
+            var size = ScopeLabelSize(handle, contact, out var nameSize, out _);
 
-            for (var side = 0; side < 4; side++)
+            if (contact.Outside)
             {
-                var topLeft = side switch
-                {
-                    0 => new Vector2(area.Right + gap, anchor.Y - labelSize.Y * 0.5f),
-                    1 => new Vector2(area.Left - gap - labelSize.X, anchor.Y - labelSize.Y * 0.5f),
-                    2 => new Vector2(anchor.X - labelSize.X * 0.5f, area.Bottom + gap),
-                    _ => new Vector2(anchor.X - labelSize.X * 0.5f, area.Top - gap - labelSize.Y),
-                };
-
-                var box = UIBox2.FromDimensions(topLeft, labelSize);
-                if (!ScopeFits(box, bounds))
-                    continue;
-
-                _scopeTaken.Add(box);
-                contact.LabelBox = box;
-
-                var nameX = side switch
-                {
-                    0 => box.Left,
-                    1 => box.Right - nameSize.X,
-                    _ => box.Left + (labelSize.X - nameSize.X) * 0.5f,
-                };
-                var distanceX = side switch
-                {
-                    0 => box.Left,
-                    1 => box.Right - distanceSize.X,
-                    _ => box.Left + (labelSize.X - distanceSize.X) * 0.5f,
-                };
-
-                ScopeText(handle, new Vector2(nameX, box.Top), contact.Name, ScopeFade(contact.NameColor, contact.Distance), true);
-                ScopeText(handle, new Vector2(distanceX, box.Top + nameSize.Y), distance, ScopeFade(HudPalette.TextDim, contact.Distance));
-                break;
+                PlaceScopeEdgeLabel(contact, size, center);
+                continue;
             }
+
+            // LuaM: keep the name centred above the star marker and the range below it.
+            if (contact.Marker == ScopeMarker.Star)
+            {
+                var top = contact.Anchor.Y - gap - nameSize.Y;
+                var box = UIBox2.FromDimensions(new Vector2(contact.Anchor.X - size.X * 0.5f, top), size + new Vector2(0f, gap * 2f));
+                if (_scopeLayout.InBounds(box))
+                {
+                    _scopeLayout.Reserve(box);
+                    contact.LabelBox = box;
+                    contact.LabelSide = ContactLabelLayout.Side.Above;
+                    continue;
+                }
+            }
+
+            if (_scopeLayout.TryPlace(contact.Box, size, gap, important, out var placed, out var labelSide))
+            {
+                contact.LabelBox = placed;
+                contact.LabelSide = labelSide;
+                continue;
+            }
+
+            GroupScopeContact(contact);
+        }
+
+        foreach (var contact in _scopeOrder)
+        {
+            if (contact.LabelBox is { } box)
+                DrawScopeLabel(handle, contact, box);
         }
 
         ScopeContact? hovered = null;
@@ -512,62 +508,241 @@ public partial class ShuttleNavControl
             }
         }
 
-        for (var i = 0; i < _scopeContactCount; i++)
-        {
-            var contact = _scopeContacts[i];
-            if (contact.Selected && contact != hovered && !contact.Suppressed)
-                DrawScopeCard(handle, contact);
-        }
+        DrawScopeFocus(handle, bounds);
 
-        if (hovered != null)
-            DrawScopeCard(handle, hovered);
+        if (hovered != null && !ScopeAiming && (hovered.Uid == null || hovered.Uid != _scopeFocus))
+            DrawScopeHover(handle, hovered, bounds);
 
         if (_scopeDockHover is { } dock)
             DrawScopeDockLabel(handle, dock.Position, dock.Name);
     }
 
-    private void DrawScopeCard(DrawingHandleScreen handle, ScopeContact contact)
+    private void PlaceScopeEdgeLabel(ScopeContact contact, Vector2 block, Vector2 center)
     {
-        var lines = _scopeCardLines;
-        var count = 0;
-        lines[count++] = (contact.Name.Length > 0 ? contact.Name : "?", contact.NameColor, true);
-        if (contact.Company != null)
-            lines[count++] = (contact.Company, HudPalette.Text, false);
-        lines[count++] = (FormatScopeDistance(contact.Distance), HudPalette.TextDim, false);
-        if (contact.Coords is { } coords)
-            lines[count++] = ($"{coords.X:0.0}, {coords.Y:0.0}", HudPalette.TextDim, false);
-
-        var pad = 6f * UIScale;
-        var width = 0f;
-        var height = 0f;
-        for (var i = 0; i < count; i++)
+        var chevron = contact.Chevron;
+        var inwardX = chevron.X > center.X ? -1f : 1f;
+        var inwardY = chevron.Y > center.Y ? -1f : 1f;
+        var near = 9f * UIScale;
+        var bounds = _scopeLayout.Bounds;
+        for (var option = 0; option < 4; option++)
         {
-            var size = ScopeMeasure(handle, lines[i].Text, lines[i].Name);
-            width = MathF.Max(width, size.X);
-            height += size.Y;
+            var topLeft = option switch
+            {
+                0 => new Vector2(inwardX > 0 ? chevron.X + near : chevron.X - near - block.X, chevron.Y - block.Y * 0.5f),
+                1 => new Vector2(inwardX > 0 ? chevron.X - near - block.X : chevron.X + near, chevron.Y - block.Y * 0.5f),
+                2 => new Vector2(chevron.X - block.X * 0.5f, inwardY > 0 ? chevron.Y + near : chevron.Y - near - block.Y),
+                _ => new Vector2(inwardX > 0 ? chevron.X + near : chevron.X - near - block.X, inwardY > 0 ? chevron.Y + near : chevron.Y - near - block.Y),
+            };
+            topLeft = Vector2.Clamp(topLeft, bounds.TopLeft, Vector2.Max(bounds.TopLeft, bounds.BottomRight - block));
+            var box = UIBox2.FromDimensions(topLeft, block);
+            if (!_scopeLayout.Fits(box))
+                continue;
+
+            _scopeLayout.Reserve(box);
+            contact.LabelBox = box;
+            contact.LabelSide = box.Center.X < chevron.X ? ContactLabelLayout.Side.Left : ContactLabelLayout.Side.Right;
+            return;
+        }
+    }
+
+    // -- скрытая подпись добавляется к ближайшей видимой: «Станция +2»
+    private void GroupScopeContact(ScopeContact contact)
+    {
+        ScopeContact? leader = null;
+        var best = ScopeGroupRadius * UIScale;
+        foreach (var other in _scopeOrder)
+        {
+            if (other == contact || other.LabelBox == null || other.Outside)
+                continue;
+
+            var distance = Vector2.Distance(other.Anchor, contact.Anchor);
+            if (distance >= best)
+                continue;
+
+            leader = other;
+            best = distance;
         }
 
-        var cardSize = new Vector2(width + pad * 2f + 3f * UIScale, height + pad * 2f);
-        var point = contact.Outside ? contact.Chevron : contact.Anchor;
-        var origin = point + new Vector2(14f, 10f) * UIScale;
-        if (origin.X + cardSize.X > PixelWidth - 4f)
-            origin.X = point.X - 14f * UIScale - cardSize.X;
-        if (origin.Y + cardSize.Y > PixelHeight - 4f)
-            origin.Y = point.Y - 10f * UIScale - cardSize.Y;
-        origin = Vector2.Clamp(origin, new Vector2(4f), Vector2.Max(new Vector2(4f), (Vector2) PixelSize - cardSize - new Vector2(4f)));
+        if (leader != null)
+            leader.Grouped++;
+    }
 
-        var box = UIBox2.FromDimensions(origin, cardSize);
-        handle.DrawRect(box, HudPalette.Background.WithAlpha(0.94f));
-        handle.DrawRect(box, HudPalette.Border, false);
-        handle.DrawRect(UIBox2.FromDimensions(origin, new Vector2(2f * UIScale, cardSize.Y)), contact.Color);
+    private void DrawScopeLabel(DrawingHandleScreen handle, ScopeContact contact, UIBox2 box)
+    {
+        var size = ScopeLabelSize(handle, contact, out var nameSize, out var distanceSize);
+        var distance = FormatScopeDistance(contact.Distance);
+        var titleWidth = nameSize.X;
+        var groupText = contact.Grouped > 0 ? ContactHud.GroupText(contact.Grouped) : null;
+        var groupWidth = groupText != null ? ScopeMeasure(handle, groupText).X : 0f;
 
-        var y = origin.Y + pad;
-        var x = origin.X + pad + 3f * UIScale;
-        for (var i = 0; i < count; i++)
+        var titleX = ContactLabelLayout.AlignX(box, contact.LabelSide, titleWidth);
+        var distanceX = ContactLabelLayout.AlignX(box, contact.LabelSide, distanceSize.X + groupWidth);
+
+        ScopeText(handle, new Vector2(titleX, box.Top), contact.Name, contact.NameColor, true);
+
+        var distanceY = contact.Marker == ScopeMarker.Star ? contact.Anchor.Y + 4f * UIScale : box.Top + nameSize.Y;
+        ScopeText(handle, new Vector2(distanceX, distanceY), distance, ScopeFade(HudPalette.TextDim, contact.Distance));
+        if (groupText != null)
+            ScopeText(handle, new Vector2(distanceX + distanceSize.X, distanceY), groupText, HudPalette.Text);
+    }
+
+    private void DrawScopeHover(DrawingHandleScreen handle, ScopeContact contact, UIBox2 bounds)
+    {
+        // -- подпись уже видна: ничего не добавляем
+        if (contact.LabelBox != null || contact.Name.Length == 0)
+            return;
+
+        var area = contact.Outside ? new UIBox2(contact.Chevron, contact.Chevron) : contact.Box;
+        ContactHud.HoverTag(handle, _scopeFont!, area, contact.Name, FormatScopeDistance(contact.Distance), contact.NameColor, bounds, UIScale);
+    }
+
+    private ScopeContact? FindScopeContact(EntityUid uid)
+    {
+        for (var i = 0; i < _scopeContactCount; i++)
         {
-            ScopeText(handle, new Vector2(x, y), lines[i].Text, lines[i].Color, lines[i].Name);
-            y += ScopeMeasure(handle, lines[i].Text, lines[i].Name).Y;
+            var contact = _scopeContacts[i];
+            if (contact.Uid == uid && !contact.Suppressed)
+                return contact;
         }
+
+        return null;
+    }
+
+    // -- рамка-прицел у выбранной цели и панель с её данными в углу
+    private void DrawScopeFocus(DrawingHandleScreen handle, UIBox2 bounds)
+    {
+        ScopeContact? focus = null;
+        if (_scopeInspected is { } inspected)
+        {
+            focus = FindScopeContact(inspected);
+            if (focus == null && !EntManager.EntityExists(inspected))
+                _scopeInspected = null;
+        }
+
+        if (focus == null)
+        {
+            for (var i = 0; i < _scopeContactCount; i++)
+            {
+                var contact = _scopeContacts[i];
+                if (contact.Selected && !contact.Suppressed && contact.Uid != _scopeDismissed)
+                {
+                    focus = contact;
+                    break;
+                }
+            }
+        }
+
+        var focusUid = focus?.Uid;
+        if (focusUid != _scopeFocus || focus == null && _scopePanel.Entity != null)
+        {
+            _scopeFocus = focusUid;
+            _scopeFocusSince = Timing.RealTime;
+            _scopePanel.Clear();
+        }
+
+        if (focus == null)
+            return;
+
+        var accent = focus.Kind == ScopeKind.Enemy ? HudPalette.Bad : MapGlyphs.SelectColor;
+        var lockIn = ContactHud.LockIn(Timing.RealTime - _scopeFocusSince, ScopeLockTime);
+
+        if (focus.Outside)
+            ContactHud.EdgeArrow(handle, focus.Chevron, focus.Direction, accent, UIScale, _scopeArrow);
+        else
+            ContactHud.Reticle(handle, focus.Box, accent, UIScale, lockIn);
+
+        if (focus.Uid == null)
+            return;
+
+        var now = Timing.RealTime;
+        if (now >= _scopePanel.NextRefresh)
+        {
+            _scopePanel.NextRefresh = now + ScopePanelRefresh;
+            BuildScopePanel(focus, accent);
+        }
+
+        // -- the panel itself is shown by the target block in the console column
+    }
+
+    private void BuildScopePanel(ScopeContact focus, Color accent)
+    {
+        var panel = _scopePanel;
+        panel.Rows.Clear();
+        panel.Entity = focus.Uid;
+        panel.Title = focus.Name.Length > 0 ? focus.Name : "?";
+        // -- как на карте: категория, значок и имя в цвете объекта
+        var glyph = focus.Uid is { } uid ? MapGlyphs.Classify(EntManager, uid, null, false) : focus.Glyph;
+        panel.Kind = Loc.GetString(MapGlyphs.CategoryName(MapGlyphs.Category(glyph))).ToUpperInvariant();
+        panel.Accent = MapGlyphs.KindColor(glyph, focus.Name) ?? focus.NameColor;
+        panel.Glyph = glyph;
+
+        if (focus.Company != null)
+            panel.Rows.Add(new ContactPanel.Row(Loc.GetString("shuttle-map-info-company"), focus.Company, focus.NameColor));
+        panel.Rows.Add(new ContactPanel.Row(Loc.GetString("shuttle-map-info-range"), FormatScopeDistance(focus.Distance), null));
+        if (focus.Coords is { } coords)
+            panel.Rows.Add(new ContactPanel.Row(Loc.GetString("shuttle-map-info-coords"), $"{coords.X:0}, {coords.Y:0}", null));
+        if (focus.Marker != ScopeMarker.Blip && EntManager.TryGetComponent<PhysicsComponent>(focus.Uid, out var physics))
+        {
+            panel.Rows.Add(new ContactPanel.Row(Loc.GetString("shuttle-map-info-speed"),
+                Loc.GetString("shuttle-map-info-speed-value", ("speed", physics.LinearVelocity.Length().ToString("0.0"))), null));
+        }
+    }
+
+    public static string ContactKindKey(MapGlyphKind kind)
+    {
+        return kind switch
+        {
+            MapGlyphKind.Self => "shuttle-map-info-kind-self",
+            MapGlyphKind.Station => "shuttle-map-info-kind-station",
+            MapGlyphKind.Outpost => "shuttle-map-info-kind-outpost",
+            MapGlyphKind.Event => "shuttle-map-info-kind-event",
+            MapGlyphKind.Planet => "shuttle-map-info-kind-planet",
+            MapGlyphKind.Ship => "shuttle-map-info-kind-ship",
+            MapGlyphKind.Beacon => "shuttle-contact-kind-poi",
+            MapGlyphKind.Debris => "shuttle-map-info-kind-debris",
+            _ => "shuttle-map-info-kind-unknown",
+        };
+    }
+
+    // -- клик по контакту выбирает его, клик мимо снимает выбор; при выбранном оружии клик стреляет, а не выбирает
+    private void ScopePress(Vector2 pixel)
+    {
+        _scopePressedAt = pixel;
+    }
+
+    private void ScopeRelease(Vector2 pixel)
+    {
+        if (_scopePressedAt is not { } pressed)
+            return;
+
+        _scopePressedAt = null;
+        if ((pixel - pressed).Length() > ScopeClickSlack * UIScale || _gunneryControllables != null && _gunnerySelected.Count > 0)
+            return;
+
+        EntityUid? best = null;
+        var bestDistance = float.MaxValue;
+        for (var i = 0; i < _scopeContactCount; i++)
+        {
+            var contact = _scopeContacts[i];
+            if (contact.Suppressed || contact.Uid is not { } uid)
+                continue;
+
+            var point = contact.Outside ? contact.Chevron : contact.Anchor;
+            var distance = (pixel - point).Length();
+            var hit = distance <= 10f * UIScale
+                      || contact.LabelBox?.Contains(pixel) == true
+                      || !contact.Outside && contact.Box.Contains(pixel);
+            if (!hit || distance >= bestDistance)
+                continue;
+
+            best = uid;
+            bestDistance = distance;
+        }
+
+        if (best != null)
+            _scopeDismissed = null;
+        _scopeInspected = best;
+        OnInspect?.Invoke(best);
     }
 
     private void DrawScopeDockLabel(DrawingHandleScreen handle, Vector2 position, string name)

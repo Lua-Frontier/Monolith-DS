@@ -5911,14 +5911,14 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -14.5,21.5
       parent: 1
-- proto: Akiplushie10
+- proto: PlushieSealMoth
   entities:
   - uid: 93
     components:
     - type: Transform
       pos: 6.6186504,17.665611
       parent: 1
-- proto: Akiplushie20
+- proto: PlushieSealBee
   entities:
   - uid: 5068
     components:
@@ -5927,14 +5927,14 @@ entities:
     - type: Transform
       pos: 8.504155,-18.431864
       parent: 1
-- proto: Akiplushie6
+- proto: PlushieCrystal
   entities:
   - uid: 94
     components:
     - type: Transform
       pos: -5.4412804,17.621847
       parent: 1
-- proto: Akiplushie9
+- proto: PlushieSealTurquoise
   entities:
   - uid: 4834
     components:

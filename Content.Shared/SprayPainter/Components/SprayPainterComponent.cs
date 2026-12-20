@@ -55,6 +55,15 @@ public sealed partial class SprayPainterComponent : Component
     public Color? SelectedDecalColor;
 
     [DataField, AutoNetworkedField]
+    public Color? VehicleColor;
+
+    [DataField]
+    public TimeSpan VehicleSprayTime = TimeSpan.FromSeconds(3);
+
+    [DataField]
+    public int VehicleChargeCost = 1;
+
+    [DataField, AutoNetworkedField]
     public int SelectedDecalAngle;
 
     [DataField, AutoNetworkedField]

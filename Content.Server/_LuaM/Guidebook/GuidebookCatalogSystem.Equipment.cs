@@ -14,6 +14,7 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Explosion;
 using Content.Shared.Research.Prototypes;
+using Content.Shared.Tag; // LuaM
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Markdown;
 using Robust.Shared.Serialization.Markdown.Mapping;
@@ -77,8 +78,12 @@ public sealed partial class GuidebookCatalogSystem
         "LightningOnTrigger", "ProjectileKnockback"
     ];
 
-    private List<GuidebookEquipmentEntry> BuildEquipment(List<GuidebookMappedEntity> entities)
+    // LuaM-start
+    [Dependency] private TagSystem _tags = default!;
+
+    internal IEnumerable<bool> BuildEquipment(List<GuidebookMappedEntity> entities, GuidebookCatalog result)
     {
+        // LuaM-end
         var entries = new Dictionary<string, GuidebookEquipmentEntry>();
         var configurations = new Dictionary<string, GuidebookEquipmentEntry>();
         var prototypeCache = new Dictionary<string, Dictionary<string, MappingDataNode>>();
@@ -98,8 +103,14 @@ public sealed partial class GuidebookCatalogSystem
             .Where(p => !p.Abstract && (p.Components.ContainsKey("CartridgeAmmo") || p.Components.ContainsKey("BallisticAmmoProvider") || p.Components.ContainsKey("Projectile")))
             .OrderBy(p => p.ID, StringComparer.Ordinal).ToList();
 
+        // LuaM-start
+        yield return true;
+        var scanned = 0;
         foreach (var entity in entities.Concat(PrintedServers(entities)))
         {
+            if (++scanned % 128 == 0)
+                yield return true;
+            // LuaM-end
             if (!_prototype.TryIndex<EntityPrototype>(entity.PrototypeId, out var prototype))
                 continue;
             if (!prototype.Components.ContainsKey("ShipGunType") && !prototype.Components.ContainsKey("FireControlServer") &&
@@ -114,6 +125,7 @@ public sealed partial class GuidebookCatalogSystem
                     known.Locations[entity.MapId] = known.Locations.GetValueOrDefault(entity.MapId) + 1;
                 continue;
             }
+            yield return true; // LuaM: start a distinct configuration at a budget checkpoint.
             var components = entity.Components == null ? ReadPrototype(entity.PrototypeId) : EquipmentComponents(prototype, entity.Components);
             if (!components.ContainsKey("ShipGunType") && !components.ContainsKey("FireControlServer"))
                 continue;
@@ -209,7 +221,7 @@ public sealed partial class GuidebookCatalogSystem
                             Add("Начальный запас при заполнении карты", Scalar(provider, "capacity") ?? "не ограничен");
                     }
                     if (provider.TryGetValue("whitelist", out var whitelist) && whitelist is MappingDataNode list)
-                        foreach (var candidate in candidates.Where(p => MatchesWhitelist(p, list, ReadPrototype)))
+                        foreach (var candidate in MatchingAmmunition(candidates, list)) // LuaM
                             ammo.Add(candidate.ID);
                     if (providerName.EndsWith("BatteryAmmoProvider"))
                     {
@@ -231,15 +243,20 @@ public sealed partial class GuidebookCatalogSystem
                             Add("Начальный магазин", EquipmentName(magazine));
                         }
                         if (slot.TryGetValue("whitelist", out var whitelist) && whitelist is MappingDataNode list)
-                            foreach (var candidate in candidates.Where(p => MatchesWhitelist(p, list, ReadPrototype)))
+                            foreach (var candidate in MatchingAmmunition(candidates, list)) // LuaM
                                 ammo.Add(candidate.ID);
                     }
                 }
                 if (ammo.Count > 0)
                     Add("Совместимые боеприпасы / магазины", string.Join(", ", ammo.OrderBy(x => x, StringComparer.Ordinal).Select(EquipmentName)));
                 var visited = new HashSet<string>();
+                // LuaM-start
                 foreach (var ammoId in ammo.OrderBy(x => x, StringComparer.Ordinal))
+                {
+                    yield return true;
                     DescribeAmmunition(ammoId, "", Numeric(gun, "damageModifier", 1), Numeric(gun, "projectileSpeed"), ReadPrototype, visited, AddAmmo);
+                }
+                // LuaM-end
             }
 
             Number("Battery", "maxCharge", "Ёмкость батареи", " Дж");
@@ -272,7 +289,8 @@ public sealed partial class GuidebookCatalogSystem
             configurations[configurationKey] = entry;
         }
 
-        return entries.Values.OrderBy(e => e.Kind).ThenBy(e => e.PrototypeId, StringComparer.Ordinal).ThenBy(e => e.Id, StringComparer.Ordinal).ToList();
+        result.Equipment = entries.Values.OrderBy(e => e.Kind).ThenBy(e => e.PrototypeId, StringComparer.Ordinal).ThenBy(e => e.Id, StringComparer.Ordinal).ToList();
+        yield return true; // LuaM
     }
 
     /// <summary>
@@ -418,23 +436,38 @@ public sealed partial class GuidebookCatalogSystem
         }
     }
 
-    private static bool MatchesWhitelist(EntityPrototype prototype, MappingDataNode whitelist,
-        Func<string, Dictionary<string, MappingDataNode>> read)
+    // LuaM-start
+    // Keep the original any/all semantics, including empty and runtime-only filters.
+    // Read the resolved Tag component without serializing every weapon/ammo component.
+    private IEnumerable<EntityPrototype> MatchingAmmunition(List<EntityPrototype> candidates, MappingDataNode whitelist)
     {
-        var requirements = new List<bool>();
-        if (whitelist.TryGetValue("components", out var componentNode) && componentNode is SequenceDataNode components)
-            requirements.AddRange(components.OfType<ValueDataNode>().Select(c => prototype.Components.ContainsKey(c.Value)));
-        if (whitelist.TryGetValue("tags", out var tagsNode) && tagsNode is SequenceDataNode tags)
+        if (Node(whitelist, "sizes") is SequenceDataNode { Count: > 0 })
+            yield break;
+
+        var components = Values(Node(whitelist, "components")).ToArray();
+        var tags = Values(Node(whitelist, "tags")).Select(id => new ProtoId<TagPrototype>(id)).ToArray();
+        if (components.Length == 0 && tags.Length == 0)
+            yield break;
+
+        var all = Boolean(whitelist, "requireAll");
+        foreach (var candidate in candidates)
         {
-            var actual = Node(Component(read(prototype.ID), "Tag"), "tags") as SequenceDataNode;
-            var values = actual?.OfType<ValueDataNode>().Select(t => t.Value).ToHashSet() ?? [];
-            requirements.AddRange(tags.OfType<ValueDataNode>().Select(t => values.Contains(t.Value)));
+            var match = all
+                ? components.All(candidate.Components.ContainsKey)
+                : components.Any(candidate.Components.ContainsKey);
+
+            if (tags.Length != 0 && match == all)
+            {
+                match = candidate.Components.TryGetValue("Tag", out var entry)
+                    && entry.Component is TagComponent tag
+                    && (all ? _tags.HasAllTags(tag, tags) : _tags.HasAnyTag(tag, tags));
+            }
+
+            if (match)
+                yield return candidate;
         }
-        // Size/mind-role predicates need runtime entities; never claim an unverified match.
-        if (whitelist.TryGetValue("sizes", out var sizes) && sizes is SequenceDataNode { Count: > 0 })
-            return false;
-        return requirements.Count > 0 && (Boolean(whitelist, "requireAll") ? requirements.All(x => x) : requirements.Any(x => x));
     }
+    // LuaM-end
 
     private static MappingDataNode Component(Dictionary<string, MappingDataNode> components, string name) => components.GetValueOrDefault(name) ?? new MappingDataNode();
     private string EquipmentName(string id) => _prototype.TryIndex<EntityPrototype>(id, out var prototype) && !string.IsNullOrWhiteSpace(prototype.Name) ? prototype.Name : id;

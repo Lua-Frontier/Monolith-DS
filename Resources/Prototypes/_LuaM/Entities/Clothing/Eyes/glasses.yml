@@ -8,6 +8,10 @@
     sprite:  _LuaM/Clothing/Eyes/Glasses/contractor_glasses.rsi
   - type: Clothing
     sprite: _LuaM/Clothing/Eyes/Glasses/contractor_glasses.rsi
+  - type: ShowHealthBars
+    damageContainers:
+    - Biological
+    - Silicon
   - type: IdentityBlocker
     coverage: EYES
   - type: ThermalVision

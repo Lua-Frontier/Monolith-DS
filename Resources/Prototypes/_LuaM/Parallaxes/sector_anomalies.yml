@@ -22,7 +22,7 @@
     scrolling: "0.004, 0.002"
   - texture:
       !type:ImageParallaxTextureSource
-      path: "/Textures/_LuaM/Parallaxes/Tortuga/AsteroidsBack.png"
+      path: "/Textures/_LuaM/Parallaxes/IceAsteroids.png"
     slowness: 0.967
-    scale: 0.8, 0.8
+    scale: 0.3062201, 0.3062201 # LuaM: preserve the 384-pixel layer size.
     scrolling: "-0.0005, -0.0009"

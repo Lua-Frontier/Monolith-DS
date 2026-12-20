@@ -261,6 +261,10 @@
     sprite: _DV/Objects/Specific/Chemistry/beaker_bluespace.rsi # DeltaV - Resprited some medical items
     layers:
       - state: beakerbluespace
+      # LuaM-start
+      - state: beaker-unlit
+        shader: unshaded
+      # LuaM-end
   - type: SolutionContainerVisuals
     maxFillLevels: 0
   - type: SolutionContainerManager
@@ -497,6 +501,10 @@
       visible: false
     - state: bluespace_base0
       map: ["enum.SolutionContainerLayers.Base"]
+    # LuaM-start
+    - state: syringe-unlit
+      shader: unshaded
+    # LuaM-end
   - type: Icon
     sprite: Objects/Specific/Chemistry/syringe.rsi
     state: bluespace_base0

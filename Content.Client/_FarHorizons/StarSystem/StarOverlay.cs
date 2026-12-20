@@ -1,11 +1,13 @@
 using System.Numerics;
 using Content.Client.Parallax;
+using Content.Client._LuaM.Parallax; // LuaM
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.Map.Components; // LuaM
 using Robust.Shared.Prototypes;
+using Robust.Shared.Timing; // LuaM
 
 namespace Content.Client._FarHorizons.StarSystem;
 
@@ -20,6 +22,26 @@ public sealed class StarOverlay : Overlay
     private ShaderInstance? _shaderInstance = null;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
+
+    // LuaM-start: Wolfgate BlackHole background lensing (AGPL-3.0-or-later).
+    private const float BackgroundParallax = 0.05f;
+    private const float BlackHoleRadius = 12f;
+    private const float BlackHoleEffectRadius = 5.2f;
+
+    internal static bool IsBlackHole(Star? star) =>
+        star?.Shader is "BlackHoleG" or "BlackHoleB" or "BlackHoleC" or "BlackHoleDebris";
+
+    // One unit matches the bright Proteus band (52 world units, ~303 on the scanner).
+    private const float SupernovaRadius = 57.1f;
+    internal const float SupernovaReach = 1.5f;
+
+    private static bool RefractsBackground(Star? star) => IsBlackHole(star) || star?.Shader == "SupernovaStar";
+
+    // Clyde supplies shader TIME from the same clock. Only the moving front needs a copy.
+    private readonly IGameTiming _timing = IoCManager.Resolve<IGameTiming>();
+    public override bool RequestScreenTexture => IsBlackHole(_star) ||
+        (_star?.Shader == "SupernovaStar" && _timing.RealTime.TotalSeconds % 36.0 is >= 4.9 and < 20.0);
+    // LuaM-end
 
     public StarOverlay(IEntityManager entMan, IPrototypeManager protoMan)
     {
@@ -40,6 +62,20 @@ public sealed class StarOverlay : Overlay
 
         var star = starSystem.StarSystem.Star;
 
+        // LuaM-start: avoid a screen copy when the whole lensing field is offscreen.
+        if (RefractsBackground(star))
+        {
+            var eye = args.Viewport.Eye?.Position.Position ?? args.WorldAABB.Center;
+            var offset = _entMan.System<ZoneParallaxSystem>().GetSkyOffset(args);
+            var center = eye + (star.Position + offset - eye) * BackgroundParallax;
+            var radius = star.VisualRadius * (IsBlackHole(star)
+                ? BlackHoleRadius * BlackHoleEffectRadius
+                : SupernovaRadius * SupernovaReach);
+            if (Vector2.DistanceSquared(center, args.WorldAABB.ClosestPoint(center)) > radius * radius)
+                return false;
+        }
+        // LuaM-end
+
         if (_star == star)
             return true;
 
@@ -55,9 +91,10 @@ public sealed class StarOverlay : Overlay
         var handle = args.WorldHandle;
         var viewportBounds = args.WorldAABB;
 
-        _shaderInstance.SetParameter("viewportMin", viewportBounds.BottomLeft);
+        var view = _entMan.System<ZoneParallaxSystem>().GetSkyView(args); // LuaM
+        _shaderInstance.SetParameter("viewportMin", view.Min); // LuaM
         _shaderInstance.SetParameter("viewportSize", viewportBounds.Size);
-        _shaderInstance.SetParameter("parallaxCenter", args.Viewport.Eye?.Position.Position ?? viewportBounds.Center);
+        _shaderInstance.SetParameter("parallaxCenter", view.Center); // LuaM
         
         // LuaM-start: the depth map is current only when Clyde drew FOV for this eye.
         var useFov = _lights.Enabled && _lights.DrawHardFov &&
@@ -68,14 +105,51 @@ public sealed class StarOverlay : Overlay
             _shaderInstance.SetParameter("fovDepth", args.Viewport.FovRenderTarget.Texture);
         // LuaM-end
 
+        PrepareRefractionShader(args); // LuaM
         handle.UseShader(_shaderInstance);
         handle.DrawRect(viewportBounds, Color.White);
         handle.UseShader(null);
     }
 
-    private ShaderInstance? SetupStarShader(Star star)
+    // LuaM-start: adapted from Wolfgate BlackHole, without Lattice state.
+    private void PrepareRefractionShader(in OverlayDrawArgs args)
     {
-        if (!_protoMan.TryIndex<ShaderPrototype>(star.Shader, out var shaderProto))
+        if (!RefractsBackground(_star) || _shaderInstance == null)
+            return;
+
+        var blackHole = IsBlackHole(_star);
+        if (blackHole)
+            _shaderInstance.SetParameter("scopePixelWidth", 0f);
+        else
+            _shaderInstance.SetParameter("onScope", false);
+        _shaderInstance.SetParameter("parallaxFactor", BackgroundParallax);
+        _shaderInstance.SetParameter("solarRadiusFactor", blackHole ? BlackHoleRadius : SupernovaRadius);
+        _shaderInstance.SetParameter("effectRadius", blackHole ? BlackHoleEffectRadius : SupernovaReach);
+        if (!RequestScreenTexture || ScreenTexture == null)
+        {
+            _shaderInstance.SetParameter("hasBackground", false);
+            return;
+        }
+
+        _shaderInstance.SetParameter("hasBackground", true);
+
+        var origin = args.Viewport.WorldToLocal(Vector2.Zero);
+        var right = args.Viewport.WorldToLocal(Vector2.UnitX) - origin;
+        var up = args.Viewport.WorldToLocal(Vector2.UnitY) - origin;
+        right.Y = -right.Y;
+        up.Y = -up.Y;
+        _shaderInstance.SetParameter("SCREEN_TEXTURE", ScreenTexture);
+        _shaderInstance.SetParameter("worldToScreenX", right);
+        _shaderInstance.SetParameter("worldToScreenY", up);
+    }
+    // LuaM-end
+
+    private ShaderInstance? SetupStarShader(Star star) => CreateStarShader(star, _protoMan); // LuaM
+
+    // LuaM: shared shader construction for the sector and navigation displays.
+    public static ShaderInstance? CreateStarShader(Star star, IPrototypeManager prototypes)
+    {
+        if (!prototypes.TryIndex<ShaderPrototype>(star.Shader, out var shaderProto))
             return null;
         
         var shader = shaderProto.InstanceUnique();
@@ -84,7 +158,7 @@ public sealed class StarOverlay : Overlay
         var starColor = new Vector3(star!.Color.R, star!.Color.G, star!.Color.B);
 
         shader.SetParameter("starWorldPos", starPos);
-        shader.SetParameter("starRadius", star.Radius);
+        shader.SetParameter("starRadius", star.VisualRadius); // LuaM
         shader.SetParameter("starColor", starColor);
         shader.SetParameter("starLuminosity", star.Luminocity);
         shader.SetParameter("rotationAngle", star.Rotation);

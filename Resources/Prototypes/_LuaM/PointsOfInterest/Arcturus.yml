@@ -12,6 +12,7 @@
     style: TSF
   - type: MapRadiusIndicator
     radius: 500
+    stationFaction: Tsf # LuaM
     color: "#047abd"
     fillAlpha: 0.15
     outlineAlpha: 0.35

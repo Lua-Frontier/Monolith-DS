@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original vehicle controls for Monolith-DS",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "windows"
+    },
+    {
+      "name": "windows_on"
+    },
+    {
+      "name": "cursor"
+    },
+    {
+      "name": "cursor_on"
+    }
+  ]
+}

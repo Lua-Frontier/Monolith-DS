@@ -1,6 +1,7 @@
 using System.Threading.Tasks;
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.Chat.Systems;
+using Content.Server.NPC.HTN; // LuaM
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
@@ -23,6 +24,7 @@ public sealed partial class TTSSystem : EntitySystem
     [Dependency] private TTSManager _ttsManager = default!;
     [Dependency] private IRobustRandom _rng = default!;
     [Dependency] private LanguageSystem _language = default!;
+    [Dependency] private INetConfigurationManager _netCfg = default!; // LuaM
 
     private readonly List<string> _sampleText =
     [
@@ -78,12 +80,17 @@ public sealed partial class TTSSystem : EntitySystem
         RaiseNetworkEvent(new PlayTTSEvent(soundData), Filter.SinglePlayer(args.SenderSession));
     }
 
+    // LuaM-start
+    public bool IsAiSpeaker(EntityUid uid)
+        => HasComp<HTNComponent>(uid) && !HasComp<ActorComponent>(uid);
+    // LuaM-end
+
     private void OnEntitySpoke(EntityUid uid, TTSComponent component, EntitySpokeEvent args)
     {
         var voiceId = component.VoicePrototypeId;
         if (!_isEnabled ||
             args.Message.Length > MaxMessageChars ||
-            voiceId == null)
+            voiceId == null || IsAiSpeaker(uid)) // LuaM
             return;
 
         var voiceEv = new TransformSpeakerVoiceEvent(uid, voiceId);
@@ -107,7 +114,7 @@ public sealed partial class TTSSystem : EntitySystem
         var voiceId = component.VoicePrototypeId;
         if (!_isEnabled ||
             args.Message.Length > MaxMessageChars ||
-            voiceId == null)
+            voiceId == null || IsAiSpeaker(uid)) // LuaM
             return;
 
         var voiceEv = new TransformSpeakerVoiceEvent(uid, voiceId);
@@ -128,7 +135,7 @@ public sealed partial class TTSSystem : EntitySystem
             return;
 
         var voiceId = component.VoicePrototypeId;
-        if (voiceId == null)
+        if (voiceId == null || IsAiSpeaker(args.Source)) // LuaM
             return;
 
         var voiceEv = new TransformSpeakerVoiceEvent(args.Source, voiceId);
@@ -151,6 +158,9 @@ public sealed partial class TTSSystem : EntitySystem
 
         if (args.Source is { Valid: true } source)
         {
+            if (IsAiSpeaker(source)) // LuaM
+                return;
+
             var voiceEv = new TransformSpeakerVoiceEvent(source, voiceId);
             RaiseLocalEvent(source, voiceEv);
             voiceId = voiceEv.VoiceId;
@@ -237,28 +247,47 @@ public sealed partial class TTSSystem : EntitySystem
         LanguagePrototype language,
         string speaker)
     {
-        var soundData = await GenerateTTS(message, speaker);
-        if (soundData is null)
-            return;
-
-        byte[]? obfuscatedSoundData = null;
-
+        // LuaM-start
+        // Capture the session as well as the receiver. An actor can change while synthesis is pending.
+        List<(EntityUid Receiver, ICommonSession Session)>? listeners = null;
         foreach (var receiver in receivers)
         {
-            if (TerminatingOrDeleted(receiver)) // LuaM
-                continue; // LuaM
+            if (GetRadioListener(receiver) is { } listener)
+                (listeners ??= new()).Add((receiver, listener));
+        }
 
-            if (_language.CanUnderstand(receiver, language.ID))
-            {
-                RaiseNetworkEvent(new PlayTTSEvent(soundData, GetNetEntity(receiver), isRadio: true), Filter.Entities(receiver));
+        if (listeners == null)
+            return;
+
+        Task<byte[]?>? clear = null;
+        Task<byte[]?>? obfuscated = null;
+        foreach (var (receiver, session) in listeners)
+        {
+            if (GetRadioListener(receiver) != session)
                 continue;
-            }
 
-            obfuscatedSoundData ??= await GenerateTTS(obfuscatedMessage, speaker);
-            if (obfuscatedSoundData is not null)
-                RaiseNetworkEvent(new PlayTTSEvent(obfuscatedSoundData, GetNetEntity(receiver), isRadio: true), Filter.Entities(receiver));
+            // Request each language variant at most once, and only if it has listeners.
+            var line = _language.CanUnderstand(receiver, language.ID)
+                ? (clear ??= GenerateTTS(message, speaker))
+                : (obfuscated ??= GenerateTTS(obfuscatedMessage, speaker));
+            var sound = await line;
+            if (sound != null && GetRadioListener(receiver) == session)
+                RaiseNetworkEvent(new PlayTTSEvent(sound, GetNetEntity(receiver), isRadio: true), session);
         }
     }
+
+    internal ICommonSession? GetRadioListener(EntityUid receiver)
+    {
+        if (TerminatingOrDeleted(receiver) || !TryComp<ActorComponent>(receiver, out var actor))
+            return null;
+
+        var session = actor.PlayerSession;
+        return session.Channel is { IsConnected: true } channel
+            && _netCfg.GetClientCVar(channel, CCVars.RadioTTSSoundsEnabled)
+            ? session
+            : null;
+    }
+    // LuaM-end
 
     private async void HandleAnnounce(string message, LanguagePrototype? language, string speaker, Filter filter)
     {

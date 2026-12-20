@@ -29,6 +29,7 @@ public sealed class SprayPainterBoundUserInterface : BoundUserInterface
         _window.Decals.OnColorChanged = color => SendPredictedMessage(new SprayPainterSetDecalColorMessage(color));
         _window.Decals.OnAngleChanged = angle => SendPredictedMessage(new SprayPainterSetDecalAngleMessage(angle));
         _window.Decals.OnSnapChanged = snap => SendPredictedMessage(new SprayPainterSetDecalSnapMessage(snap));
+        _window.OnVehicleColorPicked = hex => SendPredictedMessage(new SprayPainterVehicleColorMessage(hex));
         _window.PopulateDecals(EntMan.System<SprayPainterSystem>().Decals);
         // LuaM-end
 
@@ -50,6 +51,7 @@ public sealed class SprayPainterBoundUserInterface : BoundUserInterface
         _window.Decals.SetAngle(comp.SelectedDecalAngle);
         _window.Decals.SetColor(comp.SelectedDecalColor);
         _window.Decals.SetSnap(comp.SnapDecals);
+        _window.SetVehicleColor(comp.VehicleColor);
     }
     // LuaM-end
 

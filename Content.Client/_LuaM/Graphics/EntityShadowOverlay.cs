@@ -1,8 +1,14 @@
+/*
+ * LuaCorp - This file is licensed under AGPLv3
+ * Copyright (c) 2026 LuaCorp Contributors
+ * See AGPLv3.txt for details.
+ */
 using System.Numerics;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Mobs.Components;
+using Content.Shared.Rotation;
 using Content.Shared.Standing;
 using Content.Shared.Stealth.Components;
 using Robust.Client.ComponentTrees;
@@ -24,18 +30,20 @@ namespace Content.Client._LuaM.Graphics;
 
 // -- Тени существ: пятно под ногами и силуэт спрайта, положенный на пол в сторону от ближайших ламп и солнца.
 // -- Силуэты рендерятся в общий атлас (как SpriteView), затем рисуются перекошенными квадами.
-// -- Рисуются до сущностей, поэтому освещение ложится поверх: в темноте тень не видна сама собой
+// -- Тень лежит на полу под жидкостью. Отражение рисуется поверх самой лужи.
 public sealed partial class EntityShadowOverlay : Overlay
 {
-    private const float RefreshInterval = 0.1f;
-    private const float LampCheckInterval = 0.5f;
-    private const float LampCheckMoveSquared = 0.25f;
+    private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded"; // LuaM
+
+    // LuaM-start
+    private const float RefreshInterval = 0.08f;
+    private const float LampCheckInterval = 0.16f;
+    private const float LampCheckMoveSquared = 0.04f;
     private const int MaxMobs = 96;
-    private const int MaxLamps = 3;
-    private const int MaxLampRays = 5;
-    private const float LampStickiness = 1.35f;
-    private const float MinLampDistance = 0.35f;
-    private const float LampEndInset = 0.25f;
+    private const int MaxLamps = 2;
+    private const float LampStickiness = 1.15f;
+    private const float OverheadRadius = 0.85f;
+    // LuaM-end
     private const float DefaultWidth = 0.75f;
     private const float ContactAlpha = 0.28f;
     private const float LampAlpha = 0.62f;
@@ -45,12 +53,14 @@ public sealed partial class EntityShadowOverlay : Overlay
     private const int CellPixels = 64;
     private const float CellHalfMeters = CellPixels / 2f / EyeManager.PixelsPerMeter;
     private const float AtlasInterval = 1f / 30f;
-    private const float TiltedRotation = 0.15f;
-    private const float FlatOffset = 0.12f;
+    private const float FlatOffset = 0.085f;
     private const float IndoorAmbient = 0.03f;
     private const float FadeRate = 2f;
-    private const float TiltRate = 4f;
     private const int TextureSize = 64;
+    // LuaM-start
+    private const float SurfaceCheckInterval = 0.1f;
+    private const float SurfaceStep = 0.125f;
+    // LuaM-end
 
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEyeManager _eye = default!;
@@ -85,10 +95,39 @@ public sealed partial class EntityShadowOverlay : Overlay
     private readonly List<LampCandidate> _candidates = new();
     private readonly List<EntityUid> _expired = new();
 
+    private MapId _lastMap;
     private float _nextRefresh;
     private float _lastDraw;
 
-    public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
+    // LuaM-start
+    private readonly ShaderInstance _unshaded;
+    public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
+
+    // Оба слоя следуют за анимацией RotationVisualizerSystem, включая прерванное вставание.
+    internal static float GroundTilt(IEntityManager entities, EntityUid uid, SpriteComponent sprite)
+    {
+        if (entities.TryGetComponent(uid, out RotationVisualsComponent? rotation))
+        {
+            var range = Math.Abs(Angle.ShortestDistance(rotation.VerticalRotation, rotation.HorizontalRotation).Theta);
+            if (range > 0.001)
+            {
+                var angle = Math.Abs(Angle.ShortestDistance(rotation.VerticalRotation, sprite.Rotation).Theta);
+                var t = (float) Math.Clamp(angle / range, 0.0, 1.0);
+                return t * t * (3f - 2f * t);
+            }
+        }
+
+        return entities.TryGetComponent(uid, out StandingStateComponent? state) &&
+               state.CurrentState != StandingState.Standing ? 1f : 0f;
+    }
+
+    internal static float FootOffset(SpriteComponent sprite, Box2 bounds)
+    {
+        // Large equipment layers must not move the anchor below the soles.
+        var sole = 0.42f * MathF.Abs(sprite.Scale.Y) - sprite.Offset.Y;
+        return Math.Clamp(MathF.Min(-bounds.Bottom - 0.08f, sole), 0.1f, 0.9f);
+    }
+    // LuaM-end
 
     public EntityShadowOverlay()
     {
@@ -100,11 +139,16 @@ public sealed partial class EntityShadowOverlay : Overlay
         _lightTree = _entities.System<LightTreeSystem>();
         _occluders = _entities.System<OccluderSystem>();
         _sprites = _entities.System<SpriteSystem>();
+        // Clyde рисует оверлей перед спрайтами равной глубины, но после FloorObjects.
+        ZIndex = (int) Content.Shared.DrawDepth.DrawDepth.Puddles;
+        _unshaded = _prototypes.Index(UnshadedShader).Instance();
         _texture = CreateTexture();
         _silhouette = _prototypes.Index(SilhouetteShader).InstanceUnique();
         _silhouetteFlat = _prototypes.Index(SilhouetteShader).InstanceUnique();
         _silhouette.SetParameter("fadeStrength", 0.65f);
+        _silhouette.SetParameter("blurPixels", 0f);
         _silhouetteFlat.SetParameter("fadeStrength", 0f);
+        _silhouetteFlat.SetParameter("blurPixels", 1.45f);
         for (var cell = AtlasCells * AtlasCells - 1; cell >= 0; cell--)
             _freeCells.Push(cell);
         _atlas = _clyde.CreateRenderTarget(new Vector2i(AtlasCells * CellPixels, AtlasCells * CellPixels),
@@ -150,11 +194,17 @@ public sealed partial class EntityShadowOverlay : Overlay
         var frameTime = Math.Clamp(now - _lastDraw, 0f, 0.25f);
         _lastDraw = now;
 
-        if (now >= _nextRefresh)
+        if (args.MapId != _lastMap || now >= _nextRefresh)
         {
+            _lastMap = args.MapId;
             _nextRefresh = now + RefreshInterval;
             Refresh(now, args.MapId, args.MapUid, args.WorldAABB.Enlarged(2f));
         }
+
+        // LuaM-start
+        if (_shadows.Count == 0)
+            return;
+        // LuaM-end
 
         // -- Экранные оси в мировых координатах: спрайты рисуются стоя относительно экрана при любом повороте камеры
         var viewport = args.Viewport;
@@ -164,28 +214,33 @@ public sealed partial class EntityShadowOverlay : Overlay
         screenUp = screenUp.LengthSquared() > 0f ? Vector2.Normalize(screenUp) : Vector2.UnitY;
         var eyeRotation = viewport.Eye?.Rotation ?? Angle.Zero;
 
+        var screenRight = new Vector2(screenUp.Y, -screenUp.X);
         var fade = FadeRate * frameTime;
         _silhouettes.Clear();
         var world = args.WorldHandle;
+        world.UseShader(_unshaded);
         foreach (var (uid, shadow) in _shadows)
         {
             if (!_entities.TryGetComponent(uid, out TransformComponent? xform) || xform.MapID != args.MapId
-                || !_entities.TryGetComponent(uid, out SpriteComponent? sprite))
+                || !_entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.AddToTree
+                || sprite.Color.A <= 0f || _entities.TryGetComponent(uid, out StealthComponent? stealth) && stealth.Enabled)
             {
                 ReleaseCell(shadow);
                 continue;
             }
 
-            // -- Лампы запомнены в координатах грида: летящий или поворачивающий шаттл уносит их вместе с существом
-            shadow.GridToWorld = shadow.Grid is { } shadowGrid && _entities.TryGetComponent(shadowGrid, out TransformComponent? shadowGridXform)
-                ? _transforms.GetWorldMatrix(shadowGridXform)
-                : Matrix3x2.Identity;
+            // LuaM-start
+            var position = _transforms.GetWorldPosition(xform);
+            shadow.Center = position;
+            UpdateLamps(shadow, position, args.MapId);
+            // LuaM-end
 
             var lit = false;
             for (var i = shadow.Casts.Count - 1; i >= 0; i--)
             {
                 var cast = shadow.Casts[i];
-                cast.Alpha = MoveTowards(cast.Alpha, cast.Target, fade);
+                // LuaM: retire obsolete projections quickly when a door closes or the source changes.
+                cast.Alpha = MoveTowards(cast.Alpha, cast.Target, cast.Target <= 0f ? fade * 2.5f : fade);
                 if (cast.Alpha <= 0f && cast.Target <= 0f)
                 {
                     shadow.Casts.RemoveAt(i);
@@ -196,18 +251,19 @@ public sealed partial class EntityShadowOverlay : Overlay
                 lit |= cast.Alpha > MinVisibleAlpha;
             }
 
-            // -- Падающий или лежащий спрайт повёрнут, и его границы без поворота врут: тень кладём под тело целиком, без растяжки.
-            // -- Переход между стоячей и лежачей тенью плавный: длинная тень укорачивается и гаснет, плоская проявляется
-            var position = _transforms.GetWorldPosition(xform);
-            var tilted = shadow.Lying || Math.Abs(sprite.Rotation.Reduced().Theta) > TiltedRotation;
-            shadow.Tilt = MoveTowards(shadow.Tilt, tilted ? 1f : 0f, TiltRate * frameTime);
+            var tilt = GroundTilt(_entities, uid, sprite);
+            if (tilt != shadow.Tilt && shadow.Cell >= 0)
+                _atlasDirty = true;
+            shadow.Tilt = tilt;
             var bounds = _sprites.GetLocalBounds((uid, sprite)).Translated(sprite.Offset);
-            var footOffset = Math.Clamp(MathF.Min(-bounds.Bottom - 0.08f, shadow.Width * 0.55f), 0.1f, 0.9f);
-            var feet = position - screenUp * (footOffset * (1f - shadow.Tilt));
+            var footOffset = FootOffset(sprite, bounds) * (1f - tilt);
+            var feet = position - screenUp * footOffset;
+            UpdateSurfaceLimits(shadow, feet, xform, now);
 
-            var contact = shadow.Width * (0.8f + 0.3f * shadow.Tilt);
-            world.DrawTextureRect(_texture,
-                Box2.CenteredAround(feet, new Vector2(contact, contact)),
+            // При падении опора плавно переходит от ступней к корпусу.
+            var contact = shadow.Width * new Vector2(0.8f + 0.9f * tilt, 0.8f - 0.12f * tilt);
+            var footprint = Box2.CenteredAround(feet, contact);
+            world.DrawTextureRect(_texture, new Box2Rotated(footprint, -eyeRotation, feet),
                 Color.Black.WithAlpha(ContactAlpha));
 
             var radius = MathF.Max(MathF.Max(-bounds.Left, bounds.Right), MathF.Max(-bounds.Bottom, bounds.Top));
@@ -231,10 +287,15 @@ public sealed partial class EntityShadowOverlay : Overlay
             if (blobWeight > MinVisibleAlpha)
                 DrawBlobs(world, shadow, feet, blobWeight);
 
+            // LuaM-start: a horizontal shear collapses to a line, so crossfade to a soft footprint.
+            if (standFits && shadow.Tilt < 1f)
+                DrawBlobs(world, shadow, feet, 1f - shadow.Tilt, screenUp);
+            // LuaM-end
             _silhouettes.Add(new Silhouette(uid, sprite, xform, shadow, feet, footOffset,
                 MathF.Max(bounds.Top + footOffset, 0.3f), standFits ? 1f - shadow.Tilt : 0f, flatFits ? shadow.Tilt : 0f));
         }
 
+        world.UseShader(null); // LuaM
         if (_silhouettes.Count == 0)
             return;
 
@@ -246,18 +307,25 @@ public sealed partial class EntityShadowOverlay : Overlay
             var screen = args.RenderHandle.DrawingHandleScreen;
             var silhouettes = _silhouettes;
             var transforms = _transforms;
+            var renderHandle = args.RenderHandle;
             screen.RenderInRenderTarget(_atlas, () =>
             {
                 screen.SetTransform(Matrix3x2.Identity);
                 foreach (var item in silhouettes)
                 {
-                    screen.DrawEntity(item.Uid, CellCenter(item.Shadow.Cell), Vector2.One,
-                        transforms.GetWorldRotation(item.Xform), eyeRotation, null, item.Sprite, item.Xform, transforms);
+                    // LuaM-start
+                    var center = CellCenter(item.Shadow.Cell);
+                    renderHandle.SetScissor(new UIBox2i((int) center.X - CellPixels / 2, (int) center.Y - CellPixels / 2,
+                        (int) center.X + CellPixels / 2, (int) center.Y + CellPixels / 2));
+                    screen.DrawEntity(item.Uid, center, Vector2.One,
+                        transforms.GetWorldRotation(item.Xform) + eyeRotation, Angle.Zero,
+                        item.Sprite.EnableDirectionOverride ? item.Sprite.DirectionOverride : null, item.Sprite, item.Xform, transforms);
+                    renderHandle.SetScissor(null);
+                    // LuaM-end
                 }
             }, Color.Transparent);
         }
 
-        var screenRight = new Vector2(screenUp.Y, -screenUp.X);
         DrawSilhouettes(world, _silhouette, false, screenRight, screenUp);
         DrawSilhouettes(world, _silhouetteFlat, true, screenRight, screenUp);
         world.SetTransform(Matrix3x2.Identity);
@@ -283,26 +351,27 @@ public sealed partial class EntityShadowOverlay : Overlay
             foreach (var cast in item.Shadow.Casts)
             {
                 var alpha = cast.Alpha * weight;
-                if (alpha <= MinVisibleAlpha || !TryGetCast(cast, item.Feet, item.Shadow, out var direction, out var length))
+                if (alpha <= MinVisibleAlpha || !TryGetCast(cast, item.Shadow, out var direction, out var length))
                     continue;
 
                 if (flat)
                 {
-                    var shift = item.Feet + direction * FlatOffset;
+                    // Атлас уже содержит наклон тела. Его центр остаётся на самом персонаже.
+                    var shift = item.Shadow.Center + direction * MathF.Min(FlatOffset, length);
                     world.SetTransform(new Matrix3x2(screenRight.X, screenRight.Y, screenUp.X, screenUp.Y, shift.X, shift.Y));
                     world.DrawTextureRectRegion(_atlas.Texture, new Box2(-halfMeters, -halfMeters, halfMeters, halfMeters),
-                        Color.White.WithAlpha(alpha * 0.8f), region);
+                        Color.White.WithAlpha(alpha * 0.65f), region);
                     continue;
                 }
 
-                // -- Ось «вверх» спрайта ложится вдоль тени, а поперечная остаётся близкой к экранной «вправо»: тень скошена, а не
-                // -- повёрнута, поэтому упавшая вниз тень не зеркалится. Небольшая добавка поперёк не даёт боковой тени сплющиться в линию
+                // LuaM-start: keep the original horizontal foot span and shear the body away from the light.
+                alpha *= SilhouetteWeight(direction, screenUp);
+                if (alpha <= MinVisibleAlpha)
+                    continue;
                 var stretch = length / item.Height;
-                var across = screenRight - direction * (Vector2.Dot(screenRight, direction) * 0.75f)
-                    + new Vector2(-direction.Y, direction.X) * 0.25f;
-                across = across.LengthSquared() > 0.0001f ? Vector2.Normalize(across) : screenRight;
+                // LuaM-end
                 world.SetTransform(new Matrix3x2(
-                    across.X, across.Y,
+                    screenRight.X, screenRight.Y,
                     direction.X * stretch, direction.Y * stretch,
                     item.Feet.X, item.Feet.Y));
                 var quad = new Box2(-halfMeters, 0f, halfMeters, (bottom - region.Top) / EyeManager.PixelsPerMeter);
@@ -338,7 +407,7 @@ public sealed partial class EntityShadowOverlay : Overlay
         return new Vector2(index % AtlasCells * CellPixels + CellPixels / 2f, index / AtlasCells * CellPixels + CellPixels / 2f);
     }
 
-    private bool TryGetCast(in Cast cast, Vector2 feet, MobShadow shadow, out Vector2 direction, out float length)
+    private bool TryGetCast(in Cast cast, MobShadow shadow, out Vector2 direction, out float length, bool limitSurface = true)
     {
         if (cast.Sun)
         {
@@ -347,7 +416,7 @@ public sealed partial class EntityShadowOverlay : Overlay
         }
         else
         {
-            var away = feet - Vector2.Transform(cast.Position, shadow.GridToWorld);
+            var away = shadow.Center - cast.Position; // LuaM
             var distance = away.Length();
             if (distance < 0.01f)
             {
@@ -357,22 +426,45 @@ public sealed partial class EntityShadowOverlay : Overlay
             }
 
             direction = away / distance;
-            length = Math.Clamp(0.2f + distance * 0.35f, 0.25f, 1.6f);
+            length = MathF.Min(distance * 0.42f, 1.55f); // LuaM
         }
 
         length *= Math.Clamp(shadow.Width / DefaultWidth, 0.5f, 1.5f) * (1f - 0.65f * shadow.Tilt);
-        return true;
+        // LuaM-start
+        if (limitSurface)
+            length = MathF.Min(length, cast.SurfaceLength);
+        return length > 0.02f;
+        // LuaM-end
     }
 
-    // -- Запасной вариант для спрайтов крупнее ячейки атласа: мягкое вытянутое пятно
-    private void DrawBlobs(DrawingHandleWorld world, MobShadow shadow, Vector2 feet, float weight)
+    // LuaM-start
+    private static float SilhouetteWeight(Vector2 direction, Vector2 screenUp)
+    {
+        // Below 27 degrees the shear compresses sprite details into sharp horizontal streaks.
+        // Keep only the soft projection there, fading the silhouette back in toward 65 degrees.
+        var vertical = MathF.Abs(Vector2.Dot(direction, screenUp));
+        var t = Math.Clamp((vertical - 0.45f) / (0.91f - 0.45f), 0f, 1f);
+        return t * t * (3f - 2f * t);
+    }
+    // LuaM-end
+
+    // Soft fallback for oversized sprites and grazing angles.
+    private void DrawBlobs(DrawingHandleWorld world, MobShadow shadow, Vector2 feet, float weight, Vector2? screenUp = null)
     {
         foreach (var cast in shadow.Casts)
         {
             var alpha = cast.Alpha * weight;
-            if (alpha <= MinVisibleAlpha || !TryGetCast(cast, feet, shadow, out var direction, out var length))
+            if (alpha <= MinVisibleAlpha || !TryGetCast(cast, shadow, out var direction, out var length))
                 continue;
 
+            // LuaM-start
+            if (screenUp is { } up)
+            {
+                alpha *= 1f - SilhouetteWeight(direction, up);
+                if (alpha <= MinVisibleAlpha)
+                    continue;
+            }
+            // LuaM-end
             var size = new Vector2(shadow.Width * 0.75f, length + shadow.Width * 0.4f);
             var center = feet + direction * (length * 0.5f);
             var angle = new Angle(MathF.Atan2(-direction.X, direction.Y));
@@ -429,49 +521,41 @@ public sealed partial class EntityShadowOverlay : Overlay
                 shadow.Casts.Clear();
                 shadow.NextLampCheck = 0f;
                 shadow.Cell = -1;
-                shadow.Tilt = _entities.TryGetComponent(uid, out StandingStateComponent? fresh) && !fresh.Standing ? 1f : 0f;
+                shadow.NextSurfaceCheck = 0f;
+                shadow.Tilt = 0f;
                 _shadows[uid] = shadow;
             }
 
             count++;
             shadow.Seen = true;
-            shadow.Lying = _entities.TryGetComponent(uid, out StandingStateComponent? standing) && !standing.Standing;
 
-            // -- Лампы и лучи пересчитываются, только если существо сдвинулось или прошло полсекунды;
-            // -- направление тени всё равно считается каждый кадр от запомненной позиции лампы
+            // -- Состав ламп и видимость обновляются редко; положение и яркость выбранных ламп — каждый кадр.
             var position = _transforms.GetWorldPosition(xform);
             var toGrid = xform.GridUid is { } probeGrid ? _transforms.GetInvWorldMatrix(probeGrid) : Matrix3x2.Identity;
             var probe = Vector2.Transform(position, toGrid);
-            var checkLamps = now >= shadow.NextLampCheck
+            // LuaM-start
+            var sunAlpha = !indoors && sun != null && sun.Direction.LengthSquared() > 0.0001f
+                ? Math.Clamp(sun.Alpha, 0f, 1f)
+                : 0f;
+            var sunlight = SunAlpha * sunAlpha > MinVisibleAlpha;
+            var checkLamps = now >= shadow.NextLampCheck || sunlight != shadow.Sunlight
                 || (probe - shadow.LampProbe).LengthSquared() > LampCheckMoveSquared
                 || xform.GridUid != shadow.Grid
                 || indoors != shadow.Indoors;
-
-            // -- Перешло на другой грид: гаснущие тени старых ламп переводим в его координаты, чтобы они не прыгнули
-            if (xform.GridUid != shadow.Grid)
-            {
-                var oldToWorld = shadow.Grid is { } oldGrid && _entities.TryGetComponent(oldGrid, out TransformComponent? oldGridXform)
-                    ? _transforms.GetWorldMatrix(oldGridXform)
-                    : Matrix3x2.Identity;
-                var oldToNew = oldToWorld * toGrid;
-                for (var i = 0; i < shadow.Casts.Count; i++)
-                {
-                    var cast = shadow.Casts[i];
-                    cast.Position = Vector2.Transform(cast.Position, oldToNew);
-                    shadow.Casts[i] = cast;
-                }
-            }
+            // LuaM-end
 
             for (var i = 0; i < shadow.Casts.Count; i++)
             {
                 var cast = shadow.Casts[i];
                 if (cast.Sun || checkLamps)
+                {
                     cast.Target = 0f;
+                    cast.Selected = false;
+                }
                 shadow.Casts[i] = cast;
             }
 
-            var sunAlpha = !indoors && sun != null ? Math.Clamp(sun.Alpha, 0f, 1f) : 0f;
-            if (sunAlpha > 0f && sun!.Direction.LengthSquared() > 0.0001f)
+            if (sunlight && sun != null) // LuaM
             {
                 SetCast(shadow, new Cast
                 {
@@ -490,21 +574,12 @@ public sealed partial class EntityShadowOverlay : Overlay
             shadow.LampProbe = probe;
             shadow.Grid = xform.GridUid;
             shadow.Indoors = indoors;
-            FindLamps(uid, mapId, position, shadow);
-            var sum = 0f;
-            foreach (var lamp in _candidates)
-                sum += lamp.Weight;
-
-            var share = sum + (indoors ? IndoorAmbient : outdoorAmbient) * 3f + 0.1f;
-            foreach (var lamp in _candidates)
-            {
-                SetCast(shadow, new Cast
-                {
-                    Source = lamp.Uid,
-                    Position = Vector2.Transform(lamp.Position, toGrid),
-                    Target = LampAlpha * lamp.Weight / share,
-                });
-            }
+            shadow.NextSurfaceCheck = 0f;
+            // LuaM-start: reserve a projection for sunlight when it is present.
+            shadow.Ambient = (indoors ? IndoorAmbient : outdoorAmbient) * 3f + 0.1f;
+            shadow.Sunlight = sunlight;
+            FindLamps(uid, mapId, position, shadow, sunlight ? MaxLamps - 1 : MaxLamps);
+            // LuaM-end
         }
 
         _expired.Clear();
@@ -532,10 +607,13 @@ public sealed partial class EntityShadowOverlay : Overlay
                 continue;
 
             update.Alpha = cast.Alpha;
+            update.SurfaceLength = cast.SurfaceLength;
             shadow.Casts[i] = update;
             return;
         }
 
+        update.SurfaceLength = float.MaxValue;
+        shadow.NextSurfaceCheck = 0f;
         shadow.Casts.Add(update);
     }
 
@@ -562,59 +640,193 @@ public sealed partial class EntityShadowOverlay : Overlay
 
     // -- Лампы, чей радиус накрывает существо; лучом проверяем только самые сильные, чтобы свет из-за стены не давал тень.
     // -- Уже отбрасывающая тень лампа держится, пока другая не станет заметно сильнее: иначе тени скачут между соседними лампами
-    private void FindLamps(EntityUid mob, MapId mapId, Vector2 position, MobShadow shadow)
+    // LuaM-start
+    private void FindLamps(EntityUid mob, MapId mapId, Vector2 position, MobShadow shadow, int slots)
     {
         _candidates.Clear();
         _lights.Clear();
         _lightTree.QueryAabb(_lights, mapId, Box2.CenteredAround(position, new Vector2(0.2f)));
         foreach (var (uid, light, xform) in _lights)
         {
-            if (!light.Enabled || light.Radius <= 0f || xform.ParentUid == mob)
+            if (uid == mob || xform.ParentUid == mob ||
+                !TryGetLamp(light, xform, position, out var lightPosition, out var weight))
                 continue;
 
-            var (lightPosition, rotation) = _transforms.GetWorldPositionRotation(xform);
-            lightPosition += rotation.RotateVec(light.Offset);
-            var distance = (position - lightPosition).Length();
-            if (distance < MinLampDistance || distance >= light.Radius)
-                continue;
-
-            var falloff = 1f - distance / light.Radius;
-            var weight = falloff * falloff * Math.Clamp(light.Energy, 0f, 3f);
-            if (weight > 0.01f)
+            if (!light.CastShadows)
             {
-                // -- Свет без теней лучом не проверяется, поэтому уступает настоящим лампам место в тройке
-                var rank = (HasCast(shadow, uid) ? weight * LampStickiness : weight) * (light.CastShadows ? 1f : 0.6f);
-                _candidates.Add(new LampCandidate(uid, lightPosition, weight, rank, light.CastShadows));
+                shadow.Ambient += weight;
+                continue;
             }
+
+            var rank = weight * DirectionalShare(position, lightPosition) * (HasCast(shadow, uid) ? LampStickiness : 1f);
+            _candidates.Add(new LampCandidate(uid, lightPosition, weight, rank));
         }
 
         _candidates.Sort(static (a, b) => b.Rank.CompareTo(a.Rank));
         var found = 0;
-        var rays = 0;
-        for (var i = 0; i < _candidates.Count; i++)
+        var extra = 0;
+        foreach (var lamp in _candidates)
         {
-            var lamp = _candidates[i];
-            var visible = found < MaxLamps && rays < MaxLampRays;
-            if (visible && lamp.CastShadows)
+            // Limit the extra visibility rays used only for diffuse fill.
+            if (found >= slots)
             {
-                rays++;
-                var toMob = Vector2.Normalize(position - lamp.Position);
-                visible = _occluders.InRangeUnoccluded(
-                    new MapCoordinates(position, mapId),
-                    new MapCoordinates(lamp.Position + toMob * LampEndInset, mapId),
-                    0f,
-                    true);
+                if (extra >= 2)
+                    break;
+                extra++;
             }
+            if (!_occluders.InRangeUnoccluded(new MapCoordinates(position, mapId),
+                    new MapCoordinates(lamp.Position, mapId), 0f, false))
+                continue;
 
-            if (!visible)
+            if (found >= slots || lamp.Rank <= 0.001f)
             {
-                _candidates.RemoveAt(i--);
+                shadow.Ambient += lamp.Weight;
                 continue;
             }
 
+            SetCast(shadow, new Cast
+            {
+                Source = lamp.Uid,
+                Position = lamp.Position,
+                Selected = true,
+                Strength = found == 0 && !shadow.Sunlight ? 1f : 0.45f,
+            });
             found++;
         }
     }
+
+    private static float DirectionalShare(Vector2 position, Vector2 lamp)
+    {
+        var t = MathF.Min(1f, Vector2.Distance(position, lamp) / OverheadRadius);
+        return t * t * (3f - 2f * t);
+    }
+    // LuaM-end
+
+    // LuaM-start
+    private bool TryGetLamp(SharedPointLightComponent light, TransformComponent xform, Vector2 position,
+        out Vector2 lightPosition, out float weight)
+    {
+        var (origin, rotation) = _transforms.GetWorldPositionRotation(xform);
+        lightPosition = origin + rotation.RotateVec(light.Offset);
+        weight = 0f;
+        if (!light.Enabled || light.ContainerOccluded || light.Radius <= 0f)
+            return false;
+
+        var delta = position - lightPosition;
+        var distance = delta.Length();
+        if (distance >= light.Radius)
+            return false;
+
+        // Та же кривая затухания, что у light_shared.swsl, с высотой источника 1 м.
+        var s = Math.Clamp(MathF.Sqrt(delta.LengthSquared() + 1f) / light.Radius, 0f, 1f);
+        var s2 = s * s;
+        var curve = s + (s2 - s) * Math.Clamp(light.CurveFactor, 0f, 1f);
+        var attenuation = (1f - s2) * (1f - s2) / (1f + MathF.Max(0f, light.Falloff) * curve);
+        var color = Color.FromSrgb(light.Color);
+        weight = attenuation * MathF.Max(0f, light.Energy)
+            * (0.2126f * color.R + 0.7152f * color.G + 0.0722f * color.B);
+
+        if (_prototypes.TryIndex(light.LightMask, out var mask))
+        {
+            var relative = Angle.FromWorldVec(delta) - SharedPointLightSystem.GetMaskWorldRotation(light, rotation);
+            var coverage = 0f;
+            foreach (var cone in mask.LightCones)
+            {
+                var angle = Math.Abs(Angle.ShortestDistance(relative, cone.Direction));
+                if (angle > cone.OuterWidth.Theta)
+                    continue;
+                if (angle <= cone.InnerWidth.Theta)
+                {
+                    coverage = 1f;
+                    break;
+                }
+
+                var span = cone.OuterWidth.Theta - cone.InnerWidth.Theta;
+                if (span > 0)
+                    coverage = MathF.Max(coverage, (float) ((cone.OuterWidth.Theta - angle) / span));
+            }
+            weight *= coverage;
+        }
+
+        return weight > 0.001f;
+    }
+
+    private void UpdateLamps(MobShadow shadow, Vector2 position, MapId mapId)
+    {
+        var sum = 0f;
+        for (var i = 0; i < shadow.Casts.Count; i++)
+        {
+            var cast = shadow.Casts[i];
+            if (cast.Sun)
+                continue;
+
+            cast.Weight = 0f;
+            if (_entities.TryGetComponent(cast.Source, out PointLightComponent? light)
+                && _entities.TryGetComponent(cast.Source, out TransformComponent? xform)
+                && xform.MapID == mapId && light.CastShadows
+                && TryGetLamp(light, xform, position, out var lampPosition, out var weight))
+            {
+                cast.Position = lampPosition;
+                if (cast.Selected)
+                    cast.Weight = weight;
+            }
+            sum += cast.Weight;
+            shadow.Casts[i] = cast;
+        }
+
+        for (var i = 0; i < shadow.Casts.Count; i++)
+        {
+            var cast = shadow.Casts[i];
+            if (cast.Sun)
+                continue;
+            cast.Target = LampAlpha * cast.Strength * cast.Weight * DirectionalShare(position, cast.Position)
+                / (sum + shadow.Ambient);
+            shadow.Casts[i] = cast;
+        }
+    }
+
+    // Консервативно укорачиваем проекцию; это не обрезка полного контура по геометрии стен.
+    private void UpdateSurfaceLimits(MobShadow shadow, Vector2 feet, TransformComponent xform, float now)
+    {
+        if (now < shadow.NextSurfaceCheck)
+            return;
+        shadow.NextSurfaceCheck = now + SurfaceCheckInterval;
+        if (xform.GridUid is not { } gridUid || !_entities.TryGetComponent(gridUid, out MapGridComponent? grid))
+            return;
+
+        for (var i = 0; i < shadow.Casts.Count; i++)
+        {
+            var cast = shadow.Casts[i];
+            cast.SurfaceLength = 0f;
+            if (TryGetCast(cast, shadow, out var direction, out var length, false))
+            {
+                var margin = shadow.Width * 0.2f;
+                var extent = length + margin;
+                var hit = _occluders.IntersectRay(xform.MapID, new Ray(feet, direction), extent);
+                if (hit is { } obstacle)
+                    extent = MathF.Max(0f, obstacle.Distance - 0.05f);
+
+                var across = new Vector2(direction.Y, -direction.X) * shadow.Width * 0.5f;
+                var safe = 0f;
+                for (var step = SurfaceStep; step <= extent + SurfaceStep; step += SurfaceStep)
+                {
+                    var distance = MathF.Min(step, extent);
+                    var point = feet + direction * distance;
+                    if (!HasFloor(point) || !HasFloor(point - across) || !HasFloor(point + across))
+                        break;
+                    safe = distance;
+                    if (distance >= extent)
+                        break;
+                }
+                cast.SurfaceLength = safe >= length + margin ? float.MaxValue : MathF.Max(0f, safe - margin);
+            }
+            shadow.Casts[i] = cast;
+        }
+
+        bool HasFloor(Vector2 point)
+            => _maps.TryGetTileRef(gridUid, grid, point, out var tile) && !tile.Tile.IsEmpty;
+    }
+    // LuaM-end
 
     private static bool HasCast(MobShadow shadow, EntityUid lamp)
     {
@@ -665,7 +877,7 @@ public sealed partial class EntityShadowOverlay : Overlay
         float StandWeight,
         float FlatWeight);
 
-    private readonly record struct LampCandidate(EntityUid Uid, Vector2 Position, float Weight, float Rank, bool CastShadows);
+    private readonly record struct LampCandidate(EntityUid Uid, Vector2 Position, float Weight, float Rank); // LuaM
 
     private struct Cast
     {
@@ -676,18 +888,24 @@ public sealed partial class EntityShadowOverlay : Overlay
         public float SunLength;
         public float Alpha;
         public float Target;
+        public float Weight; // LuaM
+        public float Strength; // LuaM
+        public bool Selected; // LuaM
+        public float SurfaceLength; // LuaM
     }
 
     private sealed class MobShadow
     {
         public readonly List<Cast> Casts = new();
+        public Vector2 Center; // LuaM
         public float Width;
-        public bool Lying;
         public float Tilt;
         public bool Seen;
         public bool Indoors;
+        public bool Sunlight; // LuaM
         public Vector2 LampProbe;
-        public Matrix3x2 GridToWorld = Matrix3x2.Identity;
+        public float Ambient; // LuaM
+        public float NextSurfaceCheck; // LuaM
         public EntityUid? Grid;
         public float NextLampCheck;
         public int Cell = -1;

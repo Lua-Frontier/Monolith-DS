@@ -1,29 +1,18 @@
 {
     "version": 1,
     "license": "CC-BY-SA-4.0",
-    "copyright": "Made by .catshark (Discord) based on the fire extinguisher sprite",
+    "copyright": "Made by .catshark (Discord) based on the fire extinguisher sprite. Bluespace animation by c_quarian (discord)",
     "size": {
         "x": 32,
         "y": 32
     },
+    "metaAtlas": false,
     "states": [
         {
-            "name": "fire_extinguisher_open",
-            "delays": [
-                [
-                    0.1,
-                    0.1
-                ]
-            ]
+            "name": "fire_extinguisher_open"
         },
         {
-            "name": "fire_extinguisher_closed",
-            "delays": [
-                [
-                    0.1,
-                    0.1
-                ]
-            ]
+            "name": "fire_extinguisher_closed"
         },
         {
             "name": "inhand-right",
@@ -32,6 +21,12 @@
         {
             "name": "inhand-left",
             "directions": 4
+        },
+        {
+            "name": "extinguisher-unlit",
+            "delays": [
+                [0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07]
+            ]
         }
     ]
 }

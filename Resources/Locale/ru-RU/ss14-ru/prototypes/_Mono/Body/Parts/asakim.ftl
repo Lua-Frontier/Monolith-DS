@@ -1,32 +1,32 @@
-ent-PartAsakim = часть тела азакима
-    .desc = { ent-BaseItem.desc }
+﻿ent-PartAsakim = часть тела азакима
+    .desc = Даже отдельная часть тела впечатляет размерами.
 
 ent-TorsoAsakim = торс азакима
-    .desc = { ent-PartAsakim.desc }
+    .desc = На массивном торсе видны две пары плечевых суставов.
 
 ent-HeadAsakim = голова азакима
-    .desc = { ent-PartAsakim.desc }
+    .desc = Массивная голова с мощными челюстями.
 
 ent-LeftArmAsakim = левая рука азакима
-    .desc = { ent-PartAsakim.desc }
+    .desc = Левая рука азакима от плеча до запястья.
 
 ent-RightArmAsakim = правая рука азакима
-    .desc = { ent-PartAsakim.desc }
+    .desc = Правая рука азакима от плеча до запястья.
 
 ent-LeftHandAsakim = левая кисть азакима
-    .desc = { ent-PartAsakim.desc }
+    .desc = Левая кисть азакима. На ладони видны складки у основания пальцев.
 
 ent-RightHandAsakim = правая кисть азакима
-    .desc = { ent-PartAsakim.desc }
+    .desc = Правая кисть азакима. На ладони видны складки у основания пальцев.
 
 ent-LeftLegAsakim = левая нога азакима
-    .desc = { ent-PartAsakim.desc }
+    .desc = Левая нога азакима от бедра до щиколотки.
 
 ent-RightLegAsakim = правая нога азакима
-    .desc = { ent-PartAsakim.desc }
+    .desc = Правая нога азакима от бедра до щиколотки.
 
 ent-LeftFootAsakim = левая стопа азакима
-    .desc = { ent-PartAsakim.desc }
+    .desc = Левая стопа азакима. На подошве заметны следы нагрузки.
 
 ent-RightFootAsakim = правая стопа азакима
-    .desc = { ent-PartAsakim.desc }
+    .desc = Правая стопа азакима. На подошве заметны следы нагрузки.

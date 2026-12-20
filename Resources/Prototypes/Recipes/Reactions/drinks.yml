@@ -711,9 +711,8 @@
 - type: reaction
   id: Mead
   reactants:
-    Sugar:
+    Honey: # LuaM
       amount: 1
-      # TODO replace Sugar with Honey once added
     Enzyme:
       amount: 1
   products:

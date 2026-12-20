@@ -8,6 +8,7 @@ using Content.Shared.Hands;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mind;
+using Content.Shared.Mobs.Components; // LuaM
 using Content.Shared.Rejuvenate;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
@@ -794,6 +795,13 @@ public abstract partial class SharedActionsSystem : EntitySystem
     {
         if (!ResolveActionData(actionId, ref action))
             return false;
+
+        // LuaM-start
+        // Single and bulk grants must both leave dormant crit actions alone.
+        if (_net.IsServer && TryComp<MobStateActionsComponent>(action.Container, out var states) &&
+            states.InactiveCritActions?.ContainsValue(actionId) == true)
+            return false;
+        // LuaM-end
 
         DebugTools.Assert(_net.IsClient || action.Container == null ||
                           (TryComp(action.Container, out ActionsContainerComponent? containerComp)

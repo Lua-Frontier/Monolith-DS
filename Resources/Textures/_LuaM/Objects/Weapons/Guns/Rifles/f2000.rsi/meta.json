@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "FN F2000 sprite artwork by c_quarian (discord). Neutral graphite palette reference: AK-12 by 2342424243_42084 (discord).",
+  "size": {
+    "x": 60,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "mag-0"
+    },
+    {
+      "name": "bolt-closed"
+    },
+    {
+      "name": "icon"
+    }
+  ]
+}

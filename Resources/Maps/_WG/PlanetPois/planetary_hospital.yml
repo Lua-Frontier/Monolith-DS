@@ -5,7 +5,7 @@ meta:
   forkId: wolfgate-mapping
   forkVersion: 20261101-064204-8e89069-tm231-98b87804
   time: 11/01/2026 23:33:13
-  entityCount: 2254
+  entityCount: 2218
 maps: []
 grids:
 - 1
@@ -14108,4 +14108,11 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -2.5,-12.5
+- proto: LuaMSpawnerVehicleMedicalParking
+  entities:
+  - uid: 2257
+    components:
+    - type: Transform
+      parent: 1
+      pos: 5.5,-40.5
 ...

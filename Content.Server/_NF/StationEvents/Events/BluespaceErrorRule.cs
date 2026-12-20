@@ -27,14 +27,16 @@ using Newtonsoft.Json;
 using Robust.Server.Physics; // LuaM
 // LuaM-start
 using Content.Server._LuaM.Maps;
+using Content.Server._LuaM.Shuttles;
+using Content.Shared._LuaM.Shuttles;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Content.Shared.GameTicking;
 using Robust.Shared.ContentPack;
-using Robust.Shared.EntitySerialization;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Profiling;
+using Robust.Shared.Physics.Components;
 using Robust.Shared.Serialization.Markdown;
 using Robust.Shared.Serialization.Markdown.Mapping;
 using Robust.Shared.Utility;
@@ -62,6 +64,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     [Dependency] private AutoExtendRuleSystem _autoExtend = default!;
     [Dependency] private CurrencyInjectionSystem _currencyInjection = default!;
     // LuaM-start
+    [Dependency] private NoFlyZoneSystem _noFlyZones = default!;
     [Dependency] private ProfManager _prof = default!;
     [Dependency] private IResourceManager _resources = default!;
     [Dependency] private DockingSystem _docking = default!;
@@ -198,11 +201,39 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
             if (pending.Parsing)
                 return;
 
+            // LuaM-start
+            // Publish on the main thread after the volatile read. Worker time is outside the tick budget.
+            if (pending.ParseMicroseconds > 0)
+            {
+                _prof.WriteValue("Bluespace parse us", pending.ParseMicroseconds);
+                pending.ParseMicroseconds = 0;
+            }
+            // LuaM-end
+
             if (component.SpawnMap is not { } mapId || !_mapSystem.MapExists(mapId))
             {
                 FinishSpawning(component);
                 return;
             }
+
+            // LuaM-start
+            // Prepare YAML on a separate tick. No ECS entities exist yet if the rule ends here.
+            if (pending.Parsed is { } data && pending.Path is { } path)
+            {
+                pending.Parsed = null;
+                using (_prof.Group("Bluespace prepare grid"))
+                {
+                    if (_loader.TryPrepareGrid(data, path.ToString(), out pending.Prepared))
+                        return;
+                }
+
+                Log.Error($"Failed to prepare bluespace grid {path}");
+                component.PendingSpawns.Dequeue();
+                if (component.PendingSpawns.Count == 0)
+                    FinishSpawning(component);
+                return;
+            }
+            // LuaM-end
 
             if (SpawnFromGroup(uid, component, pending, out var spawned)
                 && (pending.PreInitMap != null || NeedsAppraisal(uid, component) || component.ExtendIfPopulated))
@@ -252,13 +283,99 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
                     _mapSystem.InitializeMap(preInitMap);
             }
 
-            if (HasComp<ShuttleComponent>(grid))
-                _shuttle.TryFTLProximity(grid, pending.SpawnCoords);
+            // LuaM-start: announce the actual arrival coordinates, never the temporary loading map.
+            if (HasComp<ShuttleComponent>(grid) && TryPlaceEventGrid(grid, pending) &&
+                TryComp<NoFlyZoneComponent>(grid, out var zone))
+                _noFlyZones.ActivateVaultZone((grid, zone));
+            // LuaM-end
         }
 
         // -- Если прыжок не удался, грид остаётся на этой карте и удаляется вместе с ней, как раньше со SpawnMap
         _gradualMapDeletion.QueueDelete(preInitMap);
     }
+
+    // LuaM-start
+    private const float OutpostClearance = 2500f;
+
+    private List<Vector2> GetOutpostCenters(EntityUid map)
+    {
+        var centers = new List<Vector2>();
+        var query = EntityQueryEnumerator<SectorLandmarkComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var xform))
+        {
+            if (xform.MapUid != map)
+                continue;
+
+            // Match the center shown by the shuttle radar, including mobile outposts.
+            var local = TryComp<PhysicsComponent>(uid, out var body) ? body.LocalCenter : Vector2.Zero;
+            centers.Add(Vector2.Transform(local, _transform.GetWorldMatrix(xform)));
+        }
+
+        return centers;
+    }
+
+    private static bool IsClearOfOutposts(List<Vector2> centers, Vector2 position)
+    {
+        foreach (var center in centers)
+        {
+            if (Vector2.DistanceSquared(center, position) < OutpostClearance * OutpostClearance)
+                return false;
+        }
+
+        return true;
+    }
+
+    private bool TryPickEventPosition(IBluespaceSpawnGroup group, List<Vector2> centers, ref EntityCoordinates target)
+    {
+        var min = group.MinimumDistance;
+        var max = group.MaximumDistance;
+        // Some salvage events normally spawn entirely within 2 km of the sector station.
+        // Exhaust the configured annulus first, then search two wider rings.
+        for (var ring = 0; ring < 3; ring++)
+        {
+            for (var i = 0; max > min && i < 32; i++)
+            {
+                var point = _random.NextVector2(min, max);
+                if (!IsClearOfOutposts(centers, point))
+                    continue;
+
+                target = target.WithPosition(point);
+                return true;
+            }
+
+            min = MathF.Max(max, OutpostClearance);
+            max = min + OutpostClearance;
+        }
+
+        return false;
+    }
+
+    private bool TryPlaceEventGrid(EntityUid grid, PendingBluespaceSpawn pending)
+    {
+        var target = pending.SpawnCoords;
+        // Map initialization can span multiple ticks. Recheck moving stations and the
+        // actual destination after FTL collision avoidance, before publishing the grid.
+        var centers = GetOutpostCenters(target.EntityId);
+        var local = TryComp<PhysicsComponent>(grid, out var body) ? body.LocalCenter : Vector2.Zero;
+        for (var attempt = 0; attempt < 8; attempt++)
+        {
+            if (attempt > 0 && !TryPickEventPosition(pending.Group, centers, ref target))
+                break;
+
+            if (!_shuttle.TryGetFTLProximity(grid, target, out var coords, out var angle))
+                return false;
+
+            if (!IsClearOfOutposts(centers, coords.Position + angle.RotateVec(local)))
+                continue;
+
+            _transform.SetCoordinates(grid, Transform(grid), coords, rotation: angle);
+            return true;
+        }
+
+        Log.Warning($"No arrival point clear of outposts for {ToPrettyString(grid)}");
+        return false;
+    }
+    // LuaM-end
 
     private void FinishSpawning(BluespaceErrorRuleComponent component)
     {
@@ -278,6 +395,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     // -- Файл читается в основном потоке: менеджер ресурсов не потокобезопасен, в фоне только разбор YAML
     private void StartParsing(PendingBluespaceSpawn pending, ResPath path)
     {
+        using var profile = _prof.Group("Bluespace read file"); // LuaM
         if (!_resources.TryContentFileRead(path.ToRootedPath(), out var stream))
             return;
 
@@ -288,6 +406,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         pending.Parsing = true;
         Task.Run(() =>
         {
+            var started = System.Diagnostics.Stopwatch.GetTimestamp(); // LuaM
             try
             {
                 var documents = DataNodeParser.ParseYamlStream(new StringReader(text)).ToArray();
@@ -299,6 +418,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
             }
             finally
             {
+                pending.ParseMicroseconds = (long) System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMicroseconds; // LuaM
                 pending.Parsing = false;
             }
         });
@@ -319,11 +439,20 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         var i = pending.Index;
         var spawnCoords = component.SpawnCoords;
 
-        if (group.MinimumDistance > 0f)
+        // LuaM-start
+        var centers = GetOutpostCenters(spawnCoords.EntityId);
+        if (group.MinimumDistance > 0f || !IsClearOfOutposts(centers, spawnCoords.Position))
         {
-            spawnCoords = spawnCoords.WithPosition(_random.NextVector2(group.MinimumDistance, group.MaximumDistance));
+            if (!TryPickEventPosition(group, centers, ref spawnCoords))
+            {
+                Log.Warning($"No event location clear of outposts for {ToPrettyString(uid)}");
+                spawned = EntityUid.Invalid;
+                return false;
+            }
+
             component.SpawnCoords = spawnCoords;
         }
+        // LuaM-end
 
         switch (group)
         {
@@ -333,9 +462,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
 
                 break;
             case BluespaceGridSpawnGroup grid:
-                var parsed = pending.Parsed;
-                pending.Parsed = null;
-                if (pending.Path is not { } path || !TryGridSpawn(spawnCoords, uid, pending, path, parsed, grid, out spawned))
+                if (pending.Path is not { } path || !TryGridSpawn(spawnCoords, uid, pending, path, grid, out spawned))
                 {
                     spawned = EntityUid.Invalid;
                     return false;
@@ -436,7 +563,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
 
     // LuaM-start: the path is picked in Started, the file may already be parsed in the background
     // -- Грид грузится на карту без map init, а инициализация и прыжок к сектору идут следующим тиком (FinishGridSpawn)
-    private bool TryGridSpawn(EntityCoordinates spawnCoords, EntityUid stationUid, PendingBluespaceSpawn pending, ResPath path, MappingDataNode? parsed, BluespaceGridSpawnGroup group, out EntityUid spawned)
+    private bool TryGridSpawn(EntityCoordinates spawnCoords, EntityUid stationUid, PendingBluespaceSpawn pending, ResPath path, BluespaceGridSpawnGroup group, out EntityUid spawned)
     {
         spawned = EntityUid.Invalid;
 
@@ -444,26 +571,14 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         Entity<MapGridComponent>? ent = null;
         using (_prof.Group("Bluespace load grid"))
         {
-            if (parsed == null)
+            if (pending.Prepared is { } prepared)
             {
-                _loader.TryLoadGrid(mapId, path, out ent);
+                pending.Prepared = null;
+                _loader.TryFinishGrid(prepared, mapId, out ent);
             }
             else
             {
-                var options = new MapLoadOptions
-                {
-                    MergeMap = mapId,
-                    DeserializationOptions = DeserializationOptions.Default,
-                    ExpectedCategory = FileCategory.Grid,
-                };
-
-                if (_loader.TryLoadGeneric(parsed, path.ToString(), out var result, options))
-                {
-                    if (result.Grids.Count == 1)
-                        ent = result.Grids.Single();
-                    else
-                        _loader.Delete(result);
-                }
+                _loader.TryLoadGrid(mapId, path, out ent);
             }
         }
 

@@ -625,6 +625,8 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             entity.Comp1.RelativePanning) // Mono
         {
             ShieldState = GetShieldState(entity.Comp2!.GridUid), // Forge-Change
+            Autopilot = IsAutopilotActive(entity), // LuaM
+            Following = GetNetEntity(_radarMenu.GetFollowing(entity)), // LuaM
         };
     }
 

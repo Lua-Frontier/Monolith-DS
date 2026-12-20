@@ -1,5 +1,6 @@
 - type: reagent
   id: Flour
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-flour
   group: Foods
   desc: reagent-desc-flour
@@ -21,6 +22,7 @@
 
 - type: reagent
   id: Cornmeal
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-cornmeal
   group: Foods
   desc: reagent-desc-cornmeal
@@ -38,6 +40,7 @@
 
 - type: reagent
   id: Oats
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-oats
   group: Foods
   desc: reagent-desc-oats
@@ -56,6 +59,7 @@
 
 - type: reagent
   id: Enzyme
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-enzyme
   group: Foods
   desc: reagent-desc-enzyme
@@ -65,6 +69,7 @@
 
 - type: reagent
   id: Egg
+  puddleReflectivity: 0.1 # LuaM
   name: reagent-name-raw-egg
   group: Foods
   desc: reagent-desc-raw-egg
@@ -81,6 +86,7 @@
 
 - type: reagent
   id: EggCooked
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-egg
   group: Foods
   desc: reagent-desc-egg
@@ -97,6 +103,7 @@
 
 - type: reagent
   id: Blackpepper
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-blackpepper
   group: Foods
   desc: reagent-desc-blackpepper
@@ -139,6 +146,7 @@
 
 - type: reagent
   id: Rice
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-rice
   group: Foods
   desc: reagent-desc-rice
@@ -158,6 +166,7 @@
 
 - type: reagent
   id: OilOlive
+  puddleReflectivity: 0.9 # LuaM
   name: reagent-name-oil-olive
   group: Foods
   desc: reagent-desc-oil-olive
@@ -185,6 +194,7 @@
 
 - type: reagent
   id: Oil
+  puddleReflectivity: 0.9 # LuaM
   name: reagent-name-oil
   group: Foods
   desc: reagent-desc-oil
@@ -201,6 +211,7 @@
 
 - type: reagent
   id: CapsaicinOil
+  puddleReflectivity: 0.9 # LuaM
   name: reagent-name-capsaicin-oil
   group: Foods
   desc: reagent-desc-capsaicin-oil
@@ -243,6 +254,7 @@
 
 - type: reagent
   id: CocoaPowder #Candy and chocolate
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-cocoapowder
   group: Foods
   desc: reagent-desc-cocoapowder
@@ -269,6 +281,7 @@
 
 - type: reagent
   id: Butter
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-butter
   group: Foods
   desc: reagent-desc-butter
@@ -295,6 +308,7 @@
 
 - type: reagent
   id: TeaPowder
+  puddleReflectivity: 0 # LuaM
   name: reagent-name-tea-powder
   desc: reagent-desc-tea-powder
   physicalDesc: reagent-physical-desc-powdery
@@ -315,6 +329,7 @@
 
 - type: reagent
   id: FrostOil
+  puddleReflectivity: 0.9 # LuaM
   name: reagent-name-frost-oil
   group: Foods
   desc: reagent-desc-frost-oil

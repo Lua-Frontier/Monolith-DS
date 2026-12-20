@@ -4,6 +4,7 @@
   id: BaseMobTajaran
   abstract: true
   components:
+  - type: Wagging # LuaM
   - type: Hunger
     baseDecayRate: 0.02083333332 # 25% more than default #Mono its not actually 25% but about 15.74%, 0.0225 would be 25% more than base
   - type: Thirst
@@ -12,7 +13,17 @@
   - type: HumanoidAppearance
     species: Tajaran
   - type: Fixtures
-    fixtures: # TODO: This needs a second fixture just for mob collisions.
+    fixtures:
+      # LuaM-start
+      mobPush:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 0
+        hard: false
+        mask:
+        - MobPushTarget
+      # LuaM-end
       fix1:
         shape:
           !type:PhysShapeCircle
@@ -141,7 +152,7 @@
 - type: entity
   save: false
   name: Urist McHands
-  parent: MobHumanDummy
+  parent: BaseSpeciesDummy # LuaM
   id: MobTajaranDummy
   categories: [ HideSpawnMenu ]
   description: A dummy tajaran meant to be used in character setup.

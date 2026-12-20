@@ -11,4 +11,4 @@ thermobath-menu-status-heating = НАГРЕВ
 thermobath-menu-status-power = ПИТАНИЕ
 thermobath-menu-temperature-adjust = РЕГУЛИРОВКА
 thermobath-menu-footer-warning = ОПАСНО: ГОРЯЧО!
-thermobath-menu-footer-manufacturer = Лабораторное оборудование NanoTrasen
+thermobath-menu-footer-manufacturer = Лабораторное оборудование для станций

@@ -104,6 +104,16 @@
   name: colony streetlight
   suffix: AU14
   components:
+  # LuaM-start
+  - type: VehicleCrushable
+    minSpeed: 8
+    hullDamage: 30
+    speedMultiplier: 0.6
+    drop: AU14StreetlightBroken
+    ramDrop: SheetSteel1
+    sound:
+      collection: MetalGlassBreak
+  # LuaM-end
   - type: Fixtures
     fixtures:
       fix1:
@@ -112,7 +122,7 @@
           bounds: "-0.1,-0.1,0.1,0.1"
         density: 50
         mask: [ MachineMask ]
-        layer: [ WallLayer ]
+        layer: [ MachineLayer ] # LuaM
   - type: Sprite
     noRot: true
     sprite: _WG/Streets/Objects/Misc/Lights/streetlight.rsi

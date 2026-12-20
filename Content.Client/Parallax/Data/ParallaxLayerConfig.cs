@@ -66,5 +66,12 @@ public sealed partial class ParallaxLayerConfig
     [DataField("scrolling")] public Vector2 Scrolling = Vector2.Zero;
 
     [DataField("shader")] public string? Shader = "unshaded";
+
+    // LuaM-start
+    /// <summary>
+    /// Shader that paints the layer once into a texture. <see cref="Shader"/> then draws that texture every frame.
+    /// </summary>
+    [DataField] public string? Bake;
+    // LuaM-end
 }
 

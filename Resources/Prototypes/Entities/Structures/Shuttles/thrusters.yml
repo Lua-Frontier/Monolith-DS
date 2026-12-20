@@ -69,25 +69,18 @@
   components:
   - type: Machine
     board: ThrusterMachineCircuitboard
+  # LuaM-start: unified faction thrusters
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 600
+        damage: 1500
       behaviors:
         - !type:DoActsBehavior
           acts: ["Destruction"]
-    - trigger:
-        !type:DamageTrigger
-        damage: 300
-      behaviors:
-        - !type:DoActsBehavior
-          acts: ["Destruction"]
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
-        - !type:ChangeConstructionNodeBehavior
-          node: machineFrame
+  - type: IconSmooth # LuaM: faction style
+    mode: NoSprite
+  # LuaM-end
   - type: Sprite
     sprite: Structures/Shuttles/thruster.rsi
     layers:
@@ -166,6 +159,18 @@
   - type: ApcPowerReceiver
     needsPower: false
     powerLoad: 0
+  # LuaM-start: unified faction thrusters
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 1500
+      behaviors:
+        - !type:DoActsBehavior
+          acts: ["Destruction"]
+  - type: IconSmooth # LuaM: faction style
+    mode: NoSprite
+  # LuaM-end
   - type: Sprite
     sprite: Structures/Shuttles/thruster.rsi
     layers:

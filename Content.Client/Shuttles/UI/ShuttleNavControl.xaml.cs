@@ -77,6 +77,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
     public bool ShowIFF { get; set; } = true;
     public bool ShowIFFDetailed { get; set; } = true;
     public bool ShowDocks { get; set; } = true;
+    public List<DockingPortState>? GetDocks(NetEntity grid) => _docks.GetValueOrDefault(grid); // LuaM: карта берёт порты отсюда
 
     public float MaximumIFFDistance { get; set; } = 3000f; // Frontier // Mono - 3000 by default to not gigaclutter
 
@@ -514,6 +515,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         _isMouseDown = true;
         _lastMousePos = args.RelativePosition;
+        ScopePress(args.RelativePixelPosition); // LuaM
         _wgPressedAt = args.RelativePixelPosition; // WOLFGATE(PlanetSignals): where a click on a world began.
         TryFireAtPosition(args.RelativePosition);
     }
@@ -526,6 +528,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
             return;
 
         _isMouseDown = false;
+        ScopeRelease(args.RelativePixelPosition); // LuaM
 
         // WOLFGATE(PlanetSignals): a click on a world lists its signals.
         if (WgTryOpenPlanetSignals(args.RelativePixelPosition, args.RelativePosition))
@@ -991,6 +994,8 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
                 var detectionLevel = GetFrameGridDetected(grid.Owner); // LuaM: cached for the frame
                 var detected = detectionLevel != DetectionLevel.Undetected || !hideLabel;
                 var blipOnly = detectionLevel != DetectionLevel.Detected; // don't show outline outside of detection radius even if IFF on
+                if (blipOnly && !hideLabel && ShuttleContacts.OutlineCold(EntManager, gUid, _transform.GetWorldPosition(gUid), _frameRadarPos.Position)) // LuaM
+                    blipOnly = false;
                 if (!detected)
                     continue;
 
@@ -1026,7 +1031,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
                     var anchor = gridUiPosition * UIScale;
                     var hullBox = blipOnly ? (Box2?) null : curGridToView.TransformBox(grid.Comp.LocalAABB);
                     var displayColor = !hideLabel && label!.CompanyColor is { } companyColor ? companyColor : labelColor;
-                    var kind = IsHostileColor(labelColor) ? ScopeKind.Enemy
+                    var kind = ShuttleContacts.IsHostile(labelColor) ? ScopeKind.Enemy
                         : friendly ? ScopeKind.Friendly
                         : !hideLabel && EntManager.HasComponent<StationMemberComponent>(gUid) && (iff == null || (iff.Flags & IFFFlags.IsPlayerShuttle) == 0x0) ? ScopeKind.Station
                         : ScopeKind.Neutral;
@@ -1050,6 +1055,9 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
                     contact.Company = hideLabel ? Loc.GetString("shuttle-console-company-unknown") : label.ScopeCompany;
                     contact.Coords = gridMapPos;
+                    contact.Glyph = label.Glyph;
+                    contact.Priority = ShuttleContacts.Priority(label.Glyph, kind == ScopeKind.Enemy, selected);
+                    contact.ShowLabel = ShowIFF && (kind == ScopeKind.Enemy || ShuttleContacts.HasLabel(label.Glyph, selected));
                 }
 // LuaM-end
 
@@ -1066,15 +1074,18 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
                 // Mono
                 if (!blipOnly)
                 {
-// LuaM-start: one pass for fill and outline, tiny grids are a dot
+// LuaM-start: one pass for fill and outline; up to DetailRange from the radar a grid is its outline with docks,
+// further away only big grids keep the outline and the rest are a dot
                     var screenSize = MathF.Max(gridAABB.Width, gridAABB.Height) * MinimapScale;
-                    if (screenSize < GridDotThreshold * UIScale)
+                    var near = Vector2.Distance(gridMapPos, _frameRadarPos.Position) <= ShuttleContacts.DetailRange;
+                    if (screenSize < ShuttleContacts.MinOutlinePixels * UIScale || !near && screenSize < GridDotThreshold * UIScale)
                     {
                         DrawGridDot(handle, Vector2.Transform(gridBody.LocalCenter, curGridToView), labelColor);
                         continue;
                     }
 
                     DrawGridFilled(handle, curGridToView, grid, GetGridFillColor(labelColor, 0.01f), labelColor);
+                    if (near)
 // LuaM-end
                     DrawDocks(handle, gUid, curGridToView);
                 }
@@ -1155,6 +1166,7 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         public string CompanyLabel = string.Empty;
         public string ScopeName = string.Empty; // LuaM
         public string ScopeCompany = string.Empty; // LuaM
+        public MapGlyphKind Glyph = MapGlyphKind.Ship; // LuaM
         public Vector2 LabelSize;
         public Vector2 MainLabelSize;
         public Vector2 CompanyLabelSize;
@@ -1264,6 +1276,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         {
             label.CompanyColor = prototype.Color;
         }
+
+        // LuaM-start
+        label.Glyph = MapGlyphs.Classify(EntManager, grid, null, hideLabel);
+        // LuaM-end
 
         // the text has to be rebuilt with the new name
         label.TextName = null;
@@ -1448,6 +1464,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         if (!ShowDocks)
             return;
 
+        // LuaM: издалека порты не рисуются, чтобы не закрывать края грида
+        if (MinimapScale < 0.625f / 3f * UIScale)
+            return;
+
         const float DockScale = 0.6f;
         var nent = EntManager.GetNetEntity(uid);
 
@@ -1583,28 +1603,84 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
             if (shieldFixture == null || shieldFixture.Shape is not ChainShape)
                 continue;
 
-            ChainShape chain = (ChainShape)shieldFixture.Shape;
-
+            // LuaM-start: project the actual shield loop once, keeping the radar visibility checks above.
+            var chain = (ChainShape)shieldFixture.Shape;
             var count = chain.Count;
-            var verticies = chain.Vertices;
+            if (count < 3)
+                continue;
 
-            var center = _transform.WithEntityId(xform.Coordinates, xform.GridUid.Value).Position;
-            var parentMatrix = _transform.GetWorldMatrix(parentXform); // LuaM: once per shield, was looked up twice per vertex
-
-            for (int i = 1; i < count; i++)
+            var center = _transform.WithEntityId(xform.Coordinates, parentUid).Position;
+            var toView = _transform.GetWorldMatrix(parentXform) * matrix;
+            if (_shieldPoints.Length < count + 1)
             {
-                var v1 = Vector2.Add(center, verticies[i - 1]);
-                v1 = Vector2.Transform(v1, parentMatrix); // transform to world matrix // LuaM: parentMatrix
-                v1 = Vector2.Transform(v1, matrix); // get back to local matrix for drawing
-                v1.Y = -v1.Y;
-                v1 = ScalePosition(v1);
-                var v2 = Vector2.Add(center, verticies[i]);
-                v2 = Vector2.Transform(v2, parentMatrix); // LuaM: parentMatrix
-                v2 = Vector2.Transform(v2, matrix);
-                v2.Y = -v2.Y;
-                v2 = ScalePosition(v2);
-                handle.DrawLine(v1, v2, visuals.ShieldColor);
+                _shieldPoints = new Vector2[count + 1];
+                _shieldStrip = new DrawVertexUV2DColor[(count + 1) * 2];
             }
+
+            for (var i = 0; i < count; i++)
+            {
+                var point = Vector2.Transform(center + chain.Vertices[i], toView);
+                _shieldPoints[i] = ScalePosition(new Vector2(point.X, -point.Y));
+            }
+
+            if (chain.Vertices[count - 1] == chain.Vertices[0])
+                count--;
+            if (count >= 3)
+                DrawShieldEdge(handle, chain.Vertices.AsSpan(0, count), visuals);
+            // LuaM-end
         }
     }
+
+    // LuaM-start: a single narrow strip per shield, with a continuous seam at the first vertex.
+    private static readonly ProtoId<ShaderPrototype> ShieldEdgeShader = "LuaMShieldEdge"; // LuaM
+
+    private ShaderInstance? _shieldEdgeShader;
+    private Vector2[] _shieldPoints = Array.Empty<Vector2>();
+    private DrawVertexUV2DColor[] _shieldStrip = Array.Empty<DrawVertexUV2DColor>();
+
+    private void DrawShieldEdge(DrawingHandleScreen handle, ReadOnlySpan<Vector2> hull, ShipShieldVisualsComponent visuals)
+    {
+        var count = hull.Length;
+        _shieldPoints[count] = _shieldPoints[0];
+        var perimeter = 0f;
+        for (var i = 0; i < count; i++)
+            perimeter += Vector2.Distance(hull[i], hull[(i + 1) % count]);
+        if (perimeter * MinimapScale < 1f)
+            return;
+
+        // Keep both axes of the lattice in hull coordinates, with a whole number of cells at the seam.
+        const float cellMeters = 5f;
+        var cells = MathF.Max(6f, MathF.Round(perimeter / cellMeters));
+        var pitch = perimeter * MinimapScale / cells;
+        var inside = MathF.Max(4f, MathF.Min(1.15f * pitch, perimeter * MinimapScale * 0.05f));
+        var color = visuals.ShieldColor * handle.Modulate;
+        if (ShipShieldVisualsProgress.IsVisible(visuals))
+        {
+            var progress = ShipShieldVisualsProgress.GetShaderProgress(visuals, Timing.CurTime);
+            color = color.WithAlpha(color.A * (1f - MathF.Abs(progress - 1f)));
+        }
+
+        var distance = 0f;
+        for (var i = 0; i <= count; i++)
+        {
+            var point = _shieldPoints[i];
+            var previous = _shieldPoints[i == 0 ? count - 1 : i - 1];
+            var tangent = _shieldPoints[i == count ? 1 : i + 1] - previous;
+            // The fixture is counterclockwise in world space, clockwise after the screen Y flip.
+            var outward = new Vector2(-tangent.Y, tangent.X) / MathF.Max(0.001f, tangent.Length());
+            if (i > 0)
+                distance += Vector2.Distance(hull[i - 1], hull[i % count]);
+            var uv = new Vector2(distance / perimeter, cells);
+            _shieldStrip[2 * i] = new DrawVertexUV2DColor(point - outward * inside, uv, color)
+                { UV2 = new Vector2(-inside, pitch) };
+            _shieldStrip[2 * i + 1] = new DrawVertexUV2DColor(point + outward * 4f, uv, color)
+                { UV2 = new Vector2(4f, pitch) };
+        }
+
+        _shieldEdgeShader ??= IoCManager.Resolve<IPrototypeManager>().Index(ShieldEdgeShader).Instance();
+        handle.UseShader(_shieldEdgeShader);
+        handle.DrawPrimitives(DrawPrimitiveTopology.TriangleStrip, Texture.White, _shieldStrip.AsSpan(0, (count + 1) * 2));
+        handle.UseShader(null);
+    }
+    // LuaM-end
 }

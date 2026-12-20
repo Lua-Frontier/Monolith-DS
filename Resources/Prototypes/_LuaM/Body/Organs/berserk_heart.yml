@@ -59,7 +59,7 @@
     - id: Narcotic
   - type: Cybernetics
   - type: CyberwareHumanity
-    cost: 4
+    cost: 2
   - type: Gibbable
   - type: Item
     size: Small
@@ -69,7 +69,7 @@
 - type: entity
   id: ActionToggleBerserkHeart
   name: Bloodlust
-  description: Turn the bloodlust of your berserk heart on or off. While it lasts you go critical at 150 damage and die at 250, are not slowed by damage, deal 20% more melee damage and heal from every hit, but you take damage every second, hear no speech or radio with all other sounds muffled, and can not use guns. After 30 seconds you stop telling friend from foe. Once it turns off, the heart needs 2 minutes to recover.
+  description: Turn the bloodlust of your berserk heart on or off. While it lasts you go critical at 150 damage and die at 250, are not slowed by damage, deal 20% more melee damage and heal from every hit, but you take damage every second, hear muffled sounds and distorted, echoing voices, and can not use guns. After 7 seconds you stop telling friend from foe and can no longer read incoming speech or radio messages. Once it turns off, the heart needs 2 minutes to recover.
   categories: [ HideSpawnMenu ]
   components:
   - type: InstantAction

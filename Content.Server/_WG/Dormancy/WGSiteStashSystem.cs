@@ -7,6 +7,8 @@ using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Parallax.Biomes;
 using Robust.Shared;
+using Robust.Shared.Audio.Components; // LuaM
+using Robust.Shared.Spawners; // LuaM
 using Robust.Shared.Configuration;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
@@ -282,10 +284,16 @@ public sealed partial class WGSiteStashSystem : EntitySystem
     }
 
     /// <summary>Pauses one entity and remembers it; one paused already, by its map or anyone else, is left to them.</summary>
-    private void Pause(WGStashRegion region, EntityUid uid)
+    internal void Pause(WGStashRegion region, EntityUid uid) // LuaM
     {
         if (!_metaQuery.TryComp(uid, out var meta) || meta.EntityLifeStage >= EntityLifeStage.Terminating || meta.EntityPaused)
             return;
+
+        // LuaM-start
+        // A one-shot sound must finish its despawn timer even if its parent is stashed.
+        if (HasComp<AudioComponent>(uid) && HasComp<TimedDespawnComponent>(uid))
+            return;
+        // LuaM-end
 
         // Physics ignores pausing, so an awake body would keep its contacts in the solver forever.
         if (_physicsQuery.TryComp(uid, out var body) && body.Awake && !body.IgnorePaused)

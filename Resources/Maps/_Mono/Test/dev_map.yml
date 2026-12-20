@@ -34,7 +34,7 @@ entities:
     - type: Broadphase
     - type: OccluderTree
     - type: Parallax
-      parallax: SnowballStation
+      parallax: LuaMZoneSpaceDeep
   - uid: 2
     components:
     - type: MetaData
@@ -8478,7 +8478,7 @@ entities:
     - type: Transform
       pos: -14.256703,4.7913895
       parent: 2
-- proto: ThrusterNfsd
+- proto: Thruster
   entities:
   - uid: 1288
     components:

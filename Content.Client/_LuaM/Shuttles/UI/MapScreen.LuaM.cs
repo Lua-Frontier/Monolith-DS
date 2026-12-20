@@ -1,7 +1,9 @@
 using System.Numerics;
+using Content.Shared._LuaM.Shuttles; // LuaM
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.UI.MapObjects;
+using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Map;
 
@@ -23,6 +25,25 @@ public sealed partial class MapScreen
     public event Action<NetEntity?, bool>? OnSetHideTarget;
     public event Action? OnClearTarget;
 
+    // LuaM-start
+    internal MapCoordinates ZoneCenter => new(MapRadar.Offset, MapRadar.ViewingMap);
+
+    internal void SetZonePreview((NoFlyFaction Faction, int Radius, Color? Tint, string? Caption)? preview) => MapRadar.NoFlyPreview = preview;
+
+    internal void SetSafeZonePreview(int? radius) => MapRadar.SafeZonePreview = radius;
+
+    internal void SetupZoneMap(EntityUid? console, EntityUid? grid, MapCoordinates coords)
+    {
+        _state = Content.Shared.Shuttles.Systems.FTLState.Available;
+        SetConsole(console);
+        SetShuttle(grid);
+        RightDisplayMap.Visible = false;
+        Visible = true;
+        SetMap(coords.MapId, coords.Position);
+        MapRadar.WorldRange = 2400;
+    }
+    // LuaM-end
+
     private void InitializeMapTarget()
     {
         MapTargetSet.AddChild(new MapTargetIcon());
@@ -31,7 +52,7 @@ public sealed partial class MapScreen
         MapTargetX.OnTextEntered += _ => SetMapTarget();
         MapTargetY.OnTextEntered += _ => SetMapTarget();
         MapTargetSet.OnPressed += _ => SetMapTarget();
-        MapTargetHide.OnPressed += _ => OnSetHideTarget?.Invoke(GetShuttleNetEntity(), !MapTargetHide.Pressed); // -- Кнопка «Показ»: нажата = метка видна
+        MapTargetHide.OnPressed += _ => OnSetHideTarget?.Invoke(GetShuttleNetEntity(), !MapTargetHide.Pressed); // -- РљРЅРѕРїРєР° В«РџРѕРєР°Р·В»: РЅР°Р¶Р°С‚Р° = РјРµС‚РєР° РІРёРґРЅР°
         MapTargetAutopilot.OnPressed += _ => AutopilotToMapTarget();
         MapTargetClear.OnPressed += _ => ClearMapTarget();
     }
@@ -72,14 +93,32 @@ public sealed partial class MapScreen
         foreach (var contents in _mapHeadings.Values)
         {
             var anyVisible = false;
+            Control? header = null;
+            var headerVisible = false;
             foreach (var row in contents.Children)
             {
-                var visible = !searching
-                              || _mapObjectControls.TryGetValue(row, out var key)
-                              && key.Name.Contains(_mapSearch, StringComparison.CurrentCultureIgnoreCase);
+                if (!_mapObjectControls.TryGetValue(row, out var key))
+                    continue;
+
+                // -- подпись группы видна, пока видна хоть одна её строка
+                if (key.Header)
+                {
+                    if (header != null)
+                        header.Visible = headerVisible;
+
+                    header = row;
+                    headerVisible = false;
+                    continue;
+                }
+
+                var visible = MapRowVisible(row, key);
                 row.Visible = visible;
                 anyVisible |= visible;
+                headerVisible |= visible;
             }
+
+            if (header != null)
+                header.Visible = headerVisible;
 
             if (contents.Parent?.Parent is not Collapsible collapsible)
                 continue;

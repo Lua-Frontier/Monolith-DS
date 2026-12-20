@@ -1,4 +1,7 @@
 using System.Numerics;
+using Content.Client._LuaM.Body; // LuaM
+using Content.Shared.CCVar; // LuaM
+using Robust.Shared.Configuration; // LuaM
 using Content.Shared.Mobs;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -12,6 +15,11 @@ public sealed partial class DamageOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> GradientCircleMaskShader = "GradientCircleMask";
 
+    // LuaM-start
+    private static readonly ProtoId<ShaderPrototype> InjuryShader = "LuaMInjuryVignette";
+    [Dependency] private IConfigurationManager _config = default!;
+    private float _focusLoss;
+    // LuaM-end
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IEntityManager _entityManager = default!;
@@ -54,17 +62,32 @@ public sealed partial class DamageOverlay : Overlay
         IoCManager.InjectDependencies(this);
         _oxygenShader = _prototypeManager.Index<ShaderPrototype>(GradientCircleMaskShader).InstanceUnique();
         _critShader = _prototypeManager.Index<ShaderPrototype>(GradientCircleMaskShader).InstanceUnique();
-        _bruteShader = _prototypeManager.Index<ShaderPrototype>(GradientCircleMaskShader).InstanceUnique();
+        _bruteShader = _prototypeManager.Index(InjuryShader).InstanceUnique(); // LuaM
     }
+
+    // LuaM-start
+    protected override bool BeforeDraw(in OverlayDrawArgs args)
+    {
+        if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp)
+            || args.Viewport.Eye != eyeComp.Eye)
+            return false;
+
+        RequestScreenTexture = false;
+        var injury = MathF.Max(BruteLevel, _oldBruteLevel);
+        if (injury <= 0f || State != MobState.Alive || _oldCritLevel > 0f || _config.GetCVar(CCVars.ReducedMotion))
+            return true;
+
+        // Bloodloss already applies a stronger radial blur proportional to sqrt(intensity).
+        _focusLoss = OverlayManager.TryGetOverlay<BloodlossOverlay>(out var bloodloss)
+            ? 3f * MathF.Sqrt(bloodloss.CurrentIntensity)
+            : 0f;
+        RequestScreenTexture = injury > _focusLoss;
+        return true;
+    }
+    // LuaM-end
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp))
-            return;
-
-        if (args.Viewport.Eye != eyeComp.Eye)
-            return;
-
         /*
          * Here's the rundown:
          * 1. There's lerping for each level so the transitions are smooth.
@@ -136,33 +159,17 @@ public sealed partial class DamageOverlay : Overlay
          * innerCircleMaxRadius is what we start at for 0 level for the inner circle
          */
 
-        // Makes debugging easier don't @ me
-        float level = 0f;
-        level = _oldBruteLevel;
-
-        // TODO: Lerping
+        // LuaM-start: sustained injury only. ScreenFilmOverlay handles the hit response.
+        var level = _oldBruteLevel;
         if (level > 0f && _oldCritLevel <= 0f)
         {
-            var pulseRate = 3f;
-            var adjustedTime = time * pulseRate;
-            float outerMaxLevel = 2.0f * distance;
-            float outerMinLevel = 0.8f * distance;
-            float innerMaxLevel = 0.6f * distance;
-            float innerMinLevel = 0.2f * distance;
-
-            var outerRadius = outerMaxLevel - level * (outerMaxLevel - outerMinLevel);
-            var innerRadius = innerMaxLevel - level * (innerMaxLevel - innerMinLevel);
-
-            var pulse = MathF.Max(0f, MathF.Sin(adjustedTime));
-
-            _bruteShader.SetParameter("time", pulse);
-            _bruteShader.SetParameter("color", new Vector3(1f, 0f, 0f));
-            _bruteShader.SetParameter("darknessAlphaOuter", 0.8f);
-
-            _bruteShader.SetParameter("outerCircleRadius", outerRadius);
-            _bruteShader.SetParameter("outerCircleMaxRadius", outerRadius + 0.2f * distance);
-            _bruteShader.SetParameter("innerCircleRadius", innerRadius);
-            _bruteShader.SetParameter("innerCircleMaxRadius", innerRadius + 0.02f * distance);
+            var reduced = _config.GetCVar(CCVars.ReducedMotion);
+            var beat = MathF.Max(0f, MathF.Sin(time * 4.8f));
+            var scene = RequestScreenTexture ? ScreenTexture : null;
+            _bruteShader.SetParameter("SCREEN_TEXTURE", scene ?? Texture.White);
+            _bruteShader.SetParameter("focusLoss", scene == null ? 1f : _focusLoss);
+            _bruteShader.SetParameter("injury", level);
+            _bruteShader.SetParameter("pulse", reduced ? 0f : beat * beat);
             handle.UseShader(_bruteShader);
             handle.DrawRect(viewport, Color.White);
         }
@@ -170,6 +177,7 @@ public sealed partial class DamageOverlay : Overlay
         {
             _oldBruteLevel = BruteLevel;
         }
+        // LuaM-end
 
         level = State != MobState.Critical ? _oldOxygenLevel : 1f;
 

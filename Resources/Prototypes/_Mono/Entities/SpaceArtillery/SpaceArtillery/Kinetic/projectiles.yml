@@ -17,6 +17,7 @@
   - type: TimedDespawn
     lifetime: 2
   - type: PointLight
+    castShadows: false # LuaM
     radius: 3.5
     energy: 0.5
   - type: RadarBlip
@@ -49,6 +50,7 @@
     layers:
     - state: base-projectile
   - type: PointLight
+    castShadows: false # LuaM
     color: orange
 
 - type: entity
@@ -67,6 +69,7 @@
     layers:
     - state: base-projectile
   - type: PointLight
+    castShadows: false # LuaM
     color: orange
 
 
@@ -85,6 +88,7 @@
   - type: TimedDespawn
     lifetime: 3
   - type: PointLight
+    castShadows: false # LuaM
     radius: 3.5
     energy: 0.5
   - type: RadarBlip
@@ -105,6 +109,7 @@
   - type: TimedDespawn
     lifetime: 3
   - type: PointLight
+    castShadows: false # LuaM
     radius: 3.5
     energy: 0.5
   - type: RadarBlip
@@ -135,6 +140,7 @@
   - type: TimedDespawn
     lifetime: 2.2
   - type: PointLight
+    castShadows: false # LuaM
     radius: 3.5
     energy: 0.5
   - type: RadarBlip
@@ -155,6 +161,7 @@
   - type: TimedDespawn
     lifetime: 2.2
   - type: PointLight
+    castShadows: false # LuaM
     radius: 3.5
     energy: 0.5
   - type: RadarBlip
@@ -198,6 +205,7 @@
   - type: TimedDespawn
     lifetime: 4.5
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -234,6 +242,7 @@
   - type: TimedDespawn
     lifetime: 7
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -278,6 +287,7 @@
   - type: TimedDespawn
     lifetime: 7
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -308,6 +318,7 @@
   - type: TimedDespawn
     lifetime: 4.2
   - type: PointLight
+    castShadows: false # LuaM
     radius: 3.5
     energy: 0.5
   - type: ShipWeaponProjectile
@@ -340,6 +351,7 @@
     maxTileBreak: 1
     tileBreakScale: 3
   - type: PointLight
+    castShadows: false # LuaM
     color: orange
 
 - type: entity
@@ -358,6 +370,7 @@
     layers:
     - state: 90mmAP
   - type: PointLight
+    castShadows: false # LuaM
     color: orange
 
 - type: entity
@@ -376,6 +389,7 @@
     layers:
     - state: 90mmFLAK
   - type: PointLight
+    castShadows: false # LuaM
     color: orange
   - type: RadarBlip
     scale: 2.5
@@ -417,6 +431,7 @@
     layers:
     - state: 90mmMINE
   - type: PointLight
+    castShadows: false # LuaM
     color: orange
   - type: RadarBlip
     scale: 2.5
@@ -534,6 +549,7 @@
   - type: TimedDespawn
     lifetime: 2.58 # LuaM: 4 > 2.58, same range at the faster muzzle speed
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -618,6 +634,7 @@
   - type: TimedDespawn
     lifetime: 4
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -668,6 +685,7 @@
   - type: TimedDespawn
     lifetime: 3.26 # LuaM: 5.15 > 3.26, same range at the faster muzzle speed
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -709,6 +727,7 @@
   - type: TimedDespawn
     lifetime: 3.25 # LuaM: 5.15 > 3.25, same range at the faster muzzle speed
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -749,6 +768,7 @@
   - type: TimedDespawn
     lifetime: 2.53 # LuaM: 4 > 2.53, same range at the faster muzzle speed
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -798,6 +818,7 @@
   - type: TimedDespawn
     lifetime: 15 # pack hunter
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -858,6 +879,7 @@
   - type: TimedDespawn
     lifetime: 4.32 # LuaM: 5.5 > 4.32, same range at the faster muzzle speed
   - type: PointLight
+    castShadows: false # LuaM
     color: "#fc5a03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -897,6 +919,7 @@
   - type: TimedDespawn
     lifetime: 5.5 # LuaM: 7 > 5.5, same range at the faster muzzle speed
   - type: PointLight
+    castShadows: false # LuaM
     color: "#035EFC"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -931,6 +954,7 @@
     layers:
     - state: 255mmMINE
   - type: PointLight
+    castShadows: false # LuaM
     color: orange
   - type: RadarBlip
     scale: 2.5
@@ -1047,6 +1071,7 @@
   - type: TimedDespawn
     lifetime: 3.1 # ~2.4 km range
   - type: PointLight
+    castShadows: false # LuaM
     color: "#19AFFF"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -1088,6 +1113,7 @@
   - type: TimedDespawn
     lifetime: 3.1 # ~2.4 km range
   - type: PointLight
+    castShadows: false # LuaM
     color: "#2e50d9"
   - type: LightningOnTrigger
     chance: 1
@@ -1125,6 +1151,7 @@
   - type: TimedDespawn
     lifetime: 1.7
   - type: PointLight
+    castShadows: false # LuaM
     color: "#19AFFF"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -1165,6 +1192,7 @@
   - type: TimedDespawn
     lifetime: 1.7 # ~2.4 km range
   - type: PointLight
+    castShadows: false # LuaM
     color: "#19AFFF"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -1197,6 +1225,7 @@
     layers:
     - state: base-projectile
   - type: PointLight
+    castShadows: false # LuaM
     color: orange
 
 - type: entity
@@ -1237,6 +1266,7 @@
   - type: TimedDespawn
     lifetime: 4.05 # LuaM: 7.2 > 4.05, same range at the faster muzzle speed #3.2km - Its 520mm after all.
   - type: PointLight
+    castShadows: false # LuaM
     color: "#fc5a03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -1276,6 +1306,7 @@
   - type: TimedDespawn
     lifetime: 5
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM
@@ -1331,6 +1362,7 @@
   - type: TimedDespawn
     lifetime: 4
   - type: PointLight
+    castShadows: false # LuaM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
   - type: ConcussiveExplosive # LuaM

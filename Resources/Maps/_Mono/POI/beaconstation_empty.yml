@@ -98,7 +98,7 @@ entities:
     - type: RadiationGridResistance
     - type: ExplosionAirtightGrid
     - type: Parallax
-      parallax: SnowballStation
+      parallax: LuaMZoneSpaceDeep
 - proto: CableApcExtension
   entities:
   - uid: 218

@@ -1,5 +1,5 @@
 ﻿<Control xmlns="https://spacestation14.io">
-    <BoxContainer Orientation="Horizontal">
+    <BoxContainer Name="LayoutBox" Orientation="Horizontal"> <!-- LuaM -->
         <Label Name="NameLabel" MinWidth="400" />
         <OptionButton Name="Button" Access="Public" />
     </BoxContainer>

@@ -57,6 +57,31 @@ namespace Content.IntegrationTests.Tests.DoAfter
             await pair.CleanReturnAsync();
         }
 
+        // LuaM-start
+        [TestCase(0f, false)]
+        [TestCase(5f, true)]
+        public async Task AwaitInstantDoAfter(float delay, bool tagged)
+        {
+            await using var pair = await PoolManager.GetServerClient();
+            var server = pair.Server;
+            Task<DoAfterStatus> task = null;
+            await server.WaitAssertion(() =>
+            {
+                var mob = server.EntMan.SpawnEntity("DoAfterDummy", MapCoordinates.Nullspace);
+                if (tagged)
+                    server.System<Content.Shared.Tag.TagSystem>().AddTag(mob, "InstantDoAfters");
+
+                var args = new DoAfterArgs(server.EntMan, mob, delay, new TestDoAfterEvent(), null) { Broadcast = true };
+#pragma warning disable CS0618
+                task = server.System<SharedDoAfterSystem>().WaitDoAfter(args);
+#pragma warning restore CS0618
+                Assert.That(task.IsCompletedSuccessfully, Is.True);
+            });
+            Assert.That(await task, Is.EqualTo(DoAfterStatus.Finished));
+            await pair.CleanReturnAsync();
+        }
+        // LuaM-end
+
         [Test]
         public async Task TestFinished()
         {

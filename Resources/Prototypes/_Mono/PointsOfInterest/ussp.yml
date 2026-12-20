@@ -24,6 +24,7 @@
     style: ViperGroup
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
     radius: 500
+    stationFaction: Camelot # LuaM
     color: "#B01340"
     outlineColor: "#8C191E"
     fillAlpha: 0.15

@@ -43,6 +43,7 @@ public sealed partial class TraitOrganForEachPartSystem : EntitySystem
                 Del(organ);
         }
 
-        RemCompDeferred<TraitOrganForEachPartComponent>(ent);
+        // The next trait can add this component again in the same tick.
+        RemComp<TraitOrganForEachPartComponent>(ent);
     }
 }

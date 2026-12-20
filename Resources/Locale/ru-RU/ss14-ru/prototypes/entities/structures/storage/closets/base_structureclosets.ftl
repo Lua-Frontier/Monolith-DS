@@ -1,9 +1,9 @@
 ent-ClosetBase = шкаф
-    .desc = Стандартное хранилище Nanotrasen.
+    .desc = Стандартное хранилище, когда-то принадлежавшее ныне не существующей корпорации NanoTrasen.
 ent-ClosetSteelBase = { ent-ClosetBase }
     .desc = { ent-ClosetBase.desc }
 ent-BaseWallCloset = настенный шкаф
-    .desc = Стандартное хранилище Nanotrasen, теперь и на стене.
+    .desc = Настенное хранилище старого образца. Такие устанавливали на станциях ныне не существующей корпорации NanoTrasen.
 ent-BaseWallLocker = { ent-BaseWallCloset }
     .desc = { ent-BaseWallCloset.desc }
 ent-SuitStorageBase = хранилище скафандра

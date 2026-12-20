@@ -44,7 +44,7 @@ public sealed partial class CCVars
     /// Whether radio TTS audio should be played.
     /// </summary>
     public static readonly CVarDef<bool> RadioTTSSoundsEnabled =
-        CVarDef.Create("audio.radio_tts_sounds_enabled", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+        CVarDef.Create("audio.radio_tts_sounds_enabled", true, CVar.CLIENT | CVar.REPLICATED | CVar.ARCHIVE); // LuaM
 
     /// <summary>
     /// Count of in-memory cached TTS voice lines.

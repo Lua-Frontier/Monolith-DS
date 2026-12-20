@@ -120,7 +120,7 @@
         - Write
 
 - type: entity
-  parent: BaseSecurityPDA
+  parent: BaseTSFPDA # LuaM
   id: SheriffPDA
   name: TSFMC colonel PDA
   description: A standard TSFMC personal computer.
@@ -137,11 +137,11 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-hos
+        pda-colonel # LuaM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-hos
+    state: pda-colonel # LuaM
   - type: CartridgeLoader # Extended with the ledger
     preinstalled:
     - CrewManifestCartridge
@@ -155,7 +155,7 @@
     - LedgerCartridge
 
 - type: entity
-  parent: BaseSecurityPDA
+  parent: BaseTSFPDA # LuaM
   id: CadetPDA
   name: TSF private PDA
   description: A standard TSFMC personal computer.
@@ -166,14 +166,14 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-interncadet
+        pda-cadet # LuaM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-interncadet
+    state: pda-cadet # LuaM
 
 - type: entity
-  parent: BaseSecurityPDA
+  parent: BaseTSFPDA # LuaM
   id: DeputyPDA
   name: TSF marine PDA
   description: A standard TSFMC personal computer.
@@ -184,17 +184,17 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-security
+        pda-private # LuaM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-security
+    state: pda-private # LuaM
   - type: StealTarget
     stealGroup:
     - TSFPDAs
 
 - type: entity
-  parent: BaseSecurityPDA
+  parent: BaseTSFPDA # LuaM
   id: BrigmedicNFPDA
   name: TSF corpsman PDA
   description: A standard TSFMC personal computer.
@@ -205,14 +205,14 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-corpsman
+        pda-medic # LuaM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-corpsman
+    state: pda-medic # LuaM
 
 - type: entity
-  parent: BaseSecurityPDA
+  parent: BaseTSFPDA # LuaM
   id: SergeantPDA
   name: TSF fireteam leader PDA
   description: A standard TSFMC personal computer.
@@ -223,14 +223,14 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-seniorofficer
+        pda-sergeant # LuaM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-seniorofficer
+    state: pda-sergeant # LuaM
 
 - type: entity
-  parent: BaseSecurityPDA
+  parent: BaseTSFPDA # LuaM
   id: BailiffPDA
   name: TSF captain PDA
   description: A standard TSFMC personal computer.
@@ -241,14 +241,14 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-warden
+        pda-captain # LuaM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-warden
+    state: pda-captain # LuaM
 
 - type: entity
-  parent: BaseSecurityPDA
+  parent: BaseTSFPDA # LuaM
   id: NFDetectivePDA
   name: detective PDA
   description: Smells like rain... pouring down the rooftops...

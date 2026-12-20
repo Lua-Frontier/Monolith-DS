@@ -1,3 +1,5 @@
+using System.Linq; // LuaM
+using Content.Client.Overlays; // LuaM
 using Content.Shared._FarHorizons.CCVar; // Far Horizons
 using Content.Shared._Lua.CCVar; // Lua
 using Content.Shared._LuaM.CCVar; // LuaM
@@ -23,6 +25,14 @@ public sealed partial class GraphicsTab : Control
         IoCManager.InjectDependencies(this);
         RobustXamlLoader.Load(this);
         HudLayoutButton.OnPressed += _ => new HudLayoutEditor().OpenFullScreen(); // LuaM
+
+        // LuaM-start
+        var medicalStyles = Enum.GetValues<MedicalHudStyle>()
+            .Select(style => new OptionDropDownCVar<int>.ValueOption((int) style,
+                Loc.GetString($"ui-options-medical-hud-{style.ToString().ToLowerInvariant()}")))
+            .ToArray();
+        Control.AddOptionDropDown(LuaMCVars.MedicalHudStyle, DropDownMedicalHud, medicalStyles);
+        // LuaM-end
 
         Control.AddOptionCheckBox(CVars.DisplayVSync, VSyncCheckBox);
         Control.AddOptionCheckBox(CCVars.AmbientOcclusion, AmbientOcclusionCheckBox);
@@ -91,6 +101,7 @@ public sealed partial class GraphicsTab : Control
         var glow = Control.AddOptionCheckBox(LuaMCVars.GlowEnabled, GlowCheckBox);
         Control.AddOptionPercentSlider(LuaMCVars.GlowIntensity, GlowIntensitySlider, min: 0.1f, max: 1f);
         Control.AddOptionCheckBox(LuaMCVars.GlowStreaks, GlowStreaksCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.ItemGlow, ItemGlowCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.HeatHazeEnabled, HeatHazeCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.Shockwaves, ShockwavesCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.ProjectileTrails, ProjectileTrailsCheckBox);
@@ -98,7 +109,9 @@ public sealed partial class GraphicsTab : Control
         Control.AddOptionCheckBox(LuaMCVars.DamageAberration, DamageAberrationCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.FilmGrain, FilmGrainCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.DustMotes, DustMotesCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.PuddleReflections, PuddleReflectionsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.EntityShadows, EntityShadowsCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.ContactShadows, ContactShadowsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.BloodEffects, BloodEffectsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.LaserEffects, LaserEffectsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.ThrusterEffects, ThrusterEffectsCheckBox);

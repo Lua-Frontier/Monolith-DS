@@ -1,6 +1,7 @@
 using Content.Server.Access.Systems;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
+using Content.Server.Corvax.TTS; // LuaM
 using Content.Server.Interaction;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Speech;
@@ -32,6 +33,7 @@ namespace Content.Server.Telephone;
 
 public sealed partial class TelephoneSystem : SharedTelephoneSystem
 {
+    [Dependency] private TTSSystem _tts = default!; // LuaM
     [Dependency] private AppearanceSystem _appearanceSystem = default!;
     [Dependency] private InteractionSystem _interaction = default!;
     [Dependency] private IdCardSystem _idCardSystem = default!;
@@ -141,7 +143,8 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
     {
         var speakerTts = EnsureComp<TTSComponent>(speaker);
         if (!TryComp<TTSComponent>(messageSource, out var sourceTts) ||
-            string.IsNullOrEmpty(sourceTts.VoicePrototypeId))
+            string.IsNullOrEmpty(sourceTts.VoicePrototypeId) ||
+            _tts.IsAiSpeaker(messageSource)) // LuaM
         {
             speakerTts.VoicePrototypeId = null;
             return;

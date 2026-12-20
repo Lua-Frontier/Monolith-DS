@@ -22,115 +22,123 @@
                                        Orientation="Vertical"
                                        SeparationOverride="5"
                                        VerticalExpand="True">
-                    <!-- FTL status -->
-                    <controls:PanelContainer StyleClasses="LuaMConsoleSection" MinHeight="46" HorizontalExpand="True">
-                        <controls:BoxContainer Orientation="Vertical" Margin="8 5" SeparationOverride="3">
-                            <controls:BoxContainer Orientation="Horizontal">
-                                <controls:Label Name="MapDisplayLabel"
-                                                Text="{controls:Loc 'shuttle-console-ftl-label'}"
-                                                StyleClasses="LuaMConsoleHeaderLabel"
-                                                HorizontalExpand="True"/>
-                                <controls:Label Name="MapFTLState"
-                                                Text="{controls:Loc 'shuttle-console-ftl-state-Available'}"
-                                                FontColorOverride="#C5CEDB"
-                                                HorizontalAlignment="Right"/>
-                            </controls:BoxContainer>
-                            <lua:ShuttleBssProgressBar Name="FTLBar" HorizontalExpand="True" MinHeight="14"/>
-                        </controls:BoxContainer>
-                    </controls:PanelContainer>
-                    <!-- Map objects -->
-                    <controls:PanelContainer StyleClasses="LuaMConsoleSection" HorizontalExpand="True" VerticalExpand="True">
-                        <controls:BoxContainer Orientation="Vertical" Margin="7 6" SeparationOverride="4" VerticalExpand="True">
-                            <controls:Label Name="HyperspaceLabel"
-                                            Text="{controls:Loc 'shuttle-console-map-objects'}"
-                                            StyleClasses="LuaMConsoleHeaderLabel"
-                                            HorizontalExpand="True"/>
-                            <!-- LuaM: object search -->
+                    <!-- LuaM-start: «Навигатор»: выбранный объект всегда сверху, под ним слайдер Объекты / Маршрут / БСС -->
+                    <ui:ContactTargetBlock Name="MapTargetBlock" Caption="{controls:Loc 'shuttle-console-object-header'}" EmptyText="{controls:Loc 'shuttle-console-object-none'}"/>
+                    <ui:ConsoleSlider Name="MapTabs"/>
+                    <ui:ConsoleFold Name="MapObjectsPage" Foldable="False" VerticalExpand="True" Title="{controls:Loc 'shuttle-console-map-objects'}">
+                        <controls:BoxContainer Orientation="Vertical" SeparationOverride="4" VerticalExpand="True">
                             <controls:LineEdit Name="MapObjectSearch" StyleClasses="LuaMConsoleInput"
                                                PlaceHolder="{controls:Loc 'shuttle-console-map-search'}"
                                                HorizontalExpand="True"/>
+                            <ui:ConsoleSlider Name="MapCategorySlider"/>
+                            <controls:Label Name="MapListCaption" StyleClasses="LuaMConsoleCaption" Margin="0 2 0 0"/>
                             <controls:ScrollContainer VerticalExpand="True" HScrollEnabled="False" VScrollEnabled="True">
                                 <controls:BoxContainer Name="HyperspaceDestinations"
                                                        Orientation="Vertical"
                                                        SeparationOverride="3"/>
                             </controls:ScrollContainer>
                         </controls:BoxContainer>
-                    </controls:PanelContainer>
-                    <!-- Settings -->
-                    <controls:PanelContainer StyleClasses="LuaMConsoleSection" HorizontalExpand="True">
-                        <controls:BoxContainer Orientation="Vertical" Margin="7 5" SeparationOverride="3">
-                            <controls:Label Name="SettingsLabel"
-                                            Text="{controls:Loc 'shuttle-console-map-settings'}"
-                                            StyleClasses="LuaMConsoleHeaderLabel"/>
-                            <controls:GridContainer Columns="2" HSeparationOverride="3" VSeparationOverride="3">
-                                <controls:Button Name="MapFTLButton" StyleClasses="LuaMConsoleButton LuaMLampBlue"
-                                                 ToggleMode="True"
-                                                 MinHeight="18"
-                                                 HorizontalExpand="True"
-                                                 Text="{controls:Loc 'shuttle-console-ftl-button'}"
-                                                 TextAlign="Center"/>
-                                <!-- Mono - Autopilot -->
-                                <controls:Button Name="MapAutopilotButton" StyleClasses="LuaMConsoleButton LuaMLampGreen"
-                                                 ToggleMode="True"
-                                                 MinHeight="18"
-                                                 HorizontalExpand="True"
-                                                 Text="{controls:Loc 'shuttle-console-autopilot-button'}"
-                                                 TextAlign="Center"/>
-                            </controls:GridContainer>
-                            <!-- LuaM: the scan button is gone, the map refreshes by itself; beacons take the whole row -->
-                            <controls:Button Name="MapBeaconsButton" StyleClasses="LuaMConsoleToggle"
-                                             ToggleMode="True"
-                                             Pressed="True"
-                                             MinHeight="18"
-                                             HorizontalExpand="True"
-                                             Text="{controls:Loc 'shuttle-console-map-beacons'}"
-                                             TextAlign="Center"/>
-                        </controls:BoxContainer>
-                    </controls:PanelContainer>
-                    <!-- LuaM-start: map marker, shared with the radar marker on NAV -->
-                    <controls:PanelContainer StyleClasses="LuaMConsoleSection" HorizontalExpand="True">
-                        <controls:BoxContainer Orientation="Vertical" Margin="7 5" SeparationOverride="3">
-                            <controls:Label Text="{controls:Loc 'shuttle-console-map-target'}" StyleClasses="LuaMConsoleHeaderLabel"/>
+                    </ui:ConsoleFold>
+                    <ui:ConsoleFold Name="MapRoutePage" Foldable="False" Visible="False" Title="{controls:Loc 'shuttle-console-map-target'}">
+                        <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="3">
                             <controls:BoxContainer Orientation="Horizontal" SeparationOverride="3">
                                 <ui:CoordinateMarqueeInput Name="MapTargetX" HorizontalExpand="True" MinWidth="72"/>
                                 <ui:CoordinateMarqueeInput Name="MapTargetY" HorizontalExpand="True" MinWidth="72"/>
                                 <controls:Button Name="MapTargetSet" StyleClasses="LuaMConsoleThin"
-                                                 MinHeight="18"
+                                                 MinHeight="22"
                                                  MinWidth="26"
                                                  MaxWidth="26"
                                                  ToolTip="{controls:Loc 'shuttle-console-set-target-description'}"
                                                  TextAlign="Center"/>
-                                <controls:Button Name="MapTargetHide" StyleClasses="LuaMConsoleToggle"
-                                                 ToggleMode="True"
-                                                 MinHeight="18"
-                                                 Text="{controls:Loc 'shuttle-console-hide-target'}"
-                                                 ToolTip="{controls:Loc 'shuttle-console-hide-target-description'}"
-                                                 TextAlign="Center"/>
                             </controls:BoxContainer>
                             <controls:BoxContainer Orientation="Horizontal" SeparationOverride="3">
-                                <controls:Button Name="MapTargetAutopilot" StyleClasses="LuaMConsoleButton LuaMLampGreen"
-                                                 MinHeight="18"
+                                <controls:Button Name="MapTargetHide" StyleClasses="LuaMConsoleStickToggle"
+                                                 ToggleMode="True"
+                                                 MinHeight="22"
                                                  HorizontalExpand="True"
-                                                 Text="{controls:Loc 'shuttle-console-autopilot-button'}"
-                                                 ToolTip="{controls:Loc 'shuttle-console-target-autopilot-description'}"
-                                                 TextAlign="Center"/>
-                                <controls:Button Name="MapTargetClear" StyleClasses="LuaMConsoleThin"
-                                                 MinHeight="18"
+                                                 Text="{controls:Loc 'shuttle-console-hide-target'}"
+                                                 ToolTip="{controls:Loc 'shuttle-console-hide-target-description'}"/>
+                                <controls:Button Name="MapTargetClear" StyleClasses="LuaMConsoleStick LuaMLampRed"
+                                                 MinHeight="22"
                                                  HorizontalExpand="True"
                                                  Text="{controls:Loc 'shuttle-console-clear-target'}"
-                                                 ToolTip="{controls:Loc 'shuttle-console-clear-target-description'}"
-                                                 TextAlign="Center"/>
+                                                 ToolTip="{controls:Loc 'shuttle-console-clear-target-description'}"/>
                             </controls:BoxContainer>
+                            <controls:Button Name="MapTargetAutopilot" StyleClasses="LuaMConsoleStick LuaMLampGreen"
+                                             MinHeight="22"
+                                             HorizontalExpand="True"
+                                             Text="{controls:Loc 'shuttle-console-map-target-autopilot'}"
+                                             ToolTip="{controls:Loc 'shuttle-console-target-autopilot-description'}"/>
+                            <controls:Label Text="{controls:Loc 'shuttle-console-map-display'}" StyleClasses="LuaMConsoleCaption" Margin="0 4 0 0"/>
+                            <controls:GridContainer Columns="2" HSeparationOverride="3" VSeparationOverride="3">
+                                <!-- LuaM: the scan button is gone, the map refreshes by itself -->
+                                <controls:Button Name="MapBeaconsButton" StyleClasses="LuaMConsoleStickToggle"
+                                                 ToggleMode="True"
+                                                 Pressed="True"
+                                                 MinHeight="22"
+                                                 HorizontalExpand="True"
+                                                 Text="{controls:Loc 'shuttle-console-map-show-beacons'}"/>
+                                <controls:Button Name="MapZonesButton" StyleClasses="LuaMConsoleStickToggle"
+                                                 ToggleMode="True"
+                                                 Pressed="True"
+                                                 MinHeight="22"
+                                                 HorizontalExpand="True"
+                                                 Text="{controls:Loc 'shuttle-console-map-zones'}"/>
+                                <controls:Button Name="MapRingsButton" StyleClasses="LuaMConsoleStickToggle"
+                                                 ToggleMode="True"
+                                                 Pressed="True"
+                                                 MinHeight="22"
+                                                 HorizontalExpand="True"
+                                                 Text="{controls:Loc 'shuttle-console-map-rings'}"/>
+                                <controls:Button Name="MapNebulaeButton" StyleClasses="LuaMConsoleStickToggle"
+                                                 ToggleMode="True"
+                                                 Pressed="True"
+                                                 MinHeight="22"
+                                                 HorizontalExpand="True"
+                                                 Text="{controls:Loc 'shuttle-console-map-nebulae'}"/>
+                            </controls:GridContainer>
+                            <!-- LuaM: zoom lives on the map buttons, the slider stays for the zoom code -->
+                            <controls:Slider Name="MapZoomSlider" MinValue="0" MaxValue="1" Value="0" HorizontalExpand="True" MinWidth="92" Visible="False"/>
                         </controls:BoxContainer>
-                    </controls:PanelContainer>
+                    </ui:ConsoleFold>
+                    <ui:ConsoleFold Name="MapBssPage" Foldable="False" Visible="False" Title="{controls:Loc 'shuttle-console-ftl-label'}">
+                        <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="3">
+                            <controls:BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="6">
+                                <lua:ShuttleBssProgressBar Name="FTLBar" HorizontalExpand="True" MinHeight="14" VerticalAlignment="Center"/>
+                                <controls:Label Name="MapFTLState"
+                                                Text="{controls:Loc 'shuttle-console-ftl-state-Available'}"
+                                                StyleClasses="LuaMConsoleValue"
+                                                HorizontalAlignment="Right"/>
+                            </controls:BoxContainer>
+                            <controls:GridContainer Columns="2" HSeparationOverride="6" VSeparationOverride="2" Margin="0 2 0 2">
+                                <controls:Label Text="{controls:Loc 'shuttle-console-bss-distance'}" StyleClasses="LuaMConsoleKey" HorizontalExpand="True"/>
+                                <controls:Label Name="MapBssDistance" StyleClasses="LuaMConsoleValue" HorizontalAlignment="Right"/>
+                                <controls:Label Text="{controls:Loc 'shuttle-console-bss-jump'}" StyleClasses="LuaMConsoleKey" HorizontalExpand="True"/>
+                                <controls:Label Name="MapBssJump" StyleClasses="LuaMConsoleValue" HorizontalAlignment="Right"/>
+                                <controls:Label Text="{controls:Loc 'shuttle-console-bss-cooldown'}" StyleClasses="LuaMConsoleKey" HorizontalExpand="True"/>
+                                <controls:Label Name="MapBssCooldown" StyleClasses="LuaMConsoleValue" HorizontalAlignment="Right"/>
+                            </controls:GridContainer>
+                            <controls:Button Name="MapJumpTarget" StyleClasses="LuaMConsoleStick LuaMLampYellow"
+                                             MinHeight="22"
+                                             HorizontalExpand="True"
+                                             Text="{controls:Loc 'shuttle-console-bss-jump-target'}"
+                                             ToolTip="{controls:Loc 'shuttle-console-bss-jump-target-description'}"/>
+                            <controls:GridContainer Columns="1" HSeparationOverride="3" VSeparationOverride="3">
+                                <controls:Button Name="MapFTLButton" StyleClasses="LuaMConsoleStickToggle LuaMLampBlue"
+                                                 ToggleMode="True"
+                                                 MinHeight="22"
+                                                 HorizontalExpand="True"
+                                                 Text="{controls:Loc 'shuttle-console-bss-aim'}"/>
+                                <!-- Mono - Autopilot -->
+                                <controls:Button Name="MapAutopilotButton" StyleClasses="LuaMConsoleStickToggle LuaMLampGreen"
+                                                 ToggleMode="True"
+                                                 MinHeight="22"
+                                                 HorizontalExpand="True"
+                                                 Text="{controls:Loc 'shuttle-console-bss-autopilot-aim'}"/>
+                            </controls:GridContainer>
+                        </controls:BoxContainer>
+                    </ui:ConsoleFold>
                     <!-- LuaM-end -->
-                    <!-- Zoom -->
-                    <controls:PanelContainer StyleClasses="LuaMConsoleSection" HorizontalExpand="True">
-                        <controls:BoxContainer Orientation="Vertical" Margin="7 5" SeparationOverride="3">
-                            <controls:Label Text="{controls:Loc 'shuttle-console-map-zoom'}" StyleClasses="LuaMConsoleHeaderLabel" HorizontalExpand="True"/>
-                            <controls:Slider Name="MapZoomSlider" MinValue="0" MaxValue="1" Value="0" HorizontalExpand="True" MinWidth="92"/>
-                        </controls:BoxContainer>
-                    </controls:PanelContainer>
                 </controls:BoxContainer>
             </controls:BoxContainer>
         </controls:BoxContainer>

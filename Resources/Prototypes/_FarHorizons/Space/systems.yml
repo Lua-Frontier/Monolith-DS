@@ -2,13 +2,20 @@
   id: SystemKyphrus
   planetNetworkVariant: WGSystemKyphrus # LuaM
   star: StarKyphrus
-  randomStars: # LuaM: any star but the red dwarf
+  randomStars: # LuaM: named stars and accreting black holes, equal probability
   - StarKyphrus
   - TypeKStar
   - TypeGStar
+  - TypeMStar
   - TypeFStar
-  - TypeAStar
-  - TypeBStar
+  - BlackHoleG
+  - BlackHoleB
+  - BlackHoleC
+  - BlackHoleDebris # LuaM
+  - StarProteus # LuaM
+  - StarPulsar # LuaM
+  - StarPulsarRentgen # LuaM
+  - StarSupernova # LuaM
   planets:
     - planet: PlanetFervidus
       distance: 6200

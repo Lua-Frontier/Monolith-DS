@@ -120,6 +120,18 @@
           32:
             sprite: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi
             state: outerClothing
+      # LuaM-start
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: hydrakin
+      hardsuitHelmet:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: hydrakin-helmet
+      # LuaM-end
  # Frontier: Carrying system from nyanotrasen.
   - type: Carriable
   - type: Speech
@@ -134,6 +146,7 @@
   - type: TypingIndicator
     proto: hydrakin
   - type: Hydrakin
+    coolOffCoefficient: 0.4 # LuaM
 
 - type: entity
   parent: BaseSpeciesDummy
@@ -175,3 +188,15 @@
           32:
             sprite: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi
             state: outerClothing
+      # LuaM-start
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: hydrakin
+      hardsuitHelmet:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: hydrakin-helmet
+      # LuaM-end

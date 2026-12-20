@@ -21,6 +21,11 @@ using Robust.Shared.Utility;
 
 namespace Content.Shared.Strip;
 
+// LuaM-start
+[ByRefEvent]
+public record struct StripAccessAttemptEvent(EntityUid User, bool Cancelled = false);
+// LuaM-end
+
 public abstract partial class SharedStrippableSystem : EntitySystem
 {
     [Dependency] private SharedUserInterfaceSystem _ui = default!;
@@ -54,9 +59,18 @@ public abstract partial class SharedStrippableSystem : EntitySystem
         SubscribeLocalEvent<StrippableComponent, ActivateInWorldEvent>(OnActivateInWorld);
     }
 
+    // LuaM-start
+    public bool CanAccessStrip(EntityUid user, EntityUid target)
+    {
+        var attempt = new StripAccessAttemptEvent(user);
+        RaiseLocalEvent(target, ref attempt);
+        return !attempt.Cancelled;
+    }
+    // LuaM-end
+
     private void AddStripVerb(EntityUid uid, StrippableComponent component, GetVerbsEvent<Verb> args)
     {
-        if (args.Hands == null || !args.CanAccess || !args.CanInteract || args.Target == args.User)
+        if (args.Hands == null || !args.CanAccess || !args.CanInteract || args.Target == args.User || !CanAccessStrip(args.User, uid)) // LuaM
             return;
 
         Verb verb = new()
@@ -71,7 +85,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
     private void AddStripExamineVerb(EntityUid uid, StrippableComponent component, GetVerbsEvent<ExamineVerb> args)
     {
-        if (args.Hands == null || !args.CanAccess || !args.CanInteract || args.Target == args.User)
+        if (args.Hands == null || !args.CanAccess || !args.CanInteract || args.Target == args.User || !CanAccessStrip(args.User, uid)) // LuaM
             return;
 
         ExamineVerb verb = new()
@@ -88,7 +102,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
     private void OnStripButtonPressed(Entity<StrippableComponent> strippable, ref StrippingSlotButtonPressed args)
     {
         if (args.Actor is not { Valid: true } user ||
-            !TryComp<HandsComponent>(user, out var userHands))
+            !TryComp<HandsComponent>(user, out var userHands) || !CanAccessStrip(user, strippable)) // LuaM
             return;
 
         if (args.IsHand)
@@ -556,6 +570,14 @@ public abstract partial class SharedStrippableSystem : EntitySystem
         DebugTools.Assert(args.Used != null);
         DebugTools.Assert(ev.Event.SlotOrHandName != null);
 
+        // LuaM-start
+        if (!CanAccessStrip(entity, args.Target.Value))
+        {
+            ev.Cancel();
+            return;
+        }
+        // LuaM-end
+
         if (ev.Event.InventoryOrHand)
         {
             if ( ev.Event.InsertOrRemove && !CanStripInsertInventory((entity.Owner, entity.Comp), args.Target.Value, args.Used.Value, ev.Event.SlotOrHandName) ||
@@ -572,7 +594,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
     private void OnStrippableDoAfterFinished(Entity<HandsComponent> entity, ref StrippableDoAfterEvent ev)
     {
-        if (ev.Cancelled)
+        if (ev.Cancelled || ev.Target is not { } target || !CanAccessStrip(entity, target)) // LuaM
             return;
 
         DebugTools.Assert(entity.Owner == ev.User);
@@ -635,7 +657,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
         if (!openInCombat && TryComp<CombatModeComponent>(user, out var mode) && mode.IsInCombatMode)
             return false;
 
-        if (!HasComp<StrippingComponent>(user))
+        if (!HasComp<StrippingComponent>(user) || !CanAccessStrip(user, target)) // LuaM
             return false;
 
         _ui.OpenUi(target.Owner, StrippingUiKey.Key, user);
@@ -645,7 +667,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
     private void OnCanDropOn(EntityUid uid, StrippingComponent component, ref CanDropTargetEvent args)
     {
         var val = uid == args.User &&
-                  HasComp<StrippableComponent>(args.Dragged) &&
+                  HasComp<StrippableComponent>(args.Dragged) && CanAccessStrip(uid, args.Dragged) && // LuaM
                   HasComp<HandsComponent>(args.User) &&
                   HasComp<StrippingComponent>(args.User);
         args.Handled |= val;
@@ -654,7 +676,7 @@ public abstract partial class SharedStrippableSystem : EntitySystem
 
     private void OnCanDrop(EntityUid uid, StrippableComponent component, ref CanDropDraggedEvent args)
     {
-        args.CanDrop |= args.Target == args.User &&
+        args.CanDrop |= args.Target == args.User && CanAccessStrip(args.User, uid) && // LuaM
                         HasComp<StrippingComponent>(args.User) &&
                         HasComp<HandsComponent>(args.User);
 
