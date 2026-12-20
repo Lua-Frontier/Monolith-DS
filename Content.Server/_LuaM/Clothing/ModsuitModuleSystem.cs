@@ -50,7 +50,7 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
         SubscribeLocalEvent<ModsuitControllerComponent, ChargeChangedEvent>(OnCharge);
         SubscribeLocalEvent<ModsuitControllerComponent, ClothingGotUnequippedEvent>(OnUnequip);
         SubscribeLocalEvent<ModsuitSocketsComponent, MapInitEvent>(OnBootInit);
-        SubscribeLocalEvent<ModsuitSocketsComponent, EntRemovedFromContainerMessage>(OnBootEjected);
+        SubscribeLocalEvent<ModsuitModuleComponent, EntGotRemovedFromContainerMessage>(OnBootEjected);
         SubscribeLocalEvent<ModsuitModuleComponent, ToggleActionEvent>(OnBootToggle);
         SubscribeLocalEvent<ModsuitShieldComponent, PersonalShieldActionEvent>(OnShieldToggle);
         SubscribeLocalEvent<ModsuitModuleComponent, ModsuitWeaponToggleEvent>(OnWeaponToggle);
@@ -258,12 +258,13 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
             ClearBootModifiers(ent);
     }
 
-    private void OnBootEjected(Entity<ModsuitSocketsComponent> ent, ref EntRemovedFromContainerMessage args)
+    private void OnBootEjected(Entity<ModsuitModuleComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
-        if (args.Container.ID != "mod_boots" || TerminatingOrDeleted(ent))
+        var shoes = args.Container.Owner;
+        if (args.Container.ID != "mod_boots" || TerminatingOrDeleted(shoes) || !HasComp<ModsuitSocketsComponent>(shoes))
             return;
 
-        ClearBootModifiers(ent);
+        ClearBootModifiers(shoes);
     }
 
     private void ClearBootModifiers(EntityUid shoes)
