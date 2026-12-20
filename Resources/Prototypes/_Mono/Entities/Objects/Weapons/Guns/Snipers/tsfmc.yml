@@ -148,8 +148,8 @@
     maxAngle: 48
     angleIncrease: 27
     angleDecay: 2
-    fireRate: 3 # 180 rpm
-    damageModifier: 1.5
+    fireRate: 3.5 # LuaM: 3.0 > 3.5# 180 rpm
+    damageModifier: 1.2 # LuaM: 1.5 > 1.2
     selectedMode: SemiAuto
     availableModes:
     - SemiAuto
