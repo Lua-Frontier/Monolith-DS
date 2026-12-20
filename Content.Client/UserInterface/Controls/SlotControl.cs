@@ -4,6 +4,11 @@ using Content.Client.UserInterface.Systems.Inventory.Controls;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Input;
+// LuaM-start
+using Content.Shared.Atmos.Components;
+using Content.Client.UserInterface.Systems.Hands.Controls;
+using Robust.Client.Graphics;
+// LuaM-end
 
 namespace Content.Client.UserInterface.Controls
 {
@@ -178,6 +183,8 @@ namespace Content.Client.UserInterface.Controls
                 ClearHover();
             };
 
+            AddChild(new TankPressureBar(this)); // LuaM
+
             AddChild(CooldownDisplay = new CooldownGraphic
             {
                 Visible = false,
@@ -193,6 +200,44 @@ namespace Content.Client.UserInterface.Controls
             HighlightTexturePath = "slot_highlight";
             BlockedTexturePath = "blocked";
         }
+
+        // LuaM-start
+        private sealed class TankPressureBar(SlotControl slot) : Control
+        {
+            private readonly IEntityManager _entities = IoCManager.Resolve<IEntityManager>();
+            private static readonly Color Track = Color.FromHex("#262838");
+            private static readonly (Color Fill, Color Shine) High = (Color.FromHex("#3767F5"), Color.FromHex("#91CEFF"));
+            private static readonly (Color Fill, Color Shine) Medium = (Color.FromHex("#EAB308"), Color.FromHex("#FFF59D"));
+            private static readonly (Color Fill, Color Shine) Low = (Color.FromHex("#DC3030"), Color.FromHex("#FF9898"));
+            private static readonly Color EmptyTrack = Color.FromHex("#731D24");
+
+            protected override void Draw(DrawingHandleScreen handle)
+            {
+                if (!_entities.TryGetComponent<GasTankComponent>(slot.Entity, out var tank))
+                    return;
+
+                // Only hand slots have free space above them in the hotbar.
+                var top = (slot is HandButton ? -12 : 2) * UIScale;
+                var left = PixelWidth * 0.16f;
+                var right = PixelWidth - left;
+                handle.DrawRect(new UIBox2(left - UIScale, top - UIScale, right + UIScale, top + 9 * UIScale), Color.Black);
+                var percent = tank.PressurePercent;
+                handle.DrawRect(new UIBox2(left, top, right, top + 8 * UIScale), percent == 0 ? EmptyTrack : Track);
+                if (percent == 0)
+                    return;
+
+                var colors = percent switch
+                {
+                    >= 60 => High,
+                    <= 30 => Low,
+                    _ => Medium,
+                };
+                var end = left + (right - left) * percent / 100f;
+                handle.DrawRect(new UIBox2(left, top, end, top + 8 * UIScale), colors.Fill);
+                handle.DrawRect(new UIBox2(left, top + 3 * UIScale, end, top + 5 * UIScale), colors.Shine);
+            }
+        }
+        // LuaM-end
 
         public void ClearHover()
         {

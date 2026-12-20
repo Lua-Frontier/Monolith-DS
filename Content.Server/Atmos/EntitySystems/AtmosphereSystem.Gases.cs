@@ -10,6 +10,129 @@ namespace Content.Server.Atmos.EntitySystems
 {
     public sealed partial class AtmosphereSystem
     {
+        // LuaM-start - space-wizards/space-station-14#35211, #42801
+        public static void SampleVolume(GasMixture source, float volume, Span<float> sample)
+        {
+            var ratio = source.Volume > 0f ? Math.Clamp(volume / source.Volume, 0f, 1f) : 0f;
+            NumericsHelpers.Multiply(source.Moles, ratio, sample);
+        }
+
+        // The caller supplies a disposable sample. Only debit what fits, so a partially
+        // blocked filter never has to remove and merge the excess back into its inlet.
+        public float TransferLimited(GasMixture source, GasMixture target, Span<float> sample,
+            float existing, float maxPressure, GasMixture? leak = null, float leakRatio = 0f,
+            bool includeTraces = false)
+        {
+            if (source == target || target.Immutable || target.Volume <= 0f)
+                return 0f;
+
+            var available = NumericsHelpers.HorizontalAdd(sample);
+            var limit = (double) maxPressure * target.Volume / Atmospherics.R;
+            if (available <= 0f || existing * (double) target.Temperature >= limit)
+                return 0f;
+
+            var thermal = MathF.Abs(source.Temperature - target.Temperature) > Atmospherics.MinimumTemperatureDeltaToConsider;
+            var receiverHeat = thermal ? GetHeatCapacity(target) : 0f;
+            var donorHeat = thermal ? GetHeatCapacityCalculation(sample, false) : 0f;
+            var total = (double) existing + available;
+            var ratio = 1f;
+            if (!thermal)
+            {
+                if (total * target.Temperature > limit)
+                    ratio = (float) ((limit / target.Temperature - existing) / available);
+            }
+            else if (total * Math.Max(source.Temperature, target.Temperature) > limit)
+            {
+                // Even at the hotter temperature the full sample usually fits.
+                ratio = FractionToMaxPressure(source.Temperature, target.Temperature, available,
+                    existing, limit, receiverHeat, donorHeat);
+            }
+
+            if (ratio <= 0f)
+                return 0f;
+
+            if (ratio < 1f)
+                NumericsHelpers.Multiply(sample, ratio);
+
+            // Keep the original sum and heat capacity on the common full-transfer path.
+            var changed = ratio < 1f;
+            var minimum = includeTraces ? 0f : Atmospherics.GasMinMoles;
+            for (var i = 0; i < sample.Length; i++)
+            {
+                if (sample[i] != 0f && !(sample[i] >= minimum))
+                {
+                    sample[i] = 0f;
+                    changed = true;
+                }
+            }
+
+            if (!source.Immutable)
+                NumericsHelpers.Sub(source.Moles, sample);
+
+            if (leak != null && leakRatio > 0f)
+            {
+                changed = true;
+                Span<float> escaped = stackalloc float[sample.Length];
+                NumericsHelpers.Multiply(sample, MathF.Min(1f, leakRatio), escaped);
+                NumericsHelpers.Sub(sample, escaped);
+                if (!leak.Immutable)
+                {
+                    if (MathF.Abs(leak.Temperature - source.Temperature) > Atmospherics.MinimumTemperatureDeltaToConsider)
+                        MixTemperature(leak, source.Temperature, GetHeatCapacity(leak), GetHeatCapacityCalculation(escaped, false));
+                    NumericsHelpers.Add(leak.Moles, escaped);
+                }
+            }
+
+            var transferred = changed ? NumericsHelpers.HorizontalAdd(sample) : available;
+            if (transferred <= 0f)
+                return 0f;
+
+            if (thermal)
+            {
+                if (changed)
+                    donorHeat = GetHeatCapacityCalculation(sample, false);
+                MixTemperature(target, source.Temperature, receiverHeat, donorHeat);
+            }
+            NumericsHelpers.Add(target.Moles, sample);
+            return transferred;
+        }
+
+        private static void MixTemperature(GasMixture receiver, float temperature, float receiverHeat, float donorHeat)
+        {
+            receiver.Temperature = (temperature * donorHeat + receiver.Temperature * receiverHeat) / (receiverHeat + donorHeat);
+        }
+
+        private static float FractionToMaxPressure(double sourceTemperature, double targetTemperature,
+            double available, double existing, double limit, double receiverHeat, double donorHeat)
+        {
+            var energy = receiverHeat * targetTemperature;
+            if ((existing + available) * (energy + donorHeat * sourceTemperature) <= limit * (receiverHeat + donorHeat))
+                return 1f;
+
+            // Solve (existing + n) * (energy + n*c*T) = limit * (receiverHeat + n*c).
+            // The receiver starts below the limit, so only the positive root is physical.
+            var specific = donorHeat / available;
+            var a = specific * sourceTemperature;
+            var b = energy + existing * a - limit * specific;
+            var deficit = receiverHeat * (limit - existing * targetTemperature);
+            if (deficit <= 0d)
+                return 0f;
+
+            var root = Math.Sqrt(b * b + 4d * a * deficit);
+            var moles = b >= 0d ? 2d * deficit / (root + b) : (root - b) / (2d * a);
+
+            // Merge clamps even a tiny transferred sample to the minimum heat capacity.
+            if (moles * specific < Atmospherics.MinimumHeatCapacity)
+            {
+                var minHeat = Atmospherics.MinimumHeatCapacity;
+                var temperature = (energy + minHeat * sourceTemperature) / (receiverHeat + minHeat);
+                moles = limit / temperature - existing;
+            }
+
+            return (float) Math.Clamp(moles / available, 0d, 1d);
+        }
+        // LuaM-end
+
         [Dependency] private IPrototypeManager _protoMan = default!;
 
         private GasReactionPrototype[] _gasReactions = Array.Empty<GasReactionPrototype>();
@@ -58,7 +181,7 @@ namespace Content.Server.Atmos.EntitySystems
             =>  GetHeatCapacityCalculation(mixture.Moles, mixture.Immutable);
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        private float GetHeatCapacityCalculation(float[] moles, bool space)
+        private float GetHeatCapacityCalculation(ReadOnlySpan<float> moles, bool space) // LuaM
         {
             // Little hack to make space gas mixtures have heat capacity, therefore allowing them to cool down rooms.
             if (space && MathHelper.CloseTo(NumericsHelpers.HorizontalAdd(moles), 0f))

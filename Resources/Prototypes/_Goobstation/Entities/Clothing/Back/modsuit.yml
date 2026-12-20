@@ -39,6 +39,7 @@
       toggleable-clothing: !type:Container
       cell_slot: !type:ContainerSlot
       storage_module: !type:ContainerSlot # LuaM
+      mod_jet: !type:ContainerSlot # LuaM
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:
@@ -75,6 +76,14 @@
   - type: SealableClothingControl
   - type: SealableClothingRequiresPower
   # LuaM-start
+  - type: ModsuitController
+  - type: ModsuitSockets
+    sockets:
+      mod_jet:
+        name: modsuit-module-jet
+        swap: false
+        whitelist:
+          tags: [ ModsuitModuleJet ]
   - type: ModsuitStorageUpgrade
     moduleSlot:
       name: modsuit-storage-module-slot-name
@@ -148,6 +157,7 @@
       toggleable-clothing: !type:Container
       cell_slot: !type:ContainerSlot
       storage_module: !type:ContainerSlot # LuaM
+      mod_jet: !type:ContainerSlot # LuaM
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:
@@ -234,7 +244,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitParamedic
   name: sanitater hardsuit control unit
-  description: A modular hardsuit control module unit for paramedics.
+  description: A medical modsuit supplied with a removable paramedic module in the gauntlets. # LuaM
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Back/Modsuits/paramedic.rsi
@@ -271,7 +281,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitEngineer
   name: engineer sapper hardsuit control unit
-  description: A  modular hardsuit control module unit for withstanding the greatest hazards on the job.
+  description: A modsuit control unit for station engineers. # LuaM
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Back/Modsuits/engineer.rsi
@@ -310,7 +320,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitAtmostech
   name: atmospheric technician aeolus hardsuit control unit
-  description: A  modular hardsuit control module unit for withstanding the greatest hazards on the job.
+  description: An atmospheric technician’s modsuit control unit. # LuaM
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Back/Modsuits/atmostech.rsi
@@ -349,7 +359,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitResearchDirector
   name: RD's minerva hardsuit control unit
-  description: A  modular hardsuit control module unit for withstanding another shuttlebomb.
+  description: The research director’s modsuit control unit. # LuaM
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Back/Modsuits/researchdirector.rsi
@@ -383,7 +393,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitCaptain
   name: captain's magnate hardsuit control unit
-  description: A gem encrysted, mirror shined and absolutely MAGNATE armored hardsuit, the cooling fluid is dragons blood watered down with dr gibb. This shit is nothing to you, man.
+  description: A mirror-polished captain’s modsuit control unit. Every gemstone has a story. # LuaM
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Back/Modsuits/captain.rsi

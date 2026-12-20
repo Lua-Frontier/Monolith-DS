@@ -17,7 +17,7 @@
   parent: ModsuitStorageModuleBase
   id: ModsuitStorageModuleAdvanced
   name: advanced modsuit storage module
-  description: Expands the storage of a modsuit control unit to 10x6. Installed under the unit's maintenance panel.
+  description: Expands backpack storage to 10×6 (60 slots). Fits under the maintenance panel alongside a jetpack. Power draw — 0 units/s.
   components:
   - type: Sprite
     layers:
@@ -31,7 +31,7 @@
   parent: ModsuitStorageModuleBase
   id: ModsuitStorageModuleExperimental
   name: experimental modsuit storage module
-  description: Expands the storage of a modsuit control unit to 10x8. Installed under the unit's maintenance panel.
+  description: Expands backpack storage to 10×8 (80 slots). Fits under the maintenance panel alongside a jetpack. Power draw — 0 units/s.
   components:
   - type: Sprite
     layers:
@@ -47,7 +47,7 @@
   parent: ModsuitStorageModuleBase
   id: ModsuitStorageModuleBluespace
   name: bluespace modsuit storage module
-  description: Expands the storage of a modsuit control unit to 20x10 using bluespace folding. Installed under the unit's maintenance panel.
+  description: Expands backpack storage to 20×10 (200 slots). Fits under the maintenance panel alongside a jetpack. Power draw — 0 units/s.
   components:
   - type: Sprite
     layers:

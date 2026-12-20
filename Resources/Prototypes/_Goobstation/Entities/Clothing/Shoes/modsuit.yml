@@ -7,6 +7,19 @@
   description: A special modular suit boots designed for compact folding inside modular suit control.
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      mod_boots: !type:ContainerSlot
+  - type: ModsuitSockets
+    sockets:
+      mod_boots:
+        name: modsuit-module-boots
+        swap: false
+        whitelist:
+          tags: [ ModsuitModuleBoots ]
+  # LuaM-end
   - type: Appearance
   - type: Sprite
     sprite: _Goobstation/Clothing/Shoes/Modsuits/standard.rsi
@@ -24,19 +37,9 @@
   - type: SealableClothing
     sealUpPopup: sealable-clothing-seal-up-boots
     sealDownPopup: sealable-clothing-seal-down-boots
-  - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
   - type: ItemToggle
     onUse: false
     onActivate: false
-  - type: ToggleClothing
-    action: ActionToggleMagboots
-  - type: ComponentToggler
-    components:
-    - type: NoSlip
-  - type: Magboots
-    enabledPrefix: null
   - type: SealableClothingVisuals
     spriteLayer: sealed
     clothingVisuals:
@@ -69,8 +72,6 @@
       - state: equipped-FEET-sealed
       shoes-vox:
       - state: equipped-FEET-sealed-vox
-  - type: ClothingSlowOnDamageModifier # Mono
-    modifier: 0.75
 
 - type: entity
   parent: ClothingModsuitBootsBase
@@ -95,28 +96,9 @@
   - type: SealableClothing
     sealUpPopup: sealable-clothing-seal-up-boots
     sealDownPopup: sealable-clothing-seal-down-boots
-  - type: ClothingSpeedModifier
-    walkModifier: 0.95
-    sprintModifier: 0.95
   - type: ItemToggle
     onUse: false
     onActivate: false
-  - type: ToggleClothing
-    action: ActionToggleMagboots
-    mustEquip: false
-  - type: ComponentToggler
-    components:
-    - type: NoSlip
-  - type: Magboots
-  - type: JumpAbility
-    jumpDistance: 4
-    jumpSound: /Audio/Effects/Footsteps/suitstep2.ogg
-  - type: ActionGrant
-    actions:
-    - ActionGravityJump 
-  - type: ItemActionGrant
-    actions:
-    - ActionGravityJump
   - type: SealableClothingVisuals
     spriteLayer: sealed
     clothingVisuals:
@@ -124,8 +106,6 @@
       - state: equipped-FEET-sealed
       shoes-vox:
       - state: equipped-FEET-sealed-vox
-  - type: ClothingSlowOnDamageModifier # Mono
-    modifier: 0.75
 
 - type: entity
   parent: ClothingModsuitBootsBase
@@ -211,5 +191,3 @@
       - state: equipped-FEET-sealed
       shoes-vox:
       - state: equipped-FEET-sealed-vox
-  - type: ClothingSlowOnDamageModifier # Mono
-    modifier: 0.75

@@ -1,0 +1,9 @@
+- type: entity
+  parent: NFBaseBlueprintScience
+  id: BlueprintModsuitModuleShieldAdvanced
+  name: advanced modsuit shield module blueprint
+  description: Insert into an autolathe to print a 500 HP shield module for a modsuit chestpiece.
+  components:
+  - type: Blueprint
+    providedRecipes:
+    - ModsuitModuleShieldAdvanced

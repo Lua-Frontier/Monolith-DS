@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Storage canister by stagnation for Frontier (_NF/Structures/Storage/canister.rsi). Panel overlays and construction icons adapted for Monolith-DS.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "plastitanium"
+    },
+    {
+      "name": "bluespace"
+    },
+    {
+      "name": "bluespace-iridite"
+    },
+    {
+      "name": "plastitanium-icon"
+    },
+    {
+      "name": "bluespace-icon"
+    },
+    {
+      "name": "bluespace-iridite-icon"
+    }
+  ]
+}

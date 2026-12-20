@@ -1,4 +1,4 @@
-ent-BaseClothingModsuitHelmet = базовый шлем МОД
+﻿ent-BaseClothingModsuitHelmet = базовый шлем МОД
     .desc = { "" }
 ent-BaseClothingModsuitHelmetHideIdentity = базовый шлем МОД
     .desc = { ent-BaseClothingModsuitHelmet.desc }
@@ -13,8 +13,8 @@ ent-ClothingModsuitHelmetParamedic = шлем МОД «Санитар»
 ent-ClothingModsuitHelmetEngineer = шлем МОД «Сапёр»
     .desc = Плоская пластина с камерами, обеспечивающими обзор. Превращает тебя в аэро-кука, но в космосе это не особо важно.
 ent-ClothingModsuitHelmetAtmostech = шлем МОД «Эол»
-    .desc = Специализированный газовый шлем для более эффективного обеспечения кислородом.
+    .desc = Герметичный шлем атмосферного техника со встроенным фонарём.
 ent-ClothingModsuitHelmetResearchDirector = шлем МОД «Минерва»
-    .desc = Тёмный, очень тёмный визор, защищающий твоё драгоценное лицо от осколков и взрывов.
+    .desc = У этого шлема очень тёмный визор. Удобно скрывать реакцию на результаты эксперимента.
 ent-ClothingModsuitHelmetCaptain = шлем МОД «Магнат»
     .desc = Визор сделан из 10.000-летнего аметиста.

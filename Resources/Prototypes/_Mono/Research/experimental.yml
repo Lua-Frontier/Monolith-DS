@@ -21,6 +21,7 @@
   cost: 25000
   recipeUnlocks:
   - ClothingShoesBootsMagVoid
+  - ModsuitModuleVoid # LuaM
   technologyPrerequisites:
   - MagnetsTech
   position: 7, 6 # LuaM: -2, -2 > 7, 6

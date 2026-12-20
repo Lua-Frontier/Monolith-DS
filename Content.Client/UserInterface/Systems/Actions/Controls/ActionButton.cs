@@ -3,7 +3,9 @@ using Content.Client.Actions;
 using Content.Client.Actions.UI;
 using Content.Client.Cooldown;
 using Content.Client.Stylesheets;
+using Content.Shared._LuaM.Clothing.ModsuitModules; // LuaM
 using Content.Shared._LuaM.Vehicles.Components;
+using Content.Shared.Movement.Components; // LuaM
 using Content.Shared.Actions;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -222,9 +224,23 @@ public sealed class ActionButton : Control, IEntityControl
         ActionFocusExited?.Invoke(this);
     }
 
+    // LuaM-start
+    private void UpdateModsuitTint()
+    {
+        var active = _action is { Toggled: true, EntityIcon: { } part, ItemIconStyle: ItemActionIconStyle.BigItem }
+            && (_entities.HasComponent<ModsuitModuleComponent>(_action.Container)
+                || (_entities.HasComponent<ModsuitControllerComponent>(part)
+                    && _entities.TryGetComponent<JetpackComponent>(part, out var pack)
+                    && pack.ToggleActionEntity == ActionId));
+
+        _bigItemSpriteView.Modulate = active ? new Color(90, 255, 110) : Color.White;
+    }
+    // LuaM-end
+
     private void UpdateItemIcon()
     {
         // LuaM-start
+        UpdateModsuitTint();
         _bigItemIcon.Visible = false;
         _bigItemIcon.Texture = null;
         if (_action is { EntityIcon: { } vehicle, ItemIconStyle: ItemActionIconStyle.BigItem } &&
@@ -396,6 +412,7 @@ public sealed class ActionButton : Control, IEntityControl
         if (ActionId != null && _toggled != _action.Toggled)
         {
             _toggled = _action.Toggled;
+            UpdateModsuitTint(); // LuaM
         }
     }
 

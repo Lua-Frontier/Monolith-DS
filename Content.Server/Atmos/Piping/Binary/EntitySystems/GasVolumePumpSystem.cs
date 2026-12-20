@@ -1,3 +1,5 @@
+using Content.Shared.Atmos; // LuaM
+using Content.Shared.Atmos.Piping.Unary.Components; // LuaM
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Monitor.Systems;
@@ -89,49 +91,74 @@ namespace Content.Server.Atmos.Piping.Binary.EntitySystems
                 return;
             }
 
-            var inputStartingPressure = inlet.Air.Pressure;
-            var outputStartingPressure = outlet.Air.Pressure;
-
+            // LuaM-start - space-wizards/space-station-14#35211
+            var source = inlet.Air;
+            var target = outlet.Air;
+            var inputStartingPressure = source.Pressure;
+            var existing = target.TotalMoles;
+            var outputStartingPressure = target.Volume > 0f
+                ? existing * Atmospherics.R * target.Temperature / target.Volume
+                : 0f;
             var previouslyBlocked = pump.Blocked;
-            pump.Blocked = false;
-
-            // Pump mechanism won't do anything if the pressure is too high/too low unless you overclock it.
-            if ((inputStartingPressure < pump.LowerThreshold) || (outputStartingPressure > pump.HigherThreshold) && !pump.Overclocked)
+            var lowPressure = inputStartingPressure <= pump.LowerThreshold;
+            var outputBlocked = outputStartingPressure >= pump.HigherThreshold
+                || pump.Overclocked && outputStartingPressure - inputStartingPressure >= pump.OverclockThreshold;
+            var transferVol = pump.TransferRate * _atmosphereSystem.PumpSpeedup() * args.dt;
+            pump.LastMolesTransferred = 0f;
+            if (!outputBlocked && transferVol > 0f && source.TotalMoles > 0f)
             {
-                pump.Blocked = true;
-            }
-
-            // Overclocked pumps can only force gas a certain amount.
-            if ((outputStartingPressure - inputStartingPressure > pump.OverclockThreshold) && pump.Overclocked)
-            {
-                pump.Blocked = true;
-            }
-
-            if (previouslyBlocked != pump.Blocked)
-                UpdateAppearance(uid, pump);
-            if (pump.Blocked)
-                return;
-
-            // We multiply the transfer rate in L/s by the seconds passed since the last process to get the liters.
-            var removed = inlet.Air.RemoveVolume(pump.TransferRate * _atmosphereSystem.PumpSpeedup() * args.dt);
-
-            // Some of the gas from the mixture leaks when overclocked.
-            if (pump.Overclocked)
-            {
-                var tile = _atmosphereSystem.GetTileMixture(uid, excite: true);
-
-                if (tile != null)
+                var tile = pump.Overclocked ? _atmosphereSystem.GetTileMixture(uid, excite: true) : null;
+                if (lowPressure)
                 {
-                    var leaked = removed.RemoveRatio(pump.LeakRatio);
-                    _atmosphereSystem.Merge(tile, leaked);
+                    pump.LastMolesTransferred = DrainCanisterResidue(inlet, target, pump, tile);
+                }
+                else
+                {
+                    Span<float> sample = stackalloc float[Atmospherics.AdjustedNumberOfGases];
+                    AtmosphereSystem.SampleVolume(source, transferVol, sample);
+                    pump.LastMolesTransferred = _atmosphereSystem.TransferLimited(source, target, sample,
+                        existing, pump.HigherThreshold, tile, pump.LeakRatio);
                 }
             }
 
-            pump.LastMolesTransferred = removed.TotalMoles;
-
-            _atmosphereSystem.Merge(outlet.Air, removed);
-            _ambientSoundSystem.SetAmbience(uid, removed.TotalMoles > 0f);
+            pump.Blocked = outputBlocked || lowPressure && pump.LastMolesTransferred <= 0f;
+            if (previouslyBlocked != pump.Blocked)
+                UpdateAppearance(uid, pump);
+            _ambientSoundSystem.SetAmbience(uid, pump.LastMolesTransferred > 0f);
+            // LuaM-end
         }
+
+        // LuaM-start
+        // Equalization otherwise leaves a fraction of the gas in the canister forever.
+        private float DrainCanisterResidue(PipeNode inlet, GasMixture target, GasVolumePumpComponent pump, GasMixture? tile)
+        {
+            var source = inlet.Air;
+            if (source == target || source.Immutable || inlet.NodeGroup is not { } net)
+                return 0f;
+
+            Span<float> sample = stackalloc float[Atmospherics.AdjustedNumberOfGases];
+            var moved = 0f;
+            var found = false;
+            foreach (var node in net.Nodes)
+            {
+                if (node is not PortablePipeNode || !TryComp<GasCanisterComponent>(node.Owner, out var canister)
+                    || canister.Air.Immutable || canister.Air.Pressure > pump.LowerThreshold)
+                    continue;
+
+                found = true;
+                AtmosphereSystem.SampleVolume(canister.Air, canister.Air.Volume, sample);
+                moved += _atmosphereSystem.TransferLimited(canister.Air, target, sample,
+                    target.TotalMoles, pump.HigherThreshold, tile, pump.LeakRatio, includeTraces: true);
+            }
+
+            if (!found)
+                return 0f;
+
+            AtmosphereSystem.SampleVolume(source, source.Volume, sample);
+            return moved + _atmosphereSystem.TransferLimited(source, target, sample,
+                target.TotalMoles, pump.HigherThreshold, tile, pump.LeakRatio, includeTraces: true);
+        }
+        // LuaM-end
 
         private void OnVolumePumpLeaveAtmosphere(EntityUid uid, GasVolumePumpComponent pump, ref AtmosDeviceDisabledEvent args)
         {

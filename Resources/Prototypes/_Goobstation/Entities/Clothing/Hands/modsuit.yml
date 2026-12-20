@@ -4,9 +4,22 @@
   parent: ClothingHandsBase
   id: ClothingModsuitGauntletsBase
   name: modsuit gauntlets
-  description: Special modular suit gloves that protect wearer from electric shock.
+  description: Folding modsuit gauntlets with a socket for a weapon module. # LuaM
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      mod_gloves: !type:ContainerSlot
+  - type: ModsuitSockets
+    sockets:
+      mod_gloves:
+        name: modsuit-module-gloves
+        swap: false
+        whitelist:
+          tags: [ ModsuitModuleGloves ]
+  # LuaM-end
   - type: Appearance
   - type: Sprite
     sprite: _Goobstation/Clothing/Hands/Modsuits/standard.rsi
@@ -19,11 +32,6 @@
     equipSound: /Audio/Mecha/mechmove03.ogg
     unequipSound: /Audio/Mecha/mechmove03.ogg
     slots: [ gloves ]
-  - type: DamageOnInteractProtection
-    damageProtection:
-      flatReductions:
-        Heat: 10
-  - type: Insulated
   - type: Fiber
     fiberMaterial: fibers-modular
     fiberColor: fibers-black
@@ -41,14 +49,14 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsStandard
   name: standard modsuit gauntlets
-  description: Special modular suit gloves that protect wearer from electric shock.
+  description: Standard modsuit gauntlets with a socket for a weapon module. # LuaM
   categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsSecurity
   name: soldat modsuit gauntlets
-  description: Robust modular suit gloves for gripping perps and guns tight. Equiped with a pair of 12 gauge knuckledusters.
+  description: Security gauntlets with a socket for a weapon module. # LuaM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -62,29 +70,6 @@
     equipSound: /Audio/Mecha/mechmove03.ogg
     unequipSound: /Audio/Mecha/mechmove03.ogg
     slots: [ gloves ]
-  - type: DamageOnInteractProtection
-    damageProtection:
-      flatReductions:
-        Heat: 10
-  - type: Gun # Mono
-    fireRate: 2
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-    soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mateba.ogg
-    projectileSpeed: 65 # Mono
-  - type: BallisticAmmoProvider
-    whitelist:
-      tags:
-      - ShellShotgun12_gaugeBuckshot
-    capacity: 6
-    proto: ShellShotgun12_gaugeBuckshot
-  - type: ContainerContainer
-    containers:
-      ballistic-ammo: !type:Container
-        ents: []
-  - type: Insulated
   - type: Fiber
     fiberMaterial: fibers-modular
     fiberColor: fibers-black
@@ -104,19 +89,21 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsParamedic
   name: sanitater modsuit gauntlets
-  description: Black and white modular suit gloves for gripping percs and patients tight. Insulated.
+  description: Black and white gauntlets supplied with a removable paramedic module. # LuaM
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: ModsuitSockets
+    sockets:
+      mod_gloves:
+        name: modsuit-module-gloves
+        startingItem: ModsuitModuleParamedic
+        swap: false
+        whitelist:
+          tags: [ ModsuitModuleGloves ]
+  # LuaM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/Hands/Modsuits/paramedic.rsi
-  - type: MeleeWeapon # Mono edit
-    canWideSwing: false
-    autoAttack: true
-    attackRate: 3
-    damage:
-      groups:
-        Burn: -4
-        Brute: -3
   - type: SealableClothingVisuals
     spriteLayer: sealed
     clothingVisuals:
@@ -129,7 +116,7 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsHeadOfSecurity
   name: bulwark modsuit gauntlets
-  description: Robust modular suit gloves for gripping perps and guns tight. Equiped with a pair of 4 gauge knuckledusters.
+  description: The head of security’s gauntlets have a socket for a weapon module. # LuaM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -138,29 +125,6 @@
     equipSound: /Audio/Mecha/mechmove03.ogg
     unequipSound: /Audio/Mecha/mechmove03.ogg
     slots: [ gloves ]
-  - type: DamageOnInteractProtection
-    damageProtection:
-      flatReductions:
-        Heat: 10
-  - type: Gun # Mono
-    fireRate: 2
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-    soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mateba.ogg
-    projectileSpeed: 65 # Mono
-  - type: BallisticAmmoProvider
-    whitelist:
-      tags:
-      - ShellShotgun23x75mmBuckshot
-    capacity: 6
-    proto: ShellShotgun23x75mmBuckshot
-  - type: ContainerContainer
-    containers:
-      ballistic-ammo: !type:Container
-        ents: []
-  - type: Insulated
   - type: Fiber
     fiberMaterial: fibers-modular
     fiberColor: fibers-black
@@ -198,7 +162,7 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsAtmostech
   name: aeolus modsuit gauntlets
-  description: Asbestos-lined modular suit gloves for easily pushing buttons on an RPD. # Goob desc
+  description: These gloves make it easy to press the buttons on an RPD. # LuaM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -216,7 +180,7 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsResearchDirector
   name: minerva modsuit gauntlets
-  description: For keeping your digits at 10 after the artifact goes thermonuclear on you.
+  description: The research director’s gauntlets still bear the marks of the last experiment. # LuaM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
