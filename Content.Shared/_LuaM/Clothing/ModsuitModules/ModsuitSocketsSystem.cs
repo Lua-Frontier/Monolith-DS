@@ -223,8 +223,9 @@ public sealed partial class ModsuitSocketsSystem : EntitySystem
 
     private void OnShot(Entity<ModsuitModuleComponent> ent, ref ShotAttemptedEvent args)
     {
-        if (!ent.Comp.WeaponEnabled || !TryComp<ModsuitControllerComponent>(Controller(Transform(ent).ParentUid), out var suit) ||
-            suit.ActiveWearer != args.User || suit.Weapon != ent.Owner)
+        if (!_inventory.TryGetSlotEntity(args.User, "gloves", out var gloves) ||
+            !TryComp<ModsuitSocketsComponent>(gloves, out var mount) || mount.ActiveGun != ent.Owner ||
+            Transform(ent).ParentUid != gloves)
             args.Cancel();
     }
 }
