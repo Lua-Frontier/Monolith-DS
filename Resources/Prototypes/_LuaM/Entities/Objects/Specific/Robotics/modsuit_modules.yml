@@ -253,7 +253,7 @@
   parent: ModsuitStorageModuleBase
   id: ModsuitModuleGauge12
   name: modsuit module (Gauge12)
-  description: Holds 6 rounds of 12 gauge. Fires once per punch that lands, up to twice per second. Use a round or ammo box on the gloves to reload while sealed. Power draw while sealed — 1.5 units/s, even when switched off.
+  description: Holds 6 rounds of 12 gauge. In combat mode, click to fire up to twice per second. A gun in the active hand takes priority. Use a round or ammo box on the gloves to reload while sealed. Power draw while sealed — 1.5 units/s, even when switched off.
   components:
   - type: Sprite
     layers:
@@ -273,6 +273,7 @@
       path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
   - type: BallisticAmmoProvider
     capacity: 6
+    proto: ShellShotgun12_gaugeBuckshot
     whitelist:
       tags: [ ShellShotgun12_gaugeBuckshot ]
   - type: ContainerContainer
@@ -284,7 +285,7 @@
   parent: ModsuitStorageModuleBase
   id: ModsuitModuleMagnum
   name: modsuit module (Magnum)
-  description: Holds 6 rounds of .357 Magnum. Fires once per punch that lands, up to twice per second. Use a round or ammo box on the gloves to reload while sealed. Power draw while sealed — 1 units/s, even when switched off.
+  description: Holds 6 rounds of .357 Magnum. In combat mode, click to fire up to twice per second. A gun in the active hand takes priority. Use a round or ammo box on the gloves to reload while sealed. Power draw while sealed — 1 units/s, even when switched off.
   components:
   - type: Sprite
     layers:
@@ -304,6 +305,7 @@
       path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/python_fire.ogg
   - type: BallisticAmmoProvider
     capacity: 6
+    proto: Cartridge357_magnumFMJ
     whitelist:
       tags: [ Cartridge357_magnumFMJ ]
   - type: ContainerContainer
@@ -315,7 +317,7 @@
   parent: ModsuitStorageModuleBase
   id: ModsuitModuleGauge4
   name: modsuit module (Gauge4)
-  description: Holds 2 rounds of 23×75 mm. Fires once per punch that lands, up to twice per second. Use a round or ammo box on the gloves to reload while sealed. Power draw while sealed — 2 units/s, even when switched off.
+  description: Holds 2 rounds of 23×75 mm. In combat mode, click to fire up to twice per second. A gun in the active hand takes priority. Use a round or ammo box on the gloves to reload while sealed. Power draw while sealed — 2 units/s, even when switched off.
   components:
   - type: Sprite
     layers:
@@ -335,6 +337,7 @@
       path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/bigshotgun_fire.ogg
   - type: BallisticAmmoProvider
     capacity: 2
+    proto: ShellShotgun23x75mmBuckshot
     whitelist:
       tags: [ ShellShotgun23x75mmBuckshot ]
   - type: ContainerContainer
@@ -383,7 +386,7 @@
 - type: entity
   id: ActionModsuitToggleWeapon
   name: Toggle gauntlet weapon
-  description: Toggle automatic firing on punch hits. Use a cartridge or ammo box on your gloves to reload.
+  description: Toggle aimed fire from the gloves in combat mode. Use a cartridge or ammo box on your gloves to reload.
   categories: [ HideSpawnMenu ]
   components:
   - type: InstantAction

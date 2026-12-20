@@ -299,6 +299,16 @@ public abstract partial class SharedGunSystem : EntitySystem
             return true;
         }
 
+        // LuaM-start: use the installed module at the same priority as a glove gun.
+        if (TryComp<Content.Shared._LuaM.Clothing.ModsuitModules.ModsuitSocketsComponent>(gloves, out var mount) &&
+            mount.ActiveGun is { } module && TryComp<GunComponent>(module, out var moduleGun))
+        {
+            gunEntity = module;
+            gunComp = moduleGun;
+            return true;
+        }
+        // LuaM-end
+
         // Last resort is check if the entity itself is a gun.
         if (TryComp(entity, out gun))
         {

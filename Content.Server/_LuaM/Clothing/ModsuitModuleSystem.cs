@@ -22,9 +22,7 @@ using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
 using Content.Shared.Slippery;
 using Content.Shared.Toggleable;
-using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Components;
-using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 
@@ -38,7 +36,6 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
     [Dependency] private PowerCellSystem _power = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedJetpackSystem _jetpacks = default!;
-    [Dependency] private SharedGunSystem _guns = default!;
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private SharedMagbootsSystem _magnets = default!;
     [Dependency] private ItemToggleSystem _toggle = default!;
@@ -53,7 +50,6 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
         SubscribeLocalEvent<ModsuitModuleComponent, ToggleActionEvent>(OnBootToggle);
         SubscribeLocalEvent<ModsuitShieldComponent, PersonalShieldActionEvent>(OnShieldToggle);
         SubscribeLocalEvent<ModsuitModuleComponent, ModsuitWeaponToggleEvent>(OnWeaponToggle);
-        SubscribeLocalEvent<MeleeHitEvent>(OnHit);
     }
 
     private void OnSeal(Entity<ModsuitControllerComponent> ent, ref ClothingControlSealCompleteEvent args)
@@ -145,6 +141,8 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
 
                     suit.Gloves = active ? part : null;
                     suit.Weapon = null;
+                    mount.ActiveGun = null;
+                    Dirty(part, mount);
                     if (sockets["mod_gloves"].Item is not { } insert ||
                         !TryComp<ModsuitModuleComponent>(insert, out var gloveModule))
                         break;
@@ -160,6 +158,8 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
                     if (active && (gloveModule.GloveModifiers != null || HasComp<GunComponent>(insert)))
                     {
                         suit.Weapon = insert;
+                        if (gloveModule.WeaponEnabled && HasComp<GunComponent>(insert))
+                            mount.ActiveGun = insert;
                         var action = gloveModule.GloveModifiers != null
                             ? "ActionModsuitToggleParamedic"
                             : "ActionModsuitToggleWeapon";
@@ -176,7 +176,10 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
         if (active)
         {
             var pack = EnsureComp<JetpackComponent>(ent);
-            pack.MoleUsage = 0.00085f; // Same consumption as BaseJetpack.
+            // Match BaseJetpack for both tank sizes.
+            pack.Acceleration = 1.15f;
+            pack.WeightlessModifier = 2.4f;
+            pack.MoleUsage = 0.00085f;
             AddModuleAction(wearer, ref pack.ToggleActionEntity, pack.ToggleAction, ent.Owner, ent.Owner);
             Dirty(ent.Owner, pack);
         }
@@ -302,22 +305,13 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
 
         ent.Comp.WeaponEnabled = !ent.Comp.WeaponEnabled;
         SetGloveModifiers(gloves.Value, ent.Comp, ent.Comp.WeaponEnabled);
+        if (HasComp<GunComponent>(ent))
+        {
+            var mount = Comp<ModsuitSocketsComponent>(gloves.Value);
+            mount.ActiveGun = ent.Comp.WeaponEnabled ? ent.Owner : null;
+            Dirty(gloves.Value, mount);
+        }
         _actions.SetToggled(ent.Comp.WeaponAction, ent.Comp.WeaponEnabled);
         args.Handled = true;
-    }
-
-    private void OnHit(MeleeHitEvent args)
-    {
-        if (!args.IsHit || args.Weapon != args.User || args.HitEntities.Count == 0 ||
-            !_inventory.TryGetSlotEntity(args.User, "back", out var back) ||
-            !TryComp<ModsuitControllerComponent>(back, out var suit) || suit.ActiveWearer != args.User ||
-            suit.Weapon is not { } weapon || !TryComp<ModsuitModuleComponent>(weapon, out var module) ||
-            !module.WeaponEnabled || !TryComp<GunComponent>(weapon, out var gun) ||
-            !_inventory.TryGetSlotEntity(args.User, "gloves", out var gloves) ||
-            suit.Gloves != gloves)
-            return;
-
-        var target = args.HitEntities[0];
-        _guns.AttemptShoot(args.User, weapon, gun, Transform(target).Coordinates, target);
     }
 }
