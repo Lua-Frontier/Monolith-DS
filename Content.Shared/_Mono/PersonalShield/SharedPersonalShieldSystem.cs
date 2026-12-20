@@ -215,9 +215,11 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
                 continue;
             }
 
-            var running = _inventory.InSlotWithFlags(uid, shield.Shield.RequiredSlot)
-                          && (!_itemToggleQuery.TryComp(uid, out var toggle) || toggle.Activated)
-                          && TryDrawPower(ent, stats.PowerDraw, frameTime);
+            // LuaM-start
+            var equipped = _inventory.InSlotWithFlags(uid, shield.Shield.RequiredSlot);
+            var activated = !_itemToggleQuery.TryComp(uid, out var toggle) || toggle.Activated;
+            var running = equipped && activated && TryDrawPower(ent, stats.PowerDraw, frameTime);
+            // LuaM-end
 
             var step = frameTime / MathF.Max(stats.SpinupTime, 0.01f);
 
@@ -237,6 +239,10 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
             {
                 shield.Runtime.Form = MathF.Max(shield.Runtime.Form - step, 0f);
             }
+
+            // LuaM: The shield recharges while worn and switched off.
+            if (equipped && !activated)
+                shield.Runtime.Charge = MathF.Min(shield.Runtime.Charge + stats.RegenRate * frameTime, stats.MaxCharge);
             // LuaM-end
 
             DirtyIfChanged(ent, before);
