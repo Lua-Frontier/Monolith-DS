@@ -53,6 +53,17 @@
   components:
   - type: BallisticAmmoProvider
     proto: 40mmGrenadeFragmentation
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 40mm_grenade_cartridge
+      color: "#e39862"
+    - state: mag-4
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end
 
 - type: entity
   id: Magazine40mmEMP
@@ -61,6 +72,17 @@
   components:
   - type: BallisticAmmoProvider
     proto: 40mmGrenadeEMP
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 40mm_grenade_cartridge
+      color: "#ac8aff"
+    - state: mag-4
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end
 
 - type: entity
   id: Magazine40mmFlash
@@ -69,6 +91,17 @@
   components:
   - type: BallisticAmmoProvider
     proto: 40mmGrenadeFlash
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 40mm_grenade_cartridge
+      color: "#fff89c"
+    - state: mag-4
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end
 
 - type: entity
   id: Magazine40mmBlast
@@ -77,6 +110,17 @@
   components:
   - type: BallisticAmmoProvider
     proto: 40mmGrenadeThermobaric
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 40mm_grenade_cartridge
+      color: "#ff4635"
+    - state: mag-4
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end
 
 - type: entity
   id: Magazine40mmBaton
@@ -85,3 +129,14 @@
   components:
   - type: BallisticAmmoProvider
     proto: 40mmGrenadeBaton
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 40mm_grenade_cartridge
+      color: "#5c98ff"
+    - state: mag-4
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end

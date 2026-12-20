@@ -1,6 +1,6 @@
 - type: entity
   id: BaseMagazine8x65mm
-  name: STANAG magazine (8x65mm SKR)
+  name: STANAG magazine (8x65mm SKR FMJ) # LuaM
   parent: [BaseItem, RecyclableItemSteelTiny] # Frontier: added RecyclableItemSteelTiny
   abstract: true
   components:
@@ -20,7 +20,7 @@
     containers:
       ballistic-ammo: !type:Container
   - type: Sprite
-    sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/8x65mm/8x65mm.rsi
+    sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/skr_stanag.rsi # LuaM
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -58,6 +58,10 @@
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
+    # LuaM-start
+    - state: band
+      color: "#54ddff"
+    # LuaM-end
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -72,9 +76,9 @@
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    # LuaM-start: incendiary band, like the incendiary SAW box
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Magazines/8x65mm.rsi
-      state: incendiary
+    # LuaM-start
+    - state: band
+      color: "#ff5348"
     # LuaM-end
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
@@ -87,15 +91,19 @@
   - type: BallisticAmmoProvider
     proto: Cartridge8x65mmSKRPractice
   - type: Sprite
+    # LuaM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - state: band
+      color: "#61edcf"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
+    # LuaM-end
 
 - type: entity
   id: BaseMagazine8x65mmBox
-  name: SAW box (8x65mm SKR)
+  name: SAW box (8x65mm SKR FMJ) # LuaM
   parent: [BaseItem, RecyclableItemSteelTiny] # Frontier: added RecyclableItemSteelTiny
   abstract: true
   components:
@@ -153,5 +161,10 @@
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
+    # LuaM-start
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: saw
+      color: "#54ddff"
+    # LuaM-end
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]

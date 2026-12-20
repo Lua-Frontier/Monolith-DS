@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Monolith-DS, original pixel labels and bands for 8x65mm SKR ammunition.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "stanag-fmj"
+    },
+    {
+      "name": "saw-fmj"
+    },
+    {
+      "name": "box-fmj"
+    },
+    {
+      "name": "big-fmj"
+    },
+    {
+      "name": "pack-fmj"
+    },
+    {
+      "name": "stanag-ap"
+    },
+    {
+      "name": "saw-ap"
+    },
+    {
+      "name": "box-ap"
+    },
+    {
+      "name": "big-ap"
+    },
+    {
+      "name": "pack-ap"
+    },
+    {
+      "name": "stanag-u"
+    },
+    {
+      "name": "saw-u"
+    },
+    {
+      "name": "box-u"
+    },
+    {
+      "name": "big-u"
+    },
+    {
+      "name": "pack-u"
+    },
+    {
+      "name": "box-inc"
+    },
+    {
+      "name": "big-inc"
+    },
+    {
+      "name": "pack-inc"
+    },
+    {
+      "name": "stanag-pl"
+    },
+    {
+      "name": "saw-pl"
+    },
+    {
+      "name": "box-pl"
+    },
+    {
+      "name": "big-pl"
+    },
+    {
+      "name": "pack-pl"
+    },
+    {
+      "name": "stanag-hp"
+    },
+    {
+      "name": "saw-hp"
+    },
+    {
+      "name": "box-hp"
+    },
+    {
+      "name": "big-hp"
+    },
+    {
+      "name": "pack-hp"
+    }
+  ]
+}

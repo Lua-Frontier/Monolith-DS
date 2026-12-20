@@ -16,6 +16,12 @@
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
+    # LuaM-start
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: heavy
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#dceaff"
+    # LuaM-end
   - type: Appearance
   - type: SpentAmmoVisuals
   - type: StaticPrice
@@ -38,6 +44,12 @@
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
+    # LuaM-start
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: heavy
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#ff752f"
+    # LuaM-end
   - type: Appearance
   - type: SpentAmmoVisuals
   - type: StaticPrice

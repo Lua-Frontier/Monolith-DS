@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Monolith-DS, pixel markings for ammunition packaging and magazine bands.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "big-00"
+    },
+    {
+      "name": "big-am"
+    },
+    {
+      "name": "big-ap"
+    },
+    {
+      "name": "big-bb"
+    },
+    {
+      "name": "big-bk"
+    },
+    {
+      "name": "big-du"
+    },
+    {
+      "name": "big-emp"
+    },
+    {
+      "name": "big-fb"
+    },
+    {
+      "name": "big-fl"
+    },
+    {
+      "name": "big-flr"
+    },
+    {
+      "name": "big-fmj"
+    },
+    {
+      "name": "big-he"
+    },
+    {
+      "name": "big-hp"
+    },
+    {
+      "name": "big-inc"
+    },
+    {
+      "name": "big-pl"
+    },
+    {
+      "name": "big-rb"
+    },
+    {
+      "name": "big-rip"
+    },
+    {
+      "name": "big-rod"
+    },
+    {
+      "name": "big-sam"
+    },
+    {
+      "name": "big-sl"
+    },
+    {
+      "name": "big-sm"
+    },
+    {
+      "name": "big-sub"
+    },
+    {
+      "name": "big-tr"
+    },
+    {
+      "name": "big-u"
+    },
+    {
+      "name": "box-00"
+    },
+    {
+      "name": "box-am"
+    },
+    {
+      "name": "box-ap"
+    },
+    {
+      "name": "box-bb"
+    },
+    {
+      "name": "box-bk"
+    },
+    {
+      "name": "box-blk"
+    },
+    {
+      "name": "box-blt"
+    },
+    {
+      "name": "box-du"
+    },
+    {
+      "name": "box-dz"
+    },
+    {
+      "name": "box-emp"
+    },
+    {
+      "name": "box-fb"
+    },
+    {
+      "name": "box-fl"
+    },
+    {
+      "name": "box-flr"
+    },
+    {
+      "name": "box-fmj"
+    },
+    {
+      "name": "box-he"
+    },
+    {
+      "name": "box-hp"
+    },
+    {
+      "name": "box-inc"
+    },
+    {
+      "name": "box-pl"
+    },
+    {
+      "name": "box-rb"
+    },
+    {
+      "name": "box-rip"
+    },
+    {
+      "name": "box-sam"
+    },
+    {
+      "name": "box-sl"
+    },
+    {
+      "name": "box-sm"
+    },
+    {
+      "name": "box-sub"
+    },
+    {
+      "name": "box-tr"
+    },
+    {
+      "name": "box-trq"
+    },
+    {
+      "name": "box-u"
+    },
+    {
+      "name": "pack-bb"
+    },
+    {
+      "name": "pack-bk"
+    },
+    {
+      "name": "pack-emp"
+    },
+    {
+      "name": "pack-fmj"
+    },
+    {
+      "name": "pack-inc"
+    },
+    {
+      "name": "pack-rb"
+    },
+    {
+      "name": "pack-sl"
+    },
+    {
+      "name": "pack-sub"
+    },
+    {
+      "name": "pack-tr"
+    }
+  ]
+}

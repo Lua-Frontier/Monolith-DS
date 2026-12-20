@@ -12,6 +12,7 @@ using Content.Shared._Shitmed.Medical.Surgery;
 using Content.Shared.Actions;
 using Content.Shared.Clothing;
 using Content.Shared.Clothing.Components;
+using Content.Shared.Damage.Components;
 using Content.Shared.Inventory;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
@@ -23,6 +24,7 @@ using Content.Shared.PowerCell.Components;
 using Content.Shared.Slippery;
 using Content.Shared.Toggleable;
 using Content.Shared.Weapons.Ranged.Components;
+using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 
@@ -47,6 +49,8 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
         SubscribeLocalEvent<ModsuitControllerComponent, PowerCellSlotEmptyEvent>(OnEmpty);
         SubscribeLocalEvent<ModsuitControllerComponent, ChargeChangedEvent>(OnCharge);
         SubscribeLocalEvent<ModsuitControllerComponent, ClothingGotUnequippedEvent>(OnUnequip);
+        SubscribeLocalEvent<ModsuitSocketsComponent, MapInitEvent>(OnBootInit);
+        SubscribeLocalEvent<ModsuitSocketsComponent, EntRemovedFromContainerMessage>(OnBootEjected);
         SubscribeLocalEvent<ModsuitModuleComponent, ToggleActionEvent>(OnBootToggle);
         SubscribeLocalEvent<ModsuitShieldComponent, PersonalShieldActionEvent>(OnShieldToggle);
         SubscribeLocalEvent<ModsuitModuleComponent, ModsuitWeaponToggleEvent>(OnWeaponToggle);
@@ -248,6 +252,30 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
         _actions.SetToggled(module.Action, enabled);
     }
 
+    private void OnBootInit(Entity<ModsuitSocketsComponent> ent, ref MapInitEvent args)
+    {
+        if (ent.Comp.Sockets.TryGetValue("mod_boots", out var slot) && !slot.HasItem)
+            ClearBootModifiers(ent);
+    }
+
+    private void OnBootEjected(Entity<ModsuitSocketsComponent> ent, ref EntRemovedFromContainerMessage args)
+    {
+        if (args.Container.ID != "mod_boots" || TerminatingOrDeleted(ent))
+            return;
+
+        ClearBootModifiers(ent);
+    }
+
+    private void ClearBootModifiers(EntityUid shoes)
+    {
+        var changed = RemComp<ClothingSpeedModifierComponent>(shoes);
+        changed |= RemComp<ClothingSlowOnDamageModifierComponent>(shoes);
+        if (changed && TryComp<AttachedClothingComponent>(shoes, out var part) &&
+            TryComp<SealableClothingControlComponent>(part.AttachedUid, out var control) &&
+            control.WearerEntity is { } wearer)
+            _movement.RefreshMovementSpeedModifiers(wearer, alsoFriction: true);
+    }
+
     private void OnBootToggle(Entity<ModsuitModuleComponent> ent, ref ToggleActionEvent args)
     {
         if (args.Handled || args.Action.Owner != ent.Comp.BootAction ||
@@ -267,7 +295,7 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
             return;
 
         _toggle.TrySetActive(shoes, enabled, wearer);
-        var active = _toggle.IsActivated(shoes);
+        var active = enabled && _toggle.IsActivated(shoes);
         if (active)
         {
             EntityManager.AddComponents(shoes, module.BootModifiers);

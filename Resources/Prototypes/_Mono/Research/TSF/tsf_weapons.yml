@@ -91,6 +91,11 @@
   - Magazine68x52mmCaselessPlasma
   # LuaM-start: big boxes of the ammo variants
   - AmmoBox68x52mmCaselessBigPlasma
+  - Magazine8x65mmSKRPlasma
+  - Magazine8x65mmSKRBoxPlasma
+  - BoxMagazine8x65mmSAWPlasma
+  - AmmoBox8x65mmSKRPlasma
+  - AmmoBox8x65mmSKRBigPlasma
   # LuaM-end
   technologyPrerequisites:
   - TsfAdvancedWeapons

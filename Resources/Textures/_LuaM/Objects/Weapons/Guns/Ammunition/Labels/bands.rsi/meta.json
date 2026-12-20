@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Monolith-DS, pixel markings for ammunition packaging and magazine bands.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "10phz"
+    },
+    {
+      "name": "10phzmag"
+    },
+    {
+      "name": "12_7x99mm_mag"
+    },
+    {
+      "name": "12_gauge_drum"
+    },
+    {
+      "name": "45_acp_smg_mag"
+    },
+    {
+      "name": "35mm_grenade_drum"
+    },
+    {
+      "name": "40mm_grenade_cartridge"
+    },
+    {
+      "name": "45_acp_pistol_mag"
+    },
+    {
+      "name": "45_acp_pistol_high_capacity_mag"
+    },
+    {
+      "name": "45_acp_smg_mag_top_mounted"
+    },
+    {
+      "name": "4_gauge_canister"
+    },
+    {
+      "name": "5_56x45mm_mag"
+    },
+    {
+      "name": "55_sam_pistol_mag"
+    },
+    {
+      "name": "55_sam_pistol_high_capacity_mag"
+    },
+    {
+      "name": "5_7x28mm_pistol_mag"
+    },
+    {
+      "name": "5_7x28mm_pistol_high_capacity_mag"
+    },
+    {
+      "name": "5_7x28mm_smg_mag"
+    },
+    {
+      "name": "6_35x40mm_caseless_lmg_mag"
+    },
+    {
+      "name": "6_35x40mm_caseless_rifle_mag_short"
+    },
+    {
+      "name": "700thzmag"
+    },
+    {
+      "name": "7_62x25mm_drum_mag"
+    },
+    {
+      "name": "7_62x39mm_box"
+    },
+    {
+      "name": "7_62x39mm_mag"
+    },
+    {
+      "name": "7_62x39mm_cap_mag"
+    },
+    {
+      "name": "maxim"
+    },
+    {
+      "name": "pk_box"
+    },
+    {
+      "name": "7_62x51mm_mag"
+    },
+    {
+      "name": "7_62x51mm_cap_mag"
+    },
+    {
+      "name": "7_62x54mmr_mag"
+    },
+    {
+      "name": "8x65mm"
+    },
+    {
+      "name": "box_mag"
+    },
+    {
+      "name": "novalite_clip"
+    },
+    {
+      "name": "saiga_mag"
+    },
+    {
+      "name": "shenzhen_5rnd_mag"
+    },
+    {
+      "name": "smartgun"
+    },
+    {
+      "name": "magazine_smart_gun"
+    },
+    {
+      "name": "357_magnum_speed_loader"
+    },
+    {
+      "name": "5_56x45mm"
+    },
+    {
+      "name": "7_62x39mm_speed_loader"
+    }
+  ]
+}

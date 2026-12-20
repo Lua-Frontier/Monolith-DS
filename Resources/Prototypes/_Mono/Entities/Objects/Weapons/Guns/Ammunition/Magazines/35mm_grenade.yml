@@ -44,6 +44,17 @@
   - type: BallisticAmmoProvider
     proto: Cartridge35mmGrenadeSAPHE
     capacity: 6
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 35mm_grenade_drum
+      color: "#ff9860"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end
 
 - type: entity
   id: Magazine35mmGrenadeStinger
@@ -54,6 +65,17 @@
   - type: BallisticAmmoProvider
     proto: Cartridge35mmGrenadeStinger
     capacity: 6
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 35mm_grenade_drum
+      color: "#ffd251"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end
 
 - type: entity
   id: Magazine35mmGrenadeEmpty
