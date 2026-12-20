@@ -3,7 +3,7 @@
 ent-ClothingModsuitBootsUSSPZastavnik = Сапоги Заставника
     .desc = Толстые ботинки со сменными подошвами.
 ent-ClothingModsuitBootsRogue = ботинки модкостюма RX-01
-    .desc = Ботинки RX-01 с разъёмом для модуля движения.
+    .desc = Ботинки RX-01 с установленным модулем «Обычные войдбутсы».
 ent-ClothingModsuitBootsVolta = ботинки модкостюма «Вольта»
     .desc = Сделаны, чтобы стать милитаристически маслянистыми.
 ent-ClothingModsuitBootsGalloglass = ботинки модкостюма «Галлоглас»

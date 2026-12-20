@@ -25,7 +25,26 @@ public abstract partial class SharedPowerCellSystem : EntitySystem
         SubscribeLocalEvent<PowerCellSlotComponent, ContainerIsInsertingAttemptEvent>(OnCellInsertAttempt);
 
         SubscribeLocalEvent<PowerCellComponent, EmpAttemptEvent>(OnCellEmpAttempt);
+        SubscribeLocalEvent<PowerCellComponent, ContainerGettingInsertedAttemptEvent>(OnCellGettingInserted); // LuaM
     }
+
+    // LuaM-start
+    private void OnCellGettingInserted(EntityUid uid, PowerCellComponent cell, ContainerGettingInsertedAttemptEvent args)
+    {
+        if (!cell.MechOnly)
+            return;
+
+        var owner = args.Container.Owner;
+        var id = args.Container.ID;
+        if (TryComp<Mech.Components.MechComponent>(owner, out var mech) && id == mech.BatterySlotId)
+            return;
+
+        // Hands and storage must still accept the cell for transport.
+        if (_itemSlots.TryGetSlot(owner, id, out _) ||
+            TryComp<PowerCellSlotComponent>(owner, out var slot) && id == slot.CellSlotId)
+            args.Cancel();
+    }
+    // LuaM-end
 
     private void OnMapInit(Entity<PowerCellDrawComponent> ent, ref MapInitEvent args)
     {

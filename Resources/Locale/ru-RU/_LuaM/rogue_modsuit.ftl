@@ -1,0 +1,12 @@
+﻿ent-ClothingModsuitRogueEmpty = { ent-ClothingModsuitRogue }
+    .suffix = Пустой
+    .desc = Блок управления RX-01 без модулей и батареи.
+ent-ClothingModsuitChestplateRogueEmpty = { ent-ClothingModsuitChestplateRogue }
+    .desc = { ent-ClothingModsuitChestplateRogue.desc }
+ent-ClothingModsuitBootsRogueEmpty = { ent-ClothingModsuitBootsRogue }
+    .desc = Ботинки RX-01 с разъёмом для модуля движения.
+ent-ClothingModsuitRogueMedic = { ent-ClothingModsuitRoguePowerCell }
+    .suffix = Медик, батарея высокой ёмкости
+    .desc = Блок управления RX-01 с продвинутым модулем расширения сумки. В перчатках установлен модуль «Блюспейс-перчатки».
+ent-ClothingModsuitGauntletsRogueMedic = { ent-ClothingModsuitGauntletsRogue }
+    .desc = Перчатки RX-01 с модулем «Блюспейс-перчатки» для проведения операций через одежду.

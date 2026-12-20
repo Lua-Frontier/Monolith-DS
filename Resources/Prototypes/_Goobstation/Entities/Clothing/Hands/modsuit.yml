@@ -8,6 +8,7 @@
   categories: [ HideSpawnMenu ]
   components:
   # LuaM-start
+  - type: Insulated
   - type: ItemSlots
   - type: ContainerContainer
     containers:

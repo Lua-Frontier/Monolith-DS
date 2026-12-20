@@ -75,6 +75,7 @@
   name: advanced modsuit shield module
   description: Replaces the plate carrier. Provides a 500 HP shield and slows movement by 35% while enabled. Regenerates 5 HP/s. A broken shield takes 30 seconds to recharge. Power draw while sealed — 7 units/s, even when switched off.
   components:
+  - type: SafetyDepositBlocked
   - type: Sprite
     layers:
     - state: generic
@@ -134,6 +135,7 @@
   name: void modsuit jetpack module
   description: A refillable 50 L jetpack for the modsuit backpack. Compatible with a storage expansion. Power draw while sealed — 5.5 units/s, even when switched off.
   components:
+  - type: SafetyDepositBlocked
   - type: Sprite
     layers:
     - state: generic
@@ -198,6 +200,7 @@
   name: modsuit module (Speed)
   description: Increases walking and sprinting speed by 20% when installed on the boots. Power draw while sealed — 2 units/s.
   components:
+  - type: SafetyDepositBlocked
   - type: Sprite
     layers:
     - state: generic
@@ -370,6 +373,7 @@
   name: advanced modsuit voidboots module
   description: Enables walking in open space and prevents slipping while active. Slows walking and sprinting by 5% while active. Power draw while sealed — 3 units/s, even when switched off.
   components:
+  - type: SafetyDepositBlocked
   - type: Sprite
     layers:
     - state: generic
@@ -401,6 +405,7 @@
   name: bluespace surgical modsuit module
   description: Install on the gauntlets to perform surgery through clothing. Power draw while sealed — 2 units/s.
   components:
+  - type: SafetyDepositBlocked
   - type: Sprite
     layers:
     - state: medical

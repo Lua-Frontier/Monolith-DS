@@ -45,6 +45,7 @@
   recipeUnlocks:
   - ClothingOuterHardsuitSyndieRogue
   - ClothingOuterHardsuitSyndieEliteRogue
+  - ClothingModsuitRogue # LuaM
   technologyPrerequisites:
   - RogueAdvancedEquipment
   position: 3, 9 # LuaM: 12, 12 > 3, 9
