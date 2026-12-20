@@ -19,7 +19,7 @@
 - type: gameMap
   id: Hound
   mapName: 'Hound'
-  mapPath: /SharedMaps/_LuaM/Shuttles/USSP/Hound
+  mapPath: /SharedMaps/_LuaM/Shuttles/USSP/Hound.yml
   minPlayers: 0
   stations:
     Hound:
