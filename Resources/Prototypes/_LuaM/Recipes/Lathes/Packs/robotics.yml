@@ -33,5 +33,17 @@
   id: ModsuitStorageModules
   recipes:
   - ModsuitStorageModuleAdvanced
+  - ModsuitModuleCarrier
+  - ModsuitModuleSurgical
+  - ModsuitModuleParamedic
+  - ModsuitModuleShield
+  - ModsuitModuleJetpack
+  - ModsuitModuleJetpackVoid
+  - ModsuitModuleMagnetic
+  - ModsuitModuleMagneticAdvanced
+  - ModsuitModuleSpeed
+  - ModsuitModuleJump
+  - ModsuitModuleVoid
+  - ModsuitModuleVoidImproved
   - ModsuitStorageModuleExperimental
   - ModsuitStorageModuleBluespace

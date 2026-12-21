@@ -38,8 +38,28 @@ namespace Content.Server.Atmos.EntitySystems
             SubscribeLocalEvent<GasTankComponent, EntParentChangedMessage>(OnParentChange);
             SubscribeLocalEvent<GasTankComponent, GasAnalyzerScanEvent>(OnAnalyzed);
             SubscribeLocalEvent<GasTankComponent, PriceCalculationEvent>(OnGasTankPrice);
+            SubscribeLocalEvent<GasTankComponent, ComponentStartup>(OnTankStartup); // LuaM
             Subs.CVar(_cfg, CCVars.AtmosTankFragment, UpdateMaxRange, true);
         }
+
+        // LuaM-start
+        private void OnTankStartup(Entity<GasTankComponent> ent, ref ComponentStartup args)
+        {
+            UpdatePressureIndicator(ent);
+        }
+
+        private void UpdatePressureIndicator(Entity<GasTankComponent> tank)
+        {
+            // Standard filled tanks and jetpacks contain about 1000 kPa.
+            const float fullPressure = 1000f;
+            var percent = (byte) Math.Clamp(MathF.Ceiling((tank.Comp.Air?.Pressure ?? 0f) * 100f / fullPressure), 0f, 100f);
+            if (tank.Comp.PressurePercent == percent)
+                return;
+
+            tank.Comp.PressurePercent = percent;
+            Dirty(tank);
+        }
+        // LuaM-end
 
         private void UpdateMaxRange(float value)
         {
@@ -99,6 +119,7 @@ namespace Content.Server.Atmos.EntitySystems
                     _atmosphereSystem.React(comp.Air, comp);
                 }
 
+                UpdatePressureIndicator(gasTank); // LuaM
                 CheckStatus(gasTank);
 
                 if ((comp.IsConnected || comp.IsValveOpen) && _ui.IsUiOpen(uid, SharedGasTankUiKey.Key))

@@ -44,6 +44,8 @@
   cost: 15000
   recipeUnlocks:
   - ClothingShoesBootsMagAdv
+  - ModsuitModuleMagneticAdvanced # LuaM
+  - ModsuitModuleVoidImproved # LuaM
   - NFBlueprintClothingShoesBootsMagAdv
   technologyPrerequisites:
   - MagnetsTech # LuaM: MagnetsTechCombat > MagnetsTech

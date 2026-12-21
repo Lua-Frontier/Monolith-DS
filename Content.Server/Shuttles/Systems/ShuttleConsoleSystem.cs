@@ -520,13 +520,12 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             return;
         }
 
-        _eyeSystem.SetZoom(entity, component.Zoom, ignoreLimits: true);
-
         component.SubscribedPilots.Add(entity);
 
         _alertsSystem.ShowAlert(entity, pilotComponent.PilotingAlert);
 
         pilotComponent.Console = uid;
+        _eyeSystem.SetZoom(entity, component.Zoom, ignoreLimits: true); // LuaM: apply pilot PVS after binding
         ActionBlockerSystem.UpdateCanMove(entity);
         pilotComponent.Position = Comp<TransformComponent>(entity).Coordinates;
         Dirty(entity, pilotComponent);
@@ -534,6 +533,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
     public void RemovePilot(EntityUid pilotUid, PilotComponent pilotComponent)
     {
+        RemComp<Content.Shared._LuaM.Shuttles.ShuttleCameraComponent>(pilotUid); // LuaM
         var console = pilotComponent.Console;
 
         if (!TryComp<ShuttleConsoleComponent>(console, out var helm))

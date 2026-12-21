@@ -1,0 +1,346 @@
+/*
+ * Monolith-DS - This file is licensed under AGPLv3
+ * Copyright (c) 2026 Monolith-DS Contributors
+ * See AGPLv3.txt for details.
+ */
+using Content.Server.PowerCell;
+using Content.Shared._Goobstation.Clothing.Components;
+using Content.Shared._Goobstation.Clothing.Systems;
+using Content.Shared._LuaM.Clothing.ModsuitModules;
+using Content.Shared._Mono.PersonalShield;
+using Content.Shared._Shitmed.Medical.Surgery;
+using Content.Shared.Actions;
+using Content.Shared.Clothing;
+using Content.Shared.Clothing.Components;
+using Content.Shared.Damage.Components;
+using Content.Shared.Inventory;
+using Content.Shared.Item.ItemToggle;
+using Content.Shared.Item.ItemToggle.Components;
+using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Systems;
+using Content.Shared.Power;
+using Content.Shared.PowerCell;
+using Content.Shared.PowerCell.Components;
+using Content.Shared.Slippery;
+using Content.Shared.Toggleable;
+using Content.Shared.Weapons.Ranged.Components;
+using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.Manager;
+
+namespace Content.Server._LuaM.Clothing;
+
+public sealed partial class ModsuitModuleSystem : EntitySystem
+{
+    [Dependency] private IPrototypeManager _prototypes = default!;
+    [Dependency] private IComponentFactory _factory = default!;
+    [Dependency] private ISerializationManager _serialization = default!;
+    [Dependency] private PowerCellSystem _power = default!;
+    [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private SharedJetpackSystem _jetpacks = default!;
+    [Dependency] private InventorySystem _inventory = default!;
+    [Dependency] private SharedMagbootsSystem _magnets = default!;
+    [Dependency] private ItemToggleSystem _toggle = default!;
+    [Dependency] private MovementSpeedModifierSystem _movement = default!;
+
+    public override void Initialize()
+    {
+        SubscribeLocalEvent<ModsuitControllerComponent, ClothingControlSealCompleteEvent>(OnSeal);
+        SubscribeLocalEvent<ModsuitControllerComponent, PowerCellSlotEmptyEvent>(OnEmpty);
+        SubscribeLocalEvent<ModsuitControllerComponent, ChargeChangedEvent>(OnCharge);
+        SubscribeLocalEvent<ModsuitControllerComponent, ClothingGotUnequippedEvent>(OnUnequip);
+        SubscribeLocalEvent<ModsuitSocketsComponent, MapInitEvent>(OnBootInit);
+        SubscribeLocalEvent<ModsuitModuleComponent, EntGotRemovedFromContainerMessage>(OnBootEjected);
+        SubscribeLocalEvent<ModsuitModuleComponent, ToggleActionEvent>(OnBootToggle);
+        SubscribeLocalEvent<ModsuitShieldComponent, PersonalShieldActionEvent>(OnShieldToggle);
+        SubscribeLocalEvent<ModsuitModuleComponent, ModsuitWeaponToggleEvent>(OnWeaponToggle);
+    }
+
+    private void OnSeal(Entity<ModsuitControllerComponent> ent, ref ClothingControlSealCompleteEvent args)
+    {
+        SetActive(ent, args.IsSealed && _power.HasDrawCharge(ent));
+    }
+
+    private void OnEmpty(Entity<ModsuitControllerComponent> ent, ref PowerCellSlotEmptyEvent args)
+    {
+        SetActive(ent, false);
+    }
+
+    private void OnUnequip(Entity<ModsuitControllerComponent> ent, ref ClothingGotUnequippedEvent args)
+    {
+        SetActive(ent, false);
+    }
+
+    private void OnCharge(Entity<ModsuitControllerComponent> ent, ref ChargeChangedEvent args)
+    {
+        if (Comp<SealableClothingControlComponent>(ent).IsCurrentlySealed)
+            SetActive(ent, args.Charge >= Comp<PowerCellDrawComponent>(ent).DrawRate);
+    }
+
+    private void SetActive(Entity<ModsuitControllerComponent> ent, bool active)
+    {
+        var suit = ent.Comp;
+        if (active == suit.ActiveWearer.HasValue ||
+            (suit.ActiveWearer ?? Comp<SealableClothingControlComponent>(ent).WearerEntity) is not { } wearer)
+            return;
+
+        if (!active && suit.GrantedSurgery)
+        {
+            RemComp<SurgeryIgnoreClothingComponent>(wearer);
+            suit.GrantedSurgery = false;
+        }
+
+        suit.ActiveWearer = active ? wearer : null;
+        var parts = Comp<ToggleableClothingComponent>(ent).ClothingUids;
+        foreach (var (part, slot) in parts)
+        {
+            if (TerminatingOrDeleted(part) || !TryComp<ModsuitSocketsComponent>(part, out var mount))
+                continue;
+
+            var sockets = mount.Sockets;
+            switch (slot)
+            {
+                case "outerClothing" when sockets["mod_chest"].Item is { } projector &&
+                                          TryComp<ModsuitShieldComponent>(projector, out var shield):
+                    if (active)
+                        AddModuleAction(wearer, ref shield.Action, "ActionActivatePersonalShield", projector, part);
+                    SetShield(ent, wearer, part, shield, active);
+                    if (!active)
+                        _actions.RemoveAction(shield.Action);
+                    break;
+                case "shoes" when sockets["mod_boots"].Item is { } module &&
+                                  TryComp<ModsuitModuleComponent>(module, out var boots):
+                    if (HasComp<JumpAbilityComponent>(module))
+                    {
+                        if (active)
+                            AddModuleAction(wearer, ref boots.JumpAction, "ActionGravityJump", module, part);
+                        else
+                            _actions.RemoveAction(boots.JumpAction);
+                    }
+                    else if (boots.Speed != 1f)
+                    {
+                        suit.Speed = active ? boots.Speed : 1f;
+                        Dirty(ent);
+                        _movement.RefreshMovementSpeedModifiers(wearer);
+                    }
+                    else if (boots.BootModifiers != null)
+                    {
+                        if (active)
+                        {
+                            _magnets.ConfigureModsuitBoots(part, boots.RequiresGrid);
+                            AddModuleAction(wearer, ref boots.BootAction, "ActionToggleMagboots", module, part);
+                            SetMagnets(part, boots, wearer, true);
+                        }
+                        else
+                        {
+                            SetMagnets(part, boots, wearer, false);
+                            _actions.RemoveAction(boots.BootAction);
+                            RemComp<MagbootsComponent>(part);
+                        }
+                    }
+                    break;
+                case "gloves":
+                    if (suit.Weapon is { } oldWeapon && TryComp<ModsuitModuleComponent>(oldWeapon, out var oldModule))
+                        _actions.RemoveAction(oldModule.WeaponAction);
+
+                    suit.Gloves = active ? part : null;
+                    suit.Weapon = null;
+                    mount.ActiveGun = null;
+                    Dirty(part, mount);
+                    if (sockets["mod_gloves"].Item is not { } insert ||
+                        !TryComp<ModsuitModuleComponent>(insert, out var gloveModule))
+                        break;
+
+                    SetGloveModifiers(part, gloveModule, active && gloveModule.WeaponEnabled);
+
+                    if (active && gloveModule.SurgeryThroughClothing && !HasComp<SurgeryIgnoreClothingComponent>(wearer))
+                    {
+                        AddComp<SurgeryIgnoreClothingComponent>(wearer);
+                        suit.GrantedSurgery = true;
+                    }
+
+                    if (active && (gloveModule.GloveModifiers != null || HasComp<GunComponent>(insert)))
+                    {
+                        suit.Weapon = insert;
+                        if (gloveModule.WeaponEnabled && HasComp<GunComponent>(insert))
+                            mount.ActiveGun = insert;
+                        var action = gloveModule.GloveModifiers != null
+                            ? "ActionModsuitToggleParamedic"
+                            : "ActionModsuitToggleWeapon";
+                        AddModuleAction(wearer, ref gloveModule.WeaponAction, action, insert, part);
+                        _actions.SetToggled(gloveModule.WeaponAction, gloveModule.WeaponEnabled);
+                    }
+                    break;
+            }
+        }
+
+        if (!Comp<ModsuitSocketsComponent>(ent).Sockets["mod_jet"].HasItem)
+            return;
+
+        if (active)
+        {
+            var pack = EnsureComp<JetpackComponent>(ent);
+            // Match BaseJetpack for both tank sizes.
+            pack.Acceleration = 1.15f;
+            pack.WeightlessModifier = 2.4f;
+            pack.MoleUsage = 0.00085f;
+            AddModuleAction(wearer, ref pack.ToggleActionEntity, pack.ToggleAction, ent.Owner, ent.Owner);
+            Dirty(ent.Owner, pack);
+        }
+        else if (TryComp<JetpackComponent>(ent, out var pack))
+        {
+            _jetpacks.SetEnabled(ent, pack, false, wearer);
+            _actions.RemoveAction(pack.ToggleActionEntity);
+            QueueDel(pack.ToggleActionEntity);
+            RemComp<JetpackComponent>(ent);
+        }
+    }
+
+    private void AddModuleAction(EntityUid wearer, ref EntityUid? actionId, string prototype, EntityUid provider, EntityUid part)
+    {
+        // Keep events on the module, but show the actual suit part on the hotbar.
+        if (!_actions.AddAction(wearer, ref actionId, out var action, prototype, provider))
+            return;
+
+        action.Icon = null;
+        action.IconOn = null;
+        action.ItemIconStyle = ItemActionIconStyle.BigItem;
+        _actions.SetEntityIcon(actionId.Value, part, action);
+    }
+
+    private void OnShieldToggle(Entity<ModsuitShieldComponent> ent, ref PersonalShieldActionEvent args)
+    {
+        if (args.Handled || args.Action.Owner != ent.Comp.Action ||
+            !_inventory.TryGetSlotEntity(args.Performer, "outerClothing", out var chest) ||
+            Transform(ent).ParentUid != chest ||
+            !TryComp<AttachedClothingComponent>(chest, out var part) ||
+            !TryComp<ModsuitControllerComponent>(part.AttachedUid, out var suit) || suit.ActiveWearer != args.Performer)
+            return;
+
+        SetShield((part.AttachedUid, suit), args.Performer, chest.Value, ent.Comp, !HasComp<PersonalShieldComponent>(chest));
+        args.Handled = true;
+    }
+
+    private void SetShield(Entity<ModsuitControllerComponent> core, EntityUid wearer, EntityUid chest,
+        ModsuitShieldComponent module, bool enabled)
+    {
+        if (enabled)
+        {
+            if (!_prototypes.Index(module.Profile).TryComp<PersonalShieldComponent>(out var profile, _factory))
+                return;
+
+            var field = EnsureComp<PersonalShieldComponent>(chest);
+            field.Shield = _serialization.CreateCopy(profile.Shield, notNullableOverride: true);
+            field.Shield.MaxCharge = module.Capacity;
+            field.Shield.BreakCooldown = module.BreakCooldown;
+            field.Shield.PowerDraw = 0f; // The pack pays for the installed module.
+            field.Visuals.Color = module.Color.WithAlpha(field.Visuals.Color.A);
+            field.Runtime = module.Runtime;
+            Dirty(chest, field);
+        }
+        else if (TryComp<PersonalShieldComponent>(chest, out var field))
+        {
+            // Keep damage and fracture cooldown on the removable projector across power cycles.
+            module.Runtime = field.Runtime;
+            module.Runtime.Form = 0f;
+            RemComp<PersonalShieldComponent>(chest);
+        }
+
+        core.Comp.ShieldSpeed = enabled ? module.Speed : 1f;
+        Dirty(core);
+        _movement.RefreshMovementSpeedModifiers(wearer);
+        _actions.SetToggled(module.Action, enabled);
+    }
+
+    private void OnBootInit(Entity<ModsuitSocketsComponent> ent, ref MapInitEvent args)
+    {
+        if (ent.Comp.Sockets.TryGetValue("mod_boots", out var slot) && !slot.HasItem)
+            ClearBootModifiers(ent);
+    }
+
+    private void OnBootEjected(Entity<ModsuitModuleComponent> ent, ref EntGotRemovedFromContainerMessage args)
+    {
+        var shoes = args.Container.Owner;
+        if (args.Container.ID != "mod_boots" || TerminatingOrDeleted(shoes) || !HasComp<ModsuitSocketsComponent>(shoes))
+            return;
+
+        ClearBootModifiers(shoes);
+    }
+
+    private void ClearBootModifiers(EntityUid shoes)
+    {
+        var changed = RemComp<ClothingSpeedModifierComponent>(shoes);
+        changed |= RemComp<ClothingSlowOnDamageModifierComponent>(shoes);
+        if (changed && TryComp<AttachedClothingComponent>(shoes, out var part) &&
+            TryComp<SealableClothingControlComponent>(part.AttachedUid, out var control) &&
+            control.WearerEntity is { } wearer)
+            _movement.RefreshMovementSpeedModifiers(wearer, alsoFriction: true);
+    }
+
+    private void OnBootToggle(Entity<ModsuitModuleComponent> ent, ref ToggleActionEvent args)
+    {
+        if (args.Handled || args.Action.Owner != ent.Comp.BootAction ||
+            !_inventory.TryGetSlotEntity(args.Performer, "shoes", out var shoes) ||
+            Transform(ent).ParentUid != shoes || !HasComp<MagbootsComponent>(shoes) ||
+            !TryComp<AttachedClothingComponent>(shoes, out var part) ||
+            !TryComp<ModsuitControllerComponent>(part.AttachedUid, out var suit) || suit.ActiveWearer != args.Performer)
+            return;
+
+        SetMagnets(shoes.Value, ent.Comp, args.Performer, !_toggle.IsActivated(shoes.Value));
+        args.Handled = true;
+    }
+
+    private void SetMagnets(EntityUid shoes, ModsuitModuleComponent module, EntityUid wearer, bool enabled)
+    {
+        if (module.BootModifiers == null)
+            return;
+
+        _toggle.TrySetActive(shoes, enabled, wearer);
+        var active = enabled && _toggle.IsActivated(shoes);
+        if (active)
+        {
+            EntityManager.AddComponents(shoes, module.BootModifiers);
+            EnsureComp<NoSlipComponent>(shoes);
+        }
+        else
+        {
+            EntityManager.RemoveComponents(shoes, module.BootModifiers);
+            RemComp<NoSlipComponent>(shoes);
+        }
+
+        _movement.RefreshMovementSpeedModifiers(wearer, alsoFriction: true);
+        _actions.SetToggled(module.BootAction, active);
+    }
+
+    private void SetGloveModifiers(EntityUid gloves, ModsuitModuleComponent module, bool enabled)
+    {
+        if (module.GloveModifiers is not { } modifiers)
+            return;
+
+        if (enabled)
+            EntityManager.AddComponents(gloves, modifiers);
+        else
+            EntityManager.RemoveComponents(gloves, modifiers);
+    }
+
+    private void OnWeaponToggle(Entity<ModsuitModuleComponent> ent, ref ModsuitWeaponToggleEvent args)
+    {
+        if (args.Handled || args.Action.Owner != ent.Comp.WeaponAction ||
+            !_inventory.TryGetSlotEntity(args.Performer, "back", out var core) ||
+            !TryComp<ModsuitControllerComponent>(core, out var suit) || suit.ActiveWearer != args.Performer ||
+            suit.Weapon != ent.Owner || !_inventory.TryGetSlotEntity(args.Performer, "gloves", out var gloves) ||
+            suit.Gloves != gloves)
+            return;
+
+        ent.Comp.WeaponEnabled = !ent.Comp.WeaponEnabled;
+        SetGloveModifiers(gloves.Value, ent.Comp, ent.Comp.WeaponEnabled);
+        if (HasComp<GunComponent>(ent))
+        {
+            var mount = Comp<ModsuitSocketsComponent>(gloves.Value);
+            mount.ActiveGun = ent.Comp.WeaponEnabled ? ent.Owner : null;
+            Dirty(gloves.Value, mount);
+        }
+        _actions.SetToggled(ent.Comp.WeaponAction, ent.Comp.WeaponEnabled);
+        args.Handled = true;
+    }
+}

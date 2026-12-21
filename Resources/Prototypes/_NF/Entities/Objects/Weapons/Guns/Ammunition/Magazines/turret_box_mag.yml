@@ -46,6 +46,17 @@
   components:
   - type: BallisticAmmoProvider
     proto: Cartridge9x19mmFMJ
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: box_mag
+      color: "#54ddff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end
     
 - type: entity
   parent: MagazineAsmgtUniversalEmpty
@@ -55,6 +66,17 @@
   components:
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmFMJ
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: box_mag
+      color: "#54ddff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end
 
 - type: entity
   parent: MagazineAsmgtUniversalEmpty
@@ -64,6 +86,17 @@
   components:
   - type: BallisticAmmoProvider
     proto: Cartridge556x45mmFMJ
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: box_mag
+      color: "#54ddff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end
 
 - type: entity
   parent: MagazineAsmgtUniversalEmpty
@@ -76,3 +109,14 @@
       Steel: 2
   - type: BallisticAmmoProvider
     proto: Cartridge635x40mmCaseless
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: box_mag
+      color: "#54ddff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  # LuaM-end

@@ -34,6 +34,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
     [Dependency] private MapSystem _map = default!;
     [Dependency] private TransformSystem _transform = default!; // Goobstation
 
+    [Dependency] private Content.Shared.Weapons.Ranged.Systems.SharedGunSystem _guns = default!; // LuaM
     private EntityQuery<TransformComponent> _xformQuery;
 
     private const string MeleeLungeKey = "melee-lunge";
@@ -184,6 +185,12 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         // Light attack
         if (useDown == BoundKeyState.Down)
         {
+            // LuaM-start: a glove shot must not also trigger a melee attack.
+            if (_guns.TryGetGun(entity, out var gunUid, out _) &&
+                HasComp<Content.Shared._LuaM.Clothing.ModsuitModules.ModsuitModuleComponent>(gunUid))
+                return;
+            // LuaM-end
+
             var attackerPos = TransformSystem.GetMapCoordinates(userOverride);
 
             if (mousePos.MapId != attackerPos.MapId ||

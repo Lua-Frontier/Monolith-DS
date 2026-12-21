@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Monolith-DS, original pixel art for cartridge tips and 8x65mm magazines.",
+  "size": {
+    "y": 32,
+    "x": 32
+  },
+  "states": [
+    {
+      "name": "smart"
+    },
+    {
+      "name": "bullet"
+    },
+    {
+      "name": "rod"
+    },
+    {
+      "name": "shell"
+    },
+    {
+      "name": "grenade35"
+    },
+    {
+      "name": "grenade40"
+    },
+    {
+      "name": "energy"
+    },
+    {
+      "name": "heavy"
+    },
+    {
+      "name": "pistol"
+    },
+    {
+      "name": "rifle"
+    },
+    {
+      "name": "caseless"
+    }
+  ]
+}

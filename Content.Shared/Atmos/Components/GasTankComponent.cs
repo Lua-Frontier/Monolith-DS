@@ -11,6 +11,11 @@ public sealed partial class GasTankComponent : Component, IGasMixtureHolder
     private const float DefaultLowPressure = 0f;
     private const float DefaultOutputPressure = Atmospherics.OneAtmosphere;
 
+    // LuaM-start
+    [AutoNetworkedField]
+    public byte PressurePercent;
+    // LuaM-end
+
     public int Integrity = 3;
     public bool IsLowPressure => Air.Pressure <= TankLowPressure;
 

@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Monolith-DS, pixel markings for ammunition packaging and magazine bands.",
+  "size": {
+    "y": 32,
+    "x": 32
+  },
+  "states": [
+    {
+      "name": "big-_160"
+    },
+    {
+      "name": "big-_357"
+    },
+    {
+      "name": "big-_45"
+    },
+    {
+      "name": "big-_55"
+    },
+    {
+      "name": "big-12_7x99"
+    },
+    {
+      "name": "big-12g"
+    },
+    {
+      "name": "big-13_4x92"
+    },
+    {
+      "name": "big-14_5x114"
+    },
+    {
+      "name": "big-18x160"
+    },
+    {
+      "name": "big-23x75"
+    },
+    {
+      "name": "big-4_6x30"
+    },
+    {
+      "name": "big-5_56x45"
+    },
+    {
+      "name": "big-5_7x28"
+    },
+    {
+      "name": "big-6_35x40"
+    },
+    {
+      "name": "big-6_8x52"
+    },
+    {
+      "name": "big-7_62x25"
+    },
+    {
+      "name": "big-7_62x39"
+    },
+    {
+      "name": "big-7_62x51"
+    },
+    {
+      "name": "big-7_62x54"
+    },
+    {
+      "name": "big-8x65"
+    },
+    {
+      "name": "big-9x19"
+    },
+    {
+      "name": "box-_160"
+    },
+    {
+      "name": "box-_357"
+    },
+    {
+      "name": "box-_45"
+    },
+    {
+      "name": "box-_55"
+    },
+    {
+      "name": "box-12_7x99"
+    },
+    {
+      "name": "box-12g"
+    },
+    {
+      "name": "box-13_4x92"
+    },
+    {
+      "name": "box-14_5x114"
+    },
+    {
+      "name": "box-18x160"
+    },
+    {
+      "name": "box-23x75"
+    },
+    {
+      "name": "box-4_6x30"
+    },
+    {
+      "name": "box-5_56x45"
+    },
+    {
+      "name": "box-5_7x28"
+    },
+    {
+      "name": "box-6_35x40"
+    },
+    {
+      "name": "box-6_8x52"
+    },
+    {
+      "name": "box-7_62x25"
+    },
+    {
+      "name": "box-7_62x39"
+    },
+    {
+      "name": "box-7_62x51"
+    },
+    {
+      "name": "box-7_62x54"
+    },
+    {
+      "name": "box-8x65"
+    },
+    {
+      "name": "box-9x19"
+    }
+  ]
+}

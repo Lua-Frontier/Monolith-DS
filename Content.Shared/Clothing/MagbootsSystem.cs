@@ -32,6 +32,16 @@ public sealed partial class SharedMagbootsSystem : EntitySystem
         SubscribeLocalEvent<MagbootsComponent, InventoryRelayedEvent<IsWeightlessEvent>>(OnIsWeightless);
     }
 
+    // LuaM-start
+    public void ConfigureModsuitBoots(EntityUid uid, bool requiresGrid)
+    {
+        var magnets = EnsureComp<MagbootsComponent>(uid);
+        magnets.RequiresGrid = requiresGrid;
+        magnets.EnabledPrefix = null;
+        Dirty(uid, magnets);
+    }
+    // LuaM-end
+
     private void OnToggled(Entity<MagbootsComponent> ent, ref ItemToggledEvent args)
     {
         if (_container.TryGetContainingContainer((ent.Owner, null, null), out var container))

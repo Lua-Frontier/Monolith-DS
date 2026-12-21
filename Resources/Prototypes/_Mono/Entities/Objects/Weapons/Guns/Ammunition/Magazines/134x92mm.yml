@@ -20,11 +20,16 @@
       ballistic-ammo: !type:Container
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/134x92mm/shenzhen_5rnd_mag.rsi
+    # LuaM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: shenzhen_5rnd_mag
+      color: "#c1ed6c"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
+    # LuaM-end
   - type: MagazineVisuals
     magState: mag
     steps: 2

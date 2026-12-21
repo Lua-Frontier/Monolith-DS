@@ -1,3 +1,9 @@
+# PDV
+- type: latheRecipe
+  id: ClothingModsuitRogue
+  parent: MonoHardsuitT2Recipe
+  result: ClothingModsuitRogueEmpty
+
 # CC
 - type: latheRecipe
   id: ClothingHeadHardsuitM92

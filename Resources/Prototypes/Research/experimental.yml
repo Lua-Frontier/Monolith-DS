@@ -70,6 +70,8 @@
   cost: 10000
   recipeUnlocks:
   - ClothingShoesBootsMagSci
+  - ModsuitModuleMagnetic # LuaM
+  - ModsuitModuleJump # LuaM
   - NFClothingShoesBootsMoon # Frontier ClothingShoesBootsMoon<NFClothingShoesBootsMoon
   technologyPrerequisites:
   - AdvancedParts # LuaM: BasicParts > AdvancedParts

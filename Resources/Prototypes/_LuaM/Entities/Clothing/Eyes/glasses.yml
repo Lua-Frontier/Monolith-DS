@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ClothingEyesGlassesSecurity, ShowMedicalIcons]
+  parent: [ClothingEyesBase, ShowSecurityIcons, ShowMedicalIcons]
   id: ClothingEyesGlassesContractor
   name: contractor glasses
   description: Advanced tactical goggles with multiple visor modes. The lens layer seems so thick that even the stars look blurry through it.
@@ -8,6 +8,19 @@
     sprite:  _LuaM/Clothing/Eyes/Glasses/contractor_glasses.rsi
   - type: Clothing
     sprite: _LuaM/Clothing/Eyes/Glasses/contractor_glasses.rsi
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 35
+  - type: EyeProtection
+    protectionTime: 5
+  - type: Construction
+    graph: GlassesSecHUD
+    node: glassesSec
+  - type: Tag
+    tags:
+    - HamsterWearable
+    - WhitelistChameleon
+    - PetWearable
   - type: ShowHealthBars
     damageContainers:
     - Biological

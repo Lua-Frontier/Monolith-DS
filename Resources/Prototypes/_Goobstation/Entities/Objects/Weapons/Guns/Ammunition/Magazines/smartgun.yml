@@ -20,11 +20,16 @@
       ballistic-ammo: !type:Container
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Guns/Ammunition/Magazine/smartgun.rsi
+    # LuaM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: smartgun
+      color: "#7bffb5"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
+    # LuaM-end
   - type: MagazineVisuals
     magState: mag
     steps: 2

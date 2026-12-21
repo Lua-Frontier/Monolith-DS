@@ -155,11 +155,14 @@ public sealed class AdminSprayPainterTest
             entities.EventBus.RaiseLocalEvent(tool, new AfterInteractEvent(user, tool, wall, map.GridCoords, true));
             Assert.That(entities.HasComponent<WallStyleComponent>(wall), Is.False);
             Assert.That(painter.TryPaint(user, "TSF"), Is.False);
+            Assert.That(painter.TryPaintGrid(wall, map.GridCoords, "Colossus"), Is.True);
+            Assert.That(painter.TryPaint(map.Grid, "PDV"), Is.False);
             Assert.That(painter.TryPaint(wall, entities.GetComponent<AdminSprayPainterComponent>(tool).Style), Is.True);
             Assert.That(painter.TryPaint(wall, "PDV"), Is.True);
             Assert.That(entities.GetComponent<WallStyleComponent>(wall).Style.Id, Is.EqualTo("PDV"));
             Assert.That(painter.TryPaint(wall, "USSP"), Is.True);
             Assert.That(entities.GetComponent<WallStyleComponent>(wall).Style.Id, Is.EqualTo("USSP"));
+            Assert.That(entities.GetComponent<WallStyleComponent>(map.Grid).Style.Id, Is.EqualTo("Colossus"));
             Assert.That(painter.TryPaint(wall, null), Is.True);
             Assert.That(entities.HasComponent<WallStyleComponent>(wall), Is.False);
 

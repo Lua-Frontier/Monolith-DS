@@ -2,8 +2,8 @@
   id: Vakhta
   parent: BaseVessel
   name: 22T Vakhta
-  description: 22T Vakhta - is a small, entry-level drill shutter with a small, single and easy purpose - to drill and get some easy resources.
-  price: 38000
+  description: 22T Vakhta - is a small, entry-level drill shuttle with a small, single and easy purpose - to drill and get some easy resources.
+  price: 48000
   category: Small
   group: USSP
   access: USSP
@@ -25,7 +25,7 @@
       stationProto: StandardFrontierExpeditionVessel
       components:
         - type: StationNameSetup
-          mapNameTemplate: '22T Vakhta BUR{1}'
+          mapNameTemplate: '22T Vakhta USSP{1}'
           nameGenerator:
             !type:NanotrasenNameGenerator
             prefixCreator: '14'

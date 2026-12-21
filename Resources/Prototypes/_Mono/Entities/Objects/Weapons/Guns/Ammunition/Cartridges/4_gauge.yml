@@ -44,6 +44,12 @@
     layers:
       - state: beanbag
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#679cff"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmBeanbag
   - type: SpentAmmoVisuals
@@ -58,6 +64,12 @@
     layers:
       - state: flare
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#efae58"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmDozdSpread
   - type: SpentAmmoVisuals
@@ -72,6 +84,12 @@
     layers:
       - state: slug
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#63d7ff"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmSlug
   - type: SpentAmmoVisuals
@@ -90,6 +108,12 @@
     layers:
       - state: flare
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#ff845e"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmFlare
   - type: SpentAmmoVisuals
@@ -104,6 +128,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#f2655a"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmBuckshotSpread
 
@@ -116,6 +146,12 @@
     layers:
       - state: incendiary
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#ff5348"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmIncendiarySpread
   - type: SpentAmmoVisuals
@@ -130,6 +166,12 @@
     layers:
       - state: practice
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#61edcf"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmPracticeSpread
   - type: SpentAmmoVisuals
@@ -144,6 +186,12 @@
       layers:
         - state: depleted-uranium
           map: [ "enum.AmmoVisualLayers.Base" ]
+        # LuaM-start
+        - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+          state: shell
+          map: ["enum.AmmoVisualLayers.Tip"]
+          color: "#8df34a"
+        # LuaM-end
     - type: CartridgeAmmo
       proto: Pellet23x75mmUraniumSpread
     - type: SpentAmmoVisuals
@@ -162,6 +210,12 @@
     layers:
       - state: flare
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#fff89c"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmFlashbang
   - type: SpentAmmoVisuals
@@ -178,6 +232,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#fc8d34"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmOOBuckshotSpread
   - type: SpentAmmoVisuals
@@ -191,6 +251,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#ff6699"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmSlugRIP
   - type: SpentAmmoVisuals
@@ -206,6 +272,12 @@
     layers:
       - state: blank
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#f3f6ff"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmSlugAP
   - type: SpentAmmoVisuals
@@ -220,6 +292,12 @@
     layers:
       - state: slug
         map: [ "enum.AmmoVisualLayers.Base" ]
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: shell
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#55dcac"
+      # LuaM-end
   - type: CartridgeAmmo
     proto: Pellet23x75mmFlechetteSpread
   - type: SpentAmmoVisuals

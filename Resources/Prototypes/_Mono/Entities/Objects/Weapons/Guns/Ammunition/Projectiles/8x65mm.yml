@@ -1,15 +1,15 @@
 - type: entity
   id: Bullet8x65mmSKR
-  name: bullet (8x65mm SKR)
+  name: bullet (8x65mm SKR FMJ) # LuaM
   parent: BaseBullet
   categories: [ HideSpawnMenu ]
   components:
   - type: Projectile
     damage:
       types:
-        Piercing: 27.5
-    armorPenetration: 0.65
-    # LuaM-start: passes through people and walls up to reinforced ones, like the .357
+        Piercing: 50 # LuaM
+    armorPenetration: 0.1 # LuaM
+    # LuaM-start
     penetrationThreshold: 105
     penetrateMobs: true
     penetrateMaxThickness: 5
@@ -35,6 +35,6 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 15
-        Heat: 10
-    armorPenetration: 0.65
+        Piercing: 25 # LuaM
+        Heat: 25 # LuaM
+    armorPenetration: 0.05 # LuaM

@@ -24,6 +24,12 @@
     layers:
     - state: frag
       map: ["enum.AmmoVisualLayers.Base"]
+    # LuaM-start
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: grenade35
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#ff9860"
+    # LuaM-end
   - type: Appearance
   - type: SpentAmmoVisuals
     state: frag
@@ -42,6 +48,12 @@
     layers:
     - state: stinger
       map: ["enum.AmmoVisualLayers.Base"]
+    # LuaM-start
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: grenade35
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#ffd251"
+    # LuaM-end
   - type: Appearance
   - type: SpentAmmoVisuals
     state: stinger

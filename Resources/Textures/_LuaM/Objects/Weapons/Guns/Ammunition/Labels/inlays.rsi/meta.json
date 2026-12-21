@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Monolith-DS, original pixel art for magazines and ammunition markings.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "smg"
+    },
+    {
+      "name": "pdw"
+    },
+    {
+      "name": "drum"
+    },
+    {
+      "name": "short"
+    },
+    {
+      "name": "curve"
+    },
+    {
+      "name": "clip"
+    },
+    {
+      "name": "saw"
+    },
+    {
+      "name": "pan"
+    },
+    {
+      "name": "maxim"
+    },
+    {
+      "name": "pk"
+    },
+    {
+      "name": "belt"
+    }
+  ]
+}

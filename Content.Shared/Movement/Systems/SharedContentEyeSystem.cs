@@ -2,6 +2,8 @@ using System.Numerics;
 using Content.Shared.Administration;
 using Content.Shared.Administration.Managers;
 using Content.Shared.Camera;
+using Content.Shared.Shuttles.Components; // LuaM
+using Content.Shared._LuaM.Shuttles; // LuaM
 using Content.Shared.Ghost;
 using Content.Shared.Input;
 using Content.Shared.Movement.Components;
@@ -69,10 +71,17 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
             SetZoom(session.AttachedEntity.Value, eye.TargetZoom / ZoomMod, eye: eye);
     }
 
-    private Vector2 Clamp(Vector2 zoom, ContentEyeComponent component)
+    // LuaM-start: use the same temporary limit for the wheel, keybinds and equipment updates.
+    private bool IsPiloting(EntityUid uid) => TryComp<PilotComponent>(uid, out var pilot) && pilot.Console != null;
+
+    private static Vector2 Clamp(Vector2 zoom, ContentEyeComponent component, bool piloting)
     {
-        return Vector2.Clamp(zoom, MinZoom, component.MaxZoom);
+        var max = piloting
+            ? Vector2.Max(component.MaxZoom, new Vector2(ShuttleCameraComponent.MaxZoom))
+            : component.MaxZoom;
+        return Vector2.Clamp(zoom, MinZoom, max);
     }
+    // LuaM-end
 
     /// <summary>
     /// Sets the target zoom, optionally ignoring normal zoom limits.
@@ -82,7 +91,15 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
         if (!Resolve(uid, ref eye, false))
             return;
 
-        eye.TargetZoom = ignoreLimits ? zoom : Clamp(zoom, eye);
+        // LuaM-start
+        if (!float.IsFinite(zoom.X) || !float.IsFinite(zoom.Y))
+            return;
+
+        var piloting = IsPiloting(uid);
+        eye.TargetZoom = ignoreLimits ? zoom : Clamp(zoom, eye, piloting);
+        if (piloting)
+            UpdatePvsScale(uid, eye);
+        // LuaM-end
         Dirty(uid, eye);
     }
 
@@ -142,7 +159,12 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
             return;
 
         component.MaxZoom = value;
-        component.TargetZoom = Clamp(component.TargetZoom, component);
+        // LuaM-start
+        var piloting = IsPiloting(uid);
+        component.TargetZoom = Clamp(component.TargetZoom, component, piloting);
+        if (piloting)
+            UpdatePvsScale(uid, component);
+        // LuaM-end
         Dirty(uid, component);
     }
 
@@ -168,7 +190,20 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
         var evRelayed = new GetEyePvsScaleRelayedEvent();
         RaiseLocalEvent(uid, ref evRelayed);
 
-        _eye.SetPvsScale((uid, eye), 1 + ev.Scale + evRelayed.Scale);
+        // LuaM-start: extend visibility only around the eye actually being used.
+        var scale = 1 + ev.Scale + evRelayed.Scale;
+        if (IsPiloting(uid))
+        {
+            var distance = Math.Clamp(Math.Max(contentEye.TargetZoom.X, contentEye.TargetZoom.Y), 1f, ShuttleCameraComponent.MaxZoom);
+            if (TryComp<ShuttleCameraComponent>(uid, out var feed) &&
+                feed.Camera is { } camera && eye.Target == camera && !TerminatingOrDeleted(camera))
+                _eye.SetPvsScale(camera, distance);
+            else
+                scale = Math.Max(scale, distance);
+        }
+
+        _eye.SetPvsScale((uid, eye), scale);
+        // LuaM-end
     }
 
     /// <summary>

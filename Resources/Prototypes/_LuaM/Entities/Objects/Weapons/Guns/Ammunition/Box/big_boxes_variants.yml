@@ -1,5 +1,5 @@
 # Big ammo boxes for the ammo variants, one per small variant box that a lathe can print.
-# Capacity, shape and the big box sprite come from the big FMJ box of the caliber, the mark on top from the small variant box.
+# Capacity and shape come from the parent. Sprite layers identify the caliber and load.
 
 # AmmoBox9x19mmBigFMJ
 
@@ -12,9 +12,11 @@
     proto: Cartridge9x19mmPractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox9x19mmBigFMJ
@@ -25,9 +27,11 @@
     proto: Cartridge9x19mmIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox9x19mmBigFMJ
@@ -38,9 +42,11 @@
     proto: Cartridge9x19mmUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox9x19mmBigFMJ
@@ -51,9 +57,11 @@
     proto: Cartridge9x19mmRubber
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - state: rubber
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-rb
 
 - type: entity
   parent: AmmoBox9x19mmBigFMJ
@@ -64,9 +72,11 @@
     proto: Cartridge9x19mmHP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-hp
 
 - type: entity
   parent: AmmoBox9x19mmBigFMJ
@@ -77,9 +87,11 @@
     proto: Cartridge9x19mmPlasteelAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasteelAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 # AmmoBox45_ACPBigFMJ
 
@@ -92,9 +104,11 @@
     proto: Cartridge45_ACPPractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_45
       map: ["enum.GunVisualLayers.Base"]
-    - state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox45_ACPBigFMJ
@@ -105,9 +119,11 @@
     proto: Cartridge45_ACPIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_45
       map: ["enum.GunVisualLayers.Base"]
-    - state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox45_ACPBigFMJ
@@ -118,9 +134,11 @@
     proto: Cartridge45_ACPUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_45
       map: ["enum.GunVisualLayers.Base"]
-    - state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox45_ACPBigFMJ
@@ -131,9 +149,11 @@
     proto: Cartridge45_ACPRubber
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_45
       map: ["enum.GunVisualLayers.Base"]
-    - state: rubber
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-rb
 
 - type: entity
   parent: AmmoBox45_ACPBigFMJ
@@ -144,9 +164,11 @@
     proto: Cartridge45_ACPHP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_45
       map: ["enum.GunVisualLayers.Base"]
-    - state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-hp
 
 - type: entity
   parent: AmmoBox45_ACPBigFMJ
@@ -157,9 +179,11 @@
     proto: Cartridge45_ACPPlasteelAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_45
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasteelAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 # AmmoBox46x30mmBigFMJ
 
@@ -172,9 +196,11 @@
     proto: Cartridge46x30mmPractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-4_6x30
       map: ["enum.GunVisualLayers.Base"]
-    - state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox46x30mmBigFMJ
@@ -185,9 +211,11 @@
     proto: Cartridge46x30mmIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-4_6x30
       map: ["enum.GunVisualLayers.Base"]
-    - state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox46x30mmBigFMJ
@@ -198,9 +226,11 @@
     proto: Cartridge46x30mmUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-4_6x30
       map: ["enum.GunVisualLayers.Base"]
-    - state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox46x30mmBigFMJ
@@ -211,9 +241,11 @@
     proto: Cartridge46x30mmRubber
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-4_6x30
       map: ["enum.GunVisualLayers.Base"]
-    - state: rubber
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-rb
 
 - type: entity
   parent: AmmoBox46x30mmBigFMJ
@@ -224,9 +256,11 @@
     proto: Cartridge46x30mmHP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-4_6x30
       map: ["enum.GunVisualLayers.Base"]
-    - state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-hp
 
 - type: entity
   parent: AmmoBox46x30mmBigFMJ
@@ -237,9 +271,11 @@
     proto: Cartridge46x30mmPlasteelAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-4_6x30
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasteelAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 # AmmoBox57x28mmBigFMJ
 
@@ -252,9 +288,11 @@
     proto: Cartridge57x28mmPractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-5_7x28
       map: ["enum.GunVisualLayers.Base"]
-    - state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox57x28mmBigFMJ
@@ -265,9 +303,11 @@
     proto: Cartridge57x28mmIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-5_7x28
       map: ["enum.GunVisualLayers.Base"]
-    - state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox57x28mmBigFMJ
@@ -278,9 +318,11 @@
     proto: Cartridge57x28mmUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-5_7x28
       map: ["enum.GunVisualLayers.Base"]
-    - state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox57x28mmBigFMJ
@@ -291,9 +333,11 @@
     proto: Cartridge57x28mmRubber
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-5_7x28
       map: ["enum.GunVisualLayers.Base"]
-    - state: rubber
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-rb
 
 - type: entity
   parent: AmmoBox57x28mmBigFMJ
@@ -304,9 +348,11 @@
     proto: Cartridge57x28mmHP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-5_7x28
       map: ["enum.GunVisualLayers.Base"]
-    - state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-hp
 
 - type: entity
   parent: AmmoBox57x28mmBigFMJ
@@ -317,9 +363,11 @@
     proto: Cartridge57x28mmPlasteelAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-5_7x28
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasteelAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 # AmmoBox762x25mmBigFMJ
 
@@ -332,9 +380,11 @@
     proto: Cartridge762x25mmPractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x25
       map: ["enum.GunVisualLayers.Base"]
-    - state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox762x25mmBigFMJ
@@ -345,9 +395,11 @@
     proto: Cartridge762x25mmIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x25
       map: ["enum.GunVisualLayers.Base"]
-    - state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox762x25mmBigFMJ
@@ -358,9 +410,11 @@
     proto: Cartridge762x25mmUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x25
       map: ["enum.GunVisualLayers.Base"]
-    - state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox762x25mmBigFMJ
@@ -371,9 +425,11 @@
     proto: Cartridge762x25mmRubber
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x25
       map: ["enum.GunVisualLayers.Base"]
-    - state: rubber
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-rb
 
 - type: entity
   parent: AmmoBox762x25mmBigFMJ
@@ -384,9 +440,11 @@
     proto: Cartridge762x25mmHP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x25
       map: ["enum.GunVisualLayers.Base"]
-    - state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-hp
 
 - type: entity
   parent: AmmoBox762x25mmBigFMJ
@@ -397,9 +455,11 @@
     proto: Cartridge762x25mmRIP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x25
       map: ["enum.GunVisualLayers.Base"]
-    - state: RIP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-rip
 
 - type: entity
   parent: AmmoBox762x25mmBigFMJ
@@ -410,9 +470,11 @@
     proto: Cartridge762x25mmPlasteelAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x25
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasteelAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 # AmmoBox357_magnumBigFMJ
 
@@ -425,9 +487,11 @@
     proto: Cartridge357_magnumPractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_357
       map: ["enum.GunVisualLayers.Base"]
-    - state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox357_magnumBigFMJ
@@ -438,9 +502,11 @@
     proto: Cartridge357_magnumIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_357
       map: ["enum.GunVisualLayers.Base"]
-    - state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox357_magnumBigFMJ
@@ -451,9 +517,11 @@
     proto: Cartridge357_magnumUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_357
       map: ["enum.GunVisualLayers.Base"]
-    - state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox357_magnumBigFMJ
@@ -464,9 +532,11 @@
     proto: Cartridge357_magnumRubber
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_357
       map: ["enum.GunVisualLayers.Base"]
-    - state: rubber
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-rb
 
 - type: entity
   parent: AmmoBox357_magnumBigFMJ
@@ -477,9 +547,11 @@
     proto: Cartridge357_magnumHP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_357
       map: ["enum.GunVisualLayers.Base"]
-    - state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-hp
 
 - type: entity
   parent: AmmoBox357_magnumBigFMJ
@@ -490,9 +562,11 @@
     proto: Cartridge357_magnumPlasteelAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_357
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasteelAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 # AmmoBox556x45mmBigFMJ
 
@@ -505,9 +579,11 @@
     proto: Cartridge556x45mmPractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-5_56x45
       map: ["enum.GunVisualLayers.Base"]
-    - state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox556x45mmBigFMJ
@@ -518,9 +594,11 @@
     proto: Cartridge556x45mmIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-5_56x45
       map: ["enum.GunVisualLayers.Base"]
-    - state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox556x45mmBigFMJ
@@ -531,9 +609,11 @@
     proto: Cartridge556x45mmUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-5_56x45
       map: ["enum.GunVisualLayers.Base"]
-    - state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox556x45mmBigFMJ
@@ -544,9 +624,11 @@
     proto: Cartridge556x45mmHP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-5_56x45
       map: ["enum.GunVisualLayers.Base"]
-    - state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-hp
 
 - type: entity
   parent: AmmoBox556x45mmBigFMJ
@@ -557,9 +639,11 @@
     proto: Cartridge556x45mmPlasteelAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-5_56x45
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasteelAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 # AmmoBox762x39mmBigFMJ
 
@@ -572,9 +656,11 @@
     proto: Cartridge762x39mmPractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox762x39mmBigFMJ
@@ -585,9 +671,11 @@
     proto: Cartridge762x39mmIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox762x39mmBigFMJ
@@ -598,9 +686,11 @@
     proto: Cartridge762x39mmUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox762x39mmBigFMJ
@@ -611,9 +701,11 @@
     proto: Cartridge762x39mmRubber
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: rubber
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-rb
 
 - type: entity
   parent: AmmoBox762x39mmBigFMJ
@@ -624,9 +716,11 @@
     proto: Cartridge762x39mmHP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-hp
 
 - type: entity
   parent: AmmoBox762x39mmBigFMJ
@@ -637,9 +731,11 @@
     proto: Cartridge762x39mmPlasteelAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x39
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasteelAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 - type: entity
   parent: AmmoBox762x39mmBigFMJ
@@ -654,8 +750,11 @@
     proto: Cartridge762x39mmSubsonic
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x39
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-sub
 
 # AmmoBox762x51mmBigFMJ
 
@@ -668,9 +767,11 @@
     proto: Cartridge762x51mmPractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x51
       map: ["enum.GunVisualLayers.Base"]
-    - state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox762x51mmBigFMJ
@@ -681,9 +782,11 @@
     proto: Cartridge762x51mmIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x51
       map: ["enum.GunVisualLayers.Base"]
-    - state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox762x51mmBigFMJ
@@ -694,9 +797,11 @@
     proto: Cartridge762x51mmUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x51
       map: ["enum.GunVisualLayers.Base"]
-    - state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox762x51mmBigFMJ
@@ -707,9 +812,11 @@
     proto: Cartridge762x51mmRubber
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x51
       map: ["enum.GunVisualLayers.Base"]
-    - state: rubber
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-rb
 
 - type: entity
   parent: AmmoBox762x51mmBigFMJ
@@ -720,9 +827,11 @@
     proto: Cartridge762x51mmHP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x51
       map: ["enum.GunVisualLayers.Base"]
-    - state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-hp
 
 - type: entity
   parent: AmmoBox762x51mmBigFMJ
@@ -733,9 +842,11 @@
     proto: Cartridge762x51mmPlasteelAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x51
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasteelAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 # AmmoBox762x54mmRBigFMJ
 
@@ -748,9 +859,11 @@
     proto: Cartridge762x54mmRPractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x54
       map: ["enum.GunVisualLayers.Base"]
-    - state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox762x54mmRBigFMJ
@@ -761,9 +874,11 @@
     proto: Cartridge762x54mmRIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x54
       map: ["enum.GunVisualLayers.Base"]
-    - state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox762x54mmRBigFMJ
@@ -774,9 +889,11 @@
     proto: Cartridge762x54mmRUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x54
       map: ["enum.GunVisualLayers.Base"]
-    - state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox762x54mmRBigFMJ
@@ -787,9 +904,11 @@
     proto: Cartridge762x54mmRRubber
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x54
       map: ["enum.GunVisualLayers.Base"]
-    - state: rubber
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-rb
 
 - type: entity
   parent: AmmoBox762x54mmRBigFMJ
@@ -800,9 +919,11 @@
     proto: Cartridge762x54mmRHP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x54
       map: ["enum.GunVisualLayers.Base"]
-    - state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-hp
 
 - type: entity
   parent: AmmoBox762x54mmRBigFMJ
@@ -813,9 +934,11 @@
     proto: Cartridge762x54mmRPlasteelAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-7_62x54
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasteelAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 # AmmoBox635x40mmCaselessBig
 
@@ -831,10 +954,11 @@
     - SafetyDepositBlacklist
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-6_35x40
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Boxes/6.35x40mm_caseless.rsi
-      state: Plasma
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-pl
 
 - type: entity
   parent: AmmoBox635x40mmCaselessBig
@@ -845,10 +969,11 @@
     proto: Cartridge635x40mmCaselessHP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-6_35x40
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Boxes/6.35x40mm_caseless.rsi
-      state: HP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-hp
 
 - type: entity
   parent: AmmoBox635x40mmCaselessBig
@@ -859,10 +984,11 @@
     proto: Cartridge635x40mmCaselessAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-6_35x40
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Boxes/6.35x40mm_caseless.rsi
-      state: AP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 # AmmoBox68x52mmCaselessBig
 
@@ -879,9 +1005,11 @@
     - SafetyDepositBlacklist
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-6_8x52
       map: ["enum.GunVisualLayers.Base"]
-    - state: plasma
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-pl
 
 # AmmoBox8x65mmSKRBig
 
@@ -894,8 +1022,11 @@
     proto: Cartridge8x65mmSKRPractice
   - type: Sprite
     layers:
-    - state: practice-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-8x65
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox8x65mmSKRBig
@@ -908,6 +1039,8 @@
     layers:
     - state: incendiary-b
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: big-inc
 
 # AmmoBox12_gaugeBigBuckshot
 
@@ -920,10 +1053,11 @@
     proto: ShellShotgun12_gaugeBeanbag
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12g
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.rsi
-      state: beanbag
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-bb
 
 - type: entity
   parent: AmmoBox12_gaugeBigBuckshot
@@ -934,10 +1068,11 @@
     proto: ShellShotgun12_gaugeSlug
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12g
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.rsi
-      state: slug
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-sl
 
 - type: entity
   parent: AmmoBox12_gaugeBigBuckshot
@@ -948,10 +1083,11 @@
     proto: ShellShotgun12_gaugeFlare
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12g
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.rsi
-      state: flare
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-flr
 
 - type: entity
   parent: AmmoBox12_gaugeBigBuckshot
@@ -962,10 +1098,11 @@
     proto: ShellShotgun12_gaugeIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12g
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.rsi
-      state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox12_gaugeBigBuckshot
@@ -976,10 +1113,11 @@
     proto: ShellShotgun12_gaugeUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12g
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.rsi
-      state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox12_gaugeBigBuckshot
@@ -990,10 +1128,11 @@
     proto: ShellShotgun12_gaugePractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12g
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.rsi
-      state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox12_gaugeBigBuckshot
@@ -1004,10 +1143,11 @@
     proto: ShellShotgun12_gaugeOOBuckshot
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12g
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.rsi
-      state: magnum-buckshot
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-00
 
 - type: entity
   parent: AmmoBox12_gaugeBigBuckshot
@@ -1018,10 +1158,11 @@
     proto: ShellShotgun12_gaugeSlugAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12g
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.rsi
-      state: slugAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 - type: entity
   parent: AmmoBox12_gaugeBigBuckshot
@@ -1032,10 +1173,11 @@
     proto: ShellShotgun12_gaugeFlechette
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12g
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.rsi
-      state: flechette
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-fl
 
 # AmmoBox23x75mmBigBuckshot
 
@@ -1048,10 +1190,11 @@
     proto: ShellShotgun23x75mmBeanbag
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-23x75
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/4_gauge.rsi
-      state: beanbag
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-bb
 
 - type: entity
   parent: AmmoBox23x75mmBigBuckshot
@@ -1062,10 +1205,11 @@
     proto: ShellShotgun23x75mmSlug
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-23x75
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/4_gauge.rsi
-      state: slug
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-sl
 
 - type: entity
   parent: AmmoBox23x75mmBigBuckshot
@@ -1076,10 +1220,11 @@
     proto: ShellShotgun23x75mmFlare
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-23x75
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/4_gauge.rsi
-      state: flare
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-flr
 
 - type: entity
   parent: AmmoBox23x75mmBigBuckshot
@@ -1090,10 +1235,11 @@
     proto: ShellShotgun23x75mmIncendiary
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-23x75
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/4_gauge.rsi
-      state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-inc
 
 - type: entity
   parent: AmmoBox23x75mmBigBuckshot
@@ -1104,10 +1250,11 @@
     proto: ShellShotgun23x75mmFlashbang
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-23x75
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/4_gauge.rsi
-      state: incendiary
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-fb
 
 - type: entity
   parent: AmmoBox23x75mmBigBuckshot
@@ -1118,10 +1265,11 @@
     proto: ShellShotgun23x75mmUranium
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-23x75
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/4_gauge.rsi
-      state: uranium
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-u
 
 - type: entity
   parent: AmmoBox23x75mmBigBuckshot
@@ -1132,10 +1280,11 @@
     proto: ShellShotgun23x75mmPractice
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-23x75
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/4_gauge.rsi
-      state: practice
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-tr
 
 - type: entity
   parent: AmmoBox23x75mmBigBuckshot
@@ -1146,10 +1295,11 @@
     proto: ShellShotgun23x75mmOOBuckshot
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-23x75
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/4_gauge.rsi
-      state: magnum-buckshot
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-00
 
 - type: entity
   parent: AmmoBox23x75mmBigBuckshot
@@ -1160,10 +1310,11 @@
     proto: ShellShotgun23x75mmSlugAP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-23x75
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/4_gauge.rsi
-      state: slugAP
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-ap
 
 - type: entity
   parent: AmmoBox23x75mmBigBuckshot
@@ -1174,10 +1325,11 @@
     proto: ShellShotgun23x75mmFlechette
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-23x75
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/4_gauge.rsi
-      state: flechette
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-fl
 
 # AmmoBox127x99mmBig
 
@@ -1190,8 +1342,11 @@
     proto: Cartridge127x99mmExplosive
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12_7x99
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-he
 
 # AmmoBox145x114mmBig
 
@@ -1204,6 +1359,8 @@
     proto: Cartridge145x114mmEMP
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-14_5x114
       map: ["enum.GunVisualLayers.Base"]
-    - state: emp
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-emp

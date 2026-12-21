@@ -6,7 +6,7 @@
     sprite: Objects/Specific/Medical/firstaidkits.rsi
     state: blackkit
   content:
-  - ClothingModsuitRoguePowerCell
+  - ClothingModsuitRogueMedic
   - DefibrillatorSyndicate
   - JetpackVoidFilled
   - MedkitCombatFilled
@@ -30,11 +30,10 @@
   name: selectable-set-an-medic-surgeon-kit-name
   description: selectable-set-an-medic-surgeon-kit-desc
   sprite:
-    sprite: _Shitmed/Objects/Specific/Medical/Surgery/e-scalpel.rsi
-    state: e-scalpel
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/omnimed.rsi
+    state: evil
   content:
-  - ClothingModsuitRoguePowerCell
-  - OmnimedToolSyndie
+  - ClothingModsuitRogueMedic
   - ClothingBackpackDuffelSyndicateFilledSurgery
   - BoxNitrileGloves
   - ClothingMaskBreathMedicalSecurity
@@ -53,7 +52,7 @@
     sprite: Objects/Specific/Chemistry/vial.rsi
     state: vial
   content:
-  - ClothingModsuitRoguePowerCell
+  - ClothingModsuitRogueMedic
   - SyndiHypo
   - BluespaceBeaker
   - JugOmnizine

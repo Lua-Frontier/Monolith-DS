@@ -19,6 +19,7 @@ using Content.Shared.CCVar;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Input;
 using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Events;
 using Robust.Client.GameStates;
 using Robust.Client.Input;
 using Robust.Shared.GameObjects;
@@ -144,6 +145,14 @@ public sealed class ZLevelFlightTests
         await server.WaitAssertion(() =>
         {
             var coordinates = server.EntMan.GetComponent<TransformComponent>(player).Coordinates;
+            // LuaM-start: the same ground floor rejects a space pack but permits an atmospheric one.
+            var gas = server.EntMan.SpawnEntity("JetpackMiniFilled", coordinates);
+            Assert.That(server.System<SharedHandsSystem>().TryPickupAnyHand(player, gas), Is.True);
+            var attempt = new ToggleJetpackEvent { Performer = player };
+            server.EntMan.EventBus.RaiseLocalEvent(gas, attempt);
+            Assert.That(attempt.Handled, Is.False);
+            Assert.That(server.EntMan.GetComponent<JetpackComponent>(gas).JetpackUser, Is.Null);
+            // LuaM-end
             pack = server.EntMan.SpawnEntity("WGJetpackAtmospheric", coordinates);
             Assert.That(server.System<SharedHandsSystem>().TryPickupAnyHand(player, pack), Is.True);
             var jetpack = server.EntMan.GetComponent<JetpackComponent>(pack);
@@ -239,6 +248,9 @@ public sealed class ZLevelFlightTests
             var coords = entities.GetComponent<TransformComponent>(player).Coordinates;
             var first = entities.SpawnEntity("WGJetpackAtmospheric", coords);
             var other = entities.SpawnEntity("WGJetpackAtmospheric", coords);
+            var hands = server.System<SharedHandsSystem>();
+            Assert.That(hands.TryPickupAnyHand(player, first), Is.True);
+            Assert.That(hands.TryPickupAnyHand(player, other), Is.True);
             var pack = entities.GetComponent<JetpackComponent>(first);
             jetpacks.SetEnabled(first, pack, true, player);
             jetpacks.SetEnabled(other, entities.GetComponent<JetpackComponent>(other), true, player);

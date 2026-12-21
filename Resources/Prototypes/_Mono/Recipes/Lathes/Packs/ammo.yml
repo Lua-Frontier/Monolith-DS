@@ -877,6 +877,7 @@
   - AmmoBox762x54mmRIncendiary
   - Magazine8x65mmSKRIncendiary
   - Magazine8x65mmSKRBoxIncendiary # LuaM
+  - BoxMagazine8x65mmSAWIncendiary # LuaM
   - AmmoBox8x65mmSKRIncendiary
   - Magazine556x45mmIncendiary
   - SpeedLoader556x45mmIncendiary
@@ -906,6 +907,7 @@
 
   - Magazine762x51mmPlasteelAP
   - Magazine8x65mmSKRBox # LuaM: the 8x65mm SAW box
+  - BoxMagazine8x65mmSAWFMJ # LuaM
   - AmmoBox762x51mmPlasteelAP
   - Magazine762x54mmRPlasteelAP
   - AmmoBox762x54mmRPlasteelAP
@@ -1094,6 +1096,28 @@
   - AmmoBox68x52mmCaselessBigPlasma
   - AmmoBox8x65mmSKRBigPractice
   - AmmoBox8x65mmSKRBigIncendiary
+  # LuaM-start
+  - Magazine8x65mmSKRPlasteelAP
+  - Magazine8x65mmSKRBoxPlasteelAP
+  - BoxMagazine8x65mmSAWPlasteelAP
+  - AmmoBox8x65mmSKRPlasteelAP
+  - AmmoBox8x65mmSKRBigPlasteelAP
+  - Magazine8x65mmSKRUranium
+  - Magazine8x65mmSKRBoxUranium
+  - BoxMagazine8x65mmSAWUranium
+  - AmmoBox8x65mmSKRUranium
+  - AmmoBox8x65mmSKRBigUranium
+  - Magazine8x65mmSKRPlasma
+  - Magazine8x65mmSKRBoxPlasma
+  - BoxMagazine8x65mmSAWPlasma
+  - AmmoBox8x65mmSKRPlasma
+  - AmmoBox8x65mmSKRBigPlasma
+  - Magazine8x65mmSKRHP
+  - Magazine8x65mmSKRBoxHP
+  - BoxMagazine8x65mmSAWHP
+  - AmmoBox8x65mmSKRHP
+  - AmmoBox8x65mmSKRBigHP
+  # LuaM-end
   - AmmoBox12_gaugeBigBeanbag
   - AmmoBox12_gaugeBigSlug
   - AmmoBox12_gaugeBigFlare

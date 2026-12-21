@@ -61,6 +61,8 @@
   id: CrateNanotrasenLootFilledT1Trunk
   table: !type:AllSelector
     children:
+    - id: BlueprintModsuitModuleShieldAdvanced # LuaM
+      prob: 0.01 # LuaM
     - id: MonolithicCrystalSmall
       prob: 0.5
     - id: ClothingBackpackRogueNanotrasenT1
@@ -77,6 +79,8 @@
   id: CrateNanotrasenLootFilledT2Trunk
   table: !type:AllSelector
     children:
+    - id: BlueprintModsuitModuleShieldAdvanced # LuaM
+      prob: 0.03 # LuaM
     - id: MonolithicCrystalMedium
       prob: 0.5
     - id: ClothingBackpackRogueNanotrasenT1
@@ -101,6 +105,8 @@
   id: CrateNanotrasenLootFilledT3Trunk
   table: !type:AllSelector
     children:
+    - id: BlueprintModsuitModuleShieldAdvanced # LuaM
+      prob: 0.05 # LuaM
     - id: MonolithicCrystalLarge
       prob: 0.5
     - id: ClothingBackpackRogueNanotrasenT2

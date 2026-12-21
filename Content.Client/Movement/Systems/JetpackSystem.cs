@@ -1,4 +1,5 @@
 using Content.Shared._WG.Planets.Jetpack; // LuaM
+using Content.Shared._LuaM.Clothing.ModsuitModules; // LuaM
 using Content.Shared.Clothing; // LuaM
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
@@ -38,6 +39,11 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 
     private void OnJetpackAppearance(EntityUid uid, JetpackComponent component, ref AppearanceChangeEvent args)
     {
+        // LuaM-start: modsuits use their own control and sealed sprites.
+        if (HasComp<ModsuitControllerComponent>(uid))
+            return;
+        // LuaM-end
+
         Appearance.TryGetData<bool>(uid, JetpackVisuals.Enabled, out var enabled, args.Component);
         enabled |= HasComp<MagbootsComponent>(uid) && _toggle.IsActivated(uid); // LuaM
 

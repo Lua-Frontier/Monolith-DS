@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Shuttles; // LuaM
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
@@ -25,6 +26,8 @@ namespace Content.Shared.Examine
         [Dependency] private SharedInteractionSystem _interactionSystem = default!;
         [Dependency] private IEntityManager _entity = default!;
         [Dependency] protected MobStateSystem MobStateSystem = default!;
+
+        [Dependency] private ShuttleHullSystem _hull = default!; // LuaM
 
         public const float MaxRaycastRange = 100;
 
@@ -124,6 +127,26 @@ namespace Content.Shared.Examine
 
             if (!examinerComp.CheckInRangeUnOccluded)
                 return true;
+
+            // LuaM-start: only examination follows the active hull camera.
+            if (TryComp<ShuttleCameraComponent>(examiner, out var view) && view.Camera is { } camera &&
+                TryComp<EyeComponent>(examiner, out var eye) && eye.Target == camera && !Deleted(camera))
+            {
+                var origin = _transform.GetMapCoordinates(camera);
+                var range = GetExaminerRange(examiner);
+                if (view.View == ShuttleCameraView.External)
+                {
+                    if (examined is not { } subject || _containerSystem.IsEntityInContainer(subject))
+                        return false;
+
+                    // A context menu supplies the cursor position, which may be on an adjacent tile.
+                    var position = _transform.GetMapCoordinates(subject);
+                    return origin.InRange(position, range) && !_hull.Covered(subject, position);
+                }
+
+                return InRangeUnOccluded(origin, target, range, predicate);
+            }
+            // LuaM-end
 
             if (Comp<TransformComponent>(examiner).MapID != target.MapId)
                 return false;

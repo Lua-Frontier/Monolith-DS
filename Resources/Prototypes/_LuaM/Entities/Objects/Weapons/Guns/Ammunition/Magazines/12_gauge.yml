@@ -36,8 +36,11 @@
     proto: ShellShotgun12_gaugeBuckshot
   - type: Sprite
     layers:
-    - state: pellets
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: saiga_mag
+      color: "#f2655a"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -50,8 +53,11 @@
     proto: ShellShotgun12_gaugeOOBuckshot
   - type: Sprite
     layers:
-    - state: pellets
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: saiga_mag
+      color: "#fc8d34"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -64,8 +70,11 @@
     proto: ShellShotgun12_gaugeBeanbag
   - type: Sprite
     layers:
-    - state: beanbag
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: saiga_mag
+      color: "#679cff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -78,8 +87,11 @@
     proto: ShellShotgun12_gaugeSlug
   - type: Sprite
     layers:
-    - state: slug
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: saiga_mag
+      color: "#63d7ff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -92,8 +104,11 @@
     proto: ShellShotgun12_gaugeSlugAP
   - type: Sprite
     layers:
-    - state: slug-AP
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: saiga_mag
+      color: "#f3f6ff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -106,8 +121,11 @@
     proto: ShellShotgun12_gaugeFlechette
   - type: Sprite
     layers:
-    - state: flechette
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: saiga_mag
+      color: "#55dcac"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -120,8 +138,11 @@
     proto: ShellShotgun12_gaugeIncendiary
   - type: Sprite
     layers:
-    - state: incendiary
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: saiga_mag
+      color: "#ff5348"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -134,8 +155,11 @@
     proto: ShellShotgun12_gaugeUranium
   - type: Sprite
     layers:
-    - state: uranium
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: saiga_mag
+      color: "#8df34a"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -148,7 +172,10 @@
     proto: ShellShotgun12_gaugePractice
   - type: Sprite
     layers:
-    - state: practice
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: saiga_mag
+      color: "#61edcf"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]

@@ -6,6 +6,7 @@ using Content.Shared._LuaM.SprayPainter;
 using Content.Shared.Administration;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
+using Content.Shared.Tag;
 using Content.Shared.Verbs;
 using Robust.Server.Audio;
 using Robust.Server.GameObjects;
@@ -21,12 +22,14 @@ public sealed partial class AdminSprayPainterSystem : EntitySystem
 {
     [Dependency] private IAdminManager _admins = default!;
     [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private TagSystem _tags = default!;
     [Dependency] private WallStyleSystem _styles = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private AudioSystem _audio = default!;
 
     [Dependency] private TransformSystem _transform = default!;
 
+    private static readonly ProtoId<TagPrototype> WallTag = "Wall";
     private static readonly SoundSpecifier Spray = new SoundPathSpecifier("/Audio/Effects/spray2.ogg");
 
     public override void Initialize()
@@ -157,17 +160,25 @@ public sealed partial class AdminSprayPainterSystem : EntitySystem
 
     public bool TryPaint(EntityUid target, ProtoId<WallStylePrototype>? selected)
     {
-        if (MetaData(target).EntityPrototype is not { } prototype)
+        if (Transform(target).GridUid == target || MetaData(target).EntityPrototype is not { } prototype)
             return false;
 
-        // Sprite and IconSmooth are client-only. Check their inherited prototype data.
-        var data = _proto.GetPrototypeData(prototype);
-        if (!data.ContainsKey("IconSmooth") ||
-            !data.TryGetValue("Sprite", out var sprite) ||
-            !sprite.TryGet<ValueDataNode>("sprite", out var path) ||
-            (selected is { } style && !_proto.Index(style).Walls.ContainsKey(new ResPath(path.Value))) ||
-            (selected == null && !HasComp<WallStyleComponent>(target)))
+        // A painted wall can switch factions directly. Other structures can have
+        // different sprite support per faction, so keep checking those on repaint.
+        var painted = HasComp<WallStyleComponent>(target);
+        if (selected == null && !painted)
             return false;
+
+        if (selected is { } style && (!painted || !_tags.HasTag(target, WallTag)))
+        {
+            // Sprite and IconSmooth are client-only. Check their inherited prototype data.
+            var data = _proto.GetPrototypeData(prototype);
+            if (!data.ContainsKey("IconSmooth") ||
+                !data.TryGetValue("Sprite", out var sprite) ||
+                !sprite.TryGet<ValueDataNode>("sprite", out var path) ||
+                !_proto.Index(style).Walls.ContainsKey(new ResPath(path.Value)))
+                return false;
+        }
 
         _styles.SetStyle(target, selected);
         return true;

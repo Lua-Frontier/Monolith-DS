@@ -2,14 +2,13 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateUSSPVaryag
   name: Panzerkorps Varyag
-  description: Thick plating fused with internal atmosphere control.
+  description: A Varyag chestpiece with a removable plate carrier. # LuaM
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Mono/Clothing/OuterClothing/Modsuits/ussp-varyag.rsi
+  # LuaM-start
   - type: ClothingSpeedModifier
-    walkModifier: 0.8 # LuaM: 0.90 > 0.8, all suits are 0.1 slower
-    sprintModifier: 0.75 # LuaM: 0.85 > 0.75, all suits are 0.1 slower
+    walkModifier: 0.8
+    sprintModifier: 0.75
   - type: ExplosionResistance
     damageCoefficient: 0.5
   - type: StaminaDamageResistance
@@ -25,19 +24,22 @@
         Caustic: 0.5
   - type: FireProtection
     reduction: 0.7
+  # LuaM-end
+  # LuaM: bonuses provided by modsuit modules
+  - type: Sprite
+    sprite: _Mono/Clothing/OuterClothing/Modsuits/ussp-varyag.rsi
 
 - type: entity
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateUSSPZastavnik
   name: Brust Zastavnika
-  description: An imposing armored shell designed to absorb punishment and maintain stability under pressure.
+  description: A bulky Zastavnik chestpiece with a removable plate carrier. # LuaM
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Mono/Clothing/OuterClothing/Modsuits/ussp-zastavnik.rsi
+  # LuaM-start
   - type: ClothingSpeedModifier
-    walkModifier: 0.65 # LuaM: 0.75 > 0.65, all suits are 0.1 slower
-    sprintModifier: 0.65 # LuaM: 0.75 > 0.65, all suits are 0.1 slower
+    walkModifier: 0.65
+    sprintModifier: 0.65
   - type: ExplosionResistance
     damageCoefficient: 0.3
   - type: StaminaDamageResistance
@@ -53,6 +55,9 @@
         Radiation: 0.35
   - type: FireProtection
     reduction: 0.5
+  # LuaM-end
+  - type: Sprite
+    sprite: _Mono/Clothing/OuterClothing/Modsuits/ussp-zastavnik.rsi
 
 - type: entity
   parent: [ ClothingModsuitChestplateBase, BaseFactionGearPDVT3 ]
@@ -61,18 +66,16 @@
   description: The chestpiece has some warning label on the inside about radiation leaks- and a note next to it 'Remove this label in the final product - Felix
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _LuaM/Clothing/OuterClothing/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
+  # LuaM-start
+  - type: ClothingSpeedModifier
+    walkModifier: 1
+    sprintModifier: 1
   - type: ExplosionResistance
     damageCoefficient: 0.45
   - type: StaminaDamageResistance
     coefficient: 0.4
   - type: FireProtection
     reduction: 0.6
-  - type: ClothingSpeedModifier
-    walkModifier: 1 # LuaM: 0.95 > 1.1 > 1, TSF and PDV suits are 10% slower
-    sprintModifier: 1 # LuaM: 0.95 > 1.1 > 1, TSF and PDV suits are 10% slower
-
   - type: Armor
     modifiers:
       coefficients:
@@ -83,6 +86,10 @@
         Radiation: 0.1 # LuaM: 0.2 > 0.1
         Caustic: 0.1 # LuaM: 0.3 > 0.1
         Shock: 0.5 # LuaM
+  # LuaM-end
+  - type: Sprite
+    sprite: _LuaM/Clothing/OuterClothing/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
+
 
 
 # Volta
@@ -91,23 +98,13 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateVolta
   name: Volta Modsuit Chestplate
-  description: Reinforced military modification of Sapper Modsuit, featuring better bullet resistance.
+  description: A military variant of the Sapper chestpiece with a mount for a plate carrier. # LuaM
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Mono/Clothing/OuterClothing/Modsuits/tsfmc-volta.rsi
+  # LuaM-start
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-  - type: SealableClothingVisuals
-    spriteLayer: sealed
-    clothingVisuals:
-      outerClothing:
-      - state: equipped-OUTERCLOTHING-sealed
-      outerClothing-vox:
-      - state: equipped-OUTERCLOTHING-sealed-vox
-      outerClothing-resomi:
-      - state: equipped-OUTERCLOTHING-sealed-resomi
+    walkModifier: 0.85
+    sprintModifier: 0.85
   - type: ExplosionResistance
     damageCoefficient: 0.2
   - type: Armor
@@ -123,6 +120,18 @@
     coefficient: 0.9
   - type: FireProtection
     reduction: 0.0
+  # LuaM-end
+  - type: Sprite
+    sprite: _Mono/Clothing/OuterClothing/Modsuits/tsfmc-volta.rsi
+  - type: SealableClothingVisuals
+    spriteLayer: sealed
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-sealed
+      outerClothing-vox:
+      - state: equipped-OUTERCLOTHING-sealed-vox
+      outerClothing-resomi:
+      - state: equipped-OUTERCLOTHING-sealed-resomi
 
 # Gallóglach
 
@@ -130,12 +139,24 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateMercenary
   name: mercenary modsuit chestplate
-  description: A well rounded modsuit that focuses on mobility with its Actuator Enhancement System allowing its wearer to leap across the battlefield for rapid redeployment.
+  description: A chestpiece with a single mount for either a plate carrier or a shield module. # LuaM
   categories: [ HideSpawnMenu ]
   components:
-  - type: ClothingSpeedModifier # LuaM: all suits are 0.1 slower, it had none (1.0) > 0.9
-    walkModifier: 0.9
-    sprintModifier: 0.9
+  # LuaM-start
+  - type: ExplosionResistance
+    damageCoefficient: 0.7 # Mono
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.55
+        Slash: 0.55
+        Piercing: 0.55
+        Heat: 0.6
+        Caustic: 0.45 # Mono
+        Radiation: 0.75 # Mono
+  - type: StaminaDamageResistance
+    coefficient: 0.7 # Mono
+  # LuaM-end
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Modsuits/mercenary.rsi
     layers:
@@ -152,16 +173,3 @@
       - state: equipped-OUTERCLOTHING-sealed-vox
       outerClothing-resomi:
       - state: equipped-OUTERCLOTHING-sealed-resomi
-  - type: ExplosionResistance
-    damageCoefficient: 0.7 # Mono
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.55
-        Slash: 0.55
-        Piercing: 0.55
-        Heat: 0.6
-        Caustic: 0.45 # Mono
-        Radiation: 0.75 # Mono
-  - type: StaminaDamageResistance
-    coefficient: 0.7 # Mono
