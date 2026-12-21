@@ -9,8 +9,10 @@
     <!-- LuaM: 850 > 900 for the hints line and the speed readout; mode buttons 44 > 30 high; MinSize 1000x885 so it can be shrunk -->
 
     <BoxContainer Orientation="Vertical" Margin="8 6 8 8">
+        <!-- LuaM: hull camera selector -->
+        <BoxContainer Name="CameraBar" Orientation="Horizontal" SeparationOverride="4" Margin="4 0 4 4" MinSize="0 28"/>
         <!-- Top row mode buttons -->
-        <PanelContainer StyleClasses="LuaMConsoleSection" HorizontalExpand="True">
+        <PanelContainer Name="ModePanel" StyleClasses="LuaMConsoleSection" HorizontalExpand="True">
             <BoxContainer Name="ModeButtons"
                           Orientation="Horizontal"
                           HorizontalAlignment="Stretch"
