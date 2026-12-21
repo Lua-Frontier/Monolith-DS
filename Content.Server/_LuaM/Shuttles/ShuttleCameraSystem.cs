@@ -7,6 +7,7 @@ using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Events;
 using Content.Shared._LuaM.Shuttles;
 using Content.Shared.Shuttles.Components;
+using Content.Shared.Movement.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
@@ -16,6 +17,7 @@ namespace Content.Server._LuaM.Shuttles;
 
 public sealed partial class ShuttleCameraSystem : EntitySystem
 {
+    [Dependency] private SharedContentEyeSystem _zoom = default!;
     [Dependency] private SharedEyeSystem _eyes = default!;
     [Dependency] private SharedTransformSystem _transforms = default!;
     [Dependency] private IGameTiming _clock = default!;
@@ -81,9 +83,9 @@ public sealed partial class ShuttleCameraSystem : EntitySystem
             feed.ReturnTo = eye.Target;
             var marker = Spawn("LuaMShuttleCamera", destination);
             feed.Camera = marker;
-            _eyes.SetPvsScale(marker, Math.Clamp(console.Comp.Zoom.X, 1f, 2f));
             // SetTarget owns the session's view subscription.
             _eyes.SetTarget(user, marker, eye);
+            _zoom.UpdatePvsScale(user);
         }
 
         feed.Vessel = vessel;
@@ -129,6 +131,8 @@ public sealed partial class ShuttleCameraSystem : EntitySystem
         {
             var restore = pilot.Comp.ReturnTo;
             _eyes.SetTarget(pilot.Owner, TerminatingOrDeleted(restore) ? null : restore, eye);
+            if (!TerminatingOrDeleted(pilot.Owner))
+                _zoom.UpdatePvsScale(pilot.Owner);
         }
 
         if (!TerminatingOrDeleted(marker))

@@ -37,7 +37,6 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
     public event Action<ShuttleCameraView>? CameraRequested;
 
     private Vector2 _expandedSize;
-    private ShuttleCameraView _lastView;
     private readonly Button _fold = new();
 
     private void SetCompact(bool compact)
@@ -82,13 +81,6 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         var view = _entManager.TryGetComponent<ShuttleCameraComponent>(_cameraPlayers.LocalEntity, out var camera)
             ? camera.View
             : ShuttleCameraView.Helm;
-        if (view != _lastView)
-        {
-            if (_lastView == ShuttleCameraView.Helm || view == ShuttleCameraView.Helm)
-                SetCompact(view != ShuttleCameraView.Helm);
-            _lastView = view;
-        }
-
         if (!_cameraButtons[view].Pressed)
             _cameraButtons[view].Pressed = true;
     }

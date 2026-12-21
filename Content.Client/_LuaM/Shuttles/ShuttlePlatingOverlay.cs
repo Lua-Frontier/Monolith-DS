@@ -19,12 +19,12 @@ public sealed partial class ShuttlePlatingOverlay : Overlay
 
     private readonly Texture _plate;
     private readonly List<Entity<MapGridComponent>> _visible = new();
-    private static readonly Color Steel = Color.FromHex("#8999AF");
+    private static readonly Color Steel = Color.FromHex("#83A2C0");
 
     public ShuttlePlatingOverlay()
     {
         IoCManager.InjectDependencies(this);
-        _plate = _assets.GetResource<TextureResource>("/Textures/Tiles/hull.png").Texture;
+        _plate = _assets.GetResource<TextureResource>("/Textures/Tiles/dark.png").Texture;
     }
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
@@ -55,7 +55,9 @@ public sealed partial class ShuttlePlatingOverlay : Overlay
                     continue;
 
                 var corner = (Vector2) cell.GridIndices * grid.Comp.TileSize;
-                handle.DrawTextureRect(_plate, new Box2(corner, corner + span), Steel);
+                // dark.png is a strip of four tile variants.
+                handle.DrawTextureRectRegion(_plate, new Box2(corner, corner + span), Steel,
+                    new UIBox2(0, 0, _plate.Height, _plate.Height));
             }
         }
 

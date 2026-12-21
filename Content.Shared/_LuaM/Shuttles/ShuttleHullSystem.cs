@@ -42,7 +42,14 @@ public sealed partial class ShuttleHullSystem : EntitySystem
             return;
 
         foreach (var change in args.Changes)
-            cells.Remove(change.GridIndices);
+        {
+            var tile = change.GridIndices;
+            cells.Remove(tile);
+            cells.Remove(tile + Vector2i.Up);
+            cells.Remove(tile + Vector2i.Down);
+            cells.Remove(tile + Vector2i.Left);
+            cells.Remove(tile + Vector2i.Right);
+        }
     }
 
     private void InvalidateAnchor(ref AnchorStateChangedEvent args)
@@ -69,16 +76,25 @@ public sealed partial class ShuttleHullSystem : EntitySystem
             _tiles[tile.Tile.TypeId] is ContentTileDefinition { MapAtmosphere: true })
             return false;
 
+        // Preserve the silhouette at the rim, but plate over partitions, airlocks
+        // and their wall-mounted devices inside the hull.
+        var structure = false;
         var anchored = _maps.GetAnchoredEntities(grid, grid.Comp, index);
         while (anchored.MoveNext(out var uid))
         {
-            if (HasComp<DoorComponent>(uid) || HasComp<GunComponent>(uid) || HasComp(uid, _thruster) ||
-                TryComp<PhysicsComponent>(uid, out var body) && body.Hard &&
-                (body.CollisionLayer & (int) CollisionGroup.Impassable) != 0)
+            if (HasComp<GunComponent>(uid) || HasComp(uid, _thruster))
                 return false;
+
+            structure |= HasComp<DoorComponent>(uid) ||
+                         TryComp<PhysicsComponent>(uid, out var body) && body.Hard &&
+                         (body.CollisionLayer & (int) CollisionGroup.Impassable) != 0;
         }
 
-        return true;
+        return !structure || Solid(index + Vector2i.Up) && Solid(index + Vector2i.Down) &&
+               Solid(index + Vector2i.Left) && Solid(index + Vector2i.Right);
+
+        bool Solid(Vector2i at) => _maps.TryGetTileRef(grid, grid.Comp, at, out var other) &&
+            !other.Tile.IsEmpty && _tiles[other.Tile.TypeId] is not ContentTileDefinition { MapAtmosphere: true };
     }
 
     public bool Covered(EntityUid target, MapCoordinates position)

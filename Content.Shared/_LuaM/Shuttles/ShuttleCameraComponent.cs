@@ -29,6 +29,7 @@ public sealed class ShuttleCameraSetMessage(ShuttleCameraView selected) : BoundU
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class ShuttleCameraComponent : Component
 {
+    public const float MaxZoom = 4f;
     public override bool SendOnlyToOwner => true;
 
     [AutoNetworkedField] public EntityUid? Camera;

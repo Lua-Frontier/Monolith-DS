@@ -3,6 +3,9 @@
  * Copyright (c) 2026 Monolith-DS Contributors
  * See AGPLv3.txt for details.
  */
+using System.Numerics;
+using Content.Shared.Movement.Components;
+using Content.Shared.Movement.Systems;
 using Content.Server._LuaM.Shuttles;
 using Content.Server.Examine;
 using Content.Server.Shuttles.Components;
@@ -55,6 +58,12 @@ public sealed class ShuttleCameraTest
             Assert.That(pose.LocalPosition.Y, Is.EqualTo(25.5f));
             Assert.That(examine.CanExamine(user, target), Is.True);
 
+            var zoom = server.System<SharedContentEyeSystem>();
+            zoom.SetZoom(user, new Vector2(0.75f));
+            Assert.That(entities.GetComponent<ContentEyeComponent>(user).TargetZoom.X, Is.EqualTo(0.75f));
+            zoom.SetZoom(user, new Vector2(9));
+            Assert.That(entities.GetComponent<ContentEyeComponent>(user).TargetZoom.X, Is.EqualTo(4f));
+            Assert.That(entities.GetComponent<EyeComponent>(marker).PvsScale, Is.EqualTo(4f));
             Select(ShuttleCameraView.Rear);
             Assert.That(examine.CanExamine(user, target), Is.False);
             Select(ShuttleCameraView.Left);
@@ -67,11 +76,22 @@ public sealed class ShuttleCameraTest
             Assert.That(examine.CanExamine(user, target), Is.False);
             var drive = entities.SpawnEntity("Thruster", new EntityCoordinates(map.Grid, 0.5f, 20.5f));
             Assert.That(examine.CanExamine(user, drive), Is.True);
+            var hull = server.System<ShuttleHullSystem>();
+            var cell = new Vector2i(0, 15);
+            entities.SpawnEntity("WallSolid", new EntityCoordinates(map.Grid, 0.5f, 15.5f));
+            Assert.That(hull.CachedPlate(map.Grid, cell), Is.False);
+            maps.SetTile(map.Grid, map.Grid.Comp, new Vector2i(-1, 15), map.Tile.Tile);
+            maps.SetTile(map.Grid, map.Grid.Comp, new Vector2i(1, 15), map.Tile.Tile);
+            Assert.That(hull.CachedPlate(map.Grid, cell), Is.True);
+            Assert.That(hull.CachedPlate(map.Grid, new Vector2i(0, 20)), Is.False);
             Select(ShuttleCameraView.Helm);
+            Assert.That(eye.PvsScale, Is.EqualTo(4f));
             Assert.That(eye.Target, Is.EqualTo(old));
             Assert.That(entities.HasComponent<ShuttleCameraComponent>(user), Is.False);
             Select(ShuttleCameraView.Left);
             entities.RemoveComponent<PilotComponent>(user);
+            zoom.SetZoom(user, new Vector2(4));
+            Assert.That(entities.GetComponent<ContentEyeComponent>(user).TargetZoom.X, Is.LessThan(4f));
             Assert.That(eye.Target, Is.EqualTo(old));
         });
         await server.WaitRunTicks(2);
