@@ -43,8 +43,9 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
     // LuaM-start
     [Dependency] private IServerConsoleHost _console = default!;
+    [Dependency] private IAdminManager _admins = default!;
     private readonly HashSet<NetUserId> _pendingRaidBans = new();
-    private const string RaidBanReason = "П.0 Набег";
+    internal const string RaidBanReason = "-П.0 Набег-Рейд. Обжалование в дискорде https://discord.gg/7xheNEwJT9";
     // LuaM-end
 
     private ISawmill _sawmill = default!;
@@ -173,7 +174,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         if (!IsExplainSpam(text))
             return true;
 
-        if (sender.Channel.IsConnected)
+        if (sender.Channel.IsConnected && !_admins.IsAdmin(sender, includeDeAdmin: true))
             BanForConsoleRaid(sender);
         return false;
     }
@@ -185,6 +186,11 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
         try
         {
             _sawmill.Warning($"Rejected repeated explain command from {id}.");
+            // Admin data may still be loading when the first command arrives.
+            var admin = await _db.GetAdminDataForAsync(id);
+            if (admin is { Suspended: false } || _admins.IsAdmin(sender, includeDeAdmin: true))
+                return;
+
             await CreateServerBanAsync(id, sender.Name, null, null, null, null, NoteSeverity.High, RaidBanReason);
         }
         catch (Exception e)

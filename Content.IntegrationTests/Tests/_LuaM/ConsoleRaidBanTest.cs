@@ -1,4 +1,6 @@
 using System.Linq;
+using Content.Shared.CCVar;
+using Robust.Shared.Configuration;
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
 using Robust.Server.Player;
@@ -23,9 +25,17 @@ public sealed class ConsoleRaidBanTest
         Assert.That(BanManager.IsExplainSpam("explain entities"), Is.False);
     }
 
-    [Test]
-    public async Task RemoteSubmissionBansOnlySenderBeforeLengthCheck()
+    public enum Access { Player, Host, DeAdmin, DatabaseOnly, Suspended }
+
+    [TestCase(Access.Player, false)]
+    [TestCase(Access.Host, true)]
+    [TestCase(Access.DeAdmin, true)]
+    [TestCase(Access.DatabaseOnly, true)]
+    [TestCase(Access.Suspended, false)]
+    public async Task RemoteSubmissionBansOnlyNonAdmins(Access access, bool exempt)
     {
+        var staff = access is Access.Host or Access.DeAdmin;
+        var deAdmin = access == Access.DeAdmin;
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
         var (server, client) = pair;
         var players = server.ResolveDependency<IPlayerManager>();
@@ -33,18 +43,50 @@ public sealed class ConsoleRaidBanTest
         var console = client.ResolveDependency<IConsoleHost>();
         var net = client.ResolveDependency<IClientNetManager>();
         var sender = players.Sessions.Single();
+        var admins = server.ResolveDependency<IAdminManager>();
+        await server.WaitPost(() =>
+        {
+            server.ResolveDependency<IConfigurationManager>().SetCVar(CCVars.ConsoleLoginLocal, false);
+            if (staff)
+                admins.PromoteHost(sender);
+            else
+                admins.ReloadAdmin(sender);
+        });
+        await pair.RunTicksSync(5);
+        if (deAdmin)
+            await server.WaitPost(() => admins.DeAdmin(sender));
+        Assert.That(admins.IsAdmin(sender, includeDeAdmin: true), Is.EqualTo(staff));
+        Assert.That(admins.IsAdmin(sender), Is.EqualTo(staff && !deAdmin));
         var userId = sender.UserId;
+        // Leave the session cache empty to cover commands arriving before admin data loads.
+        if (access is Access.DatabaseOnly or Access.Suspended)
+        {
+            await database.AddAdminAsync(new Content.Server.Database.Admin
+            {
+                UserId = userId.UserId,
+                Suspended = access == Access.Suspended,
+                Flags = new(),
+            });
+        }
+
         var address = sender.Channel.RemoteEndPoint.Address;
         var text = string.Join(' ', Enumerable.Repeat("explain", 10)).PadRight(4097);
         await client.WaitPost(() => console.RemoteExecuteCommand(null, text));
         await pair.RunTicksSync(10);
 
-        Assert.That(net.IsConnected, Is.False);
+        Assert.That(net.IsConnected, Is.EqualTo(exempt));
         var bans = await database.GetServerBansAsync(null, userId, null, null, includeUnbanned: false);
+        if (exempt)
+        {
+            Assert.That(bans, Is.Empty);
+            await pair.CleanReturnAsync();
+            return;
+        }
+
         Assert.That(bans, Has.Count.EqualTo(1));
         var ban = bans.Single();
         Assert.That(ban.UserId, Is.EqualTo(userId));
-        Assert.That(ban.Reason, Is.EqualTo("П.0 Набег"));
+        Assert.That(ban.Reason, Is.EqualTo(BanManager.RaidBanReason));
         Assert.That(ban.ExpirationTime, Is.Null);
         Assert.That(ban.BanningAdmin, Is.Null);
         Assert.That(ban.Address, Is.Null);
