@@ -94,6 +94,7 @@
         name: luam-boombox-slot
         swap: true
         ejectOnBreak: true
+        playSoundOnUser: true # LuaM
         whitelist:
           components:
           - BoomboxChip

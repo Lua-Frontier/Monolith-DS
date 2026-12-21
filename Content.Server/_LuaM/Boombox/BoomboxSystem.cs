@@ -14,6 +14,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility; // LuaM
 
 namespace Content.Server._LuaM.Boombox;
 
@@ -47,12 +48,13 @@ public sealed partial class BoomboxSystem : EntitySystem
     private void OnRadioVerbs(Entity<VehicleRadioComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         var user = args.User;
-        if (!args.CanAccess || !args.CanInteract || !_radio.CanAccess(ent, user))
+        if (!args.CanAccess || !args.CanInteract || !_radio.IsInside(ent, user)) // LuaM
             return;
 
         args.Verbs.Add(new Verb
         {
             Text = Loc.GetString("luam-vehicle-radio-title"),
+            Icon = new SpriteSpecifier.Texture(new("/Textures/_LuaM/Interface/VerbIcons/radio.png")), // LuaM
             Act = () => _ui.TryOpenUi(ent.Owner, BoomboxUiKey.Key, user),
         });
     }
@@ -117,7 +119,7 @@ public sealed partial class BoomboxSystem : EntitySystem
         var box = ent.Comp;
         var now = _timing.CurTime;
         if (args.Revision != box.Revision || box.Chip == null ||
-            HasComp<VehicleRadioComponent>(ent) && !_radio.CanAccess(ent, args.Actor))
+            HasComp<VehicleRadioComponent>(ent) && !_radio.IsInside(ent, args.Actor)) // LuaM
             return;
 
         if (args.Action == BoomboxAction.Eject)
@@ -130,6 +132,11 @@ public sealed partial class BoomboxSystem : EntitySystem
         if (box.Tracks.Count == 0)
             return;
 
+        // LuaM-start: reject stale selections before consuming the shared cooldown.
+        if (args.Action == BoomboxAction.Select && (args.Value < 0 || args.Value >= box.Tracks.Count))
+            return;
+        // LuaM-end
+
         // Throttle new streams without delaying stop, pause or eject.
         if (args.Action == BoomboxAction.Select || (args.Action == BoomboxAction.PlayPause && box.Stream == null))
         {
@@ -141,8 +148,6 @@ public sealed partial class BoomboxSystem : EntitySystem
         switch (args.Action)
         {
             case BoomboxAction.Select:
-                if (args.Value < 0 || args.Value >= box.Tracks.Count)
-                    return;
                 box.Index = args.Value;
                 Play(ent);
                 break;
@@ -167,10 +172,16 @@ public sealed partial class BoomboxSystem : EntitySystem
                 };
                 break;
             case BoomboxAction.Volume:
-                box.Volume = Math.Clamp(args.Value, 0, 100);
+                // LuaM-start
+                var volume = Math.Clamp(args.Value, 0, 100);
+                if (volume == box.Volume)
+                    return;
+                box.Volume = volume;
+                // LuaM-end
                 break;
             case BoomboxAction.Seek:
-                if (box.Stream == null || args.Value < 0 || args.Value >= box.Duration.TotalSeconds)
+                if (box.Stream == null || args.TrackIndex != box.Index || // LuaM
+                    args.Value < 0 || args.Value >= box.Duration.TotalSeconds)
                     return;
                 var position = TimeSpan.FromSeconds(args.Value);
                 box.Start = box.Paused ? position : now - position;
@@ -204,11 +215,20 @@ public sealed partial class BoomboxSystem : EntitySystem
         if (box.Duration <= TimeSpan.Zero)
             return;
 
+        // LuaM-start
+        box.Start = _timing.CurTime;
+        CreateStream(ent);
+    }
+
+    private void CreateStream(Entity<BoomboxComponent> ent)
+    {
+        var box = ent.Comp;
         var stream = Spawn(null, new EntityCoordinates(Anchor(ent.Owner), Vector2.Zero));
         box.Stream = stream;
-        box.Start = _timing.CurTime;
         var playback = AddComp<BoomboxPlaybackComponent>(stream);
-        playback.Path = track.Sound.Path.ToString();
+        playback.Path = box.Tracks[box.Index].Sound.Path.ToString();
+        playback.Paused = box.Paused;
+        // LuaM-end
         playback.Start = box.Start;
         playback.Duration = box.Duration;
         playback.Volume = box.Volume;
@@ -277,8 +297,10 @@ public sealed partial class BoomboxSystem : EntitySystem
             box.NextAnchorCheck = now + TimeSpan.FromMilliseconds(150);
             if (!TryComp(stream, out TransformComponent? transform) || TerminatingOrDeleted(stream))
             {
-                Stop(box);
-                Refresh((uid, box));
+                // LuaM-start: the previous carrier may have been deleted just after dropping the box.
+                if (!TerminatingOrDeleted(uid))
+                    CreateStream((uid, box));
+                // LuaM-end
                 continue;
             }
 

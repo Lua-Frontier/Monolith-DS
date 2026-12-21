@@ -74,6 +74,9 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
             return false;
         }
 
+        if (!PlanetCVars.SurfaceEnabled(_cfg, surface)) // LuaM: also gate adoption after a switch change
+            return false;
+
         if (planet.Comp.Network is { } already && TryGetEntity(already, out _))
         {
             Log.Warning($"Sector body {ToPrettyString(planet.Owner)} already has a planet network.");
@@ -95,7 +98,10 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
 
         network = built;
         planet.Comp.Network = GetNetEntity(built);
-        planet.Comp.OrbitMap = GetNetEntity(Comp<WGPlanetNetworkComponent>(built).OrbitMap);
+        // LuaM-start: the orbit also receives drifting hulls through the gravity well.
+        var stack = Comp<WGPlanetNetworkComponent>(built);
+        planet.Comp.OrbitMap = stack.GenerationState == WGPlanetGenerationState.Ready ? GetNetEntity(stack.OrbitMap) : null;
+        // LuaM-end
         Dirty(planet);
         return true;
     }
@@ -104,25 +110,44 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
     public EntityUid? BuildNetwork(WGPlanetSurfacePrototype surface, Vector2 centre, string displayName, EntityUid? planetEntity)
     {
         // LuaM-start
-        if (!_cfg.GetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.PlanetNetworks) && !_cfg.GetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.PlanetVerda))
+        // Standalone tools can explicitly build unlisted worlds such as Carcinoma.
+        var enabled = surface.LuaMSwitch == LuaMPlanetSwitch.None
+            ? PlanetCVars.NetworksEnabled(_cfg)
+            : PlanetCVars.SurfaceEnabled(_cfg, surface);
+        if (!enabled)
         {
-            Log.Warning($"Refused to build a planet network for \"{surface.ID}\": luam.planet_networks and luam.planet_verda are off.");
+            Log.Warning($"Refused to build a planet network for \"{surface.ID}\": surface or luam.zlevels_grid_networks is off.");
             return null;
         }
         // LuaM-end
 
-        // LuaM-start: планеты держатся на механиках #4690 (трение, стены рельефа)
-        if (!_cfg.GetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelsGridNetworks))
+        // LuaM-start: synchronous setup also runs for streamed worlds that have no preload queue.
+        var layers = new List<EntityUid>();
+        var lower = new List<EntityUid>();
+        EntityUid? network = null;
+        try
         {
-            Log.Warning($"Refused to build a planet network for \"{surface.ID}\": luam.zlevels_grid_networks is off.");
+            return BuildLayers(surface, centre, displayName, planetEntity, layers, lower, ref network);
+        }
+        catch (Exception error)
+        {
+            if (TryComp<WGPlanetNetworkComponent>(network, out var failed))
+                failed.GenerationState = WGPlanetGenerationState.Failed;
+
+            UnwindBuild(network, layers, lower);
+            Log.Error($"Failed to build planet surface {surface.ID}. {error}");
             return null;
         }
-        // LuaM-end
+    }
 
-        var groundProto = _proto.Index(surface.Ground);
+    private EntityUid? BuildLayers(WGPlanetSurfacePrototype surface, Vector2 centre, string displayName,
+        EntityUid? planetEntity, List<EntityUid> layers, List<EntityUid> lower, ref EntityUid? pendingNetwork)
+    {
+        // LuaM-end
 
         // Every map stays uninitialised until InitializeZNetwork, so the network registry lands on all of them at once.
         var ground = _planet.SpawnPlanet(surface.Ground, runMapInit: false);
+        layers.Add(ground); // LuaM
 
         // Set the seed before any chunk loads; EnsurePlanet otherwise rolls a random one.
         if (surface.Seed is { } biomeSeed && TryComp<BiomeComponent>(ground, out var groundBiome))
@@ -149,8 +174,6 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
             _biome.ReserveTiles(ground, aabb.Enlarged(0.2f), _reservedTiles);
         }
 
-        var layers = new List<EntityUid> { ground };
-
         for (var i = 0; i < surface.AirLayers; i++)
         {
             layers.Add(_map.CreateMap(out _, runMapInit: false));
@@ -166,14 +189,13 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
         var orbit = _map.CreateMap(out _, runMapInit: false);
         layers.Add(orbit);
 
-        var lower = new List<EntityUid>();
         var lowerEv = new WGPlanetLowerLayersEvent(ground, surface, centre, lower);
         RaiseLocalEvent(ref lowerEv);
 
         var network = _zLevels.CreateMapNetwork(surface.NetworkComponents);
+        pendingNetwork = network.Owner; // LuaM
         _meta.SetEntityName(network, Loc.GetString("wg-planet-network-name", ("planet", displayName)));
 
-        // One depth per call from 0 upward; the network's sorted cache needs contiguous depths starting at 0.
         for (var depth = 0; depth < layers.Count; depth++)
         {
             if (_zLevels.TryAddMapsIntoNetwork(network, new Dictionary<EntityUid, int> { { layers[depth], depth } }))
@@ -184,7 +206,6 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
             return null;
         }
 
-        // Below ground only once depth 0 exists: QuickApiCache indexes past its list if -1 arrives before 0.
         for (var i = 0; i < lower.Count; i++)
         {
             var depth = -(i + 1);
@@ -308,9 +329,12 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
     }
 
     /// <summary>Deletes a half-built network and every map spawned for it.</summary>
-    private void UnwindBuild(EntityUid network, List<EntityUid> layers, List<EntityUid> lower)
+    private void UnwindBuild(EntityUid? network, List<EntityUid> layers, List<EntityUid> lower)
     {
-        _zLevels.DeleteMapNetwork(network);
+        // LuaM-start
+        if (network is { } uid && !TerminatingOrDeleted(uid))
+            _zLevels.DeleteMapNetwork(uid);
+        // LuaM-end
 
         foreach (var layer in layers.Concat(lower))
         {

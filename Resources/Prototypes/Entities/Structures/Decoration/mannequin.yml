@@ -21,7 +21,7 @@
     - map: [ "neck" ]
     - map: [ "back" ]
     - map: [ "mask" ]
-    - map: [ "earring" ] # LuaM
+    - map: [ "watches" ] # LuaM
     - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
   - type: Rotatable

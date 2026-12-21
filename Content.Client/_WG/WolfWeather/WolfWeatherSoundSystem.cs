@@ -25,6 +25,7 @@ public sealed partial class WolfWeatherSoundSystem : EntitySystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private WolfWeatherSystem _wolfWeather = default!;
     [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private Content.Client._LuaM.Audio.SpatialAudioSystem _spatial = default!; // LuaM
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery = default!;
     [Dependency] private EntityQuery<RoofComponent> _roofQuery = default!;
@@ -105,7 +106,7 @@ public sealed partial class WolfWeatherSoundSystem : EntitySystem
 
             var audioParams = sound.Params.WithVolume(sound.Params.Volume + _indoor * lightning.IndoorVolume);
             if (_audio.PlayGlobal(sound, Filter.Local(), false, audioParams) is { } played)
-                played.Component.Occlusion = _indoor * lightning.IndoorOcclusion;
+                played.Component.Occlusion = MathF.Max(_indoor * lightning.IndoorOcclusion, _spatial.CabinOcclusion); // LuaM
         }
     }
 
@@ -238,7 +239,7 @@ public sealed partial class WolfWeatherSoundSystem : EntitySystem
             return;
 
         _audio.SetGain(loop.Stream, loop.Strength * volume * _ambienceGain * _indoorVolume, audio);
-        audio.Occlusion = _indoorMuffle;
+        audio.Occlusion = MathF.Max(_indoorMuffle, _spatial.CabinOcclusion); // LuaM
     }
 
     private float FindIndoor(TransformComponent xform, WolfWeatherSettingsPrototype weather)

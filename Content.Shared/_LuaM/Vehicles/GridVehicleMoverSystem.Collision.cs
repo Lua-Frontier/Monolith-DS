@@ -12,20 +12,21 @@ using Content.Shared.Damage.Components;
 using Content.Shared._Goobstation.ChronoLegionnaire.Components;
 using Content.Shared.Doors.Components;
 using Content.Shared.Doors.Systems;
-using Content.Shared.Interaction;
 using Content.Shared.Item;
 using Content.Shared.Mobs.Components;
-using Content.Shared.Physics;
 using Content.Shared.Stunnable;
 using Content.Shared.Tag;
 using Content.Shared.Throwing;
 using Content.Shared.Tiles;
+using Robust.Shared.Audio; // LuaM
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Components;
+using Robust.Shared.Physics.Dynamics;
+using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using PhysicsTransform = Robust.Shared.Physics.Transform;
 
@@ -34,9 +35,9 @@ namespace Content.Shared._LuaM.Vehicles;
 public sealed partial class GridVehicleMoverSystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private VehicleSeatsSystem _vehicleSeats = default!; // LuaM
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedDoorSystem _door = default!;
-    [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedStunSystem _stun = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
@@ -54,10 +55,10 @@ public sealed partial class GridVehicleMoverSystem
     private const float MinImpactVelocity = 0.05f;
     private const float MinImpactSpinDegrees = 0.5f;
     private const float MobPushDistance = 0.6f;
-    private const float MobPushClearance = 0.35f;
 
     private readonly List<(EntityUid Target, VehicleSmashRulePrototype Rule)> _smashes = new();
     private readonly List<EntityUid> _mobs = new();
+    private readonly ChainShape _mobPushPath = new() { Vertices = new Vector2[3] }; // LuaM — один сегмент с радиусом тела
     private readonly List<Entity<VehicleCrushableComponent>> _crushables = new();
 
     // -- То, что не меняется между пробами одного тика: считается один раз, а не на каждую пробу
@@ -184,7 +185,8 @@ public sealed partial class GridVehicleMoverSystem
             if (!protectedGrid && TryComp<VehicleCrushableComponent>(other, out var crushable))
             {
                 // Crush удаляет цель напрямую, минуя события отмены урона.
-                if (MathF.Abs(mover.CurrentSpeed) >= crushable.MinSpeed * mover.CrushMinSpeedScale &&
+                if (mover.WeightClass >= crushable.MinDestroyWeightClass && // LuaM
+                    MathF.Abs(mover.CurrentSpeed) >= crushable.MinSpeed * mover.CrushMinSpeedScale &&
                     !HasComp<GodmodeComponent>(other) && !HasComp<InsideStasisComponent>(other))
                 {
                     _crushables.Add((other, crushable));
@@ -197,9 +199,9 @@ public sealed partial class GridVehicleMoverSystem
                 continue;
             }
 
-            // При одновременном контакте с машиной и стеной приоритет у стены.
+            // Стена важнее машины, при равном приоритете порядок HashSet не должен выбирать цель удара.
             multiple |= blocker != null;
-            if (blocker == null || HasComp<GridVehicleMoverComponent>(blocker) && !HasComp<GridVehicleMoverComponent>(other))
+            if (blocker == null || PreferBlocker(other, blocker.Value))
                 blocker = other;
         }
 
@@ -228,7 +230,7 @@ public sealed partial class GridVehicleMoverSystem
                 _crushables.Count == 0 && _mobs.Count == 0 && TryPush(uid, mover, obstacle, pushDelta))
                 return true;
 
-            Ram(uid, mover, obstacle);
+            Ram(uid, mover, obstacle, seats.Driver); // LuaM
             return false;
         }
 
@@ -238,15 +240,16 @@ public sealed partial class GridVehicleMoverSystem
         EntityUid? resisted = null;
         foreach (var (target, rule) in _smashes)
         {
-            if (!TrySmash(uid, mover, target, rule))
-                resisted ??= target;
+            if (!TrySmash(uid, mover, target, rule, seats.Driver) &&
+                (resisted == null || PreferBlocker(target, resisted.Value)))
+                resisted = target;
 
             canContinue &= mover.WeightClass >= rule.MinContinueWeightClass;
         }
 
         if (resisted is { } intact)
         {
-            Ram(uid, mover, intact, damageObstacle: false);
+            Ram(uid, mover, intact, seats.Driver, damageObstacle: false); // LuaM
             return false;
         }
 
@@ -254,7 +257,7 @@ public sealed partial class GridVehicleMoverSystem
             return false;
 
         foreach (var target in _crushables)
-            Crush(uid, mover, target);
+            Crush(uid, mover, target, seats.Driver);
 
         // Все пешеходы в одной пробе получают удар на одной входной скорости.
         var contactSpeed = mover.CurrentSpeed;
@@ -339,6 +342,16 @@ public sealed partial class GridVehicleMoverSystem
         return false;
     }
 
+    // LuaM-start
+    private bool PreferBlocker(EntityUid candidate, EntityUid current)
+    {
+        var vehicle = HasComp<GridVehicleMoverComponent>(candidate);
+        return vehicle != HasComp<GridVehicleMoverComponent>(current)
+            ? !vehicle
+            : GetNetEntity(candidate).Id < GetNetEntity(current).Id;
+    }
+    // LuaM-end
+
     private bool IsProtectedGrid(TransformComponent target)
         => target.GridUid is { } grid && TryComp<ProtectedGridComponent>(grid, out var protection) &&
            protection.PreventExplosions;
@@ -353,7 +366,7 @@ public sealed partial class GridVehicleMoverSystem
                  TryComp<FirelockComponent>(target, out var firelock) && firelock.Powered);
     }
 
-    private bool TrySmash(EntityUid uid, GridVehicleMoverComponent mover, EntityUid target, VehicleSmashRulePrototype rule)
+    private bool TrySmash(EntityUid uid, GridVehicleMoverComponent mover, EntityUid target, VehicleSmashRulePrototype rule, EntityUid? driver)
     {
         if (TerminatingOrDeleted(target) || EntityManager.IsQueuedForDeletion(target))
             return true;
@@ -365,7 +378,9 @@ public sealed partial class GridVehicleMoverSystem
 
         // Сначала общий расчёт урона, включая отмену через BeforeDamageChangedEvent.
         // Только успешный снос даёт право предсказать проезд и замедление.
-        var dealt = _damageable.TryChangeDamage(target, damage, true, origin: uid);
+        // LuaM-start
+        var dealt = DamageObstacle(uid, target, driver, damage, out var before);
+        // LuaM-end
         var removed = TerminatingOrDeleted(target) || EntityManager.IsQueuedForDeletion(target);
         if (!removed && (dealt == null || dealt.GetTotal() <= 0))
             return false;
@@ -380,6 +395,12 @@ public sealed partial class GridVehicleMoverSystem
 
         if (_net.IsClient)
         {
+            // LuaM-start
+            SoundSpecifier? material = null;
+            if (TryComp<DamageableComponent>(target, out var damaged))
+                _smashRules.TryGetDestruction(target, before, damaged.TotalDamage.Float(), out material);
+            PredictImpact(uid, target, coords, rule.SmashSound, material);
+            // LuaM-end
             if (!removed)
                 PredictedQueueDel(target);
 
@@ -393,10 +414,8 @@ public sealed partial class GridVehicleMoverSystem
             QueueDel(target);
         }
 
-        if (rule.SmashSound != null)
-            _audio.PlayPvs(rule.SmashSound, coords);
-
-        PlayCollisionSound(uid, target, coords); // LuaM
+        _audio.PlayPredicted(rule.SmashSound, coords, driver); // LuaM
+        PlayCollisionSound(uid, target, coords, driver); // LuaM
         return true;
     }
 
@@ -674,7 +693,7 @@ public sealed partial class GridVehicleMoverSystem
     }
 
     // -- Таран: строение получает урон по скорости, сама машина тоже, после чего она упирается и встаёт
-    private void Ram(EntityUid uid, GridVehicleMoverComponent mover, EntityUid target, bool damageObstacle = true)
+    private void Ram(EntityUid uid, GridVehicleMoverComponent mover, EntityUid target, EntityUid? driver, bool damageObstacle = true)
     {
         if (TryComp<GridVehicleMoverComponent>(target, out var struck))
         {
@@ -682,22 +701,42 @@ public sealed partial class GridVehicleMoverSystem
             return;
         }
 
-        var speed = MathF.Abs(mover.CurrentSpeed);
-        if (_net.IsClient || speed < mover.RamMinSpeed || !TryStartHit(mover, target))
+        // LuaM-start
+        var incomingSpeed = mover.CurrentSpeed; // Поломка корпуса обнуляет скорость до выброса экипажа.
+        var speed = MathF.Abs(incomingSpeed);
+        if (speed < mover.RamMinSpeed || !TryStartPredictedHit(uid, target))
             return;
 
         if (damageObstacle && !IsProtectedGrid(Transform(target)) &&
-            HasComp<DamageableComponent>(target) && !_tag.HasTag(target, SmashIgnoreTag))
+            HasComp<DamageableComponent>(target) && !_tag.HasTag(target, SmashIgnoreTag) &&
+            (!_net.IsClient || _smashRules.CanPredictDestruction(target)))
         {
             var damage = new DamageSpecifier();
             damage.DamageDict["Structural"] = speed * mover.RamStructureDamage * _hardpoints.GetStructureDamageMultiplier(uid);
-            _damageable.TryChangeDamage(target, damage, true, origin: uid);
+            var dealt = DamageObstacle(uid, target, driver, damage, out var before);
+
+            // Обычный удар всё равно останавливает машину. Убираем разрушенное
+            // препятствие до следующего шага, не дожидаясь сетевого удаления.
+            if (_net.IsClient && dealt != null && TryComp<DamageableComponent>(target, out var damaged) &&
+                _smashRules.TryGetDestruction(target, before, damaged.TotalDamage.Float(), out var material))
+            {
+                PredictImpact(uid, target, Transform(target).Coordinates, material: material);
+                PredictedQueueDel(target);
+                return;
+            }
         }
 
-        DamageHull(uid, speed * mover.RamHullDamage, target);
-        PlayCollisionSound(uid, target); // LuaM
+        if (_net.IsClient)
+        {
+            PredictImpact(uid, target);
+            return;
+        }
+        // LuaM-end
 
-        var crash = new VehicleCrashEvent(speed, _transform.GetWorldRotation(uid).ToWorldVec() * MathF.Sign(mover.CurrentSpeed));
+        DamageHull(uid, speed * mover.RamHullDamage, target);
+        PlayCollisionSound(uid, target, driver: driver); // LuaM
+
+        var crash = new VehicleCrashEvent(speed, _transform.GetWorldRotation(uid).ToWorldVec() * MathF.Sign(incomingSpeed)); // LuaM
         RaiseLocalEvent(uid, ref crash);
     }
 
@@ -710,13 +749,14 @@ public sealed partial class GridVehicleMoverSystem
             _container.EmptyContainer(container, true);
     }
 
-    private void Crush(EntityUid uid, GridVehicleMoverComponent mover, Entity<VehicleCrushableComponent> target)
+    private void Crush(EntityUid uid, GridVehicleMoverComponent mover, Entity<VehicleCrushableComponent> target, EntityUid? driver)
     {
         // Предсказываем и потерю скорости, и удаление. Иначе следующая проба упрётся
         // в тот же объект уже на скорости ниже порога тарана.
         mover.CurrentSpeed *= mover.CrushSpeedRetention ?? target.Comp.SpeedMultiplier;
         if (_net.IsClient)
         {
+            PredictImpact(uid, target.Owner, Transform(target).Coordinates, target.Comp.Sound); // LuaM
             PredictedQueueDel(target.Owner);
             return;
         }
@@ -724,13 +764,13 @@ public sealed partial class GridVehicleMoverSystem
         _ramStarts.Remove(uid);
         EmptyBeforeRemoval(target.Owner);
         var coords = Transform(target).Coordinates;
-        _audio.PlayPvs(target.Comp.Sound, coords);
+        _audio.PlayPredicted(target.Comp.Sound, coords, driver); // LuaM
         if ((target.Comp.RamDrop ?? target.Comp.Drop) is { } drop)
             Spawn(drop, coords);
 
         QueueDel(target);
         DamageHull(uid, target.Comp.HullDamage * mover.CrushHullDamageScale, target);
-        PlayCollisionSound(uid, target.Owner, coords); // LuaM
+        PlayCollisionSound(uid, target.Owner, coords, driver); // LuaM
     }
 
     private void HitMob(EntityUid uid, GridVehicleMoverComponent mover, EntityUid mob, float contactSpeed,
@@ -741,28 +781,24 @@ public sealed partial class GridVehicleMoverSystem
         var hit = speed >= mover.RamMinSpeed;
         if (hit)
         {
-            var contacts = EnsureComp<VehicleRamContactsComponent>(uid);
-            if (!TryStartCooldown(contacts.MobHits, GetNetEntity(mob), HitCooldown))
+            if (!TryStartPredictedHit(uid, mob)) // LuaM
                 return;
 
-            Dirty(uid, contacts);
             mover.CurrentSpeed *= mover.MobRamSpeedMultiplier;
         }
 
         if (_net.IsClient)
             return;
 
-        // -- Сбитого отодвигаем вбок, только если там свободно: иначе его вдавливало в стену или окно
-        var mobPos = _transform.GetWorldPosition(mob);
-        var right = hullRot.RotateVec(new Vector2(1f, 0f));
-        var side = Vector2.Dot(mobPos - hullPos, right) >= 0f ? 1f : -1f;
-        var map = Transform(mob).MapID;
-        var clearance = mobPos + right * side * (MobPushDistance + MobPushClearance);
-        if (_interaction.InRangeUnobstructed(new MapCoordinates(mobPos, map), new MapCoordinates(clearance, map),
-                0f, CollisionGroup.Impassable, e => e == mob || e == uid))
-        {
-            _transform.SetWorldPosition(mob, mobPos + right * side * MobPushDistance);
-        }
+        // LuaM-start
+        var xform = Transform(mob);
+        var pose = _physics.GetPhysicsTransform(mob, xform);
+        var right = hullRot.RotateVec(Vector2.UnitX);
+        var side = Vector2.Dot(pose.Position - hullPos, right) >= 0f ? 1f : -1f;
+        var push = right * side * MobPushDistance;
+        if (CanPushMob(uid, mob, xform.MapID, pose, push))
+            _transform.SetWorldPosition(mob, pose.Position + push);
+        // LuaM-end
 
         if (!hit)
             return;
@@ -786,6 +822,63 @@ public sealed partial class GridVehicleMoverSystem
     }
 
     // LuaM-start
+    private readonly struct MobPushCheck(EntityUid vehicle) : IFixtureQueryCallback<EntityUid>
+    {
+        public bool Invoke(ref EntityUid mob, in FixtureProxy other)
+            => other.Entity == mob || other.Entity == vehicle || !other.Body.CanCollide;
+    }
+
+    private bool CanPushMob(EntityUid vehicle, EntityUid mob, MapId map, PhysicsTransform pose, Vector2 push)
+    {
+        if (!_fixturesQuery.TryComp(mob, out var fixtures))
+            return false;
+
+        var check = new MobPushCheck(vehicle);
+        foreach (var fixture in fixtures.Fixtures.Values)
+        {
+            if (!fixture.Hard)
+                continue;
+
+            var query = new FixtureQueryArgs(new QueryFilter
+            {
+                MaskBits = fixture.CollisionMask,
+                LayerBits = fixture.CollisionLayer,
+            });
+
+            if (fixture.Shape is PhysShapeCircle circle)
+            {
+                // След круга при сдвиге — отрезок с радиусом, включая обе конечные точки.
+                _mobPushPath.Vertices[1] = push;
+                _mobPushPath.Radius = circle.Radius;
+                var origin = new PhysicsTransform(PhysicsTransform.Mul(pose, circle.Position), 0f);
+                if (!_lookup.ForEachFixtureIntersecting(map, _mobPushPath, origin, ref mob, check, query))
+                    return false;
+
+                continue;
+            }
+
+            // Для некруглых тел проверяем габариты каждой части на всём пути.
+            for (var i = 0; i < fixture.Shape.ChildCount; i++)
+            {
+                var bounds = fixture.Shape.ComputeAABB(pose, i);
+                if (!_lookup.ForEachFixtureIntersecting(map, bounds.Union(bounds.Translated(push)), ref mob, check, query))
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
+    private bool TryStartPredictedHit(EntityUid uid, EntityUid target)
+    {
+        var contacts = EnsureComp<VehicleRamContactsComponent>(uid);
+        if (!TryStartCooldown(contacts.Hits, GetNetEntity(target), HitCooldown))
+            return false;
+
+        Dirty(uid, contacts);
+        return true;
+    }
+
     private bool TryStartHit(GridVehicleMoverComponent mover, EntityUid target)
         => TryStartCooldown(mover.HitCooldowns, target, HitCooldown);
 
@@ -820,16 +913,89 @@ public sealed partial class GridVehicleMoverSystem
     }
 
     // LuaM-start
-    private void PlayCollisionSound(EntityUid uid, EntityUid target, EntityCoordinates? position = null)
+    private (EntityUid Vehicle, EntityUid Target, EntityUid? Driver, float Before) _activeSmash;
+
+    private DamageSpecifier? DamageObstacle(EntityUid vehicle, EntityUid target, EntityUid? driver,
+        DamageSpecifier damage, out float before)
     {
-        if (_net.IsClient || !TryComp<VehicleSoundComponent>(uid, out var sound) || sound.CollisionSound == null ||
+        // PlaySoundBehavior вызывается синхронно внутри TryChangeDamage.
+        before = CompOrNull<DamageableComponent>(target)?.TotalDamage.Float() ?? 0f;
+        var previous = _activeSmash;
+        _activeSmash = (vehicle, target, driver, before);
+        try
+        {
+            return _damageable.TryChangeDamage(target, damage, true, origin: vehicle);
+        }
+        finally
+        {
+            _activeSmash = previous;
+        }
+    }
+
+    public EntityUid? PredictedBreakDriver(EntityUid vehicle, EntityUid target, SoundSpecifier actual)
+    {
+        if (_activeSmash.Vehicle != vehicle || _activeSmash.Target != target || _activeSmash.Driver == null ||
+            !TryComp<DamageableComponent>(target, out var damage))
+            return null;
+
+        _smashRules.TryGetDestruction(target, _activeSmash.Before, damage.TotalDamage.Float(), out var predicted);
+        return (predicted, actual) switch
+        {
+            (SoundCollectionSpecifier a, SoundCollectionSpecifier b) when a.Collection == b.Collection => _activeSmash.Driver,
+            (SoundPathSpecifier a, SoundPathSpecifier b) when a.Path == b.Path => _activeSmash.Driver,
+            _ => null
+        };
+    }
+
+    private readonly Dictionary<(EntityUid Vehicle, EntityUid Target, bool Break), TimeSpan> _predictedImpacts = new();
+    private readonly List<(EntityUid Vehicle, EntityUid Target, EntityCoordinates? Coords,
+        SoundSpecifier? Smash, SoundSpecifier? Material)> _pendingImpacts = new();
+
+    private void PredictImpact(EntityUid vehicle, EntityUid target, EntityCoordinates? coords = null,
+        SoundSpecifier? smash = null, SoundSpecifier? material = null)
+    {
+        // При коррекции первый контакт иногда приходится на переигрываемый тик.
+        // В этот момент PlayPredicted ничего не воспроизводит. Дождёмся текущего тика.
+        if (TryStartCooldown(_predictedImpacts, (vehicle, target, coords != null), HitCooldown))
+            _pendingImpacts.Add((vehicle, target, coords, smash, material));
+    }
+
+    private void FlushPredictedImpacts()
+    {
+        if (_pendingImpacts.Count == 0 || !_timing.IsFirstTimePredicted)
+            return;
+
+        foreach (var (vehicle, target, coords, smash, material) in _pendingImpacts)
+        {
+            if (_player.LocalEntity is not { } driver ||
+                !TryComp<VehicleSeatsComponent>(vehicle, out var seats) || seats.Driver != driver)
+                continue;
+
+            if (coords is { } pos)
+            {
+                if (!pos.IsValid(EntityManager))
+                    continue;
+
+                _audio.PlayPredicted(material, pos, driver);
+                _audio.PlayPredicted(smash, pos, driver);
+            }
+
+            PlayCollisionSound(vehicle, target, coords, driver);
+        }
+
+        _pendingImpacts.Clear();
+    }
+
+    private void PlayCollisionSound(EntityUid uid, EntityUid target, EntityCoordinates? position = null, EntityUid? driver = null)
+    {
+        if (!TryComp<VehicleSoundComponent>(uid, out var sound) || sound.CollisionSound == null ||
             !TryStartCooldown(sound.CollisionSoundCooldowns, target, TimeSpan.FromSeconds(sound.CollisionSoundCooldown)))
             return;
 
-        if (position is { } coords)
-            _audio.PlayPvs(sound.CollisionSound, coords);
-        else
-            _audio.PlayPvs(sound.CollisionSound, uid);
+        var impact = position is { } coords
+            ? _audio.PlayPredicted(sound.CollisionSound, coords, driver)
+            : _audio.PlayPredicted(sound.CollisionSound, uid, driver);
+        _vehicleSeats.MarkCabinSound(uid, impact?.Entity);
     }
     // LuaM-end
 

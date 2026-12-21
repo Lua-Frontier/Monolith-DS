@@ -1252,7 +1252,7 @@ entities:
     - type: Transform
       pos: -36.5,51.5
       parent: 1
-- proto: MonoMaintenanceWeaponSpawner
+- proto: LuaMCrocusMaintenanceWeapons
   entities:
   - uid: 154
     components:
@@ -4503,7 +4503,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: -51.5,44.5
       parent: 1
-- proto: SpawnDungeonLootArmoryClutter
+- proto: LuaMCrocusArmoryClutter
   entities:
   - uid: 790
     components:

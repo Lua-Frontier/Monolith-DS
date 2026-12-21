@@ -4,6 +4,7 @@
 
 - type: boomboxPlaylist
   id: mmc
+  preserveOrder: true
   tracks:
   - name: "Aphex Twin - Xtal"
     sound: { path: /Audio/_LuaM/Boombox/mmc/aphex_twin_xtal.ogg }
@@ -31,3 +32,5 @@
     sound: { path: /Audio/_LuaM/Boombox/mmc/aphex_twin_delphium.ogg }
   - name: "Aphex Twin - Actium"
     sound: { path: /Audio/_LuaM/Boombox/mmc/aphex_twin_actium.ogg }
+  - name: "Aphex Twin - Flim"
+    sound: { path: /Audio/_LuaM/Boombox/mmc/aphex_twin_flim.ogg }

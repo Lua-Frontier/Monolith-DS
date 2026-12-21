@@ -5,6 +5,20 @@
  */
 
 using System.Numerics;
+// LuaM-start
+using System.Linq;
+using Content.Shared._LuaM.Boombox;
+using Content.Shared.Movement.Pulling.Components;
+using Content.Shared.Movement.Pulling.Systems;
+using Content.Shared.Pulling.Events;
+using Content.Shared.Storage;
+using Content.Shared.Throwing;
+using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Systems;
+using Robust.Shared.Utility;
+using Robust.Shared.Containers;
+using Robust.Shared.Prototypes;
+// LuaM-end
 using Content.Shared._LuaM.Buckle;
 using Content.Shared._LuaM.Vehicles.Components;
 using Content.Shared.ActionBlocker; // LuaM
@@ -15,6 +29,7 @@ using Content.Shared.Camera; // LuaM
 using Content.Shared.Examine;
 using Content.Shared.Strip;
 using Content.Shared.Strip.Components;
+using Content.Shared.Hands; // LuaM
 using Content.Shared.Hands.Components;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction; // LuaM
@@ -46,19 +61,25 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 {
     [Dependency] private ActionBlockerSystem _actionBlocker = default!; // LuaM
     [Dependency] private SharedActionsSystem _actions = default!;
+    [Dependency] private VehicleCrewProtectionSystem _protection = default!; // LuaM
+    [Dependency] private SharedGunSystem _guns = default!; // LuaM
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
+    [Dependency] private SharedContainerSystem _containers = default!; // LuaM
     [Dependency] private SharedContentEyeSystem _eye = default!;
     [Dependency] private VehicleEngineSystem _engine = default!;
+    [Dependency] private VehicleTurretSystem _turrets = default!; // LuaM
     [Dependency] private HardpointSystem _hardpoints = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!; // LuaM
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private INetManager _net = default!;
+    [Dependency] private PullingSystem _pulling = default!; // LuaM
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private EntityLookupSystem _lookup = default!; // LuaM
     [Dependency] private SharedMapSystem _maps = default!; // LuaM
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedUserInterfaceSystem _ui = default!; // LuaM
     [Dependency] private SharedVirtualItemSystem _virtualItem = default!;
 
     public override void Initialize()
@@ -71,10 +92,16 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         SubscribeLocalEvent<VehicleSeatsComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
         SubscribeLocalEvent<VehicleSeatsComponent, PreventCollideEvent>(OnVehiclePreventCollide);
         SubscribeLocalEvent<VehicleSeatsComponent, UnstrapAttemptEvent>(OnUnstrapAttempt);
+        SubscribeLocalEvent<VehicleSeatsComponent, BoundUserInterfaceMessageAttempt>(OnTrunkUiAttempt); // LuaM
         SubscribeLocalEvent<VehicleSeatsComponent, VehicleLockActionEvent>(OnLockAction);
         SubscribeLocalEvent<VehicleSeatsComponent, VehicleCursorSteeringActionEvent>(OnCursorSteering);
         SubscribeLocalEvent<VehicleWindowsComponent, VehicleWindowsActionEvent>(OnWindowsAction);
         SubscribeLocalEvent<VehicleWindowsComponent, GetVerbsEvent<Verb>>(OnWindowVerbs);
+        // LuaM-start
+        SubscribeLocalEvent<VehicleSeatsComponent, VehicleTurretControlActionEvent>(OnTurretControl);
+        SubscribeLocalEvent<VehicleTurretComponent, GetVerbsEvent<Verb>>(OnTurretVerbs);
+        SubscribeLocalEvent<VehicleOccupantComponent, VirtualItemDeletedEvent>(OnGripLost);
+        // LuaM-end
         SubscribeLocalEvent<VehicleSeatsComponent, ExaminedEvent>(OnSeatsExamined);
         SubscribeLocalEvent<VehicleSeatsComponent, HardpointsChangedEvent>(OnHardpointsChanged);
         SubscribeLocalEvent<VehicleOccupantComponent, GetVerbsEvent<AlternativeVerb>>(OnOccupantGetVerbs);
@@ -84,11 +111,23 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         SubscribeLocalEvent<VehicleOccupantComponent, PreventCollideEvent>(OnOccupantPreventCollide);
         SubscribeLocalEvent<VehicleOccupantComponent, StripAccessAttemptEvent>(OnStripAccess);
         SubscribeLocalEvent<VehicleOccupantComponent, BoundUserInterfaceCheckRangeEvent>(OnUiRange);
+        SubscribeLocalEvent<VehicleOccupantComponent, StartPullAttemptEvent>(OnStartPullAttempt); // LuaM
+        SubscribeLocalEvent<VehicleOccupantComponent, ThrowAttemptEvent>(OnThrowAttempt); // LuaM
         SubscribeLocalEvent<VehicleOccupantComponent, AttackAttemptEvent>(OnOccupantAttackAttempt);
         SubscribeLocalEvent<VehicleOccupantComponent, GetMeleeWeaponEvent>(OnOccupantGetMeleeWeapon);
     }
 
     // LuaM-start
+    // PullStartedMessage отстёгивает и того, кто начал тянуть.
+    private void OnStartPullAttempt(Entity<VehicleOccupantComponent> ent, ref StartPullAttemptEvent args)
+        => args.Cancel();
+
+    private void OnThrowAttempt(EntityUid uid, VehicleOccupantComponent occupant, ThrowAttemptEvent args)
+        => args.Cancel();
+
+    public bool CanReachItem(EntityUid user, EntityUid item)
+        => !TryComp<VehicleOccupantComponent>(user, out var rider) || _transform.ContainsEntity(rider.Vehicle, item);
+
     private void OnStripAccess(Entity<VehicleOccupantComponent> ent, ref StripAccessAttemptEvent args)
     {
         if (!IsAboard(ent.Comp.Vehicle, args.User))
@@ -135,7 +174,12 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
         args.Handled = true;
         ent.Comp.CursorSteering = !ent.Comp.CursorSteering;
-        ent.Comp.CursorHeading = null;
+        // LuaM-start
+        if (ent.Comp.CursorSteering)
+            EnsureComp<VehicleCursorInputComponent>(args.Performer);
+        else
+            RemComp<VehicleCursorInputComponent>(args.Performer);
+        // LuaM-end
         Dirty(ent);
         _actions.SetToggled(args.Action, ent.Comp.CursorSteering);
     }
@@ -149,13 +193,19 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     private void OnWindowVerbs(Entity<VehicleWindowsComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         var user = args.User;
-        if (!args.CanAccess || !args.CanInteract || !IsAboard(ent, user))
+        if (!args.CanAccess || !args.CanInteract || !IsAboard(ent, user) ||
+            !TryComp<VehicleOccupantComponent>(user, out var rider) || !ent.Comp.HasWindow(rider.Seat)) // LuaM
             return;
 
         var open = !ent.Comp.Open;
         args.Verbs.Add(new Verb
         {
             Text = Loc.GetString(open ? "luam-vehicle-windows-down" : "luam-vehicle-windows-up"),
+            // LuaM-start
+            Icon = new SpriteSpecifier.Texture(new(open
+                ? "/Textures/_LuaM/Interface/VerbIcons/window_down.png"
+                : "/Textures/_LuaM/Interface/VerbIcons/window_up.png")),
+            // LuaM-end
             Act = () => SetWindows(ent, user, open),
         });
     }
@@ -164,6 +214,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     {
         if (ent.Comp.Open == open || !IsAboard(ent, user) ||
             !TryComp<VehicleOccupantComponent>(user, out var rider) || rider.Vehicle != ent.Owner ||
+            !ent.Comp.HasWindow(rider.Seat) || // LuaM
             !_actionBlocker.CanConsciouslyPerformAction(user) || !TryComp<StrapComponent>(ent, out var strap))
             return false;
 
@@ -171,6 +222,10 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         Dirty(ent);
         foreach (var passenger in strap.BuckledEntities)
         {
+            // LuaM-start
+            if (!open)
+                InterruptPersonalGuns(passenger);
+            // LuaM-end
             foreach (var (action, comp) in _actions.GetActions(passenger))
             {
                 if (comp.Container == ent.Owner && comp is InstantActionComponent { Event: VehicleWindowsActionEvent })
@@ -181,6 +236,29 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         return true;
     }
 
+    // LuaM-start
+    internal void InterruptPersonalGuns(EntityUid user)
+    {
+        if (!TryComp<HandsComponent>(user, out var hands))
+            return;
+
+        foreach (var hand in hands.Hands.Values)
+        {
+            if (hand.HeldEntity is { } held && TryComp<GunComponent>(held, out var gun))
+                _guns.InterruptShooting(held, gun);
+        }
+    }
+
+    public bool CanAccessTrunk(EntityUid vehicle, EntityUid user)
+        => !TryComp<VehicleSeatsComponent>(vehicle, out var seats) || !seats.Locked || IsAboard(vehicle, user);
+
+    private void OnTrunkUiAttempt(EntityUid uid, VehicleSeatsComponent component, BoundUserInterfaceMessageAttempt args)
+    {
+        if (args.UiKey is StorageComponent.StorageUiKey.Key && !CanAccessTrunk(uid, args.Actor))
+            args.Cancel();
+    }
+    // LuaM-end
+
     private void OnLockAction(Entity<VehicleSeatsComponent> ent, ref VehicleLockActionEvent args)
     {
         if (args.Handled || !ent.Comp.Lockable || !IsCrew(ent.Comp, args.Performer))
@@ -190,15 +268,35 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         ent.Comp.Locked = !ent.Comp.Locked;
         Dirty(ent);
 
+        // LuaM-start
+        if (_net.IsServer && ent.Comp.Locked)
+        {
+            const StorageComponent.StorageUiKey key = StorageComponent.StorageUiKey.Key;
+            foreach (var actor in _ui.GetActors(ent.Owner, key).ToArray())
+            {
+                if (!IsAboard(ent, actor))
+                    _ui.CloseUi(ent.Owner, key, actor);
+            }
+        }
+        // LuaM-end
+
         if (ent.Comp.Driver is { } driver)
             SetLockToggled(ent, driver);
 
         if (ent.Comp.Gunner is { } gunner && gunner != ent.Comp.Driver)
             SetLockToggled(ent, gunner);
 
-        _audio.PlayPredicted(ent.Comp.Locked ? ent.Comp.LockSound : ent.Comp.UnlockSound, ent, args.Performer);
+        MarkCabinSound(ent, _audio.PlayPredicted(ent.Comp.Locked ? ent.Comp.LockSound : ent.Comp.UnlockSound, ent, args.Performer)?.Entity); // LuaM
         _popup.PopupClient(Loc.GetString(ent.Comp.Locked ? "luam-vehicle-doors-locked" : "luam-vehicle-doors-unlocked"), ent, args.Performer);
     }
+
+    // LuaM-start
+    public void MarkCabinSound(EntityUid vehicle, EntityUid? stream)
+    {
+        if (stream is { } uid && HasComp<VehicleCrewProtectionComponent>(vehicle))
+            EnsureComp<VehicleCabinSoundComponent>(uid).Vehicle = vehicle;
+    }
+    // LuaM-end
 
     private void SetLockToggled(Entity<VehicleSeatsComponent> ent, EntityUid crew)
     {
@@ -224,7 +322,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         if (ent.Comp.Gunner is { } gunner && gunner != ent.Comp.Driver && !TerminatingOrDeleted(gunner))
             SetLockToggled(ent, gunner);
 
-        _audio.PlayPvs(ent.Comp.UnlockSound, ent);
+        MarkCabinSound(ent, _audio.PlayPvs(ent.Comp.UnlockSound, ent)?.Entity); // LuaM
     }
 
     private bool IsAbleCrew(EntityUid? crew)
@@ -301,36 +399,140 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
             AddEjectVerb((ent.Comp.Vehicle, seats), args.User, ent, ref args);
     }
 
-    private bool ShouldBlockAllHands(Entity<VehicleSeatsComponent> ent, VehicleSeatRole role)
+    // LuaM-start
+    private void OnTurretControl(Entity<VehicleSeatsComponent> ent, ref VehicleTurretControlActionEvent args)
     {
-        return ent.Comp.BlockAllHands ||
-               (role == VehicleSeatRole.Gunner || role == VehicleSeatRole.Driver && ent.Comp.DriverIsGunner) &&
-               HasTurretWeapon(ent);
+        if (!args.Handled && TryComp<VehicleTurretComponent>(ent, out var turret))
+            args.Handled = SetTurretControl(ent, turret, args.Performer, !turret.Manned);
     }
 
-    // -- Сняли или поставили оружие при сидящем стрелке: руки освобождаются или занимаются сразу, а не после пересадки
+    private void OnTurretVerbs(Entity<VehicleTurretComponent> ent, ref GetVerbsEvent<Verb> args)
+    {
+        var user = args.User;
+        if (!args.CanAccess || !args.CanInteract || !TryComp<VehicleSeatsComponent>(ent, out var seats) ||
+            seats.Gunner != user || !IsAboard(ent, user) || !_turrets.TryGetSelectedWeapon(ent, ent.Comp, out _, out _))
+            return;
+
+        var take = !ent.Comp.Manned;
+        args.Verbs.Add(new Verb
+        {
+            Text = Loc.GetString(take ? "luam-vehicle-turret-take" : "luam-vehicle-turret-release"),
+            Icon = new SpriteSpecifier.Texture(new("/Textures/_LuaM/Interface/VerbIcons/turret.png")),
+            Act = () => SetTurretControl((ent.Owner, seats), ent.Comp, user, take),
+        });
+    }
+
+    private bool SetTurretControl(Entity<VehicleSeatsComponent> ent, VehicleTurretComponent turret, EntityUid user, bool take)
+    {
+        if (_net.IsClient || turret.Manned == take || ent.Comp.Gunner != user || !IsAboard(ent, user) ||
+            !_actionBlocker.CanConsciouslyPerformAction(user) ||
+            !TryComp<VehicleOccupantComponent>(user, out var occupant) || occupant.Vehicle != ent.Owner)
+            return false;
+
+        if (!take)
+        {
+            ReleaseTurret(ent, turret, user, occupant);
+            return true;
+        }
+
+        if (_hardpoints.GetSlotItem(ent, turret.TurretSlot) is not { } mount ||
+            !_turrets.TryGetSelectedWeapon(ent, turret, out var weapon, out _))
+            return false;
+
+        var required = ent.Comp.Driver == user ? 1 : 2;
+        if (!TryComp<HandsComponent>(user, out var hands) || hands.CountFreeHands() < required)
+        {
+            _popup.PopupEntity(Loc.GetString(required == 1 ? "luam-vehicle-turret-hand" : "luam-vehicle-turret-hands"), ent, user);
+            return false;
+        }
+
+        // Руль привязан к машине, рукоятки — к башне. При отпускании руль остаётся в руке.
+        for (var i = 0; i < required; i++)
+        {
+            if (!_virtualItem.TrySpawnVirtualItemInHand(mount, user, out var grip))
+            {
+                _virtualItem.DeleteInHandsMatching(user, mount);
+                return false;
+            }
+
+            EnsureComp<UnremoveableComponent>(grip.Value);
+        }
+
+        InterruptPersonalGuns(user);
+        turret.MannedTurret = mount;
+        turret.SelectedWeapon = Comp<HardpointItemComponent>(weapon.Value).Type;
+        _turrets.SetMode((ent.Owner, turret), VehicleTurretMode.Manual, weapon.Value);
+        occupant.HandsBlocked = true;
+        Dirty(user, occupant);
+        SyncTurretActions(ent, turret, user);
+        return true;
+    }
+
+    private void OnGripLost(EntityUid user, VehicleOccupantComponent occupant, VirtualItemDeletedEvent args)
+    {
+        if (_net.IsServer && TryComp<VehicleTurretComponent>(occupant.Vehicle, out var turret) &&
+            turret.MannedTurret == args.BlockingEntity && _turrets.IsManning(occupant.Vehicle, user))
+            ReleaseTurret(occupant.Vehicle, turret, user, occupant);
+    }
+
+    private void ReleaseTurret(EntityUid vehicle, VehicleTurretComponent turret, EntityUid user, VehicleOccupantComponent occupant)
+    {
+        if (turret.MannedTurret is not { } mount)
+            return;
+
+        // До удаления рукояток: каждая из них вызывает OnGripLost.
+        turret.MannedTurret = null;
+        _turrets.SetMode((vehicle, turret), VehicleTurretMode.Locked);
+        occupant.HandsBlocked = false;
+        Dirty(user, occupant);
+        _virtualItem.DeleteInHandsMatching(user, mount);
+        SyncTurretActions(vehicle, turret, user);
+    }
+
+    private void SyncTurretActions(EntityUid vehicle, VehicleTurretComponent turret, EntityUid user)
+    {
+        foreach (var (id, action) in _actions.GetActions(user))
+        {
+            if (action.Container != vehicle || action is not InstantActionComponent instant)
+                continue;
+
+            if (instant.Event is VehicleTurretControlActionEvent)
+            {
+                _actions.SetEnabled(id, _turrets.TryGetSelectedWeapon(vehicle, turret, out _, out _));
+                _actions.SetToggled(id, turret.Manned);
+            }
+            else if (instant.Event is VehicleSwitchWeaponActionEvent or VehicleSwitchShellActionEvent)
+                _actions.SetEnabled(id, turret.Manned);
+        }
+    }
+
     private void OnHardpointsChanged(Entity<VehicleSeatsComponent> ent, ref HardpointsChangedEvent args)
     {
-        if (_net.IsClient || ent.Comp.Gunner is not { } gunner || !TryComp<VehicleOccupantComponent>(gunner, out var occupant))
+        if (_net.IsClient || !TryComp<VehicleTurretComponent>(ent, out var turret))
             return;
 
-        var allHands = ShouldBlockAllHands(ent, occupant.Role);
-        if (allHands == occupant.HandsBlocked)
-            return;
-
-        _virtualItem.DeleteInHandsMatching(gunner, ent);
-        occupant.HandsBlocked = allHands;
-        Dirty(gunner, occupant);
-
-        if (allHands)
-            BlockHands(ent, gunner, CompOrNull<HandsComponent>(gunner)?.Count ?? 0);
-        else if (occupant.Role == VehicleSeatRole.Driver)
-            BlockHands(ent, gunner, 1);
+        // Не переключаем удерживаемый спуск с демонтированной пушки на гранатомёт.
+        if (turret.Tracking && (!_turrets.TryGetSelectedWeapon(ent, turret, out var weapon, out _) || weapon != turret.ActiveGun))
+        {
+            if (ent.Comp.Gunner is { } gunner && TryComp<VehicleOccupantComponent>(gunner, out var occupant))
+                ReleaseTurret(ent, turret, gunner, occupant);
+            else
+                _turrets.SetMode((ent.Owner, turret), VehicleTurretMode.Locked);
+        }
+        else if (!turret.Tracking && ent.Comp.Gunner is { } user)
+            SyncTurretActions(ent, turret, user);
     }
+    // LuaM-end
 
     private void OnStrapped(Entity<VehicleSeatsComponent> ent, ref StrappedEvent args)
     {
         var occupant = args.Buckle.Owner;
+        // LuaM-start: не тащить за машиной предмет, захваченный до посадки.
+        if (_net.IsServer && TryComp<PullerComponent>(occupant, out var puller) &&
+            puller.Pulling is { } target && TryComp<PullableComponent>(target, out var pullable))
+            _pulling.TryStopPull(target, pullable, occupant);
+        // LuaM-end
+
         var seat = _buckle.GetSlotIndex(ent, Transform(occupant).LocalPosition);
         Seat(ent, occupant, seat);
     }
@@ -421,14 +623,26 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     {
         Unseat(ent, args.Buckle.Owner);
         ReleaseLockIfNoCrew(ent);
+
+        // LuaM-start
+        if (_net.IsServer)
+        {
+            if (ent.Comp.Locked)
+                _ui.CloseUi(ent.Owner, StorageComponent.StorageUiKey.Key, args.Buckle.Owner);
+            if (HasComp<VehicleRadioComponent>(ent))
+                _ui.CloseUi(ent.Owner, BoomboxUiKey.Key, args.Buckle.Owner);
+        }
+        // LuaM-end
     }
 
     private void Seat(Entity<VehicleSeatsComponent> ent, EntityUid occupant, int seat)
     {
         var role = ent.Comp.RoleAt(seat);
 
-        // -- Без установленного оружия стрелок остаётся обычным пассажиром и стреляет из своего
-        var allHands = ShouldBlockAllHands(ent, role);
+        // LuaM-start
+        var gunner = role == VehicleSeatRole.Gunner || role == VehicleSeatRole.Driver && ent.Comp.DriverIsGunner;
+        var allHands = ent.Comp.BlockAllHands && !gunner;
+        // LuaM-end
 
         var comp = EnsureComp<VehicleOccupantComponent>(occupant);
         comp.Vehicle = ent;
@@ -436,6 +650,10 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         comp.Seat = seat;
         comp.HandsBlocked = allHands;
         Dirty(occupant, comp);
+        // LuaM-start
+        if (_protection.BlocksPersonalGun(comp))
+            InterruptPersonalGuns(occupant);
+        // LuaM-end
         _physics.RegenerateContacts(occupant);
         SetVehicleZoom(ent, occupant, comp);
 
@@ -456,8 +674,14 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
                 }
 
                 AddActions(ent, occupant, ent.Comp.DriverActions);
-                if (HasComp<GridVehicleMoverComponent>(ent))
-                    _actions.AddAction(occupant, ent.Comp.SteeringAction, ent);
+                // LuaM-start
+                if (TryComp<GridVehicleMoverComponent>(ent, out var mover))
+                {
+                    if (mover.SelectHeadingAtRest)
+                        EnsureComp<VehicleStartHeadingComponent>(occupant);
+                    _actions.SetToggled(GrantSeatAction(ent, occupant, ent.Comp.SteeringAction), ent.Comp.CursorSteering);
+                }
+                // LuaM-end
                 break;
             case VehicleSeatRole.Gunner:
                 ent.Comp.Gunner = occupant;
@@ -465,12 +689,22 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
                 break;
         }
 
-        if (TryComp<VehicleWindowsComponent>(ent, out var windows))
-            _actions.SetToggled(_actions.AddAction(occupant, windows.Action, ent), windows.Open);
+        // LuaM-start
+        if (gunner && TryComp<VehicleTurretComponent>(ent, out var turret))
+        {
+            if (_net.IsServer && turret.Mode == VehicleTurretMode.Automatic)
+                _turrets.SetMode((ent.Owner, turret), VehicleTurretMode.Locked);
+            GrantSeatAction(ent, occupant, "ActionLuaMVehicleTurretControl");
+            SyncTurretActions(ent, turret, occupant);
+        }
+        // LuaM-end
+
+        if (TryComp<VehicleWindowsComponent>(ent, out var windows) && windows.HasWindow(seat)) // LuaM
+            _actions.SetToggled(GrantSeatAction(ent, occupant, windows.Action), windows.Open); // LuaM
 
         if (ent.Comp.Lockable && role is VehicleSeatRole.Driver or VehicleSeatRole.Gunner)
         {
-            _actions.SetToggled(_actions.AddAction(occupant, ent.Comp.LockAction, ent), ent.Comp.Locked);
+            _actions.SetToggled(GrantSeatAction(ent, occupant, ent.Comp.LockAction), ent.Comp.Locked); // LuaM
         }
 
         Dirty(ent);
@@ -485,6 +719,11 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
             return;
 
         var role = comp.Role;
+        // LuaM-start
+        if (ent.Comp.Gunner == occupant && TryComp<VehicleTurretComponent>(ent, out var turret))
+            ReleaseTurret(ent, turret, occupant, comp);
+        // LuaM-end
+
         _actions.RemoveProvidedActions(occupant, ent);
         _virtualItem.DeleteInHandsMatching(occupant, ent);
 
@@ -492,7 +731,8 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         {
             ent.Comp.Driver = null;
             ent.Comp.CursorSteering = false;
-            ent.Comp.CursorHeading = null;
+            RemComp<VehicleCursorInputComponent>(occupant); // LuaM
+            RemComp<VehicleStartHeadingComponent>(occupant); // LuaM
         }
 
         if (ent.Comp.Gunner == occupant)
@@ -508,13 +748,6 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
         var ev = new VehicleSeatsChangedEvent(occupant, role, false);
         RaiseLocalEvent(ent, ref ev);
-    }
-
-    private bool HasTurretWeapon(EntityUid vehicle)
-    {
-        return HasComp<VehicleTurretComponent>(vehicle) &&
-               (_hardpoints.TryGetWeapon(vehicle, HardpointType.Cannon, out _, out _) ||
-                _hardpoints.TryGetWeapon(vehicle, HardpointType.Launcher, out _, out _));
     }
 
     // -- Предел зума поднимаем до машинного, иначе после ручного приближения отдалиться обратно уже нельзя
@@ -543,7 +776,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     }
     // LuaM-end
 
-    // -- Водитель держит руль одной рукой и второй может стрелять, у стрелка заняты обе; выбросить блокировку нельзя
+    // -- Водитель держит руль одной рукой; выбросить блокировку нельзя
     private void BlockHands(EntityUid vehicle, EntityUid occupant, int count)
     {
         for (var i = 0; i < count; i++)
@@ -555,13 +788,36 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         }
     }
 
-    private void AddActions(EntityUid vehicle, EntityUid user, List<Robust.Shared.Prototypes.EntProtoId> actions)
+    // LuaM-start
+    private void AddActions(EntityUid vehicle, EntityUid user, List<EntProtoId> actions)
     {
         foreach (var action in actions)
-        {
-            _actions.AddAction(user, action, vehicle);
-        }
+            GrantSeatAction(vehicle, user, action);
     }
+
+    // RemoveProvidedActions освобождает действие в контейнере машины, сохраняя его задержку.
+    // Одинаковые кнопки у нескольких пассажиров должны оставаться независимыми.
+    private EntityUid? GrantSeatAction(EntityUid vehicle, EntityUid user, EntProtoId prototype)
+    {
+        if (_net.IsClient)
+            return null;
+
+        if (_containers.TryGetContainer(vehicle, ActionsContainerComponent.ContainerId, out var container))
+        {
+            foreach (var id in container.ContainedEntities)
+            {
+                if (MetaData(id).EntityPrototype?.ID != prototype.Id || EntityManager.IsQueuedForDeletion(id) ||
+                    !_actions.TryGetActionData(id, out var action) || action.AttachedEntity != null)
+                    continue;
+
+                if (_actions.AddAction(user, id, vehicle, action: action))
+                    return id;
+            }
+        }
+
+        return _actions.AddAction(user, prototype, vehicle);
+    }
+    // LuaM-end
 
     public bool IsSeatFree(Entity<VehicleSeatsComponent> ent, int seat)
     {
@@ -589,9 +845,22 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     {
         if (!CanSwitchSeat(ent, occupant, seat) || !TryComp<StrapSlotsComponent>(ent, out var slots))
             return false;
+
+        var mount = ent.Comp.Gunner == occupant ? CompOrNull<VehicleTurretComponent>(ent)?.MannedTurret : null;
+        Unseat(ent, occupant);
+        // DeleteInHandsMatching ставит удаление в очередь, а новое место выдаёт руль в этом же тике.
+        if (TryComp<HandsComponent>(occupant, out var hands))
+        {
+            foreach (var hand in hands.Hands.Values)
+            {
+                if (hand.HeldEntity is { } held && EntityManager.IsQueuedForDeletion(held) &&
+                    TryComp<VirtualItemComponent>(held, out var item) &&
+                    (item.BlockingEntity == ent.Owner || item.BlockingEntity == mount))
+                    Del(held);
+            }
+        }
         // LuaM-end
 
-        Unseat(ent, occupant);
         _transform.SetLocalPositionNoLerp(occupant, slots.Offsets[seat]);
         Seat(ent, occupant, seat);
         ReleaseLockIfNoCrew(ent); // LuaM

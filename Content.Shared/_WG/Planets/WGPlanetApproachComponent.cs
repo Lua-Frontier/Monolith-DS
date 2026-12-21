@@ -19,9 +19,16 @@ public sealed partial class WGPlanetApproachComponent : Component
     [DataField, AutoNetworkedField]
     public Vector2 PlanetPosition;
 
-    /// <summary>Where the hull was in the sector when the hop began, or where it will be when it ends.</summary>
+    /// <summary>The sector position of the hold map origin, at the centre of the lead hull.</summary> // LuaM
     [DataField, AutoNetworkedField]
     public Vector2 ShipPosition;
+
+    // LuaM-start: the hold map resets the lead hull rotation to zero.
+    [DataField, AutoNetworkedField]
+    public Angle SectorRotation;
+
+    public Vector2 SectorEye(Vector2 holdEye) => ShipPosition + SectorRotation.RotateVec(holdEye);
+    // LuaM-end
 
     /// <summary>True on the way in, false on the way out.</summary>
     [DataField, AutoNetworkedField]

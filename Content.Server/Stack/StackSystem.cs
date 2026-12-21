@@ -168,7 +168,8 @@ namespace Content.Server.Stack
 
         private void OnStackAlternativeInteract(EntityUid uid, StackComponent stack, GetVerbsEvent<AlternativeVerb> args)
         {
-            if (!args.CanAccess || !args.CanInteract || args.Hands == null || stack.Count == 1)
+            if (!args.CanAccess || !args.CanInteract || args.Hands == null || stack.Count == 1 ||
+                !Vehicles.CanReachItem(args.User, uid)) // LuaM
                 return;
 
             // Frontier: cherry-picked from ss14#32938, moved up top
@@ -239,7 +240,7 @@ namespace Content.Server.Stack
             if (!Resolve(uid, ref stack))
                 return;
 
-            if (!Resolve(userUid, ref userTransform))
+            if (!Resolve(userUid, ref userTransform) || !Vehicles.CanReachItem(userUid, uid)) // LuaM
                 return;
 
             if (amount <= 0)

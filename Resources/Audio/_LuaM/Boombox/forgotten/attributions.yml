@@ -63,6 +63,11 @@
   copyright: "Memortal - Useless (rights retained by the respective owners)"
   source: "Provided locally"
 
+- files: ["memphis_cult_raxat.ogg"]
+  license: Custom
+  copyright: "Memphis Cult - RAXAT (rights retained by the respective owners)"
+  source: "Provided locally"
+
 - files: ["mista_playa_house_party_illusion.ogg"]
   license: Custom
   copyright: "Mista Playa - House Party Illusion (rights retained by the respective owners)"

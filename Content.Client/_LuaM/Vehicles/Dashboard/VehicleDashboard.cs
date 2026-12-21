@@ -8,7 +8,7 @@ namespace Content.Client._LuaM.Vehicles.Dashboard;
 
 public sealed class VehicleDashboard : VehicleHudPanel
 {
-    private const float TachScaleMax = 7f;
+    internal const float TachScaleMax = 7f; // LuaM
     private const float LimitRowTop = 22f;
     private const float LimitRowHeight = 18f;
     private const float BodyTop = LimitRowTop + LimitRowHeight + 4f;
@@ -176,7 +176,7 @@ public sealed class VehicleDashboard : VehicleHudPanel
         if (args.Handled || args.Function != EngineKeyFunctions.UIClick)
             return;
 
-        var pos = args.RelativePosition / UIScale;
+        var pos = args.RelativePosition; // LuaM: уже в единицах интерфейса
         if (pos.Y < LimitRowTop || pos.Y > LimitRowTop + LimitRowHeight || pos.X < TrackLeft - 8f || pos.X > TrackRight + 8f)
             return;
 
@@ -185,18 +185,19 @@ public sealed class VehicleDashboard : VehicleHudPanel
         args.Handle();
     }
 
-    protected override void KeyBindUp(GUIBoundKeyEventArgs args)
+    // LuaM-start
+    protected override void EndDrag()
     {
-        base.KeyBindUp(args);
-        if (args.Function == EngineKeyFunctions.UIClick)
-            _draggingLimit = false;
+        _draggingLimit = false;
+        base.EndDrag();
     }
+    // LuaM-end
 
     protected override void MouseMove(GUIMouseMoveEventArgs args)
     {
         base.MouseMove(args);
         if (_draggingLimit)
-            SetLimitFromCursor(args.RelativePosition / UIScale);
+            SetLimitFromCursor(args.RelativePosition); // LuaM
     }
 
     // -- Шаг ползунка — 1 км/ч, чтобы не слать событие на каждый пиксель

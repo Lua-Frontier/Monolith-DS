@@ -20,11 +20,14 @@ public enum BoomboxMode : byte { Single, Playlist, RepeatOne }
 public enum BoomboxAction : byte { Select, PlayPause, Stop, CycleMode, Volume, Seek, Eject }
 
 [Serializable, NetSerializable]
-public sealed class BoomboxMessage(BoomboxAction action, int value, uint revision) : BoundUserInterfaceMessage
+public sealed class BoomboxMessage(BoomboxAction action, int value, BoomboxUiState state) : BoundUserInterfaceMessage
 {
     public readonly BoomboxAction Action = action;
     public readonly int Value = value;
-    public readonly uint Revision = revision;
+    // LuaM-start: identify the chip and track the player saw when issuing the command.
+    public readonly int TrackIndex = state.Index;
+    public readonly uint Revision = state.Revision;
+    // LuaM-end
 }
 
 [Serializable, NetSerializable]

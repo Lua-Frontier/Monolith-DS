@@ -30,7 +30,7 @@
     - map: [ paint ]
       state: paint
     - map: [ wheels ]
-      state: wheels_1
+      state: wheels_0 # LuaM
     - state: trim
     - map: [ cover ]
       state: cover
@@ -65,13 +65,6 @@
         damaged-cover:
           True: { visible: true }
           False: { visible: false }
-  - type: SpriteMovement
-    movementLayers:
-      wheels:
-        state: wheels_0
-    noMovementLayers:
-      wheels:
-        state: wheels_1
   - type: Fixtures
     fixtures:
       hull:

@@ -30,18 +30,26 @@ public sealed partial class VehicleCrewProtectionSystem : EntitySystem
         return CompOrNull<VehicleCrewProtectionComponent>(vehicle);
     }
 
-    public bool BlocksPersonalGun(EntityUid vehicle)
+    // LuaM-start
+    public bool BlocksPersonalGun(VehicleOccupantComponent rider)
     {
-        return HasComp<VehicleCrewProtectionComponent>(vehicle) &&
-               !(TryComp<VehicleWindowsComponent>(vehicle, out var windows) && windows.Open);
+        return HasComp<VehicleCrewProtectionComponent>(rider.Vehicle) &&
+               (!TryComp<VehicleWindowsComponent>(rider.Vehicle, out var windows) ||
+                !windows.Open || !windows.HasWindow(rider.Seat));
     }
 
     private void OnExplosion(Entity<VehicleOccupantComponent> ent, ref GetExplosionResistanceEvent args)
     {
-        if (GetProtection(ent, ent.Comp.Vehicle) is { } protection &&
-            !(TryComp<VehicleWindowsComponent>(ent.Comp.Vehicle, out var windows) && windows.Open))
-            args.DamageCoefficient *= protection.ExplosionDamageCoefficient;
+        if (GetProtection(ent, ent.Comp.Vehicle) is not { } protection)
+            return;
+
+        var coefficient = protection.ExplosionDamageCoefficient;
+        if (TryComp<VehicleWindowsComponent>(ent.Comp.Vehicle, out var windows) && windows.Open)
+            coefficient = 1f - (1f - coefficient) * windows.OpenProtectionFraction;
+
+        args.DamageCoefficient *= coefficient;
     }
+    // LuaM-end
 
     private void OnDamageModify(EntityUid uid, VehicleOccupantComponent occupant, DamageModifyEvent args)
     {

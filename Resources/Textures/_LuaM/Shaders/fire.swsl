@@ -1,81 +1,34 @@
 light_mode unshaded;
 blend_mode add;
 
-uniform highp float time;
+#include "/Textures/_LuaM/Shaders/fire_common.swsl"
 
-// -- Насколько свечение тайла выходит за его край, в долях тайла. Должно совпадать с FireOverlay.Spread
-const highp float Spread = 0.3;
-// -- Запас яркости вспышки при загорании. Должно совпадать с FireOverlay.FlareBoost
-const highp float FlareBoost = 0.6;
-
-highp float fireHash(highp vec2 p) {
-    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-    p3 += dot(p3, p3.yzx + 33.33);
-    return fract((p3.x + p3.y) * p3.z);
-}
-
-// Каждая октава смещается на целое число строк за 600 с. Обе строки интерполяции замыкаются.
-highp float fireNoise(highp vec2 p, highp float rows) {
-    p.y -= rows * (time / 600.0);
-    highp vec2 i = floor(p);
-    highp vec2 f = fract(p);
-    f = f * f * (3.0 - 2.0 * f);
-    i.y -= floor((i.y + 0.5) / rows) * rows;
-    highp float nextRow = i.y + 1.0 - step(rows - 1.0, i.y) * rows;
-    highp float a = fireHash(i);
-    highp float b = fireHash(i + vec2(1.0, 0.0));
-    highp float c = fireHash(vec2(i.x, nextRow));
-    highp float d = fireHash(vec2(i.x + 1.0, nextRow));
-    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
-}
-
-highp float fireFbm(highp vec2 p) {
-    highp float v = fireNoise(p, 535.0) * 0.5;
-    v += fireNoise(p * 2.03 + vec2(3.1, 7.7), 1085.0) * 0.3;
-    v += fireNoise(p * 4.07 + vec2(9.2, 1.4), 2176.0) * 0.2;
-    return v;
-}
-
-// -- Вклад тайла: ровное плато внутри и плавный спад на краю. Спады соседей в сумме дают ровно 1,
-// -- поэтому сплошной пожар однороден, а у края горящей области свечение мягко гаснет за границей тайла
-highp float fireKernel(highp float d) {
-    return 1.0 - smoothstep(0.5 - Spread, 0.5 + Spread, abs(d));
-}
-
-highp vec3 fireRamp(highp float i) {
-    highp float s = clamp(i, 0.0, 1.0) * 4.0;
-    highp vec3 c = mix(vec3(0.35, 0.03, 0.0), vec3(0.85, 0.18, 0.02), clamp(s, 0.0, 1.0));
-    c = mix(c, vec3(1.0, 0.45, 0.06), clamp(s - 1.0, 0.0, 1.0));
-    c = mix(c, vec3(1.0, 0.72, 0.22), clamp(s - 2.0, 0.0, 1.0));
-    return mix(c, vec3(1.0, 0.92, 0.65), clamp(s - 3.0, 0.0, 1.0));
-}
-
-// -- Огонь как свет: складывается с тем, что под ним, поэтому газ и пол остаются видны.
-// -- UV — координаты грида в тайлах, UV2 — положение внутри квада тайла. Цвет вершины: сила, жар и яркость вспышки (см. FireOverlay)
+// Hot gas. The rising field crosses tile boundaries. Only its outer envelope is tile-local.
 void fragment() {
     highp float strength = MODULATE.r;
-    highp float heat = clamp(MODULATE.g, 0.0, 1.0);
+    highp float heat = MODULATE.g;
     highp float brightness = MODULATE.b * (1.0 + FlareBoost);
     MODULATE = vec4(1.0);
 
-    // LuaM-start: use continuous grid coordinates, including in overlapping tile margins.
-    highp vec2 d = UV2 * (1.0 + 2.0 * Spread) - (0.5 + Spread);
-    highp float k = fireKernel(d.x) * fireKernel(d.y);
-    highp vec2 p = UV;
-    highp float drift = fireNoise(p * 1.35, 390.0) - 0.5;
-    highp vec2 flow = p + vec2(drift * 0.22, 0.0);
-    highp float glow = fireFbm(flow * vec2(2.85, 1.65));
-    highp float ripple = fireNoise(flow * vec2(6.6, 3.2) + vec2(glow * 1.7, 0.0), 1367.0);
-    highp float hot = smoothstep(0.46, 0.88, glow * 0.78 + ripple * 0.22);
-    highp float flicker = 0.94 + 0.06 * sin(time * (497.0 * 6.28318530718 / 600.0) + drift * 9.0);
-    highp float i = clamp((0.23 + 0.64 * glow + 0.16 * ripple + 0.21 * hot) * strength * flicker, 0.0, 1.0);
-    // LuaM-end
-
-    highp vec3 col = fireRamp(i);
-    highp float blue = max(0.0, heat - 0.6) / 0.4 * i;
-    col = mix(col, vec3(0.55, 0.75, 1.0) * (0.6 + 0.4 * i), blue * 0.7);
-    col *= brightness;
-
-    // -- Цвета заданы в sRGB, а вывод шейдера движок считает линейным
-    COLOR = vec4(zFromSrgb(vec4(col, 1.0)).rgb, k * 0.9 * min(brightness, 1.0));
+    highp vec2 d = fireLocal(UV2);
+    highp vec2 p = (floor(UV * 32.0) + 0.5) / 32.0;
+    highp vec2 q = d + (p - UV);
+    highp float drift = fireNoise(p * vec2(2.3, 1.8), 735.0) - 0.5;
+    p.x += drift * 0.24;
+    highp float ribbon = fireNoise(p * vec2(6.5, 2.1), 1152.0);
+    highp float tips = fireNoise(p * vec2(12.0, 5.0), 2400.0);
+    highp float wave = 0.68 * ribbon + 0.32 * tips;
+    highp vec2 edge = abs(q);
+    highp vec2 weight = 1.0 - smoothstep(vec2(0.22), vec2(0.78), edge);
+    highp float cover = weight.x * weight.y;
+    highp float rise = q.y + 0.18 + 0.10 * drift;
+    highp float envelope = 1.0 - dot(q * vec2(1.42, 0.95), q * vec2(1.42, 0.95));
+    highp float body = wave * 1.4 + envelope * 0.45 + 0.64 * (strength - 1.0)
+                     - max(0.0, rise) * 0.47 - max(0.0, -rise) * 1.8 - 0.61;
+    highp float core = clamp(body * 1.55 + 0.12 * heat, 0.0, 1.0);
+    highp float flame = smoothstep(-0.035, 0.065, body) * (0.68 + 0.28 * core);
+    highp float halo = max(0.0, 1.0 - dot(d, d) * 1.72);
+    highp vec3 light = flameColor(core, heat) * (cover * flame)
+                     + vec3(0.105, 0.014, 0.001) * halo * halo * strength;
+    COLOR = vec4(light * max(1.0, brightness), min(1.0, brightness));
 }

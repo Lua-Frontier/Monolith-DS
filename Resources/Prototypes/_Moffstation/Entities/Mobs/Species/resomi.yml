@@ -299,7 +299,7 @@
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
     - map: [ "maskalt" ] # Goobstation - Goobmask
-    - map: [ "earring" ] # LuaM
+    - map: [ "watches" ] # LuaM
     - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
     - map: [ "pocket1" ]

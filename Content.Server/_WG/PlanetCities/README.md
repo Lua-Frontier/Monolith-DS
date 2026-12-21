@@ -2,28 +2,27 @@
 
 Cities on planet surfaces, in two kinds.
 
-**Fixed cities** are hand-made multi-level maps stamped onto a world every round at a random spot, as a
-`wgFixedCity` prototype. Crocus (Monolith's Jianghui Industrial, `WGCityCrocus`) is the first, on Asclepiu. The
-city's game map gives everything: its main map goes on the ground, its maps above (`CEStationZLevels`) on the
-world's flight layers as static grids held up like mapped islands, and its maps below on the cavern, or on empty
-layers this module adds when the world has no cavern. Each level is loaded as a plain grid and merged in by the POI
-site code, so Monolith's map files are used as they are; it loads whole, since a level's buildings don't touch and a grid
-free to split would lose all but one of them. The street's holes over stairs on the level below stay open and pinned, as
-stairwells, so the biome doesn't grow over them. The game map's station is created over the city's grids
-(the whole ground included), so it is joinable with the game map's jobs and spawn points. The prototype lists
-prototypes to swap on load (Crocus's indestructible rock and walls become ordinary ones, its observer spawns go)
-and road entrances cut from the city's streets to the edge of its footprint, where the world's roads join. A
-fixed city is placed before the world's other sites; one that finds no room is left out with a warning. Bare rock on
-the levels below the street (`terrain`) is dropped before loading where the layer under the world grows its own: the
-cavern, or the cavern's rock without its mouths on a world with caverns off. The city is built a level per tick,
-during the world's preload. Whatever has become of it, its `residents` (Crocus: 24 to 36 civilians with the odd dealer or
-conspiracy nut, `WGCityResidents`) live in its rooms: standing on bare roofed floor on every level, the ground floor, the
-upper levels and the underground each (`ground`/`upper`/`lower`), one on every level that has room and the rest in
-proportion to each level's floor, a few tiles apart and clear of the spawn points. They wake like any NPC, when a player is
-near on their map, so the ones in the towers wait for someone on that flight layer. Each round it also rolls one of its
-`fates`: left alone, or overrun by groups of something (Crocus: zombies, spiders, crazy camps or aberrant flesh), kept
-clear of its spawn points. A fate's `indoorShare` of its groups settle on roofed floor instead of the open streets, upstairs
-too with `upperLevels`; only groups in the open get the fate's `gathering` props.
+<!-- LuaM-start -->
+**Fixed cities** use a `wgFixedCity` prototype and a hand-made game map. Crocus
+(`WGCityCrocus`, Jianghui Industrial) appears on Verda (`WGSurfaceAsclepiu`).
+The planner reserves a random site before placing other POIs. A city without a
+suitable site is skipped with a warning. The prototype supplies tile and entity
+replacements and the entrances that connect city streets to the road network.
+
+The POI loader merges the main map into the ground layer and the configured
+`CEStationZLevels` maps into the available layers above and below it. A city's
+station owns the mapped tiles on each floor. Several cities can share a layer.
+`SharedStationSystem.GetOwningStation` looks up the tile under the entity on its
+current grid. Spawn point selection and lightning protection use these same
+boundaries. Gaps between buildings remain outside the station wherever the
+source map has no tile. The loader omits the game map's job overrides. Crocus
+currently has the `safe` fate and no resident roster.
+
+Underground terrain listed in `terrain` gives way to the world's own rock.
+Mapped stairwells remain open when the biome streams in. With `wg.caverns=false`,
+Verda keeps the basement's underground lighting, air and stairs while skipping
+the cavern gate, random mouths and cavern encounters.
+<!-- LuaM-end -->
 
 **Generated cities** will be a city boundary cut into blocks by a street grid, blocks filled wall to wall with
 mapped plots, up to two floors above the street and a basement on the sewer level, and a sewer network under every

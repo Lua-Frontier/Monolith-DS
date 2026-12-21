@@ -4,7 +4,13 @@
  * See AGPLv3.txt for details.
  */
 using System.Numerics;
-using Content.Shared._LuaM.Boombox;
+// LuaM-start
+using Content.Client.Audio;
+using Content.Shared._LuaM.CCVar;
+using Content.Shared.Audio.Jukebox;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Configuration;
+// LuaM-end
 using Content.Shared._LuaM.Vehicles.Components;
 using Robust.Client.Audio;
 using Robust.Client.Player;
@@ -26,7 +32,15 @@ public sealed partial class SpatialAudioSystem : EntitySystem
     [Dependency] private SharedMapSystem _maps = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private IPlayerManager _players = default!;
-    [Dependency] private SharedVehicleRadioSystem _radio = default!;
+    // LuaM-start
+    [Dependency] private IConfigurationManager _cfg = default!;
+    private EntityQuery<JukeboxComponent> _jukeboxes;
+    public float MusicPlayerVolumeDb { get; private set; }
+
+    private const float ClosedOutward = 5f;
+    private const float ClosedInward = 4f;
+    private const float OpenWindow = 0.35f;
+    // LuaM-end
 
     // The main thread owns the dictionary. Each audio worker updates only its own sample.
     private sealed class WallSample
@@ -37,13 +51,25 @@ public sealed partial class SpatialAudioSystem : EntitySystem
 
     private readonly Dictionary<EntityUid, WallSample> _walls = new();
     private EntityQuery<PhysicsComponent> _bodies;
-    private EntityQuery<BoomboxPlaybackComponent> _playbacks;
+    private EntityQuery<TransformComponent> _transforms;
+    private EntityQuery<VehicleCrewProtectionComponent> _cabins;
+    private EntityQuery<VehicleOccupantComponent> _occupants;
 
     public override void Initialize()
     {
         base.Initialize();
+        // LuaM-start: audio workers only read the cached local level.
+        _jukeboxes = GetEntityQuery<JukeboxComponent>();
+        Subs.CVar(_cfg, LuaMCVars.MusicPlayerVolume, gain =>
+        {
+            gain = float.IsFinite(gain) ? Math.Clamp(gain, 0f, 1f) : 0f;
+            MusicPlayerVolumeDb = SharedAudioSystem.GainToVolume(ContentAudioSystem.NormalizeMusicGain(gain, 1f));
+        }, true);
+        // LuaM-end
         _bodies = GetEntityQuery<PhysicsComponent>();
-        _playbacks = GetEntityQuery<BoomboxPlaybackComponent>();
+        _transforms = GetEntityQuery<TransformComponent>();
+        _cabins = GetEntityQuery<VehicleCrewProtectionComponent>();
+        _occupants = GetEntityQuery<VehicleOccupantComponent>();
         SubscribeLocalEvent<AudioComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<AudioComponent, ComponentRemove>(OnRemove);
         _audio.ProcessStreamOverride += ProcessStream;
@@ -122,9 +148,14 @@ public sealed partial class SpatialAudioSystem : EntitySystem
                 wall = MathF.Max(wall, previous);
         }
 
-        var occlusion = ResolveOcclusion(parent, wall);
-        var silent = float.IsNegativeInfinity(audio.Params.Volume);
-        var restoring = sample is { Muted: true } && !silent && occlusion > 0f;
+        var occlusion = ResolveOcclusion(uid, parent, wall); // LuaM
+        // LuaM-start: affect only the jukebox's song, leaving other sounds on the machine alone.
+        var song = _jukeboxes.TryGetComponent(parent, out var jukebox) && jukebox.AudioStream == uid;
+        var volume = song ? MusicPlayerVolumeDb : audio.Params.Volume;
+        var silent = float.IsNegativeInfinity(volume);
+        // A replicated seek or resume can also reset a jukebox's live gain between frames.
+        var restoring = !silent && occlusion > 0f && (sample is { Muted: true } || song && audio.Gain == 0f);
+        // LuaM-end
         if (sample != null)
             sample.Muted = silent;
 
@@ -138,22 +169,58 @@ public sealed partial class SpatialAudioSystem : EntitySystem
         audio.Position = position;
         if (_bodies.TryGetComponent(parent, out var body))
             audio.Velocity = _physics.GetMapLinearVelocity(parent, body);
-        audio.Volume = audio.Params.Volume;
+        audio.Volume = volume; // LuaM
     }
 
-    private float ResolveOcclusion(EntityUid parent, float wall)
+    // LuaM-start
+    private EntityUid? ListenerCabin()
+        => _occupants.TryGetComponent(_players.LocalEntity, out var rider) && _cabins.HasComponent(rider.Vehicle)
+            ? rider.Vehicle
+            : null;
+
+    // Speech, held items and music are descendants of the vehicle. Sounds on the
+    // chassis itself (engine, horn) and external weapons stay outside.
+    private EntityUid? SourceCabin(EntityUid source)
     {
-        if (!_playbacks.TryGetComponent(parent, out var playback) || !playback.Vehicle)
-            return wall;
+        while (_transforms.TryGetComponent(source, out var transform))
+        {
+            var parent = transform.ParentUid;
+            if (!parent.IsValid() || parent == transform.GridUid || parent == transform.MapUid)
+                break;
 
-        var vehicle = Transform(parent).ParentUid;
-        if (!TryComp<VehicleRadioComponent>(vehicle, out var radio))
-            return wall;
+            if (_cabins.HasComponent(parent))
+                return HasComp<HardpointItemComponent>(source) ? null : parent;
 
-        if (_radio.IsInside(vehicle, _players.LocalEntity))
-            return 0f;
+            source = parent;
+        }
 
-        var open = TryComp<VehicleWindowsComponent>(vehicle, out var windows) && windows.Open;
-        return MathF.Max(wall, open ? radio.OpenOcclusion : radio.ClosedOcclusion);
+        return null;
     }
+
+    public bool SuppressRoomEcho(EntityUid source)
+        => ListenerCabin() != null || SourceCabin(source) != null;
+
+    private float WindowOcclusion(EntityUid vehicle, float closed)
+        => TryComp<VehicleWindowsComponent>(vehicle, out var windows) && windows.Open ? OpenWindow : closed;
+
+    public float CabinOcclusion => ListenerCabin() is { } vehicle ? WindowOcclusion(vehicle, ClosedInward) : 0f;
+
+    private float ResolveOcclusion(EntityUid stream, EntityUid parent, float wall)
+    {
+        var inside = ListenerCabin();
+        if (inside != null && TryComp<VehicleCabinSoundComponent>(stream, out var sound) && sound.Vehicle == inside)
+            return wall;
+
+        var source = SourceCabin(parent);
+        if (inside == source)
+            return inside == null ? wall : 0f;
+
+        // Preserve stronger wall occlusion and avoid stacking filters between cars.
+        if (source is { } from)
+            wall = MathF.Max(wall, WindowOcclusion(from, ClosedOutward));
+        if (inside is { } to)
+            wall = MathF.Max(wall, WindowOcclusion(to, ClosedInward));
+        return wall;
+    }
+    // LuaM-end
 }

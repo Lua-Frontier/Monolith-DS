@@ -141,7 +141,7 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
                      _entMan.HasComponent<GridVehicleMoverComponent>(vehicle);
         var gunner = _entMan.TryGetComponent<VehicleSeatsComponent>(vehicle, out var seats) &&
                      seats.Gunner == _player.LocalEntity &&
-                     _entMan.HasComponent<VehicleTurretComponent>(vehicle);
+                     _entMan.TryGetComponent<VehicleTurretComponent>(vehicle, out var turret) && turret.Manned; // LuaM
 
         _panel.Visible = driver;
         _gunnerPanel.Visible = gunner;
@@ -172,7 +172,12 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
         }
 
         var load = mover.EngineLoad; // LuaM
-        var tach = !engineOn ? 0f : starting ? 2.5f + MathF.Sin((float) now.TotalSeconds * 18f) * 0.6f : 0.9f + load * 5.2f;
+        // LuaM-start
+        panel.Boost = engineOn && !starting && _entMan.TryGetComponent<VehicleOverchargeComponent>(vehicle, out var boost) &&
+                      now < boost.ActiveUntil;
+        var tach = !engineOn ? 0f : starting ? 2.5f + MathF.Sin((float) now.TotalSeconds * 18f) * 0.6f
+            : panel.Boost ? VehicleDashboard.TachScaleMax : 0.9f + load * 5.2f;
+        // LuaM-end
 
         // -- Тяга турбин: на газу почти полная, накатом держит только парение
         var hover = _entMan.TryGetComponent<HoverVehicleComponent>(vehicle, out var hoverComp); // LuaM
@@ -211,7 +216,6 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
         panel.HasFuel = hasFuel;
         panel.Handbrake = mover.Handbrake;
         panel.Lights = _entMan.TryGetComponent<VehicleSpotlightComponent>(vehicle, out var light) && light.Enabled;
-        panel.Boost = _entMan.TryGetComponent<VehicleOverchargeComponent>(vehicle, out var boost) && now < boost.ActiveUntil;
         panel.Locked = GetLocked(vehicle);
         panel.Gear = mover.CurrentSpeed < -0.05f ? "R" : speed > 0.05f ? "D" : "N";
         panel.MaxSpeed = (mover.Floating && hoverComp != null ? hoverComp.MaxSpeed : mover.MaxSpeed) * KmhPerTile; // LuaM

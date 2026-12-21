@@ -151,7 +151,7 @@
     - map: ["enum.HumanoidVisualLayers.HeadTop"]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
-    - map: [ "earring" ] # LuaM
+    - map: [ "watches" ] # LuaM
     - map: [ "hairpin" ] # LuaM
     - map: ["head"]
     - map: ["pocket1"]

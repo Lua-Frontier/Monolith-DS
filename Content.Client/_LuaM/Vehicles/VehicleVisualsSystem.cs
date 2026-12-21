@@ -9,6 +9,8 @@ using Content.Client.Gameplay;
 using Content.Shared._LuaM.Vehicles;
 using Content.Shared._LuaM.Vehicles.Components;
 using Content.Shared.Buckle.Components;
+using Content.Shared.Projectiles; // LuaM
+using Content.Shared._LuaM.Weapons; // LuaM
 using Robust.Client.Audio;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -27,8 +29,11 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 {
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private VehicleSeatsSystem _seats = default!; // LuaM
+    [Dependency] private VehicleTurretSystem _turrets = default!; // LuaM
     [Dependency] private HardpointSystem _hardpoints = default!;
     [Dependency] private IInputManager _input = default!;
+    [Dependency] private Robust.Client.Player.IPlayerManager _player = default!; // LuaM
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private IStateManager _state = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -40,6 +45,33 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     private const float TurretVisualSnapDegrees = 45f;
     private const float HoverDelay = 0.15f;
     private const float HoverSearchRange = 5f;
+
+    // LuaM-start
+    private const float TracerBlendDistance = 6f;
+    private const float TracerTimeout = 1f;
+    // Два шага T60 при 30 Гц плюс допуск. У далёкого снаряда уже своя видимая траектория.
+    private const float MaxTracerTravel = 5.1f;
+    private const float MaxTracerShift = 2f;
+    private const float MaxDriverLeadTime = 0.5f;
+    private readonly Dictionary<EntityUid, TracerLaunch> _launches = new();
+    private readonly List<EntityUid> _completed = new();
+
+    private record struct TracerLaunch(
+        EntityUid? TurretGun,
+        EntityCoordinates Mount,
+        MapCoordinates ServerMuzzle,
+        Vector2 OriginalOffset)
+    {
+        public Vector2? UnshiftedStart;
+        public Vector2 FirstPosition;
+        public Vector2 Direction;
+        public float Progress;
+        public float BlendDistance;
+        public Vector2 Correction;
+        public Vector2 Shift;
+        public float Age;
+    }
+    // LuaM-end
 
     private readonly Dictionary<EntityUid, VisualState> _states = new();
     private readonly Dictionary<EntityUid, VisualState> _riderStates = new();
@@ -82,8 +114,10 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         base.Initialize();
 
         UpdatesAfter.Add(typeof(TransformSystem));
+        UpdatesBefore.Add(typeof(SpriteSystem)); // LuaM
 
         // LuaM-start
+        SubscribeLocalEvent<ProjectileComponent, ComponentStartup>(OnProjectileStartup);
         SubscribeLocalEvent<VehiclePaintComponent, ComponentStartup>(OnPaintStartup);
         SubscribeLocalEvent<VehiclePaintComponent, AfterAutoHandleStateEvent>(OnPaintChanged);
         // LuaM-end
@@ -255,6 +289,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
                 continue;
 
             // LuaM-start
+            UpdateWheels(uid, sprite);
             UpdateLights(uid, uid, state);
             if (TryComp<VehicleWindowsComponent>(uid, out var windows))
                 UpdateWindows(uid, sprite, state, windows, frameTime);
@@ -273,6 +308,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         }
 
         UpdateRiders(eyeRot, frameTime);
+        UpdateTracers(frameTime); // LuaM
         RestoreUnseen();
     }
 
@@ -354,6 +390,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
             {
                 var parameters = sound.Params.WithPlayOffset(offset).WithMaxDistance(6f);
                 state.WindowStream = _audio.PlayEntity(sound, Filter.Local(), uid, false, parameters)?.Entity;
+                _seats.MarkCabinSound(uid, state.WindowStream); // LuaM
             }
         }
 
@@ -427,6 +464,18 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     // LuaM-end
 
     // LuaM-start
+    private void UpdateWheels(EntityUid uid, SpriteComponent sprite)
+    {
+        if (!_sprite.TryGetLayer((uid, sprite), "wheels", out var wheels, false) ||
+            !TryComp<GridVehicleMoverComponent>(uid, out var mover))
+            return;
+
+        // После предсказания останавливаем колёса на текущем кадре без сброса фазы при сетевой коррекции.
+        var moving = !mover.Floating && MathF.Abs(mover.CurrentSpeed) > 0.01f;
+        if (wheels.AutoAnimated != moving)
+            _sprite.LayerSetAutoAnimated(wheels, moving);
+    }
+
     private void FindLights(EntityUid visual, VisualState state)
     {
         if (!TryComp<SpriteComponent>(visual, out var sprite))
@@ -473,6 +522,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         var query = EntityQueryEnumerator<VehicleRiderVisualsComponent, SpriteComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var riders, out var sprite, out var xform))
         {
+            UpdateWheels(uid, sprite); // LuaM
             var (worldPos, worldRot) = _transform.GetWorldPositionRotation(xform);
             var hullDir = VehicleTurretSystem.GetSpriteDirection(worldRot + eyeRot, SpriteComponent.DirectionBias);
             var depth = (int) (hullDir is Direction.East or Direction.West ? riders.SideDrawDepth : riders.FrontDrawDepth);
@@ -488,7 +538,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 
                 if (state.Interior is { } interiorEnt)
                 {
-                    UpdateFade(uid, sprite, state, riders.FadeRate, riders.FadedAlpha, frameTime);
+                    UpdateFade(uid, sprite, state, riders.FadeRate, riders.FadedAlpha, frameTime, riders.FadeLayers); // LuaM
                     if (TryComp<SpriteComponent>(interiorEnt, out var interiorSprite) && interiorSprite.DrawDepth != depth - 1)
                         _sprite.SetDrawDepth((interiorEnt, interiorSprite), depth - 1);
                 }
@@ -622,6 +672,195 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         return _states.ContainsKey(uid) || _riderStates.TryGetValue(uid, out var state) && state.Interior != null;
     }
 
+    // LuaM-start
+    private void OnProjectileStartup(Entity<ProjectileComponent> ent, ref ComponentStartup args)
+    {
+        if (ent.Comp.Weapon is not { } gun)
+            return;
+
+        EntityCoordinates muzzle;
+        EntityUid? turretGun = null;
+        if (TryComp<HardpointItemComponent>(gun, out var item))
+        {
+            if (item.Type is not (HardpointType.Cannon or HardpointType.Launcher))
+                return;
+
+            var ev = new LuaMGetMuzzleFlashOriginEvent();
+            RaiseLocalEvent(gun, ref ev);
+            if (ev.Origin is not { } barrel)
+                return;
+
+            muzzle = barrel;
+            turretGun = gun;
+        }
+        else
+        {
+            if (ent.Comp.Shooter is not { } shooter || !TryComp<VehicleOccupantComponent>(shooter, out var rider))
+                return;
+
+            var direction = (_transform.GetWorldRotation(ent) - ent.Comp.Angle).ToWorldVec();
+            if (!TryGetPersonalMuzzle(gun, shooter, rider, direction, out muzzle))
+                return;
+        }
+
+        // Сохраняем положение дула из пакета со снарядом до повторного расчёта движения водителя.
+        if (TryComp<SpriteComponent>(ent, out var sprite))
+            _launches[ent] = new TracerLaunch(turretGun, muzzle, _transform.ToMapCoordinates(muzzle), sprite.Offset);
+    }
+
+    public bool TryGetPersonalMuzzle(EntityUid gun, EntityUid shooter, Vector2 direction, out EntityCoordinates muzzle)
+    {
+        muzzle = default;
+        return TryComp<VehicleOccupantComponent>(shooter, out var rider) &&
+               TryGetPersonalMuzzle(gun, shooter, rider, direction, out muzzle);
+    }
+
+    private bool TryGetPersonalMuzzle(EntityUid gun, EntityUid shooter, VehicleOccupantComponent rider,
+        Vector2 direction, out EntityCoordinates muzzle)
+    {
+        muzzle = default;
+        if (!TryComp(gun, out TransformComponent? weapon) || weapon.ParentUid != shooter ||
+            TerminatingOrDeleted(rider.Vehicle))
+            return false;
+
+        // Та же точка выхода из корпуса, что и у серверного выстрела из рук.
+        var target = _transform.ToCoordinates(_transform.GetMapCoordinates(shooter).Offset(direction));
+        var ev = new LuaMGetShootOriginEvent(gun, target);
+        RaiseLocalEvent(shooter, ref ev);
+        if (ev.Origin is not { } exit)
+            return false;
+
+        muzzle = _transform.WithEntityId(exit, rider.Vehicle);
+        return true;
+    }
+
+    // Первый кадр привязан к видимому стволу. Серверные координаты, скорость и попадания не меняются.
+    private void UpdateTracers(float frameTime)
+    {
+        if (_launches.Count == 0)
+            return;
+
+        foreach (var (uid, previous) in _launches)
+        {
+            if (!TryComp<SpriteComponent>(uid, out var sprite))
+            {
+                _completed.Add(uid);
+                continue;
+            }
+
+            var launch = previous;
+            if (launch.Age >= TracerTimeout || !TryComp<ProjectileComponent>(uid, out var projectile) ||
+                projectile.ProjectileSpent)
+            {
+                _sprite.SetOffset((uid, sprite), launch.OriginalOffset);
+                _completed.Add(uid);
+                continue;
+            }
+
+            var xform = Transform(uid);
+            var (position, rotation) = _transform.GetWorldPositionRotation(xform);
+            var forward = (rotation - projectile.Angle).ToWorldVec();
+            if (launch.UnshiftedStart == null)
+            {
+                var muzzle = launch.Mount;
+                var vehicle = muzzle.EntityId;
+                if (TerminatingOrDeleted(vehicle) || launch.ServerMuzzle.MapId != xform.MapID ||
+                    Transform(vehicle).MapID != xform.MapID ||
+                    launch.TurretGun is { } gun && (TerminatingOrDeleted(gun) || !TryGetVisualMuzzle(vehicle, gun, out muzzle)))
+                {
+                    _completed.Add(uid);
+                    continue;
+                }
+
+                var origin = _transform.ToMapCoordinates(muzzle).Position;
+                var delta = position - launch.ServerMuzzle.Position;
+                var travel = Vector2.Dot(delta, forward);
+                var sideways = delta - forward * travel;
+                var limit = MaxTracerShift;
+                if (_player.LocalEntity is { } driver && TryComp<VehicleSeatsComponent>(vehicle, out var seats) &&
+                    seats.Driver == driver && TryComp<GridVehicleMoverComponent>(vehicle, out var mover))
+                    limit += mover.MaxSpeed * MaxDriverLeadTime;
+
+                // Отсечку для далёких и рикошетящих пуль проверяем в серверной позе даже на OneMan.
+                if (travel is < 0f or > MaxTracerTravel || sideways.LengthSquared() > MaxTracerShift * MaxTracerShift ||
+                    Vector2.DistanceSquared(origin, launch.ServerMuzzle.Position) > limit * limit)
+                {
+                    _completed.Add(uid);
+                    continue;
+                }
+
+                // Снаряд может покинуть грид в первые же тики. Смена родителя не прерывает полёт на той же карте.
+                launch.FirstPosition = position;
+                launch.Direction = forward;
+                // Машина может обогнать собственную гранату. Не рисуем снаряд за стволом
+                // и не выносим его вперёд дальше уже полученной от сервера позиции.
+                var visibleTravel = Math.Clamp(Vector2.Dot(position - origin, forward), 0f, travel);
+                var start = position - forward * visibleTravel;
+                launch.UnshiftedStart = start;
+                launch.Correction = origin - start;
+                var lateral = MathF.Abs(launch.Correction.X * forward.Y - launch.Correction.Y * forward.X);
+                // За тайл полёта убираем не больше четверти тайла поперечной поправки.
+                launch.BlendDistance = MathF.Max(TracerBlendDistance, lateral * 4f);
+                launch.BlendDistance = MathF.Max(launch.BlendDistance, launch.Correction.Length() * 2f);
+                // При стрельбе вперёд оставляем хотя бы 2/3 скорости снаряда, чтобы Humvee не обгонял свою гранату.
+                launch.BlendDistance = MathF.Max(launch.BlendDistance, Vector2.Dot(launch.Correction, forward) * 3f);
+            }
+
+            // Между пакетами пуля может стоять несколько кадров. Сдвиг по таймеру даёт поперечную ступеньку.
+            var travelSinceLaunch = Vector2.Dot(position - launch.FirstPosition, launch.Direction);
+            launch.Progress = MathF.Max(launch.Progress, travelSinceLaunch);
+            if (launch.Progress >= launch.BlendDistance || xform.MapID != launch.ServerMuzzle.MapId ||
+                Vector2.Dot(forward, launch.Direction) < 0.99f)
+            {
+                _sprite.SetOffset((uid, sprite), launch.OriginalOffset);
+                _completed.Add(uid);
+                continue;
+            }
+
+            launch.Shift = launch.Correction * (1f - launch.Progress / launch.BlendDistance);
+            _sprite.SetOffset((uid, sprite), launch.OriginalOffset + (-rotation).RotateVec(launch.Shift));
+            launch.Age += frameTime;
+            _launches[uid] = launch;
+        }
+
+        foreach (var uid in _completed)
+            _launches.Remove(uid);
+        _completed.Clear();
+    }
+
+    public Vector2 GetTracerShift(EntityUid uid, out Vector2? start)
+    {
+        if (_launches.Count > 0 && _launches.TryGetValue(uid, out var launch))
+        {
+            // У начала и головы следа один сдвиг на весь кадр, в том числе у штатного трассера.
+            start = launch.UnshiftedStart + launch.Shift;
+            return launch.Shift;
+        }
+
+        start = null;
+        return Vector2.Zero;
+    }
+
+    public bool TryGetVisualMuzzle(EntityUid vehicle, EntityUid weapon, out EntityCoordinates muzzle)
+    {
+        muzzle = default;
+        if ((!_states.TryGetValue(vehicle, out var state) && !_riderStates.TryGetValue(vehicle, out state)) ||
+            state.Turret is not { } visual || TerminatingOrDeleted(visual) ||
+            !TryComp<VehicleTurretComponent>(vehicle, out var turret) ||
+            !TryComp<HardpointItemComponent>(weapon, out var item))
+            return false;
+
+        muzzle = new EntityCoordinates(visual, BarrelOffset(turret, item, state.TurretRotation));
+        return true;
+    }
+
+    private Vector2 BarrelOffset(VehicleTurretComponent turret, HardpointItemComponent item, Angle rotation)
+    {
+        var dir = VehicleTurretSystem.GetSpriteDirection(rotation + _eye.CurrentEye.Rotation, SpriteComponent.DirectionBias);
+        return VehicleTurretSystem.GetBarrelOffset(turret, item, dir);
+    }
+    // LuaM-end
+
     private void UpdateTurret(
         EntityUid vehicle,
         TransformComponent vehicleXform,
@@ -657,7 +896,9 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
             }
         }
 
-        if (baseState != state.TurretBase || weaponState != state.TurretWeapon)
+        var changed = baseState != state.TurretBase || weaponState != state.TurretWeapon; // LuaM
+        var removeFlash = changed && state.TurretBase != null; // LuaM
+        if (changed)
         {
             state.TurretBase = baseState;
             state.TurretWeapon = weaponState;
@@ -666,10 +907,10 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
             SetTurretLayer((turretEnt, sprite), 1, rsi, weaponState);
         }
 
-        var target = worldRot - vehicleXform.LocalRotation + turret.Rotation;
+        var target = worldRot + VehicleTurretSystem.GetLocalRotation(turret, vehicleXform); // LuaM
         var delta = Angle.ShortestDistance(state.TurretRotation, target);
         var step = MathHelper.DegreesToRadians(turret.RotationSpeedDegrees * TurretVisualCatchUp) * frameTime;
-        state.TurretRotation = Math.Abs(delta.Theta) <= step || Math.Abs(delta.Degrees) >= TurretVisualSnapDegrees
+        state.TurretRotation = !turret.Tracking || Math.Abs(delta.Theta) <= step || Math.Abs(delta.Degrees) >= TurretVisualSnapDegrees // LuaM
             ? target.Reduced()
             : (state.TurretRotation + new Angle(step * Math.Sign(delta.Theta))).Reduced();
         var localRotation = (state.TurretRotation - worldRot).Reduced();
@@ -682,6 +923,32 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
 
         if (!xform.LocalRotation.EqualsApprox(localRotation))
             _transform.SetLocalRotationNoLerp(turretEnt, localRotation, xform);
+
+        // LuaM-start
+        // Поворот и сдвиг опоры наследуются от визуальной башни. При смене кадра RSI меняется и сам срез.
+        if (xform.ChildCount > 0)
+        {
+            var barrel = !removeFlash && _turrets.TryGetSelectedWeapon(vehicle, turret, out var gun, out _)
+                ? CompOrNull<HardpointItemComponent>(gun)
+                : null;
+            var offset = barrel == null ? Vector2.Zero : BarrelOffset(turret, barrel, state.TurretRotation);
+            var children = xform.ChildEnumerator;
+            while (children.MoveNext(out var flash))
+            {
+                if (!HasComp<Content.Client.Effects.EffectVisualsComponent>(flash))
+                    continue;
+
+                if (barrel == null)
+                {
+                    QueueDel(flash);
+                    continue;
+                }
+
+                if (!Transform(flash).LocalPosition.EqualsApprox(offset))
+                    _transform.SetLocalPositionNoLerp(flash, offset);
+            }
+        }
+        // LuaM-end
 
         var alpha = MathHelper.Lerp(1f, Math.Clamp(turret.FadedAlpha, 0f, 1f), state.Fade); // LuaM
         if (!MathHelper.CloseTo(sprite.Color.A, alpha))

@@ -9,6 +9,7 @@ namespace Content.Client._Emberfall.Weapons.Ranged.Systems;
 
 public sealed partial class TracerSystem : EntitySystem
 {
+    [Dependency] private Content.Client._LuaM.Vehicles.VehicleVisualsSystem _vehicles = default!; // LuaM
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -92,10 +93,26 @@ public sealed partial class TracerSystem : EntitySystem
     {
         var query = EntityQueryEnumerator<TracerComponent, TransformComponent>();
 
-        while (query.MoveNext(out _, out var tracer, out var xform))
+        while (query.MoveNext(out var uid, out var tracer, out var xform)) // LuaM
         {
             if (xform.MapID != currentMap)
                 continue;
+
+            // LuaM-start
+            // Штатный трассер виден и при отключённом TrailOverlay. Начало и голова у них общие.
+            var shift = _vehicles.GetTracerShift(uid, out var start);
+            if (start is { } muzzle)
+            {
+                var head = _transform.GetWorldPosition(xform) + shift;
+                var travel = head - muzzle;
+                if (travel.LengthSquared() > tracer.Length * tracer.Length)
+                    muzzle = head - Vector2.Normalize(travel) * tracer.Length;
+
+                handle.SetTransform(Matrix3x2.Identity);
+                handle.DrawLine(muzzle, head, tracer.Color);
+                continue;
+            }
+            // LuaM-end
 
             var positions = tracer.Data.PositionHistory;
 

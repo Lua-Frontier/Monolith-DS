@@ -15,6 +15,7 @@ public sealed partial class SharedVehicleRadioSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        SubscribeLocalEvent<VehicleRadioComponent, BoundUserInterfaceMessageAttempt>(OnUiAttempt); // LuaM
         SubscribeLocalEvent<VehicleRadioComponent, ItemSlotInsertAttemptEvent>(OnInsert);
         SubscribeLocalEvent<VehicleRadioComponent, ItemSlotEjectAttemptEvent>(OnEject);
     }
@@ -22,18 +23,23 @@ public sealed partial class SharedVehicleRadioSystem : EntitySystem
     public bool IsInside(EntityUid vehicle, EntityUid? user)
         => TryComp<VehicleOccupantComponent>(user, out var occupant) && occupant.Vehicle == vehicle;
 
-    public bool CanAccess(EntityUid vehicle, EntityUid user)
-        => !TryComp<VehicleSeatsComponent>(vehicle, out var seats) || !seats.Locked || IsInside(vehicle, user);
+    // LuaM-start
+    private void OnUiAttempt(EntityUid uid, VehicleRadioComponent component, BoundUserInterfaceMessageAttempt args)
+    {
+        if (args.UiKey is BoomboxUiKey.Key && !IsInside(uid, args.Actor))
+            args.Cancel();
+    }
+    // LuaM-end
 
     private void OnInsert(Entity<VehicleRadioComponent> ent, ref ItemSlotInsertAttemptEvent args)
     {
-        if (args.Slot.ID == Slot && args.User is { } user && !CanAccess(ent, user))
+        if (args.Slot.ID == Slot && args.User is { } user && !IsInside(ent, user)) // LuaM
             args.Cancelled = true;
     }
 
     private void OnEject(Entity<VehicleRadioComponent> ent, ref ItemSlotEjectAttemptEvent args)
     {
-        if (args.Slot.ID == Slot && args.User is { } user && !CanAccess(ent, user))
+        if (args.Slot.ID == Slot && args.User is { } user && !IsInside(ent, user)) // LuaM
             args.Cancelled = true;
     }
 }

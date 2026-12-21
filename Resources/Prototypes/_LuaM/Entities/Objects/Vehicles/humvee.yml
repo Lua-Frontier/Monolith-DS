@@ -12,13 +12,26 @@
   # LuaM-start
   - type: VehicleCrewProtection
     explosionDamageCoefficient: 0
+  - type: VehicleWindows
+    windowSeats: [ 0, 1 ]
+    openProtectionFraction: 0.5
+    lowerSound: /Audio/_LuaM/Vehicles/Misc/window_down.ogg
+    raiseSound: /Audio/_LuaM/Vehicles/Misc/window_up.ogg
   # LuaM-end
   - type: LuaMWaterVehicle
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Structures/Vehicles/Humvee/humvee.rsi
+    state: humvee_base
+  # LuaM-end
   - type: Sprite
     drawdepth: OverMobs
     sprite: _LuaM/Structures/Vehicles/Humvee/humvee.rsi
     layers:
     # LuaM-start
+    - map: [ windows ]
+      sprite: _LuaM/Structures/Vehicles/Humvee/humvee.rsi
+      state: window_0
     - map: [ base ]
       state: humvee_chassis
     - map: [ cabin-cover ]
@@ -44,14 +57,7 @@
       state: ATTACH
       visible: false
     - map: [ wheels ]
-      state: wheels_1
-  - type: SpriteMovement
-    movementLayers:
-      wheels:
-        state: wheels_0
-    noMovementLayers:
-      wheels:
-        state: wheels_1
+      state: wheels_0 # LuaM
   - type: Fixtures
     fixtures:
       hull:
@@ -78,7 +84,7 @@
     - -0.23, 0.36
     - 0, 0.34
   - type: VehicleSeats
-    gunnerSeat: 4 # LuaM
+    gunnerSeat: 1 # LuaM
     driverActions:
     - ActionLuaMVehicleHorn
     - ActionLuaMVehicleOvercharge
@@ -113,7 +119,7 @@
   - type: VehicleInterior
     sprite: _LuaM/Structures/Vehicles/Humvee/interior.rsi
     state: humvee
-    fadeLayers: [ cabin-cover, support ]
+    fadeLayers: [ cabin-cover, windows, support ]
     seatOffsets:
       South:
       - 9.5, 2.5
@@ -178,6 +184,8 @@
   description: A medical-configured humvee outfitted for field triage.
   components:
   - type: Sprite
+    sprite: _LuaM/Structures/Vehicles/Humvee/medical.rsi
+  - type: Icon # LuaM
     sprite: _LuaM/Structures/Vehicles/Humvee/medical.rsi
   - type: StrapSlots
     offsets:
@@ -255,6 +263,8 @@
     - 0,0,15,7
   # LuaM-end
   - type: Sprite
+    sprite: _LuaM/Structures/Vehicles/Humvee/transport.rsi
+  - type: Icon # LuaM
     sprite: _LuaM/Structures/Vehicles/Humvee/transport.rsi
   - type: VehicleInterior
     sprite: _LuaM/Structures/Vehicles/Humvee/interior.rsi

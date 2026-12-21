@@ -28,7 +28,4 @@ public sealed partial class JetpackUserComponent : Component
 
     [ViewVariables, AutoNetworkedField]
     public bool DescendHeld;
-
-    [ViewVariables]
-    public bool PriorVelocityRaiseEvent;
 }

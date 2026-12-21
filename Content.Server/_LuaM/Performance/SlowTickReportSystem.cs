@@ -45,7 +45,11 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private long _frameStart;
     private TimeSpan _tickInput;
     // LuaM-start
+    private readonly record struct GcPeak(TimeSpan Pause, uint Tick, double BusyMs,
+        int Gen0, int Gen1, int Gen2, long? PromotedBytes);
+
     private TimeSpan _tickPause;
+    private long? _tickPromotedBytes;
     private int _tickGen0;
     private int _tickGen1;
     private int _tickGen2;
@@ -84,6 +88,8 @@ public sealed partial class SlowTickReportSystem : EntitySystem
     private TimeSpan _summaryStart;
     private int _summaryTicks;
     // LuaM-start
+    private GcPeak _summaryGcPeak;
+    private int _summaryGcOverBudget;
     private TimeSpan _summaryJit;
     private TimeSpan _summaryMaxJit;
     private long _summaryJitMethods;
@@ -248,6 +254,30 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _tickGen0 = GC.CollectionCount(0) - _gen0;
         _tickGen1 = GC.CollectionCount(1) - _gen1;
         _tickGen2 = GC.CollectionCount(2) - _gen2;
+        _tickPromotedBytes = null;
+
+        // A single short-lived generation collection can be attributed to this tick.
+        // Never attribute the last GC's survivors to several collections or a background Gen2.
+        if (_tickGen0 == 1 && _tickGen2 == 0 && _tickPause > TimeSpan.Zero)
+        {
+            var info = GC.GetGCMemoryInfo(GCKind.Ephemeral);
+            if (info.Generation == _tickGen1 && info.PauseDurations[0] == _tickPause &&
+                GC.CollectionCount(0) == _gen0 + 1)
+                _tickPromotedBytes = info.PromotedBytes;
+        }
+    }
+
+    private void AppendGcPeak()
+    {
+        var peak = _summaryGcPeak;
+        _sb.Append($", GC tick max {peak.Pause.TotalMilliseconds:F2} ms, GC over budget {_summaryGcOverBudget} ticks");
+        if (peak.Pause == TimeSpan.Zero)
+            return;
+
+        _sb.Append($" (peak tick {peak.Tick}, busy {peak.BusyMs:F2} ms, gen0/1/2 +{peak.Gen0}/+{peak.Gen1}/+{peak.Gen2}");
+        if (peak.PromotedBytes is { } bytes)
+            _sb.Append($", promoted {bytes / 1048576d:F2} MiB");
+        _sb.Append(')');
     }
 
     private void AppendJit(TimeSpan time, long methods)
@@ -287,6 +317,8 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _summaryTicks = 0;
         _summaryBusy = 0;
         // LuaM-start
+        _summaryGcPeak = default;
+        _summaryGcOverBudget = 0;
         _summaryJit = _summaryMaxJit = TimeSpan.Zero;
         _summaryJitMethods = 0;
         // LuaM-end
@@ -313,6 +345,10 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _summaryTicks++;
         _summaryBusy += ms;
         // LuaM-start
+        if (_tickPause > _summaryGcPeak.Pause)
+            _summaryGcPeak = new(_tickPause, _timing.CurTick.Value - 1, ms, _tickGen0, _tickGen1, _tickGen2, _tickPromotedBytes);
+        if (_tickPause > _timing.TickPeriod)
+            _summaryGcOverBudget++;
         _summaryJit += _tickJit;
         _summaryJitMethods += _tickJitMethods;
         if (_tickJit > _summaryMaxJit)
@@ -347,6 +383,7 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         _sb.Append($"load {100.0 * _summaryBusy / (_timing.RealTime - _summaryStart).TotalMilliseconds:F0}%");
         _sb.Append($", GC pause {pause.TotalMilliseconds:F0} ms gen0/1/2 +{GC.CollectionCount(0) - _summaryGen0}/+{GC.CollectionCount(1) - _summaryGen1}/+{GC.CollectionCount(2) - _summaryGen2}");
         // LuaM-start
+        AppendGcPeak();
         AppendJit(_summaryJit, _summaryJitMethods);
         _sb.Append($", JIT max {_summaryMaxJit.TotalMilliseconds:F2} ms/tick");
         // LuaM-end
@@ -407,6 +444,8 @@ public sealed partial class SlowTickReportSystem : EntitySystem
         // LuaM-start
         _sb.Append($", GC pause {_tickPause.TotalMilliseconds:F0} ms");
         _sb.Append($" gen0/1/2 +{_tickGen0}/+{_tickGen1}/+{_tickGen2}");
+        if (_tickPromotedBytes is { } bytes)
+            _sb.Append($", promoted {bytes / 1048576d:F2} MiB");
         AppendJit(_tickJit, _tickJitMethods);
         // LuaM-end
         _sb.Append($", heap {GC.GetTotalMemory(false) / (1024 * 1024)} MB");

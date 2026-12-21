@@ -30,6 +30,7 @@ public sealed partial class TrailOverlay : Overlay
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
 
+    private readonly Vehicles.VehicleVisualsSystem _vehicles; // LuaM
     private readonly SharedTransformSystem _transforms;
     private readonly SharedMapSystem _maps;
     private readonly ShaderInstance _shader;
@@ -48,6 +49,7 @@ public sealed partial class TrailOverlay : Overlay
     public TrailOverlay()
     {
         IoCManager.InjectDependencies(this);
+        _vehicles = _entities.System<Vehicles.VehicleVisualsSystem>(); // LuaM
         _transforms = _entities.System<SharedTransformSystem>();
         _maps = _entities.System<SharedMapSystem>();
         _shader = _prototypes.Index(Shader).InstanceUnique();
@@ -105,7 +107,10 @@ public sealed partial class TrailOverlay : Overlay
             if (projectile.ProjectileSpent || xform.MapID != _frameMap)
                 continue;
 
-            Record(uid, xform, ProjectileWidth, LightColor(uid) ?? ProjectileColor);
+            // LuaM-start
+            var shift = _vehicles.GetTracerShift(uid, out var muzzle);
+            Record(uid, xform, ProjectileWidth, LightColor(uid) ?? ProjectileColor, shift, muzzle);
+            // LuaM-end
         }
 
         var thrown = _entities.EntityQueryEnumerator<ThrownItemComponent, TransformComponent>();
@@ -124,7 +129,8 @@ public sealed partial class TrailOverlay : Overlay
         return color.WithAlpha(0.85f);
     }
 
-    private void Record(EntityUid uid, TransformComponent xform, float width, Color color)
+    private void Record(EntityUid uid, TransformComponent xform, float width, Color color,
+        Vector2 shift = default, Vector2? muzzle = null) // LuaM
     {
         if (xform.MapID != _frameMap || xform.MapID == MapId.Nullspace || xform.MapUid == null)
             return;
@@ -147,7 +153,19 @@ public sealed partial class TrailOverlay : Overlay
         else if (trail.Frame != frame)
             Reframe(trail, frame);
 
-        var position = Vector2.Transform(_transforms.GetWorldPosition(xform), _transforms.GetInvWorldMatrix(frame));
+        // LuaM-start
+        // История хранит траекторию без поправок прошлых кадров. При отрисовке смещаем ленту целиком.
+        trail.Shift = shift;
+        var inverse = _transforms.GetInvWorldMatrix(frame);
+        var position = Vector2.Transform(_transforms.GetWorldPosition(xform), inverse);
+        if (trail.Count == 0 && muzzle is { } origin)
+        {
+            trail.Push(Vector2.Transform(origin - shift, inverse), _now);
+            trail.Push(position, _now);
+            trail.CommitTime = _now;
+            return;
+        }
+        // LuaM-end
         if (trail.Count > 0 && Vector2.Distance(trail.Last, position) > MaxJump)
             trail.Reset(xform.MapID, frame);
 
@@ -194,6 +212,7 @@ public sealed partial class TrailOverlay : Overlay
                 continue;
 
             var toWorld = _transforms.GetWorldMatrix(trail.Frame);
+            toWorld.Translation += trail.Shift; // LuaM
             if (!bounds.Contains(Vector2.Transform(trail.Last, toWorld)))
                 continue;
 
@@ -242,6 +261,7 @@ public sealed partial class TrailOverlay : Overlay
         public float Width;
         public Color Color;
         public float CommitTime;
+        public Vector2 Shift; // LuaM
 
         public Vector2 Last => Points[Count - 1];
 

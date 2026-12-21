@@ -20,20 +20,31 @@ public sealed partial class BoomboxPlaylistPrototype : IPrototype
     [DataField]
     public bool UseJukebox;
 
+    // LuaM-start: albums can keep their authored track sequence.
+    [DataField]
+    public bool PreserveOrder;
+    // LuaM-end
+
     [DataField]
     public List<BoomboxTrack> Tracks = new();
 
     public IReadOnlyList<BoomboxTrack> GetTracks(IPrototypeManager prototypes)
     {
-        if (!UseJukebox)
+        // LuaM-start: use the same order on server and client regardless of OS locale.
+        if (!UseJukebox && PreserveOrder)
             return Tracks;
 
-        // Both sides must agree on indices even when the OS locales differ.
-        return prototypes.EnumeratePrototypes<JukeboxPrototype>()
-            .OrderBy(song => song.Name, StringComparer.OrdinalIgnoreCase)
-            .ThenBy(song => song.ID, StringComparer.Ordinal)
-            .Select(song => new BoomboxTrack { Name = song.Name.Replace('\u2014', '-'), Sound = song.Path })
+        IEnumerable<BoomboxTrack> tracks = Tracks;
+        if (UseJukebox)
+        {
+            tracks = prototypes.EnumeratePrototypes<JukeboxPrototype>()
+                .Select(song => new BoomboxTrack { Name = song.Name.Replace('\u2014', '-'), Sound = song.Path });
+        }
+
+        return tracks.OrderBy(track => track.Name.Replace('ё', 'е').Replace('Ё', 'Е'), StringComparer.OrdinalIgnoreCase)
+            .ThenBy(track => track.Sound.Path.ToString(), StringComparer.Ordinal)
             .ToArray();
+        // LuaM-end
     }
 }
 

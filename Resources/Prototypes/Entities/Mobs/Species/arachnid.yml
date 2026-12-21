@@ -113,7 +113,7 @@
       - map: [ "enum.HumanoidVisualLayers.Hair" ] # Do these need to be here? (arachnid hair arachnid hair)
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
       - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "earring" ] # LuaM
+      - map: [ "watches" ] # LuaM
       - map: [ "hairpin" ] # LuaM
       - map: [ "head" ]
       - map: [ "necklace" ] # LuaM

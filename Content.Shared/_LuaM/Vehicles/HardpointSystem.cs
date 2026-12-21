@@ -219,17 +219,28 @@ public sealed partial class HardpointSystem : EntitySystem
         if (TryComp<VehicleAmmoBoxComponent>(args.Used, out var box))
         {
             args.Handled = true;
-            if (!TryFindAmmoTarget(ent, box, out _) && !_shells.TryFindShellTarget(ent, box.AmmoType, out _, out _))
+            // LuaM-start
+            if (box.Amount <= 0)
+                return;
+
+            EntityUid weapon;
+            if (TryFindAmmoTarget(ent, box, out var target))
+                weapon = target.Owner;
+            else if (_shells.TryFindShellTarget(ent, box.AmmoType, out var magazine, out _))
+                weapon = magazine.Owner;
+            else
             {
                 _popup.PopupClient(Loc.GetString("luam-vehicle-ammo-no-weapon"), ent, args.User);
                 return;
             }
 
-            _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, args.User, box.LoadDelay, new VehicleAmmoLoadDoAfterEvent(), ent, ent, args.Used)
+            var load = new VehicleAmmoLoadDoAfterEvent { Weapon = GetNetEntity(weapon) };
+            _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, args.User, box.LoadDelay, load, ent, ent, args.Used)
             {
                 BreakOnMove = true,
                 NeedHand = true,
             });
+            // LuaM-end
             return;
         }
 
@@ -251,14 +262,30 @@ public sealed partial class HardpointSystem : EntitySystem
         });
     }
 
+    // LuaM-start
+    // A turret can be removed or replaced while the mechanic is working.
+    private ContainerSlot? ResolveMount(EntityUid target, NetEntity holder, string slotId)
+    {
+        if (!TryGetEntity(holder, out var owner))
+            return null;
+
+        foreach (var (current, slot, _) in EnumerateSlots(target))
+        {
+            if (current == owner && slot.Id == slotId && _container.TryGetContainer(current, slotId, out var container))
+                return container as ContainerSlot;
+        }
+
+        return null;
+    }
+    // LuaM-end
+
     private void OnInstallDoAfter(Entity<HardpointSlotsComponent> ent, ref HardpointInstallDoAfterEvent args)
     {
         if (args.Handled || args.Cancelled || args.Used is not { } used)
             return;
 
         args.Handled = true;
-        var holder = GetEntity(args.Holder);
-        if (!_container.TryGetContainer(holder, args.Slot, out var container) || container.ContainedEntities.Count > 0)
+        if (ResolveMount(ent, args.Holder, args.Slot) is not { ContainedEntity: null } container) // LuaM
             return;
 
         if (_container.Insert(used, container))
@@ -280,6 +307,7 @@ public sealed partial class HardpointSystem : EntitySystem
                 continue;
 
             var holderNet = GetNetEntity(holder);
+            var itemNet = GetNetEntity(installed); // LuaM
             var slotId = slot.Id;
             args.Verbs.Add(new AlternativeVerb
             {
@@ -288,7 +316,7 @@ public sealed partial class HardpointSystem : EntitySystem
                 Act = () =>
                 {
                     _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, RemoveDelay,
-                        new HardpointRemoveDoAfterEvent(holderNet, slotId), ent, ent, tool)
+                        new HardpointRemoveDoAfterEvent(holderNet, slotId, itemNet), ent, ent, tool) // LuaM
                     {
                         BreakOnMove = true,
                         NeedHand = true,
@@ -304,24 +332,26 @@ public sealed partial class HardpointSystem : EntitySystem
             return;
 
         args.Handled = true;
-        var holder = GetEntity(args.Holder);
-        if (GetSlotItem(holder, args.Slot) is not { } item ||
-            !_container.TryGetContainer(holder, args.Slot, out var container))
+        // LuaM-start
+        if (ResolveMount(ent, args.Holder, args.Slot) is not { ContainedEntity: { } item } container ||
+            GetNetEntity(item) != args.Item || !_container.Remove(item, container))
         {
             return;
         }
-
-        if (!_container.Remove(item, container))
-            return;
+        // LuaM-end
 
         _hands.PickupOrDrop(args.User, item);
         _popup.PopupClient(Loc.GetString("luam-hardpoint-removed", ("item", item)), ent, args.User);
     }
 
-    private bool TryFindAmmoTarget(EntityUid vehicle, VehicleAmmoBoxComponent box, out Entity<BallisticAmmoProviderComponent> target)
+    private bool TryFindAmmoTarget(EntityUid vehicle, VehicleAmmoBoxComponent box,
+        out Entity<BallisticAmmoProviderComponent> target, EntityUid? expected = null) // LuaM
     {
         foreach (var (_, _, item) in EnumerateSlots(vehicle))
         {
+            if (expected != null && item != expected) // LuaM
+                continue;
+
             if (!TryComp<HardpointItemComponent>(item, out var hardpoint) || hardpoint.AmmoType != box.AmmoType ||
                 !TryComp<BallisticAmmoProviderComponent>(item, out var ballistic) ||
                 ballistic.Count >= ballistic.Capacity)
@@ -340,30 +370,29 @@ public sealed partial class HardpointSystem : EntitySystem
     private void OnAmmoDoAfter(Entity<HardpointSlotsComponent> ent, ref VehicleAmmoLoadDoAfterEvent args)
     {
         if (args.Handled || args.Cancelled || args.Used is not { } used ||
-            !TryComp<VehicleAmmoBoxComponent>(used, out var box))
+            !TryComp<VehicleAmmoBoxComponent>(used, out var box) || box.Amount <= 0 ||
+            !TryGetEntity(args.Weapon, out var weapon) || EntityManager.IsQueuedForDeletion(weapon.Value)) // LuaM
         {
             return;
         }
 
+        // LuaM-start
+        // Перепроверяем место и тип боеприпасов только у прежнего орудия на этой машине.
         int loaded;
-        EntityUid weapon;
-        if (TryFindAmmoTarget(ent, box, out var target))
+        if (TryFindAmmoTarget(ent, box, out var target, weapon))
         {
             loaded = Math.Min(target.Comp.Capacity - target.Comp.Count, box.Amount);
-            if (loaded > 0)
-                _gun.SetBallisticUnspawned(target, target.Comp.UnspawnedCount + loaded);
-
-            weapon = target.Owner;
+            _gun.SetBallisticUnspawned(target, target.Comp.UnspawnedCount + loaded);
         }
-        else if (_shells.TryFindShellTarget(ent, box.AmmoType, out var mag, out var index))
+        else if (_shells.TryFindShellTarget(ent, box.AmmoType, out var mag, out var index) && mag.Owner == weapon)
         {
             loaded = _shells.AddShells(mag, index, box.Amount);
-            weapon = mag.Owner;
         }
         else
         {
             return;
         }
+        // LuaM-end
 
         args.Handled = true;
         if (loaded <= 0)
@@ -373,7 +402,7 @@ public sealed partial class HardpointSystem : EntitySystem
         Dirty(used, box);
 
         _audio.PlayPredicted(box.LoadSound, ent, args.User);
-        _popup.PopupClient(Loc.GetString("luam-vehicle-ammo-loaded", ("amount", loaded), ("weapon", weapon)), ent, args.User);
+        _popup.PopupClient(Loc.GetString("luam-vehicle-ammo-loaded", ("amount", loaded), ("weapon", weapon.Value)), ent, args.User); // LuaM
 
         if (box.Amount <= 0 && _net.IsServer)
             QueueDel(used);

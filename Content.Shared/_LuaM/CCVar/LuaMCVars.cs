@@ -64,6 +64,11 @@ public sealed class LuaMCVars
     public static readonly CVarDef<float> AnnouncementVolume =
         CVarDef.Create("luam.announcement_volume", 1f, CVar.ARCHIVE | CVar.CLIENTONLY);
 
+    // LuaM-start
+    public static readonly CVarDef<float> MusicPlayerVolume =
+        CVarDef.Create("luam.music_player_volume", 1f, CVar.ARCHIVE | CVar.CLIENTONLY);
+    // LuaM-end
+
     public static readonly CVarDef<int> ActionsActivePreset =
         CVarDef.Create("luam.actions_active_preset", 0, CVar.ARCHIVE | CVar.CLIENTONLY);
 
@@ -136,6 +141,9 @@ public sealed class LuaMCVars
     public static readonly CVarDef<bool> ShaderFire =
         CVarDef.Create("luam.shader_fire", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
+    public static readonly CVarDef<bool> PuddleFlames =
+        CVarDef.Create("luam.puddle_flames", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
     // -- Спящие тела вне планет пропускают обработку жизни, когда рядом нет игроков (WGDormancySystem)
     public static readonly CVarDef<bool> OffPlanetDormancy =
         CVarDef.Create("luam.off_planet_dormancy", false, CVar.SERVERONLY);
@@ -154,6 +162,9 @@ public sealed class LuaMCVars
     public static readonly CVarDef<bool> PlanetVerda =
         CVarDef.Create("luam.planet_verda", true, CVar.SERVER | CVar.REPLICATED);
 
+    public static readonly CVarDef<bool> PlanetNeris =
+        CVarDef.Create("luam.planet_neris", false, CVar.SERVER | CVar.REPLICATED);
+
     // -- На сколько тайлов на экране сдвинут соседний Z-уровень: высота «обрыва» между уровнями (в CE 0.7)
     public static readonly CVarDef<float> ZLevelOffset =
         CVarDef.Create("luam.zlevel_offset", 0.70f, CVar.ARCHIVE | CVar.CLIENTONLY);
@@ -165,10 +176,6 @@ public sealed class LuaMCVars
     // -- Сила размытия и тонировки уровня ниже на каждый этаж глубины, 0..1 (в CE 1 — соседний этаж размыт полностью)
     public static readonly CVarDef<float> ZLevelBlur =
         CVarDef.Create("luam.zlevel_blur", 0.4f, CVar.ARCHIVE | CVar.CLIENTONLY);
-
-    // -- Доля дневного света под крышей на поверхности планет, 0..1 (0 — как в Wolfgate, кромешная тьма без ламп)
-    public static readonly CVarDef<float> RoofIndoorLight =
-        CVarDef.Create("luam.roof_indoor_light", 0f, CVar.ARCHIVE | CVar.CLIENTONLY);
 
     // -- Куда игрок перетащил часы планеты, "x,y" в пикселях интерфейса; пусто — стандартный угол
     public static readonly CVarDef<string> PlanetClockPosition =

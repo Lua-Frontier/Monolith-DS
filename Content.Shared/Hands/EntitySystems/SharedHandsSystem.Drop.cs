@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._LuaM.Vehicles.Components; // LuaM
 using Content.Shared.Database;
 using Content.Shared.Hands.Components;
 using Content.Shared.Interaction;
@@ -110,6 +111,12 @@ public abstract partial class SharedHandsSystem
     {
         if (!Resolve(uid, ref handsComp))
             return false;
+
+        // LuaM-start: block aimed drops, keep inventory transfers and forced releases.
+        if (checkActionBlocker && targetDropLocation is { } aimed &&
+            (HasComp<VehicleOccupantComponent>(uid) || TransformSystem.GetMapId(aimed) != Transform(uid).MapID))
+            return false;
+        // LuaM-end
 
         if (!CanDropHeld(uid, hand, checkActionBlocker))
             return false;

@@ -22,6 +22,7 @@
   - RogueMag
   - RoguePistolMag
   - FactionArmorPlates
+  - PdvWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -51,6 +52,7 @@
   - RogueCommandMag
   - RoguePistolMag
   - FactionArmorPlates
+  - PdvWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -81,6 +83,7 @@
   - RogueCommandMag
   - FactionArmorPlates
   - PDVCommanderImplants # LuaM: E-SAPI dermal armor autosurgeon
+  - PdvWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -108,6 +111,7 @@
   - RogueFirearm
   - RogueMag
   - FactionArmorPlates
+  - PdvWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -137,6 +141,7 @@
   - RogueCommandMag
   - RoguePistolMag
   - FactionArmorPlates
+  - PdvWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -155,6 +160,7 @@
   - RogueSidearm
   - RoguePistolMag
   - FactionArmorPlates
+  - PdvWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM

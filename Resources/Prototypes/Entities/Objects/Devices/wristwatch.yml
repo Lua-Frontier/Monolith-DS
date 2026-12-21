@@ -17,6 +17,7 @@
   - type: Clothing
     sprite: Objects/Devices/wristwatch.rsi
     slots:
+    - watches # LuaM
     - gloves
   - type: Appearance
   - type: Damageable

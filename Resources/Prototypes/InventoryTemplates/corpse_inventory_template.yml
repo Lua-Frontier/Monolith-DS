@@ -39,22 +39,22 @@
       compact: true
       strippingWindowPos: 4,0
       displayName: Necklace
-    - name: earring
-      slotTexture: earring
-      slotFlags: EARRING
-      stripTime: 2
-      uiWindowPos: 3,2
-      compact: true
-      strippingWindowPos: 4,2
-      displayName: Earring
     - name: hairpin
       slotTexture: hairpin
       slotFlags: HAIRPIN
       stripTime: 2
+      uiWindowPos: 3,2
+      compact: true
+      strippingWindowPos: 4,2
+      displayName: Hairpin
+    - name: watches
+      slotTexture: watches
+      slotFlags: WATCHES
+      stripTime: 2
       uiWindowPos: 3,2.5
       compact: true
       strippingWindowPos: 4,3
-      displayName: Hairpin
+      displayName: Watches
     - name: bodycam
       slotTexture: bodycam
       slotFlags: BODYCAM

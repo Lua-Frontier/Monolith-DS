@@ -1,0 +1,34 @@
+{
+  "license": "CC-BY-SA-3.0",
+  "copyright": "by c_quarian (discord)",
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "equipped-UNDERWEARB",
+      "directions": 4
+    },
+    {
+      "name": "icon"
+    },
+    {
+      "name": "equipped-UNDERWEARB-ariral",
+      "directions": 4
+    },
+    {
+      "name": "equipped-UNDERWEARB-hydrakin",
+      "directions": 4
+    },
+    {
+      "name": "equipped-UNDERWEARB-avali",
+      "directions": 4
+    },
+    {
+      "name": "equipped-UNDERWEARB-vox",
+      "directions": 4
+    }
+  ]
+}

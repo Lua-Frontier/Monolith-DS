@@ -16,6 +16,7 @@
   - MonoMonolithicEventsScheduler
   - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
   - LuaMNebulaShift # hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMPlanetWreck # LuaM: occasional unpowered shuttle over Verda
   - LuaMMonolithFragmentLargeScheduler # the huge monolith fragment, once per shift at 1:30
   - ManualPortstrikeTsfPdv
   - HalcyonBiodome

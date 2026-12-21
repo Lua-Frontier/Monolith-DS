@@ -79,6 +79,8 @@ namespace Content.Shared.Maps
         /// </summary>
         [DataField("friction")] public float Friction { get; set; } = 1f;
 
+        [DataField] public float VehicleSpeedFactor { get; private set; } = 1f; // LuaM
+
         [DataField("variants")] public byte Variants { get; set; } = 1;
 
         /// <summary>

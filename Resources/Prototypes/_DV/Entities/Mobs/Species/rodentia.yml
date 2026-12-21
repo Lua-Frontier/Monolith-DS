@@ -90,7 +90,7 @@
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
       - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
       - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "earring" ] # LuaM
+      - map: [ "watches" ] # LuaM
       - map: [ "hairpin" ] # LuaM
       - map: [ "head" ]
       - map: [ "helmetcover" ]

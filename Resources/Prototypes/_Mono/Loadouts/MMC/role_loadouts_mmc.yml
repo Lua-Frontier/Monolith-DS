@@ -28,6 +28,7 @@
   - MieyoSidearm
   - MieyoSidearmAmmo
   - MMCProducts
+  - MMCWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -65,6 +66,7 @@
   - MieyoSidearm
   - MieyoSidearmAmmo
   - MMCProductsCorpSec
+  - MMCWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -99,6 +101,7 @@
   - MieyoSidearm
   - MieyoSidearmAmmo
   - MMCProductsCorpSec
+  - MMCWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM

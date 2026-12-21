@@ -39,6 +39,7 @@ public sealed partial class WGCavernStairsSystem : SharedWGCavernStairsSystem
         SubscribeLocalEvent<WGCavernStairsComponent, EntityTerminatingEvent>(OnTerminating);
         SubscribeLocalEvent<WGCavernStairsComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<PullerComponent, PullStoppedMessage>(OnPullStopped);
+        SubscribeLocalEvent<PullerComponent, Content.Shared._CE.ZLevels.Core.EntitySystems.CEZLevelBeforeMapMoveEvent>(LuaMOnStairMove); // LuaM
     }
 
     /// <inheritdoc/>

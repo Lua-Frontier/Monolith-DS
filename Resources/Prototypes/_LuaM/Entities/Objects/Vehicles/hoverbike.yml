@@ -14,19 +14,13 @@
     - state: engine
     - state: lights
       shader: unshaded
-  - type: SpriteMovement
-    movementLayers:
-      base:
-        state: hull
-    noMovementLayers:
-      base:
-        state: hull
   - type: HoverVehicle
     thrust: 4
     maxSpeed: 9.231
     brakeRate: 2
     rotationSpeedDegrees: 140
   - type: GridVehicleMover
+    selectHeadingAtRest: false # LuaM — поворот корпуса на месте
     maxSpeed: 10.769
     weightClass: Weak
     maxReverseSpeed: 3

@@ -199,3 +199,219 @@
   components:
   - type: Sprite
     sprite: _LuaM/Clothing/Underwear/Kits/MMC/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowCourier
+  name: узкие стринги курьера
+  description: Жёлтый трикотаж с чёрной окантовкой в цвет курьерской формы.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Courier/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowNordfall
+  name: узкие стринги авангарда Нордфолла
+  description: Коричневая ткань со светлыми вставками песочного оттенка по бокам.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Nordfall/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowUSSPArmy
+  name: узкие армейские стринги СССП
+  description: На оливковом поясе видны два красных стежка. Спереди пришита золотистая метка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/USSPArmy/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowViperGroup
+  name: узкие стринги Viper Group
+  description: Тёмно-красные стринги с парой янтарных вставок на поясе.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/ViperGroup/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowTSF
+  name: узкие полевые стринги ТСФ
+  description: Тёмно-синий трикотаж с синими боковыми вставками в цвет полевого бандо.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/TSF/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowMMC
+  name: узкие стринги ММС
+  description: Медная отделка на графитовом поясе повторяет расцветку бандо ММС.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/MMC/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauWhite
+  name: белое спортивное бандо
+  description: Белое бандо с аккуратным вырезом и двойной строчкой по нижнему краю.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/White/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowWhite
+  name: узкие белые стринги
+  description: Тонкий белый пояс с плоскими швами по бокам.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/White/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauBlue
+  name: синее спортивное бандо
+  description: Спортивное бандо глубокого синего цвета с широкой резинкой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Blue/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowBlue
+  name: узкие синие стринги
+  description: Синие стринги с тёмной строчкой по краям.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Blue/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauRed
+  name: красное спортивное бандо
+  description: Красное бандо из плотной ткани с бордовой окантовкой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Red/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowRed
+  name: узкие красные стринги
+  description: Красный трикотаж с тонкой тёмной каймой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Red/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauGreen
+  name: зелёное спортивное бандо
+  description: Зелёное бандо без бретелей. Нижний край отделан тёмной тесьмой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Green/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowGreen
+  name: узкие зелёные стринги
+  description: Мягкая зелёная ткань и узкий эластичный пояс.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Green/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauTurquoise
+  name: бирюзовое спортивное бандо
+  description: Бирюзовое бандо с небольшим вырезом по центру.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Turquoise/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowTurquoise
+  name: узкие бирюзовые стринги
+  description: Бирюзовые стринги с тонкими лентами по бокам.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Turquoise/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauPurple
+  name: фиолетовое спортивное бандо
+  description: Фиолетовое бандо с тёмной эластичной кромкой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Purple/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowPurple
+  name: узкие фиолетовые стринги
+  description: Узкий пояс из фиолетового трикотажа с отделкой в тон.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Purple/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauPink
+  name: розовое спортивное бандо
+  description: Нежно-розовое бандо с малиновой строчкой вдоль края.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Pink/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowPink
+  name: узкие розовые стринги
+  description: Розовые стринги с мягким поясом и плоскими швами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Pink/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauOrange
+  name: оранжевое спортивное бандо
+  description: Яркое оранжевое бандо из матовой ткани без застёжек.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Orange/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowOrange
+  name: узкие оранжевые стринги
+  description: Оранжевые стринги с узкой терракотовой окантовкой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Orange/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauYellow
+  name: жёлтое спортивное бандо
+  description: Жёлтое спортивное бандо с золотистой каймой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Yellow/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowYellow
+  name: узкие жёлтые стринги
+  description: Солнечно-жёлтая ткань с золотистой строчкой по краям.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Kits/Yellow/thong.rsi

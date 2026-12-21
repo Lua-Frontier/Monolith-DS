@@ -6,7 +6,10 @@
 
 using System.Linq;
 using System.Numerics;
+using Content.Server._WG.PlanetPois;
+using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
+using Content.Shared._LuaM.Planets;
 using Content.Shared._WG.Caverns;
 using Content.Shared._WG.CCVar;
 using Content.Shared._WG.PlanetCities;
@@ -56,8 +59,11 @@ public sealed partial class LuaMCityRoofSystem : EntitySystem
     private void OnTileChanged(ref TileChangedEvent args)
     {
         var grid = args.Entity;
+        // LuaM-start: wrecks also carry the city marker. They are separate grids
+        // with their own roofs and never project terrain onto the levels below.
         if (!HasComp<WGPlanetCityGridComponent>(grid) || Transform(grid).MapUid is not { } map
-            || !PlanetCVars.NetworksEnabled(_cfg))
+            || grid.Owner != map || !PlanetCVars.NetworksEnabled(_cfg))
+        // LuaM-end
             return;
 
         foreach (var change in args.Changes)
@@ -80,6 +86,10 @@ public sealed partial class LuaMCityRoofSystem : EntitySystem
                 if (!TryComp<MapGridComponent>(uid, out var grid) || !TryComp<RoofComponent>(uid, out var roof))
                     continue;
 
+                // LuaM-start: the roof bits written here are for light only.
+                // The actual support on an upper storey is its own floor tile.
+                EnsureComp<LuaMPhysicalRoofComponent>(uid);
+                // LuaM-end
                 indoor.Clear();
                 foreach (var index in tiles)
                 {
@@ -107,6 +117,48 @@ public sealed partial class LuaMCityRoofSystem : EntitySystem
             covered.UnionWith(opaque);
         }
     }
+
+    // LuaM-start
+    /// <summary>
+    /// Only city footprints receive projected shadows during generation. Outside
+    /// these reservations retain all authored roofs, including the rock over tunnels.
+    /// </summary>
+    public void RegisterSiteRoofs(EntityUid ground, WGPlanetPoiComponent record)
+    {
+        if (!TryComp<LuaMPhysicalRoofComponent>(ground, out var physical) ||
+            !TryComp<RoofComponent>(ground, out var roof))
+            return;
+
+        const int size = RoofComponent.ChunkSize;
+        var cities = record.Sites.Where(site => site.City).Select(site => site.Bounds).ToArray();
+        physical.Chunks.Clear();
+        foreach (var (chunk, bits) in roof.Data)
+        {
+            var solid = bits;
+            var origin = chunk * size;
+            foreach (var bounds in cities)
+            {
+                if (bounds.Contains(Box2i.FromDimensions(origin, new Vector2i(size, size))))
+                {
+                    solid = 0;
+                    break;
+                }
+
+                for (var remaining = solid; remaining != 0; remaining &= remaining - 1)
+                {
+                    var bit = BitOperations.TrailingZeroCount(remaining);
+                    if (bounds.ContainsTile(origin + new Vector2i(bit % size, bit / size)))
+                        solid &= ~(1UL << bit);
+                }
+            }
+
+            if (solid != 0)
+                physical.Chunks[chunk] = solid;
+        }
+
+        Dirty(ground, physical);
+    }
+    // LuaM-end
 
     private const int MaxShaftCells = 64;
     private static readonly Vector2i[] Sides = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
@@ -172,11 +224,14 @@ public sealed partial class LuaMCityRoofSystem : EntitySystem
     {
         if (args.Anchored || args.Transform.GridUid is not { } grid || args.Transform.MapUid is not { } map
             || TerminatingOrDeleted(map) || TerminatingOrDeleted(grid) || !IsRoofGrid(grid, map)
-            || !PlanetCVars.NetworksEnabled(_cfg) || !IsSupport(args.Entity))
+            || !PlanetCVars.NetworksEnabled(_cfg)) // LuaM: ladders are not load-bearing walls.
             return;
 
         var position = _transform.ToMapCoordinates(args.Transform.Coordinates).Position;
-        if (HasCoverNear(map, position))
+        if (HasComp<IsRoofComponent>(args.Entity) || HasComp<CEZLevelHighGroundComponent>(args.Entity)) // LuaM
+            _levels.LuaMCheckSupportAbove(map, position); // LuaM
+
+        if (IsSupport(args.Entity) && HasCoverNear(map, position)) // LuaM
             _losses.Enqueue((map, position));
     }
 
@@ -240,9 +295,28 @@ public sealed partial class LuaMCityRoofSystem : EntitySystem
             while (tiles.MoveNext(out var tile))
             {
                 var center = _map.GridTileToWorldPos(grid, grid.Comp, tile.GridIndices);
-                if (_roof.IsRooved((grid, grid.Comp, roof), tile.GridIndices) && !Supported(center)
-                    && !CoveredAbove(map, center))
-                    _roof.SetRoof((grid, grid.Comp, roof), tile.GridIndices, false);
+                // LuaM-start: losing a real roof can leave the light blocked by a higher floor.
+                var index = tile.GridIndices;
+                if (Supported(center) || !_roof.IsRooved((grid, grid.Comp, roof), index))
+                    continue;
+
+                if (TryComp<LuaMPhysicalRoofComponent>(grid, out var physical))
+                {
+                    if (!physical.Contains(index))
+                        continue;
+
+                    var chunk = SharedMapSystem.GetChunkIndices(index, RoofComponent.ChunkSize);
+                    physical.Chunks[chunk] &= ~LuaMPhysicalRoofComponent.Bit(index);
+                    if (physical.Chunks[chunk] == 0)
+                        physical.Chunks.Remove(chunk);
+                    Dirty(grid, physical);
+                }
+
+                if (!CoveredAbove(map, center))
+                    _roof.SetRoof((grid, grid.Comp, roof), index, false);
+
+                _levels.LuaMCheckSupportAbove(map, center);
+                // LuaM-end
             }
         }
     }
@@ -328,8 +402,14 @@ public sealed partial class LuaMCityRoofSystem : EntitySystem
             FindRoofGrids(below, Box2.CenteredAround(position, new Vector2(0.5f)));
             foreach (var grid in _grids)
             {
-                if (TryComp<RoofComponent>(grid, out var roof))
-                    _roof.SetRoof((grid, grid.Comp, roof), _map.WorldToTile(grid, grid.Comp, position), covered);
+                // LuaM-start: a new floor above a workshop must not erase its real roof on removal.
+                if (!TryComp<RoofComponent>(grid, out var roof))
+                    continue;
+
+                var tile = _map.WorldToTile(grid, grid.Comp, position);
+                var solid = TryComp<LuaMPhysicalRoofComponent>(grid, out var physical) && physical.Contains(tile);
+                _roof.SetRoof((grid, grid.Comp, roof), tile, covered || solid);
+                // LuaM-end
             }
 
             level = below;
@@ -377,7 +457,7 @@ public sealed partial class LuaMCityRoofSystem : EntitySystem
     private bool IsSurface(EntityUid map) => HasComp<WGPlanetLayerComponent>(map) && !HasComp<WGCavernLayerComponent>(map);
 
     private bool IsRoofGrid(EntityUid grid, EntityUid map) =>
-        IsSurface(map) && (grid == map || HasComp<WGPlanetCityGridComponent>(grid));
+        IsSurface(map) && grid == map; // LuaM: the wreck marker does not make a hull a city floor.
 
     private bool IsSupport(EntityUid uid) =>
         HasComp<DoorComponent>(uid) || _tags.HasTag(uid, WallTag) || _tags.HasTag(uid, WindowTag);

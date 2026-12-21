@@ -5,47 +5,53 @@
 - type: boomboxPlaylist
   id: vanguard
   tracks:
-  - name: "Молчат Дома - Клетка"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/molchat_doma_kletka.ogg }
-  - name: "Конец Электроники - Ночь"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/konets_elektroniki_noch.ogg }
-  - name: "Дурной Вкус - Пластинки"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/durnoy_vkus_plastinki.ogg }
-  - name: "Черниковская Хата - Белая ночь"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/chernikovskaya_khata_belaya_noch.ogg }
-  - name: "Перемотка - Старое кино"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/peremotka_staroe_kino.ogg }
-  - name: "Перемотка - Встречная"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/peremotka_vstrechnaya.ogg }
   - name: "Ploho - Закладка"
     sound: { path: /Audio/_LuaM/Boombox/vanguard/ploho_zakladka.ogg }
-  - name: "Увула - Ты и твоя тень"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/uvula_ty_i_tvoya_ten.ogg }
-  - name: "Молчат Дома - Танцевать"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/molchat_doma_tantsevat.ogg }
-  - name: "Дайте танк (!) - Мы"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/dayte_tank_my.ogg }
   - name: "Агата Кристи - Опиум для никого"
     sound: { path: /Audio/_LuaM/Boombox/vanguard/agata_kristi_opium_dlya_nikogo.ogg }
-  - name: "Наутилус Помпилиус - Скованные одной цепью"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/nautilus_pompilius_skovannye_odnoy_tsepyu.ogg }
-  - name: "Земфира - Искала"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/zemfira_iskala.ogg }
-  - name: "Крематорий - Мусорный ветер"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/krematoriy_musornyy_veter.ogg }
   - name: "Би-2 - Серебро"
     sound: { path: /Audio/_LuaM/Boombox/vanguard/bi_2_serebro.ogg }
-  - name: "Смысловые Галлюцинации - Зачем топтать мою любовь"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/smyslovye_gallyutsinatsii_zachem_toptat_moyu_lyubov.ogg }
+  - name: "ВИА Ариэль - В краю магнолий"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/via_ariel_v_krayu_magnoliy.ogg }
+  - name: "Владимир Высоцкий - Спасите наши души"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/vladimir_vysotskiy_spasite_nashi_dushi.ogg }
+  - name: "Дайте танк (!) - Мы"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/dayte_tank_my.ogg }
+  - name: "Дурной Вкус - Пластинки"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/durnoy_vkus_plastinki.ogg }
+  - name: "Земфира - Искала"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/zemfira_iskala.ogg }
+  - name: "Кино - В наших глазах"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/kino_v_nashikh_glazakh.ogg }
+  - name: "Кино - Закрой за мной дверь, я ухожу"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/kino_zakroy_za_mnoy_dver_ya_ukhozhu.ogg }
+  - name: "Конец Электроники - Ночь"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/konets_elektroniki_noch.ogg }
+  - name: "Крематорий - Мусорный ветер"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/krematoriy_musornyy_veter.ogg }
+  - name: "Марк Бернес - Тёмная ночь"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/mark_bernes_tyomnaya_noch.ogg }
+  - name: "Молчат Дома - Звёзды"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/molchat_doma_zvyozdy.ogg }
+  - name: "Молчат Дома - Клетка"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/molchat_doma_kletka.ogg }
+  - name: "Молчат Дома - На дне"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/molchat_doma_na_dne.ogg }
+  - name: "Молчат Дома - Танцевать"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/molchat_doma_tantsevat.ogg }
+  - name: "Молчат Дома - Фильмы"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/molchat_doma_filmy.ogg }
+  - name: "Наутилус Помпилиус - Скованные одной цепью"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/nautilus_pompilius_skovannye_odnoy_tsepyu.ogg }
+  - name: "Перемотка - Встречная"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/peremotka_vstrechnaya.ogg }
+  - name: "Перемотка - Старое кино"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/peremotka_staroe_kino.ogg }
   - name: "Сектор Газа - Лирика"
     sound: { path: /Audio/_LuaM/Boombox/vanguard/sektor_gaza_lirika.ogg }
   - name: "Сплин - Выхода нет"
     sound: { path: /Audio/_LuaM/Boombox/vanguard/splin_vykhoda_net.ogg }
-  - name: "Кино - Закрой за мной дверь, я ухожу"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/kino_zakroy_za_mnoy_dver_ya_ukhozhu.ogg }
-  - name: "Кино - Следи за собой"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/kino_sledi_za_soboy.ogg }
-  - name: "Молчат Дома - На дне"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/molchat_doma_na_dne.ogg }
-  - name: "Молчат Дома - Фильмы"
-    sound: { path: /Audio/_LuaM/Boombox/vanguard/molchat_doma_filmy.ogg }
+  - name: "Увула - Ты и твоя тень"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/uvula_ty_i_tvoya_ten.ogg }
+  - name: "Черниковская Хата - Белая ночь"
+    sound: { path: /Audio/_LuaM/Boombox/vanguard/chernikovskaya_khata_belaya_noch.ogg }

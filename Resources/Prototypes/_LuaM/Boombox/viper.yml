@@ -5,47 +5,51 @@
 - type: boomboxPlaylist
   id: viper
   tracks:
-  - name: "Кино - В наших глазах"
-    sound: { path: /Audio/_LuaM/Boombox/viper/kino_v_nashikh_glazakh.ogg }
-  - name: "Мираж - Новый герой"
-    sound: { path: /Audio/_LuaM/Boombox/viper/mirazh_novyy_geroy.ogg }
-  - name: "Комбинация - Не забывай"
-    sound: { path: /Audio/_LuaM/Boombox/viper/kombinatsiya_ne_zabyvay.ogg }
-  - name: "ВИА Ариэль - В краю магнолий"
-    sound: { path: /Audio/_LuaM/Boombox/viper/via_ariel_v_krayu_magnoliy.ogg }
-  - name: "Молчат Дома - Звёзды"
-    sound: { path: /Audio/_LuaM/Boombox/viper/molchat_doma_zvyozdy.ogg }
-  - name: "Технология - Нажми на кнопку"
-    sound: { path: /Audio/_LuaM/Boombox/viper/tekhnologiya_nazhmi_na_knopku.ogg }
   - name: "Агата Кристи - Как на войне"
     sound: { path: /Audio/_LuaM/Boombox/viper/agata_kristi_kak_na_voyne.ogg }
+  - name: "Буерак - Корень имбиря"
+    sound: { path: /Audio/_LuaM/Boombox/viper/buerak_koren_imbirya.ogg }
   - name: "Буерак - Спортивные очки"
     sound: { path: /Audio/_LuaM/Boombox/viper/buerak_sportivnye_ochki.ogg }
   - name: "Буерак - Страсть к курению"
     sound: { path: /Audio/_LuaM/Boombox/viper/buerak_strast_k_kureniyu.ogg }
-  - name: "Буерак - Корень имбиря"
-    sound: { path: /Audio/_LuaM/Boombox/viper/buerak_koren_imbirya.ogg }
-  - name: "Сектор Газа - 30 лет"
-    sound: { path: /Audio/_LuaM/Boombox/viper/sektor_gaza_30_let.ogg }
+  - name: "Глюк'oZa - Швайне"
+    sound: { path: /Audio/_LuaM/Boombox/viper/glyuk_oza_shvayne.ogg }
+  - name: "Гости из будущего - Беги от меня"
+    sound: { path: /Audio/_LuaM/Boombox/viper/gosti_iz_budushchego_begi_ot_menya.ogg }
+  - name: "Градусы - Режиссёр"
+    sound: { path: /Audio/_LuaM/Boombox/viper/gradusy_rezhissyor.ogg }
+  - name: "Дюна - Страна Лимония"
+    sound: { path: /Audio/_LuaM/Boombox/viper/dyuna_strana_limoniya.ogg }
+  - name: "Иван Дорн - Стыцамэн"
+    sound: { path: /Audio/_LuaM/Boombox/viper/ivan_dorn_stytsamen.ogg }
+  - name: "Кар-Мэн - Лондон, гудбай"
+    sound: { path: /Audio/_LuaM/Boombox/viper/kar_men_london_gudbay.ogg }
+  - name: "Кар-Мэн - Чао, бамбино"
+    sound: { path: /Audio/_LuaM/Boombox/viper/kar_men_chao_bambino.ogg }
+  - name: "Кар-Мэн - Чио-Чио-Сан"
+    sound: { path: /Audio/_LuaM/Boombox/viper/kar_men_chio_chio_san.ogg }
   - name: "Комбинация - American Boy"
     sound: { path: /Audio/_LuaM/Boombox/viper/kombinatsiya_american_boy.ogg }
   - name: "Комбинация - Бухгалтер"
     sound: { path: /Audio/_LuaM/Boombox/viper/kombinatsiya_bukhgalter.ogg }
-  - name: "Кар-Мэн - Чио-Чио-Сан"
-    sound: { path: /Audio/_LuaM/Boombox/viper/kar_men_chio_chio_san.ogg }
-  - name: "Дюна - Страна Лимония"
-    sound: { path: /Audio/_LuaM/Boombox/viper/dyuna_strana_limoniya.ogg }
+  - name: "Комбинация - Не забывай"
+    sound: { path: /Audio/_LuaM/Boombox/viper/kombinatsiya_ne_zabyvay.ogg }
+  - name: "Мираж - Звёзды нас ждут"
+    sound: { path: /Audio/_LuaM/Boombox/viper/mirazh_zvezdy_nas_zhdut.ogg }
+  - name: "Мираж - Наступает ночь"
+    sound: { path: /Audio/_LuaM/Boombox/viper/mirazh_nastupaet_noch.ogg }
+  - name: "Мираж - Новый герой"
+    sound: { path: /Audio/_LuaM/Boombox/viper/mirazh_novyy_geroy.ogg }
+  - name: "Мираж - Эта ночь"
+    sound: { path: /Audio/_LuaM/Boombox/viper/mirazh_eta_noch.ogg }
+  - name: "Мукка - Девочка с каре"
+    sound: { path: /Audio/_LuaM/Boombox/viper/mukka_devochka_s_kare.ogg }
   - name: "Руки Вверх! - Крошка моя"
     sound: { path: /Audio/_LuaM/Boombox/viper/ruki_vverkh_kroshka_moya.ogg }
-  - name: "Гости из будущего - Беги от меня"
-    sound: { path: /Audio/_LuaM/Boombox/viper/gosti_iz_budushchego_begi_ot_menya.ogg }
-  - name: "Глюк'oZa - Швайне"
-    sound: { path: /Audio/_LuaM/Boombox/viper/glyuk_oza_shvayne.ogg }
+  - name: "Сектор Газа - 30 лет"
+    sound: { path: /Audio/_LuaM/Boombox/viper/sektor_gaza_30_let.ogg }
   - name: "Сплин - Орбит без сахара"
     sound: { path: /Audio/_LuaM/Boombox/viper/splin_orbit_bez_sakhara.ogg }
-  - name: "Иван Дорн - Стыцамэн"
-    sound: { path: /Audio/_LuaM/Boombox/viper/ivan_dorn_stytsamen.ogg }
-  - name: "Градусы - Режиссёр"
-    sound: { path: /Audio/_LuaM/Boombox/viper/gradusy_rezhissyor.ogg }
-  - name: "Memphis Cult - RAXAT"
-    sound: { path: /Audio/_LuaM/Boombox/viper/memphis_cult_raxat.ogg }
+  - name: "Технология - Нажми на кнопку"
+    sound: { path: /Audio/_LuaM/Boombox/viper/tekhnologiya_nazhmi_na_knopku.ogg }

@@ -25,6 +25,7 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
     [Dependency] private GameTicker _ticker = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private WGPlanetBoundsSystem _bounds = default!;
+    [Dependency] private WGPlanetNetworkSystem _networks = default!; // LuaM
 
     /// <summary>Worlds waiting for or in the middle of their preload, first come first served.</summary>
     private readonly List<Preload> _queue = new();
@@ -48,14 +49,14 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
         return false;
     }
 
+    // LuaM-start
     private void OnNetworkBuilt(ref WGPlanetNetworkBuiltEvent args)
     {
-        if (!_cfg.GetCVar(PlanetCVars.Preload) || !args.Surface.Preload)
+        if (!_cfg.GetCVar(PlanetCVars.Preload) || !args.Surface.Preload || _bounds.RadiusFor(args.Surface) <= 0)
             return;
 
-        // Starts next tick, once every handler of the build has had its turn with the fresh ground; the bounds are
-        // read then, since the handler that marks them may run after this one.
-        _queue.Add(new Preload(args.Ground, args.Surface.BoundaryWall));
+        Comp<WGPlanetNetworkComponent>(args.Network).GenerationState = WGPlanetGenerationState.Forming;
+        _queue.Add(new Preload(args.Network, args.Ground, args.Surface.BoundaryWall));
     }
 
     public override void Update(float frameTime)
@@ -66,66 +67,86 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
         while (_queue.Count > 0)
         {
             var preload = _queue[0];
-
-            if (TerminatingOrDeleted(preload.Ground)
-                || !TryComp<BiomeComponent>(preload.Ground, out var biome)
-                || !TryComp<MapGridComponent>(preload.Ground, out var grid)
-                || !TryComp<WGPlanetBoundsComponent>(preload.Ground, out var bounds)
-                || bounds.Radius <= 0f)
+            if (TerminatingOrDeleted(preload.Network) || !TryComp<WGPlanetNetworkComponent>(preload.Network, out var network)
+                || network.GenerationState != WGPlanetGenerationState.Forming)
             {
                 _queue.RemoveAt(0);
                 continue;
             }
 
-            if (preload.Holds == null)
+            try
             {
-                preload.Holds = new List<Task>();
-                preload.Phase = PreloadPhase.Holds;
-                var starting = new WGPlanetPreloadStartingEvent(preload.Ground, bounds.Centre, bounds.Radius, preload.Holds);
-                GenerationSpent();
-                RaiseLocalEvent(ref starting);
-                preload.Started = Stopwatch.GetTimestamp();
+                if (!Advance(preload))
+                    return;
+
+                if (network.Layers.Any(layer => TerminatingOrDeleted(layer)) || network.LowerLayers.Any(layer => TerminatingOrDeleted(layer)))
+                    throw new InvalidOperationException("A planet layer disappeared during preload.");
+
+                EnsureComp<WGPlanetPreloadedComponent>(preload.Ground);
+                network.GenerationState = WGPlanetGenerationState.Ready;
+                if (network.Planet is { } body && TryComp<WGSectorPlanetComponent>(body, out var sector)
+                    && sector.Network == GetNetEntity(preload.Network))
+                {
+                    sector.OrbitMap = GetNetEntity(network.OrbitMap);
+                    Dirty(body, sector);
+                }
             }
-
-            // Whatever must be in place before the terrain, such as a dungeon, finishes first.
-            if (!HoldsDone(preload))
-                return;
-
-            if (preload.Phase == PreloadPhase.Holds)
-                preload.Phase = PreloadPhase.Terrain;
-            preload.Chunks ??= _biome.WgChunksInBounds(bounds);
-
-            Load(preload, (preload.Ground, biome, grid));
-
-            if (preload.Next < preload.Chunks.Count)
-                return;
-
-            // The ring and whatever the other modules do once the ground exists go a slice a tick too.
-            preload.Finishing ??= FinishAsync(preload, (preload.Ground, biome, grid), bounds);
-            if (!preload.Finishing.IsCompleted)
-                return;
-
-            if (preload.Finishing.IsFaulted)
-                Log.Error($"Finishing the preload of {ToPrettyString(preload.Ground)} failed. {preload.Finishing.Exception}");
+            catch (Exception error)
+            {
+                // Tiles, roofs, pins and decals can already span several grids. Discard the unpublished stack together.
+                network.GenerationState = WGPlanetGenerationState.Failed;
+                Log.Error($"Preload of {ToPrettyString(preload.Network)} failed during {preload.Phase}. Discarding the network. {error}");
+                _networks.DeleteNetwork(preload.Network);
+            }
 
             _queue.RemoveAt(0);
         }
     }
 
-    /// <summary>Whether every hold on a preload has finished; a failed one is logged and let go.</summary>
-    private bool HoldsDone(Preload preload)
+    private bool Advance(Preload preload)
     {
-        foreach (var hold in preload.Holds!)
-        {
-            if (!hold.IsCompleted)
-                return false;
+        if (TerminatingOrDeleted(preload.Ground)
+            || !TryComp<BiomeComponent>(preload.Ground, out var biome)
+            || !TryComp<MapGridComponent>(preload.Ground, out var grid)
+            || !TryComp<WGPlanetBoundsComponent>(preload.Ground, out var bounds)
+            || bounds.Radius <= 0f)
+            throw new InvalidOperationException("Bounded world lost its ground, biome, grid or bounds.");
 
-            if (hold.IsFaulted && preload.Faulted.Add(hold))
-                Log.Error($"A hold on the preload of {ToPrettyString(preload.Ground)} failed. {hold.Exception}");
+        if (preload.Holds == null)
+        {
+            preload.Phase = PreloadPhase.Holds;
+            preload.Started = Stopwatch.GetTimestamp();
+            var holds = new List<Task>();
+            var starting = new WGPlanetPreloadStartingEvent(preload.Ground, bounds.Centre, bounds.Radius, holds);
+            GenerationSpent();
+            RaiseLocalEvent(ref starting);
+            preload.Holds = Task.WhenAll(holds);
         }
 
+        // Wait for every writer to stop before unwinding a failed or cancelled generation.
+        if (!preload.Holds.IsCompleted)
+            return false;
+
+        if (preload.Phase == PreloadPhase.Holds)
+        {
+            preload.Holds.GetAwaiter().GetResult();
+            preload.TerrainStart = Stopwatch.GetTimestamp(); // LuaM
+            preload.Phase = PreloadPhase.Terrain;
+            preload.Chunks = _biome.WgChunksInBounds(bounds);
+        }
+
+        Load(preload, (preload.Ground, biome, grid));
+        if (preload.Next < preload.Chunks!.Count)
+            return false;
+
+        preload.Finishing ??= FinishAsync(preload, (preload.Ground, biome, grid), bounds);
+        if (!preload.Finishing.IsCompleted)
+            return false;
+
+        preload.Finishing.GetAwaiter().GetResult();
         return true;
     }
+    // LuaM-end
 
     /// <summary>Loads chunks until the tick's budget is spent, the lobby's while the round hasn't started; one always goes.</summary>
     private void Load(Preload preload, Entity<BiomeComponent, MapGridComponent> ground)
@@ -159,6 +180,7 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
     /// </summary>
     private async Task FinishAsync(Preload preload, Entity<BiomeComponent, MapGridComponent> ground, WGPlanetBoundsComponent bounds)
     {
+        var boundaryStart = Stopwatch.GetTimestamp(); // LuaM
         preload.Phase = PreloadPhase.Boundary;
         var lowers = TryComp<WGPlanetLayerComponent>(ground, out var layer)
                      && TryGetEntity(layer.Network, out var network)
@@ -179,6 +201,7 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
                 walls += await LayRingAsync((lower, lowerBiome, lowerGrid), lowerBounds, preload);
         }
 
+        var wildlifeStart = Stopwatch.GetTimestamp(); // LuaM
         preload.Phase = PreloadPhase.Wildlife;
 
         if (TerminatingOrDeleted(ground))
@@ -188,29 +211,26 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
         var ev = new WGPlanetPreloadedEvent(ground, work);
         RaiseLocalEvent(ref ev);
         preload.Work = work.Count;
-        foreach (var task in work)
-        {
-            try
-            {
-                await task;
-                preload.WorkDone++;
-            }
-            catch (Exception error)
-            {
-                Log.Error($"Work after the preload of {ToPrettyString(ground)} failed. {error}");
-            }
-        }
+        // LuaM-start: late work is part of the same preload.
+        await Task.WhenAll(work);
+        preload.WorkDone = work.Count;
+        // LuaM-end
 
         if (TerminatingOrDeleted(ground))
             return;
 
+        var stashStart = Stopwatch.GetTimestamp(); // LuaM
         var stashed = await StashAsync(preload, ground);
         if (TerminatingOrDeleted(ground))
             return;
 
-        EnsureComp<WGPlanetPreloadedComponent>(ground);
-        var took = Stopwatch.GetElapsedTime(preload.Started).TotalSeconds;
-        Log.Info($"Preloaded {preload.Chunks!.Count} chunks of {ToPrettyString(ground)} in {took:F1} s, with {walls} boundary walls; {stashed} chunks stashed.");
+        // LuaM-start: wall time includes waiting for the next tick under the active lobby or round budget.
+        var end = Stopwatch.GetTimestamp();
+        static double Seconds(long from, long to) => Stopwatch.GetElapsedTime(from, to).TotalSeconds;
+        Log.Info($"Preloaded {preload.Chunks!.Count} chunks of {ToPrettyString(ground)} in {Seconds(preload.Started, end):F1} s, with {walls} boundary walls; {stashed} chunks stashed. " +
+                 $"Wall seconds: generation={Seconds(preload.Started, preload.TerrainStart):F2} terrain={Seconds(preload.TerrainStart, boundaryStart):F2} " +
+                 $"boundary={Seconds(boundaryStart, wildlifeStart):F2} postload={Seconds(wildlifeStart, stashStart):F2} stash={Seconds(stashStart, end):F2}.");
+        // LuaM-end
     }
 
     /// <summary>
@@ -311,14 +331,15 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
     /// <summary>One world's preload: its chunks nearest first, and how far it has got.</summary>
     private sealed class Preload
     {
+        public readonly EntityUid Network; // LuaM
         public readonly EntityUid Ground;
         public readonly EntProtoId? Wall;
-        public List<Task>? Holds;
-        public readonly HashSet<Task> Faulted = new();
+        public Task? Holds; // LuaM
         public List<Vector2i>? Chunks;
         public int Next;
         public Task? Finishing;
         public long Started;
+        public long TerrainStart; // LuaM
         public PreloadPhase Phase;
 
         /// <summary>The latest stage and fraction each hold reported, by who reported it.</summary>
@@ -334,8 +355,9 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
         /// <summary>The furthest progress shown so far, so the bar never steps back.</summary>
         public float Shown;
 
-        public Preload(EntityUid ground, EntProtoId? wall)
+        public Preload(EntityUid network, EntityUid ground, EntProtoId? wall) // LuaM
         {
+            Network = network; // LuaM
             Ground = ground;
             Wall = wall;
         }

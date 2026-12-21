@@ -1,4 +1,5 @@
 using Content.Shared.Actions;
+using Content.Shared._CE.ZLevels.Flight; // LuaM
 using Content.Shared._CE.ZLevels.Core.Components; // Mono/CE: planet (z-level map) detection
 using Content.Shared._WG.Planets; // WOLFGATE(Planets)
 using Content.Shared._WG.Planets.Jetpack; // WOLFGATE(Planets)
@@ -25,6 +26,7 @@ namespace Content.Shared.Movement.Systems;
 public abstract partial class SharedJetpackSystem : EntitySystem
 {
     [Dependency] private MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] private CEZJetpackFlightSystem _luamZFlight = default!; // LuaM
     [Dependency] protected SharedAppearanceSystem Appearance = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -82,6 +84,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         }
 
         Dirty(user, jetpackUser); // Server networks the held state to the client for prediction.
+        _luamZFlight.WakeForInput(user); // LuaM: after idling on a floor there may be no XY move to wake us.
     }
 
     private sealed class JetpackVerticalCmdHandler : InputCmdHandler
@@ -271,7 +274,11 @@ public abstract partial class SharedJetpackSystem : EntitySystem
             return;
         }
 
-        SetEnabled(uid, component, !IsEnabled(uid));
+        // LuaM-start: acknowledge only real toggles so both sides apply the action cooldown.
+        var enabled = IsEnabled(uid);
+        SetEnabled(uid, component, !enabled);
+        args.Handled = enabled != IsEnabled(uid);
+        // LuaM-end
     }
 
     private void OnJetpackGetAction(EntityUid uid, JetpackComponent component, GetItemActionsEvent args)
@@ -302,6 +309,12 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         // EE: check if user has a parent (e.g. vehicle, duffelbag, bed)
         if (enabled && !UserNotParented(user, component))
             return;
+
+        // LuaM-start: one wearer can have a pack in each hand. Do not orphan the first
+        // active pack (and keep billing its fuel) by overwriting its user component.
+        if (enabled && HasComp<JetpackUserComponent>(user))
+            return;
+        // LuaM-end
         // End EE
 
         if (enabled)
@@ -382,7 +395,12 @@ public abstract partial class SharedJetpackSystem : EntitySystem
 
     protected virtual bool CanEnable(EntityUid uid, EntityUid user, JetpackComponent component)
     {
-        return IsWeightlessOrPlanet(user) && !WgInAtmosphere(user, uid); // Mono/CE, WOLFGATE(Planets): no jetpack below a planet's orbit layer.
+        // LuaM-start: the atmospheric tank is a replicated solution. The server
+        // alone consumes fuel, but both sides can verify a predicted activation.
+        return IsWeightlessOrPlanet(user) && !WgInAtmosphere(user, uid) &&
+               (!TryComp<WGAtmosphericJetpackComponent>(uid, out var atmospheric) ||
+                _wgAtmosphericJetpack.CanFly((uid, atmospheric), user));
+        // LuaM-end
     }
 
     // EE: check parent

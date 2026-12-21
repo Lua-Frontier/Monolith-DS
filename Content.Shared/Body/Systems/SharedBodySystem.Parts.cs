@@ -1149,8 +1149,8 @@ public partial class SharedBodySystem
     {
         containerNames = partType switch
         {
-            BodyPartType.Hand => new() { "gloves" },
-            BodyPartType.Foot => new() { "shoes" },
+            BodyPartType.Hand => new() { "gloves", "watches", "finger" }, // LuaM
+            BodyPartType.Foot => new() { "shoes", "socks" }, // LuaM
             BodyPartType.Head => new() { "eyes", "ears", "head", "mask" },
             _ => new()
         };
@@ -1161,8 +1161,8 @@ public partial class SharedBodySystem
     {
         partType = slot switch
         {
-            "gloves" => BodyPartType.Hand,
-            "shoes" => BodyPartType.Foot,
+            "gloves" or "watches" or "finger" => BodyPartType.Hand, // LuaM
+            "shoes" or "socks" => BodyPartType.Foot, // LuaM
             "eyes" or "ears" or "head" or "mask" => BodyPartType.Head,
             _ => null
         };

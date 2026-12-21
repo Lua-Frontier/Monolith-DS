@@ -72,16 +72,37 @@ public sealed partial class VehicleSeatsComponent : Component
     [DataField, AutoNetworkedField]
     public bool CursorSteering;
 
-    // Эфемерный ввод водителя. Остальным клиентам достаточно трансформа машины.
-    public Angle? CursorHeading;
-    public TimeSpan CursorExpires;
-
     [DataField]
     public SoundSpecifier? LockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_on.ogg");
 
     [DataField]
     public SoundSpecifier? UnlockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_off.ogg");
 }
+
+// LuaM-start
+// При переигрывании ввода нужен курс на подтверждённом тике. Его получает только водитель.
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class VehicleCursorInputComponent : Component
+{
+    public override bool SendOnlyToOwner => true;
+
+    [AutoNetworkedField]
+    public Angle? Heading;
+
+    [AutoNetworkedField]
+    public TimeSpan Expires;
+}
+
+// Курс относительно корпуса знает только водитель. При высадке выбор сбрасывается.
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class VehicleStartHeadingComponent : Component
+{
+    public override bool SendOnlyToOwner => true;
+
+    [AutoNetworkedField]
+    public float OffsetDegrees;
+}
+// LuaM-end
 
 [Serializable, NetSerializable]
 public enum VehicleSeatRole : byte

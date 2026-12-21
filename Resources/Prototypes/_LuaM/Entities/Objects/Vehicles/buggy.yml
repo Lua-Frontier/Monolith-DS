@@ -17,14 +17,7 @@
       state: buggy_base
     - state: buggy_seats
     - map: [ wheels ]
-      state: wheels_1
-  - type: SpriteMovement
-    movementLayers:
-      wheels:
-        state: wheels_0
-    noMovementLayers:
-      wheels:
-        state: wheels_1
+      state: wheels_0 # LuaM
   - type: Fixtures
     fixtures:
       hull:
@@ -57,6 +50,7 @@
     overlayVisual: LuaMVehicleBuggyOverlayVisual
     interiorVisual: LuaMVehicleBuggyInteriorVisual
     # LuaM-start
+    fadeLayers: [ base ]
     seatOffsets:
       South:
       - 9.5, 4.5
@@ -275,6 +269,4 @@
     drawdepth: WallTops
     sprite: _LuaM/Structures/Vehicles/Buggy/buggy.rsi
     layers:
-    - state: buggy_chassis
-    - state: buggy_seats
-    - state: wheels_1
+    - state: buggy_chassis # LuaM — сиденья и колёса остаются на основном спрайте

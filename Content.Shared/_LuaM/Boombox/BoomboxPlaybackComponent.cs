@@ -21,4 +21,5 @@ public sealed partial class BoomboxPlaybackComponent : Component
     // Client only. Reapplying an unchanged server state must not seek the decoder.
     public EntityUid? LocalStream;
     public TimeSpan LocalStart;
+    public bool LoadFailed; // LuaM: a timeline always refers to the same file.
 }

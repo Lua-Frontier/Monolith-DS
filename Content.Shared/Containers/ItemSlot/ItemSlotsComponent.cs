@@ -81,6 +81,14 @@ namespace Content.Shared.Containers.ItemSlots
         [DataField]
         public SoundSpecifier? EjectSound = new SoundPathSpecifier("/Audio/Weapons/Guns/MagOut/revolver_magout.ogg");
 
+        // LuaM-start
+        /// <summary>
+        /// Attach slot sounds to the operator, e.g. inside a vehicle cabin.
+        /// </summary>
+        [DataField]
+        public bool PlaySoundOnUser;
+        // LuaM-end
+
         /// <summary>
         ///     The name of this item slot. This will be shown to the user in the verb menu.
         /// </summary>
@@ -249,6 +257,7 @@ namespace Content.Shared.Containers.ItemSlots
             Whitelist = other.Whitelist;
             InsertSound = other.InsertSound;
             EjectSound = other.EjectSound;
+            PlaySoundOnUser = other.PlaySoundOnUser; // LuaM
 
             Name = other.Name;
             Locked = other.Locked;

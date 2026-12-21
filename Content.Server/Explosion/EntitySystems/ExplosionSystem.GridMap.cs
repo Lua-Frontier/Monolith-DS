@@ -59,6 +59,42 @@ public sealed partial class ExplosionSystem
         List<EntityUid> localGrids,
         float maxDistance)
     {
+        // LuaM-start: keep the complete projection for callers that inspect the entire map.
+        var (edges, size) = TransformGridEdges(epicentre, referenceGrid, localGrids, maxDistance, out var localEdges);
+        if (localEdges != null)
+        {
+            foreach (var (tile, dir) in localEdges)
+                edges[tile] = CreateReferenceBlocker(tile, dir, referenceGrid, size);
+        }
+
+        return (edges, size);
+    }
+
+    internal static BlockedSpaceTile CreateReferenceBlocker(
+        Vector2i tile, NeighborFlag dir, EntityUid? referenceGrid, ushort tileSize)
+    {
+        var data = new BlockedSpaceTile { UnblockedDirections = AtmosDirection.Invalid };
+        var center = (tile + Vector2Helpers.Half) * tileSize;
+        if ((dir & NeighborFlag.Cardinal) == 0)
+            data.BlockingGridEdges.Add(new(default, null, center, 0, tileSize));
+        else
+            data.BlockingGridEdges.Add(new(tile, referenceGrid, center, 0, tileSize));
+
+        return data;
+    }
+
+    // Only edges from other grids need to be projected. Reference edges already use local coordinates.
+    internal (Dictionary<Vector2i, BlockedSpaceTile>, ushort) TransformGridEdges(
+        MapCoordinates epicentre,
+        EntityUid? referenceGrid,
+        List<EntityUid> localGrids,
+        float maxDistance,
+        out Dictionary<Vector2i, NeighborFlag>? localEdges)
+    {
+        localEdges = null;
+        if (referenceGrid is { } uid)
+            _gridEdges.TryGetValue(uid, out localEdges);
+        // LuaM-end
         Dictionary<Vector2i, BlockedSpaceTile> transformedEdges = new();
 
         var targetMatrix = Matrix3x2.Identity;
@@ -156,29 +192,6 @@ public sealed partial class ExplosionSystem
                     }
                     data.BlockingGridEdges.Add(new(tile, gridToTransform, center, angle, tileSize));
                 }
-            }
-        }
-
-        if (referenceGrid == null)
-            return (transformedEdges, tileSize);
-
-        // finally, we also include the blocking tiles from the reference grid.
-
-        if (_gridEdges.TryGetValue(referenceGrid.Value, out var localEdges))
-        {
-            foreach (var (tile, dir) in localEdges)
-            {
-                // grids cannot overlap, so tile should never be an existing entry.
-                // if this ever changes, this needs to do a try-get.
-                var data = new BlockedSpaceTile();
-                transformedEdges[tile] = data;
-
-                data.UnblockedDirections = AtmosDirection.Invalid; // all directions are blocked automatically.
-
-                if ((dir & NeighborFlag.Cardinal) == 0)
-                    data.BlockingGridEdges.Add(new(default, null, (tile + Vector2Helpers.Half) * tileSize, 0, tileSize));
-                else
-                    data.BlockingGridEdges.Add(new(tile, referenceGrid.Value, (tile + Vector2Helpers.Half) * tileSize, 0, tileSize));
             }
         }
 

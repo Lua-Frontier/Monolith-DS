@@ -3,13 +3,20 @@
  * Copyright (c) 2026 LuaCorp Contributors
  * See AGPLv3.txt for details.
  */
+using System.IO;
 using System.Numerics;
 using Content.Client._LuaM.Audio;
+using Content.Shared._LuaM.Vehicles;
+using Content.Shared.Buckle;
+using Content.Shared.Corvax.TTS;
 using Robust.Client.Audio;
 using Robust.Shared.Audio;
+using Robust.Shared.Audio.Components;
+using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
+using Robust.Shared.Utility;
 using Robust.UnitTesting.Pool;
 
 namespace Content.IntegrationTests.Tests._LuaM;
@@ -17,6 +24,93 @@ namespace Content.IntegrationTests.Tests._LuaM;
 [TestFixture]
 public sealed class SpatialAudioTests
 {
+    // LuaM-start
+    [TestCase("LuaMVehicleCoupe", 5f)]
+    [TestCase("LuaMVehicleTank", 5f)]
+    [TestCase("LuaMVehicleSPPVan", 5f)]
+    [TestCase("LuaMVehicleBuggy", 0f)]
+    public async Task CabinFiltersNetworkVoiceAndItems(string prototype, float outward)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        var (server, client) = pair;
+        var listener = await VehicleClientTests.PlaceRiderOnTestGrid(pair);
+        var entities = server.EntMan;
+        var buckle = server.System<SharedBuckleSystem>();
+        EntityUid car = default, driver = default, pedestrian = default;
+        await server.WaitAssertion(() =>
+        {
+            var coords = entities.GetComponent<TransformComponent>(listener).Coordinates;
+            car = entities.SpawnEntity(prototype, coords);
+            driver = entities.SpawnEntity("MobHuman", coords);
+            pedestrian = entities.SpawnEntity("MobHuman", coords);
+            Assert.That(buckle.TryBuckle(driver, driver, car), Is.True);
+        });
+        await pair.RunTicksSync(12);
+        var netDriver = entities.GetNetEntity(driver);
+        var netPedestrian = entities.GetNetEntity(pedestrian);
+        await server.WaitPost(() =>
+        {
+            using var stream = server.ResolveDependency<IResourceManager>().ContentFileRead(new ResPath("/Audio/Items/eating_1.ogg"));
+            using var copy = new MemoryStream();
+            stream.CopyTo(copy);
+            var clip = copy.ToArray();
+            foreach (var speaker in new[] { netDriver, netPedestrian })
+                entities.EntityNetManager.SendSystemNetworkMessage(new PlayTTSEvent(clip, speaker));
+        });
+
+        void CheckVoice(NetEntity speaker, float expected)
+        {
+            var source = client.EntMan.GetEntity(speaker);
+            var query = client.EntMan.EntityQueryEnumerator<AudioComponent, TransformComponent>();
+            while (query.MoveNext(out var uid, out var audio, out var transform))
+            {
+                var path = audio.FileName;
+                if (transform.ParentUid != source || !path.StartsWith("/TTS/"))
+                    continue;
+
+                var ear = client.System<SharedTransformSystem>().GetMapCoordinates(source);
+                client.System<SpatialAudioSystem>().ProcessStream(uid, audio, transform, ear);
+                Assert.That(audio.Occlusion, Is.EqualTo(expected));
+                return;
+            }
+            Assert.Fail($"Missing positional TTS for {speaker}");
+        }
+
+        await pair.RunTicksSync(8);
+        await client.WaitAssertion(() =>
+        {
+            CheckVoice(netDriver, outward);
+            CheckVoice(netPedestrian, 0f);
+            var item = client.EntMan.SpawnEntity(null, new EntityCoordinates(client.EntMan.GetEntity(netDriver), Vector2.Zero));
+            var engine = client.System<AudioSystem>();
+            var played = engine.PlayEntity(new SoundPathSpecifier("/Audio/Items/eating_1.ogg"), Filter.Local(), item, false)!.Value;
+            Assert.That(played.Component.Occlusion, Is.EqualTo(outward));
+            engine.Stop(played.Entity);
+            client.EntMan.DeleteEntity(item);
+        });
+        if (prototype != "LuaMVehicleCoupe")
+        {
+            await pair.CleanReturnAsync();
+            return;
+        }
+
+        await server.WaitAssertion(() => Assert.That(buckle.TryBuckle(listener, listener, car), Is.True));
+        await pair.RunTicksSync(8);
+        await client.WaitAssertion(() =>
+        {
+            CheckVoice(netDriver, 0f);
+            CheckVoice(netPedestrian, 4f);
+        });
+        await server.WaitPost(() => entities.EventBus.RaiseLocalEvent(car, new VehicleWindowsActionEvent { Performer = driver }));
+        await pair.RunTicksSync(8);
+        await client.WaitAssertion(() => CheckVoice(netPedestrian, 0.35f));
+        await server.WaitPost(() => buckle.Unbuckle(listener, null));
+        await pair.RunTicksSync(8);
+        await client.WaitAssertion(() => CheckVoice(netDriver, 0.35f));
+        await pair.CleanReturnAsync();
+    }
+    // LuaM-end
+
     [Test]
     public async Task WallAndRangeDoNotExposeFullVolume()
     {

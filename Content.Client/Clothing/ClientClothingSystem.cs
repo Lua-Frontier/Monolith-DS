@@ -47,7 +47,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         {"bodycam", "NECK"},
         {"necklace", "NECK"},
         {"finger", "FINGER"},
-        {"earring", "EARRING"},
+        {"watches", "HAND"},
         {"hairpin", "HELMET"},
         {"underweart", "UNDERWEART"},
         {"underwearb", "UNDERWEARB"},
@@ -417,9 +417,9 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             "underweart" or "underwearb" => Jumpsuit,
             "socks" => Shoes,
             "necklace" or "bodycam" => "neck",
-            "earring" => "ears",
+            "hairpin" when clothingComponent.EquippedState == "equipped-EARRING" => "ears",
             "hairpin" => "head",
-            "finger" => "gloves",
+            "finger" or "watches" => "gloves",
             _ => slot,
         };
         var sex = CompOrNull<HumanoidAppearanceComponent>(equipee)?.Sex;
@@ -435,6 +435,14 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             displacementData = inventory.Displacements.GetValueOrDefault(slot)
                                ?? maps.GetValueOrDefault(fitSlot)
                                ?? inventory.Displacements.GetValueOrDefault(fitSlot);
+        }
+
+        // A watch worn in the gloves slot still sits on the wrist.
+        if (slot == "gloves" && (clothingComponent.Slots & SlotFlags.WATCHES) != 0)
+        {
+            displacementData = maps.GetValueOrDefault("watches")
+                               ?? inventory.Displacements.GetValueOrDefault("watches")
+                               ?? displacementData;
         }
 
         // The narrow straps need their own fit. Other tops keep the standard underwear map.

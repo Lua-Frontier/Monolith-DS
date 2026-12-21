@@ -58,7 +58,8 @@ public sealed partial class PredictedThrowSystem : EntitySystem
     // -- им нужны обычная отдача камеры и звуки с сервера
     public bool ThrowHeldItem(EntityUid player, EntityCoordinates coordinates, float minDistance = 0.1f, bool predicted = false)
     {
-        if (_container.IsEntityInContainer(player) ||
+        if (_transform.GetMapId(coordinates) != Transform(player).MapID || // LuaM: reject stale aim before splitting a stack or dropping a grab
+            _container.IsEntityInContainer(player) ||
             !TryComp(player, out HandsComponent? hands) ||
             hands.ActiveHandEntity is not { } throwEnt ||
             !_actionBlocker.CanThrow(player, throwEnt))

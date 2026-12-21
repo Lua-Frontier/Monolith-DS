@@ -41,6 +41,7 @@ namespace Content.Client.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem : SharedGunSystem
 {
+    [Dependency] private Content.Client._LuaM.Vehicles.VehicleVisualsSystem _vehicleVisuals = default!; // LuaM
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private IInputManager _inputManager = default!;
     [Dependency] private IPlayerManager _player = default!;
@@ -389,14 +390,26 @@ public sealed partial class GunSystem : SharedGunSystem
         // LuaM-start
         var originEv = new LuaMGetMuzzleFlashOriginEvent();
         RaiseLocalEvent(gunUid, ref originEv);
+        var onBarrel = false;
         if (originEv.Origin is { } origin)
-            coordinates = origin;
-        // LuaM-end
+        {
+            onBarrel = _vehicleVisuals.TryGetVisualMuzzle(origin.EntityId, gunUid, out coordinates);
+            if (!onBarrel)
+                coordinates = origin;
+        }
+        else if (_vehicleVisuals.TryGetPersonalMuzzle(gunUid, user ?? gunXform.ParentUid, message.Angle.ToVec(), out var exit))
+        {
+            coordinates = exit;
+            originEv.Origin = exit;
+        }
 
         var ent = Spawn(message.Prototype, coordinates);
-        TransformSystem.SetWorldRotationNoLerp(ent, message.Angle);
+        // Вспышка остаётся вдоль ствола. Направление летящей пули включает разброс и приходит позже.
+        if (onBarrel)
+            TransformSystem.SetLocalRotationNoLerp(ent, Angle.FromDegrees(-90));
+        else
+            TransformSystem.SetWorldRotationNoLerp(ent, message.Angle);
 
-        // LuaM-start
         if (originEv.Origin != null && TryComp<SpriteComponent>(ent, out var flashSprite))
             _sprite.SetDrawDepth((ent, flashSprite), (int) Shared.DrawDepth.DrawDepth.Effects);
         // LuaM-end
@@ -404,7 +417,7 @@ public sealed partial class GunSystem : SharedGunSystem
         // Don't track muzzle flash to user if this is a fire control console weapon (ship artillery)
         // Note: FireControllableComponent is server-only, so we can't check it on client
         // The server will handle this check
-        if (user != null && originEv.Origin == null) // LuaM: vehicle turret flashes stay on the barrel
+        if (user != null && originEv.Origin == null) // LuaM: вспышка экипажа уже привязана к машине
         {
             var track = EnsureComp<TrackUserComponent>(ent);
             track.User = user;

@@ -299,7 +299,7 @@ public sealed partial class CEZLevelsSystem
         var children = Transform(mapUid).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
-            if (_mapGridQuery.HasComp(child))
+            if (_mapGridQuery.HasComp(child) && LuaMIsTransitGrid(child, mapUid)) // LuaM
             {
                 grid = child;
                 return true;
@@ -669,9 +669,11 @@ public sealed partial class CEZLevelsSystem
         return true;
     }
 
-    /// <summary>
-    /// If a transit map's grid is somehow wiped, delete the transit map.
-    /// </summary>
+    // LuaM-start
+    private bool LuaMIsTransitGrid(EntityUid grid, EntityUid map) =>
+        !TerminatingOrDeleted(grid) && !EntityManager.IsQueuedForDeletion(grid) && Transform(grid).MapUid == map;
+
+    /// <summary>Keep occupied transit maps alive even when the driving hull is gone.</summary>
     private void CleanupOrphanedTransitMaps()
     {
         var query = EntityQueryEnumerator<CEZTransitMapComponent>();
@@ -680,17 +682,22 @@ public sealed partial class CEZLevelsSystem
             if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
                 continue;
 
-            if (transit.PrimaryGrid is { } primary &&
-                !TerminatingOrDeleted(primary) &&
-                Transform(primary).MapUid == uid)
-            {
+            if (transit.PrimaryGrid is { } primary && LuaMIsTransitGrid(primary, uid) && _mapGridQuery.HasComp(primary))
                 continue;
-            }
 
-            QueueDel(uid);
+            if (TryGetAnyGrid(uid, out var survivor))
+            {
+                // All members already mirror progress and velocity. Keep this layer's convoy role.
+                transit.PrimaryGrid = survivor;
+                Dirty(uid, transit);
+            }
+            else
+                QueueDel(uid);
+
             QueueAllViewerUpdates();
         }
     }
+    // LuaM-end
 
     /// <summary>
     /// Whether the z-level <paramref name="plane"/> stops the convoy's edge layer from passing

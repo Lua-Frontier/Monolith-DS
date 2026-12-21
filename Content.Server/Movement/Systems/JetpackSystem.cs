@@ -16,7 +16,6 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
     [Dependency] private GasTankSystem _gasTank = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private EntityManager _entityManager = default!;
-    [Dependency] private WGAtmosphericJetpackSystem _wgAtmosphericJetpack = default!; // WOLFGATE(Planets)
 
     public override void Initialize()
     {
@@ -30,8 +29,8 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
     protected override bool CanEnable(EntityUid uid, EntityUid user, JetpackComponent component)
     {
         // WOLFGATE(Planets) START: an atmospheric pack burns welding fuel from a solution, not gas from a tank.
-        if (TryComp<WGAtmosphericJetpackComponent>(uid, out var wgAtmospheric))
-            return base.CanEnable(uid, user, component) && _wgAtmosphericJetpack.CanFly((uid, wgAtmospheric), user);
+        if (HasComp<WGAtmosphericJetpackComponent>(uid)) // LuaM
+            return base.CanEnable(uid, user, component); // LuaM
         // WOLFGATE END
 
         return base.CanEnable(uid, user, component) &&
@@ -71,7 +70,7 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 
         while (query.MoveNext(out var uid, out var active, out var comp, out var gasTankComp))
         {
-            if (_timing.CurTime < active.TargetTime)
+            if (_timing.CurTime < active.TargetTime || HasComp<WGAtmosphericJetpackComponent>(uid)) // LuaM: atmospheric packs only burn solution.
                 continue;
 
             // WOLFGATE(Planets) START: a wearer carried below orbit on a hull never changes parent, so the pack is cut here.

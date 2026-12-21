@@ -38,7 +38,7 @@ public enum SlotFlags
     SOCKS = 1 << 24,
     FINGER = 1 << 25,
     NECKLACE = 1 << 26,
-    EARRING = 1 << 27,
+    WATCHES = 1 << 27,
     HAIRPIN = 1 << 28,
     BODYCAM = 1 << 29,
     // LuaM-end

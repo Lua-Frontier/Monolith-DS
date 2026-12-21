@@ -5,53 +5,53 @@
 - type: boomboxPlaylist
   id: ussp
   tracks:
-  - name: "Кино - Пачка сигарет"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/kino_pachka_sigaret.ogg }
-  - name: "Мираж - Музыка нас связала"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/mirazh_muzyka_nas_svyazala.ogg }
-  - name: "Винтаж - Ева"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/vintazh_eva.ogg }
-  - name: "Кар-Мэн - Лондон, гудбай"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/kar_men_london_gudbay.ogg }
-  - name: "Форум - Белая ночь"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/forum_belaya_noch.ogg }
-  - name: "Ласковый май - Седая ночь"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/laskovyy_may_sedaya_noch.ogg }
-  - name: "Ласковый май - Белые розы"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/laskovyy_may_belye_rozy.ogg }
-  - name: "ВИА Синяя птица - Клён"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/via_sinyaya_ptitsa_klyon.ogg }
-  - name: "ВИА Самоцветы - Мой адрес - Советский Союз"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/via_samotsvety_moy_adres_sovetskiy_soyuz.ogg }
-  - name: "Наутилус Помпилиус - Я хочу быть с тобой"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/nautilus_pompilius_ya_khochu_byt_s_toboy.ogg }
-  - name: "ДДТ - Что такое осень"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/ddt_chto_takoe_osen.ogg }
-  - name: "ДДТ - Дождь"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/ddt_dozhd.ogg }
-  - name: "Високосный год - Тихий огонёк"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/visokosnyy_god_tikhiy_ogonyok.ogg }
-  - name: "Високосный год - Лучшая песня о любви"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/visokosnyy_god_luchshaya_pesnya_o_lyubvi.ogg }
   - name: "Александр Розенбаум - Вальс-бостон"
     sound: { path: /Audio/_LuaM/Boombox/ussp/aleksandr_rozenbaum_vals_boston.ogg }
-  - name: "Михаил Шуфутинский - Третье сентября"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/mikhail_shufutinskiy_trete_sentyabrya.ogg }
-  - name: "Михаил Круг - Владимирский централ"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/mikhail_krug_vladimirskiy_tsentral.ogg }
-  - name: "Михаил Круг - Кольщик"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/mikhail_krug_kolshchik.ogg }
   - name: "Бутырка - Аттестат"
     sound: { path: /Audio/_LuaM/Boombox/ussp/butyrka_attestat.ogg }
   - name: "Бутырка - Запахло весной"
     sound: { path: /Audio/_LuaM/Boombox/ussp/butyrka_zapakhlo_vesnoy.ogg }
-  - name: "Лесоповал - Я куплю тебе дом"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/lesopoval_ya_kuplyu_tebe_dom.ogg }
+  - name: "ВИА Самоцветы - Мой адрес - Советский Союз"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/via_samotsvety_moy_adres_sovetskiy_soyuz.ogg }
+  - name: "ВИА Синяя птица - Клён"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/via_sinyaya_ptitsa_klyon.ogg }
+  - name: "Винтаж - Ева"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/vintazh_eva.ogg }
+  - name: "Високосный год - Лучшая песня о любви"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/visokosnyy_god_luchshaya_pesnya_o_lyubvi.ogg }
+  - name: "Високосный год - Тихий огонёк"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/visokosnyy_god_tikhiy_ogonyok.ogg }
   - name: "Владимир Трошин - Подмосковные вечера"
     sound: { path: /Audio/_LuaM/Boombox/ussp/vladimir_troshin_podmoskovnye_vechera.ogg }
+  - name: "ДДТ - Дождь"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/ddt_dozhd.ogg }
+  - name: "ДДТ - Что такое осень"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/ddt_chto_takoe_osen.ogg }
   - name: "Евгений Крылатов - Прекрасное далёко"
     sound: { path: /Audio/_LuaM/Boombox/ussp/evgeniy_krylatov_prekrasnoe_dalyoko.ogg }
-  - name: "Марк Бернес - Тёмная ночь"
-    sound: { path: /Audio/_LuaM/Boombox/ussp/mark_bernes_tyomnaya_noch.ogg }
+  - name: "Кино - Следи за собой"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/kino_sledi_za_soboy.ogg }
   - name: "Кино - Спокойная ночь"
     sound: { path: /Audio/_LuaM/Boombox/ussp/kino_spokoynaya_noch.ogg }
+  - name: "Ласковый май - Белые розы"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/laskovyy_may_belye_rozy.ogg }
+  - name: "Ласковый май - Седая ночь"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/laskovyy_may_sedaya_noch.ogg }
+  - name: "Лесоповал - Я куплю тебе дом"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/lesopoval_ya_kuplyu_tebe_dom.ogg }
+  - name: "Мираж - Музыка нас связала"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/mirazh_muzyka_nas_svyazala.ogg }
+  - name: "Михаил Боярский - Зеленоглазое такси"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/mikhail_boyarskiy_zelenoglazoe_taksi.ogg }
+  - name: "Михаил Круг - Владимирский централ"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/mikhail_krug_vladimirskiy_tsentral.ogg }
+  - name: "Михаил Круг - Кольщик"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/mikhail_krug_kolshchik.ogg }
+  - name: "Михаил Шуфутинский - Третье сентября"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/mikhail_shufutinskiy_trete_sentyabrya.ogg }
+  - name: "Наутилус Помпилиус - Я хочу быть с тобой"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/nautilus_pompilius_ya_khochu_byt_s_toboy.ogg }
+  - name: "Форум - Белая ночь"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/forum_belaya_noch.ogg }
+  - name: "Цветы - Богатырская сила"
+    sound: { path: /Audio/_LuaM/Boombox/ussp/tsvety_bogatyrskaya_sila.ogg }

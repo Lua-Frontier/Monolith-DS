@@ -129,6 +129,7 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
         // handled in ExplosionSystemAirtight.cs
         SubscribeLocalEvent<AirtightComponent, DamageChangedEvent>(OnAirtightDamaged);
+        InitializeWallCover(); // LuaM
         SubscribeCvars();
         InitAirtightMap();
         InitVisuals();

@@ -12,10 +12,11 @@ using Content.Shared.Damage;
 using Content.Shared.CombatMode;
 using Content.Shared.Ghost;
 using Content.Shared.Gravity;
+using Content.Shared.Item; // LuaM
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Components;
-using Content.Shared.Movement.Events;
+using Content.Shared.Projectiles; // LuaM
 using Content.Shared.Pulling.Events;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Physics;
@@ -58,7 +59,11 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         new(1f, 0f), new(-1f, 0f), new(0f, 1f), new(0f, -1f),
         new(0.7071f, 0.7071f), new(-0.7071f, 0.7071f), new(0.7071f, -0.7071f), new(-0.7071f, -0.7071f),
     };
-    private const float HardTurnFraction = 0.8f;
+    // LuaM-start
+    private const float DriftTurnStartFraction = 0.6f;
+    private const float DriftSpeedRange = 2f;
+    private const float DriftResponseTime = 0.17f;
+    // LuaM-end
     private const float Clearance = PhysicsConstants.PolygonRadius * 0.75f;
     private const int MobPassMask = (int) CollisionGroup.MobMask;
     private const int MobPassLayer = (int) CollisionGroup.MobLayer;
@@ -87,13 +92,31 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         if (args.SenderSession.AttachedEntity is not { } driver ||
             !TryGetEntity(msg.Vehicle, out var vehicle) ||
             !TryComp<VehicleSeatsComponent>(vehicle, out var seats) || seats.Driver != driver ||
-            !seats.CursorSteering || !HasComp<GridVehicleMoverComponent>(vehicle))
+            !seats.CursorSteering || !HasComp<GridVehicleMoverComponent>(vehicle) ||
+            !TryComp<VehicleCursorInputComponent>(driver, out var input)) // LuaM
             return;
 
-        seats.CursorHeading = msg.Heading is { } angle && float.IsFinite(angle) && Math.Abs(angle) <= MathF.Tau &&
-                              _combat.IsInCombatMode(driver) ? new Angle(angle) : null;
-        seats.CursorExpires = _timing.CurTime + TimeSpan.FromSeconds(0.5);
+        // LuaM-start
+        Angle? heading = msg.Heading is { } angle && float.IsFinite(angle) && Math.Abs(angle) <= MathF.Tau &&
+                         _combat.IsInCombatMode(driver) ? new Angle(angle) : null;
+        if (heading == null && input.Heading == null)
+            return;
+
+        input.Heading = heading;
+        input.Expires = _timing.CurTime + TimeSpan.FromSeconds(0.5);
+        Dirty(driver, input);
     }
+
+    private Angle? GetCursorHeading(VehicleSeatsComponent seats)
+    {
+        if (seats.CursorSteering && seats.Driver is { } driver &&
+            TryComp<VehicleCursorInputComponent>(driver, out var input) && _timing.CurTime < input.Expires &&
+            _combat.IsInCombatMode(driver))
+            return input.Heading;
+
+        return null;
+    }
+    // LuaM-end
 
     private void OnSpeedLimit(VehicleSpeedLimitEvent msg, EntitySessionEventArgs args)
     {
@@ -124,6 +147,18 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             args.Cancelled = true;
             return;
         }
+
+        // LuaM-start
+        // Probe пропускает вещи на полу. Физика тоже не должна сдвигать их корпусом.
+        if (!ent.Comp.Floating && args.OurFixture.Hard && args.OtherFixture.Hard &&
+            args.OtherBody.BodyStatus == BodyStatus.OnGround &&
+            HasComp<ItemComponent>(args.OtherEntity) && !Transform(args.OtherEntity).Anchored &&
+            !HasComp<ProjectileComponent>(args.OtherEntity) && !HasComp<MobStateComponent>(args.OtherEntity))
+        {
+            args.Cancelled = true;
+            return;
+        }
+        // LuaM-end
 
         if (HasComp<MobStateComponent>(args.OtherEntity) &&
             (_mobState.IsDead(args.OtherEntity) || _standing.IsDown(args.OtherEntity)))
@@ -161,6 +196,18 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
             var (throttle, steering, handbrake) = GetInput(uid, seats);
 
+            // LuaM-start
+            if (mover.SelectHeadingAtRest && throttle == 0f && steering != 0f && !handbrake &&
+                MathF.Abs(mover.CurrentSpeed) <= MinSpeed && seats.Driver is { } driverId &&
+                TryComp<VehicleStartHeadingComponent>(driverId, out var selected))
+            {
+                selected.OffsetDegrees = MathF.IEEERemainder(
+                    selected.OffsetDegrees + steering * mover.MaxRotationSpeedDegrees * frameTime, 360f);
+                Dirty(driverId, selected);
+                steering = 0f;
+            }
+            // LuaM-end
+
             // -- Стоящую машину без нажатых клавиш считать незачем
             if (throttle == 0f && steering == 0f && handbrake == mover.Handbrake && !mover.IsMoving &&
                 mover.CurrentSpeed == 0f && mover.AngularVelocityDegrees == 0f && mover.DriftDegrees == 0f &&
@@ -182,7 +229,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             var steps = Math.Clamp((int) MathF.Round(frameTime / FixedStep), 1, MaxStepsPerFrame);
             var stepTime = frameTime / steps;
             var hull = GetHull(uid, grid, xform);
-            var speedMultiplier = GetSpeedMultiplier(uid, mover);
+            var speedMultiplier = throttle == 0f ? 1f : GetSpeedMultiplier(uid, mover, xform); // LuaM
             // LuaM-start
             if (!_net.IsClient && mover.CurrentSpeed != 0f)
                 _ramStarts[uid] = GetRamMotion(mover, hull.GridPos + hull.GridRot.RotateVec(startPosition),
@@ -212,6 +259,9 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             }
             else if (_net.IsClient)
             {
+                // На старте не возвращаем стрелку на прежний угол на один кадр.
+                if (mover.SelectHeadingAtRest && !wasMoving && mover.CurrentSpeed != 0f)
+                    startRotation = xform.LocalRotation;
                 LerpDriverPrediction(uid, xform, startPosition, startRotation);
             }
             // LuaM-end
@@ -219,16 +269,14 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             mover.IsMoving = MathF.Abs(mover.CurrentSpeed) > MinSpeed;
             // LuaM — в Step отпускание газа и нажатие против хода тормозят до остановки.
             mover.Braking = mover.IsMoving && throttle * mover.CurrentSpeed <= 0f;
-            if (mover.IsMoving != wasMoving)
-            {
-                var ev = new SpriteMoveEvent(mover.IsMoving);
-                RaiseLocalEvent(uid, ref ev);
-            }
 
             if (mover.IsMoving || wasMoving || wasDrifting || wasTurning || handbrakeChanged || hadImpact ||
                 mover.AngularVelocityDegrees != 0f)
                 Dirty(uid, mover);
         }
+
+        if (_net.IsClient)
+            FlushPredictedImpacts(); // LuaM
     }
 
     // -- Водитель видит свою машину только по предсказанию: интерполяция серверного состояния показывала отстающую позу
@@ -276,9 +324,8 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         }
 
         var buttons = input.HeldMoveButtons;
-        var follow = seats.CursorSteering && seats.CursorHeading.HasValue && _timing.CurTime < seats.CursorExpires &&
-                     (buttons & (MoveButtons.Left | MoveButtons.Right)) == 0 && _combat.IsInCombatMode(driver);
-        if ((!follow && (buttons & (MoveButtons.AnyDirection | MoveButtons.Walk)) == 0) ||
+        var cursor = (buttons & (MoveButtons.Left | MoveButtons.Right)) == 0 ? GetCursorHeading(seats) : null; // LuaM
+        if ((cursor == null && (buttons & (MoveButtons.AnyDirection | MoveButtons.Walk)) == 0) ||
             !_actionBlocker.CanConsciouslyPerformAction(driver))
         {
             return (0f, 0f, false);
@@ -301,10 +348,16 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         if ((buttons & MoveButtons.Right) != 0)
             steering -= 1f;
 
-        if (follow && seats.CursorHeading is { } heading && TryComp<GridVehicleMoverComponent>(uid, out var mover))
+        if (cursor is { } heading && TryComp<GridVehicleMoverComponent>(uid, out var mover)) // LuaM
         {
-            var delta = (float) Angle.ShortestDistance(_transform.GetWorldRotation(uid), heading).Degrees;
-            if (MathF.Abs(delta) > 1f && (mover.Floating || mover.PivotRotationSpeedDegrees > 0 ||
+            // LuaM-start
+            var from = _transform.GetWorldRotation(uid);
+            var selecting = mover.SelectHeadingAtRest && !mover.Floating && MathF.Abs(mover.CurrentSpeed) <= MinSpeed;
+            if (selecting && TryComp<VehicleStartHeadingComponent>(driver, out var selected))
+                from += Angle.FromDegrees(selected.OffsetDegrees);
+
+            var delta = (float) Angle.ShortestDistance(from, heading).Degrees;
+            if (MathF.Abs(delta) > 1f && (mover.Floating || mover.PivotRotationSpeedDegrees > 0 || selecting ||
                                           MathF.Abs(mover.CurrentSpeed) > MinSpeed || throttle != 0))
             {
                 // Замедляем поворот до цели с учётом инерции руля. На заднем ходу наводим нос.
@@ -312,9 +365,10 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
                 var decel = MathF.Max(1f, mover.RotationAccelerationDegrees);
                 var limit = MathF.Sqrt(2f * decel * MathF.Abs(delta));
                 steering = MathF.CopySign(MathF.Min(MathF.Min(limit, MathF.Abs(delta) * 6f) / speed, 1f), delta);
-                if (!mover.Floating && mover.CurrentSpeed < -MinSpeed)
+                if (!mover.Floating && (mover.CurrentSpeed < -MinSpeed || selecting && throttle < 0))
                     steering = -steering;
             }
+            // LuaM-end
         }
 
         return (throttle, steering, (buttons & MoveButtons.Walk) != 0);
@@ -350,7 +404,8 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         var rotation = xform.LocalRotation;
         var position = xform.LocalPosition;
 
-        if (MathF.Abs(mover.CurrentSpeed) > MinSpeed)
+        var stopped = MathF.Abs(mover.CurrentSpeed) <= MinSpeed; // LuaM
+        if (!stopped)
         {
             var reversing = mover.CurrentSpeed < -MinSpeed;
             var target = (reversing ? -steering : steering) * mover.MaxRotationSpeedDegrees;
@@ -369,8 +424,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         }
 
         if (steering == 0f && throttle != 0f && mover.DriftDegrees == 0f && mover.AlignmentAssistDegrees > 0f &&
-            !(seats.CursorSteering && seats.CursorHeading.HasValue && _timing.CurTime < seats.CursorExpires &&
-              _combat.IsInCombatMode(seats.Driver)) &&
+            GetCursorHeading(seats) == null && // LuaM
             MathF.Abs(mover.CurrentSpeed) > MinSpeed &&
             MathF.Abs(mover.CurrentSpeed) <= mover.AlignmentAssistMaxSpeed)
         {
@@ -409,7 +463,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             // LuaM-end
         }
 
-        UpdateDrift(mover, steering, handbrake, turned, dt);
+        UpdateDrift(mover, handbrake, turned, dt); // LuaM
 
         var maxSpeed = mover.MaxSpeed * speedMultiplier * mover.SpeedLimit;
         var maxReverse = MathF.Min(mover.MaxReverseSpeed * speedMultiplier, maxSpeed);
@@ -449,6 +503,36 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         if (travel <= MinMove)
             return;
 
+        // LuaM-start
+        if (stopped && mover.SelectHeadingAtRest && seats.Driver is { } driver &&
+            TryComp<VehicleStartHeadingComponent>(driver, out var selected) && selected.OffsetDegrees != 0f)
+        {
+            // До первого шага проверяем всю дугу без тарана и без выталкивания из препятствия.
+            var turn = selected.OffsetDegrees;
+            var probes = ProbeCount(mover, hull, 0f, turn);
+            for (var i = 1; i <= probes; i++)
+            {
+                var desired = rotation + Angle.FromDegrees(turn * i / probes);
+                if (!CanOccupy(uid, mover, seats, hull, position, desired))
+                {
+                    mover.CurrentSpeed = 0f;
+                    return;
+                }
+            }
+
+            rotation += Angle.FromDegrees(turn);
+            if (!CanOccupy(uid, mover, seats, hull, position + rotation.ToWorldVec() * (mover.CurrentSpeed * dt), rotation))
+            {
+                mover.CurrentSpeed = 0f;
+                return;
+            }
+
+            _transform.SetLocalRotationNoLerp(uid, rotation, xform);
+            selected.OffsetDegrees = 0f;
+            Dirty(driver, selected);
+        }
+        // LuaM-end
+
         var heading = rotation - Angle.FromDegrees(mover.DriftDegrees);
         var forward = heading.ToWorldVec() * MathF.Sign(mover.CurrentSpeed);
         var start = position;
@@ -471,7 +555,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         // LuaM-start
         if (blocked && lastGood == start && !TryUnstick(uid, mover, seats, hull, ref lastGood, rotation) &&
             steering != 0f && throttle != 0f && !handbrake && turned == 0f &&
-            mover.PivotRotationSpeedDegrees == 0f && MathF.Abs(mover.CurrentSpeed) < 0.5f)
+            !mover.SelectHeadingAtRest && mover.PivotRotationSpeedDegrees == 0f && MathF.Abs(mover.CurrentSpeed) < 0.5f)
         {
             // В тесном углу ход сбрасывается раньше, чем руль успевает повернуть корпус.
             var correction = steering * throttle * MathF.Min(15f, mover.MaxRotationSpeedDegrees) * dt;
@@ -545,36 +629,67 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         return false;
     }
 
-    // -- Занос: при резком повороте на скорости или с ручником корпус поворачивается быстрее, чем меняется направление движения
-    private static void UpdateDrift(GridVehicleMoverComponent mover, float steering, bool handbrake, float turned, float dt)
+    // LuaM-start
+    private static void UpdateDrift(GridVehicleMoverComponent mover, bool handbrake, float turned, float dt)
     {
         var speed = MathF.Abs(mover.CurrentSpeed);
-        var minSpeed = handbrake ? mover.HandbrakeDriftMinSpeed : mover.DriftMinSpeed;
-        var sliding = mover.DriftMinSpeed > 0f && steering != 0f && speed > minSpeed &&
-                      MathF.Abs(mover.AngularVelocityDegrees) >= mover.MaxRotationSpeedDegrees * HardTurnFraction;
-
-        if (!sliding && mover.DriftDegrees == 0f)
-            return;
-
-        var grip = sliding ? mover.DriftGripDegrees : mover.DriftRecoverDegrees;
-        var limit = mover.DriftMaxDegrees;
-        if (sliding && handbrake)
+        if (speed <= MinSpeed || mover.DriftMinSpeed <= 0f)
         {
-            // На малом ходу колёса держат курс. С ростом скорости разрешаем больший снос.
-            var slip = Math.Clamp((speed - minSpeed) / MathF.Max(1f, mover.DriftMinSpeed - minSpeed), 0f, 1f);
-            grip = float.Lerp(mover.MaxRotationSpeedDegrees, mover.DriftGripDegrees * 0.75f, slip);
-            // Не обрываем уже начавшийся занос при нажатии ручника.
-            limit = MathF.Max(limit * 0.6f * slip, MathF.Abs(mover.DriftDegrees) - mover.DriftRecoverDegrees * dt);
+            mover.DriftDegrees = 0f;
+            return;
         }
 
-        var drift = StepTowards(mover.DriftDegrees + turned, 0f, grip * dt);
-        mover.DriftDegrees = Math.Clamp(drift, -limit, limit);
+        var current = mover.DriftDegrees;
+        var target = 0f;
+        var rate = mover.DriftRecoverDegrees;
+        var minSpeed = handbrake ? mover.HandbrakeDriftMinSpeed : mover.DriftMinSpeed;
+        if (speed > minSpeed && turned != 0f)
+        {
+            // Реальный поворот корпуса учитывает и инерцию руля, и упор в препятствие.
+            var turnRate = MathF.Abs(turned) / dt;
+            var grip = mover.DriftGripDegrees * (handbrake ? 0.75f : 1f);
+            var minTurn = MathF.Max(grip, mover.MaxRotationSpeedDegrees * DriftTurnStartFraction);
+            var range = handbrake
+                ? mover.DriftMinSpeed - minSpeed
+                : MathF.Min(DriftSpeedRange, mover.MaxSpeed - minSpeed);
+            var speedSlip = SmoothSlip(speed - minSpeed, range);
+            var slip = speedSlip * SmoothSlip(turnRate - minTurn, mover.MaxRotationSpeedDegrees - minTurn);
+            target = MathF.CopySign(mover.DriftMaxDegrees * (handbrake ? 0.6f : 1f) * slip, turned);
 
-        if (MathF.Abs(mover.CurrentSpeed) <= MinSpeed)
+            var build = MathF.Max(0f, turnRate - grip) * slip;
+            if (current * target < 0f)
+            {
+                // При перекладке замедляем возврат до скорости набора следующего заноса.
+                rate = MathF.Max(build, MathF.Min(rate, MathF.Abs(current) / DriftResponseTime));
+            }
+            else if (MathF.Abs(target) > MathF.Abs(current))
+                rate = build;
+            else if (current * turned > 0f && mover.MaxRotationSpeedDegrees > 0f)
+            {
+                // Курс меняют и поворот корпуса, и возврат сцепления. Разводим их пики.
+                rate *= 1f - speedSlip * MathF.Min(1f, turnRate / mover.MaxRotationSpeedDegrees);
+            }
+        }
+
+        if (current == target)
+            return;
+
+        // На подходе к нужному углу плавно замедляем снос и возврат сцепления.
+        var delta = MathF.Abs(target - current);
+        var step = MathF.Min(rate, delta / DriftResponseTime) * dt;
+        mover.DriftDegrees = StepTowards(current, target, step);
+        if (target == 0f && MathF.Abs(mover.DriftDegrees) < 0.05f)
             mover.DriftDegrees = 0f;
     }
 
-    private float GetSpeedMultiplier(EntityUid uid, GridVehicleMoverComponent mover)
+    private static float SmoothSlip(float value, float range)
+    {
+        var t = Math.Clamp(value / MathF.Max(range, 0.01f), 0f, 1f);
+        return t * t * (3f - 2f * t);
+    }
+    // LuaM-end
+
+    private float GetSpeedMultiplier(EntityUid uid, GridVehicleMoverComponent mover, TransformComponent xform) // LuaM
     {
         var speed = 1f;
 
@@ -593,9 +708,9 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
                 speed *= MathHelper.Lerp(mover.SpeedAtZeroIntegrity, 1f, ratio / mover.FullSpeedIntegrityFraction);
         }
 
-        // -- В воде колёсная техника вязнет: чем легче машина, тем сильнее, набранная скорость гасится торможением
+        // LuaM — ховер не касается грунта. У остальных поверхность под центром корпуса общая для подшагов.
         if (!HasComp<HoverVehicleComponent>(uid))
-            speed *= _water.GetVehicleSpeedFactor(uid, mover.WeightClass);
+            speed *= _water.GetVehicleSpeedFactor(uid, mover.WeightClass, xform);
 
         return speed;
     }
@@ -616,6 +731,14 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         if (floating)
         {
             // LuaM-start
+            if (mover.SelectHeadingAtRest && TryComp<VehicleSeatsComponent>(uid, out var seats) &&
+                seats.Driver is { } driver && TryComp<VehicleStartHeadingComponent>(driver, out var selected) &&
+                selected.OffsetDegrees != 0f)
+            {
+                selected.OffsetDegrees = 0f;
+                Dirty(driver, selected);
+            }
+
             // При смене родителя физика уже учла скорость точки на движущемся шаттле.
             var velocity = body.LinearVelocity + heading.ToWorldVec() * mover.CurrentSpeed + mover.ImpactVelocity;
             _physics.SetLinearVelocity(uid, velocity, body: body);

@@ -86,9 +86,13 @@ public sealed partial class RespiratorSystem : EntitySystem
             if (_mobState.IsDead(uid) || HasComp<BreathingImmunityComponent>(uid)) // Shitmed: BreathingImmunity
                 continue;
 
-            UpdateSaturation(uid, -(float) respirator.UpdateInterval.TotalSeconds, respirator);
+            // LuaM-start: submerged swimmers can spend stamina to hold their breath.
+            var airBlocked = IsAirBlocked(uid);
+            if (!airBlocked && WgHoldBreath(uid, respirator, body))
+                continue;
+            // LuaM-end
 
-            var airBlocked = IsAirBlocked(uid); // LuaM
+            UpdateSaturation(uid, -(float) respirator.UpdateInterval.TotalSeconds, respirator);
 
             if (!_mobState.IsIncapacitated(uid) && !HasComp<DebrainedComponent>(uid) // Shitmed Change - Cannot breathe in crit or when no brain.
                 && !airBlocked) // LuaM

@@ -12,7 +12,6 @@ using Content.Shared.EntityEffects;
 using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
-using Robust.Shared.Collections;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -31,6 +30,7 @@ namespace Content.Server.Body.Systems
 
         private EntityQuery<OrganComponent> _organQuery;
         private EntityQuery<SolutionContainerManagerComponent> _solutionQuery;
+        private readonly List<Entity<MetabolizerComponent>> _dueMetabolizers = new(); // LuaM
 
         public override void Initialize()
         {
@@ -87,19 +87,22 @@ namespace Content.Server.Body.Systems
         {
             base.Update(frameTime);
 
-            var metabolizers = new ValueList<(EntityUid Uid, MetabolizerComponent Component)>(Count<MetabolizerComponent>());
+            // LuaM-start: reagent effects can change the entity set. Snapshot only due organs.
+            _dueMetabolizers.Clear();
+            var now = _gameTiming.CurTime;
             var query = EntityQueryEnumerator<MetabolizerComponent>();
-
             while (query.MoveNext(out var uid, out var comp))
             {
-                metabolizers.Add((uid, comp));
+                if (now >= comp.NextUpdate)
+                    _dueMetabolizers.Add((uid, comp));
             }
 
-            foreach (var (uid, metab) in metabolizers)
+            foreach (var (uid, metab) in _dueMetabolizers)
             {
-                // Only update as frequently as it should
+                // An earlier effect may have postponed this update.
                 if (_gameTiming.CurTime < metab.NextUpdate)
                     continue;
+                // LuaM-end
 
                 metab.NextUpdate += GetUpdateInterval(uid, metab); // LuaM: UpdateInterval > GetUpdateInterval
                 if (_wgDormancy.BodySleeps(uid)) continue; // WOLFGATE(Dormancy): an NPC body no player is near on a planet skips its upkeep

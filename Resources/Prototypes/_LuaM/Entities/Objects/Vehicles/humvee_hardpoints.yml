@@ -318,6 +318,18 @@
     icon: { sprite: _LuaM/Structures/Vehicles/Humvee/hardpoints.rsi, state: humveeturret }
     event: !type:VehicleDeployActionEvent
 
+# LuaM-start
+- type: entity
+  id: ActionLuaMVehicleTurretControl
+  name: Turret controls
+  description: Take or release the turret controls. Free your hands first.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    icon: { sprite: _LuaM/Structures/Vehicles/controls.rsi, state: turret }
+    event: !type:VehicleTurretControlActionEvent
+# LuaM-end
+
 - type: entity
   id: ActionLuaMVehicleSwitchWeapon
   name: Switch turret weapon

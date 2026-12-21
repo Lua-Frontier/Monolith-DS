@@ -1,4 +1,6 @@
+using Content.Server.Explosion.Components; // LuaM
 using Content.Shared._LuaM.Performance;
+using Content.Shared.Atmos; // LuaM
 using Content.Shared.Explosion;
 using Content.Shared.Tiles;
 using Robust.Shared.Map;
@@ -15,6 +17,13 @@ public sealed partial class ExplosionSystem
     {
         new(0, 0), new(1, 0), new(-1, 0), new(0, 1), new(0, -1),
     };
+
+    // LuaM-start - Wolfgate #1191
+    private static readonly AtmosDirection[] MicroDirections =
+    {
+        AtmosDirection.Invalid, AtmosDirection.East, AtmosDirection.West, AtmosDirection.North, AtmosDirection.South,
+    };
+    // LuaM-end
 
     private const int MicroMaxPerTick = 40;
     private static readonly TimeSpan MicroMaxTime = TimeSpan.FromMilliseconds(3);
@@ -117,12 +126,35 @@ public sealed partial class ExplosionSystem
         var ringIntensity = MathF.Min(micro.MaxTileIntensity, (micro.TotalIntensity - centerIntensity) / 4f);
         var damageModifier = _damageableSystem.UniversalExplosionDamageModifier * _damageableSystem.UniversalAllDamageModifier;
 
+        // LuaM-start
+        // A shell detonating in a wall leaves its tile only through open sides or a breach.
+        var blocked = AtmosDirection.Invalid;
+        if (TryComp<ExplosionAirtightGridComponent>(gridUid, out var airtight) &&
+            airtight.Tiles.TryGetValue(center, out var barrier) &&
+            (!_explosionTypes.TryGetValue(micro.Proto.ID, out var type) ||
+             GetToleranceValues(barrier.ToleranceCacheIndex).Values[type] > centerIntensity))
+            blocked = barrier.BlockedDirections;
+
+        var hits = centerIntensity > 0f ? 1 : 0;
+        if (ringIntensity > 0f)
+        {
+            for (var i = 1; i < MicroOffsets.Length; i++)
+            {
+                if (!blocked.IsFlagSet(MicroDirections[i]) &&
+                    _map.TryGetTileRef(gridUid, grid, center + MicroOffsets[i], out var neighbor) && !neighbor.Tile.IsEmpty)
+                    hits |= 1 << i;
+            }
+        }
+
+        var reach = new BlastReach(null, center, hits);
+        // LuaM-end
+
         _microProcessed.Clear();
         _microTiles.Clear();
         for (var i = 0; i < MicroOffsets.Length; i++)
         {
             var intensity = i == 0 ? centerIntensity : ringIntensity;
-            if (intensity <= 0f)
+            if ((hits & (1 << i)) == 0) // LuaM
                 continue;
 
             var tile = center + MicroOffsets[i];
@@ -142,7 +174,8 @@ public sealed partial class ExplosionSystem
                 micro.Proto.FireStacks,
                 micro.Proto.Temperature,
                 intensity,
-                micro.Cause);
+                micro.Cause,
+                reach); // LuaM
 
             if (canDamageFloor)
                 DamageFloorTile(tileRef, intensity * micro.TileBreakScale, micro.MaxTileBreak, micro.CanCreateVacuum, _microTiles, micro.Proto);

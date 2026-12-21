@@ -12,16 +12,10 @@
     layers:
     - map: [ base ]
       state: hull
-    - state: engine
+    - map: [ wheels ] # LuaM
+      state: engine
     - state: lights
       shader: unshaded
-  - type: SpriteMovement
-    movementLayers:
-      base:
-        state: hull
-    noMovementLayers:
-      base:
-        state: hull
   - type: RandomSprite
     available:
     - base:
@@ -45,6 +39,7 @@
       - 1, 6
       - 7, 7
   - type: GridVehicleMover
+    selectHeadingAtRest: false # LuaM — поворот корпуса на месте
     maxSpeed: 7.692
     weightClass: Weak
     acceleration: 4

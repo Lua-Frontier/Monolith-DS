@@ -4,6 +4,7 @@
  * See AGPLv3.txt for details.
  */
 
+using System.Linq; // LuaM
 using Content.Shared._LuaM.Vehicles;
 using Content.Shared._LuaM.Vehicles.Components;
 using Content.Shared.Interaction;
@@ -11,6 +12,7 @@ using Content.Shared.Mobs.Systems;
 using Content.Shared.NPC.Components;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Physics;
+using Content.Shared.Weapons.Ranged.Components; // LuaM
 using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.Timing;
 
@@ -26,6 +28,35 @@ public sealed partial class VehicleAutoTurretSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private VehicleTurretSystem _turret = default!;
 
+    // LuaM-start
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<GunComponent, AttemptShootEvent>(OnAttemptShoot, after: new[] { typeof(VehicleTurretSystem) });
+    }
+
+    // Остальные выстрелы очереди делает GunSystem между проверками цели.
+    private void OnAttemptShoot(Entity<GunComponent> ent, ref AttemptShootEvent args)
+    {
+        if (args.Cancelled || !TryComp<VehicleAutoTurretComponent>(args.User, out var auto))
+            return;
+
+        if (auto.Target is not { } target || ent.Comp.Target != target ||
+            !IsHostile(args.User, target) || !IsValidTarget(args.User, auto, target))
+            args.Cancelled = true;
+    }
+
+    // Те же отношения, что у GetNearbyHostiles, без нового поиска по карте.
+    private bool IsHostile(EntityUid vehicle, EntityUid target)
+    {
+        if (!TryComp<NpcFactionMemberComponent>(vehicle, out var faction) || _faction.IsIgnored(vehicle, target))
+            return false;
+
+        return _faction.GetHostiles(vehicle).Contains(target) ||
+               _faction.IsMemberOfAny(target, faction.HostileFactions) && !_faction.IsEntityFriendly(vehicle, target);
+    }
+    // LuaM-end
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -34,22 +65,37 @@ public sealed partial class VehicleAutoTurretSystem : EntitySystem
         var query = EntityQueryEnumerator<VehicleAutoTurretComponent, VehicleTurretComponent, VehicleDeployableComponent, VehicleSeatsComponent>();
         while (query.MoveNext(out var uid, out var auto, out var turret, out var deploy, out var seats))
         {
-            if (!deploy.Deployed || seats.Gunner != null || now < auto.NextTarget)
+            // LuaM-start
+            if (!deploy.Deployed || seats.Gunner != null)
+            {
+                auto.Target = null;
+                if (turret.Mode == VehicleTurretMode.Automatic)
+                    _turret.SetMode((uid, turret), VehicleTurretMode.Locked);
                 continue;
+            }
+
+            if (now < auto.NextTarget)
+                continue;
+            // LuaM-end
 
             auto.NextTarget = now + auto.Cooldown;
 
-            if (!IsValidTarget(uid, auto, auto.Target))
+            if (auto.Target is not { } previous || !IsHostile(uid, previous) || !IsValidTarget(uid, auto, previous)) // LuaM
                 auto.Target = FindTarget(uid, auto);
 
-            if (auto.Target is not { } target)
+            // LuaM-start
+            if (auto.Target is not { } target || !_turret.TryGetSelectedWeapon(uid, turret, out var weapon, out var gun))
+            {
+                _turret.SetMode((uid, turret), VehicleTurretMode.Locked);
                 continue;
+            }
 
-            var targetCoords = _transform.GetMapCoordinates(target);
-            _turret.AimAt((uid, turret), targetCoords);
+            _turret.SetMode((uid, turret), VehicleTurretMode.Automatic, weapon);
+            _turret.AimAt((uid, turret), _transform.GetMapCoordinates(target));
 
-            if (!_turret.TryGetSelectedWeapon(uid, turret, out var weapon, out var gun))
+            if (gun.BurstActivated)
                 continue;
+            // LuaM-end
 
             _gun.AttemptShoot(uid, weapon.Value, gun, Transform(target).Coordinates, target);
         }

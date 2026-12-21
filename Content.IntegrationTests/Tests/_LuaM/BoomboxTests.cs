@@ -9,6 +9,11 @@ using System.Numerics;
 using Content.Client._LuaM.Audio;
 using Content.Client._LuaM.Boombox;
 using Content.Shared._LuaM.Boombox;
+// LuaM-start
+using Content.Shared._LuaM.CCVar;
+using Content.Shared.Audio.Jukebox;
+using Robust.Shared.Configuration;
+// LuaM-end
 using Content.Shared._LuaM.Vehicles;
 using Content.Shared._LuaM.Vehicles.Components;
 using Content.Shared.Buckle;
@@ -17,6 +22,8 @@ using Content.Shared.Item;
 using Content.Shared.Storage;
 using Content.Shared.Verbs;
 using Robust.Client.Audio;
+using Robust.Client.Graphics; // LuaM
+using Robust.Shared.Graphics; // LuaM
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Containers;
 using Robust.Shared.GameObjects;
@@ -45,6 +52,8 @@ public sealed class BoomboxTests
         var last = server.ResolveDependency<IPrototypeManager>().Index(playlist).Tracks.Count - 1;
         var ticks = server.ResolveDependency<IGameTiming>().TickRate * 2;
         EntityUid box = default;
+        EntityUid bag = default; // LuaM
+        BoomboxUiState previousTrack = null!; // LuaM
         EntityUid stream = default;
 
         EntityUid MusicSource(EntityUid parent)
@@ -73,7 +82,7 @@ public sealed class BoomboxTests
 
         void Send(BoomboxAction action, int value = 0)
         {
-            var message = new BoomboxMessage(action, value, State().Revision) { UiKey = key };
+            var message = new BoomboxMessage(action, value, State()) { UiKey = key };
             entities.EventBus.RaiseLocalEvent(box, (object) message);
         }
 
@@ -92,8 +101,9 @@ public sealed class BoomboxTests
             var chip = entities.SpawnEntity("BoomboxMusicChipViper", map.GridCoords);
             Assert.That(slots.TryInsert(box, "music_chip", chip, null), Is.True);
             Assert.That(State().Mode, Is.EqualTo(BoomboxMode.Single));
-            var bag = entities.SpawnEntity("ClothingBackpack", map.GridCoords);
+            bag = entities.SpawnEntity("ClothingBackpack", map.GridCoords);
             Assert.That(containers.Insert(box, containers.GetContainer(bag, "storagebase")), Is.True);
+            Send(BoomboxAction.Select, -1); // LuaM: an invalid selection must not consume the cooldown.
             Send(BoomboxAction.PlayPause);
             Assert.That(State().Playing, Is.True);
             stream = MusicSource(bag);
@@ -119,6 +129,24 @@ public sealed class BoomboxTests
             Assert.That(timeline.Paused, Is.True);
             Send(BoomboxAction.Seek, 35);
             Assert.That(timeline.Start, Is.EqualTo(TimeSpan.FromSeconds(35)));
+            // LuaM-start: remove the previous carrier before the next anchor check.
+            Assert.That(containers.Insert(box, containers.GetContainer(bag, "storagebase")), Is.True);
+        });
+        await pair.RunTicksSync(ticks / 4);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(MusicSource(bag), Is.EqualTo(stream));
+            Assert.That(containers.TryRemoveFromContainer(box), Is.True);
+            entities.DeleteEntity(bag);
+        });
+        await pair.RunTicksSync(ticks / 4);
+        await server.WaitAssertion(() =>
+        {
+            var restored = entities.GetComponent<BoomboxPlaybackComponent>(MusicSource(box));
+            Assert.That(restored.Paused, Is.True);
+            Assert.That(restored.Start, Is.EqualTo(TimeSpan.FromSeconds(35)));
+            Assert.That(restored.Volume, Is.EqualTo(75));
+            // LuaM-end
             Send(BoomboxAction.PlayPause);
             Assert.That(State().Playing, Is.True);
             NearEnd();
@@ -132,6 +160,7 @@ public sealed class BoomboxTests
             Send(BoomboxAction.CycleMode);
             Assert.That(State().Mode, Is.EqualTo(BoomboxMode.Playlist));
             Send(BoomboxAction.PlayPause);
+            previousTrack = State(); // LuaM
             NearEnd();
         });
 
@@ -140,6 +169,11 @@ public sealed class BoomboxTests
         {
             Assert.That(State().Index, Is.EqualTo(1));
             Assert.That(State().Playing, Is.True);
+            // LuaM-start
+            var start = State().Start;
+            entities.EventBus.RaiseLocalEvent(box, (object) new BoomboxMessage(BoomboxAction.Seek, 20, previousTrack!) { UiKey = key });
+            Assert.That(State().Start, Is.EqualTo(start));
+            // LuaM-end
             Send(BoomboxAction.CycleMode);
             Assert.That(State().Mode, Is.EqualTo(BoomboxMode.RepeatOne));
             NearEnd();
@@ -173,6 +207,156 @@ public sealed class BoomboxTests
         await pair.CleanReturnAsync();
     }
 
+    // LuaM-start
+    [Test]
+    public async Task PortableStartsOnlyWhenAudibleAtCurrentPosition()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        var (server, client) = pair;
+        var listener = await VehicleClientTests.PlaceRiderOnTestGrid(pair);
+        var ui = server.System<SharedUserInterfaceSystem>();
+        const BoomboxUiKey key = BoomboxUiKey.Key;
+        EntityUid box = default;
+
+        void Send(BoomboxAction action, int value)
+        {
+            Assert.That(ui.TryGetUiState<BoomboxUiState>(box, key, out var state), Is.True);
+            server.EntMan.EventBus.RaiseLocalEvent(box, (object) new BoomboxMessage(action, value, state)
+                { UiKey = key, Actor = listener });
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            box = server.EntMan.SpawnEntity("PortableBoombox", server.EntMan.GetComponent<TransformComponent>(listener).Coordinates);
+            Send(BoomboxAction.Volume, 0);
+            Send(BoomboxAction.PlayPause, 0);
+            Send(BoomboxAction.Seek, 15);
+        });
+        await pair.RunTicksSync(12);
+
+        var netBox = server.EntMan.GetNetEntity(box);
+        var playback = client.System<BoomboxPlaybackSystem>();
+        var eyes = client.ResolveDependency<IEyeManager>();
+        var oldEye = eyes.CurrentEye;
+        var eye = new Eye();
+        BoomboxPlaybackComponent Stream() => client.EntMan.EntityQuery<BoomboxPlaybackComponent>().Single(s => !s.Vehicle);
+        try
+        {
+            await client.WaitAssertion(() =>
+            {
+                eye.Position = client.System<SharedTransformSystem>().GetMapCoordinates(client.EntMan.GetEntity(netBox));
+                eyes.CurrentEye = eye;
+                playback.FrameUpdate(0.016f);
+                Assert.That(Stream().LocalStream, Is.Null);
+                eye.Position = eye.Position.Offset(12, 0);
+            });
+            await server.WaitAssertion(() => Send(BoomboxAction.Volume, 50));
+            await pair.RunTicksSync(8);
+            await client.WaitAssertion(() =>
+            {
+                var stream = Stream();
+                Assert.That(stream.Volume, Is.EqualTo(50));
+                playback.FrameUpdate(0.016f);
+                Assert.That(stream.LocalStream, Is.Null);
+                eye.Position = eye.Position.Offset(-12, 0);
+                playback.FrameUpdate(0.016f);
+                Assert.That(stream.LocalStream, Is.Not.Null);
+                var audio = client.EntMan.GetComponent<AudioComponent>(stream.LocalStream!.Value);
+                Assert.That(audio.Params.PlayOffsetSeconds, Is.InRange(15f, 18f));
+                Assert.That((audio.AudioStart - stream.Start).TotalSeconds, Is.EqualTo(0d).Within(0.01));
+
+                var cfg = client.ResolveDependency<IConfigurationManager>();
+                var old = cfg.GetCVar(LuaMCVars.MusicPlayerVolume);
+                try
+                {
+                    var initial = audio.Params.Volume;
+                    cfg.SetCVar(LuaMCVars.MusicPlayerVolume, 0.5f);
+                    playback.FrameUpdate(0.016f);
+                    Assert.That(audio.Params.Volume, Is.EqualTo(initial - 3.0103f).Within(0.001f));
+                    cfg.SetCVar(LuaMCVars.MusicPlayerVolume, 0f);
+                    playback.FrameUpdate(0.016f);
+                    Assert.That(stream.LocalStream, Is.Null);
+                    Assert.That(stream.Volume, Is.EqualTo(50));
+                    cfg.SetCVar(LuaMCVars.MusicPlayerVolume, 1f);
+                    playback.FrameUpdate(0.016f);
+                    var resumed = client.EntMan.GetComponent<AudioComponent>(stream.LocalStream!.Value);
+                    Assert.That(resumed.Params.Volume, Is.EqualTo(initial));
+                    Assert.That(resumed.Params.PlayOffsetSeconds, Is.InRange(15f, 18f));
+                }
+                finally
+                {
+                    cfg.SetCVar(LuaMCVars.MusicPlayerVolume, old);
+                }
+            });
+        }
+        finally
+        {
+            await client.WaitPost(() => eyes.CurrentEye = oldEye);
+        }
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task JukeboxUsesLocalPlayerVolume()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        var (server, client) = pair;
+        var listener = await VehicleClientTests.PlaceRiderOnTestGrid(pair);
+        var boxes = new[] { "Jukebox", "JukeboxShip", "JukeboxWallmount", "JukeboxWallmountShip" };
+        var streams = new NetEntity[boxes.Length];
+        await server.WaitAssertion(() =>
+        {
+            var entities = server.EntMan;
+            var coords = entities.GetComponent<TransformComponent>(listener).Coordinates;
+            for (var i = 0; i < boxes.Length; i++)
+            {
+                var box = entities.SpawnEntity(boxes[i], coords);
+                entities.EventBus.RaiseLocalEvent(box, (object) new JukeboxSelectedMessage("FlipFlap")
+                    { Actor = listener, UiKey = JukeboxUiKey.Key });
+                entities.EventBus.RaiseLocalEvent(box, (object) new JukeboxPlayingMessage
+                    { Actor = listener, UiKey = JukeboxUiKey.Key });
+                var source = entities.GetComponent<JukeboxComponent>(box).AudioStream;
+                Assert.That(source, Is.Not.Null, boxes[i]);
+                streams[i] = entities.GetNetEntity(source!.Value);
+            }
+        });
+        await pair.RunTicksSync(12);
+        await client.WaitAssertion(() =>
+        {
+            var cfg = client.ResolveDependency<IConfigurationManager>();
+            var old = cfg.GetCVar(LuaMCVars.MusicPlayerVolume);
+            var mixer = client.System<SpatialAudioSystem>();
+            var engine = client.System<AudioSystem>();
+            static float Wall(MapCoordinates listenerPos, Vector2 delta, float distance, EntityUid? ignored) => 4f;
+            engine.GetOcclusionOverride += Wall;
+            try
+            {
+                foreach (var stream in streams)
+                {
+                    var uid = client.EntMan.GetEntity(stream);
+                    var audio = client.EntMan.GetComponent<AudioComponent>(uid);
+                    var transform = client.EntMan.GetComponent<TransformComponent>(uid);
+                    var position = client.System<SharedTransformSystem>().GetMapCoordinates(uid);
+                    foreach (var gain in new[] { 0f, 0.5f, 1f })
+                    {
+                        cfg.SetCVar(LuaMCVars.MusicPlayerVolume, gain);
+                        mixer.ProcessStream(uid, audio, transform, position);
+                        Assert.That(audio.Volume, Is.EqualTo(10f * MathF.Log10(gain)).Within(0.001f));
+                        Assert.That(audio.Params.Volume, Is.EqualTo(float.NegativeInfinity));
+                        Assert.That(audio.Occlusion, Is.EqualTo(4f));
+                    }
+                }
+            }
+            finally
+            {
+                engine.GetOcclusionOverride -= Wall;
+                cfg.SetCVar(LuaMCVars.MusicPlayerVolume, old);
+            }
+        });
+        await pair.CleanReturnAsync();
+    }
+    // LuaM-end
+
     [Test]
     public async Task VehicleRadioAndChip()
     {
@@ -189,6 +373,21 @@ public sealed class BoomboxTests
         EntityUid car = default;
         EntityUid chip = default;
 
+        // LuaM-start
+        void CheckChipSound(string file)
+        {
+            var count = 0;
+            using var children = entities.GetComponent<TransformComponent>(driver).ChildEnumerator;
+            while (children.MoveNext(out var child))
+            {
+                if (entities.TryGetComponent<AudioComponent>(child, out var sound) && sound.FileName == file)
+                    count++;
+            }
+
+            Assert.That(count, Is.EqualTo(1), file);
+        }
+        // LuaM-end
+
         await server.WaitAssertion(() =>
         {
             var coords = entities.GetComponent<TransformComponent>(driver).Coordinates;
@@ -197,7 +396,7 @@ public sealed class BoomboxTests
             {
                 car = entities.SpawnEntity(id, coords);
                 Assert.That(entities.HasComponent<VehicleRadioComponent>(car), Is.True, id);
-                Assert.That(entities.HasComponent<VehicleWindowsComponent>(car), Is.EqualTo(!id.Contains("Humvee")), id);
+                Assert.That(entities.HasComponent<VehicleWindowsComponent>(car), Is.True, id); // LuaM
                 Assert.That(ui.HasUi(car, StorageComponent.StorageUiKey.Key), Is.True, id);
                 Assert.That(ui.HasUi(car, key), Is.True, id);
                 Assert.That(slots.TryGetSlot(car, slotId, out var slot), Is.True, id);
@@ -207,15 +406,21 @@ public sealed class BoomboxTests
             }
 
             chip = entities.SpawnEntity("BoomboxMusicChipViper", coords);
-            Assert.That(slots.TryInsert(car, slotId, chip, driver), Is.True);
-            Assert.That(server.System<SharedBuckleSystem>().TryBuckle(driver, driver, car), Is.True);
+            // LuaM-start
             var title = loc.GetString("luam-vehicle-radio-title");
+            Assert.That(verbs.GetLocalVerbs(car, driver, typeof(Verb)).Any(v => v.Text == title), Is.False);
+            Assert.That(ui.TryOpenUi(car, key, driver), Is.False);
+            Assert.That(slots.TryInsert(car, slotId, chip, driver), Is.False);
+            Assert.That(server.System<SharedBuckleSystem>().TryBuckle(driver, driver, car), Is.True);
+            Assert.That(slots.TryInsert(car, slotId, chip, driver), Is.True);
+            CheckChipSound("/Audio/Weapons/Guns/MagIn/revolver_magin.ogg");
+            // LuaM-end
             verbs.GetLocalVerbs(car, driver, typeof(Verb)).Single(v => v.Text == title).Act();
             Assert.That(ui.IsUiOpen(car, key, driver), Is.True);
             Assert.That(ui.TryGetUiState<BoomboxUiState>(car, key, out var state), Is.True);
             Assert.That(state.Playlist, Is.EqualTo("viper"));
             entities.EventBus.RaiseLocalEvent(car, (object) new BoomboxMessage(BoomboxAction.PlayPause, 0,
-                state.Revision) { UiKey = key, Actor = driver });
+                state) { UiKey = key, Actor = driver });
         });
 
         await pair.RunTicksSync(12);
@@ -239,14 +444,36 @@ public sealed class BoomboxTests
             audio.PlaybackPosition = ahead;
             playback.FrameUpdate(0.016f);
             Assert.That(audio.PlaybackPosition, Is.EqualTo(ahead));
+            // LuaM-start: headless audio shares one dummy source with exterior sounds.
+            var source = stream.LocalStream.Value;
+            client.System<SpatialAudioSystem>().ProcessStream(source, audio,
+                client.EntMan.GetComponent<TransformComponent>(source),
+                client.System<SharedTransformSystem>().GetMapCoordinates(player));
+            // LuaM-end
             Assert.That(audio.Occlusion, Is.Zero);
+            // LuaM-start
+            var cfg = client.ResolveDependency<IConfigurationManager>();
+            var old = cfg.GetCVar(LuaMCVars.MusicPlayerVolume);
+            try
+            {
+                cfg.SetCVar(LuaMCVars.MusicPlayerVolume, 0f);
+                playback.FrameUpdate(0.016f);
+                Assert.That(stream.LocalStream, Is.Null);
+            }
+            finally
+            {
+                cfg.SetCVar(LuaMCVars.MusicPlayerVolume, old);
+                playback.FrameUpdate(0.016f);
+            }
+            Assert.That(stream.LocalStream, Is.Not.Null);
+            // LuaM-end
         });
         await server.WaitAssertion(() =>
         {
             entities.EventBus.RaiseLocalEvent(car, new VehicleWindowsActionEvent { Performer = driver });
             Assert.That(ui.TryGetUiState<BoomboxUiState>(car, key, out var playing), Is.True);
             entities.EventBus.RaiseLocalEvent(car, (object) new BoomboxMessage(BoomboxAction.Seek, 65,
-                playing.Revision) { UiKey = key, Actor = driver });
+                playing) { UiKey = key, Actor = driver });
         });
         await pair.RunTicksSync(10);
         await client.WaitAssertion(() =>
@@ -258,7 +485,11 @@ public sealed class BoomboxTests
             var stream = client.EntMan.EntityQuery<BoomboxPlaybackComponent>().Single(s => s.Vehicle);
             var audio = client.EntMan.GetComponent<AudioComponent>(stream.LocalStream!.Value);
             Assert.That(stream.LocalStart, Is.EqualTo(stream.Start));
-            Assert.That(audio.PlaybackPosition, Is.InRange(64f, 67f));
+            // LuaM-start: the window motor shares DummyAudioSource, but not the radio's seek timestamp.
+            var start = audio.AudioStart;
+            var position = client.ResolveDependency<IGameTiming>().CurTime - start;
+            Assert.That(position.TotalSeconds, Is.InRange(64d, 67d));
+            // LuaM-end
             audio.PlaybackPosition = 64.5f;
             playback.FrameUpdate(0.016f);
             Assert.That(audio.PlaybackPosition, Is.EqualTo(64.5f));
@@ -268,6 +499,7 @@ public sealed class BoomboxTests
             var eject = verbs.GetLocalVerbs(car, driver, typeof(AlternativeVerb))
                 .Single(v => v.Text == loc.GetString("luam-boombox-slot"));
             eject.Act();
+            CheckChipSound("/Audio/Weapons/Guns/MagOut/revolver_magout.ogg"); // LuaM
             Assert.That(slots.TryGetSlot(car, slotId, out var slot), Is.True);
             Assert.That(slot.Item, Is.Null);
             Assert.That(entities.EntityExists(chip), Is.True);
@@ -309,7 +541,7 @@ public sealed class BoomboxTests
             Assert.That(ui.TryGetUiState<BoomboxUiState>(car, key, out var state), Is.True);
 
             void Play(EntityUid user) => entities.EventBus.RaiseLocalEvent(car, (object) new BoomboxMessage(
-                BoomboxAction.PlayPause, 0, state.Revision) { UiKey = key, Actor = user });
+                BoomboxAction.PlayPause, 0, state) { UiKey = key, Actor = user });
 
             Play(listener);
             Assert.That(ui.TryGetUiState<BoomboxUiState>(car, key, out var blocked), Is.True);
@@ -363,7 +595,13 @@ public sealed class BoomboxTests
         await client.WaitAssertion(() => CheckRadio(0f, wall: 5f));
         await server.WaitAssertion(() =>
         {
+            // LuaM-start
+            Assert.That(ui.TryOpenUi(car, key, listener), Is.True);
             server.System<SharedBuckleSystem>().Unbuckle(listener, null);
+            Assert.That(ui.IsUiOpen(car, key, listener), Is.False);
+            Assert.That(slots.TryEject(car, slotId, listener, out _), Is.False);
+            Assert.That(ui.TryOpenUi(car, key, listener), Is.False);
+            // LuaM-end
             entities.EventBus.RaiseLocalEvent(car, new VehicleWindowsActionEvent { Performer = driver });
         });
         await pair.RunTicksSync(10);

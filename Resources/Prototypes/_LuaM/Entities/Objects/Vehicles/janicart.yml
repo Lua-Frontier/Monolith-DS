@@ -10,15 +10,8 @@
     noRot: true
     sprite: _LuaM/Structures/Vehicles/Janicart/janicart.rsi
     layers:
-    - map: [ base ]
-      state: vehicle
-  - type: SpriteMovement
-    movementLayers:
-      base:
-        state: vehicle_moving
-    noMovementLayers:
-      base:
-        state: vehicle
+    - map: [ base, wheels ] # LuaM
+      state: vehicle_moving
   - type: Fixtures
     fixtures:
       hull:

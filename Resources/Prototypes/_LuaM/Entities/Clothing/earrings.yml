@@ -14,7 +14,21 @@
     sprite: _LuaM/Clothing/Ears/Earrings/basic.rsi
     state: icon
   - type: Clothing
-    slots: [ earring ]
+    slots: [ hairpin ]
+    equippedState: equipped-EARRING
     sprite: _LuaM/Clothing/Ears/Earrings/basic.rsi
   - type: StaticPrice
     price: 50
+
+- type: entity
+  parent: ClothingEarringBasicSilver
+  id: ClothingEarringBasicGold
+  name: gold earring
+  description: A small polished gold hoop.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Ears/Earrings/gold.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Ears/Earrings/gold.rsi
+  - type: StaticPrice
+    price: 150

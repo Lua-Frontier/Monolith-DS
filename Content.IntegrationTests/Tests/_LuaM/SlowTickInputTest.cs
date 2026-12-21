@@ -22,6 +22,7 @@ namespace Content.IntegrationTests.Tests._LuaM;
 public sealed class SlowTickInputTest
 {
     // LuaM-start
+    private static readonly Regex GcPeakPattern = new(@"GC tick max ([\d.,]+) ms, GC over budget (\d+) ticks");
     private static readonly Regex GcPattern = new(@"GC pause (\d+) ms gen0/1/2 \+(\d+)");
     private static readonly Regex JitPattern = new(@"JIT main \(tick\+after\) ([\d.,]+) ms, (\d+) compilations");
 
@@ -63,6 +64,8 @@ public sealed class SlowTickInputTest
                 Expression.Lambda<Action>(Expression.Empty()).Compile()();
                 var elapsed = JitInfo.GetCompilationTime(currentThread: true) - startTime;
                 var inside = JitInfo.GetCompiledMethodCount(currentThread: true) - start;
+                if (!endsFrame)
+                    GC.Collect(0); // In the catch-up case the collection belongs to this tick.
                 report.PostEngine();
                 if (endsFrame)
                     report.FramePreEngine();
@@ -89,6 +92,17 @@ public sealed class SlowTickInputTest
                 Assert.That(gc.Success, Is.True, slow);
                 Assert.That(int.Parse(gc.Groups[1].Value), Is.LessThanOrEqualTo(Math.Round(maxPause.TotalMilliseconds)));
                 Assert.That(int.Parse(gc.Groups[2].Value), Is.LessThanOrEqualTo(maxGen0));
+                var peak = GcPeakPattern.Match(summary);
+                Assert.That(peak.Success, Is.True, summary);
+                var peakMs = double.Parse(peak.Groups[1].Value);
+                Assert.That(peakMs, Is.EqualTo(int.Parse(gc.Groups[1].Value)).Within(0.51));
+                Assert.That(peakMs, Is.LessThanOrEqualTo(maxPause.TotalMilliseconds + 0.01));
+                if (!endsFrame)
+                {
+                    Assert.That(int.Parse(gc.Groups[2].Value), Is.Positive);
+                    Assert.That(summary, Does.Contain("peak tick "));
+                }
+
                 var jit = JitPattern.Match(slow);
                 Assert.That(jit.Success, Is.True, slow);
                 Assert.That(inside, Is.Positive);

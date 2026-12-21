@@ -20,6 +20,7 @@ public sealed partial class BoomboxWindow : FancyWindow
 
     public event Action<BoomboxMessage>? Command;
     private BoomboxUiState? _state;
+    private BoomboxUiState? _seekFrom; // LuaM
     private IReadOnlyList<BoomboxTrack> _songs = Array.Empty<BoomboxTrack>();
     private int _second = -1;
 
@@ -39,20 +40,37 @@ public sealed partial class BoomboxWindow : FancyWindow
         Stop.OnPressed += _ => Send(BoomboxAction.Stop);
         Repeat.OnPressed += _ => Send(BoomboxAction.CycleMode);
         Eject.OnPressed += _ => Send(BoomboxAction.Eject);
-        Volume.OnReleased += slider => Send(BoomboxAction.Volume, (int) MathF.Round(slider.Value));
-        PlaybackSlider.OnReleased += slider => Send(BoomboxAction.Seek, (int) slider.Value);
+        // LuaM-start
+        Volume.OnValueChanged += slider => Percent.Text = $"{MathF.Round(slider.Value)}%";
+        Volume.OnReleased += slider =>
+        {
+            if (!slider.Disabled)
+                Send(BoomboxAction.Volume, (int) MathF.Round(slider.Value));
+        };
+        PlaybackSlider.OnGrabbed += _ => _seekFrom = _state;
+        PlaybackSlider.OnReleased += slider =>
+        {
+            if (_seekFrom is { } origin && !slider.Disabled)
+                Command?.Invoke(new BoomboxMessage(BoomboxAction.Seek, (int) slider.Value, origin));
+            _seekFrom = null;
+        };
+        // LuaM-end
     }
 
     private void Send(BoomboxAction action, int value = 0)
     {
         if (_state != null)
-            Command?.Invoke(new BoomboxMessage(action, value, _state.Revision));
+            Command?.Invoke(new BoomboxMessage(action, value, _state));
     }
 
     public void UpdateState(BoomboxUiState state)
     {
         var changed = _state?.Revision != state.Revision || _state?.Playlist != state.Playlist;
         var selection = _state?.Index != state.Index;
+        // LuaM-start: a new playthrough or a remote seek also invalidates a drag on the same song.
+        if (changed || selection || _state?.Start != state.Start || _state?.Paused != state.Paused)
+            _seekFrom = null;
+        // LuaM-end
         _state = state;
         if (changed)
         {
@@ -69,7 +87,7 @@ public sealed partial class BoomboxWindow : FancyWindow
         ChipName.Text = state.Playlist == null ? Loc.GetString("luam-boombox-empty") : state.ChipName;
         NowPlaying.Text = hasTrack ? _songs[state.Index].Name : Loc.GetString("luam-boombox-no-tracks");
         NowPlaying.ToolTip = NowPlaying.Text;
-        Eject.Disabled = state.Playlist == null;
+        Eject.Disabled = Volume.Disabled = state.Playlist == null; // LuaM
         Previous.Disabled = !hasTrack || state.Index == 0;
         Next.Disabled = !hasTrack || state.Index + 1 >= _songs.Count;
         Play.Disabled = Repeat.Disabled = !hasTrack;
@@ -86,19 +104,24 @@ public sealed partial class BoomboxWindow : FancyWindow
             _ => "luam-boombox-single",
         });
 
-        if (!Volume.Grabbed)
+        // LuaM-start
+        if (!Volume.Grabbed || Volume.Disabled)
+        {
             Volume.SetValueWithoutEvent(state.Volume);
-        Percent.Text = $"{state.Volume}%";
+            Percent.Text = $"{state.Volume}%";
+        }
+        // LuaM-end
         _second = -1;
     }
 
     private void Populate()
     {
         Tracks.Clear();
+        var search = Search.Text.Trim(); // LuaM
         for (var i = 0; i < _songs.Count; i++)
         {
             var name = _songs[i].Name;
-            if (name.Contains(Search.Text.Trim(), StringComparison.OrdinalIgnoreCase))
+            if (name.Contains(search, StringComparison.OrdinalIgnoreCase))
                 Tracks.AddItem($"{(_state?.Index == i ? ">" : " ")} {i + 1:00}   {name}", metadata: i);
         }
     }

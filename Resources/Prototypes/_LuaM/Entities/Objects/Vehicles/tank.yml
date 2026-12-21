@@ -24,7 +24,7 @@
       state: damaged_frame
       visible: false
     - map: [ wheels ]
-      state: wheels_1
+      state: wheels_0 # LuaM
     # LuaM-start
     - map: [ headlights ]
       sprite: _LuaM/Structures/Vehicles/Tank/tank.rsi
@@ -35,13 +35,6 @@
   - type: Icon
     sprite: _LuaM/Structures/Vehicles/Tank/icon.rsi
     state: icon
-  - type: SpriteMovement
-    movementLayers:
-      wheels:
-        state: wheels_0
-    noMovementLayers:
-      wheels:
-        state: wheels_1
   - type: Fixtures
     fixtures:
       hull:

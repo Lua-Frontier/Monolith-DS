@@ -15,6 +15,11 @@
     speciesId: feroxi
   - type: Thirst
     baseDecayRate: 0.2
+  # LuaM-start: Wolfgate swimming modifiers
+  - type: WGSwimAffinity
+    speed: 1.15
+    effort: 0.5
+  # LuaM-end
   - type: Icon
     sprite: _DV/Mobs/Species/Feroxi/parts.rsi
     state: full
@@ -78,7 +83,7 @@
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
       - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
       - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "earring" ] # LuaM
+      - map: [ "watches" ] # LuaM
       - map: [ "hairpin" ] # LuaM
       - map: [ "head" ]
       - map: [ "pocket1" ]
@@ -174,7 +179,7 @@
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
-    - map: [ "earring" ] # LuaM
+    - map: [ "watches" ] # LuaM
     - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
     - map: [ "pocket1" ]

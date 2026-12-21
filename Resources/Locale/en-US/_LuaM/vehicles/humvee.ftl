@@ -10,6 +10,10 @@ luam-vehicle-undeployed = The vehicle is packed up and ready to drive.
 luam-vehicle-examine-deployed = The vehicle is [color=yellow]deployed[/color] and cannot move.
 luam-vehicle-examine-integrity = Hull integrity: [color=lightgreen]{ $percent }%[/color].
 luam-vehicle-examine-wrecked = The hull is [color=red]wrecked[/color] ({ $percent }%), it needs welding repairs.
+luam-vehicle-turret-take = Take turret controls
+luam-vehicle-turret-release = Release turret controls
+luam-vehicle-turret-hands = Free both hands to operate the turret.
+luam-vehicle-turret-hand = Free one hand to operate the turret.
 luam-vehicle-turret-needs-deploy = The cannon only fires while the vehicle is deployed!
 luam-vehicle-turret-no-other-weapon = The turret has no other weapon.
 luam-vehicle-turret-selected = Selected: { $weapon }.

@@ -1,3 +1,4 @@
+using Content.Server._WG.Liquids; // LuaM
 using Content.Shared._WG.Planets;
 using Content.Shared.Maps;
 using Content.Shared.Parallax.Biomes;
@@ -14,7 +15,7 @@ namespace Content.Server._WG.Planets;
 /// </summary>
 public sealed partial class WGPlanetTileBreakSystem : EntitySystem
 {
-    [Dependency] private SharedBiomeSystem _biome = default!;
+    [Dependency] private Content.Server.Parallax.BiomeSystem _biome = default!; // LuaM
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private ITileDefinitionManager _tileDefs = default!;
 
@@ -44,8 +45,17 @@ public sealed partial class WGPlanetTileBreakSystem : EntitySystem
         Dictionary<Vector2i, Tile>? broken = null;
         foreach (var change in args.Changes)
         {
-            if (change.OldTile.IsEmpty || !_subfloorIds.Contains(change.NewTile.TypeId) || !BrokeDownTo(change.OldTile, change.NewTile))
+            // LuaM-start
+            if (change.OldTile.IsEmpty)
                 continue;
+            if (change.NewTile.IsEmpty)
+            {
+                if (!IsOceanHole(ent, change.GridIndices))
+                    continue;
+            }
+            else if (!_subfloorIds.Contains(change.NewTile.TypeId) || !BrokeDownTo(change.OldTile, change.NewTile))
+                continue;
+            // LuaM-end
 
             if (broken == null && !_broken.TryGetValue(ent, out broken))
                 _broken[ent] = broken = new Dictionary<Vector2i, Tile>();
@@ -53,6 +63,13 @@ public sealed partial class WGPlanetTileBreakSystem : EntitySystem
             broken.TryAdd(change.GridIndices, change.OldTile);
         }
     }
+
+    // LuaM-start
+    /// <summary>Ocean layers have no cavern entrances. Chunks unloaded for streaming must stay empty.</summary>
+    private bool IsOceanHole(EntityUid layer, Vector2i index) =>
+        HasComp<WGOceanLayerComponent>(layer) && TryComp<BiomeComponent>(layer, out var biome) &&
+        (_biome.WgIsChunkLoaded((layer, biome), index) || _biome.WgIsPinned((layer, biome), index));
+    // LuaM-end
 
     /// <inheritdoc/>
     public override void Update(float frameTime)
@@ -73,19 +90,30 @@ public sealed partial class WGPlanetTileBreakSystem : EntitySystem
             _ground.Clear();
             foreach (var (index, was) in tiles)
             {
-                // A player's own stack over the ground breaks the station way, down to the ground they built on.
-                if (built != null && built.Underlay.ContainsKey(index))
-                    continue;
+                // LuaM-start
+                var hole = !_map.TryGetTileRef(layer, grid, index, out var current) || current.Tile.IsEmpty;
+                if (hole)
+                {
+                    if (!IsOceanHole(layer, index))
+                        continue;
 
-                if (!_map.TryGetTileRef(layer, grid, index, out var current) || !_subfloorIds.Contains(current.Tile.TypeId))
+                    if (built != null && built.Underlay.Remove(index, out var under))
+                    {
+                        _ground.Add((index, under));
+                        continue;
+                    }
+                }
+                // A player's own stack over the ground breaks the station way, down to the ground they built on.
+                else if (!_subfloorIds.Contains(current.Tile.TypeId) || built != null && built.Underlay.ContainsKey(index))
                     continue;
+                // LuaM-end
 
                 if (!_biome.TryGetBiomeTile(index, biome.Layers, biome.Seed, (Entity<MapGridComponent>?) null, out var natural)
                     || natural.Value.IsEmpty || _subfloorIds.Contains(natural.Value.TypeId))
                     continue;
 
                 // The ground itself breaking down, step by step, is the world working as made.
-                if (natural.Value.TypeId == was.TypeId || BrokeDownTo(natural.Value, was))
+                if (!hole && (natural.Value.TypeId == was.TypeId || BrokeDownTo(natural.Value, was))) // LuaM
                     continue;
 
                 _ground.Add((index, LuaMUnderFloor(index))); // LuaM
@@ -129,7 +157,7 @@ public sealed partial class WGPlanetTileBreakSystem : EntitySystem
 
         // The ground itself, or what is left of it after digging, opens; a mapped floor or a half-pried one does not.
         var current = tileRef.Tile;
-        if (hole && (current.TypeId == natural.Value.TypeId
+        if (hole && !HasComp<WGOceanLayerComponent>(layer) && (current.TypeId == natural.Value.TypeId // LuaM
                      || !_subfloorIds.Contains(current.TypeId) && BrokeDownTo(natural.Value, current)))
             return null;
 

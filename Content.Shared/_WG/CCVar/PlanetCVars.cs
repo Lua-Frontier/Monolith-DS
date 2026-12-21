@@ -10,21 +10,25 @@ namespace Content.Shared._WG.CCVar;
 [CVarDefs]
 public sealed class PlanetCVars
 {
-    // LuaM-start: any world switched on (luam.planet_networks, luam.planet_verda) and the grid-network systems they stand on
+    // LuaM-start: any world switched on (luam.planet_networks, luam.planet_verda, luam.planet_neris) and the grid-network systems they stand on
     public static bool NetworksEnabled(IConfigurationManager cfg) =>
-        (cfg.GetCVar(LuaMCVars.PlanetNetworks) || cfg.GetCVar(LuaMCVars.PlanetVerda))
+        (cfg.GetCVar(LuaMCVars.PlanetNetworks) || cfg.GetCVar(LuaMCVars.PlanetVerda) || cfg.GetCVar(LuaMCVars.PlanetNeris))
         && cfg.GetCVar(LuaMCVars.ZLevelsGridNetworks);
 
     // -- Строится ли мир этой поверхности; выключенный остаётся в секторе декорацией
-    public static bool SurfaceEnabled(IConfigurationManager cfg, WGPlanetSurfacePrototype surface)
+    public static bool SurfaceEnabled(IConfigurationManager cfg, WGPlanetSurfacePrototype surface) =>
+        SurfaceEnabled(cfg, surface.LuaMSwitch);
+
+    public static bool SurfaceEnabled(IConfigurationManager cfg, LuaMPlanetSwitch planet)
     {
         if (!NetworksEnabled(cfg))
             return false;
 
-        return surface.LuaMSwitch switch
+        return planet switch
         {
             LuaMPlanetSwitch.Networks => cfg.GetCVar(LuaMCVars.PlanetNetworks),
             LuaMPlanetSwitch.Verda => cfg.GetCVar(LuaMCVars.PlanetVerda),
+            LuaMPlanetSwitch.Neris => cfg.GetCVar(LuaMCVars.PlanetNeris),
             _ => false,
         };
     }

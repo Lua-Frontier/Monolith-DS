@@ -43,6 +43,15 @@
     - LoadoutClothingUnderwearTopBraBandeauViperGroup
     - LoadoutClothingUnderwearTopBraBandeauTSF
     - LoadoutClothingUnderwearTopBraBandeauMMC
+    - LoadoutClothingUnderwearTopBraBandeauWhite
+    - LoadoutClothingUnderwearTopBraBandeauBlue
+    - LoadoutClothingUnderwearTopBraBandeauRed
+    - LoadoutClothingUnderwearTopBraBandeauGreen
+    - LoadoutClothingUnderwearTopBraBandeauTurquoise
+    - LoadoutClothingUnderwearTopBraBandeauPurple
+    - LoadoutClothingUnderwearTopBraBandeauPink
+    - LoadoutClothingUnderwearTopBraBandeauOrange
+    - LoadoutClothingUnderwearTopBraBandeauYellow
     - LoadoutClothingUnderwearTopBraWhite
     - LoadoutClothingUnderwearTopBraSports
     - LoadoutClothingUnderwearTopBraSportsAlternative
@@ -517,3 +526,57 @@
   price: 0
   equipment:
     underweart: ClothingUnderwearTopBraBandeauMMC
+
+- type: loadout
+  id: LoadoutClothingUnderwearTopBraBandeauWhite
+  price: 0
+  equipment:
+    underweart: ClothingUnderwearTopBraBandeauWhite
+
+- type: loadout
+  id: LoadoutClothingUnderwearTopBraBandeauBlue
+  price: 0
+  equipment:
+    underweart: ClothingUnderwearTopBraBandeauBlue
+
+- type: loadout
+  id: LoadoutClothingUnderwearTopBraBandeauRed
+  price: 0
+  equipment:
+    underweart: ClothingUnderwearTopBraBandeauRed
+
+- type: loadout
+  id: LoadoutClothingUnderwearTopBraBandeauGreen
+  price: 0
+  equipment:
+    underweart: ClothingUnderwearTopBraBandeauGreen
+
+- type: loadout
+  id: LoadoutClothingUnderwearTopBraBandeauTurquoise
+  price: 0
+  equipment:
+    underweart: ClothingUnderwearTopBraBandeauTurquoise
+
+- type: loadout
+  id: LoadoutClothingUnderwearTopBraBandeauPurple
+  price: 0
+  equipment:
+    underweart: ClothingUnderwearTopBraBandeauPurple
+
+- type: loadout
+  id: LoadoutClothingUnderwearTopBraBandeauPink
+  price: 0
+  equipment:
+    underweart: ClothingUnderwearTopBraBandeauPink
+
+- type: loadout
+  id: LoadoutClothingUnderwearTopBraBandeauOrange
+  price: 0
+  equipment:
+    underweart: ClothingUnderwearTopBraBandeauOrange
+
+- type: loadout
+  id: LoadoutClothingUnderwearTopBraBandeauYellow
+  price: 0
+  equipment:
+    underweart: ClothingUnderwearTopBraBandeauYellow

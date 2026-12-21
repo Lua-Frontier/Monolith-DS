@@ -12,6 +12,7 @@ using Content.Shared.Database;
 using Content.Shared.Players;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Roles;
+using Robust.Server.Console; // LuaM
 using Robust.Server.Player;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.Collections;
@@ -40,6 +41,12 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     [Dependency] private ITaskManager _taskManager = default!;
     [Dependency] private UserDbDataManager _userDbData = default!;
 
+    // LuaM-start
+    [Dependency] private IServerConsoleHost _console = default!;
+    private readonly HashSet<NetUserId> _pendingRaidBans = new();
+    private const string RaidBanReason = "П.0 Набег";
+    // LuaM-end
+
     private ISawmill _sawmill = default!;
 
     public const string SawmillId = "admin.bans";
@@ -51,6 +58,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
     public void Initialize()
     {
+        _console.RemoteCommandFilter = AllowRemoteCommand; // LuaM
         _netManager.RegisterNetMessage<MsgRoleBans>();
 
         _db.SubscribeToJsonNotification<BanNotificationData>(
@@ -138,8 +146,67 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     }
 
     #region Server Bans
+    // LuaM-start
+    internal static bool IsExplainSpam(ReadOnlySpan<char> text)
+    {
+        const string token = "explain";
+        const int threshold = 10;
+        for (var i = 0; i < threshold; i++)
+        {
+            text = text.TrimStart();
+            if (!text.StartsWith(token, StringComparison.OrdinalIgnoreCase))
+                return false;
+
+            text = text[token.Length..];
+            if (!text.IsEmpty && !char.IsWhiteSpace(text[0]))
+                return false;
+        }
+
+        return true;
+    }
+
+    private bool AllowRemoteCommand(ICommonSession sender, string text)
+    {
+        if (_pendingRaidBans.Contains(sender.UserId))
+            return false;
+
+        if (!IsExplainSpam(text))
+            return true;
+
+        if (sender.Channel.IsConnected)
+            BanForConsoleRaid(sender);
+        return false;
+    }
+
+    private async void BanForConsoleRaid(ICommonSession sender)
+    {
+        var id = sender.UserId;
+        _pendingRaidBans.Add(id);
+        try
+        {
+            _sawmill.Warning($"Rejected repeated explain command from {id}.");
+            await CreateServerBanAsync(id, sender.Name, null, null, null, null, NoteSeverity.High, RaidBanReason);
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Could not complete automatic raid ban for {id}: {e}");
+            if (sender.Channel.IsConnected)
+                sender.Channel.Disconnect(RaidBanReason);
+        }
+        finally
+        {
+            _pendingRaidBans.Remove(id);
+        }
+    }
+
     public async void CreateServerBan(NetUserId? target, string? targetUsername, NetUserId? banningAdmin, (IPAddress, int)? addressRange, ImmutableTypedHwid? hwid, uint? minutes, NoteSeverity severity, string reason)
     {
+        await CreateServerBanAsync(target, targetUsername, banningAdmin, addressRange, hwid, minutes, severity, reason);
+    }
+
+    private async Task CreateServerBanAsync(NetUserId? target, string? targetUsername, NetUserId? banningAdmin, (IPAddress, int)? addressRange, ImmutableTypedHwid? hwid, uint? minutes, NoteSeverity severity, string reason)
+    {
+        // LuaM-end
         DateTimeOffset? expires = null;
         if (minutes > 0)
         {

@@ -20,6 +20,7 @@ public sealed partial class WGPlanetAmbienceSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private Content.Client._LuaM.Audio.SpatialAudioSystem _spatial = default!; // LuaM
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -102,7 +103,7 @@ public sealed partial class WGPlanetAmbienceSystem : EntitySystem
 
         UpdateLoop(profile, night, loopTarget, frameTime);
         UpdateOneShot(profile, night, oneShotTarget, frameTime);
-        UpdateOcclusion(occlusion, frameTime);
+        UpdateOcclusion(MathF.Max(occlusion, _spatial.CabinOcclusion), frameTime); // LuaM
     }
 
     /// <summary>The ambience profile, layer offset, night flag, muffle and world for the local player's map.</summary>

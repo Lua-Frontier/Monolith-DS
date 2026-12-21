@@ -37,6 +37,21 @@
   loadouts:
     - LoadoutClothingUnderwearBottomBoxersBlackRed
     - LoadoutClothingUnderwearBottomPantiesNarrowBlack
+    - LoadoutClothingUnderwearBottomPantiesNarrowCourier
+    - LoadoutClothingUnderwearBottomPantiesNarrowNordfall
+    - LoadoutClothingUnderwearBottomPantiesNarrowUSSPArmy
+    - LoadoutClothingUnderwearBottomPantiesNarrowViperGroup
+    - LoadoutClothingUnderwearBottomPantiesNarrowTSF
+    - LoadoutClothingUnderwearBottomPantiesNarrowMMC
+    - LoadoutClothingUnderwearBottomPantiesNarrowWhite
+    - LoadoutClothingUnderwearBottomPantiesNarrowBlue
+    - LoadoutClothingUnderwearBottomPantiesNarrowRed
+    - LoadoutClothingUnderwearBottomPantiesNarrowGreen
+    - LoadoutClothingUnderwearBottomPantiesNarrowTurquoise
+    - LoadoutClothingUnderwearBottomPantiesNarrowPurple
+    - LoadoutClothingUnderwearBottomPantiesNarrowPink
+    - LoadoutClothingUnderwearBottomPantiesNarrowOrange
+    - LoadoutClothingUnderwearBottomPantiesNarrowYellow
     - LoadoutClothingUnderwearBottomBoxersCourier
     - LoadoutClothingUnderwearBottomBoxersNordfall
     - LoadoutClothingUnderwearBottomBoxersUSSPArmy
@@ -930,3 +945,93 @@
   price: 0
   equipment:
     underwearb: ClothingUnderwearBottomBoxersMMC
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowCourier
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowCourier
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowNordfall
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowNordfall
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowUSSPArmy
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowUSSPArmy
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowViperGroup
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowViperGroup
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowTSF
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowTSF
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowMMC
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowMMC
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowWhite
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowWhite
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowBlue
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowBlue
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowRed
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowRed
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowGreen
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowGreen
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowTurquoise
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowTurquoise
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowPurple
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowPurple
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowPink
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowPink
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowOrange
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowOrange
+
+- type: loadout
+  id: LoadoutClothingUnderwearBottomPantiesNarrowYellow
+  price: 0
+  equipment:
+    underwearb: ClothingUnderwearBottomPantiesNarrowYellow

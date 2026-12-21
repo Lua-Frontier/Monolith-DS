@@ -3,7 +3,8 @@ using System.Linq;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using Content.Client.Light.EntitySystems;
-using Content.Shared._LuaM.Boombox; // LuaM
+using Content.Client._LuaM.Audio; // LuaM
+using Content.Shared._LuaM.Vehicles.Components; // LuaM
 using Content.Shared._Mono.CCVar;
 using Content.Shared.Light.Components;
 using Content.Shared.Maps;
@@ -36,6 +37,8 @@ public sealed partial class AreaEchoSystem : EntitySystem
     [Dependency] private SharedPhysicsSystem _physicsSystem = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
     [Dependency] private Content.Client.Corvax.TTS.TTSSystem _tts = default!; // LuaM
+    [Dependency] private SpatialAudioSystem _spatial = default!; // LuaM
+    private bool _checkCabins; // LuaM
     [Dependency] private AudioEffectSystem _audioEffectSystem = default!;
     [Dependency] private RoofSystem _roofSystem = default!;
     [Dependency] private TurfSystem _turfSystem = default!;
@@ -90,10 +93,29 @@ public sealed partial class AreaEchoSystem : EntitySystem
         _roofQuery = GetEntityQuery<RoofComponent>();
 
         SubscribeLocalEvent<AudioComponent, EntParentChangedMessage>(OnAudioParentChanged);
+        SubscribeLocalEvent<VehicleOccupantComponent, ComponentInit>(OnBoarding); // LuaM
     }
+
+    // LuaM-start
+    private void OnBoarding(Entity<VehicleOccupantComponent> ent, ref ComponentInit args)
+        => _checkCabins = true;
+
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        // Existing voices and loops can enter a cabin without changing their own parent.
+        if (_checkCabins && _echoEnabled)
+        {
+            _checkCabins = false;
+            var query = EntityQueryEnumerator<AudioComponent, TransformComponent>();
+            while (query.MoveNext(out var uid, out var audio, out var transform))
+            {
+                if (audio.Auxiliary != null && !audio.Global && !_tts.HasVoiceEffect(uid) &&
+                    _spatial.SuppressRoomEcho(transform.ParentUid))
+                    _audioEffectSystem.TryRemoveEffect((uid, audio));
+            }
+        }
+        // LuaM-end
         if (!_echoEnabled ||
             _gameTiming.CurTime < _nextExistingUpdate)
             return;
@@ -441,9 +463,8 @@ public sealed partial class AreaEchoSystem : EntitySystem
     private void ProcessAudioEntity(Entity<AudioComponent> entity, TransformComponent transformComponent, float minimumMagnitude, float maximumMagnitude)
     {
         // LuaM-start: the heart owns the auxiliary send for distorted voices.
-        // Cabin music must not leak a second, unfiltered signal through the room reverb.
-        if (_tts.HasVoiceEffect(entity) ||
-            TryComp<BoomboxPlaybackComponent>(transformComponent.ParentUid, out var playback) && playback.Vehicle)
+        // Room reverb bypasses the direct low-pass filter.
+        if (_tts.HasVoiceEffect(entity) || _spatial.SuppressRoomEcho(transformComponent.ParentUid))
             return;
         // LuaM-end
         TryProcessAreaSpaceMagnitude((entity, transformComponent), maximumMagnitude, out var echoMagnitude);

@@ -21,6 +21,8 @@ public sealed partial class VehicleFeaturesSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private HardpointSystem _hardpoints = default!;
     [Dependency] private GridVehicleMoverSystem _mover = default!;
+    [Dependency] private VehicleEngineSystem _engine = default!; // LuaM
+    [Dependency] private VehicleSeatsSystem _seats = default!; // LuaM
     [Dependency] private SharedPointLightSystem _light = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -82,9 +84,6 @@ public sealed partial class VehicleFeaturesSystem : EntitySystem
         args.Handled = true;
         ent.Comp.ActiveUntil = _timing.CurTime + ent.Comp.Duration;
         Dirty(ent);
-
-        if (ent.Comp.Sound != null)
-            _audio.PlayPredicted(ent.Comp.Sound, ent, args.Performer);
     }
 
     private void OnSpotlight(Entity<VehicleSpotlightComponent> ent, ref VehicleSpotlightActionEvent args)
@@ -99,7 +98,10 @@ public sealed partial class VehicleFeaturesSystem : EntitySystem
         UpdateSpotlightLight(ent);
         _light.SetEnabled(ent, ent.Comp.Enabled);
         _actions.SetToggled(args.Action, ent.Comp.Enabled);
-        _audio.PlayPredicted(ent.Comp.Enabled ? ent.Comp.TurnOnSound : ent.Comp.TurnOffSound, ent, args.Performer);
+        // LuaM-start
+        var sound = ent.Comp.Enabled ? ent.Comp.TurnOnSound : ent.Comp.TurnOffSound;
+        _seats.MarkCabinSound(ent, _audio.PlayPredicted(sound, ent, args.Performer)?.Entity);
+        // LuaM-end
     }
 
     // -- Радиус фар берётся из компонента и обвеса: прожектор на крыше расширяет свет сразу, а не после переключения
@@ -171,8 +173,15 @@ public sealed partial class VehicleFeaturesSystem : EntitySystem
         ent.Comp.Wrecked = wrecked;
         Dirty(ent);
 
+        // LuaM-start
         if (wrecked)
+        {
             _mover.Stop(ent);
+            _engine.Stall(ent);
+        }
+        else
+            _engine.TryStart(ent);
+        // LuaM-end
     }
 
     private void OnIntegrityCanMove(Entity<VehicleIntegrityComponent> ent, ref VehicleCanMoveEvent args)

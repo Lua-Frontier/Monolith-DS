@@ -24,7 +24,7 @@ public sealed class StarOverlay : Overlay
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
 
     // LuaM-start: Wolfgate BlackHole background lensing (AGPL-3.0-or-later).
-    private const float BackgroundParallax = 0.05f;
+    internal const float BackgroundParallax = 0.05f;
     private const float BlackHoleRadius = 12f;
     private const float BlackHoleEffectRadius = 5.2f;
 

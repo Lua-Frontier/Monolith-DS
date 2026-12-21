@@ -117,6 +117,7 @@ public sealed partial class GraphicsTab : Control
         Control.AddOptionCheckBox(LuaMCVars.ThrusterEffects, ThrusterEffectsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.HitFlash, HitFlashCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.ShaderFire, ShaderFireCheckBox);
+        Control.AddOptionCheckBox(LuaMCVars.PuddleFlames, PuddleFlamesCheckBox);
         glow.ImmediateValueChanged += _ => UpdateGlowSettingsVisibility();
         // LuaM-end
 

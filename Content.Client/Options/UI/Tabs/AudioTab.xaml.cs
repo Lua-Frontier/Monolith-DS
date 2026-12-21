@@ -27,6 +27,7 @@ public sealed partial class AudioTab : Control
 
         // LuaM-start: snap before the options row reads the label and saved value.
         SliderVolumeAmbientMusic.Slider.OnValueChanged += SnapMusicVolume;
+        SliderVolumeMusicPlayers.Slider.OnValueChanged += SnapMusicVolume;
         SliderVolumeCombatMusic.Slider.OnValueChanged += SnapMusicVolume;
         // LuaM-end
 
@@ -45,6 +46,8 @@ public sealed partial class AudioTab : Control
             CCVars.AmbientMusicVolume,
             SliderVolumeAmbientMusic,
             scale: ContentAudioSystem.AmbientMusicMultiplier);
+
+        Control.AddOptionPercentSlider(LuaMCVars.MusicPlayerVolume, SliderVolumeMusicPlayers); // LuaM
 
         Control.AddOptionPercentSlider(
             CCVars.AmbienceVolume,

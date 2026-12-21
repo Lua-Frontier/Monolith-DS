@@ -1,3 +1,4 @@
+using Content.Shared._WG.Planets.Jetpack; // LuaM
 using Content.Shared.Clothing; // LuaM
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
@@ -29,8 +30,10 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 
     protected override bool CanEnable(EntityUid uid, EntityUid user, JetpackComponent component)
     {
-        // No predicted atmos so you'd have to do a lot of funny to get this working.
-        return false;
+        // LuaM-start: only welding-fuel packs expose their fuel through a replicated
+        // solution. Ordinary gas packs still wait for server-side tank validation.
+        return HasComp<WGAtmosphericJetpackComponent>(uid) && base.CanEnable(uid, user, component);
+        // LuaM-end
     }
 
     private void OnJetpackAppearance(EntityUid uid, JetpackComponent component, ref AppearanceChangeEvent args)

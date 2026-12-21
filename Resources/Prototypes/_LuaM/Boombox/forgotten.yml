@@ -31,6 +31,8 @@
     sound: { path: /Audio/_LuaM/Boombox/forgotten/memortal_just_waiting_for_you.ogg }
   - name: "Memortal - Useless"
     sound: { path: /Audio/_LuaM/Boombox/forgotten/memortal_useless.ogg }
+  - name: "Memphis Cult - RAXAT"
+    sound: { path: /Audio/_LuaM/Boombox/forgotten/memphis_cult_raxat.ogg }
   - name: "Mista Playa - House Party Illusion"
     sound: { path: /Audio/_LuaM/Boombox/forgotten/mista_playa_house_party_illusion.ogg }
   - name: "Nissan Playa - Takeover"

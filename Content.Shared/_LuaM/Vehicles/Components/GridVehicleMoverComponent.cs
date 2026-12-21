@@ -42,6 +42,11 @@ public sealed partial class GridVehicleMoverComponent : Component
     [DataField]
     public float PivotRotationSpeedDegrees;
 
+    // LuaM-start
+    [DataField]
+    public bool SelectHeadingAtRest;
+    // LuaM-end
+
     [DataField]
     public float AlignmentAssistDegrees = 8f;
 
@@ -205,7 +210,7 @@ public sealed partial class VehicleRamContactsComponent : Component
     public TimeSpan SmashSlowUntil;
 
     [AutoNetworkedField]
-    public Dictionary<NetEntity, TimeSpan> MobHits = new();
+    public Dictionary<NetEntity, TimeSpan> Hits = new(); // LuaM: откатываем контакты и с мобами, и с препятствиями
 
     // Повторная проверка тупика должна откатываться вместе с позой водителя.
     [AutoNetworkedField]

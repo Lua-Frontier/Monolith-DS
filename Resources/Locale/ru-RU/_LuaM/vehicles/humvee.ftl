@@ -10,6 +10,10 @@ luam-vehicle-undeployed = Машина свёрнута и готова ехат
 luam-vehicle-examine-deployed = Машина [color=yellow]развёрнута[/color] и не может ехать.
 luam-vehicle-examine-integrity = Целостность корпуса: [color=lightgreen]{ $percent }%[/color].
 luam-vehicle-examine-wrecked = Корпус [color=red]разбит[/color] ({ $percent }%), машину нужно отремонтировать сваркой.
+luam-vehicle-turret-take = Взять управление турелью
+luam-vehicle-turret-release = Отпустить турель
+luam-vehicle-turret-hands = Для управления турелью освободите обе руки.
+luam-vehicle-turret-hand = Для управления турелью освободите одну руку.
 luam-vehicle-turret-needs-deploy = Пушка стреляет только когда машина развёрнута!
 luam-vehicle-turret-no-other-weapon = На турели нет другого оружия.
 luam-vehicle-turret-selected = Выбрано: { $weapon }.

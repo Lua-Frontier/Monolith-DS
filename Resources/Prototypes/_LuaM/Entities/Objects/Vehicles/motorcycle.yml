@@ -10,15 +10,8 @@
     noRot: true
     sprite: _LuaM/Structures/Vehicles/Motorcycle/motorcycle.rsi
     layers:
-    - map: [ base ]
-      state: vehicle
-  - type: SpriteMovement
-    movementLayers:
-      base:
-        state: vehicle_moving
-    noMovementLayers:
-      base:
-        state: vehicle
+    - map: [ base, wheels ] # LuaM
+      state: vehicle_moving
   - type: Fixtures
     fixtures:
       hull:
@@ -68,7 +61,7 @@
     reverseAcceleration: 3
     deceleration: 9
     maxRotationSpeedDegrees: 170
-    pivotRotationSpeedDegrees: 170
+    selectHeadingAtRest: true # LuaM
     rotationAccelerationDegrees: 100000
     rotationDecelerationDegrees: 100000
     alignmentAssistDegrees: 8

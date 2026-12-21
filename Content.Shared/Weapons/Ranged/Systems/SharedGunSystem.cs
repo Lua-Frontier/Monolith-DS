@@ -330,7 +330,7 @@ public abstract partial class SharedGunSystem : EntitySystem
     // LuaM-end
 
     // LuaM-start
-    private void SetBurstState(EntityUid uid, GunComponent gun, bool activated, int shots)
+    protected void SetBurstState(EntityUid uid, GunComponent gun, bool activated, int shots)
     {
         if (gun.BurstActivated != activated)
         {
@@ -343,6 +343,21 @@ public abstract partial class SharedGunSystem : EntitySystem
             gun.BurstShotsCount = shots;
             DirtyField(uid, gun, nameof(GunComponent.BurstShotsCount));
         }
+    }
+    // LuaM-end
+
+    // LuaM-start
+    // Потеря доступа к оружию прерывает и уже начатую очередь. Время следующего выстрела сохраняется.
+    public void InterruptShooting(EntityUid uid, GunComponent gun)
+    {
+        gun.ShootCoordinates = null;
+        gun.Target = null;
+        if (gun.ShotCounter == 0 && !gun.BurstActivated && gun.BurstShotsCount == 0)
+            return;
+
+        gun.ShotCounter = 0;
+        DirtyField(uid, gun, nameof(GunComponent.ShotCounter));
+        SetBurstState(uid, gun, false, 0);
     }
     // LuaM-end
 
@@ -423,6 +438,17 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         if (toCoordinates == null)
             return;
+
+        // LuaM-start: coordinates and a burst lock can independently outlive a floor change.
+        // Validate both before advancing the cooldown or taking ammunition.
+        var shotMap = Transform(user).MapID;
+        if (shotMap == MapId.Nullspace || TransformSystem.GetMapId(toCoordinates.Value) != shotMap ||
+            gun.Target is { } aimed && (!TryComp(aimed, out TransformComponent? aimedXform) || aimedXform.MapID != shotMap))
+        {
+            InterruptShooting(gunUid, gun);
+            return;
+        }
+        // LuaM-end
 
         var curTime = Timing.CurTime;
 

@@ -20,6 +20,8 @@ public sealed partial class VehicleSpotlightActionEvent : InstantActionEvent;
 
 public sealed partial class VehicleDeployActionEvent : InstantActionEvent;
 
+public sealed partial class VehicleTurretControlActionEvent : InstantActionEvent; // LuaM
+
 public sealed partial class VehicleSwitchWeaponActionEvent : InstantActionEvent;
 
 public sealed partial class VehicleSwitchShellActionEvent : InstantActionEvent;
@@ -68,21 +70,31 @@ public sealed partial class HardpointRemoveDoAfterEvent : DoAfterEvent
     [DataField]
     public string Slot = string.Empty;
 
+    [DataField] public NetEntity Item; // LuaM
+
     private HardpointRemoveDoAfterEvent()
     {
     }
 
-    public HardpointRemoveDoAfterEvent(NetEntity holder, string slot)
+    public HardpointRemoveDoAfterEvent(NetEntity holder, string slot, NetEntity item) // LuaM
     {
         Holder = holder;
         Slot = slot;
+        Item = item; // LuaM
     }
 
     public override DoAfterEvent Clone() => this;
 }
 
 [Serializable, NetSerializable]
-public sealed partial class VehicleAmmoLoadDoAfterEvent : SimpleDoAfterEvent;
+public sealed partial class VehicleAmmoLoadDoAfterEvent : DoAfterEvent
+{
+    // LuaM-start
+    [DataField] public NetEntity Weapon;
+
+    public override DoAfterEvent Clone() => new VehicleAmmoLoadDoAfterEvent { Weapon = Weapon };
+    // LuaM-end
+}
 
 [Serializable, NetSerializable]
 public sealed class VehicleTurretAimEvent(NetEntity vehicle, Vector2 offset) : EntityEventArgs

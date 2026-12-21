@@ -29,14 +29,7 @@
       state: damaged_frame
       visible: false
     - map: [ wheels ]
-      state: wheels_1
-  - type: SpriteMovement
-    movementLayers:
-      wheels:
-        state: wheels_0
-    noMovementLayers:
-      wheels:
-        state: wheels_1
+      state: wheels_0 # LuaM
   - type: Fixtures
     fixtures:
       hull:
@@ -257,13 +250,16 @@
     hardpointType: Cannon
     family: SPPVan
     visualState: t60p3m_0
+    # LuaM-start
     muzzleOffsets:
-      South: -1.5, -18
-      North: -1.5, 22
-      East: 20, 2
-      West: -21, 2
+      South: -0.5, -18
+      North: -0.5, 22
+      East: 20, 3.5
+      West: -21, 3.5
+    # LuaM-end
     ammoType: RERotaryCannon
   - type: Gun
+    muzzleFlash: LuaMSPPVanMuzzleFlash # LuaM
     fireRate: 6
     selectedMode: FullAuto
     availableModes:
@@ -272,3 +268,14 @@
     cameraRecoilScalar: 0
     minAngle: 2
     maxAngle: 7
+
+# LuaM-start
+- type: entity
+  parent: MuzzleFlashEffect
+  id: LuaMSPPVanMuzzleFlash
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    # Первый пиксель огня в medium.rsi находится на 14 px левее центра. У слоёв уже есть сдвиг 0.15.
+    offset: 0.2875, -0.015625
+# LuaM-end

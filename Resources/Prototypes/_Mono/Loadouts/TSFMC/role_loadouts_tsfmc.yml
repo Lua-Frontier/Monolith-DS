@@ -27,6 +27,7 @@
   - TsfmcFirearm
   - TsfmcMag
   - FactionArmorPlates
+  - TsfmcWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -62,6 +63,7 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TsfmcWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -97,6 +99,7 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TsfmcWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -132,6 +135,7 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TsfmcWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -167,6 +171,7 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TsfmcWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -202,6 +207,7 @@
   - TsfmcSidearmAmmo
   - FactionArmorPlates
   - TSFColonelImplants # LuaM: reflective dermal armor autosurgeon
+  - TsfmcWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -235,6 +241,7 @@
   - TsfmcSidearm
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TsfmcWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM
@@ -255,6 +262,7 @@
   - TsfmcSidearm
   - TsfmcSidearmAmmo
   - FactionArmorPlates
+  - TsfmcWatches # LuaM
   - TopUnderwear # LuaM
   - PantsUnderwear # LuaM
   - SocksUnderwear # LuaM

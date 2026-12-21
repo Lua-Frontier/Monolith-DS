@@ -1,82 +1,107 @@
-- files: ["molchat_doma_kletka.ogg"]
-  license: Custom
-  copyright: "Молчат Дома - Клетка (rights retained by the respective owners)"
-  source: "Provided locally"
-
-- files: ["konets_elektroniki_noch.ogg"]
-  license: Custom
-  copyright: "Конец Электроники - Ночь (rights retained by the respective owners)"
-  source: "https://elmanana.ru/music/%D0%9A%D0%BE%D0%BD%D0%B5%D1%86%20%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%9D%D0%BE%D1%87%D1%8C"
-
-- files: ["durnoy_vkus_plastinki.ogg"]
-  license: Custom
-  copyright: "Дурной Вкус - Пластинки (rights retained by the respective owners)"
-  source: "https://livemuz.com/song/durnoi-vkus-plastinki/"
-
-- files: ["chernikovskaya_khata_belaya_noch.ogg"]
-  license: Custom
-  copyright: "Черниковская Хата - Белая ночь (rights retained by the respective owners)"
-  source: "https://elmanana.ru/music/%D0%A7%D0%B5%D1%80%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A5%D0%B0%D1%82%D0%B0%20%D0%91%D0%B5%D0%BB%D0%B0%D1%8F%20%D0%BD%D0%BE%D1%87%D1%8C"
-
-- files: ["peremotka_staroe_kino.ogg"]
-  license: Custom
-  copyright: "Перемотка - Старое кино (rights retained by the respective owners)"
-  source: "https://livemuz.com/song/peremotka-staroe-kino/"
-
-- files: ["peremotka_vstrechnaya.ogg"]
-  license: Custom
-  copyright: "Перемотка - Встречная (rights retained by the respective owners)"
-  source: "https://livemuz.com/song/peremotka-vstrechnaia/"
-
 - files: ["ploho_zakladka.ogg"]
   license: Custom
   copyright: "Ploho - Закладка (rights retained by the respective owners)"
   source: "https://livemuz.com/song/ploho-zakladka/"
-
-- files: ["uvula_ty_i_tvoya_ten.ogg"]
-  license: Custom
-  copyright: "Увула - Ты и твоя тень (rights retained by the respective owners)"
-  source: "https://livemuz.com/song/uvula-ty-i-tvoia-ten/"
-
-- files: ["molchat_doma_tantsevat.ogg"]
-  license: Custom
-  copyright: "Молчат Дома - Танцевать (rights retained by the respective owners)"
-  source: "https://livemuz.com/song/molchat-doma-tantsevat/"
-
-- files: ["dayte_tank_my.ogg"]
-  license: Custom
-  copyright: "Дайте танк (!) - Мы (rights retained by the respective owners)"
-  source: "https://livemuz.com/song/daite-tank-my/"
 
 - files: ["agata_kristi_opium_dlya_nikogo.ogg"]
   license: Custom
   copyright: "Агата Кристи - Опиум для никого (rights retained by the respective owners)"
   source: "https://livemuz.com/song/agata-kristi-opium-dlia-nikogo/"
 
-- files: ["nautilus_pompilius_skovannye_odnoy_tsepyu.ogg"]
+- files: ["bi_2_serebro.ogg"]
   license: Custom
-  copyright: "Наутилус Помпилиус - Скованные одной цепью (rights retained by the respective owners)"
-  source: "https://livemuz.com/song/nautilus-pompilius-skovannye-odnoi-tsepiu/"
+  copyright: "Би-2 - Серебро (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/bi-2-serebro/"
+
+- files: ["via_ariel_v_krayu_magnoliy.ogg"]
+  license: Custom
+  copyright: "ВИА Ариэль - В краю магнолий (rights retained by the respective owners)"
+  source: "https://elmanana.ru/music/%D0%B2%20%D0%BA%D1%80%D0%B0%D1%8E%20%D0%BC%D0%B0%D0%B3%D0%BD%D0%BE%D0%BB%D0%B8%D0%B9%20%D0%B3%D1%80%D1%83%D0%B7%20200"
+
+- files: ["vladimir_vysotskiy_spasite_nashi_dushi.ogg"]
+  license: Custom
+  copyright: "Владимир Высоцкий - Спасите наши души (rights retained by the respective owners)"
+  source: "https://www.youtube.com/watch?v=8Wcq_-JKDyQ"
+
+- files: ["dayte_tank_my.ogg"]
+  license: Custom
+  copyright: "Дайте танк (!) - Мы (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/daite-tank-my/"
+
+- files: ["durnoy_vkus_plastinki.ogg"]
+  license: Custom
+  copyright: "Дурной Вкус - Пластинки (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/durnoi-vkus-plastinki/"
 
 - files: ["zemfira_iskala.ogg"]
   license: Custom
   copyright: "Земфира - Искала (rights retained by the respective owners)"
   source: "https://livemuz.com/song/zemfira-iskala/"
 
+- files: ["kino_v_nashikh_glazakh.ogg"]
+  license: Custom
+  copyright: "Кино - В наших глазах (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/kino-v-nashikh-glazakh2/"
+
+- files: ["kino_zakroy_za_mnoy_dver_ya_ukhozhu.ogg"]
+  license: Custom
+  copyright: "Кино - Закрой за мной дверь, я ухожу (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/kino-zakroi-za-mnoi-dver-ia-ukhozhu/"
+
+- files: ["konets_elektroniki_noch.ogg"]
+  license: Custom
+  copyright: "Конец Электроники - Ночь (rights retained by the respective owners)"
+  source: "https://elmanana.ru/music/%D0%9A%D0%BE%D0%BD%D0%B5%D1%86%20%D0%AD%D0%BB%D0%B5%D0%BA%D1%82%D1%80%D0%BE%D0%BD%D0%B8%D0%BA%D0%B8%20%D0%9D%D0%BE%D1%87%D1%8C"
+
 - files: ["krematoriy_musornyy_veter.ogg"]
   license: Custom
   copyright: "Крематорий - Мусорный ветер (rights retained by the respective owners)"
   source: "https://livemuz.com/song/krematorii-musornyi-veter/"
 
-- files: ["bi_2_serebro.ogg"]
+- files: ["mark_bernes_tyomnaya_noch.ogg"]
   license: Custom
-  copyright: "Би-2 - Серебро (rights retained by the respective owners)"
-  source: "https://livemuz.com/song/bi-2-serebro/"
+  copyright: "Марк Бернес - Тёмная ночь (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/mark-bernes-temnaia-noch/"
 
-- files: ["smyslovye_gallyutsinatsii_zachem_toptat_moyu_lyubov.ogg"]
+- files: ["molchat_doma_zvyozdy.ogg"]
   license: Custom
-  copyright: "Смысловые Галлюцинации - Зачем топтать мою любовь (rights retained by the respective owners)"
-  source: "https://livemuz.com/song/smyslovye-galliutsinatsii-zachem-toptat-moiu-liubov4/"
+  copyright: "Молчат Дома - Звёзды (rights retained by the respective owners)"
+  source: "Provided locally"
+
+- files: ["molchat_doma_kletka.ogg"]
+  license: Custom
+  copyright: "Молчат Дома - Клетка (rights retained by the respective owners)"
+  source: "Provided locally"
+
+- files: ["molchat_doma_na_dne.ogg"]
+  license: Custom
+  copyright: "Молчат Дома - На дне (rights retained by the respective owners)"
+  source: "Provided locally"
+
+- files: ["molchat_doma_tantsevat.ogg"]
+  license: Custom
+  copyright: "Молчат Дома - Танцевать (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/molchat-doma-tantsevat/"
+
+- files: ["molchat_doma_filmy.ogg"]
+  license: Custom
+  copyright: "Молчат Дома - Фильмы (rights retained by the respective owners)"
+  source: "Provided locally"
+
+- files: ["nautilus_pompilius_skovannye_odnoy_tsepyu.ogg"]
+  license: Custom
+  copyright: "Наутилус Помпилиус - Скованные одной цепью (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/nautilus-pompilius-skovannye-odnoi-tsepiu/"
+
+- files: ["peremotka_vstrechnaya.ogg"]
+  license: Custom
+  copyright: "Перемотка - Встречная (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/peremotka-vstrechnaia/"
+
+- files: ["peremotka_staroe_kino.ogg"]
+  license: Custom
+  copyright: "Перемотка - Старое кино (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/peremotka-staroe-kino/"
 
 - files: ["sektor_gaza_lirika.ogg"]
   license: Custom
@@ -88,22 +113,12 @@
   copyright: "Сплин - Выхода нет (rights retained by the respective owners)"
   source: "https://livemuz.com/song/splin-vykhoda-net/"
 
-- files: ["kino_zakroy_za_mnoy_dver_ya_ukhozhu.ogg"]
+- files: ["uvula_ty_i_tvoya_ten.ogg"]
   license: Custom
-  copyright: "Кино - Закрой за мной дверь, я ухожу (rights retained by the respective owners)"
-  source: "https://livemuz.com/song/kino-zakroi-za-mnoi-dver-ia-ukhozhu/"
+  copyright: "Увула - Ты и твоя тень (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/uvula-ty-i-tvoia-ten/"
 
-- files: ["kino_sledi_za_soboy.ogg"]
+- files: ["chernikovskaya_khata_belaya_noch.ogg"]
   license: Custom
-  copyright: "Кино - Следи за собой (rights retained by the respective owners)"
-  source: "https://livemuz.com/song/kino-sledi-za-soboi/"
-
-- files: ["molchat_doma_na_dne.ogg"]
-  license: Custom
-  copyright: "Молчат Дома - На дне (rights retained by the respective owners)"
-  source: "Provided locally"
-
-- files: ["molchat_doma_filmy.ogg"]
-  license: Custom
-  copyright: "Молчат Дома - Фильмы (rights retained by the respective owners)"
-  source: "Provided locally"
+  copyright: "Черниковская Хата - Белая ночь (rights retained by the respective owners)"
+  source: "https://elmanana.ru/music/%D0%A7%D0%B5%D1%80%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%A5%D0%B0%D1%82%D0%B0%20%D0%91%D0%B5%D0%BB%D0%B0%D1%8F%20%D0%BD%D0%BE%D1%87%D1%8C"
