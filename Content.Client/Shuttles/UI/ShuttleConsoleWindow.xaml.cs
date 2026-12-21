@@ -1,3 +1,5 @@
+using Content.Shared._LuaM.Shuttles; // LuaM
+using Robust.Client.Player; // LuaM
 using System.Numerics;
 using Content.Client.Computer;
 using Content.Client.UserInterface.Controls;
@@ -29,12 +31,76 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
     public event Action<List<NetEntity>>? UndockAllRequest;
     public event Action<List<NetEntity>, bool>? ToggleFTLLockRequest;
 
+    // LuaM-start
+    [Dependency] private IPlayerManager _cameraPlayers = default!;
+    private readonly Dictionary<ShuttleCameraView, Button> _cameraButtons = new();
+    public event Action<ShuttleCameraView>? CameraRequested;
+
+    private Vector2 _expandedSize;
+    private ShuttleCameraView _lastView;
+    private readonly Button _fold = new();
+
+    private void SetCompact(bool compact)
+    {
+        if (compact == Contents.Visible)
+        {
+            if (compact)
+                _expandedSize = Size;
+
+            Contents.Visible = ModePanel.Visible = HintsLabel.Visible = !compact;
+            MinSize = compact ? new Vector2(680, 76) : new Vector2(1000, 885);
+            SetSize = compact ? MinSize : _expandedSize;
+        }
+        _fold.Text = Loc.GetString(compact ? "shuttle-camera-expand" : "shuttle-camera-fold");
+    }
+
+    private void InitializeCameras()
+    {
+        var group = new ButtonGroup();
+        foreach (var view in Enum.GetValues<ShuttleCameraView>())
+        {
+            var button = new Button
+            {
+                Text = Loc.GetString($"shuttle-camera-{view.ToString().ToLowerInvariant()}"),
+                HorizontalExpand = true,
+                ToggleMode = true,
+                Group = group,
+            };
+            button.AddStyleClass("LuaMConsoleStickTab");
+            button.OnPressed += _ => CameraRequested?.Invoke(view);
+            CameraBar.AddChild(button);
+            _cameraButtons.Add(view, button);
+        }
+        _fold.OnPressed += _ => SetCompact(Contents.Visible);
+        CameraBar.AddChild(_fold);
+        SetCompact(false);
+        UpdateCameraButtons();
+    }
+
+    private void UpdateCameraButtons()
+    {
+        var view = _entManager.TryGetComponent<ShuttleCameraComponent>(_cameraPlayers.LocalEntity, out var camera)
+            ? camera.View
+            : ShuttleCameraView.Helm;
+        if (view != _lastView)
+        {
+            if (_lastView == ShuttleCameraView.Helm || view == ShuttleCameraView.Helm)
+                SetCompact(view != ShuttleCameraView.Helm);
+            _lastView = view;
+        }
+
+        if (!_cameraButtons[view].Pressed)
+            _cameraButtons[view].Pressed = true;
+    }
+    // LuaM-end
+
     public ShuttleConsoleWindow()
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         UseDeadSpaceMenuStyle(); // LuaM
         Content.Client.Stylesheets.ConsoleStyles.Caps(this); // LuaM
+        InitializeCameras(); // LuaM
         InitializeSector(); // LuaM
         InitializeGunnery(); // Lua
 

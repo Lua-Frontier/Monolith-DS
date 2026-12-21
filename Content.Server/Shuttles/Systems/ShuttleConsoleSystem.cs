@@ -534,6 +534,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
     public void RemovePilot(EntityUid pilotUid, PilotComponent pilotComponent)
     {
+        RemComp<Content.Shared._LuaM.Shuttles.ShuttleCameraComponent>(pilotUid); // LuaM
         var console = pilotComponent.Console;
 
         if (!TryComp<ShuttleConsoleComponent>(console, out var helm))
