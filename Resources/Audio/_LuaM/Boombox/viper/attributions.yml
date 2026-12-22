@@ -56,7 +56,7 @@
 - files: ["kar_men_chio_chio_san.ogg"]
   license: Custom
   copyright: "Кар-Мэн - Чио-Чио-Сан (rights retained by the respective owners)"
-  source: "Provided locally"
+  source: "NA" # LuaM: Provided locally
 
 - files: ["kombinatsiya_american_boy.ogg"]
   license: Custom
