@@ -115,7 +115,7 @@
           sprite: _Moffstation/Mobs/Species/Resomi/displacement.rsi
           state: inHandRight
   - type: Inventory
-    speciesId: resomi
+    # LuaM: no speciesId, so all clothes use the common sprite bent by the map
     displacements:
       # LuaM-start
       bra:
@@ -331,7 +331,7 @@
       - HeadTop
       - HeadSide
   - type: Inventory
-    speciesId: resomi
+    # LuaM: no speciesId, so all clothes use the common sprite bent by the map
     displacements:
       # LuaM-start
       bra:

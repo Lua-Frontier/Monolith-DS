@@ -1,0 +1,42 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Made for Monolith-DS. Fitted to the monkey jumpsuit and suit states of Space Station 14 clothing sprites.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "load": {
+        "srgb": false
+    },
+    "states": [
+        {
+            "name": "jumpsuit",
+            "directions": 4
+        },
+        {
+            "name": "outerClothing",
+            "directions": 4
+        },
+        {
+            "name": "hardsuit",
+            "directions": 4
+        },
+        {
+            "name": "hardsuitHelmet",
+            "directions": 4
+        },
+        {
+            "name": "storage",
+            "directions": 4
+        },
+        {
+            "name": "inHandLeft",
+            "directions": 4
+        },
+        {
+            "name": "inHandRight",
+            "directions": 4
+        }
+    ]
+}
