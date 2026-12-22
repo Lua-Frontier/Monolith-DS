@@ -40,7 +40,7 @@ namespace Content.Server.GameTicking.Commands
             }
 
             // LuaM-start
-            if (!CanForce(shell, type))
+            if (!CanSelect(shell, type))
             {
                 shell.WriteError($"Preset {type.ID} is unavailable for {Command}.");
                 return;
@@ -53,7 +53,7 @@ namespace Content.Server.GameTicking.Commands
         }
 
         // LuaM-start
-        private static bool CanForce(IConsoleShell shell, GamePresetPrototype preset)
+        internal static bool CanSelect(IConsoleShell shell, GamePresetPrototype preset)
         {
             if (preset.ShowInVote)
                 return true;
@@ -62,19 +62,22 @@ namespace Content.Server.GameTicking.Commands
                    (shell.IsLocal || shell.Player?.Channel.RemoteEndPoint.Address is { } address &&
                        IPAddress.IsLoopback(address));
         }
+
+        internal static IEnumerable<string> PresetIds(IConsoleShell shell)
+        {
+            return IoCManager.Resolve<IPrototypeManager>()
+                .EnumeratePrototypes<GamePresetPrototype>()
+                .Where(p => CanSelect(shell, p))
+                .OrderBy(p => p.ID)
+                .Select(p => p.ID);
+        }
         // LuaM-end
 
         public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
         {
             if (args.Length == 1)
             {
-                var options = IoCManager.Resolve<IPrototypeManager>()
-                    .EnumeratePrototypes<GamePresetPrototype>()
-                    .Where(p => CanForce(shell, p)) // LuaM
-                    .OrderBy(p => p.ID)
-                    .Select(p => p.ID);
-
-                return CompletionResult.FromHintOptions(options, "<preset>");
+                return CompletionResult.FromHintOptions(PresetIds(shell), "<preset>");
             }
 
             return CompletionResult.Empty;
