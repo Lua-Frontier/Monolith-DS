@@ -95,7 +95,7 @@ public sealed partial class NebulaMiningSystem : EntitySystem
         var running = units.Any(u => u.Device.Role == NebulaMachine.Compressor && u.Device.Enabled);
         var speed = TryComp<PhysicsComponent>(grid, out var physics) ? physics.LinearVelocity.Length() : 0f;
         var mix = new GasMixture { Temperature = Atmospherics.T20C };
-        var outlets = new List<(EntityUid Id, PipeNet Net)>();
+        var outlets = new List<(EntityUid Id, PipeNet Net, float Rate)>();
         var active = new HashSet<EntityUid>();
         var intakes = 0;
         var clear = 0;
@@ -124,7 +124,7 @@ public sealed partial class NebulaMiningSystem : EntitySystem
                     if (running && Scan(unit.Id) is { } sample)
                     {
                         active.Add(unit.Id);
-                        sample.Gas.AddTo(mix, NebulaGas.Rate(sample.Density, speed, sample.Weather));
+                        sample.Gas.AddTo(mix, NebulaGas.Rate(sample.Density, speed, sample.Weather) * device.ThroughputMultiplier);
                     }
                     break;
                 case NebulaMachine.Compressor:
@@ -133,7 +133,7 @@ public sealed partial class NebulaMiningSystem : EntitySystem
                     {
                         pressure = MathF.Max(pressure, net.Air.Pressure);
                         if (device.Enabled)
-                            outlets.Add((unit.Id, net));
+                            outlets.Add((unit.Id, net, CompressorRate * device.ThroughputMultiplier));
                     }
                     break;
                 case NebulaMachine.Analyzer:
@@ -146,10 +146,10 @@ public sealed partial class NebulaMiningSystem : EntitySystem
         // All outlets share one second's harvest. Re-read pressure even for a shared pipe net.
         var available = mix.TotalMoles;
         var delivered = 0f;
-        foreach (var (id, net) in outlets)
+        foreach (var (id, net, rate) in outlets)
         {
             var air = net.Air;
-            var amount = NebulaGas.Transfer(available - delivered, air, PressureLimit, CompressorRate);
+            var amount = NebulaGas.Transfer(available - delivered, air, PressureLimit, rate);
             if (amount < Atmospherics.GasMinMoles)
                 continue;
 

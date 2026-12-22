@@ -6,6 +6,12 @@
   placement:
     mode: SnapgridCenter
   components:
+  # LuaM-start
+  - type: Tag
+    tags:
+    - Structure
+    - LuaMHullArmor
+  # LuaM-end
   - type: Sprite
     offset: 0,0.45
     sprite: _Mono/Structures/Wallmounts/Addons/armor.rsi

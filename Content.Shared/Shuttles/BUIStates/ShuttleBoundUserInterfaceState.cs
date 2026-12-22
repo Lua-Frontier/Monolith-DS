@@ -7,6 +7,7 @@ namespace Content.Shared.Shuttles.BUIStates;
 [Serializable, NetSerializable]
 public sealed class ShuttleBoundUserInterfaceState : BoundUserInterfaceState
 {
+    public bool CamerasAvailable; // LuaM
     public NavInterfaceState NavState;
     public ShuttleMapInterfaceState MapState;
     public DockingInterfaceState DockState;

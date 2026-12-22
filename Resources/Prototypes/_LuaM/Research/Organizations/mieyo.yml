@@ -13,17 +13,33 @@
   position: 2, 6
 
 - type: technology
-  id: NebulaGasMining
-  name: research-technology-nebula-gas-mining
-  entityIcon: NebulaIntake
+  id: NebulaGasMiningMMC
+  name: research-technology-nebula-gas-mining-mmc
+  entityIcon: NebulaIntakeMMC
   discipline: Mieyo
   tier: 2
   cost: 15000
   recipeUnlocks:
-  - NebulaIntakeFlatpack
-  - NebulaCompressorFlatpack
-  - NebulaAnalyzerFlatpack
-  - NebulaConsoleFlatpack
+  - NebulaIntakeFlatpackMMC
+  - NebulaCompressorFlatpackMMC
+  - NebulaAnalyzerFlatpackMMC
+  - NebulaConsoleFlatpackMMC
   technologyPrerequisites:
   - MieyoShipworking
   position: 7, 8
+
+- type: technology
+  id: MieyoBluespaceParts
+  name: research-technology-mieyo-bluespace-parts
+  entityIcon: QuadraticCapacitorStockPart
+  discipline: Mieyo
+  tier: 3
+  cost: 50000
+  recipeUnlocks:
+  - FemtoManipulatorStockPart
+  - BluespaceMatterBinStockPart
+  - QuadraticCapacitorStockPart
+  technologyPrerequisites:
+  - MieyoManufacturingGoods
+  - SuperParts
+  position: 6, 8

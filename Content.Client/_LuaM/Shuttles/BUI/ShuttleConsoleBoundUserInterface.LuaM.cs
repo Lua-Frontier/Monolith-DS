@@ -1,3 +1,4 @@
+using Content.Shared.Shuttles.Events; // LuaM
 using Content.Client.Shuttles.UI;
 using Content.Shared._LuaM.HoloComms;
 using Content.Shared._LuaM.Shuttles.Events;
@@ -30,5 +31,9 @@ public sealed partial class ShuttleConsoleBoundUserInterface
 
         if (message is ShuttleRadarMenuMessage menu)
             _window?.ShowRadarMenu(menu);
+        // LuaM-start
+        else if (message is ShuttleConsoleWeaponsMessage update)
+            _window?.UpdateWeapons(update.Weapons);
+        // LuaM-end
     }
 }

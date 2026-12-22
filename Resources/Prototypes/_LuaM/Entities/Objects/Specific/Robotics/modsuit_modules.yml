@@ -225,7 +225,7 @@
   parent: ModsuitStorageModuleBase
   id: ModsuitModuleSpeed
   name: modsuit module (Speed)
-  description: Increases walking and sprinting speed by 20% when installed on the boots. Power draw while sealed — 2 units/s.
+  description: Increases walking and sprinting speed by 20% while enabled. Power draw while sealed — 2 units/s, even when switched off.
   components:
   - type: SafetyDepositBlocked
   - type: Sprite
@@ -413,6 +413,33 @@
     - type: ClothingSpeedModifier
       walkModifier: 0.95
       sprintModifier: 0.95
+
+- type: entity
+  id: ActionModsuitToggleSpeed
+  name: Toggle speed boost
+  description: Toggle a 20% boost to walking and sprinting speed.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Clothing/Shoes/Boots/speedboots.rsi
+      state: icon
+    iconOn:
+      sprite: Clothing/Shoes/Boots/speedboots.rsi
+      state: icon-on
+    event: !type:ToggleActionEvent
+
+- type: entity
+  parent: ActionToggleMagboots
+  id: ActionModsuitToggleMagboots
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Clothing/Shoes/Boots/magboots.rsi
+      state: icon
+    iconOn:
+      sprite: Clothing/Shoes/Boots/magboots.rsi
+      state: icon-on
 
 - type: entity
   id: ActionModsuitToggleWeapon

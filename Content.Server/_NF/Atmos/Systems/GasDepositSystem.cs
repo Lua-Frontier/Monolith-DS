@@ -57,6 +57,7 @@ public sealed partial class GasDepositSystem : SharedGasDepositSystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<GasDepositComponent, AnchorStateChangedEvent>(OnDepositAnchorChanged); // LuaM
         SubscribeLocalEvent<RandomGasDepositComponent, MapInitEvent>(OnRandomDepositMapInit);
 
         SubscribeLocalEvent<GasDepositExtractorComponent, MapInitEvent>(OnExtractorMapInit);
@@ -96,6 +97,14 @@ public sealed partial class GasDepositSystem : SharedGasDepositSystem
         if (!args.Anchored)
             ent.Comp.DepositEntity = null;
     }
+
+    // LuaM-start
+    private void OnDepositAnchorChanged(Entity<GasDepositComponent> ent, ref AnchorStateChangedEvent args)
+    {
+        if (!args.Anchored)
+            QueueDel(ent);
+    }
+    // LuaM-end
 
     public void OnRandomDepositMapInit(Entity<RandomGasDepositComponent> ent, ref MapInitEvent args)
     {

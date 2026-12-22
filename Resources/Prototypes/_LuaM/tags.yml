@@ -259,6 +259,9 @@
 - type: Tag
   id: ResinJelly
 
+- type: Tag
+  id: LuaMHullArmor
+
 # LuaM-start
 - type: Tag
   id: WebCocoon

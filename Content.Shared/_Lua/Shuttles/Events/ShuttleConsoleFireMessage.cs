@@ -1,3 +1,4 @@
+using Content.Shared._Mono.FireControl; // LuaM
 using Robust.Shared.Map;
 using Robust.Shared.Serialization;
 
@@ -26,3 +27,11 @@ public sealed class ShuttleConsoleFireMessage : BoundUserInterfaceMessage
 public sealed class ShuttleConsoleRefreshFireControlMessage : BoundUserInterfaceMessage
 {
 }
+
+// LuaM-start
+[Serializable, NetSerializable]
+public sealed class ShuttleConsoleWeaponsMessage(FireControllableEntry[]? weapons) : BoundUserInterfaceMessage
+{
+    public readonly FireControllableEntry[]? Weapons = weapons;
+}
+// LuaM-end

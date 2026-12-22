@@ -1,12 +1,13 @@
 - type: entity
   abstract: true
   id: BaseNebulaMachine
-  parent: [BaseStructureDynamic, BaseMachinePowered, ConstructibleMachine]
+  parent: [BaseStructure, BaseMachinePowered, ConstructibleMachine]
   placement:
     mode: SnapgridCenter
   components:
   - type: GuideHelp
     guides: [NebulaGasMining]
+  - type: Anchorable
   - type: Rotatable
   - type: Transform
     noRot: false
@@ -287,3 +288,145 @@
     Steel: 1200
     Silver: 200
     Gold: 100
+
+- type: entity
+  parent: NebulaIntake
+  id: NebulaIntakeMMC
+  name: MMC nebular gas intake
+  description: Anchor beside an empty space tile. Draws 5 kW while enabled. Collects 33% more gas.
+  components:
+  - type: Machine
+    board: NebulaIntakeBoardMMC
+  - type: Sprite
+    sprite: _LuaM/Structures/Machines/nebula_mmc.rsi
+  - type: NebulaMining
+    role: Intake
+    throughputMultiplier: 1.33
+
+- type: entity
+  parent: NebulaIntakeBoard
+  id: NebulaIntakeBoardMMC
+  name: MMC nebular gas intake machine board
+  components:
+  - type: MachineBoard
+    prototype: NebulaIntakeMMC
+
+- type: entity
+  parent: NebulaIntakeFlatpack
+  id: NebulaIntakeFlatpackMMC
+  name: MMC nebular gas intake flatpack
+  description: Anchor beside an empty space tile. Draws 5 kW while enabled. Collects 33% more gas.
+  components:
+  - type: Flatpack
+    entity: NebulaIntakeMMC
+
+- type: latheRecipe
+  parent: NebulaIntakeFlatpack
+  id: NebulaIntakeFlatpackMMC
+  result: NebulaIntakeFlatpackMMC
+
+- type: entity
+  parent: NebulaCompressor
+  id: NebulaCompressorMMC
+  name: MMC nebular compressor
+  description: Connect the south outlet to a pipe. Pumps up to 53.2 mol/s at 15 kW.
+  components:
+  - type: Machine
+    board: NebulaCompressorBoardMMC
+  - type: Sprite
+    sprite: _LuaM/Structures/Machines/nebula_mmc.rsi
+  - type: NebulaMining
+    role: Compressor
+    throughputMultiplier: 1.33
+
+- type: entity
+  parent: NebulaCompressorBoard
+  id: NebulaCompressorBoardMMC
+  name: MMC nebular compressor machine board
+  components:
+  - type: MachineBoard
+    prototype: NebulaCompressorMMC
+
+- type: entity
+  parent: NebulaCompressorFlatpack
+  id: NebulaCompressorFlatpackMMC
+  name: MMC nebular compressor flatpack
+  description: Connect the south outlet to a pipe. Pumps up to 53.2 mol/s at 15 kW.
+  components:
+  - type: Flatpack
+    entity: NebulaCompressorMMC
+
+- type: latheRecipe
+  parent: NebulaCompressorFlatpack
+  id: NebulaCompressorFlatpackMMC
+  result: NebulaCompressorFlatpackMMC
+
+- type: entity
+  parent: NebulaAnalyzer
+  id: NebulaAnalyzerMMC
+  name: MMC nebular spectrometer
+  description: Measures local nebular density, composition and weather bonus. Draws 376 W.
+  components:
+  - type: Machine
+    board: NebulaAnalyzerBoardMMC
+  - type: Sprite
+    sprite: _LuaM/Structures/Machines/nebula_mmc.rsi
+  - type: ApcPowerReceiver
+    powerLoad: 376
+
+- type: entity
+  parent: NebulaAnalyzerBoard
+  id: NebulaAnalyzerBoardMMC
+  name: MMC nebular spectrometer machine board
+  components:
+  - type: MachineBoard
+    prototype: NebulaAnalyzerMMC
+
+- type: entity
+  parent: NebulaAnalyzerFlatpack
+  id: NebulaAnalyzerFlatpackMMC
+  name: MMC nebular spectrometer flatpack
+  description: Measures local nebular density, composition and weather bonus. Draws 376 W.
+  components:
+  - type: Flatpack
+    entity: NebulaAnalyzerMMC
+
+- type: latheRecipe
+  parent: NebulaAnalyzerFlatpack
+  id: NebulaAnalyzerFlatpackMMC
+  result: NebulaAnalyzerFlatpackMMC
+
+- type: entity
+  parent: NebulaConsole
+  id: NebulaConsoleMMC
+  name: MMC nebular extraction console
+  description: Controls anchored compressors and intakes on this grid. Draws 376 W.
+  components:
+  - type: Machine
+    board: NebulaConsoleBoardMMC
+  - type: Sprite
+    sprite: _LuaM/Structures/Machines/nebula_mmc.rsi
+  - type: ApcPowerReceiver
+    powerLoad: 376
+
+- type: entity
+  parent: NebulaConsoleBoard
+  id: NebulaConsoleBoardMMC
+  name: MMC nebular extraction console machine board
+  components:
+  - type: MachineBoard
+    prototype: NebulaConsoleMMC
+
+- type: entity
+  parent: NebulaConsoleFlatpack
+  id: NebulaConsoleFlatpackMMC
+  name: MMC nebular extraction console flatpack
+  description: Controls anchored compressors and intakes on this grid. Draws 376 W.
+  components:
+  - type: Flatpack
+    entity: NebulaConsoleMMC
+
+- type: latheRecipe
+  parent: NebulaConsoleFlatpack
+  id: NebulaConsoleFlatpackMMC
+  result: NebulaConsoleFlatpackMMC
