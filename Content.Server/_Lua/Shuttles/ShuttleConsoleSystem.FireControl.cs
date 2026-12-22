@@ -23,14 +23,16 @@ public sealed partial class ShuttleConsoleSystem
         });
     }
 
-    /// <summary>
-    /// Re-sends the UI state of a single shuttle console.
-    /// </summary>
-    public void UpdateConsoleUi(EntityUid console)
+    // LuaM-start
+    public void UpdateConsoleWeapons(EntityUid console)
     {
-        DockingInterfaceState? dockState = null;
-        UpdateState(console, ref dockState);
+        if (!_ui.IsUiOpen(console, ShuttleConsoleUiKey.Key))
+            return;
+
+        var weapons = _fireControl.GetShuttleConsoleWeapons(console);
+        _ui.ServerSendUiMessage(console, ShuttleConsoleUiKey.Key, new ShuttleConsoleWeaponsMessage(weapons));
     }
+    // LuaM-end
 
     private ShuttleBoundUserInterfaceState WithFireControl(EntityUid console, ShuttleBoundUserInterfaceState state)
     {
@@ -48,6 +50,6 @@ public sealed partial class ShuttleConsoleSystem
     private void OnShuttleConsoleRefreshFireControl(EntityUid uid, ShuttleConsoleComponent component, ShuttleConsoleRefreshFireControlMessage args)
     {
         _fireControl.RefreshShuttleConsoleWeapons(uid);
-        UpdateConsoleUi(uid);
+        UpdateConsoleWeapons(uid); // LuaM
     }
 }

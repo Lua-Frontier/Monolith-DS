@@ -101,6 +101,12 @@ namespace Content.Client.Inventory
             {
                 foreach (var slot in inv.Slots)
                 {
+                    // LuaM-start
+                    // NF NPC templates place hidden slots outside the visible grid.
+                    if (slot.StrippingWindowPos is { X: >= 20, Y: >= 20 })
+                        continue;
+                    // LuaM-end
+
                     AddInventoryButton(Owner, slot.Name, inv);
                     columns = Math.Max(columns, slot.StrippingWindowPos.X + 1); // LuaM
                     rows = Math.Max(rows, slot.StrippingWindowPos.Y + 1); // LuaM

@@ -168,7 +168,7 @@ public sealed partial class FireControlSystem
         if (!_shuttleConsoleNextUi.TryGetValue(console, out var next) || next <= now)
         {
             _shuttleConsoleNextUi[console] = now + ShuttleConsoleUiSpacing;
-            _shuttleConsoleSystem.UpdateConsoleUi(console);
+            _shuttleConsoleSystem.UpdateConsoleWeapons(console); // LuaM
             return;
         }
 
@@ -190,7 +190,7 @@ public sealed partial class FireControlSystem
                 return false;
 
             _shuttleConsoleNextUi[console] = now + ShuttleConsoleUiSpacing;
-            _shuttleConsoleSystem.UpdateConsoleUi(console);
+            _shuttleConsoleSystem.UpdateConsoleWeapons(console); // LuaM
             return true;
         });
     }
