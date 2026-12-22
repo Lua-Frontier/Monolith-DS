@@ -78,6 +78,12 @@
 - type: latheRecipePack
   id: AtmosTools
   recipes:
+  # LuaM-start
+  - NebulaIntakeFlatpack
+  - NebulaCompressorFlatpack
+  - NebulaAnalyzerFlatpack
+  - NebulaConsoleFlatpack
+  # LuaM-end
   - HolofanProjector
 
 # Frontier: no engineering weapons to unlock

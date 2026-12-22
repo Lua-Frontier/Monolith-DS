@@ -3,13 +3,14 @@
  * Copyright (c) 2026 Monolith-DS Contributors
  * See AGPLv3.txt for details.
  */
+using System.Numerics;
 using Content.Shared.Doors.Components;
-using Content.Shared.Maps;
 using Content.Shared.Physics;
+using Content.Shared.Tag;
+using Robust.Shared.Physics.Components;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Physics.Components;
 
 namespace Content.Shared._LuaM.Shuttles;
 
@@ -17,7 +18,17 @@ namespace Content.Shared._LuaM.Shuttles;
 public sealed partial class ShuttleHullSystem : EntitySystem
 {
     [Dependency] private SharedMapSystem _maps = default!;
-    [Dependency] private ITileDefinitionManager _tiles = default!;
+
+    [Dependency] private TagSystem _tags = default!;
+    private static readonly Vector2i[] Sides = { Vector2i.Up, Vector2i.Down, Vector2i.Left, Vector2i.Right };
+    private readonly Dictionary<EntityUid, Dictionary<Vector2i, Cell>> _cells = new();
+
+    private enum Cell : byte
+    {
+        Space,
+        Deck,
+        Barrier,
+    }
 
     private Type _thruster = default!;
 
@@ -34,29 +45,21 @@ public sealed partial class ShuttleHullSystem : EntitySystem
         _thruster = EntityManager.ComponentFactory.GetRegistration("Thruster").Type;
     }
 
-    private void Forget(GridRemovalEvent ev) => _plates.Remove(ev.EntityUid);
+    private void Forget(GridRemovalEvent ev) => InvalidateGrid(ev.EntityUid);
 
-    private void InvalidateTiles(ref TileChangedEvent args)
+    // A single wall can change visibility along an entire row or column.
+    private void InvalidateGrid(EntityUid uid)
     {
-        if (!_plates.TryGetValue(args.Entity, out var cells))
-            return;
-
-        foreach (var change in args.Changes)
-        {
-            var tile = change.GridIndices;
-            cells.Remove(tile);
-            cells.Remove(tile + Vector2i.Up);
-            cells.Remove(tile + Vector2i.Down);
-            cells.Remove(tile + Vector2i.Left);
-            cells.Remove(tile + Vector2i.Right);
-        }
+        _cells.Remove(uid);
+        _plates.Remove(uid);
     }
+
+    private void InvalidateTiles(ref TileChangedEvent args) => InvalidateGrid(args.Entity);
 
     private void InvalidateAnchor(ref AnchorStateChangedEvent args)
     {
-        if (args.Transform.GridUid is { } uid && _plates.TryGetValue(uid, out var cells) &&
-            TryComp<MapGridComponent>(uid, out var grid))
-            cells.Remove(_maps.LocalToTile(uid, grid, args.Transform.Coordinates));
+        if (args.Transform.GridUid is { } uid && _cells.ContainsKey(uid) && IsBarrier(args.Entity))
+            InvalidateGrid(uid);
     }
 
     public bool CachedPlate(Entity<MapGridComponent> grid, Vector2i index)
@@ -72,29 +75,102 @@ public sealed partial class ShuttleHullSystem : EntitySystem
 
     private bool Covered(Entity<MapGridComponent> grid, Vector2i index)
     {
-        if (!_maps.TryGetTileRef(grid, grid.Comp, index, out var tile) || tile.Tile.IsEmpty ||
-            _tiles[tile.Tile.TypeId] is ContentTileDefinition { MapAtmosphere: true })
+        if (!_cells.TryGetValue(grid.Owner, out var cells))
+            _cells[grid.Owner] = cells = new();
+
+        var kind = GetCell(index);
+        if (kind == Cell.Space)
             return false;
 
-        // Preserve the silhouette at the rim, but plate over partitions, airlocks
-        // and their wall-mounted devices inside the hull.
-        var structure = false;
+        // Any exterior deck is visible up to and including the first structural barrier.
+        // Never flood around corners into a room through a single breach.
+        foreach (var side in Sides)
+        {
+            if (FacesSpace(index, side))
+                return false;
+        }
+
+        if (kind == Cell.Deck)
+            return true;
+
         var anchored = _maps.GetAnchoredEntities(grid, grid.Comp, index);
         while (anchored.MoveNext(out var uid))
         {
-            if (HasComp<GunComponent>(uid) || HasComp(uid, _thruster))
+            if (uid is not { } entity)
+                continue;
+
+            if (_tags.HasTag(entity, "Diagonal") &&
+                (GetCell(index + new Vector2i(-1, -1)) == Cell.Space ||
+                 GetCell(index + new Vector2i(1, -1)) == Cell.Space ||
+                 GetCell(index + new Vector2i(-1, 1)) == Cell.Space ||
+                 GetCell(index + new Vector2i(1, 1)) == Cell.Space))
                 return false;
 
-            structure |= HasComp<DoorComponent>(uid) ||
-                         TryComp<PhysicsComponent>(uid, out var body) && body.Hard &&
-                         (body.CollisionLayer & (int) CollisionGroup.Impassable) != 0;
+            if (_tags.HasTag(entity, "Wall") &&
+                (BehindArmor(Vector2i.Up) || BehindArmor(Vector2i.Down) ||
+                 BehindArmor(Vector2i.Left) || BehindArmor(Vector2i.Right)))
+                return false;
         }
 
-        return !structure || Solid(index + Vector2i.Up) && Solid(index + Vector2i.Down) &&
-               Solid(index + Vector2i.Left) && Solid(index + Vector2i.Right);
+        return true;
 
-        bool Solid(Vector2i at) => _maps.TryGetTileRef(grid, grid.Comp, at, out var other) &&
-            !other.Tile.IsEmpty && _tiles[other.Tile.TypeId] is not ContentTileDefinition { MapAtmosphere: true };
+        bool FacesSpace(Vector2i start, Vector2i side)
+        {
+            var next = start + side;
+            while (GetCell(next) == Cell.Deck)
+                next += side;
+            return GetCell(next) == Cell.Space;
+        }
+
+        Cell GetCell(Vector2i at)
+        {
+            if (cells.TryGetValue(at, out var value))
+                return value;
+
+            if (!_maps.TryGetTileRef(grid, grid.Comp, at, out var tile) || tile.Tile.IsEmpty)
+                return cells[at] = Cell.Space;
+
+            var fixtures = _maps.GetAnchoredEntities(grid, grid.Comp, at);
+            while (fixtures.MoveNext(out var candidate))
+            {
+                if (candidate is { } obstacle && IsBarrier(obstacle))
+                    return cells[at] = Cell.Barrier;
+            }
+
+            return cells[at] = Cell.Deck;
+        }
+
+        bool BehindArmor(Vector2i outward)
+        {
+            var mount = index + outward;
+            if (GetCell(mount) != Cell.Barrier || !FacesSpace(mount, outward))
+                return false;
+
+            var mounts = _maps.GetAnchoredEntities(grid, grid.Comp, mount);
+            while (mounts.MoveNext(out var candidate))
+            {
+                if (candidate is not { } armor || !_tags.HasTag(armor, "LuaMHullArmor"))
+                    continue;
+
+                // The armor sprite projects along local +Y.
+                var facing = Transform(armor).LocalRotation.RotateVec(Vector2.UnitY);
+                if (Vector2.Dot(facing, (Vector2) outward) > 0.99f)
+                    return true;
+            }
+
+            return false;
+        }
+    }
+
+    private bool IsBarrier(EntityUid uid)
+    {
+        if (HasComp<OccluderComponent>(uid) || HasComp<DoorComponent>(uid) ||
+            HasComp<GunComponent>(uid) || HasComp(uid, _thruster) || _tags.HasTag(uid, "LuaMHullArmor"))
+            return true;
+
+        const int glass = (int) CollisionGroup.DiagonalGlassLayer;
+        return TryComp<PhysicsComponent>(uid, out var body) && body.Hard &&
+               (body.CollisionLayer & (glass | (int) CollisionGroup.Opaque)) == glass;
     }
 
     public bool Covered(EntityUid target, MapCoordinates position)

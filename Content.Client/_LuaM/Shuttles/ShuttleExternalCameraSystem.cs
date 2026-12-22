@@ -18,6 +18,7 @@ public sealed partial class ShuttleExternalCameraSystem : EntitySystem
     [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IOverlayManager _overlays = default!;
     private EyeComponent? _active;
+    public EntityUid? ExternalGrid { get; private set; }
 
     public override void Initialize()
     {
@@ -48,6 +49,7 @@ public sealed partial class ShuttleExternalCameraSystem : EntitySystem
             Restore();
 
         _active = eye;
+        ExternalGrid = xform.GridUid;
         var renderEye = eye.Eye;
         renderEye.DrawFov = false;
     }
@@ -69,6 +71,7 @@ public sealed partial class ShuttleExternalCameraSystem : EntitySystem
         var renderEye = _active.Eye;
         renderEye.DrawFov = _active.DrawFov;
         _active = null;
+        ExternalGrid = null;
     }
 
     public override void Shutdown()

@@ -200,6 +200,14 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
                 continue;
             }
 
+            // LuaM-start
+            if (shield.RemoveAfterFade && shield.Runtime.Form <= 0f)
+            {
+                RemCompDeferred<PersonalShieldComponent>(uid);
+                continue;
+            }
+            // LuaM-end
+
             if (shield.Runtime.Offline > 0f)
             {
                 shield.Runtime.Offline = MathF.Max(shield.Runtime.Offline - frameTime, 0f);
@@ -218,7 +226,7 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
             // LuaM-start
             var equipped = _inventory.InSlotWithFlags(uid, shield.Shield.RequiredSlot);
             var activated = !_itemToggleQuery.TryComp(uid, out var toggle) || toggle.Activated;
-            var running = equipped && activated && TryDrawPower(ent, stats.PowerDraw, frameTime);
+            var running = !shield.RemoveAfterFade && equipped && activated && TryDrawPower(ent, stats.PowerDraw, frameTime);
             // LuaM-end
 
             var step = frameTime / MathF.Max(stats.SpinupTime, 0.01f);

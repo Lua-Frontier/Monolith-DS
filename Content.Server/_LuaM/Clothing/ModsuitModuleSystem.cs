@@ -104,9 +104,11 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
                                           TryComp<ModsuitShieldComponent>(projector, out var shield):
                     if (active)
                         AddModuleAction(wearer, ref shield.Action, "ActionActivatePersonalShield", projector, part);
-                    SetShield(ent, wearer, part, shield, active);
-                    if (!active)
+                    else
+                    {
+                        SetShield(ent, wearer, part, shield, false);
                         _actions.RemoveAction(shield.Action);
+                    }
                     break;
                 case "shoes" when sockets["mod_boots"].Item is { } module &&
                                   TryComp<ModsuitModuleComponent>(module, out var boots):
@@ -119,17 +121,21 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
                     }
                     else if (boots.Speed != 1f)
                     {
-                        suit.Speed = active ? boots.Speed : 1f;
-                        Dirty(ent);
-                        _movement.RefreshMovementSpeedModifiers(wearer);
+                        if (active)
+                            AddModuleAction(wearer, ref boots.BootAction, "ActionModsuitToggleSpeed", module, part);
+                        else
+                        {
+                            SetSpeed(ent, boots, wearer, false);
+                            _actions.RemoveAction(boots.BootAction);
+                        }
                     }
                     else if (boots.BootModifiers != null)
                     {
                         if (active)
                         {
                             _magnets.ConfigureModsuitBoots(part, boots.RequiresGrid);
-                            AddModuleAction(wearer, ref boots.BootAction, "ActionToggleMagboots", module, part);
-                            SetMagnets(part, boots, wearer, true);
+                            AddModuleAction(wearer, ref boots.BootAction, "ActionModsuitToggleMagboots", module, part);
+                            SetMagnets(part, boots, wearer, false);
                         }
                         else
                         {
@@ -202,8 +208,6 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
         if (!_actions.AddAction(wearer, ref actionId, out var action, prototype, provider))
             return;
 
-        action.Icon = null;
-        action.IconOn = null;
         action.ItemIconStyle = ItemActionIconStyle.BigItem;
         _actions.SetEntityIcon(actionId.Value, part, action);
     }
@@ -217,7 +221,8 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
             !TryComp<ModsuitControllerComponent>(part.AttachedUid, out var suit) || suit.ActiveWearer != args.Performer)
             return;
 
-        SetShield((part.AttachedUid, suit), args.Performer, chest.Value, ent.Comp, !HasComp<PersonalShieldComponent>(chest));
+        SetShield((part.AttachedUid, suit), args.Performer, chest.Value, ent.Comp,
+            !TryComp<PersonalShieldComponent>(chest, out var field) || field.RemoveAfterFade);
         args.Handled = true;
     }
 
@@ -230,6 +235,7 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
                 return;
 
             var field = EnsureComp<PersonalShieldComponent>(chest);
+            field.RemoveAfterFade = false;
             field.Shield = _serialization.CreateCopy(profile.Shield, notNullableOverride: true);
             field.Shield.MaxCharge = module.Capacity;
             field.Shield.BreakCooldown = module.BreakCooldown;
@@ -238,12 +244,13 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
             field.Runtime = module.Runtime;
             Dirty(chest, field);
         }
-        else if (TryComp<PersonalShieldComponent>(chest, out var field))
+        else if (TryComp<PersonalShieldComponent>(chest, out var field) && !field.RemoveAfterFade)
         {
             // Keep damage and fracture cooldown on the removable projector across power cycles.
             module.Runtime = field.Runtime;
             module.Runtime.Form = 0f;
-            RemComp<PersonalShieldComponent>(chest);
+            module.Runtime.Shatter = 0f;
+            field.RemoveAfterFade = true;
         }
 
         core.Comp.ShieldSpeed = enabled ? module.Speed : 1f;
@@ -281,13 +288,28 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
     {
         if (args.Handled || args.Action.Owner != ent.Comp.BootAction ||
             !_inventory.TryGetSlotEntity(args.Performer, "shoes", out var shoes) ||
-            Transform(ent).ParentUid != shoes || !HasComp<MagbootsComponent>(shoes) ||
+            Transform(ent).ParentUid != shoes ||
             !TryComp<AttachedClothingComponent>(shoes, out var part) ||
             !TryComp<ModsuitControllerComponent>(part.AttachedUid, out var suit) || suit.ActiveWearer != args.Performer)
             return;
 
-        SetMagnets(shoes.Value, ent.Comp, args.Performer, !_toggle.IsActivated(shoes.Value));
+        if (ent.Comp.Speed != 1f)
+            SetSpeed((part.AttachedUid, suit), ent.Comp, args.Performer, suit.Speed == 1f);
+        else if (HasComp<MagbootsComponent>(shoes))
+            SetMagnets(shoes.Value, ent.Comp, args.Performer, !_toggle.IsActivated(shoes.Value));
+        else
+            return;
+
         args.Handled = true;
+    }
+
+    private void SetSpeed(Entity<ModsuitControllerComponent> core, ModsuitModuleComponent module,
+        EntityUid wearer, bool enabled)
+    {
+        core.Comp.Speed = enabled ? module.Speed : 1f;
+        Dirty(core);
+        _movement.RefreshMovementSpeedModifiers(wearer);
+        _actions.SetToggled(module.BootAction, enabled);
     }
 
     private void SetMagnets(EntityUid shoes, ModsuitModuleComponent module, EntityUid wearer, bool enabled)

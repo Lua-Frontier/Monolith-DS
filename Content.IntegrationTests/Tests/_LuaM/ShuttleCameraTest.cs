@@ -73,17 +73,80 @@ public sealed class ShuttleCameraTest
             Select(ShuttleCameraView.External);
             Assert.That(eye.Target, Is.EqualTo(marker));
             Assert.That(pose.LocalPosition, Is.EqualTo(map.Grid.Comp.LocalAABB.Center));
-            Assert.That(examine.CanExamine(user, target), Is.False);
-            var drive = entities.SpawnEntity("Thruster", new EntityCoordinates(map.Grid, 0.5f, 20.5f));
-            Assert.That(examine.CanExamine(user, drive), Is.True);
             var hull = server.System<ShuttleHullSystem>();
-            var cell = new Vector2i(0, 15);
-            entities.SpawnEntity("WallSolid", new EntityCoordinates(map.Grid, 0.5f, 15.5f));
-            Assert.That(hull.CachedPlate(map.Grid, cell), Is.False);
-            maps.SetTile(map.Grid, map.Grid.Comp, new Vector2i(-1, 15), map.Tile.Tile);
-            maps.SetTile(map.Grid, map.Grid.Comp, new Vector2i(1, 15), map.Tile.Tile);
-            Assert.That(hull.CachedPlate(map.Grid, cell), Is.True);
-            Assert.That(hull.CachedPlate(map.Grid, new Vector2i(0, 20)), Is.False);
+            var tiles = server.ResolveDependency<ITileDefinitionManager>();
+            void Floor(int x, int y, string tile = "Plating")
+                => maps.SetTile(map.Grid, map.Grid.Comp, new Vector2i(x, y), new Tile(tiles[tile].TileId));
+
+            EntityUid Place(int x, int y, string prototype = "WallSolid")
+            {
+                Floor(x, y);
+                return entities.SpawnEntity(prototype, new EntityCoordinates(map.Grid, x + 0.5f, y + 0.5f));
+            }
+
+            bool Hidden(int x, int y) => hull.CachedPlate(map.Grid, new Vector2i(x, y));
+
+            // A bare deck is exposed. Enclose the target with real walls instead of floor tiles.
+            Assert.That(Hidden(0, 24), Is.False);
+            Place(-1, 24);
+            Place(1, 24);
+            Place(0, 23);
+            Place(0, 25);
+            Assert.That(Hidden(0, 24), Is.True);
+            Assert.That(examine.CanExamine(user, target), Is.False);
+
+            Place(-1, 4);
+            Place(0, 3);
+            Place(0, 5);
+            Place(0, 4, "WallPlastitaniumCapital");
+            Place(1, 4, "WallPlastitaniumCapital");
+            Assert.That(Hidden(0, 4), Is.True);
+            var armor = Place(1, 4, "WallArmorAddonSolid");
+            server.System<SharedTransformSystem>().SetLocalRotation(armor, new Angle(-Math.PI / 2));
+            Assert.That(Hidden(1, 4), Is.False);
+            Assert.That(Hidden(0, 4), Is.False);
+            Floor(2, 4);
+            Assert.That(Hidden(0, 4), Is.False);
+            Place(3, 4);
+            Assert.That(Hidden(0, 4), Is.True);
+
+            Place(0, 10, "WallShuttleDiagonal");
+            for (var y = 9; y <= 11; y++)
+            {
+                Place(1, y);
+                if (y != 11)
+                    Place(-1, y);
+                if (y != 10)
+                    Place(0, y);
+            }
+            Assert.That(Hidden(0, 10), Is.False);
+            Floor(-1, 11);
+            Assert.That(Hidden(0, 10), Is.True);
+
+            // Recessed engine behind two exposed tiles, with and without a catwalk.
+            var drive = Place(0, 20, "Thruster");
+            Place(-1, 20);
+            for (var x = 0; x <= 2; x++)
+            {
+                Place(x, 19);
+                Place(x, 21);
+            }
+            Floor(1, 20);
+            Floor(2, 20, "FloorHullReinforced");
+            Assert.That(Hidden(2, 20), Is.False);
+            Assert.That(Hidden(1, 20), Is.False);
+            Assert.That(Hidden(0, 20), Is.False);
+            Assert.That(examine.CanExamine(user, drive), Is.True);
+            Place(1, 20, "Catwalk");
+            Floor(2, 20, "Lattice");
+            Assert.That(Hidden(1, 20), Is.False);
+            Assert.That(Hidden(0, 20), Is.False);
+            Place(3, 20, "ShuttleWindow");
+            Assert.That(Hidden(3, 20), Is.False);
+            Assert.That(Hidden(1, 20), Is.True);
+            Assert.That(Hidden(0, 20), Is.True);
+            Assert.That(examine.CanExamine(user, drive), Is.False);
+
             Select(ShuttleCameraView.Helm);
             Assert.That(eye.PvsScale, Is.EqualTo(4f));
             Assert.That(eye.Target, Is.EqualTo(old));
