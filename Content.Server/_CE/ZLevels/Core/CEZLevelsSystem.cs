@@ -36,6 +36,8 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
         base.Initialize();
 
         InitView();
+        Subs.CVar(_luamCfg, Content.Shared.CCVar.CCVars.CEZLevelsRenderingMaxZLevelsBelowRendering,
+            _ => QueueAllViewerUpdates()); // LuaM
         InitializeTransit();
         InitializeGroundFriction();
         Subs.CVar(_luamCfg, LuaMCVars.ZLevelsGridNetworks, value => _luamGridNetworks = value, true); // LuaM

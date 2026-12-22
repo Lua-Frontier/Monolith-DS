@@ -94,12 +94,16 @@ namespace Content.Client.Inventory
                 return;
 
             _strippingMenu.ClearButtons();
+            var columns = 0; // LuaM
+            var rows = 0; // LuaM
 
             if (EntMan.TryGetComponent<InventoryComponent>(Owner, out var inv))
             {
                 foreach (var slot in inv.Slots)
                 {
                     AddInventoryButton(Owner, slot.Name, inv);
+                    columns = Math.Max(columns, slot.StrippingWindowPos.X + 1); // LuaM
+                    rows = Math.Max(rows, slot.StrippingWindowPos.Y + 1); // LuaM
                 }
             }
 
@@ -146,16 +150,15 @@ namespace Content.Client.Inventory
                 _strippingMenu.SnareContainer.AddChild(button);
             }
 
-            // TODO fix layout container measuring (its broken atm).
-            // _strippingMenu.InvalidateMeasure();
-            // _strippingMenu.Contents.Measure(Vector2Helpers.Infinity);
-
-            // TODO allow windows to resize based on content's desired size
-
-            // for now: shit-code
-            // this breaks for drones (too many hands, lots of empty vertical space), and looks shit for monkeys and the like.
-            // but the window is realizable, so eh.
-            _strippingMenu.SetSize = new Vector2(300, snare?.IsEnsnared == true ? 550 : 530);
+            // LuaM-start
+            var hands = _strippingMenu.HandsContainer.ChildCount;
+            var cell = SlotControl.DefaultButtonSize + ButtonSeparation;
+            var width = Math.Max(columns, hands) * cell + 20;
+            var height = (rows + (hands > 0 ? 1 : 0)) * cell + 63;
+            if (snare?.IsEnsnared == true)
+                height += 28;
+            _strippingMenu.SetSize = new Vector2(Math.Max(200, width), Math.Max(200, height));
+            // LuaM-end
         }
 
         private void AddHandButton(Hand hand)

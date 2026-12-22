@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Taken from CMSS13 https://github.com/cmss13-devs/cmss13/pull/11308. Wheels taken from the cmss13 humvee prop https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehices/humvee_prop.dmi and animated by c_quarian (Monolith-DS). Wheels taken from the cmss13 humvee prop https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehices/humvee_prop.dmi and animated by c_quarian (Monolith-DS). Chassis, cabin cover and light masks adapted from humvee_base by c_quarian (discord).",
+  "copyright": "Taken from CMSS13 https://github.com/cmss13-devs/cmss13/pull/11308. Wheels taken from the cmss13 humvee prop https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehices/humvee_prop.dmi and animated by c_quarian (Monolith-DS). Wheels taken from the cmss13 humvee prop https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehices/humvee_prop.dmi and animated by c_quarian (Monolith-DS). Chassis, cabin cover and light masks adapted from humvee_base by c_quarian (discord). Front door glass and window animation by c_quarian (discord).",
   "size": {
     "x": 96,
     "y": 96
@@ -17,6 +17,26 @@
     },
     {
       "name": "humvee_cover",
+      "directions": 4
+    },
+    {
+      "name": "window_0",
+      "directions": 4
+    },
+    {
+      "name": "window_1",
+      "directions": 4
+    },
+    {
+      "name": "window_2",
+      "directions": 4
+    },
+    {
+      "name": "window_3",
+      "directions": 4
+    },
+    {
+      "name": "window_4",
       "directions": 4
     },
     {

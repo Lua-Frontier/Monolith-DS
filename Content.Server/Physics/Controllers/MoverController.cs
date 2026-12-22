@@ -508,10 +508,12 @@ public sealed partial class MoverController : SharedMoverController
 
     private void HandleShuttleMovement(float frameTime)
     {
+        var processed = 0; // LuaM
         var shuttleQuery = EntityQueryEnumerator<ShuttleComponent, PilotedShuttleComponent, PhysicsComponent>();
         while (shuttleQuery.MoveNext(out var uid, out var shuttle, out var piloted, out var body))
         {
             // LuaM-start
+            processed++;
             var inputs = _shuttleInputs;
             inputs.Clear();
             var toRemove = _lostPilots;
@@ -748,6 +750,8 @@ public sealed partial class MoverController : SharedMoverController
                 }
             }
         }
+
+        _tickProfiler.WriteValue("Piloted shuttles", processed); // LuaM
     }
 
     private void HandleShuttlePilot() // LuaM

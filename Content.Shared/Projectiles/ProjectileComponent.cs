@@ -16,6 +16,19 @@ public sealed partial class ProjectileComponent : Component
     [DataField] // LuaM
     public Angle Angle;
 
+    // LuaM-start
+    [DataField]
+    public float SpeedMultiplier = 1f;
+
+    // Проверять тонкие препятствия между шагами физики и ниже общего порога скорости.
+    [DataField]
+    public bool AlwaysRaycast;
+
+    // Вторичный снаряд наследует оружие для учёта попаданий, но появляется в точке разрыва.
+    [DataField]
+    public bool IsFragment;
+    // LuaM-end
+
     /// <summary>
     ///     The effect that appears when a projectile collides with an entity.
     /// </summary>

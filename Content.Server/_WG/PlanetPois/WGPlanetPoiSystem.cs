@@ -83,8 +83,7 @@ public sealed partial class WGPlanetPoiSystem : EntitySystem
         {
             var error = $"Unknown POI table {id}; correct the surface prototype or poi_table override.";
             EnsureComp<WGPlanetPoiComponent>(args.Ground).GenerationError = error;
-            Log.Error(error);
-            args.Holds.Add(Task.FromException(new InvalidOperationException(error)));
+            args.Holds.Add(Task.FromException(new InvalidOperationException(error))); // LuaM: logged by the preload owner.
             return;
         }
 
@@ -92,7 +91,11 @@ public sealed partial class WGPlanetPoiSystem : EntitySystem
     }
 
     /// <summary>The marker on the orbit layer over a site, unidentified until someone on the ground reaches it.</summary>
-    private EntityUid SpawnSignal(EntityUid ground, EntityUid orbit, Vector2i origin, WGPlanetPoiEntry entry, WGPlanetPoiTablePrototype table)
+    private EntityUid SpawnSignal(EntityUid ground, EntityUid orbit, Vector2i origin, WGPlanetPoiEntry entry, WGPlanetPoiTablePrototype table) =>
+        // LuaM-start
+        SpawnSignal(ground, orbit, origin, entry.Name, table.RevealRange);
+
+    public EntityUid SpawnSignal(EntityUid ground, EntityUid orbit, Vector2i origin, LocId name, float? revealRange = null)
     {
         if (TerminatingOrDeleted(orbit))
             return EntityUid.Invalid;
@@ -103,8 +106,10 @@ public sealed partial class WGPlanetPoiSystem : EntitySystem
         var comp = EnsureComp<WGPoiSignalComponent>(signal);
         comp.Ground = ground;
         comp.Origin = origin;
-        comp.Name = entry.Name;
-        comp.RevealRange = table.RevealRange;
+        comp.Name = name;
+        if (revealRange is { } range)
+            comp.RevealRange = range;
+        // LuaM-end
         return signal;
     }
 

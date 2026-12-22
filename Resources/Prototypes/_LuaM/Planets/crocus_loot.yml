@@ -1,0 +1,77 @@
+# Monolith-DS - This file is licensed under AGPLv3
+# Copyright (c) 2026 Monolith-DS Contributors
+# See AGPLv3.txt for details.
+
+# The expedition tables also roll ship weapons and can chain into T3.
+# Crocus keeps only their small arms, without changing expedition loot.
+- type: entity
+  parent: SpawnDungeonLootGunT1
+  id: LuaMCrocusGunT1
+  components:
+  - type: RandomSpawner
+    chance: 0.8
+    prototypes:
+    - WeaponCaseShortMk58Expedition
+    - WeaponCaseShortUniversalExpedition
+    - WeaponCaseShortPollockExpedition
+    - WeaponCaseShortArgentiExpedition
+    - WeaponCaseShortLaserGunExpedition
+    - WeaponCaseShortMercLaserPistolExpedition
+    - WeaponCaseShortSawnExpedition
+    - WeaponCaseLongMosinExpedition
+    - WeaponCaseLongSniperCeremonialExpedition
+    rarePrototypes: []
+
+- type: entity
+  parent: SpawnDungeonLootGunT2
+  id: LuaMCrocusGunT2
+  components:
+  - type: RandomSpawner
+    chance: 0.8
+    prototypes:
+    - WeaponCaseShortViper
+    - WeaponCaseShortPython
+    - WeaponCaseLongKammererExpedition
+    - WeaponCaseLongRepeaterExpedition
+    - WeaponCaseLongAK220
+    - WeaponCaseLongTypewriterExpedition
+    rarePrototypes: []
+
+- type: entity
+  parent: SpawnDungeonLootMeleeT2
+  id: LuaMCrocusMeleeT2
+  components:
+  - type: RandomSpawner
+    rarePrototypes: []
+
+# The many maintenance spots should rarely yield a firearm.
+- type: entity
+  parent: SpawnDungeonLootMeleeT1
+  id: LuaMCrocusMaintenanceWeapons
+  components:
+  - type: RandomSpawner
+    chance: 0.35
+    rarePrototypes: [ LuaMCrocusGunT1 ]
+    rareChance: 0.05
+
+- type: entity
+  parent: SpawnDungeonLootArmoryClutter
+  id: LuaMCrocusArmoryClutter
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: RandomSpawner
+    prototypes:
+    - SpawnDungeonLootClothesMercenary
+    - SpawnDungeonLootArmorMercenary
+    - SpawnDungeonLootShieldsMercenary
+    - LuaMCrocusMeleeT2
+    - ClothingMaskGasMercenary
+    - ClothingOuterCoatBHTrench
+    - ClothingHeadHatBH
+    - ClothingHeadHelmetMercenary
+    - Zipties
+    - Handcuffs
+    - SpawnLootTechDisksT1
+    rarePrototypes:
+    - SpawnDungeonLootHardsuitsMercenary
+    - LuaMCrocusGunT2

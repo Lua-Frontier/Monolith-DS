@@ -61,6 +61,12 @@ public sealed partial class ClothingComponent : Component
     /// </summary>
     [DataField]
     public string? RenderLayer;
+
+    /// <summary>
+    /// Draw footwear under the hem of this uniform, even when the boots are equipped last.
+    /// </summary>
+    [DataField]
+    public bool CoversShoes;
     // LuaM-end
 
     /// <summary>

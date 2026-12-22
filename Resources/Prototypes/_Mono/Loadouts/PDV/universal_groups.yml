@@ -16,7 +16,8 @@
 
 - type: loadoutGroup
   id: PDVNeck
-  name: loadout-group-contractor-neck
+  name: loadout-group-bodycam # LuaM
+  migrateFrom: [ PDVCommanderNeck ] # LuaM
 #  hidden: true # Commented by LuaM
   minLimit: 0 # LuaM: 1 > 0
   loadouts:
@@ -27,7 +28,7 @@
   name: loadout-group-contractor-neck
   minLimit: 0 # LuaM: 1 > 0
   loadouts:
-  - PDVClothingNeckWearableCameraPDV
+  # LuaM: camera moved to PDVNeck
   - PDVClothingNeckCloakCommander
   - PDVClothingNeckCloakVizier
   - PDVClothingNeckMantleVizier

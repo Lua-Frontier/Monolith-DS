@@ -1,3 +1,6 @@
+using Content.Shared._WG.Planets.Jetpack; // LuaM
+using Content.Shared._LuaM.Movement; // LuaM
+using Robust.Client.Player; // LuaM
 using Content.Shared._LuaM.Clothing.ModsuitModules; // LuaM
 using Content.Shared.Clothing; // LuaM
 using Content.Shared.Clothing.Components;
@@ -15,6 +18,7 @@ namespace Content.Client.Movement.Systems;
 
 public sealed partial class JetpackSystem : SharedJetpackSystem
 {
+    [Dependency] private IPlayerManager _player = default!; // LuaM
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ClothingSystem _clothing = default!;
     [Dependency] private ItemToggleSystem _toggle = default!; // LuaM
@@ -30,8 +34,10 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 
     protected override bool CanEnable(EntityUid uid, EntityUid user, JetpackComponent component)
     {
-        // No predicted atmos so you'd have to do a lot of funny to get this working.
-        return false;
+        // LuaM-start: only welding-fuel packs expose their fuel through a replicated
+        // solution. Ordinary gas packs still wait for server-side tank validation.
+        return HasComp<WGAtmosphericJetpackComponent>(uid) && base.CanEnable(uid, user, component);
+        // LuaM-end
     }
 
     private void OnJetpackAppearance(EntityUid uid, JetpackComponent component, ref AppearanceChangeEvent args)
@@ -55,6 +61,13 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+
+        // LuaM-start: replay movement on every prediction pass, particles only once.
+        if (_player.LocalEntity is { } wearer &&
+            TryComp<ArmedJetpackComponent>(wearer, out var armed) &&
+            TryComp<PhysicsComponent>(wearer, out var physics) && physics.Predict)
+            UpdateThrust(wearer, armed, prediction: true);
+        // LuaM-end
 
         if (!_timing.IsFirstTimePredicted)
             return;

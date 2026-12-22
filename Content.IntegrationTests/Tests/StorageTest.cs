@@ -3,12 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using Content.Server.Storage.Components;
 using Content.Shared.Item;
+// LuaM-start
+using Content.Shared._Goobstation.ChronoLegionnaire.Components;
+using Robust.Shared.Containers;
+// LuaM-end
 using Content.Shared.Prototypes;
 using Content.Shared.Stacks;
 using Content.Shared.Storage;
 using Content.Shared.Storage.Components;
 using Content.Shared.Storage.EntitySystems;
+using Robust.Shared.EntitySerialization.Systems; // LuaM
 using Robust.Shared.GameObjects;
+using Robust.Shared.Map; // LuaM
+using Robust.Shared.Utility; // LuaM
 using Robust.Shared.Prototypes;
 using Robust.Shared.IoC;
 
@@ -79,6 +86,78 @@ namespace Content.IntegrationTests.Tests
             });
             await pair.CleanReturnAsync();
         }
+
+        // LuaM-start
+        [Test]
+        public async Task StasisCageOnlyFreezesActualOccupants()
+        {
+            await using var pair = await PoolManager.GetServerClient();
+            var map = await pair.CreateTestMap();
+            var server = pair.Server;
+            await server.WaitAssertion(() =>
+            {
+                var entities = server.EntMan;
+                var containers = server.System<SharedContainerSystem>();
+                var cage = entities.SpawnEntity("StasisCage", map.MapCoords);
+                var storage = containers.GetContainer(cage, SharedEntityStorageSystem.ContainerName);
+                var sword = entities.SpawnEntity("WeaponMurasama", map.MapCoords);
+                Assert.That(containers.Insert(sword, storage), Is.True);
+                Assert.That(entities.HasComponent<InsideStasisComponent>(sword), Is.False);
+                Assert.That(containers.Remove(sword, storage), Is.True);
+
+                var mob = entities.SpawnEntity("MobHuman", map.MapCoords);
+                Assert.That(containers.CanInsert(mob, storage), Is.True);
+                Assert.That(entities.HasComponent<InsideStasisComponent>(mob), Is.False);
+                Assert.That(containers.Insert(mob, storage), Is.True);
+                Assert.That(entities.HasComponent<InsideStasisComponent>(mob), Is.True);
+                Assert.That(containers.Remove(mob, storage), Is.True);
+                Assert.That(entities.HasComponent<InsideStasisComponent>(mob), Is.False);
+            });
+            await pair.CleanReturnAsync();
+        }
+
+        [Test]
+        public async Task TestPackedStorageContents()
+        {
+            await using var pair = await PoolManager.GetServerClient();
+            var server = pair.Server;
+            await server.WaitAssertion(() =>
+            {
+                var entities = server.EntMan;
+                var maps = server.System<SharedMapSystem>();
+                var map = maps.CreateMap(out var mapId);
+
+                IEnumerable<string?> Contents(EntityUid uid) =>
+                    entities.GetComponent<StorageComponent>(uid).Container.ContainedEntities
+                        .Select(item => entities.GetComponent<MetaDataComponent>(item).EntityPrototype?.ID);
+
+                var gunCase = entities.SpawnEntity("WeaponCaseLongSaigaRegistered", new EntityCoordinates(map, 0, 0));
+                Assert.That(Contents(gunCase), Is.EquivalentTo(new[]
+                {
+                    "WeaponShotgunSaigaRegistered",
+                    "MagazineSaigaBuckshot", "MagazineSaigaBuckshot",
+                    "AmmoBox12_gaugeBigBuckshot", "AmmoBox12_gaugeBigBuckshot",
+                }));
+
+                var path = new ResPath("/SharedMaps/_LuaM/Shuttles/Expedition/dovakin.yml");
+                Assert.That(server.System<MapLoaderSystem>().TryLoadGrid(mapId, path, out var grid));
+                var packs = 0;
+                var query = entities.AllEntityQueryEnumerator<MetaDataComponent, TransformComponent>();
+                while (query.MoveNext(out var uid, out var meta, out var transform))
+                {
+                    if (transform.GridUid != grid!.Value.Owner || meta.EntityPrototype?.ID != "DrinkCanPack")
+                        continue;
+
+                    packs++;
+                    Assert.That(Contents(uid), Is.EquivalentTo(Enumerable.Repeat("DrinkColaCan", 6)));
+                }
+
+                Assert.That(packs, Is.Positive);
+                maps.DeleteMap(mapId);
+            });
+            await pair.CleanReturnAsync();
+        }
+        // LuaM-end
 
         [Test]
         public async Task TestSufficientSpaceForFill()

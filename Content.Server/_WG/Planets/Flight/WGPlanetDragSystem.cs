@@ -4,6 +4,12 @@ using Content.Server._WG.Planets.Bounds;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._WG.Planets.Flight;
 using Content.Shared._WG.Planets;
+// LuaM-start
+using Content.Server.Shuttles.Components;
+using Content.Shared.CCVar;
+using Robust.Shared.Configuration;
+using Robust.Shared.Physics.Events;
+// LuaM-end
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
@@ -15,6 +21,7 @@ namespace Content.Server._WG.Planets.Flight;
 // A per-tick sweep, not subscriptions: grids change maps through transit, FTL and CE hops this module doesn't own.
 public sealed partial class WGPlanetDragSystem : EntitySystem
 {
+    [Dependency] private IConfigurationManager _config = default!; // LuaM
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private WGPlanetBoundsSystem _bounds = default!;
@@ -37,7 +44,27 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
         base.Initialize();
         _layerQuery = GetEntityQuery<WGPlanetLayerComponent>();
         _transitQuery = GetEntityQuery<CEZTransitMapComponent>();
+        SubscribeLocalEvent<ShuttleComponent, PhysicsBodyStatusChangedEvent>(OnShuttleStatusChanged); // LuaM
     }
+
+    // LuaM-start: adapted from Wolfgate #1185.
+    private void OnShuttleStatusChanged(Entity<ShuttleComponent> ent, ref PhysicsBodyStatusChangedEvent args)
+    {
+        if (args.NewStatus != BodyStatus.InAir || !ent.Comp.Running || !_zLevels.WgIsPlanetFlight(ent))
+            return;
+
+        // TileFrictionController skips a stationary hull. Ground damping can then cancel its first
+        // thrust or turn entirely. Keep any active atmospheric drag until Release restores flight damping.
+        var damping = MathF.Max(_config.GetCVar(CCVars.MinFriction),
+            _config.GetCVar(CCVars.AirFriction) * ent.Comp.DampingModifier);
+        if (TryComp<WGPlanetDragComponent>(ent, out var drag))
+            drag.OriginalDamping = damping;
+        else
+            _physics.SetLinearDamping(ent, args.PhysicsComponent, damping);
+
+        _physics.SetAngularDamping(ent, args.PhysicsComponent, damping);
+    }
+    // LuaM-end
 
     /// <inheritdoc/>
     public override void Update(float frameTime)

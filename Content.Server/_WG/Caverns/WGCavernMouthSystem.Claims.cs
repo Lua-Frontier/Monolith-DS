@@ -213,6 +213,7 @@ public sealed partial class WGCavernMouthSystem
         {
             if (positions.Count == 0
                 || !TryComp<WGCavernGroundComponent>(groundUid, out var comp)
+                || IsCityBasement(comp) // LuaM
                 || !_proto.TryIndex(comp.Prototype, out var cavern))
                 continue;
 

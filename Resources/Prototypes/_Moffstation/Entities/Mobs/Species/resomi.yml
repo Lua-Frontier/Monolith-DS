@@ -117,6 +117,23 @@
   - type: Inventory
     speciesId: resomi
     displacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: resomi-bra
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: resomi
+      hardsuitHelmet:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: resomi-helmet
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -253,6 +270,9 @@
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
+    - map: [ "underwearb" ] # LuaM
+    - map: [ "underweart" ] # LuaM
+    - map: [ "socks" ] # LuaM
     - map: [ "jumpsuit" ]
     - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
       color: "#ffffff"
@@ -260,6 +280,7 @@
       state: body-overlay-2
       visible: false
     - map: [ "id" ]
+    - map: [ "finger" ] # LuaM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ]
@@ -267,9 +288,9 @@
     - map: [ "eyes" ]
     - map: [ "belt" ]
     - map: [ "back" ]
+    - map: [ "necklace" ] # LuaM
+    - map: [ "bodycam" ] # LuaM
     - map: [ "neck" ]
-    - map: [ "neck2" ]
-    - map: [ "neck3" ]
     - map: [ "enum.HumanoidVisualLayers.TailExtras" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
@@ -278,6 +299,8 @@
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
     - map: [ "maskalt" ] # Goobstation - Goobmask
+    - map: [ "watches" ] # LuaM
+    - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
     - map: [ "pocket1" ]
     - map: [ "pocket2" ]
@@ -310,6 +333,23 @@
   - type: Inventory
     speciesId: resomi
     displacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: resomi-bra
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: resomi
+      hardsuitHelmet:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: resomi-helmet
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:

@@ -84,6 +84,7 @@ public sealed partial class PostEffectsSystem : EntitySystem
         Subs.CVar(_cfg, LuaMCVars.ThrusterEffects, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.HitFlash, _ => UpdateOverlays());
         Subs.CVar(_cfg, LuaMCVars.ShaderFire, _ => UpdateOverlays());
+        Subs.CVar(_cfg, LuaMCVars.PuddleFlames, _ => UpdateOverlays());
         Subs.CVar(_cfg, CCVars.ReducedMotion, _ => UpdateOverlays());
         SubscribeLocalEvent<EmpBlastComponent, ComponentInit>(OnEmpBlastInit); // Startup занят общей EmpBlastSystem
         SubscribeNetworkEvent<SharedGunSystem.HitscanEvent>(OnHitscan);
@@ -133,7 +134,9 @@ public sealed partial class PostEffectsSystem : EntitySystem
         Set(ref _lasers, _cfg.GetCVar(LuaMCVars.LaserEffects), static () => new LaserEffectsOverlay());
         Set(ref _plumes, _cfg.GetCVar(LuaMCVars.ThrusterEffects), static () => new ThrusterPlumeOverlay());
         Set(ref _hitFlash, _cfg.GetCVar(LuaMCVars.HitFlash), static () => new HitFlashOverlay());
-        Set(ref _fire, _cfg.GetCVar(LuaMCVars.ShaderFire), static () => new FireOverlay());
+        var fire = FireEffects.Read(_cfg);
+        if (Set(ref _fire, fire.Gas || fire.Puddles, static () => new FireOverlay()) is { } overlay)
+            overlay.Effects = fire;
 
         var contacts = _cfg.GetCVar(LuaMCVars.ContactShadows);
         var itemGlow = _cfg.GetCVar(LuaMCVars.ItemGlow);

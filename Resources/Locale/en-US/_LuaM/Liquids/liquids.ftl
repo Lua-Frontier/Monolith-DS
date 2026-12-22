@@ -1,0 +1,60 @@
+﻿wg-liquids-beach = beach sand
+wg-liquids-shallows = shallows
+wg-liquids-sea = open water
+wg-liquids-surface = Neris
+wg-liquids-seabed = Neris seabed
+wg-liquids-climate = Warm freshwater seas
+wg-liquids-hazard = Deep water and strong currents
+wg-liquids-dive = Dive to the seabed
+wg-liquids-surface-verb = Swim to the surface
+wg-liquids-blocked = You can't swim through here. Look for open water.
+ent-WGActionSwim = Swim
+    .desc = Dive or return to the surface.
+wg-liquids-dive-help = Dive to the seabed. Without air, you hold your breath until your stamina runs out.
+wg-liquids-rise-help = Swim up { $depth } m to the surface. Look for open water above you.
+wg-liquids-under-land = Rock overhead. Swim out from under the island to surface.
+wg-liquids-shelter = Neris island refuge
+wg-liquids-pontoon = Tern pontoon
+wg-liquids-wreck = Sunken survey launch
+ent-WGMarineLight = marine cabin lamp
+    .desc = A sealed, self-powered fixture for shore huts.
+wg-liquids-sand-bed = sand shelf
+wg-liquids-reef-bed = rocky reef
+wg-liquids-channel-bed = submerged channel
+wg-liquids-trench-bed = basalt trench
+wg-liquids-island-base = island bedrock
+wg-liquids-seabed-anchored = This hull is resting on the seabed. It cannot lift off.
+ent-WGBilgePump = bilge pump
+    .desc = Pumps floodwater overboard. Anchor it to a powered deck and seal the compartment first.
+ent-WGBilgePumpMachineCircuitboard = bilge pump machine board
+    .desc = A printed circuit board for a bilge pump.
+wg-bilge-offline = The pump needs an anchored connection to a powered deck.
+wg-bilge-running = The pump is discharging water overboard.
+wg-bilge-blocked = [color=orange]The intake is obstructed.[/color]
+wg-bilge-seabed = [color=orange]The intake opens onto the seabed. Lay a continuous floor inside airtight walls and anchor the pump on it.[/color]
+wg-bilge-ingress = [color=orange]Water can still enter this compartment from outside.[/color]
+wg-bilge-checking = The intake sensor is checking for incoming water.
+wg-bilge-isolated = The intake sensor detects no open route to outside water.
+wg-bilge-ready = The pump is powered and waiting for floodwater.
+
+ent-WGLifeJacket = flotation vest
+    .desc = Buoyant foam supports your head at the surface even if you pass out. Take an air supply before diving.
+wg-water-reading = The water is { $depth } m deep and feels about { $temperature } °C.
+wg-water-east = The current pulls east.
+wg-water-west = The current pulls west.
+wg-water-north = The current pulls north.
+wg-water-south = The current pulls south.
+wg-water-contaminated = [color=yellow]The liquid around you contains more than water.[/color]
+wg-hull-monitor = Bilge alarm
+wg-hull-leak = Water ingress detected. Hull flooded to { $percent }%. Seal the breach.
+wg-hull-danger = Hull flooded to { $percent }%. Start the pumps and seal open compartments.
+wg-hull-sinking = Hull flooded to { $percent }%. Loss of buoyancy imminent!
+wg-liquids-habitat = Neris benthic research station
+wg-liquids-gather = Gather seabed specimen
+wg-liquids-lift-blocked = Move closed, unoccupied cargo onto the seabed under open water.
+wg-liquids-deflate = Cut away lift bag
+ent-WGReefSample = reef coral sample
+    .desc = A fragile branch of fan coral collected from the reef.
+ent-WGLiftBag = salvage lift bag
+    .desc = Fasten this single-use gas bag to a loose item or closed crate on the seabed to float it to the surface. Cut the bag away once on deck.
+wg-liquids-bag-attached = An inflated lift bag holds it afloat. Cut it away on dry ground.

@@ -24,6 +24,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
 {
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private VehicleCrewProtectionSystem _protection = default!;
+    [Dependency] private SharedGunSystem _guns = default!; // LuaM
     [Dependency] private HardpointSystem _hardpoints = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
@@ -43,8 +44,8 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         SubscribeLocalEvent<VehicleOccupantComponent, LuaMGetGunEvent>(OnGetGun);
         SubscribeLocalEvent<VehicleOccupantComponent, ShotAttemptedEvent>(OnShotAttempted); // LuaM
         SubscribeLocalEvent<VehicleOccupantComponent, LuaMGetShootOriginEvent>(OnOccupantShootOrigin);
-        SubscribeLocalEvent<VehicleTurretComponent, LuaMGetShootOriginEvent>(OnTurretShootOrigin);
         SubscribeLocalEvent<HardpointItemComponent, AttemptShootEvent>(OnAttemptShoot);
+        SubscribeLocalEvent<HardpointItemComponent, GunShotEvent>(OnGunShot); // LuaM
         SubscribeLocalEvent<HardpointItemComponent, LuaMGetMuzzleFlashOriginEvent>(OnMuzzleFlashOrigin);
         SubscribeLocalEvent<VehicleTurretComponent, VehicleSwitchWeaponActionEvent>(OnSwitchWeapon);
         SubscribeLocalEvent<VehicleTurretComponent, EntParentChangedMessage>(OnParentChanged);
@@ -61,7 +62,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
                 TryComp<VehicleOccupantComponent>(local, out var occupant) &&
                 TryComp<VehicleSeatsComponent>(occupant.Vehicle, out var seats) && seats.Gunner == local &&
                 _actionBlocker.CanConsciouslyPerformAction(local) &&
-                TryComp<VehicleTurretComponent>(occupant.Vehicle, out var own))
+                TryComp<VehicleTurretComponent>(occupant.Vehicle, out var own) && own.Manned) // LuaM
             {
                 RotateTurret((occupant.Vehicle, own), Transform(occupant.Vehicle), frameTime);
             }
@@ -72,7 +73,8 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         var query = EntityQueryEnumerator<VehicleTurretComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var turret, out var xform))
         {
-            RotateTurret((uid, turret), xform, frameTime);
+            if (turret.Tracking) // LuaM
+                RotateTurret((uid, turret), xform, frameTime);
         }
     }
 
@@ -100,7 +102,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         if (ent.Comp.AimOffset is not { } offset)
             return false;
 
-        var dir = offset - xform.LocalRotation.RotateVec(GetTurretPivot(ent));
+        var dir = offset - GetAimPivot(ent, xform); // LuaM
         if (dir.LengthSquared() < 0.0001f)
             return false;
 
@@ -108,20 +110,42 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         return true;
     }
 
+    // LuaM-start
+    public Vector2 GetAimPivot(Entity<VehicleTurretComponent> ent, TransformComponent xform)
+        => xform.LocalRotation.RotateVec(GetTurretPivot(ent));
+    // LuaM-end
+
+    // LuaM-start
     public static Angle GetLocalRotation(VehicleTurretComponent turret, TransformComponent vehicleXform)
     {
-        return (turret.Rotation - vehicleXform.LocalRotation).Reduced();
+        return turret.Tracking ? (turret.Rotation - vehicleXform.LocalRotation).Reduced() : turret.Rotation;
     }
 
     public Angle GetWorldRotation(EntityUid vehicle, VehicleTurretComponent turret)
     {
-        return (GetParentRotation(Transform(vehicle)) + turret.Rotation).Reduced();
+        var xform = Transform(vehicle);
+        return (_transform.GetWorldRotation(xform) + GetLocalRotation(turret, xform)).Reduced();
     }
 
-    private Angle GetParentRotation(TransformComponent xform)
+    public void SetMode(Entity<VehicleTurretComponent> ent, VehicleTurretMode mode, EntityUid? weapon = null)
     {
-        return _transform.GetWorldRotation(xform) - xform.LocalRotation;
+        var turret = ent.Comp;
+        if (turret.Mode == mode && turret.ActiveGun == weapon)
+            return;
+
+        // Меняем систему отсчёта один раз, без разворота ствола и сетевых обновлений на каждом повороте.
+        if (mode == VehicleTurretMode.Locked)
+            turret.Rotation = GetLocalRotation(turret, Transform(ent));
+        else if (!turret.Tracking)
+            turret.Rotation = (turret.Rotation + Transform(ent).LocalRotation).Reduced();
+
+        InterruptTurret(turret);
+        turret.Mode = mode;
+        turret.ActiveGun = weapon;
+        turret.AimOffset = null;
+        Dirty(ent);
     }
+    // LuaM-end
 
     public Vector2? GetAimOffset(EntityUid vehicle, MapCoordinates target)
     {
@@ -141,7 +165,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
 
     private void OnParentChanged(Entity<VehicleTurretComponent> ent, ref EntParentChangedMessage args)
     {
-        if (_net.IsClient || args.OldParent is not { } old || !old.IsValid() ||
+        if (_net.IsClient || !ent.Comp.Tracking || args.OldParent is not { } old || !old.IsValid() || // LuaM
             TerminatingOrDeleted(old) || TerminatingOrDeleted(ent))
         {
             return;
@@ -224,15 +248,20 @@ public sealed partial class VehicleTurretSystem : EntitySystem
     {
         var pivot = GetTurretPivot(ent);
         var local = GetLocalRotation(ent.Comp, Transform(ent));
-        if (TryComp<HardpointItemComponent>(weapon, out var item) && item.MuzzleOffsets.Count > 0)
-        {
-            var dir = GetSpriteDirection(GetHullScreenRotation(ent) + local);
-            if (item.MuzzleOffsets.TryGetValue(dir, out var px))
-                return pivot + (local - dir.ToAngle()).RotateVec(px / PixelsPerMeter);
-        }
-
-        return pivot + local.ToWorldVec() * ent.Comp.MuzzleLength;
+        // LuaM-start
+        var dir = GetSpriteDirection(GetHullScreenRotation(ent) + local);
+        return pivot + local.RotateVec(GetBarrelOffset(ent.Comp, CompOrNull<HardpointItemComponent>(weapon), dir));
     }
+
+    // В системе координат самой башни нулевой угол ствола направлен на юг.
+    public static Vector2 GetBarrelOffset(VehicleTurretComponent turret, HardpointItemComponent? item, Direction dir)
+    {
+        if (item != null && item.MuzzleOffsets.TryGetValue(dir, out var px))
+            return (-dir.ToAngle()).RotateVec(px / PixelsPerMeter);
+
+        return -Vector2.UnitY * turret.MuzzleLength;
+    }
+    // LuaM-end
 
     private EntityCoordinates GetMuzzle(Entity<VehicleTurretComponent> ent, EntityUid weapon)
     {
@@ -249,23 +278,13 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         args.Origin = new EntityCoordinates(turret, GetMuzzleLocal(turret, ent));
     }
 
-    private void OnTurretShootOrigin(Entity<VehicleTurretComponent> ent, ref LuaMGetShootOriginEvent args)
-    {
-        if (args.Origin != null || !TryGetTurretVehicle(args.Gun, out var vehicle) || vehicle.Owner != ent.Owner)
-            return;
-
-        var muzzle = GetMuzzle(ent, args.Gun);
-        args.Origin = muzzle;
-        args.Target = GetBarrelTarget(ent, muzzle, args.Target);
-    }
-
     private void OnOccupantShootOrigin(Entity<VehicleOccupantComponent> ent, ref LuaMGetShootOriginEvent args)
     {
         if (args.Origin != null)
             return;
 
         var vehicle = ent.Comp.Vehicle;
-        if (IsGunner(ent) &&
+        if (IsManning(vehicle, ent.Owner) && // LuaM
             TryGetTurretVehicle(args.Gun, out var turret) && turret.Owner == vehicle)
         {
             var muzzle = GetMuzzle(turret, args.Gun);
@@ -274,7 +293,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
             return;
         }
 
-        if (!_protection.BlocksPersonalGun(vehicle)) // LuaM
+        if (!ent.Comp.HandsBlocked && !_protection.BlocksPersonalGun(ent.Comp)) // LuaM
             args.Origin = GetHullExit(vehicle, ent, args.Target);
     }
 
@@ -324,7 +343,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
             !TryGetEntity(msg.Vehicle, out var vehicle) ||
             !TryComp<VehicleSeatsComponent>(vehicle, out var seats) || seats.Gunner != user ||
             !_actionBlocker.CanConsciouslyPerformAction(user) ||
-            !TryComp<VehicleTurretComponent>(vehicle, out var turret))
+            !TryComp<VehicleTurretComponent>(vehicle, out var turret) || !turret.Manned) // LuaM
         {
             return;
         }
@@ -351,7 +370,8 @@ public sealed partial class VehicleTurretSystem : EntitySystem
     // LuaM-start
     private EntityUid? GetCrewGun(Entity<VehicleOccupantComponent> ent)
     {
-        if (IsGunner(ent) && TryComp<VehicleTurretComponent>(ent.Comp.Vehicle, out var turret) &&
+        if (ent.Comp.HandsBlocked && TryComp<VehicleTurretComponent>(ent.Comp.Vehicle, out var turret) && turret.Manned &&
+            TryComp<VehicleSeatsComponent>(ent.Comp.Vehicle, out var seats) && seats.Gunner == ent.Owner &&
             TryGetSelectedWeapon(ent.Comp.Vehicle, turret, out var weapon, out _))
             return weapon;
 
@@ -360,7 +380,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
 
     private void OnGetGun(Entity<VehicleOccupantComponent> ent, ref LuaMGetGunEvent args)
     {
-        args.BlockFallback = _protection.BlocksPersonalGun(ent.Comp.Vehicle);
+        args.BlockFallback = ent.Comp.HandsBlocked || _protection.BlocksPersonalGun(ent.Comp);
         if (GetCrewGun(ent) is { } gun)
             args.Gun = gun;
     }
@@ -368,26 +388,44 @@ public sealed partial class VehicleTurretSystem : EntitySystem
     // Проверяем и сам выстрел, в том числе если очередь началась до посадки.
     private void OnShotAttempted(Entity<VehicleOccupantComponent> ent, ref ShotAttemptedEvent args)
     {
-        if (args.User == ent.Owner && _protection.BlocksPersonalGun(ent.Comp.Vehicle) &&
+        if (args.User == ent.Owner &&
+            (ent.Comp.HandsBlocked || _protection.BlocksPersonalGun(ent.Comp) || HasComp<HardpointItemComponent>(args.Used.Owner)) &&
             GetCrewGun(ent) != args.Used.Owner)
             args.Cancel();
     }
-    // LuaM-end
 
-    private bool IsGunner(Entity<VehicleOccupantComponent> ent)
+    public bool IsManning(EntityUid vehicle, EntityUid user)
     {
-        return TryComp<VehicleSeatsComponent>(ent.Comp.Vehicle, out var seats) && seats.Gunner == ent.Owner;
+        return TryComp<VehicleTurretComponent>(vehicle, out var turret) && turret.Manned &&
+               TryComp<VehicleSeatsComponent>(vehicle, out var seats) && seats.Gunner == user;
     }
 
-    private bool TryGetTurretVehicle(EntityUid item, out Entity<VehicleTurretComponent> vehicle)
+    private void InterruptTurret(VehicleTurretComponent turret)
+    {
+        if (turret.ActiveGun is { } weapon && TryComp<GunComponent>(weapon, out var gun))
+            _guns.InterruptShooting(weapon, gun);
+
+        turret.ActiveGun = null;
+    }
+
+    public bool TryGetTurretVehicle(EntityUid item, out Entity<VehicleTurretComponent> vehicle)
     {
         var current = Transform(item).ParentUid;
-        for (var i = 0; i < 3 && current.IsValid(); i++)
+        while (current.IsValid() && HasComp<HardpointSlotsComponent>(current))
         {
             if (TryComp<VehicleTurretComponent>(current, out var turret))
             {
-                vehicle = (current, turret);
-                return true;
+                // У оружия в багажнике тот же родитель, что у установленного.
+                foreach (var (_, _, installed) in _hardpoints.EnumerateSlots(current))
+                {
+                    if (installed != item)
+                        continue;
+
+                    vehicle = (current, turret);
+                    return true;
+                }
+
+                break;
             }
 
             current = Transform(current).ParentUid;
@@ -396,6 +434,27 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         vehicle = default;
         return false;
     }
+
+    private void OnGunShot(Entity<HardpointItemComponent> ent, ref GunShotEvent args)
+    {
+        if (_net.IsServer)
+            ent.Comp.BurstShooter = Comp<GunComponent>(ent).BurstActivated ? args.User : null;
+    }
+
+    public bool CanContinueBurst(EntityUid weapon, EntityUid shooter)
+    {
+        return TryGetTurretVehicle(weapon, out var vehicle) && CanOperateWeapon(vehicle, weapon, shooter);
+    }
+
+    private bool CanOperateWeapon(Entity<VehicleTurretComponent> vehicle, EntityUid weapon, EntityUid shooter)
+    {
+        if (TerminatingOrDeleted(shooter) || !TryComp<VehicleSeatsComponent>(vehicle, out var seats) ||
+            !TryGetSelectedWeapon(vehicle, vehicle.Comp, out var selected, out _) || selected != weapon)
+            return false;
+
+        return vehicle.Comp.Manned && seats.Gunner == shooter && _actionBlocker.CanConsciouslyPerformAction(shooter);
+    }
+    // LuaM-end
 
     private void OnAttemptShoot(Entity<HardpointItemComponent> ent, ref AttemptShootEvent args)
     {
@@ -410,13 +469,21 @@ public sealed partial class VehicleTurretSystem : EntitySystem
             return;
         }
 
-        if (vehicle.Comp.RequiresDeployed &&
-            (!TryComp<VehicleDeployableComponent>(vehicle, out var deploy) || !deploy.Deployed))
+        // LuaM-start
+        if (!CanOperateWeapon(vehicle, ent, args.User))
         {
             args.Cancelled = true;
-            args.Message = Loc.GetString("luam-vehicle-turret-needs-deploy");
             return;
         }
+
+        // Новый стрелок может прислать запрос раньше серверного продолжения очереди.
+        if (_net.IsServer && ent.Comp.BurstShooter is { } shooter && shooter != args.User &&
+            TryComp<GunComponent>(ent, out var active) && active.BurstActivated)
+        {
+            args.Cancelled = true;
+            return;
+        }
+        // LuaM-end
 
         var aligned = IsOnAim(vehicle, out var hasAim);
         if (!hasAim)
@@ -436,7 +503,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
 
     private void OnSwitchWeapon(Entity<VehicleTurretComponent> ent, ref VehicleSwitchWeaponActionEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || !IsManning(ent, args.Performer)) // LuaM
             return;
 
         args.Handled = true;
@@ -446,6 +513,14 @@ public sealed partial class VehicleTurretSystem : EntitySystem
             _popup.PopupClient(Loc.GetString("luam-vehicle-turret-no-other-weapon"), ent, args.Performer);
             return;
         }
+
+        // LuaM-start
+        if (_net.IsServer)
+        {
+            InterruptTurret(ent.Comp);
+            ent.Comp.ActiveGun = weapon.Value;
+        }
+        // LuaM-end
 
         ent.Comp.SelectedWeapon = next;
         Dirty(ent);

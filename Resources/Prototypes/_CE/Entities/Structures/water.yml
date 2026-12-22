@@ -16,10 +16,10 @@
   - type: LuaMWater
     depth: 7
     vehicleSpeedFactors:
-      Weak: 0.4
-      Light: 0.55
-      Medium: 0.7
-      Heavy: 0.85
+      Weak: 0.25
+      Light: 0.25
+      Medium: 0.25
+      Heavy: 0.25
   # LuaM-end
   - type: Clickable
   - type: SyncSprite

@@ -1,6 +1,10 @@
 - type: vendingMachineInventory
   id: USSPVendInventory
   startingInventory:
+    # LuaM-start
+    BoomboxMusicChipUSSP: 4294967295
+    BoomboxMusicChipViper: 4294967295
+    # LuaM-end
     MagazineDP29: 4294967295 # Infinite
     Magazine762x39mmFMJ: 4294967295 # Infinite
     Magazine762x39mmLowCapacityFMJ: 4294967295 # Infinite

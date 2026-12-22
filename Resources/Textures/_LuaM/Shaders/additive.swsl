@@ -1,6 +1,43 @@
 light_mode unshaded;
 blend_mode add;
 
+// UV is nozzle-local (widths across, jet lengths downstream). UV2 is constant per engine.
 void fragment() {
-    COLOR = zTexture(UV);
+    highp float phase = UV2.x;
+    highp float spread = UV2.y;
+    highp float power = MODULATE.a;
+    highp vec3 tint = MODULATE.rgb;
+    highp float t = TIME * 9.0 + phase;
+
+    // Keep the mouth fixed as the tip contracts, with a small downstream ripple.
+    highp float reach = (0.50 + 0.50 * power) * (0.94 + 0.06 * sin(t * 1.7));
+    highp float y = UV.y / reach;
+    highp float along = clamp(y, 0.0, 1.0);
+    highp float wave = sin(17.0 * y - 2.0 * t);
+    highp float x = UV.x - along * 0.035 * sin(9.0 * y - t);
+    highp float envelope = smoothstep(-0.08, 0.03, y) * (1.0 - smoothstep(0.52, 1.1, y));
+    highp float radius = mix(0.32, 0.09, along) * (1.0 + 0.12 * wave);
+    highp float jet = envelope * exp(-x * x / (radius * radius));
+    // Bright stationary compression cells, broken up by the flow.
+    highp float diamond = abs(fract(3.2 * y + 0.1) - 0.5) * 2.0 + abs(x) * 6.0;
+    highp float cells = (1.0 - smoothstep(0.35, 1.0, diamond)) * envelope;
+    highp float core = jet * jet * (1.0 - along) * (0.75 + 0.2 * wave) + cells * 0.55;
+    highp vec2 lip = UV * vec2(3.5, 11.0);
+    highp float flare = exp(-dot(lip, lip));
+
+    // The soft outer halo takes its hue from the exhaust sprite.
+    highp vec2 q = vec2(UV.x, (UV.y - 0.24 * spread) * 1.48) / spread;
+    highp float r2 = dot(q, q);
+    highp float halo = exp(-3.6 * r2) * max(0.0, 1.0 - r2);
+    highp float haze = halo * (0.06 + 0.25 * spread);
+    highp vec3 emission = tint * tint * tint * haze + tint * jet * 0.30
+        + mix(tint, vec3(1.0), 0.65) * (0.55 * core + 0.26 * flare);
+
+    // Additive blending multiplies RGB by alpha. Dither once, without lighting empty pixels.
+    highp float peak = max(emission.r, max(emission.g, emission.b));
+    highp float grain = fract(52.982 * fract(dot(FRAGCOORD.xy, vec2(0.06711, 0.00584)))) - 0.5;
+    highp float intensity = peak * power;
+    intensity += grain * min(intensity, 1.0 / 255.0);
+    COLOR = vec4(emission / max(peak, 0.00001), min(1.0, intensity));
+    MODULATE = vec4(1.0);
 }

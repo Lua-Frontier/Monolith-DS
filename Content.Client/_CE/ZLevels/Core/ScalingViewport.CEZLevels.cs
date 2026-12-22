@@ -29,70 +29,36 @@ public sealed partial class ScalingViewport
     [Dependency] private Robust.Client.Placement.IPlacementManager _luamPlacement = default!; // LuaM
 
     private CEClientZLevelsSystem? _zLevels;
-    private SharedMapSystem? _mapSystem;
 
     private EntityQuery<TransformComponent>? _xformQuery;
     private EntityQuery<MapComponent>? _mapQuery;
 
     private IEye? _fallbackEye;
 
-    /// <summary>
-    /// We are looking for at least one empty tile on the screen.
-    /// This is used to ensure that it makes sense to draw the z-planes and that they are visible.
-    /// </summary>
-    public bool TryFindEmptyTiles(EntityUid mapUid)
+    // LuaM-start
+    public bool TryFindEmptyTiles(EntityUid mapUid) =>
+        HasViewOpening(_mapManager, _tile, mapUid, WgLevelView(mapUid, 0f, 0f));
+
+    /// <summary>Only a single fully opaque deck covering the whole pass can hide the layers below.</summary>
+    public static bool HasViewOpening(SharedMapSystem maps, ITileDefinitionManager tiles, EntityUid map, Box2 view)
     {
-        if (_xformQuery is null || !_xformQuery.Value.TryComp(mapUid, out var xform))
+        // Any grid that covers the entire view must cover its centre. On an overlap, err on
+        // the side of another pass rather than treating two partial decks as a solid one.
+        if (!maps.TryFindGridAt(map, view.Center, out var uid, out var grid))
             return true;
 
-        var drawBox = GetDrawBox();
-        var mapId = xform.MapID;
-
-        var corners = new[]
+        // The engine transforms all four corners into grid space, and yields empty tiles
+        // outside the grid and in missing chunks. A turned deck must not reverse the scan.
+        var cells = maps.GetTilesIntersecting(uid, grid, view, ignoreEmpty: false);
+        while (cells.MoveNext(out var cell))
         {
-            _eyeManager.ScreenToMap(drawBox.BottomLeft).Position,
-            _eyeManager.ScreenToMap(drawBox.BottomRight).Position,
-            _eyeManager.ScreenToMap(drawBox.TopLeft).Position,
-            _eyeManager.ScreenToMap(drawBox.TopRight).Position
-        };
-
-        float minX = float.MaxValue, minY = float.MaxValue;
-        float maxX = float.MinValue, maxY = float.MinValue;
-
-        foreach (var c in corners)
-        {
-            if (c.X < minX)
-                minX = c.X;
-            if (c.Y < minY)
-                minY = c.Y;
-            if (c.X > maxX)
-                maxX = c.X;
-            if (c.Y > maxY)
-                maxY = c.Y;
-        }
-
-        var mapCoordsBottomLeft = new MapCoordinates(new Vector2(minX, minY), mapId);
-        var mapCoordsTopRight = new MapCoordinates(new Vector2(maxX, maxY), mapId);
-
-        if (_mapSystem is null || !_mapManager.TryFindGridAt(mapUid, mapCoordsBottomLeft.Position, out var gridUid, out var grid))
-            return true;
-
-        var tileBottomLeft = _mapSystem.TileIndicesFor(gridUid, grid, mapCoordsBottomLeft);
-        var tileTopRight = _mapSystem.TileIndicesFor(gridUid, grid, mapCoordsTopRight);
-
-        for (var x = tileBottomLeft.X - 1; x <= tileTopRight.X + 1; x++)
-        {
-            for (var y = tileBottomLeft.Y - 1; y <= tileTopRight.Y + 1; y++)
-            {
-                var tile = _mapSystem.GetTileRef(gridUid, grid, new Vector2i(x, y));
-                var tileDef = (ContentTileDefinition)_tile[tile.Tile.TypeId];
-                if (tileDef.Transparent || tile.Tile.IsEmpty)
-                    return true;
-            }
+            if (cell.Tile.IsEmpty || ((ContentTileDefinition) tiles[cell.Tile.TypeId]).Transparent)
+                return true;
         }
 
         return false;
     }
+    // LuaM-end
 
     private readonly List<(EntityUid MapUid, float Depth, bool AllowFov, bool Transit)> _zPasses = new();
     private IClydeViewport? _transitViewport;
@@ -149,7 +115,6 @@ public sealed partial class ScalingViewport
 
         // Cache systems and components
         _zLevels ??= _entityManager.System<CEClientZLevelsSystem>();
-        _mapSystem ??= _entityManager.System<SharedMapSystem>();
 
         if (_player.LocalEntity is null)
             return;
@@ -216,15 +181,19 @@ public sealed partial class ScalingViewport
         }
         // Otherwise walk downward while there are empty tiles to see through. A cloud or
         // ground layer ends the walk: nothing beneath it is visible.
-        else if (TryFindEmptyTiles(playerMap))
+        else if (HasViewOpening(_mapManager, _tile, playerMap, WgLevelView(playerMap, ownDepth, ownDepth))) // LuaM
         {
             var current = belowChainStart;
             var depthCursor = belowChainStartDepth;
-            for (var i = 0; i < CESharedZLevelsSystem.MaxZLevelsBelowRendering && current != null; i++)
+            for (var i = 0; i < _zLevels.MaxZLevelsBelowRendering && current != null; i++) // LuaM
             {
                 // WOLFGATE(Planets) START: an empty air layer under orbit is skipped, each pass being a whole render
-                if (!WgNothingInView(current.Value, depthCursor, ownDepth))
+                // LuaM-start: use the same projected bounds for content and occlusion.
+                var view = WgLevelView(current.Value, depthCursor, ownDepth);
+                var empty = WgNothingInView(_entityManager, current.Value, view);
+                if (!empty)
                     _zPasses.Add((current.Value, depthCursor, false, false));
+                // LuaM-end
                 // WOLFGATE END
 
                 if (_entityManager.HasComponent<CEZCloudLayerComponent>(current.Value))
@@ -241,7 +210,7 @@ public sealed partial class ScalingViewport
                     break;
                 }
 
-                if (!TryFindEmptyTiles(current.Value))
+                if (!empty && !HasViewOpening(_mapManager, _tile, current.Value, view)) // LuaM
                     break;
 
                 current = _zLevels.TryMapOffset(current.Value, -1, out var next) ? next.Owner : null;
@@ -371,10 +340,14 @@ public sealed partial class ScalingViewport
             if (depth <= 0.001f && !isTransit)
                 _entityManager.TryGetComponent(mapUid, out cloudDeck);
 
-            if (mapUid == playerMap && depth == 0f)
+            // LuaM-start: the player's own pass has no relative offset, even halfway up a stair.
+            // Keep the actual eye so screen effects run once at fractional heights too.
+            var luamPrimary = mapUid == playerMap && !isTransit;
+            if (luamPrimary)
             {
                 viewport.Eye = _fallbackEye;
             }
+            // LuaM-end
             else
             {
                 if (!_mapQuery.Value.TryComp(mapUid, out var mapComp))
@@ -388,8 +361,6 @@ public sealed partial class ScalingViewport
                 var zEye = new ZEye(lowestDepth, depth, highestDepth)
                 {
                     Position = new MapCoordinates(_fallbackEye.Position.Position, mapComp.MapId),
-                    // For overlay guards and other random shit that should only ever run on the actual eye and not the rest.
-                    Primary = mapUid == playerMap && !isTransit,
                     DrawFov = _fallbackEye.DrawFov && allowFov,
                     DrawLight = _fallbackEye.DrawLight,
                     DrawParallax = !isTransit && depth == lowestDepth && cloudDeck == null,
@@ -449,7 +420,6 @@ public sealed partial class ScalingViewport
             viewport.ClearColor = first ? Color.Black : null;
             first = false;
             // LuaM-start
-            var luamPrimary = mapUid == playerMap && !isTransit;
             if (luamPrimary)
                 LuaMAttachPlacementOverlay(luamPlacement);
             viewport.Render();

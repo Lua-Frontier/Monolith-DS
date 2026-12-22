@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared.Containers.ItemSlots;
+using Content.Server.Nyanotrasen.Kitchen.Components; // LuaM
 using Content.Shared.Whitelist;
 using Robust.Shared.GameObjects;
 
@@ -54,6 +55,28 @@ namespace Content.IntegrationTests.Tests.Utility
   - type: Tag
     tags:
     - WhitelistTestValidTag";
+
+        // LuaM-start
+        [Test]
+        public async Task DeepFryerRejectsCashAndWebCocoon()
+        {
+            await using var pair = await PoolManager.GetServerClient();
+            var map = await pair.CreateTestMap();
+            var server = pair.Server;
+            await server.WaitAssertion(() =>
+            {
+                var entities = server.EntMan;
+                var fryer = entities.SpawnEntity("KitchenDeepFryer", map.MapCoords);
+                var blacklist = entities.GetComponent<DeepFryerComponent>(fryer).Blacklist;
+                var sys = server.System<EntityWhitelistSystem>();
+                bool Blocked(string id) => sys.IsBlacklistPass(blacklist, entities.SpawnEntity(id, map.MapCoords));
+                Assert.That(Blocked("SpaceCash"), Is.True);
+                Assert.That(Blocked("WebCocoon"), Is.True);
+                Assert.That(Blocked("Handcuffs"), Is.False);
+            });
+            await pair.CleanReturnAsync();
+        }
+        // LuaM-end
 
         [Test]
         public async Task Test()

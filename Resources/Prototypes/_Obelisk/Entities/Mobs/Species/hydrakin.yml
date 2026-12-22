@@ -90,6 +90,28 @@
     speciesId: hydrakin
     templateId: hydrakin
     displacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: hydrakin-bra
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: hydrakin-bottom
+      socks:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: hydrakin-socks
+      watches:
+        sizeMaps:
+          32:
+            sprite: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi
+            state: watches
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -158,6 +180,28 @@
   - type: Inventory
     speciesId: hydrakin
     displacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: hydrakin-bra
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: hydrakin-bottom
+      socks:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: hydrakin-socks
+      watches:
+        sizeMaps:
+          32:
+            sprite: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi
+            state: watches
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:

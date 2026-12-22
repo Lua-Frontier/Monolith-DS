@@ -260,7 +260,7 @@ namespace Content.Client.Inventory
             [ViewVariables]
             public ContainerSlot? Container;
             public bool HasSlotGroup => SlotDef.SlotGroup != "Default";
-            public Vector2i ButtonOffset => SlotDef.UIWindowPosition;
+            public System.Numerics.Vector2 ButtonOffset => SlotDef.UIWindowPosition; // LuaM
             public string SlotName => SlotDef.Name;
             public bool ShowInWindow => SlotDef.ShowInWindow;
             public string SlotGroup => SlotDef.SlotGroup;

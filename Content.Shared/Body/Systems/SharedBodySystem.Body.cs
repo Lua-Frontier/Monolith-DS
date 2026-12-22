@@ -476,13 +476,21 @@ public partial class SharedBodySystem
         if (TryGetPartFromSlotContainer(args.Slot, out var bodyPart)
             && bodyPart is not null)
         {
-            var bodyPartString = bodyPart.Value.ToString().ToLower();
-            var prototype = Prototypes.Index(targetBody.Prototype.Value);
-            var hasPartConnection = prototype.Slots.Values.Any(slot =>
-                slot.Connections.Contains(bodyPartString));
+            // LuaM-start: paired limbs use named slots such as "left hand" and "right foot".
+            if (GetBodyChildrenOfType(args.EquipTarget, bodyPart.Value, targetBody).Any())
+                return;
 
-            if (hasPartConnection
-                && !GetBodyChildrenOfType(args.EquipTarget, bodyPart.Value).Any())
+            var bodyPartString = bodyPart.Value.ToString().ToLowerInvariant();
+            var prototype = Prototypes.Index(targetBody.Prototype.Value);
+            var requiresPart = bodyPart is BodyPartType.Hand or BodyPartType.Foot
+                ? targetBody.RootContainer?.ContainedEntity != null && prototype.Slots.Values.Any(slot =>
+                    slot.Part is { } part &&
+                    Prototypes.Index(part).TryComp(out BodyPartComponent? component, Factory) &&
+                    component.PartType == bodyPart.Value)
+                : prototype.Slots.Values.Any(slot => slot.Connections.Contains(bodyPartString));
+            // LuaM-end
+
+            if (requiresPart)
             {
                 _popup.PopupClient(Loc.GetString("equip-part-missing-error",
                     ("target", args.EquipTarget), ("part", bodyPartString)), args.Equipee, args.Equipee);

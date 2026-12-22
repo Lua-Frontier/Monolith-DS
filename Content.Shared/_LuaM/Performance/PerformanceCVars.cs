@@ -56,6 +56,12 @@ public sealed class PerformanceCVars
     public static readonly CVarDef<bool> RepairDataToolOnly =
         CVarDef.Create("luam.net.repair_data_tool_only", true, CVar.SERVERONLY);
 
+    // LuaM-start
+    /// <summary>Fraction of a blast reaching targets behind a surviving wall. One disables cover.</summary>
+    public static readonly CVarDef<float> ExplosionWallShare =
+        CVarDef.Create("wg.explosion_wall_share", 0.1f, CVar.SERVERONLY);
+    // LuaM-end
+
     public static readonly CVarDef<bool> MicroExplosions =
         CVarDef.Create("luam.battle_load.micro_explosions", true, CVar.SERVERONLY);
 

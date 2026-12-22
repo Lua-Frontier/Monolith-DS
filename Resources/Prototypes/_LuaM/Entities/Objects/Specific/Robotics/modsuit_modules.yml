@@ -153,6 +153,33 @@
         Oxygen: 4.36
         Nitrogen: 16.42
 
+# LuaM-start
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleJetpackAtmospheric
+  name: atmospheric modsuit jetpack module
+  description: Fits the jetpack socket under the backpack maintenance panel. Flies in planetary air up to 1.5 G. Remove the module to refill it with up to 100 units of welding fuel. Draws 5.5 units/s while sealed, even when switched off.
+  components:
+  - type: SafetyDepositBlocked
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#59CBB0"
+    - state: icon-fire-extinguisher
+  - type: Tag
+    tags: [ ModsuitModuleJet ]
+  - type: ModsuitModule
+    draw: 5.5
+  - type: WGAtmosphericJetpack
+  - type: SolutionContainerManager
+    solutions:
+      fuel:
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 100
+        maxVol: 100
+# LuaM-end
+
 - type: entity
   parent: ModsuitStorageModuleBase
   id: ModsuitModuleMagnetic

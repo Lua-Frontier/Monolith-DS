@@ -11,8 +11,8 @@ uniform highp float prone;
 // Clamp each tap inside its own 64x64 atlas cell, even at the edge of a wide sprite.
 highp vec4 bodyColor(highp vec2 point) {
     highp vec2 safePoint = clamp(point, -31.5 / 32.0, 31.5 / 32.0);
-    highp vec4 sampleColor = zTextureSpec(atlasTexture, atlasCenter + safePoint * atlasScale);
-    return vec4(sampleColor.rgb * sampleColor.a, sampleColor.a);
+    // Drawing over transparent black already premultiplies RGB. Keep it that way until the final blend.
+    return zTextureSpec(atlasTexture, atlasCenter + safePoint * atlasScale);
 }
 
 highp vec4 diffuseColumn(highp float x) {

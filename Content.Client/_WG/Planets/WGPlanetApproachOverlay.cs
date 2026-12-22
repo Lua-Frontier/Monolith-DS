@@ -21,9 +21,6 @@ public sealed class WGPlanetApproachOverlay : Overlay
     private readonly SharedStarSystemMapSystem _starSystems;
     private readonly PlanetOverlay _planets;
 
-    /// <summary>The sector parallax factor the planet shaders run under.</summary>
-    private const float SectorParallax = 0.1f;
-
     /// <summary>How many viewport diagonals the body's radius reaches at full approach, so its limb is well off-screen.</summary>
     private const float FullApproachDiagonals = 4f;
 
@@ -66,15 +63,11 @@ public sealed class WGPlanetApproachOverlay : Overlay
         var length = (approach.End - approach.Start).TotalSeconds;
         var t = length <= 0 ? 1f : (float) Math.Clamp((_timing.CurTime - approach.Start).TotalSeconds / length, 0, 1);
 
-        if (!approach.Arriving)
-            t = 1f - t;
-
-        // Constant closing speed reads as exponential growth, which is what an approach looks like.
-        var full = MathF.Max(_planet.Radius, bounds.Size.Length() * FullApproachDiagonals);
-        var radius = _planet.Radius * MathF.Pow(full / _planet.Radius, t);
-
-        // Where the sector drew it, sliding to dead ahead as it closes.
-        var offset = (approach.PlanetPosition - approach.ShipPosition) * SectorParallax * (1f - t) * (1f - t);
+        // LuaM-start: match the sector projection at the observer's seat, including an off-centre camera.
+        var eye = args.Viewport.Eye?.Position.Position ?? bounds.Center;
+        var (radius, offset) = ApproachFrame(_planet, approach.SectorEye(eye), eye - bounds.Center,
+            bounds.Size, approach.Arriving ? t : 1f - t);
+        // LuaM-end
 
         handle.DrawRect(bounds, Sky);
 
@@ -88,6 +81,18 @@ public sealed class WGPlanetApproachOverlay : Overlay
         handle.DrawRect(bounds, Color.White);
         handle.UseShader(null);
     }
+
+    // LuaM-start
+    public static (float Radius, Vector2 Offset) ApproachFrame(Planet planet, Vector2 sectorEye,
+        Vector2 cameraOffset, Vector2 viewport, float progress)
+    {
+        var start = planet.Radius * PlanetOverlay.WorldScale;
+        var full = MathF.Max(start * 2f, viewport.Length() * FullApproachDiagonals);
+        var radius = start * MathF.Pow(full / start, progress);
+        var offset = (planet.Position - sectorEye) * PlanetOverlay.WorldParallax + cameraOffset;
+        return (radius, offset * (1f - progress) * (1f - progress));
+    }
+    // LuaM-end
 
     /// <summary>The approach riding the hull the local player stands on.</summary>
     private bool TryGetApproach(out WGPlanetApproachComponent approach)
@@ -135,7 +140,7 @@ public sealed class WGPlanetApproachOverlay : Overlay
         if (_planet == null)
             return false;
 
-        _shader = _planets.SetupPlanetShader(_planet, system.Star);
+        _shader = _planets.SetupWorldShader(_planet, system.Star); // LuaM
         return _shader != null;
     }
 }

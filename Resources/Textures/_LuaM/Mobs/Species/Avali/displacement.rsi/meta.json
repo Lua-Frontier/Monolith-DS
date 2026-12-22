@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "By Pofitlo, modified by HacksLua. Neck map bounds, outer clothing fit for Avali feet and helmet centering by c_quarian (discord).",
+    "copyright": "By Pofitlo, modified by HacksLua. Neck map bounds, outer clothing fit for Avali feet and helmet centering by c_quarian (discord). Underwear and socks displacement by c_quarian (discord). Symmetric clothing maps by c_quarian (discord).",
     "size": {
         "x": 32,
         "y": 32
@@ -12,6 +12,14 @@
     "states": [
         {
             "name": "jumpsuit",
+            "directions": 4
+        },
+        {
+            "name": "underwear",
+            "directions": 4
+        },
+        {
+            "name": "socks",
             "directions": 4
         },
         {

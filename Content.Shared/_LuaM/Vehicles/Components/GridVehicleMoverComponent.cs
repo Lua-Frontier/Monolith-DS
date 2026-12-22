@@ -42,6 +42,11 @@ public sealed partial class GridVehicleMoverComponent : Component
     [DataField]
     public float PivotRotationSpeedDegrees;
 
+    // LuaM-start
+    [DataField]
+    public bool SelectHeadingAtRest;
+    // LuaM-end
+
     [DataField]
     public float AlignmentAssistDegrees = 8f;
 
@@ -118,18 +123,18 @@ public sealed partial class GridVehicleMoverComponent : Component
     [DataField]
     public float DriftDrag = 10f;
 
-    // -- Ручник на кнопке ходьбы: тормозит и срывает машину в занос даже на небольшой скорости
+    // Ручник ограничивает тягу в обоих направлениях и плавно гасит превышение скорости.
     [DataField]
     public float HandbrakeDeceleration = 5f;
 
     [DataField]
-    public float HandbrakeGripDegrees = 25f;
+    public float HandbrakeAccelerationScale = 0.7f;
 
     [DataField]
-    public float HandbrakeTurnMultiplier = 1.4f;
+    public float HandbrakeSpeedScale = 0.55f;
 
     [DataField]
-    public float HandbrakeDriftMinSpeed = 2.5f;
+    public float HandbrakeDriftMinSpeed = 3.5f;
 
     [AutoNetworkedField]
     public bool Handbrake;
@@ -205,7 +210,7 @@ public sealed partial class VehicleRamContactsComponent : Component
     public TimeSpan SmashSlowUntil;
 
     [AutoNetworkedField]
-    public Dictionary<NetEntity, TimeSpan> MobHits = new();
+    public Dictionary<NetEntity, TimeSpan> Hits = new(); // LuaM: откатываем контакты и с мобами, и с препятствиями
 
     // Повторная проверка тупика должна откатываться вместе с позой водителя.
     [AutoNetworkedField]

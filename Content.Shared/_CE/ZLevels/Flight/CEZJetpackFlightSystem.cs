@@ -5,7 +5,9 @@
 
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
+using Content.Shared._CE.ZLevels.Flight.Components; // LuaM
 using Content.Shared.Movement.Components;
+using Robust.Shared.Timing; // LuaM
 
 namespace Content.Shared._CE.ZLevels.Flight;
 
@@ -20,6 +22,7 @@ public sealed partial class CEZJetpackFlightSystem : EntitySystem
     private const float SettleZone = 0.25f;
 
     [Dependency] private CESharedZLevelsSystem _zLevels = default!;
+    [Dependency] private IGameTiming _luamTiming = default!; // LuaM
     [Dependency] private Robust.Shared.Configuration.IConfigurationManager _luamCfg = default!; // LuaM
     private bool _luamEnabled; // LuaM
 
@@ -44,11 +47,7 @@ public sealed partial class CEZJetpackFlightSystem : EntitySystem
         if (!TryComp<CEZPhysicsComponent>(ent, out var zPhys))
             return;
 
-        ent.Comp.PriorVelocityRaiseEvent = zPhys.VelocityRaiseEvent;
-        zPhys.VelocityRaiseEvent = true;
-
-        _zLevels.UpdateGravityState((ent, zPhys));
-        _zLevels.WakeBody((ent, zPhys));
+        RefreshThrust((ent.Owner, zPhys)); // LuaM
     }
 
     private void OnJetpackStop(Entity<JetpackUserComponent> ent, ref ComponentShutdown args)
@@ -59,11 +58,45 @@ public sealed partial class CEZJetpackFlightSystem : EntitySystem
         if (!TryComp<CEZPhysicsComponent>(ent, out var zPhys))
             return;
 
-        zPhys.VelocityRaiseEvent = ent.Comp.PriorVelocityRaiseEvent;
-
-        // Force gravity update.
-        _zLevels.UpdateGravityState((ent, zPhys));
+        RefreshThrust((ent.Owner, zPhys)); // LuaM
     }
+
+    // LuaM-start
+    public bool HasThrust(EntityUid uid) =>
+        _luamEnabled && TryComp<JetpackUserComponent>(uid, out var user) && user.LifeStage < ComponentLifeStage.Stopping;
+
+    // Wings can start or stop while the pack is active. Restoring a saved flag
+    // would leave thrust off, or permanently enabled, after removing the pack.
+    public void RefreshThrust(Entity<CEZPhysicsComponent> body)
+    {
+        // While applying state the two flight components may be updated in either
+        // order. The server already supplied both thrust and gravity on the body.
+        if (_luamTiming.ApplyingState)
+            return;
+
+        var enabled = HasThrust(body.Owner) || TryComp<CEZFlyerComponent>(body, out var flyer) && flyer.Active;
+        if (body.Comp.VelocityRaiseEvent != enabled)
+        {
+            body.Comp.VelocityRaiseEvent = enabled;
+            DirtyField(body.Owner, body.Comp, nameof(CEZPhysicsComponent.VelocityRaiseEvent));
+        }
+
+        body.Comp.SleepTimer = 0f;
+        _zLevels.UpdateGravityState((body.Owner, body.Comp));
+    }
+
+    public void WakeForInput(EntityUid user)
+    {
+        if (!_luamEnabled || !HasComp<CEZMapComponent>(Transform(user).MapUid) ||
+            !TryComp<CEZPhysicsComponent>(user, out var body))
+            return;
+
+        // A pack starts slowly enough to satisfy the sleep thresholds for a few
+        // ticks. WakeBody alone does not reset the timer of an already active body.
+        body.SleepTimer = 0f;
+        _zLevels.WakeBody((user, body));
+    }
+    // LuaM-end
 
     private void OnGetGravity(Entity<JetpackUserComponent> ent, ref CECheckGravityEvent args)
     {

@@ -4,10 +4,22 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._WG.Planets;
 
+// LuaM-start
+public enum WGPlanetGenerationState : byte
+{
+    Ready,
+    Forming,
+    Failed,
+}
+// LuaM-end
+
 /// <summary>Describes a planet's z-map network, stored on the network entity.</summary>
 [RegisterComponent, UnsavedComponent]
 public sealed partial class WGPlanetNetworkComponent : Component
 {
+    // LuaM: unbounded and streamed worlds need no preload.
+    public WGPlanetGenerationState GenerationState = WGPlanetGenerationState.Ready;
+
     /// <summary>The sector body this network belongs to, or null for a standalone network built by hand.</summary>
     [DataField]
     public EntityUid? Planet;

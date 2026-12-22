@@ -4,7 +4,7 @@ using Content.Shared._Mono.Radar;
 
 namespace Content.Shared.Movement.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause] // LuaM
 public sealed partial class JetpackComponent : Component
 {
     [DataField, AutoNetworkedField]
@@ -16,17 +16,22 @@ public sealed partial class JetpackComponent : Component
     [ViewVariables(VVAccess.ReadWrite), DataField("verticalUsageMult")]
     public float UpwardsMultiplier = 5f; // 5x as expensive to go upwards; beware!!
 
+    // LuaM-start: the paid interval survives a brief suspension of thrust on a deck.
+    [AutoPausedField]
+    public TimeSpan NextGasUse;
+    // LuaM-end
+
     [DataField] public EntProtoId ToggleAction = "ActionToggleJetpack";
 
     [DataField, AutoNetworkedField] public EntityUid? ToggleActionEntity;
 
-    [ViewVariables(VVAccess.ReadWrite), DataField("acceleration")]
+    [ViewVariables(VVAccess.ReadWrite), DataField("acceleration"), AutoNetworkedField] // LuaM
     public float Acceleration = 1f;
 
     [ViewVariables(VVAccess.ReadWrite), DataField("friction")]
     public float Friction = 0.25f; // same as off-grid friction
 
-    [ViewVariables(VVAccess.ReadWrite), DataField("weightlessModifier")]
+    [ViewVariables(VVAccess.ReadWrite), DataField("weightlessModifier"), AutoNetworkedField] // LuaM
     public float WeightlessModifier = 1.2f;
 
     /// <summary>
@@ -38,7 +43,7 @@ public sealed partial class JetpackComponent : Component
     /// <summary>
     /// CEZ: Maximum heave velocity.
     /// </summary>
-    [DataField]
+    [DataField, AutoNetworkedField] // LuaM: MODsuit adds the jetpack at runtime.
     public float FlightMaxSpeed = 1f;
 
     /// <summary>

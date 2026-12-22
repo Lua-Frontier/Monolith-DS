@@ -56,6 +56,13 @@
     Silver: 500
     Gold: 1000
 
+# LuaM-start
+- type: latheRecipe
+  id: ModsuitModuleJetpackAtmospheric
+  parent: ModsuitModuleJetpackVoid
+  result: ModsuitModuleJetpackAtmospheric
+# LuaM-end
+
 - type: latheRecipe
   id: ModsuitModuleMagnetic
   result: ModsuitModuleMagnetic

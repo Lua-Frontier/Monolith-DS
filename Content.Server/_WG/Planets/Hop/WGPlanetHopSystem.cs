@@ -167,7 +167,6 @@ public sealed partial class WGPlanetHopSystem : EntitySystem
         hop.Target = FindSpot(hull.Owner, riders, targetMap, worldPos, angle);
 
         BeginWarmEffects(hull, hop);
-        MarkApproach(hull.Owner, hop, origin);
 
         _console.RefreshShuttleConsoles(hull.Owner);
         return true;

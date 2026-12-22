@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Shared._LuaM.Stacks; // LuaM
+using Content.Shared._LuaM.Vehicles; // LuaM
 using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -24,6 +25,7 @@ namespace Content.Shared.Stacks
         [Dependency] private IViewVariablesManager _vvm = default!;
         [Dependency] protected SharedAppearanceSystem Appearance = default!;
         [Dependency] protected SharedHandsSystem Hands = default!;
+        [Dependency] protected VehicleSeatsSystem Vehicles = default!; // LuaM
         [Dependency] protected SharedTransformSystem Xform = default!;
         [Dependency] private EntityLookupSystem _entityLookup = default!;
         [Dependency] private SharedPhysicsSystem _physics = default!;
@@ -63,7 +65,7 @@ namespace Content.Shared.Stacks
             if (args.Handled)
                 return;
 
-            if (!TryComp(args.Used, out StackComponent? recipientStack))
+            if (!TryComp(args.Used, out StackComponent? recipientStack) || !Vehicles.CanReachItem(args.User, uid)) // LuaM
                 return;
 
             var localRotation = Transform(args.Used).LocalRotation;

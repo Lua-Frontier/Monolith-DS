@@ -2,6 +2,7 @@ using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server._Mono.Radar;
 using Content.Shared._LuaM.Clothing.ModsuitModules; // LuaM
+using Content.Shared._LuaM.Movement; // LuaM
 using Content.Shared._CE.ZLevels.Core.Components; // LuaM
 using Content.Shared._WG.Planets.Jetpack; // WOLFGATE(Planets)
 using Content.Shared.Atmos.Components;
@@ -17,7 +18,6 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
     [Dependency] private GasTankSystem _gasTank = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private EntityManager _entityManager = default!;
-    [Dependency] private WGAtmosphericJetpackSystem _wgAtmosphericJetpack = default!; // WOLFGATE(Planets)
 
     public override void Initialize()
     {
@@ -47,8 +47,8 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
         // LuaM-end
 
         // WOLFGATE(Planets) START: an atmospheric pack burns welding fuel from a solution, not gas from a tank.
-        if (TryComp<WGAtmosphericJetpackComponent>(uid, out var wgAtmospheric))
-            return base.CanEnable(uid, user, component) && _wgAtmosphericJetpack.CanFly((uid, wgAtmospheric), user);
+        if (HasComp<WGAtmosphericJetpackComponent>(uid)) // LuaM
+            return base.CanEnable(uid, user, component); // LuaM
         // WOLFGATE END
 
         return base.CanEnable(uid, user, component) &&
@@ -82,14 +82,18 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        UpdateThrust(); // LuaM
+        // LuaM-start
+        var armedQuery = EntityQueryEnumerator<ArmedJetpackComponent>();
+        while (armedQuery.MoveNext(out var wearer, out var armed))
+            UpdateThrust(wearer, armed, prediction: false);
+        // LuaM-end
 
         var toDisable = new ValueList<(EntityUid Uid, JetpackComponent Component)>();
         var query = EntityQueryEnumerator<ActiveJetpackComponent, JetpackComponent>(); // LuaM
 
         while (query.MoveNext(out var uid, out var active, out var comp)) // LuaM
         {
-            if (_timing.CurTime < active.TargetTime)
+            if (_timing.CurTime < comp.NextGasUse || HasComp<WGAtmosphericJetpackComponent>(uid)) // LuaM: atmospheric packs only burn solution.
                 continue;
 
             // LuaM-start
@@ -102,7 +106,7 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
             // LuaM-end
 
             var gasTank = (tankUid, gasTankComp); // LuaM
-            active.TargetTime = _timing.CurTime + TimeSpan.FromSeconds(active.EffectCooldown);
+            comp.NextGasUse = _timing.CurTime + TimeSpan.FromSeconds(active.EffectCooldown); // LuaM
             // LuaM-start: the flag is only updated on z-level maps and may stay set after leaving one
             var climbing = comp.IsZMoving && HasComp<CEZMapComponent>(Transform(uid).MapUid);
             var moleUsage = climbing ? (comp.MoleUsage * comp.UpwardsMultiplier) : comp.MoleUsage;

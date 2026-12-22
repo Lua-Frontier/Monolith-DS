@@ -257,6 +257,7 @@ namespace Content.Server.Database
         IAsyncEnumerable<SharedAdminLog> GetAdminLogs(LogFilter? filter = null);
         IAsyncEnumerable<JsonDocument> GetAdminLogsJson(LogFilter? filter = null);
         Task<int> CountAdminLogs(int round);
+        Task<(Dictionary<Guid, string> Players, int Count)?> GetAdminLogRound(int id, CancellationToken cancel); // LuaM
 
         #endregion
 
@@ -492,43 +493,93 @@ namespace Content.Server.Database
             _db.Shutdown();
         }
 
+        // LuaM-start
+        // Reserve the order before Task.Run. Two split queries can otherwise both read the
+        // same old job list and insert different high priorities for the same profile.
+        private readonly PreferenceQueue _preferences = new();
+
+        internal sealed class PreferenceQueue
+        {
+            private readonly Dictionary<NetUserId, Task> _tails = new();
+
+            public Task Run(NetUserId user, Func<Task> command)
+            {
+                return Run(user, async () =>
+                {
+                    await command().ConfigureAwait(false);
+                    return true;
+                });
+            }
+
+            public async Task<T> Run<T>(NetUserId user, Func<Task<T>> command)
+            {
+                var done = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+                Task? previous;
+                lock (_tails)
+                {
+                    _tails.TryGetValue(user, out previous);
+                    _tails[user] = done.Task;
+                }
+
+                try
+                {
+                    if (previous != null)
+                        await previous.ConfigureAwait(false);
+
+                    return await command().ConfigureAwait(false);
+                }
+                finally
+                {
+                    // A failed operation still releases its successor. Only the caller observes its error.
+                    lock (_tails)
+                    {
+                        if (_tails[user] == done.Task)
+                            _tails.Remove(user);
+                    }
+
+                    done.SetResult();
+                }
+            }
+        }
+        // LuaM-end
+
         public Task<PlayerPreferences> InitPrefsAsync(
             NetUserId userId,
             ICharacterProfile defaultProfile,
             CancellationToken cancel)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.InitPrefsAsync(userId, defaultProfile));
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.InitPrefsAsync(userId, defaultProfile))); // LuaM
         }
 
         public Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index));
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index))); // LuaM
         }
 
         public Task SaveCharacterSlotAsync(NetUserId userId, ICharacterProfile? profile, int slot)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot));
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot))); // LuaM
         }
 
         public Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot));
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot))); // LuaM
         }
 
         public Task SaveAdminOOCColorAsync(NetUserId userId, Color color)
         {
             DbWriteOpsMetric.Inc();
-            return RunDbCommand(() => _db.SaveAdminOOCColorAsync(userId, color));
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.SaveAdminOOCColorAsync(userId, color))); // LuaM
         }
 
         public Task<PlayerPreferences?> GetPlayerPreferencesAsync(NetUserId userId, CancellationToken cancel)
         {
             DbReadOpsMetric.Inc();
-            return RunDbCommand(() => _db.GetPlayerPreferencesAsync(userId, cancel));
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.GetPlayerPreferencesAsync(userId, cancel))); // LuaM
         }
 
         public Task<long> GetMonoCoinsAsync(NetUserId userId, CancellationToken cancel = default)
@@ -825,6 +876,14 @@ namespace Content.Server.Database
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetAdminLogsJson(filter));
         }
+
+        // LuaM-start
+        public Task<(Dictionary<Guid, string> Players, int Count)?> GetAdminLogRound(int id, CancellationToken cancel)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetAdminLogRound(id, cancel));
+        }
+        // LuaM-end
 
         public Task<int> CountAdminLogs(int round)
         {

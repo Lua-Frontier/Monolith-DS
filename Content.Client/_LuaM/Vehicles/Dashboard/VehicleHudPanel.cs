@@ -94,7 +94,7 @@ public abstract class VehicleHudPanel : Control
     {
         base.KeyBindDown(args);
 
-        if (args.Function != EngineKeyFunctions.UIClick || args.RelativePosition.Y > HeaderHeight * UIScale)
+        if (args.Function != EngineKeyFunctions.UIClick || args.RelativePosition.Y > HeaderHeight) // LuaM
             return;
 
         _dragOffset = args.PointerLocation.Position / UIScale - Position;
@@ -105,12 +105,34 @@ public abstract class VehicleHudPanel : Control
     {
         base.KeyBindUp(args);
 
-        if (args.Function != EngineKeyFunctions.UIClick || _dragOffset == null)
+        // LuaM-start
+        if (args.Function == EngineKeyFunctions.UIClick)
+            EndDrag();
+    }
+
+    protected override void ControlFocusExited()
+    {
+        base.ControlFocusExited();
+        EndDrag();
+    }
+
+    protected override void VisibilityChanged(bool newVisible)
+    {
+        base.VisibilityChanged(newVisible);
+        // Скрытая при пересадке панель не получит KeyBindUp.
+        if (!newVisible)
+            EndDrag();
+    }
+
+    protected virtual void EndDrag()
+    {
+        if (_dragOffset == null)
             return;
 
         _dragOffset = null;
         Moved?.Invoke(Position);
     }
+    // LuaM-end
 
     protected override void MouseMove(GUIMouseMoveEventArgs args)
     {

@@ -25,8 +25,20 @@ public sealed partial class CEZLevelsSystem
 
     private void LuaMOnFallingDebrisSplit(ref PostGridSplitEvent args)
     {
-        if (HasComp<CEZGridFallerComponent>(args.OldGrid))
-            EnsureComp<LuaMFallingGridFragmentComponent>(args.Grid);
+        if (!TryComp<CEZGridFallerComponent>(args.OldGrid, out var source))
+            return;
+
+        EnsureComp<LuaMFallingGridFragmentComponent>(args.Grid);
+        if (!HasComp<CEZTransitMapComponent>(Transform(args.OldGrid).MapUid)
+            || !ZPhysicsQuery.TryComp(args.OldGrid, out var position)
+            || !TryComp<CEZGridFallerComponent>(args.Grid, out var fragment))
+            return;
+
+        // A fragment may be the only grid left to drive this transit map.
+        fragment.GravityTime = source.GravityTime;
+        fragment.Velocity = source.Velocity;
+        SetZPosition(args.Grid, position.LocalPosition);
+        SetZVelocity(args.Grid, -source.Velocity);
     }
 
     private bool LuaMTryBreakFallingDebris(EntityUid uid, EntityUid destination)
@@ -37,19 +49,28 @@ public sealed partial class CEZLevelsSystem
             || !HasGroundUnderFootprint((uid, grid), destination))
             return false;
 
-        var children = Transform(uid).ChildEnumerator;
-        while (children.MoveNext(out var child))
-        {
-            if (HasComp<Content.Shared.Mobs.Components.MobStateComponent>(child))
-                return false;
-        }
-
         var count = 0;
         var tiles = _map.GetAllTiles(uid, grid);
         while (tiles.MoveNext(out _))
         {
             if (++count > 4)
                 return false;
+        }
+
+        // Deleting the fragment also deletes occupants nested in containers.
+        var pending = new Stack<EntityUid>();
+        pending.Push(uid);
+        while (pending.TryPop(out var parent))
+        {
+            var children = Transform(parent).ChildEnumerator;
+            while (children.MoveNext(out var child))
+            {
+                if (HasComp<Content.Shared.Mobs.Components.MobStateComponent>(child))
+                    return false;
+
+                if (Transform(child).ChildCount > 0)
+                    pending.Push(child);
+            }
         }
 
         var hit = new HashSet<EntityUid>();
@@ -186,7 +207,7 @@ public sealed partial class CEZLevelsSystem
                 continue;
 
             if (transit.PrimaryGrid is not { } primary ||
-                TerminatingOrDeleted(primary) ||
+                !LuaMIsTransitGrid(primary, transitUid) || // LuaM
                 !TryComp<MapGridComponent>(primary, out var primaryGrid))
             {
                 continue;
@@ -226,7 +247,7 @@ public sealed partial class CEZLevelsSystem
                 continue;
 
             if (transit.PrimaryGrid is not { } primary ||
-                TerminatingOrDeleted(primary) ||
+                !LuaMIsTransitGrid(primary, uid) || // LuaM
                 !ZPhysicsQuery.TryComp(primary, out var zPhys))
             {
                 continue;
@@ -454,13 +475,22 @@ public sealed partial class CEZLevelsSystem
             // WOLFGATE END
         }
 
-        foreach (var member in transitSet)
+        // LuaM-start: the same hulls that share altitude must inherit the motion,
+        // even after undocking. Keep detached hulls out of the pooled lift calculation.
+        foreach (var layer in convoy)
         {
-            SetZVelocity(member, -faller.Velocity);
+            var children = Transform(layer).ChildEnumerator;
+            while (children.MoveNext(out var member))
+            {
+                if (!TryComp<CEZGridFallerComponent>(member, out var memberFaller))
+                    continue;
 
-            if (member != grid.Owner && TryComp<CEZGridFallerComponent>(member, out var memberFaller))
+                SetZVelocity(member, -faller.Velocity);
                 memberFaller.Velocity = faller.Velocity;
+                memberFaller.GravityTime = faller.GravityTime;
+            }
         }
+        // LuaM-end
 
         var altitude = lowerZ.Depth + progress - faller.Velocity * frameTime;
         if (!SetTransitAltitude(grid, altitude))

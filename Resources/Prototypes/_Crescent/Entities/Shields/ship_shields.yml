@@ -3,5 +3,9 @@
   name: ship shield
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start: the field belongs to its hull even over an empty centre tile.
+  - type: Transform
+    gridTraversal: false
+  # LuaM-end
   - type: ShipShield
   - type: ShipShieldVisuals

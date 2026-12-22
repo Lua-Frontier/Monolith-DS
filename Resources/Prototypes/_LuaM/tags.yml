@@ -36,6 +36,9 @@
   id: Fence
 
 - type: Tag
+  id: FittedBra # LuaM
+
+- type: Tag
   id: GrenadeLauncher
 
 - type: Tag
@@ -255,3 +258,8 @@
 
 - type: Tag
   id: ResinJelly
+
+# LuaM-start
+- type: Tag
+  id: WebCocoon
+# LuaM-end

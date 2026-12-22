@@ -1,3 +1,4 @@
+using Content.Server._WG.Liquids; // LuaM
 using Content.Server.DoAfter;
 using Content.Server.Popups;
 using Content.Shared.Chemistry.EntitySystems;
@@ -24,6 +25,7 @@ namespace Content.Server.Fluids.EntitySystems;
 public sealed partial class DrainSystem : SharedDrainSystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private WGFloodSystem _flood = default!; // LuaM
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
     [Dependency] private SharedAmbientSoundSystem _ambientSoundSystem = default!;
     [Dependency] private SharedAudioSystem _audioSystem = default!;
@@ -172,6 +174,18 @@ public sealed partial class DrainSystem : SharedDrainSystem
 
             if (drain.AutoDrain)
             {
+                // LuaM-start
+                /* LuaCorp - Flooded compartments - Adapted from Wolfgate #1207.
+                This code is licensed under AGPLv3. See AGPLv3.txt */
+                if (_flood.DrawUnder(uid, FixedPoint2.Min(FixedPoint2.New(amount), drainSolution.AvailableVolume)) is { } sample)
+                {
+                    _solutionContainerSystem.ForceAddSolution(drain.Solution.Value, sample);
+                    _ambientSoundSystem.SetAmbience(uid, true);
+                    continue;
+                }
+                // Конец изменённого кода
+                // LuaM-end
+
                 _puddles.Clear();
                 _lookup.GetEntitiesInRange(Transform(uid).Coordinates, drain.Range, _puddles);
 

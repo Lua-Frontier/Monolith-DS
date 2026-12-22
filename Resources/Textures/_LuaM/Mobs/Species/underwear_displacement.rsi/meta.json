@@ -1,0 +1,82 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Underwear displacement by c_quarian (discord). Bottom maps adapted from Hydrakin by Zethine / @synthetic_086 (discord) and Harpy by Null.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "load": {
+        "srgb": false
+    },
+    "states": [
+        {
+            "name": "vox-socks",
+            "directions": 4
+        },
+        {
+            "name": "hydrakin-socks",
+            "directions": 4
+        },
+        {
+            "name": "harpy-socks",
+            "directions": 4
+        },
+        {
+            "name": "hydrakin-bottom",
+            "directions": 4
+        },
+        {
+            "name": "harpy-bottom",
+            "directions": 4
+        },
+        {
+            "name": "ariral-top",
+            "directions": 4
+        },
+        {
+            "name": "demon-bra",
+            "directions": 4
+        },
+        {
+            "name": "hydrakin-bra",
+            "directions": 4
+        },
+        {
+            "name": "arachnid-bra",
+            "directions": 4
+        },
+        {
+            "name": "ipc-bra",
+            "directions": 4
+        },
+        {
+            "name": "avali-bra",
+            "directions": 4
+        },
+        {
+            "name": "resomi-bra",
+            "directions": 4
+        },
+        {
+            "name": "vox-bra",
+            "directions": 4
+        },
+        {
+            "name": "diona-bra",
+            "directions": 4
+        },
+        {
+            "name": "slime-bra",
+            "directions": 4
+        },
+        {
+            "name": "narrow-bra",
+            "directions": 4
+        },
+        {
+            "name": "scaled-bra",
+            "directions": 4
+        }
+    ]
+}

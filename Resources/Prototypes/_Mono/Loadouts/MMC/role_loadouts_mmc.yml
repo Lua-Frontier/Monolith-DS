@@ -28,6 +28,10 @@
   - MieyoSidearm
   - MieyoSidearmAmmo
   - MMCProducts
+  - MMCWatches # LuaM
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 - type: roleLoadout
   id: JobMMCSecurity
@@ -62,6 +66,10 @@
   - MieyoSidearm
   - MieyoSidearmAmmo
   - MMCProductsCorpSec
+  - MMCWatches # LuaM
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 - type: roleLoadout
   id: JobMMCLiason
@@ -93,3 +101,7 @@
   - MieyoSidearm
   - MieyoSidearmAmmo
   - MMCProductsCorpSec
+  - MMCWatches # LuaM
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM

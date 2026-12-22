@@ -373,7 +373,15 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         visible &= humanoid.BaseLayers.TryGetValue(markingPrototype.BodyPart, out var setting)
            && setting.AllowsMarkings;
 
-        humanoid.MarkingsDisplacement.TryGetValue(markingPrototype.BodyPart, out var displacement); // LuaM
+        // LuaM-start
+        humanoid.MarkingsDisplacement.TryGetValue(markingPrototype.BodyPart, out var displacement);
+        if (humanoid.Sex == Sex.Female &&
+            humanoid.FemaleMarkingsDisplacement is { } femaleMaps &&
+            femaleMaps.TryGetValue(markingPrototype.BodyPart, out var femaleMap))
+        {
+            displacement = femaleMap;
+        }
+        // LuaM-end
         var displacementLayers = 0; // LuaM
 
         for (var j = 0; j < markingPrototype.Sprites.Count; j++)

@@ -18,9 +18,11 @@ highp float washNoise(highp vec2 p)
 highp vec4 injuryMask(highp vec2 p, highp vec2 pixel, highp float level)
 {
     highp vec2 q = p * p;
-    highp float radius = q.x + q.y - 0.54 * q.x * q.y;
+    // Light injuries hug the frame. Round the inner edge as the wash spreads inward.
+    highp float spread = level * (1.5 - 0.5 * level);
+    highp float radius = q.x + q.y - mix(1.0, 0.54, spread) * q.x * q.y;
     highp float beat = pulse * level;
-    highp float start = 0.79 - 0.49 * level - 0.028 * beat;
+    highp float start = mix(1.055, 0.23, spread) - 0.028 * beat;
     if (radius < start - 0.12)
         return vec4(0.0);
 
@@ -28,8 +30,8 @@ highp vec4 injuryMask(highp vec2 p, highp vec2 pixel, highp float level)
     highp float cloud = washNoise(p * vec2(4.5, 3.2));
     highp float fleck = washNoise(p * vec2(18.0, 12.0));
     highp float warp = (cloud - 0.5) * 0.15 + (fleck - 0.5) * 0.055;
-    highp float d = radius + warp;
-    highp float veil = smoothstep(start, 1.18, d);
+    highp float d = radius + warp * mix(0.25, 1.0, spread);
+    highp float veil = smoothstep(start, mix(1.07, 1.18, spread), d);
     highp float corners = smoothstep(0.87, 1.53, radius);
     highp float ridge = veil * (1.0 - veil) * 4.0;
     highp float pitch = max(4.5, 0.0065 / SCREEN_PIXEL_SIZE.y);

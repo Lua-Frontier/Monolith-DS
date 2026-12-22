@@ -7,7 +7,7 @@ namespace Content.Shared._CE.ZLevels.Core.EntitySystems;
 
 public abstract partial class CESharedZLevelsSystem
 {
-    public static int MaxZLevelsBelowRendering = 10;
+    public int MaxZLevelsBelowRendering { get; private set; } // LuaM
     public static float ZLevelOffset = 0.7f; // LuaM: the client sets it from luam.zlevel_offset
 
     /// <summary>
@@ -16,13 +16,15 @@ public abstract partial class CESharedZLevelsSystem
     /// </summary>
     public const float ZLevelViewShrink = 1f; // MONO - TEMP AKA PERMANENT BECAUSE WE DONT HAVE TALL WALLS...
 
-    public const float ZGravityForce = 9.8f;
-    private const float ZVelocityLimit = 20.0f;
+    // LuaM-start
+    public float ZGravityForce { get; private set; }
+    private float ZVelocityLimit { get; set; }
 
     /// <summary>
     /// The minimum speed required to trigger LandEvent events.
     /// </summary>
-    private const float ImpactVelocityLimit = 3.5f;
+    private float ImpactVelocityLimit { get; set; }
+    // LuaM-end
 
     /// <summary>
     /// Distance to ground above which an entity is considered airborne (synced to BodyStatus.InAir).

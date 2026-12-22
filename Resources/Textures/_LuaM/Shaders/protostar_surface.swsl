@@ -16,6 +16,7 @@ uniform highp float rotationAngle;
 uniform highp vec2 viewportMin;
 uniform highp vec2 viewportSize;
 uniform highp vec2 parallaxCenter;
+uniform highp vec2 fovOrigin; // LuaM
 uniform highp float parallaxFactor;
 uniform highp float solarRadiusFactor;
 #include "/Textures/_LuaM/Shaders/proteus_palette.swsl"
@@ -117,7 +118,7 @@ highp vec3 proteusPlasma(highp vec2 p, highp vec2 local, highp float r, highp fl
 void fragment() {
     highp vec2 worldPos = viewportMin + UV * viewportSize;
     if (useFov) {
-        if (doesOcclude(worldPos - parallaxCenter, fovDepth, 0.25, 0.0)) {
+        if (doesOcclude(worldPos - fovOrigin, fovDepth, 0.25, 0.0)) {
             discard;
         }
     }

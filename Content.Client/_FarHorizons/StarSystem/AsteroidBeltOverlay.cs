@@ -71,7 +71,10 @@ public sealed class AsteroidBeltOverlay : Overlay
             _entMan.TryGetComponent<MapComponent>(args.MapUid, out var map) && map.LightingEnabled;
         _shaderInstance.SetParameter("useFov", useFov);
         if (useFov)
+        {
+            _shaderInstance.SetParameter("fovOrigin", view.FovOrigin);
             _shaderInstance.SetParameter("fovDepth", args.Viewport.FovRenderTarget.Texture);
+        }
         // LuaM-end
         handle.UseShader(_shaderInstance);
         handle.DrawRect(viewportBounds, Color.White);

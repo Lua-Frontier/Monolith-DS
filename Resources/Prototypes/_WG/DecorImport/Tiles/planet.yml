@@ -248,6 +248,7 @@
 
 - type: tile
   id: PolarisFloorOutdoorsMud
+  vehicleSpeedFactor: 0.9 # LuaM
   name: tiles-wg-polaris-floor-outdoors-mud
   sprite: /Textures/_WG/DecorImport/Tiles/polaris/outdoors_mud.png
   baseTurf: Plating

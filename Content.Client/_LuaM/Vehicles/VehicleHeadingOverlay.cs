@@ -51,6 +51,11 @@ public sealed class VehicleHeadingOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var (pos, rot) = _transform.GetWorldPositionRotation(_vehicle);
+        // LuaM-start
+        if (_player.LocalEntity is { } driver &&
+            _entMan.TryGetComponent(driver, out VehicleStartHeadingComponent? start))
+            rot += Angle.FromDegrees(start.OffsetDegrees);
+        // LuaM-end
         var forward = rot.ToWorldVec();
         var side = new Vector2(-forward.Y, forward.X);
 

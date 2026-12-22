@@ -72,12 +72,16 @@
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-    - map: [ "jumpsuit" ]
-    - map: [ "balaclava" ]
+    - map: [ "underwearb" ] # LuaM
+    - map: [ "underweart" ] # LuaM
     - map: [ "enum.HumanoidVisualLayers.LFoot" ]
     - map: [ "enum.HumanoidVisualLayers.RFoot" ]
+    - map: [ "socks" ] # LuaM
+    - map: [ "jumpsuit" ]
+    - map: [ "balaclava" ]
     - map: [ "enum.HumanoidVisualLayers.LHand" ]
     - map: [ "enum.HumanoidVisualLayers.RHand" ]
+    - map: [ "finger" ] # LuaM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "id" ] # Mono - move from between belt and back
@@ -86,9 +90,9 @@
     - map: [ "eyes" ]
     - map: [ "belt" ]
     - map: [ "back" ]
+    - map: [ "necklace" ] # LuaM
+    - map: [ "bodycam" ] # LuaM
     - map: [ "neck" ]
-    - map: [ "neck2" ]
-    - map: [ "neck3" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "mask" ]
     - map: [ "enum.HumanoidVisualLayers.Hair" ]
@@ -96,6 +100,8 @@
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "suitstorage" ] # This is not in the default order
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
+    - map: [ "watches" ] # LuaM
+    - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
@@ -121,6 +127,18 @@
   - type: Inventory
     speciesId: vox
     displacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: vox-bra
+      socks:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: vox-socks
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -190,6 +208,18 @@
   - type: Inventory
     speciesId: vox
     displacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: vox-bra
+      socks:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: vox-socks
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:

@@ -7,4 +7,5 @@
   id: NFScience
   recipes:
       - JetpackVoid # Frontier
+      - WGJetpackAtmospheric # LuaM
       - ClothingShoesBootsMagAdv # Frontier

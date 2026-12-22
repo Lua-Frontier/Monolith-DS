@@ -17,7 +17,6 @@ public sealed partial class WGOrbitEntrySystem
     [Dependency] private CEZLevelsSystem _zLevels = default!;
     [Dependency] private WGFlightSystem _flight = default!;
     [Dependency] private WGPlanetBoundsSystem _bounds = default!;
-    [Dependency] private WGPlanetPreloadSystem _preload = default!;
 
     // The readout shows two decimals.
     private const float LiftRatioEpsilon = 0.01f;
@@ -136,7 +135,7 @@ public sealed partial class WGOrbitEntrySystem
         if (!TryComp<WGOrbitLayerComponent>(orbitMap, out var orbit)
             || !TryGetEntity(orbit.Network, out var network)
             || !TryComp<WGPlanetNetworkComponent>(network, out var comp)
-            || !_preload.IsPreloading(comp.GroundMap))
+            || comp.GenerationState == WGPlanetGenerationState.Ready) // LuaM: failed networks are closed until deletion.
             return false;
 
         planet = comp.Planet is { } body && !TerminatingOrDeleted(body) ? Name(body) : Name(comp.GroundMap);

@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
+using System.Threading; // LuaM
 using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
 using Content.Shared.Database;
@@ -13,6 +14,28 @@ namespace Content.IntegrationTests.Tests.Administration.Logs;
 [TestOf(typeof(AdminLogSystem))]
 public sealed class QueryTests
 {
+    // LuaM-start
+    [Test]
+    public async Task MissingAndCancelledRoundQueriesDoNotBlockTheNextRequest()
+    {
+        await using var pair = await PoolManager.GetServerClient(AddTests.LogTestSettings);
+        var server = pair.Server;
+        var logs = server.ResolveDependency<IAdminLogManager>();
+        var id = server.ResolveDependency<IEntitySystemManager>().GetEntitySystem<GameTicker>().RoundId;
+
+        Assert.That(await logs.GetAdminLogRound(int.MaxValue, default), Is.Null);
+        var cancelled = new CancellationToken(canceled: true);
+        Assert.CatchAsync<OperationCanceledException>(async () => await logs.GetAdminLogRound(id, cancelled));
+
+        var result = await logs.GetAdminLogRound(id, default)
+            ?? throw new AssertionException($"Missing current round {id}.");
+        var round = await logs.Round(id);
+        Assert.That(result.Players.Keys, Is.EquivalentTo(round.Players.Select(p => p.UserId)));
+        Assert.That(result.Count, Is.EqualTo(await logs.CountLogs(id)));
+        await pair.CleanReturnAsync();
+    }
+    // LuaM-end
+
     [Test]
     public async Task QuerySingleLog()
     {

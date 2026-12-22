@@ -72,6 +72,13 @@ public sealed partial class WGPlanetWrecks
     [DataField]
     public int? EdgeMargin;
 
+    // LuaM-start: additional margins measured from the entire hull, not its centre.
+    [DataField] public int HullAttempts = 1;
+    [DataField] public int CityClearance;
+    [DataField] public int RoadClearance;
+    [DataField] public int SiteClearance;
+    // LuaM-end
+
     /// <summary>Which shipyard sizes crash; large ships don't fit between the sites.</summary>
     [DataField]
     public List<VesselSize> Sizes = new() { VesselSize.Small, VesselSize.Medium };

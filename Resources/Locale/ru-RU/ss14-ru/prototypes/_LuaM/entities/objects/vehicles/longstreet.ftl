@@ -1,0 +1,14 @@
+﻿ent-LuaMVehicleTankYutani = ховертанк M34A2 «Лонгстрит» Ютани
+    .desc = Тяжёлый пятиместный танк для боя на планете и в космосе. Эти парни взяли обычный танк и приварили к нему 4 ховер движка...
+ent-LuaMVehicleTankYutaniOneMan = { ent-LuaMVehicleTankYutani }
+    .suffix = Одноручный
+    .desc = { ent-LuaMVehicleTankYutani.desc }
+ent-LuaMYutaniTurret = башня M34A2 "Лонгстрит"
+    .desc = Полноповоротная башня ховертанка M34A2 с увеличенной боеукладкой.
+ent-LuaMYutaniCannon = танковая пушка M34A2 "Лонгстрит"
+    .desc = Принимает по 24 фугасных, флешеттных и кумулятивных снаряда.
+ent-ActionLuaMVehicleShield = Переключить щит танка
+    .desc = Включает или выключает защитное поле танка на 600 единиц. Работает при запущенном двигателе.
+luam-vehicle-shield-engine-off = Для включения щита заведите двигатель.
+ent-ActionLuaMVehicleRadar = Сканер массы
+    .desc = Открывает или закрывает бортовой сканер массы.

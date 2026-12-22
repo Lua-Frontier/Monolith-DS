@@ -19,6 +19,7 @@ public sealed partial class WeatherSystem : SharedWeatherSystem
 {
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private AudioSystem _audio = default!;
+    [Dependency] private Content.Client._LuaM.Audio.SpatialAudioSystem _spatial = default!; // LuaM
     [Dependency] private MapSystem _mapSystem = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
 
@@ -122,7 +123,7 @@ public sealed partial class WeatherSystem : SharedWeatherSystem
         var alpha = GetPercent(weather, uid);
         alpha *= SharedAudioSystem.VolumeToGain(weatherProto.Sound.Params.Volume);
         _audio.SetGain(weather.Stream, alpha, comp);
-        comp.Occlusion = occlusion;
+        comp.Occlusion = MathF.Max(occlusion, _spatial.CabinOcclusion); // LuaM
     }
 
     protected override bool SetState(EntityUid uid, WeatherState state, WeatherComponent comp, WeatherData weather, WeatherPrototype weatherProto)

@@ -1,0 +1,13 @@
+- files:
+  - sport_idle.ogg
+  license: "CC-BY-4.0"
+  copyright: "Chrysler Start and Idle (Exhaust perspective) by lonemonk, 2014. Trimmed, filtered, pitch-adjusted, mixed with synthesized engine harmonics and looped for Monolith-DS."
+  source: "https://freesound.org/people/lonemonk/sounds/240671/"
+
+- files:
+  - sport_slow.ogg
+  - sport_med.ogg
+  - sport_fast.ogg
+  license: "CC0-1.0"
+  copyright: "v8 engine rev.wav by overmedium, 2022. Spectral envelope used to shape exhaust noise, mixed with synthesized V8 firing harmonics and looped for Monolith-DS."
+  source: "https://freesound.org/people/overmedium/sounds/651534/"

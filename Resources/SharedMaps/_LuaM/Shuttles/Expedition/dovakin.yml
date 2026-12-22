@@ -3299,6 +3299,10 @@ entities:
           - 483
           showEnts: False
           occludes: True
+    # LuaM-start
+    missingComponents:
+    - StorageFill
+    # LuaM-end
 - proto: DrinkColaCan
   entities:
   - uid: 478

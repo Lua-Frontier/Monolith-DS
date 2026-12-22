@@ -296,6 +296,38 @@ public sealed partial class PullController : VirtualController
             var diff = movingPosition - ownerPosition;
             var diffLength = diff.Length();
 
+            // LuaM-start
+            // Ctrl+ПКМ задаёт точку рядом с игроком. Не разгоняем тяжёлый груз обычным рывком.
+            if (pullable.MoveToSpeed > 0f)
+            {
+                if (diffLength <= MaximumSettleDistance || !_actionBlockerSystem.CanMove(puller))
+                {
+                    RemCompDeferred<PullMovingComponent>(pullableEnt);
+                    continue;
+                }
+
+                var desired = diff * (pullable.MoveToSpeed / diffLength);
+                var change = (desired - physics.LinearVelocity) * physics.Mass;
+                if (_gravity.IsWeightless(puller) && _physicsQuery.TryComp(puller, out var actor))
+                {
+                    // Тянем относительно игрока, сохраняя общий дрейф и ограничивая отдачу.
+                    var relative = PhysicsSystem.GetMapLinearVelocity(pullableEnt, physics, pullableXform)
+                        - PhysicsSystem.GetMapLinearVelocity(puller, actor, pullerXform.Comp);
+                    var delta = desired - relative;
+                    var invMass = physics.InvMass + actor.InvMass;
+                    if (invMass <= 0f)
+                        continue;
+
+                    if (delta.LengthSquared() > pullable.MoveToSpeed * pullable.MoveToSpeed)
+                        delta = Vector2.Normalize(delta) * pullable.MoveToSpeed;
+                    change = delta / invMass;
+                    PhysicsSystem.ApplyLinearImpulse(puller, -change, body: actor);
+                }
+                PhysicsSystem.ApplyLinearImpulse(pullableEnt, change, body: physics);
+                continue;
+            }
+            // LuaM-end
+
             if (diffLength < MaximumSettleDistance && physics.LinearVelocity.Length() < MaximumSettleVelocity)
             {
                 PhysicsSystem.SetLinearVelocity(pullableEnt, Vector2.Zero, body: physics);

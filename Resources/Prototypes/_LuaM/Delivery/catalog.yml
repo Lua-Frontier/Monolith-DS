@@ -11,6 +11,7 @@
     DrinkLuaMKvassBottle: 1000
     DrinkBeerCervezaCristalFull: 2000
   exclude:
+  - BoomboxMusicChipForgotten # LuaM: only available from the punk vendor
   - BoxAgrichem
   - WeaponSubMachineGunAK220
   - ResearchAndDevelopmentServerMerc

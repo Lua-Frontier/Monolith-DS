@@ -127,6 +127,14 @@
         Asphyxiation: -1.0
     maxSaturation: 15
   - type: Inventory
+    # LuaM-start
+    displacements:
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: slime-bra
+    # LuaM-end
     femaleDisplacements:
       jumpsuit:
         sizeMaps:
@@ -142,6 +150,14 @@
   - type: HumanoidAppearance
     species: SlimePerson
   - type: Inventory
+    # LuaM-start
+    displacements:
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: slime-bra
+    # LuaM-end
     femaleDisplacements:
       jumpsuit:
         sizeMaps:

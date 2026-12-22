@@ -80,6 +80,13 @@
     speciesId: reptilian
     # WWDP-Edit-Start
     femaleDisplacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: scaled-bra
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -96,6 +103,13 @@
             sprite: _LuaM/Mobs/Species/Reptilian/displacement.rsi
             state: outerClothing
     displacements:
+      # LuaM-start
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: digitigrade
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -182,6 +196,13 @@
     speciesId: reptilian
     # WWDP-Edit-Start
     femaleDisplacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: scaled-bra
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -198,6 +219,13 @@
             sprite: _LuaM/Mobs/Species/Reptilian/displacement.rsi
             state: outerClothing
     displacements:
+      # LuaM-start
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: digitigrade
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:

@@ -1,4 +1,3 @@
-using Content.Server._Crescent.ShipShields.Components;
 using Content.Shared._Crescent.ShipShields;
 using Content.Server.Construction; // LuaM
 using Content.Server.Power.Components;
@@ -26,7 +25,7 @@ public partial class ShipShieldsSystem
     {
         SubscribeLocalEvent<ShipShieldEmitterComponent, ShieldDeflectedEvent>(OnShieldDeflected);
         SubscribeLocalEvent<ShipShieldEmitterComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<ShipShieldEmitterComponent, ComponentRemove>(OnRemoved);
+        // LuaM: ComponentShutdown already drops the field owned by this emitter.
         SubscribeLocalEvent<ShipShieldEmitterComponent, GetConstructionToolUseDurationEvent>(OnShieldDeconstruction); // LuaM
     }
 
@@ -38,14 +37,6 @@ public partial class ShipShieldsSystem
             args.Duration = TimeSpan.FromSeconds(60);
     }
     // LuaM-end
-
-    private void OnRemoved(Entity<ShipShieldEmitterComponent> owner, ref ComponentRemove remove)
-    {
-        var parent = Transform(owner.Owner).GridUid;
-        if (parent is null)
-            return;
-        UnshieldEntity(parent.Value, null);
-    }
 
     private void OnShieldDeflected(EntityUid uid, ShipShieldEmitterComponent component, ShieldDeflectedEvent args)
     {
@@ -72,7 +63,7 @@ public partial class ShipShieldsSystem
             return;
 
         args.PushMarkup(Loc.GetString("shield-emitter-examine", ("basedraw", component.BaseDraw), ("additional", CalculateLoadDamage(component))));
-        if (HasComp<ShipShieldDisabledGridComponent>(Transform(uid).GridUid))
+        if (Transform(uid).GridUid is { } grid && ShieldForbidden(grid)) // LuaM
             args.PushMarkup(Loc.GetString("shield-emitter-examine-invalid-grid"));
     }
 

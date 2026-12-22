@@ -41,6 +41,7 @@ public sealed partial class WGPlanetHopSystem
 
         var grid = Comp<MapGridComponent>(hull);
         var oldMatrix = _transform.GetWorldMatrix(xform);
+        MarkApproach(hull, hop, grid.LocalAABB.Center); // LuaM: sample the sector pose after warm-up.
 
         _transform.SetCoordinates(hull, new EntityCoordinates(holdMap, -grid.LocalAABB.Center));
         _transform.SetWorldRotation(hull, Angle.Zero);

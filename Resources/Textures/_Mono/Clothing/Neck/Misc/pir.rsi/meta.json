@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC0-1.0",
-    "copyright": "Original Sprite by MothSupremacy. Sprites redon and adjusted by @Kiterny",
+    "copyright": "Original Sprite by MothSupremacy. Sprites redon and adjusted by @Kiterny. Body camera redesign by c_quarian (discord).",
     "size": {
         "x": 32,
         "y": 32
@@ -15,6 +15,9 @@
         },
         {
             "name": "tsfbox"
+        },
+        {
+            "name": "neutral"
         }
     ]
 }

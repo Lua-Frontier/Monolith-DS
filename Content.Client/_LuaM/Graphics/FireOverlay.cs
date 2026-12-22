@@ -1,5 +1,7 @@
 using System.Numerics;
 using Content.Client.Atmos.Components;
+using Content.Shared._LuaM.CCVar;
+using Robust.Shared.Configuration;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
@@ -11,14 +13,24 @@ using Robust.Shared.Timing;
 
 namespace Content.Client._LuaM.Graphics;
 
-// -- Живой огонь вместо текстуры fire.rsi: горящий тайл целиком светится пламенем, свечение мягко выходит за край тайла.
+internal readonly record struct FireEffects(bool Gas, bool Puddles)
+{
+    internal const byte Puddle = 1; // HotspotType.Puddle on the server.
+
+    public static FireEffects Read(IConfigurationManager cfg) =>
+        new(cfg.GetCVar(LuaMCVars.ShaderFire), cfg.GetCVar(LuaMCVars.PuddleFlames));
+
+    public bool UsesShader(byte type) => type == Puddle ? Puddles : Gas;
+}
+
+// -- Pixel flames and a low glow for both gas fires and burning liquids.
 // -- Шум считается в координатах грида, поэтому соседние тайлы сливаются в один пожар и узор не ползёт вместе с кораблём
 public sealed partial class FireOverlay : Overlay
 {
     private const int MaxTiles = 4096;
     private const float TimePeriod = 600f;
     private const float CoolKelvin = 500f;
-    private const float HotKelvin = 3500f;
+    private const float HotKelvin = ThermalByte.TempMaximum;
     // -- Насколько свечение выходит за край тайла, в долях тайла. Должно совпадать с Spread в fire.swsl
     private const float Spread = 0.3f;
     // -- Тайл загорается вспышкой: яркость за IgniteSeconds доходит до пика с запасом FlareBoost и оседает,
@@ -31,6 +43,7 @@ public sealed partial class FireOverlay : Overlay
     // -- Учёт тайлов ведётся с этим запасом вокруг вида: въехавший в кадр тайл уже знаком и не вспыхивает заново
     private const float TrackMargin = 16f;
     private static readonly ProtoId<ShaderPrototype> FireShader = "LuaMFire";
+    private static readonly ProtoId<ShaderPrototype> PuddleShader = "LuaMPuddleFire";
 
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IEntityManager _entities = default!;
@@ -40,6 +53,8 @@ public sealed partial class FireOverlay : Overlay
     private readonly SharedTransformSystem _transforms;
     private readonly SharedMapSystem _maps;
     private readonly ShaderInstance _fire;
+    private readonly ShaderInstance _puddle;
+    internal FireEffects Effects { get; set; }
     private readonly Dictionary<EntityUid, GridFire> _fires = new();
     private readonly List<EntityUid> _staleGrids = new();
     private readonly List<Vector2i> _outTiles = new();
@@ -54,6 +69,7 @@ public sealed partial class FireOverlay : Overlay
         _transforms = _entities.System<SharedTransformSystem>();
         _maps = _entities.System<SharedMapSystem>();
         _fire = _prototypes.Index(FireShader).InstanceUnique();
+        _puddle = _prototypes.Index(PuddleShader).InstanceUnique();
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
@@ -74,8 +90,12 @@ public sealed partial class FireOverlay : Overlay
 
         var world = args.WorldHandle;
         var drawn = 0;
-        _fire.SetParameter("time", (float) (now % TimePeriod));
-        world.UseShader(_fire);
+        var time = (float) (now % TimePeriod);
+        if (Effects.Gas)
+            _fire.SetParameter("time", time);
+        if (Effects.Puddles)
+            _puddle.SetParameter("time", time);
+        ShaderInstance? active = null;
         foreach (var grid in _grids)
         {
             if (!_entities.TryGetComponent(grid.Owner, out GasTileOverlayComponent? gas))
@@ -110,6 +130,13 @@ public sealed partial class FireOverlay : Overlay
                     if (!tracked.Contains(((Vector2) tile + new Vector2(0.5f)) * tileSize))
                         continue;
 
+                    if (!Effects.UsesShader(data.FireType))
+                    {
+                        // This tile is drawn by the RSI overlay, including a change of fuel mid-fire.
+                        fires.Tiles.Remove(tile);
+                        continue;
+                    }
+
                     if (!fires.Tiles.TryGetValue(tile, out var fire))
                     {
                         fire = new FireTile { Ignited = now, Out = -1, Flare = true };
@@ -128,6 +155,7 @@ public sealed partial class FireOverlay : Overlay
                     fire.Frame = _frame;
                     fire.Strength = 0.55f + 0.15f * data.FireState;
                     fire.Heat = Heat(data);
+                    fire.Type = data.FireType;
                 }
             }
 
@@ -135,7 +163,8 @@ public sealed partial class FireOverlay : Overlay
             foreach (var (tile, fire) in fires.Tiles)
             {
                 // Запаса в 16 тайлов хватает для плавного входа в кадр. За ним запись устаревает.
-                if (fire.Frame != _frame && !tracked.Contains(((Vector2) tile + new Vector2(0.5f)) * tileSize))
+                if (!Effects.UsesShader(fire.Type) ||
+                    fire.Frame != _frame && !tracked.Contains(((Vector2) tile + new Vector2(0.5f)) * tileSize))
                 {
                     _outTiles.Add(tile);
                     continue;
@@ -154,7 +183,7 @@ public sealed partial class FireOverlay : Overlay
                 if (drawn >= MaxTiles)
                     continue;
 
-                if (DrawTile(world, tile, tileSize, local, fire, brightness))
+                if (DrawTile(world, tile, tileSize, local, fire, brightness, ref active))
                     drawn++;
             }
 
@@ -166,7 +195,8 @@ public sealed partial class FireOverlay : Overlay
         world.UseShader(null);
     }
 
-    private bool DrawTile(DrawingHandleWorld world, Vector2i tile, float tileSize, Box2 local, FireTile fire, float brightness)
+    private bool DrawTile(DrawingHandleWorld world, Vector2i tile, float tileSize, Box2 local, FireTile fire, float brightness,
+        ref ShaderInstance? active)
     {
         var left = tile.X - Spread;
         var bottom = tile.Y - Spread;
@@ -181,6 +211,13 @@ public sealed partial class FireOverlay : Overlay
         // -- Движок пишет в UV (left, 1 - region.Bottom) .. (right, 1 - region.Top), отсюда перевёрнутые верх и низ.
         // -- Сила, жар и яркость вспышки едут в цвете вершины; движок переводит его из sRGB, поэтому кладём уже переведённым обратно
         var region = new UIBox2(left, 1 - top, right, 1 - bottom);
+        var shader = fire.Type == FireEffects.Puddle ? _puddle : _fire;
+        if (active != shader)
+        {
+            world.UseShader(shader);
+            active = shader;
+        }
+
         var payload = Color.ToSrgb(new Color(fire.Strength, fire.Heat, brightness / (1f + FlareBoost), 1f));
         world.DrawTextureRectRegion(Texture.White, quad, payload, region);
         return true;
@@ -225,7 +262,7 @@ public sealed partial class FireOverlay : Overlay
             _fires.Remove(uid);
     }
 
-    // -- Жар 0..1 по температуре газа: от оранжевых углей до бело-голубого у раскалённой плазмы
+    // The atmosphere stream saturates at 1000 K, even for hotter fires.
     private static float Heat(in SharedGasTileOverlaySystem.GasOverlayData data)
     {
         var temperature = data.ByteGasTemperature.Value;
@@ -239,6 +276,7 @@ public sealed partial class FireOverlay : Overlay
     protected override void DisposeBehavior()
     {
         _fire.Dispose();
+        _puddle.Dispose();
         base.DisposeBehavior();
     }
 
@@ -258,5 +296,6 @@ public sealed partial class FireOverlay : Overlay
         public float Start;
         public float Strength;
         public float Heat;
+        public byte Type;
     }
 }

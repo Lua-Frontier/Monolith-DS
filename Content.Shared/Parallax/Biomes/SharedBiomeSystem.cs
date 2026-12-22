@@ -116,6 +116,16 @@ public abstract partial class SharedBiomeSystem : EntitySystem
         for (var i = layers.Count - 1; i >= 0; i--)
         {
             var layer = layers[i];
+            // LuaM-start: use the same shoreline for terrain, the seabed and the scanner.
+            if (layer is BiomeTileLayer { WGIslandRadius: > 0 } band)
+            {
+                if (!band.WGInsideIsland(indices))
+                    continue;
+
+                tile = MakeTile(indices, GetNoise(band.Noise, seed), ProtoManager.Index(band.Tile), band.Variants);
+                return true;
+            }
+            // LuaM-end
             if (layer is not (BiomeTileLayer or BiomeMetaLayer)) // LuaM: only these can provide floor
                 continue;
             var noiseCopy = GetNoise(layer.Noise, seed);

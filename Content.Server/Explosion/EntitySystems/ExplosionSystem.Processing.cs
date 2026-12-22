@@ -2,7 +2,9 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Explosion.Components;
+using Content.Shared.Atmos; // LuaM
 using Content.Shared.CCVar;
+using Content.Shared.Doors.Components; // LuaM
 using Content.Shared.Damage;
 using Content.Shared.Database;
 using Content.Shared.Explosion;
@@ -197,6 +199,56 @@ public sealed partial class ExplosionSystem
         return physics.CanCollide && physics.Hard && (physics.CollisionLayer & (int) CollisionGroup.Impassable) != 0;
     }
 
+    // LuaM-start
+    /* LuaCorp - Explosion cover - Adapted from Wolfgate #1191.
+    This code is licensed under AGPLv3. See AGPLv3.txt */
+    // A normal blast uses its flood. A microblast only has a centre and up to four neighbours.
+    internal readonly record struct BlastReach(ExplosionGridTileFlood? Flood, Vector2i Center = default, int Hits = 0)
+    {
+        public bool Contains(Vector2i tile)
+        {
+            if (Flood != null)
+                return Flood.Reaches(tile);
+
+            for (var i = 0; i < MicroOffsets.Length; i++)
+            {
+                if ((Hits & (1 << i)) != 0 && Center + MicroOffsets[i] == tile)
+                    return true;
+            }
+
+            return false;
+        }
+    }
+
+    private bool IsStandingCover(EntityUid uid)
+    {
+        if (TerminatingOrDeleted(uid) || !Transform(uid).Anchored)
+            return false;
+
+        // Closed airlocks are solid but don't have the Impassable collision layer.
+        return IsBlockingTurf(uid) ||
+               HasComp<DoorComponent>(uid) && !EntityManager.IsQueuedForDeletion(uid) &&
+               _airtightQuery.TryGetComponent(uid, out var seal) && seal.AirBlocked &&
+               seal.AirBlockedDirection == AtmosDirection.All &&
+               _physicsQuery.TryGetComponent(uid, out var body) && body.CanCollide && body.Hard;
+    }
+
+    private Vector2i TileUnder(Entity<MapGridComponent> grid, TransformComponent xform)
+    {
+        var local = xform.ParentUid == grid.Owner
+            ? xform.LocalPosition
+            : Vector2.Transform(_transformSystem.GetWorldPosition(xform), _transformSystem.GetInvWorldMatrix(grid.Owner));
+        return (local / grid.Comp.TileSize).Floored();
+    }
+
+    private Vector2 BurstOffset(Entity<MapGridComponent> grid, Vector2i tile, MapCoordinates epicenter)
+    {
+        var local = Vector2.Transform(epicenter.Position, _transformSystem.GetInvWorldMatrix(grid.Owner)) / grid.Comp.TileSize;
+        return local.Floored() == tile ? local - tile - new Vector2(0.5f) : Vector2.Zero;
+    }
+    // Конец изменённого кода
+    // LuaM-end
+
     /// <summary>
     ///     Find entities on a grid tile using the EntityLookupComponent and apply explosion effects.
     /// </summary>
@@ -212,7 +264,8 @@ public sealed partial class ExplosionSystem
         float? fireStacks,
         float? temperature,
         float currentIntensity,
-        EntityUid? cause)
+        EntityUid? cause,
+        BlastReach reach) // LuaM
     {
         var size = grid.Comp.TileSize;
         var gridBox = new Box2(tile * size, (tile + 1) * size);
@@ -228,20 +281,30 @@ public sealed partial class ExplosionSystem
         lookup.SundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
         lookup.StaticSundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
 
-        // process those entities
-        foreach (var (uid, xform) in list)
+        // LuaM-start
+        // Capture the original anchors. A girder spawned by the blast can hold the floor, but cannot shield a target.
+        _anchored.Clear();
+        _map.GetAnchoredEntities(grid, tile, _anchored);
+        var touching = 0;
+        for (var i = 0; i < list.Count; i++)
         {
+            var (uid, xform) = list[i];
+            if (_wallShare < 1f && _anchored.Count != 0 && TileUnder(grid, xform) != tile)
+            {
+                // Keep the targets overlapping from next door at the front of the same buffer.
+                list[touching++] = (uid, xform);
+                continue;
+            }
+
             ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause);
         }
 
-        // process anchored entities
         var tileBlocked = false;
-        _anchored.Clear();
-        _map.GetAnchoredEntities(grid, tile, _anchored);
         foreach (var entity in _anchored)
         {
-            if (!processed.Add(entity)) // LuaM - anchored lookup and multiple fixtures can repeat a target.
+            if (!processed.Add(entity) || TerminatingOrDeleted(entity))
                 continue;
+            // LuaM-end
 
             ProcessEntity(entity, epicenter, damage, throwForce, id, null, fireStacks, cause);
         }
@@ -251,6 +314,58 @@ public sealed partial class ExplosionSystem
         {
             _atmosphere.HotspotExpose(grid.Owner, tile, temperature.Value, currentIntensity, cause, true);
         }
+
+        // LuaM-start
+        var waiting = 0;
+        if (touching > 0)
+        {
+            var standing = false;
+            foreach (var anchor in _anchored)
+            {
+                if (!IsStandingCover(anchor))
+                    continue;
+
+                standing = true;
+                break;
+            }
+
+            var burst = standing ? BurstOffset(grid, tile, epicenter) : Vector2.Zero;
+            DamageSpecifier? reduced = null;
+            for (var i = 0; i < touching; i++)
+            {
+                var (uid, xform) = list[i];
+                if (TerminatingOrDeleted(uid))
+                    continue;
+
+                if (standing)
+                {
+                    var own = TileUnder(grid, xform);
+                    var reached = reach.Contains(own);
+                    if (reached && own != tile && reach.Flood?.FinishedTiles.Contains(own) != true)
+                    {
+                        // The blast can go around this wall. Let the target's own tile deliver its actual intensity.
+                        list[waiting++] = (uid, xform);
+                        continue;
+                    }
+
+                    // A burst on the near face of this wall still hits targets on that side in full.
+                    if (!reached && own != tile && _map.TryGetTileRef(grid, grid.Comp, own, out var floor) &&
+                        !floor.Tile.IsEmpty && Vector2.Dot(burst, Vector2.Normalize((Vector2) (own - tile))) <= 0.25f)
+                    {
+                        if (_wallShare > 0f)
+                        {
+                            reduced ??= damage * _wallShare;
+                            ProcessEntity(uid, epicenter, reduced, throwForce * MathF.Sqrt(_wallShare), id, xform,
+                                fireStacks * _wallShare, cause);
+                        }
+                        continue;
+                    }
+                }
+
+                ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause);
+            }
+        }
+        // LuaM-end
 
         // Walls and reinforced walls will break into girders. These girders will also be considered turf-blocking for
         // the purposes of destroying floors. Again, ideally the process of damaging an entity should somehow return
@@ -274,19 +389,24 @@ public sealed partial class ExplosionSystem
         //
         // All things considered, until entity spawning & destruction is sped up, this isn't all that time consuming.
         // And throwing is disabled for nukes anyways.
-        if (throwForce <= 0)
-            return !tileBlocked;
-
-        list.Clear();
-        lookup.DynamicTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
-        lookup.SundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
-
-        foreach (var (uid, xform) in list)
+        // LuaM-start
+        if (throwForce > 0)
         {
-            // Here we only throw, no dealing damage. Containers n such might drop their entities after being destroyed, but
-            // they should handle their own damage pass-through, with their own damage reduction calculation.
-            ProcessEntity(uid, epicenter, null, throwForce, id, xform, null, cause);
+            var firstNew = list.Count;
+            lookup.DynamicTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
+            lookup.SundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
+
+            for (var i = firstNew; i < list.Count; i++)
+            {
+                var (uid, xform) = list[i];
+                ProcessEntity(uid, epicenter, null, throwForce, id, xform, null, cause);
+            }
         }
+
+        // Keep deferred targets out of the throw-only query above.
+        for (var i = 0; i < waiting; i++)
+            processed.Remove(list[i].Item1);
+        // LuaM-end
 
         return !tileBlocked;
     }
@@ -607,6 +727,7 @@ sealed class Explosion
         ///     The actual grid that this corresponds to. If null, this implies space.
         /// </summary>
         public Entity<MapGridComponent>? MapGrid;
+        public ExplosionGridTileFlood? Flood; // LuaM
     }
 
     private readonly List<ExplosionData> _explosionData = new();
@@ -659,6 +780,7 @@ sealed class Explosion
 #endif
     private Entity<BroadphaseComponent> _currentLookup = default!;
     private Entity<MapGridComponent>? _currentGrid;
+    private ExplosionGridTileFlood? _currentFlood; // LuaM
     private float _currentIntensity;
     private float _currentThrowForce;
     private List<Vector2i>.Enumerator _currentEnumerator;
@@ -769,6 +891,7 @@ sealed class Explosion
                 TileLists = grid.TileLists,
                 Lookup = (grid.Grid, entMan.GetComponent<BroadphaseComponent>(grid.Grid)),
                 MapGrid = grid.Grid,
+                Flood = grid, // LuaM
             });
         }
 
@@ -817,6 +940,7 @@ sealed class Explosion
                 _currentEnumerator = tileList.GetEnumerator();
                 _currentLookup = _explosionData[_currentDataIndex].Lookup;
                 _currentGrid = _explosionData[_currentDataIndex].MapGrid;
+                _currentFlood = _explosionData[_currentDataIndex].Flood; // LuaM
                 _currentDataIndex++;
 
                 // sanity checks, in case something changed while the explosion was being processed over several ticks.
@@ -898,7 +1022,8 @@ sealed class Explosion
                     ExplosionType.FireStacks,
                     ExplosionType.Temperature,
                     _currentIntensity,
-                    Cause);
+                    Cause,
+                    new ExplosionSystem.BlastReach(_currentFlood)); // LuaM
 
                 // If the floor is not blocked by some dense object, damage the floor tiles.
                 if (canDamageFloor)
@@ -920,6 +1045,7 @@ sealed class Explosion
                     Cause);
             }
 
+            _currentFlood?.FinishedTiles.Add(_currentEnumerator.Current); // LuaM
             if (!MoveNext())
                 break;
         }

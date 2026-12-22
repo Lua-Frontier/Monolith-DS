@@ -138,7 +138,15 @@ public sealed partial class WGCavernSystem : EntitySystem
         if (!_cfg.GetCVar(CavernCVars.Caverns) || !TryGetCavern(args.Surface.ID, out var cavern))
             return;
 
+        AddLayer(ref args, cavern, cityBasement: false); // LuaM
+    }
+
+    // LuaM-start: a city's underground needs the same rock, roof, shafts and Z-level visibility.
+    public void AddLayer(ref WGPlanetLowerLayersEvent args, WGCavernPrototype cavern, bool cityBasement)
+    {
         var level = _planet.SpawnPlanet(cavern.Level, runMapInit: false);
+        args.Lower.Add(level);
+        // LuaM-end
 
         // Before any chunk loads, so the same world always has the same cavern.
         if (TryComp<BiomeComponent>(level, out var biome))
@@ -150,9 +158,8 @@ public sealed partial class WGCavernSystem : EntitySystem
         var layer = EnsureComp<WGCavernLayerComponent>(level);
         layer.Cavern = cavern.ID;
         layer.Ground = args.Ground;
+        layer.CityBasement = cityBasement; // LuaM
         Dirty(level, layer);
-
-        args.Lower.Add(level);
     }
 
     /// <summary>The pad under a mouth is bare ground to atmos, like the rest of the cavern floor.</summary>
