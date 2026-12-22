@@ -17,6 +17,14 @@ highp vec3 glowRow(highp vec4 x, highp float y, highp vec4 weights) {
 
 void fragment() {
     highp vec2 phase = fract(UV / TEXTURE_PIXEL_SIZE);
+    // LuaM-start
+    // Sample the nearest mask texel even though the glow kernel uses bilinear filtering.
+    // Translucent layers have already attenuated the source, so do not dim it twice.
+    highp vec2 center = UV + (vec2(0.5) - phase) * TEXTURE_PIXEL_SIZE;
+    if (zTexture(center).a >= 0.999) {
+        discard;
+    }
+    // LuaM-end
     highp vec4 first = vec4(-3.5, -1.5, 0.5, 2.5);
     highp vec4 dx = first - phase.x;
     highp vec4 dy = first - phase.y;

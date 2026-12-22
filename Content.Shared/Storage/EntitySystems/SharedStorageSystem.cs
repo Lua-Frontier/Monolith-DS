@@ -1,6 +1,7 @@
 using System.Collections.Frozen;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._LuaM.Vehicles; // LuaM
 using Content.Shared._LuaM.SafetyDepositBox; // LuaM
 using Content.Shared._WF.SafetyDepositBox.Components; // LuaM
 using Content.Shared.ActionBlocker;
@@ -47,6 +48,7 @@ namespace Content.Shared.Storage.EntitySystems;
 
 public abstract partial class SharedStorageSystem : EntitySystem
 {
+    [Dependency] private VehicleSeatsSystem _vehicles = default!; // LuaM
     [Dependency] private   IConfigurationManager _cfg = default!;
     [Dependency] protected IGameTiming Timing = default!;
     [Dependency] private   IPrototypeManager _prototype = default!;
@@ -420,6 +422,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
         // if the target is storage, add a verb to transfer storage.
         if (TryComp(args.Target, out StorageComponent? targetStorage)
+            && _vehicles.CanAccessTrunk(args.Target, args.User) // LuaM
             && (!TryComp(args.Target, out LockComponent? targetLock) || !targetLock.Locked))
         {
             UtilityVerb verb = new()
@@ -770,16 +773,14 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
     private void OnStorageTransfer(StorageTransferItemEvent msg, EntitySessionEventArgs args)
     {
-        if (!TryGetEntity(msg.ItemEnt, out var itemEnt))
+        // LuaM-start: a trunk may have locked since the drag began. Check both UIs before moving the item.
+        if (!TryGetEntity(msg.ItemEnt, out var itemEnt) ||
+            !ContainerSystem.TryGetContainingContainer(itemEnt.Value, out var source) ||
+            !ValidateInput(args, GetNetEntity(source.Owner), msg.ItemEnt, out var player, out _, out var item) ||
+            !ValidateInput(args, msg.StorageEnt, out _, out var storage) ||
+            !_sharedHandsSystem.TryPickup(player.Owner, item.Owner, handsComp: player.Comp, animate: false))
             return;
-
-        var localPlayer = args.SenderSession.AttachedEntity;
-
-        if (!TryComp(localPlayer, out HandsComponent? handsComp) || !_sharedHandsSystem.TryPickup(localPlayer.Value, itemEnt.Value, handsComp: handsComp, animate: false))
-            return;
-
-        if (!ValidateInput(args, msg.StorageEnt, msg.ItemEnt, out var player, out var storage, out var item, held: true))
-            return;
+        // LuaM-end
 
         _adminLog.Add(
             LogType.Storage,
@@ -992,6 +993,11 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (!Resolve(source, ref sourceComp) || !Resolve(target, ref targetComp))
             return;
 
+        // LuaM-start
+        if (user is { } actor && (!_vehicles.CanAccessTrunk(source, actor) || !_vehicles.CanAccessTrunk(target, actor)))
+            return;
+        // LuaM-end
+
         var entities = sourceComp.Container.ContainedEntities;
         if (entities.Count == 0)
             return;
@@ -1175,7 +1181,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
         stackedEntity = null;
         reason = null;
 
-        if (!Resolve(uid, ref storageComp))
+        if (!Resolve(uid, ref storageComp) || user is { } actor && !_vehicles.CanAccessTrunk(uid, actor)) // LuaM
             return false;
 
         /*
@@ -1268,7 +1274,8 @@ public abstract partial class SharedStorageSystem : EntitySystem
     /// <returns>true if inserted, false otherwise</returns>
     public bool PlayerInsertEntityInWorld(Entity<StorageComponent?> uid, EntityUid player, EntityUid toInsert, bool playSound = true)
     {
-        if (!Resolve(uid, ref uid.Comp) || !_interactionSystem.InRangeUnobstructed(player, uid.Owner))
+        if (!Resolve(uid, ref uid.Comp) || !_vehicles.CanReachItem(player, toInsert) || // LuaM
+            !_interactionSystem.InRangeUnobstructed(player, uid.Owner))
             return false;
 
         if (!Insert(uid, toInsert, out _, user: player, uid.Comp, playSound: playSound))
@@ -1701,6 +1708,11 @@ public abstract partial class SharedStorageSystem : EntitySystem
 
     private bool CanInteract(EntityUid user, Entity<StorageComponent> storage, bool canInteract = true, bool silent = true)
     {
+        // LuaM-start
+        if (!_vehicles.CanAccessTrunk(storage.Owner, user))
+            return false;
+        // LuaM-end
+
         if (HasComp<BypassInteractionChecksComponent>(user))
             return true;
 
@@ -1743,7 +1755,8 @@ public abstract partial class SharedStorageSystem : EntitySystem
         // TODO STORAGE use BUI events
         // This would automatically validate that the UI is open & that the user can interact.
         // However, we still need to manually validate that items being used are in the users hands or in the storage.
-        if (!UI.IsUiOpen(storageUid.Value, StorageComponent.StorageUiKey.Key, playerUid))
+        if (!UI.IsUiOpen(storageUid.Value, StorageComponent.StorageUiKey.Key, playerUid) ||
+            !_vehicles.CanAccessTrunk(storageUid.Value, playerUid)) // LuaM
             return false;
 
         if (!ActionBlocker.CanInteract(playerUid, storageUid))

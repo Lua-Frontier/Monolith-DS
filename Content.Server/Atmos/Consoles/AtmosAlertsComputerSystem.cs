@@ -311,6 +311,15 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
                         alarmRegionSeeds.Add(_mapSystem.CoordinatesToTile(gridUid, mapGrid, _transformSystem.GetMapCoordinates(sensorEnt, sensorXform)));
                 }
 
+                // LuaM-start
+                /* LuaCorp - Avoid resending unchanged atmosphere regions on every sensor poll.
+                   This code is licensed under AGPLv3. See AGPLv3.txt */
+                // Region equality compares sets by reference. Keep the seed order used by the client's bounded flood fill.
+                if (navMap.RegionProperties.TryGetValue(netEnt, out var previous) &&
+                    previous.Seeds.SequenceEqual(alarmRegionSeeds))
+                    alarmRegionSeeds = previous.Seeds;
+                // LuaM-end
+
                 var regionProperties = new SharedNavMapSystem.NavMapRegionProperties(netEnt, AtmosAlertsComputerUiKey.Key, alarmRegionSeeds);
                 _navMapSystem.AddOrUpdateNavMapRegion(gridUid, navMap, netEnt, regionProperties);
             }

@@ -1,4 +1,4 @@
-ent-N14WindowBase = окно
+﻿ent-N14WindowBase = окно
     .desc = Окно, чтобы заглядывать внутрь.
 ent-N14WindowBaseAirtight = { ent-N14WindowBase }
     .desc = Окно, чтобы заглядывать внутрь.
@@ -32,21 +32,23 @@ ent-N14WindowHouseBrokenVertical = { ent-N14WindowBase }
     .desc = { ent-N14WindowBase.desc }
 ent-N14WindowHouseWoodBroken = { ent-N14WindowBase }
     .desc = { ent-N14WindowBase.desc }
+# LuaM-start
 ent-N14WindowStoreLeft = витрина магазина
-    .desc = { ent-N14WindowBaseAirtight.desc }
-    .suffix = left
+    .desc = Большое стекло, за которым выставляют товары.
+    .suffix = Левая секция
 ent-N14WindowStoreMiddleHorizontal = витрина магазина
     .desc = { ent-N14WindowStoreLeft.desc }
-    .suffix = middle horizontal
+    .suffix = Средняя горизонтальная секция
 ent-N14WindowStoreRight = витрина магазина
     .desc = { ent-N14WindowStoreLeft.desc }
-    .suffix = right
+    .suffix = Правая секция
 ent-N14WindowStoreBottom = витрина магазина
     .desc = { ent-N14WindowStoreLeft.desc }
-    .suffix = bottom
+    .suffix = Нижняя секция
 ent-N14WindowStoreMiddleVertical = витрина магазина
     .desc = { ent-N14WindowStoreLeft.desc }
-    .suffix = middle vertical
+    .suffix = Средняя вертикальная секция
 ent-N14WindowStoreTop = витрина магазина
     .desc = { ent-N14WindowStoreLeft.desc }
-    .suffix = top
+    .suffix = Верхняя секция
+# LuaM-end

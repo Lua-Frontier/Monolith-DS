@@ -25,7 +25,7 @@ public abstract partial class SharedClockSystem : EntitySystem
     public string GetClockTimeText(Entity<ClockComponent> ent)
     {
         var time = GetClockTime(ent);
-        return time.ToString("hh\\:mm"); // Frontier: always 24-hour time (so 0:00 is 0:00, not 12:00)
+        return time.ToString(ent.Comp.ShowSeconds ? @"hh\:mm\:ss" : @"hh\:mm"); // LuaM
     }
 
     private TimeSpan GetGlobalTime()

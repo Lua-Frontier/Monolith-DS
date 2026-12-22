@@ -60,6 +60,8 @@
   recipes:
   - SpaceHeaterMachineCircuitBoard
   planetRecipes: [ WGWeatherForecastComputerCircuitboard ] # LuaM
+  surfaceRecipes: # LuaM
+    Neris: [ WGBilgePumpMachineCircuitboard ] # LuaM
 
 ## Dynamic
 

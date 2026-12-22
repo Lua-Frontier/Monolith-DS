@@ -58,6 +58,11 @@ internal sealed partial class ItemGlowOverlay : Overlay
         return UIBox2.FromDimensions(start, size);
     }
 
+    // LuaM-start
+    internal static Vector2 GlowPadding(Texture texture)
+        => Vector2.Max(Vector2.One, (Vector2) texture.Size / Inner) * Border;
+    // LuaM-end
+
     private void FillAtlas()
     {
         var handle = _handle!;
@@ -75,10 +80,11 @@ internal sealed partial class ItemGlowOverlay : Overlay
         screen.UseShader(null);
     }
 
+    // LuaM-start
     private void MaskCoveredPixels(IRenderHandle handle, DrawingHandleScreen screen)
     {
-        // Paint foreground alpha in black before blurring. Use each layer's real transform
-        // so an item can cover part of a rotated light without suppressing its visible edge.
+        // The normal blend attenuates RGB and accumulates foreground opacity in A.
+        // Include the guard band so the blurred halo also stops at the foreground.
         screen.UseShader(_mask);
         var current = -1;
         var worldToCell = Matrix3x2.Identity;
@@ -94,7 +100,8 @@ internal sealed partial class ItemGlowOverlay : Overlay
                         continue;
 
                     var region = Region(index, light.Texture);
-                    handle.SetScissor(new UIBox2i((int) region.Left, (int) region.Top, (int) region.Right, (int) region.Bottom));
+                    handle.SetScissor(new UIBox2i((int) region.Left - Border, (int) region.Top - Border,
+                        (int) region.Right + Border, (int) region.Bottom + Border));
                     var scale = region.Size / (Vector2) light.Texture.Size * EyeManager.PixelsPerMeter;
                     worldToCell = inverse * Matrix3x2.CreateScale(scale.X, -scale.Y) * Matrix3x2.CreateTranslation(region.Center);
                     current = index;
@@ -120,8 +127,8 @@ internal sealed partial class ItemGlowOverlay : Overlay
         _handle = args.RenderHandle;
         try
         {
-            // The blur samples RGB only. Color.Transparent is white with zero alpha in Robust.
-            _handle.RenderInRenderTarget(_atlas, _fill, Color.Black);
+            // Color.Transparent is white in Robust. Both emission and coverage must start at zero.
+            _handle.RenderInRenderTarget(_atlas, _fill, new Color(0f, 0f, 0f, 0f));
         }
         finally
         {
@@ -136,7 +143,7 @@ internal sealed partial class ItemGlowOverlay : Overlay
             var (texture, transform, tint) = _sources.Emitters[i];
             var region = Region(i, texture);
             var outer = new UIBox2(region.TopLeft - padding, region.BottomRight + padding);
-            var size = (Vector2) texture.Size / EyeManager.PixelsPerMeter * (outer.Size / region.Size);
+            var size = ((Vector2) texture.Size + 2f * GlowPadding(texture)) / EyeManager.PixelsPerMeter;
             world.SetTransform(transform);
             world.DrawTextureRectRegion(_atlas.Texture, Box2.CenteredAround(Vector2.Zero, size), tint, outer);
         }
@@ -144,6 +151,7 @@ internal sealed partial class ItemGlowOverlay : Overlay
         world.UseShader(null);
         world.SetTransform(Matrix3x2.Identity);
     }
+    // LuaM-end
 
     protected override void DisposeBehavior()
     {

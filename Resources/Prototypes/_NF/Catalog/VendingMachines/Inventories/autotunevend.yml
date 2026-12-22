@@ -1,6 +1,10 @@
 - type: vendingMachineInventory
   id: AutoTuneVendInventory
   startingInventory:
+    # LuaM-start
+    PortableBoombox: 2
+    BoomboxMusicChipStandard: 5
+    # LuaM-end
     TrumpetInstrument: 2
     TromboneInstrument: 2
     FrenchHornInstrument: 2

@@ -9,6 +9,15 @@ using System.Text;
 
 namespace Content.Shared.Chemistry.EntitySystems;
 
+// LuaM-start
+/// <summary>Check direct refills before a tool splits, reacts or consumes its contents.</summary>
+[ByRefEvent]
+public record struct SolutionRefillAttemptEvent(string SolutionId, Solution Source, EntityUid User)
+{
+    public bool Cancelled;
+}
+// LuaM-end
+
 public abstract partial class SharedSolutionContainerSystem
 {
     #region Solution Accessors
@@ -104,6 +113,18 @@ public abstract partial class SharedSolutionContainerSystem
     #endregion Solution Accessors
 
     #region Solution Modifiers
+
+    // LuaM-start
+    public bool CanRefill(Entity<SolutionComponent> target, Solution source, EntityUid user)
+    {
+        if (!TryComp<ContainedSolutionComponent>(target, out var container))
+            return true;
+
+        var attempt = new SolutionRefillAttemptEvent(container.ContainerName, source, user);
+        RaiseLocalEvent(container.Container, ref attempt);
+        return !attempt.Cancelled;
+    }
+    // LuaM-end
 
     public void Refill(Entity<RefillableSolutionComponent?> entity, Entity<SolutionComponent> soln, Solution refill)
     {

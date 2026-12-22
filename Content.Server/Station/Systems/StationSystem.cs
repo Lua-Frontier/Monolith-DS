@@ -4,6 +4,7 @@ using Content.Server.GameTicking;
 using Content.Server.Station.Components;
 using Content.Server.Station.Events;
 using Content.Shared.Station;
+using Content.Shared._LuaM.Planets; // LuaM
 using Content.Shared.Station.Components;
 using JetBrains.Annotations;
 using Robust.Server.GameObjects;
@@ -55,6 +56,7 @@ public sealed partial class StationSystem : SharedStationSystem
         SubscribeLocalEvent<StationDataComponent, ComponentStartup>(OnStationAdd);
         SubscribeLocalEvent<StationDataComponent, ComponentShutdown>(OnStationDeleted);
         SubscribeLocalEvent<StationMemberComponent, ComponentShutdown>(OnStationGridDeleted);
+        SubscribeLocalEvent<LuaMCityStationAreasComponent, ComponentShutdown>(OnCityLayerDeleted); // LuaM
         SubscribeLocalEvent<StationMemberComponent, PostGridSplitEvent>(OnStationSplitEvent);
 
         SubscribeLocalEvent<StationGridAddedEvent>(OnStationGridAdded);
@@ -62,6 +64,45 @@ public sealed partial class StationSystem : SharedStationSystem
 
         _player.PlayerStatusChanged += OnPlayerStatusChanged;
     }
+
+    // LuaM-start
+    public void AddCityFloor(EntityUid station, EntityUid grid, Box2i bounds, HashSet<Vector2i> tiles)
+    {
+        if (tiles.Count == 0)
+            return;
+
+        var data = Comp<StationDataComponent>(station);
+        var areas = EnsureComp<LuaMCityStationAreasComponent>(grid);
+        if (areas.Areas.Count != 0 && tiles.Any(tile => areas.StationAt(tile) != null))
+            throw new InvalidOperationException($"Overlapping city stations on {ToPrettyString(grid)}.");
+
+        var floor = LuaMCityStationArea.Create(bounds, tiles);
+        areas.Areas.Add(station, floor);
+        data.CityFloors ??= new();
+        data.CityFloors.Add(grid, floor);
+        Dirty(grid, areas);
+        UpdateCityTrackers(grid);
+    }
+
+    private void UpdateCityTrackers(EntityUid grid)
+    {
+        var query = EntityQueryEnumerator<StationTrackerComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var tracker, out var xform))
+        {
+            if (xform.GridUid == grid)
+                UpdateStationTracker((uid, tracker, xform));
+        }
+    }
+
+    private void OnCityLayerDeleted(Entity<LuaMCityStationAreasComponent> ent, ref ComponentShutdown args)
+    {
+        foreach (var station in ent.Comp.Areas.Keys)
+        {
+            if (TryComp<StationDataComponent>(station, out var data))
+                data.CityFloors?.Remove(ent.Owner);
+        }
+    }
+    // LuaM-end
 
     private void OnStationSplitEvent(EntityUid uid, StationMemberComponent component, ref PostGridSplitEvent args)
     {
@@ -117,6 +158,23 @@ public sealed partial class StationSystem : SharedStationSystem
 
     private void OnStationDeleted(EntityUid uid, StationDataComponent component, ComponentShutdown args)
     {
+        // LuaM-start
+        if (component.CityFloors != null)
+        {
+            foreach (var grid in component.CityFloors.Keys)
+            {
+                if (TerminatingOrDeleted(grid) || !TryComp<LuaMCityStationAreasComponent>(grid, out var areas))
+                    continue;
+
+                areas.Areas.Remove(uid);
+                Dirty(grid, areas);
+                UpdateCityTrackers(grid);
+                if (areas.Areas.Count == 0)
+                    RemComp<LuaMCityStationAreasComponent>(grid);
+            }
+        }
+        // LuaM-end
+
         foreach (var grid in component.Grids)
         {
             RemComp<StationMemberComponent>(grid);
@@ -254,6 +312,14 @@ public sealed partial class StationSystem : SharedStationSystem
             var entity = session.AttachedEntity;
             if (entity == null || !_xformQuery.TryGetComponent(entity, out var xform))
                 continue;
+
+            // LuaM-start: a planetary layer is shared with wilderness, landed vessels and other cities.
+            if (IsOnCityFloor(dataComponent, xform))
+            {
+                filter.AddPlayer(session);
+                continue;
+            }
+            // LuaM-end
 
             var mapId = xform.MapID;
 

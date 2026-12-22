@@ -26,6 +26,7 @@ namespace Content.Shared._CE.ZLevels.Flight;
 public abstract partial class CESharedZFlightSystem : EntitySystem
 {
     [Dependency] private CESharedZLevelsSystem _zLevel = default!;
+    [Dependency] private CEZJetpackFlightSystem _luamJetpack = default!; // LuaM
     [Dependency] private SharedAmbientSoundSystem _ambient = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
@@ -117,7 +118,7 @@ public abstract partial class CESharedZFlightSystem : EntitySystem
 
     private void OnGetZVelocity(Entity<CEZFlyerComponent> ent, ref CEGetZVelocityEvent args)
     {
-        if (!ent.Comp.Active)
+        if (!ent.Comp.Active || _luamJetpack.HasThrust(ent.Owner)) // LuaM: only one controller may set the vertical acceleration.
             return;
 
         var zPhys = args.Target.Comp;
@@ -194,10 +195,7 @@ public abstract partial class CESharedZFlightSystem : EntitySystem
         ent.Comp.Active = true;
         DirtyField(ent, ent.Comp, nameof(CEZFlyerComponent.Active));
 
-        zPhys.VelocityRaiseEvent = true;
-        _zLevel.WakeBody((ent.Owner, zPhys));
-
-        _zLevel.UpdateGravityState((ent, zPhys));
+        _luamJetpack.RefreshThrust((ent.Owner, zPhys)); // LuaM
         _gravity.RefreshWeightless(ent.Owner);
         _movementSpeed.RefreshWeightlessModifiers(ent.Owner);
 
@@ -220,10 +218,7 @@ public abstract partial class CESharedZFlightSystem : EntitySystem
         ent.Comp.Active = false;
         DirtyField(ent, ent.Comp, nameof(CEZFlyerComponent.Active));
 
-        zPhys.VelocityRaiseEvent = false;
-        _zLevel.WakeBody((ent.Owner, zPhys));
-
-        _zLevel.UpdateGravityState((ent, zPhys));
+        _luamJetpack.RefreshThrust((ent.Owner, zPhys)); // LuaM
         _gravity.RefreshWeightless(ent.Owner);
         _movementSpeed.RefreshWeightlessModifiers(ent.Owner);
 

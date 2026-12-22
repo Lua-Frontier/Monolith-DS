@@ -9,6 +9,7 @@ using Content.Shared._Goobstation.Clothing.Systems;
 using Content.Shared._LuaM.Clothing.ModsuitModules;
 using Content.Shared._Mono.PersonalShield;
 using Content.Shared._Shitmed.Medical.Surgery;
+using Content.Shared._WG.Planets.Jetpack; // LuaM
 using Content.Shared.Actions;
 using Content.Shared.Clothing;
 using Content.Shared.Clothing.Components;
@@ -32,6 +33,8 @@ namespace Content.Server._LuaM.Clothing;
 
 public sealed partial class ModsuitModuleSystem : EntitySystem
 {
+    private static readonly EntProtoId AtmosphericJetpack = "WGJetpackAtmospheric"; // LuaM
+
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IComponentFactory _factory = default!;
     [Dependency] private ISerializationManager _serialization = default!;
@@ -50,7 +53,7 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
         SubscribeLocalEvent<ModsuitControllerComponent, ChargeChangedEvent>(OnCharge);
         SubscribeLocalEvent<ModsuitControllerComponent, ClothingGotUnequippedEvent>(OnUnequip);
         SubscribeLocalEvent<ModsuitSocketsComponent, MapInitEvent>(OnBootInit);
-        SubscribeLocalEvent<ModsuitModuleComponent, EntGotRemovedFromContainerMessage>(OnBootEjected);
+        SubscribeLocalEvent<ModsuitModuleComponent, EntGotRemovedFromContainerMessage>(OnModuleEjected); // LuaM
         SubscribeLocalEvent<ModsuitModuleComponent, ToggleActionEvent>(OnBootToggle);
         SubscribeLocalEvent<ModsuitShieldComponent, PersonalShieldActionEvent>(OnShieldToggle);
         SubscribeLocalEvent<ModsuitModuleComponent, ModsuitWeaponToggleEvent>(OnWeaponToggle);
@@ -180,27 +183,54 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
             }
         }
 
-        if (!Comp<ModsuitSocketsComponent>(ent).Sockets["mod_jet"].HasItem)
+        // LuaM-start
+        if (Comp<ModsuitSocketsComponent>(ent).Sockets["mod_jet"].Item is not { } moduleId)
             return;
 
-        if (active)
+        if (!active)
         {
-            var pack = EnsureComp<JetpackComponent>(ent);
+            RemoveJetpack(ent.Owner);
+            return;
+        }
+
+        JetpackComponent pack;
+        if (HasComp<WGAtmosphericJetpackComponent>(moduleId))
+        {
+            if (!_prototypes.Index(AtmosphericJetpack).TryComp<JetpackComponent>(out var profile, _factory))
+                return;
+
+            var atmospheric = EnsureComp<WGAtmosphericJetpackComponent>(ent);
+            atmospheric.FuelModule = moduleId;
+            Dirty(ent.Owner, atmospheric);
+            // MapInit creates the action, so supply the atmospheric profile before attaching the component.
+            pack = _serialization.CreateCopy(profile, notNullableOverride: true);
+            AddComp(ent.Owner, pack);
+        }
+        else
+        {
+            pack = EnsureComp<JetpackComponent>(ent);
             // Match BaseJetpack for both tank sizes.
             pack.Acceleration = 1.15f;
             pack.WeightlessModifier = 2.4f;
             pack.MoleUsage = 0.00085f;
-            AddModuleAction(wearer, ref pack.ToggleActionEntity, pack.ToggleAction, ent.Owner, ent.Owner);
-            Dirty(ent.Owner, pack);
         }
-        else if (TryComp<JetpackComponent>(ent, out var pack))
-        {
-            _jetpacks.SetEnabled(ent, pack, false, wearer);
-            _actions.RemoveAction(pack.ToggleActionEntity);
-            QueueDel(pack.ToggleActionEntity);
-            RemComp<JetpackComponent>(ent);
-        }
+
+        AddModuleAction(wearer, ref pack.ToggleActionEntity, pack.ToggleAction, ent.Owner, ent.Owner);
+        Dirty(ent.Owner, pack);
     }
+
+    private void RemoveJetpack(EntityUid core)
+    {
+        if (!TryComp<JetpackComponent>(core, out var pack))
+            return;
+
+        _jetpacks.SetEnabled(core, pack, false, pack.JetpackUser);
+        _actions.RemoveAction(pack.ToggleActionEntity);
+        QueueDel(pack.ToggleActionEntity);
+        RemComp<JetpackComponent>(core);
+        RemComp<WGAtmosphericJetpackComponent>(core);
+    }
+    // LuaM-end
 
     private void AddModuleAction(EntityUid wearer, ref EntityUid? actionId, string prototype, EntityUid provider, EntityUid part)
     {
@@ -265,14 +295,19 @@ public sealed partial class ModsuitModuleSystem : EntitySystem
             ClearBootModifiers(ent);
     }
 
-    private void OnBootEjected(Entity<ModsuitModuleComponent> ent, ref EntGotRemovedFromContainerMessage args)
+    // LuaM-start
+    private void OnModuleEjected(Entity<ModsuitModuleComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
-        var shoes = args.Container.Owner;
-        if (args.Container.ID != "mod_boots" || TerminatingOrDeleted(shoes) || !HasComp<ModsuitSocketsComponent>(shoes))
+        var part = args.Container.Owner;
+        if (TerminatingOrDeleted(part) || !HasComp<ModsuitSocketsComponent>(part))
             return;
 
-        ClearBootModifiers(shoes);
+        if (args.Container.ID == "mod_boots")
+            ClearBootModifiers(part);
+        else if (args.Container.ID == "mod_jet")
+            RemoveJetpack(part);
     }
+    // LuaM-end
 
     private void ClearBootModifiers(EntityUid shoes)
     {

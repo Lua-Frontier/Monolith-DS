@@ -25,3 +25,9 @@
     sprite: Clothing/OuterClothing/Misc/webcocoon.rsi
     state: cocoon
   - type: AntiRottingContainer
+  # LuaM-start
+  - type: Tag
+    tags:
+    - Handcuffs
+    - WebCocoon
+  # LuaM-end

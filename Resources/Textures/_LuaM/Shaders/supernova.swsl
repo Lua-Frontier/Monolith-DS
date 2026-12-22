@@ -18,6 +18,7 @@ uniform highp float rotationAngle;
 uniform highp vec2 viewportMin;
 uniform highp vec2 viewportSize;
 uniform highp vec2 parallaxCenter;
+uniform highp vec2 fovOrigin; // LuaM
 uniform highp float parallaxFactor;
 uniform highp float solarRadiusFactor;
 uniform highp float effectRadius;
@@ -35,7 +36,7 @@ highp float novaBand(highp float distanceToBand, highp float width) {
 
 void fragment() {
     if (useFov) {
-        highp vec2 eyeToPixel = (viewportMin - parallaxCenter) + UV * viewportSize;
+        highp vec2 eyeToPixel = (viewportMin - fovOrigin) + UV * viewportSize;
         if (doesOcclude(eyeToPixel, fovDepth, 0.25, 0.0)) {
             discard;
         }

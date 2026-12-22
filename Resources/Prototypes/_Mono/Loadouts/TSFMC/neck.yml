@@ -19,4 +19,4 @@
 - type: loadout
   id: TsfmcClothingNeckWearableCameraTSF
   equipment:
-    neck: ClothingNeckWearableCameraTSF
+    bodycam: ClothingNeckWearableCameraTSF # LuaM

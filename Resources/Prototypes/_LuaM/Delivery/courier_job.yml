@@ -87,6 +87,9 @@
   - CourierFirearm
   - ContractorMag
   - ContractorArmorPlates
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 - type: entity
   parent: CCServiceWorkerNFIDCard

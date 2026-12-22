@@ -41,7 +41,7 @@ public sealed class PlanetOverlay : Overlay
 
             foreach (var planet in _planets)
             {
-                if (SetupPlanetShader(planet, system.Star) is { } shader)
+                if (SetupWorldShader(planet, system.Star) is { } shader) // LuaM
                     _shaders.Add((planet, shader));
             }
         }
@@ -70,6 +70,19 @@ public sealed class PlanetOverlay : Overlay
         }
         handle.UseShader(null);
     }
+
+    // LuaM-start: scale the sector and orbit approach only. Plots use their own radii.
+    public const float WorldScale = 5f;
+    public const float WorldParallax = StarOverlay.BackgroundParallax;
+
+    public ShaderInstance? SetupWorldShader(Planet planet, Star star)
+    {
+        var shader = SetupPlanetShader(planet, star);
+        shader?.SetParameter("planetRadius", planet.Radius * WorldScale);
+        shader?.SetParameter("parallaxFactor", WorldParallax);
+        return shader;
+    }
+    // LuaM-end
 
     // WOLFGATE(Planets): public (was private), so the planet approach can draw the very same body over the orbit hop.
     public ShaderInstance? SetupPlanetShader(Planet planet, Star star)

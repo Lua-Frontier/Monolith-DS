@@ -1150,11 +1150,14 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
         public async IAsyncEnumerable<SharedAdminLog> GetAdminLogs(LogFilter? filter = null)
         {
-            await using var db = await GetDb();
+            // LuaM-start
+            var cancel = filter?.CancellationToken ?? default;
+            await using var db = await GetDb(cancel);
             var query = GetAdminLogsQuery(db.DbContext, filter);
             query = query.Include(log => log.Players);
 
-            await foreach (var log in query.AsAsyncEnumerable())
+            // LuaM-end
+            await foreach (var log in query.AsAsyncEnumerable().WithCancellation(cancel)) // LuaM
             {
                 var players = new Guid[log.Players.Count];
                 for (var i = 0; i < log.Players.Count; i++)
@@ -1176,6 +1179,22 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 yield return json;
             }
         }
+
+        // LuaM-start
+        public async Task<(Dictionary<Guid, string> Players, int Count)?> GetAdminLogRound(int id, CancellationToken cancel)
+        {
+            await using var db = await GetDb(cancel);
+            var round = db.DbContext.Round.Where(r => r.Id == id);
+            var count = await round.Select(r => (int?) r.AdminLogs.Count).SingleOrDefaultAsync(cancel);
+            if (count == null)
+                return null;
+
+            var players = await round.SelectMany(r => r.Players)
+                .Select(p => new { p.UserId, p.LastSeenUserName })
+                .ToDictionaryAsync(p => p.UserId, p => p.LastSeenUserName, cancel);
+            return (players, count.Value);
+        }
+        // LuaM-end
 
         public async Task<int> CountAdminLogs(int round)
         {

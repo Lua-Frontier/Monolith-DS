@@ -20918,8 +20918,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 54
-      configurators:
-      - invalid
   - uid: 3014
     components:
     - type: Transform
@@ -20929,8 +20927,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 54
-      configurators:
-      - invalid
   - uid: 3015
     components:
     - type: Transform
@@ -20939,8 +20935,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 54
-      configurators:
-      - invalid
   - uid: 3016
     components:
     - type: Transform
@@ -20949,8 +20943,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 54
-      configurators:
-      - invalid
   - uid: 3017
     components:
     - type: Transform
@@ -20960,8 +20952,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 54
-      configurators:
-      - invalid
   - uid: 3018
     components:
     - type: Transform
@@ -20971,8 +20961,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 54
-      configurators:
-      - invalid
 - proto: FirelockGlass
   entities:
   - uid: 3019
@@ -21409,8 +21397,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 54
-      configurators:
-      - invalid
   - uid: 3056
     components:
     - type: Transform
@@ -21420,8 +21406,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 54
-      configurators:
-      - invalid
   - uid: 3057
     components:
     - type: Transform
@@ -21431,8 +21415,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 54
-      configurators:
-      - invalid
   - uid: 3058
     components:
     - type: Transform
@@ -21442,8 +21424,6 @@ entities:
     - type: DeviceNetwork
       deviceLists:
       - 54
-      configurators:
-      - invalid
 - proto: FloorDrain
   entities:
   - uid: 3059

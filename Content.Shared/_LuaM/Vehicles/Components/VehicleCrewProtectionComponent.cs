@@ -15,6 +15,8 @@ public sealed partial class VehicleCrewProtectionComponent : Component
     [DataField]
     public float ExplosionDamageCoefficient = 1f;
 
+    [DataField] public bool ProtectsFromVacuum; // LuaM
+
     // Для обычного урона от внешнего источника. Взрыв рассчитывается отдельно.
     [DataField]
     public DamageModifierSet? Modifiers;

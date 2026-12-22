@@ -159,7 +159,7 @@ public sealed partial class PuddleReflectionOverlay : Overlay
             {
                 handle.SetScissor(null);
             }
-        }, Color.Transparent);
+        }, new Color(0f, 0f, 0f, 0f)); // LuaM
 
         var world = args.WorldHandle;
         for (var i = 0; i < count; i++)

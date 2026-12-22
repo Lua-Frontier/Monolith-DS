@@ -20,8 +20,8 @@ using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 
-// -- Миры включаются cvar'ами без правки кода: luam.planet_networks — Fervidus, Merak и Thrascias, luam.planet_verda —
-// -- только Verda. Без luam.zlevels_grid_networks миров нет, выключенный мир остаётся в секторе декорацией
+// -- Миры включаются cvar'ами без правки кода: luam.planet_networks — Fervidus, Merak и Thrascias, luam.planet_verda и
+// -- luam.planet_neris включают свои планеты отдельно. Без luam.zlevels_grid_networks миров нет, выключенный мир остаётся в секторе декорацией
 [TestFixture]
 [TestOf(typeof(WGPlanetNetworkSystem))]
 public sealed class PlanetsSwitchedOffTest
@@ -29,7 +29,7 @@ public sealed class PlanetsSwitchedOffTest
     private static readonly ProtoId<CargoProductPrototype> Timepiece = "WGPlanetTimepiece";
     private static readonly ProtoId<WGPlanetSurfacePrototype> AsclepiuSurface = "WGSurfaceAsclepiu";
 
-    private static readonly string[] AllWorlds = { "Fervidus", "Merak", "Verda", "Aerumna", "Thrascias" };
+    private static readonly string[] AllWorlds = { "Fervidus", "Merak", "Verda", "Aerumna", "Thrascias", "Neris" };
 
     [TestCase(false, false, false)]
     [TestCase(false, true, true)]
@@ -37,16 +37,20 @@ public sealed class PlanetsSwitchedOffTest
     [TestCase(true, false, true)]
     [TestCase(true, true, false)]
     [TestCase(true, true, true)]
-    public async Task SectorAndEquipmentFollowTheSwitches(bool networks, bool verda, bool gridNetworks)
+    [TestCase(false, false, true, true)]
+    [TestCase(false, false, false, true)]
+    [TestCase(false, true, true, true)]
+    public async Task SectorAndEquipmentFollowTheSwitches(bool networks, bool verda, bool gridNetworks, bool neris = false)
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
         var map = await pair.CreateTestMap();
-        var enabled = (networks || verda) && gridNetworks;
+        var enabled = (networks || verda || neris) && gridNetworks;
         await server.WaitAssertion(() =>
         {
             server.CfgMan.SetCVar(LuaMCVars.PlanetNetworks, networks);
             server.CfgMan.SetCVar(LuaMCVars.PlanetVerda, verda);
+            server.CfgMan.SetCVar(LuaMCVars.PlanetNeris, neris);
             server.CfgMan.SetCVar(LuaMCVars.ZLevelsGridNetworks, gridNetworks);
             var registry = server.System<WGPlanetRegistrySystem>();
             var stars = server.System<StarSystemMapSystem>();
@@ -82,6 +86,8 @@ public sealed class PlanetsSwitchedOffTest
                     expected.AddRange(new[] { "Fervidus", "Merak", "Thrascias" });
                 if (verda)
                     expected.Add("Verda");
+                if (neris)
+                    expected.Add("Neris");
                 Assert.That(built, Is.EquivalentTo(expected));
             }
             else
@@ -98,6 +104,7 @@ public sealed class PlanetsSwitchedOffTest
             Assert.That(recipes.Contains("WGParachute"), Is.EqualTo(enabled));
             Assert.That(recipes.Contains("WGLandingThrusterKit"), Is.EqualTo(enabled));
             Assert.That(recipes.Contains("WGWeatherForecastComputerCircuitboard"), Is.EqualTo(enabled));
+            Assert.That(recipes.Contains("WGBilgePumpMachineCircuitboard"), Is.EqualTo(enabled && neris)); // LuaM
             Assert.That(recipes.Contains("Shovel"), Is.EqualTo(enabled));
             Assert.That(recipes.Contains("Wrench"), Is.True);
 
@@ -135,6 +142,10 @@ public sealed class PlanetsSwitchedOffTest
             cfg.SetCVar(LuaMCVars.PlanetVerda, true);
             Assert.That(networks.BuildNetwork(surface, Vector2.Zero, "Asclepiu", null), Is.Null);
 
+            cfg.SetCVar(LuaMCVars.PlanetVerda, false);
+            cfg.SetCVar(LuaMCVars.PlanetNeris, true);
+            cfg.SetCVar(LuaMCVars.ZLevelsGridNetworks, true);
+            Assert.That(networks.BuildNetwork(surface, Vector2.Zero, "Asclepiu", null), Is.Null);
             Assert.That(server.EntMan.Count<WGPlanetNetworkComponent>(), Is.Zero);
         });
 

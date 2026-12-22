@@ -1,4 +1,7 @@
 using System.Numerics;
+using Content.Shared._LuaM.Vehicles; // LuaM
+using Content.Shared._LuaM.Vehicles.Components; // LuaM
+using Robust.Shared.Physics.Systems; // LuaM
 using Content.Server.Destructible; // Mono
 using Content.Server.NPC.Components;
 using Content.Shared._Goobstation.Weapons.SmartGun;
@@ -18,6 +21,8 @@ namespace Content.Server.NPC.Systems;
 public sealed partial class NPCCombatSystem
 {
     [Dependency] private SharedCombatModeSystem _combat = default!;
+    [Dependency] private GridVehicleMoverSystem _vehicleMover = default!; // LuaM
+    [Dependency] private SharedPhysicsSystem _physics = default!; // LuaM
     [Dependency] private RotateToFaceSystem _rotate = default!;
     [Dependency] private SharedLaserPointerSystem _pointer = default!; // Goobstation
     [Dependency] private DestructibleSystem _destructible = default!;
@@ -162,7 +167,7 @@ public sealed partial class NPCCombatSystem
 
                 // For consistency with NPC steering.
                 var collisionGroup = comp.UseOpaqueForLOSChecks ? CollisionGroup.Opaque : (CollisionGroup.Impassable | CollisionGroup.InteractImpassable);
-                comp.TargetInLOS = _interaction.InRangeUnobstructed(uid, comp.Target, distance + 0.1f, collisionGroup);
+                comp.TargetInLOS = _interaction.InRangeUnobstructed(uid, comp.Target, distance + 0.1f, collisionGroup, TargetHullFilter(comp.Target)); // LuaM
             }
 
             if (!comp.TargetInLOS)
@@ -192,8 +197,11 @@ public sealed partial class NPCCombatSystem
                 continue;
             }
 
-            var mapVelocity = targetBody.LinearVelocity;
-            var targetSpot = targetPos + mapVelocity * distance / ShootSpeed;
+            // LuaM-start
+            var targetSpot = HasComp<VehicleOccupantComponent>(comp.Target)
+                ? VehicleAimPoint(comp.Target, gunUid, gun.ProjectileSpeedModified, worldPos, targetPos)
+                : targetPos + targetBody.LinearVelocity * distance / ShootSpeed;
+            // LuaM-end
 
             // If we have a max rotation speed then do that.
             var goalRotation = (targetSpot - worldPos).ToWorldAngle();
@@ -271,6 +279,39 @@ public sealed partial class NPCCombatSystem
         }
     }
 
+    // LuaM-start
+    internal Vector2 VehicleAimPoint(EntityUid target, EntityUid gun, float speed, Vector2 origin, Vector2 position)
+    {
+        var offset = position - origin;
+        var distance = offset.Length();
+        if (distance < 0.001f || speed <= 0f)
+            return position;
+
+        // В полёте физика учитывает родителя. На земле машина перемещается через Transform.
+        var velocity = _physics.GetMapLinearVelocity(target) + _vehicleMover.GetCarrierVelocity(target)
+            - _physics.GetMapLinearVelocity(gun);
+        var direction = offset / distance;
+        var along = Vector2.Dot(velocity, direction);
+        var sideways = velocity - direction * along;
+        var remaining = speed * speed - sideways.LengthSquared();
+        if (remaining <= 0f)
+            return position;
+
+        var closing = MathF.Sqrt(remaining) - along;
+        return closing > 0.001f ? position + velocity * (distance / closing) : position;
+    }
+
+    // Корпус цели не мешает её выбрать. Сами пули по-прежнему сталкиваются с бронёй.
+    public SharedInteractionSystem.Ignored? TargetHullFilter(EntityUid target)
+    {
+        if (!TryComp<VehicleOccupantComponent>(target, out var occupant))
+            return null;
+
+        var hull = occupant.Vehicle;
+        return uid => uid == hull;
+    }
+    // LuaM-end
+
     // Mono
     public bool InRangeGoodTarget(Entity<GunComponent?> gun, EntityUid source, EntityUid target, float distance, float shotsThreshold, CollisionGroup obstructedMask = CollisionGroup.Opaque, CollisionGroup bulletMask = CollisionGroup.Impassable | CollisionGroup.BulletImpassable)
     {
@@ -279,11 +320,15 @@ public sealed partial class NPCCombatSystem
 
         var dmg = _gun.GetNextDamage(gun).GetTotal().Float(); // this will be wrong but damageable is evil and i have no idea how to do this better
         var destroyAccum = 0f;
+        var hull = CompOrNull<VehicleOccupantComponent>(target)?.Vehicle; // LuaM
         var firerate = gun.Comp.FireRateModified;
         var threshold = shotsThreshold;
         // For consistency with NPC steering.                                                  // Mono
         return _interaction.InRangeUnobstructed(source, target, distance + 0.1f, obstructedMask,
             predicate: (EntityUid uid) => {
+                if (uid == hull) // LuaM
+                    return true;
+
                 if (_physicsQuery.TryGetComponent(uid, out var physics)
                     && (physics.CollisionLayer & (int)bulletMask) == 0
                 ) // this will collide with the bullet

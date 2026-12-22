@@ -1,0 +1,69 @@
+- files: ["aphex_twin_xtal.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Xtal (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_tha.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Tha (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_pulsewidth.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Pulsewidth (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_ageispolis.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Ageispolis (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_i.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - I (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_green_calx.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Green Calx (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_heliosphan.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Heliosphan (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_we_are_the_music_makers.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - We Are The Music Makers (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_schottkey_7th_path.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Schottkey 7th Path (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_ptolemy.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Ptolemy (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_hedphelym.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Hedphelym (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_delphium.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Delphium (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_actium.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Actium (rights retained by the respective owners)"
+  source: "NA" # LuaM: Provided locally
+
+- files: ["aphex_twin_flim.ogg"]
+  license: Custom
+  copyright: "Aphex Twin - Flim (rights retained by the respective owners)"
+  source: "https://livemuz.com/song/aphex-twin-flim/"

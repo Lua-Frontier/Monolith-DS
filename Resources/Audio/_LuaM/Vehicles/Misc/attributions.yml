@@ -1,0 +1,39 @@
+- files:
+  - overdrive_activate.ogg
+  - sound_vehicles_humvee_horn.ogg
+  - sound_weapons_humvee_cannon.ogg
+  license: "MIT"
+  copyright: "RMC-14 contributors"
+  source: "https://github.com/RMC-14/RMC-14/pull/8791"
+
+- files:
+  - vehicle_start.ogg
+  - vehicle_turned_off.ogg
+  - vehicle_crash_1.ogg
+  - vehicle_crash_2.ogg
+  - vehicle_skid_1.ogg
+  - vehicle_skid_2.ogg
+  - vehicle_door_open.ogg
+  license: "Custom"
+  copyright: "Taken from Project Zomboid by The Indie Stone, converted to mono ogg. vehicle_crash_1/2 were VehicleCrash1/2, vehicle_door_open was dooropen"
+  source: "https://projectzomboid.com"
+
+- files:
+  - vehicle_door_close.ogg
+  license: "Custom"
+  copyright: "\"Slammed the car door\" (2024), provided by c_quarian (Monolith-DS), converted to mono ogg"
+  source: "NA"
+
+- files:
+  - sports_start.ogg
+  - sports_stop.ogg
+  license: "CC-BY-4.0"
+  copyright: "Chrysler Start and Idle (Exhaust perspective) by lonemonk, 2014. Trimmed, filtered, pitch-adjusted, mixed with synthesized engine harmonics and looped for Monolith-DS."
+  source: "https://freesound.org/people/lonemonk/sounds/240671/"
+
+- files:
+  - window_down.ogg
+  - window_up.ogg
+  license: "Custom"
+  copyright: "Recordings provided for Monolith-DS as window down.mp4 and window up.mp4. Trimmed, crossfaded and converted to mono Ogg Vorbis."
+  source: "NA"

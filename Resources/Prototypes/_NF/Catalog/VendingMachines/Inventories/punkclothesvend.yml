@@ -1,6 +1,7 @@
 - type: vendingMachineInventory
   id: VendingMachineClothingPunkInventory
   startingInventory:
+    BoomboxMusicChipForgotten: 1 # LuaM
     ClothingEyesPunkGoggles: 8
     ClothingEyesPunkInfoShades: 3
     ClothingMaskPunkHalf: 8

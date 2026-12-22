@@ -19,6 +19,7 @@
   - MonoMonolithicEventsScheduler
   - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
   - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMPlanetWreck # LuaM: occasional unpowered shuttle over Verda
   - ManualPortstrikeTsfPdv
   - StarSystemKyphrus
 # LuaM-start: Standard has no outside threat, so the vaults, the syndicate cache, the unidentified shuttles and the monolith fragments run twice as often
@@ -44,6 +45,7 @@
   - MonoMonolithicEventsScheduler
   - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
   - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMPlanetWreck # LuaM: occasional unpowered shuttle over Verda
   - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
   - ManualPortstrikeTsfPdv
   - StarSystemKyphrus
@@ -65,6 +67,7 @@
   - MonoMonolithicEventsScheduler
   - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
   - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMPlanetWreck # LuaM: occasional unpowered shuttle over Verda
   - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
   - StarSystemKyphrus
 #  - PortstrikeAnnounceRuleHour3 # LuaM: auto portstrike removed, manual only (faction heads)
@@ -85,6 +88,7 @@
   - MonoMonolithicEventsScheduler
   - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
   - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMPlanetWreck # LuaM: occasional unpowered shuttle over Verda
   - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
   - StarSystemKyphrus
 #  - PortstrikeAnnounceRuleHour3 # LuaM: auto portstrike removed, manual only (faction heads)
@@ -108,6 +112,7 @@
   - MonoMonolithicEventsScheduler
   - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
   - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMPlanetWreck # LuaM: occasional unpowered shuttle over Verda
   - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
   - ManualPortstrikeTsfPdv
   - StarSystemKyphrus
@@ -131,6 +136,7 @@
   - MonoMonolithicEventsScheduler
   - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
   - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMPlanetWreck # LuaM: occasional unpowered shuttle over Verda
   - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
   - ManualPortstrikeTsfPdv
   - StarSystemKyphrus
@@ -202,6 +208,7 @@
   - MonoMonolithicEventsScheduler
   - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
   - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMPlanetWreck # LuaM: occasional unpowered shuttle over Verda
   - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
   - ManualPortstrikeTsfPdv
   - StarSystemKyphrus
@@ -227,6 +234,7 @@
   - MonoMonolithicEventsScheduler
   - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
   - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMPlanetWreck # LuaM: occasional unpowered shuttle over Verda
   - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
   - RoundEndRuleHour3
   - ManualPortstrikeTsfPdv

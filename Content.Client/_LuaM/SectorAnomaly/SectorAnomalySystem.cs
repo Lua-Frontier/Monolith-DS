@@ -50,6 +50,7 @@ public sealed partial class SectorAnomalySystem : EntitySystem
     private EntityUid? _music;
     private float _musicVolume;
     private float _sliderVolume;
+    private SoundSpecifier? _selectedMusic; // LuaM
 
     private Color _ambientColor;
     private Color _baseAmbient;
@@ -91,8 +92,20 @@ public sealed partial class SectorAnomalySystem : EntitySystem
 
     private void OnMusicVolumeChanged(float value)
     {
+        // LuaM-start
+        value = ContentAudioSystem.NormalizeMusicGain(value, ContentAudioSystem.AmbientMusicMultiplier);
         _sliderVolume = SharedAudioSystem.GainToVolume(value);
-        UpdateMusicVolume();
+        if (value <= 0f)
+        {
+            if (TryComp<AudioComponent>(_music, out var audio))
+                _audio.SetGain(_music, 0f, audio);
+            _music = _audio.Stop(_music);
+        }
+        else if (_music == null)
+            StartMusic(_selectedMusic);
+        else
+            UpdateMusicVolume();
+        // LuaM-end
     }
 
     private void UpdateMusicVolume()
@@ -139,6 +152,7 @@ public sealed partial class SectorAnomalySystem : EntitySystem
             Apply();
 
             _music = _audio.Stop(_music);
+            _selectedMusic = null; // LuaM
             // LuaM-start: restore brightness ordering before removal re-sorts the overlays.
             if (_anomaly == Anomaly.Brightness)
                 SetStarSystemZIndex(false, false);
@@ -204,7 +218,8 @@ public sealed partial class SectorAnomalySystem : EntitySystem
 
     private void StartMusic(SoundSpecifier? music)
     {
-        if (music == null)
+        _selectedMusic = music; // LuaM
+        if (music == null || !float.IsFinite(_sliderVolume)) // LuaM
             return;
 
         _musicVolume = music.Params.Volume;

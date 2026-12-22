@@ -1,0 +1,18 @@
+{
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Ported from sector-frontier-14-archive. sprite made by chuiomoio (discord) for Space Station 14 server Мёртвый Космос, resprited by mute_soul (discord), resprited ayanami_prime (discord) for Space Station 14 server Мёртвый Космос. Side view edits by c_quarian (discord).",
+  "version": 1,
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "equipped-UNDERWEARB",
+      "directions": 4
+    },
+    {
+      "name": "icon"
+    }
+  ]
+}

@@ -54,6 +54,7 @@
 # Dark wet ground of the meat marsh.
 - type: tile
   id: WGFloorFleshMarshMud
+  vehicleSpeedFactor: 0.9 # LuaM
   parent: FloorPlanetDirtCrocus
   sprite: /Textures/_WG/Planets/BoneField/marsh_mud.png
   weather: true

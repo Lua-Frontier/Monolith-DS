@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Vehicles; // LuaM
 using Content.Shared._NF.LoggingExtensions; // Frontier
 using Content.Shared._NF.Item; // Frontier
 using Content.Shared.Clothing.Components;
@@ -13,6 +14,8 @@ namespace Content.Shared.Hands.EntitySystems;
 
 public abstract partial class SharedHandsSystem : EntitySystem
 {
+    [Dependency] private VehicleSeatsSystem _vehicles = default!; // LuaM
+
     private void InitializePickup()
     {
         SubscribeLocalEvent<HandsComponent, EntInsertedIntoContainerMessage>(HandleEntityInserted);
@@ -95,7 +98,8 @@ public abstract partial class SharedHandsSystem : EntitySystem
         bool checkActionBlocker = true,
         bool animate = true,
         HandsComponent? handsComp = null,
-        ItemComponent? item = null)
+        ItemComponent? item = null,
+        bool receiving = false) // LuaM
     {
         if (!Resolve(uid, ref handsComp, false))
             return false;
@@ -104,7 +108,7 @@ public abstract partial class SharedHandsSystem : EntitySystem
             return false;
 
         // LuaM-start
-        if (!CanPickupToHand(uid, entity, hand, checkActionBlocker, handsComp, item, showPopup: true))
+        if (!CanPickupToHand(uid, entity, hand, checkActionBlocker, handsComp, item, showPopup: true, receiving: receiving))
             return false;
 
         if (!BeforeDoPickup((uid, handsComp), entity))
@@ -140,6 +144,11 @@ public abstract partial class SharedHandsSystem : EntitySystem
         if (!Resolve(uid, ref handsComp, false))
             return false;
 
+        // LuaM-start: do not free a hand for an unreachable item.
+        if (checkActionBlocker && !_vehicles.CanReachItem(uid, entity))
+            return false;
+        // LuaM-end
+
         if (TryPickupAnyHand(uid, entity, checkActionBlocker: checkActionBlocker, handsComp: handsComp))
             return true;
 
@@ -168,10 +177,18 @@ public abstract partial class SharedHandsSystem : EntitySystem
     /// <summary>
     ///     Checks whether a given item will fit into a specific user's hand. Unless otherwise specified, this will also check the general CanPickup action blocker.
     /// </summary>
-    public bool CanPickupToHand(EntityUid uid, EntityUid entity, Hand hand, bool checkActionBlocker = true, HandsComponent? handsComp = null, ItemComponent? item = null, bool showPopup = false) // LuaM
+    public bool CanPickupToHand(EntityUid uid, EntityUid entity, Hand hand, bool checkActionBlocker = true, HandsComponent? handsComp = null, ItemComponent? item = null, bool showPopup = false, bool receiving = false) // LuaM
     {
         if (!Resolve(uid, ref handsComp, false))
             return false;
+
+        // LuaM-start: unequipping and ejecting slots may already have detached the item.
+        if (checkActionBlocker && !receiving &&
+            (!_vehicles.CanReachItem(uid, entity) ||
+             !TryComp(entity, out TransformComponent? itemXform) ||
+             itemXform.MapUid is { } location && location != Transform(uid).MapUid))
+            return false;
+        // LuaM-end
 
         var handContainer = hand.Container;
         if (handContainer == null || handContainer.ContainedEntity != null)
@@ -188,6 +205,9 @@ public abstract partial class SharedHandsSystem : EntitySystem
 
         if (ContainerSystem.TryGetContainingContainer((entity, null, null), out var container))
         {
+            if (checkActionBlocker && !_vehicles.CanAccessTrunk(container.Owner, uid)) // LuaM
+                return false;
+
             if (!ContainerSystem.CanRemove(entity, container))
                 return false;
 
@@ -218,7 +238,7 @@ public abstract partial class SharedHandsSystem : EntitySystem
         if (uid == null
             || !Resolve(uid.Value, ref handsComp, false)
             || !TryGetEmptyHand(uid.Value, out var hand, handsComp)
-            || !TryPickup(uid.Value, entity, hand, checkActionBlocker, animate, handsComp, item))
+            || !TryPickup(uid.Value, entity, hand, checkActionBlocker, animate, handsComp, item, receiving: true)) // LuaM
         {
             // TODO make this check upwards for any container, and parent to that.
             // Currently this just checks the direct parent, so items can still teleport through containers.

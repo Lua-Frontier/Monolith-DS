@@ -420,7 +420,7 @@ public abstract partial class SharedBuckleSystem
         else if (user != null)
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(user):player} buckled {ToPrettyString(buckle)} to {ToPrettyString(strap)}");
 
-        _audio.PlayPredicted(strap.Comp.BuckleSound, strap, user);
+        _vehicleSeats.MarkCabinSound(strap, _audio.PlayPredicted(strap.Comp.BuckleSound, strap, user)?.Entity); // LuaM
 
         SetBuckledTo(buckle, strap!);
         Appearance.SetData(strap, StrapVisuals.State, true);
@@ -536,7 +536,7 @@ public abstract partial class SharedBuckleSystem
         if (!vehicle)
             _audio.PlayPredicted(strap.Comp.UnbuckleSound, strap, user);
         else if (_vehicleNet.IsServer)
-            _audio.PlayPvs(strap.Comp.UnbuckleSound, strap);
+            _vehicleSeats.MarkCabinSound(strap, _audio.PlayPvs(strap.Comp.UnbuckleSound, strap)?.Entity);
         // LuaM-end
 
         SetBuckledTo(buckle, null);

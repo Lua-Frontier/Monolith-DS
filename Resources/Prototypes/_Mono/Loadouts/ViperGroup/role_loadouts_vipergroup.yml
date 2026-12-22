@@ -29,6 +29,10 @@
   - NFSpeciesSpecific
   - CivGunCaseSpecial # Mono # LuaM: uncommented, VG can take special weapons
   - ContractorArmorPlates # Mono
+  - VGWatches # LuaM
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 - type: roleLoadout
   id: JobVGLieutenant
@@ -61,6 +65,10 @@
   - NFSpeciesSpecific
   - CivGunCaseSpecial # Mono # LuaM: uncommented, VG can take special weapons
   - ContractorArmorPlates # Mono
+  - VGWatches # LuaM
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 - type: roleLoadout
   id: JobVGCommander
@@ -93,3 +101,7 @@
   - NFSpeciesSpecific
   - CivGunCaseSpecial # Mono # LuaM: uncommented, VG can take special weapons
   - ContractorArmorPlates # Mono
+  - VGWatches # LuaM
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM

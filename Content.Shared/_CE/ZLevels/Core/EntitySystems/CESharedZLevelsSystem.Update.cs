@@ -67,6 +67,12 @@ public abstract partial class CESharedZLevelsSystem
             if (_net.IsClient && !physics.Predict)
                 continue;
 
+            // LuaM-start: a passenger can change maps with the grid and keep the same parent.
+            if (_net.IsClient && (zPhysicsComponent.CachedMap != xform.MapUid ||
+                                  zPhysicsComponent.CachedGrid != xform.GridUid))
+                RequestCacheMovement((uid, zPhysicsComponent));
+            // LuaM-end
+
             ProcessZPhysics((uid, zPhysicsComponent, physics), frameTime);
         }
     }
@@ -132,19 +138,21 @@ public abstract partial class CESharedZLevelsSystem
 
         if (zPhysicsComponent.LocalPosition < 0)
         {
-            // LuaM-start
-            if (_net.IsClient)
-                zPhysicsComponent.LocalPosition = 0;
-            else if (TryMoveDown(entity))
-            // LuaM-end
+            // LuaM-start: predict the same stair contact and slowdown as the server.
+            // A plain hole or an unloaded lower floor still needs an authoritative landing.
+            if ((_net.IsServer || stickyGround) && TryMoveDown(entity))
             {
                 zPhysicsComponent.LocalPosition += 1;
-                if (zPhysicsComponent is { CachedStickyGround: false, Fallable: true } && !WgSteppedDown(zPhysicsComponent)) // WOLFGATE(Caverns): stepping down onto stairs is not a fall
+                if (_net.IsServer && zPhysicsComponent is { CachedStickyGround: false, Fallable: true } &&
+                    !WgSteppedDown(zPhysicsComponent))
                 {
                     var fallEv = new CEZLevelFallMapEvent();
                     RaiseLocalEvent(entity, ref fallEv);
                 }
             }
+            else if (_net.IsClient)
+                zPhysicsComponent.LocalPosition = 0;
+            // LuaM-end
         }
 
         if (zPhysicsComponent.LocalPosition >= 1)

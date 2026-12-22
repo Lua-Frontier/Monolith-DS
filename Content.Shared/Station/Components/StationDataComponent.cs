@@ -1,4 +1,5 @@
 ﻿using Robust.Shared.GameStates;
+using Content.Shared._LuaM.Planets; // LuaM
 
 namespace Content.Shared.Station.Components;
 
@@ -20,4 +21,7 @@ public sealed partial class StationDataComponent : Component
     /// </summary>
     [DataField] // LuaM
     public HashSet<EntityUid> Grids = new();
+
+    // LuaM: reverse index for the server. The floor masks are replicated once, on their map grids.
+    public Dictionary<EntityUid, LuaMCityStationArea>? CityFloors;
 }

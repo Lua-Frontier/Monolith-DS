@@ -226,14 +226,6 @@
     radius: 2
     energy: 1.5
     color: "#50C878"
-  - type: FixtureDamageDealer
-    collisionMask: 65
-    damage:
-      types:
-        Heat: 25
-    whitelist:
-      tags:
-        - Chimera
   - type: BioShield # LuaM
 
 - type: entity

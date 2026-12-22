@@ -1,0 +1,775 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+# LuaWorld - This file is licensed under AGPLv3
+# Copyright (c) 2025 LuaWorld Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  abstract: true
+  parent: Clothing
+  id: ClothingUnderwearSocksBase
+  name: socks
+  description: Abstract socks.
+  components:
+  - type: Sprite
+    state: icon
+  - type: Item
+    size: Small
+  - type: Clothing
+    slots: [socks]
+  - type: Food
+    requiresSpecialDigestion: true
+  - type: SolutionContainerManager
+    solutions:
+      food:
+        maxVol: 5
+        reagents:
+        - ReagentId: Fiber
+          Quantity: 5
+  - type: Tag
+    tags:
+      - ClothMade
+
+# Sirena
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksHigh
+  name: высокие белые носки
+  description: Высокие белые носки из плотного трикотажа. Удобно носить под сапогами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Sirena/Socks/socksknee.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksNormal
+  name: белые носки
+  description: Пара белых носков с мягкими манжетами. Пока ещё оба на месте.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Sirena/Socks/socksnorm.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksShort
+  name: короткие белые носки
+  description: Тонкие белые носки едва выглядывают из кроссовок.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Sirena/Socks/socksshort.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksThigh
+  name: белые чулки
+  description: Мягкие белые чулки до середины бедра с широкой резинкой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Sirena/Socks/socksthigh.rsi
+
+## Cargo
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksQuartermaster
+  name: носки квартирмейстера
+  description: Носки из комплекта квартирмейстера. Внутренний шов почти не ощущается под пальцами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Cargo/quartermaster/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksCargoTech
+  name: носки грузчика
+  description: Плотные носки из комплекта грузчика. У пяток двойная вязка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Cargo/cargo_technician/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksSalvage
+  name: носки утилизатора
+  description: Мягкие носки с манжетами в цвет формы утилизатора.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Cargo/salvage_specialist/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksSeniorSalvage
+  name: носки ведущего утилизатора
+  description: Пара носков из комплекта ведущего утилизатора. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Cargo/senior_salvage/socks.rsi
+
+## Civilian
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksHeadofPersonnel
+  name: носки представителя станции
+  description: Трикотажные носки из комплекта представителя станции с усиленным мыском.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/head_of_personnel/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksService
+  name: носки сервисного работника
+  description: Носки из комплекта сервисного работника. Внутренний шов почти не ощущается под пальцами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/service/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksBartender
+  name: носки бармена
+  description: Плотные носки из комплекта бармена. У пяток двойная вязка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/bartender/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksBotanist
+  name: носки ботаника
+  description: Мягкие носки с манжетами в цвет формы ботаника.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/botanist/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksBoxer
+  name: носки боксёра
+  description: Пара носков из комплекта боксёра. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/boxer/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksChaplain
+  name: носки священника
+  description: Трикотажные носки из комплекта священника с усиленным мыском.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/chaplain/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksChef
+  name: носки шефа
+  description: Носки из комплекта шефа. Внутренний шов почти не ощущается под пальцами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/chef/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksClown
+  name: носки клоуна
+  description: Плотные носки из комплекта клоуна. У пяток двойная вязка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/clown/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksJanitor
+  name: носки уборщика
+  description: Мягкие носки с манжетами в цвет формы уборщика.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/janitor/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksLibrarian
+  name: носки библиотекаря
+  description: Пара носков из комплекта библиотекаря. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/librarian/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksMime
+  name: носки мима
+  description: Трикотажные носки из комплекта мима с усиленным мыском.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/mime/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksMusician
+  name: носки музыканта
+  description: Носки из комплекта музыканта. Внутренний шов почти не ощущается под пальцами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/musician/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksCurator
+  name: носки менеджера
+  description: Плотные носки из комплекта менеджера. У пяток двойная вязка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/reporter/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksReporter
+  name: носки репортёра
+  description: Мягкие носки с манжетами в цвет формы репортёра.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/reporter/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksZoo
+  name: носки зоотехника
+  description: Пара носков из комплекта зоотехника. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Civilian/zoo/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksCaptain
+  name: носки капитана
+  description: Трикотажные носки из комплекта капитана с усиленным мыском.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Command/captain/socks.rsi
+
+## Engineering
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksChiefEngineer
+  name: носки старшего инженера
+  description: Носки из комплекта старшего инженера. Внутренний шов почти не ощущается под пальцами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Engineering/chief_engineer/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksEngineer
+  name: носки инженера
+  description: Плотные носки из комплекта инженера. У пяток двойная вязка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Engineering/engineer/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksAtmos
+  name: носки атмосферного техника
+  description: Мягкие носки с манжетами в цвет формы атмосферного техника.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Engineering/atmospheric_technician/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksSeniorEngineer
+  name: носки ведущего инженера
+  description: Пара носков из комплекта ведущего инженера. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Engineering/senior_engineer/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksTechnicalAssistant
+  name: носки инженера стажёра
+  description: Трикотажные носки из комплекта инженера-стажёра с усиленным мыском.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Engineering/technical_assistant/socks.rsi
+
+## Medical
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksCMO
+  name: носки главного врача
+  description: Носки из комплекта главного врача. Внутренний шов почти не ощущается под пальцами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Medical/cmo/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksPathologist
+  name: носки патологоанатома
+  description: Плотные носки из комплекта патологоанатома. У пяток двойная вязка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Medical/pathologist/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksChemist
+  name: носки химика
+  description: Мягкие носки с манжетами в цвет формы химика.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Medical/chemist/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksIntern
+  name: носки интерна
+  description: Пара носков из комплекта интерна. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Medical/intern/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksDoctor
+  name: носки врача
+  description: Трикотажные носки из комплекта врача с усиленным мыском.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Medical/doctor/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksParamedic
+  name: носки парамедика
+  description: Носки из комплекта парамедика. Внутренний шов почти не ощущается под пальцами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Medical/paramedic/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksPsychologist
+  name: носки психолога
+  description: Плотные носки из комплекта психолога. У пяток двойная вязка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Medical/psychologist/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksSeniorPhysician
+  name: носки ведущего врача
+  description: Мягкие носки с манжетами в цвет формы ведущего врача.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Medical/senior_physician/socks.rsi
+
+## Science
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksResearchDirector
+  name: носки научного руководителя
+  description: Пара носков из комплекта научного руководителя. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Science/research_director/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksScientist
+  name: носки учёного
+  description: Трикотажные носки из комплекта учёного с усиленным мыском.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Science/scientist/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksResearchAssistant
+  name: носки научного ассистента
+  description: Носки из комплекта научного ассистента. Внутренний шов почти не ощущается под пальцами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Science/research_assistant/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksSeniorResearcher
+  name: носки ведущего учёного
+  description: Плотные носки из комплекта ведущего учёного. У пяток двойная вязка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Science/senior_researcher/socks.rsi
+
+## Security
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksHeadOfSecurity
+  name: носки полковника ТСФ
+  description: Мягкие носки с манжетами в цвет формы полковника ТСФ.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Security/head_of_security/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksBrigmedic
+  name: носки фельдшера ТСФ
+  description: Пара носков из комплекта фельдшера ТСФ. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Security/brigmedic/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksCadet
+  name: носки кадета ТСФ
+  description: Трикотажные носки из комплекта кадета ТСФ с усиленным мыском.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Security/cadet/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksDetective
+  name: носки констебля
+  description: Носки из комплекта констебля. Внутренний шов почти не ощущается под пальцами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Security/detective/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksWomanDetective
+  name: чулки констебля
+  description: Тонкие чулки из комплекта констебля. Подходят к форменной юбке.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Security/detective/womensocks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksSecurityOfficer
+  name: носки офицера СБ
+  description: Мягкие носки с манжетами в цвет формы офицера СБ.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Security/security_officer/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksSecurityPilot
+  name: носки пилота СБ
+  description: Пара носков из комплекта пилота СБ. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Security/security_officer/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksSeniorOfficer
+  name: носки сержанта ТСФ
+  description: Форменные носки с контрастной вставкой. Плотная вязка смягчает шаг в берцах.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Security/senior_officer/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksWarden
+  name: носки смотрителя
+  description: Носки из комплекта смотрителя. Внутренний шов почти не ощущается под пальцами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Security/warden/socks.rsi
+
+## Law
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSockIAA
+  name: носки агента внутренних дел
+  description: Плотные носки из комплекта агента внутренних дел. У пяток двойная вязка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Law/iaa/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSockLawyer
+  name: носки юриста
+  description: Мягкие носки с манжетами в цвет формы юриста.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Law/lawyer/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSockMagistrat
+  name: носки магистрата
+  description: Пара носков из комплекта магистрата. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Law/magistrat/socks.rsi
+
+# Misc
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksThighXmas
+  name: рождественские чулки
+  description: Праздничные чулки. В такие обычно прячут подарки, но эту пару можно и надеть.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/xmas.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksThighDarkRed
+  name: красные чулки
+  description: Тёмно-красные чулки с мягкой эластичной каймой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/darkred_longocks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksThighExpensive
+  name: дорогие чулки
+  description: Тонкая вязка, ровные швы и ценник с неожиданным числом нулей.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/expensive_socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksThighGreen
+  name: зелёные чулки
+  description: Зелёные чулки из гладкой ткани. Хорошо сочетаются с тёмной юбкой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/green_longsocks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksThighSR
+  name: чулки Представителя Горизонта
+  description: Парадные чулки к форме представителя «Горизонта».
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/sr_longocks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksStockings
+  name: чулки
+  description: Чёрные чулки с плотной верхней кромкой. Классическая пара к вечернему платью.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/stockings.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksStockingsDamaged
+  name: порванные чулки
+  description: На чёрной ткани разошлись петли. Дальше стрелка пойдёт сама.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/stockingsdamaged.rsi
+
+# Longsocks
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearLongSocksGreen
+  name: зелёные чулки
+  description: Ярко-зелёные чулки до бедра. Такую пару в шкафу сразу видно.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/Color/green_longsocks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearLongSocksLightBlue
+  name: голубые чулки
+  description: Светло-голубые чулки из тонкого трикотажа.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/Color/lightblue_longsocks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearLongSocksLightViolet
+  name: светло-фиолетовые чулки
+  description: Длинные чулки нежного лавандового оттенка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/Color/lightviolet_longsocks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearLongSocksOrange
+  name: оранжевые чулки
+  description: Сочные оранжевые чулки, заметные даже в полумраке бара.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/Color/orange_longsocks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearLongSocksRed
+  name: красные чулки
+  description: Алые чулки с ровным краем и плотной посадкой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/Color/red_longsocks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearLongSocksStandard
+  name: стандартные чулки
+  description: Простые однотонные чулки на каждый день.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/Color/standart_longsocks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearLongSocksYellow
+  name: жёлтые чулки
+  description: Длинные чулки солнечно-жёлтого цвета.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Misc/Socks/Color/yellow_longsocks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksBlueshield
+  name: носки ОСЩ
+  description: Плотные носки из комплекта «Синего щита». В них удобно часами стоять на посту.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Command/blue_shield/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksFishnetStockingsRed
+  name: красные ажурные чулки
+  description: Ажурные чулки из красной нити. Сетка легко цепляется за липучки на ботинках.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Socks/stockingsfishnetred.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksFishnetStockingsYellow
+  name: жёлтые ажурные чулки
+  description: Лёгкие чулки с открытым плетением из жёлтой нити.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Socks/stockingsfishnetyellow.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksFishnetStockingsGreen
+  name: зелёные ажурные чулки
+  description: Зелёные чулки в сетку с эластичной каймой.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/Socks/stockingsfishnetgreen.rsi
+
+# source: _DeadSpace/Entities/Clothing/Underwear/socks.yml
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: USSPSFClothingUnderwearSocksHeadofPersonnel
+  suffix: USSP
+  name: носки начальника отдела кадров
+  description: Мягкие носки с манжетами в цвет формы начальника отдела кадров.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/USSP/Civilian/head_of_personnel/socks.rsi
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: USSPSFClothingUnderwearSocksCaptain
+  suffix: USSP
+  name: носки капитана
+  description: Пара носков из комплекта капитана. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/USSP/Command/captain/socks.rsi
+
+# White
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: USSPSFClothingUnderwearSocksCaptainWhite
+  suffix: USSP
+  name: белые носки капитана
+  description: Парадные белые носки к капитанскому кителю. Пятки усилены вторым слоем вязки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/USSP/Command/captain/socks_white.rsi
+
+# Black
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: USSPSFClothingUnderwearSocksCaptainBlack
+  suffix: USSP
+  name: чёрные носки капитана
+  description: Чёрные носки под начищенные капитанские сапоги.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/USSP/Command/captain/socks_black.rsi
+
+## Blueshield
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: USSPSFClothingUnderwearSocksBlueShieldOfficer
+  suffix: USSP
+  name: носки оперативника КГБ
+  description: Плотные носки из комплекта оперативника КГБ. У пяток двойная вязка.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/USSP/Command/blueshield/socks.rsi
+
+## Engineering
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: USSPSFClothingUnderwearSocksHeadOfSecurity
+  suffix: USSP
+  name: носки начальника милиции
+  description: Мягкие носки с манжетами в цвет формы начальника милиции.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/USSP/Security/head_of_security/socks.rsi
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: USSPSFClothingUnderwearSocksBrigmedic
+  suffix: USSP
+  name: носки дежурного врача
+  description: Пара носков из комплекта дежурного врача. Упругая резинка держит форму после стирки.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/USSP/Security/brigmedic/socks.rsi
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: USSPSFClothingUnderwearSocksCadet
+  suffix: USSP
+  name: носки младшего милиционера
+  description: Трикотажные носки из комплекта младшего милиционера с усиленным мыском.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/USSP/Security/cadet/socks.rsi
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: USSPSFClothingUnderwearSocksSecurityOfficer
+  suffix: USSP
+  name: носки милиционера
+  description: Носки из комплекта милиционера. Внутренний шов почти не ощущается под пальцами.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Underwear/USSP/Security/security_officer/socks.rsi

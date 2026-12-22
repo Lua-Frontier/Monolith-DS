@@ -1,9 +1,6 @@
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server._WG.Caverns;
-using Content.Server._DV.Planet;
 using Content.Server._WG.Planets;
-using Content.Server.Parallax;
-using Content.Shared.Parallax.Biomes;
 using Content.Shared._WG.CCVar;
 using Content.Shared._WG.PlanetCities;
 using Content.Shared.Maps;
@@ -15,10 +12,8 @@ namespace Content.Server._WG.PlanetCities;
 /// <summary>Gives a world with a fixed city as many underground layers as the city has levels below the street.</summary>
 public sealed partial class WGPlanetCitySystem : EntitySystem
 {
-    [Dependency] private BiomeSystem _biome = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IComponentFactory _factory = default!;
-    [Dependency] private PlanetSystem _planet = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedMapSystem _maps = default!;
     [Dependency] private WGCavernSystem _caverns = default!;
@@ -65,10 +60,7 @@ public sealed partial class WGPlanetCitySystem : EntitySystem
         {
             if (args.Lower.Count == 0 && _caverns.TryGetCavern(args.Surface.ID, out var cavern))
             {
-                var level = _planet.SpawnPlanet(cavern.Level, runMapInit: false);
-                if (TryComp<BiomeComponent>(level, out var biome))
-                    _biome.SetSeed(level, biome, unchecked((args.Surface.Seed ?? 0) + cavern.SeedOffset));
-                args.Lower.Add(level);
+                _caverns.AddLayer(ref args, cavern, cityBasement: true); // LuaM
                 continue;
             }
 

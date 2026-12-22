@@ -18,9 +18,34 @@ public sealed partial class VehicleWindowsComponent : Component
     [DataField, AutoNetworkedField]
     public bool Open;
 
+    // LuaM-start
+    [DataField]
+    public int[]? WindowSeats;
+
+    [DataField]
+    public float OpenProtectionFraction;
+
+    public bool HasWindow(int seat) => WindowSeats == null || Array.IndexOf(WindowSeats, seat) >= 0;
+    // LuaM-end
+
+    [DataField]
+    public SoundSpecifier? LowerSound;
+
+    [DataField]
+    public SoundSpecifier? RaiseSound;
+
     [DataField]
     public EntProtoId Action = "ActionLuaMVehicleWindows";
 }
+
+// LuaM-start
+// На самом потоке, чтобы отличать удар своей машины от звука препятствия в той же точке.
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
+public sealed partial class VehicleCabinSoundComponent : Component
+{
+    [AutoNetworkedField] public EntityUid Vehicle;
+}
+// LuaM-end
 
 [RegisterComponent, NetworkedComponent]
 public sealed partial class VehicleSoundComponent : Component
@@ -38,7 +63,7 @@ public sealed partial class VehicleSoundComponent : Component
     public SoundSpecifier? MobCollisionSound;
 
     // LuaM-start
-    // Звуки столкновений создаёт сервер. Повтор ограничиваем для пары машина — препятствие.
+    // На обеих сторонах ограничиваем повторы для пары машина — препятствие.
     [ViewVariables]
     public readonly Dictionary<EntityUid, TimeSpan> CollisionSoundCooldowns = new();
     // LuaM-end
@@ -76,7 +101,7 @@ public sealed partial class VehicleEngineComponent : Component
     public TimeSpan StartDelay = TimeSpan.FromSeconds(1.3);
 
     [DataField]
-    public TimeSpan ExitDelay = TimeSpan.FromSeconds(2.3);
+    public TimeSpan ExitDelay = TimeSpan.FromSeconds(1.3); // LuaM
 
     // -- После глушения гул ещё звучит и плавно затихает
     [DataField]
@@ -135,6 +160,8 @@ public sealed partial class VehicleEngineComponent : Component
 [RegisterComponent]
 public sealed partial class VehicleCrushableComponent : Component
 {
+    [DataField] public VehicleWeightClass MinDestroyWeightClass = VehicleWeightClass.Weak; // LuaM
+
     [DataField]
     public float MinSpeed = 9f;
 
@@ -163,9 +190,6 @@ public sealed partial class VehicleOverchargeComponent : Component
 
     [DataField]
     public TimeSpan Duration = TimeSpan.FromSeconds(3);
-
-    [DataField]
-    public SoundSpecifier? Sound;
 
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
     public TimeSpan ActiveUntil;
@@ -198,44 +222,6 @@ public sealed partial class VehicleIntegrityComponent : Component
 
     [DataField, AutoNetworkedField]
     public bool Wrecked;
-}
-
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
-public sealed partial class VehicleDeployableComponent : Component
-{
-    [DataField]
-    public TimeSpan DeployTime = TimeSpan.FromSeconds(5);
-
-    [DataField]
-    public TimeSpan UndeployTime = TimeSpan.FromSeconds(5);
-
-    [DataField, AutoNetworkedField]
-    public bool Deployed;
-
-    [DataField, AutoNetworkedField]
-    public bool Transitioning;
-
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
-    public TimeSpan TransitionEnd;
-
-    [DataField, AutoNetworkedField]
-    public EntityUid? Deployer;
-}
-
-[RegisterComponent, NetworkedComponent]
-public sealed partial class VehicleAutoTurretComponent : Component
-{
-    [DataField]
-    public float Range = 10f;
-
-    [DataField]
-    public TimeSpan Cooldown = TimeSpan.FromSeconds(0.2);
-
-    [ViewVariables]
-    public TimeSpan NextTarget;
-
-    [ViewVariables]
-    public EntityUid? Target;
 }
 
 [RegisterComponent, NetworkedComponent]
@@ -284,6 +270,11 @@ public sealed partial class VehicleRiderVisualsComponent : Component
     // -- При наведении кузов и каркас становятся полупрозрачными, под ними виден интерьер
     [DataField]
     public EntProtoId? InteriorVisual;
+
+    // LuaM-start
+    [DataField]
+    public string[] FadeLayers = [];
+    // LuaM-end
 
     [DataField]
     public float FadedAlpha = 0.3f;

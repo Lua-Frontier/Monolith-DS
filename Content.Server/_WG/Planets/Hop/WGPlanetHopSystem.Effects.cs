@@ -94,7 +94,7 @@ public sealed partial class WGPlanetHopSystem
     }
 
     /// <summary>Records the hop's travel leg on the hull, for the approach overlay; skipped for bodies outside a star system.</summary>
-    private void MarkApproach(EntityUid grid, WGPlanetHopComponent hop, Vector2 shipPosition)
+    private void MarkApproach(EntityUid grid, WGPlanetHopComponent hop, Vector2 localCenter) // LuaM
     {
         if (hop.Body is not { } body
             || !TryComp<StarSystemMapComponent>(Transform(body).MapUid, out var starMap)
@@ -106,10 +106,14 @@ public sealed partial class WGPlanetHopSystem
         var comp = EnsureComp<WGPlanetApproachComponent>(grid);
         comp.System = system;
         comp.PlanetPosition = _transform.GetWorldPosition(body);
-        comp.ShipPosition = shipPosition;
+        // LuaM-start: the hull can move during warm-up. On return, use the reserved sector spot.
+        var position = hop.Arriving ? _transform.GetWorldPosition(grid) : hop.Target;
+        comp.SectorRotation = hop.Arriving ? _transform.GetWorldRotation(grid) : hop.Angle;
+        comp.ShipPosition = position + comp.SectorRotation.RotateVec(localCenter);
         comp.Arriving = hop.Arriving;
-        comp.Start = hop.PhaseEnd;
-        comp.End = comp.Start + TimeSpan.FromSeconds(TravelTime);
+        comp.Start = _timing.CurTime;
+        comp.End = hop.PhaseEnd;
+        // LuaM-end
         Dirty(grid, comp);
     }
 
@@ -123,6 +127,7 @@ public sealed partial class WGPlanetHopSystem
         comp.System = from.System;
         comp.PlanetPosition = from.PlanetPosition;
         comp.ShipPosition = from.ShipPosition;
+        comp.SectorRotation = from.SectorRotation; // LuaM
         comp.Arriving = from.Arriving;
         comp.Start = from.Start;
         comp.End = from.End;

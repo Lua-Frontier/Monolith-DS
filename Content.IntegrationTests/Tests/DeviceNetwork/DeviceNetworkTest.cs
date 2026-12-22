@@ -1,3 +1,4 @@
+using System.Collections.Generic; // LuaM
 using System.Numerics;
 using Content.Server.DeviceNetwork.Components;
 using Content.Server.DeviceNetwork.Systems;
@@ -5,6 +6,7 @@ using Content.Shared.DeviceNetwork;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Content.Shared.DeviceNetwork.Components;
+using Content.Shared.DeviceNetwork.Events; // LuaM
 
 namespace Content.IntegrationTests.Tests.DeviceNetwork
 {
@@ -46,6 +48,42 @@ namespace Content.IntegrationTests.Tests.DeviceNetwork
     - type: WirelessNetworkConnection
       range: 100
         ";
+
+        // LuaM-start
+        [Test]
+        public async Task BroadcastUsesOnlyCurrentDeviceList()
+        {
+            await using var pair = await PoolManager.GetServerClient();
+            var server = pair.Server;
+            var map = await pair.CreateTestMap();
+            var entities = server.EntMan;
+            var lists = server.System<DeviceListSystem>();
+
+            await server.WaitAssertion(() =>
+            {
+                var sender = entities.SpawnEntity("DummyNetworkDevice", map.GridCoords);
+                entities.AddComponent<DeviceListComponent>(sender);
+                var first = entities.SpawnEntity("DummyNetworkDevice", map.GridCoords);
+                var second = entities.SpawnEntity("DummyNetworkDevice", map.GridCoords);
+                var recipients = new HashSet<DeviceNetworkComponent>
+                {
+                    entities.GetComponent<DeviceNetworkComponent>(first),
+                    entities.GetComponent<DeviceNetworkComponent>(second),
+                };
+
+                foreach (var target in new[] { first, second })
+                {
+                    lists.UpdateDeviceList(sender, [target]);
+                    var ev = new BeforeBroadcastAttemptEvent(recipients);
+                    entities.EventBus.RaiseLocalEvent(sender, ev, true);
+                    var expected = entities.GetComponent<DeviceNetworkComponent>(target);
+                    Assert.That(ev.ModifiedRecipients, Is.EquivalentTo(new[] { expected }));
+                }
+            });
+
+            await pair.CleanReturnAsync();
+        }
+        // LuaM-end
 
         [Test]
         public async Task NetworkDeviceSendAndReceive()

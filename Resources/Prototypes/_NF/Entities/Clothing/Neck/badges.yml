@@ -11,6 +11,7 @@
     sprite: _NF/Clothing/Neck/Scarfs/nfsd_bronze_badge.rsi
     layers: []
   - type: Clothing
+    slots: [ neck, necklace ] # LuaM
     sprite: _NF/Clothing/Neck/Scarfs/nfsd_bronze_badge.rsi
   - type: Tag
     tags:
@@ -117,6 +118,7 @@
     sprite: _NF/Clothing/Neck/Misc/palbadge.rsi
     scale: 0.5, 0.5
   - type: Clothing
+    slots: [ neck, necklace ] # LuaM
     sprite: _NF/Clothing/Neck/Misc/palbadge.rsi
   - type: TypingIndicatorClothing
     proto: pal

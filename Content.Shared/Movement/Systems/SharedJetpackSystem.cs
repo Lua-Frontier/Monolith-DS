@@ -1,5 +1,6 @@
 using Content.Shared._LuaM.Movement; // LuaM
 using Content.Shared.Actions;
+using Content.Shared._CE.ZLevels.Flight; // LuaM
 using Content.Shared._CE.ZLevels.Core.Components; // Mono/CE: planet (z-level map) detection
 using Content.Shared._WG.Planets; // WOLFGATE(Planets)
 using Content.Shared._WG.Planets.Jetpack; // WOLFGATE(Planets)
@@ -26,6 +27,7 @@ namespace Content.Shared.Movement.Systems;
 public abstract partial class SharedJetpackSystem : EntitySystem
 {
     [Dependency] private MovementSpeedModifierSystem _movementSpeedModifier = default!;
+    [Dependency] private CEZJetpackFlightSystem _luamZFlight = default!; // LuaM
     [Dependency] protected SharedAppearanceSystem Appearance = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -39,6 +41,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        UpdatesBefore.Add(typeof(SharedPhysicsSystem)); // LuaM: select the movement mode before the mover runs.
         SubscribeLocalEvent<JetpackComponent, GetItemActionsEvent>(OnJetpackGetAction);
         SubscribeLocalEvent<JetpackComponent, DroppedEvent>(OnJetpackDropped);
         SubscribeLocalEvent<JetpackComponent, ToggleJetpackEvent>(OnJetpackToggle);
@@ -83,6 +86,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         }
 
         Dirty(user, jetpackUser); // Server networks the held state to the client for prediction.
+        _luamZFlight.WakeForInput(user); // LuaM: after idling on a floor there may be no XY move to wake us.
     }
 
     private sealed class JetpackVerticalCmdHandler : InputCmdHandler
@@ -203,7 +207,17 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         }
         // WOLFGATE END
 
-        SetEnabled(uid, component, !IsEnabled(uid), args.Performer); // LuaM
+        // LuaM-start: gas packs can be armed in gravity but cannot fly in planetary air.
+        var enabled = IsEnabled(uid);
+        if (!enabled && !HasComp<WGAtmosphericJetpackComponent>(uid) && WgInAtmosphere(args.Performer))
+        {
+            _popup.PopupClient(Loc.GetString("wg-jetpack-atmosphere"), uid, args.Performer);
+            return;
+        }
+
+        SetEnabled(uid, component, !enabled, args.Performer);
+        args.Handled = enabled != IsEnabled(uid);
+        // LuaM-end
     }
 
     private void OnJetpackGetAction(EntityUid uid, JetpackComponent component, GetItemActionsEvent args)
@@ -226,7 +240,8 @@ public abstract partial class SharedJetpackSystem : EntitySystem
                 return;
 
             var wearer = container.Owner;
-            if (!UserNotParented(wearer, component) || !CanEnable(uid, wearer, component))
+            if (HasComp<JetpackUserComponent>(wearer) || !UserNotParented(wearer, component) ||
+                !CanEnable(uid, wearer, component))
                 return;
 
             if (TryComp<ArmedJetpackComponent>(wearer, out var previous) &&
@@ -265,28 +280,32 @@ public abstract partial class SharedJetpackSystem : EntitySystem
                 !_gravity.EntityGridOrMapHaveGravity(wearer) && IsWeightlessOrPlanet(wearer));
     }
 
-    protected void UpdateThrust()
+    protected void UpdateThrust(EntityUid wearer, ArmedJetpackComponent armed, bool prediction)
     {
-        var query = EntityQueryEnumerator<ArmedJetpackComponent>();
-        while (query.MoveNext(out var wearer, out var armed))
+        var uid = armed.Jetpack;
+        if (!TryComp<JetpackComponent>(uid, out var pack) || pack.JetpackUser != wearer)
         {
-            var uid = armed.Jetpack;
-            if (!TryComp<JetpackComponent>(uid, out var pack) || pack.JetpackUser != wearer)
-            {
-                RemComp<ArmedJetpackComponent>(wearer);
-                continue;
-            }
+            // Missing client state can just be a PVS change.
+            if (prediction)
+                return;
 
-            var thrust = CanThrust(uid, wearer);
-            if (!UserNotParented(wearer, pack) ||
-                thrust && !HasComp<ActiveJetpackComponent>(uid) && !CanEnable(uid, wearer, pack))
-            {
-                SetEnabled(uid, pack, false, wearer);
-                continue;
-            }
-
-            SetThrust(uid, pack, wearer, thrust);
+            if (TryComp<JetpackUserComponent>(wearer, out var user) && user.Jetpack == uid)
+                RemoveUser(wearer);
+            RemComp<ArmedJetpackComponent>(wearer);
+            return;
         }
+
+        // Only predict suspension/resumption of an already armed pack. The server
+        // validates the tank on resumption, just as it does on initial activation.
+        var thrust = CanThrust(uid, wearer);
+        if (!UserNotParented(wearer, pack) ||
+            !prediction && thrust && !HasComp<ActiveJetpackComponent>(uid) && !CanEnable(uid, wearer, pack))
+        {
+            SetEnabled(uid, pack, false, wearer);
+            return;
+        }
+
+        SetThrust(uid, pack, wearer, thrust);
     }
 
     private void SetThrust(EntityUid uid, JetpackComponent pack, EntityUid wearer, bool thrust)
@@ -362,7 +381,10 @@ public abstract partial class SharedJetpackSystem : EntitySystem
 
     protected virtual bool CanEnable(EntityUid uid, EntityUid user, JetpackComponent component)
     {
-        return !HasComp<WGAtmosphericJetpackComponent>(uid) || IsWeightlessOrPlanet(user); // LuaM
+        // LuaM-start
+        return !TryComp<WGAtmosphericJetpackComponent>(uid, out var atmospheric) ||
+               _wgAtmosphericJetpack.CanFly((uid, atmospheric), user);
+        // LuaM-end
     }
 
     // EE: check parent

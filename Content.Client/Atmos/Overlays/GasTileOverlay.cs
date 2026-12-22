@@ -2,7 +2,7 @@ using System.Numerics;
 using Content.Client.Atmos.Components;
 using Content.Client.Atmos.EntitySystems;
 using Content.Client._LuaM.Atmos; // LuaM
-using Content.Shared._LuaM.CCVar; // LuaM
+using Content.Client._LuaM.Graphics; // LuaM
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.Prototypes;
@@ -172,7 +172,7 @@ namespace Content.Client.Atmos.Overlays
                 overlayQuery,
                 xformQuery,
                 _xformSys,
-                _cfg.GetCVar(LuaMCVars.ShaderFire) && args.Viewport.Eye == _eye.CurrentEye, // LuaM: FireOverlay draws only for the main eye
+                args.Viewport.Eye == _eye.CurrentEye ? FireEffects.Read(_cfg) : default, // LuaM
                 _gasSmoother, // LuaM
                 _gasFading); // LuaM
 
@@ -198,7 +198,7 @@ namespace Content.Client.Atmos.Overlays
                         EntityQuery<GasTileOverlayComponent> overlayQuery,
                         EntityQuery<TransformComponent> xformQuery,
                         SharedTransformSystem xformSys,
-                        bool hideFire,
+                        FireEffects fireEffects, // LuaM
                         GasOpacitySmoother smoother, // LuaM
                         List<(Vector2i Tile, float[] Values)> fading) state) => // LuaM
                 {
@@ -277,7 +277,7 @@ namespace Content.Client.Atmos.Overlays
                     // LuaM-end
 
                     // LuaM-start: with live fire on, Content.Client/_LuaM/Graphics/FireOverlay draws the flames instead
-                    if (state.hideFire)
+                    if (state.fireEffects.Gas && state.fireEffects.Puddles)
                         return true;
                     // LuaM-end
 
@@ -289,7 +289,7 @@ namespace Content.Client.Atmos.Overlays
 
                         while (enumerator.MoveNext(out var gas))
                         {
-                            if (gas.FireState == 0)
+                            if (gas.FireState == 0 || state.fireEffects.UsesShader(gas.FireType)) // LuaM
                                 continue;
 
                             var index = chunk.Origin + (enumerator.X, enumerator.Y);

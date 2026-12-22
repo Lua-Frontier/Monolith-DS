@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Client.Shuttles;
 using Content.Shared.Projectiles;
+using Robust.Client.ComponentTrees; // LuaM
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
@@ -37,6 +38,10 @@ public sealed partial class GlowOverlay : Overlay
 
     private readonly SharedTransformSystem _transforms;
     private readonly SpriteSystem _sprites;
+    // LuaM-start
+    private readonly LightTreeSystem _lightTree;
+    private readonly HashSet<Entity<SharedPointLightComponent, TransformComponent>> _lights = new();
+    // LuaM-end
     private readonly EffectSourcesSystem _effects;
     private readonly ShaderInstance _prefilter;
     private readonly ShaderInstance _downsample;
@@ -76,6 +81,7 @@ public sealed partial class GlowOverlay : Overlay
         _drawPass = DrawPass;
         _transforms = _entities.System<SharedTransformSystem>();
         _sprites = _entities.System<SpriteSystem>();
+        _lightTree = _entities.System<LightTreeSystem>(); // LuaM
         _effects = _entities.System<EffectSourcesSystem>();
         _prefilter = _prototypes.Index(PrefilterShader).InstanceUnique();
         _downsample = _prototypes.Index(DownsampleShader).InstanceUnique();
@@ -152,20 +158,25 @@ public sealed partial class GlowOverlay : Overlay
         var transforms = _transforms;
         var shader = _maskSource;
         var sprites = _sprites;
+        _lightTree.QueryAabb(_lights, mapId, bounds); // LuaM
         world.RenderInRenderTarget(mask, () =>
         {
             world.SetTransform(worldToMask);
             world.UseShader(shader);
             var drawn = 0;
-            var query = entities.EntityQueryEnumerator<PointLightComponent, SpriteComponent, TransformComponent>();
-            while (drawn < MaxMaskSources && query.MoveNext(out var uid, out var light, out var sprite, out var xform))
+            // LuaM-start
+            foreach (var (uid, light, xform) in _lights)
             {
-                // -- Пули светятся своим спрайтом; метровое пятно маски делало их толстыми
-                if (!light.Enabled || !sprite.Visible || sprite.ContainerOccluded || xform.MapID != mapId
-                    || entities.HasComponent<ProjectileComponent>(uid))
+                if (drawn >= MaxMaskSources)
+                    break;
+
+                if (!light.Enabled || light.ContainerOccluded || light.Energy <= 0f ||
+                    !entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.AddToTree || sprite.Color.A <= 0f ||
+                    entities.HasComponent<ProjectileComponent>(uid))
                     continue;
 
-                var position = transforms.GetWorldPosition(xform);
+                var (origin, angle) = transforms.GetWorldPositionRotation(xform);
+                var position = origin + angle.RotateVec(light.Offset);
                 if (!bounds.Contains(position))
                     continue;
 
@@ -175,6 +186,7 @@ public sealed partial class GlowOverlay : Overlay
                     new Color(strength, strength, strength));
                 drawn++;
             }
+            // LuaM-end
 
             // -- Факелы двигателей: у них нет своего источника света, а без маски на светлом фоне они не светятся
             foreach (var (uid, xform) in _effects.Thrusters(mapId))
@@ -201,6 +213,7 @@ public sealed partial class GlowOverlay : Overlay
             world.UseShader(null);
             world.SetTransform(Matrix3x2.Identity);
         }, Color.Black);
+        _lights.Clear(); // LuaM
     }
 
     private Texture? DrawStreaks(DrawingHandleScreen screen)
@@ -229,10 +242,10 @@ public sealed partial class GlowOverlay : Overlay
 
     private bool LightingDrawn(in OverlayDrawArgs args)
     {
-        if (!_light.Enabled || args.Viewport.Eye is not { DrawLight: true })
-            return false;
-
-        return !_entities.TryGetComponent(args.MapUid, out MapComponent? map) || map.LightingEnabled;
+        // LuaM-start
+        return _light.Enabled && _light.DrawLighting && args.Viewport.Eye is { DrawLight: true } &&
+               _entities.TryGetComponent(args.MapUid, out MapComponent? map) && map.LightingEnabled;
+        // LuaM-end
     }
 
     // RenderInRenderTarget вызывает делегат синхронно. Один делегат на все проходы пирамиды.
@@ -241,9 +254,17 @@ public sealed partial class GlowOverlay : Overlay
         _passScreen = screen;
         _passShader = shader;
         _passSize = target.Size;
-        screen.RenderInRenderTarget(target, _drawPass, clear ? Color.Black : (Color?) null);
-        _passScreen = null;
-        _passShader = null;
+        // LuaM-start
+        try
+        {
+            screen.RenderInRenderTarget(target, _drawPass, clear ? Color.Black : (Color?) null);
+        }
+        finally
+        {
+            _passScreen = null;
+            _passShader = null;
+        }
+        // LuaM-end
     }
 
     private void DrawPass()

@@ -155,12 +155,14 @@
   parent: ClothingNeckBase
   id: ClothingNeckWearableCamera
   name: wireless camera #bodycam but currently it has more use than that
-  description: A wireless camera made to observe the battlefield from the safety of your base. Can be worn in the neck slot.
+  description: A wireless camera made to observe the battlefield from the safety of your base. Fits in the body camera slot.
   components:
+    - type: Clothing # LuaM
+      slots: [ BODYCAM ] # LuaM
     - type: Sprite
       sprite: _Mono/Clothing/Neck/Misc/pir.rsi
       layers:
-        - state: tsfbox
+        - state: neutral # LuaM
     - type: DeviceNetwork
       deviceNetId: Wireless
       receiveFrequencyId: SurveillanceCameraSecurity
@@ -190,7 +192,7 @@
   id: ClothingNeckWearableCameraPDV
   name: PDV wireless camera
   suffix: Chameleon
-  description: A wireless camera made to observe the battlefield from the safety of your base. Can be worn in the neck slot. This one has been installed with chameleon technology salvaged from one of the Sultan's caches, allowing you to wear it without giving your true allegiance away.
+  description: A wireless camera made to observe the battlefield from the safety of your base. Fits in the body camera slot. This one has been installed with chameleon technology salvaged from one of the Sultan's caches, allowing you to wear it without giving your true allegiance away.
   components:
     - type: Sprite
       sprite: _Mono/Clothing/Neck/Misc/pir.rsi
@@ -199,7 +201,7 @@
     - type: DeviceNetwork
       receiveFrequencyId: SurveillanceCameraPDV
     - type: ChameleonClothing
-      slot: [NECK]
+      slot: [BODYCAM] # LuaM
       default: ClothingNeckWearableCameraPDV
     - type: UserInterface
       interfaces:

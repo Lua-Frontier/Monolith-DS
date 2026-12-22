@@ -48,6 +48,9 @@
   - ContractorFullMag # LuaM: ContractorMag > ContractorFullMag
   - CivGunCaseSpecial # Mono
   - ContractorArmorPlates # Mono
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 # Pilot
 - type: roleLoadout
@@ -78,6 +81,9 @@
   - ContractorArmorPlates # Mono
   - ContractorFirearm # Mono
   - ContractorMag # Mono
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 # - CivGunCaseSpecial # Mono
 
 # Mercenary
@@ -112,6 +118,9 @@
   - NFSpeciesSpecific
 # - CivGunCaseSpecial # Mono
   - ContractorArmorPlates # Mono
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 # Frontier
 - type: roleLoadout
@@ -140,6 +149,9 @@
   - ContractorFirearm # Mono
   - ContractorMag # Mono
   - ContractorArmorPlates # Mono
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 - type: roleLoadout
   id: JobNFJanitor
@@ -164,6 +176,9 @@
   - ContractorFirearm # Mono
   - ContractorMag # Mono
   - ContractorArmorPlates # Mono
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 - type: roleLoadout
   id: JobMailCarrier
@@ -189,6 +204,9 @@
   - ContractorFirearm # Mono
   - ContractorMag # Mono
   - ContractorArmorPlates # Mono
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 - type: roleLoadout
   id: JobStationTrafficController
@@ -216,6 +234,9 @@
   - ContractorFirearm # Mono
   - ContractorMag # Mono
   - ContractorArmorPlates # Mono
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 # Mono edit
 - type: roleLoadout
@@ -249,6 +270,9 @@
   - ContractorBureaucracy
   - NFSpeciesSpecific
   - ContractorArmorPlates # Mono
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 - type: roleLoadout
   id: JobSecurityGuard
@@ -280,6 +304,9 @@
   - ContractorBureaucracy
   - NFSpeciesSpecific
   - FactionArmorPlates # Mono
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 - type: roleLoadout
   id: JobDirectorOfCare
@@ -312,6 +339,9 @@
   - ContractorFullPistol # LuaM
   - ContractorFullMag # LuaM
   - CivGunCaseSpecial # LuaM
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 # Nfsd
 
@@ -340,6 +370,9 @@
   - ContractorFun
   - ContractorTrinkets
   - NfsdSpeciesSpecific
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 - type: roleLoadout
   id: JobPublicAffairsLiaison
@@ -363,6 +396,9 @@
   - ContractorFun
   - ContractorTrinkets
   - NFSpeciesSpecific # Explicitly civilian variant
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM
 
 # moved pirates to mono for rogues
 
@@ -381,3 +417,6 @@
   - PrisonerSurvival
   - PrisonerPDA
   - NFSpeciesSpecific
+  - TopUnderwear # LuaM
+  - PantsUnderwear # LuaM
+  - SocksUnderwear # LuaM

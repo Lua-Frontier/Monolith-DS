@@ -12,7 +12,7 @@
     state: dogcatchersuitempty
 
 - type: entity
-  parent: RMCPropDogcatchersuit
+  parent: [ RMCPropDogcatchersuit, LuaMStreetMetalProp ] # LuaM
   id: RMCPropFireHydrantRed
   categories: [ WGStreets, WGStreetsFurniture ]
   name: fire hydrant
@@ -20,6 +20,18 @@
   components:
   - type: Sprite
     state: firehydrant_red
+  # LuaM-start
+  - type: Physics
+    canCollide: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.2,0.25,0.5"
+        layer: [ BulletImpassable, LaserImpassable ]
+  - type: RequireProjectileTarget
+  # LuaM-end
 
 - type: entity
   parent: RMCPropFireHydrantRed

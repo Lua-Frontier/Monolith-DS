@@ -116,8 +116,12 @@ public sealed partial class ShuttleRadarMenuSystem : EntitySystem
         foreach (var console in _stoppedFollows)
         {
             _follows.Remove(console);
-            if (Transform(console).GridUid is { } stoppedGrid)
+            // LuaM-start
+            if (TryComp(console, out TransformComponent? xform) &&
+                xform.GridUid is { } stoppedGrid &&
+                !TerminatingOrDeleted(stoppedGrid))
                 _console.RefreshShuttleConsoles(stoppedGrid);
+            // LuaM-end
         }
     }
 

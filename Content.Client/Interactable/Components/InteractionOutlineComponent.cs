@@ -11,6 +11,8 @@ namespace Content.Client.Interactable.Components
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IEntityManager _entMan = default!;
 
+        [DataField] public bool IgnoreIsolatedPixels; // LuaM
+
         private const float DefaultWidth = 1;
 
         private static readonly ProtoId<ShaderPrototype> ShaderInRange = "SelectionOutlineInrange";
@@ -79,6 +81,7 @@ namespace Content.Client.Interactable.Components
 
             var instance = _prototypeManager.Index<ShaderPrototype>(shaderName).InstanceUnique();
             instance.SetParameter("outline_width", DefaultWidth * renderScale);
+            instance.SetParameter("ignore_isolated", IgnoreIsolatedPixels); // LuaM
             return instance;
         }
     }

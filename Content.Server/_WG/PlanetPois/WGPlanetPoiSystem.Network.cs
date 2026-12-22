@@ -49,6 +49,7 @@ public sealed partial class WGPlanetPoiSystem
         var initialPins = new HashSet<Vector2i>();
         // Every step waits for a later tick once this one's budget is spent.
         _preload.GenerationSpent();
+        var placement = System.Diagnostics.Stopwatch.StartNew(); // LuaM
         Report(ground, WGWorldFormingStage.Cities, 0f);
         var claimsDone = ClaimsDone(claims);
         try
@@ -66,7 +67,7 @@ public sealed partial class WGPlanetPoiSystem
                 if (oldRoof != null && _roof.IsRooved((ground, grid, oldRoof), oldTile.Value.GridIndices)) originalRoof.Add(oldTile.Value.GridIndices);
             }
             var orbit = network.OrbitMap;
-            var entries = SelectEntries(table);
+            var entries = SelectEntries(table, _random); // LuaM
             var extra = new WGPlanetPoiExtraSitesEvent(ground, network.Surface, new List<WGPlanetPoiEntry>());
             RaiseLocalEvent(ref extra);
             entries.InsertRange(0, extra.Sites);
@@ -74,6 +75,7 @@ public sealed partial class WGPlanetPoiSystem
             // Entrance approaches of placed road sites: a later site's pins there would cut its entrance off the roads.
             var approaches = new List<Box2i>();
             await PlaceCitiesAsync(ground, grid, biome, network, orbit, centre, radius, table, record, reserved, approaches, initialPins, created, createdDecals, changed, claimsDone);
+            var cityEnd = placement.Elapsed.TotalSeconds; // LuaM
             Report(ground, WGWorldFormingStage.Sites, 0.1f);
             await claimsDone;
             if (TerminatingOrDeleted(ground))
@@ -92,7 +94,11 @@ public sealed partial class WGPlanetPoiSystem
                 var shafts = new HashSet<Vector2i>();
                 Vector2i origin;
                 Box2i reservation;
-                // A site that throws, a renamed prototype in its loot say, is undone and skipped; the world keeps the rest.
+                // LuaM-start: only a single-layer site can use the ground's local undo.
+                var touchingBasement = false;
+                var reservedBefore = reserved.Count;
+                var approachesBefore = approaches.Count;
+                // LuaM-end
                 var createdBefore = created.ToHashSet();
                 var decalsStart = createdDecals.Count;
                 var changedBefore = changed.ToHashSet();
@@ -165,7 +171,10 @@ public sealed partial class WGPlanetPoiSystem
                         _maps.SetTiles(ground, grid, open);
                         _biome.WgPinTiles((ground, biome), claimed);
                         if (listed.Below is { } belowPath)
+                        {
+                            touchingBasement = true; // LuaM
                             shafts = await LayBelowAsync(ground, grid, network, belowPath, origin, listed.Footprint ?? footprint, turns, siteTiles, created, createdDecals);
+                        }
                     }
                     else _biome.WgPinTiles((ground, biome), siteTiles);
                     var site = new WGPlanetPoiSite
@@ -204,12 +213,17 @@ public sealed partial class WGPlanetPoiSystem
                     record.Sites.Add(site);
                     created.Add(site.Signal);
                 }
-                catch (Exception error) when (!TerminatingOrDeleted(ground))
+                catch (Exception error) when (!touchingBasement && error is not OperationCanceledException && !TerminatingOrDeleted(ground)) // LuaM
                 {
+                    // LuaM-start
+                    reserved.RemoveRange(reservedBefore, reserved.Count - reservedBefore);
+                    approaches.RemoveRange(approachesBefore, approaches.Count - approachesBefore);
+                    // LuaM-end
                     Log.Error($"{entry.Name} on {ToPrettyString(ground)} failed and is skipped: {error}");
                     RollBackSite(ground, created, createdBefore, createdDecals, decalsStart, changed, changedBefore, originalTiles, originalRoof, initialPins);
                 }
             }
+            var sitesEnd = placement.Elapsed.TotalSeconds; // LuaM
             Report(ground, WGWorldFormingStage.Roads, 0.6f);
             await _preload.Breathe();
             if (table.Roads is { } roads && record.Sites.Any(site => site.Sockets.Count > 0))
@@ -274,11 +288,16 @@ public sealed partial class WGPlanetPoiSystem
             }
             // Camps and wrecks last: they keep off the sites and roads, which are pinned by now. Camps first, as every
             // world is meant to have them and their hulls need the most room; wrecks fill what is left.
+            var roadsEnd = placement.Elapsed.TotalSeconds; // LuaM
             Report(ground, WGWorldFormingStage.Wrecks, 0.9f);
             await PlaceCampsAsync(ground, grid, biome, orbit, centre, radius, table, record, created);
             Report(ground, WGWorldFormingStage.Wrecks, 0.95f);
             await PlaceWrecksAsync(ground, grid, biome, orbit, centre, radius, table, record, created);
             Report(ground, WGWorldFormingStage.Wrecks, 1f);
+            // LuaM-start: includes overlapping cavern work and tick waits.
+            Log.Info($"Placement on {ToPrettyString(ground)}, wall seconds: cities={cityEnd:F2} sites={sitesEnd - cityEnd:F2} " +
+                     $"roads={roadsEnd - sitesEnd:F2} wrecks={placement.Elapsed.TotalSeconds - roadsEnd:F2}.");
+            // LuaM-end
             record.PendingRoamers = table.Roamers.ToList();
             record.PendingResidents = table.Residents;
             record.ResidentChance = table.ResidentChance;
@@ -288,31 +307,18 @@ public sealed partial class WGPlanetPoiSystem
             record.RoamerCentre = centre;
             record.RoamerRadius = radius - table.EdgeMargin;
             record.RoamerInner = table.CentreClear + RoamerClearance;
+            _luamCityRoofs.RegisterSiteRoofs(ground, record); // LuaM
             record.NetworkReady = true;
         }
         catch (Exception error)
         {
             if (TerminatingOrDeleted(ground))
                 return;
-            foreach (var decal in createdDecals) _decals.RemoveDecal(ground, decal);
-            foreach (var entity in created)
-                if (!TerminatingOrDeleted(entity)) QueueDel(entity);
-            if (TryComp<MapGridComponent>(ground, out var rollbackGrid))
-            {
-                _maps.SetTiles(ground, rollbackGrid, changed.Select(tile => (tile, originalTiles.GetValueOrDefault(tile))).ToList());
-                foreach (var tile in changed) _roof.SetRoof((ground, rollbackGrid, null), tile, originalRoof.Contains(tile));
-            }
-            if (TryComp<BiomeComponent>(ground, out var rollbackBiome))
-                foreach (var modified in rollbackBiome.ModifiedTiles.Values) modified.RemoveWhere(tile => changed.Contains(tile) && !initialPins.Contains(tile));
-            record.Sites.Clear();
-            record.RoadTiles.Clear();
-            record.ShoulderTiles.Clear();
-            record.TrailTiles.Clear();
-            record.Tunnels.Clear();
-            record.Centreline.Clear();
-            record.Furniture.Clear();
+            // LuaM-start: a fatal error discards the entire stack in WGPlanetPreloadSystem.
+            // Decal IDs and tile coordinates are local to a grid; they cannot be undone on the ground alone.
+            record.NetworkReady = false;
             record.GenerationError = $"POI table {table.ID}: {error.Message}";
-            Log.Error(record.GenerationError);
+            // LuaM-end
             throw;
         }
     }
@@ -704,18 +710,18 @@ public sealed partial class WGPlanetPoiSystem
     }
 
     /// <summary>Honors guaranteed counts and maximums before weighted selection.</summary>
-    private List<WGPlanetPoiEntry> SelectEntries(WGPlanetPoiTablePrototype table)
+    internal static List<WGPlanetPoiEntry> SelectEntries(WGPlanetPoiTablePrototype table, IRobustRandom random) // LuaM
     {
         var result = new List<WGPlanetPoiEntry>();
         foreach (var entry in table.Entries)
             for (var i = 0; i < entry.MinCount; i++) result.Add(entry);
-        var wanted = Math.Max(result.Count, _random.Next(table.MinCount, table.MaxCount+1));
+        var wanted = Math.Max(result.Count, random.Next(table.MinCount, table.MaxCount + 1)); // LuaM
         while (result.Count < wanted)
         {
             var eligible = table.Entries.Where(e => e.Weight > 0 && (e.MaxCount == null || result.Count(v => ReferenceEquals(v, e)) < e.MaxCount)).ToList();
             if (eligible.Count == 0) throw new InvalidOperationException("Entry maximums cannot satisfy the requested count.");
             var total = eligible.Sum(e => (double)e.Weight);
-            var roll = _random.NextDouble() * total;
+            var roll = random.NextDouble() * total; // LuaM
             var picked = eligible[^1];
             foreach (var entry in eligible) { roll -= entry.Weight; if (roll <= 0) { picked = entry; break; } }
             result.Add(picked);

@@ -57,6 +57,12 @@ public abstract partial class ClothingSystem : EntitySystem
     {
         foreach (var slotDef in userEnt.Comp1.Slots)
         {
+            // LuaM-start: a pocket can store helmet accessories but cannot mount them.
+            if (slotDef.SlotFlags == SlotFlags.POCKET &&
+                (toEquipEnt.Comp.Slots & (SlotFlags.HELMETATTACHMENT | SlotFlags.HELMETCOVER)) != 0)
+                continue;
+            // LuaM-end
+
             if (!_invSystem.CanEquip(userEnt, toEquipEnt, slotDef.Name, out _, slotDef, userEnt, toEquipEnt))
                 continue;
 

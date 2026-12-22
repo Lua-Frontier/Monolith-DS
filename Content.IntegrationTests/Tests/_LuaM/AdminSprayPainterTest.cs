@@ -5,6 +5,7 @@ using Content.Shared.Hands.Components;
 using Robust.Client.GameObjects;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
+using Robust.Shared.Prototypes;
 using Content.Shared._LuaM.Shuttles.WallStyle;
 using Content.Server.Examine;
 using Content.Shared.Interaction;
@@ -17,6 +18,9 @@ namespace Content.IntegrationTests.Tests._LuaM;
 [TestFixture]
 public sealed class AdminSprayPainterTest
 {
+    private static readonly ProtoId<CompanyPrototype> TsfCompany = "TSF";
+    private static readonly ProtoId<CompanyPrototype> PdvCompany = "PDV";
+
     [Test]
     public async Task SpriteAndHandsFollowFaction()
     {
@@ -36,14 +40,14 @@ public sealed class AdminSprayPainterTest
             netUser = server.EntMan.GetNetEntity(user);
         });
 
-        await CheckColor(server.ProtoMan.Index<CompanyPrototype>("TSF").Color);
+        await CheckColor(server.ProtoMan.Index(TsfCompany).Color);
         await server.WaitPost(() =>
         {
             var painter = server.EntMan.GetComponent<AdminSprayPainterComponent>(tool);
             painter.Style = "PDV";
             server.EntMan.Dirty(tool, painter);
         });
-        await CheckColor(server.ProtoMan.Index<CompanyPrototype>("PDV").Color);
+        await CheckColor(server.ProtoMan.Index(PdvCompany).Color);
         await server.WaitPost(() =>
         {
             var painter = server.EntMan.GetComponent<AdminSprayPainterComponent>(tool);
@@ -161,6 +165,10 @@ public sealed class AdminSprayPainterTest
             Assert.That(entities.GetComponent<WallStyleComponent>(map.Grid).Style.Id, Is.EqualTo("Colossus"));
             Assert.That(painter.TryPaint(wall, null), Is.True);
             Assert.That(entities.HasComponent<WallStyleComponent>(wall), Is.False);
+
+            var brickWall = entities.SpawnEntity("WallBrick", map.GridCoords);
+            Assert.That(painter.TryPaint(brickWall, "USSP"), Is.False);
+            Assert.That(entities.HasComponent<WallStyleComponent>(brickWall), Is.False);
         });
         await pair.CleanReturnAsync();
     }

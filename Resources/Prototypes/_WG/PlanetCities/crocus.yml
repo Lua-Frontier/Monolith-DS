@@ -26,7 +26,21 @@
     WindowTimedSeal10Minutes: null
     PDVThiefBeacon: null
     TSFNaniteCanisterLarge: null
-    # The factions' base turrets stay, without Crocus's godmode; their vendors and overwatch consoles stay as mapped.
+    # LuaM-start: leave the defence turrets and civilian network in place on Verda.
+    PDVOverwatchComputer: SpawnEventContrabandCrate
+    TSFOverwatchComputer: SpawnEventContrabandCrate
+    TelecomServerFilledFreelance: SpawnEventContrabandCrate
+    TelecomServerFilledNfsd: SpawnEventContrabandCrate
+    MachineCryoSleepPod: SpawnEventContrabandCrate
+    VendingMachinePDVGear: SpawnEventContrabandCrate
+    SmartArmoryStorage: SpawnEventContrabandCrate
+    SpawnPointPDVInfantry: null
+    SpawnPointTsfInfantry: null
+    ClothingHeadHatUtilityTsfmc: null
+    ThiefBeacon: null
+    AirlockNfsdLocked: Airlock
+    AirlockNfsdGlassLocked: AirlockGlass
+    # LuaM-end
     SpawnMobWeaponTurretPDV: WeaponTurretPDV
     # LuaM-start: Crocus's own red plateau flora gives way to Verda's
     FloraTreeCrocusPineRed: CoyoteFloraTreeMedPine

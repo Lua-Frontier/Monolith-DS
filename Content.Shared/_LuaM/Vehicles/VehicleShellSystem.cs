@@ -50,7 +50,8 @@ public sealed partial class VehicleShellSystem : EntitySystem
                 continue;
 
             _audio.PlayPvs(mag.LoadedSound, vehicle);
-            if (TryComp<VehicleSeatsComponent>(vehicle, out var seats) && seats.Gunner is { } gunner)
+            if (TryComp<VehicleSeatsComponent>(vehicle, out var seats) && seats.Gunner is { } gunner &&
+                _turret.IsManning(vehicle, gunner)) // LuaM
                 _popup.PopupEntity(Loc.GetString("luam-vehicle-shell-loaded", ("shell", ShellName(mag, mag.Selected))), vehicle, gunner);
         }
     }
@@ -110,7 +111,7 @@ public sealed partial class VehicleShellSystem : EntitySystem
 
     private void OnSwitchShell(Entity<VehicleTurretComponent> ent, ref VehicleSwitchShellActionEvent args)
     {
-        if (args.Handled)
+        if (args.Handled || !_turret.IsManning(ent, args.Performer)) // LuaM
             return;
 
         args.Handled = true;

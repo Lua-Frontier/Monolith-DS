@@ -63,6 +63,12 @@
   id: WeaponCaseLongSaigaRegistered
   suffix: Loadout, Saiga
   components:
+  # LuaM-start
+  - type: Storage
+    grid:
+    - 0,0,3,3
+    - 5,0,7,3
+  # LuaM-end
   - type: StorageFill
     contents:
     - id: WeaponShotgunSaigaRegistered

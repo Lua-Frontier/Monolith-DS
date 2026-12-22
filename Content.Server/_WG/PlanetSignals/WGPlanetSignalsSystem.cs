@@ -58,7 +58,8 @@ public sealed partial class WGPlanetSignalsSystem : EntitySystem
         var networks = EntityQueryEnumerator<WGPlanetNetworkComponent>();
         while (networks.MoveNext(out var network, out var comp))
         {
-            if (comp.Planet is not { } body || !HasComp<WGSectorPlanetComponent>(body))
+            if (comp.GenerationState != WGPlanetGenerationState.Ready || // LuaM: keep an unfinished stack private.
+                comp.Planet is not { } body || !HasComp<WGSectorPlanetComponent>(body))
                 continue;
 
             var signals = new List<WGPlanetSignal>();

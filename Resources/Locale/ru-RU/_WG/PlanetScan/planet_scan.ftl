@@ -5,6 +5,8 @@ wg-planet-scan-range = Дальность
 wg-planet-scan-metres = { $metres } м
 wg-planet-scan-kilometres = { $kilometres } км
 wg-planet-scan-no-surface = Поверхность для посадки не нанесена на карту.
+# LuaM
+wg-planet-scan-profile = Справочные данные о планете
 wg-planet-scan-gravity = Гравитация
 wg-planet-scan-gravity-value = { $gravity } g
 wg-planet-scan-air = Воздух

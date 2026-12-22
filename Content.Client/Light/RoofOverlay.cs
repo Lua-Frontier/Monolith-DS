@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._LuaM.Planets; // LuaM
 using Content.Shared._WG.Caverns; // LuaM
 using Content.Shared._WG.Planets; // LuaM
 using Content.Client._WG.Roofs; // WOLFGATE(Roofs)
@@ -21,7 +22,7 @@ public sealed partial class RoofOverlay : Overlay
     private SharedMapSystem _mapManager => _entManagerForMaps.System<SharedMapSystem>();
     [Dependency] private ITileDefinitionManager _tileDefs = default!; // WOLFGATE(Planets): the open-grating check below reads tile definitions.
     [Dependency] private IOverlayManager _overlay = default!;
-    [Dependency] private Robust.Shared.Configuration.IConfigurationManager _luamCfg = default!; // LuaM
+    private readonly LuaMDaylightSystem _daylight; // LuaM
 
     private readonly EntityLookupSystem _lookup;
     private readonly SharedMapSystem _mapSystem;
@@ -42,6 +43,7 @@ public sealed partial class RoofOverlay : Overlay
         _lookup = _entManager.System<EntityLookupSystem>();
         _mapSystem = _entManager.System<SharedMapSystem>();
         _roof = _entManager.System<SharedRoofSystem>();
+        _daylight = _entManager.System<LuaMDaylightSystem>(); // LuaM
         _xformSystem = _entManager.System<SharedTransformSystem>();
 
         ZIndex = ContentZIndex;
@@ -49,7 +51,7 @@ public sealed partial class RoofOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (args.Viewport.Eye == null || !_entManager.HasComponent<MapLightComponent>(args.MapUid))
+        if (args.Viewport.Eye == null || !_entManager.TryGetComponent(args.MapUid, out MapLightComponent? mapLight)) // LuaM
             return;
 
         // WOLFGATE(Roofs) START: a ghost sees no roof shade over buildings and ships, only underground.
@@ -131,7 +133,11 @@ public sealed partial class RoofOverlay : Overlay
                         || _entManager.HasComponent<WGCavernLayerComponent>(luamMap); // LuaM
                     var tileEnumerator = _mapSystem.GetTilesIntersecting(grid.Owner, grid, bounds, ignoreEmpty: !planet); // LuaM
                     var roofEnt = (grid.Owner, grid.Comp, roof);
-                    var luamIndoor = LuaMIndoorLight(luamMap, grid.Owner, wgRoofs); // LuaM
+                    // LuaM-start
+                    var daylight = grid.Owner == luamMap && _entManager.HasComponent<WGPlanetLayerComponent>(luamMap)
+                        && !wgRoofs.Underground(luamMap);
+                    var ambient = mapLight.AmbientLightColor;
+                    // LuaM-end
 
                     // Due to stencilling we essentially draw on unrooved tiles
                     while (tileEnumerator.MoveNext(out var tileRef))
@@ -148,11 +154,13 @@ public sealed partial class RoofOverlay : Overlay
                             continue;
                         }
 
-                        // LuaM-start: under a roof on the surface some of the day still comes in through windows and doors
-                        if (luamIndoor is { } indoor)
+                        // LuaM-start
+                        if (daylight)
                         {
-                            color = new Color(MathF.Max(color.Value.R, indoor.R), MathF.Max(color.Value.G, indoor.G),
-                                MathF.Max(color.Value.B, indoor.B), color.Value.A);
+                            var share = _daylight.Exposure(roofEnt, tileRef.GridIndices);
+                            color = new Color(MathF.Max(color.Value.R, ambient.R * share),
+                                MathF.Max(color.Value.G, ambient.G * share),
+                                MathF.Max(color.Value.B, ambient.B * share), color.Value.A);
                         }
                         // LuaM-end
 
@@ -164,19 +172,4 @@ public sealed partial class RoofOverlay : Overlay
 
         worldHandle.SetTransform(Matrix3x2.Identity);
     }
-
-    // LuaM-start: a share of the outdoor light for roofed tiles above ground; caverns stay as dark as their roof
-    private Color? LuaMIndoorLight(EntityUid map, EntityUid grid, WGRoofSystem roofs)
-    {
-        var share = _luamCfg.GetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.RoofIndoorLight);
-        if (share <= 0f || roofs.Underground(grid) || !_entManager.TryGetComponent(map, out MapLightComponent? light))
-            return null;
-
-        if (_entManager.HasComponent<WGPlanetLayerComponent>(map))
-            share = Math.Clamp(share * 1.4f, 0f, 0.65f);
-
-        var ambient = light.AmbientLightColor;
-        return new Color(ambient.R * share, ambient.G * share, ambient.B * share);
-    }
-    // LuaM-end
 }

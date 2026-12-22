@@ -26,6 +26,8 @@ namespace Content.Client.Clothing;
 public sealed partial class ClientClothingSystem : ClothingSystem
 {
     public const string Jumpsuit = "jumpsuit";
+    private const string Shoes = "shoes"; // LuaM
+    private const string HelmetOptics = "head-optics"; // LuaM
 
     /// <summary>
     /// This is a shitty hotfix written by me (Paul) to save me from renaming all files.
@@ -41,12 +43,20 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         {"outerClothing", "OUTERCLOTHING"},
         {Jumpsuit, "INNERCLOTHING"},
         {"neck", "NECK"},
-        {"neck2", "NECK"},
-        {"neck3", "NECK"},
+        // LuaM-start
+        {"bodycam", "NECK"},
+        {"necklace", "NECK"},
+        {"finger", "FINGER"},
+        {"watches", "HAND"},
+        {"hairpin", "HELMET"},
+        {"underweart", "UNDERWEART"},
+        {"underwearb", "UNDERWEARB"},
+        {"socks", "SOCKS"},
+        // LuaM-end
         {"back", "BACKPACK"},
         {"belt", "BELT"},
         {"gloves", "HAND"},
-        {"shoes", "FEET"},
+        {Shoes, "FEET"},
         {"id", "IDCARD"},
         {"pocket1", "POCKET1"},
         {"pocket2", "POCKET2"},
@@ -60,6 +70,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
     [Dependency] private TagSystem _tags = default!; // LuaM
 
     private static readonly ProtoId<TagPrototype> HardsuitTag = "Hardsuit"; // LuaM
+    private static readonly ProtoId<TagPrototype> FittedBraTag = "FittedBra"; // LuaM
 
     public override void Initialize()
     {
@@ -258,6 +269,25 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         layer.State = state;
         layers = new() { layer };
 
+        // LuaM-start: lenses stay visible independently of the helmet lamp.
+        if (slot == "head" && clothing.EquippedPrefix is "off" or "on" && clothing.EquippedState == null)
+        {
+            var optics = speciesId != null && state.EndsWith($"-{speciesId}", StringComparison.Ordinal)
+                ? $"optics-HELMET-{speciesId}"
+                : "optics-HELMET";
+            if (rsi.TryGetState(optics, out _))
+            {
+                layers.Add(new PrototypeLayerData
+                {
+                    RsiPath = layer.RsiPath,
+                    State = optics,
+                    Shader = "unshaded",
+                    MapKeys = [HelmetOptics],
+                });
+            }
+        }
+        // LuaM-end
+
         return true;
     }
 
@@ -286,6 +316,11 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             _sprite.RemoveLayer((uid, component), layer);
         }
         revealedLayers.Clear();
+
+        // LuaM-start: restore the normal boot layer when the skirt is removed.
+        if (args.Slot == Jumpsuit && TryComp<ClothingComponent>(args.Equipment, out var uniform) && uniform.CoversShoes)
+            RefreshShoes(uid);
+        // LuaM-end
     }
 
     public void InitClothing(EntityUid uid, InventoryComponent component)
@@ -305,7 +340,18 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         base.OnGotEquipped(uid, component, args);
 
         RenderEquipment(args.Equipee, uid, args.Slot, clothingComponent: component);
+
+        // LuaM-start: the wearer may already have boots on.
+        if (args.Slot == Jumpsuit && component.CoversShoes)
+            RefreshShoes(args.Equipee);
     }
+
+    private void RefreshShoes(EntityUid wearer)
+    {
+        if (!TerminatingOrDeleted(wearer) && _inventorySystem.TryGetSlotEntity(wearer, Shoes, out var shoes))
+            RenderEquipment(wearer, shoes.Value, Shoes);
+    }
+    // LuaM-end
 
     private void RenderEquipment(EntityUid equipee, EntityUid equipment, string slot,
         InventoryComponent? inventory = null, SpriteComponent? sprite = null, ClothingComponent? clothingComponent = null,
@@ -354,24 +400,59 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             slotLayerExists = true; // LuaM
         }
 
-        // Select displacement maps
-        var displacementData = inventory.Displacements.GetValueOrDefault(slot); //Default unsexed map
-
-        var equipeeSex = CompOrNull<HumanoidAppearanceComponent>(equipee)?.Sex;
-        if (equipeeSex != null)
+        // LuaM-start: insert the entire footwear sprite between socks and the skirt.
+        else if (slot == Shoes && slotLayerExists &&
+            _inventorySystem.TryGetSlotEntity(equipee, Jumpsuit, out var uniform, inventory) &&
+            TryComp<ClothingComponent>(uniform, out var uniformClothing) && uniformClothing.CoversShoes &&
+            _sprite.LayerMapTryGet((equipee, sprite), Jumpsuit, out var hem, false))
         {
-            switch (equipeeSex)
-            {
-                case Sex.Male:
-                    if (inventory.MaleDisplacements.Count > 0)
-                        displacementData = inventory.MaleDisplacements.GetValueOrDefault(slot);
-                    break;
-                case Sex.Female:
-                    if (inventory.FemaleDisplacements.Count > 0)
-                        displacementData = inventory.FemaleDisplacements.GetValueOrDefault(slot);
-                    break;
-            }
+            // The insertion loop advances the index before adding each layer.
+            index = hem - 1;
         }
+        // LuaM-end
+
+        // LuaM-start: use the same fit as the clothing covering each body part.
+        var fitSlot = slot switch
+        {
+            "underweart" or "underwearb" => Jumpsuit,
+            "socks" => Shoes,
+            "necklace" or "bodycam" => "neck",
+            "hairpin" when clothingComponent.EquippedState == "equipped-EARRING" => "ears",
+            "hairpin" => "head",
+            "finger" or "watches" => "gloves",
+            _ => slot,
+        };
+        var sex = CompOrNull<HumanoidAppearanceComponent>(equipee)?.Sex;
+        var maps = sex switch
+        {
+            Sex.Male when inventory.MaleDisplacements.Count > 0 => inventory.MaleDisplacements,
+            Sex.Female when inventory.FemaleDisplacements.Count > 0 => inventory.FemaleDisplacements,
+            _ => inventory.Displacements,
+        };
+        var displacementData = maps.GetValueOrDefault(slot);
+        if (fitSlot != slot && displacementData == null)
+        {
+            displacementData = inventory.Displacements.GetValueOrDefault(slot)
+                               ?? maps.GetValueOrDefault(fitSlot)
+                               ?? inventory.Displacements.GetValueOrDefault(fitSlot);
+        }
+
+        // A watch worn in the gloves slot still sits on the wrist.
+        if (slot == "gloves" && (clothingComponent.Slots & SlotFlags.WATCHES) != 0)
+        {
+            displacementData = maps.GetValueOrDefault("watches")
+                               ?? inventory.Displacements.GetValueOrDefault("watches")
+                               ?? displacementData;
+        }
+
+        // The narrow straps need their own fit. Other tops keep the standard underwear map.
+        if (slot == "underweart" &&
+            (maps.GetValueOrDefault("bra") ?? inventory.Displacements.GetValueOrDefault("bra")) is { } braMap &&
+            _tags.HasTag(equipment, FittedBraTag))
+        {
+            displacementData = braMap;
+        }
+        // LuaM-end
 
         // LuaM-start: closed suits cover hands and feet that regular outerwear leaves exposed.
         if (slot == "outerClothing" &&
@@ -434,7 +515,12 @@ public sealed partial class ClientClothingSystem : ClothingSystem
                 if (layerData.State is not null && inventory.SpeciesId is not null && layerData.State.EndsWith(inventory.SpeciesId))
                     continue;
 
-                if (_displacement.TryAddDisplacement(displacementData, (equipee, sprite), index, key, revealedLayers))
+                // LuaM-start: the default displacement shader would shade the lenses again.
+                var map = key == HelmetOptics
+                    ? new DisplacementData { SizeMaps = displacementData.SizeMaps, ShaderOverride = "UnshadedDisplacement" }
+                    : displacementData;
+                // LuaM-end
+                if (_displacement.TryAddDisplacement(map, (equipee, sprite), index, key, revealedLayers))
                     index++;
             }
         }

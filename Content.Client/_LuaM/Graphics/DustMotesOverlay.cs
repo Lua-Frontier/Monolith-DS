@@ -1,3 +1,6 @@
+using System.Numerics;
+using Content.Client.Light;
+using Robust.Client.ComponentTrees;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.Map.Components;
@@ -13,7 +16,7 @@ public sealed partial class DustMotesOverlay : Overlay
     private const float MinPixelsPerMeter = 14f;
     private static readonly ProtoId<ShaderPrototype> Shader = "LuaMDustMotes";
 
-    [Dependency] private IClyde _clyde = default!;
+    [Dependency] private IOverlayManager _overlays = default!;
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -23,6 +26,11 @@ public sealed partial class DustMotesOverlay : Overlay
     private readonly ShaderInstance _shader;
     private readonly SharedMapSystem _maps;
     private readonly SharedTransformSystem _transforms;
+    private readonly LightTreeSystem _lightTree;
+    private readonly HashSet<Entity<SharedPointLightComponent, TransformComponent>> _lights = new();
+    private readonly List<(Vector2 Position, float Radius)> _sources = new();
+    private readonly Dictionary<Vector2i, Vector4> _tiles = new();
+    private readonly DrawVertexUV2DColor[] _vertices = new DrawVertexUV2DColor[6 * 256];
     private List<Entity<MapGridComponent>> _grids = new();
     private ScreenWorldMapping _mapping;
 
@@ -33,16 +41,18 @@ public sealed partial class DustMotesOverlay : Overlay
         IoCManager.InjectDependencies(this);
         _shader = _prototypes.Index(Shader).InstanceUnique();
         _maps = _entities.System<SharedMapSystem>();
+        _lightTree = _entities.System<LightTreeSystem>();
         _transforms = _entities.System<SharedTransformSystem>();
         ZIndex = 999;
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        if (args.Viewport.Eye is not { DrawLight: true } eye || eye != _eye.CurrentEye || !_light.Enabled)
+        if (args.Viewport.Eye is not { DrawLight: true } eye || eye != _eye.CurrentEye ||
+            !_light.Enabled || !_light.DrawLighting)
             return false;
 
-        if (_entities.TryGetComponent(args.MapUid, out MapComponent? map) && !map.LightingEnabled)
+        if (!_entities.TryGetComponent(args.MapUid, out MapComponent? map) || !map.LightingEnabled)
             return false;
 
         _mapping = ScreenWorldMapping.From(args.Viewport);
@@ -51,14 +61,35 @@ public sealed partial class DustMotesOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        _shader.SetParameter("lightTexture", args.Viewport.LightRenderTarget.Texture);
+        if (!_overlays.TryGetOverlay<BeforeLightTargetOverlay>(out var before))
+            return;
+
+        _sources.Clear();
+        _lightTree.QueryAabb(_lights, args.MapId, args.WorldAABB);
+        foreach (var (_, light, transform) in _lights)
+        {
+            if (!light.Enabled || light.ContainerOccluded || light.Energy <= 0f || light.Radius <= 1f)
+                continue;
+
+            var (position, rotation) = _transforms.GetWorldPositionRotation(transform);
+            // Long headlight beams should only pick up nearby dust.
+            _sources.Add((position + rotation.RotateVec(light.Offset), MathF.Min(3f, light.Radius * 0.65f)));
+        }
+        _lights.Clear();
+        if (_sources.Count == 0)
+            return;
+
+        // Sample the same central crop as AfterLightTargetOverlay, before point lights were added.
+        var lighting = args.Viewport.LightRenderTarget;
+        var background = before.GetCachedForViewport(args.Viewport).EnlargedLightTarget;
+        _shader.SetParameter("lightTexture", lighting.Texture);
+        _shader.SetParameter("backgroundTexture", background.Texture);
+        _shader.SetParameter("backgroundScale", (Vector2) lighting.Size / (Vector2) background.Size);
         _shader.SetParameter("pixelsPerMeter", _mapping.PixelsPerMeter);
         var seconds = _timing.RealTime.TotalSeconds;
         _shader.SetParameter("time", (float) (seconds % TimePeriod));
         _shader.SetParameter("epoch", (float) Math.Floor(seconds / TimePeriod));
-        var ambient = Color.FromSrgb(_clyde.GetClearColor(args.MapUid));
-        _shader.SetParameter("ambient", 0.2126f * ambient.R + 0.7152f * ambient.G + 0.0722f * ambient.B);
-        // -- Пыль только над полом гридов: в космосе карта освещения светлая, и полноэкранный проход сыпал пыль в пустоту
+
         var world = args.WorldHandle;
         world.UseShader(_shader);
         _grids.Clear();
@@ -66,50 +97,72 @@ public sealed partial class DustMotesOverlay : Overlay
         foreach (var grid in _grids)
         {
             var (_, _, matrix, inverse) = _transforms.GetWorldPositionRotationMatrixWithInv(grid.Owner);
-            var local = inverse.TransformBox(args.WorldBounds);
+            var view = inverse.TransformBox(args.WorldBounds);
             var tileSize = grid.Comp.TileSize;
+            _tiles.Clear();
+            foreach (var (position, radius) in _sources)
+                CoverTiles(Vector2.Transform(position, inverse), radius, tileSize, view);
+
             world.SetTransform(matrix);
-            // -- Соседние плитки склеиваются в полосы: на порядок меньше квадов при дальнем зуме
-            var tiles = _maps.GetLocalTilesIntersecting(grid.Owner, grid.Comp, local);
-            var run = false;
-            Vector2i start = default, end = default;
-            while (tiles.MoveNext(out var tile))
+            var count = 0;
+            foreach (var (index, weights) in _tiles)
             {
-                var index = tile.GridIndices;
-                if (run && start.Y == end.Y && index.Y == end.Y && index.X == end.X + 1)
-                {
-                    end = index;
+                if (!_maps.TryGetTileRef(grid.Owner, grid.Comp, index, out var tile) || tile.Tile.IsEmpty)
                     continue;
-                }
 
-                if (run && start.X == end.X && index.X == end.X && index.Y == end.Y + 1)
+                var p = (Vector2) index * tileSize;
+                var a = Vertex(p, weights.X);
+                var b = Vertex(p + new Vector2(tileSize, 0), weights.Y);
+                var c = Vertex(p + new Vector2(tileSize), weights.Z);
+                var d = Vertex(p + new Vector2(0, tileSize), weights.W);
+                _vertices[count++] = a;
+                _vertices[count++] = b;
+                _vertices[count++] = c;
+                _vertices[count++] = a;
+                _vertices[count++] = c;
+                _vertices[count++] = d;
+                if (count == _vertices.Length)
                 {
-                    end = index;
-                    continue;
+                    world.DrawPrimitives(DrawPrimitiveTopology.TriangleList, Texture.White, _vertices.AsSpan());
+                    count = 0;
                 }
-
-                if (run)
-                    DrawRun(world, start, end, tileSize);
-
-                run = true;
-                start = end = index;
             }
 
-            if (run)
-                DrawRun(world, start, end, tileSize);
+            if (count > 0)
+                world.DrawPrimitives(DrawPrimitiveTopology.TriangleList, Texture.White, _vertices.AsSpan(0, count));
         }
 
-        world.SetTransform(System.Numerics.Matrix3x2.Identity);
+        world.SetTransform(Matrix3x2.Identity);
         world.UseShader(null);
     }
 
-    // -- В UV кладём координаты грида: пыль висит в воздухе шаттла и не плывёт по салону, когда он летит или поворачивает
-    private static void DrawRun(DrawingHandleWorld world, Vector2i start, Vector2i end, ushort tileSize)
+    // Merge the four corner weights before drawing. Overlapping lamps never draw a tile twice.
+    private void CoverTiles(Vector2 center, float radius, float tileSize, Box2 view)
     {
-        var quad = new Box2(start.X * tileSize, start.Y * tileSize, (end.X + 1) * tileSize, (end.Y + 1) * tileSize);
-        var region = new UIBox2(quad.Left, 1f - quad.Top, quad.Right, 1f - quad.Bottom);
-        world.DrawTextureRectRegion(Texture.White, quad, Color.White, region);
+        var left = (int) MathF.Floor(MathF.Max(view.Left, center.X - radius) / tileSize);
+        var bottom = (int) MathF.Floor(MathF.Max(view.Bottom, center.Y - radius) / tileSize);
+        var right = (int) MathF.Floor(MathF.Min(view.Right, center.X + radius) / tileSize);
+        var top = (int) MathF.Floor(MathF.Min(view.Top, center.Y + radius) / tileSize);
+        for (var y = bottom; y <= top; y++)
+        for (var x = left; x <= right; x++)
+        {
+            var dx = x * tileSize - center.X;
+            var dy = y * tileSize - center.Y;
+            var u = new Vector4(dx, dx + tileSize, dx + tileSize, dx);
+            var v = new Vector4(dy, dy, dy + tileSize, dy + tileSize);
+            var weights = Vector4.One - (u * u + v * v) / (radius * radius);
+            var index = new Vector2i(x, y);
+            if (Vector4.Max(weights, Vector4.Zero) == Vector4.Zero)
+                continue;
+
+            _tiles.TryGetValue(index, out var previous);
+            _tiles[index] = Vector4.Max(previous, weights);
+        }
     }
+
+    // Grid-space UVs keep particles fixed relative to a moving ship.
+    private static DrawVertexUV2DColor Vertex(Vector2 position, float weight)
+        => new(position, position, Color.White.WithAlpha(weight));
 
     protected override void DisposeBehavior()
     {

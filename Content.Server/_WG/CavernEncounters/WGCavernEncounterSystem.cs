@@ -98,7 +98,7 @@ public sealed partial class WGCavernEncounterSystem : EntitySystem
         var centre = CompOrNull<WGPlanetNetworkComponent>(args.Network)?.Centre ?? Vector2.Zero;
         foreach (var map in args.Lower)
         {
-            if (HasComp<WGCavernLayerComponent>(map))
+            if (TryComp<WGCavernLayerComponent>(map, out var layer) && !layer.CityBasement) // LuaM
                 Plan(map, table, centre, args.Surface.Radius);
         }
     }

@@ -32,11 +32,15 @@
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
     - map: [ "enum.HumanoidVisualLayers.Special" ]
-    - map: ["jumpsuit"]
+    - map: [ "underwearb" ] # LuaM
+    - map: [ "underweart" ] # LuaM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
+    - map: [ "socks" ] # LuaM
+    - map: ["jumpsuit"]
     - map: ["enum.HumanoidVisualLayers.LHand"]
     - map: ["enum.HumanoidVisualLayers.RHand"]
+    - map: [ "finger" ] # LuaM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "id" ]
@@ -53,7 +57,11 @@
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "enum.HumanoidVisualLayers.Wings" ]
+    - map: [ "watches" ] # LuaM
+    - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
+    - map: [ "necklace" ] # LuaM
+    - map: [ "bodycam" ] # LuaM
     - map: [ "neck" ]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
@@ -123,6 +131,13 @@
   - type: Wagging
   - type: Inventory
     femaleDisplacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: demon-bra
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -145,11 +160,15 @@
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
     - map: [ "enum.HumanoidVisualLayers.Special" ]
-    - map: ["jumpsuit"]
+    - map: [ "underwearb" ] # LuaM
+    - map: [ "underweart" ] # LuaM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
+    - map: [ "socks" ] # LuaM
+    - map: ["jumpsuit"]
     - map: ["enum.HumanoidVisualLayers.LHand"]
     - map: ["enum.HumanoidVisualLayers.RHand"]
+    - map: [ "finger" ] # LuaM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "id" ]
@@ -166,7 +185,11 @@
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "enum.HumanoidVisualLayers.Wings" ]
+    - map: [ "watches" ] # LuaM
+    - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
+    - map: [ "necklace" ] # LuaM
+    - map: [ "bodycam" ] # LuaM
     - map: [ "neck" ]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
@@ -192,6 +215,13 @@
     requiredLegs: 2
   - type: Inventory
     femaleDisplacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: demon-bra
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:

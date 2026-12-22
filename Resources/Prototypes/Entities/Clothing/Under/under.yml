@@ -1,24 +1,25 @@
-# These are technically shoes for now, as we don't actually have underwear. But
-# I would cry if we didn't have them. -swept
-
+# LuaM-start
 - type: entity
-  parent: ClothingShoesBase
+  parent: ClothingUnderwearSocksBase
   id: ClothingUnderSocksBee
   name: bee socks
-  description: Make them loins buzz!
+  description: Striped socks in honey yellow and black. The only thing buzzing is the washing machine.
   components:
   - type: Sprite
     sprite: Clothing/Under/Socks/bee.rsi
   - type: Clothing
+    equippedState: equipped-FEET
     sprite: Clothing/Under/Socks/bee.rsi
 
 - type: entity
-  parent: ClothingShoesBase
+  parent: ClothingUnderwearSocksBase
   id: ClothingUnderSocksCoder
   name: coder socks
-  description: It's time to code sisters!!11!
+  description: Soft socks for long nights at the keyboard. One more build before bed.
   components:
   - type: Sprite
     sprite: Clothing/Under/Socks/coder.rsi
   - type: Clothing
+    equippedState: equipped-FEET
     sprite: Clothing/Under/Socks/coder.rsi
+# LuaM-end

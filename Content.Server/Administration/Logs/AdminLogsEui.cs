@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using System.Threading;
+﻿using System.Threading;
 using System.Threading.Tasks;
 using Content.Server.Administration.Managers;
 using Content.Server.EUI;
@@ -29,7 +28,10 @@ public sealed partial class AdminLogsEui : BaseEui
 
     private int _clientBatchSize;
     private bool _isLoading = true;
-    private readonly Dictionary<Guid, string> _players = new();
+    // LuaM-start
+    private Dictionary<Guid, string> _players = new();
+    private bool _canLoadMore;
+    // LuaM-end
     private int _roundLogs;
     private CancellationTokenSource _logSendCancellation = new();
     private LogFilter _filter;
@@ -108,6 +110,7 @@ public sealed partial class AdminLogsEui : BaseEui
                 _sawmill.Info($"Admin log request from admin with id {Player.UserId.UserId} and name {Player.Name}");
 
                 _logSendCancellation.Cancel();
+                _logSendCancellation.Dispose(); // LuaM
                 _logSendCancellation = new CancellationTokenSource();
                 _filter = new LogFilter
                 {
@@ -127,16 +130,15 @@ public sealed partial class AdminLogsEui : BaseEui
                 };
 
                 var roundId = _filter.Round ??= CurrentRoundId;
-                await LoadFromDb(roundId);
-
-                SendLogs(true);
+                await LoadFromDb(roundId, requestLogs: true); // LuaM
                 break;
             }
             case NextLogsRequest:
             {
                 _sawmill.Info($"Admin log next batch request from admin with id {Player.UserId.UserId} and name {Player.Name}");
 
-                SendLogs(false);
+                if (_canLoadMore) // LuaM
+                    await SendLogs(false); // LuaM
                 break;
             }
         }
@@ -152,36 +154,49 @@ public sealed partial class AdminLogsEui : BaseEui
         SendMessage(message);
     }
 
-    private async void SendLogs(bool replace)
+    // LuaM-start
+    private async Task SendLogs(bool replace)
     {
+        _canLoadMore = false;
         var stopwatch = new Stopwatch();
         stopwatch.Start();
 
-        var logs = await Task.Run(async () => await _adminLogs.All(_filter, _adminLogListPool.Get),
-            _filter.CancellationToken);
-
-        if (logs.Count > 0)
+        var filter = _filter;
+        var cancel = filter.CancellationToken;
+        List<SharedAdminLog>? logs = null;
+        try
         {
-            _filter.LogsSent += logs.Count;
+            logs = await Task.Run(() => _adminLogs.All(filter, _adminLogListPool.Get), cancel);
+            if (cancel.IsCancellationRequested)
+                return;
 
-            var largestId = _filter.DateOrder switch
+            if (logs.Count > 0)
             {
-                DateOrder.Ascending => 0,
-                DateOrder.Descending => ^1,
-                _ => throw new ArgumentOutOfRangeException(nameof(_filter.DateOrder), _filter.DateOrder, null)
-            };
+                filter.LogsSent += logs.Count;
+                filter.LastLogId = filter.DateOrder == DateOrder.Ascending ? logs[0].Id : logs[^1].Id;
+            }
 
-            _filter.LastLogId = logs[largestId].Id;
+            _canLoadMore = logs.Count >= filter.Limit;
+            SendMessage(new NewLogs(logs, replace, _canLoadMore));
+            _sawmill.Info($"Sent {logs.Count} logs to {Player.Name} in {stopwatch.Elapsed.TotalMilliseconds} ms");
         }
-
-        var message = new NewLogs(logs, replace, logs.Count >= _filter.Limit);
-
-        SendMessage(message);
-
-        _sawmill.Info($"Sent {logs.Count} logs to {Player.Name} in {stopwatch.Elapsed.TotalMilliseconds} ms");
-
-        _adminLogListPool.Return(logs);
+        catch (OperationCanceledException) when (cancel.IsCancellationRequested)
+        {
+            // Closed or superseded by a new filter.
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Could not load admin logs for round {filter.Round}: {e}");
+            if (!cancel.IsCancellationRequested)
+                SendMessage(new NewLogs(new(), replace, false));
+        }
+        finally
+        {
+            if (logs != null)
+                _adminLogListPool.Return(logs);
+        }
     }
+    // LuaM-end
 
     public override void Closed()
     {
@@ -194,28 +209,53 @@ public sealed partial class AdminLogsEui : BaseEui
         _logSendCancellation.Dispose();
     }
 
-    private async Task LoadFromDb(int roundId)
+    // LuaM-start
+    private async Task LoadFromDb(int roundId, bool requestLogs = false)
     {
+        var cancel = _filter.CancellationToken;
+        _canLoadMore = false;
         _isLoading = true;
         StateDirty();
 
-        var round = _adminLogs.Round(roundId);
-        var count = _adminLogs.CountLogs(roundId);
-        await Task.WhenAll(round, count);
-
-        var players = (await round).Players
-            .ToDictionary(player => player.UserId, player => player.LastSeenUserName);
-
-        _players.Clear();
-
-        foreach (var (id, name) in players)
+        var found = false;
+        try
         {
-            _players.Add(id, name);
+            if (await _adminLogs.GetAdminLogRound(roundId, cancel) is { } round && !cancel.IsCancellationRequested)
+            {
+                (_players, _roundLogs) = round;
+                found = true;
+            }
+        }
+        catch (OperationCanceledException) when (cancel.IsCancellationRequested)
+        {
+            return;
+        }
+        catch (Exception e)
+        {
+            _sawmill.Error($"Could not load admin log metadata for round {roundId}: {e}");
+        }
+        finally
+        {
+            if (!cancel.IsCancellationRequested)
+            {
+                if (!found)
+                {
+                    _players.Clear();
+                    _roundLogs = 0;
+                }
+
+                _isLoading = false;
+                StateDirty();
+            }
         }
 
-        _roundLogs = await count;
+        if (!requestLogs || cancel.IsCancellationRequested)
+            return;
 
-        _isLoading = false;
-        StateDirty();
+        if (found)
+            await SendLogs(true);
+        else
+            SendMessage(new NewLogs(new(), true, false));
     }
+    // LuaM-end
 }

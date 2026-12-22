@@ -2118,7 +2118,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: -57.5,29.5
       parent: 1
-- proto: SpawnDungeonLootArmoryClutter
+- proto: LuaMCrocusArmoryClutter
   entities:
   - uid: 341
     components:
@@ -2130,20 +2130,22 @@ entities:
     - type: Transform
       pos: -55.39651,32.76574
       parent: 1
-- proto: SpawnDungeonLootArmoryGuns
+- proto: LuaMCrocusGunT1
   entities:
   - uid: 343
     components:
     - type: Transform
       pos: -59.31212,32.59451
       parent: 1
-- proto: SpawnDungeonLootArmoryMelee
+- proto: LuaMCrocusMeleeT2
   entities:
   - uid: 344
     components:
     - type: Transform
       pos: -59.65473,32.521126
       parent: 1
+    - type: RandomSpawner
+      chance: 0.8
 - proto: SpawnPointCrocusDockworker
   entities:
   - uid: 345

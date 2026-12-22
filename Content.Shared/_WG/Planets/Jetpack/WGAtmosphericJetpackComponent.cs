@@ -14,6 +14,11 @@ namespace Content.Shared._WG.Planets.Jetpack;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class WGAtmosphericJetpackComponent : Component
 {
+    // LuaM-start: the sealed suit provides the action, the removable module owns the tank.
+    [AutoNetworkedField]
+    public EntityUid? FuelModule;
+    // LuaM-end
+
     /// <summary>Name of the fuel solution on the pack.</summary>
     [DataField, AutoNetworkedField]
     public string FuelSolutionName = "fuel";

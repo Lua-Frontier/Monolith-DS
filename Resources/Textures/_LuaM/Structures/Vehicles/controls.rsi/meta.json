@@ -1,7 +1,7 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "Original vehicle controls for Monolith-DS",
+  "copyright": "Original vehicle controls for Monolith-DS, turret action by c_quarian (discord)",
   "size": {
     "x": 32,
     "y": 32
@@ -18,6 +18,9 @@
     },
     {
       "name": "cursor_on"
+    },
+    {
+      "name": "turret"
     }
   ]
 }

@@ -679,7 +679,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 9.5,3.5
-- proto: LuaMVehicleHumveeARC
+- proto: LuaMVehicleHumvee # LuaM
   entities:
   - uid: 161
     components:

@@ -189,7 +189,7 @@ public sealed class ItemGridPiece : Control, IEntityControl
             _entityManager.System<SpriteSystem>().ForceUpdate(Entity);
             handle.DrawEntity(Entity,
                 PixelPosition + iconPosition,
-                Vector2.One * 2 * UIScale,
+                Vector2.One * 2 * UIScale * itemComponent.InventoryScale, // LuaM
                 Angle.Zero,
                 eyeRotation: iconRotation,
                 overrideDirection: Direction.South);

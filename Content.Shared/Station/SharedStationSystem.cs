@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Shared.Station.Components;
+using Content.Shared._LuaM.Planets; // LuaM
 using JetBrains.Annotations;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -13,6 +14,7 @@ public abstract partial class SharedStationSystem : EntitySystem
 
     private EntityQuery<TransformComponent> _xformQuery;
     private EntityQuery<StationMemberComponent> _stationMemberQuery;
+    private EntityQuery<LuaMCityStationAreasComponent> _cityAreas; // LuaM
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -23,6 +25,7 @@ public abstract partial class SharedStationSystem : EntitySystem
 
         _xformQuery = GetEntityQuery<TransformComponent>();
         _stationMemberQuery = GetEntityQuery<StationMemberComponent>();
+        _cityAreas = GetEntityQuery<LuaMCityStationAreasComponent>(); // LuaM
     }
 
     /// <summary>
@@ -62,7 +65,7 @@ public abstract partial class SharedStationSystem : EntitySystem
         if (!Resolve(ent, ref ent.Comp))
             return 0;
 
-        var count = 0;
+        var count = ent.Comp.CityFloors?.Values.Sum(floor => floor.TileCount) ?? 0; // LuaM
         foreach (var gridUid in ent.Comp.Grids)
         {
             if (!TryComp<MapGridComponent>(gridUid, out var grid))
@@ -97,6 +100,11 @@ public abstract partial class SharedStationSystem : EntitySystem
         if (!Resolve(entity, ref xform))
             throw new ArgumentException("Tried to use an abstract entity!", nameof(entity));
 
+        // LuaM-start: a carried object can cross a city boundary without changing its parent.
+        if (xform.GridUid is { } grid && grid != entity && _cityAreas.TryComp(grid, out var areas))
+            return GetCityStation(grid, areas, xform);
+        // LuaM-end
+
         if (TryComp<StationTrackerComponent>(entity, out var stationTracker))
         {
             // We have a specific station we are tracking and are tethered to.
@@ -123,6 +131,23 @@ public abstract partial class SharedStationSystem : EntitySystem
 
         return CompOrNull<StationMemberComponent>(xform.GridUid)?.Station;
     }
+
+    // LuaM-start
+    protected bool IsOnCityFloor(StationDataComponent station, TransformComponent xform)
+    {
+        return station.CityFloors != null && xform.GridUid is { } grid
+            && station.CityFloors.TryGetValue(grid, out var floor)
+            && TryComp<MapGridComponent>(grid, out var component)
+            && floor.Contains(_map.TileIndicesFor(grid, component, xform.Coordinates));
+    }
+
+    private EntityUid? GetCityStation(EntityUid grid, LuaMCityStationAreasComponent areas, TransformComponent xform)
+    {
+        return TryComp<MapGridComponent>(grid, out var component)
+            ? areas.StationAt(_map.TileIndicesFor(grid, component, xform.Coordinates))
+            : null;
+    }
+    // LuaM-end
 
     public List<EntityUid> GetStations()
     {

@@ -1,0 +1,101 @@
+- type: entity
+  id: WristwatchTactical
+  parent: Wristwatch
+  name: TSFMC tactical watch
+  description: A black field watch with blue accents and a recessed dial.
+  components:
+  - type: Clock
+    showSeconds: true
+  - type: Sprite
+    # Shared high-contrast hands use the standard Clock states.
+    sprite: _LuaM/Objects/Devices/watches/hands.rsi
+    layers:
+    - sprite: _LuaM/Objects/Devices/watches/tsfmc.rsi
+      state: wristwatch
+    - map: [ "enum.ClockVisualLayers.MinuteHand" ]
+    - map: [ "enum.ClockVisualLayers.HourHand" ]
+  - type: Item
+    sprite: _LuaM/Objects/Devices/watches/tsfmc.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Devices/watches/tsfmc.rsi
+
+- type: entity
+  id: WristwatchTacticalNordfall
+  parent: Wristwatch
+  name: Nordfall Vanguard tactical watch
+  description: A field watch with bronze accents and a ribbed dark strap.
+  components:
+  - type: Clock
+    showSeconds: true
+  - type: Sprite
+    # Shared high-contrast hands use the standard Clock states.
+    sprite: _LuaM/Objects/Devices/watches/hands.rsi
+    layers:
+    - sprite: _LuaM/Objects/Devices/watches/nordfall.rsi
+      state: wristwatch
+    - map: [ "enum.ClockVisualLayers.MinuteHand" ]
+    - map: [ "enum.ClockVisualLayers.HourHand" ]
+  - type: Item
+    sprite: _LuaM/Objects/Devices/watches/nordfall.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Devices/watches/nordfall.rsi
+
+- type: entity
+  id: WristwatchTacticalUSSP
+  parent: Wristwatch
+  name: USSP tactical watch
+  description: An olive field watch with red inserts and brass hour markers.
+  components:
+  - type: Clock
+    showSeconds: true
+  - type: Sprite
+    sprite: _LuaM/Objects/Devices/watches/hands.rsi
+    layers:
+    - sprite: _LuaM/Objects/Devices/watches/ussp.rsi
+      state: wristwatch
+    - map: [ "enum.ClockVisualLayers.MinuteHand" ]
+    - map: [ "enum.ClockVisualLayers.HourHand" ]
+  - type: Item
+    sprite: _LuaM/Objects/Devices/watches/ussp.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Devices/watches/ussp.rsi
+
+- type: entity
+  id: WristwatchTacticalViperGroup
+  parent: Wristwatch
+  name: Viper Group tactical watch
+  description: A dark watch with a red bezel and amber markings inspired by the Medusa hardsuit.
+  components:
+  - type: Clock
+    showSeconds: true
+  - type: Sprite
+    sprite: _LuaM/Objects/Devices/watches/hands.rsi
+    layers:
+    - sprite: _LuaM/Objects/Devices/watches/viper_group.rsi
+      state: wristwatch
+    - map: [ "enum.ClockVisualLayers.MinuteHand" ]
+    - map: [ "enum.ClockVisualLayers.HourHand" ]
+  - type: Item
+    sprite: _LuaM/Objects/Devices/watches/viper_group.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Devices/watches/viper_group.rsi
+
+- type: entity
+  id: WristwatchTacticalMMC
+  parent: Wristwatch
+  name: MMC tactical watch
+  description: A graphite field watch with copper accents and a reinforced steel case.
+  components:
+  - type: Clock
+    showSeconds: true
+  - type: Sprite
+    sprite: _LuaM/Objects/Devices/watches/hands.rsi
+    layers:
+    - sprite: _LuaM/Objects/Devices/watches/mmc.rsi
+      state: wristwatch
+    - map: [ "enum.ClockVisualLayers.MinuteHand" ]
+    - map: [ "enum.ClockVisualLayers.HourHand" ]
+  - type: Item
+    sprite: _LuaM/Objects/Devices/watches/mmc.rsi
+  - type: Clothing
+    sprite: _LuaM/Objects/Devices/watches/mmc.rsi

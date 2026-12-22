@@ -17,14 +17,7 @@
       state: buggy_base
     - state: buggy_seats
     - map: [ wheels ]
-      state: wheels_1
-  - type: SpriteMovement
-    movementLayers:
-      wheels:
-        state: wheels_0
-    noMovementLayers:
-      wheels:
-        state: wheels_1
+      state: wheels_0 # LuaM
   - type: Fixtures
     fixtures:
       hull:
@@ -57,6 +50,7 @@
     overlayVisual: LuaMVehicleBuggyOverlayVisual
     interiorVisual: LuaMVehicleBuggyInteriorVisual
     # LuaM-start
+    fadeLayers: [ base ]
     seatOffsets:
       South:
       - 9.5, 4.5
@@ -78,7 +72,7 @@
     - ActionLuaMVehicleOvercharge
     - ActionLuaMVehicleSpotlight
   - type: GridVehicleMover
-    maxSpeed: 18
+    maxSpeed: 13.846
     maxReverseSpeed: 5
     acceleration: 7.5
     reverseAcceleration: 4.5
@@ -100,16 +94,15 @@
     driftMaxDegrees: 50
     driftDrag: 9
   - type: VehicleEngine
-    startSound: /Audio/_LuaM/Vehicles/vehicle_start.ogg
-    stopSound: /Audio/_LuaM/Vehicles/vehicle_turned_off.ogg
+    startSound: /Audio/_LuaM/Vehicles/Misc/vehicle_start.ogg
+    stopSound: /Audio/_LuaM/Vehicles/Misc/vehicle_turned_off.ogg
     idleSound: /Audio/_LuaM/Vehicles/Buggy/buggy_idle.ogg
     slowSound: /Audio/_LuaM/Vehicles/Buggy/buggy_med2.ogg
     mediumSound: /Audio/_LuaM/Vehicles/Buggy/buggy_med.ogg
     fastSound: /Audio/_LuaM/Vehicles/Buggy/buggy_fast.ogg
-    skidStartSound: /Audio/_LuaM/Vehicles/vehicle_skid_1.ogg
-    skidSound: /Audio/_LuaM/Vehicles/vehicle_skid_2.ogg
+    skidStartSound: /Audio/_LuaM/Vehicles/Misc/vehicle_skid_1.ogg
+    skidSound: /Audio/_LuaM/Vehicles/Misc/vehicle_skid_2.ogg
     startDelay: 1.3
-    exitDelay: 2.3
   - type: HardpointSlots
     family: Buggy
     slots:
@@ -218,10 +211,10 @@
 
 # LuaM-start
 - type: entity
-  parent: LuaMHumveeARCCannon
+  parent: LuaMHumveeCannon
   id: LuaMBuggyTurretGunnery
   name: buggy ballistic turret
-  description: A compact burst-fire ARC variant for the buggy's roof mount.
+  description: A compact cannon for the buggy's roof mount. Fires three-round bursts.
   components:
   - type: Sprite
     sprite: _LuaM/Structures/Vehicles/Buggy/turret.rsi
@@ -235,6 +228,12 @@
       North: -0.5, 21
       East: 15, 6.5
       West: -15, 6.5
+  - type: Gun
+    burstFireRate: 5
+    shotsPerBurst: 3
+    selectedMode: Burst
+    availableModes:
+    - Burst
   - type: StaticPrice
     price: 1500
 # LuaM-end
@@ -276,6 +275,4 @@
     drawdepth: WallTops
     sprite: _LuaM/Structures/Vehicles/Buggy/buggy.rsi
     layers:
-    - state: buggy_chassis
-    - state: buggy_seats
-    - state: wheels_1
+    - state: buggy_chassis # LuaM — сиденья и колёса остаются на основном спрайте

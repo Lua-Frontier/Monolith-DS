@@ -99,6 +99,14 @@
   #     140: 0.3 # LuaM 120 -> 140
   - type: SiliconDownOnDead
   - type: Inventory
+    # LuaM-start
+    displacements:
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: ipc-bra
+    # LuaM-end
     templateId: ipc
   - type: GuideHelp
     guides:
@@ -157,4 +165,12 @@
   - type: HumanoidAppearance
     species: IPC
   - type: Inventory
+    # LuaM-start
+    displacements:
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: ipc-bra
+    # LuaM-end
     templateId: ipc

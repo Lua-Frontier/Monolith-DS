@@ -1,5 +1,6 @@
 using System.Linq; // LuaM
 using Content.Shared._WG.CCVar; // LuaM
+using Content.Shared._WG.Planets; // LuaM
 using Robust.Shared.Configuration; // LuaM
 using Content.Shared.Research.Prototypes;
 using Robust.Shared.Prototypes;
@@ -36,7 +37,25 @@ public sealed partial class LatheRecipePackPrototype : IPrototype, IInheritingPr
     [DataField]
     public HashSet<ProtoId<LatheRecipePrototype>>? PlanetRecipes;
 
-    public IEnumerable<ProtoId<LatheRecipePrototype>> GetRecipes(IConfigurationManager cfg) =>
-        PlanetRecipes != null && PlanetCVars.NetworksEnabled(cfg) ? Recipes.Concat(PlanetRecipes) : Recipes;
+    [DataField]
+    public Dictionary<LuaMPlanetSwitch, HashSet<ProtoId<LatheRecipePrototype>>>? SurfaceRecipes;
+
+    public IEnumerable<ProtoId<LatheRecipePrototype>> GetRecipes(IConfigurationManager cfg)
+    {
+        IEnumerable<ProtoId<LatheRecipePrototype>> recipes = Recipes;
+        if (PlanetRecipes != null && PlanetCVars.NetworksEnabled(cfg))
+            recipes = recipes.Concat(PlanetRecipes);
+
+        if (SurfaceRecipes == null)
+            return recipes;
+
+        foreach (var (planet, extra) in SurfaceRecipes)
+        {
+            if (PlanetCVars.SurfaceEnabled(cfg, planet))
+                recipes = recipes.Concat(extra);
+        }
+
+        return recipes;
+    }
     // LuaM-end
 }

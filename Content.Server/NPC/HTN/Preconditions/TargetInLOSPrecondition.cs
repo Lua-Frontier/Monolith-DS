@@ -1,4 +1,5 @@
 using Content.Server.Interaction;
+using Content.Server.NPC.Systems; // LuaM
 using Content.Shared.Physics;
 
 namespace Content.Server.NPC.HTN.Preconditions;
@@ -7,6 +8,7 @@ public sealed partial class TargetInLOSPrecondition : HTNPrecondition
 {
     [Dependency] private IEntityManager _entManager = default!;
     private InteractionSystem _interaction = default!;
+    private NPCCombatSystem _combat = default!; // LuaM
 
     [DataField("targetKey")]
     public string TargetKey = "Target";
@@ -21,6 +23,7 @@ public sealed partial class TargetInLOSPrecondition : HTNPrecondition
     {
         base.Initialize(sysManager);
         _interaction = sysManager.GetEntitySystem<InteractionSystem>();
+        _combat = sysManager.GetEntitySystem<NPCCombatSystem>(); // LuaM
     }
 
     public override bool IsMet(NPCBlackboard blackboard)
@@ -33,6 +36,6 @@ public sealed partial class TargetInLOSPrecondition : HTNPrecondition
         var range = blackboard.GetValueOrDefault<float>(RangeKey, _entManager);
         var collisionGroup = UseOpaqueForLOSChecksKey ? CollisionGroup.Opaque : (CollisionGroup.Impassable | CollisionGroup.InteractImpassable);
 
-        return _interaction.InRangeUnobstructed(owner, target, range, collisionGroup);
+        return _interaction.InRangeUnobstructed(owner, target, range, collisionGroup, _combat.TargetHullFilter(target)); // LuaM
     }
 }

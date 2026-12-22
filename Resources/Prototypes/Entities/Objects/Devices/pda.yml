@@ -11,6 +11,7 @@
        !type:String
        pda
   - type: Sprite
+    scale: 0.5, 0.5 # LuaM
     sprite: _NF/Objects/Devices/pda.rsi # Frontier
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
@@ -47,6 +48,7 @@
         - IdCard
   - type: PdaVisuals
   - type: Item
+    inventoryScale: 2 # LuaM
     size: Small
   - type: ContainerContainer
     containers:

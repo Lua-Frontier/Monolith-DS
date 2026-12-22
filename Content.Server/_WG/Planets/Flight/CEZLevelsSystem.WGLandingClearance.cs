@@ -4,6 +4,7 @@ using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared._LuaM.Vehicles.Components; // LuaM
 using Content.Shared._WG.LandingGuide;
 using Content.Shared._WG.Planets;
+using Content.Shared.Doors.Components; // LuaM
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -137,7 +138,8 @@ public sealed partial class CEZLevelsSystem
 
         foreach (var obstacle in found)
         {
-            if (TerminatingOrDeleted(obstacle) || HasComp<FTLSmashImmuneComponent>(obstacle))
+            if (TerminatingOrDeleted(obstacle) || HasComp<FTLSmashImmuneComponent>(obstacle)
+                || HasComp<DoorComponent>(obstacle)) // LuaM: rammable shop doors still follow normal landing clearance.
                 continue;
 
             var xform = Transform(obstacle);

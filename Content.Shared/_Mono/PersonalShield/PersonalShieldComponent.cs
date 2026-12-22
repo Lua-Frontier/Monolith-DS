@@ -13,6 +13,8 @@ namespace Content.Shared._Mono.PersonalShield;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class PersonalShieldComponent : Component
 {
+    [DataField] public bool VehicleMounted; // LuaM
+
     /// <summary>
     /// Settings of the shield itself; stuff like how much damage it takes.
     /// </summary>

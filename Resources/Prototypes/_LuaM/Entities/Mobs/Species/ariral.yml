@@ -120,6 +120,23 @@
             state: head
       # LuaM-end
     displacements:
+      # LuaM-start
+      underweart:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: ariral-top
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: digitigrade
+      hardsuitHelmet:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: ariral-helmet
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -201,6 +218,23 @@
             state: head
       # LuaM-end
     displacements:
+      # LuaM-start
+      underweart:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: ariral-top
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: digitigrade
+      hardsuitHelmet:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: ariral-helmet
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
