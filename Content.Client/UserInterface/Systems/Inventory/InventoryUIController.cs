@@ -11,6 +11,7 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.Components;
 using Content.Shared.Input;
 using Content.Shared.Inventory.VirtualItem;
+using Content.Shared.Item; // LuaM
 using Content.Shared.Storage;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
@@ -319,6 +320,10 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
 
         var spriteSys = _entities.System<SpriteSystem>();
         spriteSys.CopySprite((held, sprite), (hoverEntity, hoverSprite));
+        // LuaM-start
+        if (_entities.TryGetComponent(held, out ItemComponent? item) && item.InventoryScale != 1f)
+            spriteSys.SetScale((hoverEntity, hoverSprite), sprite.Scale * item.InventoryScale);
+        // LuaM-end
         spriteSys.SetColor((hoverEntity, hoverSprite), fits ? new Color(0, 255, 0, 127) : new Color(255, 0, 0, 127));
 
         control.HoverSpriteView.SetEntity(hoverEntity);

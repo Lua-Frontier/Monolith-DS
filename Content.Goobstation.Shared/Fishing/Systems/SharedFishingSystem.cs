@@ -206,12 +206,12 @@ public abstract partial class SharedFishingSystem : EntitySystem
         if (fishingRod.Comp.FishingLure == null)
             return;
 
-        var lureComp = FishLureQuery.Comp(fishingRod.Comp.FishingLure.Value);
-        ActiveFishSpotQuery.TryComp(lureComp.AttachedEntity, out var activeSpotComp);
-        FisherQuery.TryComp(fisher, out var fisherComp);
+        // LuaM-start
+        if (FishLureQuery.TryComp(fishingRod.Comp.FishingLure, out var lureComp))
+            ReleaseSpot((fishingRod.Comp.FishingLure.Value, lureComp));
+        // LuaM-end
 
-        if (lureComp.AttachedEntity != null && activeSpotComp != null)
-            RemCompDeferred(lureComp.AttachedEntity.Value, activeSpotComp);
+        FisherQuery.TryComp(fisher, out var fisherComp);
 
         if (fisher != null)
         {
@@ -259,11 +259,27 @@ public abstract partial class SharedFishingSystem : EntitySystem
     /// </summary>
     private void TryStopFishing(Entity<FishingLureComponent> lure)
     {
-        if (!FishRodQuery.TryComp(lure.Comp.FishingRod, out var rodComp))
+        // LuaM-start
+        if (!FishRodQuery.TryComp(lure.Comp.FishingRod, out var rodComp) || rodComp.FishingLure != lure.Owner)
+        {
+            ReleaseSpot(lure);
             return;
+        }
+        // LuaM-end
 
         TryStopFishing((lure.Comp.FishingRod, rodComp));
     }
+
+    // LuaM-start
+    private void ReleaseSpot(Entity<FishingLureComponent> lure)
+    {
+        if (!ActiveFishSpotQuery.TryComp(lure.Comp.AttachedEntity, out var spot) || spot.AttachedFishingLure != lure.Owner)
+            return;
+
+        spot.AttachedFishingLure = null;
+        RemCompDeferred(lure.Comp.AttachedEntity.Value, spot);
+    }
+    // LuaM-end
 
     /// <summary>
     /// Stops fishing by taking only the Active spot as an argument.

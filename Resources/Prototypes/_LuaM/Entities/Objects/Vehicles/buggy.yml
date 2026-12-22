@@ -211,10 +211,10 @@
 
 # LuaM-start
 - type: entity
-  parent: LuaMHumveeARCCannon
+  parent: LuaMHumveeCannon
   id: LuaMBuggyTurretGunnery
   name: buggy ballistic turret
-  description: A compact burst-fire ARC variant for the buggy's roof mount.
+  description: A compact cannon for the buggy's roof mount. Fires three-round bursts.
   components:
   - type: Sprite
     sprite: _LuaM/Structures/Vehicles/Buggy/turret.rsi
@@ -228,6 +228,12 @@
       North: -0.5, 21
       East: 15, 6.5
       West: -15, 6.5
+  - type: Gun
+    burstFireRate: 5
+    shotsPerBurst: 3
+    selectedMode: Burst
+    availableModes:
+    - Burst
   - type: StaticPrice
     price: 1500
 # LuaM-end

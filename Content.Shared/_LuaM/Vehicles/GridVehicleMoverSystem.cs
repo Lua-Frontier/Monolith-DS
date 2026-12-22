@@ -10,14 +10,16 @@ using Content.Shared._LuaM.Water;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Damage;
 using Content.Shared.CombatMode;
-using Content.Shared.Ghost;
+using Content.Shared.Movement.Events; // LuaM
+using Content.Shared.Movement.Pulling.Components; // LuaM
+using Content.Shared.Movement.Pulling.Events; // LuaM
+using Content.Shared.Movement.Pulling.Systems; // LuaM
 using Content.Shared.Gravity;
 using Content.Shared.Item; // LuaM
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Components;
 using Content.Shared.Projectiles; // LuaM
-using Content.Shared.Pulling.Events;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Standing;
@@ -43,6 +45,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private ISharedPlayerManager _player = default!;
+    [Dependency] private PullingSystem _pulling = default!; // LuaM
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -82,7 +85,11 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
 
         SubscribeLocalEvent<GridVehicleMoverComponent, PreventCollideEvent>(OnPreventCollide);
-        SubscribeLocalEvent<GridVehicleMoverComponent, BeingPulledAttemptEvent>((_, _, args) => OnBeingPulledAttempt(args));
+        // LuaM-start
+        SubscribeLocalEvent<GridVehicleMoverComponent, TileFrictionEvent>(OnTowFriction);
+        SubscribeLocalEvent<GridVehicleMoverComponent, PullStartedMessage>(OnTowStart);
+        SubscribeLocalEvent<GridVehicleMoverComponent, PullStoppedMessage>(OnTowEnd);
+        // LuaM-end
         SubscribeAllEvent<VehicleSpeedLimitEvent>(OnSpeedLimit);
         SubscribeAllEvent<VehicleSteeringEvent>(OnSteering);
     }
@@ -142,7 +149,8 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         if (args.Cancelled)
             return;
 
-        if (!ent.Comp.Floating && args.OtherBody.BodyType == BodyType.Static)
+        // При буксировке корпус двигает физика, а не наземная проверка движения.
+        if (!ent.Comp.Floating && args.OtherBody.BodyType == BodyType.Static && !_pulling.IsPulled(ent.Owner)) // LuaM
         {
             args.Cancelled = true;
             return;
@@ -167,11 +175,32 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         }
     }
 
-    private void OnBeingPulledAttempt(BeingPulledAttemptEvent args)
+    // LuaM-start
+    private void OnTowFriction(Entity<GridVehicleMoverComponent> ent, ref TileFrictionEvent args)
     {
-        if (!HasComp<GhostComponent>(args.Puller))
-            args.Cancel();
+        if (ent.Comp.Floating || !_pulling.IsPulled(ent.Owner) || !_physicsQuery.TryComp(ent.Owner, out var body))
+            return;
+
+        // Одинаковое сопротивление для разной массы. 1080 кг — предел для мотоцикла
+        // (216 кг) на стандартном полу при 30 Гц, выше демпфирование насыщается.
+        const float referenceMass = 1080f;
+        args.Modifier *= referenceMass / MathF.Max(1f, body.Mass);
     }
+
+    private void OnTowStart(Entity<GridVehicleMoverComponent> ent, ref PullStartedMessage args)
+    {
+        _physics.RegenerateContacts(ent.Owner);
+    }
+
+    private void OnTowEnd(Entity<GridVehicleMoverComponent> ent, ref PullStoppedMessage args)
+    {
+        if (TerminatingOrDeleted(ent.Owner) || ent.Comp.Floating || !_physicsQuery.TryComp(ent.Owner, out var body))
+            return;
+
+        _physics.SetLinearVelocity(ent.Owner, Vector2.Zero, body: body);
+        _physics.RegenerateContacts(ent.Owner);
+    }
+    // LuaM-end
 
     public override void Update(float frameTime)
     {
@@ -190,6 +219,14 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
             // При посадке и смене гравитации режим меняется до первого шага.
             UpdateFloating((uid, mover, xform));
+            // Снимаем сцепку до первого шага под тягой водителя, в том числе у ховера.
+            if (_net.IsServer && TryComp<PullableComponent>(uid, out var tow) && tow.BeingPulled)
+            {
+                var control = GetInput(uid, seats);
+                if (mover.IsMoving || mover.AngularVelocityDegrees != 0f || control.Throttle != 0f || control.Steering != 0f)
+                    _pulling.TryStopPull(uid, tow);
+            }
+
             if (mover.Floating || xform.GridUid is not { } grid || xform.ParentUid != grid)
                 continue;
             // LuaM-end
@@ -470,7 +507,14 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
         float targetSpeed;
         float rate;
-        if (throttle == 0f || throttle * mover.CurrentSpeed < 0f)
+        // LuaM-start
+        if (handbrake && TryComp<HoverVehicleComponent>(uid, out var hover))
+        {
+            targetSpeed = 0f;
+            rate = hover.BrakeDeceleration(mover.MaxSpeed);
+        }
+        // LuaM-end
+        else if (throttle == 0f || throttle * mover.CurrentSpeed < 0f)
         {
             targetSpeed = 0f;
             rate = mover.Deceleration + (handbrake ? mover.HandbrakeDeceleration : 0f);
@@ -630,10 +674,13 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     }
 
     // LuaM-start
-    private static void UpdateDrift(GridVehicleMoverComponent mover, bool handbrake, float turned, float dt)
+    internal static void UpdateDrift(GridVehicleMoverComponent mover, bool handbrake, float turned, float dt,
+        HoverVehicleComponent? flight = null, float flightSpeed = 0f)
     {
-        var speed = MathF.Abs(mover.CurrentSpeed);
-        if (speed <= MinSpeed || mover.DriftMinSpeed <= 0f)
+        var speed = flight == null ? MathF.Abs(mover.CurrentSpeed) : flightSpeed;
+        var threshold = flight?.DriftMinSpeed ?? mover.DriftMinSpeed;
+        var maxTurn = flight?.RotationSpeedDegrees ?? mover.MaxRotationSpeedDegrees;
+        if (speed <= MinSpeed || threshold <= 0f)
         {
             mover.DriftDegrees = 0f;
             return;
@@ -641,20 +688,20 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
         var current = mover.DriftDegrees;
         var target = 0f;
-        var rate = mover.DriftRecoverDegrees;
-        var minSpeed = handbrake ? mover.HandbrakeDriftMinSpeed : mover.DriftMinSpeed;
+        var rate = flight?.DriftRecoverDegrees ?? mover.DriftRecoverDegrees;
+        var minSpeed = handbrake ? mover.HandbrakeDriftMinSpeed : threshold;
         if (speed > minSpeed && turned != 0f)
         {
             // Реальный поворот корпуса учитывает и инерцию руля, и упор в препятствие.
             var turnRate = MathF.Abs(turned) / dt;
-            var grip = mover.DriftGripDegrees * (handbrake ? 0.75f : 1f);
-            var minTurn = MathF.Max(grip, mover.MaxRotationSpeedDegrees * DriftTurnStartFraction);
+            var grip = (flight?.DriftGripDegrees ?? mover.DriftGripDegrees) * (handbrake ? 0.75f : 1f);
+            var minTurn = MathF.Max(grip, maxTurn * DriftTurnStartFraction);
             var range = handbrake
-                ? mover.DriftMinSpeed - minSpeed
-                : MathF.Min(DriftSpeedRange, mover.MaxSpeed - minSpeed);
+                ? threshold - minSpeed
+                : MathF.Min(DriftSpeedRange, (flight?.MaxSpeed ?? mover.MaxSpeed) - minSpeed);
             var speedSlip = SmoothSlip(speed - minSpeed, range);
-            var slip = speedSlip * SmoothSlip(turnRate - minTurn, mover.MaxRotationSpeedDegrees - minTurn);
-            target = MathF.CopySign(mover.DriftMaxDegrees * (handbrake ? 0.6f : 1f) * slip, turned);
+            var slip = speedSlip * SmoothSlip(turnRate - minTurn, maxTurn - minTurn);
+            target = MathF.CopySign((flight?.DriftMaxDegrees ?? mover.DriftMaxDegrees) * (handbrake ? 0.6f : 1f) * slip, turned);
 
             var build = MathF.Max(0f, turnRate - grip) * slip;
             if (current * target < 0f)
@@ -664,10 +711,10 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
             }
             else if (MathF.Abs(target) > MathF.Abs(current))
                 rate = build;
-            else if (current * turned > 0f && mover.MaxRotationSpeedDegrees > 0f)
+            else if (current * turned > 0f && maxTurn > 0f)
             {
                 // Курс меняют и поворот корпуса, и возврат сцепления. Разводим их пики.
-                rate *= 1f - speedSlip * MathF.Min(1f, turnRate / mover.MaxRotationSpeedDegrees);
+                rate *= 1f - speedSlip * MathF.Min(1f, turnRate / maxTurn);
             }
         }
 
@@ -797,7 +844,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         Dirty(uid, mover);
     }
 
-    private static float StepTowards(float current, float target, float maxDelta)
+    internal static float StepTowards(float current, float target, float maxDelta) // LuaM
     {
         if (current < target)
             return MathF.Min(current + maxDelta, target);

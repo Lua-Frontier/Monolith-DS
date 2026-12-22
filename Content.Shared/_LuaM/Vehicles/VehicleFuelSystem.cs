@@ -5,12 +5,14 @@ using Content.Shared.Examine;
 using Content.Shared.FixedPoint;
 using Content.Shared.Popups;
 using Robust.Shared.Network;
+using Robust.Shared.Prototypes; // LuaM
 
 namespace Content.Shared._LuaM.Vehicles;
 
 public sealed partial class VehicleFuelSystem : EntitySystem
 {
     [Dependency] private VehicleEngineSystem _engine = default!;
+    [Dependency] private IPrototypeManager _prototypes = default!; // LuaM
     [Dependency] private INetManager _net = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
@@ -90,6 +92,9 @@ public sealed partial class VehicleFuelSystem : EntitySystem
     }
 
     // LuaM-start
+    private string WrongFuel(VehicleFuelComponent fuel)
+        => Loc.GetString("luam-vehicle-fuel-wrong-reagent", ("reagent", _prototypes.Index(fuel.Reagent).LocalizedName));
+
     private static bool Accepts(VehicleFuelComponent fuel, Solution source)
         => source.GetTotalPrototypeQuantity(fuel.Reagent) == source.Volume;
 
@@ -103,7 +108,7 @@ public sealed partial class VehicleFuelSystem : EntitySystem
             _solution.TryGetDrainableSolution(args.From, out _, out source);
 
         if (source == null || !Accepts(ent.Comp, source))
-            args.Cancel(Loc.GetString("luam-vehicle-fuel-wrong-reagent"));
+            args.Cancel(WrongFuel(ent.Comp));
     }
 
     private void OnRefillAttempt(Entity<VehicleFuelComponent> ent, ref SolutionRefillAttemptEvent args)
@@ -113,7 +118,7 @@ public sealed partial class VehicleFuelSystem : EntitySystem
 
         args.Cancelled = true;
         if (_net.IsServer)
-            _popup.PopupEntity(Loc.GetString("luam-vehicle-fuel-wrong-reagent"), ent, args.User);
+            _popup.PopupEntity(WrongFuel(ent.Comp), ent, args.User);
     }
 
     private void OnFuelChanged(Entity<VehicleFuelComponent> ent, ref SolutionContainerChangedEvent args)
@@ -135,6 +140,7 @@ public sealed partial class VehicleFuelSystem : EntitySystem
         var color = amount <= solution.MaxVolume * 0.2f ? "red" : amount <= solution.MaxVolume * 0.5f ? "yellow" : "lightgreen";
         args.PushMarkup(Loc.GetString("luam-vehicle-fuel-examine",
             ("color", color),
+            ("reagent", _prototypes.Index(ent.Comp.Reagent).LocalizedName), // LuaM
             ("amount", amount.Int()),
             ("max", solution.MaxVolume.Int())));
     }

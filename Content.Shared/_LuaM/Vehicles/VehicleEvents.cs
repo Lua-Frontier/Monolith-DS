@@ -8,6 +8,7 @@ using System.Numerics;
 using Content.Shared._LuaM.Vehicles.Components;
 using Content.Shared.Actions;
 using Content.Shared.DoAfter;
+using Robust.Shared.Map; // LuaM
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._LuaM.Vehicles;
@@ -18,8 +19,6 @@ public sealed partial class VehicleOverchargeActionEvent : InstantActionEvent;
 
 public sealed partial class VehicleSpotlightActionEvent : InstantActionEvent;
 
-public sealed partial class VehicleDeployActionEvent : InstantActionEvent;
-
 public sealed partial class VehicleTurretControlActionEvent : InstantActionEvent; // LuaM
 
 public sealed partial class VehicleSwitchWeaponActionEvent : InstantActionEvent;
@@ -27,6 +26,23 @@ public sealed partial class VehicleSwitchWeaponActionEvent : InstantActionEvent;
 public sealed partial class VehicleSwitchShellActionEvent : InstantActionEvent;
 
 public sealed partial class VehicleLockActionEvent : InstantActionEvent;
+
+// LuaM-start
+[Serializable, NetSerializable]
+public sealed partial class VehicleAccessDoAfterEvent : DoAfterEvent
+{
+    public NetCoordinates Position;
+    public Angle Rotation;
+    public NetEntity? Occupant;
+
+    public override DoAfterEvent Clone() => new VehicleAccessDoAfterEvent
+    {
+        Position = Position,
+        Rotation = Rotation,
+        Occupant = Occupant,
+    };
+}
+// LuaM-end
 
 public sealed partial class VehicleWindowsActionEvent : InstantActionEvent;
 

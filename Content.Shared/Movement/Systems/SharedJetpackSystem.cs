@@ -41,6 +41,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        UpdatesBefore.Add(typeof(SharedPhysicsSystem)); // LuaM: select the movement mode before the mover runs.
         SubscribeLocalEvent<JetpackComponent, GetItemActionsEvent>(OnJetpackGetAction);
         SubscribeLocalEvent<JetpackComponent, DroppedEvent>(OnJetpackDropped);
         SubscribeLocalEvent<JetpackComponent, ToggleJetpackEvent>(OnJetpackToggle);
@@ -279,28 +280,32 @@ public abstract partial class SharedJetpackSystem : EntitySystem
                 !_gravity.EntityGridOrMapHaveGravity(wearer) && IsWeightlessOrPlanet(wearer));
     }
 
-    protected void UpdateThrust()
+    protected void UpdateThrust(EntityUid wearer, ArmedJetpackComponent armed, bool prediction)
     {
-        var query = EntityQueryEnumerator<ArmedJetpackComponent>();
-        while (query.MoveNext(out var wearer, out var armed))
+        var uid = armed.Jetpack;
+        if (!TryComp<JetpackComponent>(uid, out var pack) || pack.JetpackUser != wearer)
         {
-            var uid = armed.Jetpack;
-            if (!TryComp<JetpackComponent>(uid, out var pack) || pack.JetpackUser != wearer)
-            {
-                RemComp<ArmedJetpackComponent>(wearer);
-                continue;
-            }
+            // Missing client state can just be a PVS change.
+            if (prediction)
+                return;
 
-            var thrust = CanThrust(uid, wearer);
-            if (!UserNotParented(wearer, pack) ||
-                thrust && !HasComp<ActiveJetpackComponent>(uid) && !CanEnable(uid, wearer, pack))
-            {
-                SetEnabled(uid, pack, false, wearer);
-                continue;
-            }
-
-            SetThrust(uid, pack, wearer, thrust);
+            if (TryComp<JetpackUserComponent>(wearer, out var user) && user.Jetpack == uid)
+                RemoveUser(wearer);
+            RemComp<ArmedJetpackComponent>(wearer);
+            return;
         }
+
+        // Only predict suspension/resumption of an already armed pack. The server
+        // validates the tank on resumption, just as it does on initial activation.
+        var thrust = CanThrust(uid, wearer);
+        if (!UserNotParented(wearer, pack) ||
+            !prediction && thrust && !HasComp<ActiveJetpackComponent>(uid) && !CanEnable(uid, wearer, pack))
+        {
+            SetEnabled(uid, pack, false, wearer);
+            return;
+        }
+
+        SetThrust(uid, pack, wearer, thrust);
     }
 
     private void SetThrust(EntityUid uid, JetpackComponent pack, EntityUid wearer, bool thrust)

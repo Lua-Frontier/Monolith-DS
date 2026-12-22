@@ -44,7 +44,6 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         SubscribeLocalEvent<VehicleOccupantComponent, LuaMGetGunEvent>(OnGetGun);
         SubscribeLocalEvent<VehicleOccupantComponent, ShotAttemptedEvent>(OnShotAttempted); // LuaM
         SubscribeLocalEvent<VehicleOccupantComponent, LuaMGetShootOriginEvent>(OnOccupantShootOrigin);
-        SubscribeLocalEvent<VehicleTurretComponent, LuaMGetShootOriginEvent>(OnTurretShootOrigin);
         SubscribeLocalEvent<HardpointItemComponent, AttemptShootEvent>(OnAttemptShoot);
         SubscribeLocalEvent<HardpointItemComponent, GunShotEvent>(OnGunShot); // LuaM
         SubscribeLocalEvent<HardpointItemComponent, LuaMGetMuzzleFlashOriginEvent>(OnMuzzleFlashOrigin);
@@ -279,16 +278,6 @@ public sealed partial class VehicleTurretSystem : EntitySystem
         args.Origin = new EntityCoordinates(turret, GetMuzzleLocal(turret, ent));
     }
 
-    private void OnTurretShootOrigin(Entity<VehicleTurretComponent> ent, ref LuaMGetShootOriginEvent args)
-    {
-        if (args.Origin != null || !TryGetTurretVehicle(args.Gun, out var vehicle) || vehicle.Owner != ent.Owner)
-            return;
-
-        var muzzle = GetMuzzle(ent, args.Gun);
-        args.Origin = muzzle;
-        args.Target = GetBarrelTarget(ent, muzzle, args.Target);
-    }
-
     private void OnOccupantShootOrigin(Entity<VehicleOccupantComponent> ent, ref LuaMGetShootOriginEvent args)
     {
         if (args.Origin != null)
@@ -463,11 +452,7 @@ public sealed partial class VehicleTurretSystem : EntitySystem
             !TryGetSelectedWeapon(vehicle, vehicle.Comp, out var selected, out _) || selected != weapon)
             return false;
 
-        if (seats.Gunner is { } gunner)
-            return vehicle.Comp.Manned && gunner == shooter && _actionBlocker.CanConsciouslyPerformAction(gunner);
-
-        return vehicle.Comp.Mode == VehicleTurretMode.Automatic && vehicle.Owner == shooter &&
-               HasComp<VehicleAutoTurretComponent>(vehicle);
+        return vehicle.Comp.Manned && seats.Gunner == shooter && _actionBlocker.CanConsciouslyPerformAction(shooter);
     }
     // LuaM-end
 
@@ -499,14 +484,6 @@ public sealed partial class VehicleTurretSystem : EntitySystem
             return;
         }
         // LuaM-end
-
-        if (vehicle.Comp.RequiresDeployed &&
-            (!TryComp<VehicleDeployableComponent>(vehicle, out var deploy) || !deploy.Deployed))
-        {
-            args.Cancelled = true;
-            args.Message = Loc.GetString("luam-vehicle-turret-needs-deploy");
-            return;
-        }
 
         var aligned = IsOnAim(vehicle, out var hasAim);
         if (!hasAim)

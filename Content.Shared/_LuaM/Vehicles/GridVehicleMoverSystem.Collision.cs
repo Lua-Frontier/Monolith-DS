@@ -137,7 +137,7 @@ public sealed partial class GridVehicleMoverSystem
                 continue;
 
             var otherXform = Transform(other);
-            if (otherXform.ParentUid == uid || !otherXform.Anchored && HasComp<ItemComponent>(other) ||
+            if (otherXform.ParentUid == uid ||
                 !_fixturesQuery.TryComp(other, out var otherFixtures) || !IsHardAgainst(fixtures, otherFixtures))
                 continue;
 
@@ -150,7 +150,8 @@ public sealed partial class GridVehicleMoverSystem
                 continue;
             }
 
-            if (IsMobPassable(otherFixtures))
+            // Мыши и другие подбираемые мобы тоже имеют Item.
+            if (!otherXform.Anchored && HasComp<ItemComponent>(other) || IsMobPassable(otherFixtures))
                 continue;
 
             var protectedGrid = IsProtectedGrid(otherXform);
@@ -995,6 +996,12 @@ public sealed partial class GridVehicleMoverSystem
         var impact = position is { } coords
             ? _audio.PlayPredicted(sound.CollisionSound, coords, driver)
             : _audio.PlayPredicted(sound.CollisionSound, uid, driver);
+        // На защищённой постройке есть только контакт, разрушения нет.
+        // Водитель и пассажиры должны слышать этот удар через стенку салона.
+        if (position == null && (HasComp<GodmodeComponent>(target) || IsProtectedGrid(Transform(target))) &&
+            TryGetSmash(Comp<GridVehicleMoverComponent>(uid), target, out _))
+            return;
+
         _vehicleSeats.MarkCabinSound(uid, impact?.Entity);
     }
     // LuaM-end

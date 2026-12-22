@@ -8,6 +8,7 @@
     RadioHandheldNF: 15
     ClothingMaskGas: 10
     JetpackMiniFilled: 10
+    WGJetpackAtmospheric: 10 # LuaM
     HandHeldMassScanner: 10
     AppraisalCartridge: 3
 # Keys
@@ -47,6 +48,7 @@
     RadioHandheldNF: 4294967295 # Infinite
     ClothingMaskGas: 4294967295 # Infinite
     JetpackMiniFilled: 4294967295 # Infinite
+    WGJetpackAtmospheric: 4294967295 # LuaM
     HandHeldMassScanner: 4294967295 # Infinite
     AppraisalCartridge: 4294967295 # Infinite
 # Keys

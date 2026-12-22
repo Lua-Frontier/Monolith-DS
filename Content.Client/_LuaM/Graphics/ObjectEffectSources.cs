@@ -34,7 +34,7 @@ namespace Content.Client._LuaM.Graphics;
 // Both overlays use the same candidates and the same poses for this frame.
 internal sealed partial class ObjectEffectSources
 {
-    private enum Kind : byte { Item, Seat, Furniture, Vehicle }
+    private enum Kind : byte { Item, Seat, Furniture, Vehicle, Cover, StackedItem } // LuaM
 
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IEyeManager _eyes = default!;
@@ -43,7 +43,7 @@ internal sealed partial class ObjectEffectSources
 
     private readonly record struct Candidate(
         EntityUid Uid, SpriteComponent Sprite, TransformComponent Transform, Kind Kind,
-        Vector2 Position, Angle Rotation, float Distance);
+        Vector2 Position, Angle Rotation, float Distance, float Bottom, int Pile = -1); // LuaM
 
     private readonly FoldableSystem _foldable;
     private readonly SpriteTreeSystem _spriteTree;
@@ -59,9 +59,15 @@ internal sealed partial class ObjectEffectSources
     private const int MaxFrameSize = 128;
     private const int MaxMountSize = 256;
     private readonly int[] _rowCoverage = new int[MaxMountSize];
-    private readonly List<(int Owner, int Emitter, Box2 Bounds)> _itemLights = new();
-    private readonly List<(int Owner, Box2 Bounds, Texture Texture, Matrix3x2 Transform, float Alpha)> _covers = new();
+    // LuaM-start
+    // Limit only the emitting items in each three-pixel stack. All items can still block light.
+    private const int MaxPileLights = 4;
+    private readonly Dictionary<int, int> _pileLights = new();
+    private readonly HashSet<(int Pile, int Layer, Texture Texture, Matrix3x2 Transform)> _itemFrames = new();
+    private readonly List<(int Owner, int Layer, int Emitter, Box2 Bounds)> _lights = new();
+    private readonly List<(int Owner, int Layer, Box2 Bounds, Texture Texture, Matrix3x2 Transform, float Alpha)> _covers = new();
     public readonly List<(int Emitter, Texture Texture, Matrix3x2 Transform, float Alpha)> Masks = new();
+    // LuaM-end
     private MapId? _map;
     private uint? _frame;
     private bool _shadows;
@@ -99,15 +105,42 @@ internal sealed partial class ObjectEffectSources
     private static bool ObjectLayer(int depth) =>
         depth >= (int) Depth.Objects && depth <= (int) Depth.Items && depth != (int) Depth.WallMountedItems;
 
+    // LuaM-start
+    // Higher depths are drawn over the finished halo by Clyde itself.
+    private bool CanCover(int depth) => _glow && depth >= (int) Depth.Objects && depth < (int) Depth.BelowMobs;
+
     private bool IsVehicle(EntityUid uid) =>
         _entities.HasComponent<GridVehicleMoverComponent>(uid) ||
         _entities.HasComponent<VehicleComponent>(uid) &&
         (!_entities.TryGetComponent(uid, out FoldableComponent? foldable) || !_foldable.IsFolded(uid, foldable));
 
+    private Kind Classify(EntityUid uid, TransformComponent xform, bool regular, bool mountLayer)
+    {
+        if (xform.ParentUid != xform.GridUid && xform.ParentUid != xform.MapUid ||
+            _entities.HasComponent<MobStateComponent>(uid) || _entities.HasComponent<ProjectileComponent>(uid))
+            return Kind.Cover;
+
+        var seat = _entities.HasComponent<StrapComponent>(uid);
+        if (_shadows && seat && IsVehicle(uid))
+            return Kind.Vehicle;
+        if (!regular)
+            return mountLayer && _entities.HasComponent<ShipGunTypeComponent>(uid) ? Kind.Furniture : Kind.Cover;
+        if (_entities.HasComponent<ItemComponent>(uid))
+            return Kind.Item;
+        if (seat)
+            return Kind.Seat;
+        if (_entities.HasComponent<ClimbableComponent>(uid) || _entities.HasComponent<EntityStorageComponent>(uid) ||
+            _entities.HasComponent<PlaceableSurfaceComponent>(uid) || _entities.HasComponent<VendingMachineComponent>(uid))
+            return Kind.Furniture;
+
+        return Kind.Cover;
+    }
+
     private void Collect(MapId map, Box2 area, Angle eyeRotation)
     {
         // Query the same tree as Clyde after the frame's container and transform updates.
         _stacks.Clear();
+        _pileLights.Clear();
         _spriteTree.QueryAabb(_nearby, map, area);
         foreach (var (uid, sprite, xform) in _nearby)
         {
@@ -115,43 +148,24 @@ internal sealed partial class ObjectEffectSources
             var depth = sprite.DrawDepth;
             var regular = ObjectLayer(depth);
             var mountLayer = depth == (int) Depth.OverMobs || depth == (int) Depth.Overdoors;
-            if (!regular && (!_shadows || !mountLayer && depth != (int) Depth.Doors && depth != (int) Depth.WallMountedItems))
+            var canCast = _shadows &&
+                          (regular || mountLayer || depth == (int) Depth.Doors || depth == (int) Depth.WallMountedItems);
+            if (!canCast && !CanCover(depth))
                 continue;
 
             if (!sprite.AddToTree || sprite.Color.A <= 0f || xform.MapID != map ||
-                xform.ParentUid != xform.GridUid && xform.ParentUid != xform.MapUid ||
-                _entities.HasComponent<MobStateComponent>(uid) || _entities.HasComponent<ProjectileComponent>(uid) ||
                 _entities.TryGetComponent(uid, out StealthComponent? stealth) && stealth.Enabled)
                 continue;
 
-            Kind kind;
-            var seat = _entities.HasComponent<StrapComponent>(uid);
-            if (_shadows && seat && IsVehicle(uid))
-                kind = Kind.Vehicle;
-            else if (!regular)
-            {
-                if (!mountLayer || !_entities.HasComponent<ShipGunTypeComponent>(uid))
-                    continue;
-
-                kind = Kind.Furniture;
-            }
-            else if (_entities.HasComponent<ItemComponent>(uid))
-                kind = Kind.Item;
-            else if (seat)
-                kind = Kind.Seat;
-            else if (_entities.HasComponent<ClimbableComponent>(uid) || _entities.HasComponent<EntityStorageComponent>(uid) ||
-                     _entities.HasComponent<PlaceableSurfaceComponent>(uid) || _entities.HasComponent<VendingMachineComponent>(uid))
-                kind = Kind.Furniture;
-            else
-                continue;
-
             var (position, rotation) = _transforms.GetWorldPositionRotation(xform);
-            if (!area.Contains(position))
+            var kind = area.Contains(position) ? Classify(uid, xform, regular, mountLayer) : Kind.Cover;
+            if (kind == Kind.Cover && !CanCover(depth))
                 continue;
 
+            var bottom = CanCover(depth) || kind == Kind.Item ? Bottom(uid, sprite, position, rotation, eyeRotation) : 0f;
             var source = new Candidate(uid, sprite, xform, kind, position, rotation,
-                Vector2.DistanceSquared(position, area.Center));
-            if (kind == Kind.Item && TryStack(source, eyeRotation))
+                Vector2.DistanceSquared(position, area.Center), bottom);
+            if (kind == Kind.Item && TryStack(source))
                 continue;
 
             _objects.Add(source);
@@ -162,11 +176,11 @@ internal sealed partial class ObjectEffectSources
         {
             _objects.Sort(static (a, b) => a.Distance != b.Distance
                 ? a.Distance.CompareTo(b.Distance)
-                : a.Uid.CompareTo(b.Uid));
+                : CompareFront(a, b));
         }
     }
 
-    private bool TryStack(in Candidate item, Angle eyeRotation)
+    private bool TryStack(in Candidate item)
     {
         // Work in grid coordinates so rotating a shuttle or the camera cannot split a pile.
         // Look across cell boundaries, but keep distinct items on the same tile independent.
@@ -184,8 +198,14 @@ internal sealed partial class ObjectEffectSources
             if ((x != 0 && delta.X >= reach) || (y != 0 && delta.Y >= reach))
                 continue;
 
-            if (DrawnAbove(item, _objects[stack.Index], eyeRotation))
-                _objects[stack.Index] = item;
+            // A pile casts one shadow, but a small top item can leave the bottom light visible.
+            var previous = _objects[stack.Index];
+            var next = item with { Distance = previous.Distance, Pile = stack.Index };
+            previous = previous with { Pile = stack.Index };
+            var above = CompareFront(next, previous) < 0;
+            _objects[stack.Index] = above ? next : previous;
+            if (_glow)
+                _objects.Add((above ? previous : next) with { Kind = Kind.StackedItem });
             return true;
         }
 
@@ -193,25 +213,21 @@ internal sealed partial class ObjectEffectSources
         return false;
     }
 
-    // Follow Clyde's draw order. Only the visible item contributes its full set of layers.
-    private bool DrawnAbove(in Candidate item, in Candidate top, Angle eyeRotation)
+    // Clyde draws lower screen edges last. Cache that edge once per sprite.
+    private static int CompareFront(in Candidate a, in Candidate b)
     {
-        if (item.Sprite.DrawDepth != top.Sprite.DrawDepth)
-            return item.Sprite.DrawDepth > top.Sprite.DrawDepth;
-        if (item.Sprite.RenderOrder != top.Sprite.RenderOrder)
-            return item.Sprite.RenderOrder > top.Sprite.RenderOrder;
-
-        var y = Bottom(item, eyeRotation);
-        var otherY = Bottom(top, eyeRotation);
-        return y != otherY ? y < otherY : item.Uid.CompareTo(top.Uid) > 0;
+        if (a.Sprite.DrawDepth != b.Sprite.DrawDepth)
+            return b.Sprite.DrawDepth.CompareTo(a.Sprite.DrawDepth);
+        if (a.Sprite.RenderOrder != b.Sprite.RenderOrder)
+            return b.Sprite.RenderOrder.CompareTo(a.Sprite.RenderOrder);
+        return a.Bottom != b.Bottom ? a.Bottom.CompareTo(b.Bottom) : b.Uid.CompareTo(a.Uid);
     }
 
-    private float Bottom(in Candidate item, Angle eyeRotation)
+    private float Bottom(EntityUid uid, SpriteComponent sprite, Vector2 position, Angle worldRotation, Angle eyeRotation)
     {
-        var sprite = item.Sprite;
-        var rotation = sprite.NoRotation ? Angle.Zero : item.Rotation + eyeRotation;
-        var box = _sprites.GetLocalBounds((item.Uid, sprite));
-        return eyeRotation.RotateVec(item.Position).Y + rotation.RotateVec(sprite.Offset).Y +
+        var rotation = sprite.NoRotation ? Angle.Zero : worldRotation + eyeRotation;
+        var box = _sprites.GetLocalBounds((uid, sprite));
+        return eyeRotation.RotateVec(position).Y + rotation.RotateVec(sprite.Offset).Y +
                new Box2Rotated(box, rotation + sprite.Rotation).CalcBoundingBox().Bottom;
     }
 
@@ -232,15 +248,17 @@ internal sealed partial class ObjectEffectSources
 
         for (var owner = 0; owner < _objects.Count; owner++)
         {
-            var (uid, sprite, xform, kind, position, rotation, _) = _objects[owner];
-            var cast = _shadows && xform.GridUid is { } gridId &&
+            var (uid, sprite, xform, kind, position, rotation, _, _, pile) = _objects[owner];
+            var cast = _shadows && kind is not (Kind.Cover or Kind.StackedItem) &&
+                       xform.GridUid is { } gridId &&
                        _entities.TryGetComponent(gridId, out MapGridComponent? grid) &&
                        _maps.TryGetTileRef(gridId, grid, position, out var tile) && !tile.Tile.IsEmpty;
             var regular = ObjectLayer(sprite.DrawDepth);
-            var emit = _glow && regular && Emitters.Count < ItemGlowOverlay.Capacity;
-            // Even non-emitting items and items past the light budget can cover a source.
-            var mask = _glow && kind == Kind.Item;
-            if (!cast && !emit && !mask)
+            var pileLights = !_glow || pile < 0 ? 0 : _pileLights.GetValueOrDefault(pile);
+            var emit = _glow && kind != Kind.Cover && regular && pileLights < MaxPileLights &&
+                       Emitters.Count < ItemGlowOverlay.Capacity;
+            var mask = CanCover(sprite.DrawDepth);
+            if (!cast && !mask)
                 continue;
 
             var angle = (rotation + eye.Rotation).Reduced().FlipPositive();
@@ -261,27 +279,18 @@ internal sealed partial class ObjectEffectSources
                     continue;
 
                 var unshaded = layer.ShaderPrototype == SpriteSystem.UnshadedId;
-                if (!mask && (unshaded ? !emit : !cast))
+                if (!mask && unshaded)
                     continue;
 
                 // Match SpriteSystem.RenderLayer, including the direction used before an override.
                 var state = layer.ActualState;
                 var dir = state == null ? RsiDirection.South : SpriteComponent.Layer.GetDirection(state.RsiDirections, angle);
-                // One reference frame keeps the footprint stable when the camera switches RSI directions.
-                // Lights and screen-aligned riders still use the displayed frame.
-                var mountFrame = mounted && !unshaded;
-                var hullFrame = kind == Kind.Vehicle && !unshaded;
-                if ((mountFrame || hullFrame) && !sprite.NoRotation && !sprite.SnapCardinals && !sprite.EnableDirectionOverride &&
-                    layer.DirOffset == default && layer.RenderingStrategy == LayerRenderingStrategy.UseSpriteStrategy)
-                    dir = RsiDirection.South;
-
                 layer.GetLayerDrawMatrix(dir, out var local);
                 if (state != null && sprite.EnableDirectionOverride)
                     dir = sprite.DirectionOverride.Convert(state.RsiDirections);
                 dir = dir.OffsetRsiDir(layer.DirOffset);
                 var texture = state?.GetFrame(dir, layer.AnimationFrame) ?? layer.Texture;
-                var limit = mountFrame || hullFrame ? MaxMountSize : MaxFrameSize;
-                if (texture == null || texture.Width > limit || texture.Height > limit)
+                if (texture == null)
                     continue;
 
                 var matrix = transform;
@@ -296,27 +305,37 @@ internal sealed partial class ObjectEffectSources
                     matrix = sprite.LocalMatrix * Matrix3Helpers.CreateTransform(position, orientation);
                 }
 
-                matrix = local * matrix;
-                var emitter = -1;
-                if (unshaded && emit)
+                var mountFrame = mounted && !unshaded;
+                var hullFrame = kind == Kind.Vehicle && !unshaded;
+                var limit = mountFrame || hullFrame ? MaxMountSize : MaxFrameSize;
+                var referenceFrame = (mountFrame || hullFrame) && state != null && dir != RsiDirection.South &&
+                                     !sprite.NoRotation && !sprite.SnapCardinals && !sprite.EnableDirectionOverride &&
+                                     layer.DirOffset == default && layer.RenderingStrategy == LayerRenderingStrategy.UseSpriteStrategy;
+                if (mask && (referenceFrame || texture.Width > limit || texture.Height > limit))
                 {
-                    if (texture.Width < 2 || texture.Height < 2)
-                        continue;
-
-                    if (!checkedSource && eye.DrawFov &&
-                        !_occluders.InRangeUnoccluded(eye.Position, new MapCoordinates(position, args.MapId), 0f, true))
-                    {
-                        emit = false;
-                        continue;
-                    }
-
-                    checkedSource = true;
-                    emitter = Emitters.Count;
-                    Emitters.Add((texture, matrix, layer.Color * sprite.Color));
-                    emit = Emitters.Count < ItemGlowOverlay.Capacity;
-                    if (!mask)
-                        continue;
+                    // Large and directional sprites still cover lights with their displayed frame.
+                    var size = (Vector2) texture.Size / EyeManager.PixelsPerMeter;
+                    var displayed = local * matrix;
+                    var area = displayed.TransformBox(Box2.CenteredAround(Vector2.Zero, size));
+                    _covers.Add((owner, i, area, texture, displayed, layer.Color.A * sprite.Color.A));
                 }
+
+                // Only the contact footprint uses a fixed frame when the camera switches directions.
+                if (referenceFrame)
+                {
+                    dir = RsiDirection.South;
+                    texture = state!.GetFrame(dir, layer.AnimationFrame);
+                    layer.GetLayerDrawMatrix(dir, out local);
+                }
+
+                if (texture.Width > limit || texture.Height > limit)
+                    continue;
+
+                matrix = local * matrix;
+                var tint = layer.Color * sprite.Color;
+                // Stacks are visited front first. Identical opaque copies need one mask and atlas slot.
+                if (mask && pile >= 0 && tint.A >= 1f && !_itemFrames.Add((pile, i, texture, matrix)))
+                    continue;
 
                 if (!_bounds.TryGetValue((texture, mountFrame), out var pixels))
                 {
@@ -331,19 +350,37 @@ internal sealed partial class ObjectEffectSources
                     _bounds.Add((texture, mountFrame), pixels);
                 }
 
-                if (pixels.Outline.Length == 0)
-                    continue;
-
                 var pixelToWorld = Matrix3x2.CreateScale(1f / EyeManager.PixelsPerMeter) * matrix;
-                if (mask)
+                if (mask && !referenceFrame)
                 {
-                    var area = pixelToWorld.TransformBox(pixels.Bounds);
-                    _covers.Add((owner, area, texture, matrix, sprite.Color.A * layer.Color.A));
-                    if (emitter >= 0)
-                        _itemLights.Add((owner, emitter, area));
+                    // A missing click map must not make a visible sprite transparent to the halo.
+                    var frameBounds = pixels.Outline.Length == 0
+                        ? Box2.CenteredAround(Vector2.Zero, (Vector2) texture.Size)
+                        : pixels.Bounds;
+                    _covers.Add((owner, i, pixelToWorld.TransformBox(frameBounds), texture, matrix, tint.A));
+
+                    if (unshaded && emit && texture.Width >= 2 && texture.Height >= 2)
+                    {
+                        if (!checkedSource && eye.DrawFov &&
+                            !_occluders.InRangeUnoccluded(eye.Position, new MapCoordinates(position, args.MapId), 0f, true))
+                        {
+                            emit = false;
+                            continue;
+                        }
+
+                        // Preserve all visible layers of the selected items, and all covers past the limit.
+                        if (pile >= 0 && !checkedSource)
+                            _pileLights[pile] = pileLights + 1;
+                        checkedSource = true;
+                        var pad = ItemGlowOverlay.GlowPadding(texture);
+                        var halo = pixelToWorld.TransformBox(new Box2(frameBounds.BottomLeft - pad, frameBounds.TopRight + pad));
+                        _lights.Add((owner, i, Emitters.Count, halo));
+                        Emitters.Add((texture, matrix, tint));
+                        emit = Emitters.Count < ItemGlowOverlay.Capacity;
+                    }
                 }
 
-                if (unshaded || !cast)
+                if (unshaded || !cast || pixels.Outline.Length == 0)
                     continue;
 
                 if (alpha == 0f)
@@ -402,14 +439,14 @@ internal sealed partial class ObjectEffectSources
 
         // Only overlapping foreground layers need a draw into the source atlas.
         // Each light has one contiguous run of masks, so it only needs one scissor.
-        if (_itemLights.Count > 0)
+        if (_lights.Count > 0)
         {
             _covers.Sort(static (a, b) => a.Bounds.Left.CompareTo(b.Bounds.Left));
-            _itemLights.Sort(static (a, b) => a.Bounds.Left.CompareTo(b.Bounds.Left));
+            _lights.Sort(static (a, b) => a.Bounds.Left.CompareTo(b.Bounds.Left));
         }
 
         var first = 0;
-        foreach (var light in _itemLights)
+        foreach (var light in _lights)
         {
             while (first < _covers.Count && _covers[first].Bounds.Right < light.Bounds.Left)
                 first++;
@@ -419,19 +456,28 @@ internal sealed partial class ObjectEffectSources
                 var cover = _covers[i];
                 if (cover.Bounds.Left > light.Bounds.Right)
                     break;
-                if (light.Owner == cover.Owner || !light.Bounds.Intersects(cover.Bounds) ||
-                    !DrawnAbove(_objects[cover.Owner], _objects[light.Owner], eye.Rotation))
+                if (!light.Bounds.Intersects(cover.Bounds))
+                    continue;
+
+                // Later layers of this very sprite can cover its unshaded layer too.
+                var above = light.Owner == cover.Owner
+                    ? cover.Layer > light.Layer
+                    : CompareFront(_objects[cover.Owner], _objects[light.Owner]) < 0;
+                if (!above)
                     continue;
 
                 Masks.Add((light.Emitter, cover.Texture, cover.Transform, cover.Alpha));
             }
         }
 
-        _itemLights.Clear();
+        _itemFrames.Clear();
+        _lights.Clear();
         _covers.Clear();
         _objects.Clear();
         return true;
     }
+
+    // LuaM-end
 
     // Row coverage is measured in the original sprite, so turning the camera cannot
     // change the chosen base. Require a sustained widening, including tapered shoulders.

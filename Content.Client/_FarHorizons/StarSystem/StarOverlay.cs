@@ -65,7 +65,7 @@ public sealed class StarOverlay : Overlay
         // LuaM-start: avoid a screen copy when the whole lensing field is offscreen.
         if (RefractsBackground(star))
         {
-            var eye = args.Viewport.Eye?.Position.Position ?? args.WorldAABB.Center;
+            var eye = args.WorldAABB.Center;
             var offset = _entMan.System<ZoneParallaxSystem>().GetSkyOffset(args);
             var center = eye + (star.Position + offset - eye) * BackgroundParallax;
             var radius = star.VisualRadius * (IsBlackHole(star)
@@ -102,7 +102,10 @@ public sealed class StarOverlay : Overlay
             _entMan.TryGetComponent<MapComponent>(args.MapUid, out var map) && map.LightingEnabled;
         _shaderInstance.SetParameter("useFov", useFov);
         if (useFov)
+        {
+            _shaderInstance.SetParameter("fovOrigin", view.FovOrigin);
             _shaderInstance.SetParameter("fovDepth", args.Viewport.FovRenderTarget.Texture);
+        }
         // LuaM-end
 
         PrepareRefractionShader(args); // LuaM

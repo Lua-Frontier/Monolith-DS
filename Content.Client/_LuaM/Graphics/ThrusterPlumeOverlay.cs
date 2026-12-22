@@ -1,15 +1,14 @@
 using System.Numerics;
+// LuaM-start
+using Content.Client._LuaM.Vehicles;
+using Content.Shared._LuaM.Vehicles.Components;
+// LuaM-end
 using Content.Client.Shuttles;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.Utility;
 using Robust.Shared.Enums;
-using Robust.Shared.Graphics;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
-using Color = Robust.Shared.Maths.Color;
 
 namespace Content.Client._LuaM.Graphics;
 
@@ -18,12 +17,10 @@ namespace Content.Client._LuaM.Graphics;
 // -- синие — синий, красные — красный, без ручной настройки цвета у каждого прототипа
 public sealed partial class ThrusterPlumeOverlay : Overlay
 {
-    private const int TextureSize = 32;
     private const float IgniteRate = 9f;
     private const float FadeRate = 4.5f;
     private static readonly ProtoId<ShaderPrototype> Additive = "LuaMAdditive";
 
-    [Dependency] private IClyde _clyde = default!;
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IEntityManager _entities = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -34,10 +31,10 @@ public sealed partial class ThrusterPlumeOverlay : Overlay
     private readonly SpriteSystem _sprites;
     private readonly EffectSourcesSystem _effects;
     private readonly ShaderInstance _shader;
-    private readonly OwnedTexture _blob;
     private Dictionary<EntityUid, float> _levels = new();
     private Dictionary<EntityUid, float> _nextLevels = new();
     private float _lastDraw;
+    private readonly DrawVertexUV2DColor[] _vertices = new DrawVertexUV2DColor[6 * 128]; // LuaM
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
@@ -48,30 +45,6 @@ public sealed partial class ThrusterPlumeOverlay : Overlay
         _sprites = _entities.System<SpriteSystem>();
         _effects = _entities.System<EffectSourcesSystem>();
         _shader = _prototypes.Index(Additive).Instance();
-        _blob = CreateBlob();
-    }
-
-    private OwnedTexture CreateBlob()
-    {
-        using var image = new Image<Rgba32>(Configuration.Default, TextureSize, TextureSize);
-        var pixels = image.GetPixelSpan();
-        for (var y = 0; y < TextureSize; y++)
-        {
-            for (var x = 0; x < TextureSize; x++)
-            {
-                var u = (x + 0.5f) / TextureSize * 2f - 1f;
-                var v = (y + 0.5f) / TextureSize * 2f - 1f;
-                var alpha = MathF.Exp(-(u * u + v * v) * 3.5f) * MathF.Max(0f, 1f - (u * u + v * v));
-                pixels[y * TextureSize + x] = new Rgba32(255, 255, 255, (byte) (alpha * 255f));
-            }
-        }
-
-        var parameters = new TextureLoadParameters
-        {
-            SampleParameters = new TextureSampleParameters { Filter = true, WrapMode = TextureWrapMode.None },
-            Srgb = false,
-        };
-        return _clyde.LoadTextureFromImage(image, "luam-thruster-plume", parameters);
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
@@ -88,6 +61,7 @@ public sealed partial class ThrusterPlumeOverlay : Overlay
         var world = args.WorldHandle;
         world.UseShader(_shader);
         _nextLevels.Clear();
+        var count = 0; // LuaM
 
         foreach (var (uid, xform) in _effects.Thrusters(args.MapId))
         {
@@ -117,33 +91,80 @@ public sealed partial class ThrusterPlumeOverlay : Overlay
             if (!view.Enlarged(length * 1.5f + 1f).Contains(position))
                 continue;
 
-            var forward = rotation.RotateVec(Vector2.UnitY);
+            // LuaM-start
             var nozzle = position + rotation.RotateVec((sprite.Offset + plume.Offset) * sprite.Scale - new Vector2(0f, length / 2f));
-
-            var outer = _colors.Get(plume.ActualRsi, plume.State, plume.Color);
-            var core = Color.InterpolateBetween(outer, Color.White, 0.7f);
-            var nozzleColor = Color.InterpolateBetween(outer, Color.White, 0.35f);
-            var phase = uid.Id * 1.7f;
-            var flicker = 0.88f + 0.08f * MathF.Sin(time * 31f + phase) + 0.04f * MathF.Sin(time * 57f + phase * 2.3f);
-            var reach = length * flicker * (0.45f + 0.55f * ease);
-            Blob(world, nozzle + forward * (reach * 0.5f), width * 1.1f, reach * 1.25f, rotation, outer.WithAlpha(0.32f * flicker * ease));
-            Blob(world, nozzle + forward * (reach * 0.22f), width * 0.5f, reach * 0.55f, rotation, core.WithAlpha(0.5f * flicker * ease));
-            Blob(world, nozzle + forward * 0.04f, width * 1.15f, width * 0.55f, rotation, nozzleColor.WithAlpha(0.4f * ease));
+            AddPlume(world, ref count, plume, nozzle, rotation, width, length, uid.Id, ease, 0.85f);
         }
 
+        // Для танка длину задаёт подъём корпуса. Цвет читается из того же RSI, что у корабельных сопел.
+        // Свечение рисуется вне спрайта корпуса и не участвует в контуре выделения.
+        var tanks = _entities.EntityQueryEnumerator<HoverVehicleComponent, SpriteComponent, TransformComponent>();
+        var bounds = view.Enlarged(3f);
+        while (tanks.MoveNext(out var uid, out var hover, out var hull, out var xform))
+        {
+            if (hover.LiftProgress <= 0f || xform.MapID != args.MapId || !hull.Visible || hull.ContainerOccluded)
+                continue;
+
+            var (position, rotation) = _transforms.GetWorldPositionRotation(xform);
+            if (!bounds.Contains(position))
+                continue;
+
+            var phase = uid.Id;
+            foreach (var key in VehicleVisualsSystem.ExhaustLayers)
+            {
+                if (!_sprites.TryGetLayer((uid, hull), key, out var jet, false) || !jet.Visible)
+                    continue;
+
+                var angle = rotation + jet.Rotation;
+                var center = position + rotation.RotateVec(hull.Offset + jet.Offset);
+                var nozzle = center - angle.RotateVec(Vector2.UnitY * (jet.Scale.Y / 2f));
+                AddPlume(world, ref count, jet, nozzle, angle, jet.Scale.X, jet.Scale.Y, phase++, hover.Lift, 1.78f);
+            }
+        }
+
+        Flush(world, ref count);
         (_levels, _nextLevels) = (_nextLevels, _levels);
         world.UseShader(null);
     }
 
-    private void Blob(DrawingHandleWorld world, Vector2 center, float across, float along, Angle rotation, Color color)
+    private void AddPlume(DrawingHandleWorld world, ref int count, SpriteComponent.Layer plume, Vector2 nozzle,
+        Angle rotation, float width, float length, int phase, float ease, float spread)
     {
-        var box = Box2.CenteredAround(center, new Vector2(across, along));
-        world.DrawTextureRect(_blob, new Box2Rotated(box, rotation, center), color);
+        if (width <= 0f || length <= 0f)
+            return;
+
+        if (count == _vertices.Length)
+            Flush(world, ref count);
+
+        // Один прямоугольник на сопло. UV задаёт расстояние от среза, UV2 — фазу и радиус ореола.
+        var color = _colors.Get(plume.ActualRsi, plume.State, plume.Color).WithAlpha(ease);
+        var parameters = new Vector2((phase & 255) * 1.7f, spread);
+        var back = -0.45f * spread;
+        var tip = MathF.Max(1.15f, spread);
+        var forward = rotation.RotateVec(Vector2.UnitY);
+        var side = new Vector2(forward.Y, -forward.X) * (width * spread);
+        var bottom = nozzle + forward * (length * back);
+        var top = nozzle + forward * (length * tip);
+
+        var a = new DrawVertexUV2DColor(bottom - side, new Vector2(-spread, back), color) { UV2 = parameters };
+        var b = new DrawVertexUV2DColor(bottom + side, new Vector2(spread, back), color) { UV2 = parameters };
+        var c = new DrawVertexUV2DColor(top + side, new Vector2(spread, tip), color) { UV2 = parameters };
+        var d = new DrawVertexUV2DColor(top - side, new Vector2(-spread, tip), color) { UV2 = parameters };
+        _vertices[count++] = a;
+        _vertices[count++] = b;
+        _vertices[count++] = c;
+        _vertices[count++] = a;
+        _vertices[count++] = c;
+        _vertices[count++] = d;
     }
 
-    protected override void DisposeBehavior()
+    private void Flush(DrawingHandleWorld world, ref int count)
     {
-        _blob.Dispose();
-        base.DisposeBehavior();
+        if (count == 0)
+            return;
+
+        world.DrawPrimitives(DrawPrimitiveTopology.TriangleList, Texture.White, _vertices.AsSpan(0, count));
+        count = 0;
     }
+    // LuaM-end
 }

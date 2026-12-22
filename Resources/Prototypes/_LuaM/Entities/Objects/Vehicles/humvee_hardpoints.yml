@@ -69,22 +69,6 @@
       insertDelay: 2
 
 - type: entity
-  parent: LuaMHumveeTurret
-  id: LuaMHumveeARCTurret
-  suffix: ARC
-  components:
-  - type: HardpointSlots
-    family: Humvee
-    slots:
-    - id: turret-cannon
-      hardpointType: Cannon
-      startingItem: LuaMHumveeARCCannon
-      insertDelay: 2
-    - id: turret-launcher
-      hardpointType: Launcher
-      insertDelay: 2
-
-- type: entity
   parent: LuaMHumveeHardpointBase
   id: LuaMHumveeCannon
   name: RE700 rotary cannon
@@ -120,25 +104,6 @@
     containers:
       ballistic-ammo: !type:Container
         ents: []
-
-- type: entity
-  parent: LuaMHumveeCannon
-  id: LuaMHumveeARCCannon
-  name: ARC cannon
-  description: A burst-fire cannon configured for an ARC humvee turret.
-  components:
-  - type: Gun
-    fireRate: 5
-    projectileSpeed: 75
-    burstFireRate: 5
-    shotsPerBurst: 3
-    selectedMode: Burst
-    availableModes:
-    - Burst
-    soundGunshot: /Audio/_LuaM/Vehicles/Misc/sound_weapons_humvee_cannon.ogg
-    cameraRecoilScalar: 0
-    minAngle: 2
-    maxAngle: 8
 
 - type: entity
   parent: LuaMHumveeHardpointBase
@@ -306,17 +271,6 @@
     useDelay: 0.5
     icon: { sprite: _LuaM/Structures/Vehicles/Humvee/hardpoints.rsi, state: overlight }
     event: !type:VehicleSpotlightActionEvent
-
-- type: entity
-  id: ActionLuaMVehicleDeploy
-  name: Deploy
-  description: Deploy or pack up the vehicle. A deployed vehicle cannot move but can use its cannon.
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: InstantAction
-    useDelay: 5
-    icon: { sprite: _LuaM/Structures/Vehicles/Humvee/hardpoints.rsi, state: humveeturret }
-    event: !type:VehicleDeployActionEvent
 
 # LuaM-start
 - type: entity

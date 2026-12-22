@@ -34,8 +34,9 @@ namespace Content.IntegrationTests.Tests._LuaM;
 [TestFixture]
 public sealed class VehicleClientTests
 {
-    [Test]
-    public async Task HudFollowsSeatAndBuckleAlertShows()
+    [TestCase("LuaMVehicleTank", 0f)]
+    [TestCase("LuaMVehicleTankYutani", 600f)]
+    public async Task HudFollowsSeatAndBuckleAlertShows(string proto, float shieldCapacity)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
         var server = pair.Server;
@@ -50,7 +51,7 @@ public sealed class VehicleClientTests
         EntityUid tank = default;
         await server.WaitAssertion(() =>
         {
-            tank = entMan.SpawnEntity("LuaMVehicleTank", entMan.GetComponent<TransformComponent>(player).Coordinates);
+            tank = entMan.SpawnEntity(proto, entMan.GetComponent<TransformComponent>(player).Coordinates);
             var slots = entMan.GetComponent<StrapSlotsComponent>(tank);
             slots.Requested[player] = 0;
             Assert.That(buckle.TryBuckle(player, player, tank), Is.True);
@@ -76,6 +77,30 @@ public sealed class VehicleClientTests
             Assert.That(gunner!.Visible, Is.False);
             Assert.That(driver.Title, Is.Not.Empty);
             panel = driver; // LuaM
+            Assert.That(panel.ShieldCapacity, Is.EqualTo(shieldCapacity));
+            Assert.That(panel.ShieldCharge, Is.EqualTo(shieldCapacity));
+
+            // LuaM-start
+            var hull = clientEntMan.GetEntity(netTank);
+            if (clientEntMan.HasComponent<HoverVehicleComponent>(hull))
+            {
+                var hud = clientUi.GetUIController<VehicleDashboardUIController>();
+                var mover = clientEntMan.GetComponent<GridVehicleMoverComponent>(hull);
+                var physics = client.System<Robust.Shared.Physics.Systems.SharedPhysicsSystem>();
+                var forward = client.System<SharedTransformSystem>().GetWorldRotation(hull).ToWorldVec();
+                var floating = mover.Floating;
+                var velocity = clientEntMan.GetComponent<PhysicsComponent>(hull).LinearVelocity;
+                mover.Floating = true;
+                foreach (var (speed, gear) in new[] { (-2f, "R"), (0f, "N"), (2f, "D") })
+                {
+                    physics.SetLinearVelocity(hull, forward * speed);
+                    hud.FrameUpdate(new FrameEventArgs(1f / 60f));
+                    Assert.That(panel.Gear, Is.EqualTo(gear));
+                }
+                physics.SetLinearVelocity(hull, velocity);
+                mover.Floating = floating;
+            }
+            // LuaM-end
 
             var alerts = Find<AlertsUI>(clientUi.ActiveScreen!);
             Assert.That(alerts, Is.Not.Null);
@@ -162,6 +187,7 @@ public sealed class VehicleClientTests
             Assert.That(driver!.Visible, Is.False);
             Assert.That(driver.DraggingLimit, Is.False); // LuaM
             Assert.That(gunner!.Visible, Is.True);
+            Assert.That(gunner.Title, Is.EqualTo(panel.Title)); // LuaM
             Assert.That(clientEntMan.GetComponent<PhysicsComponent>(clientEntMan.GetEntity(netTank)).Predict, Is.False); // LuaM
             Assert.That(gunner.Shells, Has.Count.EqualTo(3));
             Assert.That(gunner.Ammo, Is.GreaterThan(0));
@@ -982,12 +1008,15 @@ public sealed class VehicleClientTests
     [TestCase("driver", -2.5f)]
     [TestCase("passenger", -6.5f)]
     [TestCase("spectator", -6.5f)]
+    [TestCase("driver", -2.5f, "Railing")]
+    [TestCase("passenger", -2.5f, "Railing")]
     [TestCase("driver", -2.5f, "WallSolid")]
     [TestCase("driver", -2.5f, "WindowReinforcedDirectional")]
     public async Task SportRamPlaysEachImpactOnce(string role, float firstY, string prototype = "N14BarricadeSandbagSingle")
     {
         var driving = role == "driver";
-        var wall = prototype == "WallSolid";
+        var railing = prototype == "Railing";
+        var wall = prototype == "WallSolid" || railing;
         var window = prototype == "WindowReinforcedDirectional";
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
         var (server, client) = pair;
@@ -1020,7 +1049,10 @@ public sealed class VehicleClientTests
             for (var i = 0; i < obstacles.Length; i++)
             {
                 var coords = new EntityCoordinates(map.Grid, 0.5f, firstY - i * 2);
-                obstacles[i] = entities.GetNetEntity(entities.SpawnEntity(prototype, coords));
+                var obstacle = entities.SpawnEntity(prototype, coords);
+                if (railing)
+                    entities.EnsureComponent<GodmodeComponent>(obstacle);
+                obstacles[i] = entities.GetNetEntity(obstacle);
             }
         });
 
@@ -1050,7 +1082,7 @@ public sealed class VehicleClientTests
                     var path = audio.FileName;
                     if (path.Contains("/vehicle_crash_"))
                         crashes.Add(uid);
-                    else if (path.Contains(window ? "/window_shatter" : "/wood_destroy"))
+                    else if (path.Contains(railing ? "/metal_break" : window ? "/window_shatter" : "/wood_destroy"))
                         breaks.Add(uid);
                     else
                         continue;
@@ -1059,7 +1091,7 @@ public sealed class VehicleClientTests
                     var spatial = client.System<Content.Client._LuaM.Audio.SpatialAudioSystem>();
                     var position = client.System<SharedTransformSystem>().GetMapCoordinates(uid);
                     spatial.ProcessStream(uid, audio, transform, position);
-                    var muffled = role != "spectator" && !path.Contains("/vehicle_crash_");
+                    var muffled = role != "spectator" && (railing || !path.Contains("/vehicle_crash_"));
                     Assert.That(audio.Occlusion, Is.EqualTo(muffled ? 4f : 0f), path);
                 }
 
@@ -1079,6 +1111,49 @@ public sealed class VehicleClientTests
     // LuaM-end
 
     // LuaM-start
+    [Test]
+    public async Task VoidCaptainFiresAtOccupiedVehicle()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
+        var server = pair.Server;
+        var rider = await PlaceRiderOnTestGrid(pair);
+        var entities = server.EntMan;
+        EntityUid car = default, npc = default;
+        await server.WaitAssertion(() =>
+        {
+            var grid = pair.TestMap!.Grid;
+            car = entities.SpawnEntity("LuaMVehicleHumvee", new EntityCoordinates(grid, 0.5f, -1.5f));
+            Assert.That(server.System<SharedBuckleSystem>().TryBuckle(rider, rider, car));
+            npc = entities.SpawnEntity("MobSyndicateNavalCaptainVoid", new EntityCoordinates(grid, 0.5f, 2.5f));
+            server.System<Content.Server.NPC.Systems.NPCSystem>().WakeNPC(npc);
+            var combat = server.System<Content.Server.NPC.Systems.NPCCombatSystem>();
+            var guns = server.System<SharedGunSystem>();
+            Assert.That(guns.TryGetGun(npc, out var gun, out var component), Is.True);
+            Assert.That(combat.InRangeGoodTarget((gun, component), npc, rider, 8f, 0f), Is.True);
+            // Поперечное движение на земле и по инерции в космосе даёт одинаковое упреждение.
+            var mover = entities.GetComponent<GridVehicleMoverComponent>(car);
+            var physics = server.System<Robust.Shared.Physics.Systems.SharedPhysicsSystem>();
+            var forward = server.System<SharedTransformSystem>().GetWorldRotation(car).ToWorldVec();
+            var across = new Vector2(-forward.Y, forward.X);
+            mover.CurrentSpeed = 12f;
+            var point = combat.VehicleAimPoint(rider, gun, 20f, Vector2.Zero, across * 4f);
+            Assert.That(Vector2.Distance(point, across * 4f + forward * 3f), Is.LessThan(0.001f));
+            mover.CurrentSpeed = 0f;
+            physics.SetLinearVelocity(car, forward * 12f);
+            Assert.That(Vector2.Distance(combat.VehicleAimPoint(rider, gun, 20f, Vector2.Zero, across * 4f), point),
+                Is.LessThan(0.001f));
+            physics.SetLinearVelocity(car, Vector2.Zero);
+            var wall = entities.SpawnEntity("WallSolid", new EntityCoordinates(grid, 0.5f, 0.5f));
+            Assert.That(combat.InRangeGoodTarget((gun, component), npc, rider, 8f, 0f), Is.False);
+            entities.DeleteEntity(wall);
+        });
+
+        await pair.RunTicksSync(5 * server.Timing.TickRate);
+        await server.WaitAssertion(() =>
+            Assert.That(entities.GetComponent<DamageableComponent>(car).Damage.DamageDict["Piercing"].Float(), Is.Positive));
+        await pair.CleanReturnAsync();
+    }
+
     [Test]
     public async Task CursorTurnRestoresConfirmedDirectionBeforeReplay()
     {
@@ -1187,8 +1262,9 @@ public sealed class VehicleClientTests
     // LuaM-end
 
     // LuaM-start
-    [Test]
-    public async Task WreckStopsEngineAndRepairRestartsItWithDriver()
+    [TestCase("LuaMVehicleSport", 600)]
+    [TestCase("LuaMVehicleTankYutani", 5000)]
+    public async Task WreckStopsEngineAndRepairRestartsItWithDriver(string proto, int damageAtWreck)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
         var (server, client) = pair;
@@ -1197,18 +1273,25 @@ public sealed class VehicleClientTests
         var car = EntityUid.Invalid;
         await server.WaitAssertion(() =>
         {
-            car = entities.SpawnEntity("LuaMVehicleSport", entities.GetComponent<TransformComponent>(driver).Coordinates);
+            car = entities.SpawnEntity(proto, entities.GetComponent<TransformComponent>(driver).Coordinates);
             Assert.That(server.System<SharedBuckleSystem>().TryBuckle(driver, driver, car));
         });
 
         var net = entities.GetNetEntity(car);
         async Task CheckEngine(bool running)
         {
-            await pair.RunTicksSync(52);
+            await pair.RunTicksSync(60);
             await client.WaitAssertion(() =>
             {
                 var vehicle = client.EntMan.GetEntity(net);
                 Assert.That(client.EntMan.GetComponent<VehicleEngineComponent>(vehicle).EngineOn, Is.EqualTo(running));
+                if (proto == "LuaMVehicleTankYutani")
+                {
+                    var sprite = client.EntMan.GetComponent<SpriteComponent>(vehicle);
+                    Assert.That(sprite.Offset.Length(), Is.EqualTo(running ? 0.25f : 0f).Within(0.001f));
+                    Assert.That(client.System<SpriteSystem>().TryGetLayer((vehicle, sprite), "exhaust", out var jets, false));
+                    Assert.That(jets!.Visible, Is.EqualTo(running));
+                }
                 var loops = client.EntMan.EntityQueryEnumerator<AudioComponent, TransformComponent>();
                 var audible = false;
                 while (loops.MoveNext(out _, out var audio, out var xform))
@@ -1228,7 +1311,7 @@ public sealed class VehicleClientTests
         await CheckEngine(true);
         await server.WaitAssertion(() =>
         {
-            Damage(600);
+            Damage(damageAtWreck);
             Assert.That(entities.GetComponent<VehicleIntegrityComponent>(car).Wrecked);
             server.System<VehicleEngineSystem>().TryStart(car);
         });
@@ -1288,15 +1371,18 @@ public sealed class VehicleClientTests
     // LuaM-end
 
     // LuaM-start
-    [TestCase("LuaMVehicleSPPVanOneMan", "LuaMSPPVanMuzzleFlash", -4f)]
-    [TestCase("LuaMVehicleBuggyOneMan", "MuzzleFlashEffect", 13f)]
-    public async Task MovingTurretFiresFromVisibleBarrel(string prototype, string flashId, float barrelY)
+    [TestCase("LuaMVehicleSPPVanOneMan", "LuaMSPPVanMuzzleFlash", 5.5f, -4f)]
+    [TestCase("LuaMVehicleBuggyOneMan", "MuzzleFlashEffect", 5.5f, 13f)]
+    // M34A2: опора башни при курсе на запад (-1, -2) плюс срез LTB на юг (-1, -82).
+    [TestCase("LuaMVehicleTankYutaniOneMan", "MuzzleFlashEffect", -2f, -84f)]
+    public async Task MovingTurretFiresFromVisibleBarrel(string prototype, string flashId, float barrelX, float barrelY)
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, DummyTicker = false });
         var (server, client) = pair;
         var driver = await PlaceRiderOnTestGrid(pair);
         // Опережение корпуса на экране водителя превышает старую отсечку в два тайла.
-        await client.WaitPost(() => client.CfgMan.SetCVar(Robust.Shared.CVars.NetPredictLagBias, 0.12f));
+        var bias = prototype == "LuaMVehicleTankYutaniOneMan" ? 0.24f : 0.12f;
+        await client.WaitPost(() => client.CfgMan.SetCVar(Robust.Shared.CVars.NetPredictLagBias, bias));
         var em = server.EntMan;
         var ce = client.EntMan;
         var cx = client.System<SharedTransformSystem>();
@@ -1343,7 +1429,7 @@ public sealed class VehicleClientTests
             em.Dirty(car, mover);
             var turret = em.GetComponent<VehicleTurretComponent>(car);
             turret.Rotation = Angle.Zero;
-            turret.AimOffset = new Vector2(6f / 32f, -8f);
+            turret.AimOffset = server.System<VehicleTurretSystem>().GetAimPivot((car, turret), tr) - Vector2.UnitY * 8f;
             em.Dirty(car, turret);
             Assert.That(guns.TryGetGun(driver, out var gun, out var weapon));
             guns.AttemptShoot(driver, gun, weapon!, tr.Coordinates.Offset(turret.AimOffset.Value));
@@ -1355,7 +1441,7 @@ public sealed class VehicleClientTests
 
                 var sx = server.System<SharedTransformSystem>();
                 var origin = sx.GetWorldPosition(uid) - sx.GetWorldPosition(car);
-                Assert.That(Vector2.Distance(origin, new Vector2(5.5f, barrelY) / 32f), Is.LessThan(0.001f));
+                Assert.That(Vector2.Distance(origin, new Vector2(barrelX, barrelY) / 32f), Is.LessThan(0.001f));
                 return;
             }
             Assert.Fail("No projectile");
@@ -1406,6 +1492,14 @@ public sealed class VehicleClientTests
                     cx.SetLocalRotationNoLerp(vehicle, Angle.FromDegrees(46));
                     visuals.FrameUpdate(1f / 60f);
                     Assert.That(visuals.TryGetVisualMuzzle(vehicle, gun!.Value, out var rotated));
+                    if (prototype == "LuaMVehicleTankYutaniOneMan")
+                    {
+                        var hull = ce.GetComponent<SpriteComponent>(vehicle);
+                        Assert.That(hull.Offset.Length(), Is.InRange(0.001f, 0.249f));
+                        var pivot = VehicleTurretSystem.GetTurretPivot(turret, Direction.East);
+                        var visual = ce.GetComponent<TransformComponent>(rotated.EntityId);
+                        Assert.That(Vector2.Distance(visual.LocalPosition, pivot + hull.Offset), Is.LessThan(0.001f));
+                    }
                     Assert.That(tr.ParentUid, Is.EqualTo(rotated.EntityId));
                     Assert.That(Vector2.Distance(cx.GetWorldPosition(flash), cx.ToMapCoordinates(rotated).Position), Is.LessThan(0.001f));
                     Assert.That(Math.Abs(Angle.ShortestDistance(tr.LocalRotation, Angle.FromDegrees(-90)).Degrees), Is.LessThan(0.01));
@@ -1414,6 +1508,52 @@ public sealed class VehicleClientTests
             });
         }
         Assert.That(flashed && traced);
+        if (prototype == "LuaMVehicleTankYutaniOneMan")
+        {
+            await client.WaitAssertion(() =>
+            {
+                var vehicle = ce.GetEntity(netCar);
+                var hull = ce.GetComponent<SpriteComponent>(vehicle);
+                visuals.FrameUpdate(1.5f);
+                foreach (var angle in new[] { 44, 46, 90, 136, 270 })
+                {
+                    cx.SetLocalRotationNoLerp(vehicle, Angle.FromDegrees(angle));
+                    visuals.FrameUpdate(1f / 60f);
+                    Assert.That(hull.Offset.Length(), Is.LessThan(0.001f));
+                }
+
+                // При опережении на семь тайлов в космосе ствол догоняет только основной снаряд.
+                var turret = ce.GetComponent<VehicleTurretComponent>(vehicle);
+                Assert.That(client.System<VehicleTurretSystem>().TryGetSelectedWeapon(vehicle, turret, out var gun, out _));
+                var origin = new Content.Shared._LuaM.Weapons.LuaMGetMuzzleFlashOriginEvent();
+                ce.EventBus.RaiseLocalEvent(gun!.Value, ref origin);
+                var pos = cx.ToMapCoordinates(origin.Origin!.Value).Offset(-Vector2.UnitY);
+                EntityUid SpawnRound(string id)
+                {
+                    var shot = ce.CreateEntityUninitialized(id, pos);
+                    ce.GetComponent<ProjectileComponent>(shot).Weapon = gun;
+                    ce.InitializeAndStartEntity(shot, pos.MapId);
+                    return shot;
+                }
+
+                var shell = SpawnRound("LuaMBulletTankFlechette");
+                var shard = SpawnRound("LuaMShrapnelTankFlechette");
+                var pellet = SpawnRound("LuaMPelletTankHEAT");
+                ce.GetComponent<GridVehicleMoverComponent>(vehicle).Floating = true;
+                var current = ce.GetComponent<TransformComponent>(vehicle).LocalPosition;
+                cx.SetLocalPositionNoLerp(vehicle, current + 7f * Vector2.UnitX);
+                visuals.FrameUpdate(1.5f);
+                Assert.That(visuals.GetTracerShift(shell, out _).Length(), Is.GreaterThan(5.5f));
+                foreach (var fragment in new[] { shard, pellet })
+                {
+                    Assert.That(visuals.GetTracerShift(fragment, out var start), Is.EqualTo(Vector2.Zero));
+                    Assert.That(start, Is.Null);
+                }
+                ce.DeleteEntity(shell);
+                ce.DeleteEntity(shard);
+                ce.DeleteEntity(pellet);
+            });
+        }
         await pair.CleanReturnAsync();
     }
     // LuaM-end

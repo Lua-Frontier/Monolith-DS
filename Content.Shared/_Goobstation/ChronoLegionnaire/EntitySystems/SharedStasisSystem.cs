@@ -16,6 +16,7 @@ using Content.Shared.Speech;
 using Content.Shared.Standing;
 using Content.Shared.StatusEffect;
 using Content.Shared.Storage.Components;
+using Content.Shared.Storage.EntitySystems; // LuaM
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -58,8 +59,10 @@ public abstract partial class SharedStasisSystem : EntitySystem
         SubscribeLocalEvent<StasisProtectionComponent, GotUnequippedEvent>(OnUnequip);
 
         SubscribeLocalEvent<StasisContainerComponent, StorageOpenAttemptEvent>(OnStorageOpenAttempt);
-        SubscribeLocalEvent<StasisContainerComponent, ContainerIsInsertingAttemptEvent>(OnContained);
-        SubscribeLocalEvent<StasisContainerComponent, ContainerIsRemovingAttemptEvent>(OnContainRemoved);
+        // LuaM-start
+        SubscribeLocalEvent<StasisContainerComponent, EntInsertedIntoContainerMessage>(OnContained);
+        SubscribeLocalEvent<StasisContainerComponent, EntRemovedFromContainerMessage>(OnContainRemoved);
+        // LuaM-end
     }
 
     /// <summary>
@@ -151,7 +154,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
         if (HasComp<StasisImmunityComponent>(target))
             return false;
 
-        if (!_statusEffects.TryAddStatusEffect<InsideStasisComponent>(target, "Stasis", statusTime.Value, refresh))
+        if (!_statusEffects.TryAddStatusEffect<InsideStasisComponent>(target, "Stasis", statusTime.Value, refresh, comp)) // LuaM
             return false;
 
         var ev = new StasisEvent();
@@ -199,22 +202,19 @@ public abstract partial class SharedStasisSystem : EntitySystem
             args.Cancelled = true;
     }
 
-    /// <summary>
-    /// Try to apply stasis on the target when it in the stasis container
-    /// </summary>
-    public void OnContained(Entity<StasisContainerComponent> container, ref ContainerIsInsertingAttemptEvent args)
+    // LuaM-start
+    // Capacity checks must not freeze a prospective occupant.
+    private void OnContained(Entity<StasisContainerComponent> container, ref EntInsertedIntoContainerMessage args)
     {
-        if (HasComp<StasisImmunityComponent>(args.EntityUid))
-            return;
-
-        TryStasis((args.EntityUid, null), true, null);
+        if (args.Container.ID == SharedEntityStorageSystem.ContainerName &&
+            TryComp<StatusEffectsComponent>(args.Entity, out var status))
+            TryStasis((args.Entity, status), true);
     }
 
-    /// <summary>
-    /// Removing stasis effect if target left container
-    /// </summary>
-    public void OnContainRemoved(Entity<StasisContainerComponent> container, ref ContainerIsRemovingAttemptEvent args)
+    private void OnContainRemoved(Entity<StasisContainerComponent> container, ref EntRemovedFromContainerMessage args)
     {
-        _statusEffects.TryRemoveStatusEffect(args.EntityUid, "Stasis");
+        if (args.Container.ID == SharedEntityStorageSystem.ContainerName && !TerminatingOrDeleted(args.Entity))
+            _statusEffects.TryRemoveStatusEffect(args.Entity, "Stasis");
     }
+    // LuaM-end
 }

@@ -66,7 +66,7 @@ public sealed partial class ParallaxOverlay : Overlay
         if (!_configurationManager.GetCVar(CCVars.ParallaxEnabled))
             return;
 
-        var position = args.Viewport.Eye?.Position.Position ?? Vector2.Zero;
+        var position = args.WorldAABB.Center; // LuaM
         var worldHandle = args.WorldHandle;
 
         var realTime = (float) _timing.RealTime.TotalSeconds;

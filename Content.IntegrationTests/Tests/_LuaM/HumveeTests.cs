@@ -20,9 +20,9 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Damage;
 using Content.Shared.Explosion;
 using Content.Server.Strip;
+using Content.Server._LuaM.Weapons; // LuaM
 using Content.Shared.Strip.Components;
 using Content.Shared.FixedPoint;
-using Content.Shared.Pulling.Events;
 using Content.Shared.Movement.Pulling.Systems; // LuaM
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
@@ -67,6 +67,7 @@ public sealed class HumveeTests
     [TestCase("LuaMVehicleHumvee", true)]
     [TestCase("LuaMVehicleSPPVanOneMan", true)]
     [TestCase("LuaMVehicleTank", true)]
+    [TestCase("LuaMVehicleTankYutani", true)]
     [TestCase("LuaMVehicleBuggy", false)]
     public async Task CrewProtectionFollowsSeat(string proto, bool protectedCrew)
     {
@@ -94,11 +95,22 @@ public sealed class HumveeTests
 
             Assert.That(strip.TryOpenStrippingUi(outsider, (rider, target), true), Is.False);
             Assert.That(strip.CanAccessStrip(driver, rider), Is.True);
-            Assert.That(Exposure(vehicle), Is.Positive);
+            var yutani = proto == "LuaMVehicleTankYutani";
+            Assert.That(Exposure(vehicle), Is.EqualTo(yutani ? 0.5f : 1f));
+            var pressure = server.System<Content.Server.Atmos.EntitySystems.BarotraumaSystem>();
+            float FeltPressure(EntityUid mob) => pressure.GetFeltLowPressure(mob,
+                entities.GetComponent<Content.Server.Atmos.Components.BarotraumaComponent>(mob), 1f);
+            Assert.That(FeltPressure(rider) > 20f, Is.EqualTo(yutani || proto == "LuaMVehicleTank"));
+            if (yutani)
+            {
+                for (var i = 2; i < 5; i++)
+                    Assert.That(FeltPressure(Seat(entities, buckle, vehicle, i)), Is.GreaterThan(20f));
+            }
             Assert.That(Exposure(rider), Is.EqualTo(protectedCrew ? 0f : 1f));
             buckle.Unbuckle(rider, null);
             Assert.That(strip.CanAccessStrip(outsider, rider), Is.True);
             Assert.That(Exposure(rider), Is.Positive);
+            Assert.That(FeltPressure(rider), Is.LessThan(20f));
         });
 
         await pair.CleanReturnAsync();
@@ -793,7 +805,7 @@ public sealed class HumveeTests
     }
 
     // LuaM-start
-    [TestCase("LuaMVehicleHumveeARC", 4, 1, 1.5f)]
+    [TestCase("LuaMVehicleHumvee", 4, 1, 1.5f)]
     [TestCase("LuaMVehicleSPPVan", 1, 2, 1.5f)]
     [TestCase("LuaMVehicleTank", 2, 1, 2f)]
     public async Task ProtectedCrewCanOnlyFireSelectedTurret(string proto, int passengerSeat, int gunnerSeat, float maxMuzzle)
@@ -809,6 +821,11 @@ public sealed class HumveeTests
         await server.WaitAssertion(() =>
         {
             var vehicle = entMan.SpawnEntity(proto, new MapCoordinates(Vector2.Zero, map.MapId));
+            if (proto == "LuaMVehicleHumvee")
+            {
+                var containers = server.System<SharedContainerSystem>();
+                Assert.That(containers.Insert(entMan.SpawnEntity("LuaMHumveeTurretArmed", map.GridCoords), containers.GetContainer(vehicle, "turret")));
+            }
             var passenger = Seat(entMan, buckle, vehicle, passengerSeat);
             var gunner = Seat(entMan, buckle, vehicle, gunnerSeat);
             var target = new EntityCoordinates(map.MapUid, new Vector2(10f, 0f));
@@ -1011,48 +1028,6 @@ public sealed class HumveeTests
             Assert.That(entMan.GetComponent<TransformComponent>(vehicle).ParentUid, Is.EqualTo(map.MapUid));
             Assert.That(turretSys.IsAligned((vehicle, turret), target), Is.True);
             entMan.DeleteEntity(vehicle);
-        });
-
-        await pair.CleanReturnAsync();
-    }
-
-    [TestCase("MobSyndicateNavalOperatorVoid")]
-    [TestCase("MobVoidBaseTSFD")]
-    public async Task ArcTurretFiresAtHostiles(string hostile)
-    {
-        await using var pair = await PoolManager.GetServerClient();
-        var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
-        var hardpoints = server.System<HardpointSystem>();
-        var buckle = server.System<SharedBuckleSystem>();
-        var timing = server.ResolveDependency<IGameTiming>();
-        var map = await pair.CreateTestMap();
-
-        EntityUid vehicle = default;
-        EntityUid cannon = default;
-        var before = 0;
-
-        await server.WaitAssertion(() =>
-        {
-            vehicle = entMan.SpawnEntity("LuaMVehicleHumveeARC", new MapCoordinates(Vector2.Zero, map.MapId));
-            var deploy = entMan.GetComponent<VehicleDeployableComponent>(vehicle);
-            deploy.Deployed = true;
-            entMan.Dirty(vehicle, deploy);
-            Seat(entMan, buckle, vehicle, 0);
-
-            Assert.That(hardpoints.TryGetWeapon(vehicle, HardpointType.Cannon, out var weapon, out _), Is.True);
-            cannon = weapon!.Value;
-            before = entMan.GetComponent<BallisticAmmoProviderComponent>(cannon).Count;
-
-            entMan.SpawnEntity(hostile, new MapCoordinates(new Vector2(4f, 0f), map.MapId));
-        });
-
-        await pair.RunTicksSync(timing.TickRate * 3);
-
-        await server.WaitAssertion(() =>
-        {
-            var after = entMan.GetComponent<BallisticAmmoProviderComponent>(cannon).Count;
-            Assert.That(after, Is.LessThan(before));
         });
 
         await pair.CleanReturnAsync();
@@ -1300,8 +1275,10 @@ public sealed class HumveeTests
         await pair.CleanReturnAsync();
     }
 
-    [Test]
-    public async Task TankCannonSwitchesLoadsAndFiresShells()
+    // LuaM-start
+    [TestCase("LuaMVehicleTank", 1, 12)]
+    [TestCase("LuaMVehicleTankYutani", 1, 24)]
+    public async Task TankCannonSwitchesLoadsAndFiresShells(string proto, int seat, int capacity)
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -1319,8 +1296,8 @@ public sealed class HumveeTests
 
         await server.WaitPost(() =>
         {
-            vehicle = entMan.SpawnEntity("LuaMVehicleTank", new MapCoordinates(Vector2.Zero, map.MapId));
-            gunner = Seat(entMan, buckle, vehicle, 1);
+            vehicle = entMan.SpawnEntity(proto, new MapCoordinates(Vector2.Zero, map.MapId));
+            gunner = Seat(entMan, buckle, vehicle, seat);
             TakeTurret(entMan, vehicle, gunner); // LuaM
         });
 
@@ -1331,7 +1308,7 @@ public sealed class HumveeTests
             Assert.That(hardpoints.TryGetWeapon(vehicle, HardpointType.Cannon, out var weapon, out _), Is.True);
             cannon = weapon!.Value;
             var mag = entMan.GetComponent<VehicleShellMagazineComponent>(cannon);
-            Assert.That(mag.Counts, Is.EqualTo(new[] { 12, 12, 12 }));
+            Assert.That(mag.Counts, Is.EqualTo(new[] { capacity, capacity, capacity }));
 
             var ev = new VehicleSwitchShellActionEvent { Performer = gunner };
             entMan.EventBus.RaiseLocalEvent(vehicle, ev);
@@ -1341,7 +1318,7 @@ public sealed class HumveeTests
             mag.Counts[2] = 4;
             Assert.That(shells.TryFindShellTarget(vehicle, "TankShellHEAT", out var target, out var index), Is.True);
             Assert.That(index, Is.EqualTo(2));
-            Assert.That(shells.AddShells(target, index, 100), Is.EqualTo(8));
+            Assert.That(shells.AddShells(target, index, 100), Is.EqualTo(capacity - 4));
         });
 
         await pair.RunTicksSync(timing.TickRate * 5);
@@ -1351,11 +1328,12 @@ public sealed class HumveeTests
             var gun = entMan.GetComponent<GunComponent>(cannon);
             gunSys.AttemptShoot(gunner, cannon, gun, new EntityCoordinates(map.MapUid, new Vector2(0f, -10f)));
             var mag = entMan.GetComponent<VehicleShellMagazineComponent>(cannon);
-            Assert.That(mag.Counts, Is.EqualTo(new[] { 12, 11, 12 }));
+            Assert.That(mag.Counts, Is.EqualTo(new[] { capacity, capacity - 1, capacity }));
         });
 
         await pair.CleanReturnAsync();
     }
+    // LuaM-end
 
     [Test]
     public async Task MisalignedTurretKeepsReload()
@@ -1467,7 +1445,46 @@ public sealed class HumveeTests
 
     // LuaM-start
     [Test]
-    public async Task HoverFuelTracksThrustAndCoasting()
+    public async Task HoverBrakeOnWeightlessDeck()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            server.System<SharedMapSystem>().SetTile(map.Grid, map.Grid.Comp, Vector2i.Zero, map.Tile.Tile);
+            var tank = entities.SpawnEntity("LuaMVehicleTankYutani", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            var driver = Seat(entities, server.System<SharedBuckleSystem>(), tank, 0);
+            StartEngine(entities, server.Timing, tank);
+            var mover = entities.GetComponent<GridVehicleMoverComponent>(tank);
+            var body = entities.GetComponent<PhysicsComponent>(tank);
+            var input = entities.GetComponent<InputMoverComponent>(driver);
+            var hover = server.System<HoverVehicleSystem>();
+            server.System<GridVehicleMoverSystem>().Update(1f / 30f);
+            Assert.That(mover.Floating, Is.True);
+
+            float SlowDown(MoveButtons buttons)
+            {
+                input.HeldMoveButtons = buttons;
+                server.System<Robust.Shared.Physics.Systems.SharedPhysicsSystem>().SetLinearVelocity(tank, Vector2.UnitX * 6f);
+                hover.Update(0.1f);
+                return body.LinearVelocity.Length();
+            }
+
+            var coast = SlowDown(MoveButtons.None);
+            Assert.That(SlowDown(MoveButtons.Walk), Is.LessThan(coast));
+            Assert.That(mover.Handbrake, Is.True);
+            server.System<VehicleEngineSystem>().Stall(tank);
+            hover.Update(0.1f);
+            Assert.That(mover.Handbrake, Is.False);
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [TestCase("VehicleLuaMHoverbike")]
+    [TestCase("LuaMVehicleTankYutani")]
+    public async Task HoverFuelTracksThrustAndCoasting(string proto)
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -1482,14 +1499,14 @@ public sealed class HumveeTests
 
         await server.WaitAssertion(() =>
         {
-            bike = entities.SpawnEntity("VehicleLuaMHoverbike", map.GridCoords);
+            bike = entities.SpawnEntity(proto, map.GridCoords);
             driver = Seat(entities, server.System<SharedBuckleSystem>(), bike, 0);
             var fuel = entities.GetComponent<VehicleFuelComponent>(bike);
             fuel.ConsumptionPerMinute = 60f;
             fuel.UpdateInterval = 0.1f;
             initial = fuelSystem.GetFuel(bike, fuel).Float();
             StartEngine(entities, timing, bike);
-            entities.GetComponent<InputMoverComponent>(driver).HeldMoveButtons = MoveButtons.Up;
+            entities.GetComponent<InputMoverComponent>(driver).HeldMoveButtons = MoveButtons.Up | MoveButtons.Left;
         });
 
         await pair.RunTicksSync(timing.TickRate);
@@ -1497,6 +1514,8 @@ public sealed class HumveeTests
         {
             var mover = entities.GetComponent<GridVehicleMoverComponent>(bike);
             Assert.That(mover.Floating, Is.True);
+            if (proto == "LuaMVehicleTankYutani")
+                Assert.That(MathF.Abs(mover.AngularVelocityDegrees), Is.EqualTo(132f).Within(0.1f));
             Assert.That(mover.EngineLoad, Is.EqualTo(1f));
             afterThrust = fuelSystem.GetFuel(bike, entities.GetComponent<VehicleFuelComponent>(bike)).Float();
             Assert.That(initial - afterThrust, Is.GreaterThan(0.7f));
@@ -1507,10 +1526,63 @@ public sealed class HumveeTests
         await server.WaitAssertion(() =>
         {
             var fuel = entities.GetComponent<VehicleFuelComponent>(bike);
-            Assert.That(entities.GetComponent<PhysicsComponent>(bike).LinearVelocity.Length(), Is.Positive);
+            var speed = entities.GetComponent<PhysicsComponent>(bike).LinearVelocity.Length();
+            if (proto == "LuaMVehicleTankYutani")
+                Assert.That(speed, Is.Zero);
+            else
+                Assert.That(speed, Is.Positive);
             Assert.That(entities.GetComponent<GridVehicleMoverComponent>(bike).EngineLoad, Is.Zero);
+            Assert.That(entities.GetComponent<GridVehicleMoverComponent>(bike).AngularVelocityDegrees, Is.Zero);
             Assert.That(afterThrust - fuelSystem.GetFuel(bike, fuel).Float(), Is.InRange(0.15f, 0.5f));
         });
+
+        var tank = proto == "LuaMVehicleTankYutani";
+        var limit = tank ? 80f / 3.6f : 13.8465f;
+        void Input(MoveButtons buttons) => entities.GetComponent<InputMoverComponent>(driver).HeldMoveButtons = buttons;
+        float Speed() => entities.GetComponent<PhysicsComponent>(bike).LinearVelocity.Length();
+
+        await server.WaitPost(() => Input(MoveButtons.Up));
+        if (tank)
+        {
+            await pair.RunTicksSync(3 * timing.TickRate);
+            await server.WaitAssertion(() => Assert.That(Speed(), Is.EqualTo(12f).Within(0.25f)));
+        }
+        await pair.RunTicksSync((tank ? 3 : 5) * timing.TickRate);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Speed(), Is.EqualTo(limit).Within(0.02f));
+            Input(MoveButtons.Up | MoveButtons.Left);
+        });
+        await pair.RunTicksSync(tank ? timing.TickRate * 3 / 2 : timing.TickRate);
+        await server.WaitAssertion(() =>
+        {
+            var mover = entities.GetComponent<GridVehicleMoverComponent>(bike);
+            Assert.That(MathF.Abs(mover.DriftDegrees), Is.InRange(35f, 50.01f));
+            var rotation = server.System<SharedTransformSystem>().GetWorldRotation(bike);
+            var heading = Angle.FromWorldVec(entities.GetComponent<PhysicsComponent>(bike).LinearVelocity);
+            Assert.That(Angle.ShortestDistance(heading, rotation).Degrees, Is.EqualTo(mover.DriftDegrees).Within(1));
+            Input(MoveButtons.Walk | MoveButtons.Up);
+        });
+        await pair.RunTicksSync(timing.TickRate / 2);
+        await server.WaitAssertion(() => Assert.That(Speed() / limit, Is.InRange(0.5f, 0.65f)));
+        await pair.RunTicksSync(timing.TickRate);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Speed(), Is.Zero);
+            Input(MoveButtons.Up);
+        });
+
+        if (tank)
+        {
+            await pair.RunTicksSync(6 * timing.TickRate);
+            await server.WaitPost(() =>
+            {
+                server.System<VehicleEngineSystem>().Stall(bike);
+                Input(MoveButtons.None);
+            });
+            await pair.RunTicksSync(timing.TickRate);
+            await server.WaitAssertion(() => Assert.That(Speed(), Is.GreaterThan(21f)));
+        }
 
         await pair.CleanReturnAsync();
     }
@@ -1541,6 +1613,24 @@ public sealed class HumveeTests
             var bad = new SolutionTransferAttemptEvent(waterCan, vehicle);
             entMan.EventBus.RaiseLocalEvent(vehicle, ref bad);
             Assert.That(bad.CancelReason, Is.Not.Null);
+
+            // LuaM-start
+            solutions.RemoveAllSolution(tank.Value);
+            solutions.TryAddReagent(tank.Value, "Plasma", FixedPoint2.New(50), out _);
+            foreach (var id in new[] { "LuaMVehicleTank", "LuaMVehicleTankYutaniOneMan" })
+            {
+                var hull = entMan.SpawnEntity(id, map.GridCoords);
+                var fuel = entMan.GetComponent<VehicleFuelComponent>(hull);
+                Assert.That(fuel.Reagent.Id, Is.EqualTo("Plasma"));
+                Assert.That(server.System<VehicleFuelSystem>().GetFuel(hull, fuel).Int(), Is.EqualTo(500));
+                var welding = new SolutionTransferAttemptEvent(fuelCan, hull);
+                entMan.EventBus.RaiseLocalEvent(hull, ref welding);
+                Assert.That(welding.CancelReason, Is.Not.Null);
+                var plasma = new SolutionTransferAttemptEvent(waterCan, hull);
+                entMan.EventBus.RaiseLocalEvent(hull, ref plasma);
+                Assert.That(plasma.CancelReason, Is.Null);
+            }
+            // LuaM-end
         });
 
         await pair.CleanReturnAsync();
@@ -1560,9 +1650,16 @@ public sealed class HumveeTests
             var pos = new MapCoordinates(new Vector2(3f, 0f), map.MapId);
             var first = entMan.SpawnEntity("MobHuman", pos);
             var second = entMan.SpawnEntity("MobHuman", pos);
-            var wall = entMan.SpawnEntity("WallSolid", pos);
-
+            // LuaM-start
+            var wall = entMan.SpawnEntity("WallSolid", pos.Offset(Vector2.UnitX));
+            var opposite = entMan.SpawnEntity("WallSolid", pos.Offset(-Vector2.UnitX));
             var shard = entMan.SpawnEntity("LuaMShrapnelTankFlechette", pos);
+            Assert.That(entMan.GetComponent<Robust.Shared.Spawners.TimedDespawnComponent>(shard).Lifetime, Is.EqualTo(0.75f));
+            var fragment = entMan.GetComponent<ShellFragmentComponent>(shard);
+            Assert.That(fragment.WallRicochetChance, Is.EqualTo(0.3f));
+            fragment.WallRicochetChance = 1f;
+            server.System<SharedGunSystem>().ShootProjectile(shard, Vector2.UnitX, Vector2.Zero, map.MapUid);
+            // LuaM-end
             var proj = entMan.GetComponent<ProjectileComponent>(shard);
             var body = entMan.GetComponent<PhysicsComponent>(shard);
 
@@ -1573,6 +1670,12 @@ public sealed class HumveeTests
             Assert.That(proj.ProjectileSpent, Is.False);
             Assert.That(entMan.GetComponent<DamageableComponent>(second).TotalDamage, Is.GreaterThan(FixedPoint2.Zero));
 
+            // LuaM-start
+            projectiles.ProjectileCollide((shard, proj, body), wall);
+            Assert.That(body.LinearVelocity.X, Is.Negative);
+            projectiles.ProjectileCollide((shard, proj, body), opposite);
+            Assert.That(body.LinearVelocity.X, Is.Positive);
+            // LuaM-end
             projectiles.ProjectileCollide((shard, proj, body), wall);
             Assert.That(proj.ProjectileSpent, Is.True);
         });
@@ -1581,6 +1684,46 @@ public sealed class HumveeTests
     }
 
     // LuaM-start
+    [Test]
+    public async Task GrenadePelletsStopButHeatFragmentsCrossWalls()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var em = server.EntMan;
+        var guns = server.System<SharedGunSystem>();
+        var map = await pair.CreateTestMap();
+        var pellets = new List<EntityUid>();
+        EntityUid target = default;
+        await server.WaitAssertion(() =>
+        {
+            em.SpawnEntity("WallSolid", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            target = em.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 1.65f, 0.5f));
+            var cannon = em.SpawnEntity("LuaMTankCannon", new EntityCoordinates(map.Grid, -3f, 0.5f));
+            var shell = em.SpawnEntity("LuaMBulletTankHEAT", new EntityCoordinates(map.Grid, -0.5f, 3f));
+            var speed = em.GetComponent<GunComponent>(cannon).ProjectileSpeed;
+            guns.ShootProjectile(shell, Vector2.UnitX, Vector2.Zero, cannon, speed: speed);
+            Assert.That(em.GetComponent<PhysicsComponent>(shell).LinearVelocity.X, Is.EqualTo(70f));
+
+            foreach (var id in new[] { "PelletClusterLethal", "PelletClusterIncendiary", "PelletClusterRubber", "LuaMPelletTankHEAT" })
+            {
+                var pellet = em.SpawnEntity(id, new EntityCoordinates(map.Grid, -0.3f, 0.5f));
+                guns.ShootProjectile(pellet, Vector2.UnitX, Vector2.Zero, cannon);
+                if (id != "LuaMPelletTankHEAT")
+                    pellets.Add(pellet);
+            }
+        });
+
+        await pair.RunTicksSync(server.ResolveDependency<IGameTiming>().TickRate / 8);
+
+        await server.WaitAssertion(() =>
+        {
+            foreach (var pellet in pellets)
+                Assert.That(em.Deleted(pellet), Is.True);
+            Assert.That(em.GetComponent<DamageableComponent>(target).Damage.DamageDict["Piercing"], Is.EqualTo(FixedPoint2.New(54)));
+        });
+        await pair.CleanReturnAsync();
+    }
+
     [TestCase("VehicleLuaMMotorcycle", 1, 270, false)]
     [TestCase("VehicleLuaMMotorcycle", 1, 280, true)]
     [TestCase("VehicleLuaMATV", 2, 0, false)]
@@ -1734,32 +1877,80 @@ public sealed class HumveeTests
     }
     // LuaM-end
 
+    // LuaM-start
     [Test]
-    public async Task OnlyGhostsCanPullVehicles()
+    public async Task TowingInSpacePreservesSharedDrift()
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
-        var entMan = server.ResolveDependency<IEntityManager>();
+        var entities = server.EntMan;
         var map = await pair.CreateTestMap();
-
         await server.WaitAssertion(() =>
         {
-            var pos = new MapCoordinates(Vector2.Zero, map.MapId);
-            var vehicle = entMan.SpawnEntity("LuaMVehicleTank", pos);
-            var human = entMan.SpawnEntity("MobHuman", pos);
-            var aghost = entMan.SpawnEntity("AdminObserver", pos);
+            var pos = new EntityCoordinates(map.MapUid, 20f, 20f);
+            var tank = entities.SpawnEntity("LuaMVehicleTankYutani", pos);
+            var human = entities.SpawnEntity("MobHuman", pos.Offset(new Vector2(1.75f, 0f)));
+            Assert.That(server.System<PullingSystem>().TogglePull(tank, human), Is.True);
+            var physics = server.System<Robust.Shared.Physics.Systems.SharedPhysicsSystem>();
+            physics.SetLinearVelocity(tank, Vector2.UnitX * 10f);
+            physics.SetLinearVelocity(human, Vector2.UnitX * 10f);
+            entities.EnsureComponent<Content.Server.Movement.Components.PullMovingComponent>(tank).MovingTo =
+                pos.Offset(Vector2.UnitY * 0.5f);
+            server.System<Content.Server.Movement.Systems.PullController>().UpdateBeforeSolve(false, 1f / 30f);
 
-            var byHuman = new BeingPulledAttemptEvent(human, vehicle);
-            entMan.EventBus.RaiseLocalEvent(vehicle, byHuman);
-            Assert.That(byHuman.Cancelled, Is.True);
-
-            var byGhost = new BeingPulledAttemptEvent(aghost, vehicle);
-            entMan.EventBus.RaiseLocalEvent(vehicle, byGhost);
-            Assert.That(byGhost.Cancelled, Is.False);
+            var actor = entities.GetComponent<PhysicsComponent>(human).LinearVelocity;
+            var hull = entities.GetComponent<PhysicsComponent>(tank).LinearVelocity;
+            Assert.That(actor.X, Is.EqualTo(10f).Within(0.001f));
+            Assert.That(hull.X, Is.EqualTo(10f).Within(0.001f));
+            Assert.That(hull.Y - actor.Y, Is.EqualTo(0.19f).Within(0.005f));
         });
-
         await pair.CleanReturnAsync();
     }
+
+    [TestCase("LuaMVehicleTankYutani", 1.23f)]
+    [TestCase("VehicleLuaMMotorcycle", 0.3f)]
+    public async Task TowingKeepsHullSolid(string prototype, float halfWidth)
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var pulling = server.System<PullingSystem>();
+        EntityUid vehicle = default, human = default;
+        float X(EntityUid uid) => entities.GetComponent<TransformComponent>(uid).LocalPosition.X;
+        await server.WaitAssertion(() =>
+        {
+            PrepareFloor(entities, map);
+            var pos = new EntityCoordinates(map.Grid, 0.5f, 0.5f);
+            vehicle = entities.SpawnEntity(prototype, pos);
+            human = entities.SpawnEntity("MobHuman", pos.Offset(new Vector2(1.75f, 0)));
+            Assert.That(pulling.TogglePull(vehicle, human));
+            entities.GetComponent<InputMoverComponent>(human).HeldMoveButtons = MoveButtons.Right;
+        });
+
+        await pair.RunTicksSync(server.Timing.TickRate * 6);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(X(vehicle), Is.GreaterThan(0.7f));
+            Assert.That(entities.GetComponent<PhysicsComponent>(vehicle).LinearVelocity.X, Is.EqualTo(0.19f).Within(0.005f));
+            entities.GetComponent<InputMoverComponent>(human).HeldMoveButtons = MoveButtons.Left;
+        });
+
+        await pair.RunTicksSync(server.Timing.TickRate);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(pulling.IsPulled(vehicle));
+            Assert.That(X(human) - X(vehicle), Is.GreaterThan(halfWidth), "Puller walked inside the hull");
+            entities.GetComponent<InputMoverComponent>(human).HeldMoveButtons = MoveButtons.None;
+            var driver = Seat(entities, server.System<SharedBuckleSystem>(), vehicle, 0);
+            StartEngine(entities, server.Timing, vehicle);
+            entities.GetComponent<InputMoverComponent>(driver).HeldMoveButtons = MoveButtons.Up;
+        });
+        await pair.RunTicksSync(3);
+        await server.WaitAssertion(() => Assert.That(pulling.IsPulled(vehicle), Is.False));
+        await pair.CleanReturnAsync();
+    }
+    // LuaM-end
 
     [TestCase("VehicleHoverbikeMailcarrier")]
     [TestCase("VehicleHoverbikeNfsd")]
@@ -1791,6 +1982,7 @@ public sealed class HumveeTests
     [TestCase("LuaMVehicleBuggyOneMan", "LuaMBuggyTurretGunnery")]
     [TestCase("LuaMVehicleTankOneMan", null)]
     [TestCase("LuaMVehicleTankSyndicateOneMan", null)]
+    [TestCase("LuaMVehicleTankYutaniOneMan", null)]
     [TestCase("LuaMVehicleSPPVanOneMan", null)]
     public async Task OneManDriverAlsoGuns(string proto, string mount)
     {
@@ -1995,6 +2187,7 @@ public sealed class HumveeTests
             gunner = entMan.SpawnEntity("MobHuman", new MapCoordinates(new Vector2(-5f, 0f), map.MapId));
             shell = entMan.SpawnEntity(shellProto, new MapCoordinates(Vector2.Zero, map.MapId));
             var projectile = entMan.GetComponent<ProjectileComponent>(shell);
+            Assert.That(projectile.SpeedMultiplier, Is.EqualTo(2f)); // LuaM
             projectile.Shooter = gunner;
             projectile.Weapon = gunner;
             trigger.Trigger(shell);
@@ -2409,6 +2602,27 @@ public sealed class HumveeTests
     }
 
     [Test]
+    public async Task PickupableMouseIsHitByHull()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var map = await pair.CreateTestMap();
+        EntityUid mouse = default;
+        await server.WaitPost(() =>
+        {
+            PrepareFloor(entities, map);
+            var car = entities.SpawnEntity("LuaMVehicleHumvee", new EntityCoordinates(map.Grid, Vector2.Zero));
+            mouse = entities.SpawnEntity("MobMouse2", new EntityCoordinates(map.Grid, 0f, -1.5f));
+            entities.GetComponent<GridVehicleMoverComponent>(car).CurrentSpeed = 8f;
+        });
+        await pair.RunTicksSync(3);
+        await server.WaitAssertion(() =>
+            Assert.That(entities.GetComponent<DamageableComponent>(mouse).TotalDamage, Is.GreaterThan(FixedPoint2.Zero)));
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
     public async Task SimultaneousPedestriansTakeTheSameHitNearThreshold()
     {
         await using var pair = await PoolManager.GetServerClient();
@@ -2663,81 +2877,6 @@ public sealed class HumveeTests
     }
 
     // LuaM-start
-    [TestCase(true)]
-    [TestCase(false)]
-    public async Task ArcBurstTracksShooterAndHostility(bool becomesFriendly)
-    {
-        await using var pair = await PoolManager.GetServerClient();
-        var server = pair.Server;
-        var entities = server.EntMan;
-        var factions = server.System<Content.Shared.NPC.Systems.NpcFactionSystem>();
-        var map = await pair.CreateTestMap();
-        EntityUid vehicle = default, target = default, cannon = default;
-        var initial = 0;
-        int Rounds() => entities.GetComponent<BallisticAmmoProviderComponent>(cannon).Count;
-
-        await server.WaitAssertion(() =>
-        {
-            vehicle = entities.SpawnEntity("LuaMVehicleHumveeARC", new MapCoordinates(Vector2.Zero, map.MapId));
-            var deploy = entities.GetComponent<VehicleDeployableComponent>(vehicle);
-            deploy.Deployed = true;
-            entities.Dirty(vehicle, deploy);
-            target = entities.SpawnEntity("MobHuman", new MapCoordinates(new Vector2(0f, -5f), map.MapId));
-            factions.ClearFactions(target);
-            factions.AddFaction(target, "Syndicate");
-            Assert.That(server.System<HardpointSystem>().TryGetWeapon(vehicle, HardpointType.Cannon, out var weapon, out _));
-            cannon = weapon!.Value;
-            initial = Rounds();
-        });
-
-        var fired = false;
-        for (var tick = 0; tick < server.Timing.TickRate && !fired; tick++)
-        {
-            await pair.RunTicksSync(1);
-            await server.WaitPost(() => fired = Rounds() < initial);
-        }
-
-        await server.WaitAssertion(() =>
-        {
-            Assert.That(Rounds(), Is.EqualTo(initial - 1));
-            Assert.That(entities.GetComponent<GunComponent>(cannon).BurstActivated, Is.True);
-            Assert.That(entities.GetComponent<VehicleAutoTurretComponent>(vehicle).Target, Is.EqualTo(target));
-            if (becomesFriendly)
-                factions.AddFaction(target, "NanoTrasen");
-        });
-        var bullets = new HashSet<EntityUid>();
-        for (var tick = 0; tick < server.Timing.TickRate; tick++)
-        {
-            await server.WaitAssertion(() =>
-            {
-                var query = entities.EntityQueryEnumerator<ProjectileComponent>();
-                while (query.MoveNext(out var uid, out var projectile))
-                {
-                    if (projectile.Weapon != cannon)
-                        continue;
-
-                    Assert.That(projectile.Shooter, Is.EqualTo(vehicle));
-                    bullets.Add(uid);
-                }
-            });
-            await pair.RunTicksSync(1);
-        }
-
-        await server.WaitAssertion(() =>
-        {
-            Assert.That(entities.GetComponent<DamageableComponent>(vehicle).TotalDamage, Is.EqualTo(FixedPoint2.Zero));
-            if (becomesFriendly)
-            {
-                Assert.That(entities.GetComponent<VehicleAutoTurretComponent>(vehicle).Target, Is.Null);
-                Assert.That(entities.GetComponent<GunComponent>(cannon).BurstActivated, Is.False);
-                Assert.That(Rounds(), Is.EqualTo(initial - 1));
-            }
-            else
-                Assert.That(bullets.Count, Is.GreaterThanOrEqualTo(3));
-        });
-        await pair.CleanReturnAsync();
-    }
-
     [Test]
     public async Task BuggyDoesNotFireHandheldTurretWeapon()
     {
@@ -2866,7 +3005,7 @@ public sealed class HumveeTests
     // LuaM-start
     [TestCase(true)]
     [TestCase(false)]
-    public async Task ArcManualBurstStopsWhenGunnerIsStunned(bool stunned)
+    public async Task BuggyManualBurstStopsWhenGunnerIsStunned(bool stunned)
     {
         await using var pair = await PoolManager.GetServerClient();
         var server = pair.Server;
@@ -2877,11 +3016,11 @@ public sealed class HumveeTests
         int Rounds() => entities.GetComponent<BallisticAmmoProviderComponent>(cannon).Count;
         await server.WaitAssertion(() =>
         {
-            car = entities.SpawnEntity("LuaMVehicleHumveeARC", new MapCoordinates(Vector2.Zero, map.MapId));
-            gunner = Seat(entities, server.System<SharedBuckleSystem>(), car, 1); // LuaM
-            var deploy = entities.GetComponent<VehicleDeployableComponent>(car);
-            deploy.Deployed = true;
-            entities.Dirty(car, deploy);
+            car = entities.SpawnEntity("LuaMVehicleBuggy", new MapCoordinates(Vector2.Zero, map.MapId));
+            var containers = server.System<SharedContainerSystem>();
+            var mount = entities.SpawnEntity("LuaMBuggyTurretGunnery", map.GridCoords);
+            Assert.That(containers.Insert(mount, containers.GetContainer(car, "turret")));
+            gunner = Seat(entities, server.System<SharedBuckleSystem>(), car, 1);
             TakeTurret(entities, car, gunner);
             Assert.That(server.System<HardpointSystem>().TryGetWeapon(car, HardpointType.Cannon, out var weapon, out var gun));
             cannon = weapon!.Value;
@@ -3220,7 +3359,6 @@ public sealed class HumveeTests
 
     // LuaM-start
     [TestCase("LuaMVehicleHumvee", true)]
-    [TestCase("LuaMVehicleHumveeARC", true)]
     [TestCase("LuaMVehicleHumveeMedical", false)]
     [TestCase("LuaMVehicleHumveeTransport", false)]
     public async Task HumveeFrontWindowsControlPersonalFire(string prototype, bool gunner)

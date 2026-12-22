@@ -72,7 +72,7 @@ public sealed class PlanetOverlay : Overlay
     }
 
     // LuaM-start: scale the sector and orbit approach only. Plots use their own radii.
-    public const float WorldScale = 10f;
+    public const float WorldScale = 5f;
     public const float WorldParallax = StarOverlay.BackgroundParallax;
 
     public ShaderInstance? SetupWorldShader(Planet planet, Star star)

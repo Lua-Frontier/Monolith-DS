@@ -105,7 +105,6 @@ public enum VehicleTurretMode : byte
 {
     Locked,
     Manual,
-    Automatic,
 }
 // LuaM-end
 
@@ -128,13 +127,15 @@ public sealed partial class VehicleTurretComponent : Component
     public float AimReverseDelay = 0.06f;
 
     [DataField]
-    public bool RequiresDeployed;
-
-    [DataField]
     public float FadedAlpha = 0.6f; // LuaM
 
     [DataField]
     public Dictionary<Direction, Vector2> PixelOffsets = new();
+
+    // LuaM-start — отдельная точка крепления слоя ствола относительно башни.
+    [DataField]
+    public Dictionary<Direction, Vector2>? WeaponPixelOffsets;
+    // LuaM-end
 
     [DataField]
     public float MuzzleLength = 0.5f;

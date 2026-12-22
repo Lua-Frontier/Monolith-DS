@@ -31,6 +31,10 @@ public sealed partial class VehicleCrewProtectionSystem : EntitySystem
     }
 
     // LuaM-start
+    public bool ProtectsFromVacuum(EntityUid uid) =>
+        TryComp<VehicleOccupantComponent>(uid, out var seat) &&
+        GetProtection(uid, seat.Vehicle)?.ProtectsFromVacuum == true;
+
     public bool BlocksPersonalGun(VehicleOccupantComponent rider)
     {
         return HasComp<VehicleCrewProtectionComponent>(rider.Vehicle) &&

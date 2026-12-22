@@ -1,4 +1,9 @@
 using System.Numerics;
+// LuaM-start
+using Content.Shared._LuaM.Vehicles;
+using Content.Shared._LuaM.Vehicles.Components;
+using Robust.Client.GameObjects;
+// LuaM-end
 using Content.Client.Atmos.Components;
 using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;
 using Content.Shared.Atmos;
@@ -69,6 +74,7 @@ public sealed partial class HeatHazeOverlay : Overlay
         // Сначала редкие источники, чтобы большой горячий чанк не вытеснил их из маски.
         CollectExplosions(args.MapId, bounds);
         CollectReactors(args.MapId, bounds);
+        CollectHoverJets(args.MapId, bounds); // LuaM
         CollectBurning(args.MapId, bounds);
         if (_sources.Count < MaxSources)
             CollectThrusters(args.MapId, bounds);
@@ -195,6 +201,32 @@ public sealed partial class HeatHazeOverlay : Overlay
         var hot = Math.Clamp((kelvin - HotGasMin) / (HotGasMax - HotGasMin), 0f, 1f) * 0.8f;
         return MathF.Max(fire, hot);
     }
+
+    // LuaM-start
+    private void CollectHoverJets(MapId mapId, Box2 bounds)
+    {
+        var query = _entities.EntityQueryEnumerator<HoverVehicleComponent, TransformComponent, SpriteComponent>();
+        while (_sources.Count < MaxSources && query.MoveNext(out _, out var hover, out var xform, out var hull))
+        {
+            if (hover.LiftProgress <= 0f || xform.MapID != mapId)
+                continue;
+
+            var (position, rotation) = _transforms.GetWorldPositionRotation(xform);
+            var eye = _eye.CurrentEye.Rotation;
+            var dir = VehicleTurretSystem.GetSpriteDirection(rotation + eye, SpriteComponent.DirectionBias);
+            if (!bounds.Contains(position) || !hover.ExhaustPixels.TryGetValue(dir, out var jets))
+                continue;
+
+            var origin = position + rotation.RotateVec(hull.Offset);
+            var imageRotation = rotation - dir.ToAngle();
+            foreach (var px in jets)
+            {
+                var center = px / VehicleTurretSystem.PixelsPerMeter - Vector2.UnitY * (0.28f * hover.Lift);
+                Add(origin + imageRotation.RotateVec(center), 0.58f, hover.Lift);
+            }
+        }
+    }
+    // LuaM-end
 
     private void CollectThrusters(MapId mapId, Box2 bounds)
     {

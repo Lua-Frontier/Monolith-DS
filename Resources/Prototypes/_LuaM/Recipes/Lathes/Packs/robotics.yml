@@ -39,6 +39,7 @@
   - ModsuitModuleShield
   - ModsuitModuleJetpack
   - ModsuitModuleJetpackVoid
+  - ModsuitModuleJetpackAtmospheric # LuaM
   - ModsuitModuleMagnetic
   - ModsuitModuleMagneticAdvanced
   - ModsuitModuleSpeed

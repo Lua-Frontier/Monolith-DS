@@ -36,7 +36,16 @@ public sealed partial class WGAtmosphericJetpackFuelSystem : EntitySystem
             if (jetpack.JetpackUser is not { } user)
                 continue;
 
-            if (_atmospheric.GetRefusal((uid, pack), user) is { } refusal)
+            // LuaM-start: keep fractional consumption on the removable tank across suit cycles.
+            var tankUid = pack.FuelModule ?? uid;
+            if (tankUid != uid && !TryComp<WGAtmosphericJetpackComponent>(tankUid, out pack))
+            {
+                _toCut.Add((uid, jetpack, user, "wg-jetpack-atmospheric-no-fuel"));
+                continue;
+            }
+            // LuaM-end
+
+            if (_atmospheric.GetRefusal((tankUid, pack), user) is { } refusal) // LuaM
             {
                 _toCut.Add((uid, jetpack, user, refusal));
                 continue;
@@ -58,7 +67,7 @@ public sealed partial class WGAtmosphericJetpackFuelSystem : EntitySystem
             var burn = FixedPoint2.New(pack.Burned);
             pack.Burned = 0f;
 
-            if (!_atmospheric.TryGetFuelSolution((uid, pack), out var soln, out _)
+            if (!_atmospheric.TryGetFuelSolution((tankUid, pack), out var soln, out _)
                 || _solution.SplitSolution(soln.Value, burn).Volume < burn)
                 _toCut.Add((uid, jetpack, user, "wg-jetpack-atmospheric-no-fuel"));
         }

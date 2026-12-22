@@ -358,7 +358,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             {
                 var radius = blackboard.GetValueOrDefault<float>(blackboard.GetVisionRadiusKey(EntityManager), EntityManager);
 
-                return _examine.InRangeUnOccluded(owner, targetUid, radius + 0.5f, null) ? 1f : 0f;
+                return _examine.InRangeUnOccluded(owner, targetUid, radius + 0.5f, _npcCombat.TargetHullFilter(targetUid)) ? 1f : 0f; // LuaM
             }
             case TargetInLOSOrCurrentCon:
             {
@@ -375,7 +375,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                     return 1f;
                 }
 
-                return _examine.InRangeUnOccluded(owner, targetUid, radius + bufferRange, null) ? 1f : 0f;
+                return _examine.InRangeUnOccluded(owner, targetUid, radius + bufferRange, _npcCombat.TargetHullFilter(targetUid)) ? 1f : 0f; // LuaM
             }
             // Mono
             case GunTargetGoodCon con:

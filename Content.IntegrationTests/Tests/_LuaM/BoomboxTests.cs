@@ -392,7 +392,7 @@ public sealed class BoomboxTests
         {
             var coords = entities.GetComponent<TransformComponent>(driver).Coordinates;
             foreach (var id in new[] { "LuaMVehicleHumvee", "LuaMVehicleHumveeMedical", "LuaMVehicleHumveeTransport",
-                         "LuaMVehicleHumveeARC", "LuaMVehicleHumveeOneMan", "LuaMVehicleCoupe", "LuaMVehicleSport" })
+                         "LuaMVehicleHumveeOneMan", "LuaMVehicleCoupe", "LuaMVehicleSport" })
             {
                 car = entities.SpawnEntity(id, coords);
                 Assert.That(entities.HasComponent<VehicleRadioComponent>(car), Is.True, id);

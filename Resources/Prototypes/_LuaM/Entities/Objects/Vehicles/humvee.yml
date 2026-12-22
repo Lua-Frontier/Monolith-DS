@@ -271,59 +271,6 @@
     state: transport # LuaM — позиции четырёх кресел наследуются от HumveeMedical.
 
 - type: entity
-  parent: LuaMVehicleHumvee # LuaM — общий кузов и салон
-  id: LuaMVehicleHumveeARC
-  name: humvee (ARC)
-  description: A humvee configured as an armored reconnaissance carrier. It has to be deployed to use its cannon.
-  components:
-  - type: VehicleSeats
-    driverActions:
-    - ActionLuaMVehicleHorn
-    - ActionLuaMVehicleOvercharge
-    - ActionLuaMVehicleSpotlight
-    - ActionLuaMVehicleDeploy
-    gunnerActions:
-    - ActionLuaMVehicleSwitchWeapon
-  - type: HardpointSlots
-    family: Humvee
-    slots:
-    - id: turret
-      hardpointType: Turret
-      startingItem: LuaMHumveeARCTurret
-      insertDelay: 2
-    - id: roof
-      hardpointType: RoofAttachment
-      visualLayer: support
-      insertDelay: 1.5
-    - id: front
-      hardpointType: FrontAttachment
-      visualLayer: support-2
-      insertDelay: 1.5
-    - id: wheel
-      hardpointType: Wheel
-      startingItem: LuaMHumveeWheel
-      insertDelay: 1.5
-  - type: VehicleTurret
-    rotationSpeedDegrees: 180
-    requiresDeployed: true
-    pixelOffsets:
-      South: 0, 11
-      North: 0, 3.5
-      East: -4.5, 13
-      West: 5.5, 13
-  - type: VehicleDeployable
-    deployTime: 5
-    undeployTime: 5
-  - type: VehicleAutoTurret
-    range: 10
-    cooldown: 0.2
-  - type: NpcFactionMember
-    factions:
-    - NanoTrasen
-  - type: VehicleIntegrity
-    maxIntegrity: 800
-
-- type: entity
   id: LuaMVehicleInteriorVisual
   categories: [ HideSpawnMenu ]
   save: false

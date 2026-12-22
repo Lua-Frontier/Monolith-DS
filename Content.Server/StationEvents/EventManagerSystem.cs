@@ -61,11 +61,17 @@ public sealed partial class EventManagerSystem : EntitySystem
         var availableEvents = AvailableEvents(); // handles the player counts and individual event restrictions.
                                                  // Putting this here only makes any sense in the context of the toolshed commands in BasicStationEventScheduler. Kill me.
 
-        if (!TryBuildLimitedEvents(limitedEventsTable, availableEvents, out var limitedEvents))
+        // LuaM-start
+        if (!TryBuildLimitedEvents(limitedEventsTable, availableEvents, out var limitedEvents, out var candidates))
         {
-            Log.Warning("Provided event table could not build dict!");
+            var table = limitedEventsTable is NestedSelector nested ? nested.TableId.ToString() : limitedEventsTable.GetType().Name;
+            if (candidates > 0)
+                Log.Debug($"Skipped {table}: all {candidates} station events filtered out at {_playerManager.PlayerCount} players, round time {GameTicker.RoundDuration()}.");
+            else if (availableEvents.Count > 0)
+                Log.Warning($"Event table {table} produced no concrete station events.");
             return;
         }
+        // LuaM-end
 
         var randomLimitedEvent = FindEvent(limitedEvents); // this picks the event, It might be better to use the GetSpawns to do it, but that will be a major rebalancing fuck.
         if (randomLimitedEvent == null)
@@ -90,8 +96,17 @@ public sealed partial class EventManagerSystem : EntitySystem
         EntityTableSelector limitedEventsTable,
         Dictionary<EntityPrototype, StationEventComponent> availableEvents,
         out Dictionary<EntityPrototype, StationEventComponent> limitedEvents
-        )
+        ) => TryBuildLimitedEvents(limitedEventsTable, availableEvents, out limitedEvents, out _); // LuaM
+
+    // LuaM-start
+    private bool TryBuildLimitedEvents(
+        EntityTableSelector limitedEventsTable,
+        Dictionary<EntityPrototype, StationEventComponent> availableEvents,
+        out Dictionary<EntityPrototype, StationEventComponent> limitedEvents,
+        out int candidates)
     {
+        candidates = 0;
+        // LuaM-end
         limitedEvents = new Dictionary<EntityPrototype, StationEventComponent>();
 
         if (availableEvents.Count == 0)
@@ -107,7 +122,7 @@ public sealed partial class EventManagerSystem : EntitySystem
         {
             if (!_prototype.TryIndex(eventid, out var eventproto))
             {
-                Log.Warning("An event ID has no prototype index!");
+                Log.Warning($"Unknown station event prototype {eventid}."); // LuaM
                 continue;
             }
 
@@ -120,6 +135,7 @@ public sealed partial class EventManagerSystem : EntitySystem
             if (!eventproto.TryComp<StationEventComponent>(out var stationEvent, EntityManager.ComponentFactory))
                 continue;
 
+            candidates++; // LuaM
             if (!availableEvents.ContainsKey(eventproto))
                 continue;
 

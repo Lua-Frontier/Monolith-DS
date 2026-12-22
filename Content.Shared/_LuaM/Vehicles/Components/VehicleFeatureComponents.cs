@@ -224,44 +224,6 @@ public sealed partial class VehicleIntegrityComponent : Component
     public bool Wrecked;
 }
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause]
-public sealed partial class VehicleDeployableComponent : Component
-{
-    [DataField]
-    public TimeSpan DeployTime = TimeSpan.FromSeconds(5);
-
-    [DataField]
-    public TimeSpan UndeployTime = TimeSpan.FromSeconds(5);
-
-    [DataField, AutoNetworkedField]
-    public bool Deployed;
-
-    [DataField, AutoNetworkedField]
-    public bool Transitioning;
-
-    [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoNetworkedField, AutoPausedField]
-    public TimeSpan TransitionEnd;
-
-    [DataField, AutoNetworkedField]
-    public EntityUid? Deployer;
-}
-
-[RegisterComponent, NetworkedComponent]
-public sealed partial class VehicleAutoTurretComponent : Component
-{
-    [DataField]
-    public float Range = 10f;
-
-    [DataField]
-    public TimeSpan Cooldown = TimeSpan.FromSeconds(0.2);
-
-    [ViewVariables]
-    public TimeSpan NextTarget;
-
-    [ViewVariables]
-    public EntityUid? Target;
-}
-
 [RegisterComponent, NetworkedComponent]
 public sealed partial class VehicleInteriorComponent : Component
 {

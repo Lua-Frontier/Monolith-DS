@@ -16,7 +16,8 @@ public enum RadarBlipShape
     Diamond,
     Hexagon,
     Arrow,
-    Ring
+    Ring,
+    Tank // LuaM
 }
 
 [Serializable, NetSerializable]

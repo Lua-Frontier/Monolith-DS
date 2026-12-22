@@ -24,6 +24,11 @@ public sealed class VehicleDashboard : VehicleHudPanel
     public float SpeedLimit = 1f;
     public float MinSpeedLimit = 0.1f;
     public float Hull = 1f;
+    // LuaM-start
+    public float ShieldCharge;
+    public float ShieldCapacity;
+    public bool ShieldUp;
+    // LuaM-end
     public bool EngineOn;
     public bool EngineStarting;
     public bool Lights;
@@ -151,18 +156,28 @@ public sealed class VehicleDashboard : VehicleHudPanel
     {
         const float t = BodyTop - 24f;
         Box(handle, 258, 24 + t, 116, 82, Inset, SectionBorder, s);
-        Bar(handle, 264, 31 + t, Locale("luam-vehicle-dashboard-fuel"), Fuel, s);
-        Bar(handle, 264, 69 + t, Locale("luam-vehicle-dashboard-hull"), Hull, s);
+        // LuaM-start
+        var spacing = ShieldCapacity > 0f ? 26f : 38f;
+        var top = 32f + t;
+        Bar(handle, top, Locale("luam-vehicle-dashboard-fuel"), Fuel, s);
+        Bar(handle, top + spacing, Locale("luam-vehicle-dashboard-hull"), Hull, s);
+        if (ShieldCapacity > 0f)
+            Bar(handle, top + 2f * spacing, Locale("luam-vehicle-dashboard-shield"), ShieldCharge / ShieldCapacity, s,
+                Format("{0}/{1}", (int) ShieldCharge, (int) ShieldCapacity), !ShieldUp);
     }
 
-    private void Bar(DrawingHandleScreen handle, float x, float middle, string label, float value, float s)
+    private void Bar(DrawingHandleScreen handle, float middle, string label, float value, float s,
+        string? reading = null, bool dim = false)
     {
+        const float x = 264f;
         value = Math.Clamp(value, 0f, 1f);
-        var color = value > 0.5f ? Accent : value > 0.2f ? Warn : Danger;
-        var percentX = DrawMiddleRight(handle, DigitsSmall, Format("{0}%", (int) MathF.Round(value * 100f)), x + 104, middle, s, color);
-        DrawMiddle(handle, Label, Fit(Label, label, percentX - x - 4f, s), x, middle, s, Muted);
-        Segments(handle, x, middle + 7, 104, 12, 12, value, s, _ => color);
+        var color = dim && value > 0f ? Muted : value > 0.5f ? Accent : value > 0.2f ? Warn : Danger;
+        reading ??= Format("{0}%", (int) MathF.Round(value * 100f));
+        var left = DrawMiddleRight(handle, DigitsSmall, reading, x + 104, middle, s, color);
+        DrawMiddle(handle, Label, Fit(Label, label, left - x - 4f, s), x, middle, s, Muted);
+        Segments(handle, x, middle + 7, 104, ShieldCapacity > 0f ? 7 : 12, 12, value, s, _ => color);
     }
+    // LuaM-end
 
     private float LimitToFraction(float limit)
     {

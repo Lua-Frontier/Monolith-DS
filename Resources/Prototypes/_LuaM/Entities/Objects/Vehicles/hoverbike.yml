@@ -16,8 +16,7 @@
       shader: unshaded
   - type: HoverVehicle
     thrust: 4
-    maxSpeed: 9.231
-    brakeRate: 2
+    maxSpeed: 13.8465 # LuaM
     rotationSpeedDegrees: 140
   - type: GridVehicleMover
     selectHeadingAtRest: false # LuaM — поворот корпуса на месте

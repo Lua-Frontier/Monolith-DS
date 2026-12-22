@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._LuaM.Vehicles.Components; // LuaM
 using Content.Shared.Buckle.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.DragDrop;
@@ -105,7 +106,7 @@ public abstract partial class SharedBuckleSystem
         }
 
         // Unbuckle others
-        if (component.BuckledEntities.TryFirstOrNull(out var buckled) && TryUnbuckle(buckled.Value, args.User))
+        if (component.BuckledEntities.TryFirstOrNull(out var buckled) && TryUnbuckleByHand(buckled.Value, args.User)) // LuaM
         {
             args.Handled = true;
             return;
@@ -122,13 +123,24 @@ public abstract partial class SharedBuckleSystem
         // Frontier: set handled to true only if you actually unbuckle something
         if (ent.Comp.BuckledTo != null)
         {
-            args.Handled = TryUnbuckle(ent!, args.User, popup: true);
+            args.Handled = TryUnbuckleByHand(ent, args.User, ent.Comp); // LuaM
         }
 
         // TODO BUCKLE add out bool for whether a pop-up was generated or not.
         // args.Handled = true;
         // End Frontier: set handled to true only if you actually unbuckle something
     }
+
+    // LuaM-start
+    // Обрабатываем только действия игрока. Проверка возможности отстегнуть и попытка тянуть не должны запускать таймер.
+    private bool TryUnbuckleByHand(EntityUid rider, EntityUid user, BuckleComponent? buckle = null)
+    {
+        if (!Resolve(rider, ref buckle))
+            return false;
+
+        return _vehicleSeats.TryHandleExtraction(user, (rider, buckle)) || TryUnbuckle(rider, user, buckle);
+    }
+    // LuaM-end
 
     private void AddStrapVerbs(EntityUid uid, StrapComponent component, GetVerbsEvent<InteractionVerb> args)
     {
@@ -149,12 +161,18 @@ public abstract partial class SharedBuckleSystem
 
             var verb = new InteractionVerb()
             {
-                Act = () => TryUnbuckle(entity, args.User, buckleComp: buckledComp),
+                Act = () => TryUnbuckleByHand(entity, args.User, buckledComp), // LuaM
                 Category = VerbCategory.Unbuckle,
                 Text = entity == args.User
                     ? Loc.GetString("verb-self-target-pronoun")
                     : Identity.Name(entity, EntityManager)
             };
+
+            // LuaM-start
+            // Номер места различает пассажиров с одинаковой видимой личностью.
+            if (TryComp<VehicleOccupantComponent>(entity, out var rider) && !HasComp<VehicleOccupantComponent>(args.User))
+                verb.Text = Loc.GetString("luam-vehicle-verb-extract", ("target", verb.Text), ("seat", rider.Seat + 1));
+            // LuaM-end
 
             // In the event that you have more than once entity with the same name strapped to the same object,
             // these two verbs will be identical according to Verb.CompareTo, and only one with actually be added to
@@ -213,7 +231,7 @@ public abstract partial class SharedBuckleSystem
 
         InteractionVerb verb = new()
         {
-            Act = () => TryUnbuckle(uid, args.User, buckleComp: component),
+            Act = () => TryUnbuckleByHand(uid, args.User, component), // LuaM
             Text = Loc.GetString("verb-categories-unbuckle"),
             Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/unbuckle.svg.192dpi.png"))
         };

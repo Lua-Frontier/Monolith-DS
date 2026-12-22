@@ -56,7 +56,7 @@ public sealed class PlanetParallaxTest
                     var middle = WGPlanetApproachOverlay.ApproachFrame(planet, eye, cameraOffset, view, 0.5f);
                     var end = WGPlanetApproachOverlay.ApproachFrame(planet, eye, cameraOffset, view, 1f);
                     var expected = new Vector2(198f, 396f) * 0.05f + cameraOffset;
-                    Assert.That(start.Radius, Is.EqualTo(radius * 10f));
+                    Assert.That(start.Radius, Is.EqualTo(radius * 5f));
                     Assert.That(Vector2.Distance(start.Offset, expected), Is.LessThan(0.001f));
                     Assert.That(middle.Radius, Is.GreaterThan(start.Radius).And.LessThan(end.Radius));
                     Assert.That(middle.Offset.Length(), Is.LessThan(start.Offset.Length()));

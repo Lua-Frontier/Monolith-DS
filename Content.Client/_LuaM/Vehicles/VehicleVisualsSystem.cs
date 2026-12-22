@@ -9,6 +9,7 @@ using Content.Client.Gameplay;
 using Content.Shared._LuaM.Vehicles;
 using Content.Shared._LuaM.Vehicles.Components;
 using Content.Shared.Buckle.Components;
+using Content.Shared.Camera; // LuaM
 using Content.Shared.Projectiles; // LuaM
 using Content.Shared._LuaM.Weapons; // LuaM
 using Robust.Client.Audio;
@@ -32,6 +33,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     [Dependency] private VehicleSeatsSystem _seats = default!; // LuaM
     [Dependency] private VehicleTurretSystem _turrets = default!; // LuaM
     [Dependency] private HardpointSystem _hardpoints = default!;
+    [Dependency] private HoverVehicleSystem _hover = default!; // LuaM
     [Dependency] private IInputManager _input = default!;
     [Dependency] private Robust.Client.Player.IPlayerManager _player = default!; // LuaM
     [Dependency] private SpriteSystem _sprite = default!;
@@ -47,6 +49,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     private const float HoverSearchRange = 5f;
 
     // LuaM-start
+    internal static readonly string[] ExhaustLayers = { "exhaust", "exhaust2", "exhaust3", "exhaust4" };
     private const float TracerBlendDistance = 6f;
     private const float TracerTimeout = 1f;
     // Два шага T60 при 30 Гц плюс допуск. У далёкого снаряда уже своя видимая траектория.
@@ -97,6 +100,8 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         public bool HasTailLights;
         public float TailLightAlpha;
         public float WindowProgress;
+        public Vector2 LiftOffset;
+        public Vector2 ShadowOffset;
         public bool? WindowTarget;
         public EntityUid? WindowStream;
         // LuaM-end
@@ -117,6 +122,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         UpdatesBefore.Add(typeof(SpriteSystem)); // LuaM
 
         // LuaM-start
+        SubscribeLocalEvent<VehicleOccupantComponent, GetEyeOffsetEvent>(OnRiderEyeOffset);
         SubscribeLocalEvent<ProjectileComponent, ComponentStartup>(OnProjectileStartup);
         SubscribeLocalEvent<VehiclePaintComponent, ComponentStartup>(OnPaintStartup);
         SubscribeLocalEvent<VehiclePaintComponent, AfterAutoHandleStateEvent>(OnPaintChanged);
@@ -130,6 +136,19 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     }
 
     // LuaM-start
+    private void OnRiderEyeOffset(Entity<VehicleOccupantComponent> rider, ref GetEyeOffsetEvent args)
+    {
+        var vehicle = rider.Comp.Vehicle;
+        if (_player.LocalEntity != rider.Owner || TerminatingOrDeleted(vehicle) ||
+            !TryComp<EyeComponent>(rider, out var eye) || eye.Target != null ||
+            !TryComp<BuckleComponent>(rider, out var buckle) || buckle.BuckledTo != vehicle ||
+            !TryComp(rider, out TransformComponent? xform) || xform.ParentUid != vehicle)
+            return;
+
+        // Компенсируем только смещение кресла. Обзор, отдача и точка видимости остаются у персонажа.
+        args.Offset -= _transform.GetWorldRotation(vehicle).RotateVec(xform.LocalPosition);
+    }
+
     private void OnPaintStartup(Entity<VehiclePaintComponent> ent, ref ComponentStartup args) => ApplyPaint(ent);
 
     private void OnPaintChanged(Entity<VehiclePaintComponent> ent, ref AfterAutoHandleStateEvent args) => ApplyPaint(ent);
@@ -300,6 +319,14 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
             var (worldPos, worldRot) = _transform.GetWorldPositionRotation(xform);
             var hullDir = VehicleTurretSystem.GetSpriteDirection(worldRot + eyeRot, SpriteComponent.DirectionBias);
 
+            // LuaM-start
+            if (TryComp<HoverVehicleComponent>(uid, out var hover) && hover.LiftHeight > 0f)
+            {
+                UpdateLift(uid, sprite, hover, state, worldRot + eyeRot, frameTime);
+                worldPos += worldRot.RotateVec(state.LiftOffset);
+            }
+            // LuaM-end
+
             if (state.Turret is { } turretEnt)
                 UpdateTurret(uid, xform, worldRot, state, turretEnt, hullDir, frameTime); // LuaM
 
@@ -311,6 +338,57 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         UpdateTracers(frameTime); // LuaM
         RestoreUnseen();
     }
+
+    // LuaM-start
+    private void UpdateLift(EntityUid uid, SpriteComponent sprite, HoverVehicleComponent hover,
+        VisualState state, Angle screenRotation, float frameTime)
+    {
+        var running = TryComp<VehicleEngineComponent>(uid, out var engine) && engine.EngineOn;
+        var step = frameTime / MathF.Max(0.01f, hover.LiftDuration);
+        hover.LiftProgress = Math.Clamp(hover.LiftProgress + (running ? step : -step), 0f, 1f);
+        var lift = hover.Lift;
+        // На ходу центр корпуса совпадает с коллизией. При посадке корпус опускается
+        // максимум на три пикселя, остальную часть высоты передаёт движение тени.
+        var up = (-screenRotation).RotateVec(Vector2.UnitY);
+        var offset = up * ((lift - 1f) * MathF.Min(hover.LiftHeight, 3f / VehicleTurretSystem.PixelsPerMeter));
+        var shadowOffset = up * (-lift * hover.LiftHeight);
+        if (state.LiftOffset == offset && state.ShadowOffset == shadowOffset)
+            return;
+
+        state.ShadowOffset = shadowOffset;
+        state.LiftOffset = offset;
+        _sprite.SetOffset((uid, sprite), offset);
+        if (state.Interior is { } interior && TryComp<SpriteComponent>(interior, out var cabin))
+            _sprite.SetOffset((interior, cabin), offset);
+        if (_sprite.TryGetLayer((uid, sprite), "shadow", out var shadow, false))
+            _sprite.LayerSetOffset(shadow, shadowOffset);
+
+        if (_sprite.TryGetLayer((uid, sprite), "indicators", out var lights, false))
+            _sprite.LayerSetVisible(lights, running);
+
+        // Как у Thruster, локальный +Y направлен от среза сопла к концу факела.
+        var dir = VehicleTurretSystem.GetSpriteDirection(screenRotation, SpriteComponent.DirectionBias);
+        if (!hover.ExhaustPixels.TryGetValue(dir, out var nozzles))
+            return;
+
+        var angle = Angle.FromDegrees(180) - dir.ToAngle();
+        var length = 0.56f * lift;
+        for (var i = 0; i < ExhaustLayers.Length; i++)
+        {
+            if (!_sprite.TryGetLayer((uid, sprite), ExhaustLayers[i], out var jet, false))
+                continue;
+            var visible = i < nozzles.Count && length >= 1f / VehicleTurretSystem.PixelsPerMeter;
+            _sprite.LayerSetVisible(jet, visible);
+            if (!visible)
+                continue;
+
+            var nozzle = (-dir.ToAngle()).RotateVec(nozzles[i] / VehicleTurretSystem.PixelsPerMeter);
+            _sprite.LayerSetScale(jet, new Vector2(0.55f, length));
+            _sprite.LayerSetRotation(jet, angle);
+            _sprite.LayerSetOffset(jet, nozzle + angle.RotateVec(Vector2.UnitY * (length / 2f)));
+        }
+    }
+    // LuaM-end
 
     // -- Пока машина поворачивается, её силуэт пробегает под курсором: короткие касания не должны мигать прозрачностью
     private bool UpdateFade(EntityUid uid, SpriteComponent sprite, VisualState state, float fadeRate,
@@ -675,7 +753,7 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
     // LuaM-start
     private void OnProjectileStartup(Entity<ProjectileComponent> ent, ref ComponentStartup args)
     {
-        if (ent.Comp.Weapon is not { } gun)
+        if (ent.Comp.IsFragment || ent.Comp.Weapon is not { } gun)
             return;
 
         EntityCoordinates muzzle;
@@ -779,7 +857,12 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
                 var limit = MaxTracerShift;
                 if (_player.LocalEntity is { } driver && TryComp<VehicleSeatsComponent>(vehicle, out var seats) &&
                     seats.Driver == driver && TryComp<GridVehicleMoverComponent>(vehicle, out var mover))
-                    limit += mover.MaxSpeed * MaxDriverLeadTime;
+                {
+                    var topSpeed = mover.Floating && TryComp<HoverVehicleComponent>(vehicle, out var hover)
+                        ? _hover.GetMaxSpeed(vehicle, hover, mover)
+                        : mover.MaxSpeed;
+                    limit += topSpeed * MaxDriverLeadTime;
+                }
 
                 // Отсечку для далёких и рикошетящих пуль проверяем в серверной позе даже на OneMan.
                 if (travel is < 0f or > MaxTracerTravel || sideways.LengthSquared() > MaxTracerShift * MaxTracerShift ||
@@ -915,7 +998,19 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
             : (state.TurretRotation + new Angle(step * Math.Sign(delta.Theta))).Reduced();
         var localRotation = (state.TurretRotation - worldRot).Reduced();
 
-        var localOffset = VehicleTurretSystem.GetTurretPivot(turret, hullDir);
+        // LuaM-start
+        if (turret.WeaponPixelOffsets is { } offsets)
+        {
+            var dir = VehicleTurretSystem.GetSpriteDirection(state.TurretRotation + _eye.CurrentEye.Rotation,
+                SpriteComponent.DirectionBias);
+            var pixels = offsets.GetValueOrDefault(dir);
+            var shift = (-dir.ToAngle()).RotateVec(pixels / VehicleTurretSystem.PixelsPerMeter);
+            if (sprite[1] is SpriteComponent.Layer weaponLayer && weaponLayer.Offset != shift)
+                _sprite.LayerSetOffset((turretEnt, sprite), 1, shift);
+        }
+
+        var localOffset = VehicleTurretSystem.GetTurretPivot(turret, hullDir) + state.LiftOffset;
+        // LuaM-end
 
         var xform = Transform(turretEnt);
         if (!xform.LocalPosition.EqualsApprox(localOffset))
@@ -951,8 +1046,12 @@ public sealed partial class VehicleVisualsSystem : EntitySystem
         // LuaM-end
 
         var alpha = MathHelper.Lerp(1f, Math.Clamp(turret.FadedAlpha, 0f, 1f), state.Fade); // LuaM
-        if (!MathHelper.CloseTo(sprite.Color.A, alpha))
-            _sprite.SetColor((turretEnt, sprite), sprite.Color.WithAlpha(alpha));
+        // LuaM-start
+        var tint = TryComp<VehiclePaintComponent>(vehicle, out var paint) ? paint.Tint : Color.White;
+        var color = tint.WithAlpha(alpha);
+        if (sprite.Color != color)
+            _sprite.SetColor((turretEnt, sprite), color);
+        // LuaM-end
     }
 
     private void SetTurretLayer(Entity<SpriteComponent> sprite, int layer, ResPath rsi, string? state)

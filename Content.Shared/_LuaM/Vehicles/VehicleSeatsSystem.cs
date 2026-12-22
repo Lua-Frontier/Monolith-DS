@@ -8,9 +8,14 @@ using System.Numerics;
 // LuaM-start
 using System.Linq;
 using Content.Shared._LuaM.Boombox;
+using Content.Shared.DoAfter;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Storage.EntitySystems;
+using Content.Shared.Tools.Systems;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Pulling.Systems;
 using Content.Shared.Pulling.Events;
+using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Storage;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Ranged.Components;
@@ -65,6 +70,11 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     [Dependency] private SharedGunSystem _guns = default!; // LuaM
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedBuckleSystem _buckle = default!;
+    // LuaM-start
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedToolSystem _tool = default!;
+    // LuaM-end
     [Dependency] private SharedContainerSystem _containers = default!; // LuaM
     [Dependency] private SharedContentEyeSystem _eye = default!;
     [Dependency] private VehicleEngineSystem _engine = default!;
@@ -92,8 +102,13 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         SubscribeLocalEvent<VehicleSeatsComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
         SubscribeLocalEvent<VehicleSeatsComponent, PreventCollideEvent>(OnVehiclePreventCollide);
         SubscribeLocalEvent<VehicleSeatsComponent, UnstrapAttemptEvent>(OnUnstrapAttempt);
-        SubscribeLocalEvent<VehicleSeatsComponent, BoundUserInterfaceMessageAttempt>(OnTrunkUiAttempt); // LuaM
+        SubscribeLocalEvent<VehicleSeatsComponent, BoundUserInterfaceMessageAttempt>(OnSeatUiAttempt); // LuaM
         SubscribeLocalEvent<VehicleSeatsComponent, VehicleLockActionEvent>(OnLockAction);
+        // LuaM-start
+        SubscribeLocalEvent<VehicleSeatsComponent, InteractUsingEvent>(OnPryLock, before: [typeof(SharedStorageSystem)]);
+        SubscribeLocalEvent<VehicleSeatsComponent, DoAfterAttemptEvent<VehicleAccessDoAfterEvent>>(OnAccessAttempt);
+        SubscribeLocalEvent<VehicleSeatsComponent, VehicleAccessDoAfterEvent>(OnAccessFinished);
+        // LuaM-end
         SubscribeLocalEvent<VehicleSeatsComponent, VehicleCursorSteeringActionEvent>(OnCursorSteering);
         SubscribeLocalEvent<VehicleWindowsComponent, VehicleWindowsActionEvent>(OnWindowsAction);
         SubscribeLocalEvent<VehicleWindowsComponent, GetVerbsEvent<Verb>>(OnWindowVerbs);
@@ -252,9 +267,12 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     public bool CanAccessTrunk(EntityUid vehicle, EntityUid user)
         => !TryComp<VehicleSeatsComponent>(vehicle, out var seats) || !seats.Locked || IsAboard(vehicle, user);
 
-    private void OnTrunkUiAttempt(EntityUid uid, VehicleSeatsComponent component, BoundUserInterfaceMessageAttempt args)
+    private void OnSeatUiAttempt(EntityUid uid, VehicleSeatsComponent component, BoundUserInterfaceMessageAttempt args)
     {
         if (args.UiKey is StorageComponent.StorageUiKey.Key && !CanAccessTrunk(uid, args.Actor))
+            args.Cancel();
+
+        if (args.UiKey is RadarConsoleUiKey.Key && (component.Driver != args.Actor || !IsAboard(uid, args.Actor)))
             args.Cancel();
     }
     // LuaM-end
@@ -307,12 +325,17 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         }
     }
 
-    // -- Без дееспособного водителя и стрелка двери открываются сами, иначе машину уже никто не отопрёт
+    // LuaM-start
     private void ReleaseLockIfNoCrew(Entity<VehicleSeatsComponent> ent)
     {
         if (_net.IsClient || !ent.Comp.Locked || IsAbleCrew(ent.Comp.Driver) || IsAbleCrew(ent.Comp.Gunner))
             return;
 
+        UnlockDoors(ent);
+    }
+
+    private void UnlockDoors(Entity<VehicleSeatsComponent> ent)
+    {
         ent.Comp.Locked = false;
         Dirty(ent);
 
@@ -324,6 +347,123 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
 
         MarkCabinSound(ent, _audio.PlayPvs(ent.Comp.UnlockSound, ent)?.Entity); // LuaM
     }
+
+    private void OnPryLock(Entity<VehicleSeatsComponent> ent, ref InteractUsingEvent args)
+    {
+        if (args.Handled || !ent.Comp.Locked || HasComp<VehicleOccupantComponent>(args.User) ||
+            !_tool.HasQuality(args.Used, "Prying"))
+            return;
+
+        args.Handled = true;
+        StartAccess(ent, args.User, null, args.Used);
+    }
+
+    internal bool TryHandleExtraction(EntityUid user, Entity<BuckleComponent> rider)
+    {
+        if (rider.Comp.BuckledTo is not { } vehicle || IsAboard(vehicle, user) ||
+            !TryComp<VehicleSeatsComponent>(vehicle, out var seats))
+            return false;
+
+        StartAccess((vehicle, seats), user, rider.Owner, null);
+        return true;
+    }
+
+    private void StartAccess(Entity<VehicleSeatsComponent> ent, EntityUid user, EntityUid? rider, EntityUid? tool)
+    {
+        if (_net.IsClient || HasComp<VehicleOccupantComponent>(user) || !_interaction.InRangeAndAccessible(user, ent.Owner))
+            return;
+
+        if (rider != null && ent.Comp.Locked)
+        {
+            _popup.PopupEntity(Loc.GetString("luam-vehicle-pry-required"), ent, user, PopupType.SmallCaution);
+            return;
+        }
+
+        if (IsMoving(ent))
+        {
+            _popup.PopupEntity(Loc.GetString("luam-vehicle-must-stop"), ent, user, PopupType.SmallCaution);
+            return;
+        }
+
+        var xform = Transform(ent);
+        var access = new VehicleAccessDoAfterEvent
+        {
+            Occupant = GetNetEntity(rider),
+            Position = GetNetCoordinates(xform.Coordinates),
+            Rotation = xform.LocalRotation,
+        };
+        // Одинаковое время для всех инструментов, включая челюсти жизни и омнитул.
+        var work = new DoAfterArgs(EntityManager, user, TimeSpan.FromSeconds(20), access, ent, ent, tool)
+        {
+            NeedHand = true,
+            BreakOnMove = true,
+            BreakOnDamage = true,
+            DamageThreshold = 0,
+            MultiplyDelay = false,
+            AttemptFrequency = AttemptFrequency.EveryTick,
+            DuplicateCondition = DuplicateConditions.SameEvent,
+        };
+        if (_doAfter.TryStartDoAfter(work) && tool != null)
+            _popup.PopupEntity(Loc.GetString("luam-vehicle-prying"), ent, user);
+    }
+
+    private bool IsMoving(EntityUid vehicle)
+    {
+        if (TryComp<GridVehicleMoverComponent>(vehicle, out var mover) &&
+            (mover.IsMoving || MathF.Abs(mover.AngularVelocityDegrees) > 0.001f))
+            return true;
+
+        return TryComp<PhysicsComponent>(vehicle, out var body) &&
+               (body.LinearVelocity.LengthSquared() > 0.0001f || MathF.Abs(body.AngularVelocity) > 0.001f);
+    }
+
+    private void OnAccessAttempt(Entity<VehicleSeatsComponent> ent, ref DoAfterAttemptEvent<VehicleAccessDoAfterEvent> args)
+    {
+        if (_net.IsClient)
+            return;
+
+        var access = args.Event;
+        var xform = Transform(ent);
+        // Сравниваем с палубой, чтобы поворот на месте прерывал действие, а полёт самого корабля — нет.
+        if (IsMoving(ent) || xform.LocalRotation != access.Rotation ||
+            !GetNetCoordinates(xform.Coordinates).Equals(access.Position) ||
+            HasComp<VehicleOccupantComponent>(access.User) || !_interaction.IsAccessible(access.User, ent.Owner))
+        {
+            args.Cancel();
+            return;
+        }
+
+        if (access.Occupant is { } rider)
+        {
+            if (ent.Comp.Locked || !TryGetEntity(rider, out var target) ||
+                !TryComp<BuckleComponent>(target.Value, out var buckle) || buckle.BuckledTo != ent.Owner ||
+                buckle.BuckleTime > access.DoAfter.StartTime)
+                args.Cancel();
+            return;
+        }
+
+        if (!ent.Comp.Locked || access.Used is not { } tool || _hands.GetActiveItem(access.User) != tool ||
+            !_tool.HasQuality(tool, "Prying") || !_actionBlocker.CanUseHeldEntity(access.User, tool))
+            args.Cancel();
+    }
+
+    private void OnAccessFinished(Entity<VehicleSeatsComponent> ent, ref VehicleAccessDoAfterEvent args)
+    {
+        if (_net.IsClient || args.Handled || args.Cancelled)
+            return;
+
+        args.Handled = true;
+        if (args.Occupant is not { } rider)
+        {
+            UnlockDoors(ent);
+            _popup.PopupEntity(Loc.GetString("luam-vehicle-doors-unlocked"), ent, args.User);
+            return;
+        }
+
+        if (TryGetEntity(rider, out var target) && TryComp<BuckleComponent>(target.Value, out var buckle))
+            FinishEject(ent, args.User, target.Value, buckle);
+    }
+    // LuaM-end
 
     private bool IsAbleCrew(EntityUid? crew)
     {
@@ -383,6 +523,11 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
             return;
         }
 
+        FinishEject(ent, user, target, buckle);
+    }
+
+    private void FinishEject(Entity<VehicleSeatsComponent> ent, EntityUid user, EntityUid target, BuckleComponent buckle)
+    {
         // Высадка из меню требует свободного места даже при наличии прав экипажа.
         _buckle.Unbuckle((target, buckle), user, requireFreeExit: true);
         // LuaM-end
@@ -692,8 +837,6 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         // LuaM-start
         if (gunner && TryComp<VehicleTurretComponent>(ent, out var turret))
         {
-            if (_net.IsServer && turret.Mode == VehicleTurretMode.Automatic)
-                _turrets.SetMode((ent.Owner, turret), VehicleTurretMode.Locked);
             GrantSeatAction(ent, occupant, "ActionLuaMVehicleTurretControl");
             SyncTurretActions(ent, turret, occupant);
         }
@@ -730,6 +873,7 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         if (ent.Comp.Driver == occupant)
         {
             ent.Comp.Driver = null;
+            _ui.CloseUi(ent.Owner, RadarConsoleUiKey.Key, occupant); // LuaM
             ent.Comp.CursorSteering = false;
             RemComp<VehicleCursorInputComponent>(occupant); // LuaM
             RemComp<VehicleStartHeadingComponent>(occupant); // LuaM
@@ -933,12 +1077,15 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
         }
     }
 
-    // -- Из машины выходят сами: вытащить другого можно, только если он в крите или мёртв
+    // LuaM-start
+    // Снаружи нельзя обойти таймер через перетягивание или Ctrl даже для мёртвого члена экипажа.
     private void OnUnstrapAttempt(Entity<VehicleSeatsComponent> ent, ref UnstrapAttemptEvent args)
     {
         var occupant = args.Buckle.Owner;
-        if (args.Cancelled || args.User is not { } user || user == occupant || _mobState.IsIncapacitated(occupant))
+        if (args.Cancelled || args.User is not { } user || user == occupant ||
+            IsAboard(ent, user) && _mobState.IsIncapacitated(occupant))
             return;
+        // LuaM-end
 
         args.Cancelled = true;
         if (args.Popup)

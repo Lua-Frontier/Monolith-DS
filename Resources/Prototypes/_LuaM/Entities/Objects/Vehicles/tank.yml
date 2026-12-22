@@ -12,6 +12,7 @@
   # LuaM-start
   - type: VehicleCrewProtection
     explosionDamageCoefficient: 0
+    protectsFromVacuum: true
   # LuaM-end
   - type: LuaMWaterVehicle
   - type: Sprite
@@ -131,11 +132,12 @@
       fuel:
         maxVol: 500
         reagents:
-        - ReagentId: WeldingFuel
+        - ReagentId: Plasma # LuaM
           Quantity: 500
   - type: RefillableSolution
     solution: fuel
   - type: VehicleFuel
+    reagent: Plasma # LuaM
     consumptionPerMinute: 10
   - type: Destructible
     thresholds:
@@ -411,6 +413,8 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Projectile
+    speedMultiplier: 2 # LuaM
+    alwaysRaycast: true # LuaM
     damage:
       types:
         Piercing: 60
@@ -437,7 +441,13 @@
   name: flechette
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: ShellFragment
+    wallRicochetChance: 0.3
+    ricochetsLeft: 2
   - type: Projectile
+    isFragment: true
+  # LuaM-end
     damage:
       types:
         Piercing: 12
@@ -456,7 +466,7 @@
         - Impassable
         - BulletImpassable
   - type: TimedDespawn
-    lifetime: 0.5
+    lifetime: 0.75 # LuaM
 
 - type: entity
   parent: LuaMBulletTankBase
@@ -465,6 +475,8 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Projectile
+    speedMultiplier: 2 # LuaM
+    alwaysRaycast: true # LuaM
     damage:
       types:
         Piercing: 360
@@ -492,8 +504,13 @@
   name: HEAT fragment
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: ShellFragment
+    pierceAll: true
   - type: Projectile
-    deleteOnCollide: true
+    isFragment: true
+    noDamageDelete: false
+  # LuaM-end
     damage:
       types:
         Piercing: 54
@@ -504,7 +521,7 @@
   parent: LuaMHumveeAmmoBoxBase
   id: LuaMTankAmmoBoxHE
   name: HE tank shell crate
-  description: High-explosive shells for the FV150 cannon. Use it on the tank to load.
+  description: High-explosive shells for the FV150 and M34A2 cannons. Use it on the tank to load.
   components:
   - type: Sprite
     sprite: _Mono/Objects/SpaceArtillery/magazines.rsi
@@ -518,7 +535,7 @@
   parent: LuaMHumveeAmmoBoxBase
   id: LuaMTankAmmoBoxFlechette
   name: flechette tank shell crate
-  description: Flechette shells for the FV150 cannon. Use it on the tank to load.
+  description: Flechette shells for the FV150 and M34A2 cannons. Use it on the tank to load.
   components:
   - type: Sprite
     sprite: _Mono/Objects/SpaceArtillery/magazines.rsi
@@ -532,7 +549,7 @@
   parent: LuaMHumveeAmmoBoxBase
   id: LuaMTankAmmoBoxHEAT
   name: HEAT tank shell crate
-  description: HEAT shells for the FV150 cannon. Use it on the tank to load.
+  description: HEAT shells for the FV150 and M34A2 cannons. Use it on the tank to load.
   components:
   - type: Sprite
     sprite: _Mono/Objects/SpaceArtillery/magazines.rsi

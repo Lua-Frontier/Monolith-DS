@@ -143,6 +143,15 @@
     tags:
     - DoorBumpOpener
   - type: Pullable
+    # LuaM-start
+    fixedRotation: true
+    collideWithPuller: true
+    moveToSpeed: 0.19
+  # С учётом OnTowFriction получается 0,19 тайла/с против 0,38 у снятого Charon.
+  - type: HeldSpeedModifier
+    walkModifier: 0.427
+    sprintModifier: 0.427
+  # LuaM-end
   - type: GravityAffected
 
 - type: entity

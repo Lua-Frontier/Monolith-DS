@@ -6,6 +6,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Input;
 // LuaM-start
 using Content.Shared.Atmos.Components;
+using Content.Shared.Item;
 using Content.Client.UserInterface.Systems.Hands.Controls;
 using Robust.Client.Graphics;
 // LuaM-end
@@ -15,6 +16,8 @@ namespace Content.Client.UserInterface.Controls
     public abstract class SlotControl : Control, IEntityControl
     {
         public static int DefaultButtonSize = 64;
+
+        private readonly IEntityManager _entities = IoCManager.Resolve<IEntityManager>(); // LuaM
 
         public TextureRect ButtonRect { get; }
         public TextureRect BlockedRect { get; }
@@ -202,6 +205,9 @@ namespace Content.Client.UserInterface.Controls
         }
 
         // LuaM-start
+        private float GetInventoryScale(EntityUid? uid)
+            => _entities.TryGetComponent(uid, out ItemComponent? item) ? item.InventoryScale : 1f;
+
         public void ApplyUiScale(float scale)
         {
             scale = Math.Clamp(scale, 0.25f, 1f);
@@ -215,7 +221,7 @@ namespace Content.Client.UserInterface.Controls
             ButtonRect.TextureScale = texVec;
             HighlightRect.TextureScale = texVec;
             BlockedRect.TextureScale = texVec;
-            SpriteView.Scale = texVec;
+            SpriteView.Scale = texVec * GetInventoryScale(Entity);
             SpriteView.SetSize = sizeVec;
             HoverSpriteView.Scale = texVec;
             HoverSpriteView.SetSize = sizeVec;
@@ -224,7 +230,6 @@ namespace Content.Client.UserInterface.Controls
 
         private sealed class TankPressureBar(SlotControl slot) : Control
         {
-            private readonly IEntityManager _entities = IoCManager.Resolve<IEntityManager>();
             private static readonly Color Track = Color.FromHex("#262838");
             private static readonly (Color Fill, Color Shine) High = (Color.FromHex("#3767F5"), Color.FromHex("#91CEFF"));
             private static readonly (Color Fill, Color Shine) Medium = (Color.FromHex("#EAB308"), Color.FromHex("#FFF59D"));
@@ -233,7 +238,7 @@ namespace Content.Client.UserInterface.Controls
 
             protected override void Draw(DrawingHandleScreen handle)
             {
-                if (!_entities.TryGetComponent<GasTankComponent>(slot.Entity, out var tank))
+                if (!slot._entities.TryGetComponent<GasTankComponent>(slot.Entity, out var tank))
                     return;
 
                 // Only hand slots have free space above them in the hotbar.
@@ -267,7 +272,7 @@ namespace Content.Client.UserInterface.Controls
             var tempQualifier = HoverSpriteView.Entity;
             if (tempQualifier != null)
             {
-                IoCManager.Resolve<IEntityManager>().QueueDeleteEntity(tempQualifier);
+                _entities.QueueDeleteEntity(tempQualifier); // LuaM
             }
 
             HoverSpriteView.SetEntity(null);
@@ -276,6 +281,7 @@ namespace Content.Client.UserInterface.Controls
         public void SetEntity(EntityUid? ent)
         {
             SpriteView.SetEntity(ent);
+            SpriteView.Scale = ButtonRect.TextureScale * GetInventoryScale(ent); // LuaM
             UpdateButtonTexture();
         }
 

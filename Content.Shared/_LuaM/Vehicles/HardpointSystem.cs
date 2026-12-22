@@ -24,6 +24,7 @@ namespace Content.Shared._LuaM.Vehicles;
 public sealed partial class HardpointSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private VehicleSeatsSystem _seats = default!; // LuaM
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedGunSystem _gun = default!;
@@ -401,7 +402,7 @@ public sealed partial class HardpointSystem : EntitySystem
         box.Amount -= loaded;
         Dirty(used, box);
 
-        _audio.PlayPredicted(box.LoadSound, ent, args.User);
+        _seats.MarkCabinSound(ent, _audio.PlayPredicted(box.LoadSound, ent, args.User)?.Entity); // LuaM
         _popup.PopupClient(Loc.GetString("luam-vehicle-ammo-loaded", ("amount", loaded), ("weapon", weapon.Value)), ent, args.User); // LuaM
 
         if (box.Amount <= 0 && _net.IsServer)

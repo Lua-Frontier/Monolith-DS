@@ -1387,8 +1387,40 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
             case RadarBlipShape.Arrow:
                 DrawArrow(handle, position, bounds, color);
                 break;
+            case RadarBlipShape.Tank: // LuaM
+                DrawTank(position, bounds, color);
+                break;
         }
     }
+
+    // LuaM-start
+    // Профиль танка в координатах 22×12. Все части попадают в общий пакет отметок радара.
+    private void DrawTank(Vector2 position, Box2Rotated bounds, Color color)
+    {
+        var origin = position + bounds.Box.BottomLeft;
+        var scale = bounds.Box.Size / new Vector2(22, 12);
+        var points = _shapeScratch;
+        void Strip(float top, float left, float right, float bottom, float bottomLeft, float bottomRight)
+        {
+            points[0] = origin + new Vector2(left, top) * scale;
+            points[1] = origin + new Vector2(right, top) * scale;
+            points[2] = origin + new Vector2(bottomRight, bottom) * scale;
+            points[3] = origin + new Vector2(bottomLeft, bottom) * scale;
+            _blipBatch.AddFan(color, points.AsSpan(0, 4));
+        }
+
+        Strip(0, 5, 8, 1, 5, 8);
+        Strip(1, 3, 10, 4, 2, 15);
+        Strip(2, 11, 22, 3, 11, 22);
+        Strip(5, 0, 14, 7, 0, 18);
+        Strip(7, 0, 18, 8, 1, 17);
+        Strip(8, 1, 4, 11, 4, 5);
+        Strip(8, 13, 17, 11, 13, 14);
+        Strip(10, 3, 15, 11, 4, 14);
+        for (var x = 5; x <= 11; x += 3)
+            Strip(8, x, x + 2, 10, x, x + 2);
+    }
+    // LuaM-end
 
     private void DrawCircle(DrawingHandleScreen handle, Vector2 position, Box2Rotated bounds, Color color)
     {

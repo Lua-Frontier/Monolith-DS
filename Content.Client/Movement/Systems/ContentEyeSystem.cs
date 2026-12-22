@@ -10,6 +10,17 @@ public sealed partial class ContentEyeSystem : SharedContentEyeSystem
 {
     [Dependency] private IPlayerManager _player = default!;
 
+    // LuaM-start
+    public override void Initialize()
+    {
+        base.Initialize();
+        // Смещение от кресла и положение глаз берём после интерполяции, до пересчёта курсора.
+        UpdatesAfter.Add(typeof(TransformSystem));
+        UpdatesAfter.Add(typeof(Robust.Client.Physics.PhysicsSystem));
+        UpdatesBefore.Add(typeof(EyeSystem));
+    }
+    // LuaM-end
+
     public void RequestZoom(EntityUid uid, Vector2 zoom, bool ignoreLimit, bool scalePvs, ContentEyeComponent? content = null)
     {
         if (!Resolve(uid, ref content, false))

@@ -1,4 +1,5 @@
 using Content.Shared.DoAfter;
+using Content.Shared.MagicMirror; // LuaM
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Reflection;
@@ -111,6 +112,38 @@ namespace Content.IntegrationTests.Tests.DoAfter
 
             await pair.CleanReturnAsync();
         }
+
+        // LuaM-start
+        [Test]
+        public async Task MirrorOnlyKeepsPendingChanges()
+        {
+            await using var pair = await PoolManager.GetServerClient();
+            var map = await pair.CreateTestMap();
+            var server = pair.Server;
+            await server.WaitAssertion(() =>
+            {
+                var entities = server.EntMan;
+                var user = entities.SpawnEntity("MobHuman", map.MapCoords);
+                var scissors = entities.SpawnEntity("BarberScissors", map.MapCoords);
+                var mirror = entities.GetComponent<MagicMirrorComponent>(scissors);
+                mirror.Target = user;
+                void Change() => entities.EventBus.RaiseLocalEvent(scissors,
+                    (object) new MagicMirrorChangeColorMessage(MagicMirrorCategory.Hair, new(), 0)
+                    { Actor = user, UiKey = MagicMirrorUiKey.Key });
+
+                Change();
+                var pending = mirror.DoAfter;
+                Assert.That(pending, Is.Not.Null);
+                mirror.ChangeSlotTime = TimeSpan.Zero;
+                Change();
+                Assert.That(server.System<SharedDoAfterSystem>().GetStatus(pending), Is.EqualTo(DoAfterStatus.Cancelled));
+                Assert.That(mirror.DoAfter, Is.Null);
+                Change();
+                Assert.That(mirror.DoAfter, Is.Null);
+            });
+            await pair.CleanReturnAsync();
+        }
+        // LuaM-end
 
         [Test]
         public async Task TestCancelled()

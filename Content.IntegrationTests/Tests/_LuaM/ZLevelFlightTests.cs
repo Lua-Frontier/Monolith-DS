@@ -12,10 +12,19 @@ using Content.Server._CE.ZLevels.Flight;
 using Content.Server.Movement.Systems;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Flight.Components;
+// LuaM-start
+using Content.Server._WG.Planets.Jetpack;
+using Content.Shared._Goobstation.Clothing.Systems;
+using Content.Shared.Containers.ItemSlots;
+using Content.Shared.Inventory;
+using Content.Shared.Wires;
+// LuaM-end
 using Content.Shared._WG.Planets;
 using Content.Shared._WG.Planets.Jetpack;
 using Content.Shared.Actions;
+using Content.Shared.Atmos.Components; // LuaM
 using Content.Shared.CCVar;
+using Content.Shared.Gravity; // LuaM
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Input;
 using Content.Shared.Movement.Components;
@@ -129,6 +138,101 @@ public sealed class ZLevelFlightTests
         await pair.CleanReturnAsync();
     }
 
+    // LuaM-start
+    [Test]
+    public async Task GasJetpackUsesBaseRateInSpaceAndSuspendsOnDeck()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var map = await pair.CreateTestMap();
+        var deck = new EntityCoordinates(map.Grid, 0.5f, 0.5f);
+        var space = new EntityCoordinates(map.MapUid, 3.5f, 0.5f);
+        await server.WaitPost(() =>
+        {
+            var gravity = entities.EnsureComponent<GravityComponent>(map.Grid);
+            gravity.Enabled = gravity.Inherent = true;
+            entities.Dirty(map.Grid, gravity);
+        });
+
+        var player = await AttachViewer(pair, map.Grid, deck.Position);
+        var pack = EntityUid.Invalid;
+        var initial = 0f;
+        float Fuel() => entities.GetComponent<GasTankComponent>(pack).Air.TotalMoles;
+        await server.WaitAssertion(() =>
+        {
+            pack = entities.SpawnEntity("JetpackMiniFilled", deck);
+            Assert.That(server.System<SharedHandsSystem>().TryPickupAnyHand(player, pack), Is.True);
+            initial = Fuel();
+            var jetpack = entities.GetComponent<JetpackComponent>(pack);
+            server.System<JetpackSystem>().SetEnabled(pack, jetpack, true, player);
+            Assert.That(jetpack.JetpackUser, Is.EqualTo(player));
+            Assert.That(entities.HasComponent<JetpackUserComponent>(player), Is.False);
+        });
+
+        await pair.RunTicksSync(10);
+        // Cross both edges locally without waiting for a server snapshot.
+        var netPlayer = entities.GetNetEntity(player);
+        var netMap = entities.GetNetEntity(map.MapUid);
+        var netGrid = entities.GetNetEntity(map.Grid);
+        await pair.Client.WaitAssertion(() =>
+        {
+            var client = pair.Client;
+            var local = client.EntMan.GetEntity(netPlayer);
+            var mover = client.System<SharedTransformSystem>();
+            var jets = client.System<Content.Client.Movement.Systems.JetpackSystem>();
+            var gravity = client.System<SharedGravitySystem>();
+            var body = client.EntMan.GetComponent<PhysicsComponent>(local);
+            var outside = new EntityCoordinates(client.EntMan.GetEntity(netMap), space.Position);
+            mover.SetCoordinates(local, outside);
+            jets.Update(0f);
+            Assert.That(client.EntMan.HasComponent<JetpackUserComponent>(local), Is.True);
+            Assert.That(body.BodyStatus, Is.EqualTo(BodyStatus.InAir));
+            Assert.That(gravity.IsWeightless(local), Is.True);
+
+            mover.SetCoordinates(local, new EntityCoordinates(client.EntMan.GetEntity(netGrid), deck.Position));
+            jets.Update(0f);
+            Assert.That(client.EntMan.HasComponent<JetpackUserComponent>(local), Is.False);
+            Assert.That(body.BodyStatus, Is.EqualTo(BodyStatus.OnGround));
+            Assert.That(gravity.IsWeightless(local), Is.False);
+        });
+
+        var transforms = server.System<SharedTransformSystem>();
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Fuel(), Is.EqualTo(initial));
+            transforms.SetCoordinates(player, space);
+            // Simulate a stale climb flag from a previous Z-level map.
+            entities.GetComponent<JetpackComponent>(pack).IsZMoving = true;
+        });
+        await pair.RunTicksSync(2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.HasComponent<JetpackUserComponent>(player), Is.True);
+            Assert.That(initial - Fuel(), Is.EqualTo(0.00085f).Within(0.000001f));
+            transforms.SetCoordinates(player, deck);
+        });
+        await pair.RunTicksSync(2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.HasComponent<JetpackUserComponent>(player), Is.False);
+            Assert.That(entities.GetComponent<JetpackComponent>(pack).JetpackUser, Is.EqualTo(player));
+            Assert.That(initial - Fuel(), Is.EqualTo(0.00085f).Within(0.000001f));
+        });
+        await server.WaitPost(() => transforms.SetCoordinates(player, space));
+        await pair.RunTicksSync(2);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(entities.HasComponent<JetpackUserComponent>(player), Is.True);
+            Assert.That(initial - Fuel(), Is.EqualTo(0.00085f).Within(0.000001f), "One paid interval across a short landing.");
+        });
+        await pair.RunTicksSync(pair.SecondsToTicks(0.3f));
+        await server.WaitAssertion(() =>
+            Assert.That(initial - Fuel(), Is.EqualTo(0.0017f).Within(0.000001f), "Regular consumption must resume."));
+        await pair.CleanReturnAsync();
+    }
+    // LuaM-end
+
     [Test]
     public async Task AtmosphericJetpackWakesFromIdleAndBurnsFuelOnlyOnce()
     {
@@ -232,6 +336,75 @@ public sealed class ZLevelFlightTests
             Assert.That(server.EntMan.GetComponent<JetpackUserComponent>(player).AscendHeld, Is.False));
         await pair.CleanReturnAsync();
     }
+
+    // LuaM-start
+    [Test]
+    public async Task ModsuitAtmosphericJetpackKeepsModuleFuel()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var player = await SetUpFlyer(pair, ViewerProto);
+        EntityUid core = default;
+        EntityUid module = default;
+        void Seal(bool sealedSuit)
+        {
+            var ev = new ClothingControlSealCompleteEvent(sealedSuit);
+            entities.EventBus.RaiseLocalEvent(core, ref ev);
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            var coords = entities.GetComponent<TransformComponent>(player).Coordinates;
+            core = entities.SpawnEntity("ClothingModsuitStandartPowerCell", coords);
+            module = entities.SpawnEntity("ModsuitModuleJetpackAtmospheric", coords);
+            var panel = entities.GetComponent<WiresPanelComponent>(core);
+            var wires = server.System<SharedWiresSystem>();
+            Assert.That(wires.TogglePanel(core, panel, true), Is.True);
+            Assert.That(server.System<ItemSlotsSystem>().TryInsert(core, "mod_jet", module, player), Is.True);
+            Assert.That(wires.TogglePanel(core, panel, false), Is.True);
+            Assert.That(server.System<InventorySystem>().TryEquip(player, core, "back"), Is.True);
+            Seal(true);
+            var action = entities.GetComponent<JetpackComponent>(core).ToggleActionEntity!.Value;
+            Assert.That(entities.GetComponent<MetaDataComponent>(action).EntityPrototype?.ID,
+                Is.EqualTo("WGActionToggleJetpackAtmospheric"));
+        });
+
+        await pair.RunTicksSync(10);
+        var netCore = entities.GetNetEntity(core);
+        await pair.Client.WaitAssertion(() =>
+        {
+            var client = pair.Client;
+            var suit = client.EntMan.GetEntity(netCore);
+            var pack = client.EntMan.GetComponent<WGAtmosphericJetpackComponent>(suit);
+            Assert.That(client.System<WGAtmosphericJetpackSystem>().GetFuel((suit, pack)).Float(), Is.EqualTo(100f));
+            Assert.That(client.EntMan.GetComponent<JetpackComponent>(suit).FlightMaxSpeed, Is.EqualTo(0.5f));
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            var tank = entities.GetComponent<WGAtmosphericJetpackComponent>(module);
+            var fuel = server.System<WGAtmosphericJetpackSystem>();
+            var burn = server.System<WGAtmosphericJetpackFuelSystem>();
+            var jetpacks = server.System<JetpackSystem>();
+            jetpacks.SetEnabled(core, entities.GetComponent<JetpackComponent>(core), true, player);
+            burn.Update(0.125f);
+            Assert.That(tank.Burned, Is.EqualTo(0.125f));
+            Seal(false);
+            Assert.That(entities.HasComponent<JetpackUserComponent>(player), Is.False);
+            Assert.That(entities.HasComponent<JetpackComponent>(core), Is.False);
+            Assert.That(entities.HasComponent<WGAtmosphericJetpackComponent>(core), Is.False);
+            Seal(true);
+            jetpacks.SetEnabled(core, entities.GetComponent<JetpackComponent>(core), true, player);
+            burn.Update(0.125f);
+            Assert.That(tank.Burned, Is.Zero);
+            Assert.That(fuel.GetFuel((module, tank)).Float(), Is.EqualTo(99.75f));
+            Seal(false);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+    // LuaM-end
 
     [Test]
     public async Task SwitchingBetweenWingsAndJetpackKeepsOnlyOnePoweredPack()

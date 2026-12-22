@@ -4,6 +4,7 @@ using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Shared._LuaM.Vehicles;
 using Content.Shared._LuaM.Vehicles.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared._Mono.PersonalShield; // LuaM
 using Content.Shared.Damage;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
@@ -143,15 +144,18 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
                      seats.Gunner == _player.LocalEntity &&
                      _entMan.TryGetComponent<VehicleTurretComponent>(vehicle, out var turret) && turret.Manned; // LuaM
 
+        // LuaM-start
+        // Панели появляются и без смены машины при пересадке и выборе башни.
+        if (driver)
+            UpdateDriver(vehicle, snap || !_panel.Visible, args.DeltaSeconds);
+
+        if (gunner)
+            UpdateGunner(vehicle, snap || !_gunnerPanel.Visible);
+
         _panel.Visible = driver;
         _gunnerPanel.Visible = gunner;
         SetStacked(driver && gunner);
-
-        if (driver)
-            UpdateDriver(vehicle, snap, args.DeltaSeconds);
-
-        if (gunner)
-            UpdateGunner(vehicle, snap);
+        // LuaM-end
     }
 
     private void UpdateDriver(EntityUid vehicle, bool snap, float dt)
@@ -159,9 +163,16 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
         var panel = _panel!;
         var mover = _entMan.GetComponent<GridVehicleMoverComponent>(vehicle);
         var now = _timing.CurTime;
-        var speed = MathF.Abs(mover.CurrentSpeed);
+        // LuaM-start
+        var forwardSpeed = mover.CurrentSpeed;
+        var speed = MathF.Abs(forwardSpeed);
         if (mover.Floating && _entMan.TryGetComponent<PhysicsComponent>(vehicle, out var body))
+        {
+            var forward = _entMan.System<SharedTransformSystem>().GetWorldRotation(vehicle).ToWorldVec();
+            forwardSpeed = Vector2.Dot(body.LinearVelocity, forward);
             speed = body.LinearVelocity.Length();
+        }
+        // LuaM-end
 
         var engineOn = false;
         var starting = false;
@@ -173,10 +184,11 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
 
         var load = mover.EngineLoad; // LuaM
         // LuaM-start
-        panel.Boost = engineOn && !starting && _entMan.TryGetComponent<VehicleOverchargeComponent>(vehicle, out var boost) &&
-                      now < boost.ActiveUntil;
+        var boostRpm = engineOn && !starting && _entMan.TryGetComponent<VehicleOverchargeComponent>(vehicle, out var boost)
+            ? VehicleEngineSoundSystem.BoostRpm(boost, now) : 0f;
+        panel.Boost = boostRpm > 0f;
         var tach = !engineOn ? 0f : starting ? 2.5f + MathF.Sin((float) now.TotalSeconds * 18f) * 0.6f
-            : panel.Boost ? VehicleDashboard.TachScaleMax : 0.9f + load * 5.2f;
+            : panel.Boost ? VehicleDashboard.TachScaleMax * boostRpm : 0.9f + load * 5.2f;
         // LuaM-end
 
         // -- Тяга турбин: на газу почти полная, накатом держит только парение
@@ -211,14 +223,29 @@ public sealed partial class VehicleDashboardUIController : UIController, IOnStat
             panel.SpeedLimit = mover.SpeedLimit;
         panel.Fuel += (fuel - panel.Fuel) * k;
         panel.Hull = GetHull(vehicle);
+        // LuaM-start
+        if (_entMan.TryGetComponent<PersonalShieldComponent>(vehicle, out var shield) &&
+            shield.VehicleMounted && shield.Shield.MaxCharge > 0f)
+        {
+            panel.ShieldCharge = Math.Clamp(shield.Runtime.Charge, 0f, shield.Shield.MaxCharge);
+            panel.ShieldCapacity = shield.Shield.MaxCharge;
+            panel.ShieldUp = shield.IsUp;
+        }
+        else
+            panel.ShieldCapacity = 0f;
+        // LuaM-end
         panel.EngineOn = engineOn;
         panel.EngineStarting = starting;
         panel.HasFuel = hasFuel;
         panel.Handbrake = mover.Handbrake;
         panel.Lights = _entMan.TryGetComponent<VehicleSpotlightComponent>(vehicle, out var light) && light.Enabled;
         panel.Locked = GetLocked(vehicle);
-        panel.Gear = mover.CurrentSpeed < -0.05f ? "R" : speed > 0.05f ? "D" : "N";
-        panel.MaxSpeed = (mover.Floating && hoverComp != null ? hoverComp.MaxSpeed : mover.MaxSpeed) * KmhPerTile; // LuaM
+        // LuaM-start
+        panel.Gear = forwardSpeed < -0.05f ? "R" : forwardSpeed > 0.05f ? "D" : "N";
+        panel.MaxSpeed = (hoverComp != null
+            ? _entMan.System<HoverVehicleSystem>().GetMaxSpeed(vehicle, hoverComp, mover)
+            : mover.MaxSpeed) * KmhPerTile;
+        // LuaM-end
         if (snap)
             panel.Title = _entMan.GetComponent<MetaDataComponent>(vehicle).EntityName;
     }

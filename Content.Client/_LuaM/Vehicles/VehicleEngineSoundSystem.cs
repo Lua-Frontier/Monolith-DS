@@ -39,10 +39,27 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
         public readonly float[] SilentTime = new float[4]; // LuaM
         public EntityUid? Skid;
         public float Rpm;
-        public float Boost; // LuaM
+        // LuaM-start
+        public float Boost;
+        public float BoostRpm;
+        // LuaM-end
         public float OffTime;
         public bool Seen;
     }
+
+    // LuaM-start
+    // Отсечка привязана к началу форсажа. Звук и стрелка используют одну фазу.
+    internal static float BoostRpm(VehicleOverchargeComponent? boost, TimeSpan now)
+    {
+        if (boost == null || now >= boost.ActiveUntil)
+            return 0f;
+
+        var elapsed = (float) (boost.Duration - (boost.ActiveUntil - now)).TotalSeconds;
+        var phase = MathF.Max(0f, elapsed - 0.18f) % 0.24f;
+        var cut = phase < 0.055f ? phase / 0.055f : MathF.Max(0f, (0.20f - phase) / 0.145f);
+        return 1f - 0.06f * cut;
+    }
+    // LuaM-end
 
     // LuaM: на удалении машины во время ApplyState Stop пропускается. Петли убирает _stale в кадре.
     public override void FrameUpdate(float frameTime)
@@ -107,7 +124,10 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
             audio.Rpm += (target - audio.Rpm) * Math.Clamp(frameTime * RpmSmoothing, 0f, 1f);
 
             // LuaM-start
-            var boosted = running && TryComp<VehicleOverchargeComponent>(uid, out var boost) && now < boost.ActiveUntil;
+            var rpm = running ? BoostRpm(CompOrNull<VehicleOverchargeComponent>(uid), now) : 0f;
+            var boosted = rpm > 0f;
+            if (boosted)
+                audio.BoostRpm = rpm;
             audio.Boost = Math.Clamp(audio.Boost + frameTime * (boosted ? 6f : -4f), 0f, 1f);
             UpdateLayer(uid, engine, audio, 0, engine.IdleSound, gain, frameTime);
             UpdateLayer(uid, engine, audio, 1, engine.SlowSound, gain, frameTime);
@@ -188,7 +208,7 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
         // LuaM-start
         var rpm = MathHelper.Lerp(audio.Rpm, 1f, audio.Boost);
         var pitch = engine.BasePitch * (1f + (rpm - Centers[index]) * engine.PitchRange * 2f);
-        pitch = Math.Clamp(pitch * MathHelper.Lerp(1f, BoostPitch, audio.Boost), 0.7f, 1.5f);
+        pitch = Math.Clamp(pitch * MathHelper.Lerp(1f, BoostPitch * audio.BoostRpm, audio.Boost), 0.7f, 1.5f);
         // LuaM-end
         if (MathHelper.CloseTo(audio.Pitches[index], pitch, 0.002f))
             return;
