@@ -5,3 +5,4 @@ ui-options-medical-hud-capsules = Капсулы
 ui-options-medical-hud-edge = Грань
 ui-options-medical-hud-sections = Секции
 ui-options-medical-hud-reticle = Прицел
+ui-options-medical-hud-hearts = Сердца

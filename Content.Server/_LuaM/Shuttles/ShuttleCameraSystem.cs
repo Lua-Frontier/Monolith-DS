@@ -8,6 +8,7 @@ using Content.Server.Shuttles.Events;
 using Content.Shared._LuaM.Shuttles;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Movement.Systems;
+using Content.Shared.Movement.Components; // LuaM
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
@@ -40,9 +41,14 @@ public sealed partial class ShuttleCameraSystem : EntitySystem
         return TryComp<TransformComponent>(request.Console, out var source) ? source.GridUid : null;
     }
 
+    // LuaM-start
+    public bool SupportsCameras(EntityUid vessel)
+        => !HasComp<MapComponent>(vessel) && !HasComp<Content.Server._NF.Shuttles.Components.ForceAnchorComponent>(vessel);
+    // LuaM-end
+
     private bool CanUse(EntityUid vessel, MapGridComponent grid, ShuttleCameraView mode)
     {
-        return !HasComp<MapComponent>(vessel) && grid.LocalAABB.Width > 0 && grid.LocalAABB.Height > 0 &&
+        return SupportsCameras(vessel) && grid.LocalAABB.Width > 0 && grid.LocalAABB.Height > 0 && // LuaM
                (mode != ShuttleCameraView.External || !HasComp<MapGridComponent>(Transform(vessel).MapUid));
     }
 
@@ -90,8 +96,25 @@ public sealed partial class ShuttleCameraSystem : EntitySystem
 
         feed.Vessel = vessel;
         feed.View = mode;
+        UpdateZoomLimit(user, feed, grid); // LuaM
         Dirty(user, feed);
     }
+
+    // LuaM-start
+    private void UpdateZoomLimit(EntityUid user, ShuttleCameraComponent feed, MapGridComponent grid)
+    {
+        var limit = feed.View == ShuttleCameraView.External
+            ? ShuttleCameraComponent.ExternalZoomLimit(grid.LocalAABB)
+            : ShuttleCameraComponent.MaxZoom;
+        if (feed.ZoomLimit == limit)
+            return;
+
+        feed.ZoomLimit = limit;
+        Dirty(user, feed);
+        if (TryComp<ContentEyeComponent>(user, out var eye))
+            _zoom.SetZoom(user, eye.TargetZoom, eye: eye);
+    }
+    // LuaM-end
 
     // Only active feeds need work. Bounds are already maintained by the grid.
     public override void Update(float frameTime)
@@ -113,6 +136,7 @@ public sealed partial class ShuttleCameraSystem : EntitySystem
                 continue;
             }
 
+            UpdateZoomLimit(user, feed, grid); // LuaM
             var point = ShuttleCameraComponent.Position(grid.LocalAABB, feed.View, grid.TileSize);
             if (pose.LocalPosition != point)
                 _transforms.SetLocalPosition(anchor, point);
@@ -126,6 +150,15 @@ public sealed partial class ShuttleCameraSystem : EntitySystem
     {
         if (pilot.Comp.Camera is not { } marker)
             return;
+
+        // LuaM-start
+        if (pilot.Comp.ZoomLimit > ShuttleCameraComponent.MaxZoom && !TerminatingOrDeleted(pilot.Owner) &&
+            TryComp<ContentEyeComponent>(pilot.Owner, out var contentEye))
+        {
+            pilot.Comp.ZoomLimit = ShuttleCameraComponent.MaxZoom;
+            _zoom.SetZoom(pilot.Owner, contentEye.TargetZoom, eye: contentEye);
+        }
+        // LuaM-end
 
         if (TryComp<EyeComponent>(pilot.Owner, out var eye) && eye.Target == marker)
         {

@@ -451,7 +451,14 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
         if (_ui.HasUi(consoleUid, ShuttleConsoleUiKey.Key))
         {
-            _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, WithFireControl(consoleUid, new ShuttleBoundUserInterfaceState(navState, mapState, dockState))); // Lua: fire control
+            // LuaM-start
+            var state = new ShuttleBoundUserInterfaceState(navState, mapState, dockState)
+            {
+                CamerasAvailable = shuttleGridUid is { } vessel &&
+                    EntityManager.System<Content.Server._LuaM.Shuttles.ShuttleCameraSystem>().SupportsCameras(vessel),
+            };
+            _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, WithFireControl(consoleUid, state));
+            // LuaM-end
         }
     }
 

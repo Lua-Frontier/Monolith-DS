@@ -93,6 +93,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         UseDeadSpaceMenuStyle(); // LuaM
         Content.Client.Stylesheets.ConsoleStyles.Caps(this); // LuaM
         InitializeCameras(); // LuaM
+        CameraBar.Visible = false; // LuaM
         InitializeSector(); // LuaM
         InitializeGunnery(); // Lua
 
@@ -235,6 +236,11 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
     public void UpdateState(EntityUid owner, ShuttleBoundUserInterfaceState cState)
     {
         var coordinates = _entManager.GetCoordinates(cState.NavState.Coordinates);
+        // LuaM-start
+        if (!cState.CamerasAvailable && !Contents.Visible)
+            SetCompact(false);
+        CameraBar.Visible = cState.CamerasAvailable;
+        // LuaM-end
         NavContainer.SetShuttle(coordinates?.EntityId);
         NavContainer.SetConsole(owner);
         MapContainer.SetShuttle(coordinates?.EntityId);

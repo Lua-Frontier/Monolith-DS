@@ -25,6 +25,7 @@ internal enum MedicalHudStyle
     Edge = 3,
     Sections = 4,
     Reticle = 5,
+    Hearts = 6,
 }
 // LuaM-end
 
@@ -81,6 +82,7 @@ public sealed class EntityHealthBarOverlay : Overlay
             Skin("edge",     "#76D1DC", -11, 17, 13, 2, true),
             Skin("sections", "#67DB82",  -4, 12, 13, 3, true),
             Skin("reticle",  "#97BFF0", -10, 20, 15, 4, true),
+            Skin("hearts",   "#FF719C", -12, 20, 14, 4),
         ];
         _criticalMarker = Load("critical");
         // LuaM-end
@@ -205,6 +207,9 @@ public sealed class EntityHealthBarOverlay : Overlay
                 // Five cells with 3, 3, 4, 3 and 3 lit columns.
                 var gaps = length switch { <= 3 => 0, <= 6 => 1, <= 10 => 2, <= 13 => 3, _ => 4 };
                 DrawStrip(skin.Left, length + gaps);
+                break;
+            case MedicalHudStyle.Hearts:
+                DrawStrip(skin.Left, length + (length - 1) / 5, -2, 5);
                 break;
             case MedicalHudStyle.Sections:
                 DrawStrip(skin.Left, length + (length - 1) / 3);

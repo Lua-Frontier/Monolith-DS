@@ -30,6 +30,13 @@ public sealed class ShuttleCameraSetMessage(ShuttleCameraView selected) : BoundU
 public sealed partial class ShuttleCameraComponent : Component
 {
     public const float MaxZoom = 4f;
+
+    // LuaM-start
+    [AutoNetworkedField] public float ZoomLimit = MaxZoom;
+
+    public static float ExternalZoomLimit(Box2 bounds)
+        => Math.Clamp(MathF.Ceiling(MathF.Max(bounds.Width, bounds.Height) / 12f), MaxZoom, 8f);
+    // LuaM-end
     public override bool SendOnlyToOwner => true;
 
     [AutoNetworkedField] public EntityUid? Camera;

@@ -74,10 +74,15 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
     // LuaM-start: use the same temporary limit for the wheel, keybinds and equipment updates.
     private bool IsPiloting(EntityUid uid) => TryComp<PilotComponent>(uid, out var pilot) && pilot.Console != null;
 
-    private static Vector2 Clamp(Vector2 zoom, ContentEyeComponent component, bool piloting)
+    private float PilotZoomLimit(EntityUid uid)
+        => TryComp<ShuttleCameraComponent>(uid, out var feed) && feed.View == ShuttleCameraView.External
+            ? feed.ZoomLimit
+            : ShuttleCameraComponent.MaxZoom;
+
+    private Vector2 Clamp(EntityUid uid, Vector2 zoom, ContentEyeComponent component, bool piloting)
     {
         var max = piloting
-            ? Vector2.Max(component.MaxZoom, new Vector2(ShuttleCameraComponent.MaxZoom))
+            ? Vector2.Max(component.MaxZoom, new Vector2(PilotZoomLimit(uid)))
             : component.MaxZoom;
         return Vector2.Clamp(zoom, MinZoom, max);
     }
@@ -96,7 +101,7 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
             return;
 
         var piloting = IsPiloting(uid);
-        eye.TargetZoom = ignoreLimits ? zoom : Clamp(zoom, eye, piloting);
+        eye.TargetZoom = ignoreLimits ? zoom : Clamp(uid, zoom, eye, piloting);
         if (piloting)
             UpdatePvsScale(uid, eye);
         // LuaM-end
@@ -161,7 +166,7 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
         component.MaxZoom = value;
         // LuaM-start
         var piloting = IsPiloting(uid);
-        component.TargetZoom = Clamp(component.TargetZoom, component, piloting);
+        component.TargetZoom = Clamp(uid, component.TargetZoom, component, piloting);
         if (piloting)
             UpdatePvsScale(uid, component);
         // LuaM-end
@@ -194,7 +199,7 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
         var scale = 1 + ev.Scale + evRelayed.Scale;
         if (IsPiloting(uid))
         {
-            var distance = Math.Clamp(Math.Max(contentEye.TargetZoom.X, contentEye.TargetZoom.Y), 1f, ShuttleCameraComponent.MaxZoom);
+            var distance = Math.Clamp(Math.Max(contentEye.TargetZoom.X, contentEye.TargetZoom.Y), 1f, PilotZoomLimit(uid));
             if (TryComp<ShuttleCameraComponent>(uid, out var feed) &&
                 feed.Camera is { } camera && eye.Target == camera && !TerminatingOrDeleted(camera))
                 _eye.SetPvsScale(camera, distance);
