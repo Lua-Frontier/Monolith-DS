@@ -298,11 +298,16 @@
             sprite: _LuaM/Mobs/Species/Avali/displacement.rsi
             state: belt
   - type: Hands
-    handDisplacement:
+    leftHandDisplacement:
       sizeMaps:
         32:
-          sprite: _LuaM/Mobs/Species/Avali/displacement.rsi
-          state: inHand
+          sprite: _LuaM/Mobs/Species/inhand_displacement.rsi
+          state: avali-left
+    rightHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _LuaM/Mobs/Species/inhand_displacement.rsi
+          state: avali-right
 
 - type: entity
   parent: BaseSpeciesDummy
