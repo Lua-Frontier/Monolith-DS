@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using System.Net; // LuaM
 using Content.Server.Administration;
 using Content.Server.GameTicking.Presets;
 using Content.Shared.Administration;
@@ -38,10 +39,30 @@ namespace Content.Server.GameTicking.Commands
                 return;
             }
 
+            // LuaM-start
+            if (!CanForce(shell, type))
+            {
+                shell.WriteError($"Preset {type.ID} is unavailable for {Command}.");
+                return;
+            }
+            // LuaM-end
+
             ticker.SetGamePreset(type, true);
             shell.WriteLine($"Forced the game to start with preset {name}.");
             ticker.UpdateInfoText();
         }
+
+        // LuaM-start
+        private static bool CanForce(IConsoleShell shell, GamePresetPrototype preset)
+        {
+            if (preset.ShowInVote)
+                return true;
+
+            return preset.ID == "LuaMDevPlanets" &&
+                   (shell.IsLocal || shell.Player?.Channel.RemoteEndPoint.Address is { } address &&
+                       IPAddress.IsLoopback(address));
+        }
+        // LuaM-end
 
         public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
         {
@@ -49,6 +70,7 @@ namespace Content.Server.GameTicking.Commands
             {
                 var options = IoCManager.Resolve<IPrototypeManager>()
                     .EnumeratePrototypes<GamePresetPrototype>()
+                    .Where(p => CanForce(shell, p)) // LuaM
                     .OrderBy(p => p.ID)
                     .Select(p => p.ID);
 
