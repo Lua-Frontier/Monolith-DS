@@ -124,6 +124,14 @@
       - TauCetiBasic
       - NewKinPidgin        # Vox language from Floofstation
   - type: Wagging # goob
+  # LuaM-start
+  - type: Hands
+    handDisplacement:
+      sizeMaps:
+        32:
+          sprite: _LuaM/Mobs/Species/inhand_displacement.rsi
+          state: low
+  # LuaM-end
   - type: Inventory
     speciesId: vox
     displacements:

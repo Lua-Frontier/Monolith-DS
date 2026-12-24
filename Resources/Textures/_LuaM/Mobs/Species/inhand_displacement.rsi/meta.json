@@ -1,0 +1,26 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Made for Monolith-DS. Moves held items to the hands of the species without bending them.",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "load": {
+        "srgb": false
+    },
+    "states": [
+        {
+            "name": "low",
+            "directions": 4
+        },
+        {
+            "name": "avali-left",
+            "directions": 4
+        },
+        {
+            "name": "avali-right",
+            "directions": 4
+        }
+    ]
+}
