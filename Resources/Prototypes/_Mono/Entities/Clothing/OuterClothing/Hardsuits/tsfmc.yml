@@ -221,7 +221,7 @@
       maxCharge: 500 # LuaM: 400 > 500
       regenRate: 5
       spinupTime: 2.5
-      breakCooldown: 20
+      breakCooldown: 10 # LuaM: 20 > 10
       powerDraw: 0.5
       blockModifier:
         coefficients:
