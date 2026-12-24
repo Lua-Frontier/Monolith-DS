@@ -190,6 +190,14 @@ public sealed class ZLevelFlightTests
             Assert.That(body.BodyStatus, Is.EqualTo(BodyStatus.InAir));
             Assert.That(gravity.IsWeightless(local), Is.True);
 
+            // Equipment can arrive before the jetpack reference during state application.
+            var user = client.EntMan.GetComponent<JetpackUserComponent>(local);
+            var activePack = user.Jetpack;
+            user.Jetpack = EntityUid.Invalid;
+            var toggle = new Content.Shared.Clothing.MagbootsToggledEvent(activePack, true);
+            client.EntMan.EventBus.RaiseLocalEvent(local, ref toggle);
+            user.Jetpack = activePack;
+
             mover.SetCoordinates(local, new EntityCoordinates(client.EntMan.GetEntity(netGrid), deck.Position));
             jets.Update(0f);
             Assert.That(client.EntMan.HasComponent<JetpackUserComponent>(local), Is.False);
