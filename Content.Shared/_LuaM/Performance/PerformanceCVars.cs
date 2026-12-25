@@ -53,6 +53,26 @@ public sealed class PerformanceCVars
     public static readonly CVarDef<float> ImpactThrowMax =
         CVarDef.Create("luam.impact_throw_max", 12f, CVar.SERVERONLY);
 
+    /// <summary>Fraction of a grid impact that passes each surviving wall between it and its target. One disables cover.</summary>
+    public static readonly CVarDef<float> ImpactWallShare =
+        CVarDef.Create("luam.impact.wall_share", 0.03f, CVar.SERVERONLY);
+
+    /// <summary>Seconds in which further contacts of two grids at the same spot only slow them down. After that they are freed if stuck. Zero disables both and extra hits.</summary>
+    public static readonly CVarDef<float> ImpactRepeatDelay =
+        CVarDef.Create("luam.impact.repeat_delay", 0.5f, CVar.SERVERONLY);
+
+    /// <summary>Whether impacts break floors layer by layer instead of straight into space.</summary>
+    public static readonly CVarDef<bool> ImpactTileLayers =
+        CVarDef.Create("luam.impact.tile_layers", true, CVar.SERVERONLY);
+
+    /// <summary>Every this many m/s of impact speed add one more hit. They land wherever else the grids touch, what is left goes deeper through the breaches. Zero disables extra hits.</summary>
+    public static readonly CVarDef<float> ImpactSpeedPerHit =
+        CVarDef.Create("luam.impact.speed_per_hit", 50f, CVar.SERVERONLY);
+
+    /// <summary>Least time in seconds between the hits of one impact.</summary>
+    public static readonly CVarDef<float> ImpactHitDelay =
+        CVarDef.Create("luam.impact.hit_delay", 0.1f, CVar.SERVERONLY);
+
     public static readonly CVarDef<bool> RepairDataToolOnly =
         CVarDef.Create("luam.net.repair_data_tool_only", true, CVar.SERVERONLY);
 
