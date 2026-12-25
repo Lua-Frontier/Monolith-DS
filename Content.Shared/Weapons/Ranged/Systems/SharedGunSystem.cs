@@ -299,6 +299,16 @@ public abstract partial class SharedGunSystem : EntitySystem
             return true;
         }
 
+        // LuaM-start: use the installed module at the same priority as a glove gun.
+        if (TryComp<Content.Shared._LuaM.Clothing.ModsuitModules.ModsuitSocketsComponent>(gloves, out var mount) &&
+            mount.ActiveGun is { } module && TryComp<GunComponent>(module, out var moduleGun))
+        {
+            gunEntity = module;
+            gunComp = moduleGun;
+            return true;
+        }
+        // LuaM-end
+
         // Last resort is check if the entity itself is a gun.
         if (TryComp(entity, out gun))
         {
@@ -330,7 +340,7 @@ public abstract partial class SharedGunSystem : EntitySystem
     // LuaM-end
 
     // LuaM-start
-    private void SetBurstState(EntityUid uid, GunComponent gun, bool activated, int shots)
+    protected void SetBurstState(EntityUid uid, GunComponent gun, bool activated, int shots)
     {
         if (gun.BurstActivated != activated)
         {
@@ -343,6 +353,21 @@ public abstract partial class SharedGunSystem : EntitySystem
             gun.BurstShotsCount = shots;
             DirtyField(uid, gun, nameof(GunComponent.BurstShotsCount));
         }
+    }
+    // LuaM-end
+
+    // LuaM-start
+    // Потеря доступа к оружию прерывает и уже начатую очередь. Время следующего выстрела сохраняется.
+    public void InterruptShooting(EntityUid uid, GunComponent gun)
+    {
+        gun.ShootCoordinates = null;
+        gun.Target = null;
+        if (gun.ShotCounter == 0 && !gun.BurstActivated && gun.BurstShotsCount == 0)
+            return;
+
+        gun.ShotCounter = 0;
+        DirtyField(uid, gun, nameof(GunComponent.ShotCounter));
+        SetBurstState(uid, gun, false, 0);
     }
     // LuaM-end
 
@@ -423,6 +448,17 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         if (toCoordinates == null)
             return;
+
+        // LuaM-start: coordinates and a burst lock can independently outlive a floor change.
+        // Validate both before advancing the cooldown or taking ammunition.
+        var shotMap = Transform(user).MapID;
+        if (shotMap == MapId.Nullspace || TransformSystem.GetMapId(toCoordinates.Value) != shotMap ||
+            gun.Target is { } aimed && (!TryComp(aimed, out TransformComponent? aimedXform) || aimedXform.MapID != shotMap))
+        {
+            InterruptShooting(gunUid, gun);
+            return;
+        }
+        // LuaM-end
 
         var curTime = Timing.CurTime;
 
@@ -625,7 +661,10 @@ public abstract partial class SharedGunSystem : EntitySystem
         var physics = _physQuery.CompOrNull(uid) ?? EnsureComp<PhysicsComponent>(uid);
         Physics.SetBodyStatus(uid, physics, BodyStatus.InAir);
 
-        var targetVelocity = gunVelocity + direction.Normalized() * speed;
+        // LuaM-start
+        var projectile = _projQuery.CompOrNull(uid) ?? EnsureComp<ProjectileComponent>(uid);
+        var targetVelocity = gunVelocity + direction.Normalized() * (speed * projectile.SpeedMultiplier);
+        // LuaM-end
         Physics.SetLinearVelocity(uid, targetVelocity, body: physics);
         // Mono
         if (offset != 0f)
@@ -636,7 +675,6 @@ public abstract partial class SharedGunSystem : EntitySystem
             TransformSystem.SetCoordinates(uid, bulletXform.Coordinates.Offset(offsetVec));
         }
 
-        var projectile = _projQuery.CompOrNull(uid) ?? EnsureComp<ProjectileComponent>(uid);
         Projectiles.SetShooter(uid, projectile, user ?? gunUid);
         projectile.Weapon = gunUid;
 

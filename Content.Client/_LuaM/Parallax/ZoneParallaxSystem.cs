@@ -103,7 +103,7 @@ public sealed partial class ZoneParallaxSystem : EntitySystem
             return;
         }
 
-        var local = Vector2.Transform(camera.Position, deck.InvLocalMatrix);
+        var local = Vector2.Transform(camera.Position + _eye.CurrentEye.Offset, deck.InvLocalMatrix);
         // При низком FPS за кадр может пройти несколько тиков обычного полёта.
         var travel = TryComp<PhysicsComponent>(grid, out var body)
             ? _physics.GetLinearVelocity(grid, local, body, deck).Length() *
@@ -115,13 +115,12 @@ public sealed partial class ZoneParallaxSystem : EntitySystem
     public Vector2 GetSkyOffset(in OverlayDrawArgs args)
         => args.Viewport.Eye == _eye.CurrentEye ? _transition.Offset : Vector2.Zero;
 
-    // Обе координаты сдвигаются одинаково, поэтому в шейдере вектор
-    // от глаза до пикселя для проверки видимости остаётся прежним.
-    public (Vector2 Min, Vector2 Center) GetSkyView(in OverlayDrawArgs args)
+    // Clyde строит карту видимости от глаз, а параллакс следует за центром кадра.
+    public (Vector2 Min, Vector2 Center, Vector2 FovOrigin) GetSkyView(in OverlayDrawArgs args)
     {
         var offset = GetSkyOffset(args);
-        var center = args.Viewport.Eye?.Position.Position ?? args.WorldAABB.Center;
-        return (args.WorldAABB.BottomLeft - offset, center - offset);
+        var eye = args.Viewport.Eye?.Position.Position ?? args.WorldAABB.Center;
+        return (args.WorldAABB.BottomLeft - offset, args.WorldAABB.Center - offset, eye - offset);
     }
     // LuaM-end
 

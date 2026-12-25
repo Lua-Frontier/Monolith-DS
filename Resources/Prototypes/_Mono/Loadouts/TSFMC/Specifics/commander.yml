@@ -8,7 +8,7 @@
   - TsfClothingNeckColonelCloak
   - TsfClothingNeckCaptainCloak
   - TsfClothingNeckCloak
-  - TsfmcClothingNeckWearableCameraTSF
+  # LuaM: camera moved to TsfmcBodycam
   fallbacks:
   - TsfmcClothingNeckIFFCyan
 
@@ -21,18 +21,18 @@
   - TsfClothingNeckCaptainCloak
   - TsfClothingNeckCloak
   - TsfClothingNeckCaptainFormal
-  - TsfmcClothingNeckWearableCameraTSF
+  # LuaM: camera moved to TsfmcBodycam
   fallbacks:
   - TsfmcClothingNeckIFFCyan
 
 - type: loadoutGroup
   id: TsfmcNeckFTL
   name: loadout-group-contractor-neck
-  minLimit: 1
+  minLimit: 0 # LuaM: allow the camera without a paid neck item
   loadouts:
   - TsfmcClothingNeckIFFCyan
   - TsfClothingNeckCloak
-  - TsfmcClothingNeckWearableCameraTSF
+  # LuaM: camera moved to TsfmcBodycam
   fallbacks:
   - TsfmcClothingNeckIFFCyan
 

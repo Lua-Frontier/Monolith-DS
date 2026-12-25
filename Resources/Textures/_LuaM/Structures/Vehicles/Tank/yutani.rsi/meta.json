@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Taken from CMSS13 https://github.com/cmss13-devs/cmss13/blob/master/icons/obj/vehicles/tank.dmi, tank_base, tank_turret_0 and wheels_0/1 by github noctyrnal. aev_base taken from CMSS13-PvE https://github.com/cmss13-devs/cmss13-pve/pull/256 by github AndroBetel. Tank pmc color scheme by lopz_174. Via Wolfgate wytank.rsi including ltb_cannon_0. M34A2 hover conversion, lamps and interior by c_quarian (discord). Cabin details adapted from Tank/interior.rsi (CMSS13 tank.dmi and general.dmi via Wolfgate, seats and console adapted from Humvee/interior.rsi by c_quarian, AI-assisted draft).",
+  "size": {
+    "x": 128,
+    "y": 128
+  },
+  "states": [
+    {
+      "name": "tank_base",
+      "directions": 4
+    },
+    {
+      "name": "tank_turret_0",
+      "directions": 4
+    },
+    {
+      "name": "damaged_frame",
+      "directions": 4
+    },
+    {
+      "name": "headlights",
+      "directions": 4
+    },
+    {
+      "name": "cannon",
+      "directions": 4
+    },
+    {
+      "name": "armor",
+      "directions": 4
+    },
+    {
+      "name": "interior",
+      "directions": 4
+    },
+    {
+      "name": "icon"
+    }
+  ]
+}

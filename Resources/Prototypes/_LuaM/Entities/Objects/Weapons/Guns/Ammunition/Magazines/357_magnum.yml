@@ -42,6 +42,15 @@
   components:
   - type: BallisticAmmoProvider
     proto: Cartridge357_magnumFMJ
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: smg
+      color: "#54ddff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
 
 - type: entity
   id: Magazine357_magnumSubMachineGunEmpty
@@ -61,8 +70,11 @@
     proto: Cartridge357_magnumPractice
   - type: Sprite
     layers:
-    - state: practice
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: smg
+      color: "#61edcf"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -75,8 +87,11 @@
     proto: Cartridge357_magnumUranium
   - type: Sprite
     layers:
-    - state: uranium
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: smg
+      color: "#8df34a"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -89,8 +104,11 @@
     proto: Cartridge357_magnumIncendiary
   - type: Sprite
     layers:
-    - state: red
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: smg
+      color: "#ff5348"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -103,8 +121,11 @@
     proto: Cartridge357_magnumRubber
   - type: Sprite
     layers:
-    - state: rubber
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: smg
+      color: "#719bff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -117,8 +138,11 @@
     proto: Cartridge357_magnumHP
   - type: Sprite
     layers:
-    - state: HP
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: smg
+      color: "#ffb43e"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -131,7 +155,10 @@
     proto: Cartridge357_magnumPlasteelAP
   - type: Sprite
     layers:
-    - state: plasteelAP
+    - state: base
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: smg
+      color: "#f3f6ff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]

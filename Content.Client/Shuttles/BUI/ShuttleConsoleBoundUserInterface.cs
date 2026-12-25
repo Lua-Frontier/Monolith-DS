@@ -26,6 +26,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         base.Open();
         _window = this.CreateWindow<ShuttleConsoleWindow>();
 
+        _window.CameraRequested += view => SendMessage(new Content.Shared._LuaM.Shuttles.ShuttleCameraSetMessage(view)); // LuaM
         _window.RequestFTL += OnFTLRequest;
         _window.RequestBeaconFTL += OnFTLBeaconRequest;
         _window.RequestAutopilot += OnAutopilotRequest; // Mono

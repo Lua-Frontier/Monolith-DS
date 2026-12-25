@@ -25,6 +25,7 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
     private static readonly float[] Centers = { 0f, 0.3f, 0.62f, 0.95f };
     private const float LayerWidth = 0.34f;
     private const float RpmSmoothing = 4f;
+    private const float BoostPitch = 1.12f; // LuaM
     private const float MinSkidSpeed = 1f;
 
     private readonly Dictionary<EntityUid, EngineAudio> _engines = new();
@@ -35,25 +36,32 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
         public readonly EntityUid?[] Layers = new EntityUid?[4];
         public readonly float[] Volumes = { float.NaN, float.NaN, float.NaN, float.NaN };
         public readonly float[] Pitches = { float.NaN, float.NaN, float.NaN, float.NaN };
+        public readonly float[] SilentTime = new float[4]; // LuaM
         public EntityUid? Skid;
         public float Rpm;
+        // LuaM-start
+        public float Boost;
+        public float BoostRpm;
+        // LuaM-end
         public float OffTime;
         public bool Seen;
     }
 
-    public override void Initialize()
+    // LuaM-start
+    // Отсечка привязана к началу форсажа. Звук и стрелка используют одну фазу.
+    internal static float BoostRpm(VehicleOverchargeComponent? boost, TimeSpan now)
     {
-        base.Initialize();
+        if (boost == null || now >= boost.ActiveUntil)
+            return 0f;
 
-        SubscribeLocalEvent<VehicleEngineComponent, ComponentShutdown>(OnShutdown);
+        var elapsed = (float) (boost.Duration - (boost.ActiveUntil - now)).TotalSeconds;
+        var phase = MathF.Max(0f, elapsed - 0.18f) % 0.24f;
+        var cut = phase < 0.055f ? phase / 0.055f : MathF.Max(0f, (0.20f - phase) / 0.145f);
+        return 1f - 0.06f * cut;
     }
+    // LuaM-end
 
-    private void OnShutdown(Entity<VehicleEngineComponent> ent, ref ComponentShutdown args)
-    {
-        if (_engines.Remove(ent, out var audio))
-            StopAll(audio);
-    }
-
+    // LuaM: на удалении машины во время ApplyState Stop пропускается. Петли убирает _stale в кадре.
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
@@ -115,10 +123,17 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
             var target = mover.EngineLoad; // LuaM
             audio.Rpm += (target - audio.Rpm) * Math.Clamp(frameTime * RpmSmoothing, 0f, 1f);
 
-            UpdateLayer(uid, engine, audio, 0, engine.IdleSound, gain);
-            UpdateLayer(uid, engine, audio, 1, engine.SlowSound, gain);
-            UpdateLayer(uid, engine, audio, 2, engine.MediumSound, gain);
-            UpdateLayer(uid, engine, audio, 3, engine.FastSound, gain);
+            // LuaM-start
+            var rpm = running ? BoostRpm(CompOrNull<VehicleOverchargeComponent>(uid), now) : 0f;
+            var boosted = rpm > 0f;
+            if (boosted)
+                audio.BoostRpm = rpm;
+            audio.Boost = Math.Clamp(audio.Boost + frameTime * (boosted ? 6f : -4f), 0f, 1f);
+            UpdateLayer(uid, engine, audio, 0, engine.IdleSound, gain, frameTime);
+            UpdateLayer(uid, engine, audio, 1, engine.SlowSound, gain, frameTime);
+            UpdateLayer(uid, engine, audio, 2, engine.MediumSound, gain, frameTime);
+            UpdateLayer(uid, engine, audio, 3, engine.FastSound, gain, frameTime);
+            // LuaM-end
 
             var skidding = running && speed >= MinSkidSpeed && !mover.Floating && !HasComp<HoverVehicleComponent>(uid) &&
                            (mover.Handbrake || MathF.Abs(mover.DriftDegrees) >= engine.SkidDegrees);
@@ -149,7 +164,7 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
         }
     }
 
-    private void UpdateLayer(EntityUid uid, VehicleEngineComponent engine, EngineAudio audio, int index, SoundSpecifier? sound, float gain)
+    private void UpdateLayer(EntityUid uid, VehicleEngineComponent engine, EngineAudio audio, int index, SoundSpecifier? sound, float gain, float frameTime) // LuaM
     {
         if (sound == null)
             return;
@@ -158,9 +173,28 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
         if (index == 0 && audio.Rpm <= Centers[0])
             weight = 1f;
 
-        weight *= gain;
+        // LuaM: на форсаже плавно оставляем только верхний слой на полной громкости.
+        weight = MathHelper.Lerp(weight, index == 3 ? 1f : 0f, audio.Boost) * gain;
+
+        // LuaM-start
+        // Не занимаем аудиоканал нулевым слоем. При колебаниях у границы оставляем короткий запас.
+        if (weight <= 0.001f)
+        {
+            if (audio.Layers[index] == null)
+                return;
+
+            audio.SilentTime[index] += frameTime;
+            if (audio.SilentTime[index] >= 0.25f)
+            {
+                StopLayer(audio, index);
+                return;
+            }
+        }
+        else
+            audio.SilentTime[index] = 0f;
 
         audio.Layers[index] ??= Play(uid, sound, float.NegativeInfinity, engine.MaxDistance);
+        // LuaM-end
         if (audio.Layers[index] is not { } stream || !TryComp<AudioComponent>(stream, out var comp))
             return;
 
@@ -172,8 +206,9 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
         }
 
         // LuaM-start
-        var pitch = Math.Clamp(engine.BasePitch * (1f + (audio.Rpm - Centers[index]) * engine.PitchRange * 2f),
-            0.7f, 1.5f);
+        var rpm = MathHelper.Lerp(audio.Rpm, 1f, audio.Boost);
+        var pitch = engine.BasePitch * (1f + (rpm - Centers[index]) * engine.PitchRange * 2f);
+        pitch = Math.Clamp(pitch * MathHelper.Lerp(1f, BoostPitch * audio.BoostRpm, audio.Boost), 0.7f, 1.5f);
         // LuaM-end
         if (MathHelper.CloseTo(audio.Pitches[index], pitch, 0.002f))
             return;
@@ -189,14 +224,19 @@ public sealed partial class VehicleEngineSoundSystem : EntitySystem
         return _audio.PlayEntity(sound, Filter.Local(), uid, false, param)?.Entity;
     }
 
+    // LuaM-start
+    private void StopLayer(EngineAudio audio, int index)
+    {
+        audio.Layers[index] = _audio.Stop(audio.Layers[index]);
+        audio.Volumes[index] = float.NaN;
+        audio.Pitches[index] = float.NaN;
+    }
+    // LuaM-end
+
     private void StopAll(EngineAudio audio)
     {
         for (var i = 0; i < audio.Layers.Length; i++)
-        {
-            audio.Layers[i] = _audio.Stop(audio.Layers[i]);
-            audio.Volumes[i] = float.NaN;
-            audio.Pitches[i] = float.NaN;
-        }
+            StopLayer(audio, i); // LuaM
 
         audio.Skid = _audio.Stop(audio.Skid);
     }

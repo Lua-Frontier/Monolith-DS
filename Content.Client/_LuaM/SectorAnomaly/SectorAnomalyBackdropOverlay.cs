@@ -66,7 +66,7 @@ public sealed partial class SectorAnomalyBackdropOverlay : Overlay
         if (Strength >= 0.5f)
         {
             handle.DrawRect(args.WorldAABB, Base);
-            DrawLayers(handle, args.WorldAABB, args.Viewport.Eye?.Position.Position ?? Vector2.Zero);
+            DrawLayers(handle, args.WorldAABB, args.WorldAABB.Center);
 
             if (Haze is { } haze)
                 handle.DrawRect(args.WorldAABB, haze);

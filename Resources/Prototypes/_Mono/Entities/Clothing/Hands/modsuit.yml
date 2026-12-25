@@ -2,9 +2,10 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsUSSPVaryag
   name: Ruki Varyaga
-  description: Pressure-sealing and shock-resistant gauntlets.
+  description: Sealed gauntlets for the Varyag modsuit. # LuaM
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM: bonuses provided by modsuit modules
   - type: Sprite
     sprite: _Mono/Clothing/Hands/Modsuits/ussp-varyag.rsi
   - type: SealableClothingVisuals
@@ -19,7 +20,7 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsUSSPZastavnik
   name: Kuvshiny Zastavnika
-  description: Oversized gauntlets with reinforced knuckles and integrated crush dampeners.
+  description: Oversized Zastavnik gauntlets with a socket for a weapon module. # LuaM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -36,7 +37,7 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsRogue
   name: RX-01 modsuit gauntlets
-  description: Non-conductive mesh, pressure-sealed seams. Surprisingly legal. Proudly produced in Sector by Ullman Industries.
+  description: Dense mesh and pressure-sealed seams. Surprisingly legal. Proudly produced in Sector by Ullman Industries. # LuaM
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
@@ -72,7 +73,7 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsMercenary
   name: mercenary modsuit gauntlets
-  description: The knuckle guards glow when you seal the suit...for no apparent reason. Doubles as literal Finger Guns chambered in .45, so they literally pack a punch and then some.
+  description: The knuckle guards glow when you seal the suit for no apparent reason. # LuaM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -84,21 +85,3 @@
       - state: equipped-HAND-sealed
       gloves-vox:
       - state: equipped-HAND-sealed-vox
-  - type: Gun
-    fireRate: 2
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-    soundGunshot:
-      path: /Audio/Weapons/Guns/Gunshots/mateba.ogg
-    projectileSpeed: 65 # Mono
-  - type: BallisticAmmoProvider
-    whitelist:
-      tags:
-      - Cartridge357_magnumFMJ
-    capacity: 6
-    proto: Cartridge357_magnumFMJ
-  - type: ContainerContainer
-    containers:
-      ballistic-ammo: !type:Container
-        ents: []

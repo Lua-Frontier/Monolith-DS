@@ -1,3 +1,11 @@
+// LuaM-start
+using System.Numerics;
+using Content.Server._LuaM.Weapons;
+using Content.Shared.Tag;
+using Robust.Shared.Physics.Collision.Shapes;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+// LuaM-end
 using Content.Server.Destructible;
 using Content.Shared.Damage;
 using Content.Shared.FixedPoint;
@@ -24,6 +32,12 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
     private EntityQuery<PhysicsComponent> _physQuery;
     private EntityQuery<FixturesComponent> _fixQuery;
 
+    // LuaM-start
+    [Dependency] private TagSystem _tags = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    private static readonly ProtoId<TagPrototype> WallTag = "Wall";
+    private EntityQuery<ShellFragmentComponent> _fragmentQuery;
+    // LuaM-end
 
     public override void Initialize()
     {
@@ -32,6 +46,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         // Mono
         _physQuery = GetEntityQuery<PhysicsComponent>();
         _fixQuery = GetEntityQuery<FixturesComponent>();
+        _fragmentQuery = GetEntityQuery<ShellFragmentComponent>(); // LuaM
         // Mono
         UpdatesBefore.Add(typeof(SharedPhysicsSystem));
     }
@@ -44,6 +59,14 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             return null;
 
         // LuaM-start
+        var fragment = _fragmentQuery.CompOrNull(uid);
+        if (fragment?.LastWall == target)
+            return null;
+
+        // Multiple fixtures on the same target must not multiply a fragment's damage.
+        if (fragment is { PierceAll: true } && !(fragment.Pierced ??= new()).Add(target))
+            return null;
+
         var limitedPenetration = component.PenetrateMobs || component.PenetrateMaxThickness != null;
         if (limitedPenetration && (target == component.PiercedStructure ||
                                    target == component.FirstPiercedMob ||
@@ -82,6 +105,12 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         }
 
         // LuaM-start
+        if (fragment is { PierceAll: true })
+            return modifiedDamage;
+
+        if (fragment is { RicochetsLeft: > 0 } && TryRicochet(projectile, target, fragment))
+            return modifiedDamage;
+
         if (limitedPenetration && (isMob ? component.SecondPiercedMob != null : component.PiercedStructure != null))
             component.ProjectileSpent = true;
         else if (component.PenetrateMobs && isMob
@@ -157,6 +186,52 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
     }
 
     // LuaM-start
+    private bool TryRicochet(Entity<ProjectileComponent, PhysicsComponent> projectile, EntityUid target, ShellFragmentComponent fragment)
+    {
+        if (!_tags.HasTag(target, WallTag) || !_fixQuery.TryComp(target, out var fixtures)
+            || !_random.Prob(fragment.WallRicochetChance))
+            return false;
+
+        // A sensor contact has no manifold. Use the closest face in wall space, including diagonal walls.
+        var (uid, component, body) = projectile;
+        var (origin, rotation) = _transformSystem.GetWorldPositionRotation(target);
+        var position = (-rotation).RotateVec(_transformSystem.GetWorldPosition(uid) - origin);
+        var worldVelocity = _physics.GetMapLinearVelocity(uid, body);
+        var wallVelocity = _physics.GetMapLinearVelocity(target);
+        var incoming = (component.RaycastResetVelocity ?? worldVelocity) - wallVelocity;
+        foreach (var fixture in fixtures.Fixtures.Values)
+        {
+            if (!fixture.Hard || fixture.Shape is not PolygonShape polygon)
+                continue;
+
+            var distance = float.NegativeInfinity;
+            var normal = Vector2.Zero;
+            for (var i = 0; i < polygon.VertexCount; i++)
+            {
+                var separation = Vector2.Dot(position - polygon.Vertices[i], polygon.Normals[i]);
+                if (separation <= distance)
+                    continue;
+
+                distance = separation;
+                normal = polygon.Normals[i];
+            }
+
+            normal = rotation.RotateVec(normal);
+            if (Vector2.Dot(incoming, normal) >= 0f)
+                continue;
+
+            var reflected = Vector2.Reflect(incoming, normal);
+            component.RaycastResetVelocity = null;
+            _physics.SetLinearVelocity(uid, body.LinearVelocity + reflected + wallVelocity - worldVelocity, body: body);
+            _transformSystem.SetWorldRotation(uid, reflected.ToWorldAngle() + component.Angle);
+            fragment.RicochetsLeft--;
+            fragment.LastWall = target;
+            return true;
+        }
+
+        return false;
+    }
+
     private bool CanPassThrough(EntityUid target, int maxThickness)
     {
         if (!TryComp<ArmorThicknessComponent>(target, out var armor))
@@ -188,7 +263,7 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
             var parentVel = _physics.GetMapLinearVelocity(uid, physicsComp, xform) - physicsComp.LinearVelocity; // Mono
             var currentVelocity = projectileComp.RaycastResetVelocity - parentVel ?? physicsComp.LinearVelocity;
             var velLen = currentVelocity.Length();
-            if (!ShouldRaycastProjectile(velLen) && projectileComp.RaycastResetVelocity == null)
+            if (!projectileComp.AlwaysRaycast && !ShouldRaycastProjectile(velLen) && projectileComp.RaycastResetVelocity == null) // LuaM
                 continue;
 
             var lastMap = _transformSystem.GetMapCoordinates(xform);

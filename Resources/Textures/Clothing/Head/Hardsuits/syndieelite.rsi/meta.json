@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "Taken from tg at commit https://github.com/tgstation/tgstation/commit/3b364b1cea497ccf414539719b6b79f39d42cb1b. Vox states by Flareguy for Space Station 14, color tweaked by InfinityRedPanda, hydrakin states by Zethine07 (github), vulp sprites made by YERO. Hydrakin, Vulpkanin and standard helmets, lights and icons by c_quarian (discord).",
+    "copyright": "Taken from tg at commit https://github.com/tgstation/tgstation/commit/3b364b1cea497ccf414539719b6b79f39d42cb1b. Vox states by Flareguy for Space Station 14, color tweaked by InfinityRedPanda, hydrakin states by Zethine07 (github), vulp sprites made by YERO. Hydrakin, Vulpkanin and standard helmets, lights and icons by c_quarian (discord). Elite shell adapted from the blood-red helmet (tgstation 3b364b1cea497ccf414539719b6b79f39d42cb1b, whateverusername0, Zethine07 and YERO). Redesign and lens layers by c_quarian (discord).",
     "size": {
         "x": 32,
         "y": 32
@@ -59,6 +59,38 @@
         },
         {
             "name": "on-equipped-HELMET-feroxi",
+            "directions": 4
+        },
+        {
+            "name": "optics-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "off-equipped-HELMET-ariral",
+            "directions": 4
+        },
+        {
+            "name": "on-equipped-HELMET-ariral",
+            "directions": 4
+        },
+        {
+            "name": "optics-HELMET-ariral",
+            "directions": 4
+        },
+        {
+            "name": "optics-HELMET-hydrakin",
+            "directions": 4
+        },
+        {
+            "name": "optics-HELMET-vulpkanin",
+            "directions": 4
+        },
+        {
+            "name": "optics-HELMET-vox",
+            "directions": 4
+        },
+        {
+            "name": "optics-HELMET-dog",
             "directions": 4
         }
     ]

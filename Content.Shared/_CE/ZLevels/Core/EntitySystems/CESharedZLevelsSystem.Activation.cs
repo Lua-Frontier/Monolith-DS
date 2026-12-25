@@ -108,6 +108,12 @@ public abstract partial class CESharedZLevelsSystem
         RefreshBody(entity);
         SnapOutOfTransitMap(entity);
 
+        // LuaM-start: a reparent can preserve both local XY coordinates.
+        entity.Comp.CachedTile = null;
+        if (!Transform(entity).Anchored)
+            LuaMQueueMovement(entity);
+        // LuaM-end
+
         // Drop leftover altitude that can no longer resolve to the ground here, before the
         // eye offset, sprite lift, and depth blur latch onto a height this map can't shed:
         //  - the entity left the z-network for an ordinary map (a warp, or the z/transit map

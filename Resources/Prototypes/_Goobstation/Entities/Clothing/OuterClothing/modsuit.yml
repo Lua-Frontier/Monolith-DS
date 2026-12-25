@@ -9,6 +9,31 @@
   description: A special modular suit spaceproof cover designed for compact folding inside modular suit control.
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: FireProtection
+    reduction: 0.5
+  # LuaM-end
+  # LuaM-start
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+      toggleable-clothing: !type:Container
+        ents: []
+      mod_chest: !type:ContainerSlot
+  - type: ModsuitSockets
+    sockets:
+      mod_chest:
+        name: modsuit-module-chest
+        startingItem: ModsuitModuleCarrier
+        swap: false
+        whitelist:
+          tags: [ ModsuitModuleCarrier, ModsuitModuleChest ]
+  # LuaM-end
+  - type: ClothingSpeedModifier # LuaM
+    walkModifier: 0.9
+    sprintModifier: 0.9
   - type: Appearance
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/standard.rsi
@@ -39,8 +64,6 @@
     - type: TemperatureProtection
       coolingCoefficient: 0.1
       heatingCoefficient: 0.4
-  - type: FireProtection
-    reduction: 0.5
 
 - type: entity
   parent: ClothingModsuitChestplateBase
@@ -49,18 +72,7 @@
   description: A special modular suit spaceproof cover designed for compact folding inside modular suit control.
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Goobstation/Clothing/OuterClothing/Modsuits/standard.rsi
-  - type: SealableClothingVisuals
-    spriteLayer: sealed
-    clothingVisuals:
-      outerClothing:
-      - state: equipped-OUTERCLOTHING-sealed
-      outerClothing-vox:
-      - state: equipped-OUTERCLOTHING-sealed-vox
-  - type: ClothingSpeedModifier
-    walkModifier: 0.9 # LuaM: 1 > 0.9, all suits are 0.1 slower
-    sprintModifier: 0.9 # LuaM: 1 > 0.9, all suits are 0.1 slower
+  # LuaM-start
   - type: StaminaDamageResistance
     coefficient: 0.9
   - type: Armor
@@ -71,14 +83,44 @@
         Piercing: 0.85
         Heat: 0.85
         Radiation: 0.6
+  # LuaM-end
+  - type: Sprite
+    sprite: _Goobstation/Clothing/OuterClothing/Modsuits/standard.rsi
+  - type: SealableClothingVisuals
+    spriteLayer: sealed
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-sealed
+      outerClothing-vox:
+      - state: equipped-OUTERCLOTHING-sealed-vox
 
 - type: entity
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateSecurity
   name: soldat MODsuit chestplate
-  description: A robust modular suit cover with ceramic inserts for extra protection.
+  description: A security chestpiece with a removable plate carrier. # LuaM
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: ClothingSpeedModifier
+    walkModifier: 0.77
+    sprintModifier: 0.77
+  - type: ExplosionResistance
+    damageCoefficient: 0.4
+  - type: StaminaDamageResistance
+    coefficient: 0.6
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.50
+        Slash: 0.50
+        Piercing: 0.45
+        Heat: 0.5
+        Radiation: 0.7
+        Caustic: 0.5
+  - type: FireProtection
+    reduction: 0.5
+  # LuaM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/security.rsi
     layers:
@@ -93,22 +135,6 @@
       - state: equipped-OUTERCLOTHING-sealed
       outerClothing-vox:
       - state: equipped-OUTERCLOTHING-sealed-vox
-  - type: ClothingSpeedModifier
-    walkModifier: 0.77 # LuaM: 0.87 > 0.77, all suits are 0.1 slower
-    sprintModifier: 0.77 # LuaM: 0.87 > 0.77, all suits are 0.1 slower
-  - type: ExplosionResistance
-    damageCoefficient: 0.4
-  - type: StaminaDamageResistance
-    coefficient: 0.6
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.50
-        Slash: 0.50
-        Piercing: 0.45
-        Heat: 0.5
-        Radiation: 0.7
-        Caustic: 0.5
   - type: ComponentToggler
     components:
     - type: PressureProtection
@@ -117,17 +143,35 @@
     - type: TemperatureProtection
       coolingCoefficient: 0.1
       heatingCoefficient: 0.4
-  - type: FireProtection
-    reduction: 0.5
 
 
 - type: entity
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateHeadOfSecurity
   name: bulwark modsuit chestplate
-  description: A robust modular suit cover with EXTRA ceramic inserts for slightly more protection.
+  description: The head of security’s chestpiece comes with a removable plate carrier. # LuaM
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
+  - type: ExplosionResistance
+    damageCoefficient: 0.4
+  - type: StaminaDamageResistance
+    coefficient: 0.7
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.45
+        Slash: 0.30
+        Piercing: 0.4
+        Heat: 0.65
+        Radiation: 0.6
+        Caustic: 0.35
+  - type: FireProtection
+    reduction: 0.5
+  # LuaM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/headofsecurity.rsi
     layers:
@@ -142,22 +186,6 @@
       - state: equipped-OUTERCLOTHING-sealed
       outerClothing-vox:
       - state: equipped-OUTERCLOTHING-sealed-vox
-  - type: ClothingSpeedModifier
-    walkModifier: 0.8 # LuaM: 0.90 > 0.8, all suits are 0.1 slower
-    sprintModifier: 0.8 # LuaM: 0.90 > 0.8, all suits are 0.1 slower
-  - type: ExplosionResistance
-    damageCoefficient: 0.4
-  - type: StaminaDamageResistance
-    coefficient: 0.7
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.45
-        Slash: 0.30
-        Piercing: 0.4
-        Heat: 0.65
-        Radiation: 0.6
-        Caustic: 0.35
   - type: ComponentToggler
     components:
     - type: PressureProtection
@@ -166,33 +194,18 @@
     - type: TemperatureProtection
       coolingCoefficient: 0.1
       heatingCoefficient: 0.4
-  - type: FireProtection
-    reduction: 0.5
 
 - type: entity
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateParamedic
   name: sanitater modsuit chestplate
-  description: A white and blue-ish-grey steel plate for keeping out the harsh void of space and the occasional bullet.
+  description: A white and blue-grey chestpiece with a removable plate carrier. # LuaM
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Goobstation/Clothing/OuterClothing/Modsuits/paramedic.rsi
-    layers:
-    - state: chestplate
-    - state: chestplate-sealed
-      visible: false
-      map: [ "sealed" ]
-  - type: SealableClothingVisuals
-    spriteLayer: sealed
-    clothingVisuals:
-      outerClothing:
-      - state: equipped-OUTERCLOTHING-sealed
-      outerClothing-vox:
-      - state: equipped-OUTERCLOTHING-sealed-vox
+  # LuaM-start
   - type: ClothingSpeedModifier
-    walkModifier: 0.95 # LuaM: 1.05 > 0.95, all suits are 0.1 slower
-    sprintModifier: 0.95 # LuaM: 1.05 > 0.95, all suits are 0.1 slower
+    walkModifier: 0.95
+    sprintModifier: 0.95
   - type: ExplosionResistance
     damageCoefficient: 1
   - type: Armor
@@ -207,16 +220,9 @@
         Poison: 0.6
   - type: StaminaDamageResistance
     coefficient: 0.9
-
-- type: entity
-  parent: ClothingModsuitChestplateBase
-  id: ClothingModsuitChestplateEngineer
-  name: sapper modsuit chestplate
-  description: A tough armor plate to defend against harsh atmospheric conditions and shockwaves.
-  categories: [ HideSpawnMenu ]
-  components:
+  # LuaM-end
   - type: Sprite
-    sprite: _Goobstation/Clothing/OuterClothing/Modsuits/engineer.rsi
+    sprite: _Goobstation/Clothing/OuterClothing/Modsuits/paramedic.rsi
     layers:
     - state: chestplate
     - state: chestplate-sealed
@@ -229,9 +235,18 @@
       - state: equipped-OUTERCLOTHING-sealed
       outerClothing-vox:
       - state: equipped-OUTERCLOTHING-sealed-vox
+
+- type: entity
+  parent: ClothingModsuitChestplateBase
+  id: ClothingModsuitChestplateEngineer
+  name: sapper modsuit chestplate
+  description: A chestpiece with sealed seams and a removable plate carrier. # LuaM
+  categories: [ HideSpawnMenu ]
+  components:
+  # LuaM-start
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # Mono # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # Mono # LuaM: 0.95 > 0.85, all suits are 0.1 slower
+    walkModifier: 0.85
+    sprintModifier: 0.85
   - type: ExplosionResistance
     damageCoefficient: 0.25 # Mono
   - type: Armor
@@ -246,16 +261,9 @@
         Radiation: 0.1 # Mono
   - type: StaminaDamageResistance
     coefficient: 0.7 # Mono
-
-- type: entity
-  parent: ClothingModsuitChestplateBase
-  id: ClothingModsuitChestplateAtmostech
-  name: aeolus modsuit chestplate
-  description: A fire-proof armor plate to defend against harsh atmospheric conditions.
-  categories: [ HideSpawnMenu ]
-  components:
+  # LuaM-end
   - type: Sprite
-    sprite: _Goobstation/Clothing/OuterClothing/Modsuits/atmostech.rsi
+    sprite: _Goobstation/Clothing/OuterClothing/Modsuits/engineer.rsi
     layers:
     - state: chestplate
     - state: chestplate-sealed
@@ -268,9 +276,18 @@
       - state: equipped-OUTERCLOTHING-sealed
       outerClothing-vox:
       - state: equipped-OUTERCLOTHING-sealed-vox
+
+- type: entity
+  parent: ClothingModsuitChestplateBase
+  id: ClothingModsuitChestplateAtmostech
+  name: aeolus modsuit chestplate
+  description: An atmospheric technician’s chestpiece with a removable plate carrier. # LuaM
+  categories: [ HideSpawnMenu ]
+  components:
+  # LuaM-start
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
+    walkModifier: 0.85
+    sprintModifier: 0.85
   - type: ExplosionResistance
     damageCoefficient: 0.6
   - type: Armor
@@ -285,16 +302,9 @@
     coefficient: 0.9
   - type: FireProtection
     reduction: 0.0
-
-- type: entity
-  parent: ClothingModsuitChestplateBase
-  id: ClothingModsuitChestplateResearchDirector
-  name: minerva modsuit chestplate
-  description: A bulky bomb and bat proof chunk of steel.
-  categories: [ HideSpawnMenu ]
-  components:
+  # LuaM-end
   - type: Sprite
-    sprite: _Goobstation/Clothing/OuterClothing/Modsuits/researchdirector.rsi
+    sprite: _Goobstation/Clothing/OuterClothing/Modsuits/atmostech.rsi
     layers:
     - state: chestplate
     - state: chestplate-sealed
@@ -307,9 +317,18 @@
       - state: equipped-OUTERCLOTHING-sealed
       outerClothing-vox:
       - state: equipped-OUTERCLOTHING-sealed-vox
+
+- type: entity
+  parent: ClothingModsuitChestplateBase
+  id: ClothingModsuitChestplateResearchDirector
+  name: minerva modsuit chestplate
+  description: A bulky steel chestpiece with a removable plate carrier. # LuaM
+  categories: [ HideSpawnMenu ]
+  components:
+  # LuaM-start
   - type: ClothingSpeedModifier
-    walkModifier: 0.75 # LuaM: 0.85 > 0.75, all suits are 0.1 slower
-    sprintModifier: 0.75 # LuaM: 0.85 > 0.75, all suits are 0.1 slower
+    walkModifier: 0.75
+    sprintModifier: 0.75
   - type: ExplosionResistance
     damageCoefficient: 0.1
   - type: Armor
@@ -324,14 +343,46 @@
         Radiation: 0.1
   - type: StaminaDamageResistance
     coefficient: 0.9
+  # LuaM-end
+  - type: Sprite
+    sprite: _Goobstation/Clothing/OuterClothing/Modsuits/researchdirector.rsi
+    layers:
+    - state: chestplate
+    - state: chestplate-sealed
+      visible: false
+      map: [ "sealed" ]
+  - type: SealableClothingVisuals
+    spriteLayer: sealed
+    clothingVisuals:
+      outerClothing:
+      - state: equipped-OUTERCLOTHING-sealed
+      outerClothing-vox:
+      - state: equipped-OUTERCLOTHING-sealed-vox
 
 - type: entity
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateCaptain
   name: magnate modsuit chestplate
-  description: This shit is made out of DIAMONDS, man, this armor was forged with GEMS.
+  description: A diamond-studded chestpiece. Even the plate carrier buckles sparkle. # LuaM
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: ClothingSpeedModifier
+    walkModifier: 0.8
+    sprintModifier: 0.8
+  - type: ExplosionResistance
+    damageCoefficient: 0.5
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.65
+        Slash: 0.65
+        Piercing: 0.5
+        Heat: 0.5
+        Radiation: 0.4
+  - type: StaminaDamageResistance
+    coefficient: 0.7
+  # LuaM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/captain.rsi
     layers:
@@ -346,18 +397,3 @@
       - state: equipped-OUTERCLOTHING-sealed
       outerClothing-vox:
       - state: equipped-OUTERCLOTHING-sealed-vox
-  - type: ClothingSpeedModifier
-    walkModifier: 0.8 # LuaM: 0.90 > 0.8, all suits are 0.1 slower
-    sprintModifier: 0.8 # LuaM: 0.90 > 0.8, all suits are 0.1 slower
-  - type: ExplosionResistance
-    damageCoefficient: 0.5
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.65
-        Slash: 0.65
-        Piercing: 0.5
-        Heat: 0.5
-        Radiation: 0.4
-  - type: StaminaDamageResistance
-    coefficient: 0.7

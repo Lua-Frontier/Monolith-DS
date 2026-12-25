@@ -190,6 +190,11 @@ public sealed partial class VehicleEngineSystem : EntitySystem
         if (_net.IsClient || ent.Comp.EngineOn || ent.Comp.Exiting != null) // LuaM
             return;
 
+        // LuaM-start — посадка и дозаправка не запускают мотор до ремонта.
+        if (TryComp<VehicleIntegrityComponent>(ent, out var integrity) && integrity.Wrecked)
+            return;
+        // LuaM-end
+
         var attempt = new VehicleEngineStartAttemptEvent(driver);
         RaiseLocalEvent(ent, ref attempt);
         if (attempt.Cancelled)

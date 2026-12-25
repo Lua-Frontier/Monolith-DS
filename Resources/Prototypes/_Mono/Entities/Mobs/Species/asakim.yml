@@ -130,6 +130,13 @@
     speciesId: asakim
     # WWDP-Edit-Start
     femaleDisplacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: scaled-bra
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -141,6 +148,18 @@
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
     displacements:
+      # LuaM-start
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: asakim
+      hardsuitHelmet:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: asakim-helmet
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -186,6 +205,13 @@
   - type: Inventory
     speciesId: asakim
     femaleDisplacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: scaled-bra
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -197,6 +223,18 @@
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
     displacements:
+      # LuaM-start
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: asakim
+      hardsuitHelmet:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: asakim-helmet
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:

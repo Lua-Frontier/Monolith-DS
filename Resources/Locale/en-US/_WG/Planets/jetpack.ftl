@@ -1,4 +1,4 @@
-wg-jetpack-atmosphere = The jetpack cannot hold you up in atmosphere
+wg-jetpack-atmosphere = You need an atmospheric jetpack to fly here.
 
 # Atmospheric jetpack: why it will not light, or why it cut out.
 wg-jetpack-atmospheric-no-air = The jetpack has no air to burn here

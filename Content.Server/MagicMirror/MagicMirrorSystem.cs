@@ -51,6 +51,23 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
         SubscribeLocalEvent<MagicMirrorComponent, MagicMirrorAddSlotDoAfterEvent>(OnAddSlotDoAfter);
     }
 
+    // LuaM-start
+    private bool TryStartChange(MagicMirrorComponent component, DoAfterArgs args)
+    {
+        if (_doAfterSystem.IsRunning(component.DoAfter))
+            _doAfterSystem.Cancel(component.DoAfter);
+
+        component.DoAfter = null;
+        if (!_doAfterSystem.TryStartDoAfter(args, out var id))
+            return false;
+
+        // Mirrors and admin ghosts finish synchronously without registering an active ID.
+        if (_doAfterSystem.IsRunning(id))
+            component.DoAfter = id;
+        return true;
+    }
+    // LuaM-end
+
     private void OnMagicMirrorSelect(EntityUid uid, MagicMirrorComponent component, MagicMirrorSelectMessage message)
     {
         if (component.Target is not { } target)
@@ -69,9 +86,6 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             return;
         }
 
-        _doAfterSystem.Cancel(component.DoAfter);
-        component.DoAfter = null;
-
         var doafterTime = component.SelectSlotTime;
         if (component.Target == message.Actor)
             doafterTime /= 3;
@@ -83,14 +97,16 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             Marking = message.Marking,
         };
 
-        _doAfterSystem.TryStartDoAfter(new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: target, used: uid)
+        // LuaM-start
+        if (!TryStartChange(component, new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: target, used: uid)
         {
             DistanceThreshold = SharedInteractionSystem.InteractionRange,
             BreakOnDamage = true,
             BreakOnMove = true,
             NeedHand = true,
-        },
-            out var doAfterId);
+        }))
+            return;
+        // LuaM-end
 
         if (component.Target == message.Actor)
         {
@@ -101,7 +117,6 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             _popup.PopupEntity(Loc.GetString("magic-mirror-change-slot-target", ("user", Identity.Name(message.Actor, EntityManager))), component.Target.Value, component.Target.Value, PopupType.Medium);
         }
 
-        component.DoAfter = doAfterId;
         _audio.PlayPvs(component.ChangeHairSound, uid);
     }
 
@@ -150,9 +165,6 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             return;
         }
 
-        _doAfterSystem.Cancel(component.DoAfter);
-        component.DoAfter = null;
-
         var doafterTime = component.ChangeSlotTime;
         if (component.Target == message.Actor)
             doafterTime /= 3;
@@ -164,13 +176,15 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             Colors = message.Colors,
         };
 
-        _doAfterSystem.TryStartDoAfter(new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: target, used: uid)
+        // LuaM-start
+        if (!TryStartChange(component, new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: target, used: uid)
         {
             BreakOnDamage = true,
             BreakOnMove = true,
             NeedHand = true
-        },
-            out var doAfterId);
+        }))
+            return;
+        // LuaM-end
 
         if (component.Target == message.Actor)
         {
@@ -180,9 +194,8 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
         {
             _popup.PopupEntity(Loc.GetString("magic-mirror-change-color-target", ("user", Identity.Name(message.Actor, EntityManager))), component.Target.Value, component.Target.Value, PopupType.Medium);
         }
-
-        component.DoAfter = doAfterId;
     }
+
     private void OnChangeColorDoAfter(EntityUid uid, MagicMirrorComponent component, MagicMirrorChangeColorDoAfterEvent args)
     {
         if (args.Handled || args.Target == null || args.Cancelled)
@@ -229,9 +242,6 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             return;
         }
 
-        _doAfterSystem.Cancel(component.DoAfter);
-        component.DoAfter = null;
-
         var doafterTime = component.RemoveSlotTime;
         if (component.Target == message.Actor)
             doafterTime /= 3;
@@ -242,13 +252,15 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             Slot = message.Slot,
         };
 
-        _doAfterSystem.TryStartDoAfter(new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: target, used: uid)
+        // LuaM-start
+        if (!TryStartChange(component, new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: target, used: uid)
         {
             DistanceThreshold = SharedInteractionSystem.InteractionRange,
             BreakOnDamage = true,
             NeedHand = true
-        },
-            out var doAfterId);
+        }))
+            return;
+        // LuaM-end
 
         if (component.Target == message.Actor)
         {
@@ -259,7 +271,6 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             _popup.PopupEntity(Loc.GetString("magic-mirror-remove-slot-target", ("user", Identity.Name(message.Actor, EntityManager))), component.Target.Value, component.Target.Value, PopupType.Medium);
         }
 
-        component.DoAfter = doAfterId;
         _audio.PlayPvs(component.ChangeHairSound, uid);
     }
 
@@ -308,9 +319,6 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             return;
         }
 
-        _doAfterSystem.Cancel(component.DoAfter);
-        component.DoAfter = null;
-
         var doafterTime = component.AddSlotTime;
         if (component.Target == message.Actor)
             doafterTime /= 3;
@@ -320,13 +328,15 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             Category = message.Category,
         };
 
-        _doAfterSystem.TryStartDoAfter(new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: component.Target.Value, used: uid)
+        // LuaM-start
+        if (!TryStartChange(component, new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: component.Target.Value, used: uid)
         {
             BreakOnDamage = true,
             BreakOnMove = true,
             NeedHand = true,
-        },
-            out var doAfterId);
+        }))
+            return;
+        // LuaM-end
 
         if (component.Target == message.Actor)
         {
@@ -337,7 +347,6 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             _popup.PopupEntity(Loc.GetString("magic-mirror-add-slot-target", ("user", Identity.Name(message.Actor, EntityManager))), component.Target.Value, component.Target.Value, PopupType.Medium);
         }
 
-        component.DoAfter = doAfterId;
         _audio.PlayPvs(component.ChangeHairSound, uid);
     }
     private void OnAddSlotDoAfter(EntityUid uid, MagicMirrorComponent component, MagicMirrorAddSlotDoAfterEvent args)

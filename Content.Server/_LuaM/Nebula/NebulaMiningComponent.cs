@@ -21,5 +21,8 @@ public sealed partial class NebulaMiningComponent : Component
     public NebulaMachine Role;
 
     [DataField]
+    public float ThroughputMultiplier = 1f;
+
+    [DataField]
     public bool Enabled;
 }

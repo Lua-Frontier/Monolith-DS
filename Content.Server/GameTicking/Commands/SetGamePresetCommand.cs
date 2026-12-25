@@ -1,5 +1,4 @@
-﻿using System.Linq;
-using Content.Server.Administration;
+﻿using Content.Server.Administration;
 using Content.Server.GameTicking.Presets;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
@@ -25,7 +24,7 @@ namespace Content.Server.GameTicking.Commands
 
             var ticker = _entity.System<GameTicker>();
 
-            if (!ticker.TryFindGamePreset(args[0], out var preset))
+            if (!ticker.TryFindGamePreset(args[0], out var preset) || !ForcePresetCommand.CanSelect(shell, preset)) // LuaM
             {
                 shell.WriteError(Loc.GetString("set-game-preset-preset-error", ("preset", args[0])));
                 return;
@@ -41,7 +40,10 @@ namespace Content.Server.GameTicking.Commands
 
             GamePresetPrototype? decoy = null;
 
-            if (args.Length == 3 && !ticker.TryFindGamePreset(args[2], out decoy))
+            // LuaM-start
+            if (args.Length == 3 &&
+                (!ticker.TryFindGamePreset(args[2], out decoy) || !ForcePresetCommand.CanSelect(shell, decoy)))
+            // LuaM-end
             {
                 shell.WriteError(Loc.GetString("set-game-preset-decoy-error", ("preset", args[2])));
                 return;
@@ -58,10 +60,10 @@ namespace Content.Server.GameTicking.Commands
         {
             return args.Length switch
             {
-                1 => CompletionResult.FromHintOptions(CompletionHelper.PrototypeIDs<GamePresetPrototype>(),
+                1 => CompletionResult.FromHintOptions(ForcePresetCommand.PresetIds(shell), // LuaM
                 Loc.GetString("set-game-preset-command-hint-1")),
                 2 => CompletionResult.FromHint(Loc.GetString("set-game-preset-command-hint-2")),
-                3 => CompletionResult.FromHintOptions(CompletionHelper.PrototypeIDs<GamePresetPrototype>(),
+                3 => CompletionResult.FromHintOptions(ForcePresetCommand.PresetIds(shell), // LuaM
                 Loc.GetString("set-game-preset-command-hint-3")),
 
                 _ => CompletionResult.Empty

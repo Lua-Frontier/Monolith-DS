@@ -50,6 +50,15 @@ public sealed partial class ItemComponent : Component
     [DataField, AutoNetworkedField]
     public SpriteSpecifier? StoredSprite;
 
+    // LuaM-start
+    /// <summary>
+    /// Multiplier for the world sprite when drawn in slots and grid storage.
+    /// Does not affect a separate StoredSprite.
+    /// </summary>
+    [DataField]
+    public float InventoryScale = 1f;
+    // LuaM-end
+
     /// <summary>
     /// An additional angle offset, in degrees, applied to the visual depiction of the item when displayed in the storage UI.
     /// </summary>

@@ -7,6 +7,8 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Tag;
 using Content.Shared.Whitelist;
+using Robust.Shared.Audio;
+using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Markdown.Mapping;
@@ -26,6 +28,12 @@ public sealed partial class VehicleSmashRuleSystem : EntitySystem
     // На клиенте Destructible отсутствует в реестре компонентов, но доступен в исходных данных прототипа.
     private const string ServerOnlyComponent = "Destructible";
 
+    // LuaM-start
+    [Dependency] private ISerializationManager _serialization = default!;
+    private readonly record struct BreakThreshold(int Damage, SoundSpecifier? Sound);
+    private readonly Dictionary<string, List<BreakThreshold>?> _breakThresholds = new();
+    // LuaM-end
+
     private List<VehicleSmashRulePrototype>? _rules;
     private readonly Dictionary<string, VehicleSmashRulePrototype?> _resolved = new();
     private readonly HashSet<string> _parents = new();
@@ -44,6 +52,7 @@ public sealed partial class VehicleSmashRuleSystem : EntitySystem
 
         _rules = null;
         _resolved.Clear();
+        _breakThresholds.Clear(); // LuaM
     }
 
     public bool TryGetRule(EntityUid uid, [NotNullWhen(true)] out VehicleSmashRulePrototype? rule)
@@ -87,8 +96,12 @@ public sealed partial class VehicleSmashRuleSystem : EntitySystem
 
         foreach (var rule in GetRules())
         {
-            if (Matches(rule, proto, tags))
-                return !_net.IsClient || HasDestructibleMapping() ? rule : null;
+            // LuaM-start
+            if (!Matches(rule, proto, tags))
+                continue;
+
+            return !_net.IsClient || FindDestructibleMapping(proto.ID) != null ? rule : null;
+            // LuaM-end
         }
 
         return null;
@@ -96,9 +109,9 @@ public sealed partial class VehicleSmashRuleSystem : EntitySystem
 
     // Игнорируемые клиентом компоненты не наследуются при слиянии YAML. Проверяем также
     // абстрактных родителей. Результат Resolve кэшируется до перезагрузки прототипов.
-    private bool HasDestructibleMapping()
+    private MappingDataNode? FindDestructibleMapping(string prototype)
     {
-        foreach (var id in _parents)
+        foreach (var (id, _) in _proto.EnumerateAllParents<EntityPrototype>(prototype, includeSelf: true))
         {
             if (!_proto.TryGetMapping<EntityPrototype>(id, out var mapping) ||
                 !mapping.TryGet<SequenceDataNode>("components", out var components))
@@ -108,12 +121,95 @@ public sealed partial class VehicleSmashRuleSystem : EntitySystem
             {
                 if (entry is MappingDataNode component &&
                     component.TryGet<ValueDataNode>("type", out var type) && type.Value == ServerOnlyComponent)
-                    return true;
+                    return component;
             }
+        }
+
+        return null;
+    }
+
+    // LuaM-start
+    // Destructible выполняется на сервере. Порядок важен: первый сработавший
+    // порог с Destruction прекращает обработку, в том числе при избыточном уроне.
+    private List<BreakThreshold>? GetThresholds(EntityUid target)
+    {
+        if (MetaData(target).EntityPrototype is not { } proto)
+            return null;
+
+        if (!_breakThresholds.TryGetValue(proto.ID, out var thresholds))
+        {
+            thresholds = ResolveDestruction(proto.ID);
+            _breakThresholds.Add(proto.ID, thresholds);
+        }
+
+        return thresholds;
+    }
+
+    public bool CanPredictDestruction(EntityUid target) => GetThresholds(target) is { Count: > 0 };
+
+    public bool TryGetDestruction(EntityUid target, float before, float after, out SoundSpecifier? sound)
+    {
+        sound = null;
+        if (after <= before || GetThresholds(target) is not { } thresholds)
+            return false;
+
+        foreach (var threshold in thresholds)
+        {
+            if (before >= threshold.Damage || after < threshold.Damage)
+                continue;
+
+            sound = threshold.Sound;
+            return true;
         }
 
         return false;
     }
+
+    private List<BreakThreshold>? ResolveDestruction(string prototype)
+    {
+        if (FindDestructibleMapping(prototype) is not { } component ||
+            !component.TryGet<SequenceDataNode>("thresholds", out var thresholds))
+            return null;
+
+        var result = new List<BreakThreshold>(thresholds.Count);
+        foreach (var node in thresholds)
+        {
+            // Отмена, сложные триггеры и Breakage без удаления остаются серверными.
+            if (node is not MappingDataNode threshold ||
+                !threshold.TryGet<MappingDataNode>("trigger", out var trigger) || trigger.Tag != "!type:DamageTrigger" ||
+                !trigger.TryGet<ValueDataNode>("damage", out var damage) || !int.TryParse(damage.Value, out var amount) ||
+                !threshold.TryGet<SequenceDataNode>("behaviors", out var behaviors))
+                return null;
+
+            SoundSpecifier? sound = null;
+            var destroys = false;
+            foreach (var behavior in behaviors)
+            {
+                if (behavior is MappingDataNode { Tag: "!type:DoActsBehavior" } act &&
+                    act.TryGet<SequenceDataNode>("acts", out var acts))
+                {
+                    foreach (var entry in acts)
+                        destroys |= entry is ValueDataNode { Value: "Destruction" };
+                }
+
+                if (behavior is not MappingDataNode { Tag: "!type:PlaySoundBehavior" } play)
+                    continue;
+
+                if (sound != null || !play.TryGet("sound", out var spec))
+                    return null;
+
+                sound = _serialization.Read<SoundSpecifier>(spec, notNullableOverride: true);
+            }
+
+            if (!destroys)
+                return null;
+
+            result.Add(new BreakThreshold(amount, sound));
+        }
+
+        return result;
+    }
+    // LuaM-end
 
     private List<VehicleSmashRulePrototype> GetRules()
     {

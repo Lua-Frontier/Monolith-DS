@@ -112,7 +112,10 @@ public sealed partial class NPCSteeringSystem
         if (!steering.ForceMove && steering.ArriveOnLineOfSight)
         {
             // TODO: use vision range
-            inLos = _interaction.InRangeUnobstructed(uid, steering.Coordinates, 10f);
+            // LuaM-start
+            inLos = _interaction.InRangeUnobstructed(uid, steering.Coordinates, 10f,
+                predicate: EntityManager.System<NPCCombatSystem>().TargetHullFilter(steering.Coordinates.EntityId));
+            // LuaM-end
 
             if (inLos)
             {

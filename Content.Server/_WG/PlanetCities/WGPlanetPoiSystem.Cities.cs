@@ -53,7 +53,7 @@ public sealed partial class WGPlanetPoiSystem
     /// <summary>
     /// Places every fixed city of this world. Each one's spot is held at once, before the preload's other claims such
     /// as cavern mouths, by pinning its whole footprint; the levels are then built a tick at a time and the footprint
-    /// tiles the city doesn't use are let go. A city that finds no room or can't be loaded is left out.
+    /// tiles the city doesn't use are let go. A city that finds no room is left out.
     /// </summary>
     private async Task PlaceCitiesAsync(
         EntityUid ground,
@@ -95,6 +95,10 @@ public sealed partial class WGPlanetPoiSystem
                 {
                     built = await BuildCityAsync(plan, levels, ground, grid, network, orbit, centre, radius,
                         table, record, initialPins, created, createdDecals, changed);
+                    // LuaM-start: a target layer vanished after the merge started.
+                    if (built.Count == 0 && !TerminatingOrDeleted(ground))
+                        throw new InvalidOperationException($"Failed to finish the floors of {plan.City.ID}.");
+                    // LuaM-end
                 }
             }
             finally
@@ -237,8 +241,7 @@ public sealed partial class WGPlanetPoiSystem
             var strip = depth < 0 && HasComp<BiomeComponent>(network.LowerLayers[-depth - 1]) ? city.Terrain : null;
             if (await LoadCityLevelAsync(depth, path, strip) is not { } level)
             {
-                Log.Error($"{city.ID}: cannot load {path}.");
-                return false;
+                throw new InvalidOperationException($"{city.ID}: cannot load {path} at depth {depth}."); // LuaM
             }
 
             levels.Add(level);
@@ -343,22 +346,29 @@ public sealed partial class WGPlanetPoiSystem
             ? await Task.Run(() => TakePlainEntities(data, ((ValueDataNode) roots[0]).Value))
             : new List<DeferredSpawn>();
         var staging = _maps.CreateMap(out var stagingId, runMapInit: false);
-        var options = new MapLoadOptions { MergeMap = stagingId, ExpectedCategory = FileCategory.Grid };
-        LoadResult? result;
-        bool loaded;
-        using (_preload.Time($"loading city level {path}, {deferred.Count} spawned after"))
-            loaded = _loader.TryLoadGeneric(data, path.ToString(), out result, options);
-        if (!loaded || result!.Grids.Count != 1)
+        // LuaM-start: the caller only owns the staging map after this level has been returned.
+        try
+        {
+            var options = new MapLoadOptions { MergeMap = stagingId, ExpectedCategory = FileCategory.Grid };
+            LoadResult? result;
+            using (_preload.Time($"loading city level {path}, {deferred.Count} spawned after"))
+            {
+                if (!_loader.TryLoadGeneric(data, path.ToString(), out result, options) || result.Grids.Count != 1)
+                    throw new InvalidOperationException($"Expected one grid in city level {path} at depth {depth}.");
+            }
+
+            var grid = result.Grids.Single();
+            if (stripped.Count > 0)
+                _maps.SetTiles(grid.Owner, grid.Comp, stripped.Select(tile => (tile, Tile.Empty)).ToList());
+
+            return new CityLevel(depth, path, staging, grid, deferred, new HashSet<Vector2i>());
+        }
+        catch
         {
             QueueDel(staging);
-            return null;
+            throw;
         }
-
-        var grid = result.Grids.Single();
-        if (stripped.Count > 0)
-            _maps.SetTiles(grid.Owner, grid.Comp, stripped.Select(tile => (tile, Tile.Empty)).ToList());
-
-        return new CityLevel(depth, path, staging, grid, deferred, new HashSet<Vector2i>());
+        // LuaM-end
     }
 
     // LuaM-start: a swapped-in ground tile takes a variant from its position, or a whole lawn repeats one picture
@@ -510,7 +520,6 @@ public sealed partial class WGPlanetPoiSystem
         HashSet<Vector2i> changed)
     {
         var (city, config, entry, footprint, origin, reservation, _) = plan;
-        var stationGrids = new List<EntityUid>();
         var siteTiles = new HashSet<Vector2i>();
         // A floor is under cover wherever any level above it has a tile: the separate grids of the upper levels don't
         // roof what is below them the way a planet's own layers do.
@@ -569,9 +578,6 @@ public sealed partial class WGPlanetPoiSystem
                 using (_preload.Time($"pinning {tiles.Count} tiles of {ToPrettyString(target)}"))
                     _biome.WgPinTiles((target, targetBiome), tiles);
             }
-
-            if (!stationGrids.Contains(target))
-                stationGrids.Add(target);
 
             await NextTick();
         }
@@ -634,18 +640,19 @@ public sealed partial class WGPlanetPoiSystem
             StationComponentOverrides = overrides,
             gridComponents = config.gridComponents,
         };
-        // Station setup names its grids after the station; the world's layers keep their own names.
-        var names = stationGrids.ToDictionary(uid => uid, uid => MetaData(uid).EntityName);
-        EntityUid station;
+        // LuaM-start: only the authored tiles of each floor belong to the city.
         using (_preload.Time($"making {city.ID}'s station"))
-            station = _station.InitializeNewStation(stationConfig, stationGrids);
-        foreach (var (uid, name) in names)
         {
-            _meta.SetEntityName(uid, name);
+            var station = _station.InitializeNewStation(stationConfig, null);
+            created.Add(station);
+            EnsureComp<WGPlanetCitiesComponent>(ground).Stations.Add(station);
+            foreach (var floor in floors)
+            {
+                if (floor.Tiles.Count != 0)
+                    _station.AddCityFloor(station, floor.Grid.Owner, BoundsOf(floor.Tiles), floor.Tiles);
+            }
         }
-
-        created.Add(station);
-        EnsureComp<WGPlanetCitiesComponent>(ground).Stations.Add(station);
+        // LuaM-end
         await NextTick();
         if (TerminatingOrDeleted(ground))
             return new HashSet<Vector2i>();

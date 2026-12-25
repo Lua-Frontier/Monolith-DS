@@ -51,7 +51,7 @@ public sealed partial class VehicleTurretAimSystem : EntitySystem
             !TryComp<VehicleOccupantComponent>(local, out var occupant) ||
             !TryComp<VehicleSeatsComponent>(occupant.Vehicle, out var seats) || seats.Gunner != local ||
             !_actionBlocker.CanConsciouslyPerformAction(local) ||
-            !TryComp<VehicleTurretComponent>(occupant.Vehicle, out var turret))
+            !TryComp<VehicleTurretComponent>(occupant.Vehicle, out var turret) || !turret.Manned) // LuaM
         {
             _lastVehicle = EntityUid.Invalid;
             return;
@@ -71,7 +71,7 @@ public sealed partial class VehicleTurretAimSystem : EntitySystem
         }
 
         if (_turret.GetAimOffset(vehicle, _eye.PixelToMap(_input.MouseScreenPosition)) is { } offset &&
-            ShouldApply(turret, offset))
+            ShouldApply(vehicle, turret, offset)) // LuaM
         {
             turret.AimOffset = offset;
         }
@@ -86,12 +86,15 @@ public sealed partial class VehicleTurretAimSystem : EntitySystem
 
     // -- Мелкую дрожь курсора башня не отрабатывает, а смену направления поворота выжидает: иначе шум на ходу
     // -- превращается в качание башни туда-обратно
-    private bool ShouldApply(VehicleTurretComponent turret, Vector2 offset)
+    private bool ShouldApply(EntityUid vehicle, VehicleTurretComponent turret, Vector2 offset) // LuaM
     {
         if (turret.AimOffset is not { } current)
             return true;
 
-        var delta = Angle.ShortestDistance(current.ToWorldAngle(), offset.ToWorldAngle()).Degrees;
+        // LuaM-start
+        var pivot = _turret.GetAimPivot((vehicle, turret), Transform(vehicle));
+        var delta = Angle.ShortestDistance((current - pivot).ToWorldAngle(), (offset - pivot).ToWorldAngle()).Degrees;
+        // LuaM-end
         if (Math.Abs(delta) <= turret.AimDeadzoneDegrees)
             return false;
 

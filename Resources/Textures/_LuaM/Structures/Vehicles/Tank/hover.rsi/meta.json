@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "M34A2 hover engines and shadow by c_quarian (discord).",
+  "size": {
+    "x": 160,
+    "y": 160
+  },
+  "states": [
+    {
+      "name": "drives",
+      "directions": 4
+    },
+    {
+      "name": "shadow",
+      "directions": 4
+    },
+    {
+      "name": "far_drives",
+      "directions": 4
+    },
+    {
+      "name": "indicators",
+      "directions": 4
+    }
+  ]
+}

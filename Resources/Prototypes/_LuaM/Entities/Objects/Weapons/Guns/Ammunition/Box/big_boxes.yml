@@ -15,8 +15,11 @@
   - type: Sprite
     sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Boxes/12_gauge.rsi
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12g
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-bk
 
 - type: entity
   parent: AmmoProvider23x75mmShotgunShell
@@ -33,8 +36,11 @@
   - type: Sprite
     sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Boxes/4_gauge.rsi
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-23x75
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-bk
 
 - type: entity
   parent: BaseAmmoBox127x99mm
@@ -51,8 +57,11 @@
   - type: Sprite
     sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Boxes/12.7x99mm.rsi
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-12_7x99
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-am
 
 # No magazine tags, so it can not be loaded into the Fenghuang like the SAW box.
 - type: entity
@@ -72,3 +81,5 @@
     layers:
     - state: base-b
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: big-fmj

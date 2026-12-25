@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Medical HUD by c_quarian (discord), inspired by the SS14 progress bar and health alert.",
+  "size": {
+    "x": 32,
+    "y": 16
+  },
+  "states": [
+    {
+      "name": "thread"
+    },
+    {
+      "name": "thread-fill"
+    },
+    {
+      "name": "pulse"
+    },
+    {
+      "name": "pulse-fill"
+    },
+    {
+      "name": "pulse-accent"
+    },
+    {
+      "name": "capsules"
+    },
+    {
+      "name": "capsules-fill"
+    },
+    {
+      "name": "edge"
+    },
+    {
+      "name": "edge-fill"
+    },
+    {
+      "name": "edge-accent"
+    },
+    {
+      "name": "sections"
+    },
+    {
+      "name": "sections-fill"
+    },
+    {
+      "name": "sections-accent"
+    },
+    {
+      "name": "reticle"
+    },
+    {
+      "name": "reticle-fill"
+    },
+    {
+      "name": "reticle-accent"
+    },
+    {
+      "name": "hearts"
+    },
+    {
+      "name": "hearts-fill"
+    },
+    {
+      "name": "critical"
+    }
+  ]
+}

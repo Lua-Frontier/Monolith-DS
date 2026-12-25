@@ -7,7 +7,7 @@ namespace Content.Client.Audio;
 public sealed partial class ContentAudioSystem : SharedContentAudioSystem
 {
     // Need how much volume to change per tick and just remove it when it drops below "0"
-    private readonly Dictionary<EntityUid, float> _fadingOut = new();
+    private readonly Dictionary<EntityUid, (float VolumeChange, MusicChannel Channel)> _fadingOut = new(); // LuaM
 
     // Need volume change per tick + target volume.
     private readonly Dictionary<EntityUid, (float VolumeChange, float TargetVolume)> _fadingIn = new();
@@ -31,6 +31,10 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
     public const float InterfaceMultiplier = 2f;
     public const float TtsMultiplier = 3f; // Corvax-TTS
     public const float CombatMultiplier = 3f; //Mono
+
+    // LuaM-start: the music sliders display whole percentages, including for saved settings.
+    internal static float NormalizeMusicGain(float gain, float scale) => gain <= 0.005f * scale ? 0f : gain;
+    // LuaM-end
 
     public override void Initialize()
     {
@@ -107,9 +111,24 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
             return;
         }
 
-        _fadingOut[stream.Value] = diff / duration;
+        var channel = stream == _ambientMusicStream ? _playingChannel : MusicChannel.None;
+        _fadingOut[stream.Value] = (diff / duration, channel);
         // LuaM end
     }
+
+    // LuaM-start
+    private void SilenceMusicStream(EntityUid stream)
+    {
+        _fadingIn.Remove(stream);
+        _fadingOut.Remove(stream);
+        if (!TryComp(stream, out AudioComponent? component))
+            return;
+
+        // Stop queues deletion. Silence the source before the next tick.
+        _audio.SetGain(stream, 0f, component);
+        _audio.Stop(stream, component);
+    }
+    // LuaM-end
 
     public void FadeIn(EntityUid? stream, AudioComponent? component = null, float duration = DefaultDuration)
     {
@@ -129,7 +148,7 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
     {
         _fadeToRemove.Clear();
 
-        foreach (var (stream, change) in _fadingOut)
+        foreach (var (stream, (change, _)) in _fadingOut) // LuaM
         {
             if (!TryComp(stream, out AudioComponent? component))
             {

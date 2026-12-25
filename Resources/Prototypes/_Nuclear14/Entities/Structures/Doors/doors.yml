@@ -283,6 +283,16 @@
   name: glass door
   description: It's a door with panels made of clean glass.
   components:
+  # LuaM-start: ramming clears the frame too. Normal damage still leaves a broken door.
+  - type: VehicleCrushable
+    minDestroyWeightClass: Light
+    minSpeed: 0
+    hullDamage: 30
+    speedMultiplier: 0.6
+    ramDrop: ShardGlass
+    sound:
+      collection: GlassBreak
+  # LuaM-end
   - type: Sprite
     netsync: false
     sprite: _Nuclear14/Structures/Doors/FalloutDoors/glassdoor.rsi

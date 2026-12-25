@@ -1,0 +1,613 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+- type: loadoutGroup
+  id: SocksUnderwear
+  name: loadout-socks-name
+  hidden: false
+  rolePreferences:
+    JobMMCEmployee: LoadoutClothingUnderwearSocksMMC
+    JobMMCLiason: LoadoutClothingUnderwearSocksMMC
+    JobMMCSecurity: LoadoutClothingUnderwearSocksMMC
+    JobDeliveryCourier: LoadoutClothingUnderwearSocksCourier
+    JobSecurityGuard: LoadoutClothingUnderwearSocksSecurityOfficer
+    JobSecurityOfficer: LoadoutClothingUnderwearSocksSecurityOfficer
+    JobPDVDenasvar: LoadoutClothingUnderwearSocksNordfall
+    JobPDVInfiltrator: LoadoutClothingUnderwearSocksNordfall
+    JobPDVTarkhan: LoadoutClothingUnderwearSocksNordfall
+    JobPdvCivilian: LoadoutClothingUnderwearSocksNordfall
+    JobPirateCaptain: LoadoutClothingUnderwearSocksNordfall
+    JobPirateFirstMate: LoadoutClothingUnderwearSocksNordfall
+    JobPirate: LoadoutClothingUnderwearSocksNordfall
+    JobUSSPCommissar: LoadoutClothingUnderwearSocksUSSPArmy
+    JobUSSPSergeant: LoadoutClothingUnderwearSocksUSSPArmy
+    JobUSSPRifleman: LoadoutClothingUnderwearSocksUSSPArmy
+    JobVGCommander: LoadoutClothingUnderwearSocksViperGroup
+    JobVGLieutenant: LoadoutClothingUnderwearSocksViperGroup
+    JobVGInfanteer: LoadoutClothingUnderwearSocksViperGroup
+    JobBailiff: LoadoutClothingUnderwearSocksTSF
+    JobDeputy: LoadoutClothingUnderwearSocksTSF
+    JobTsfEngineer: LoadoutClothingUnderwearSocksTSF
+    JobTsfMarsoc: LoadoutClothingUnderwearSocksTSF
+    JobSheriff: LoadoutClothingUnderwearSocksHeadOfSecurity
+    JobSeniorOfficer: LoadoutClothingUnderwearSocksSeniorOfficer
+    JobCadet: LoadoutClothingUnderwearSocksCadet
+    JobBrigmedic: LoadoutClothingUnderwearSocksBrigmedic
+  loadouts:
+    - LoadoutClothingUnderwearSocksBlackRed
+    - LoadoutClothingUnderwearSocksCourier
+    - LoadoutClothingUnderwearSocksNordfall
+    - LoadoutClothingUnderwearSocksUSSPArmy
+    - LoadoutClothingUnderwearSocksViperGroup
+    - LoadoutClothingUnderwearSocksTSF
+    - LoadoutClothingUnderwearSocksMMC
+    - LoadoutClothingUnderwearSocksNormal
+    - LoadoutClothingUnderwearSocksHigh
+    - LoadoutClothingUnderSocksBee
+    - LoadoutClothingUnderSocksCoder
+    - LoadoutClothingUnderwearSocksShort
+    - LoadoutClothingUnderwearSocksThigh
+    - LoadoutClothingUnderwearSocksQuartermaster
+    - LoadoutClothingUnderwearSocksCargoTech
+    - LoadoutClothingUnderwearSocksSalvage
+    - LoadoutClothingUnderwearSocksSeniorSalvage
+    - LoadoutClothingUnderwearSocksHeadofPersonnel
+    - LoadoutClothingUnderwearSocksBlueshield
+    - LoadoutClothingUnderwearSocksService
+    - LoadoutClothingUnderwearSocksBartender
+    - LoadoutClothingUnderwearSocksBotanist
+    - LoadoutClothingUnderwearSocksBoxer
+    - LoadoutClothingUnderwearSocksChaplain
+    - LoadoutClothingUnderwearSocksChef
+    - LoadoutClothingUnderwearSocksClown
+    - LoadoutClothingUnderwearSocksJanitor
+    - LoadoutClothingUnderwearSocksLibrarian
+    - LoadoutClothingUnderwearSocksMime
+    - LoadoutClothingUnderwearSocksMusician
+    - LoadoutClothingUnderwearSocksCurator
+    - LoadoutClothingUnderwearSocksReporter
+    - LoadoutClothingUnderwearSocksZoo
+    - LoadoutClothingUnderwearSocksCaptain
+    - LoadoutClothingUnderwearSocksChiefEngineer
+    - LoadoutClothingUnderwearSocksEngineer
+    - LoadoutClothingUnderwearSocksAtmos
+    - LoadoutClothingUnderwearSocksSeniorEngineer
+    - LoadoutClothingUnderwearSocksTechnicalAssistant
+    - LoadoutClothingUnderwearSocksCMO
+    - LoadoutClothingUnderwearSocksPathologist
+    - LoadoutClothingUnderwearSocksChemist
+    - LoadoutClothingUnderwearSocksIntern
+    - LoadoutClothingUnderwearSocksDoctor
+    - LoadoutClothingUnderwearSocksParamedic
+    - LoadoutClothingUnderwearSocksPsychologist
+    - LoadoutClothingUnderwearSocksSeniorPhysician
+    - LoadoutClothingUnderwearSocksResearchDirector
+    - LoadoutClothingUnderwearSocksScientist
+    - LoadoutClothingUnderwearSocksResearchAssistant
+    - LoadoutClothingUnderwearSocksSeniorResearcher
+    - LoadoutClothingUnderwearSocksHeadOfSecurity
+    - LoadoutClothingUnderwearSocksBrigmedic
+    - LoadoutClothingUnderwearSocksCadet
+    - LoadoutClothingUnderwearSocksDetective
+    - LoadoutClothingUnderwearSocksSecurityOfficer
+    - LoadoutClothingUnderwearSocksSecurityPilot
+    - LoadoutClothingUnderwearSocksSeniorOfficer
+    - LoadoutClothingUnderwearSocksWarden
+    - UsspLoadoutUwSocksCaptain
+    - UsspLoadoutUwSocksCaptainWhite
+    - UsspLoadoutUwSocksCaptainBlack
+    - UsspLoadoutUwSocksHoP
+    - UsspLoadoutUwSocksHoS
+    - UsspLoadoutUwSocksSec
+    - UsspLoadoutUwSocksCadet
+    - UsspLoadoutUwSocksBrig
+    - UsspLoadoutUwSocksBS
+    - LoadoutClothingUnderwearSockIAA
+    - LoadoutClothingUnderwearSockLawyer
+    - LoadoutClothingUnderwearSockMagistrat
+    - LoadoutClothingUnderwearSocksThighXmas
+    - LoadoutClothingUnderwearLongSocksGreen
+    - LoadoutClothingUnderwearLongSocksLightBlue
+    - LoadoutClothingUnderwearLongSocksLightViolet
+    - LoadoutClothingUnderwearLongSocksOrange
+    - LoadoutClothingUnderwearLongSocksRed
+    - LoadoutClothingUnderwearLongSocksYellow
+    - LoadoutClothingUnderwearSocksThighDarkRed
+    - LoadoutClothingUnderwearSocksThighExpensive
+    - LoadoutClothingUnderwearSocksThighGreen
+    - LoadoutClothingUnderwearSocksThighSR
+    - LoadoutClothingUnderwearSocksStockings
+
+
+  fallbacks:
+  - LoadoutClothingUnderwearSocksBlackRed
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksNormal
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksNormal
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksHigh
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksHigh
+
+- type: loadout
+  id: LoadoutClothingUnderSocksBee
+  price: 200
+  equipment:
+    socks: ClothingUnderSocksBee
+
+- type: loadout
+  id: LoadoutClothingUnderSocksCoder
+  price: 200
+  equipment:
+    socks: ClothingUnderSocksCoder
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksShort
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksShort
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksThigh
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksThigh
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksQuartermaster
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksQuartermaster
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksCargoTech
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksCargoTech
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksSalvage
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksSalvage
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksSeniorSalvage
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksSeniorSalvage
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksHeadofPersonnel
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksHeadofPersonnel
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksService
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksService
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksBartender
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksBartender
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksBotanist
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksBotanist
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksBoxer
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksBoxer
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksChaplain
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksChaplain
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksChef
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksChef
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksClown
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksClown
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksJanitor
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksJanitor
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksLibrarian
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksLibrarian
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksMime
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksMime
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksMusician
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksMusician
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksCurator
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksCurator
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksReporter
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksReporter
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksZoo
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksZoo
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksCaptain
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksCaptain
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksChiefEngineer
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksChiefEngineer
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksEngineer
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksEngineer
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksAtmos
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksAtmos
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksSeniorEngineer
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksSeniorEngineer
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksBlueshield
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksBlueshield
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksTechnicalAssistant
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksTechnicalAssistant
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksCMO
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksCMO
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksPathologist
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksPathologist
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksChemist
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksChemist
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksIntern
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksIntern
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksDoctor
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksDoctor
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksParamedic
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksParamedic
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksPsychologist
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksPsychologist
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksSeniorPhysician
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksSeniorPhysician
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksResearchDirector
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksResearchDirector
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksScientist
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksScientist
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksResearchAssistant
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksResearchAssistant
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksSeniorResearcher
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksSeniorResearcher
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksHeadOfSecurity
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksHeadOfSecurity
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksBrigmedic
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksBrigmedic
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksCadet
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksCadet
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksDetective
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksDetective
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksSecurityOfficer
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksSecurityOfficer
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksSecurityPilot
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksSecurityPilot
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksSeniorOfficer
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksSeniorOfficer
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksWarden
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksWarden
+
+- type: loadout
+  id: LoadoutClothingUnderwearSockIAA
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSockIAA
+
+- type: loadout
+  id: LoadoutClothingUnderwearSockLawyer
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSockLawyer
+
+- type: loadout
+  id: LoadoutClothingUnderwearSockMagistrat
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSockMagistrat
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksThighXmas
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksThighXmas
+
+- type: loadout
+  id: LoadoutClothingUnderwearLongSocksGreen
+  price: 200
+  equipment:
+    socks: ClothingUnderwearLongSocksGreen
+
+- type: loadout
+  id: LoadoutClothingUnderwearLongSocksLightBlue
+  price: 200
+  equipment:
+    socks: ClothingUnderwearLongSocksLightBlue
+
+- type: loadout
+  id: LoadoutClothingUnderwearLongSocksLightViolet
+  price: 200
+  equipment:
+    socks: ClothingUnderwearLongSocksLightViolet
+
+- type: loadout
+  id: LoadoutClothingUnderwearLongSocksOrange
+  price: 200
+  equipment:
+    socks: ClothingUnderwearLongSocksOrange
+
+- type: loadout
+  id: LoadoutClothingUnderwearLongSocksRed
+  price: 200
+  equipment:
+    socks: ClothingUnderwearLongSocksRed
+
+- type: loadout
+  id: LoadoutClothingUnderwearLongSocksYellow
+  price: 200
+  equipment:
+    socks: ClothingUnderwearLongSocksYellow
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksThighDarkRed
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksThighDarkRed
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksThighExpensive
+  price: 3000
+  equipment:
+    socks: ClothingUnderwearSocksThighExpensive
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksThighGreen
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksThighGreen
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksThighSR
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksThighSR
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksStockings
+  price: 200
+  equipment:
+    socks: ClothingUnderwearSocksStockings
+
+- type: loadout
+  id: UsspLoadoutUwSocksCaptain
+  equipment:
+    socks: USSPSFClothingUnderwearSocksCaptain
+
+- type: loadout
+  id: UsspLoadoutUwSocksCaptainWhite
+  equipment:
+    socks: USSPSFClothingUnderwearSocksCaptainWhite
+
+- type: loadout
+  id: UsspLoadoutUwSocksCaptainBlack
+  equipment:
+    socks: USSPSFClothingUnderwearSocksCaptainBlack
+
+- type: loadout
+  id: UsspLoadoutUwSocksHoP
+  equipment:
+    socks: USSPSFClothingUnderwearSocksHeadofPersonnel
+
+- type: loadout
+  id: UsspLoadoutUwSocksHoS
+  equipment:
+    socks: USSPSFClothingUnderwearSocksHeadOfSecurity
+
+- type: loadout
+  id: UsspLoadoutUwSocksSec
+  equipment:
+    socks: USSPSFClothingUnderwearSocksSecurityOfficer
+
+- type: loadout
+  id: UsspLoadoutUwSocksCadet
+  equipment:
+    socks: USSPSFClothingUnderwearSocksCadet
+
+- type: loadout
+  id: UsspLoadoutUwSocksBrig
+  equipment:
+    socks: USSPSFClothingUnderwearSocksBrigmedic
+
+- type: loadout
+  id: UsspLoadoutUwSocksBS
+  equipment:
+    socks: USSPSFClothingUnderwearSocksBlueShieldOfficer
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksBlackRed
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksBlackRed
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksCourier
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksCourier
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksNordfall
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksNordfall
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksUSSPArmy
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksUSSPArmy
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksViperGroup
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksViperGroup
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksTSF
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksTSF
+
+- type: loadout
+  id: LoadoutClothingUnderwearSocksMMC
+  price: 0
+  equipment:
+    socks: ClothingUnderwearSocksMMC

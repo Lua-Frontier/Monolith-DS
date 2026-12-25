@@ -34,17 +34,21 @@ public sealed partial class LuaMFireLightSystem : EntitySystem
     private readonly List<(EntityUid Grid, Vector2i Cell)> _gone = new();
     private List<Entity<MapGridComponent>> _grids = new();
     private TimeSpan _nextUpdate;
-    private bool _enabled;
+    private FireEffects _effects;
 
     public override void Initialize()
     {
         base.Initialize();
-        Subs.CVar(_cfg, LuaMCVars.ShaderFire, value =>
-        {
-            _enabled = value;
-            if (!value)
-                Clear();
-        }, true);
+        Subs.CVar(_cfg, LuaMCVars.ShaderFire, _ => UpdateEffects());
+        Subs.CVar(_cfg, LuaMCVars.PuddleFlames, _ => UpdateEffects(), true);
+    }
+
+    private void UpdateEffects()
+    {
+        _effects = FireEffects.Read(_cfg);
+        _nextUpdate = TimeSpan.Zero;
+        if (!_effects.Gas && !_effects.Puddles)
+            Clear();
     }
 
     public override void Shutdown()
@@ -56,7 +60,7 @@ public sealed partial class LuaMFireLightSystem : EntitySystem
     public override void FrameUpdate(float frameTime)
     {
         base.FrameUpdate(frameTime);
-        if (!_enabled || _timing.RealTime < _nextUpdate)
+        if ((!_effects.Gas && !_effects.Puddles) || _timing.RealTime < _nextUpdate)
             return;
 
         _nextUpdate = _timing.RealTime + UpdateInterval;
@@ -91,7 +95,7 @@ public sealed partial class LuaMFireLightSystem : EntitySystem
                 var enumerator = new GasChunkEnumerator(chunk);
                 while (enumerator.MoveNext(out var data))
                 {
-                    if (data.FireState == 0)
+                    if (data.FireState == 0 || !_effects.UsesShader(data.FireType))
                         continue;
 
                     var tile = chunk.Origin + new Vector2i(enumerator.X, enumerator.Y);

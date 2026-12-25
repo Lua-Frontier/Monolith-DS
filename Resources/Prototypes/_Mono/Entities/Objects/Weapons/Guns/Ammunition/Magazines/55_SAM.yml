@@ -16,11 +16,16 @@
     capacity: 12
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/55_SAM/55_SAM_pistol_mag.rsi
+    # LuaM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 55_sam_pistol_mag
+      color: "#85e7ff"
+    # LuaM-end
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
@@ -50,11 +55,16 @@
     size: Small
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/55_SAM/55_SAM_pistol_high_capacity_mag.rsi
+    # LuaM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: 55_sam_pistol_high_capacity_mag
+      color: "#85e7ff"
+    # LuaM-end
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container

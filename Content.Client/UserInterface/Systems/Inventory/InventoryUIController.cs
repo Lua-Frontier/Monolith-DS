@@ -1,5 +1,3 @@
-using System.Linq;
-using System.Numerics;
 using Content.Client.Gameplay;
 using Content.Client.Hands.Systems;
 using Content.Client.Inventory;
@@ -13,6 +11,7 @@ using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Hands.Components;
 using Content.Shared.Input;
 using Content.Shared.Inventory.VirtualItem;
+using Content.Shared.Item; // LuaM
 using Content.Shared.Storage;
 using Robust.Client.GameObjects;
 using Robust.Client.UserInterface;
@@ -41,7 +40,7 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
     private readonly Dictionary<string, ItemSlotButtonContainer> _slotGroups = new();
 
     private StrippingWindow? _strippingWindow;
-    private ItemSlotButtonContainer? _inventoryHotbar;
+    private InventoryDisplay? _inventoryHotbar; // LuaM
     private SlotButton? _inventoryButton;
 
     private SlotControl? _lastHovered;
@@ -101,7 +100,7 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
         return button;
     }
 
-    public void RegisterInventoryBarContainer(ItemSlotButtonContainer inventoryHotbar)
+    public void RegisterInventoryBarContainer(InventoryDisplay inventoryHotbar) // LuaM
     {
         _inventoryHotbar = inventoryHotbar;
     }
@@ -139,67 +138,22 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
             return;
         }
 
-        foreach (var (_, data) in clientInv.SlotData)
+        // LuaM-start
+        var hasClothing = false;
+        foreach (var data in clientInv.SlotData.Values)
         {
-            if (!data.ShowInWindow || !_slotGroups.TryGetValue(data.SlotGroup, out var container))
+            if (!data.ShowInWindow)
                 continue;
 
-            if (!container.TryGetButton(data.SlotName, out var button))
-            {
-                button = CreateSlotButton(data);
-                container.AddButton(button);
-            }
-
+            hasClothing |= !data.HasSlotGroup;
+            AddSlot(data);
             var showStorage = _entities.HasComponent<StorageComponent>(data.HeldEntity);
-            var update = new SlotSpriteUpdate(data.HeldEntity, data.SlotGroup, data.SlotName, showStorage);
-            SpriteUpdated(update);
+            SpriteUpdated(new SlotSpriteUpdate(data.HeldEntity, data.SlotGroup, data.SlotName, showStorage));
         }
-
-        if (_inventoryHotbar == null)
-            return;
-
-        var clothing = clientInv.SlotData.Where(p => !p.Value.HasSlotGroup).ToList();
 
         if (_inventoryButton != null)
-            _inventoryButton.Visible = clothing.Count != 0;
-        if (clothing.Count == 0)
-            return;
-
-        foreach (var child in new List<Control>(_inventoryHotbar.Children))
-        {
-            if (child is not SlotControl)
-                _inventoryHotbar.RemoveChild(child);
-        }
-
-        var maxWidth = clothing.Max(p => p.Value.ButtonOffset.X) + 1;
-        var maxIndex = clothing.Select(p => GetIndex(p.Value.ButtonOffset)).Max();
-
-        _inventoryHotbar.MaxColumns = maxWidth;
-        _inventoryHotbar.Columns = maxWidth;
-
-        for (var i = 0; i <= maxIndex; i++)
-        {
-            var index = i;
-            if (clothing.FirstOrNull(p => GetIndex(p.Value.ButtonOffset) == index) is { } pair)
-            {
-                if (_inventoryHotbar.TryGetButton(pair.Key, out var slot))
-                    slot.SetPositionLast();
-            }
-            else
-            {
-                _inventoryHotbar.AddChild(new Control
-                {
-                    MinSize = new Vector2(64, 64)
-                });
-            }
-        }
-
-        return;
-
-        int GetIndex(Vector2i position)
-        {
-            return position.Y * maxWidth + position.X;
-        }
+            _inventoryButton.Visible = hasClothing;
+        // LuaM-end
     }
 
     private void UpdateStrippingWindow(InventorySlotsComponent? clientInv)
@@ -218,7 +172,7 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
             if (!_strippingWindow!.InventoryButtons.TryGetButton(data.SlotName, out var button))
             {
                 button = CreateSlotButton(data);
-                _strippingWindow!.InventoryButtons.AddButton(button, data.ButtonOffset);
+                _strippingWindow!.InventoryButtons.AddButton(button, data.SlotDef.StrippingWindowPos); // LuaM
             }
 
             var showStorage = _entities.HasComponent<StorageComponent>(data.HeldEntity);
@@ -366,6 +320,10 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
 
         var spriteSys = _entities.System<SpriteSystem>();
         spriteSys.CopySprite((held, sprite), (hoverEntity, hoverSprite));
+        // LuaM-start
+        if (_entities.TryGetComponent(held, out ItemComponent? item) && item.InventoryScale != 1f)
+            spriteSys.SetScale((hoverEntity, hoverSprite), sprite.Scale * item.InventoryScale);
+        // LuaM-end
         spriteSys.SetColor((hoverEntity, hoverSprite), fits ? new Color(0, 255, 0, 127) : new Color(255, 0, 0, 127));
 
         control.HoverSpriteView.SetEntity(hoverEntity);
@@ -373,19 +331,29 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
 
     private void AddSlot(SlotData data)
     {
-        if (!_slotGroups.TryGetValue(data.SlotGroup, out var slotGroup))
+        // LuaM-start
+        if (!data.ShowInWindow)
             return;
 
-        var button = CreateSlotButton(data);
-        slotGroup.AddButton(button);
+        if (!data.HasSlotGroup)
+        {
+            if (_inventoryHotbar != null && !_inventoryHotbar.TryGetButton(data.SlotName, out _))
+                _inventoryHotbar.AddButton(CreateSlotButton(data), data.ButtonOffset, data.SlotDef.Compact ? 0.5f : 1f);
+            return;
+        }
+
+        if (_slotGroups.TryGetValue(data.SlotGroup, out var group) && !group.TryGetButton(data.SlotName, out _))
+            group.AddButton(CreateSlotButton(data));
     }
 
     private void RemoveSlot(SlotData data)
     {
-        if (!_slotGroups.TryGetValue(data.SlotGroup, out var slotGroup))
-            return;
-
-        slotGroup.RemoveButton(data.SlotName);
+        if (data.HasSlotGroup)
+            _slotGroups.GetValueOrDefault(data.SlotGroup)?.RemoveButton(data.SlotName);
+        else
+            _inventoryHotbar?.RemoveButton(data.SlotName);
+        _strippingWindow?.InventoryButtons.RemoveButton(data.SlotName);
+        // LuaM-end
     }
 
     public void ReloadSlots()
@@ -398,14 +366,7 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
         UnloadSlots();
         _playerUid = clientUid;
         _playerInventory = clientInv;
-        foreach (var slotData in clientInv.SlotData.Values)
-        {
-            AddSlot(slotData);
-
-            if (_inventoryButton != null)
-                _inventoryButton.Visible = true;
-        }
-
+        // LuaM: UpdateInventoryHotbar also creates the buttons.
         UpdateInventoryHotbar(_playerInventory);
     }
 
@@ -421,6 +382,7 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
             slotGroup.ClearButtons();
         }
 
+        _strippingWindow?.InventoryButtons.ClearButtons(); // LuaM
         UpdateInventoryHotbar(null);
     }
 
@@ -434,9 +396,14 @@ public sealed partial class InventoryUIController : UIController, IOnStateEntere
             inventoryButton.StorageButton.Visible = showStorage;
         }
 
-        if (_slotGroups.GetValueOrDefault(group)?.GetButton(name) is not { } button)
+        // LuaM-start
+        var button = group == "Default"
+            ? _inventoryHotbar?.GetButton(name)
+            : _slotGroups.GetValueOrDefault(group)?.GetButton(name);
+        if (button == null)
             return;
 
+        // LuaM-end
         if (_entities.TryGetComponent(entity, out VirtualItemComponent? virtb))
         {
             button.SetEntity(virtb.BlockingEntity);

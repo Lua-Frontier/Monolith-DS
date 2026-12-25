@@ -1,0 +1,51 @@
+# LuaCorp - This file is licensed under AGPLv3
+# Copyright (c) 2026 LuaCorp Contributors
+# See AGPLv3.txt for details.
+
+- type: boomboxPlaylist
+  id: tsf
+  tracks:
+  - name: "7Б - Молодые ветра"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/7b_molodye_vetra.ogg }
+  - name: "Алиса - Трасса Е-95"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/alisa_trassa_e_95.ogg }
+  - name: "Альянс - На заре"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/alyans_na_zare.ogg }
+  - name: "Ария - Без тебя"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/ariya_bez_tebya.ogg }
+  - name: "Ария - Беспечный ангел"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/ariya_bespechnyy_angel.ogg }
+  - name: "Би-2 - Полковнику никто не пишет"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/bi_2_polkovniku_nikto_ne_pishet.ogg }
+  - name: "Браво - Этот город"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/bravo_etot_gorod.ogg }
+  - name: "Земляне - Взлётная полоса"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/zemlyane_vzlyotnaya_polosa.ogg }
+  - name: "Земляне - Каскадёры"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/zemlyane_kaskadyory.ogg }
+  - name: "Земляне - Трава у дома"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/zemlyane_trava_u_doma.ogg }
+  - name: "Кино - Пачка сигарет"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/kino_pachka_sigaret.ogg }
+  - name: "Кино - Последний герой"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/kino_posledniy_geroy.ogg }
+  - name: "Любэ - Давай за..."
+    sound: { path: /Audio/_LuaM/Boombox/tsf/lyube_davay_za.ogg }
+  - name: "Любэ - Комбат"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/lyube_kombat.ogg }
+  - name: "Любэ - Солдат"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/lyube_soldat.ogg }
+  - name: "Любэ - Там, за туманами"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/lyube_tam_za_tumanami.ogg }
+  - name: "Муслим Магомаев - Синяя вечность"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/muslim_magomaev_sinyaya_vechnost.ogg }
+  - name: "Сектор Газа - Пора домой"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/sektor_gaza_pora_domoy.ogg }
+  - name: "Сектор Газа - Туман"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/sektor_gaza_tuman.ogg }
+  - name: "Смысловые Галлюцинации - Вечно молодой"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/smyslovye_gallyutsinatsii_vechno_molodoy.ogg }
+  - name: "Татьяна Овсиенко - Дальнобойщик"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/tatyana_ovsienko_dalnoboyshchik.ogg }
+  - name: "Чиж & Co - Фантом"
+    sound: { path: /Audio/_LuaM/Boombox/tsf/chizh_co_fantom.ogg }

@@ -50,8 +50,9 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 60
-    armorPenetration: 0.4
+        Piercing: 40 # LuaM
+        Structural: 25 # LuaM
+    armorPenetration: 0.2 # LuaM
 
 - type: entity
   parent: WeaponPistolAnaconda

@@ -1,6 +1,7 @@
 using System.Numerics;
 using Content.Server._Mono.Projectiles.TargetGuided;
 using Content.Server._Mono.Projectiles.TargetSeeking;
+using Content.Shared._LuaM.Vehicles.Components; // LuaM
 using Content.Shared._Mono.Radar;
 using Content.Shared.Projectiles;
 using Content.Shared.Shuttles.Components;
@@ -61,6 +62,12 @@ public sealed partial class RadarBlipSystem : EntitySystem
             || !TryComp<RadarConsoleComponent>(radarUid, out var radar)
         )
             return;
+
+        // LuaM-start: запрос отметок приходит отдельно от сообщений открытого интерфейса.
+        if (TryComp<VehicleSeatsComponent>(radarUid.Value, out var seats) &&
+            (seats.Driver == null || seats.Driver != args.SenderSession.AttachedEntity))
+            return;
+        // LuaM-end
 
         var sourcesEv = new GetRadarSourcesEvent();
         RaiseLocalEvent(radarUid.Value, ref sourcesEv);

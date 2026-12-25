@@ -65,6 +65,9 @@
   cost: 15000
   recipeUnlocks:
   - ModsuitStorageModuleAdvanced
+  - ModsuitModuleCarrier
+  - ModsuitModuleShield
+  - ModsuitModuleJetpack
   technologyPrerequisites:
   - HardsuitsSpecialized
   position: 9, 8
@@ -82,3 +85,19 @@
   - ModsuitStorageAdvanced
   - HardsuitsAdvanced
   position: 8, 6
+
+- type: technology
+  id: NebulaGasMining
+  name: research-technology-nebula-gas-mining
+  entityIcon: NebulaIntake
+  discipline: Industrial
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - NebulaIntakeFlatpack
+  - NebulaCompressorFlatpack
+  - NebulaAnalyzerFlatpack
+  - NebulaConsoleFlatpack
+  technologyPrerequisites:
+  - AtmosphericTech
+  position: 13, 10

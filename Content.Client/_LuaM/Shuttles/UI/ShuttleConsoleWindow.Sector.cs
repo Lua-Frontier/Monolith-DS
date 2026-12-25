@@ -80,5 +80,6 @@ public sealed partial class ShuttleConsoleWindow
     {
         base.FrameUpdate(args);
         UpdateSectorClock();
+        UpdateCameraButtons();
     }
 }

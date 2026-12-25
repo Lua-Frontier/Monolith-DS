@@ -6,6 +6,7 @@ using Content.Client.Examine;
 using Content.Client.Strip;
 using Content.Client.Verbs.UI;
 using Content.Shared.Body.Part; // Shitmed Change
+using Content.Shared.DisplacementMap; // LuaM
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -397,13 +398,23 @@ namespace Content.Client.Hands.Systems
                 _sprite.LayerSetData((uid, sprite), index, layerData);
 
                 //Add displacement maps
-                if (hand.Location == HandLocation.Left && handComp.LeftHandDisplacement is not null)
-                    _displacement.TryAddDisplacement(handComp.LeftHandDisplacement, (uid, sprite), index, key, revealedLayers);
-                else if (hand.Location == HandLocation.Right && handComp.RightHandDisplacement is not null)
-                    _displacement.TryAddDisplacement(handComp.RightHandDisplacement, (uid, sprite), index, key, revealedLayers);
-                //Fallback to default displacement map
-                else if (handComp.HandDisplacement is not null)
-                    _displacement.TryAddDisplacement(handComp.HandDisplacement, (uid, sprite), index, key, revealedLayers);
+                // LuaM-start
+                var displacement = hand.Location switch
+                {
+                    HandLocation.Left => handComp.LeftHandDisplacement,
+                    HandLocation.Right => handComp.RightHandDisplacement,
+                    _ => null,
+                } ?? handComp.HandDisplacement;
+
+                if (displacement is null)
+                    continue;
+
+                // Glowing layers keep their glow.
+                if (sprite[index] is SpriteComponent.Layer { ShaderPrototype: { } shader } && shader == SpriteSystem.UnshadedId)
+                    displacement = new DisplacementData { SizeMaps = displacement.SizeMaps, ShaderOverride = "UnshadedDisplacement" };
+
+                _displacement.TryAddDisplacement(displacement, (uid, sprite), index, key, revealedLayers);
+                // LuaM-end
             }
 
             RaiseLocalEvent(held, new HeldVisualsUpdatedEvent(uid, revealedLayers), true);

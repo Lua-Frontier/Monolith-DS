@@ -1,7 +1,7 @@
 {
     "version": 1,
     "license": "CC-BY-SA-3.0",
-    "copyright": "by Zethine / @synthetic_086 (discord). Outerclothing by @thoughtlessuser (Discord)",
+    "copyright": "by Zethine / @synthetic_086 (discord). Outerclothing by @thoughtlessuser (Discord). Clothing fit adjustments by c_quarian (discord).",
     "size": {
         "x": 32,
         "y": 32
@@ -16,6 +16,10 @@
         },
         {
             "name": "gloves",
+            "directions": 4
+        },
+        {
+            "name": "watches",
             "directions": 4
         },
         {

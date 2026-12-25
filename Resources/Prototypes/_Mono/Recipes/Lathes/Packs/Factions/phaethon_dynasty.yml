@@ -12,6 +12,7 @@
   - ArmorPlateStorageT4PDVRecipe
   - ClothingBackpackPDVTarkhanRecipe
   - ClothingShoesBootsMagAdvPDVRecipe
+  - ModsuitModuleVoidAdvanced # LuaM
   - JetpackPDVRecipe
   - JetpackVoidPDVRecipe
   - ClothingShoesBootsSpeedPDVRecipe # the speed boots tech disk
@@ -22,6 +23,7 @@
   recipes:
   - ClothingOuterHardsuitSyndieRogue
   - ClothingOuterHardsuitSyndieEliteRogue
+  - ClothingModsuitRogue # LuaM
   - ClothingOuterHardsuitJuggernautRogue
   - ClothingOuterHardsuitCybersunStealthRogue
 # - ClothingOuterHardsuitSyndieCommanderRogue

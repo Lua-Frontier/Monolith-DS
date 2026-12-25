@@ -11,5 +11,6 @@ void fragment() {
     highp vec2 d = TEXTURE_PIXEL_SIZE * 0.25;
     highp vec3 rgb = emission(UV + d) + emission(UV - d)
         + emission(UV + vec2(d.x, -d.y)) + emission(UV + vec2(-d.x, d.y));
-    COLOR = vec4(rgb * 0.25, 1.0);
+    // The mask pass writes foreground opacity into alpha.
+    COLOR = vec4(rgb * 0.25, 0.0); // LuaM
 }

@@ -12,6 +12,8 @@ public sealed partial class DeviceListSystem : SharedDeviceListSystem
 {
     [Dependency] private NetworkConfiguratorSystem _configurator = default!;
 
+    private readonly HashSet<DeviceNetworkComponent> _filteredRecipients = new(); // LuaM
+
     public override void Initialize()
     {
         base.Initialize();
@@ -92,7 +94,10 @@ public sealed partial class DeviceListSystem : SharedDeviceListSystem
             return;
         }
 
-        HashSet<DeviceNetworkComponent> filteredRecipients = new(args.Recipients.Count);
+        // LuaM-start: SendPacket copies this set before delivery. New packets go to the next queue.
+        var filteredRecipients = _filteredRecipients;
+        filteredRecipients.Clear();
+        // LuaM-end
 
         foreach (var recipient in args.Recipients)
         {

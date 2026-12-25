@@ -5,8 +5,7 @@
   description: Sealed, reinforced, and intimidating.
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Mono/Clothing/Head/Modsuits/ussp-varyag.rsi
+  # LuaM-start
   - type: Armor
     modifiers:
       coefficients:
@@ -14,21 +13,13 @@
         Slash: 0.9 # LuaM 0.95 > 0.9
         Piercing: 0.9 # LuaM 0.95 > 0.9
         Heat: 0.9 # LuaM 0.95 > 0.9
+  # LuaM-end
+  # LuaM: bonuses provided by modsuit modules
+  - type: Sprite
+    sprite: _Mono/Clothing/Head/Modsuits/ussp-varyag.rsi
   #THIS WILL BE REPLACED WITH MODULE ↓↓
   - type: ToggleableVisuals
     spriteLayer: light
-# LuaM start
-  - type: NightVision
-    relayOverlay: true
-    goggleEffect: true
-    viewCircleRadius: 1000
-    viewCircleCount: 3
-    viewCircleSpacing: 280
-    action: ActionToggleNightVision
-    phosphorColor: "#c2ffc2"
-    lightingColor: "#0EFFFFFF"
-    amplification: 4.0
-# LuaM end
   - type: PointLight
     enabled: false
     radius: 5
@@ -60,14 +51,13 @@
         isLooped: true
 
 - type: entity
-  parent: [BaseClothingModsuitHelmet, ShowMedicalIcons, ShowSecurityIcons]
+  parent: BaseClothingModsuitHelmet # LuaM
   id: ClothingModsuitHelmetUSSPZastavnik
   name: Shlem Zastavnik
-  description: A reinforced helmet with deep armor plating and visor shielding. Favored by serzhants for frontline presence.
+  description: A Zastavnik helmet with a thick visor frame. A favorite of frontline sergeants. # LuaM
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Mono/Clothing/Head/Modsuits/ussp-zastavnik.rsi
+  # LuaM-start
   - type: Armor
     modifiers:
       coefficients:
@@ -76,24 +66,12 @@
         Piercing: 0.9 # LuaM 0.95 > 0.9
         Heat: 0.9 # LuaM 0.95 > 0.9
         Radiation: 0.8
-# LuaM start
-  - type: NightVision
-    relayOverlay: true
-    goggleEffect: true
-    viewCircleRadius: 1000
-    viewCircleCount: 3
-    viewCircleSpacing: 280
-    action: ActionToggleNightVision
-    phosphorColor: "#c2ffc2"
-    lightingColor: "#0EFFFFFF"
-    amplification: 4.0
-# LuaM end
+  # LuaM-end
+  - type: Sprite
+    sprite: _Mono/Clothing/Head/Modsuits/ussp-zastavnik.rsi
   - type: ComponentToggler
     components:
     - type: BreathMask
-    - type: FlashImmunity
-    - type: EyeProtection
-      protectionTime: 5
     - type: PressureProtection
       highPressureMultiplier: 0.3
       lowPressureMultiplier: 1000
@@ -142,14 +120,13 @@
         isLooped: true
 
 - type: entity
-  parent: [BaseClothingModsuitHelmet, ShowMedicalIcons, ShowSecurityIcons]
+  parent: BaseClothingModsuitHelmet # LuaM
   id: ClothingModsuitHelmetRogue
   name: RX-01 modsuit helmet
   description: Does not currently feature an AI companion- note to self, sell helmet AI as separate purchase.
   categories: [HideSpawnMenu]
   components:
-  - type: Sprite
-    sprite: _LuaM/Clothing/Head/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
+  # LuaM-start
   - type: Armor
     modifiers:
       coefficients:
@@ -158,34 +135,17 @@
         Piercing: 0.9
         Heat: 0.9
         Radiation: 0.95
-  - type: ThermalVision
-    flashDurationMultiplier: 2
-    pulseTime: 2
-    isEquipment: true
-    toggleAction: PulseThermalVision
-# LuaM start
-  - type: NightVision
-    relayOverlay: true
-    goggleEffect: true
-    viewCircleRadius: 1000
-    viewCircleCount: 3
-    viewCircleSpacing: 280
-    action: ActionToggleNightVision
-    phosphorColor: "#c2ffc2"
-    lightingColor: "#0EFFFFFF"
-    amplification: 1.0
-# LuaM end
+  # LuaM-end
+  - type: Sprite
+    sprite: _LuaM/Clothing/Head/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
   - type: ComponentToggler
     components:
-    - type: FlashImmunity
-    - type: EyeProtection
-      protectionTime: 5
     - type: BreathMask
     - type: PressureProtection
       highPressureMultiplier: 0.3
       lowPressureMultiplier: 1000
     - type: TemperatureProtection
-      heatingCoefficient: 0.001 # LuaM:  0.01 > 0.001
+      heatingCoefficient: 0.01 # LuaM
       coolingCoefficient: 0.01
     - type: IdentityBlocker
     - type: IngestionBlocker
@@ -230,14 +190,13 @@
 
 # Volta
 - type: entity
-  parent: [BaseClothingModsuitHelmet, ShowSecurityIcons]
+  parent: BaseClothingModsuitHelmet # LuaM
   id: ClothingModsuitHelmetVolta
   name: Volta Modsuit Helmet
   description: A reinforced sapper's plate, reimburced with higher quality CCTV and military-grade flashlight, doesn't make you look any better though.
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Mono/Clothing/Head/Modsuits/tsfmc-volta.rsi
+  # LuaM-start
   - type: Armor
     modifiers:
       coefficients:
@@ -246,10 +205,12 @@
         Piercing: 0.90
         Heat: 0.90
         Radiation: 0.5
+  # LuaM-end
+  - type: Sprite
+    sprite: _Mono/Clothing/Head/Modsuits/tsfmc-volta.rsi
   - type: ComponentToggler
     components:
     - type: BreathMask
-    - type: EyeProtection
     - type: PressureProtection
       highPressureMultiplier: 0.3
       lowPressureMultiplier: 1000
@@ -274,18 +235,6 @@
     lightMask: Cone # LuaM
     autoRot: true
     netsync: false
-# LuaM start
-  - type: NightVision
-    relayOverlay: true
-    goggleEffect: true
-    viewCircleRadius: 1000
-    viewCircleCount: 3
-    viewCircleSpacing: 280
-    action: ActionToggleNightVision
-    phosphorColor: "#337a98"
-    lightingColor: "#0EFFFFFF"
-    amplification: 1.0
-# LuaM end
   - type: HandheldLight
     addPrefix: true
     blinkingBehaviourId: blinking
@@ -314,24 +263,10 @@
   parent: BaseClothingModsuitHelmet
   id: ClothingModsuitHelmetMercenary
   name: mercenary modsuit helmet
-  description: The visor is sky blue, so your enemies don't realize you haven't put them on their backs yet. Comes with a built in Mass Scanner in its HUD.
+  description: The visor is sky blue, so your enemies don't realize you haven't put them on their backs yet.
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Mono/Clothing/Head/Modsuits/mercenary.rsi
-  - type: RadarConsole
-    followEntity: true
-    noRotate: true
-  - type: DetectionRangeMultiplier
-    infraredMultiplier: 0.5
-    visualMultiplier: 0.75
-  - type: ActivatableUI
-    key: enum.RadarConsoleUiKey.Key
-    singleUser: true
-  - type: UserInterface
-    interfaces:
-      enum.RadarConsoleUiKey.Key:
-        type: RadarConsoleBoundUserInterface
+  # LuaM-start
   - type: Armor
     modifiers:
       coefficients:
@@ -340,6 +275,9 @@
         Piercing: 0.90
         Heat: 0.90
         Radiation: 0.5
+  # LuaM-end
+  - type: Sprite
+    sprite: _Mono/Clothing/Head/Modsuits/mercenary.rsi
   #THIS WILL BE REPLACED WITH MODULE ↓↓
   - type: ToggleableVisuals
     spriteLayer: light
@@ -350,18 +288,6 @@
     lightMask: Cone # LuaM
     autoRot: true
     netsync: false
-# LuaM start
-  - type: NightVision
-    relayOverlay: true
-    goggleEffect: true
-    viewCircleRadius: 1000
-    viewCircleCount: 3
-    viewCircleSpacing: 280
-    action: ActionToggleNightVision
-    phosphorColor: "#c2ffc2"
-    lightingColor: "#0EFFFFFF"
-    amplification: 4.0
-# LuaM end
   - type: HandheldLight
     addPrefix: true
     blinkingBehaviourId: blinking

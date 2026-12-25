@@ -40,8 +40,11 @@
   components:
   - type: Sprite
     layers:
-    - state: base
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-_55
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-sam
 
 - type: entity
   parent: BaseAmmoBox55_SAM
@@ -56,5 +59,8 @@
     capacity: 240 # 3x standard box
   - type: Sprite
     layers:
-    - state: base-b
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: big-_55
       map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: big-sam

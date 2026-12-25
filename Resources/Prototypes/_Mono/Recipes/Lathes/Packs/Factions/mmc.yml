@@ -31,10 +31,10 @@
   id: MonoMMCUtilityResearch
   recipes:
   # LuaM-start
-  - NebulaIntakeFlatpack
-  - NebulaCompressorFlatpack
-  - NebulaAnalyzerFlatpack
-  - NebulaConsoleFlatpack
+  - NebulaIntakeFlatpackMMC
+  - NebulaCompressorFlatpackMMC
+  - NebulaAnalyzerFlatpackMMC
+  - NebulaConsoleFlatpackMMC
   # LuaM-end
   - NaniteApplicatorMMC
   - ShipRepairDeviceMMC
@@ -50,6 +50,11 @@
   - PicoManipulatorStockPart
   - SuperMatterBinStockPart
   - SuperCapacitorStockPart
+  # LuaM-start
+  - FemtoManipulatorStockPart
+  - BluespaceMatterBinStockPart
+  - QuadraticCapacitorStockPart
+  # LuaM-end
 
 - type: latheRecipePack
   id: MonoMMCGearResearch

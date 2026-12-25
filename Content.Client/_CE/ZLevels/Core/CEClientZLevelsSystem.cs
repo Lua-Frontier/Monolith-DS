@@ -7,10 +7,12 @@ using System.Numerics;
 using Content.Client._CE.ZLevels.Core.Overlays;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
+using Content.Shared._LuaM.Planets; // LuaM
 using Content.Shared.Camera;
 using Content.Shared.StatusEffect;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
+using Robust.Client.Player; // LuaM
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
@@ -24,6 +26,7 @@ public sealed partial class CEClientZLevelsSystem : CESharedZLevelsSystem
 {
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private IEyeManager _eye = default!;
+    [Dependency] private IPlayerManager _luamPlayers = default!; // LuaM
     [Dependency] private Robust.Shared.Configuration.IConfigurationManager _luamCfg = default!; // LuaM
 
     public override void Initialize()
@@ -45,7 +48,19 @@ public sealed partial class CEClientZLevelsSystem : CESharedZLevelsSystem
 
         SubscribeLocalEvent<CEZPhysicsComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<CEZPhysicsComponent, GetEyeOffsetEvent>(OnEyeOffset);
-        SubscribeLocalEvent<CEZPhysicsComponent, AfterAutoHandleStateEvent>((uid, comp, _) => WGNoteHeight(uid, comp.LocalPosition)); // WOLFGATE(Performance): a height from the server joins the sprite passes
+        // LuaM-start
+        SubscribeLocalEvent<CEZPhysicsComponent, AfterAutoHandleStateEvent>((uid, comp, _) =>
+        {
+            WGNoteHeight(uid, comp.LocalPosition);
+            LuaMInvalidatePrediction((uid, comp));
+        });
+        SubscribeLocalEvent<LuaMPhysicalRoofComponent, AfterAutoHandleStateEvent>((uid, _, _) =>
+        {
+            if (_luamPlayers.LocalEntity is { } player && ZPhysicsQuery.TryComp(player, out var zPhysics) &&
+                Transform(player).MapUid is { } map && TryMapDown(map, out var below) && below.Owner == uid)
+                LuaMInvalidatePrediction((player, zPhysics));
+        });
+        // LuaM-end
     }
 
     private void OnEyeOffset(Entity<CEZPhysicsComponent> ent, ref GetEyeOffsetEvent args)

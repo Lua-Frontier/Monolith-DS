@@ -451,7 +451,14 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
         if (_ui.HasUi(consoleUid, ShuttleConsoleUiKey.Key))
         {
-            _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, WithFireControl(consoleUid, new ShuttleBoundUserInterfaceState(navState, mapState, dockState))); // Lua: fire control
+            // LuaM-start
+            var state = new ShuttleBoundUserInterfaceState(navState, mapState, dockState)
+            {
+                CamerasAvailable = shuttleGridUid is { } vessel &&
+                    EntityManager.System<Content.Server._LuaM.Shuttles.ShuttleCameraSystem>().SupportsCameras(vessel),
+            };
+            _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, WithFireControl(consoleUid, state));
+            // LuaM-end
         }
     }
 
@@ -520,13 +527,12 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             return;
         }
 
-        _eyeSystem.SetZoom(entity, component.Zoom, ignoreLimits: true);
-
         component.SubscribedPilots.Add(entity);
 
         _alertsSystem.ShowAlert(entity, pilotComponent.PilotingAlert);
 
         pilotComponent.Console = uid;
+        _eyeSystem.SetZoom(entity, component.Zoom, ignoreLimits: true); // LuaM: apply pilot PVS after binding
         ActionBlockerSystem.UpdateCanMove(entity);
         pilotComponent.Position = Comp<TransformComponent>(entity).Coordinates;
         Dirty(entity, pilotComponent);
@@ -534,6 +540,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
     public void RemovePilot(EntityUid pilotUid, PilotComponent pilotComponent)
     {
+        RemComp<Content.Shared._LuaM.Shuttles.ShuttleCameraComponent>(pilotUid); // LuaM
         var console = pilotComponent.Console;
 
         if (!TryComp<ShuttleConsoleComponent>(console, out var helm))
@@ -549,6 +556,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         _alertsSystem.ClearAlert(pilotUid, pilotComponent.PilotingAlert);
 
         _popup.PopupEntity(Loc.GetString("shuttle-pilot-end"), pilotUid, pilotUid);
+        EntityManager.System<Content.Server._LuaM.Planets.LuaMHoverWarningSystem>().OnHelmLeft(pilotUid, console.Value); // LuaM
 
         if (pilotComponent.LifeStage < ComponentLifeStage.Stopping)
             RemComp<PilotComponent>(pilotUid);
@@ -632,13 +640,14 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
     // Forge-Change-Start
     /// <summary>
-    /// Finds the first ship shield emitter on the given grid and reports its current state.
+    /// Prefer the active shield over any standby emitters on this grid. // LuaM
     /// </summary>
     private ShipShieldState GetShieldState(EntityUid? gridUid)
     {
         if (gridUid == null)
             return default;
 
+        ShipShieldState fallback = default; // LuaM
         var query = AllEntityQuery<ShipShieldEmitterComponent, TransformComponent>();
         while (query.MoveNext(out _, out var emitter, out var emitterXform))
         {
@@ -658,10 +667,15 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
                 endTime = _timing.CurTime + TimeSpan.FromSeconds(seconds);
             }
 
-            return new ShipShieldState(true, online, percent, endTime);
+            // LuaM-start
+            if (online)
+                return new ShipShieldState(true, true, percent, null);
+            if (!fallback.HasShield)
+                fallback = new ShipShieldState(true, false, percent, endTime);
         }
 
-        return default;
+        return fallback;
+        // LuaM-end
     }
     // Forge-Change-End
 

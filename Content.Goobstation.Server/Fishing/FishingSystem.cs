@@ -46,6 +46,11 @@ public sealed partial class FishingSystem : SharedFishingSystem
         // Fishing spot logic
         var attachedEnt = args.OtherEntity;
 
+        // LuaM-start
+        if (ActiveFishSpotQuery.TryComp(ent.Comp.AttachedEntity, out var spot) && spot.AttachedFishingLure == ent.Owner)
+            return;
+        // LuaM-end
+
         if (HasComp<ActiveFishingSpotComponent>(attachedEnt))
             return;
 

@@ -47,7 +47,7 @@ public sealed class HardsuitTailTest
             wearer = client.EntMan.GetEntity(server.EntMan.GetNetEntity(mob));
             sprite = client.EntMan.GetComponent<SpriteComponent>(wearer);
             Assert.That(sprite["outerClothing-0"].RsiState.Name, Is.EqualTo("equipped-OUTERCLOTHING"));
-            Assert.That(sprite["outerClothing-0-displacement"].RsiState.Name, Is.EqualTo("outerClothing"));
+            Assert.That(sprite["outerClothing-0-displacement"].RsiState.Name, Is.EqualTo("digitigrade")); // LuaM
             tail = sprite[animated];
             Assert.That(tail.Visible, Is.True);
             Assert.That(client.System<SpriteSystem>().LayerMapTryGet((wearer, sprite), resting, out _, false), Is.False);

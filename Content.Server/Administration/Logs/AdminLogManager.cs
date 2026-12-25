@@ -409,6 +409,13 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
         return Round(_currentRoundId);
     }
 
+    // LuaM-start
+    public Task<(Dictionary<Guid, string> Players, int Count)?> GetAdminLogRound(int id, CancellationToken cancel)
+    {
+        return _db.GetAdminLogRound(id, cancel);
+    }
+    // LuaM-end
+
     public Task<int> CountLogs(int round)
     {
         return _db.CountAdminLogs(round);

@@ -101,6 +101,11 @@
   cost: 15000
   recipeUnlocks:
   - JetpackVoid
+  - ModsuitModuleJetpackVoid # LuaM
+  # LuaM-start
+  - WGJetpackAtmospheric
+  - ModsuitModuleJetpackAtmospheric
+  # LuaM-end
   technologyPrerequisites:
   # - Shuttlecraft # Commented by LuaM
   - AdvancedAtmospherics # LuaM

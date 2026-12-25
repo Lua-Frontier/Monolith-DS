@@ -1288,8 +1288,8 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     var margin = _random.NextFloat(-maxMargin, maxMargin);
-                    targetAABB.Left += margin;
-                    targetAABB.Right += margin;
+                    // LuaM: the offset can exceed the box width. Move both edges together.
+                    targetAABB = targetAABB.Translated(new Vector2(margin, 0f));
                 }
 
                 if (positiveY == true)
@@ -1307,8 +1307,8 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     var margin = _random.NextFloat(-maxMargin, maxMargin);
-                    targetAABB.Bottom += margin;
-                    targetAABB.Top += margin;
+                    // LuaM: the offset can exceed the box height. Move both edges together.
+                    targetAABB = targetAABB.Translated(new Vector2(0f, margin));
                 }
             }
             iteration++;

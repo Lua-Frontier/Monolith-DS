@@ -17,6 +17,8 @@
         - id: ClothingEyesGlassesGar
         - id: ClothingEyesGlassesGarOrange
         - id: ClothingEyesGlassesGarGiga
+      - id: ClothingEarringBasicSilver # LuaM
+        weight: 0.5
       - id: Wristwatch
         weight: 0.5
       - id: ClothingHeadHatCake
@@ -166,6 +168,7 @@
       - id: DrinkMugDog
       - id: CigarGold
       - id: ClothingUniformJumpsuitFamilyGuy
+      - id: ClothingEarringBasicGold # LuaM
       - id: WristwatchGold
       - id: RubberStampGreytide
 

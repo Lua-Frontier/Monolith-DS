@@ -1,3 +1,8 @@
+// LuaM-start
+using Content.Server.Body.Systems;
+using Content.Shared.Body.Components;
+using Content.Shared._Shitmed.Targeting;
+// LuaM-end
 using Content.Shared._Mono.Traits.Physical;
 using Content.Shared.Damage;
 using Content.Shared.Mobs.Systems;
@@ -10,6 +15,7 @@ namespace Content.Server._Mono.Traits.Physical;
 /// </summary>
 public sealed partial class PlateletFactoriesSystem : EntitySystem
 {
+    [Dependency] private BodySystem _body = default!; // LuaM
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -48,13 +54,29 @@ public sealed partial class PlateletFactoriesSystem : EntitySystem
     private void Tick(EntityUid uid, PlateletFactoriesComponent comp)
     {
         if (!TryComp<DamageableComponent>(uid, out var damage)
-            || damage.TotalDamage <= 0
-            || _mobState.IsDead(uid))
+            || _mobState.IsDead(uid)
+            || (damage.TotalDamage <= 0 && !HasPartDamage(uid))) // LuaM
             return;
 
         var multiplier = _mobState.IsCritical(uid) ? comp.CritMultiplier : 1f;
         _damageable.TryChangeDamage(uid, comp.DamagePerInterval*multiplier, true, false, damage);
     }
+
+    // LuaM-start
+    // A targeted hit can deal more damage to a limb than to the body.
+    // Keep using the normal damage pipeline until the attached parts recover too.
+    private bool HasPartDamage(EntityUid uid)
+    {
+        if (!HasComp<TargetingComponent>(uid) || !TryComp<BodyComponent>(uid, out var body))
+            return false;
+
+        foreach (var (part, _) in _body.GetBodyChildren(uid, body))
+        {
+            if (TryComp<DamageableComponent>(part, out var damage) && damage.TotalDamage > 0)
+                return true;
+        }
+
+        return false;
+    }
+    // LuaM-end
 }
-
-

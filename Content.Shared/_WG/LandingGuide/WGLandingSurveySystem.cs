@@ -111,7 +111,8 @@ public sealed partial class WGLandingSurveySystem : EntitySystem
             || HasComp<WGCavernLayerComponent>(level))
             return false;
 
-        for (var i = 0; i <= CESharedZLevelsSystem.MaxZLevelsBelowRendering; i++)
+        const int surveyDepth = 10; // LuaM: a shorter camera range must not blind the landing instruments.
+        for (var i = 0; i <= surveyDepth; i++)
         {
             if (IsGroundUnder(hull, level)) // LuaM: the first layer with ground under the hull
             {

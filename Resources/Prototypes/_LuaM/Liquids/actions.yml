@@ -1,0 +1,9 @@
+- type: entity
+  id: WGActionSwim
+  components:
+  - type: InstantAction
+    icon: { sprite: _CE/Actions/zLevels.rsi, state: down }
+    iconOn: { sprite: _CE/Actions/zLevels.rsi, state: up }
+    useDelay: 1
+    keywords: [swim, dive, surface]
+    event: !type:WGSwimActionEvent

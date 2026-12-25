@@ -8,6 +8,12 @@
   components:
   - type: Stack
     stackType: ScrapOre
+  # LuaM-start
+  - type: Tag
+    tags:
+    - Ore
+    - SafetyDepositBlacklist
+  # LuaM-end
   - type: Sprite
     layers:
     - sprite: _NF/Objects/Materials/ore.rsi

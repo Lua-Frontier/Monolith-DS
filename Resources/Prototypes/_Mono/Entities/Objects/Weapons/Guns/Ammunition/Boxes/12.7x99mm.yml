@@ -36,6 +36,16 @@
 - type: entity
   parent: BaseAmmoBox127x99mm
   id: AmmoBox127x99mm
+  # LuaM-start
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-12_7x99
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-am
+  # LuaM-end
 
 - type: entity
   parent: BaseAmmoBox127x99mm
@@ -45,3 +55,12 @@
   - type: BallisticAmmoProvider
     capacity: 30
     proto: Cartridge127x99mmExplosive
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      state: box-12_7x99
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      state: box-he
+  # LuaM-end

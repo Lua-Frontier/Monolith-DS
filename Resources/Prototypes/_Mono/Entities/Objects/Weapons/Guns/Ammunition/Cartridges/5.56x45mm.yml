@@ -28,6 +28,16 @@
   components:
   - type: CartridgeAmmo
     proto: Bullet556x45mmFMJ
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: rifle
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#54ddff"
+  # LuaM-end
 
 - type: entity
   id: Cartridge556x45mmPractice
@@ -40,9 +50,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      - state: tip
-        map: [ "enum.AmmoVisualLayers.Tip" ]
-        color: "#dbdbdb"
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: rifle
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#61edcf"
+      # LuaM-end
 
 - type: entity
   id: Cartridge556x45mmIncendiary
@@ -55,9 +68,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      - state: tip
-        map: [ "enum.AmmoVisualLayers.Tip" ]
-        color: "#ff6e52"
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: rifle
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#ff5348"
+      # LuaM-end
 
 - type: entity
   id: Cartridge556x45mmUranium
@@ -70,9 +86,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      - state: tip
-        map: [ "enum.AmmoVisualLayers.Tip" ]
-        color: "#65fe08"
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: rifle
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#8df34a"
+      # LuaM-end
 
 - type: entity
   id: Cartridge556x45mmRubber
@@ -85,9 +104,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      - state: tip
-        map: [ "enum.AmmoVisualLayers.Tip" ]
-        color: "#43c4f7"
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: rifle
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#719bff"
+      # LuaM-end
 
 # Mono AP syst
 #anti-flesh:
@@ -102,9 +124,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      - state: tip
-        map: [ "enum.AmmoVisualLayers.Tip" ]
-        color: "#90EE90"
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: rifle
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#ffb43e"
+      # LuaM-end
 
 - type: entity
   id: Cartridge556x45mmRIP
@@ -117,9 +142,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      - state: tip
-        map: [ "enum.AmmoVisualLayers.Tip" ]
-        color: "#C04000"
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: rifle
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#ff6699"
+      # LuaM-end
 
 #armor-piercing:
 
@@ -134,6 +162,9 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      - state: tip
-        map: [ "enum.AmmoVisualLayers.Tip" ]
-        color: "#888888"
+      # LuaM-start
+      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+        state: rifle
+        map: ["enum.AmmoVisualLayers.Tip"]
+        color: "#f3f6ff"
+      # LuaM-end

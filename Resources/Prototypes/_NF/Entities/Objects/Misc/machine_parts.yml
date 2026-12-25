@@ -103,6 +103,7 @@
   description: A bluespace capacitor used in the construction of a variety of devices.
   suffix: Rating 6
   components:
+    - type: SafetyDepositBlocked # LuaM
     - type: Sprite
       # LuaM-start
       layers:
@@ -123,6 +124,7 @@
   description: A bluespace manipulator used in the construction of a variety of devices.
   suffix: Rating 6
   components:
+    - type: SafetyDepositBlocked # LuaM
     - type: Sprite
       # LuaM-start
       layers:
@@ -143,6 +145,7 @@
   description: A bluespace matter bin used in the construction of a variety of devices.
   suffix: Rating 6
   components:
+    - type: SafetyDepositBlocked # LuaM
     - type: Sprite
       # LuaM-start
       layers:

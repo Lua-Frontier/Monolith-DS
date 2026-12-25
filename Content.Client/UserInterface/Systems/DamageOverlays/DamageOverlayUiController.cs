@@ -33,18 +33,19 @@ public sealed partial class DamageOverlayUiController : UIController
 
     private void OnPlayerAttach(LocalPlayerAttachedEvent args)
     {
-        ClearOverlay();
+        // LuaM-start
+        _overlay.Reset();
         if (!EntityManager.TryGetComponent<MobStateComponent>(args.Entity, out var mobState))
             return;
-        if (mobState.CurrentState != MobState.Dead)
-            UpdateOverlays(args.Entity, mobState);
+        UpdateOverlays(args.Entity, mobState);
+        // LuaM-end
         _overlayManager.AddOverlay(_overlay);
     }
 
     private void OnPlayerDetached(LocalPlayerDetachedEvent args)
     {
         _overlayManager.RemoveOverlay(_overlay);
-        ClearOverlay();
+        _overlay.Reset(); // LuaM
     }
 
     private void OnMobStateChanged(MobStateChangedEvent args)
@@ -63,14 +64,6 @@ public sealed partial class DamageOverlayUiController : UIController
         UpdateOverlays(args.Target, args.MobState, args.Damageable, args.Threshold);
     }
 
-    private void ClearOverlay()
-    {
-        _overlay.DeadLevel = 0f;
-        _overlay.CritLevel = 0f;
-        _overlay.BruteLevel = 0f;
-        _overlay.OxygenLevel = 0f;
-    }
-
     //TODO: Jezi: adjust oxygen and hp overlays to use appropriate systems once bodysim is implemented
     private void UpdateOverlays(EntityUid entity, MobStateComponent? mobState, DamageableComponent? damageable = null, MobThresholdsComponent? thresholds = null)
     {
@@ -84,7 +77,7 @@ public sealed partial class DamageOverlayUiController : UIController
 
         if (!thresholds.ShowOverlays)
         {
-            ClearOverlay();
+            _overlay.Reset(); // LuaM
             return; //this entity intentionally has no overlays
         }
 

@@ -6768,7 +6768,7 @@ entities:
     - type: Transform
       pos: -6.5,64.5
       parent: 1
-- proto: MonoMaintenanceWeaponSpawner
+- proto: LuaMCrocusMaintenanceWeapons
   entities:
   - uid: 1135
     components:
@@ -13725,29 +13725,18 @@ entities:
       parent: 1
     - type: WarpPoint
       location: Jianghui Underground
-- proto: WeaponRevolverInspector
+- proto: LuaMCrocusGunT1
   entities:
   - uid: 42333
     components:
     - type: Transform
       pos: -0.59020346,51.772972
       parent: 1
-- proto: WeaponShotgunBuckshot
-  entities:
-  - uid: 42334
-    components:
-    - type: Transform
-      pos: -2.529953,57.707706
-      parent: 1
-- proto: WeaponShotgunSawn
-  entities:
   - uid: 42335
     components:
     - type: Transform
       pos: 0.5173049,49.397636
       parent: 1
-- proto: WeaponSniperMosin
-  entities:
   - uid: 42336
     components:
     - type: Transform
@@ -13757,6 +13746,13 @@ entities:
     components:
     - type: Transform
       pos: 1.5751472,38.556316
+      parent: 1
+- proto: LuaMCrocusGunT2
+  entities:
+  - uid: 42334
+    components:
+    - type: Transform
+      pos: -2.529953,57.707706
       parent: 1
 - proto: WelderIndustrial
   entities:

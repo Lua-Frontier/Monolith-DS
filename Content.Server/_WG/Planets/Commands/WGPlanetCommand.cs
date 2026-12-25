@@ -248,7 +248,8 @@ public sealed partial class WGPlanetCommand : LocalizedEntityCommands
 
         if (planet.Comp.Network is not { } net
             || !EntityManager.TryGetEntity(net, out var network)
-            || !EntityManager.TryGetComponent<WGPlanetNetworkComponent>(network, out var comp))
+            || !EntityManager.TryGetComponent<WGPlanetNetworkComponent>(network, out var comp)
+            || comp.GenerationState != WGPlanetGenerationState.Ready) // LuaM
         {
             shell.WriteError(Loc.GetString("cmd-wgplanet-not-built", ("planet", name)));
             return;

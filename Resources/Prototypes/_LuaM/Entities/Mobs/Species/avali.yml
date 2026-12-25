@@ -77,11 +77,15 @@
     - shader: StencilClear
       sprite: Mobs/Species/Human/parts.rsi
       state: l_leg
-    - map: [ "jumpsuit" ]
+    - map: [ "underwearb" ] # LuaM
+    - map: [ "underweart" ] # LuaM
     - map: [ "enum.HumanoidVisualLayers.LFoot" ]
     - map: [ "enum.HumanoidVisualLayers.RFoot" ]
+    - map: [ "socks" ] # LuaM
+    - map: [ "jumpsuit" ]
     - map: [ "enum.HumanoidVisualLayers.LHand" ]
     - map: [ "enum.HumanoidVisualLayers.RHand" ]
+    - map: [ "finger" ] # LuaM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "id" ]
@@ -98,7 +102,11 @@
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "enum.HumanoidVisualLayers.Wings" ]
+    - map: [ "watches" ] # LuaM
+    - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
+    - map: [ "necklace" ] # LuaM
+    - map: [ "bodycam" ] # LuaM
     - map: [ "neck" ]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
@@ -146,6 +154,28 @@
   - type: Inventory
     speciesId: avali
     displacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: avali-bra
+      underweart:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Avali/displacement.rsi
+            state: underwear
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Avali/displacement.rsi
+            state: underwear
+      socks:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Avali/displacement.rsi
+            state: socks
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -268,11 +298,16 @@
             sprite: _LuaM/Mobs/Species/Avali/displacement.rsi
             state: belt
   - type: Hands
-    handDisplacement:
+    leftHandDisplacement:
       sizeMaps:
         32:
-          sprite: _LuaM/Mobs/Species/Avali/displacement.rsi
-          state: inHand
+          sprite: _LuaM/Mobs/Species/inhand_displacement.rsi
+          state: avali-left
+    rightHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _LuaM/Mobs/Species/inhand_displacement.rsi
+          state: avali-right
 
 - type: entity
   parent: BaseSpeciesDummy
@@ -292,6 +327,28 @@
   - type: Inventory
     speciesId: avali
     displacements:
+      # LuaM-start
+      bra:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: avali-bra
+      underweart:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Avali/displacement.rsi
+            state: underwear
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Avali/displacement.rsi
+            state: underwear
+      socks:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Avali/displacement.rsi
+            state: socks
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:

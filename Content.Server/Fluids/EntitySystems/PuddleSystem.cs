@@ -41,6 +41,7 @@ namespace Content.Server.Fluids.EntitySystems;
 /// </summary>
 public sealed partial class PuddleSystem : SharedPuddleSystem
 {
+    [Dependency] private Content.Server._WG.Liquids.WGSeaSpillSystem _ocean = default!; // LuaM
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedMapSystem _map = default!;
@@ -694,6 +695,15 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
             puddleUid = EntityUid.Invalid;
             return false;
         }
+
+        // LuaM-start: transfer a spill once, without leaving a removable puddle on open water.
+        if (_turf.GetContentTileDefinition(tileRef) is { WGLiquidDepth: > 0 } or { WGBedDepth: > 0 }
+            && (!tileReact || _ocean.Absorb(tileRef, solution)))
+        {
+            puddleUid = EntityUid.Invalid;
+            return false;
+        }
+        // LuaM-end
 
         // Get normalized co-ordinate for spill location and spill it in the centre
         // TODO: Does SnapGrid or something else already do this?

@@ -28,3 +28,13 @@
   components:
   - type: HitscanAmmo
     casingPrototype: ChemicalSlop
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: energy
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#c084ff"
+  # LuaM-end

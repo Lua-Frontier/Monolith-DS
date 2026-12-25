@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using Content.Shared._LuaM.Vehicles; // LuaM
 using Content.Shared._NF.LoggingExtensions;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
@@ -34,6 +35,7 @@ namespace Content.Shared.Containers.ItemSlots
         [Dependency] private SharedHandsSystem _handsSystem = default!;
         [Dependency] private SharedAudioSystem _audioSystem = default!;
         [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
+        [Dependency] private VehicleSeatsSystem _vehicles = default!; // LuaM
 
         public override void Initialize()
         {
@@ -322,7 +324,8 @@ namespace Content.Shared.Containers.ItemSlots
                     $"{ToPrettyString(user.Value)} inserted {ToPrettyString(item)}{extraLogs} into {slot.ContainerSlot?.ID + " slot of "}{ToPrettyString(uid)}");
             }
 
-            _audioSystem.PlayPredicted(slot.InsertSound, uid, excludeUserAudio ? user : null);
+            var source = slot.PlaySoundOnUser ? user ?? uid : uid; // LuaM
+            _audioSystem.PlayPredicted(slot.InsertSound, source, excludeUserAudio ? user : null); // LuaM
         }
 
         /// <summary>
@@ -549,6 +552,11 @@ namespace Content.Shared.Containers.ItemSlots
             if (slot.ContainerSlot?.ContainedEntity is not { } item)
                 return false;
 
+            // LuaM-start: check while the item is still inside its slot.
+            if (user is { } actor && !_vehicles.CanReachItem(actor, item))
+                return false;
+            // LuaM-end
+
             var ev = new ItemSlotEjectAttemptEvent(uid, item, user, slot);
             RaiseLocalEvent(uid, ref ev);
             RaiseLocalEvent(item, ref ev);
@@ -575,7 +583,8 @@ namespace Content.Shared.Containers.ItemSlots
                     LogImpact.Low,
                     $"{ToPrettyString(user.Value)} ejected {ToPrettyString(item)} from {slot.ContainerSlot?.ID + " slot of "}{ToPrettyString(uid)}");
 
-            _audioSystem.PlayPredicted(slot.EjectSound, uid, excludeUserAudio ? user : null);
+            var source = slot.PlaySoundOnUser ? user ?? uid : uid; // LuaM
+            _audioSystem.PlayPredicted(slot.EjectSound, source, excludeUserAudio ? user : null); // LuaM
         }
 
         /// <summary>

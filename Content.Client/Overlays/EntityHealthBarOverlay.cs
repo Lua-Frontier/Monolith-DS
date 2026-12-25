@@ -11,6 +11,7 @@ using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Utility; // LuaM
 
 namespace Content.Client.Overlays;
 
@@ -22,8 +23,9 @@ internal enum MedicalHudStyle
     Pulse = 1,
     Capsules = 2,
     Edge = 3,
-    Hearts = 4,
+    Sections = 4,
     Reticle = 5,
+    Hearts = 6,
 }
 // LuaM-end
 
@@ -41,6 +43,13 @@ public sealed class EntityHealthBarOverlay : Overlay
     private readonly StatusIconSystem _statusIconSystem;
     private readonly ProgressColorSystem _progressColor;
 
+    // LuaM-start
+    private sealed record BarSkin(Texture Frame, Texture Fill, Texture? Accent, Color Healthy,
+        int Left, int Width, int JobIconLeft, int Top);
+
+    private readonly BarSkin[] _skins;
+    private readonly Texture _criticalMarker;
+    // LuaM-end
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
     public HashSet<string> DamageContainers = new();
@@ -55,6 +64,28 @@ public sealed class EntityHealthBarOverlay : Overlay
         _mobThresholdSystem = _entManager.System<MobThresholdSystem>();
         _statusIconSystem = _entManager.System<StatusIconSystem>();
         _progressColor = _entManager.System<ProgressColorSystem>();
+
+        // LuaM-start
+        Texture Load(string state) =>
+            _sprite.Frame0(new SpriteSpecifier.Rsi(new("/Textures/_LuaM/Interface/Hud/medical.rsi"), state));
+
+        BarSkin Skin(string name, string color, int left, int width, int iconLeft, int top, bool accent = false) =>
+            new(Load(name), Load(name + "-fill"), accent ? Load(name + "-accent") : null,
+                Color.FromHex(color), left, width, iconLeft, top);
+
+        // Indexed by the saved MedicalHudStyle. Width counts lit pixels, excluding separators.
+        _skins =
+        [
+            Skin("thread",   "#68F868", -11, 22, 12, 1),
+            Skin("pulse",    "#55E1AE",  -2, 14, 14, 4, true),
+            Skin("capsules", "#B6DF57", -10, 16, 12, 2),
+            Skin("edge",     "#76D1DC", -11, 17, 13, 2, true),
+            Skin("sections", "#67DB82",  -4, 12, 13, 3, true),
+            Skin("reticle",  "#97BFF0", -10, 20, 15, 4, true),
+            Skin("hearts",   "#FF719C", -12, 20, 14, 4),
+        ];
+        _criticalMarker = Load("critical");
+        // LuaM-end
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -100,7 +131,7 @@ public sealed class EntityHealthBarOverlay : Overlay
             var ratio = CalcProgress(uid, state, damageableComponent, mobThresholdsComponent);
             handle.SetTransform(rotationMatrix * Matrix3x2.CreateTranslation(worldPos));
             var center = BarCenterY(statusIcons?.Bounds, bounds);
-            DrawHealthBar(handle, center - 1f, ratio, state == MobState.Critical, state == MobState.Dead);
+            DrawHealthBar(handle, center, ratio, state == MobState.Critical, state == MobState.Dead);
             // LuaM-end
         }
 
@@ -108,38 +139,17 @@ public sealed class EntityHealthBarOverlay : Overlay
     }
 
     // LuaM-start
-    private static readonly Color MedicalFrame = Color.FromHex("#080E18");
-    private static readonly Color MedicalTrack = Color.FromHex("#465368");
-    private static readonly Color CriticalFill = Color.FromHex("#FF385D");
-    private static readonly Color LowHealth = Color.FromHex("#FF6043");
-    private static readonly Color HalfHealth = Color.FromHex("#FFD579");
-    private static readonly Color FullHealth = Color.FromHex("#85F6DC");
+    private static readonly Color CriticalFill = Color.FromHex("#FF3845");
+    private static readonly Color LowHealth = Color.FromHex("#FF6034");
+    private static readonly Color HalfHealth = Color.FromHex("#FFBC39");
 
-    private const int BarWidth = 22;
     internal MedicalHudStyle Style { get; set; }
-    internal int JobIconLeft => Style switch
-    {
-        MedicalHudStyle.Pulse or MedicalHudStyle.Reticle => 14,
-        MedicalHudStyle.Edge or MedicalHudStyle.Capsules => 12,
-        _ => BarWidth / 2 + 2,
-    };
-
-    private static readonly Color PulseColor = Color.FromHex("#59CAFF");
-    private static readonly Color CapsuleColor = Color.FromHex("#B1EE78");
-    private static readonly Color EdgeColor = Color.FromHex("#E6FBFF");
-    private static readonly Color HeartColor = Color.FromHex("#FF719C");
-    private static readonly Color ReticleColor = Color.FromHex("#74E2FC");
+    private BarSkin CurrentSkin => _skins[(uint) Style < _skins.Length ? (int) Style : 0];
+    internal int JobIconLeft => CurrentSkin.JobIconLeft;
 
     // Keep the bar and job icon at the same height for all player sizes.
     internal static float BarCenterY(Box2? fixedBounds, Box2 bounds)
         => fixedBounds != null ? 20f : bounds.Height * EyeManager.PixelsPerMeter / 2 - 2f;
-
-    private int BarTop => Style switch
-    {
-        MedicalHudStyle.Pulse or MedicalHudStyle.Reticle => 5,
-        MedicalHudStyle.Hearts => 4,
-        _ => 3,
-    };
 
     internal bool ShowsBar(EntityUid uid, MetaDataComponent meta) => ShowsBar(uid, meta, out _);
 
@@ -152,8 +162,8 @@ public sealed class EntityHealthBarOverlay : Overlay
             !_entManager.HasComponent<MobThresholdsComponent>(uid) || !MeetsThreshold(state, damage))
             return false;
 
-        // Drawing starts one pixel below center. The critical marker adds three rows.
-        heightAboveCenter = BarTop - 1 + (state.CurrentState == MobState.Critical ? 3 : 0);
+        // The shared critical marker reaches six pixels above the frame center.
+        heightAboveCenter = state.CurrentState == MobState.Critical ? 6 : CurrentSkin.Top;
         return !_prototype.TryIndex(StatusIcon, out var icon) || _statusIconSystem.IsVisible((uid, meta), icon);
     }
 
@@ -163,141 +173,62 @@ public sealed class EntityHealthBarOverlay : Overlay
                damage.TotalDamage >= threshold;
     }
 
-    private void DrawHealthBar(DrawingHandleWorld handle, float y, float ratio, bool critical, bool dead)
+    private void DrawHealthBar(DrawingHandleWorld handle, float center, float ratio, bool critical, bool dead)
     {
+        const float pixel = 1f / EyeManager.PixelsPerMeter;
+        var skin = CurrentSkin;
+        var position = new Vector2(-skin.Frame.Width / 2f, center - skin.Frame.Height / 2f) * pixel;
+        handle.DrawTexture(skin.Frame, position);
+        if (dead)
+            return;
+
         ratio = Math.Clamp(ratio, 0f, 1f);
-        var fill = dead ? MedicalTrack : GetProgressColor(ratio, critical);
+        var color = GetProgressColor(ratio, critical);
+        if (skin.Accent != null)
+            handle.DrawTexture(skin.Accent, position, color);
 
-        int Length(int width) => dead ? 0 : Math.Max(1, (int) MathF.Round(width * ratio));
-
-        void Rect(int x, int bottom, int w, int h, Color color)
+        // Clip the two shaded rows without stretching the gradient or the gaps between cells.
+        void DrawStrip(int x, int width, int row = 0, int height = 2)
         {
-            if (w <= 0)
-                return;
-
-            const float pixel = 1f / EyeManager.PixelsPerMeter;
-            handle.DrawRect(new Box2(x * pixel, (y + bottom) * pixel,
-                (x + w) * pixel, (y + bottom + h) * pixel), color);
+            var left = skin.Fill.Width / 2 + x;
+            var top = skin.Fill.Height / 2 - 1 + row;
+            var source = new UIBox2(left, top, left + width, top + height);
+            var y = center + 1 - row;
+            var bounds = new Box2(x * pixel, (y - height) * pixel, (x + width) * pixel, y * pixel);
+            handle.DrawTextureRectRegion(skin.Fill, bounds, color, source);
         }
 
-        void Track(int left, int width)
-        {
-            Rect(left - 1, -1, width + 2, 4, MedicalFrame);
-            var length = Length(width);
-            Rect(left, 0, length, 2, fill);
-            Rect(left + length, 0, width - length, 2, MedicalTrack);
-        }
+        int Length(int width) => Math.Max(1, (int) MathF.Round(width * ratio));
 
+        var length = Length(skin.Width);
         switch (Style)
         {
-            case MedicalHudStyle.Pulse:
-                Track(-2, 14);
-                Rect(-13, -1, 10, 3, MedicalFrame);
-                if (dead)
-                {
-                    Rect(-13, 0, 10, 1, MedicalTrack);
-                    break;
-                }
-
-                // Outline the ECG trace against bright backgrounds.
-                Rect(-11, 0, 3, 3, MedicalFrame);
-                Rect(-10, 1, 3, 4, MedicalFrame);
-                Rect(-9, -2, 3, 5, MedicalFrame);
-                Rect(-8, -3, 3, 4, MedicalFrame);
-                Rect(-7, -1, 3, 4, MedicalFrame);
-                Rect(-13, 0, 3, 1, fill);
-                Rect(-10, 1, 1, 1, fill);
-                Rect(-9, 2, 1, 2, fill);
-                Rect(-8, 0, 1, 2, fill);
-                Rect(-7, -2, 1, 2, fill);
-                Rect(-6, 0, 1, 2, fill);
-                Rect(-5, 0, 2, 1, fill);
-                break;
-
             case MedicalHudStyle.Capsules:
-                Rect(-11, -1, 22, 4, MedicalFrame);
-                var remaining = Length(16);
-                var start = -10;
-                for (var i = 0; i < 5; i++)
-                {
-                    // One extra pixel in the middle keeps the five cells centered.
-                    var cellWidth = i == 2 ? 4 : 3;
-                    var filled = Math.Clamp(remaining, 0, cellWidth);
-                    Rect(start, 0, filled, 2, fill);
-                    Rect(start + filled, 0, cellWidth - filled, 2, MedicalTrack);
-                    start += cellWidth + 1;
-                    remaining -= cellWidth;
-                }
+                // Five cells with 3, 3, 4, 3 and 3 lit columns.
+                var gaps = length switch { <= 3 => 0, <= 6 => 1, <= 10 => 2, <= 13 => 3, _ => 4 };
+                DrawStrip(skin.Left, length + gaps);
                 break;
-
-            case MedicalHudStyle.Edge:
-                for (var row = 0; row < 2; row++)
-                {
-                    var x = -11 + row;
-                    Rect(x, 2 * row - 1, 18, 2, MedicalFrame);
-                    Rect(x + 19, 2 * row - 1, 2, 2, fill);
-                    Rect(x + 1, row, 16, 1, MedicalTrack);
-                    Rect(x + 1, row, Length(16), 1, fill);
-                }
-                break;
-
             case MedicalHudStyle.Hearts:
-                var units = Length(20);
-                Rect(-13, 0, 25, 3, MedicalFrame);
-                for (var i = 0; i < 4; i++)
-                {
-                    // Five colored columns per heart, with a shared outline between neighbors.
-                    var x = -12 + i * 6;
-                    var amount = Math.Clamp(units - i * 5, 0, 5);
-                    Rect(x, 3, 2, 1, MedicalFrame);
-                    Rect(x + 3, 3, 2, 1, MedicalFrame);
-                    Rect(x, -1, 5, 1, MedicalFrame);
-                    Rect(x + 1, -2, 3, 1, MedicalFrame);
-                    if (amount is 0 or 5)
-                    {
-                        var color = amount == 0 ? MedicalTrack : fill;
-                        Rect(x, 1, 2, 2, color);
-                        Rect(x + 3, 1, 2, 2, color);
-                        Rect(x + 1, 0, 3, 1, color);
-                        Rect(x + 2, -1, 1, 3, color);
-                        continue;
-                    }
-
-                    for (var col = 0; col < 5; col++)
-                    {
-                        var bottom = Math.Abs(col - 2) - 1;
-                        var topPixel = col == 2 ? 1 : 2;
-                        Rect(x + col, bottom, 1, topPixel - bottom + 1, col < amount ? fill : MedicalTrack);
-                    }
-                }
+                DrawStrip(skin.Left, length + (length - 1) / 5, -2, 5);
                 break;
-
+            case MedicalHudStyle.Sections:
+                DrawStrip(skin.Left, length + (length - 1) / 3);
+                break;
+            case MedicalHudStyle.Edge:
+                DrawStrip(skin.Left, length, 0, 1);
+                DrawStrip(skin.Left + 1, length, 1, 1);
+                break;
             case MedicalHudStyle.Reticle:
-                Rect(-11, -1, 22, 4, MedicalFrame);
-                Rect(-10, 0, 20, 2, MedicalTrack);
-                var radius = Length(10);
-                Rect(-radius, 0, radius * 2, 2, fill);
-                for (var side = -1; side <= 1; side += 2)
-                {
-                    var x = side < 0 ? -13 : 9;
-                    Rect(x, -3, 4, 1, fill);
-                    Rect(x, 4, 4, 1, fill);
-                    Rect(side < 0 ? -13 : 12, -2, 1, 6, fill);
-                }
+                var radius = Length(skin.Width / 2);
+                DrawStrip(-radius, radius * 2);
                 break;
-
             default:
-                Track(-BarWidth / 2, BarWidth);
+                DrawStrip(skin.Left, length);
                 break;
         }
 
-        if (critical && !dead)
-        {
-            var top = BarTop;
-            Rect(-3, top + 2, 5, 1, CriticalFill);
-            Rect(-2, top + 1, 3, 1, CriticalFill);
-            Rect(-1, top, 1, 1, CriticalFill);
-        }
+        if (critical)
+            handle.DrawTexture(_criticalMarker, position);
     }
     // LuaM-end
 
@@ -331,19 +262,9 @@ public sealed class EntityHealthBarOverlay : Overlay
         if (crit)
             return CriticalFill;
 
-        var healthy = Style switch
-        {
-            MedicalHudStyle.Pulse => PulseColor,
-            MedicalHudStyle.Capsules => CapsuleColor,
-            MedicalHudStyle.Edge => EdgeColor,
-            MedicalHudStyle.Hearts => HeartColor,
-            MedicalHudStyle.Reticle => ReticleColor,
-            _ => FullHealth,
-        };
-
         return progress < 0.5f
             ? Color.InterpolateBetween(LowHealth, HalfHealth, progress * 2)
-            : Color.InterpolateBetween(HalfHealth, healthy, progress * 2 - 1);
+            : Color.InterpolateBetween(HalfHealth, CurrentSkin.Healthy, progress * 2 - 1);
     }
     // LuaM-end
 }

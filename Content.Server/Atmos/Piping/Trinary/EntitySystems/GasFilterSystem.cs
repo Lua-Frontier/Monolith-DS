@@ -55,49 +55,51 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
         private void OnFilterUpdated(EntityUid uid, GasFilterComponent filter, ref AtmosDeviceUpdateEvent args)
         {
             if (!filter.Enabled
-                || !_nodeContainer.TryGetNodes(uid, filter.InletName, filter.FilterName, filter.OutletName, out PipeNode? inletNode, out PipeNode? filterNode, out PipeNode? outletNode)
-                || inletNode != outletNode // Goobstation - ignore pressure if we're inline
-                    && outletNode.Air.Pressure >= Atmospherics.MaxOutputPressure)
+                || !_nodeContainer.TryGetNodes(uid, filter.InletName, filter.FilterName, filter.OutletName, out PipeNode? inletNode, out PipeNode? filterNode, out PipeNode? outletNode)) // LuaM
             {
                 _ambientSoundSystem.SetAmbience(uid, false);
                 return;
             }
 
-            // We multiply the transfer rate in L/s by the seconds passed since the last process to get the liters.
+            // LuaM-start - limit each output independently (space-wizards/space-station-14#35211)
+            var outlet = outletNode.Air;
+            var filtered = filterNode.Air;
+            const float max = Atmospherics.MaxOutputPressure;
+            var existing = outlet.TotalMoles;
+            var selected = filtered.TotalMoles;
+            if (existing * Atmospherics.R * outlet.Temperature >= max * outlet.Volume &&
+                selected * Atmospherics.R * filtered.Temperature >= max * filtered.Volume)
+            {
+                _ambientSoundSystem.SetAmbience(uid, false);
+                return;
+            }
+
+            var source = inletNode.Air;
             var transferVol = filter.TransferRate * _atmosphereSystem.PumpSpeedup() * args.dt;
-
-            if (transferVol <= 0)
+            if (transferVol <= 0f || source.Volume <= 0f)
             {
                 _ambientSoundSystem.SetAmbience(uid, false);
                 return;
             }
 
-            var removed = inletNode.Air.RemoveVolume(transferVol);
-
-            // Funky Station Start - Multigas Filter
-            if (filter.FilterGases != null && filter.FilterGases.Count > 0)
+            Span<float> sample = stackalloc float[Atmospherics.AdjustedNumberOfGases];
+            AtmosphereSystem.SampleVolume(source, transferVol, sample);
+            var transferred = 0f;
+            if (filter.FilterGases is { Count: > 0 } && filtered != outlet)
             {
-                var filteredOut = new GasMixture() { Temperature = removed.Temperature };
-                bool hasFilteredMoles = false;
-
+                Span<float> subset = stackalloc float[sample.Length];
+                subset.Clear();
                 foreach (var gas in filter.FilterGases)
                 {
-                    var moles = removed.GetMoles(gas);
-                    if (moles > 0f)
-                    {
-                        filteredOut.SetMoles(gas, moles);
-                        removed.SetMoles(gas, 0f);
-                        hasFilteredMoles = true;
-                    }
+                    subset[(int) gas] = sample[(int) gas];
+                    sample[(int) gas] = 0f;
                 }
-
-                var target = filterNode.Air.Pressure < Atmospherics.MaxOutputPressure ? filterNode : inletNode;
-                _atmosphereSystem.Merge(target.Air, filteredOut);
-                _ambientSoundSystem.SetAmbience(uid, hasFilteredMoles);
+                transferred = _atmosphereSystem.TransferLimited(source, filtered, subset, selected, max);
             }
-            // Funky Station End - Multigas Filter
 
-            _atmosphereSystem.Merge(outletNode.Air, removed);
+            transferred += _atmosphereSystem.TransferLimited(source, outlet, sample, existing, max);
+            _ambientSoundSystem.SetAmbience(uid, transferred > 0f);
+            // LuaM-end
         }
 
         private void OnFilterLeaveAtmosphere(EntityUid uid, GasFilterComponent filter, ref AtmosDeviceDisabledEvent args)

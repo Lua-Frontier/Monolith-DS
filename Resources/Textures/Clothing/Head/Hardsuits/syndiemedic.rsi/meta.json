@@ -60,6 +60,26 @@
         {
             "name": "on-equipped-HELMET-feroxi",
             "directions": 4
+        },
+        {
+            "name": "optics-HELMET",
+            "directions": 4
+        },
+        {
+            "name": "optics-HELMET-ariral",
+            "directions": 4
+        },
+        {
+            "name": "optics-HELMET-hydrakin",
+            "directions": 4
+        },
+        {
+            "name": "optics-HELMET-vulpkanin",
+            "directions": 4
+        },
+        {
+            "name": "optics-HELMET-vox",
+            "directions": 4
         }
     ]
 }

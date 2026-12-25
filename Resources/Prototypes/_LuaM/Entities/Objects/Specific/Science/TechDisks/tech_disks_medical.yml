@@ -2,7 +2,7 @@
   parent: TechDiskBase
   id: TechDiskSurgicalGloves
   name: pre-fracture bluespace surgical gloves tech disk
-  description: A disk capable of adding bluespace surgical gloves to a server's recipes.
+  description: Unlocks bluespace surgical gloves and their modsuit module on a research server.
   components:
   - type: Sprite
     layers:
@@ -16,3 +16,4 @@
   - type: TechnologyDisk
     recipes:
     - ClothingHandsGlovesSurgical
+    - ModsuitModuleSurgical

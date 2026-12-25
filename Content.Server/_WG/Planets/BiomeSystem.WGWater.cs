@@ -1,3 +1,5 @@
+using Content.Shared._LuaM.Water; // LuaM
+using Content.Shared.Prototypes; // LuaM
 using Content.Shared.Movement.Components;
 using Content.Shared.Parallax.Biomes;
 using Content.Shared.Parallax.Biomes.Layers;
@@ -20,13 +22,18 @@ public sealed partial class BiomeSystem
     private readonly Dictionary<string, bool> _wgWaterProtos = new();
 
     /// <summary>
-    /// Whether the biome grows standing water on a tile: a lake or pond's floor-occluding pool, not lava or plasma. Reads
+    /// Whether the biome grows water on a tile, excluding lava and plasma. Reads
     /// the recipe alone, so it answers before the chunk exists, and ignores pins and whatever is on the tile now.
     /// </summary>
     public bool WgIsWater(Entity<BiomeComponent> biome, Vector2i indices)
     {
         var layers = biome.Comp.Layers;
         var seed = biome.Comp.Seed;
+        // LuaM-start: the ocean is tile-based. Verda still uses water entities.
+        if (HasComp<Content.Shared._WG.Liquids.WGSwimSurfaceComponent>(biome.Owner))
+            return TryGetBiomeTile(indices, layers, seed, (Entity<MapGridComponent>?) null, out var sea)
+                && TileDefManager[sea.Value.TypeId] is Content.Shared.Maps.ContentTileDefinition { WGLiquidDepth: > 0 };
+        // LuaM-end
         var open = false;
         foreach (var path in WgWaterGates(layers))
         {
@@ -88,13 +95,15 @@ public sealed partial class BiomeSystem
         }
     }
 
-    /// <summary>Standing water: the pools that hide the floor under them, as lakes, ponds and seas do.</summary>
+    /// <summary>Water may leave its underlying tile visible, as CEWater does on Verda.</summary>
     private bool WgIsWaterProto(string id)
     {
         if (_wgWaterProtos.TryGetValue(id, out var water))
             return water;
+        // LuaM-start
         water = ProtoManager.TryIndex<EntityPrototype>(id, out var proto)
-                && proto.Components.ContainsKey(Factory.GetComponentName<FloorOccluderComponent>());
+                && (proto.HasComponent<LuaMWaterComponent>(Factory) || proto.HasComponent<FloorOccluderComponent>(Factory));
+        // LuaM-end
         _wgWaterProtos[id] = water;
         return water;
     }

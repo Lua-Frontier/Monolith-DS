@@ -9,6 +9,7 @@
   - type: Sprite
     sprite: _NF/Clothing/Neck/Misc/crucifix.rsi
   - type: Clothing
+    slots: [ neck, necklace ] # LuaM
     sprite: _NF/Clothing/Neck/Misc/crucifix.rsi
   - type: ReactionMixer # I'm assuming that this is used to make holy water
     mixMessage: "bible-mixing-success"

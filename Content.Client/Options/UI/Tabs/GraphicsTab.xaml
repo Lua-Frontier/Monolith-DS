@@ -83,6 +83,9 @@
                 <CheckBox Name="ShaderFireCheckBox"
                           Text="{Loc 'ui-options-luam-shader-fire'}"
                           ToolTip="{Loc 'ui-options-luam-shader-fire-tooltip'}" />
+                <CheckBox Name="PuddleFlamesCheckBox"
+                          Text="{Loc 'ui-options-luam-puddle-flames'}"
+                          ToolTip="{Loc 'ui-options-luam-puddle-flames-tooltip'}" />
                 <!-- LuaM-end -->
 
                 <!-- Interface -->

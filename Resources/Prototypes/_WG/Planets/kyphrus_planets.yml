@@ -260,7 +260,7 @@
   id: WGSystemKyphrus
   star: StarKyphrus
   planets:
-    # LuaM-start: Fervidus, Merak and Thrascias are worlds with luam.planet_networks on, Verda with luam.planet_verda on;
+    # LuaM-start: Fervidus, Merak and Thrascias are worlds with luam.planet_networks on, Verda and Neris have their own switches;
     # a world switched off, Aerumna among them, stays a decoration with no maps (WGPlanetSurfacePrototype.LuaMSwitch)
     - planet: PlanetFervidus
       distance: 6200
@@ -278,6 +278,9 @@
     - planet: PlanetThrascias
       distance: 14500
       angle: 4.6
+    - planet: WGPlanetNeris
+      distance: 10800
+      angle: 4.05
 
     # - planet: WGPlanetCarcinoma
     #   distance: 14500

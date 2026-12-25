@@ -1,0 +1,41 @@
+uniform highp float time;
+
+// -- Насколько свечение тайла выходит за его край, в долях тайла. Должно совпадать с FireOverlay.Spread
+const highp float Spread = 0.3;
+// -- Запас яркости вспышки при загорании. Должно совпадать с FireOverlay.FlareBoost
+const highp float FlareBoost = 0.6;
+
+highp float fireHash(highp vec2 p) {
+    highp vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return fract((p3.x + p3.y) * p3.z);
+}
+
+// Каждая октава смещается на целое число строк за 600 с. Обе строки интерполяции замыкаются.
+highp float fireNoise(highp vec2 p, highp float rows) {
+    p.y -= rows * (time / 600.0);
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    i.y -= floor((i.y + 0.5) / rows) * rows;
+    highp float nextRow = i.y + 1.0 - step(rows - 1.0, i.y) * rows;
+    highp float a = fireHash(i);
+    highp float b = fireHash(i + vec2(1.0, 0.0));
+    highp float c = fireHash(vec2(i.x, nextRow));
+    highp float d = fireHash(vec2(i.x + 1.0, nextRow));
+    return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+// Shared by the gas and liquid materials. Keep the halo smooth and the flame at sprite resolution.
+highp vec3 flameColor(highp float intensity, highp float heat) {
+    highp vec3 c = vec3(0.74, 0.095, 0.025);
+    c = mix(c, vec3(1.0, 0.30, 0.035), step(0.22, intensity));
+    c = mix(c, vec3(1.0, 0.58, 0.06), step(0.43, intensity));
+    c = mix(c, vec3(1.0, 0.78, 0.20), step(0.64, intensity));
+    c = mix(c, vec3(1.0, 0.93, 0.58), step(0.83, intensity));
+    return zFromSrgb(vec4(c * vec3(1.0, 0.90 + 0.1 * heat, 0.75 + 0.25 * heat), 1.0)).rgb;
+}
+
+highp vec2 fireLocal(highp vec2 uv) {
+    return uv * (1.0 + 2.0 * Spread) - (0.5 + Spread);
+}

@@ -140,5 +140,6 @@ public enum LuaMPlanetSwitch : byte
     None,
     Networks, // luam.planet_networks
     Verda, // luam.planet_verda
+    Neris, // luam.planet_neris
 }
 // LuaM-end

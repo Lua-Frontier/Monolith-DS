@@ -34,45 +34,32 @@ uniform highp float light_boost; // = 4.0;
 uniform highp float light_gamma; // = 1.0;
 uniform highp float light_whitepoint; // = 1.0;
 
+// LuaM-start
+uniform bool ignore_isolated;
+
+highp float outlineSample(highp vec2 uv) {
+    highp vec2 margin = TEXTURE_PIXEL_SIZE * 0.5;
+    return texture2D(TEXTURE, clamp(uv, margin, vec2(1.0) - margin)).a;
+}
+// LuaM-end
+
 void fragment() {
 	highp vec4 col = zTexture(UV);
 	highp vec2 ps = TEXTURE_PIXEL_SIZE;
-	highp float a;
-	highp float maxa = col.a;
-	highp float mina = col.a;
-
-	// note: these bypass zTexture because only alpha is queried.
-	a = texture2D(TEXTURE, UV + vec2(0.0, -outline_width)*ps).a;
-	maxa = max(a, maxa);
-	mina = min(a, mina);
-
-    a = texture2D(TEXTURE, UV + vec2(-outline_width, -outline_width)*ps).a;
-    maxa = max(a, maxa);
-    mina = min(a, mina);
-
-	a = texture2D(TEXTURE, UV + vec2(0.0, outline_width)*ps).a;
-	maxa = max(a, maxa);
-	mina = min(a, mina);
-
-    a = texture2D(TEXTURE, UV + vec2(outline_width, -outline_width)*ps).a;
-    maxa = max(a, maxa);
-    mina = min(a, mina);
-
-	a = texture2D(TEXTURE, UV + vec2(-outline_width,0.0)*ps).a;
-	maxa = max(a, maxa);
-	mina = min(a, mina);
-
-    a = texture2D(TEXTURE, UV + vec2(-outline_width, outline_width)*ps).a;
-    maxa = max(a, maxa);
-    mina = min(a, mina);
-
-	a = texture2D(TEXTURE, UV + vec2(outline_width, 0.0)*ps).a;
-	maxa = max(a, maxa);
-	mina = min(a, mina);
-
-    a = texture2D(TEXTURE, UV + vec2(outline_width, outline_width)*ps).a;
-    maxa = max(a, maxa);
-    mina = min(a, mina);
+	// LuaM-start
+	highp vec2 d = outline_width * ps;
+	highp vec4 sides = vec4(outlineSample(UV + vec2(0.0, d.y)), outlineSample(UV - vec2(0.0, d.y)),
+	                         outlineSample(UV + vec2(d.x, 0.0)), outlineSample(UV - vec2(d.x, 0.0)));
+	highp vec4 corners = vec4(outlineSample(UV + d), outlineSample(UV - d),
+	                           outlineSample(UV + vec2(d.x, -d.y)), outlineSample(UV - vec2(d.x, -d.y)));
+	highp vec4 peaks = max(sides, corners);
+	highp float maxa = max(max(peaks.x, peaks.y), max(peaks.z, peaks.w));
+	// A single stray texel at the edge of a rotated layer must not produce an outline of its own.
+	if (ignore_isolated) {
+	    highp float support = dot(sides + corners, vec4(1.0)) - maxa;
+	    maxa *= smoothstep(0.01, 0.1, support);
+	}
+	// LuaM-end
 
 	lowp float sampledLight = outline_fullbright ? 1.0 : clamp( (pow( zGrayscale_BT601(lightSample.rgb) * light_whitepoint, light_gamma) / light_whitepoint ) * light_boost, 0.0, 1.0);
 	// LuaM-start

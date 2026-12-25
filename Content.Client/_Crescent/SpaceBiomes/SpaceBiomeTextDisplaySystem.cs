@@ -1,6 +1,5 @@
 using Content.Shared._Crescent.SpaceBiomes;
 using Robust.Shared.Prototypes;
-using Content.Client.Audio;
 using Robust.Client.Graphics;
 using Robust.Shared.Timing;
 using Content.Shared._Crescent.Vessel;
@@ -13,7 +12,6 @@ public sealed partial class SpaceTextDisplaySystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _protMan = default!;
     [Dependency] private IUserInterfaceManager _ui = default!; // LuaM: full-window HUD layer.
-    [Dependency] private ContentAudioSystem _audioSys = default!;
 
     private SpaceBiomeTextOverlay _overlay = default!;
 
@@ -39,7 +37,7 @@ public sealed partial class SpaceTextDisplaySystem : EntitySystem
 
     private void OnSwap(ref SpaceBiomeSwapMessage ev)
     {
-        _audioSys.DisableAmbientMusic();
+        // LuaM: ContentAudioSystem owns track changes, including combat and ship priority.
         SpaceBiomePrototype biome = _protMan.Index<SpaceBiomePrototype>(ev.Id);
         _overlay.Reset();
         _overlay.ResetDescription();

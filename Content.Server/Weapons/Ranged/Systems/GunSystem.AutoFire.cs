@@ -6,6 +6,10 @@
 //
 // SPDX-License-Identifier: MPL-2.0
 
+// LuaM-start
+using Content.Shared._LuaM.Vehicles;
+using Content.Shared._LuaM.Vehicles.Components;
+// LuaM-end
 using Content.Shared.Damage;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Map;
@@ -20,6 +24,7 @@ namespace Content.Server.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem
 {
+    [Dependency] private VehicleTurretSystem _vehicleTurrets = default!; // LuaM
     [Dependency] public PopupSystem _popup = default!; // Frontier
     public override void Update(float frameTime)
     {
@@ -36,6 +41,32 @@ public sealed partial class GunSystem
         {
             if (gun.BurstActivated)
             {
+                // LuaM-start
+                // Родитель пушки — съёмная башня. Вся очередь должна идти от исходного стрелка.
+                if (TryComp<HardpointItemComponent>(uid, out var mount))
+                {
+                    if (gun.NextFire > Timing.CurTime)
+                        continue;
+
+                    if (mount.BurstShooter is { } shooter && gun.ShootCoordinates is { } target &&
+                        target.IsValid(EntityManager) && _vehicleTurrets.CanContinueBurst(uid, shooter))
+                    {
+                        var previous = gun.BurstShotsCount;
+                        AttemptShoot(shooter, uid, gun, target);
+                        if (!gun.BurstActivated || gun.BurstShotsCount != previous)
+                            continue;
+                    }
+
+                    // В том числе при ранней отмене выстрела, например из-за оглушения.
+                    mount.BurstShooter = null;
+                    gun.ShootCoordinates = null;
+                    gun.Target = null;
+                    gun.ShotCounter = 0;
+                    DirtyField(uid, gun, nameof(GunComponent.ShotCounter));
+                    SetBurstState(uid, gun, false, 0);
+                    continue;
+                }
+                // LuaM-end
                 var parent = _transform.GetParentUid(uid);
                 if (_damageableQuery.HasComp(parent))
                     AttemptShoot(parent, uid, gun, gun.ShootCoordinates ?? new EntityCoordinates(uid, gun.DefaultDirection));

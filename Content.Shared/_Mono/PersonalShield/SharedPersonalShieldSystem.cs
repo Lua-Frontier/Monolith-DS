@@ -1,3 +1,8 @@
+// LuaM-start
+using Content.Shared._LuaM.Vehicles;
+using Content.Shared._LuaM.Vehicles.Components;
+using Content.Shared.Actions;
+// LuaM-end
 using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.Inventory;
@@ -19,6 +24,7 @@ namespace Content.Shared._Mono.PersonalShield;
 
 public sealed partial class SharedPersonalShieldSystem : EntitySystem
 {
+    [Dependency] private SharedActionsSystem _actions = default!; // LuaM
     [Dependency] private SharedBatterySystem _battery = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -33,6 +39,12 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<PersonalShieldComponent, PersonalShieldActionEvent>(OnAction);
+        // LuaM-start
+        SubscribeLocalEvent<PersonalShieldComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<PersonalShieldComponent, BeforeDamageChangedEvent>(OnHullDamage);
+        SubscribeLocalEvent<PersonalShieldComponent, VehicleSeatsChangedEvent>(OnSeatChanged);
+        SubscribeLocalEvent<PersonalShieldComponent, ItemToggledEvent>(OnShieldToggled);
+        // LuaM-end
         SubscribeLocalEvent<PersonalShieldComponent, InventoryRelayedEvent<BeforeDamageChangedEvent>>(OnBeforeDamageChanged);
         SubscribeLocalEvent<PersonalShieldComponent, ItemToggleActivateAttemptEvent>(OnActivateAttempt);
         SubscribeLocalEvent<PersonalShieldComponent, GotUnequippedEvent>(OnUnequipped);
@@ -90,16 +102,87 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
 
     private void OnAction(Entity<PersonalShieldComponent> ent, ref PersonalShieldActionEvent ev)
     {
+        // LuaM-start
+        if (ent.Comp.VehicleMounted)
+        {
+            if (ev.Handled || !TryComp<VehicleSeatsComponent>(ent, out var seats) || seats.Driver != ev.Performer)
+                return;
+
+            ev.Handled = _toggle.Toggle((ent, _itemToggleQuery.Comp(ent)), ev.Performer);
+            return;
+        }
+        // LuaM-end
+
         _toggle.Toggle((ent, _itemToggleQuery.Comp(ent)), ev.Performer);
+    }
+
+    // LuaM-start
+    private void OnMapInit(Entity<PersonalShieldComponent> ent, ref MapInitEvent args)
+    {
+        if (!ent.Comp.VehicleMounted)
+            return;
+
+        ent.Comp.Runtime.Charge = ent.Comp.Shield.MaxCharge;
+        Dirty(ent);
+    }
+
+    private bool HasVehiclePower(EntityUid uid) =>
+        TryComp<VehicleSeatsComponent>(uid, out var seats) && seats.Driver != null &&
+        TryComp<VehicleEngineComponent>(uid, out var engine) && engine.EngineOn;
+
+    private void OnSeatChanged(Entity<PersonalShieldComponent> ent, ref VehicleSeatsChangedEvent args)
+    {
+        if (_net.IsClient || !ent.Comp.VehicleMounted || args.Role != VehicleSeatRole.Driver)
+            return;
+
+        if (args.Seated)
+        {
+            SyncDriverAction(ent, args.Occupant, false);
+            return;
+        }
+
+        _toggle.TryDeactivate(ent.Owner);
+        if (ent.Comp.Runtime.Recovering)
+        {
+            ent.Comp.Runtime.Recovering = false;
+            Dirty(ent);
+        }
+    }
+
+    private void OnShieldToggled(Entity<PersonalShieldComponent> ent, ref ItemToggledEvent args)
+    {
+        if (ent.Comp.VehicleMounted && TryComp<VehicleSeatsComponent>(ent, out var seats) && seats.Driver is { } driver)
+            SyncDriverAction(ent, driver, args.Activated);
+    }
+
+    private void SyncDriverAction(EntityUid vehicle, EntityUid driver, bool active)
+    {
+        foreach (var (uid, action) in _actions.GetActions(driver))
+        {
+            if (action.Container == vehicle && action is InstantActionComponent { Event: PersonalShieldActionEvent })
+                _actions.SetToggled(uid, active);
+        }
+    }
+
+    // Поле перехватывает урон непосредственно на корпусе. У него нет своей фикстуры на пути снаряда.
+    private void OnHullDamage(Entity<PersonalShieldComponent> ent, ref BeforeDamageChangedEvent args)
+    {
+        if (ent.Comp.VehicleMounted && ent.Comp.IsUp && HasVehiclePower(ent))
+            BlockDamage(ent, ref args);
     }
 
     private void OnBeforeDamageChanged(Entity<PersonalShieldComponent> ent, ref InventoryRelayedEvent<BeforeDamageChangedEvent> ev)
     {
-        ref var args = ref ev.Args;
+        if (ent.Comp.IsUp && _inventory.InSlotWithFlags(ent.Owner, ent.Comp.Shield.RequiredSlot))
+            BlockDamage(ent, ref ev.Args);
+    }
+
+    private void BlockDamage(Entity<PersonalShieldComponent> ent, ref BeforeDamageChangedEvent args)
+    {
         var shield = ent.Comp;
-        if (args.Cancelled || !args.Damage.AnyPositive() || !shield.IsUp ||
-            shield.Runtime.Charge <= 0f || !_inventory.InSlotWithFlags(ent.Owner, shield.Shield.RequiredSlot))
+        if (args.Cancelled || !args.Damage.AnyPositive() || shield.Runtime.Charge <= 0f)
             return;
+        // LuaM-end
 
         // LuaM-start
         var blocked = args.Damage;
@@ -179,7 +262,24 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
 
     private void OnActivateAttempt(Entity<PersonalShieldComponent> ent, ref ItemToggleActivateAttemptEvent args)
     {
-        if (!_inventory.InSlotWithFlags(ent.Owner, ent.Comp.Shield.RequiredSlot))
+        // LuaM-start
+        if (ent.Comp.VehicleMounted)
+        {
+            if (!HasVehiclePower(ent))
+            {
+                args.Cancelled = true;
+                args.Popup = Loc.GetString("luam-vehicle-shield-engine-off");
+                return;
+            }
+
+            if (args.User != Comp<VehicleSeatsComponent>(ent).Driver && !(args.User == null && ent.Comp.Runtime.Recovering))
+            {
+                args.Cancelled = true;
+                return;
+            }
+        }
+        else if (!_inventory.InSlotWithFlags(ent.Owner, ent.Comp.Shield.RequiredSlot))
+        // LuaM-end
         {
             args.Cancelled = true;
             args.Popup = Loc.GetString("personal-shield-toggle-not-equipped");
@@ -239,6 +339,15 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
             var before = shield.Runtime;
             var stats = GetStats(ent);
 
+            // LuaM-start
+            var powered = !shield.VehicleMounted || HasVehiclePower(uid);
+            if (!powered)
+            {
+                shield.Runtime.Recovering = false;
+                _toggle.TryDeactivate(uid);
+            }
+            // LuaM-end
+
             if (shield.Runtime.Shatter > 0f)
             {
                 shield.Runtime.Shatter += frameTime / MathF.Max(shield.Visuals.ShatterTime, 0.01f);
@@ -251,6 +360,14 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
                 DirtyIfChanged(ent, before);
                 continue;
             }
+
+            // LuaM-start
+            if (shield.RemoveAfterFade && shield.Runtime.Form <= 0f)
+            {
+                RemCompDeferred<PersonalShieldComponent>(uid);
+                continue;
+            }
+            // LuaM-end
 
             if (shield.Runtime.Offline > 0f)
             {
@@ -267,9 +384,11 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
                 continue;
             }
 
-            var running = _inventory.InSlotWithFlags(uid, shield.Shield.RequiredSlot)
-                          && (!_itemToggleQuery.TryComp(uid, out var toggle) || toggle.Activated)
-                          && TryDrawPower(ent, stats.PowerDraw, frameTime);
+            // LuaM-start
+            var equipped = shield.VehicleMounted ? powered : _inventory.InSlotWithFlags(uid, shield.Shield.RequiredSlot);
+            var activated = !_itemToggleQuery.TryComp(uid, out var toggle) || toggle.Activated;
+            var running = !shield.RemoveAfterFade && equipped && activated && TryDrawPower(ent, stats.PowerDraw, frameTime);
+            // LuaM-end
 
             var step = frameTime / MathF.Max(stats.SpinupTime, 0.01f);
 
@@ -289,6 +408,10 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
             {
                 shield.Runtime.Form = MathF.Max(shield.Runtime.Form - step, 0f);
             }
+
+            // LuaM: The shield recharges while worn and switched off.
+            if (equipped && !activated)
+                shield.Runtime.Charge = MathF.Min(shield.Runtime.Charge + stats.RegenRate * frameTime, stats.MaxCharge);
             // LuaM-end
 
             DirtyIfChanged(ent, before);

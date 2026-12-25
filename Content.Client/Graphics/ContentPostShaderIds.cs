@@ -5,6 +5,7 @@ public static class ContentPostShaderIds
     public const string Stealth = "stealth";
     public const string FloorOcclusion = "floor-occlusion";
     public const string WaterSubmersion = "luam-water-submersion"; // LuaM
+    public const string HitFlash = "luam-hit-flash"; // LuaM
     public const string Holopad = "holopad";
     public const string InteractionOutline = "interaction-outline";
     public const string TargetOutline = "target-outline";

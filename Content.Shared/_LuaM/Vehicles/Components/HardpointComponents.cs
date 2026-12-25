@@ -67,6 +67,8 @@ public sealed partial class HardpointItemComponent : Component
     [DataField]
     public string? VisualState;
 
+    public EntityUid? BurstShooter; // LuaM
+
     // -- Дуло в пикселях от центра спрайта башни для каждого ракурса, ось Y вверх
     [DataField]
     public Dictionary<Direction, Vector2> MuzzleOffsets = new();
@@ -97,6 +99,15 @@ public sealed partial class VehicleAmmoBoxComponent : Component
     public SoundSpecifier? LoadSound = new SoundPathSpecifier("/Audio/Weapons/Guns/MagIn/lmg_magin.ogg");
 }
 
+// LuaM-start
+[Serializable, NetSerializable]
+public enum VehicleTurretMode : byte
+{
+    Locked,
+    Manual,
+}
+// LuaM-end
+
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class VehicleTurretComponent : Component
 {
@@ -116,13 +127,15 @@ public sealed partial class VehicleTurretComponent : Component
     public float AimReverseDelay = 0.06f;
 
     [DataField]
-    public bool RequiresDeployed;
-
-    [DataField]
     public float FadedAlpha = 0.6f; // LuaM
 
     [DataField]
     public Dictionary<Direction, Vector2> PixelOffsets = new();
+
+    // LuaM-start — отдельная точка крепления слоя ствола относительно башни.
+    [DataField]
+    public Dictionary<Direction, Vector2>? WeaponPixelOffsets;
+    // LuaM-end
 
     [DataField]
     public float MuzzleLength = 0.5f;
@@ -130,11 +143,24 @@ public sealed partial class VehicleTurretComponent : Component
     [DataField]
     public string Sprite = "_LuaM/Structures/Vehicles/Humvee/humvee.rsi";
 
+    // LuaM: относительно корпуса в покое, относительно грида при наведении.
     [DataField, AutoNetworkedField]
     public Angle Rotation;
 
     [ViewVariables]
     public Vector2? AimOffset;
+
+    // LuaM-start
+    [AutoNetworkedField]
+    public VehicleTurretMode Mode;
+
+    public bool Manned => Mode == VehicleTurretMode.Manual;
+    public bool Tracking => Mode != VehicleTurretMode.Locked;
+
+    // Сервер хранит исходные модули для освобождения рук и остановки очереди при демонтаже.
+    public EntityUid? MannedTurret;
+    public EntityUid? ActiveGun;
+    // LuaM-end
 
     [DataField, AutoNetworkedField]
     public HardpointType SelectedWeapon = HardpointType.Cannon;

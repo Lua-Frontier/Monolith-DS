@@ -66,6 +66,18 @@ public sealed partial class DamageOverlay : Overlay
     }
 
     // LuaM-start
+    // The controller reuses this overlay across bodies, including its interpolation history.
+    internal void Reset()
+    {
+        State = MobState.Alive;
+        BruteLevel = _oldBruteLevel = 0f;
+        OxygenLevel = _oldOxygenLevel = 0f;
+        CritLevel = _oldCritLevel = 0f;
+        DeadLevel = 0f;
+        _focusLoss = 0f;
+        RequestScreenTexture = false;
+    }
+
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
         if (!_entityManager.TryGetComponent(_playerManager.LocalEntity, out EyeComponent? eyeComp)

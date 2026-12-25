@@ -16,6 +16,7 @@ public sealed partial class TileReagentSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] private TurfSystem _turf = default!;
+    [Dependency] private Content.Shared._WG.Liquids.WGLiquidSystem _ocean = default!; // LuaM
 
     public override void Initialize()
     {
@@ -43,8 +44,15 @@ public sealed partial class TileReagentSystem : EntitySystem
         if (!_turf.TryGetTileRef(coordinates, out var tileRef))
             return false;
 
-        if (_turf.GetContentTileDefinition(tileRef.Value).Reagent is not { } reagent)
+        // LuaM-start
+        var tile = tileRef.Value;
+        var def = _turf.GetContentTileDefinition(tile);
+        var source = def.Reagent;
+        if (source is null && def.WGBedDepth > 0 && _ocean.OpenSea(tile.GridUid, tile.GridIndices))
+            source = "Water";
+        if (source is not { } reagent)
             return false;
+        // LuaM-end
 
         if (!_solution.TryGetRefillableSolution((ent.Owner, ent.Comp, null), out var soln, out var solution))
             return false;

@@ -152,19 +152,15 @@
         acts: [ Destruction ]
 
 - type: entity
-  parent: AU14FloodlightBroken
+  parent: RMCStreetlightBroken # LuaM
   id: AU14StreetlightBroken
   categories: [ WGStreets, WGStreetsLighting ]
   name: broken colony streetlight
   suffix: AU14
   description: "A pasted on note says 'To fix, unscrew the panel, crowbar out the damaged assembly, weld it fixed, add 2 cable, then close the panel.'"
   components:
-  - type: Sprite
-    noRot: true
-    sprite: _WG/Streets/Objects/Misc/Lights/streetlight.rsi
-    offset: "0.0,0.8"
-    state: broken
-    drawdepth: Mobs
+  # LuaM-start
+  - type: RequireProjectileTarget
   - type: Fixtures
     fixtures:
       fix1:
@@ -172,5 +168,6 @@
           !type:PhysShapeAabb
           bounds: "-0.1,-0.1,0.1,0.1"
         density: 50
-        mask: [ MachineMask ]
-        layer: [ WallLayer ]
+        mask: [ None ]
+        layer: [ BulletImpassable, LaserImpassable ]
+  # LuaM-end

@@ -176,6 +176,7 @@ public sealed partial class WGPlanetScanner : Control
 
         if (reading.Climate is { } climate)
             _lines.Add(new Line(LineKind.Text, Loc.GetString(climate)));
+        _lines.Add(new Line(LineKind.Text, Loc.GetString("wg-planet-scan-profile"), Color: skin.TextMuted)); // LuaM
         _lines.Add(new Line(LineKind.Pair, Loc.GetString("wg-planet-scan-gravity"),
             Loc.GetString("wg-planet-scan-gravity-value", ("gravity", reading.Gravity.ToString("0.0#"))),
             reading.Gravity >= 1.5f ? skin.Caution : null));

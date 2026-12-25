@@ -1,0 +1,59 @@
+- type: loadoutGroup
+  id: TsfmcWatches
+  name: loadout-group-tactical-watches
+  loadouts:
+  - TsfmcTacticalWatch
+
+- type: loadout
+  id: TsfmcTacticalWatch
+  price: 0
+  equipment:
+    watches: WristwatchTactical
+
+- type: loadoutGroup
+  id: PdvWatches
+  name: loadout-group-tactical-watches
+  loadouts:
+  - PdvTacticalWatch
+
+- type: loadout
+  id: PdvTacticalWatch
+  price: 0
+  equipment:
+    watches: WristwatchTacticalNordfall
+
+- type: loadoutGroup
+  id: USSPWatches
+  name: loadout-group-tactical-watches
+  loadouts:
+  - USSPTacticalWatch
+
+- type: loadout
+  id: USSPTacticalWatch
+  price: 0
+  equipment:
+    watches: WristwatchTacticalUSSP
+
+- type: loadoutGroup
+  id: VGWatches
+  name: loadout-group-tactical-watches
+  loadouts:
+  - VGTacticalWatch
+
+- type: loadout
+  id: VGTacticalWatch
+  price: 0
+  equipment:
+    watches: WristwatchTacticalViperGroup
+
+- type: loadoutGroup
+  id: MMCWatches
+  name: loadout-group-tactical-watches
+  loadouts:
+  - MMCTacticalWatch
+
+- type: loadout
+  id: MMCTacticalWatch
+  price: 0
+  equipment:
+    watches: WristwatchTacticalMMC

@@ -8,6 +8,7 @@ const highp float g_MinVariance = 0.0;
 uniform sampler2D fovDepth;
 uniform bool useFov;
 uniform highp vec2 parallaxCenter;
+uniform highp vec2 fovOrigin; // LuaM
 uniform highp float parallaxFactor;
 uniform highp float axialScale;
 uniform highp float rotationAngle;
@@ -87,7 +88,7 @@ void fragment() {
 
     // LuaM-start: project a distant, inclined disk without spawning physical asteroids.
     if (useFov) {
-        highp vec2 eyeToPixel = pixelWorldPos - parallaxCenter;
+        highp vec2 eyeToPixel = pixelWorldPos - fovOrigin;
         if (doesOcclude(eyeToPixel, fovDepth, 0.25, 0.0)) {
             discard;
         }

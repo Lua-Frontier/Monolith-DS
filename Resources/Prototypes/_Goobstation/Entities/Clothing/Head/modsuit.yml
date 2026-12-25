@@ -6,6 +6,7 @@
   name: base modsuit helmet
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM: bonuses provided by modsuit modules
   - type: Appearance
   - type: Clickable
   - type: InteractionOutline
@@ -99,6 +100,16 @@
   description: A special modular suit spaceproof helmet designed for compact folding inside modular suit control.
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.90
+        Slash: 0.90
+        Piercing: 0.95
+        Heat: 0.90
+        Radiation: 0.75
+  # LuaM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Modsuits/standard.rsi
   - type: SealableClothingVisuals
@@ -112,14 +123,6 @@
       - state: equipped-HEAD-sealed-vulpkanin
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.90
-        Slash: 0.90
-        Piercing: 0.95
-        Heat: 0.90
-        Radiation: 0.75
   #THIS WILL BE REPLACED WITH MODULE ↓↓
   - type: ToggleableVisuals
     spriteLayer: light
@@ -160,6 +163,16 @@
   description: A robust brain bucket for holding your brain in place just enough for it to be salvageable.
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.90
+        Slash: 0.90
+        Piercing: 0.85
+        Heat: 0.90
+        Radiation: 0.75
+  # LuaM-end
   - type: Clothing
     clothingVisuals:
       head:
@@ -183,14 +196,6 @@
       - state: equipped-HEAD-sealed-vulpkanin
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.90
-        Slash: 0.90
-        Piercing: 0.85
-        Heat: 0.90
-        Radiation: 0.75
   #THIS WILL BE REPLACED WITH MODULE ↓↓
   - type: ToggleableVisuals
     spriteLayer: light
@@ -231,6 +236,16 @@
   description: Put on the HEAD of security.. How do you see out of this thing?
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.90
+        Slash: 0.90
+        Piercing: 0.85
+        Heat: 0.90
+        Radiation: 0.75
+  # LuaM-end
   - type: Clothing
     clothingVisuals:
       head:
@@ -258,14 +273,6 @@
       - state: equipped-HEAD-sealed-hydrakin
       head-resomi:
       - state: equipped-HEAD-sealed-resomi
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.90
-        Slash: 0.90
-        Piercing: 0.85
-        Heat: 0.90
-        Radiation: 0.75
   #THIS WILL BE REPLACED WITH MODULE ↓↓
   - type: ToggleableVisuals
     spriteLayer: light
@@ -306,8 +313,7 @@
   description: A robust brain bucket for working on barely salvageable brains.
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Goobstation/Clothing/Head/Modsuits/paramedic.rsi
+  # LuaM-start
   - type: Armor
     modifiers:
       coefficients:
@@ -316,6 +322,9 @@
         Piercing: 0.90
         Heat: 0.90
         Radiation: 0.75
+  # LuaM-end
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Head/Modsuits/paramedic.rsi
   #THIS WILL BE REPLACED WITH MODULE ↓↓
   - type: ToggleableVisuals
     spriteLayer: light
@@ -356,8 +365,7 @@
   description: A flat plate with cameras allowing your vision. turns you into an aero-cuck, but not like that matters in space.
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Goobstation/Clothing/Head/Modsuits/engineer.rsi
+  # LuaM-start
   - type: Armor
     modifiers:
       coefficients:
@@ -366,6 +374,9 @@
         Piercing: 0.90
         Heat: 0.90
         Radiation: 0.5
+  # LuaM-end
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Head/Modsuits/engineer.rsi
   #THIS WILL BE REPLACED WITH MODULE ↓↓
   - type: ToggleableVisuals
     spriteLayer: light
@@ -403,9 +414,19 @@
   parent: BaseClothingModsuitHelmet
   id: ClothingModsuitHelmetAtmostech
   name: aeolus modsuit helmet
-  description: A specialised gas helmet to provide oxygen more efficiently.
+  description: An atmospheric technician’s sealed helmet with a built-in light. # LuaM
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.90
+        Slash: 0.90
+        Piercing: 0.90
+        Heat: 0.8
+        Radiation: 0.5
+  # LuaM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/Head/Modsuits/atmostech.rsi
   - type: Clothing
@@ -429,14 +450,6 @@
       - state: equipped-HEAD-sealed-vulpkanin
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.90
-        Slash: 0.90
-        Piercing: 0.90
-        Heat: 0.8
-        Radiation: 0.5
   #THIS WILL BE REPLACED WITH MODULE ↓↓
   - type: ToggleableVisuals
     spriteLayer: light
@@ -474,11 +487,10 @@
   parent: BaseClothingModsuitHelmet
   id: ClothingModsuitHelmetResearchDirector
   name: minerva modsuit helmet
-  description: A dark dark dark visor protecting your precious face from shrap and blast.
+  description: The dark visor hides your reaction to the experiment’s results. # LuaM
   categories: [ HideSpawnMenu ]
   components:
-  - type: Sprite
-    sprite: _Goobstation/Clothing/Head/Modsuits/researchdirector.rsi
+  # LuaM-start
   - type: Armor
     modifiers:
       coefficients:
@@ -487,6 +499,9 @@
         Piercing: 0.90
         Heat: 0.90
         Radiation: 0.5
+  # LuaM-end
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Head/Modsuits/researchdirector.rsi
   #THIS WILL BE REPLACED WITH MODULE ↓↓
   - type: ToggleableVisuals
     spriteLayer: light
@@ -527,6 +542,16 @@
   description: The visor is made from 10,000 year old amythest.
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.85
+        Slash: 0.85
+        Piercing: 0.85
+        Heat: 0.8
+        Radiation: 0.5
+  # LuaM-end
   - type: Clothing
     clothingVisuals:
       head:
@@ -548,14 +573,6 @@
       - state: equipped-HEAD-sealed-vulpkanin
       head-hydrakin:
       - state: equipped-HEAD-sealed-hydrakin
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.85
-        Slash: 0.85
-        Piercing: 0.85
-        Heat: 0.8
-        Radiation: 0.5
   #THIS WILL BE REPLACED WITH MODULE ↓↓
   - type: ToggleableVisuals
     spriteLayer: light

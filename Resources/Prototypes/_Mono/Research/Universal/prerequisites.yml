@@ -59,6 +59,11 @@
   - AmmoBox762x51mmBigPractice
   - AmmoBox762x51mmBigRubber
   - AmmoBox762x51mmBigHP
+  - Magazine8x65mmSKRHP # LuaM
+  - Magazine8x65mmSKRBoxHP # LuaM
+  - BoxMagazine8x65mmSAWHP # LuaM
+  - AmmoBox8x65mmSKRHP # LuaM
+  - AmmoBox8x65mmSKRBigHP # LuaM
   - AmmoBox762x54mmRBigPractice
   - AmmoBox762x54mmRBigRubber
   - AmmoBox762x54mmRBigHP

@@ -53,14 +53,25 @@ public sealed partial class NebulaWeatherSystem
         }
     }
 
-    private bool TryDamageTile(EntityUid gridUid, MapGridComponent grid, Vector2i tile, DamageSpecifier damage)
+    // LuaM-start
+    private readonly List<EntityUid> _hullTargets = new();
+
+    internal bool TryDamageTile(EntityUid gridUid, MapGridComponent grid, Vector2i tile, DamageSpecifier damage)
     {
         var anyHit = false;
-        var enumerator = _maps.GetAnchoredEntities(gridUid, grid, tile);
-        while (enumerator.MoveNext(out var ent))
+        // Damage callbacks may remove an anchor or spawn another one on the same tile.
+        _hullTargets.Clear();
+        _maps.GetAnchoredEntities((gridUid, grid), tile, _hullTargets);
+        foreach (var ent in _hullTargets)
         {
-            if (!TryComp(ent, out DamageableComponent? damageable))
+            if (TerminatingOrDeleted(ent) || !TryComp(ent, out DamageableComponent? damageable))
                 continue;
+
+            var xform = Transform(ent);
+            if (!xform.Anchored || xform.ParentUid != gridUid ||
+                _maps.TileIndicesFor(gridUid, grid, xform.Coordinates) != tile)
+                continue;
+            // LuaM-end
 
             var delta = _damageable.TryChangeDamage(
                 ent,

@@ -1,0 +1,184 @@
+- type: latheRecipe
+  id: ModsuitModuleCarrier
+  result: ModsuitModuleCarrier
+  completetime: 5
+  materials:
+    Steel: 500
+    Plastic: 250
+
+- type: latheRecipe
+  id: ModsuitModuleShield
+  result: ModsuitModuleShield
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 500
+
+- type: latheRecipe
+  id: ModsuitModuleShieldImproved
+  result: ModsuitModuleShieldImproved
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 750
+
+- type: latheRecipe
+  id: ModsuitModuleShieldAdvanced
+  result: ModsuitModuleShieldAdvanced
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 1000
+
+- type: latheRecipe
+  id: ModsuitModuleJetpack
+  result: ModsuitModuleJetpack
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 500
+
+- type: latheRecipe
+  id: ModsuitModuleJetpackVoid
+  result: ModsuitModuleJetpackVoid
+  completetime: 5
+  materials:
+    Steel: 2500
+    Plastic: 500
+    Silver: 500
+    Gold: 1000
+
+# LuaM-start
+- type: latheRecipe
+  id: ModsuitModuleJetpackAtmospheric
+  parent: ModsuitModuleJetpackVoid
+  result: ModsuitModuleJetpackAtmospheric
+# LuaM-end
+
+- type: latheRecipe
+  id: ModsuitModuleMagnetic
+  result: ModsuitModuleMagnetic
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 250
+
+- type: latheRecipe
+  id: ModsuitModuleMagneticAdvanced
+  result: ModsuitModuleMagneticAdvanced
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 500
+
+- type: latheRecipe
+  id: ModsuitModuleSpeed
+  result: ModsuitModuleSpeed
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 500
+
+- type: latheRecipe
+  id: ModsuitModuleJump
+  result: ModsuitModuleJump
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 500
+
+- type: latheRecipe
+  id: ModsuitModuleVoid
+  result: ModsuitModuleVoid
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 500
+
+- type: latheRecipe
+  id: ModsuitModuleGauge12
+  result: ModsuitModuleGauge12
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 250
+
+- type: latheRecipe
+  id: ModsuitModuleMagnum
+  result: ModsuitModuleMagnum
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 250
+
+- type: latheRecipe
+  id: ModsuitModuleGauge4
+  result: ModsuitModuleGauge4
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 500
+
+- type: latheRecipe
+  id: ModsuitModuleVoidImproved
+  result: ModsuitModuleVoidImproved
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 750
+
+- type: latheRecipe
+  id: ModsuitModuleVoidAdvanced
+  result: ModsuitModuleVoidAdvanced
+  completetime: 5
+  materials:
+    Steel: 1500
+    Plastic: 500
+    Silver: 500
+    Gold: 1000
+
+- type: latheRecipe
+  id: ModsuitModuleSurgical
+  result: ModsuitModuleSurgical
+  completetime: 5
+  materials:
+    Steel: 1000
+    Plastic: 500
+    Silver: 500
+    Gold: 500
+
+- type: latheRecipe
+  id: ModsuitModuleParamedic
+  result: ModsuitModuleParamedic
+  completetime: 5
+  materials:
+    Steel: 1000
+    Plastic: 500
+    Silver: 500
+    Gold: 500

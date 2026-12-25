@@ -1,6 +1,7 @@
 using Content.Shared._LuaM.Vehicles;
 using Content.Shared._LuaM.Vehicles.Components;
 using Content.Shared.CombatMode;
+using Robust.Client.GameObjects; // LuaM
 using Robust.Client.Graphics;
 using Robust.Client.Input;
 using Robust.Client.Player;
@@ -20,6 +21,15 @@ public sealed partial class VehicleCursorSteeringSystem : EntitySystem
     private EntityUid? _vehicle;
     private Angle? _lastHeading;
     private TimeSpan _lastSent;
+
+    // LuaM-start
+    public override void Initialize()
+    {
+        base.Initialize();
+        // Курсу и башне нужна камера того же кадра, что и положение машины.
+        UpdatesAfter.Add(typeof(EyeSystem));
+    }
+    // LuaM-end
 
     public override void FrameUpdate(float frameTime)
     {

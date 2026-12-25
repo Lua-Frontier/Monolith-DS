@@ -1,4 +1,10 @@
 using System.Numerics;
+// LuaM-start
+using Content.Client._LuaM.Vehicles;
+using Content.Client.Shuttles;
+using Content.Shared._LuaM.Vehicles.Components;
+using Robust.Client.GameObjects;
+// LuaM-end
 using Content.Client.Atmos.Components;
 using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;
 using Content.Shared.Atmos;
@@ -34,6 +40,7 @@ public sealed partial class HeatHazeOverlay : Overlay
     private readonly SharedTransformSystem _transforms;
     private readonly SharedMapSystem _maps;
     private readonly SharedAppearanceSystem _appearance;
+    private readonly SpriteSystem _sprites; // LuaM
     private readonly EffectSourcesSystem _effects;
     private readonly ShaderInstance _source;
     private readonly ShaderInstance _haze;
@@ -53,6 +60,7 @@ public sealed partial class HeatHazeOverlay : Overlay
         _transforms = _entities.System<SharedTransformSystem>();
         _maps = _entities.System<SharedMapSystem>();
         _appearance = _entities.System<SharedAppearanceSystem>();
+        _sprites = _entities.System<SpriteSystem>(); // LuaM
         _effects = _entities.System<EffectSourcesSystem>();
         _source = _prototypes.Index(SourceShader).InstanceUnique();
         _haze = _prototypes.Index(HazeShader).InstanceUnique();
@@ -69,6 +77,7 @@ public sealed partial class HeatHazeOverlay : Overlay
         // Сначала редкие источники, чтобы большой горячий чанк не вытеснил их из маски.
         CollectExplosions(args.MapId, bounds);
         CollectReactors(args.MapId, bounds);
+        CollectHoverJets(args.MapId, bounds); // LuaM
         CollectBurning(args.MapId, bounds);
         if (_sources.Count < MaxSources)
             CollectThrusters(args.MapId, bounds);
@@ -196,6 +205,32 @@ public sealed partial class HeatHazeOverlay : Overlay
         return MathF.Max(fire, hot);
     }
 
+    // LuaM-start
+    private void CollectHoverJets(MapId mapId, Box2 bounds)
+    {
+        var query = _entities.EntityQueryEnumerator<HoverVehicleComponent, TransformComponent, SpriteComponent>();
+        while (_sources.Count < MaxSources && query.MoveNext(out var uid, out var hover, out var xform, out var hull))
+        {
+            if (hover.LiftProgress <= 0f || xform.MapID != mapId || !hull.AddToTree || hull.Color.A <= 0f)
+                continue;
+
+            var (position, rotation) = _transforms.GetWorldPositionRotation(xform);
+            if (!bounds.Contains(position))
+                continue;
+
+            // VehicleVisualsSystem already sets each jet's center and visibility for the current lift and angle.
+            foreach (var key in VehicleVisualsSystem.ExhaustLayers)
+            {
+                if (!_sprites.TryGetLayer((uid, hull), key, out var jet, false) || !jet.Visible || jet.Blank)
+                    continue;
+
+                var center = position + rotation.RotateVec(hull.Offset + jet.Offset);
+                Add(center, 0.58f, hover.Lift * hull.Color.A * jet.Color.A);
+            }
+        }
+    }
+    // LuaM-end
+
     private void CollectThrusters(MapId mapId, Box2 bounds)
     {
         foreach (var (uid, xform) in _effects.Thrusters(mapId))
@@ -213,7 +248,14 @@ public sealed partial class HeatHazeOverlay : Overlay
                 continue;
 
             // -- Сопло дует в локальный +Y: там же зона ожога из ThrusterComponent.BurnPoly
-            Add(position + rotation.RotateVec(new Vector2(0f, 1.1f)), 1.3f, 0.8f);
+            // LuaM-start
+            if (!_entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.AddToTree || sprite.Color.A <= 0f ||
+                !_sprites.TryGetLayer((uid, sprite), ThrusterVisualLayers.ThrustingUnshaded, out var plume, false) ||
+                !plume.Visible || plume.Blank)
+                continue;
+
+            Add(position + rotation.RotateVec(new Vector2(0f, 1.1f)), 1.3f, 0.8f * sprite.Color.A * plume.Color.A);
+            // LuaM-end
         }
     }
 

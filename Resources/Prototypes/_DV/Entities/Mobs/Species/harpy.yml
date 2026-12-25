@@ -52,13 +52,13 @@
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-    - map: [ "underpants" ]
-    - map: [ "undershirt" ]
-    - map: [ "socks" ]
-    - map: [ "jumpsuit" ]
-    - map: [ "balaclava" ]
+    - map: [ "underwearb" ] # LuaM
+    - map: [ "underweart" ] # LuaM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
+    - map: [ "socks" ] # LuaM
+    - map: [ "jumpsuit" ]
+    - map: [ "balaclava" ]
     - map: ["enum.HumanoidVisualLayers.LHand"]
     - map: ["enum.HumanoidVisualLayers.RHand"]
     - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
@@ -67,6 +67,7 @@
       state: body-overlay-2
       visible: false
     - map: [ "id" ]
+    - map: [ "finger" ] # LuaM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ]
@@ -74,9 +75,9 @@
     - map: [ "eyes" ]
     - map: [ "belt" ]
     - map: [ "back" ]
+    - map: [ "necklace" ] # LuaM
+    - map: [ "bodycam" ] # LuaM
     - map: [ "neck" ]
-    - map: [ "neck2" ]
-    - map: [ "neck3" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
@@ -92,6 +93,8 @@
     - map: [ "mask" ]
     - map: [ "enum.HumanoidVisualLayers.Hair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
+    - map: [ "watches" ] # LuaM
+    - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
     - map: [ enum.InstrumentVisuals.Layer ]
       sprite: _DV/Effects/harpysinger.rsi
@@ -332,6 +335,23 @@
   - type: Inventory
     speciesId: harpy
     displacements:
+      # LuaM-start
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: harpy-bottom
+      socks:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: harpy-socks
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: harpy
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -365,6 +385,23 @@
   - type: Inventory
     speciesId: harpy
     displacements:
+      # LuaM-start
+      underwearb:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: harpy-bottom
+      socks:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            state: harpy-socks
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            state: harpy
+      # LuaM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -387,25 +424,26 @@
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-    - map: [ "underpants" ]
-    - map: [ "undershirt" ]
-    - map: [ "socks" ]
-    - map: [ "jumpsuit" ]
-    - map: [ "balaclava" ]
+    - map: [ "underwearb" ] # LuaM
+    - map: [ "underweart" ] # LuaM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
+    - map: [ "socks" ] # LuaM
+    - map: [ "jumpsuit" ]
+    - map: [ "balaclava" ]
     - map: ["enum.HumanoidVisualLayers.LHand"]
     - map: ["enum.HumanoidVisualLayers.RHand"]
     - map: [ "id" ]
+    - map: [ "finger" ] # LuaM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ]
     - map: [ "shoes" ]
     - map: [ "eyes" ]
     - map: [ "belt" ]
+    - map: [ "necklace" ] # LuaM
+    - map: [ "bodycam" ] # LuaM
     - map: [ "neck" ]
-    - map: [ "neck2" ]
-    - map: [ "neck3" ]
     - map: [ "back" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
@@ -422,6 +460,8 @@
     - map: [ "enum.HumanoidVisualLayers.RArmExtension" ] # Frontier
     - map: [ "mask" ]
     - map: [ "enum.HumanoidVisualLayers.Hair" ]
+    - map: [ "watches" ] # LuaM
+    - map: [ "hairpin" ] # LuaM
     - map: [ "head" ]
 
 - type: entity

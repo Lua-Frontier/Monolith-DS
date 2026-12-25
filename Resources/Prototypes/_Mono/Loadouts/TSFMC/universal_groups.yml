@@ -179,6 +179,7 @@
   loadouts:
   - TsfmcGaiter
   - TsfmcGasmask
+  - TsfmcVeteranGasmask # LuaM
   fallbacks:
   - TsfmcGaiter
 
@@ -219,10 +220,10 @@
   id: TsfmcNeck
   name: loadout-group-contractor-neck
   hidden: false
-  minLimit: 1
+  minLimit: 0 # LuaM: allow the camera without a paid neck item
   loadouts:
   - TsfmcClothingNeckIFFCyan
-  - TsfmcClothingNeckWearableCameraTSF
+  fallbacks: [ TsfmcClothingNeckIFFCyan ] # LuaM: keep the original default
 
 - type: loadoutGroup
   id: TsfmcNeckEngi
@@ -232,7 +233,7 @@
   loadouts:
   - TsfmcClothingNeckIFFOrange
   - TsfmcClothingNeckIFFCyan
-  - TsfmcClothingNeckWearableCameraTSF
+  # LuaM: camera moved to TsfmcBodycam
 
 - type: loadoutGroup
   id: TsfmcNeckMedic
@@ -242,7 +243,7 @@
   loadouts:
   - TsfmcClothingNeckIFFWhite
   - TsfmcClothingNeckIFFCyan
-  - TsfmcClothingNeckWearableCameraTSF
+  # LuaM: camera moved to TsfmcBodycam
 
 - type: loadoutGroup
   id: TsfmcBrigmedicGlasses

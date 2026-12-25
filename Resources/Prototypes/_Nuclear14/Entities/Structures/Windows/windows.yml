@@ -258,6 +258,16 @@
   suffix: left
   name: store window
   components:
+  # LuaM-start
+  - type: VehicleCrushable
+    minDestroyWeightClass: Light
+    minSpeed: 0
+    hullDamage: 30
+    speedMultiplier: 0.6
+    drop: ShardGlass
+    sound:
+      collection: GlassBreak
+  # LuaM-end
   - type: Sprite
     sprite: _Nuclear14/Structures/Windows/window_ruins.rsi
     state: storewindowleft

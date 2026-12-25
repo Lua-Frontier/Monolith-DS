@@ -1,0 +1,8 @@
+- files:
+  - vehicle_idle.ogg
+  - vehicle_slow.ogg
+  - vehicle_med.ogg
+  - vehicle_fast.ogg
+  license: "Custom"
+  copyright: "Taken from Project Zomboid by The Indie Stone, converted to mono ogg. vehicle_idle/slow/med/fast were zb_fb_idle/slow/med/fast"
+  source: "https://projectzomboid.com"

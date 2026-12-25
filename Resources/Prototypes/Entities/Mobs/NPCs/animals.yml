@@ -1430,7 +1430,44 @@
   # Shitmed Change End
   - type: Inventory
     templateId: monkey
-    speciesId: monkey
+    # LuaM-start: no speciesId, so all clothes use the common sprite bent by the map
+    displacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Primate/displacement.rsi
+            state: jumpsuit
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Primate/displacement.rsi
+            state: outerClothing
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Primate/displacement.rsi
+            state: hardsuit
+      hardsuitHelmet:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Primate/displacement.rsi
+            state: hardsuitHelmet
+      belt:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Primate/displacement.rsi
+            state: storage
+      back:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Primate/displacement.rsi
+            state: storage
+      suitstorage:
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Primate/displacement.rsi
+            state: storage
+    # LuaM-end
   - type: Deathgasp
     prototype: MonkeyDeathgasp
   - type: Cuffable
@@ -1492,6 +1529,18 @@
   # Shitmed Change End
   - type: Carriable #DeltaV
   - type: Hands
+    # LuaM-start
+    leftHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _LuaM/Mobs/Species/Primate/displacement.rsi
+          state: inHandLeft
+    rightHandDisplacement:
+      sizeMaps:
+        32:
+          sprite: _LuaM/Mobs/Species/Primate/displacement.rsi
+          state: inHandRight
+    # LuaM-end
   - type: ComplexInteraction
   - type: GenericVisualizer
     visuals:
@@ -1740,15 +1789,37 @@
     - map: [ "horns" ]
       sprite: Mobs/Customization/reptilian_parts.rsi
       state: horns_short
+    # LuaM-start: body parts under the clothes, as on the monkey
+    - map: [ "enum.HumanoidVisualLayers.Chest" ]
+    - map: [ "enum.HumanoidVisualLayers.Head" ]
+    - map: [ "enum.HumanoidVisualLayers.Snout" ]
+    - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+    - map: [ "enum.HumanoidVisualLayers.RArm" ]
+    - map: [ "enum.HumanoidVisualLayers.LArm" ]
+    - map: [ "enum.HumanoidVisualLayers.RLeg" ]
+    - map: [ "enum.HumanoidVisualLayers.LLeg" ]
+    - map: [ "jumpsuit" ]
+    - map: [ "enum.HumanoidVisualLayers.LFoot" ]
+    - map: [ "enum.HumanoidVisualLayers.RFoot" ]
+    - map: [ "enum.HumanoidVisualLayers.LHand" ]
+    - map: [ "enum.HumanoidVisualLayers.RHand" ]
     - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
       color: "#ffffff"
       sprite: Objects/Misc/handcuffs.rsi
       state: body-overlay-2
       visible: false
     - map: [ "ears" ]
+    - map: [ "outerClothing" ]
+    - map: [ "eyes" ]
+    - map: [ "belt" ]
     - map: [ "id" ]
+    - map: [ "back" ]
     - map: [ "mask" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
+    - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "head" ]
+    # LuaM-end
     - map: [ "clownedon" ]
       sprite: "Effects/creampie.rsi"
       state: "creampie_human"

@@ -25,6 +25,13 @@
     proto: Bullet18x160mm
   - type: Sprite
     scale: 1.2, 1.2
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: bullet
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#ffa974"
   - type: SpentAmmoVisuals
 
 - type: entity
@@ -38,6 +45,10 @@
     layers:
     - state: hypercharged
       map: ["enum.AmmoVisualLayers.Base"]
+    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: rod
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#b4e7fc"
   - type: CartridgeAmmo
     proto: Coilgun18x160mm
   - type: SpentAmmoVisuals

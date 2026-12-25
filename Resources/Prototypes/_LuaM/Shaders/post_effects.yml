@@ -94,3 +94,8 @@
   id: LuaMFire
   kind: source
   path: "/Textures/_LuaM/Shaders/fire.swsl"
+
+- type: shader
+  id: LuaMPuddleFire
+  kind: source
+  path: "/Textures/_LuaM/Shaders/puddle_fire.swsl"

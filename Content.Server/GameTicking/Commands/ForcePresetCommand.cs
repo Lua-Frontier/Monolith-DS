@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using System.Net; // LuaM
 using Content.Server.Administration;
 using Content.Server.GameTicking.Presets;
 using Content.Shared.Administration;
@@ -38,21 +39,45 @@ namespace Content.Server.GameTicking.Commands
                 return;
             }
 
+            // LuaM-start
+            if (!CanSelect(shell, type))
+            {
+                shell.WriteError($"Preset {type.ID} is unavailable for {Command}.");
+                return;
+            }
+            // LuaM-end
+
             ticker.SetGamePreset(type, true);
             shell.WriteLine($"Forced the game to start with preset {name}.");
             ticker.UpdateInfoText();
         }
 
+        // LuaM-start
+        internal static bool CanSelect(IConsoleShell shell, GamePresetPrototype preset)
+        {
+            if (preset.ShowInVote)
+                return true;
+
+            return preset.ID == "LuaMDevPlanets" &&
+                   (shell.IsLocal || shell.Player?.Channel.RemoteEndPoint.Address is { } address &&
+                       IPAddress.IsLoopback(address));
+        }
+
+        internal static IEnumerable<string> PresetIds(IConsoleShell shell)
+        {
+            return IoCManager.Resolve<IPrototypeManager>()
+                .EnumeratePrototypes<GamePresetPrototype>()
+                .Where(p => CanSelect(shell, p))
+                .OrderBy(p => p.ID)
+                .Select(p => p.ID);
+        }
+        // LuaM-end
+
         public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
         {
             if (args.Length == 1)
             {
-                var options = IoCManager.Resolve<IPrototypeManager>()
-                    .EnumeratePrototypes<GamePresetPrototype>()
-                    .OrderBy(p => p.ID)
-                    .Select(p => p.ID);
-
-                return CompletionResult.FromHintOptions(options, "<preset>");
+                return CompletionResult.FromHintOptions(PresetIds(shell), "<preset>");
             }
 
             return CompletionResult.Empty;
