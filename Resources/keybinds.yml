@@ -205,6 +205,10 @@ binds:
 - function: ToggleAim # LuaM
   type: State
   key: CapsLock
+- function: ToggleHardsuitShield # LuaM
+  type: State
+  key: G
+  mod1: Control
 - function: OpenCharacterMenu
   type: State
   key: C

@@ -1,4 +1,4 @@
-## General stuff
+﻿## General stuff
 
 ui-options-title = Game Options
 ui-options-tab-accessibility = Accessibility
@@ -158,6 +158,7 @@ ui-options-function-activate-item-in-hand = Activate item in hand
 ui-options-function-alt-activate-item-in-hand = Alternative activate item in hand
 ui-options-function-rack-gun = Rack the gun
 ui-options-function-toggle-aim = Raise or lower the sight
+ui-options-function-toggle-hardsuit-shield = Toggle hardsuit shield
 ui-options-function-activate-item-in-world = Activate item in world
 ui-options-function-alt-activate-item-in-world = Alternative activate item in world
 ui-options-function-drop = Drop item
