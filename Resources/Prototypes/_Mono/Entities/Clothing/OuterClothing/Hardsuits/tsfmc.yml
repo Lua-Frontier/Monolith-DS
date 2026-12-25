@@ -200,8 +200,8 @@
         Radiation: 0.5
         Caustic: 0.8
   - type: ClothingSpeedModifier # Mono - Armor Value Changes
-    walkModifier: 0.6 # LuaM: 0.7 > 0.6, TSF and PDV suits are 10% slower
-    sprintModifier: 0.6
+    walkModifier: 0.65 # LuaM: 35% slowdown
+    sprintModifier: 0.65 # LuaM: 35% slowdown
   - type: HeldSpeedModifier
   - type: FactionClothing
     faction: NanoTrasen
@@ -218,9 +218,9 @@
       color: "#E0FFFF"
       scale: 2.3
     shield:
-      maxCharge: 500 # LuaM: 400 > 500
+      maxCharge: 450 # LuaM: 500 > 450
       regenRate: 5
-      spinupTime: 2.5
+      spinupTime: 2
       breakCooldown: 10 # LuaM: 20 > 10
       powerDraw: 0.5
       blockModifier:
