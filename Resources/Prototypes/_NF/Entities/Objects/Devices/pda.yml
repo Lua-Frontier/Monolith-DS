@@ -304,16 +304,33 @@
       whitelist:
         tags:
         - Write
+  # SCM-start
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-hop
-  - type: PdaBorderColor
-    borderColor: "#789876"
-    accentHColor: "#447987"
+        pda-commandant
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-commandant
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
   - type: Icon
-    state: pda-hop
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-commandant
+  - type: PdaBorderColor
+    borderColor: "#2C333D"
+    accentHColor: "#697E55"
+    accentVColor: "#98A6B0"
+  # SCM-end
   - type: CartridgeLoader
     preinstalled:
     - CrewManifestCartridge
@@ -377,17 +394,33 @@
       whitelist:
         tags:
         - Write
-  - type: PdaBorderColor
-    borderColor: "#789876"
-    accentVColor: "#447987"
+  # SCM-start
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-cmo
+        pda-medical-director
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-medical-director
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
   - type: Icon
-    sprite: _NF/Objects/Devices/pda.rsi
-    state: pda-cmo
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-medical-director
+  - type: PdaBorderColor
+    borderColor: "#D4E9EC"
+    accentHColor: "#00B8BA"
+    accentVColor: "#075568"
+  # SCM-end
   - type: CartridgeLoader
     preinstalled:
     - CrewManifestCartridge

@@ -57,6 +57,7 @@ namespace Content.Server.Chat.Systems;
 /// </summary>
 public sealed partial class ChatSystem : SharedChatSystem
 {
+    [Dependency] private Content.Shared.Body.Systems.SharedBodySystem _vocalBody = default!; // SCM
     [Dependency] private IReplayRecordingManager _replay = default!;
     [Dependency] private IConfigurationManager _configurationManager = default!;
     [Dependency] private IChatManager _chatManager = default!;
@@ -311,6 +312,19 @@ public sealed partial class ChatSystem : SharedChatSystem
                 }
             }
 
+            // SCM-start
+            if (desiredType == InGameICChatType.Speak && HasComp<Content.Shared.Body.Components.BodyComponent>(source))
+            {
+                foreach (var (head, _) in _vocalBody.GetBodyChildrenOfType(source, Content.Shared.Body.Part.BodyPartType.Head))
+                {
+                    if (TryComp<Content.Shared._SCM.Surgery.SCMVocalCordsComponent>(head, out var cords) && cords.Damaged)
+                    {
+                        desiredType = InGameICChatType.Whisper;
+                        break;
+                    }
+                }
+            }
+            // SCM-end
             // Otherwise, send whatever type.
             switch (desiredType)
             {

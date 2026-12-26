@@ -1,3 +1,5 @@
+using Content.Shared._SCM.Surgery; // SCM
+using Content.Shared.Corvax.TTS; // SCM
 using Content.Server.Atmos.Rotting;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Systems;
@@ -47,6 +49,12 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
     public override void Initialize()
     {
         base.Initialize();
+        // SCM-start
+        Subs.BuiEvents<SurgeryTargetComponent>(SurgeryUIKey.Key, subs =>
+        {
+            subs.Event<SCMChooseVoiceMessage>(OnChooseVoice);
+        });
+        // SCM-end
 
         SubscribeLocalEvent<SurgeryToolComponent, GetVerbsEvent<UtilityVerb>>(OnUtilityVerb);
         SubscribeLocalEvent<SurgeryTargetComponent, SurgeryStepDamageEvent>(OnSurgeryStepDamage);
@@ -59,6 +67,23 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         LoadPrototypes();
     }
+
+    // SCM-start
+    private void OnChooseVoice(Entity<SurgeryTargetComponent> patient, ref SCMChooseVoiceMessage msg)
+    {
+        var head = GetEntity(msg.Head);
+        if (!TryComp<BodyPartComponent>(head, out var part) || part.Body != patient.Owner
+            || !TryComp<SurgeryTargetComponent>(msg.Actor, out var surgeon) || !surgeon.CanOperate
+            || !TryComp<SCMVocalCordsComponent>(head, out var cords)
+            || cords.Operation != SCMVocalOperation.TuneCords || cords.Step != 2
+            || !_prototypes.TryIndex<TTSVoicePrototype>(msg.Voice, out var voice) || !voice.RoundStart)
+            return;
+
+        cords.Voice = voice.ID;
+        Dirty(head, cords);
+        RefreshUI(patient);
+    }
+    // SCM-end
 
     protected override void RefreshUI(EntityUid body)
     {

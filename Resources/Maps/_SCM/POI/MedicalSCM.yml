@@ -30801,13 +30801,15 @@ entities:
     - type: Transform
       pos: -4.5,-9.5
       parent: 1
-- proto: SpawnPointMdMedic
+- proto: SCMSpawnPointLeadParamedic # SCM
   entities:
   - uid: 3556
     components:
     - type: Transform
       pos: 9.5,11.5
       parent: 1
+- proto: SpawnPointMdMedic
+  entities:
   - uid: 3557
     components:
     - type: Transform

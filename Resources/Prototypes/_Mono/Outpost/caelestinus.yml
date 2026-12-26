@@ -57,6 +57,7 @@
             Borg: [ -1, -1 ]
             StationRepresentative: [ 1, 1 ]
             #StationTrafficController: [ 2, 2 ]
+            SCMMarshal: [ 1, 1 ] # SCM
             SecurityGuard: [ 6, 6 ] # SCM: 3, 3 > 6, 6
             CCServiceWorker: [ 2, 2 ] # SCM: returned after the upstream removal
             DeliveryCourier: [ 4, 4 ] # SCM

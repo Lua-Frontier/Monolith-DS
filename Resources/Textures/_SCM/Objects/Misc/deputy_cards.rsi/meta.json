@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original commandant, medical director and deputy ID cards by SCM.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "medical_director"
+    },
+    {
+      "name": "commandant"
+    },
+    {
+      "name": "marshal"
+    },
+    {
+      "name": "lead_paramedic"
+    }
+  ]
+}

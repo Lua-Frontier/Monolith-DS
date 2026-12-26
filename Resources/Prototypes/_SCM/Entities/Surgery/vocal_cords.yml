@@ -1,0 +1,398 @@
+- type: entity
+  parent: SurgeryBase
+  id: SCMRemoveTongue
+  name: Remove Tongue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SCMVocalSurgery
+    operation: RemoveTongue
+  - type: Surgery
+    steps:
+    - SCMTongueCut
+    - SCMTongueClamp
+    - SCMExciseTongue
+  - type: SurgeryOrganCondition
+    organ:
+    - type: SCMTongue
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMTongueCut
+  name: Incise
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: SCMVocalStep
+    index: 0
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMTongueClamp
+  name: Clamp vessels
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Hemostat
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+  - type: SCMVocalStep
+    index: 1
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMExciseTongue
+  name: Remove tongue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Hemostat
+    duration: 6
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+  - type: SCMVocalStep
+    index: 2
+    final: true
+  - type: SurgeryRemoveOrganStep
+
+- type: entity
+  parent: SurgeryBase
+  id: SCMOpenThroat
+  name: Open Throat
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SCMVocalSurgery
+    operation: OpenThroat
+  - type: Surgery
+    steps:
+    - SCMThroatCut
+    - SCMRetractThroat
+    - SCMClampThroat
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMThroatCut
+  name: Incise
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: SCMVocalStep
+    index: 0
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMRetractThroat
+  name: Retract tissue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Retractor
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/retractor.rsi
+    state: retractor
+  - type: SCMVocalStep
+    index: 1
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMClampThroat
+  name: Clamp vessels
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Hemostat
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+  - type: SCMVocalStep
+    index: 2
+    final: true
+
+- type: entity
+  parent: SurgeryBase
+  id: SCMDamageCords
+  name: Damage Vocal Cords
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SCMVocalSurgery
+    operation: DamageCords
+  - type: Surgery
+    steps:
+    - SCMCutCords
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMCutCords
+  name: Cut vocal cords
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: SCMVocalStep
+    index: 0
+    final: true
+
+- type: entity
+  parent: SurgeryBase
+  id: SCMRepairCords
+  name: Repair Vocal Cords
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SCMVocalSurgery
+    operation: RepairCords
+  - type: Surgery
+    steps:
+    - SCMRepairCut
+    - SCMJoinCords
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMRepairCut
+  name: Incise
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: SCMVocalStep
+    index: 0
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMJoinCords
+  name: Draw vocal cords together
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Retractor
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/retractor.rsi
+    state: retractor
+  - type: SCMVocalStep
+    index: 1
+    final: true
+
+- type: entity
+  parent: SurgeryBase
+  id: SCMTuneCords
+  name: Tune Vocal Cords
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SCMVocalSurgery
+    operation: TuneCords
+  - type: Surgery
+    steps:
+    - SCMTuneCut
+    - SCMStretchCords
+    - SCMFixCords
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMTuneCut
+  name: Incise
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: SCMVocalStep
+    index: 0
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMStretchCords
+  name: Tension vocal cords
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Retractor
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/retractor.rsi
+    state: retractor
+  - type: SCMVocalStep
+    index: 1
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMFixCords
+  name: Secure vocal cords
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Cautery
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/cautery.rsi
+    state: cautery
+  - type: SCMVocalStep
+    index: 2
+    final: true
+
+- type: entity
+  parent: SurgeryBase
+  id: SCMCloseThroat
+  name: Close Throat
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SCMVocalSurgery
+    operation: CloseThroat
+  - type: Surgery
+    steps:
+    - SCMPullSkin
+    - SCMSealThroat
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMPullSkin
+  name: Draw skin together
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Hemostat
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+  - type: SCMVocalStep
+    index: 0
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMSealThroat
+  name: Close incision
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Cautery
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/cautery.rsi
+    state: cautery
+  - type: SCMVocalStep
+    index: 1
+    final: true
+
+- type: entity
+  parent: SurgeryBase
+  id: SCMAttachTongue
+  name: Attach Tongue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SCMVocalSurgery
+    operation: AttachTongue
+  - type: Surgery
+    steps:
+    - SCMAttachCut
+    - SCMAttachClamp
+    - SCMInsertTongue
+    - SCMSealTongue
+  - type: SurgeryOrganCondition
+    organ:
+    - type: SCMTongue
+    inverse: true
+    reattaching: true
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMAttachCut
+  name: Incise
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Scalpel
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/scalpel.rsi
+    state: scalpel
+  - type: SCMVocalStep
+    index: 0
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMAttachClamp
+  name: Clamp vessels
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Hemostat
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/hemostat.rsi
+    state: hemostat
+  - type: SCMVocalStep
+    index: 1
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMInsertTongue
+  name: Insert tongue
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: SCMTongue
+    duration: 6
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/manipulation.rsi
+    state: insertion
+  - type: SurgeryAddOrganStep
+
+- type: entity
+  parent: SurgeryStepBase
+  id: SCMSealTongue
+  name: Close incision
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SurgeryStep
+    tool:
+    - type: Cautery
+    duration: 2
+  - type: Sprite
+    sprite: _Shitmed/Objects/Specific/Medical/Surgery/cautery.rsi
+    state: cautery
+  - type: SCMVocalStep
+    index: 2
+    final: true
+  - type: SurgeryAffixOrganStep
