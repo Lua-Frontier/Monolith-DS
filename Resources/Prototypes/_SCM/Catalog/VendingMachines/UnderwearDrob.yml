@@ -173,6 +173,9 @@
     ClothingUnderwearLongSocksRed: 3
     ClothingUnderwearLongSocksStandard: 3
     ClothingUnderwearLongSocksYellow: 3
+    ClothingUnderwearSocksFishnetStockingsRed: 3
+    ClothingUnderwearSocksFishnetStockingsYellow: 3
+    ClothingUnderwearSocksFishnetStockingsGreen: 3
   contrabandInventory:  #Cut Wire To Get | Contraband is all Centcom, Security etc. items.
    #Bra
     ClothingUnderwearTopBraCBURN: 3
@@ -186,6 +189,7 @@
     ClothingUnderwearTopBraSecurityOfficer: 3
     ClothingUnderwearTopBraSeniorOfficer: 3
     ClothingUnderwearTopBraWarden: 3
+    ClothingUnderwearTopBraBandeauTSF: 3
    #Boxers
     ClothingUnderwearBottomBoxersBrigmedic: 3
     ClothingUnderwearBottomBoxersCadet: 3
@@ -195,6 +199,7 @@
     ClothingUnderwearBottomBoxersSeniorOfficer: 3
     ClothingUnderwearBottomBoxersWarden: 3
     ClothingUnderwearBottomBoxersCBURN: 3
+    ClothingUnderwearBottomBoxersTSF: 3
    #Panties
     ClothingUnderwearBottomPantiesCBURN: 3
     ClothingUnderwearBottomPantiesCentcomm: 3
@@ -217,21 +222,40 @@
     ClothingUnderwearSocksSecurityPilot: 3
     ClothingUnderwearSocksSeniorOfficer: 3
     ClothingUnderwearSocksWarden: 3
+    ClothingUnderwearSocksTSF: 3
    #LongSocks
     ClothingUnderwearSocksBlueshield: 3
-  emaggedInventory:  #Emag It To Get | Pirate, Syndicate, etc. items.
+  emaggedInventory:  #Emag It To Get | Pirate, Syndicate, USSP, ViperGroup etc. items.
    #Bra
-    ClothingUnderwearTopBraNuclearOperative: 3
-    ClothingUnderwearTopBraPirate: 3
-    ClothingUnderwearTopBraSyndicateAgent: 3
+    ClothingUnderwearTopBraBandeauNordfall: 3
+    USSPSFClothingUnderwearTopBraHeadofPersonnel: 3
+    USSPSFClothingUnderwearTopBraCaptain: 3
+    USSPSFClothingUnderwearTopBraBlueShieldOfficer: 3
+    USSPSFClothingUnderwearTopBraBrigmedic: 3
+    USSPSFClothingUnderwearTopBraCadet: 3
+    USSPSFClothingUnderwearTopBraHeadofSecurity: 3
+    USSPSFClothingUnderwearTopBraSecurityOfficer: 3
+    ClothingUnderwearTopBraBandeauViperGroup: 3
    #Boxers
-    ClothingUnderwearBottomBoxersNuclearOperative: 3
-    ClothingUnderwearBottomBoxersSyndicateAgent: 3
-    ClothingUnderwearBottomBoxersPirate: 3
+    ClothingUnderwearBottomBoxersNordfall: 3
+    ClothingUnderwearBottomBoxersUSSPArmy: 3
+    ClothingUnderwearBottomBoxersViperGroup: 3
+
    #Panties
     ClothingUnderwearBottomPantiesNuclearOperative: 3
     ClothingUnderwearBottomPantiesPirate: 3
     ClothingUnderwearBottomPantiesSyndicateAgent: 3
+   #Socks
+    ClothingUnderwearSocksNordfall: 3
+    USSPSFClothingUnderwearSocksHeadofPersonnel: 3
+    USSPSFClothingUnderwearSocksCaptainWhite: 3
+    USSPSFClothingUnderwearSocksCaptainBlack: 3
+    USSPSFClothingUnderwearSocksBlueShieldOfficer: 3
+    USSPSFClothingUnderwearSocksHeadOfSecurity: 3
+    USSPSFClothingUnderwearSocksBrigmedic: 3
+    USSPSFClothingUnderwearSocksCadet: 3
+    USSPSFClothingUnderwearSocksSecurityOfficer: 3
+    ClothingUnderwearSocksViperGroup: 3
 
 
 

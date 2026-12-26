@@ -11,10 +11,10 @@
     offState: off
     brokenState: broken
     normalState: normal-unshaded
-  - type: DatasetVocalizer
-    dataset: UnderwearDrobeADV
-  - type: SpeakOnUIClosed
+  - type: Advertise
     pack: UnderwearDrobeADV
+  - type: SpeakOnUIClosed
+    pack: UnderwearDrobeGoodbyes
   - type: Sprite
     sprite: _SCM/Structures/Machines/VendingMachines/UnderwearDrob.rsi
     layers:
