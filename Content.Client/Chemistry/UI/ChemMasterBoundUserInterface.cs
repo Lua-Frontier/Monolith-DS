@@ -1,3 +1,4 @@
+using Content.Client.UserInterface.Controls; // SCM
 using Content.Shared.Chemistry;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Chemistry.Components; // SCM
@@ -31,7 +32,8 @@ namespace Content.Client.Chemistry.UI
 
             // Setup window layout/elements
             _window = this.CreateWindow<ChemMasterWindow>();
-            _window.Title = EntMan.GetComponent<MetaDataComponent>(Owner).EntityName;
+            _window.SetInfoFromEntity(EntMan, Owner); // SCM
+            _window.BindHelpButtons("Chemicals", _window.ChemicalsButton, _window.OutputChemicalsButton); // SCM
 
             // Setup static button actions.
             _window.InputEjectButton.OnPressed += _ => SendMessage(

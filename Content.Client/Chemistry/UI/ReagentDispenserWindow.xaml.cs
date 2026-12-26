@@ -18,6 +18,7 @@ namespace Content.Client.Chemistry.UI
     {
         [Dependency] private IPrototypeManager _prototypeManager = default!;
         [Dependency] private IEntityManager _entityManager = default!;
+        private readonly List<(string Name, ReagentCardControl Card)> _cards = new(); // SCM
         public event Action<string>? OnDispenseReagentButtonPressed;
         public event Action<string>? OnEjectJugButtonPressed;
 
@@ -29,6 +30,13 @@ namespace Content.Client.Chemistry.UI
         {
             RobustXamlLoader.Load(this);
             IoCManager.InjectDependencies(this);
+            // SCM-start
+            SearchBar.OnTextChanged += _ =>
+            {
+                FilterReagents();
+                ReagentScroll.VScrollTarget = ReagentScroll.VScroll = 0;
+            };
+            // SCM-end
         }
 
         /// <summary>
@@ -40,7 +48,7 @@ namespace Content.Client.Chemistry.UI
             if (ReagentList == null)
                 return;
 
-            ReagentList.Children.Clear();
+            _cards.Clear(); // SCM
             //Sort inventory by reagentLabel
             inventory.Sort((x, y) => x.ReagentLabel.CompareTo(y.ReagentLabel));
 
@@ -49,9 +57,26 @@ namespace Content.Client.Chemistry.UI
                 var card = new ReagentCardControl(item);
                 card.OnPressed += OnDispenseReagentButtonPressed;
                 card.OnEjectButtonPressed += OnEjectJugButtonPressed;
-                ReagentList.Children.Add(card);
+                _cards.Add((item.ReagentLabel, card)); // SCM
             }
+
+            FilterReagents(); // SCM
         }
+
+        // SCM-start
+        private void FilterReagents()
+        {
+            var query = SearchBar.Text.Trim();
+            ReagentList.RemoveAllChildren();
+            foreach (var (name, card) in _cards)
+            {
+                if (query.Length == 0 || name.Contains(query, StringComparison.CurrentCultureIgnoreCase))
+                    ReagentList.AddChild(card);
+            }
+
+            NoMatches.Visible = query.Length > 0 && ReagentList.ChildCount == 0;
+        }
+        // SCM-end
 
         /// <summary>
         /// Update the UI state when new state data is received from the server.

@@ -9,6 +9,8 @@ reagent-dispenser-bound-user-interface-title = Reagent dispenser
 
 ## UI
 
+scm-reagent-dispenser-search = Search available chemicals...
+scm-reagent-dispenser-no-matches = No chemicals found
 reagent-dispenser-window-amount-to-dispense-label = Amount
 reagent-dispenser-window-clear-button = Clear
 reagent-dispenser-window-eject-button = Eject

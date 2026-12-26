@@ -80,34 +80,175 @@ public sealed partial class GuideReagentEmbed : BoxContainer, IDocumentTag, ISea
         return true;
     }
 
+    // SCM-start
+    private void CreateCalculator(ReagentPrototype reagent, IReadOnlyList<ReactionPrototype> recipes)
+    {
+        var row = new BoxContainer();
+        row.AddChild(new Label { Text = Loc.GetString("scm-chem-volume") });
+        var volume = new SpinBox { Value = 30, IsValid = n => n is > 0 and <= 9999, MinWidth = 130 };
+        volume.InitDefaultButtons();
+        row.AddChild(volume);
+        Plan.AddChild(row);
+
+        var selected = 0;
+        var steps = new BoxContainer { Orientation = LayoutOrientation.Vertical, SeparationOverride = 0 };
+        if (recipes.Count > 1)
+        {
+            var choice = new OptionButton { HorizontalExpand = true };
+            for (var i = 0; i < recipes.Count; i++)
+                choice.AddItem(recipes[i].ID, i);
+
+            choice.OnItemSelected += args =>
+            {
+                selected = args.Id;
+                choice.SelectId(selected);
+                ShowPlan(steps, reagent.ID, recipes[selected], volume.Value);
+            };
+            Plan.AddChild(choice);
+        }
+
+        Plan.AddChild(steps);
+        volume.ValueChanged += _ => ShowPlan(steps, reagent.ID, recipes[selected], volume.Value);
+        ShowPlan(steps, reagent.ID, recipes[selected], volume.Value);
+    }
+
+    private void ShowPlan(BoxContainer steps, string target, ReactionPrototype recipe, int volume)
+    {
+        steps.RemoveAllChildren();
+        var path = new HashSet<string>();
+        var totals = new Dictionary<string, decimal>();
+        var number = 0;
+        var visits = 0;
+
+        void Line(string markup, bool divider = false)
+        {
+            if (divider)
+            {
+                steps.AddChild(new PanelContainer
+                {
+                    MinHeight = 1,
+                    PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#354348") }
+                });
+            }
+
+            var label = new RichTextLabel { HorizontalExpand = true, Margin = new Thickness(2, 2) };
+            label.SetMarkup(markup);
+            steps.AddChild(label);
+        }
+
+        string Ingredient(string id, decimal amount)
+        {
+            var reagent = _prototype.Index<ReagentPrototype>(id);
+            return $"[color={reagent.SubstanceColor.ToHexNoAlpha()}]●[/color] {amount:0.##} {FormattedMessage.EscapeText(reagent.LocalizedName)}";
+        }
+
+        bool Expand(string id, decimal amount, ReactionPrototype? reaction = null)
+        {
+            if (++visits > 256 || path.Count >= 32 || amount > 10000000 || !path.Add(id))
+                return false;
+
+            if (reaction == null && !_chemistryGuideData.IsDispensed(id))
+            {
+                reaction = _chemistryGuideData.RecipesFor(id)
+                    .FirstOrDefault(r => !r.Reactants.Keys.Any(key => path.Contains(key.Id)));
+                if (reaction == null && _chemistryGuideData.RecipesFor(id).Count > 0)
+                    return false;
+            }
+
+            if (reaction == null)
+            {
+                totals[id] = totals.GetValueOrDefault(id) + amount;
+                path.Remove(id);
+                return true;
+            }
+
+            var output = reaction.Products[id].Value / 100m;
+            if (output <= 0 || reaction.Reactants.Count == 0)
+                return false;
+
+            // Reaction units have two decimal places. Round up so the requested yield is reached.
+            var precision = reaction.Quantized ? 1m : 100m;
+            var batches = Math.Ceiling(amount * precision / output) / precision;
+            var inputs = new List<string>();
+            foreach (var (key, reactant) in reaction.Reactants)
+            {
+                var required = Math.Ceiling(reactant.Amount.Value * (reactant.Catalyst ? 1 : batches)) / 100m;
+                if (!Expand(key.Id, required))
+                    return false;
+
+                var input = Ingredient(key.Id, required);
+                inputs.Add(reactant.Catalyst ? input + " " + Loc.GetString("scm-chem-catalyst") : input);
+            }
+
+            path.Remove(id);
+            var results = reaction.Products.Select(p =>
+                Ingredient(p.Key.Id, Math.Floor(p.Value.Value * batches) / 100m));
+            var step = $"[bold][color=#65D4C1]{++number}.[/color][/bold]  " + string.Join(" + ", inputs)
+                + "  [bold][color=#83DC91]→ " + string.Join(" + ", results) + "[/color][/bold]";
+            if (reaction.MinimumTemperature > 0 || float.IsFinite(reaction.MaximumTemperature)
+                || reaction.MixingCategories?.Any(category => category.Id != "DummyMix") == true)
+            {
+                var verbs = (reaction.MixingCategories ?? new() { "DummyMix" })
+                    .Select(category => Loc.GetString(_prototype.Index(category).VerbText));
+                var condition = Loc.GetString("guidebook-reagent-recipes-mix-info",
+                    ("verb", string.Join(" / ", verbs)), ("minTemp", reaction.MinimumTemperature),
+                    ("maxTemp", reaction.MaximumTemperature), ("hasMax", float.IsFinite(reaction.MaximumTemperature)));
+                step += $"  [color=#F4B36C]· {condition}[/color]";
+            }
+            Line(step, true);
+            return true;
+        }
+
+        if (!Expand(target, volume, recipe))
+        {
+            steps.RemoveAllChildren();
+            Line(Loc.GetString("scm-chem-limit"));
+            return;
+        }
+
+        Line("[bold][color=#65D4C1]" + Loc.GetString("scm-chem-total") + "[/color][/bold]  "
+            + string.Join("  ·  ", totals.Select(p => Ingredient(p.Key, p.Value))), true);
+        Line("[color=#A6B8C6]" + Loc.GetString("scm-chem-note") + "[/color]");
+    }
+    // SCM-end
+
     private void GenerateControl(ReagentPrototype reagent)
     {
         RepresentedPrototype = reagent; // Lua
+        // SCM-start
+        var accent = reagent.SubstanceColor;
         NameBackground.PanelOverride = new StyleBoxFlat
         {
-            BackgroundColor = reagent.SubstanceColor
+            BackgroundColor = Color.InterpolateBetween(Color.FromHex("#1B222B"), accent, 0.16f)
         };
+        ReagentName.SetMarkup($"[color={accent.ToHexNoAlpha()}]●[/color]  " +
+            Loc.GetString("guidebook-reagent-name", ("color", Color.White), ("name", reagent.LocalizedName))
+            + $"   [color=#B7C7D3]{reagent.ID}[/color]");
 
-        var r = reagent.SubstanceColor.R;
-        var g = reagent.SubstanceColor.G;
-        var b = reagent.SubstanceColor.B;
-
-        var textColor = 0.2126f * r + 0.7152f * g + 0.0722f * b > 0.5
-            ? Color.Black
-            : Color.White;
-
-        ReagentName.SetMarkup(Loc.GetString("guidebook-reagent-name",
-            ("color", textColor), ("name", reagent.LocalizedName)));
+        foreach (var panel in new[] { Calculator, RecipesContainer, SourcesContainer, EffectsContainer, PlantMetabolismsContainer })
+        {
+            panel.Margin = new Thickness(3, 0, 3, 1);
+            panel.PanelOverride = new StyleBoxFlat
+            {
+                BackgroundColor = Color.FromHex("#12181B"),
+                BorderColor = Color.FromHex(panel == Calculator ? "#466A69" : "#374349"),
+                BorderThickness = new Thickness(1)
+            };
+        }
+        // SCM-end
 
         #region Recipe
-        var reactions = _prototype.EnumeratePrototypes<ReactionPrototype>()
-            .Where(p => !p.Source && p.Products.ContainsKey(reagent.ID))
-            .OrderBy(p => p.Priority)
-            .ThenBy(p => p.Products.Count)
-            .ToList();
-
-        if (reactions.Any())
+        // SCM-start
+        var reactions = _chemistryGuideData.RecipesFor(reagent.ID);
+        if (reactions.Count > 0)
         {
+            Calculator.Visible = true;
+            CalculateHeading.OnToggled += args =>
+            {
+                if (args.Pressed && Plan.ChildCount == 0)
+                    CreateCalculator(reagent, reactions);
+            };
+            // SCM-end
             foreach (var reactionPrototype in reactions)
             {
                 RecipesDescriptionContainer.AddChild(new GuideReagentReaction(reactionPrototype, _prototype, _systemManager));

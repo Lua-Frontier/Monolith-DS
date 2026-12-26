@@ -28,3 +28,11 @@ guidebook-reagent-recipes-mix-info = {$minTemp ->
             *[false] above {NATURALFIXED($minTemp, 2)}K
         }
 }
+
+scm-chem-guide-button = Chemicals
+scm-chem-title = Recipe calculator
+scm-chem-volume = Volume, u
+scm-chem-catalyst = (catalyst)
+scm-chem-total = Total required
+scm-chem-note = Mix unless specified. Prepare intermediates separately. Side reactions are not checked.
+scm-chem-limit = The chain is cyclic or too complex. Check the recipe below.

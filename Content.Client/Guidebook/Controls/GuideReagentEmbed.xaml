@@ -2,18 +2,28 @@
 <BoxContainer xmlns="https://spacestation14.io"
               xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
               Orientation="Vertical"
-              Margin="5 5 5 5">
+              Margin="3 3 3 3">
     <!-- SCM: constrain names and descriptions to the reference card. -->
     <PanelContainer HorizontalExpand="True">
         <PanelContainer.PanelOverride>
             <gfx:StyleBoxFlat BorderThickness="1" BorderColor="#5A686E"/>
         </PanelContainer.PanelOverride>
-        <BoxContainer Orientation="Vertical">
+        <BoxContainer Orientation="Vertical" SeparationOverride="2">
             <PanelContainer Name="NameBackground" HorizontalExpand="True" VerticalExpand="False">
                 <!-- SCM: inset reagent names without shrinking the coloured header background. -->
-                <RichTextLabel Name="ReagentName" HorizontalExpand="True" Margin="6 0 6 0"/>
+                <RichTextLabel Name="ReagentName" HorizontalExpand="True" Margin="6 3 6 3"/>
             </PanelContainer>
-            <BoxContainer Name="RecipesContainer" HorizontalExpand="True">
+            <!-- SCM-start -->
+            <RichTextLabel Name="ReagentDescription" Margin="6 0 6 2" HorizontalExpand="True"/>
+            <PanelContainer Name="Calculator" Visible="False">
+                <Collapsible HorizontalExpand="True">
+                    <CollapsibleHeading Name="CalculateHeading" Title="{Loc 'scm-chem-title'}"/>
+                    <CollapsibleBody>
+                        <BoxContainer Name="Plan" Orientation="Vertical" SeparationOverride="2" Margin="4 1 4 3" HorizontalExpand="True"/>
+                    </CollapsibleBody>
+                </Collapsible>
+            </PanelContainer>
+            <PanelContainer Name="RecipesContainer">
                 <Collapsible HorizontalExpand="True">
                     <CollapsibleHeading Title="{Loc 'guidebook-reagent-recipes-header'}"/>
                     <CollapsibleBody>
@@ -25,8 +35,8 @@
                                       HorizontalExpand="True"/>
                     </CollapsibleBody>
                 </Collapsible>
-            </BoxContainer>
-            <BoxContainer Name="SourcesContainer" HorizontalExpand="True">
+            </PanelContainer>
+            <PanelContainer Name="SourcesContainer">
                 <Collapsible HorizontalExpand="True">
                     <CollapsibleHeading Title="{Loc 'guidebook-reagent-sources-header'}"/>
                     <CollapsibleBody>
@@ -38,9 +48,9 @@
                                        HorizontalExpand="True"/>
                     </CollapsibleBody>
                 </Collapsible>
-            </BoxContainer>
-            <BoxContainer Name="EffectsContainer" HorizontalExpand="True">
-                <Collapsible>
+            </PanelContainer>
+            <PanelContainer Name="EffectsContainer">
+                <Collapsible HorizontalExpand="True">
                     <CollapsibleHeading Title="{Loc 'guidebook-reagent-effects-header'}"/>
                     <CollapsibleBody>
                         <BoxContainer Name="EffectsDescriptionContainer"
@@ -49,9 +59,9 @@
                                       HorizontalExpand="True"/>
                     </CollapsibleBody>
                 </Collapsible>
-            </BoxContainer>
-            <BoxContainer Name="PlantMetabolismsContainer" HorizontalExpand="True">
-                <Collapsible>
+            </PanelContainer>
+            <PanelContainer Name="PlantMetabolismsContainer">
+                <Collapsible HorizontalExpand="True">
                     <CollapsibleHeading Title="{Loc 'guidebook-reagent-plant-metabolisms-header'}"/>
                     <CollapsibleBody>
                         <BoxContainer Name="PlantMetabolismsDescriptionContainer"
@@ -60,11 +70,8 @@
                                       HorizontalExpand="True"/>
                     </CollapsibleBody>
                 </Collapsible>
-            </BoxContainer>
-            <BoxContainer Margin="10 5 10 10" HorizontalExpand="True">
-                <!-- The troublemaker !-->
-                <RichTextLabel Name="ReagentDescription" HorizontalExpand="True"/>
-            </BoxContainer>
+            </PanelContainer>
+            <!-- SCM-end -->
         </BoxContainer>
     </PanelContainer>
 </BoxContainer>

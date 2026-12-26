@@ -30,3 +30,11 @@ guidebook-reagent-recipes-mix-info =
             }
     }
 guidebook-reagent-physical-description = [italic]На вид вещество { $description }[/italic].
+
+scm-chem-guide-button = Химикаты
+scm-chem-title = Калькулятор приготовления
+scm-chem-volume = Объём, ед.
+scm-chem-catalyst = (катализатор)
+scm-chem-total = Всего потребуется
+scm-chem-note = По умолчанию — смешивание. Готовьте смеси отдельно. Побочные реакции не учтены.
+scm-chem-limit = Цепочка зациклена или слишком сложна. Сверьтесь с рецептом ниже.
