@@ -10,6 +10,8 @@
   - AutosurgeonKerenzikovUSSPRecipe
   - AutosurgeonHumanityChipMk2Recipe
   - AutosurgeonDermalArmorHeavyUSSPRecipe
+  - AutosurgeonCombatMedipenRecipe
+  - AutosurgeonStimulantRecipe
   technologyPrerequisites:
   - UsspMediumSuits
   position: 4, 7
