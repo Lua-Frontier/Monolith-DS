@@ -1,5 +1,6 @@
 using Content.Shared.Body.Part;
 using Content.Shared.DoAfter;
+using Content.Shared.Humanoid.Prototypes; // SCM
 using Content.Shared.Tools; // SCM
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
@@ -92,6 +93,12 @@ public sealed partial class AutoSurgeonComponent : Component
     /// </summary>
     [DataField]
     public int UpgradeTier;
+
+    /// <summary>
+    /// Species this autosurgeon refuses to operate on.
+    /// </summary>
+    [DataField]
+    public HashSet<ProtoId<SpeciesPrototype>> SpeciesBlacklist = new();
     // SCM-end
 
     [DataField]

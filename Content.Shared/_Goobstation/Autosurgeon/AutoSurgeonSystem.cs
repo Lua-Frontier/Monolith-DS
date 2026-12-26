@@ -10,6 +10,7 @@ using Content.Shared.Damage.Components; // SCM
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Forensics;
+using Content.Shared.Humanoid; // SCM
 using Content.Shared.Implants; // SCM
 using Content.Shared.Implants.Components; // SCM
 using Content.Shared.Interaction; // SCM
@@ -100,6 +101,13 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
         if (TryComp<StrapComponent>(ent, out var strap)
             && strap.BuckledEntities.FirstOrDefault() is { Valid: true } buckled)
             target = buckled;
+
+        if (TryComp<HumanoidAppearanceComponent>(target, out var humanoid) && ent.Comp.SpeciesBlacklist.Contains(humanoid.Species))
+        {
+            if (!_netManager.IsClient)
+                _popup.PopupEntity(Loc.GetString("autosurgeon-species-forbidden"), target, args.User.Value);
+            return;
+        }
 
         // Don't start the surgery if the body already has this upgrade or a better one.
         if (HasTieredUpgrade(target, ent.Comp))

@@ -42,6 +42,8 @@
   - type: AutoSurgeon
     targetBodyPart: Torso
     upgradeTier: 1
+    speciesBlacklist: # same as the trait, IPCs have nanite repair drones instead
+    - IPC
     componentsToUser:
     - type: PlateletFactories
       intervalSeconds: 1
@@ -82,6 +84,8 @@
     targetBodyPart: Torso
     replaceUserComponents: true # upgrades the regular factories or the trait
     upgradeTier: 2
+    speciesBlacklist: # same as the trait, IPCs have nanite repair drones instead
+    - IPC
     humanityCost: 1
     humanityKey: PlateletFactories # an upgrade replaces the cost instead of adding to it
     componentsToUser:
@@ -124,6 +128,8 @@
     targetBodyPart: Torso
     replaceUserComponents: true # upgrades any weaker factories or the trait
     upgradeTier: 3
+    speciesBlacklist: # same as the trait, IPCs have nanite repair drones instead
+    - IPC
     humanityCost: 2
     humanityKey: PlateletFactories # an upgrade replaces the cost instead of adding to it
     componentsToUser:
