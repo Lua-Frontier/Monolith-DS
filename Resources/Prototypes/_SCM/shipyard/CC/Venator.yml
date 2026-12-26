@@ -5,6 +5,8 @@
   description: vessel-venator-desc
   price: 650000
   purchasable: false
+  limit: 1
+  hyperwarLimit: 1
   category: Large
   group: Sr
   access: ColossusSecurity
