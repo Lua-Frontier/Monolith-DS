@@ -230,7 +230,7 @@ public sealed partial class CCVars
     /// </summary>
     [CVarControl(AdminFlags.VarEdit)]
     public static readonly CVarDef<float> ImpactDamageMultiplier =
-        CVarDef.Create("shuttle.impact.damage_multiplier", 0.00001f, CVar.SERVERONLY);
+        CVarDef.Create("shuttle.impact.damage_multiplier", 0.00003f, CVar.SERVERONLY); // SCM: 0.00001 > 0.00003, a spot is damaged once per collision
 
     /// <summary>
     /// Multiplier of additional structural damage to do

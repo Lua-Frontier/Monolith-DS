@@ -119,6 +119,7 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
         base.Update(frameTime);
         UpdateHyperspace();
         // SCM-start:
+        UpdateRecentImpacts();
         _unmannedUpdateTicks++;
         if (_unmannedUpdateTicks < UnmannedUpdateInterval)
             return;
