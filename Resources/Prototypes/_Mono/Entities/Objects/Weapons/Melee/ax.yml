@@ -53,9 +53,9 @@
         variation: 0.125
     activatedDamage:
       types:
-        Slash: 25 # LuaM: 20 > 25, Heat 5 moved to Slash
+        Slash: 25 # SCM: 20 > 25, Heat 5 moved to Slash
         Radiation: 20
-        # Heat: 5 # Commented by LuaM: moved to Slash
+        # Heat: 5 # Commented by SCM: moved to Slash
         Structural: 45
   - type: MeleeWeapon
     heavyStaminaCost: 3

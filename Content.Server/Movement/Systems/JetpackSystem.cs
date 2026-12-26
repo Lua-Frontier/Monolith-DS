@@ -1,9 +1,9 @@
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server._Mono.Radar;
-using Content.Shared._LuaM.Clothing.ModsuitModules; // LuaM
-using Content.Shared._LuaM.Movement; // LuaM
-using Content.Shared._CE.ZLevels.Core.Components; // LuaM
+using Content.Shared._SCM.Clothing.ModsuitModules; // SCM
+using Content.Shared._SCM.Movement; // SCM
+using Content.Shared._CE.ZLevels.Core.Components; // SCM
 using Content.Shared._WG.Planets.Jetpack; // WOLFGATE(Planets)
 using Content.Shared.Atmos.Components;
 using Content.Shared.Movement.Components;
@@ -28,7 +28,7 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
         SubscribeLocalEvent<ActiveJetpackComponent, ComponentShutdown>(OnJetpackDeactivated);
     }
 
-    // LuaM-start: modsuit propulsion belongs to the pack, but the removable module owns the gas.
+    // SCM-start: modsuit propulsion belongs to the pack, but the removable module owns the gas.
     private EntityUid? FuelTank(EntityUid pack)
     {
         if (TryComp<ModsuitSocketsComponent>(pack, out var sockets) &&
@@ -37,22 +37,22 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 
         return pack;
     }
-    // LuaM-end
+    // SCM-end
 
     protected override bool CanEnable(EntityUid uid, EntityUid user, JetpackComponent component)
     {
-        // LuaM-start
+        // SCM-start
         if (TryComp<ModsuitControllerComponent>(uid, out var suit) && suit.ActiveWearer != user)
             return false;
-        // LuaM-end
+        // SCM-end
 
         // WOLFGATE(Planets) START: an atmospheric pack burns welding fuel from a solution, not gas from a tank.
-        if (HasComp<WGAtmosphericJetpackComponent>(uid)) // LuaM
-            return base.CanEnable(uid, user, component); // LuaM
+        if (HasComp<WGAtmosphericJetpackComponent>(uid)) // SCM
+            return base.CanEnable(uid, user, component); // SCM
         // WOLFGATE END
 
         return base.CanEnable(uid, user, component) &&
-               TryComp<GasTankComponent>(FuelTank(uid), out var gasTank) && // LuaM
+               TryComp<GasTankComponent>(FuelTank(uid), out var gasTank) && // SCM
                !(gasTank.Air.TotalMoles < component.MoleUsage);
     }
 
@@ -82,35 +82,35 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        // LuaM-start
+        // SCM-start
         var armedQuery = EntityQueryEnumerator<ArmedJetpackComponent>();
         while (armedQuery.MoveNext(out var wearer, out var armed))
             UpdateThrust(wearer, armed, prediction: false);
-        // LuaM-end
+        // SCM-end
 
         var toDisable = new ValueList<(EntityUid Uid, JetpackComponent Component)>();
-        var query = EntityQueryEnumerator<ActiveJetpackComponent, JetpackComponent>(); // LuaM
+        var query = EntityQueryEnumerator<ActiveJetpackComponent, JetpackComponent>(); // SCM
 
-        while (query.MoveNext(out var uid, out var active, out var comp)) // LuaM
+        while (query.MoveNext(out var uid, out var active, out var comp)) // SCM
         {
-            if (_timing.CurTime < comp.NextGasUse || HasComp<WGAtmosphericJetpackComponent>(uid)) // LuaM: atmospheric packs only burn solution.
+            if (_timing.CurTime < comp.NextGasUse || HasComp<WGAtmosphericJetpackComponent>(uid)) // SCM: atmospheric packs only burn solution.
                 continue;
 
-            // LuaM-start
+            // SCM-start
             if (FuelTank(uid) is not { } tankUid || !TryComp<GasTankComponent>(tankUid, out var gasTankComp))
             {
                 if (HasComp<ModsuitControllerComponent>(uid))
                     toDisable.Add((uid, comp));
                 continue;
             }
-            // LuaM-end
+            // SCM-end
 
-            var gasTank = (tankUid, gasTankComp); // LuaM
-            comp.NextGasUse = _timing.CurTime + TimeSpan.FromSeconds(active.EffectCooldown); // LuaM
-            // LuaM-start: the flag is only updated on z-level maps and may stay set after leaving one
+            var gasTank = (tankUid, gasTankComp); // SCM
+            comp.NextGasUse = _timing.CurTime + TimeSpan.FromSeconds(active.EffectCooldown); // SCM
+            // SCM-start: the flag is only updated on z-level maps and may stay set after leaving one
             var climbing = comp.IsZMoving && HasComp<CEZMapComponent>(Transform(uid).MapUid);
             var moleUsage = climbing ? (comp.MoleUsage * comp.UpwardsMultiplier) : comp.MoleUsage;
-            // LuaM-end
+            // SCM-end
             var usedAir = _gasTank.RemoveAir(gasTank, moleUsage);
 
             if (usedAir == null)

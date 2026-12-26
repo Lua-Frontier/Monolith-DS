@@ -1,15 +1,15 @@
 - type: entity
-  parent: BaseOrganCNSImplant # LuaM: OrganHumanHeart > BaseOrganCNSImplant, no longer works as a heart
+  parent: BaseOrganCNSImplant # SCM: OrganHumanHeart > BaseOrganCNSImplant, no longer works as a heart
   id: OrganCNSSandevistan
   name: Sandevistan
   description: Advanced cyberware that is wired into the user's central nervous system and allows them to greatly increase their agility for a short period, at the cost of their endurance.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Cybernetics
   - type: Sprite
     sprite: _Goobstation/Objects/Misc/sandevistan.rsi
@@ -18,7 +18,7 @@
   - type: Organ
     onAdd:
     - type: SandevistanUser
-      movementSpeedModifier: 1.5 # LuaM: 2 > 1.5
-      safeDuration: 10 # LuaM: activeDuration 8 > safeDuration 10
+      movementSpeedModifier: 1.5 # SCM: 2 > 1.5
+      safeDuration: 10 # SCM: activeDuration 8 > safeDuration 10
       rechargeDuration: 40
-      projectileDodgeChance: 0.5 # LuaM
+      projectileDodgeChance: 0.5 # SCM

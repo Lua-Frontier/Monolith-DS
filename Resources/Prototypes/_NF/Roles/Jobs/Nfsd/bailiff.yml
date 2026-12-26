@@ -16,7 +16,7 @@
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   startingGear: BailiffGear
   icon: JobIconTSFCaptain
   supervisors: job-supervisors-sheriff
@@ -28,13 +28,13 @@
   - Armory
   - Sergeant
   - Bailiff
-  # - Medical # LuaM: the Colossus medbay
+  # - Medical # SCM: the Colossus medbay
   - Chemistry
   - TsfmcEngineering # Mono
   accessGroups:
   - GeneralNfsdAccess
   guides:
-  - ColossusTSFRoles # LuaM: complete organization help
+  - ColossusTSFRoles # SCM: complete organization help
   special:
   - !type:AddComponentSpecial
     components:
@@ -61,7 +61,7 @@
 #    - Magazine45_ACPPistolFMJ # Mono
     - BaseSecurityUplinkRadioCaptain
 #    - ShipVoucherNfsdBailiff # Mono
-#    - RubberStampBailiff # Commented by LuaM
+#    - RubberStampBailiff # Commented by SCM
     - RadioHandheldNF # Mono
     - RubberStampTSFCaptain # Mono
     - BookTSFSOP

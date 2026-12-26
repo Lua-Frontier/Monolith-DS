@@ -12,7 +12,7 @@ public sealed partial class ProgressColorSystem : EntitySystem
     [Dependency] private IConfigurationManager _configuration = default!;
 
     private bool _colorBlindFriendly;
-    public bool ColorBlindFriendly => _colorBlindFriendly; // LuaM
+    public bool ColorBlindFriendly => _colorBlindFriendly; // SCM
 
     private static readonly Color[] Plasma =
     {

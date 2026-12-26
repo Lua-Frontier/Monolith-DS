@@ -1,4 +1,4 @@
-# LuaM-start
+# SCM-start
 - type: entity
   parent: ClothingUnderwearSocksBase
   id: ClothingUnderSocksBee
@@ -22,4 +22,4 @@
   - type: Clothing
     equippedState: equipped-FEET
     sprite: Clothing/Under/Socks/coder.rsi
-# LuaM-end
+# SCM-end

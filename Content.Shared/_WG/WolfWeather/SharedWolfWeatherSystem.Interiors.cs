@@ -10,7 +10,7 @@ public abstract partial class SharedWolfWeatherSystem
     /// </summary>
     public bool TryGetHull(EntityUid body, out EntityUid hull)
     {
-        // -- LuaM: у нашей техники нет отдельной карты салона
+        // -- SCM: у нашей техники нет отдельной карты салона
         hull = default;
         return false;
     }

@@ -96,17 +96,17 @@ public sealed partial class WGCavernMouthSystem : EntitySystem
         return new Vector2i(FloorDiv(tile.X, spec.CellSize), FloorDiv(tile.Y, spec.CellSize));
     }
 
-    // LuaM-start
+    // SCM-start
     private bool IsCityBasement(WGCavernGroundComponent ground)
     {
         return TryComp<WGCavernLayerComponent>(ground.Cavern, out var layer) && layer.CityBasement;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>Claims one cell's mouth: stamps its site, or reports why it can't yet (Deferred) or ever (Empty).</summary>
     public WGCavernClaim TryClaimCell(Entity<WGCavernGroundComponent> ground, Vector2i cell)
     {
-        return !IsCityBasement(ground.Comp) && TryGetContext(ground, out var context) // LuaM
+        return !IsCityBasement(ground.Comp) && TryGetContext(ground, out var context) // SCM
             ? ClaimCell(ground, context, cell, WGCavernMouthKind.Cell)
             : WGCavernClaim.Empty;
     }
@@ -114,7 +114,7 @@ public sealed partial class WGCavernMouthSystem : EntitySystem
     /// <summary>Claims the gate: cells outward from the gate candidate's, up to <see cref="GateCells"/>, until one stamps.</summary>
     public bool ClaimGate(Entity<WGCavernGroundComponent> ground)
     {
-        if (IsCityBasement(ground.Comp) || !TryGetContext(ground, out var context)) // LuaM
+        if (IsCityBasement(ground.Comp) || !TryGetContext(ground, out var context)) // SCM
             return false;
 
         var first = CellOf(context.Spec, GateCandidate(ground, context.Spec));
@@ -149,7 +149,7 @@ public sealed partial class WGCavernMouthSystem : EntitySystem
     {
         refusal = null;
 
-        if (IsCityBasement(ground.Comp) || !TryGetContext(ground, out var context)) // LuaM
+        if (IsCityBasement(ground.Comp) || !TryGetContext(ground, out var context)) // SCM
         {
             refusal = "cavern";
             return false;

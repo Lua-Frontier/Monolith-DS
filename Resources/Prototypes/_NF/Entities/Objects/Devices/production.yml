@@ -68,11 +68,11 @@
   name: scrap processor machine board
   description: A machine printed circuit board for a scrap processor.
   components:
-    # LuaM-start: contextual guidebook route.
+    # SCM-start: contextual guidebook route.
     - type: GuideHelp
       guides:
       - ColossusMining
-    # LuaM-end
+    # SCM-end
     - type: Sprite
       state: supply
     - type: MachineBoard
@@ -178,11 +178,11 @@
         Capacitor: 2
       stackRequirements:
         CableHV: 10
-      # tagRequirements: # Commented by LuaM: industry parts are only for MMC
-        # MotorEconomy1: # Stator! # Commented by LuaM: industry parts are only for MMC
+      # tagRequirements: # Commented by SCM: industry parts are only for MMC
+        # MotorEconomy1: # Stator! # Commented by SCM: industry parts are only for MMC
         #   amount: 1
         #   defaultPrototype: MotorEconomy1
-        # MicroprocessorEconomy1: # Commented by LuaM: industry parts are only for MMC
+        # MicroprocessorEconomy1: # Commented by SCM: industry parts are only for MMC
         #   amount: 1
         #   defaultPrototype: MicroprocessorEconomy1
     - type: PhysicalComposition
@@ -207,11 +207,11 @@
         Capacitor: 2
       stackRequirements:
         CableHV: 10
-      # tagRequirements: # Commented by LuaM: industry parts are only for MMC
-        # MotorEconomy1: # Stator! # Commented by LuaM: industry parts are only for MMC
+      # tagRequirements: # Commented by SCM: industry parts are only for MMC
+        # MotorEconomy1: # Stator! # Commented by SCM: industry parts are only for MMC
         #   amount: 1
         #   defaultPrototype: MotorEconomy1
-        # MicroprocessorEconomy1: # Commented by LuaM: industry parts are only for MMC
+        # MicroprocessorEconomy1: # Commented by SCM: industry parts are only for MMC
         #   amount: 1
         #   defaultPrototype: MicroprocessorEconomy1
     - type: PhysicalComposition
@@ -228,12 +228,12 @@
   name: blueprint lithograph machine board
   description: A machine printed circuit board for a blueprint lithograph.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - IndustryResearch
     - ColossusCatalogueResearch
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: science
   - type: MachineBoard

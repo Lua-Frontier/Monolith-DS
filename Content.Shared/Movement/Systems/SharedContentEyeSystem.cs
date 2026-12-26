@@ -2,8 +2,8 @@ using System.Numerics;
 using Content.Shared.Administration;
 using Content.Shared.Administration.Managers;
 using Content.Shared.Camera;
-using Content.Shared.Shuttles.Components; // LuaM
-using Content.Shared._LuaM.Shuttles; // LuaM
+using Content.Shared.Shuttles.Components; // SCM
+using Content.Shared._SCM.Shuttles; // SCM
 using Content.Shared.Ghost;
 using Content.Shared.Input;
 using Content.Shared.Movement.Components;
@@ -71,7 +71,7 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
             SetZoom(session.AttachedEntity.Value, eye.TargetZoom / ZoomMod, eye: eye);
     }
 
-    // LuaM-start: use the same temporary limit for the wheel, keybinds and equipment updates.
+    // SCM-start: use the same temporary limit for the wheel, keybinds and equipment updates.
     private bool IsPiloting(EntityUid uid) => TryComp<PilotComponent>(uid, out var pilot) && pilot.Console != null;
 
     private float PilotZoomLimit(EntityUid uid)
@@ -86,7 +86,7 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
             : component.MaxZoom;
         return Vector2.Clamp(zoom, MinZoom, max);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Sets the target zoom, optionally ignoring normal zoom limits.
@@ -96,7 +96,7 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
         if (!Resolve(uid, ref eye, false))
             return;
 
-        // LuaM-start
+        // SCM-start
         if (!float.IsFinite(zoom.X) || !float.IsFinite(zoom.Y))
             return;
 
@@ -104,7 +104,7 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
         eye.TargetZoom = ignoreLimits ? zoom : Clamp(uid, zoom, eye, piloting);
         if (piloting)
             UpdatePvsScale(uid, eye);
-        // LuaM-end
+        // SCM-end
         Dirty(uid, eye);
     }
 
@@ -149,13 +149,13 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
     public void ResetZoom(EntityUid uid, ContentEyeComponent? component = null)
     {
         SetZoom(uid, DefaultZoom, eye: component);
-        // LuaM-start
+        // SCM-start
         // Сброс масштаба камеры не должен отключать активные модификаторы видимости.
         if (Resolve(uid, ref component, false) && TryComp<EyeComponent>(uid, out var eye))
             UpdatePvsScale(uid, component, eye);
         else
             _eye.SetPvsScale(uid, 1);
-        // LuaM-end
+        // SCM-end
     }
 
     public void SetMaxZoom(EntityUid uid, Vector2 value, ContentEyeComponent? component = null)
@@ -164,12 +164,12 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
             return;
 
         component.MaxZoom = value;
-        // LuaM-start
+        // SCM-start
         var piloting = IsPiloting(uid);
         component.TargetZoom = Clamp(uid, component.TargetZoom, component, piloting);
         if (piloting)
             UpdatePvsScale(uid, component);
-        // LuaM-end
+        // SCM-end
         Dirty(uid, component);
     }
 
@@ -195,7 +195,7 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
         var evRelayed = new GetEyePvsScaleRelayedEvent();
         RaiseLocalEvent(uid, ref evRelayed);
 
-        // LuaM-start: extend visibility only around the eye actually being used.
+        // SCM-start: extend visibility only around the eye actually being used.
         var scale = 1 + ev.Scale + evRelayed.Scale;
         if (IsPiloting(uid))
         {
@@ -208,7 +208,7 @@ public abstract partial class SharedContentEyeSystem : EntitySystem
         }
 
         _eye.SetPvsScale((uid, eye), scale);
-        // LuaM-end
+        // SCM-end
     }
 
     /// <summary>

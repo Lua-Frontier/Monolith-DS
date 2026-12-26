@@ -51,7 +51,7 @@ public abstract partial class CESharedZLevelsSystem : EntitySystem
     {
         base.Initialize();
 
-        // LuaM-start: use the same validated settings on the server and during prediction.
+        // SCM-start: use the same validated settings on the server and during prediction.
         Subs.CVar(_config, CCVars.ZLevelsPhysicsClientSimulation, value => _clientSimulation = value, true);
         Subs.CVar(_config, CCVars.CEZLevelsPhysicsGravityForce,
             value => ZGravityForce = ValidForce(value, CCVars.CEZLevelsPhysicsGravityForce), true);
@@ -64,7 +64,7 @@ public abstract partial class CESharedZLevelsSystem : EntitySystem
 
         static float ValidForce(float value, CVarDef<float> setting) =>
             float.IsFinite(value) && value >= 0f ? value : setting.DefaultValue;
-        // LuaM-end
+        // SCM-end
 
         InitializeActivation();
         InitializeCacheHooks();

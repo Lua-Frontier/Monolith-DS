@@ -120,7 +120,7 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
         SubscribeLocalEvent<DeepFryerComponent, DeepFryerRemoveAllItemsMessage>(OnRemoveAllItems);
         SubscribeLocalEvent<DeepFryerComponent, ClearSlagDoAfterEvent>(OnClearSlag);
 
-        SubscribeLocalEvent<DeepFriedComponent, MapInitEvent>(OnInitDeepFried); // LuaM: ComponentInit > MapInitEvent
+        SubscribeLocalEvent<DeepFriedComponent, MapInitEvent>(OnInitDeepFried); // SCM: ComponentInit > MapInitEvent
         SubscribeLocalEvent<DeepFriedComponent, ExaminedEvent>(OnExamineFried);
         SubscribeLocalEvent<DeepFriedComponent, PriceCalculationEvent>(OnPriceCalculation);
         SubscribeLocalEvent<DeepFriedComponent, FoodSlicedEvent>(OnSliceDeepFried);
@@ -714,7 +714,7 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
 
         _audioSystem.PlayPvs(component.SoundRemoveItem, uid, AudioParamsInsertRemove);
 
-        UpdateUserInterface(uid, component); // LuaM
+        UpdateUserInterface(uid, component); // SCM
     }
 
     private void OnClearSlag(EntityUid uid, DeepFryerComponent component, ClearSlagDoAfterEvent args)
@@ -742,7 +742,7 @@ public sealed partial class DeepFryerSystem : SharedDeepfryerSystem
             args.Solution.MaxVolume, out var _);
     }
 
-    private void OnInitDeepFried(EntityUid uid, DeepFriedComponent component, MapInitEvent args) // LuaM: ComponentInit > MapInitEvent
+    private void OnInitDeepFried(EntityUid uid, DeepFriedComponent component, MapInitEvent args) // SCM: ComponentInit > MapInitEvent
     {
         var meta = MetaData(uid);
         component.OriginalName = meta.EntityName;

@@ -46,7 +46,7 @@ public sealed partial class GibActionSystem : EntitySystem
 
         // If they aren't given the action, remove it.
         _actionsSystem.RemoveAction(uid, comp.ActionEntity);
-        comp.ActionEntity = null; // LuaM
+        comp.ActionEntity = null; // SCM
     }
     
     private void OnGibAction(EntityUid uid, GibActionComponent comp, GibActionEvent args)

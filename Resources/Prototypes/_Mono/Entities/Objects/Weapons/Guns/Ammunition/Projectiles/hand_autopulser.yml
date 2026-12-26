@@ -9,7 +9,7 @@
       types:
         Heat: 20
         Radiation: 5
-        Structural: 25 # LuaM add
+        Structural: 25 # SCM add
   - type: Sprite
     sprite: _Mono/Objects/SpaceArtillery/plasmashot.rsi
     scale: 0.4, 0.4

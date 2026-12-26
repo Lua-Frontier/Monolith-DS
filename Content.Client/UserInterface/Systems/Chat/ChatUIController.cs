@@ -1,6 +1,6 @@
-using Content.Shared.Inventory; // LuaM
-using Content.Shared._LuaM.Radio; // LuaM
-using Content.Client._LuaM.Chat; // LuaM
+using Content.Shared.Inventory; // SCM
+using Content.Shared._SCM.Radio; // SCM
+using Content.Client._SCM.Chat; // SCM
 using System.Globalization;
 using System.Linq;
 using System.Numerics;
@@ -135,7 +135,7 @@ public sealed partial class ChatUIController : UIController
     private readonly Dictionary<EntityUid, List<SpeechBubble>> _activeSpeechBubbles =
         new();
 
-    private readonly Dictionary<EntityUid, List<SpeakerNameSpeechBubble>> _speakerHeaders = new(); // LuaM
+    private readonly Dictionary<EntityUid, List<SpeakerNameSpeechBubble>> _speakerHeaders = new(); // SCM
 
     /// <summary>
     ///     Speech bubbles that are to-be-sent because of the "rate limit" they have.
@@ -458,7 +458,7 @@ public sealed partial class ChatUIController : UIController
 
     private void CreateSpeechBubble(EntityUid entity, SpeechBubbleData speechData)
     {
-        // LuaM-start
+        // SCM-start
         var fancy = speechData.Type is SpeechBubble.SpeechType.Say or SpeechBubble.SpeechType.Whisper
                     && _config.GetCVar(CCVars.ChatEnableFancyBubbles);
         SpeakerNameSpeechBubble? header = null;
@@ -485,7 +485,7 @@ public sealed partial class ChatUIController : UIController
             pushUp += newHeader.ContentSize.Y;
             header = newHeader;
         }
-        // LuaM-end
+        // SCM-end
 
         bubble.OnDied += SpeechBubbleDied;
 
@@ -494,7 +494,7 @@ public sealed partial class ChatUIController : UIController
             // Push up existing bubbles above the mob's head.
             foreach (var existingBubble in existing)
             {
-                existingBubble.VerticalOffset += pushUp; // LuaM: bubble.ContentSize.Y > pushUp
+                existingBubble.VerticalOffset += pushUp; // SCM: bubble.ContentSize.Y > pushUp
             }
         }
         else
@@ -506,7 +506,7 @@ public sealed partial class ChatUIController : UIController
         existing.Add(bubble);
         _speechBubbleRoot.AddChild(bubble);
 
-        // LuaM-start
+        // SCM-start
         header?.Members.Add(bubble);
         if (newHeader != null)
         {
@@ -519,7 +519,7 @@ public sealed partial class ChatUIController : UIController
             entityHeaders.Add(newHeader);
             _speechBubbleRoot.AddChild(newHeader);
         }
-        // LuaM-end
+        // SCM-end
 
         if (existing.Count > SpeechBubbleCap)
         {
@@ -563,7 +563,7 @@ public sealed partial class ChatUIController : UIController
             _activeSpeechBubbles.Remove(entityUid);
         }
 
-        // LuaM-start
+        // SCM-start
         if (!_speakerHeaders.TryGetValue(entityUid, out var headers))
             return;
 
@@ -572,10 +572,10 @@ public sealed partial class ChatUIController : UIController
             if (header.Members.Remove(bubble) && header.Members.Count == 0)
                 header.ReleasePersistent();
         }
-        // LuaM-end
+        // SCM-end
     }
 
-    // LuaM-start
+    // SCM-start
     private void SpeakerHeaderDied(EntityUid entity, SpeechBubble bubble)
     {
         bubble.Orphan();
@@ -587,7 +587,7 @@ public sealed partial class ChatUIController : UIController
         if (headers.Count == 0)
             _speakerHeaders.Remove(entity);
     }
-    // LuaM-end
+    // SCM-end
 
     private void UpdateChannelPermissions()
     {
@@ -675,9 +675,9 @@ public sealed partial class ChatUIController : UIController
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private bool _wasInFrenzy;
-    private bool InFrenzy => _ent.TryGetComponent<Content.Shared._LuaM.Cyberware.BerserkHeartComponent>(
+    private bool InFrenzy => _ent.TryGetComponent<Content.Shared._SCM.Cyberware.BerserkHeartComponent>(
         _player.LocalEntity, out var heart) && heart.Frenzy;
 
     private static bool IsSpeech(ChatChannel channel) => channel is ChatChannel.Local or ChatChannel.Whisper
@@ -718,7 +718,7 @@ public sealed partial class ChatUIController : UIController
             }
         }
         _wasInFrenzy = frenzy;
-        // LuaM-end
+        // SCM-end
         UpdateQueuedSpeechBubbles(delta);
     }
 
@@ -796,7 +796,7 @@ public sealed partial class ChatUIController : UIController
             SetBubbles(bubs, true);
         }
 
-        // LuaM-start
+        // SCM-start
         foreach (var headers in _speakerHeaders.Values)
         {
             foreach (var header in headers)
@@ -805,7 +805,7 @@ public sealed partial class ChatUIController : UIController
                     header.Visible = header.Members[0].Visible;
             }
         }
-        // LuaM-end
+        // SCM-end
     }
 
     private void SetBubbles(List<SpeechBubble> bubbles, bool visible)
@@ -854,11 +854,11 @@ public sealed partial class ChatUIController : UIController
             case ChatSelectChannel.CollectiveMind:
                 box.ChatInput.ChannelSelector.UpdateChannelSelectButton(prefixChannel, null, collectiveMind);
                 break;
-            // LuaM start: a channel switched off in the headset won't go over the radio, it is just said aloud
+            // SCM start: a channel switched off in the headset won't go over the radio, it is just said aloud
             case ChatSelectChannel.Radio when radioChannel != null && IsHeadsetChannelDisabled(radioChannel.ID):
                 box.ChatInput.ChannelSelector.UpdateChannelSelectButton(ChatSelectChannel.Local, null, null);
                 break;
-            // LuaM end
+            // SCM end
             default:
                 box.ChatInput.ChannelSelector.UpdateChannelSelectButton(prefixChannel, radioChannel, null);
                 break;
@@ -866,7 +866,7 @@ public sealed partial class ChatUIController : UIController
         // </Goobstation>
     }
 
-    // LuaM start
+    // SCM start
     private bool IsHeadsetChannelDisabled(string channel)
     {
         if (_player.LocalEntity is not { Valid: true } uid)
@@ -880,7 +880,7 @@ public sealed partial class ChatUIController : UIController
                && _ent.TryGetComponent<HeadsetChannelToggleComponent>(headset, out var toggle)
                && toggle.DisabledChannels.Contains(channel);
     }
-    // LuaM end
+    // SCM end
 
     // Goobstation - Starlight collective mind port
     public (ChatSelectChannel chatChannel, string text, RadioChannelPrototype? radioChannel, CollectiveMindPrototype? collectiveMind) SplitInputContents(string text)
@@ -889,7 +889,7 @@ public sealed partial class ChatUIController : UIController
         if (text.Length == 0)
             return (ChatSelectChannel.None, text, null, null); // Goobstation - Starlight collective mind port
 
-        text = UIManager.GetUIController<RadioKeysUIController>().RewriteInput(text); // LuaM: player's own channel letters
+        text = UIManager.GetUIController<RadioKeysUIController>().RewriteInput(text); // SCM: player's own channel letters
 
         // We only cut off prefix only if it is not a radio or local channel, which both map to the same /say command
         // because ????????
@@ -1007,10 +1007,10 @@ public sealed partial class ChatUIController : UIController
 
     public void ProcessChatMessage(ChatMessage msg, bool speechBubble = true)
     {
-        // LuaM-start: suppress before history, highlights, sounds and bubbles.
+        // SCM-start: suppress before history, highlights, sounds and bubbles.
         if (IsSpeech(msg.Channel) && InFrenzy && _ent.GetEntity(msg.SenderEntity) != _player.LocalEntity)
             return;
-        // LuaM-end
+        // SCM-end
 
         // color the name unless it's something like "the old man"
         if ((msg.Channel == ChatChannel.Local || msg.Channel == ChatChannel.Whisper) && _chatNameColorsEnabled)

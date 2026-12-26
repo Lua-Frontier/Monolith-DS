@@ -1,3 +1,3 @@
 battery-drinker-verb-drink = Осушить
-# LuaM
+# SCM
 battery-drinker-empty = {CAPITALIZE(THE($target))} уже пуст!

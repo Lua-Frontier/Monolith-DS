@@ -132,7 +132,7 @@ public sealed partial class ConstructionInteractDoAfterEvent : DoAfterEvent
     public override DoAfterEvent Clone() => this;
 }
 
-// LuaM-start: refining a stack refines several units at once
+// SCM-start: refining a stack refines several units at once
 [Serializable, NetSerializable]
 public sealed partial class WelderRefineDoAfterEvent : DoAfterEvent
 {
@@ -153,4 +153,4 @@ public sealed partial class WelderRefineDoAfterEvent : DoAfterEvent
 
     public override DoAfterEvent Clone() => this;
 }
-// LuaM-end
+// SCM-end

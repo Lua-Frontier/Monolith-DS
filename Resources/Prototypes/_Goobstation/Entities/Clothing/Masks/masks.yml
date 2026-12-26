@@ -11,7 +11,7 @@
   - type: VoiceMask
   - type: Tag
     tags:
-    - SafetyDepositBlacklist # LuaM
+    - SafetyDepositBlacklist # SCM
     - WhitelistChameleon
     - HidesHair
     - HidesNose
@@ -25,5 +25,5 @@
   - type: Unremoveable
   - type: Tag
     tags:
-    - SafetyDepositBlacklist # LuaM
+    - SafetyDepositBlacklist # SCM
     - PetWearable

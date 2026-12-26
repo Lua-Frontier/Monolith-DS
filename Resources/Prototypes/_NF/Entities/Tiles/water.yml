@@ -25,14 +25,14 @@
         reagents:
         - ReagentId: Water
           Quantity: 9999999
-  # LuaM-start
+  # SCM-start
   # - type: SolutionRegeneration
   #   solution: tank
   #   generated:
   #     reagents:
   #     - ReagentId: Water
   #       Quantity: 100
-  # LuaM-end
+  # SCM-end
   - type: DrainableSolution
     solution: pool
   # - type: SpeedModifierContacts

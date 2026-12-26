@@ -1,0 +1,39 @@
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: IndustryMachineParts
+  name: guide-architecture-industry-machine-parts # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/MMC/MachineParts.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/MachineParts.xml > /ServerInfo/_SCM/Guidebook/MMC/MachineParts.xml
+  priority: 20 # SCM: 10 > 20 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: IndustryDrilling
+  name: guide-architecture-industry-drilling # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/MMC/Drilling.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/Drilling.xml > /ServerInfo/_SCM/Guidebook/MMC/Drilling.xml
+  priority: 40 # SCM: 11 > 40 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: IndustryFabricators
+  name: guide-architecture-industry-fabricators # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/MMC/Fabricators.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/Fabricators.xml > /ServerInfo/_SCM/Guidebook/MMC/Fabricators.xml
+  priority: 30 # SCM: 12 > 30 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: IndustryResearch
+  name: guide-architecture-industry-research # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Research/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/Research.xml > /ServerInfo/_SCM/Guidebook/Research/Index.xml
+  priority: 7
+  bookRoot: false # SCM: guidebook architecture v2.1
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: IndustryAutomation
+  name: guide-entry-industry-automation
+  text: "/ServerInfo/_SCM/Guidebook/MMC/Automation.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/Automation.xml > /ServerInfo/_SCM/Guidebook/MMC/Automation.xml
+  priority: 60 # SCM: 14 > 60 (section order)
+# SCM-end

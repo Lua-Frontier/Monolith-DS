@@ -2,7 +2,7 @@
   parent: ClothingNeckBase
   id: ClothingNeckCloakRenegadePoncho
   name: renegade poncho
-#  suffix: Ренегаты # Commented by LuaM
+#  suffix: Ренегаты # Commented by SCM
   description: Is it legal?
   components:
   - type: Sprite

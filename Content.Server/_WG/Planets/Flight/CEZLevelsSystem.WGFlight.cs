@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Server._CE.ZLevels.Core.Components;
-using Content.Server._WG.Liquids; // LuaM
+using Content.Server._WG.Liquids; // SCM
 using Content.Server._WG.Planets;
 using Content.Server._WG.Planets.Flight;
 using Content.Server.Shuttles.Components;
@@ -26,7 +26,7 @@ public sealed partial class CEZLevelsSystem
 
     [Dependency] private SharedDestructibleSystem _wgDestructible = default!;
     [Dependency] private WGFlightSystem _wgFlight = default!;
-    [Dependency] private WGFloodSystem _flood = default!; // LuaM
+    [Dependency] private WGFloodSystem _flood = default!; // SCM
     [Dependency] private WGOrbitEntrySystem _wgOrbitEntry = default!;
     [Dependency] private ThrusterSystem _wgThrusters = default!;
     [Dependency] private WGThrusterIndexSystem _wgThrusterIndex = default!;
@@ -292,7 +292,7 @@ public sealed partial class CEZLevelsSystem
         if (!HasComp<WGLiftLostComponent>(ent.Owner))
             return false;
 
-        impact = _flood.WaterImpact((ent.Owner, ent.Comp1), impact); // LuaM
+        impact = _flood.WaterImpact((ent.Owner, ent.Comp1), impact); // SCM
         var reference = WgGetFreeFallSpeed(ent.Comp2);
 
         if (reference <= 0f || impact >= reference * WGHardLandingFraction)
@@ -328,7 +328,7 @@ public sealed partial class CEZLevelsSystem
         if (!WgHasSkidGround(ent.Owner)
             || HasComp<WGDetachedTerrainComponent>(ent.Owner))
             return false;
-        impact = _flood.WaterImpact((ent.Owner, ent.Comp1), impact); // LuaM
+        impact = _flood.WaterImpact((ent.Owner, ent.Comp1), impact); // SCM
         var reference = WgGetFreeFallSpeed(ent.Comp2);
         _wgFlight.StructuralCrash((ent.Owner, ent.Comp1), reference > 0f ? impact / reference : 1f);
         return true;
@@ -374,7 +374,7 @@ public sealed partial class CEZLevelsSystem
         foreach (var ent in _wgPloughed)
         {
             _wgFlight.GroundObstacleImpact(grid, _transform.GetWorldPosition(ent));
-            LuaMDropCrushed(grid, ent); // LuaM
+            SCMDropCrushed(grid, ent); // SCM
             _wgDestructible.BreakEntity(ent);
 
             if (!TerminatingOrDeleted(ent))

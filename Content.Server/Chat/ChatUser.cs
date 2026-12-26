@@ -1,5 +1,5 @@
 ﻿using Content.Shared.Chat;
-using Content.Server._LuaM.Chat; // LuaM
+using Content.Server._SCM.Chat; // SCM
 
 namespace Content.Server.Chat;
 
@@ -20,7 +20,7 @@ public sealed class ChatUser
     /// </summary>
     public readonly HashSet<NetEntity> Entities = new();
 
-    public readonly SpeechSpamFilter SpeechFilter = new(); // LuaM
+    public readonly SpeechSpamFilter SpeechFilter = new(); // SCM
 
     public ChatUser(int key)
     {

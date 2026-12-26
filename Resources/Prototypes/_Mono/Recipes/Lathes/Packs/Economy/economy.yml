@@ -37,7 +37,7 @@
   - ComponentBrickEconomy2
   - ArmorPlate4
   - ArmorPlate4Alt
-  #LuaM Start
+  #SCM Start
   - DurandHarnessMMC
   - DurandRArmMMC
   - DurandLArmMMC
@@ -59,7 +59,7 @@
   - BroadswordLLegMMC
   - BroadswordHeadMMC
   - ComponentBrickEconomy3Recipe
-  #LuaM end
+  #SCM end
   # Commented out materials until we give them a use
   #- MaterialIndustryElectronics
   #- MaterialIndustryElectronicsAdvanced

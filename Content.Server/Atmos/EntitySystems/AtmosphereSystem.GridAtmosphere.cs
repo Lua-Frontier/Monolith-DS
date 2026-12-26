@@ -264,7 +264,7 @@ public sealed partial class AtmosphereSystem
         args.Handled = true;
     }
 
-    // LuaM-start
+    // SCM-start
     private void ShuntTileVolume(TileAtmosphere tile)
     {
         DebugTools.AssertNotNull(tile.Air);
@@ -296,7 +296,7 @@ public sealed partial class AtmosphereSystem
         tile.LastShare = 0f;
         tile.Hotspot = new Hotspot();
     }
-    // LuaM-end
+    // SCM-end
 
     private void GridFixTileVacuum(TileAtmosphere tile)
     {
@@ -315,7 +315,7 @@ public sealed partial class AtmosphereSystem
         if (count == 0)
             return;
 
-        var ratio = 1f / (count + 1); // LuaM
+        var ratio = 1f / (count + 1); // SCM
         var totalTemperature = 0f;
 
         foreach (var adj in tile.AdjacentTiles)

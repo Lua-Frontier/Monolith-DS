@@ -73,14 +73,14 @@ public sealed partial class MarketMenu : FancyWindow
         else
             CartEntitiesCount.FontColorOverride = null;
         BalanceLabel.Text = $" ${uiState.Balance}";
-        // LuaM-start: cash in the console
+        // SCM-start: cash in the console
         CashTextLabel.Visible = uiState.Cash > 0;
         CashLabel.Visible = uiState.Cash > 0;
         CashLabel.Text = $" ${uiState.Cash}";
-        // LuaM-end
+        // SCM-end
         CartBalanceLabel.Text = _loc.GetString("market-cart-balance", ("cost", uiState.CartBalance), ("cratecost", uiState.TransactionCost));
-        PurchaseCart.Text = _loc.GetString("market-purchase-cart-button", ("cost", uiState.CartBalance + uiState.TransactionCost)); // LuaM: added ("cost", uiState.CartBalance + uiState.TransactionCost));
-//                            (uiState.CartBalance + uiState.TransactionCost); // Commented by LuaM
+        PurchaseCart.Text = _loc.GetString("market-purchase-cart-button", ("cost", uiState.CartBalance + uiState.TransactionCost)); // SCM: added ("cost", uiState.CartBalance + uiState.TransactionCost));
+//                            (uiState.CartBalance + uiState.TransactionCost); // Commented by SCM
         SetUiEnabled(uiState.Enabled);
         PurchaseCart.Disabled = uiState.CartDataList.Count <= 0;
     }
@@ -137,8 +137,8 @@ public sealed partial class MarketMenu : FancyWindow
                 var productRow = new MarketProductRow(prototype)
                 {
                     Title = { Text = prototype.Name },
-                    Quantity = { Text = _loc.GetString("market-quantity-available", ("quantity", marketData.Quantity)) }, // Added by LuaM: ("quantity", marketData.Quantity)) },
-//                        .Replace("$1", marketData.Quantity.ToString()) }, // Commented by LuaM
+                    Quantity = { Text = _loc.GetString("market-quantity-available", ("quantity", marketData.Quantity)) }, // Added by SCM: ("quantity", marketData.Quantity)) },
+//                        .Replace("$1", marketData.Quantity.ToString()) }, // Commented by SCM
                     Price = { Text = priceText },
                     Icon = { Texture = sprite.Icon?.Default }
                 };

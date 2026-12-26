@@ -17,16 +17,16 @@ namespace Content.Goobstation.Shared.Grab;
 /// <summary>
 /// Throws mobs so they knock down and hurt the ones they fly into.
 /// </summary>
-public sealed partial class GrabThrownSystem : EntitySystem // LuaM
+public sealed partial class GrabThrownSystem : EntitySystem // SCM
 {
-    // LuaM-start
+    // SCM-start
     [Dependency] private INetManager _net = default!;
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedColorFlashEffectSystem _color = default!;
     [Dependency] private SharedLayingDownSystem _layingDown = default!;
     [Dependency] private StaminaSystem _stamina = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Kinetic energy that gives one point of blunt damage to the one hit.

@@ -73,7 +73,7 @@ entities:
         nodes:
         - node:
             color: '#FFFFFFFF'
-            id: LuaMDecorWGCarcinomaTendons
+            id: SCMDecorWGCarcinomaTendons
           decals:
             0: -3,-10
             1: -2,-10

@@ -226,7 +226,7 @@ public sealed class ExplosionGridTileFlood : ExplosionTileFlood
         NewTiles.Add(tile);
     }
 
-    // LuaM-start
+    // SCM-start
     /* LuaCorp - Explosion cover - Adapted from Wolfgate #1191.
     This code is licensed under AGPLv3. See AGPLv3.txt */
     internal readonly UniqueVector2iSet FinishedTiles = new();
@@ -234,7 +234,7 @@ public sealed class ExplosionGridTileFlood : ExplosionTileFlood
     internal bool Reaches(Vector2i tile) =>
         ProcessedTiles.Contains(tile) || UnenteredBlockedTiles.Contains(tile) || EnteredBlockedTiles.Contains(tile);
     // Конец изменённого кода
-    // LuaM-end
+    // SCM-end
 
     private void JumpToSpace(Vector2i tile)
     {

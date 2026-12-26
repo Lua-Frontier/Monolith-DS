@@ -26,8 +26,8 @@ public sealed partial class ClockComponent : Component
     [DataField]
     public string MinutesBase = "minutes_";
 
-    [DataField] // LuaM
-    public bool ShowSeconds; // LuaM
+    [DataField] // SCM
+    public bool ShowSeconds; // SCM
 }
 
 [Serializable, NetSerializable]

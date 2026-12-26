@@ -33,7 +33,7 @@ highp vec2 getTerrainUV(highp vec2 sphereCoord) {
     return vec2(longitude * 0.8 + TIME * rotationSpeed, latitudeCurve * 1.5);
 }
 
-// LuaM-start
+// SCM-start
 // x: height, y: distance from drainage, z: exposed rock.
 // Bend the smaller formations along the large folds, not a uniform grain.
 highp vec3 rockyTerrain(highp vec2 p, highp float distant, highp float fineDetail) {
@@ -80,7 +80,7 @@ highp float rockyCloudEdge(highp vec2 p, highp float bank, highp float span) {
     highp float fringe = noise(q * 392.0 + vec2(curls, mist) * 0.42);
     return curls * 0.083 + mist * 0.051 + fringe * 0.028 * (1.0 - smoothstep(0.0004, 0.0014, span));
 }
-// LuaM-end
+// SCM-end
 
 void fragment() {
     highp vec2 offset;
@@ -132,7 +132,7 @@ void fragment() {
 
         highp vec2 uv = getTerrainUV(sphereCoord);
 
-        // LuaM-start
+        // SCM-start
         highp vec2 p = (uv * vec2(1.0, 0.65) + planetPos / 1000.0 + vec2(3.2, 8.7)) * terrainScale;
         highp float pixelSpan = abs(viewportSize.x * SCREEN_PIXEL_SIZE.x) / max(coreRadius, 0.0001);
         highp float footprint = pixelSpan / max(z, 0.22);
@@ -166,7 +166,7 @@ void fragment() {
         highp float paletteIndex = 0.19 + elevation * 0.94 + mineral;
         highp vec3 landColor = samplePlanetPalette(clamp(paletteIndex, 0.0, 0.94));
         landColor *= (1.14 + relief + mineral * 0.45) * (0.72 + 0.38 * max(0.0, baseNdotL));
-        // LuaM-end
+        // SCM-end
         highp vec3 capColor = samplePlanetPalette(polarCapColor);
         landColor = applyPolarCaps(landColor, capColor, sphereCoord, z, carvedH);
 
@@ -186,13 +186,13 @@ void fragment() {
 
         highp float liquidDepth = clamp((liquidLevel - carvedH) / max(0.01, liquidLevel), 0.0, 1.0);
         highp vec3 litLiquid = shadeLiquid(
-            liquidDepth, baseNormal, viewDir, // LuaM
+            liquidDepth, baseNormal, viewDir, // SCM
             lightDir3D, incomingLight, shadowFactor
         );
 
         highp vec3 litColor = mix(litLand, litLiquid, liquidMask);
 
-        // LuaM-start: approximate light spill from the same basin and coast
+        // SCM-start: approximate light spill from the same basin and coast
         // fields as the liquid. No extra terrain samples or blur pass.
         if (isLiquidEmissive && liquidLevel > 0.0) {
             highp float bank = max(0.0, surface.x - liquidLevel);
@@ -201,10 +201,10 @@ void fragment() {
             highp vec3 tint = mix(liquidColor, liquidShallowColor, 0.66);
             litColor += tint * liquidEmission * spill * (0.51 - 0.19 * distant);
         }
-        // LuaM-end
+        // SCM-end
 
         if (hasAtmosphere) {
-            // LuaM-start
+            // SCM-start
             if (cloudCoverage > 0.01) {
                 highp vec2 scale = cloudScale * vec2(2.4, 1.45);
                 highp vec2 cloudUV = (getCloudUV(sphereCoord, z) + planetPos / 1000.0 + vec2(6.7, 2.8)) * scale;
@@ -235,7 +235,7 @@ void fragment() {
                 litColor, z, carvedH, lightDir3D, incomingLight,
                 baseNormal, atmosphereColor, atmosphereDensity * (0.24 + 0.55 * rim), atmosphereSunScattering
             );
-            // LuaM-end
+            // SCM-end
         }
 
         finalComposite.rgb = mix(finalComposite.rgb, litColor, 1.0 - finalComposite.a * 0.0);

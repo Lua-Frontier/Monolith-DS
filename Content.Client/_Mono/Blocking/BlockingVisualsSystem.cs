@@ -12,7 +12,7 @@ public sealed partial class BlockingVisualsSystem : SharedBlockingSystem
     private static readonly ProtoId<ShaderPrototype> ShieldingOutlineShader = "ShieldingOutline";
 
     [Dependency] private IPrototypeManager _protoMan = default!;
-    [Dependency] private SpriteSystem _sprite = default!; // LuaM
+    [Dependency] private SpriteSystem _sprite = default!; // SCM
 
     private ShaderInstance _shader = default!;
 
@@ -40,7 +40,7 @@ public sealed partial class BlockingVisualsSystem : SharedBlockingSystem
         if (!Resolve(uid, ref component, ref sprite, false))
             return;
 
-        // LuaM start: per-id post shaders since RT 286, the legacy flags are not read anymore
+        // SCM start: per-id post shaders since RT 286, the legacy flags are not read anymore
         if (enabled)
         {
             _sprite.SetPostShader((uid, sprite), new SpriteComponent.PostShaderArgs(ContentPostShaderIds.Blocking, _shader)
@@ -54,7 +54,7 @@ public sealed partial class BlockingVisualsSystem : SharedBlockingSystem
         {
             _sprite.RemovePostShader((uid, sprite), ContentPostShaderIds.Blocking);
         }
-        // LuaM end
+        // SCM end
     }
     private void OnStartup(EntityUid uid, BlockingVisualsComponent component, ComponentStartup args)
     {

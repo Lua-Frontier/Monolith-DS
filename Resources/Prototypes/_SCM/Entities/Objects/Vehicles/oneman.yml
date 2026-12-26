@@ -1,0 +1,31 @@
+- type: entity
+  parent: SCMVehicleHumvee
+  id: SCMVehicleHumveeOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: SCMVehicleTank
+  id: SCMVehicleTankOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: SCMVehicleTankSyndicate
+  id: SCMVehicleTankSyndicateOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true
+
+- type: entity
+  parent: SCMVehicleSPPVan
+  id: SCMVehicleSPPVanOneMan
+  suffix: One-man
+  components:
+  - type: VehicleSeats
+    driverIsGunner: true

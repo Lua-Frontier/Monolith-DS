@@ -7,7 +7,7 @@
 
 - type: npcFaction
   id: TSFMC
-  friendly: # LuaM
+  friendly: # SCM
   - TSFMCTurret
   neutral:
   - Cat
@@ -22,19 +22,19 @@
   friendly:
   - TSFMC
   neutral:
-#  - CC # LuaM Commented
-#  - NanoTrasen # LuaM Commented
+#  - CC # SCM Commented
+#  - NanoTrasen # SCM Commented
   - Cat
   - PetsNT
-#  - SimpleNeutral # LuaM Commented
-#  - MD # LuaM Commented
+#  - SimpleNeutral # SCM Commented
+#  - MD # SCM Commented
   - ContrabandDetection
   - Mouse
   defaultHostile: true
 
 - type: npcFaction
   id: USSP
-  friendly: # LuaM
+  friendly: # SCM
   - USSPTurret
   neutral:
   - CC

@@ -7,7 +7,7 @@
   - type: Sprite
     sprite: _NF/Clothing/Neck/Medals/star_gold.rsi
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: _NF/Clothing/Neck/Medals/star_gold.rsi
   - type: Tag
     tags:
@@ -22,7 +22,7 @@
   - type: Sprite
     sprite: _NF/Clothing/Neck/Medals/shield_gold.rsi
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: _NF/Clothing/Neck/Medals/shield_gold.rsi
   - type: Tag
     tags:
@@ -38,7 +38,7 @@
   - type: Sprite
     sprite: _NF/Clothing/Neck/Medals/shield_silver.rsi
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: _NF/Clothing/Neck/Medals/shield_silver.rsi
   - type: Tag
     tags:
@@ -54,7 +54,7 @@
   - type: Sprite
     sprite: _NF/Clothing/Neck/Medals/shield_bronze.rsi
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: _NF/Clothing/Neck/Medals/shield_bronze.rsi
   - type: Tag
     tags:
@@ -70,7 +70,7 @@
   - type: Sprite
     sprite: _NF/Clothing/Neck/Medals/star_civviesilver.rsi
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: _NF/Clothing/Neck/Medals/star_civviesilver.rsi
   - type: Tag
     tags:
@@ -86,7 +86,7 @@
   - type: Sprite
     sprite: _NF/Clothing/Neck/Medals/shield_civviegold.rsi
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: _NF/Clothing/Neck/Medals/shield_civviegold.rsi
   - type: Tag
     tags:
@@ -102,7 +102,7 @@
   - type: Sprite
     sprite: _NF/Clothing/Neck/Medals/blood_drop.rsi
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: _NF/Clothing/Neck/Medals/blood_drop.rsi
   - type: Tag
     tags:
@@ -119,7 +119,7 @@
   - type: Sprite
     sprite: _NF/Clothing/Neck/Medals/glorious_order.rsi
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: _NF/Clothing/Neck/Medals/glorious_order.rsi
   - type: Tag
     tags:

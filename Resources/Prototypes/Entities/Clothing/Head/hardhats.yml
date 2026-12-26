@@ -14,7 +14,7 @@
     equippedPrefix: off
   - type: PointLight
     enabled: false
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
     radius: 7
     netsync: false

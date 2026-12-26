@@ -4,12 +4,12 @@
   name: data farm (research) circuitboard
   description: Looks like you could use a screwdriver to change the board type. Unable to be flatpacked due to complex components.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - IndustryResearch
     - ColossusCatalogueResearch
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Objects/Misc/module.rsi
     state: datafarm_research
@@ -25,10 +25,10 @@
       ResearchDisk10000:
         amount: 2
         defaultPrototype: ResearchDisk10000
-      # MicroprocessorEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # MicroprocessorEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 6
       #   defaultPrototype: MicroprocessorEconomy1
-      # RadioEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # RadioEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 1
       #   defaultPrototype: RadioEconomy1
 
@@ -53,9 +53,9 @@
       ResearchDisk10000:
         amount: 2
         defaultPrototype: ResearchDisk10000
-      # MicroprocessorEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # MicroprocessorEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 6
       #   defaultPrototype: MicroprocessorEconomy1
-      # RadioEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # RadioEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 1
       #   defaultPrototype: RadioEconomy1

@@ -22,7 +22,7 @@ public sealed class FishingOverlay : Overlay
     private readonly SharedTransformSystem _transform;
     private readonly ProgressColorSystem _progressColor;
 
-    private readonly SpriteSystem _sprites; // LuaM
+    private readonly SpriteSystem _sprites; // SCM
     private readonly Texture _barTexture;
 
     // Fractional positions for progress bar fill (relative to texture height/width)
@@ -45,7 +45,7 @@ public sealed class FishingOverlay : Overlay
 
         // Load the progress bar texture
         var sprite = new SpriteSpecifier.Rsi(new("/Textures/_Goobstation/Interface/Misc/fish_bar.rsi"), "icon");
-        _sprites = _entManager.System<SpriteSystem>(); // LuaM
+        _sprites = _entManager.System<SpriteSystem>(); // SCM
         _barTexture = _sprites.Frame0(sprite);
     }
 
@@ -95,7 +95,7 @@ public sealed class FishingOverlay : Overlay
 
             // Calculate the position of the progress bar relative to the entity
             var position = new Vector2(
-                _sprites.GetLocalBounds((uid, sprite)).Width / 2f, // LuaM
+                _sprites.GetLocalBounds((uid, sprite)).Width / 2f, // SCM
                 -scaledTextureSize.Y / 2f // Center vertically
             );
 

@@ -9,9 +9,9 @@
   parent: BaseVessel
   name: VG Keelback
   description: A medium sized corvette designed for privateering. Equipped with 3 "Paladin" missile launchers and 2 TOVEK's.
-  locDescription: vessel-keelback-desc # LuaM
+  locDescription: vessel-keelback-desc # SCM
   limit: 1
-  price: 240600 # LuaM: 270000 > 235000 > 235500 > 240600, blast doors, capital walls, appraised at ~208795
+  price: 240600 # SCM: 270000 > 235000 > 235500 > 240600, blast doors, capital walls, appraised at ~208795
   purchasable: false # Voucher only
   category: Medium
   group: Viper

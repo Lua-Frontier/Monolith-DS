@@ -634,7 +634,7 @@ namespace Content.Server.VendingMachines
 
         private void OnPriceCalculation(EntityUid uid, VendingMachineRestockComponent component, ref PriceCalculationEvent args)
         {
-            args.Price = 0; // LuaM: restock inventory must respect the cargo blacklist.
+            args.Price = 0; // SCM: restock inventory must respect the cargo blacklist.
         }
 
         //private void OnEmpPulse(EntityUid uid, VendingMachineComponent component, ref EmpPulseEvent args) // Frontier: Upstream - #28984

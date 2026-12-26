@@ -4,8 +4,8 @@
 
 using System.Numerics;
 using Content.Client.Parallax;
-using Content.Client._LuaM.Nebula; // LuaM
-using Content.Client._Lua.Shuttles; // LuaM
+using Content.Client._SCM.Nebula; // SCM
+using Content.Client._Lua.Shuttles; // SCM
 using Content.Shared._Lua.AmbientSpaceEffects;
 using Robust.Client.Graphics;
 using Robust.Client.Utility;
@@ -65,7 +65,7 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
         var eyePos = args.Viewport.Eye?.Position.Position ?? args.WorldAABB.Center;
         var time = (float) _timing.CurTime.TotalSeconds;
         var drawn = false;
-        NebulaShapeTextures.Trim(); // LuaM
+        NebulaShapeTextures.Trim(); // SCM
         var zoom = args.Viewport.Eye?.Zoom.X ?? 1f;
         // -- Мелкие прожилки видны только вблизи: на дальнем зуме они мерцают и только тратят время видеокарты
         var detailMix = Quality > 1 ? Math.Clamp((2.5f - zoom) / 1.5f, 0f, 1f) : 0f;
@@ -89,7 +89,7 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
             if (!bounds.Intersects(args.WorldAABB))
                 continue;
 
-            // LuaM-start: туманности с формой рисуются новым шейдером дыма с эффектами погоды
+            // SCM-start: туманности с формой рисуются новым шейдером дыма с эффектами погоды
             if (field.Form > 0 && GetWorldShader(uid) is { } world)
             {
                 world.SetParameter("shape_tex", NebulaShapeTextures.Get(NebulaShapeTextures.Form(field)));
@@ -107,7 +107,7 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
                 drawn = true;
                 continue;
             }
-            // LuaM-end
+            // SCM-end
 
             if (!_prototypes.TryIndex(field.Effect, out var effect))
                 continue;
@@ -132,12 +132,12 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
             shader.SetParameter("time", time + shaderSeed * 0.37f);
             shader.SetParameter("time_speed", effect.FlowSpeed);
             shader.SetParameter("detail_mix", detailMix);
-            shader.SetParameter("nebula_shape", field.Shape.ShaderParameter()); // LuaM
-            // LuaM-start
+            shader.SetParameter("nebula_shape", field.Shape.ShaderParameter()); // SCM
+            // SCM-start
             var formed = field.Form > 0;
             shader.SetParameter("shaped", formed ? 1f : 0f);
             shader.SetParameter("shape_tex", formed ? NebulaShapeTextures.Get(NebulaShapeTextures.Form(field)) : Texture.White);
-            // LuaM-end
+            // SCM-end
 
             handle.UseShader(shader);
             handle.SetTransform(Matrix3x2.Identity);
@@ -153,11 +153,11 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
     {
         if (_fieldShaders.Remove(uid, out var shader))
             shader.Dispose();
-        if (_worldShaders.Remove(uid, out var world)) // LuaM
-            world.Dispose(); // LuaM
+        if (_worldShaders.Remove(uid, out var world)) // SCM
+            world.Dispose(); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     private static readonly ProtoId<ShaderPrototype> WorldShader = "NebulaWorld";
     private readonly Dictionary<EntityUid, ShaderInstance> _worldShaders = new();
 
@@ -174,7 +174,7 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
         _worldShaders[uid] = instance;
         return instance;
     }
-    // LuaM-end
+    // SCM-end
 
     private ShaderInstance GetFieldShader(EntityUid uid, ProtoId<ShaderPrototype> id)
     {
@@ -226,9 +226,9 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
         }
 
         _fieldShaders.Clear();
-        foreach (var shader in _worldShaders.Values) // LuaM
-            shader.Dispose(); // LuaM
-        _worldShaders.Clear(); // LuaM
+        foreach (var shader in _worldShaders.Values) // SCM
+            shader.Dispose(); // SCM
+        _worldShaders.Clear(); // SCM
         _noise?.Dispose();
         _noise = null;
         base.DisposeBehavior();

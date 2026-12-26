@@ -18,10 +18,10 @@ public sealed partial class ForceParentSystem : EntitySystem
         if (TerminatingOrDeleted(ent))
             return;
 
-        // LuaM-start
+        // SCM-start
         if (!ent.Comp.Position.EntityId.IsValid())
             return;
-        // LuaM-end
+        // SCM-end
 
         // WOLFGATE(Planets): the pin isn't networked, so a client applying a body's state must not re-parent it to nothing.
         if (!ent.Comp.Position.EntityId.IsValid())
@@ -29,10 +29,10 @@ public sealed partial class ForceParentSystem : EntitySystem
 
         var newPos = args.NewPosition;
         if (newPos.EntityId != ent.Comp.Position.EntityId || newPos.Position != ent.Comp.Position.Position)
-        { // LuaM
+        { // SCM
             _transform.SetParent(ent, ent.Comp.Position.EntityId);
             _transform.SetLocalPositionNoLerp(ent, ent.Comp.Position.Position);
-        } // LuaM
+        } // SCM
     }
 
     public void SetForceParent(EntityUid uid, EntityCoordinates coord)

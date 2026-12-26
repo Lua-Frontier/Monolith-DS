@@ -13,7 +13,7 @@ namespace Content.Shared._Mono.PersonalShield;
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
 public sealed partial class PersonalShieldComponent : Component
 {
-    [DataField] public bool VehicleMounted; // LuaM
+    [DataField] public bool VehicleMounted; // SCM
 
     /// <summary>
     /// Settings of the shield itself; stuff like how much damage it takes.
@@ -27,13 +27,13 @@ public sealed partial class PersonalShieldComponent : Component
     [ViewVariables, AutoNetworkedField]
     public PersonalShieldRuntime Runtime;
 
-    // LuaM-start
+    // SCM-start
     // Server-only. Keep the field for the shutdown animation after detaching its power source.
     public bool RemoveAfterFade;
 
     /// <summary>Is the shield actually on?</summary>
     public bool IsUp => !RemoveAfterFade && Runtime.Form >= 1f && Runtime.Shatter <= 0f;
-    // LuaM-end
+    // SCM-end
 
     /// <summary>Rendering parameters for the shield field.</summary>
     [DataField, AutoNetworkedField]
@@ -131,12 +131,12 @@ public struct PersonalShieldRuntime
     /// </summary>
     public TimeSpan DamageFlareUntil;
 
-    // LuaM AutoRecover start:
+    // SCM AutoRecover start:
 
     /// <summary>
     /// Активна, пока щит заряжается после разрушения. Если выключить вручную, то проверки не будет.
     /// </summary>
     public bool Recovering;
 
-    // LuaM AutoRecover end.
+    // SCM AutoRecover end.
 }

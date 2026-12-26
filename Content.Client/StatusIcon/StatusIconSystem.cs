@@ -1,7 +1,7 @@
 using Content.Shared._Mono.CorticalBorer;
 using Content.Shared.CCVar;
 using Content.Shared.Ghost;
-using Content.Shared._LuaM.Cyberware; // LuaM
+using Content.Shared._SCM.Cyberware; // SCM
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Content.Shared.Stealth.Components;
@@ -56,19 +56,19 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
 
     public List<StatusIconData> GetStatusIcons(EntityUid uid, MetaDataComponent? meta = null)
     {
-        return GetStatusIcons(uid, meta, new List<StatusIconData>()); // LuaM
+        return GetStatusIcons(uid, meta, new List<StatusIconData>()); // SCM
     }
 
-    // LuaM-start: the world overlay owns a reusable buffer. Other callers keep their own lists.
+    // SCM-start: the world overlay owns a reusable buffer. Other callers keep their own lists.
     internal List<StatusIconData> GetStatusIcons(EntityUid uid, MetaDataComponent? meta, List<StatusIconData> list)
     {
         list.Clear();
-        // LuaM-end
-        // LuaM-start
+        // SCM-end
+        // SCM-start
         if (_playerManager.LocalEntity is { } viewer && uid != viewer &&
             TryComp<BerserkHeartComponent>(viewer, out var heart) && heart.Frenzy)
             return list;
-        // LuaM-end
+        // SCM-end
         if (!Resolve(uid, ref meta))
             return list;
 
@@ -94,10 +94,10 @@ public sealed partial class StatusIconSystem : SharedStatusIconSystem
         if (data.VisibleToGhosts && HasComp<GhostComponent>(viewer))
             return true;
 
-        // LuaM-start: a berserk in frenzy can not tell who is who, so no job or other icons on others
+        // SCM-start: a berserk in frenzy can not tell who is who, so no job or other icons on others
         if (TryComp<BerserkHeartComponent>(viewer, out var berserk) && berserk.Frenzy)
             return false;
-        // LuaM-end
+        // SCM-end
 
         if (data.HideInContainer && (ent.Comp.Flags & MetaDataFlags.InContainer) != 0)
             return false;

@@ -60,7 +60,7 @@ public sealed partial class CargoSystem
 
     private void OnCargoAnimComplete(EntityUid uid, CargoTelepadComponent component, AnimationCompletedEvent args)
     {
-        if (!args.Finished) // LuaM
+        if (!args.Finished) // SCM
             return;
 
         OnChangeData(uid);

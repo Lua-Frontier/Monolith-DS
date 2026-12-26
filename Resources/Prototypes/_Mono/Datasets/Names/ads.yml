@@ -1,45 +1,45 @@
 
-- type: localizedDataset # LuaM
+- type: localizedDataset # SCM
   id: MonoRemnantBorgTitle
   values:
     prefix: names-mono-remnant-borg-title-
     count: 1
 
-- type: localizedDataset # LuaM
+- type: localizedDataset # SCM
   id: MonoRemnantCoreTitle
   values:
     prefix: names-mono-remnant-core-title-
     count: 1
 
-- type: localizedDataset # LuaM
+- type: localizedDataset # SCM
   id: MonoRemnantAdjective
   values:
     prefix: names-mono-remnant-adjective-
     count: 23
 
-- type: localizedDataset # LuaM
+- type: localizedDataset # SCM
   id: MonoRemnantNoun
   values:
     prefix: names-mono-remnant-noun-
     count: 26
 
-- type: localizedDataset # LuaM
+- type: localizedDataset # SCM
   id: MonoRemnantModifier
   values:
     prefix: names-mono-remnant-modifier-
     count: 24
 
-#- type: dataset # Commented by LuaM
+#- type: dataset # Commented by SCM
 #  id: MonoRemnantBorgTitle
 #  values:
 #  - ADM
 
-#- type: dataset # Commented by LuaM
+#- type: dataset # Commented by SCM
 #  id: MonoRemnantCoreTitle
 #  values:
 #  - ADC
 
-#- type: dataset # Commented by LuaM
+#- type: dataset # Commented by SCM
 #  id: MonoRemnantAdjective
 #  values:
 #  - Violet
@@ -67,7 +67,7 @@
 #  - Piercing
 #  - Glass
 
-#- type: dataset # Commented by LuaM
+#- type: dataset # Commented by SCM
 #  id: MonoRemnantNoun
 #  values:
 #  - Sword
@@ -97,7 +97,7 @@
 #  - Lens
 #  - Prophet
 
-#- type: dataset # Commented by LuaM
+#- type: dataset # Commented by SCM
 #  id: MonoRemnantModifier
 #  values:
 #  - Adjunct

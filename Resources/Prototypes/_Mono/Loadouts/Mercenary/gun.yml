@@ -20,11 +20,11 @@
   - MercenaryKammererLoadout
   - MercenaryDisablerSMGLoadout
   - MercenaryLaserCarbineLoadout
-  - MercenaryMercLaserCarbineLoadout # LuaM
+  - MercenaryMercLaserCarbineLoadout # SCM
   - MercenaryEnergyGunLoadout
   - MercenaryLeverActionloadout
-  - MercenaryPlasteelSwordLoadout # LuaM
-  - MercenaryBreachingHammerLoadout # LuaM
+  - MercenaryPlasteelSwordLoadout # SCM
+  - MercenaryBreachingHammerLoadout # SCM
 
 - type: loadoutGroup
   id: MercenaryPistol
@@ -39,7 +39,7 @@
   - MercenaryHelepolisLoadout
   - ContractorDisablerLoadout
   - MercenaryLaserPistolLoadout
-  - MercenaryMercLaserPistolLoadout # LuaM
+  - MercenaryMercLaserPistolLoadout # SCM
   - MercenaryCombatKnifeLoadout
   - MercenaryKukriKnifeLoadout
   - MercenaryThrowingKnifeLoadout

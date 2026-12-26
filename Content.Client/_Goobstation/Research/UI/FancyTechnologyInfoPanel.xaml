@@ -1,4 +1,4 @@
-<!-- LuaM: palette colors -->
+<!-- SCM: palette colors -->
 <Control xmlns="https://spacestation14.io"
          xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
          xmlns:customControls="clr-namespace:Content.Client.Administration.UI.CustomControls;assembly=Content.Client"
@@ -41,7 +41,7 @@
             <BoxContainer Orientation="Horizontal" HorizontalAlignment="Left" Margin="0 4">
                 <Button Name="ResearchButton"
                         Text="{Loc 'research-console-menu-server-research-button'}"/>
-                <!-- LuaM: research the technology with every prerequisite it is missing -->
+                <!-- SCM: research the technology with every prerequisite it is missing -->
                 <Button Name="UnlockWithPrerequisitesButton"
                         Text="{Loc 'research-console-unlock-with-prerequisites-button'}"
                         Margin="5 0 0 0"/>

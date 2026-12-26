@@ -11,6 +11,6 @@
     blocking: 100
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-point-blank-immune # LuaM
+    - description: extend-desc-point-blank-immune # SCM
       color: "#4f94ad"
       requireDetailRange: true

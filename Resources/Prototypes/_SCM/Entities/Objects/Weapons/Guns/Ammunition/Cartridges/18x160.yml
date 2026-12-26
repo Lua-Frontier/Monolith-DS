@@ -1,0 +1,54 @@
+- type: entity
+  parent: BaseCartridge
+  id: BaseCartridge18x160mm
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Weapons/Guns/Ammunition/Casings/60_casing.rsi
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+  - type: Appearance
+  - type: Tag
+    tags:
+    - Cartridge
+    - Cartridge18x160mm
+
+- type: entity
+  parent: BaseCartridge18x160mm
+  id: CartridgeBullet18x160mm
+  name: cartridge (18x160mm Bullet)
+  description:  A massive cartridge used in sniper rifles; this variant is a basic gunpowder-propelled round featuring a tungsten tip
+  components:
+  - type: CartridgeAmmo
+    muzzleFlash: MuzzleFlashEffectHeavy
+    proto: Bullet18x160mm
+  - type: Sprite
+    scale: 1.2, 1.2
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: bullet
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#ffa974"
+  - type: SpentAmmoVisuals
+
+- type: entity
+  parent:
+  - BaseCartridge18x160mm
+  id: Hitscan18x160mm
+  name: cartridge (18x160mm Rod)
+  description: A massive cartridge used in sniper rifles; this variant contains an increased powder charge that propels a tungsten rod at tremendous speed.
+  components:
+  - type: Sprite
+    layers:
+    - state: hypercharged
+      map: ["enum.AmmoVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: rod
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#b4e7fc"
+  - type: CartridgeAmmo
+    proto: Coilgun18x160mm
+  - type: SpentAmmoVisuals

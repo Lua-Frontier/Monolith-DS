@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Client.DisplacementMap; // LuaM
+using Content.Client.DisplacementMap; // SCM
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -17,7 +17,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
     private const string AnimatedMarkingSuffix = "Animated"; // Forge-Change
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private MarkingManager _markingManager = default!;
-    [Dependency] private DisplacementMapSystem _displacement = default!; // LuaM
+    [Dependency] private DisplacementMapSystem _displacement = default!; // SCM
     [Dependency] private SpriteSystem _sprite = default!;
 
     public override void Initialize()
@@ -66,7 +66,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             SetLayerData(component, sprite, key, info.Id, sexMorph: false, color: info.Color, overrideSkin: true);
         }
 
-        UpdateCustomLayersDisplacement(component, sprite); // LuaM
+        UpdateCustomLayersDisplacement(component, sprite); // SCM
 
         // hide old layers
         // TODO maybe just remove them altogether?
@@ -77,7 +77,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         }
     }
 
-    // LuaM start
+    // SCM start
     private void UpdateCustomLayersDisplacement(HumanoidAppearanceComponent component, Entity<SpriteComponent> sprite)
     {
         foreach (var (key, displacement) in component.CustomLayersDisplacement)
@@ -105,7 +105,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             _displacement.TryAddDisplacement(displacement, sprite, index, layerKey, new HashSet<string>());
         }
     }
-    // LuaM end
+    // SCM end
 
     private void SetLayerData(
         HumanoidAppearanceComponent component,
@@ -246,12 +246,12 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         // Check to prevent sprite scale errors for old profiles
         var width = profile.Appearance.Width <= 0.005f ? 1.0f : profile.Appearance.Width;
         var height = profile.Appearance.Height <= 0.005f ? 1.0f : profile.Appearance.Height;
-        _sprite.SetScale((uid, sprite), new Vector2(width, height) * GetBaseScale(uid)); // LuaM
+        _sprite.SetScale((uid, sprite), new Vector2(width, height) * GetBaseScale(uid)); // SCM
 
         UpdateSprite(humanoid, (uid, sprite));
     }
 
-    // LuaM: sprite scale from the entity prototype, e.g. dwarfs are 1 x 0.8
+    // SCM: sprite scale from the entity prototype, e.g. dwarfs are 1 x 0.8
     public Vector2 GetBaseScale(EntityUid uid)
     {
         if (!TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) ||
@@ -268,13 +268,13 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
 
     private void ApplyMarkingSet(HumanoidAppearanceComponent humanoid, Entity<SpriteComponent> sprite)
     {
-        // LuaM-start
+        // SCM-start
         /* LuaCorp - Tail animation - Keep unchanged tail layers across equipment updates.
         This code is licensed under AGPLv3. See AGPLv3.txt */
         var keepTail = humanoid.ClientOldMarkings.CategoryEquals(MarkingCategories.Tail, humanoid.MarkingSet);
         ClearMarkings(humanoid.ClientOldMarkings, sprite, keepTail);
         ClearMarkings(humanoid.MarkingSet, sprite, keepTail);
-        // LuaM-end
+        // SCM-end
 
         foreach (var markingList in humanoid.MarkingSet.Markings.Values)
         {
@@ -288,7 +288,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         humanoid.ClientOldMarkings = new MarkingSet(humanoid.MarkingSet);
     }
 
-    // LuaM-start
+    // SCM-start
     private void ClearMarkings(MarkingSet markings, Entity<SpriteComponent> sprite, bool keepTail)
     {
         foreach (var (category, markingList) in markings.Markings)
@@ -302,7 +302,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             }
         }
     }
-    // LuaM-end
+    // SCM-end
 
     // Forge-Change-start: remove stale static/animated counterpart layers when refreshing markings.
     private void RemoveAnimatedCounterpart(Marking marking, Entity<SpriteComponent> spriteComp)
@@ -347,14 +347,14 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             _sprite.LayerMapRemove(spriteComp.AsNullable(), layerId);
             _sprite.RemoveLayer(spriteComp.AsNullable(), index);
 
-            // LuaM start
+            // SCM start
             var displacementKey = $"{layerId}-displacement";
             if (_sprite.LayerMapTryGet(spriteComp.AsNullable(), displacementKey, out var displacementIndex, false))
             {
                 _sprite.LayerMapRemove(spriteComp.AsNullable(), displacementKey);
                 _sprite.RemoveLayer(spriteComp.AsNullable(), displacementIndex);
             }
-            // LuaM end
+            // SCM end
         }
     }
 
@@ -373,7 +373,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         visible &= humanoid.BaseLayers.TryGetValue(markingPrototype.BodyPart, out var setting)
            && setting.AllowsMarkings;
 
-        // LuaM-start
+        // SCM-start
         humanoid.MarkingsDisplacement.TryGetValue(markingPrototype.BodyPart, out var displacement);
         if (humanoid.Sex == Sex.Female &&
             humanoid.FemaleMarkingsDisplacement is { } femaleMaps &&
@@ -381,8 +381,8 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         {
             displacement = femaleMap;
         }
-        // LuaM-end
-        var displacementLayers = 0; // LuaM
+        // SCM-end
+        var displacementLayers = 0; // SCM
 
         for (var j = 0; j < markingPrototype.Sprites.Count; j++)
         {
@@ -397,11 +397,11 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
 
             if (!_sprite.LayerMapTryGet(sprite.AsNullable(), layerId, out _, false))
             {
-                var layer = _sprite.AddLayer(sprite.AsNullable(), markingSprite, targetLayer + j + 1 + displacementLayers); // LuaM: + displacementLayers
+                var layer = _sprite.AddLayer(sprite.AsNullable(), markingSprite, targetLayer + j + 1 + displacementLayers); // SCM: + displacementLayers
                 _sprite.LayerMapSet(sprite.AsNullable(), layerId, layer);
                 _sprite.LayerSetSprite(sprite.AsNullable(), layerId, rsi);
 
-                // LuaM-start
+                // SCM-start
                 // Some feline tails share their animated RSI with humans. Rest on frame zero only for these species.
                 if (markingPrototype.MarkingCategory == MarkingCategories.Tail &&
                     humanoid.Species.Id is "Felinid" or "Tajaran" &&
@@ -409,15 +409,15 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
                 {
                     _sprite.LayerSetAutoAnimated(sprite.AsNullable(), layer, false);
                 }
-                // LuaM-end
+                // SCM-end
 
-                // LuaM start
+                // SCM start
                 if (displacement != null
                     && _displacement.TryAddDisplacement(displacement, sprite, layer, layerId, new HashSet<string>()))
                 {
                     displacementLayers++;
                 }
-                // LuaM end
+                // SCM end
             }
 		    // impstation edit begin - check if there's a shader defined in the markingPrototype's shader datafield, and if there is...
 			if (markingPrototype.Shader != null)

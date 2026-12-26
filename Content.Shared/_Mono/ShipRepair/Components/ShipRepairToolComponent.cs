@@ -42,13 +42,13 @@ public sealed partial class ShipRepairToolComponent : Component
     [DataField, AutoNetworkedField]
     public int TileRepairCost = 1;
 
-// LuaM-start:
+// SCM-start:
     /// <summary>
     /// Max distance to repair a tile, ignores obstructions.
     /// </summary>
     [DataField, AutoNetworkedField]
     public float MaxRepairDistance = 3f;
-// LuaM-end.
+// SCM-end.
 
     /// <summary>
     /// In what radius to search for entities to repair on click.

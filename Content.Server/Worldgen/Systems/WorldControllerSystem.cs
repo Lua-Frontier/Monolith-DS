@@ -40,8 +40,8 @@ public sealed partial class WorldControllerSystem : EntitySystem
         SubscribeLocalEvent<LoadedChunkComponent, ComponentStartup>(OnChunkLoadedCore);
         SubscribeLocalEvent<LoadedChunkComponent, ComponentShutdown>(OnChunkUnloadedCore);
         SubscribeLocalEvent<WorldChunkComponent, ComponentShutdown>(OnChunkShutdown);
-        InitializeUnloadGrace(); // LuaM
-        InitializeIdleHelms(); // LuaM
+        InitializeUnloadGrace(); // SCM
+        InitializeIdleHelms(); // SCM
     }
 
     /// <summary>
@@ -49,7 +49,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
     /// </summary>
     private void OnChunkShutdown(EntityUid uid, WorldChunkComponent component, ComponentShutdown args)
     {
-        _unneededSince.Remove(uid); // LuaM
+        _unneededSince.Remove(uid); // SCM
         if (!TryComp<WorldControllerComponent>(component.Map, out var controller))
             return;
 
@@ -88,7 +88,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
         if (Terminating(uid))
             return; // SAFETY: This is in case a loaded chunk gets deleted, to avoid double unload.
 
-        chunk.UnloadedAt = _gameTiming.CurTime; // LuaM
+        chunk.UnloadedAt = _gameTiming.CurTime; // SCM
         var ev = new WorldChunkUnloadedEvent(uid, chunk.Coordinates);
         RaiseLocalEvent(chunk.Map, ref ev);
         RaiseLocalEvent(uid, ref ev);
@@ -112,10 +112,10 @@ public sealed partial class WorldControllerSystem : EntitySystem
             _chunksToLoad[uid] = new Dictionary<Vector2i, List<EntityUid>>();
         }
 
-        if (_chunksToLoad.Count == 0 && Count<LoadedChunkComponent>() == 0) // LuaM: unload chunks of removed controllers too
+        if (_chunksToLoad.Count == 0 && Count<LoadedChunkComponent>() == 0) // SCM: unload chunks of removed controllers too
             return; // Just bail early.
 
-        CollectActiveHelmGrids(); // LuaM
+        CollectActiveHelmGrids(); // SCM
 
         var loaderEnum = EntityQueryEnumerator<WorldLoaderComponent, TransformComponent>();
 
@@ -124,8 +124,8 @@ public sealed partial class WorldControllerSystem : EntitySystem
             if (worldLoader.Disabled) // Frontier: disable world loading
                 continue; // Frontier
 
-            if (IsIdleHelm(uid, xform)) // LuaM
-                continue; // LuaM
+            if (IsIdleHelm(uid, xform)) // SCM
+                continue; // SCM
 
             // Mono edit
             TryAddChunkLoader(uid, xform, (int) Math.Ceiling(worldLoader.Radius / (float) WorldGen.ChunkSize) + 1);
@@ -167,17 +167,17 @@ public sealed partial class WorldControllerSystem : EntitySystem
         // Make sure these chunks get unloaded at the end of the tick.
         while (loadedEnum.MoveNext(out var uid, out var loaded, out var chunk))
         {
-            // LuaM-start: retained chunks no longer have loaders, and their map may have been deleted.
+            // SCM-start: retained chunks no longer have loaders, and their map may have been deleted.
             var hasController = _chunksToLoad.TryGetValue(chunk.Map, out var demand);
             var needed = demand?.ContainsKey(chunk.Coordinates) == true;
             if (!needed)
                 loaded.Loaders = null;
 
             if (!hasController || ShouldUnload(uid, needed))
-            // LuaM-end
+            // SCM-end
             {
                 if (!hasController)
-                    _unneededSince.Remove(uid); // LuaM
+                    _unneededSince.Remove(uid); // SCM
                 RemCompDeferred<LoadedChunkComponent>(uid);
                 chunksUnloaded++;
             }
@@ -186,8 +186,8 @@ public sealed partial class WorldControllerSystem : EntitySystem
         if (chunksUnloaded > 0)
             _sawmill.Debug($"Queued {chunksUnloaded} chunks for unload.");
 
-        LogChunkCount(); // LuaM
-        PruneIdleChunks(); // LuaM
+        LogChunkCount(); // SCM
+        PruneIdleChunks(); // SCM
 
         if (_chunksToLoad.All(x => x.Value.Count == 0))
             return;
@@ -221,12 +221,12 @@ public sealed partial class WorldControllerSystem : EntitySystem
         }
     }
 
-    // LuaM-start: locality checks must not spawn a nullspace entity or roll a biome.
+    // SCM-start: locality checks must not spawn a nullspace entity or roll a biome.
     public static bool TryGetChunk(WorldControllerComponent controller, Vector2i coordinates, out EntityUid chunk)
     {
         return controller.Chunks.TryGetValue(coordinates, out chunk);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     Attempts to get a chunk, creating it if it doesn't exist.
@@ -297,7 +297,7 @@ public sealed partial class WorldControllerSystem : EntitySystem
             return false;
 
         var map = mapOrNull.Value;
-        if (!_chunksToLoad.TryGetValue(map, out var set)) // LuaM
+        if (!_chunksToLoad.TryGetValue(map, out var set)) // SCM
             return false;
 
         var wc = _xformSys.GetWorldPosition(xform);
@@ -309,9 +309,9 @@ public sealed partial class WorldControllerSystem : EntitySystem
 
         while (chunks.MoveNext(out var chunk))
         {
-            if (!set.TryGetValue(chunk.Value, out var loaders)) // LuaM
-                set[chunk.Value] = loaders = new List<EntityUid>(4); // LuaM
-            loaders.Add(uid); // LuaM
+            if (!set.TryGetValue(chunk.Value, out var loaders)) // SCM
+                set[chunk.Value] = loaders = new List<EntityUid>(4); // SCM
+            loaders.Add(uid); // SCM
         }
 
         return true;

@@ -9,7 +9,7 @@
     layers:
     - state: grenade
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 60
@@ -40,7 +40,7 @@
   - type: ContainerContainer
     containers:
       cluster-payload: !type:Container
-  - type: ConcussiveFlash # LuaM
+  - type: ConcussiveFlash # SCM
   - type: FlashOnTrigger
     range: 5
   - type: SoundOnTrigger

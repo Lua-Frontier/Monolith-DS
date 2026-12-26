@@ -1,0 +1,417 @@
+# SCM - This file is licensed under AGPLv3
+# Copyright (c) 2026 SCM Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomBoxersBlackRed
+  name: чёрные боксеры с красной полосой
+  description: Матовые чёрные боксеры с плоскими швами. Справа по бедру проходит узкая красная полоса.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/BlackRed/boxers.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksBlackRed
+  name: чёрные носки с красной полосой
+  description: Плотные чёрные носки с красной полосой справа. Пятка и мысок связаны двойной нитью.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/BlackRed/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauBlack
+  name: чёрное спортивное бандо
+  description: Широкая лента из матового эластичного трикотажа. Небольшой вырез подчёркнут тёмной строчкой. Плотная нижняя кромка держит бандо на месте без бретелей.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/BlackRed/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowBlack
+  name: узкие чёрные стринги
+  description: Тонкий пояс и узкая вставка из мягкой графитовой ткани. Плоские края не выделяются под комбинезоном.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/BlackRed/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomBoxersCourier
+  name: боксеры курьера
+  description: Золотистые боксеры с чёрными вставками по бокам. В такой расцветке даже в прачечной видно, где твоя посылка.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Courier/boxers.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksCourier
+  name: носки курьера
+  description: Яркие жёлтые носки с тёмными мысками. В самый раз для смены на ногах.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Courier/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauCourier
+  name: бандо курьера
+  description: Жёлтое спортивное бандо с чёрной окантовкой. Плечевой ремень сумки больше не цепляется за бретели.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Courier/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomBoxersNordfall
+  name: боксеры авангарда Нордфолла
+  description: Полевые боксеры с бежевыми шевронами на коричневой ткани.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Nordfall/boxers.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksNordfall
+  name: носки авангарда Нордфолла
+  description: Плотная вязка и мягкие манжеты с песочными шевронами. Хорошо сидят под высокими берцами.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Nordfall/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauNordfall
+  name: бандо авангарда Нордфолла
+  description: Трикотажное бандо из коричневой ткани. Спереди вышит светлый шеврон авангарда.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Nordfall/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomBoxersUSSPArmy
+  name: армейские боксеры СССП
+  description: Боксеры цвета хаки с тёмным поясом. В центре между двумя красными стежками вышита золотистая метка.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/USSPArmy/boxers.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksUSSPArmy
+  name: армейские носки СССП
+  description: Пара армейских носков защитного цвета. На тёмных манжетах поблёскивают золотистые стежки.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/USSPArmy/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauUSSPArmy
+  name: армейское бандо СССП
+  description: Оливковое бандо без застёжек. Вырез украшен красными стежками и золотистой меткой.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/USSPArmy/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomBoxersViperGroup
+  name: боксеры Viper Group
+  description: Тёмно-красные боксеры с янтарными полосами на бёдрах и тёмным поясом.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/ViperGroup/boxers.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksViperGroup
+  name: носки Viper Group
+  description: Красные носки с тёмными манжетами. По краю проходит яркая янтарная полоса в цвет отделки скафандра MEDUSA.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/ViperGroup/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauViperGroup
+  name: бандо Viper Group
+  description: Две янтарные полосы расходятся от верхнего края бандо по красной ткани.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/ViperGroup/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomBoxersTSF
+  name: полевые боксеры ТСФ
+  description: Тёмно-синие боксеры с парными вставками по бокам. В центре пояса вышита небольшая светлая метка.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/TSF/boxers.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksTSF
+  name: полевые носки ТСФ
+  description: Тёмные носки с короткими синими полосами на манжетах. На каждой паре вышиты светлые метки.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/TSF/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauTSF
+  name: полевое бандо ТСФ
+  description: Полевое бандо ТСФ с тёмной эластичной кромкой. Боковые вставки повторяют расцветку скафандра M86.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/TSF/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomBoxersMMC
+  name: боксеры ММС
+  description: Графитовые боксеры с медными вставками по бокам. В центре пояса вышита серебристая метка.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/MMC/boxers.rsi
+
+- type: entity
+  parent: ClothingUnderwearSocksBase
+  id: ClothingUnderwearSocksMMC
+  name: носки ММС
+  description: Плотные серые носки с короткими полосками цвета меди. Манжеты мягко облегают щиколотку.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/MMC/socks.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauMMC
+  name: бандо ММС
+  description: Спортивное бандо с медной отделкой в цвет рабочей формы ММС. Плоские швы не натирают под разгрузкой.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/MMC/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowCourier
+  name: узкие стринги курьера
+  description: Жёлтый трикотаж с чёрной окантовкой в цвет курьерской формы.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Courier/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowNordfall
+  name: узкие стринги авангарда Нордфолла
+  description: Коричневая ткань со светлыми вставками песочного оттенка по бокам.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Nordfall/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowUSSPArmy
+  name: узкие армейские стринги СССП
+  description: На оливковом поясе видны два красных стежка. Спереди пришита золотистая метка.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/USSPArmy/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowViperGroup
+  name: узкие стринги Viper Group
+  description: Тёмно-красные стринги с парой янтарных вставок на поясе.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/ViperGroup/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowTSF
+  name: узкие полевые стринги ТСФ
+  description: Тёмно-синий трикотаж с синими боковыми вставками в цвет полевого бандо.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/TSF/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowMMC
+  name: узкие стринги ММС
+  description: Медная отделка на графитовом поясе повторяет расцветку бандо ММС.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/MMC/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauWhite
+  name: белое спортивное бандо
+  description: Белое бандо с аккуратным вырезом и двойной строчкой по нижнему краю.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/White/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowWhite
+  name: узкие белые стринги
+  description: Тонкий белый пояс с плоскими швами по бокам.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/White/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauBlue
+  name: синее спортивное бандо
+  description: Спортивное бандо глубокого синего цвета с широкой резинкой.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Blue/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowBlue
+  name: узкие синие стринги
+  description: Синие стринги с тёмной строчкой по краям.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Blue/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauRed
+  name: красное спортивное бандо
+  description: Красное бандо из плотной ткани с бордовой окантовкой.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Red/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowRed
+  name: узкие красные стринги
+  description: Красный трикотаж с тонкой тёмной каймой.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Red/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauGreen
+  name: зелёное спортивное бандо
+  description: Зелёное бандо без бретелей. Нижний край отделан тёмной тесьмой.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Green/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowGreen
+  name: узкие зелёные стринги
+  description: Мягкая зелёная ткань и узкий эластичный пояс.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Green/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauTurquoise
+  name: бирюзовое спортивное бандо
+  description: Бирюзовое бандо с небольшим вырезом по центру.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Turquoise/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowTurquoise
+  name: узкие бирюзовые стринги
+  description: Бирюзовые стринги с тонкими лентами по бокам.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Turquoise/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauPurple
+  name: фиолетовое спортивное бандо
+  description: Фиолетовое бандо с тёмной эластичной кромкой.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Purple/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowPurple
+  name: узкие фиолетовые стринги
+  description: Узкий пояс из фиолетового трикотажа с отделкой в тон.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Purple/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauPink
+  name: розовое спортивное бандо
+  description: Нежно-розовое бандо с малиновой строчкой вдоль края.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Pink/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowPink
+  name: узкие розовые стринги
+  description: Розовые стринги с мягким поясом и плоскими швами.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Pink/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauOrange
+  name: оранжевое спортивное бандо
+  description: Яркое оранжевое бандо из матовой ткани без застёжек.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Orange/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowOrange
+  name: узкие оранжевые стринги
+  description: Оранжевые стринги с узкой терракотовой окантовкой.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Orange/thong.rsi
+
+- type: entity
+  parent: ClothingUnderwearTopBase
+  id: ClothingUnderwearTopBraBandeauYellow
+  name: жёлтое спортивное бандо
+  description: Жёлтое спортивное бандо с золотистой каймой.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Yellow/bandeau.rsi
+
+- type: entity
+  parent: ClothingUnderwearBottomBase
+  id: ClothingUnderwearBottomPantiesNarrowYellow
+  name: узкие жёлтые стринги
+  description: Солнечно-жёлтая ткань с золотистой строчкой по краям.
+  components:
+  - type: Sprite
+    sprite: _SCM/Clothing/Underwear/Kits/Yellow/thong.rsi

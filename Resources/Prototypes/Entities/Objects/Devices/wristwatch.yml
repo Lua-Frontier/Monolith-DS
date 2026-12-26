@@ -5,7 +5,7 @@
   description: A cheap watch for telling time. It rattles when you shake it. # Frontier: edited description.
   components:
   - type: Sprite
-    scale: 0.5, 0.5 # LuaM
+    scale: 0.5, 0.5 # SCM
     sprite: Objects/Devices/wristwatch.rsi
     layers:
     - state: wristwatch
@@ -13,13 +13,13 @@
     - map: [ "enum.ClockVisualLayers.HourHand"]
   - type: Clock
   - type: Item
-    inventoryScale: 2 # LuaM
+    inventoryScale: 2 # SCM
     sprite: Objects/Devices/wristwatch.rsi
     size: Small
   - type: Clothing
     sprite: Objects/Devices/wristwatch.rsi
     slots:
-    - watches # LuaM
+    - watches # SCM
     - gloves
   - type: Appearance
   - type: Damageable

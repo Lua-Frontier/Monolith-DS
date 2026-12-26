@@ -153,58 +153,58 @@ entities:
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorBoard1
+            id: SCMDecorN14DecorFloorBoard1
           decals:
             0: -20,47
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorBoard10
+            id: SCMDecorN14DecorFloorBoard10
           decals:
             1: -19,51
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorBoard20
+            id: SCMDecorN14DecorFloorBoard20
           decals:
             2: -19,47
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorBoard7
+            id: SCMDecorN14DecorFloorBoard7
           decals:
             3: -21,51
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorBookstack2
+            id: SCMDecorN14DecorFloorBookstack2
           decals:
             4: -7,62
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorBrickrubble
+            id: SCMDecorN14DecorFloorBrickrubble
           decals:
             5: 8,52
         - node:
             angle: 3.141592653589793 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorBrickrubble
+            id: SCMDecorN14DecorFloorBrickrubble
           decals:
             6: 15,52
         - node:
             angle: 1.5707963267948966 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorBrickrubble
+            id: SCMDecorN14DecorFloorBrickrubble
           decals:
             7: 11,48
         - node:
             angle: -1.5707963267948966 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorCardboard
+            id: SCMDecorN14DecorFloorCardboard
           decals:
             8: 1,53
             9: -8,46
@@ -212,7 +212,7 @@ entities:
             angle: 3.141592653589793 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorCardboard
+            id: SCMDecorN14DecorFloorCardboard
           decals:
             10: -6,44
             11: -2,50
@@ -220,31 +220,31 @@ entities:
             angle: 1.5707963267948966 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorCardboard
+            id: SCMDecorN14DecorFloorCardboard
           decals:
             12: -5,45
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorFood4
+            id: SCMDecorN14DecorFloorFood4
           decals:
             13: -2,54
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorFood5
+            id: SCMDecorN14DecorFloorFood5
           decals:
             14: -5,58
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorFood6
+            id: SCMDecorN14DecorFloorFood6
           decals:
             15: -17,47
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper
+            id: SCMDecorN14DecorFloorPaper
           decals:
             16: 1,59
             17: -27,78
@@ -252,7 +252,7 @@ entities:
             angle: -1.5707963267948966 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper
+            id: SCMDecorN14DecorFloorPaper
           decals:
             18: 1,50
             19: -13,75
@@ -263,7 +263,7 @@ entities:
             angle: 1.5707963267948966 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper
+            id: SCMDecorN14DecorFloorPaper
           decals:
             23: -7,64
             24: -26,43
@@ -273,7 +273,7 @@ entities:
             angle: 3.141592653589793 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper
+            id: SCMDecorN14DecorFloorPaper
           decals:
             27: -1,47
             28: -5,68
@@ -284,7 +284,7 @@ entities:
             angle: -1.5707963267948966 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper1
+            id: SCMDecorN14DecorFloorPaper1
           decals:
             32: 1,43
             33: -25,59
@@ -292,7 +292,7 @@ entities:
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper1
+            id: SCMDecorN14DecorFloorPaper1
           decals:
             35: 1,36
             36: -17,58
@@ -301,7 +301,7 @@ entities:
             angle: 3.141592653589793 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper1
+            id: SCMDecorN14DecorFloorPaper1
           decals:
             38: 0,54
             39: -33,57
@@ -309,7 +309,7 @@ entities:
             angle: 3.141592653589793 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper2
+            id: SCMDecorN14DecorFloorPaper2
           decals:
             40: 0,54
             41: 3,32
@@ -319,7 +319,7 @@ entities:
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper2
+            id: SCMDecorN14DecorFloorPaper2
           decals:
             45: 0,45
             46: -20,78
@@ -329,7 +329,7 @@ entities:
             angle: 1.5707963267948966 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper2
+            id: SCMDecorN14DecorFloorPaper2
           decals:
             49: -1,51
             50: 1,31
@@ -340,7 +340,7 @@ entities:
             angle: -1.5707963267948966 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper2
+            id: SCMDecorN14DecorFloorPaper2
           decals:
             54: 1,41
             55: -5,64
@@ -349,7 +349,7 @@ entities:
             angle: 1.5707963267948966 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper3
+            id: SCMDecorN14DecorFloorPaper3
           decals:
             57: -14,73
             58: -13,74
@@ -361,7 +361,7 @@ entities:
             angle: 3.141592653589793 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper3
+            id: SCMDecorN14DecorFloorPaper3
           decals:
             63: -1,53
             64: 0,58
@@ -371,7 +371,7 @@ entities:
             angle: -1.5707963267948966 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper3
+            id: SCMDecorN14DecorFloorPaper3
           decals:
             67: -14,77
             68: -7,62
@@ -380,7 +380,7 @@ entities:
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorPaper3
+            id: SCMDecorN14DecorFloorPaper3
           decals:
             71: 0,42
             72: -7,70
@@ -391,7 +391,7 @@ entities:
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorTrashbags1
+            id: SCMDecorN14DecorFloorTrashbags1
           decals:
             77: -23,52
             78: -2,56
@@ -399,20 +399,20 @@ entities:
             angle: -1.5707963267948966 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorTrashbags2
+            id: SCMDecorN14DecorFloorTrashbags2
           decals:
             79: -23,77
         - node:
             angle: 3.141592653589793 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorTrashbags2
+            id: SCMDecorN14DecorFloorTrashbags2
           decals:
             80: -22,79
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorTrashbags2
+            id: SCMDecorN14DecorFloorTrashbags2
           decals:
             81: -18,56
             82: 3,38
@@ -421,13 +421,13 @@ entities:
             angle: 3.141592653589793 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorTrashbags3
+            id: SCMDecorN14DecorFloorTrashbags3
           decals:
             84: -19,77
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorTrashbags3
+            id: SCMDecorN14DecorFloorTrashbags3
           decals:
             85: -14,45
             86: -1,46
@@ -435,13 +435,13 @@ entities:
             angle: 3.141592653589793 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorTrashbags4
+            id: SCMDecorN14DecorFloorTrashbags4
           decals:
             87: -21,79
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorTrashbags4
+            id: SCMDecorN14DecorFloorTrashbags4
           decals:
             88: -25,57
             89: 0,30
@@ -449,13 +449,13 @@ entities:
             angle: 3.141592653589793 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorTrashbags5
+            id: SCMDecorN14DecorFloorTrashbags5
           decals:
             90: -26,79
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorTrashbags6
+            id: SCMDecorN14DecorFloorTrashbags6
           decals:
             91: 4,34
     - type: Roof
@@ -6768,7 +6768,7 @@ entities:
     - type: Transform
       pos: -6.5,64.5
       parent: 1
-- proto: LuaMCrocusMaintenanceWeapons
+- proto: SCMCrocusMaintenanceWeapons
   entities:
   - uid: 1135
     components:
@@ -13725,7 +13725,7 @@ entities:
       parent: 1
     - type: WarpPoint
       location: Jianghui Underground
-- proto: LuaMCrocusGunT1
+- proto: SCMCrocusGunT1
   entities:
   - uid: 42333
     components:
@@ -13747,7 +13747,7 @@ entities:
     - type: Transform
       pos: 1.5751472,38.556316
       parent: 1
-- proto: LuaMCrocusGunT2
+- proto: SCMCrocusGunT2
   entities:
   - uid: 42334
     components:

@@ -1,4 +1,4 @@
-using Content.Client._Funkystation.Explosion; // LuaM: RMC explosion visuals
+using Content.Client._Funkystation.Explosion; // SCM: RMC explosion visuals
 using Content.Client.Administration.Managers;
 using Content.Client.Changelog;
 using Content.Client.Chat.Managers;
@@ -76,7 +76,7 @@ namespace Content.Client.Entry
         [Dependency] private IReplayLoadManager _replayLoad = default!;
         [Dependency] private ILogManager _logManager = default!;
         [Dependency] private DebugMonitorManager _debugMonitorManager = default!;
-        [Dependency] private Content.Client._LuaM.Graphics.BluespaceAtlas _bluespaceAtlas = default!; // LuaM
+        [Dependency] private Content.Client._SCM.Graphics.BluespaceAtlas _bluespaceAtlas = default!; // SCM
         [Dependency] private TitleWindowManager _titleWindowManager = default!;
         [Dependency] private IEntitySystemManager _entitySystemManager = default!;
         [Dependency] private CompanyManager _companyManager = default!; // Mono
@@ -157,13 +157,13 @@ namespace Content.Client.Entry
         {
             base.Shutdown();
             _titleWindowManager.Shutdown();
-            _bluespaceAtlas.Dispose(); // LuaM
+            _bluespaceAtlas.Dispose(); // SCM
         }
 
         public override void PostInit()
         {
             base.PostInit();
-            _bluespaceAtlas.Upload(); // LuaM
+            _bluespaceAtlas.Upload(); // SCM
 
             _stylesheetManager.Initialize();
 
@@ -174,13 +174,13 @@ namespace Content.Client.Entry
 
             _overlayManager.AddOverlay(new SingularityOverlay());
             _overlayManager.AddOverlay(new RadiationPulseOverlay());
-            _overlayManager.AddOverlay(new ExplosionShockWaveOverlay()); // LuaM: RMC explosion visuals from forky-station #136
+            _overlayManager.AddOverlay(new ExplosionShockWaveOverlay()); // SCM: RMC explosion visuals from forky-station #136
             _overlayManager.AddOverlay(new EmpBlastOverlay()); // Frontier
             _chatManager.Initialize();
             _clientPreferencesManager.Initialize();
             _euiManager.Initialize();
             _voteManager.Initialize();
-            _userInterfaceManager.SetDefaultTheme("LuaMHudTheme"); // LuaM: SS14DefaultTheme > LuaMHudTheme
+            _userInterfaceManager.SetDefaultTheme("SCMHudTheme"); // SCM: SS14DefaultTheme > SCMHudTheme
             _userInterfaceManager.SetActiveTheme(_configManager.GetCVar(CVars.InterfaceTheme));
             _documentParsingManager.Initialize();
             _titleWindowManager.Initialize();

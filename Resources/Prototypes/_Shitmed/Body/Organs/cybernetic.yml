@@ -1,4 +1,4 @@
-#- type: entity # Commented by LuaM
+#- type: entity # Commented by SCM
 #  parent: OrganHumanEyes
 #  abstract: true
 #  id: BaseCyberneticEyes
@@ -10,7 +10,7 @@
 #  - type: PirateBountyItem # Mono
 #    id: Cybernetics
 
-#- type: entity # Commented by LuaM
+#- type: entity # Commented by SCM
 #  parent: BaseCyberneticEyes
 #  id: BasicCyberneticEyes
 #  name: cybernetic eyes
@@ -22,15 +22,15 @@
 #    - type: EyeProtection
 
 - type: entity
-  parent: BasicCyberneticEyes # LuaM: BaseCyberneticEyes > BasicCyberneticEyes
+  parent: BasicCyberneticEyes # SCM: BaseCyberneticEyes > BasicCyberneticEyes
   id: SecurityCyberneticEyes
   name: cybernetic security eyes
   description: A pair of cybernetic eyes that enhance your vision, featuring an integrated SecHUD.
   components:
-# LuaM-start:
+# SCM-start:
   - type: Sprite
     state: eyes-sechud
-# LuaM-end.
+# SCM-end.
   - type: Organ
     onAdd:
     - type: FlashImmunity
@@ -40,19 +40,19 @@
     - type: ShowCriminalRecordIcons
 
 - type: entity
-  parent: BasicCyberneticEyes # LuaM: BaseCyberneticEyes > BasicCyberneticEyes
+  parent: BasicCyberneticEyes # SCM: BaseCyberneticEyes > BasicCyberneticEyes
   id: MedicalCyberneticEyes
   name: cybernetic diagnostic eyes
   description: A pair of cybernetic eyes that enhance your vision, featuring an integrated MedHUD.
   components:
-# LuaM-start:
+# SCM-start:
   - type: Sprite
     state: eyes-medhud
-# LuaM-end.
+# SCM-end.
   - type: Organ
     onAdd:
-#    - type: FlashImmunity # Commented by LuaM
-#    - type: EyeProtection # Commented by LuaM
+#    - type: FlashImmunity # Commented by SCM
+#    - type: EyeProtection # Commented by SCM
     - type: ShowHealthBars
       damageContainers:
       - Biological
@@ -60,7 +60,7 @@
       damageContainers:
       - Biological
 
-# LuaM-start:
+# SCM-start:
 # It's a port of original GoobStation organs:
 - type: entity
   id: BaseCyberneticOrgan
@@ -68,14 +68,14 @@
   abstract: true
   components:
   - type: Cybernetics
-  - type: CyberwareHumanity # LuaM
+  - type: CyberwareHumanity # SCM
     cost: 1
   - type: Sprite
     sprite: _Shitmed/Mobs/Species/Misc/Cybernetics/organs.rsi
   - type: Tag
     tags:
     - Organ
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
 # Eyes
 
 - type: entity
@@ -84,12 +84,12 @@
   name: cybernetic eyes
   description: A pair of cybernetic eyes that enhance your vision, and protect you from eye damage.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusHeadImplants
-  # LuaM-end
+  # SCM-end
   - type: Cybernetics
   - type: Sprite
     sprite: _Shitmed/Mobs/Species/Misc/Cybernetics/organs.rsi
@@ -102,9 +102,9 @@
   - type: Tag
     tags:
     - Eyes
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
   - type: Eyes
-  - type: PirateBountyItem # LuaM
+  - type: PirateBountyItem # SCM
     id: Cybernetics
 
 - type: entity
@@ -134,12 +134,12 @@
   name: cybernetic heart
   description: A precision-tuned heart that slows down medicine absorption while hastening the absorption of poisons and narcotics resulting in weakened effects.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: heart-on
   - type: Heart
@@ -161,11 +161,11 @@
     tags:
     - Organ
     - Heart
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
   - type: Item
     size: Small
     heldPrefix: heart
-  - type: PirateBountyItem # LuaM
+  - type: PirateBountyItem # SCM
     id: PirateBountyCybernetics
 
 - type: entity
@@ -177,11 +177,11 @@
   - type: Sprite
     state: heart-u-on
   - type: Organ
-    # slotId: heart # LuaM
+    # slotId: heart # SCM
     onAdd:
     - type: StaminaModifier
       modifier: 1.7
-    - type: PressureImmunity # LuaM
+    - type: PressureImmunity # SCM
   - type: Metabolizer
     metabolizerTypes: [ Cybernetic ]
     groups:
@@ -191,7 +191,7 @@
       rateModifier: 2.8
     - id: Narcotic
       rateModifier: 1.6
-  - type: PirateBountyItem # LuaM
+  - type: PirateBountyItem # SCM
     id: PirateBountyCybernetics
 
 # Liver
@@ -202,12 +202,12 @@
   name: cybernetic liver
   description: A high-efficiency synthetic liver that neutralizes all negative effects of alcohol while preserving the buzz.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Liver
   - type: Organ
     slotId: liver
@@ -225,8 +225,8 @@
     tags:
     - Organ
     - Liver
-    - TrashBagWhitelist # LuaM
-  - type: PirateBountyItem # LuaM
+    - TrashBagWhitelist # SCM
+  - type: PirateBountyItem # SCM
     id: PirateBountyCybernetics
 
 # Lungs
@@ -237,12 +237,12 @@
   name: cybernetic lungs
   description: Advanced synthetic lungs that breathe oxygen and nitrogen, ignore CO2, and resist most other atmospheric hazards.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     layers:
       - state: lung-l
@@ -269,8 +269,8 @@
   - type: Tag
     tags:
     - Organ
-    - TrashBagWhitelist # LuaM
-  - type: PirateBountyItem # LuaM
+    - TrashBagWhitelist # SCM
+  - type: PirateBountyItem # SCM
     id: PirateBountyCybernetics
 
 - type: entity
@@ -284,9 +284,9 @@
       - state: lung-u-l
       - state: lung-u-r
   - type: Organ
-    # slotId: lungs # LuaM
+    # slotId: lungs # SCM
     onAdd:
-    - type: BreathingImmunity # LuaM
-  - type: PirateBountyItem # LuaM
+    - type: BreathingImmunity # SCM
+  - type: PirateBountyItem # SCM
     id: PirateBountyCybernetics
-# LuaM-end.
+# SCM-end.

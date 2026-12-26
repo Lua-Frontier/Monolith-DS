@@ -18,20 +18,20 @@ using Robust.Shared.Collections;
 using Robust.Shared.Prototypes;
 using Content.Shared.Stacks;
 using Content.Shared.Construction.Prototypes;
-using Content.Shared._LuaM.PartExchanger; // LuaM
+using Content.Shared._SCM.PartExchanger; // SCM
 
 namespace Content.Server._NF.Construction;
 
 public sealed partial class PartExchangerSystem : EntitySystem
 {
-    [Dependency] private SharedInteractionSystem _interaction = default!; // LuaM
+    [Dependency] private SharedInteractionSystem _interaction = default!; // SCM
     [Dependency] private ConstructionSystem _construction = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private StorageSystem _storage = default!;
-    [Dependency] private RpedPickupModeSystem _rpedPickupMode = default!; // LuaM
+    [Dependency] private RpedPickupModeSystem _rpedPickupMode = default!; // SCM
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private EntityManager _entity = default!;
 
@@ -197,9 +197,9 @@ public sealed partial class PartExchangerSystem : EntitySystem
             {
                 if (!partState.state.InContainer)
                 {
-                    _rpedPickupMode.IgnoreFilters = true; // LuaM: replaced parts always go back into the RPED
+                    _rpedPickupMode.IgnoreFilters = true; // SCM: replaced parts always go back into the RPED
                     _storage.Insert(storageUid, partState.part, out _, playSound: false);
-                    _rpedPickupMode.IgnoreFilters = false; // LuaM
+                    _rpedPickupMode.IgnoreFilters = false; // SCM
                 }
             }
         }
@@ -318,9 +318,9 @@ public sealed partial class PartExchangerSystem : EntitySystem
             {
                 if (!partState.state.InContainer)
                 {
-                    _rpedPickupMode.IgnoreFilters = true; // LuaM: replaced parts always go back into the RPED
-                    _storage.Insert(storageEnt, partState.part, out _, playSound: false); // LuaM
-                    _rpedPickupMode.IgnoreFilters = false; // LuaM
+                    _rpedPickupMode.IgnoreFilters = true; // SCM: replaced parts always go back into the RPED
+                    _storage.Insert(storageEnt, partState.part, out _, playSound: false); // SCM
+                    _rpedPickupMode.IgnoreFilters = false; // SCM
                 }
             }
         }
@@ -328,7 +328,7 @@ public sealed partial class PartExchangerSystem : EntitySystem
 
     private void OnAfterInteract(EntityUid uid, PartExchangerComponent component, AfterInteractEvent args)
     {
-        // LuaM-start
+        // SCM-start
         if (args.Target is not { } target)
             return;
 
@@ -337,11 +337,11 @@ public sealed partial class PartExchangerSystem : EntitySystem
             : !args.CanReach)
             return;
 
-        // LuaM-end
+        // SCM-end
         if (!HasComp<MachineComponent>(args.Target) && !HasComp<MachineFrameComponent>(args.Target))
             return;
 
-        if (!component.BypassPanel && // LuaM
+        if (!component.BypassPanel && // SCM
             !HasComp<DisableToolUseComponent>(args.Target) && TryComp<WiresPanelComponent>(args.Target, out var panel) && !panel.Open) // Mono: Check DisableToolUse
         {
             _popup.PopupEntity(Loc.GetString("construction-step-condition-wire-panel-open"),
@@ -357,7 +357,7 @@ public sealed partial class PartExchangerSystem : EntitySystem
 
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, args.User, component.ExchangeDuration, new ExchangerDoAfterEvent(), uid, target: args.Target, used: uid)
         {
-            DistanceThreshold = component.RemoteRange, // LuaM
+            DistanceThreshold = component.RemoteRange, // SCM
             BreakOnDamage = true,
             BreakOnMove = true
         });

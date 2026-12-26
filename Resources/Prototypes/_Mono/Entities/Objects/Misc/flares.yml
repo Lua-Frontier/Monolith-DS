@@ -158,7 +158,7 @@
     deleteOnSpawn: true
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-needs-flare-launcher # LuaM
+    - description: extend-desc-needs-flare-launcher # SCM
       color: "#4f94ad"
       requireDetailRange: true
 

@@ -285,12 +285,12 @@ public sealed partial class SurveillanceCameraSystem : SharedSurveillanceCameraS
         UpdateVisuals(camera, component);
     }
 
-    // LuaM-start
+    // SCM-start
     public bool IsActiveViewer(SurveillanceCameraComponent camera, EntityUid player)
     {
         return camera.Active && camera.ActiveViewers.Contains(player);
     }
-    // LuaM-end
+    // SCM-end
 
     public void AddActiveViewer(EntityUid camera, EntityUid player, EntityUid? monitor = null, SurveillanceCameraComponent? component = null, ActorComponent? actor = null)
     {

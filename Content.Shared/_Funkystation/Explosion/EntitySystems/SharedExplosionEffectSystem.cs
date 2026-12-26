@@ -7,7 +7,7 @@ namespace Content.Shared._Funkystation.Explosion.EntitySystems;
 
 /// <summary>
 /// RMC explosion visuals from forky-station #136: flash, shockwave, smoke, embers and flying shrapnel at the epicenter.
-/// LuaM: spawned by the explosion system for every explosion with the plain fire, ship shells included,
+/// SCM: spawned by the explosion system for every explosion with the plain fire, ship shells included,
 /// instead of per explosive through ExplosionEffectComponent. The forky prototypes never changed its defaults.
 /// </summary>
 public abstract partial class SharedExplosionEffectSystem : EntitySystem
@@ -19,7 +19,7 @@ public abstract partial class SharedExplosionEffectSystem : EntitySystem
     {
         "ExplosionEffectGrenade",
         "ExplosionEffectGrenadeShockWave",
-        // LuaM: ExplosionEffectGrenadeSmoke removed, the dark smoke cloud covered too much
+        // SCM: ExplosionEffectGrenadeSmoke removed, the dark smoke cloud covered too much
         "ExplosionEffectGrenadeEmbers",
         "ExplosionEffectGrenadeGlowingEmbers",
     };
@@ -30,33 +30,33 @@ public abstract partial class SharedExplosionEffectSystem : EntitySystem
     private const int MaxShrapnel = 9;
     private const float ShrapnelSpeed = 5f;
 
-    // LuaM-start
+    // SCM-start
     public const int MediumRadius = 5;
     public const int LargeRadius = 10;
 
     private static readonly EntProtoId[] MediumVisualEffects =
     {
-        "ExplosionEffectLuaMMedium",
-        "ExplosionEffectLuaMMediumShockWave",
-        "ExplosionEffectLuaMMediumEmbers",
-        "ExplosionEffectLuaMMediumGlowingEmbers",
+        "ExplosionEffectSCMMedium",
+        "ExplosionEffectSCMMediumShockWave",
+        "ExplosionEffectSCMMediumEmbers",
+        "ExplosionEffectSCMMediumGlowingEmbers",
     };
 
     private static readonly EntProtoId[] LargeVisualEffects =
     {
-        "ExplosionEffectLuaMLarge",
-        "ExplosionEffectLuaMLargeShockWave",
-        "ExplosionEffectLuaMLargeEmbers",
-        "ExplosionEffectLuaMLargeGlowingEmbers",
+        "ExplosionEffectSCMLarge",
+        "ExplosionEffectSCMLargeShockWave",
+        "ExplosionEffectSCMLargeEmbers",
+        "ExplosionEffectSCMLargeGlowingEmbers",
     };
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Spawns the explosion visuals at the given position.
     /// </summary>
-    public void SpawnEffects(MapCoordinates epicenter, int radius = 0) // LuaM: radius picks the effect tier
+    public void SpawnEffects(MapCoordinates epicenter, int radius = 0) // SCM: radius picks the effect tier
     {
-        // LuaM-start
+        // SCM-start
         var effects = radius >= LargeRadius ? LargeVisualEffects
             : radius >= MediumRadius ? MediumVisualEffects
             : VisualEffects;
@@ -77,6 +77,6 @@ public abstract partial class SharedExplosionEffectSystem : EntitySystem
                 _throwing.TryThrow(shrapnel, direction, ShrapnelSpeed * shrapnelScale / 10);
             }
         }
-        // LuaM-end
+        // SCM-end
     }
 }

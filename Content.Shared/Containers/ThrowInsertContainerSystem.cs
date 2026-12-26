@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Throwing;
+using Content.Shared._SCM.Throwing;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.Popups;
@@ -9,11 +9,11 @@ using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Shared.Containers;
 
-// LuaM: moved to Shared and predicted
+// SCM: moved to Shared and predicted
 public sealed partial class ThrowInsertContainerSystem : EntitySystem
 {
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
@@ -51,7 +51,7 @@ public sealed partial class ThrowInsertContainerSystem : EntitySystem
             GetNetEntity(ent).Id,
             (args.Component.ThrownTime ?? TimeSpan.Zero).GetHashCode());
 
-        if (SeededRandom.Prob(new System.Random(seed), ent.Comp.Probability)) // LuaM
+        if (SeededRandom.Prob(new System.Random(seed), ent.Comp.Probability)) // SCM
         {
             if (feedback)
             {

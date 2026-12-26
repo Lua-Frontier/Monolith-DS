@@ -78,10 +78,10 @@ public sealed partial class ShipShieldEmitterComponent : Component
     [ViewVariables]
     public float OverloadAccumulator = 0f;
 
-// LuaM-start:
+// SCM-start:
     [ViewVariables]
     public (EntityUid Grid, bool Online, int Percent, bool Overloaded)? LastConsoleState;
-// LuaM-end.
+// SCM-end.
 
     /// <summary>
     /// On power up, players for all on vessel, pitched down.

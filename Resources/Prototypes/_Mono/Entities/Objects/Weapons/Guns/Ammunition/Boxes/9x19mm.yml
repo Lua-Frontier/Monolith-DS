@@ -4,7 +4,7 @@
   id: BaseAmmoBox9x19mm
   name: ammunition box (9x19mm FMJ)
   components:
-  - type: AmmoBox # LuaM: ammo boxes can not be stashed in a safety deposit box
+  - type: AmmoBox # SCM: ammo boxes can not be stashed in a safety deposit box
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
@@ -42,14 +42,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge9x19mmFMJ
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-fmj
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   parent: BaseAmmoBox9x19mm
@@ -59,14 +59,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge9x19mmPractice
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-tr
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   parent: BaseAmmoBox9x19mm
@@ -76,14 +76,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge9x19mmIncendiary
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-inc
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: AmmoBox9x19mmUranium
@@ -93,14 +93,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge9x19mmUranium
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-u
-    # LuaM-end
+    # SCM-end
 
 # Upstream
 - type: entity
@@ -111,14 +111,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge9x19mmRubber
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-rb
-    # LuaM-end
+    # SCM-end
 
 # Frontier
 - type: entity
@@ -129,14 +129,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge9x19mmEmp
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-emp
-    # LuaM-end
+    # SCM-end
 
 # Mono AP syst
 #anti-flesh:
@@ -148,14 +148,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge9x19mmHP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-hp
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   parent: BaseAmmoBox9x19mm
@@ -165,14 +165,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge9x19mmRIP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-rip
-    # LuaM-end
+    # SCM-end
 
 #armor-piercing:
 
@@ -184,14 +184,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge9x19mmPlasteelAP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-ap
-    # LuaM-end
+    # SCM-end
 
 #big ammo boxes
 - type: entity
@@ -207,12 +207,12 @@
     capacity: 240 # 3x standard box
     proto: Cartridge9x19mmFMJ
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: big-9x19
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: big-fmj
-    # LuaM-end
+    # SCM-end
   - type: Appearance

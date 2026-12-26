@@ -7,16 +7,16 @@
 - type: tile
   parent: ChompFloorOutdoorsLavalandAsh
   id: WGFloorFervidusAshDust
-  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
-  edgeSprites: # LuaM
-    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_SouthEast.png
-    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_NorthEast.png
-    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_NorthWest.png
-    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_SouthWest.png
-    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_South.png
-    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_East.png
-    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_North.png
-    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_West.png
+  edgeSpritePriority: 0 # SCM: soft borders between planet ground tiles
+  edgeSprites: # SCM
+    SouthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_SouthEast.png
+    NorthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_NorthEast.png
+    NorthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_NorthWest.png
+    SouthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_SouthWest.png
+    South: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_South.png
+    East: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_East.png
+    North: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_North.png
+    West: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_West.png
   isSubfloor: true
   deconstructTools: []
   indestructible: true
@@ -26,7 +26,7 @@
 - type: tile
   parent: ChompFloorOutdoorsLavalandAshrock
   id: WGFloorFervidusAshRock
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   isSubfloor: true
   deconstructTools: []
   indestructible: true
@@ -36,16 +36,16 @@
 - type: tile
   parent: NovaFloorGrassLavaland
   id: WGFloorFervidusAshDirt
-  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
-  edgeSprites: # LuaM
-    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_SouthEast.png
-    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_NorthEast.png
-    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_NorthWest.png
-    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_SouthWest.png
-    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_South.png
-    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_East.png
-    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_North.png
-    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_West.png
+  edgeSpritePriority: 0 # SCM: soft borders between planet ground tiles
+  edgeSprites: # SCM
+    SouthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_SouthEast.png
+    NorthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_NorthEast.png
+    NorthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_NorthWest.png
+    SouthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_SouthWest.png
+    South: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_South.png
+    East: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_East.png
+    North: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_North.png
+    West: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nova_grass_lavaland_West.png
   isSubfloor: true
   deconstructTools: []
   indestructible: true
@@ -55,7 +55,7 @@
 - type: tile
   parent: BayFloorWaterShallowTar
   id: WGFloorFervidusTarPool
-  edgeSpritePriority: -1 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -1 # SCM: soft borders between planet ground tiles
   isSubfloor: true
   deconstructTools: []
   indestructible: true
@@ -65,7 +65,7 @@
 - type: tile
   parent: BayFloorWaterShallowChlorineLiquid
   id: WGFloorFervidusSulfurPool
-  edgeSpritePriority: -1 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -1 # SCM: soft borders between planet ground tiles
   isSubfloor: true
   deconstructTools: []
   indestructible: true
@@ -97,57 +97,57 @@
     noise: { seed: 55, noiseType: OpenSimplex2, frequency: 0.05 }
   # Ashfield wildlife: laser raptors and ash golems.
   # Ash grass in stands on the scrub.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorFervidusAshDirt]
-    decals: [LuaMFloraShiptestFloraGrassBrown]
+    decals: [SCMFloraShiptestFloraGrassBrown]
     threshold: 0.3
     noise: { seed: 101, noiseType: OpenSimplex2, frequency: 3 }
   # Ash grass in stands on the scrub.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorFervidusAshDirt]
-    decals: [LuaMFloraCMGrassTallgrassDesert]
+    decals: [SCMFloraCMGrassTallgrassDesert]
     threshold: 0.38
     noise: { seed: 102, noiseType: OpenSimplex2, frequency: 3 }
   # Dead scrub.
   # Dead scrub.
   # Dead scrub.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorFervidusAshDust, WGFloorFervidusAshDirt]
-    decals: [LuaMFloraGoonShrubDead]
+    decals: [SCMFloraGoonShrubDead]
     threshold: 0.96
     noise: { seed: 105, noiseType: OpenSimplex2, frequency: 3 }
   # Ash cacti.
   # Ash shrooms.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorFervidusAshDust, WGFloorFervidusAshDirt, WGFloorFervidusAshRock]
-    decals: [LuaMFloraNovaAshCapShroomColored]
+    decals: [SCMFloraNovaAshCapShroomColored]
     threshold: 0.96
     noise: { seed: 107, noiseType: OpenSimplex2, frequency: 3 }
   # Ash shrooms.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorFervidusAshDust, WGFloorFervidusAshDirt, WGFloorFervidusAshRock]
-    decals: [LuaMFloraNovaAshLeafShroomColored]
+    decals: [SCMFloraNovaAshLeafShroomColored]
     threshold: 0.96
     noise: { seed: 108, noiseType: OpenSimplex2, frequency: 3 }
   # Ash shrooms.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorFervidusAshDust, WGFloorFervidusAshDirt, WGFloorFervidusAshRock]
-    decals: [LuaMFloraNovaAshTallShroomColored]
+    decals: [SCMFloraNovaAshTallShroomColored]
     threshold: 0.96
     noise: { seed: 109, noiseType: OpenSimplex2, frequency: 3 }
   # Ash shrooms.
   # Ash shrooms.
   # Ash flowers.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorFervidusAshDust, WGFloorFervidusAshDirt]
-    decals: [LuaMFloraTgFloraAshPlasmaFlower]
+    decals: [SCMFloraTgFloraAshPlasmaFlower]
     threshold: 0.95
     noise: { seed: 112, noiseType: OpenSimplex2, frequency: 4 }
   # Ash flowers.
   # Ash flowers.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorFervidusAshDust, WGFloorFervidusAshDirt]
-    decals: [LuaMFloraTgFloraAshPodsneyzka]
+    decals: [SCMFloraTgFloraAshPodsneyzka]
     threshold: 0.95
     noise: { seed: 114, noiseType: OpenSimplex2, frequency: 4 }
   # Ash flowers.

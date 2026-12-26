@@ -26,7 +26,7 @@ public sealed partial class WGPlanetWeatherSystem
             TimeSpan.FromSeconds(duration.TotalSeconds * profile.InitialHour / 24);
         var original = cycle.OriginalColor == Color.Transparent ? light.AmbientLightColor : cycle.OriginalColor;
         if (lowerMap is { } lower && TryComp<LightCycleComponent>(lower, out var lowerCycle)
-            && lowerCycle.OriginalColor != Color.Transparent) // LuaM
+            && lowerCycle.OriginalColor != Color.Transparent) // SCM
             original = lowerCycle.OriginalColor;
         if (cycle.Duration != duration || cycle.InitialOffset || !cycle.Enabled ||
             cycle.OriginalColor != original || cycle.MinLightLevel != 0.12f)

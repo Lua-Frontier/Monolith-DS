@@ -8,7 +8,7 @@ using Content.Shared.Verbs;
 using Content.Shared.Whitelist;
 using Robust.Shared.GameStates;
 using Robust.Shared.Network;
-using Robust.Shared.Prototypes; // LuaM
+using Robust.Shared.Prototypes; // SCM
 
 namespace Content.Shared.Labels.EntitySystems;
 

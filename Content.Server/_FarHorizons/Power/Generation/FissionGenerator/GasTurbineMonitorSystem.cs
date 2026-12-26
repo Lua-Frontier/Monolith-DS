@@ -19,7 +19,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transformSystem = default!;
     [Dependency] private DeviceLinkSystem _signal = default!;
     [Dependency] private UserInterfaceSystem _uiSystem = null!;
-    [Dependency] private PopupSystem _popup = default!; // LuaM
+    [Dependency] private PopupSystem _popup = default!; // SCM
 
     private readonly float _threshold = 0.5f;
     private float _accumulator = 0f;
@@ -37,10 +37,10 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         SubscribeLocalEvent<GasTurbineMonitorComponent, TurbineChangeStatorLoadMessage>(OnTurbineStatorLoadChanged);
 
         SubscribeLocalEvent<GasTurbineMonitorComponent, AnchorStateChangedEvent>(OnAnchorChanged);
-        SubscribeLocalEvent<GasTurbineMonitorComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt); // LuaM
+        SubscribeLocalEvent<GasTurbineMonitorComponent, ActivatableUIOpenAttemptEvent>(OnOpenAttempt); // SCM
     }
 
-    // LuaM start
+    // SCM start
     private void OnOpenAttempt(EntityUid uid, GasTurbineMonitorComponent comp, ActivatableUIOpenAttemptEvent args)
     {
         if (args.Cancelled || Exists(GetEntity(comp.turbine)))
@@ -49,7 +49,7 @@ public sealed partial class GasTurbineMonitorSystem : EntitySystem
         args.Cancel();
         _popup.PopupEntity(Loc.GetString("gas-turbine-monitor-not-linked"), uid, args.User);
     }
-    // LuaM end
+    // SCM end
 
     private void OnMapInit(EntityUid uid, GasTurbineMonitorComponent comp, ref MapInitEvent args)
     {

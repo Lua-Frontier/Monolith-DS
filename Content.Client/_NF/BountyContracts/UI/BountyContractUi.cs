@@ -13,7 +13,7 @@ public sealed partial class BountyContractUi : UIFragment
 {
     private BountyContractUiFragment? _fragment;
     private BoundUserInterface? _userInterface;
-    private ProtoId<BountyContractCollectionPrototype>? _lastCollection; // LuaM
+    private ProtoId<BountyContractCollectionPrototype>? _lastCollection; // SCM
     private BoundUserInterfaceState? _lastState = null;
 
     public override Control GetUIFragmentRoot()
@@ -26,7 +26,7 @@ public sealed partial class BountyContractUi : UIFragment
         _fragment = new BountyContractUiFragment();
         _userInterface = userInterface;
         _lastState = null;
-        _lastCollection = null; // LuaM
+        _lastCollection = null; // SCM
     }
 
 
@@ -49,7 +49,7 @@ public sealed partial class BountyContractUi : UIFragment
 
     private void ShowCreateState(BountyContractCreateUiState state)
     {
-        _lastCollection = state.Collection; // LuaM
+        _lastCollection = state.Collection; // SCM
 
         // If the previous state is already a create state, do not destroy our old state.
         if (_lastState is BountyContractCreateUiState)
@@ -116,22 +116,22 @@ public sealed partial class BountyContractUi : UIFragment
 
     private void OnRefreshListPressed()
     {
-        SendCommand(BountyContractCommand.RefreshList); // LuaM
+        SendCommand(BountyContractCommand.RefreshList); // SCM
     }
 
     private void OnOpenCreateUiPressed()
     {
-        SendCommand(BountyContractCommand.OpenCreateUi); // LuaM
+        SendCommand(BountyContractCommand.OpenCreateUi); // SCM
     }
 
     private void OnCancelCreatePressed()
     {
-        SendCommand(BountyContractCommand.CloseCreateUi); // LuaM
+        SendCommand(BountyContractCommand.CloseCreateUi); // SCM
     }
 
     private void OnToggleNotificationPressed()
     {
-        SendCommand(BountyContractCommand.ToggleNotifications); // LuaM
+        SendCommand(BountyContractCommand.ToggleNotifications); // SCM
     }
 
     private void OnTryCreatePressed(BountyContractRequest contract)
@@ -145,13 +145,13 @@ public sealed partial class BountyContractUi : UIFragment
         return new BountyContractCommandMessageEvent(command, collection);
     }
 
-    // LuaM-start
+    // SCM-start
     private void SendCommand(BountyContractCommand command)
     {
         if (_lastCollection is { } collection)
             SendMessage(MakeCommand(command, collection));
     }
-    // LuaM-end
+    // SCM-end
 
     private void SendMessage(CartridgeMessageEvent msg)
     {

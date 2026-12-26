@@ -1,0 +1,16 @@
+- type: accent
+  id: scmArcan
+  wordReplacements:
+    scm-accent-arcan-words-1: scm-accent-arcan-words-replace-1
+    scm-accent-arcan-words-1-2: scm-accent-arcan-words-replace-1
+    scm-accent-arcan-words-2: scm-accent-arcan-words-replace-2
+    scm-accent-arcan-words-3: scm-accent-arcan-words-replace-3
+    scm-accent-arcan-words-3-2: scm-accent-arcan-words-replace-3
+    scm-accent-arcan-words-3-3: scm-accent-arcan-words-replace-3
+    scm-accent-arcan-words-4: scm-accent-arcan-words-replace-4
+    scm-accent-arcan-words-5: scm-accent-arcan-words-replace-5
+    scm-accent-arcan-words-6: scm-accent-arcan-words-replace-6
+    scm-accent-arcan-words-7: scm-accent-arcan-words-replace-7
+    scm-accent-arcan-words-8: scm-accent-arcan-words-replace-8
+    scm-accent-arcan-words-9: scm-accent-arcan-words-replace-9
+    scm-accent-arcan-words-9-2: scm-accent-arcan-words-replace-9

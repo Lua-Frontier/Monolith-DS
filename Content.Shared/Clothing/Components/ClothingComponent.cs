@@ -50,12 +50,12 @@ public sealed partial class ClothingComponent : Component
     [DataField("unequipSound")]
     public SoundSpecifier? UnequipSound;
 
-    [Access(typeof(ClothingSystem), Other = AccessPermissions.Read)] // LuaM: appearance-only portrait prefix.
+    [Access(typeof(ClothingSystem), Other = AccessPermissions.Read)] // SCM: appearance-only portrait prefix.
     [ViewVariables(VVAccess.ReadWrite)]
     [DataField("equippedPrefix")]
     public string? EquippedPrefix;
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Sprite layer of another slot to draw this clothing at, e.g. a cloak under the backpack.
     /// </summary>
@@ -67,7 +67,7 @@ public sealed partial class ClothingComponent : Component
     /// </summary>
     [DataField]
     public bool CoversShoes;
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Allows the equipped state to be directly overwritten.

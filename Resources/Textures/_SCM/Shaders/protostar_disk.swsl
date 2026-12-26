@@ -1,0 +1,256 @@
+// SCM - This file is licensed under AGPLv3.
+// Copyright (c) 2026 SCM Contributors. See AGPLv3.txt.
+// Included after the asteroid belt's palette and geometry uniforms.
+#include "/Textures/_SCM/Shaders/proteus_palette.swsl"
+uniform highp float protostarGlowStrength;
+uniform highp float protostarFlowSpeed;
+uniform highp float starRadius;
+uniform highp float protostarCoreScale;
+
+highp float protostarCoreVisibility(highp vec2 p) {
+    highp float projectedRadius = length(vec2(p.x, p.y * axialScale));
+    highp float coreRadius = max(starRadius * protostarCoreScale, 0.001);
+    // Blend over the physical limb even when the disk is viewed up close.
+    highp float limb = coreRadius * 0.96;
+    highp float feather = max(viewportSize.y * SCREEN_PIXEL_SIZE.y, coreRadius * 0.19);
+    return smoothstep(limb - feather, limb + feather, projectedRadius);
+}
+
+highp vec4 protostarOver(highp vec4 back, highp vec4 front) {
+    highp float alpha = front.a + back.a * (1.0 - front.a);
+    if (alpha <= 0.001) {
+        return vec4(0.0);
+    }
+    return vec4((front.rgb * front.a + back.rgb * back.a * (1.0 - front.a)) / alpha, alpha);
+}
+
+// The dust lane starts beyond the gas streams, outside the central cavity.
+highp float proteusDustLane(highp float orbit) {
+    return smoothstep(0.36, 0.44, orbit / max(asteroidBeltRadialSize.y, 0.001));
+}
+
+// The orbit is inclined, but individual stones keep their volume.
+// Project the cell centre and its local coordinates into the same view as the star.
+highp vec2 proteusProject(highp vec2 p, highp vec2 axis) {
+    return vec2(dot(p, axis), dot(p, vec2(-axis.y, axis.x)) * axialScale);
+}
+
+highp vec4 proteusRock(highp vec2 cellId, highp vec2 cellUV, highp vec2 seed,
+    highp float turn, highp float scale, highp float density, highp float frequency) {
+    highp vec2 centre = cellId + 0.5 + seed * 0.26;
+    highp float orbit = length(centre) / scale;
+    highp float t = (orbit - asteroidBeltRadialSize.x) / max(asteroidBeltRadialSize.y - asteroidBeltRadialSize.x, 0.001);
+    // Select whole stones by orbit. Dust passing over a stone cannot cut it in half.
+    highp float band = smoothstep(-0.45, 0.32, sin(t * frequency * 3.14159265));
+    highp float edge = proteusDustLane(orbit) * smoothstep(0.0, 0.12, 1.0 - t);
+    if (seed.x + 0.5 >= density * edge * (0.12 + 0.88 * band)) {
+        return vec4(0.0);
+    }
+    highp vec2 axis = vec2(cos(turn), sin(turn));
+    highp vec2 local = proteusProject(cellUV - seed * 0.26, axis);
+    highp float size = min(boulderMaxRadius * 0.1, axialScale * 0.28) * (0.44 + 1.12 * abs(seed.y));
+    highp float pixel = max(viewportSize.y * SCREEN_PIXEL_SIZE.y * scale, 0.00001);
+    if (length(local) > size * 1.26 + pixel || size < pixel * 0.32) {
+        return vec4(0.0);
+    }
+
+    highp float spin = seed.y * 17.0 + turn * (1.3 + seed.y * 6.0);
+    highp vec2 a = vec2(cos(spin), sin(spin));
+    highp vec2 b = vec2(-a.y, a.x);
+    highp float shape = 0.80 + 0.30 * seed.y;
+    highp vec2 q = vec2(dot(local, a), dot(local, b) / shape) / size;
+    highp float aa = pixel / size;
+    highp vec2 uv = q + seed * 83.0;
+    highp float coarse = noise(uv * 1.32);
+    highp float chip = noise(uv * 3.8);
+    highp float surface = 1.0 + 0.19 * coarse + 0.092 * chip;
+    highp float cut = max(q.x + q.y * seed.y - 0.85, -q.y + q.x * 0.38 - 0.98 - seed.y * 0.24);
+    highp float sd = max(length(q) - surface, cut + chip * 0.061);
+    highp float alpha = (1.0 - smoothstep(-0.58 * aa, 0.58 * aa, sd)) * smoothstep(0.32, 1.12, size / pixel);
+    if (alpha <= 0.0) {
+        return vec4(0.0);
+    }
+
+    // Round base normal, broken facets and granular mineral inclusions.
+    highp float z = sqrt(max(0.0, surface * surface - dot(q, q)));
+    highp float grain = noise(uv * 9.0) * (1.0 - smoothstep(0.05, 0.22, aa));
+    highp vec2 facets = vec2(coarse + chip, noise(uv.yx * 2.4) - chip * 0.46);
+    highp vec3 normal = normalize(vec3(vec2(q.x, q.y / shape) + 0.33 * facets, z + grain * 0.21));
+    highp vec2 toward = normalize(-proteusProject(centre, axis));
+    highp vec3 light = normalize(vec3(dot(toward, a), dot(toward, b), 0.12 + toward.y * 0.37));
+    highp float lit = max(dot(normal, light), 0.0);
+    highp float albedo = clamp(0.76 + 0.31 * chip + 0.28 * grain + 0.15 * coarse, 0.32, 1.18);
+    highp float flux = 1.0 - 0.56 * smoothstep(19.0, 96.0, orbit);
+    highp vec3 ambient = proteusLinear(color3) * (0.30 + 0.58 * z);
+    highp vec3 sun = mix(starColor, vec3(1.0, 0.83, 0.66), 0.28 + lit * 0.41);
+    highp vec3 rock = ambient + proteusLinear(sun) * flux * lit * (0.39 + 0.61 * lit);
+    return vec4(rock * albedo, alpha);
+}
+
+// The cloud and disk share turbulence, detail and fibers at different speeds.
+highp vec3 proteusGasNoise(highp float radial, highp float orbit, highp float drift,
+    highp float footprint, highp float bandDetail, highp float fine) {
+    highp vec2 flow = vec2(cos(orbit), sin(orbit));
+    highp vec2 veil = vec2(cos(drift), sin(drift));
+    highp float turbulence = noise(veil * 1.65 + vec2(radial * 16.0, radial * 3.2));
+    highp float detail = noise(flow * 2.8 + vec2(radial * 36.0, radial * 8.0) + turbulence * 0.30);
+    detail *= bandDetail;
+    highp float fibers = 0.0;
+    if (fine > 0.0) {
+        highp vec2 uv = veil * 5.3 + vec2(radial * 98.0, radial * 16.0);
+        fibers = noise(uv + detail * 0.42) * fine;
+        highp float closeDetail = 1.0 - smoothstep(0.0008, 0.0029, footprint);
+        if (closeDetail > 0.0) {
+            highp vec2 threads = flow * 12.5 + vec2(radial * 277.0, radial * 35.0);
+            fibers += noise(threads + fibers * 0.82) * closeDetail * 0.84;
+        }
+    }
+    return vec3(turbulence, detail, fibers);
+}
+
+highp vec4 renderProtostarDisk(highp vec2 p) {
+    highp float r = length(p);
+    highp float outer = max(asteroidBeltRadialSize.y, 0.001);
+    if (r > outer * 1.35) {
+        return vec4(0.0);
+    }
+
+    highp float radial = r / outer;
+    highp float angle = atan(p.y, p.x);
+    highp float clock = TIME * protostarFlowSpeed;
+    // Anchor the main flow to the streams. Different angular speeds at two
+    // fixed scales keep the disk moving without winding it tighter with TIME.
+    highp float turn = clock / pow(0.52, 0.45);
+    highp float orbit = angle - turn;
+    highp float footprint = viewportSize.y * SCREEN_PIXEL_SIZE.y / outer *
+        length(vec2(p.x, p.y / max(axialScale, 0.05))) / max(r, 0.001);
+    highp float bandDetail = 1.0 - smoothstep(0.0075, 0.019, footprint);
+    highp float fine = 1.0 - smoothstep(0.003, 0.008, footprint);
+    highp float innerFade = smoothstep(0.19, 0.31, radial);
+    highp float driftTurn = clock * 0.84;
+    highp vec3 diskNoise = vec3(0.0);
+    if (innerFade > 0.0) {
+        diskNoise = proteusGasNoise(radial, orbit, angle - driftTurn, footprint, bandDetail, fine);
+    }
+    highp float turbulence = diskNoise.x;
+    highp float detail = diskNoise.y;
+    highp float fibers = diskNoise.z;
+    highp float filaments = clamp(0.46 + 0.45 * detail + 0.52 * fibers, 0.0, 1.0);
+
+    // Soft brown envelope under a brighter, uneven middle band.
+    highp float ringOffset = (radial - 0.52 - turbulence * 0.008) / 0.16;
+    highp float ring = exp(-ringOffset * ringOffset);
+    highp float haloOffset = (radial - 0.55) / 0.34;
+    highp float halo = exp(-haloOffset * haloOffset);
+    highp float clouds = clamp(0.62 + turbulence * 0.21 + detail * 0.18 + fibers * 0.125, 0.28, 1.0);
+    highp float outerFade = 1.0 - smoothstep(0.95, 1.35, radial);
+    ring *= innerFade * outerFade * clouds;
+    halo *= innerFade * outerFade * clouds;
+
+    highp float bandOffset = (radial - 0.52) / 0.065;
+    highp float brightBand = exp(-bandOffset * bandOffset) * (0.60 + filaments * 0.42);
+    highp float planeOffset = p.y / (outer * 0.045);
+    highp float midplane = exp(-planeOffset * planeOffset) * ring;
+
+    // Two streams share the disk's angular speed at the bright band.
+    // Bend along the ring at the outer end, with a much narrower waist in the cavity.
+    highp float reach = clamp((radial - 0.08) / 0.46, 0.0, 1.0);
+    highp float join = smoothstep(0.30, 0.54, radial);
+    highp float coreRadius = max(starRadius * protostarCoreScale, 0.001);
+    highp float projected = length(vec2(p.x, p.y * axialScale));
+    highp float surfaceRadius = projected / coreRadius;
+    highp float foot = 1.0 - smoothstep(0.96, 1.90, surfaceRadius);
+    highp float landing = 1.0 - smoothstep(0.96, 1.46, surfaceRadius);
+    highp float travel = radial * 26.0 + TIME * 0.82;
+    highp float bend = 0.23 * reach + 0.68 * join * join;
+    highp float phase = orbit + (bend + 0.038 * sin(travel)) * (1.0 - foot);
+    // Shared moving coordinates keep the strands coherent over long rounds.
+    highp vec2 current = vec2(cos(phase), sin(phase));
+    highp float curl = noise(current * 1.7 + vec2(travel * 0.34, radial * 11.0));
+    // Undo foreshortening across each stream at its foot. Its apparent
+    // width at the limb stays proportional to the star throughout an orbit.
+    highp float across = max(axialScale, 0.05) * r / max(projected, 0.001);
+    highp float footWidth = 0.135 * coreRadius / (outer * max(across, 0.05));
+    highp float width = mix(0.0042 + 0.029 * join * join, footWidth, foot);
+    highp float crossFlow = radial * sin(phase + curl * 0.042 * (1.0 - foot)) / width;
+    highp float branch = crossFlow + (1.55 * sin(travel * 0.74 + curl) + 0.65 * curl) * (1.0 - foot);
+    // Sweep the strands apart along the limb, with the same handedness at both poles.
+    highp float sweep = current.x * landing * (0.55 + 0.25 * curl);
+    crossFlow += sweep;
+    branch -= sweep * 1.22;
+    highp float spine = exp(-crossFlow * crossFlow);
+    highp float strand = exp(-branch * branch * 3.2);
+    highp float sheath = exp(-crossFlow * crossFlow * 0.085);
+    highp float knot = 0.5 + 0.5 * sin(travel + curl * 2.4);
+    highp float stream = spine * (0.62 + 0.20 * knot) + strand * 0.37 + sheath * 0.23;
+    // Let the photosphere show through the widening impact patch.
+    highp float impact = 0.0;
+    if (landing > 0.0) {
+        impact = exp(-branch * branch * 0.17);
+        stream = mix(stream, spine * 0.38 + strand * 0.25 + sheath * 0.22 + impact * (0.18 + 0.09 * knot), landing);
+    }
+    // Carry the light into the gas itself, letting its existing filaments show through.
+    highp float contact = sheath * join * (1.0 - smoothstep(0.47, 0.62, radial));
+    ring += contact * (0.42 + 0.26 * filaments);
+    brightBand += contact * (0.53 + 0.23 * detail);
+    stream *= 1.0 - smoothstep(0.36, 0.54, radial);
+
+    highp float facing = 0.78 + 0.22 * sin(angle);
+    highp vec3 cloudColor = proteusLinear(color1 * (0.85 + clouds * 0.35));
+    highp vec4 dust = vec4(cloudColor, clamp(halo * 0.65 * protostarGlowStrength, 0.0, 0.8));
+    highp float heat = clamp((ring + brightBand * 0.5 + midplane * 0.25) * facing, 0.0, 1.0);
+    highp vec3 band = mix(vec3(165.0, 87.0, 56.0), vec3(244.0, 212.0, 187.0), heat);
+    highp float alpha = (ring * (0.6 + filaments * 0.4) + brightBand * 0.35) * protostarGlowStrength;
+    highp vec4 disk = protostarOver(dust, vec4(proteusLinear(band / 255.0), clamp(alpha, 0.0, 0.95)));
+
+    // The compact cloud thins into the plane of the disk across its inner fade.
+    if (radial < 0.37 && surfaceRadius > 0.96) {
+        highp float distanceInDisk = r / coreRadius;
+        highp float extent = mix(surfaceRadius, distanceInDisk, 0.68);
+        highp float nearStar = 1.0 - smoothstep(1.08, 2.92, extent);
+        highp float skirt = 1.0 - smoothstep(0.15, 0.37, radial);
+        highp float envelope = mix(nearStar, skirt, 0.54) * smoothstep(0.96, 1.14, surfaceRadius);
+
+        // Blend the two patterns only where they overlap. Interpolating angular
+        // speeds instead would wind the transition tighter over a long round.
+        highp float diskDensity = mix(clouds, filaments, 0.35);
+        highp float density = diskDensity;
+        highp vec3 vapor = mix(color1 * 255.0, band, diskDensity);
+        if (innerFade < 1.0) {
+            highp float cloudOrbit = angle - turn * 0.5;
+            highp vec3 cloudNoise = proteusGasNoise(radial, cloudOrbit, angle - driftTurn * 0.5, footprint, bandDetail, fine);
+            // Bend the rotating flow by radius only, so the spiral keeps its pitch over time.
+            highp float twist = 1.65;
+            highp float spiral = cloudOrbit + twist * log(max(radial, 0.04) / 0.31);
+            highp vec2 axis = vec2(cos(spiral), sin(spiral));
+            highp vec2 driftUV = axis * (distanceInDisk * 1.35) + cloudNoise.xy * 0.21;
+            highp float billow = noise(driftUV);
+
+            // Follow the same bend when sampling the sunward face of each cloud.
+            highp vec2 inward = (axis + twist * vec2(-axis.y, axis.x)) * 0.10;
+            highp float relief = (billow - noise(driftUV - inward)) * bandDetail;
+            density = smoothstep(-0.67, 0.71, billow + 0.38 * cloudNoise.x + 0.24 * cloudNoise.y);
+            if (fine > 0.0) {
+                highp float wisps = noise(driftUV * 3.45 + vec2(billow, cloudNoise.x) * 0.32) * fine;
+                highp float textureLight = 0.24 * wisps + 0.20 * cloudNoise.z;
+                density = clamp(density + textureLight, 0.0, 1.0);
+                relief += textureLight * 0.72;
+            }
+            highp float warmth = clamp(0.42 * envelope + 0.32 * density + 0.39 * sheath + 0.26 * relief, 0.0, 1.0);
+            highp vec3 cloudTint = mix(vec3(91.0, 34.0, 21.0), vec3(217.0, 94.0, 33.0), warmth);
+            density = mix(density, diskDensity, innerFade);
+            vapor = mix(cloudTint, vapor, innerFade);
+        }
+        highp float mist = envelope * (0.064 + 0.21 * density) * protostarGlowStrength;
+        disk = protostarOver(vec4(proteusLinear(vapor / 255.0), clamp(mist, 0.0, 1.0)), disk);
+    }
+
+    highp float hot = clamp(spine * 0.58 + strand * 0.24 + foot * 0.45 + join * 0.35, 0.0, 1.0);
+    highp vec3 gasLight = mix(vec3(167.0, 75.0, 49.0), vec3(255.0, 200.0, 150.0), hot);
+    highp vec3 anchor = mix(vec3(222.0, 102.0, 32.0), vec3(255.0, 184.0, 83.0), spine);
+    highp float ignition = clamp(spine * 0.69 + strand * 0.58 + impact * (0.16 + 0.15 * knot), 0.0, 1.0);
+    anchor = mix(anchor, vec3(255.0, 215.0, 116.0), ignition * landing);
+    gasLight = mix(gasLight, anchor, foot);
+    gasLight = mix(gasLight, band, join);
+    return protostarOver(disk, vec4(proteusLinear(gasLight / 255.0), clamp(stream * protostarGlowStrength, 0.0, 0.98)));
+}

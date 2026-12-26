@@ -4,7 +4,7 @@
 - type: technology
   id: BountyHunting
   name: research-technology-bounty-hunting
-  entityIcon: Bola # LuaM: ClothingOuterCoatBHTrench > Bola
+  entityIcon: Bola # SCM: ClothingOuterCoatBHTrench > Bola
   discipline: Arsenal
   tier: 1
   cost: 10000
@@ -12,8 +12,8 @@
   - Stunbaton
   - BolaNF
   - Handcuffs
-#  - ClothingOuterArmorBulletproofNF # Commented by LuaM
-#  - ClothingOuterCoatBHTrench # Commented by LuaM
+#  - ClothingOuterArmorBulletproofNF # Commented by SCM
+#  - ClothingOuterCoatBHTrench # Commented by SCM
   - PinpointerUniversalNF
   - ClothingEyesHudBountyHunter
   # - WeaponShotgunKammererNF # _Mono: Moved to merc weapon research
@@ -22,26 +22,26 @@
   - KatanaNF
   - KukriKnifeNF
   - MacheteNF
-#  - ClothingEyesPunkInfoShades # Commented by LuaM
-#  - ClothingOuterArmorPunkRandomized # Commented by LuaM
-#  - ClothingOuterArmorPunkRed # Commented by LuaM
-#  - ClothingOuterArmorPunkGreen # Commented by LuaM
-#  - ClothingOuterArmorPunkOrange # Commented by LuaM
-#  - ClothingOuterArmorElitePunkRandomized # Commented by LuaM
-#  - ClothingBeltPunkRandomized # Commented by LuaM
-#  - ClothingShoesBootsPunkRandomized # Commented by LuaM
-#  - ClothingEyesPunkGoggles # Commented by LuaM
-#  - ClothingEyesPunkInfoShades # Commented by LuaM
-#  - ClothingMaskPunkHalf # Commented by LuaM
-#  - ClothingUniformRandomPunkTanktop # Commented by LuaM
-#  - ClothingUniformRandomPunkTanktopShorts # Commented by LuaM
-#  - ClothingUniformRandomPunkCroptop # Commented by LuaM
-#  - ClothingUniformRandomPunkCroptopShorts # Commented by LuaM
-#  - ClothingOuterCoatLettermanRandomized # Commented by LuaM
-#  - ClothingOuterCoatBomberRandomized # Commented by LuaM
+#  - ClothingEyesPunkInfoShades # Commented by SCM
+#  - ClothingOuterArmorPunkRandomized # Commented by SCM
+#  - ClothingOuterArmorPunkRed # Commented by SCM
+#  - ClothingOuterArmorPunkGreen # Commented by SCM
+#  - ClothingOuterArmorPunkOrange # Commented by SCM
+#  - ClothingOuterArmorElitePunkRandomized # Commented by SCM
+#  - ClothingBeltPunkRandomized # Commented by SCM
+#  - ClothingShoesBootsPunkRandomized # Commented by SCM
+#  - ClothingEyesPunkGoggles # Commented by SCM
+#  - ClothingEyesPunkInfoShades # Commented by SCM
+#  - ClothingMaskPunkHalf # Commented by SCM
+#  - ClothingUniformRandomPunkTanktop # Commented by SCM
+#  - ClothingUniformRandomPunkTanktopShorts # Commented by SCM
+#  - ClothingUniformRandomPunkCroptop # Commented by SCM
+#  - ClothingUniformRandomPunkCroptopShorts # Commented by SCM
+#  - ClothingOuterCoatLettermanRandomized # Commented by SCM
+#  - ClothingOuterCoatBomberRandomized # Commented by SCM
   technologyPrerequisites:
   - AdvancedRiotControl
-  position: 7, 11 # LuaM: 3, 2 > 7, 11
+  position: 7, 11 # SCM: 3, 2 > 7, 11
 
 # Tier 2
 
@@ -49,7 +49,7 @@
   id: MagnetsTechCombat
   name: research-technology-magnets-tech-combat
   entityIcon: ClothingShoesBootsMagSecurity
-  discipline: Arsenal # LuaM: Experimental > Arsenal
+  discipline: Arsenal # SCM: Experimental > Arsenal
   tier: 1
   cost: 10000
   recipeUnlocks:
@@ -57,8 +57,8 @@
   - ClothingShoesBootsMagMercenary
   technologyPrerequisites:
   - MagnetsTech
-  # - AdvancedParts # Commented by LuaM
-  position: 4, 12 # LuaM: -3, -1 > 4, 12
+  # - AdvancedParts # Commented by SCM
+  position: 4, 12 # SCM: -3, -1 > 4, 12
 
 - type: technology
   id: HardsuitsArmored
@@ -71,10 +71,10 @@
   - ClothingOuterHardsuitMercenary
   - ClothingOuterHardsuitPrivateSecurity
   technologyPrerequisites:
-  - MagnetsTechCombat # LuaM: HardsuitsSpecialized > MagnetsTechCombat
-  # - HardsuitsAdvanced # Commented by LuaM
-  - ArmorAdvanced # LuaM
-  position: 4, 9 # LuaM: 2, 8 > 4, 9
+  - MagnetsTechCombat # SCM: HardsuitsSpecialized > MagnetsTechCombat
+  # - HardsuitsAdvanced # Commented by SCM
+  - ArmorAdvanced # SCM
+  position: 4, 9 # SCM: 2, 8 > 4, 9
 
 # Mono edit - research consolidation
 # - type: technology
@@ -125,5 +125,5 @@
   technologyPrerequisites:
   - HardsuitsArmored
   - SuperParts
-  - HardsuitsAdvanced # LuaM
-  position: 4, 6 # LuaM: 3, 7 > 4, 6
+  - HardsuitsAdvanced # SCM
+  position: 4, 6 # SCM: 3, 7 > 4, 6

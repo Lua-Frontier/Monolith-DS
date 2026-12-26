@@ -1,0 +1,14 @@
+- type: shader
+  id: NebulaGrade
+  kind: source
+  path: "/Textures/_SCM/Shaders/nebula_grade.swsl"
+
+- type: shader
+  id: NebulaCloud # SCM
+  kind: source
+  path: "/Textures/_SCM/Shaders/nebula_cloud.swsl"
+
+- type: shader
+  id: NebulaWorld # SCM
+  kind: source
+  path: "/Textures/_SCM/Shaders/nebula_world.swsl"

@@ -10,7 +10,7 @@
 - type: pointOfInterest
   id: Mining
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Древняя Буровая Станция' # LuaM: 'Derelict Drillsite' > 'Древняя Буровая Станция'
+  name: 'Древняя Буровая Станция' # SCM: 'Derelict Drillsite' > 'Древняя Буровая Станция'
   minimumDistance: 5500
   maximumDistance: 9500
   spawnGroup: Required
@@ -28,17 +28,17 @@
 
 - type: gameMap
   id: Mining
-  mapName: 'Древняя Буровая Станция' # LuaM: 'Derelict Drillsite' > 'Древняя Буровая Станция'
+  mapName: 'Древняя Буровая Станция' # SCM: 'Derelict Drillsite' > 'Древняя Буровая Станция'
   mapPath: /Maps/_Mono/POI/derelictdrillsite.yml
   minPlayers: 0
   stations:
     Mining:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Давно заброшенная буровая станция. Часть оборудования ещё можно запустить, если повезёт."
       stationProto: RecordsFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Древняя Буровая Станция' # LuaM: 'Derelict Drillsite' > 'Древняя Буровая Станция'
+          mapNameTemplate: 'Древняя Буровая Станция' # SCM: 'Derelict Drillsite' > 'Древняя Буровая Станция'
         - type: StationDeadDrop
           maxDeadDrops: 6

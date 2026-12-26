@@ -1,6 +1,6 @@
 - type: entity
   id: BaseMagazine8x65mm
-  name: STANAG magazine (8x65mm SKR FMJ) # LuaM
+  name: STANAG magazine (8x65mm SKR FMJ) # SCM
   parent: [BaseItem, RecyclableItemSteelTiny] # Frontier: added RecyclableItemSteelTiny
   abstract: true
   components:
@@ -13,14 +13,14 @@
     whitelist:
       tags:
         - Cartridge8x65mmSKR
-    capacity: 20 # LuaM: 25 > 20
+    capacity: 20 # SCM: 25 > 20
   - type: Item
     size: Small
   - type: ContainerContainer
     containers:
       ballistic-ammo: !type:Container
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/skr_stanag.rsi # LuaM
+    sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/skr_stanag.rsi # SCM
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -58,10 +58,10 @@
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    # LuaM-start
+    # SCM-start
     - state: band
       color: "#54ddff"
-    # LuaM-end
+    # SCM-end
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -76,10 +76,10 @@
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    # LuaM-start
+    # SCM-start
     - state: band
       color: "#ff5348"
-    # LuaM-end
+    # SCM-end
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
 
@@ -91,7 +91,7 @@
   - type: BallisticAmmoProvider
     proto: Cartridge8x65mmSKRPractice
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -99,15 +99,15 @@
       color: "#61edcf"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: BaseMagazine8x65mmBox
-  name: SAW box (8x65mm SKR FMJ) # LuaM
+  name: SAW box (8x65mm SKR FMJ) # SCM
   parent: [BaseItem, RecyclableItemSteelTiny] # Frontier: added RecyclableItemSteelTiny
   abstract: true
   components:
-  - type: AmmoBox # LuaM: ammo boxes can not be stashed in a safety deposit box
+  - type: AmmoBox # SCM: ammo boxes can not be stashed in a safety deposit box
   - type: Tag
     tags:
     - MagazineBox8x65mmSKR
@@ -116,7 +116,7 @@
     whitelist:
       tags:
       - Cartridge8x65mmSKR
-    capacity: 80 # LuaM: 100 > 80
+    capacity: 80 # SCM: 100 > 80
   - type: Item
     size: Small
   - type: ContainerContainer
@@ -161,10 +161,10 @@
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: saw
       color: "#54ddff"
-    # LuaM-end
+    # SCM-end
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]

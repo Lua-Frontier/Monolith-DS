@@ -3,8 +3,8 @@
   parent: BaseVessel
   name: MSH Xinhua
   description: A light corvette that failed to attract the attention of any defense suppliers. Well-armed, with the hardpoints and gunnery power to supplement it even more, but lacking heavily in free internal space.
-  locDescription: vessel-xinhua-desc # LuaM
-  price: 113000 # LuaM: 196000 > 113000, appraised at ~97458
+  locDescription: vessel-xinhua-desc # SCM
+  price: 113000 # SCM: 196000 > 113000, appraised at ~97458
   category: Large
   group: Shipyard
   access: Mercenary
@@ -25,7 +25,7 @@
   minPlayers: 0
   stations:
     Xinhua:
-      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      stationProto: StandardFrontierExpeditionVessel # SCM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
       components:
       - type: StationNameSetup
         mapNameTemplate: 'Xinhua MIL{1}'

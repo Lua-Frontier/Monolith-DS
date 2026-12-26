@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Performance; // LuaM
+using Content.Shared._SCM.Performance; // SCM
 using Content.Server.Atmos.Monitor.Components;
 using Content.Server.DeviceNetwork.Systems;
 using Content.Server.Pinpointer;
@@ -42,8 +42,8 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
     private const float UpdateTime = 1.0f;
 
     // Note: this data does not need to be saved
-    private float _updateTimer = UpdateTime - TickSpread.GridDelay; // LuaM
-    private readonly Dictionary<EntityUid, GridAlarmEntries> _gridAlarmEntries = new(); // LuaM
+    private float _updateTimer = UpdateTime - TickSpread.GridDelay; // SCM
+    private readonly Dictionary<EntityUid, GridAlarmEntries> _gridAlarmEntries = new(); // SCM
 
     public override void Initialize()
     {
@@ -166,7 +166,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
         {
             _updateTimer -= UpdateTime;
 
-            // LuaM start
+            // SCM start
             _gridAlarmEntries.Clear();
 
             var query = AllEntityQuery<AtmosAlertsComputerComponent, TransformComponent>();
@@ -189,7 +189,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
 
                 var airAlarmEntries = gridEntries.AirAlarms;
                 var fireAlarmEntries = gridEntries.FireAlarms;
-                // LuaM end
+                // SCM end
 
                 // Determine the highest level of alert for the console (based on non-silenced alarms)
                 var highestAlert = AtmosAlarmType.Invalid;
@@ -211,7 +211,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
                     _appearance.SetData(ent, AtmosAlertsComputerVisuals.ComputerLayerScreen, (int) highestAlert, entAppearance);
 
                 // If the console UI is open, send UI data to each subscribed session
-                // LuaM
+                // SCM
                 if (_userInterfaceSystem.IsUiOpen(ent, AtmosAlertsComputerUiKey.Key))
                     UpdateUIState(ent, gridEntries.AirAlarmArray, gridEntries.FireAlarmArray, gridEntries.GaslockArray, entConsole, entXform);
             }
@@ -247,7 +247,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
             new AtmosAlertsComputerBoundInterfaceState(airAlarmStateData, fireAlarmStateData, focusAlarmData, gaslockStateData, focusGaslockData)); // Frontier: add gaslockStateData, focusGaslockData
     }
 
-    // LuaM start
+    // SCM start
     private void CollectAlarmStateData()
     {
         var queryAlarms = AllEntityQuery<AtmosAlertsDeviceComponent, AtmosAlarmableComponent, DeviceNetworkComponent, TransformComponent>();
@@ -272,7 +272,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
 
             if (alarmStateData == null)
                 continue;
-            // LuaM end
+            // SCM end
 
             // If emagged, change the alarm type to normal
             var alarmState = (entAtmosAlarmable.LastAlarmState == AtmosAlarmType.Emagged) ? AtmosAlarmType.Normal : entAtmosAlarmable.LastAlarmState;
@@ -311,14 +311,14 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
                         alarmRegionSeeds.Add(_mapSystem.CoordinatesToTile(gridUid, mapGrid, _transformSystem.GetMapCoordinates(sensorEnt, sensorXform)));
                 }
 
-                // LuaM-start
+                // SCM-start
                 /* LuaCorp - Avoid resending unchanged atmosphere regions on every sensor poll.
                    This code is licensed under AGPLv3. See AGPLv3.txt */
                 // Region equality compares sets by reference. Keep the seed order used by the client's bounded flood fill.
                 if (navMap.RegionProperties.TryGetValue(netEnt, out var previous) &&
                     previous.Seeds.SequenceEqual(alarmRegionSeeds))
                     alarmRegionSeeds = previous.Seeds;
-                // LuaM-end
+                // SCM-end
 
                 var regionProperties = new SharedNavMapSystem.NavMapRegionProperties(netEnt, AtmosAlertsComputerUiKey.Key, alarmRegionSeeds);
                 _navMapSystem.AddOrUpdateNavMapRegion(gridUid, navMap, netEnt, regionProperties);
@@ -333,7 +333,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
         }
     }
 
-    // LuaM start
+    // SCM start
     private sealed class GridAlarmEntries(MapGridComponent? mapGrid, NavMapComponent? navMap)
     {
         public readonly MapGridComponent? MapGrid = mapGrid;
@@ -350,11 +350,11 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
         public AtmosAlertsComputerEntry[] FireAlarmArray => _fireAlarmArray ??= FireAlarms.ToArray();
         public AtmosAlertsComputerEntry[] GaslockArray => _gaslockArray ??= Gaslocks.ToArray();
     }
-    // LuaM end
+    // SCM end
 
     private AtmosAlertsFocusDeviceData? GetFocusAlarmData(EntityUid uid, EntityUid? focusDevice, EntityUid gridUid)
     {
-        if (!TryComp(focusDevice, out TransformComponent? focusDeviceXform)) // LuaM
+        if (!TryComp(focusDevice, out TransformComponent? focusDeviceXform)) // SCM
             return null;
 
         if (!focusDeviceXform.Anchored ||
@@ -468,7 +468,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
     // Frontier: gets gaslock BUI state for a particular entity
     private AtmosAlertsFocusGaslockData? GetFocusGaslockData(EntityUid? focusDevice, EntityUid gridUid)
     {
-        if (!TryComp(focusDevice, out TransformComponent? focusDeviceXform)) // LuaM
+        if (!TryComp(focusDevice, out TransformComponent? focusDeviceXform)) // SCM
             return null;
 
         // Hack: assuming all pumps are dockable pumps, pressure pumps, and have one non-dockable node
@@ -508,7 +508,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
         gasData); // Dictionary<Gas, (float, float)> gasData)
     }
 
-    // LuaM start
+    // SCM start
     private bool IsOnConsoleGrid(EntityUid console, EntityUid device)
     {
         return TryComp(device, out TransformComponent? deviceXform) &&
@@ -516,13 +516,13 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
             deviceXform.GridUid != null &&
             deviceXform.GridUid == Transform(console).GridUid;
     }
-    // LuaM end
+    // SCM end
 
     // Frontier: message handlers for gaslock state
     private void OnUndockRequestMessage(Entity<AtmosAlertsComputerComponent> ent, ref UndockRequestMessage args)
     {
         var dockUid = GetEntity(args.DockEntity);
-        if (!IsOnConsoleGrid(ent, dockUid) || // LuaM
+        if (!IsOnConsoleGrid(ent, dockUid) || // SCM
             !HasComp<DockablePipeComponent>(dockUid) ||
             !TryComp<DockingComponent>(dockUid, out var dockComp))
             return;
@@ -533,7 +533,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
     private void OnPumpDirectionMessage(Entity<AtmosAlertsComputerComponent> ent, ref RemoteGasPressurePumpChangePumpDirectionMessage args)
     {
         var pumpUid = GetEntity(args.Pump);
-        if (!IsOnConsoleGrid(ent, pumpUid) || // LuaM
+        if (!IsOnConsoleGrid(ent, pumpUid) || // SCM
             !TryComp<GasPressurePumpComponent>(pumpUid, out var pumpComp) || !pumpComp.SettableDirection)
             return;
         _pressurePump.SetPumpDirection((pumpUid, pumpComp), args.Inwards, args.Actor);
@@ -542,7 +542,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
     private void OnPumpPressureMessage(Entity<AtmosAlertsComputerComponent> ent, ref RemoteGasPressurePumpChangeOutputPressureMessage args)
     {
         var pumpUid = GetEntity(args.Pump);
-        if (!IsOnConsoleGrid(ent, pumpUid) || // LuaM
+        if (!IsOnConsoleGrid(ent, pumpUid) || // SCM
             !TryComp<GasPressurePumpComponent>(pumpUid, out var pumpComp))
             return;
         _pressurePump.SetPumpPressure((pumpUid, pumpComp), args.Pressure, args.Actor);
@@ -551,7 +551,7 @@ public sealed partial class AtmosAlertsComputerSystem : SharedAtmosAlertsCompute
     private void OnPumpStatusMessage(Entity<AtmosAlertsComputerComponent> ent, ref RemoteGasPressurePumpToggleStatusMessage args)
     {
         var pumpUid = GetEntity(args.Pump);
-        if (!IsOnConsoleGrid(ent, pumpUid) || // LuaM
+        if (!IsOnConsoleGrid(ent, pumpUid) || // SCM
             !TryComp<GasPressurePumpComponent>(pumpUid, out var pumpComp))
             return;
         _pressurePump.SetPumpStatus((pumpUid, pumpComp), args.Enabled, args.Actor);

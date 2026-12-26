@@ -15,7 +15,7 @@ public sealed partial class ParticleEmitterSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        // LuaM: MapInitEvent > ComponentStartup, the client does not raise map init for entities created from server state
+        // SCM: MapInitEvent > ComponentStartup, the client does not raise map init for entities created from server state
         SubscribeLocalEvent<ParticleEmitterComponent, ComponentStartup>(OnStartup);
     }
 

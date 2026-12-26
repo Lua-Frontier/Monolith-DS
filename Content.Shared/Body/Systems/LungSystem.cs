@@ -111,7 +111,7 @@ public sealed partial class LungSystem : EntitySystem
         return solution;
     }
 
-    // LuaM-start
+    // SCM-start
     public void ClearAir(LungComponent lung)
     {
         lung.Air.Clear();
@@ -121,5 +121,5 @@ public sealed partial class LungSystem : EntitySystem
     {
         lung.Air.AdjustMoles(gas, quantity);
     }
-    // LuaM-end
+    // SCM-end
 }

@@ -1,9 +1,9 @@
-<!-- LuaM: palette colors -->
+<!-- SCM: palette colors -->
 <BoxContainer Name="Container" xmlns="https://spacestation14.io"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
          xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-         xmlns:luam="clr-namespace:Content.Client._LuaM.UserInterface"
+         xmlns:scm="clr-namespace:Content.Client._SCM.UserInterface"
          Orientation="Horizontal"
          HorizontalExpand="True"
          MouseFilter="Ignore"
@@ -30,7 +30,7 @@
                 <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#3D484D" BackgroundColor="#1A1F22"/>
             </PanelContainer.PanelOverride>
     <Button Name="SelectButton" ToggleMode="True" Margin="2 2 2 2" HorizontalExpand="True" StyleClasses="ButtonSquare">
-        <luam:MarqueeLabel Name="NameLabel" />
+        <scm:MarqueeLabel Name="NameLabel" />
     </Button>
         </PanelContainer>
     </PanelContainer>

@@ -6,7 +6,7 @@
   - ClothingOuterHardsuitM86Tsf
   - ClothingOuterHardsuitM92XTsf
   - ClothingEyesNightVisionGoggles
-  # LuaM-start:
+  # SCM-start:
   - ArmorPlateStorageT4TSFRecipe
   - ClothingBackpackERTLeaderRecipe
   - ClothingShoesBootsMagTSFRecipe
@@ -18,16 +18,16 @@
   - PowerDrillTSFRecipe
   - WelderExperimentalTSFRecipe
   - ClothingShoesBootsSpeedTSFRecipe # the speed boots tech disk
-  # LuaM-end
-  - ClothingUniformTsfmcMoppTsf # LuaM
-  - ClothingHandsGlovesMoppTsf # LuaM
+  # SCM-end
+  - ClothingUniformTsfmcMoppTsf # SCM
+  - ClothingHandsGlovesMoppTsf # SCM
 
 - type: latheRecipePack
   id: MonoTSFWeaponsDynamicMelee
   recipes:
   - EnergyShieldTSF
   - CrowbarPocketTSF
-  - EnergySwordTSF # LuaM
+  - EnergySwordTSF # SCM
 
 - type: latheRecipePack
   id: MonoTSFWeaponsDynamicRanged
@@ -43,10 +43,10 @@
   - WeaponDEWSmilodon
   #- WeaponLauncherTSFOsiris
   - WeaponLauncherTSFAnubis
-  # - WeaponAMRShenzhenTSF # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+  # - WeaponAMRShenzhenTSF # SCM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
   - WeaponRifleRiversongTSF
   - WeaponRifleDragonfangTSF
-  # LuaM-start: NT Vector and its .357 magnum magazines
+  # SCM-start: NT Vector and its .357 magnum magazines
   - WeaponSubMachineGunVectorNtsfHclmTSF
   - Magazine357_magnumSubMachineGunFMJ
   - Magazine357_magnumSubMachineGunEmpty
@@ -56,7 +56,7 @@
   - Magazine357_magnumSubMachineGunIncendiary
   - Magazine357_magnumSubMachineGunUranium
   - Magazine357_magnumSubMachineGunPlasteelAP
-  # LuaM-end
+  # SCM-end
 
 - type: latheRecipePack
   id: MonoTSFVouchersDynamic
@@ -72,19 +72,19 @@
   recipes:
   - ForensicsScannerTSF
   - DemagTSF
-#  - SutureTSF # Commented by LuaM
-#  - MeshTSF # Commented by LuaM
+#  - SutureTSF # Commented by SCM
+#  - MeshTSF # Commented by SCM
   - NanolaminateFoamGrenadeTSF
   - PortableRecharger
   - MotionDetectorTSF
   - BasicBorgCombatModuleTSF
   - AdvancedBorgCombatModuleTSF
   - AutosurgeonSandevistanTSF
-  # LuaM-start: humanity chips
+  # SCM-start: humanity chips
   - AutosurgeonHumanityChipMk2Recipe
-  # LuaM-end
-  - AutosurgeonDermalArmorReflectiveRecipe # LuaM
-  - AutosurgeonMantisBladesMaxTacRecipe # LuaM
-  - ThermalCyberneticEyesTSF # LuaM
+  # SCM-end
+  - AutosurgeonDermalArmorReflectiveRecipe # SCM
+  - AutosurgeonMantisBladesMaxTacRecipe # SCM
+  - ThermalCyberneticEyesTSF # SCM
 #  - AutosurgeonShuntTSF
-  - Hypospray # LuaM
+  - Hypospray # SCM

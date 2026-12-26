@@ -20,12 +20,12 @@
       state: generic_panel_open
   - type: GenericVisualizer
     visuals:
-      enum.EdgeConnectionVisuals.ConnectionMask: # LuaM
+      enum.EdgeConnectionVisuals.ConnectionMask: # SCM
         computerLayerBody:
           None: { state: computer, sprite: Structures/Machines/computers.rsi }
-          West: { state: computer_r, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
-          East: { state: computer_l, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
-          East, West: { state: computer_l_r, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
+          West: { state: computer_r, sprite: _SCM/Structures/Machines/computer_edges.rsi }
+          East: { state: computer_l, sprite: _SCM/Structures/Machines/computer_edges.rsi }
+          East, West: { state: computer_l_r, sprite: _SCM/Structures/Machines/computer_edges.rsi }
       enum.ComputerVisuals.Powered:
         computerLayerScreen:
           True: { visible: true, shader: unshaded }
@@ -137,7 +137,7 @@
   components:
   - type: ShuttleConsole
   - type: TargetSeekingTarget # Mono
-  # - type: ShipNpcTarget # Mono # Commented by LuaM
+  # - type: ShipNpcTarget # Mono # Commented by SCM
   #   needPower: true
   - type: ShuttleConsoleLock
   - type: ActivatableUI
@@ -173,7 +173,7 @@
         ents: []
       disk_slot: !type:ContainerSlot {}
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - Piloting
   - type: NoSignalOnLink
   - type: DeviceLinkSource # Mono
@@ -233,7 +233,7 @@
           type: ShuttleConsoleBoundUserInterface
         enum.IntercomUiKey.Key:
           type: IntercomBoundUserInterface
-        enum.HoloCommsUiKey.Key: # LuaM
+        enum.HoloCommsUiKey.Key: # SCM
           type: HoloCommsBoundUserInterface
   - type: ContainerContainer
     containers:
@@ -246,7 +246,7 @@
       key_slots:
       - EncryptionKeyTraffic
   # End Frontier
-  - type: HoloCommsConsole # LuaM
+  - type: HoloCommsConsole # SCM
   - type: TargetSeekerAlert # Mono
     targetGainSound:
       path: /Audio/_Mono/Effects/Alerts/rwr_beep.ogg
@@ -272,7 +272,7 @@
         params:
           loop: true
           volume: 1
-  - type: ShipNpcTarget # LuaM
+  - type: ShipNpcTarget # SCM
     needPower: true
     maxTargetRange: 75
 
@@ -348,7 +348,7 @@
   description: Allows you to control the IFF characteristics of this vessel.
   components:
   - type: IFFConsole
-    allowedShipGroups: # LuaM: only VG and Syndicate ships
+    allowedShipGroups: # SCM: only VG and Syndicate ships
     - Viper
     - Syndicate
   - type: Sprite
@@ -383,7 +383,7 @@
   description: Allows you to control the IFF and stealth characteristics of this vessel.
   components:
   - type: IFFConsole
-    allowedShipGroups: [] # LuaM: not bound to shipyard ships
+    allowedShipGroups: [] # SCM: not bound to shipyard ships
     allowedFlags:
       - Hide
       - HideLabel
@@ -627,7 +627,7 @@
     energy: 1.6
     color: "#b53ca1"
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - IndustryResearch
     - ColossusCatalogueResearch
   # Mono
@@ -681,7 +681,7 @@
     energy: 1.6
     color: "#b53ca1"
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusArtifacts
   # Mono
   - type: ShipRepairable
@@ -692,7 +692,7 @@
   parent: [BaseStructureIndestructible, BaseComputerAiAccess] # Frontier: added BaseStructureIndestructible
   id: ComputerId
   name: ID card computer
-  description: A terminal once used to program NanoTrasen employee ID cards to access parts of the station. # LuaM
+  description: A terminal once used to program NanoTrasen employee ID cards to access parts of the station. # SCM
   components:
   - type: IdCardConsole
     privilegedIdSlot:
@@ -843,7 +843,7 @@
   - type: AccessReader
     access: [[ "NuclearOperative" ]]
   - type: CommunicationsConsole
-    screenStyle: SystemRed # LuaM
+    screenStyle: SystemRed # SCM
     title: comms-console-announcement-title-nukie
     color: "#ba6363" # mono
     canShuttle: false
@@ -877,7 +877,7 @@
   - type: AccessReader
     access: [[ "Wizard" ]]
   - type: CommunicationsConsole
-    screenStyle: SystemPurple # LuaM
+    screenStyle: SystemPurple # SCM
     title: comms-console-announcement-title-wizard
     color: "#ff00ff"
     canShuttle: false
@@ -1081,7 +1081,7 @@
         type: WiresBoundUserInterface
   - type: Computer
     board: CargoRequestComputerCircuitboard
-  # LuaM-start: cash put into the console pays before the bank account
+  # SCM-start: cash put into the console pays before the bank account
   - type: CreditReceiver
     cashSlot:
       name: bank-ATM-cashSlot
@@ -1096,7 +1096,7 @@
     containers:
       board: !type:Container
       cash_slot: !type:ContainerSlot
-  # LuaM-end
+  # SCM-end
   - type: PointLight
     radius: 1.5
     energy: 1.6
@@ -1126,12 +1126,12 @@
   name: cargo bounty computer
   description: Used to manage currently active bounties.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - MMC
     - Economy
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     layers:
     - map: ["computerLayerBody"]
@@ -1222,15 +1222,15 @@
 
 - type: entity
   id: ComputerSalvageExpedition
-  parent: [ BaseComputerAiAccess , BaseStructureDisableToolUse ] # LuaM add: BaseStructureDisableToolUse
+  parent: [ BaseComputerAiAccess , BaseStructureDisableToolUse ] # SCM add: BaseStructureDisableToolUse
   name: salvage expeditions computer
   description: Used to accept salvage missions, if you're tough enough.
   components:
-    # LuaM-start: contextual guidebook route.
+    # SCM-start: contextual guidebook route.
     - type: GuideHelp
       guides:
       - Expeditions
-    # LuaM-end
+    # SCM-end
     - type: Sprite
       layers:
         - map: ["computerLayerBody"]
@@ -1246,12 +1246,12 @@
     - type: Appearance
     - type: GenericVisualizer
       visuals:
-        enum.EdgeConnectionVisuals.ConnectionMask: # LuaM
+        enum.EdgeConnectionVisuals.ConnectionMask: # SCM
           computerLayerBody:
             None: { state: computer, sprite: Structures/Machines/computers.rsi }
-            West: { state: computer_r, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
-            East: { state: computer_l, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
-            East, West: { state: computer_l_r, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
+            West: { state: computer_r, sprite: _SCM/Structures/Machines/computer_edges.rsi }
+            East: { state: computer_l, sprite: _SCM/Structures/Machines/computer_edges.rsi }
+            East, West: { state: computer_l_r, sprite: _SCM/Structures/Machines/computer_edges.rsi }
         enum.ComputerVisuals.Powered:
           computerLayerScreen:
             True: { visible: true, shader: unshaded }

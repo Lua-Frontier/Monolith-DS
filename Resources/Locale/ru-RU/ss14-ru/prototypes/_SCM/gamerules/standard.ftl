@@ -1,0 +1,15 @@
+ent-SCMStandardBluespaceExtraEventScheduler = { ent-BluespaceEventScheduler }
+ent-SCMBluespaceCacheErrorExtra = { ent-BluespaceCacheError }
+    .desc = { ent-BluespaceCacheError.desc }
+ent-SCMBluespaceVaultErrorExtra = { ent-BluespaceVaultError }
+    .desc = { ent-BluespaceVaultError.desc }
+ent-SCMBluespaceVaultSmallErrorExtra = { ent-BluespaceVaultSmallError }
+    .desc = { ent-BluespaceVaultSmallError.desc }
+ent-SCMBluespaceSyndicateFTLInterceptionExtra = { ent-BluespaceSyndicateFTLInterception }
+    .desc = { ent-BluespaceSyndicateFTLInterception.desc }
+ent-SCMBluespacePreFractureFTLInterceptionExtra = { ent-BluespacePreFractureFTLInterception }
+    .desc = { ent-BluespacePreFractureFTLInterception.desc }
+ent-SCMStandardMonolithicExtraEventsScheduler = { ent-MonoMonolithicEventsScheduler }
+    .desc = { ent-MonoMonolithicEventsScheduler.desc }
+ent-SCMMonolithFragmentSmallAppearanceExtra = { ent-MonolithFragmentSmallAppearance }
+    .desc = { ent-MonolithFragmentSmallAppearance.desc }

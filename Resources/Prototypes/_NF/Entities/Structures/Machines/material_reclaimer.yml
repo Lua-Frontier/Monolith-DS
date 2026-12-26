@@ -40,7 +40,7 @@
     energy: 1.6
     enabled: false
     color: "#da824d"
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
     offset: "0, 0.4"
     castShadows: false
@@ -92,13 +92,13 @@
         loop: true
     useOldSolutionLogic: true
     solutionContainerId: output
-    storeMaterials: true # LuaM
-    recipeReturn: 0.5 # LuaM
-    recipeReturnBlacklist: # LuaM
+    storeMaterials: true # SCM
+    recipeReturn: 0.5 # SCM
+    recipeReturnBlacklist: # SCM
     - Bluespace
   - type: MaterialStorage
     insertOnInteract: false
-  # LuaM start: stored materials are ejected from the UI and can be shared with a material silo
+  # SCM start: stored materials are ejected from the UI and can be shared with a material silo
   - type: OreSiloClient
   - type: ActivatableUI
     key: enum.MaterialReclaimerUiKey.Key
@@ -107,7 +107,7 @@
     interfaces:
       enum.MaterialReclaimerUiKey.Key:
         type: MaterialReclaimerBoundUserInterface
-  # LuaM end
+  # SCM end
   - type: ContainerContainer
     containers:
       active-material-reclaimer-container: !type:Container
@@ -116,7 +116,7 @@
   - type: SolutionContainerManager
     solutions:
       output:
-        maxVol: 10000 # LuaM: 1000 > 10000
+        maxVol: 10000 # SCM: 1000 > 10000
   - type: DrainableSolution
     solution: output
   - type: ExaminableSolution

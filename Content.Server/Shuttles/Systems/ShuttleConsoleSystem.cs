@@ -33,7 +33,7 @@ using Content.Shared.Verbs;
 using Robust.Shared.Prototypes;
 using Content.Shared._Crescent.ShipShields; // Forge
 using Robust.Shared.Timing; // Forge
-using Content.Server._Mono.NPC.HTN; // LuaM
+using Content.Server._Mono.NPC.HTN; // SCM
 
 namespace Content.Server.Shuttles.Systems;
 
@@ -88,7 +88,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             subs.Event<ShuttleConsoleFTLPositionMessage>(OnPositionFTLMessage);
             subs.Event<ToggleFTLLockRequestMessage>(OnToggleFTLLock);
             subs.Event<BoundUIClosedEvent>(OnConsoleUIClose);
-            subs.Event<BoundUIOpenedEvent>(OnConsoleUIOpened); // LuaM
+            subs.Event<BoundUIOpenedEvent>(OnConsoleUIOpened); // SCM
         });
 
         SubscribeLocalEvent<DroneConsoleComponent, ConsoleShuttleEvent>(OnCargoGetConsole);
@@ -125,13 +125,13 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
     private void OnDock(DockEvent ev)
     {
-        ForgetCachedDocks(); // LuaM
+        ForgetCachedDocks(); // SCM
         RefreshShuttleConsoles();
     }
 
     private void OnUndock(UndockEvent ev)
     {
-        ForgetCachedDocks(); // LuaM
+        ForgetCachedDocks(); // SCM
         RefreshShuttleConsoles();
     }
 
@@ -140,10 +140,10 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     /// </summary>
     public void RefreshShuttleConsoles(EntityUid gridUid)
     {
-// LuaM-commented-start:
+// SCM-commented-start:
 //        var exclusions = new List<ShuttleExclusionObject>();
 //        GetExclusions(ref exclusions);
-// LuaM-commented-end
+// SCM-commented-end
         _consoles.Clear();
         _lookup.GetChildEntities(gridUid, _consoles);
         DockingInterfaceState? dockState = null;
@@ -159,10 +159,10 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     /// </summary>
     public void RefreshShuttleConsoles()
     {
-// LuaM-commented-start:
+// SCM-commented-start:
 //        var exclusions = new List<ShuttleExclusionObject>();
 //        GetExclusions(ref exclusions);
-// LuaM-commented-end
+// SCM-commented-end
         var query = AllEntityQuery<ShuttleConsoleComponent>();
         DockingInterfaceState? dockState = null;
 
@@ -185,13 +185,13 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         RemovePilot(args.Actor);
     }
 
-// LuaM-start:
+// SCM-start:
     private void OnConsoleUIOpened(EntityUid uid, ShuttleConsoleComponent component, BoundUIOpenedEvent args)
     {
         DockingInterfaceState? dockState = null;
         UpdateState(uid, ref dockState);
     }
-// LuaM-end.
+// SCM-end.
 
     private void OnConsoleUIOpenAttempt(
         EntityUid uid,
@@ -367,10 +367,10 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
     public Dictionary<NetEntity, List<DockingPortState>> GetAllDocks()
     {
         // TODO: NEED TO MAKE SURE THIS UPDATES ON ANCHORING CHANGES!
-        // LuaM-start
+        // SCM-start
         if (TryGetCachedDocks(out var cached))
             return cached;
-        // LuaM-end
+        // SCM-end
         var result = new Dictionary<NetEntity, List<DockingPortState>>();
         var query = AllEntityQuery<DockingComponent, TransformComponent, MetaDataComponent>();
 
@@ -406,16 +406,16 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             gridDocks.Add(state);
         }
 
-        CacheDocks(result); // LuaM
+        CacheDocks(result); // SCM
         return result;
     }
 
     private void UpdateState(EntityUid consoleUid, ref DockingInterfaceState? dockState)
     {
-// LuaM-start:
+// SCM-start:
         if (!_ui.IsUiOpen(consoleUid, ShuttleConsoleUiKey.Key))
             return;
-// LuaM-end.
+// SCM-end.
 
         EntityUid? entity = consoleUid;
 
@@ -451,14 +451,14 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
         if (_ui.HasUi(consoleUid, ShuttleConsoleUiKey.Key))
         {
-            // LuaM-start
+            // SCM-start
             var state = new ShuttleBoundUserInterfaceState(navState, mapState, dockState)
             {
                 CamerasAvailable = shuttleGridUid is { } vessel &&
-                    EntityManager.System<Content.Server._LuaM.Shuttles.ShuttleCameraSystem>().SupportsCameras(vessel),
+                    EntityManager.System<Content.Server._SCM.Shuttles.ShuttleCameraSystem>().SupportsCameras(vessel),
             };
             _ui.SetUiState(consoleUid, ShuttleConsoleUiKey.Key, WithFireControl(consoleUid, state));
-            // LuaM-end
+            // SCM-end
         }
     }
 
@@ -497,13 +497,13 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         ClearPilots(component);
     }
 
-    // LuaM-start: | check for pilot or autopilot
-    private readonly HashSet<Entity<ShuttleConsoleComponent>> _mannedConsoleCache = new(); // LuaM
+    // SCM-start: | check for pilot or autopilot
+    private readonly HashSet<Entity<ShuttleConsoleComponent>> _mannedConsoleCache = new(); // SCM
 
     public bool IsGridManned(EntityUid gridUid)
     {
-        var consoles = _mannedConsoleCache; // LuaM: new HashSet > reused buffer
-        consoles.Clear(); // LuaM
+        var consoles = _mannedConsoleCache; // SCM: new HashSet > reused buffer
+        consoles.Clear(); // SCM
         _lookup.GetChildEntities(gridUid, consoles);
 
         foreach (var console in consoles)
@@ -517,7 +517,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
         return false;
     }
-    // LuaM-end
+    // SCM-end
 
     public void AddPilot(EntityUid uid, EntityUid entity, ShuttleConsoleComponent component)
     {
@@ -532,7 +532,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         _alertsSystem.ShowAlert(entity, pilotComponent.PilotingAlert);
 
         pilotComponent.Console = uid;
-        _eyeSystem.SetZoom(entity, component.Zoom, ignoreLimits: true); // LuaM: apply pilot PVS after binding
+        _eyeSystem.SetZoom(entity, component.Zoom, ignoreLimits: true); // SCM: apply pilot PVS after binding
         ActionBlockerSystem.UpdateCanMove(entity);
         pilotComponent.Position = Comp<TransformComponent>(entity).Coordinates;
         Dirty(entity, pilotComponent);
@@ -540,7 +540,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
 
     public void RemovePilot(EntityUid pilotUid, PilotComponent pilotComponent)
     {
-        RemComp<Content.Shared._LuaM.Shuttles.ShuttleCameraComponent>(pilotUid); // LuaM
+        RemComp<Content.Shared._SCM.Shuttles.ShuttleCameraComponent>(pilotUid); // SCM
         var console = pilotComponent.Console;
 
         if (!TryComp<ShuttleConsoleComponent>(console, out var helm))
@@ -556,7 +556,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         _alertsSystem.ClearAlert(pilotUid, pilotComponent.PilotingAlert);
 
         _popup.PopupEntity(Loc.GetString("shuttle-pilot-end"), pilotUid, pilotUid);
-        EntityManager.System<Content.Server._LuaM.Planets.LuaMHoverWarningSystem>().OnHelmLeft(pilotUid, console.Value); // LuaM
+        EntityManager.System<Content.Server._SCM.Planets.SCMHoverWarningSystem>().OnHelmLeft(pilotUid, console.Value); // SCM
 
         if (pilotComponent.LifeStage < ComponentLifeStage.Stopping)
             RemComp<PilotComponent>(pilotUid);
@@ -610,22 +610,22 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         Angle angle,
         Dictionary<string, string>? portNames = null)
     {
-        NetCoordinates? netCoordinates = TerminatingOrDeleted(coordinates.EntityId) ? null : GetNetCoordinates(coordinates); // LuaM
+        NetCoordinates? netCoordinates = TerminatingOrDeleted(coordinates.EntityId) ? null : GetNetCoordinates(coordinates); // SCM
 
         if (!Resolve(entity, ref entity.Comp1, ref entity.Comp2, false))
-            return new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, netCoordinates, angle, docks, InertiaDampeningMode.Dampen, true, null, null, null, false); // Frontier: add inertial dampening // LuaM: GetNetCoordinates(coordinates), > netCoordinates
+            return new NavInterfaceState(SharedRadarConsoleSystem.DefaultMaxRange, netCoordinates, angle, docks, InertiaDampeningMode.Dampen, true, null, null, null, false); // Frontier: add inertial dampening // SCM: GetNetCoordinates(coordinates), > netCoordinates
 
-        EntityUid? targetEntity = TerminatingOrDeleted(entity.Comp1.TargetEntity) ? null : entity.Comp1.TargetEntity; // LuaM
+        EntityUid? targetEntity = TerminatingOrDeleted(entity.Comp1.TargetEntity) ? null : entity.Comp1.TargetEntity; // SCM
 
         return new NavInterfaceState(
             entity.Comp1.MaxRange,
-            netCoordinates, // LuaM: GetNetCoordinates(coordinates) > netCoordinates
+            netCoordinates, // SCM: GetNetCoordinates(coordinates) > netCoordinates
             angle,
             docks,
             _shuttle.NfGetInertiaDampeningMode(entity), // Frontier: inertia dampening
             entity.Comp1.HideTarget, // Frontier
             entity.Comp1.Target, // Frontier
-            GetNetEntity(targetEntity), // Frontier // LuaM: entity.Comp1.TargetEntity > targetEntity
+            GetNetEntity(targetEntity), // Frontier // SCM: entity.Comp1.TargetEntity > targetEntity
             entity.Comp1.MaxIffRange,
             entity.Comp1.HideCoords,
             portNames,
@@ -633,21 +633,21 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
             entity.Comp1.RelativePanning) // Mono
         {
             ShieldState = GetShieldState(entity.Comp2!.GridUid), // Forge-Change
-            Autopilot = IsAutopilotActive(entity), // LuaM
-            Following = GetNetEntity(_radarMenu.GetFollowing(entity)), // LuaM
+            Autopilot = IsAutopilotActive(entity), // SCM
+            Following = GetNetEntity(_radarMenu.GetFollowing(entity)), // SCM
         };
     }
 
     // Forge-Change-Start
     /// <summary>
-    /// Prefer the active shield over any standby emitters on this grid. // LuaM
+    /// Prefer the active shield over any standby emitters on this grid. // SCM
     /// </summary>
     private ShipShieldState GetShieldState(EntityUid? gridUid)
     {
         if (gridUid == null)
             return default;
 
-        ShipShieldState fallback = default; // LuaM
+        ShipShieldState fallback = default; // SCM
         var query = AllEntityQuery<ShipShieldEmitterComponent, TransformComponent>();
         while (query.MoveNext(out _, out var emitter, out var emitterXform))
         {
@@ -667,7 +667,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
                 endTime = _timing.CurTime + TimeSpan.FromSeconds(seconds);
             }
 
-            // LuaM-start
+            // SCM-start
             if (online)
                 return new ShipShieldState(true, true, percent, null);
             if (!fallback.HasShield)
@@ -675,7 +675,7 @@ public sealed partial class ShuttleConsoleSystem : SharedShuttleConsoleSystem
         }
 
         return fallback;
-        // LuaM-end
+        // SCM-end
     }
     // Forge-Change-End
 

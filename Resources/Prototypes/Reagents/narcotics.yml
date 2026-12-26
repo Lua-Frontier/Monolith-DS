@@ -84,7 +84,7 @@
 
 - type: reagent
   id: Ephedrine
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-ephedrine
   group: Narcotics
   desc: reagent-desc-ephedrine
@@ -365,7 +365,7 @@
 
 - type: reagent
   id: SpaceDrugs
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-space-drugs
   group: Narcotics
   desc: reagent-desc-space-drugs
@@ -396,7 +396,7 @@
 
 - type: reagent
   id: Bananadine
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-bananadine
   group: Narcotics
   desc: reagent-desc-bananadine
@@ -428,7 +428,7 @@
 # Probably replace this one with sleeping chem when putting someone in a comatose state is easier
 - type: reagent
   id: Nocturine
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-nocturine
   group: Narcotics
   desc: reagent-desc-nocturine
@@ -454,7 +454,7 @@
 
 - type: reagent
   id: MuteToxin
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-mute-toxin
   group: Narcotics
   desc: reagent-desc-mute-toxin
@@ -522,7 +522,7 @@
 
 - type: reagent
   id: TearGas
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-tear-gas
   group: Narcotics
   desc: reagent-desc-tear-gas

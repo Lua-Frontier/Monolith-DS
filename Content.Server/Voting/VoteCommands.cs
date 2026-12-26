@@ -87,14 +87,14 @@ namespace Content.Server.Voting
         {
             _sawmill = Logger.GetSawmill("vote");
 
-            // LuaM-start: optional duration in seconds as the first argument
+            // SCM-start: optional duration in seconds as the first argument
             var duration = 30;
             if (args.Length > 0 && int.TryParse(args[0], out var seconds) && seconds > 0)
             {
                 duration = seconds;
                 args = args[1..];
             }
-            // LuaM-end
+            // SCM-end
 
             if (args.Length < 3 || args.Length > MaxArgCount)
             {
@@ -107,7 +107,7 @@ namespace Content.Server.Voting
             var options = new VoteOptions
             {
                 Title = title,
-                Duration = TimeSpan.FromSeconds(duration), // LuaM
+                Duration = TimeSpan.FromSeconds(duration), // SCM
             };
 
             for (var i = 1; i < args.Length; i++)

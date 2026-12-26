@@ -16,7 +16,7 @@ using Content.Shared.Speech;
 using Content.Shared.Standing;
 using Content.Shared.StatusEffect;
 using Content.Shared.Storage.Components;
-using Content.Shared.Storage.EntitySystems; // LuaM
+using Content.Shared.Storage.EntitySystems; // SCM
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
@@ -59,10 +59,10 @@ public abstract partial class SharedStasisSystem : EntitySystem
         SubscribeLocalEvent<StasisProtectionComponent, GotUnequippedEvent>(OnUnequip);
 
         SubscribeLocalEvent<StasisContainerComponent, StorageOpenAttemptEvent>(OnStorageOpenAttempt);
-        // LuaM-start
+        // SCM-start
         SubscribeLocalEvent<StasisContainerComponent, EntInsertedIntoContainerMessage>(OnContained);
         SubscribeLocalEvent<StasisContainerComponent, EntRemovedFromContainerMessage>(OnContainRemoved);
-        // LuaM-end
+        // SCM-end
     }
 
     /// <summary>
@@ -154,7 +154,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
         if (HasComp<StasisImmunityComponent>(target))
             return false;
 
-        if (!_statusEffects.TryAddStatusEffect<InsideStasisComponent>(target, "Stasis", statusTime.Value, refresh, comp)) // LuaM
+        if (!_statusEffects.TryAddStatusEffect<InsideStasisComponent>(target, "Stasis", statusTime.Value, refresh, comp)) // SCM
             return false;
 
         var ev = new StasisEvent();
@@ -202,7 +202,7 @@ public abstract partial class SharedStasisSystem : EntitySystem
             args.Cancelled = true;
     }
 
-    // LuaM-start
+    // SCM-start
     // Capacity checks must not freeze a prospective occupant.
     private void OnContained(Entity<StasisContainerComponent> container, ref EntInsertedIntoContainerMessage args)
     {
@@ -216,5 +216,5 @@ public abstract partial class SharedStasisSystem : EntitySystem
         if (args.Container.ID == SharedEntityStorageSystem.ContainerName && !TerminatingOrDeleted(args.Entity))
             _statusEffects.TryRemoveStatusEffect(args.Entity, "Stasis");
     }
-    // LuaM-end
+    // SCM-end
 }

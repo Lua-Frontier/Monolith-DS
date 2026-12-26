@@ -85,10 +85,10 @@
   - type: Tag
     tags:
     - PirateUplink
-  - type: CompanyAccessReader # LuaM add
+  - type: CompanyAccessReader # SCM add
     requiredCompanies:
     - PDV
-    - PDVHighComm # LuaM
+    - PDVHighComm # SCM
 
 - type: entity
   parent: BasePirateUplink
@@ -106,7 +106,7 @@
   components:
   - type: Store
     balance:
-      Doubloon: 70 # LuaM: 125 > 35 > 70
+      Doubloon: 70 # SCM: 125 > 35 > 70
   - type: Tag
     tags:
     - PirateUplink
@@ -119,7 +119,7 @@
   components:
   - type: Store
     balance:
-      Doubloon: 50 # LuaM: 75 > 25 > 50
+      Doubloon: 50 # SCM: 75 > 25 > 50
 
 - type: entity
   parent: BasePirateUplink
@@ -128,4 +128,4 @@
   components:
   - type: Store
     balance:
-      Doubloon: 60 # LuaM: 100 > 30 > 60
+      Doubloon: 60 # SCM: 100 > 30 > 60

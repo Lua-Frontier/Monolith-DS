@@ -5,7 +5,7 @@ using Content.Shared.Research.Prototypes;
 using Content.Server.Research.Systems;
 using Content.Shared.Research.Components;
 using Robust.Shared.Prototypes;
-using Content.Shared.Stacks; // LuaM
+using Content.Shared.Stacks; // SCM
 
 namespace Content.Server.Research.Disk
 {
@@ -29,16 +29,16 @@ namespace Content.Server.Research.Disk
             if (!TryComp<ResearchServerComponent>(args.Target, out var server))
                 return;
 
-            // _research.ModifyServerPoints(args.Target.Value, component.Points, server); // LuaM
-            // _popupSystem.PopupEntity(Loc.GetString("research-disk-inserted", ("points", component.Points)), args.Target.Value, args.User); // LuaM
-            var points = GetTotalPoints(uid, component); // LuaM: a stack of disks gives the points of every disk
-            _research.ModifyServerPoints(args.Target.Value, points, server); // LuaM
-            _popupSystem.PopupEntity(Loc.GetString("research-disk-inserted", ("points", points)), args.Target.Value, args.User); // LuaM
+            // _research.ModifyServerPoints(args.Target.Value, component.Points, server); // SCM
+            // _popupSystem.PopupEntity(Loc.GetString("research-disk-inserted", ("points", component.Points)), args.Target.Value, args.User); // SCM
+            var points = GetTotalPoints(uid, component); // SCM: a stack of disks gives the points of every disk
+            _research.ModifyServerPoints(args.Target.Value, points, server); // SCM
+            _popupSystem.PopupEntity(Loc.GetString("research-disk-inserted", ("points", points)), args.Target.Value, args.User); // SCM
             QueueDel(uid);
             args.Handled = true;
         }
 
-        // LuaM-start
+        // SCM-start
         /// <summary>
         /// Points of the whole stack of disks.
         /// </summary>
@@ -47,7 +47,7 @@ namespace Content.Server.Research.Disk
             var count = TryComp<StackComponent>(uid, out var stack) ? Math.Max(stack.Count, 1) : 1;
             return (int) Math.Min((long) component.Points * count, int.MaxValue);
         }
-        // LuaM-end
+        // SCM-end
 
         private void OnMapInit(EntityUid uid, ResearchDiskComponent component, MapInitEvent args)
         {

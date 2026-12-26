@@ -17,7 +17,7 @@
 - type: entity
   parent: BaseFactionWarDeclarator
   id: WarDeclaratorTsf
-  categories: [ HideSpawnMenu ] # LuaM
+  categories: [ HideSpawnMenu ] # SCM
   name: TSFMC war declarator
   components:
   - type: FactionWarDeclarator
@@ -27,7 +27,7 @@
 - type: entity
   parent: BaseFactionWarDeclarator
   id: WarDeclaratorPdv
-  categories: [ HideSpawnMenu ] # LuaM
+  categories: [ HideSpawnMenu ] # SCM
   name: PDV war declarator
   components:
   - type: FactionWarDeclarator

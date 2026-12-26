@@ -88,7 +88,7 @@
         maxDistance: 10
         variation: 0.05
   - type: SpamEmitSoundRequirePower # Goobstation
-  - type: OreSiloClient # LuaM
+  - type: OreSiloClient # SCM
 
 # a lathe that can be sped up with space lube / slowed down with glue
 - type: entity
@@ -111,7 +111,7 @@
     solution: lube
   - type: ExaminableSolution
     solution: lube
-#  - type: OreSiloClient # Commented by LuaM
+#  - type: OreSiloClient # Commented by SCM
 
 - type: entity
   abstract: true
@@ -177,8 +177,8 @@
     - NFServiceStatic # Frontier
     - MonoRestraintsStatic # Mono
     - ReportingStatic # DeltaV
-    - Capacities # LuaM
-    - HearingAidsStatic # LuaM
+    - Capacities # SCM
+    - HearingAidsStatic # SCM
   - type: EmagLatheRecipes
     emagStaticPacks:
     - StaticAmmoRecipePack
@@ -245,7 +245,7 @@
     - ChemistryStatic
     - SurgeryStatic
     - PartsStatic
-    - ScienceBag # LuaM
+    - ScienceBag # SCM
     dynamicPacks:
     - AdvancedTools
     - ScienceEquipment
@@ -279,13 +279,13 @@
     - SmartGun # Goobstation
     # Einstein Engines Packs
     - Translators
-# LuaM-start:
+# SCM-start:
     - RCD # Mono!
     - BluespaceAirTanks
     - GasDepositLocator
     - ZookeeperTranslatorImplanter
     - PortableScreenTimer
-# LuaM-end.
+# SCM-end.
   - type: EmagLatheRecipes
     emagDynamicPacks:
     - DynamicAmmoRecipePack
@@ -361,7 +361,7 @@
     - S2MechBoards
     - EngineeringBoardsGoob #Goob Factorio port
     - ReactorCircuitboards # FH edit
-    - DataFarmResearchCryptoCircuitboard # LuaM
+    - DataFarmResearchCryptoCircuitboard # SCM
   - type: MaterialStorage
     whitelist:
       tags:
@@ -420,22 +420,22 @@
     - Modsuits
     # Mono - Mechs
     - ClarkeMechParts
-#    - DurandMechParts #LuaM: disabled due to the shift of production to MMC
-#    - GygaxMechParts #LuaM: disabled due to the shift of production to MMC
+#    - DurandMechParts #SCM: disabled due to the shift of production to MMC
+#    - GygaxMechParts #SCM: disabled due to the shift of production to MMC
     - MechWeapons
     - RipleyUpgrade
     - WeaponMechCombatArsenal
     # Mono - Space Mecha
-#    - S2Mechs #LuaM: disabled due to the shift of production to MMC
+#    - S2Mechs #SCM: disabled due to the shift of production to MMC
     - SpaceMechaWeapons
     - SpaceMechaIFF
-    # LuaM-start:
+    # SCM-start:
     - Implants
     - CyberLiver
     - CyberOrgans
     - UpgradedCyberOrgans
     - ModsuitStorageModules
-    # LuaM-end.
+    # SCM-end.
   - type: MaterialStorage
     whitelist:
       tags:
@@ -512,7 +512,7 @@
     idleState: icon
     runningState: icon
     staticPacks:
-    - LuaMShipGunAssemblyColossus # LuaM
+    - SCMShipGunAssemblyColossus # SCM
     - SecurityEquipmentStatic
     - SecurityPracticeStatic
     - StaticAmmoRecipePack
@@ -524,7 +524,7 @@
     - DynamicAmmoRecipePack
     - SecurityWeapons
     - SecurityDisablers
-#    - SMCybernetics # Commented by LuaM
+#    - SMCybernetics # Commented by SCM
     # Mono - Mechs
     - WeaponMechCombatArsenal
     - SmartGun # Goobstation
@@ -554,11 +554,11 @@
 
 - type: entity
   id: AmmoTechFab
-  parent: [BlueprintReceiverBase, BaseLatheLube, BaseLatheBeakerSlot] # Frontier: added BlueprintReceiverBase # LuaM: added BaseLatheBeakerSlot
+  parent: [BlueprintReceiverBase, BaseLatheLube, BaseLatheBeakerSlot] # Frontier: added BlueprintReceiverBase # SCM: added BaseLatheBeakerSlot
   name: ammo techfab
   description: Prints the bare minimum of bullets that any budget military or armory could need. Nothing fancy.
   components:
-  - type: ContainerContainer # LuaM
+  - type: ContainerContainer # SCM
     containers:
       machine_board: !type:Container
       machine_parts: !type:Container
@@ -582,21 +582,21 @@
   - type: Lathe
     idleState: icon
     runningState: icon
-    materialUseMultiplier: 0.75 # LuaM
+    materialUseMultiplier: 0.75 # SCM
     staticPacks:
     - StaticAmmoRecipePack
-    # - StaticGrenades # Commented by LuaM
+    # - StaticGrenades # Commented by SCM
     - RoundstartShipgunAmmo # Mono
     dynamicPacks:
-    - LuaMShipGunAssemblyCivilian # LuaM
+    - SCMShipGunAssemblyCivilian # SCM
     - DynamicAmmoRecipePack
     # Mono start
-    # - ResearchedExplosives # Commented by LuaM
+    # - ResearchedExplosives # Commented by SCM
     - UniversalRailgunAmmo
     - UniversalMissileAmmo
     - UniversalShellAmmo
     - UniversalOrdinance
-    - TechDiskAmmoRecipes # LuaM
+    - TechDiskAmmoRecipes # SCM
   - type: MaterialStorage
     whitelist:
       tags:
@@ -647,7 +647,7 @@
     # Einstein Engines Packs
     - Translators # Language
     - TranslatorImplanters # Language
-    # LuaM-start:
+    # SCM-start:
     - Implants
     - ZookeeperTranslatorImplanter
     - CyberLiver
@@ -655,7 +655,7 @@
     - UpgradedCyberOrgans
     - AdvMeds
     - Hyposprays
-    # LuaM-end.
+    # SCM-end.
   - type: Machine
     board: MedicalTechFabCircuitboard
   - type: StealTarget
@@ -774,11 +774,11 @@
   name: ore processor
   description: It produces sheets and ingots using ores.
   components:
-  # LuaM-start: contextual equipment guide.
+  # SCM-start: contextual equipment guide.
   - type: GuideHelp
     guides:
     - ColossusMining
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: Structures/Machines/ore_processor.rsi
     layers:
@@ -809,7 +809,7 @@
     - RGlassSmelting
   - type: PlaceableSurface # DeltaV: Allow ore bags to dump into it directly
     isPlaceable: false # but not place on it if you just click it with a random item
- # - type: OreSiloClient #Gives silo access to ore holding # Commented by LuaM
+ # - type: OreSiloClient #Gives silo access to ore holding # Commented by SCM
 
 - type: entity
   parent: OreProcessor
@@ -829,7 +829,7 @@
     - OreSmelting
     - RGlassSmelting
     - AdvancedSmelting
-    - LuaMPlasticSmelting # LuaM
+    - SCMPlasticSmelting # SCM
 
 - type: entity
   parent: BaseLathe

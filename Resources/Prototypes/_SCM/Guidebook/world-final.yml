@@ -1,0 +1,96 @@
+# SCM - AGPLv3. See AGPLv3.txt.
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMWorld
+  name: guide-architecture-lua-m-world # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/World/World.xml > /ServerInfo/_SCM/Guidebook/Sector/Index.xml
+  bookRoot: true # SCM: guidebook architecture v2.1
+  priority: 40 # SCM: guidebook architecture v2.1
+  children: # SCM: separate primary stations, roundstart objects and events
+  - SectorTopology
+  - SCMStations
+  - SCMWorldObjects
+  - SCMGameModes
+  - SCMAsteroids
+  - ColossusNebulae
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMWorldObjects
+  priority: 20 # SCM: 3 > 20 (section order)
+  name: guide-architecture-lua-m-world-objects # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Objects.xml" # SCM: /ServerInfo/_SCM/Guidebook/World/Objects.xml > /ServerInfo/_SCM/Guidebook/Sector/Objects.xml
+  children: # SCM: separate primary stations, roundstart objects and events
+  - SCMTradeMall
+  - ColossusSiteTradeDepots
+  - ColossusSiteBlackMarket
+  - ColossusSiteSevastopol
+  - ColossusSiteMining
+  - ColossusSiteEdison
+  - ColossusSiteZvezdaSCM
+  - ColossusSiteZetaNode
+  - ColossusSiteBeacons
+  - ColossusSiteLPBravo
+  - ColossusSiteAnomalousLab
+  - ColossusSiteTinnia
+  - ColossusSiteCaseysCasino
+  - ColossusSiteOmnichurch
+  - ColossusSiteThePit
+  - ColossusSiteGrifty
+  - ColossusSiteMcHobo
+  - ColossusSiteJupiter
+  - ColossusSiteLancelot
+  - ColossusSitePolaris
+  - ColossusSiteAutomatedTanker
+  - ColossusSiteZenith
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMAsteroids
+  priority: 40 # SCM: 4 > 40 (section order)
+  name: guide-architecture-lua-m-asteroids # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Asteroids.xml" # SCM: /ServerInfo/_SCM/Guidebook/World/Asteroids.xml > /ServerInfo/_SCM/Guidebook/Sector/Asteroids.xml
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMDroneLoot
+  priority: 50 # SCM: 7 > 50 (section order)
+  name: guide-architecture-lua-m-drone-loot # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Activities/DroneLoot.xml" # SCM: /ServerInfo/_SCM/Guidebook/World/DroneLoot.xml > /ServerInfo/_SCM/Guidebook/Activities/DroneLoot.xml
+  children: # SCM: separate primary stations, roundstart objects and events
+  - ColossusCatalogueDrones
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMTrade
+  name: guide-entry-scmtrade
+  text: "/ServerInfo/_SCM/Guidebook/Activities/CargoHauling.xml" # SCM: /ServerInfo/_SCM/Guidebook/Economy/Trade.xml > /ServerInfo/_SCM/Guidebook/Activities/CargoHauling.xml
+  bookRoot: false
+  priority: 5
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMContraband
+  name: guide-architecture-lua-m-contraband # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Activities/Contraband.xml" # SCM: /ServerInfo/_SCM/Guidebook/Economy/Contraband.xml > /ServerInfo/_SCM/Guidebook/Activities/Contraband.xml
+  priority: 40 # SCM: 0 > 40 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusNebulae
+  name: guide-entry-colossus-nebulae
+  text: /ServerInfo/_SCM/Guidebook/Sector/Nebulae.xml
+  priority: 35
+# SCM-end
+
+# SCM: compatibility address used by the nebula radar warning.
+- type: guideEntry
+  id: SCMNebulae
+  name: guide-entry-colossus-nebulae
+  text: /ServerInfo/_SCM/Guidebook/Sector/Nebulae.xml

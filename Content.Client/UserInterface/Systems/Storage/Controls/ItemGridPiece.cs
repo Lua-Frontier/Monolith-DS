@@ -173,7 +173,7 @@ public sealed class ItemGridPiece : Control, IEntityControl
             var offset = (((Box2) boundingGrid).Size - Vector2.One) * size;
             var sprite = _entityManager.System<SpriteSystem>().Frame0(storageSprite);
 
-            var spriteBox = new Box2Rotated(new Box2(0f, 0f, sprite.Width * scale, sprite.Height * scale), -iconRotation, Vector2.Zero); // LuaM: Box2(0, H, W, 0) > Box2(0, 0, W, H)
+            var spriteBox = new Box2Rotated(new Box2(0f, 0f, sprite.Width * scale, sprite.Height * scale), -iconRotation, Vector2.Zero); // SCM: Box2(0, H, W, 0) > Box2(0, 0, W, H)
             var root = spriteBox.CalcBoundingBox().BottomLeft;
             var pos = PixelPosition * 2
                       + (Parent?.GlobalPixelPosition ?? Vector2.Zero)
@@ -189,7 +189,7 @@ public sealed class ItemGridPiece : Control, IEntityControl
             _entityManager.System<SpriteSystem>().ForceUpdate(Entity);
             handle.DrawEntity(Entity,
                 PixelPosition + iconPosition,
-                Vector2.One * 2 * UIScale * itemComponent.InventoryScale, // LuaM
+                Vector2.One * 2 * UIScale * itemComponent.InventoryScale, // SCM
                 Angle.Zero,
                 eyeRotation: iconRotation,
                 overrideDirection: Direction.South);

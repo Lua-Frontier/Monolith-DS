@@ -261,10 +261,10 @@
     sprite: _DV/Objects/Specific/Chemistry/beaker_bluespace.rsi # DeltaV - Resprited some medical items
     layers:
       - state: beakerbluespace
-      # LuaM-start
+      # SCM-start
       - state: beaker-unlit
         shader: unshaded
-      # LuaM-end
+      # SCM-end
   - type: SolutionContainerVisuals
     maxFillLevels: 0
   - type: SolutionContainerManager
@@ -383,7 +383,7 @@
   - type: Tag
     tags:
     - Syringe
-  - type: PhysicalComposition # LuaM recyclable
+  - type: PhysicalComposition # SCM recyclable
     materialComposition:
       Plastic: 100
       Steel: 25
@@ -392,7 +392,7 @@
   parent: BaseSyringe
   id: Syringe
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Plastic: 50
       Steel: 12
@@ -402,7 +402,7 @@
   - type: Tag
     tags:
     - Syringe
-    # - Trash LuaM comented
+    # - Trash SCM comented
 
 - type: entity
   name: mini syringe
@@ -410,7 +410,7 @@
   description: A regular syringe, reshaped to fit inside of a gun.
   id: MiniSyringe
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Plastic: 75
       Steel: 25
@@ -490,7 +490,7 @@
   name: bluespace syringe
   description: Injecting with advanced bluespace technology.
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Plastic: 62
       Steel: 25
@@ -501,10 +501,10 @@
       visible: false
     - state: bluespace_base0
       map: ["enum.SolutionContainerLayers.Base"]
-    # LuaM-start
+    # SCM-start
     - state: syringe-unlit
       shader: unshaded
-    # LuaM-end
+    # SCM-end
   - type: Icon
     sprite: Objects/Specific/Chemistry/syringe.rsi
     state: bluespace_base0
@@ -515,7 +515,7 @@
   - type: Injector
     delay: 2.5
     injectOnly: false
-    maxTransferAmount: 50 # LuaM: 25 and 50 transfer modes
+    maxTransferAmount: 50 # SCM: 25 and 50 transfer modes
   - type: SolutionContainerVisuals
     maxFillLevels: 2
     fillBaseName: syringe
@@ -530,7 +530,7 @@
   name: cryostasis syringe
   description: A syringe used to contain chemicals or solutions without reactions.
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Plastic: 25
       Steel: 25

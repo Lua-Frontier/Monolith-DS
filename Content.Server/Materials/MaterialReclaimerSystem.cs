@@ -20,9 +20,9 @@ using Content.Shared.Materials;
 using Content.Shared.Mind;
 using Content.Shared.Nutrition.EntitySystems;
 using Content.Shared.Power;
-using Content.Shared.Stacks; // LuaM
+using Content.Shared.Stacks; // SCM
 using Robust.Server.GameObjects;
-using Robust.Shared.Map; // LuaM
+using Robust.Shared.Map; // SCM
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -45,12 +45,12 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private IAdminLogManager _adminLogger = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!; // LuaM
+    [Dependency] private EntityLookupSystem _lookup = default!; // SCM
 
-    // LuaM-start
+    // SCM-start
     private const float StackMergeRange = 0.3f;
     private readonly HashSet<Entity<StackComponent>> _nearbyStacks = new();
-    // LuaM-end
+    // SCM-end
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -185,7 +185,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         Dirty(uid, component);
 
         // scales the output if the process was interrupted.
-        var completion = 1f - Math.Clamp((float) ((active.EndTime - Timing.CurTime) / active.Duration), // LuaM: removed Math.Round
+        var completion = 1f - Math.Clamp((float) ((active.EndTime - Timing.CurTime) / active.Duration), // SCM: removed Math.Round
             0f,
             1f);
         Reclaim(uid, item, completion, component);
@@ -199,10 +199,10 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         float completion = 1f,
         MaterialReclaimerComponent? component = null)
     {
-        // LuaM-start
+        // SCM-start
         if (EntityManager.IsQueuedForDeletion(item))
             return;
-        // LuaM-end
+        // SCM-end
 
         if (!Resolve(uid, ref component))
             return;
@@ -238,7 +238,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         if (!Resolve(reclaimer, ref storage, ref xform, false))
             return;
 
-        // LuaM-start
+        // SCM-start
         if (TryComp<MaterialReclaimerComponent>(reclaimer, out var reclaimerComp) && ReturnsRecipe(item, reclaimerComp))
         {
             foreach (var (material, amount) in Lathe.InverseRecipes[Prototype(item)!.ID][0].Materials)
@@ -249,27 +249,27 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
 
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (!Resolve(item, ref composition, false))
             return;
 
-        var stackCount = CompOrNull<StackComponent>(item)?.Count ?? 1; // LuaM
+        var stackCount = CompOrNull<StackComponent>(item)?.Count ?? 1; // SCM
         foreach (var (material, amount) in composition.MaterialComposition)
         {
-            var outputAmount = (int) (amount * stackCount * efficiency); // LuaM: + stackCount
+            var outputAmount = (int) (amount * stackCount * efficiency); // SCM: + stackCount
             _materialStorage.TryChangeMaterialAmount(reclaimer, material, outputAmount, storage);
         }
 
-        // LuaM-start
+        // SCM-start
         if (CompOrNull<MaterialReclaimerComponent>(reclaimer)?.StoreMaterials == true)
             return;
-        // LuaM-end
+        // SCM-end
 
         foreach (var (storedMaterial, storedAmount) in storage.Storage)
         {
-            var merged = MergeIntoNearbyStacks(storedMaterial, storedAmount, xform.Coordinates); // LuaM
-            var stacks = _materialStorage.SpawnMultipleFromMaterial(storedAmount - merged, // LuaM: storedAmount > storedAmount - merged
+            var merged = MergeIntoNearbyStacks(storedMaterial, storedAmount, xform.Coordinates); // SCM
+            var stacks = _materialStorage.SpawnMultipleFromMaterial(storedAmount - merged, // SCM: storedAmount > storedAmount - merged
                 storedMaterial,
                 xform.Coordinates,
                 out var materialOverflow);
@@ -282,7 +282,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private int MergeIntoNearbyStacks(string material, int amount, EntityCoordinates coordinates)
     {
         if (!_prototype.TryIndex<MaterialPrototype>(material, out var materialProto) || materialProto.StackEntity == null)
@@ -320,7 +320,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
 
         return merged * materialPerStack;
     }
-    // LuaM-end
+    // SCM-end
 
     private void SpawnChemicalsFromComposition(EntityUid reclaimer,
         EntityUid item,
@@ -336,14 +336,14 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         efficiency *= reclaimerComponent.Efficiency;
 
         var totalChemicals = new Solution();
-        var stackCount = CompOrNull<StackComponent>(item)?.Count ?? 1; // LuaM
+        var stackCount = CompOrNull<StackComponent>(item)?.Count ?? 1; // SCM
 
         if (Resolve(item, ref composition, false))
         {
             foreach (var (key, value) in composition.ChemicalComposition)
             {
                 // TODO use ReagentQuantity
-                totalChemicals.AddReagent(key, value * stackCount * efficiency, false); // LuaM: + stackCount
+                totalChemicals.AddReagent(key, value * stackCount * efficiency, false); // SCM: + stackCount
             }
         }
 
@@ -358,7 +358,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
                 var solution = soln.Comp.Solution;
                 foreach (var quantity in solution.Contents)
                 {
-                    totalChemicals.AddReagent(quantity.Reagent.Prototype, quantity.Quantity * efficiency * stackCount, false); // LuaM: + stackCount
+                    totalChemicals.AddReagent(quantity.Reagent.Prototype, quantity.Quantity * efficiency * stackCount, false); // SCM: + stackCount
                 }
             }
         }
@@ -368,7 +368,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
             // Are we a recycler? Only use drainable solution.
             if (_solutionContainer.TryGetDrainableSolution(item, out _, out var drainableSolution))
             {
-                totalChemicals.AddSolution(ScaleToStack(drainableSolution, stackCount), _prototype); // LuaM: ScaleToStack
+                totalChemicals.AddSolution(ScaleToStack(drainableSolution, stackCount), _prototype); // SCM: ScaleToStack
             }
         }
         else
@@ -376,7 +376,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
             // Are we an industrial reagent grinder? Use extractable solution.
             if (_solutionContainer.TryGetExtractableSolution(item, out _, out var extractableSolution))
             {
-                totalChemicals.AddSolution(ScaleToStack(extractableSolution, stackCount), _prototype); // LuaM: ScaleToStack
+                totalChemicals.AddSolution(ScaleToStack(extractableSolution, stackCount), _prototype); // SCM: ScaleToStack
             }
         }
 
@@ -388,7 +388,7 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         }
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// A stack keeps the solution of a single unit, so the whole stack holds that many times more.
     /// </summary>
@@ -401,5 +401,5 @@ public sealed partial class MaterialReclaimerSystem : SharedMaterialReclaimerSys
         scaled.ScaleSolution(stackCount);
         return scaled;
     }
-    // LuaM-end
+    // SCM-end
 }

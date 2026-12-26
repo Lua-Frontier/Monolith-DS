@@ -4,7 +4,7 @@
   id: PenFuture
   description: Some theories claim that the apocalypse of 3024 happened because of the pens
   components:
-  # LuaM-start
+  # SCM-start
   - type: Tag
     tags:
     - Write
@@ -12,7 +12,7 @@
     - Pickaxe
     - Pen
     - SafetyDepositBlacklist
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Objects/Misc/bureaucracy.rsi
     state: pen_future

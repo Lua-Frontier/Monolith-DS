@@ -1,0 +1,42 @@
+# Author Info
+# GitHub: Rubeebeebee
+# Discord: rubeebee
+
+# Shuttle Notes:
+#
+- type: vessel
+  id: Arkansaw
+  parent: BaseVessel
+  name: vessel-arkansaw-name # SCM-locale
+  description: vessel-arkansaw-desc # SCM-locale
+  price: 232000 # appraised at ~201079
+  category: Large
+  group: Expedition
+  shuttlePath: /SharedMaps/_SCM/Shuttles/Expedition/arkansaw.yml
+  guidebookPage: Null
+  class:
+  - Expedition
+  - Science
+  - Salvage
+  engine:
+  - Bananium
+
+- type: gameMap
+  id: Arkansaw
+  mapName: 'COG Arkansaw'
+  mapPath: /SharedMaps/_SCM/Shuttles/Expedition/arkansaw.yml
+  minPlayers: 0
+  stations:
+    Arkansaw:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Arkansaw EXP{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            Pilot: [ 0, 0 ]
+            Mercenary: [ 0, 0 ]

@@ -42,7 +42,7 @@ namespace Content.Shared.Atmos.Piping.Unary.Components
         [DataField("coefficientOfPerformance")]
         public float Cp = 0.9f; // output power / input power, positive is heat
 
-        // LuaM: heat moved per tick from installed machine parts, 1 = stock parts
+        // SCM: heat moved per tick from installed machine parts, 1 = stock parts
         [ViewVariables]
         public float PartsMultiplier = 1f;
 

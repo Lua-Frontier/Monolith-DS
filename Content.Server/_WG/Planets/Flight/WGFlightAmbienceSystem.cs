@@ -109,7 +109,7 @@ public sealed partial class WGFlightAmbienceSystem : EntitySystem
             return false;
 
         // A gap is always flight.
-        if (!HasComp<CEZTransitMapComponent>(map) && _zLevels.WgIsGroundUnder(grid, map)) // LuaM: a city roof too
+        if (!HasComp<CEZTransitMapComponent>(map) && _zLevels.WgIsGroundUnder(grid, map)) // SCM: a city roof too
             return false;
 
         return _zLevels.WgIsPlanetFlight(grid);

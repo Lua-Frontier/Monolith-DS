@@ -1,16 +1,16 @@
-using System.Numerics; // LuaM
+using System.Numerics; // SCM
 using Robust.Shared.GameStates;
 
 namespace Content.Shared._Crescent.ShipShields;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause] // LuaM: added AutoGenerateComponentPause
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause] // SCM: added AutoGenerateComponentPause
 public sealed partial class ShipShieldVisualsComponent : Component
 {
     /// <summary>
     /// The color of this shield.
     /// </summary>
     [DataField, AutoNetworkedField]
-    public Color ShieldColor = Color.FromHex("#00AAFF").WithAlpha(0.92f); // LuaM: Color.White > translucent blue
+    public Color ShieldColor = Color.FromHex("#00AAFF").WithAlpha(0.92f); // SCM: Color.White > translucent blue
 
     /// <summary>
     /// The extra padding of this shield.
@@ -18,12 +18,12 @@ public sealed partial class ShipShieldVisualsComponent : Component
     [DataField, AutoNetworkedField]
     public float Padding = 50f;
 
-    // LuaM-start: animated shader parameters ported from Sector Frontier.
-    [ViewVariables, AutoNetworkedField, AutoPausedField] // LuaM: added AutoPausedField
-    public TimeSpan? FormStart; // LuaM: float Form > TimeSpan? FormStart
+    // SCM-start: animated shader parameters ported from Sector Frontier.
+    [ViewVariables, AutoNetworkedField, AutoPausedField] // SCM: added AutoPausedField
+    public TimeSpan? FormStart; // SCM: float Form > TimeSpan? FormStart
 
-    [ViewVariables, AutoNetworkedField, AutoPausedField] // LuaM: added AutoPausedField
-    public TimeSpan? ShatterStart; // LuaM: float Shatter > TimeSpan? ShatterStart
+    [ViewVariables, AutoNetworkedField, AutoPausedField] // SCM: added AutoPausedField
+    public TimeSpan? ShatterStart; // SCM: float Shatter > TimeSpan? ShatterStart
 
     [DataField]
     public float SpinupTime = 1.25f;
@@ -82,4 +82,4 @@ public static class ShipShieldVisualsProgress
     private static float Fraction(TimeSpan elapsed, float duration) =>
         Math.Clamp((float) elapsed.TotalSeconds / MathF.Max(duration, 0.01f), 0f, 1f);
 }
-// LuaM-end
+// SCM-end

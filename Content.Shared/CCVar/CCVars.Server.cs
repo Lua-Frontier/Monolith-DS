@@ -18,7 +18,7 @@ public sealed partial class CCVars
     ///     Guide Entry Prototype ID to be displayed as the server rules.
     /// </summary>
     public static readonly CVarDef<string> RulesFile =
-        CVarDef.Create("server.rules_file", "LuaMRuleset", CVar.REPLICATED | CVar.SERVER); // Monolith // LuaM: MonolithRuleset > LuaMRuleset
+        CVarDef.Create("server.rules_file", "SCMRuleset", CVar.REPLICATED | CVar.SERVER); // Monolith // SCM: MonolithRuleset > SCMRuleset
 
     /// <summary>
     ///     Guide entry that is displayed by default when a guide is opened.
@@ -41,14 +41,14 @@ public sealed partial class CCVars
     public static readonly CVarDef<int> ServerUptimeRestartMinutes =
         CVarDef.Create("server.uptime_restart_minutes", 0, CVar.SERVERONLY);
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     ///     If true, shut the server down at round end instead of starting a new round.
     ///     The watchdog then starts a fresh server process, so every round runs on a clean server.
     /// </summary>
     public static readonly CVarDef<bool> ServerRestartOnRoundEnd =
         CVarDef.Create("server.restart_on_round_end", true, CVar.SERVERONLY);
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     This will be the title shown in the lobby

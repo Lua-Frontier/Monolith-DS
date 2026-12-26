@@ -16,16 +16,16 @@
   components:
   - type: Organ
     onAdd:
-    - type: NightVision # LuaM edit start:
-      relayOverlay: false # LuaM: true > false, it is an organ, not worn
+    - type: NightVision # SCM edit start:
+      relayOverlay: false # SCM: true > false, it is an organ, not worn
       goggleEffect: true
-      viewCircleRadius: 1000 # LuaM: 880 > 1000
+      viewCircleRadius: 1000 # SCM: 880 > 1000
       viewCircleCount: 1
       viewCircleSpacing: 1
       action: ActionToggleNightVision
-      phosphorColor: "#b4b4b4" # LuaM: #986033 > #b4b4b4
+      phosphorColor: "#b4b4b4" # SCM: #986033 > #b4b4b4
       lightingColor: "#ffffff52"
-      amplification: 1 #LuaM edit end.
+      amplification: 1 #SCM edit end.
 
 - type: entity
   id: OrganAsakimHeart
@@ -41,11 +41,11 @@
     - id: Cryogenic # Frontier
     - id: Poison
     - id: Narcotic
-  # LuaM start
+  # SCM start
   - type: Organ
     onAdd:
     - type: PressureImmunity
-  # LuaM end
+  # SCM end
 
 - type: entity
   id: OrganAsakimLungs
@@ -58,8 +58,8 @@
     - type: BonusMeleeDamage
       damageModifierSet:
         coefficients:
-          Blunt: 1.35 # LuaM: 1.1 > 1.35
-          Slash: 1.35 # LuaM: 1.1 > 1.35
-          Piercing: 1.35 # LuaM: 1.1 > 1.35
+          Blunt: 1.35 # SCM: 1.1 > 1.35
+          Slash: 1.35 # SCM: 1.1 > 1.35
+          Piercing: 1.35 # SCM: 1.1 > 1.35
           Asphyxiation: 1
-    - type: BreathingImmunity # LuaM add
+    - type: BreathingImmunity # SCM add

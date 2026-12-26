@@ -129,7 +129,7 @@
     - /Audio/Weapons/Guns/Gunshots/silenced.ogg
     - /Audio/Weapons/Guns/Gunshots/taser.ogg
     - /Audio/Weapons/Guns/Gunshots/taser2.ogg
-    - /Audio/_LuaM/Weapons/Guns/EG-P/shot.ogg
+    - /Audio/_SCM/Weapons/Guns/EG-P/shot.ogg
     - /Audio/Weapons/Guns/Gunshots/laser3.ogg
     - /Audio/Weapons/emitter.ogg
     - /Audio/Effects/Arcade/player_attack.ogg
@@ -209,9 +209,9 @@
     - /Audio/Items/deconstruct.ogg
     - /Audio/Items/flashlight_off.ogg
     - /Audio/Items/flashlight_on.ogg
-    - /Audio/Weapons/Guns/Cock/pistol_cock.ogg # LuaM
-    - /Audio/Weapons/Guns/MagIn/pistol_magin.ogg # LuaM
-    - /Audio/Weapons/Guns/MagOut/pistol_magout.ogg # LuaM
+    - /Audio/Weapons/Guns/Cock/pistol_cock.ogg # SCM
+    - /Audio/Weapons/Guns/MagIn/pistol_magin.ogg # SCM
+    - /Audio/Weapons/Guns/MagOut/pistol_magout.ogg # SCM
     # - /Audio/Items/rped.ogg # Frontier
     # - /Audio/Machines/door_lock_off.ogg # Frontier
     # - /Audio/Machines/door_lock_on.ogg # Frontier

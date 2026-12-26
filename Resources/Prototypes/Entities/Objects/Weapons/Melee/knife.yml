@@ -51,7 +51,7 @@
       path: /Audio/_Shitmed/Medical/Surgery/scalpel1.ogg
     endSound:
       path: /Audio/_Shitmed/Medical/Surgery/scalpel2.ogg
-  - type: Clothing # LuaM
+  - type: Clothing # SCM
     quickEquip: false
     slots:
     - suitStorage

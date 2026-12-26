@@ -8,7 +8,7 @@ using Content.Shared.Hands;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Mind;
-using Content.Shared.Mobs.Components; // LuaM
+using Content.Shared.Mobs.Components; // SCM
 using Content.Shared.Rejuvenate;
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio.Systems;
@@ -664,9 +664,9 @@ public abstract partial class SharedActionsSystem : EntitySystem
             if (!action.RaiseOnUser && action.Container != null && !HasComp<MindComponent>(action.Container))
                 target = action.Container.Value;
 
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             if (action.RaiseOnAction)
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
                 target = actionId;
 
             RaiseLocalEvent(target, (object) actionEvent, broadcast: true);
@@ -796,12 +796,12 @@ public abstract partial class SharedActionsSystem : EntitySystem
         if (!ResolveActionData(actionId, ref action))
             return false;
 
-        // LuaM-start
+        // SCM-start
         // Single and bulk grants must both leave dormant crit actions alone.
         if (_net.IsServer && TryComp<MobStateActionsComponent>(action.Container, out var states) &&
             states.InactiveCritActions?.ContainsValue(actionId) == true)
             return false;
-        // LuaM-end
+        // SCM-end
 
         DebugTools.Assert(_net.IsClient || action.Container == null ||
                           (TryComp(action.Container, out ActionsContainerComponent? containerComp)

@@ -1,4 +1,4 @@
-# LuaM: dataset > localizedDataset, the Russian names already live in datasets/names/operation_suffix.ftl
+# SCM: dataset > localizedDataset, the Russian names already live in datasets/names/operation_suffix.ftl
 - type: localizedDataset
   id: operationSuffix
   values:

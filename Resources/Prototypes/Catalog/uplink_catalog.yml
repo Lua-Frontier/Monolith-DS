@@ -144,7 +144,7 @@
 #      tags:
 #      - NukeOpsUplink
 
-# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# SCM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
 # - type: listing
 #   id: UplinkSniperBundle
 #   name: uplink-sniper-bundle-name
@@ -158,7 +158,7 @@
 #     Telecrystal: 80 # Mono #12->16 Mono Edit
 #   categories:
 #   - UplinkWeaponry
-# LuaM-end
+# SCM-end
 
 - type: listing
   id: UplinkC20RBundle
@@ -174,7 +174,7 @@
   categories:
   - UplinkWeaponry
 
-# LuaM-start: Bulldog is Nordfall Vanguard only
+# SCM-start: Bulldog is Nordfall Vanguard only
 # - type: listing
 #   id: UplinkBulldogBundle
 #   name: uplink-buldog-bundle-name
@@ -188,7 +188,7 @@
 #     Telecrystal: 75 # Mono #20->15 Mono Edit
 #   categories:
 #   - UplinkWeaponry
-# LuaM-end
+# SCM-end
 
 - type: listing # Mono revert, re-adds China Lake
   id: UplinkGrenadeLauncherBundle
@@ -502,18 +502,18 @@
   - UplinkAmmo
 
 # For the Python
-# LuaM-start: .357 extreme armor-piercing removed
+# SCM-start: .357 extreme armor-piercing removed
 #- type: listing
 #  id: UplinkSpeedLoader357_magnumAP
-#  name: uplink-speedloader-magnum-name # LuaM: uplink-speedloader-45_magnum-name > uplink-speedloader-magnum-name
-#  description: uplink-speedloader-magnum-desc # LuaM: uplink-speedloader-magnu-desc > uplink-speedloader-magnum-desc
+#  name: uplink-speedloader-magnum-name # SCM: uplink-speedloader-45_magnum-name > uplink-speedloader-magnum-name
+#  description: uplink-speedloader-magnum-desc # SCM: uplink-speedloader-magnu-desc > uplink-speedloader-magnum-desc
 #  icon: { sprite: /Textures/_Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/357_magnum/357_magnum_speed_loader.rsi, state: icon }
 #  productEntity: SpeedLoader357_magnumAP
 #  cost:
 #    Telecrystal: 15 # Mono
 #  categories:
 #  - UplinkAmmo
-# LuaM-end
+# SCM-end
 
 # For the mosin
 - type: listing
@@ -750,7 +750,7 @@
   categories:
   - UplinkDeception
 
-# LuaM-start: маскировочный проектор убран из игры
+# SCM-start: маскировочный проектор убран из игры
 # - type: listing
 #   id: UplinkChameleonProjector
 #   name: uplink-chameleon-projector-name
@@ -763,7 +763,7 @@
 #     Telecrystal: 35 # Mono
 #   categories:
 #   - UplinkDeception
-# LuaM-end
+# SCM-end
 
 - type: listing
   id: UplinkHeadsetEncryptionKey
@@ -1249,7 +1249,7 @@
 #      tags:
 #      - NukeOpsUplink
 
-# LuaM: the syndicat is not sold anymore, surplus crates pick from these listings so it is gone from them too
+# SCM: the syndicat is not sold anymore, surplus crates pick from these listings so it is gone from them too
 # - type: listing # Frontier - Mono Meow meow
 #   id: UplinkMobCatMicrobomb
 #   name: uplink-mobcat-microbomb-name

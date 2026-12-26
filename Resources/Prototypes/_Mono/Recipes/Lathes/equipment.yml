@@ -69,7 +69,7 @@
   materials:
     Copper: 600
     Durathread: 500
-    Plastitanium: 500 # LuaM: Iridite 50 > Plastitanium 500
+    Plastitanium: 500 # SCM: Iridite 50 > Plastitanium 500
 
 - type: latheRecipe
   id: ArmorPlateSpeed
@@ -97,8 +97,8 @@
     Plasma: 1500
     Gold: 1000
     Diamond: 300
-  # LuaM-commented-start:
+  # SCM-commented-start:
   # entities:
   #   MonolithicCrystalSmall: 1
-  # LuaM-commented-end
+  # SCM-commented-end
 

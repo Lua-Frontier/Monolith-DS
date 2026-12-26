@@ -207,7 +207,7 @@ public sealed partial class WGFlightSystem
     /// <summary>Whether destroying the entity sets something off: an explosive, or a destructible that bursts into shrapnel.</summary>
     public bool IsCrashHazard(EntityUid uid)
     {
-        return HasComp<ExplosiveComponent>(uid); // LuaM: осколочного ShrapnelBehavior Wolfgate у нас нет
+        return HasComp<ExplosiveComponent>(uid); // SCM: осколочного ShrapnelBehavior Wolfgate у нас нет
     }
 
     /// <summary>Removes the seam with grid splitting forced on; the development config preset turns it off for mapping.</summary>

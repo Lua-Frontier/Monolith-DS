@@ -85,7 +85,7 @@ public sealed partial class CEZGridFallerComponent : Component
     [DataField]
     public float CrashCenterMaxIntensity = 100f;
 
-    /// <summary>LuaM: when this hull ramming a grid between levels can crash into it again.</summary>
+    /// <summary>SCM: when this hull ramming a grid between levels can crash into it again.</summary>
     [DataField]
-    public TimeSpan LuaMNextRamCrash;
+    public TimeSpan SCMNextRamCrash;
 }

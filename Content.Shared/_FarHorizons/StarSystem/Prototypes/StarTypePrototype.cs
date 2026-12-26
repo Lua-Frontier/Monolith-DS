@@ -10,8 +10,8 @@ public sealed partial class StarTypePrototype : IPrototype
     [DataField(required: true)] public string Shader = default!;
     [DataField(required: true)] public float SolarMass;
     [DataField(required: true)] public Color Color = default!;
-    [DataField] public StarSystemAsteroidBelt? AsteroidBelt; // LuaM: decorative disk specific to this star
-    [DataField] public float VisualScale = 1f; // LuaM
+    [DataField] public StarSystemAsteroidBelt? AsteroidBelt; // SCM: decorative disk specific to this star
+    [DataField] public float VisualScale = 1f; // SCM
     [DataField] public float Rotation;
     [DataField] public ProtoId<PlanetaryRingsTypePrototype>? Rings;
 }

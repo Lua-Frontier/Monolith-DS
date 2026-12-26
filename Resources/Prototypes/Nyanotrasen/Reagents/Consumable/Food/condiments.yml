@@ -1,6 +1,6 @@
 - type: reagent
   id: TomatoSauce
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-tomatosauce
   group: Foods
   desc: reagent-desc-tomatosauce
@@ -20,7 +20,7 @@
 
 - type: reagent
   id: Pesto
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-pesto
   group: Foods
   desc: reagent-desc-pesto
@@ -43,7 +43,7 @@
 
 - type: reagent
   id: Bechamel
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-bechamel
   group: Foods
   desc: reagent-desc-bechamel
@@ -66,7 +66,7 @@
 
 - type: reagent
   id: OilGhee
-  puddleReflectivity: 0.9 # LuaM
+  puddleReflectivity: 0.9 # SCM
   name: reagent-name-oil-ghee
   group: Foods
   desc: reagent-desc-oil-ghee

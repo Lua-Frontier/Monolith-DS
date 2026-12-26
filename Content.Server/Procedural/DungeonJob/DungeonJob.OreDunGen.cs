@@ -6,7 +6,7 @@ using Content.Shared.Procedural.DungeonLayers;
 using Robust.Shared.Collections;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -100,7 +100,7 @@ public sealed partial class DungeonJob
             // While we have remaining tiles keep iterating
             while (groupSize > 0 && availableTiles.Count > 0)
             {
-                var startNode = SeededRandom.PickAndTake(random, availableTiles); // LuaM
+                var startNode = SeededRandom.PickAndTake(random, availableTiles); // SCM
                 frontier.Clear();
                 frontier.Add(startNode);
 

@@ -48,7 +48,7 @@
     state: security
   - type: MachineBoard
     prototype: MachineFTLDrive
-    flatpackable: true # LuaM: false > true, industry parts are only for MMC, nothing left to bypass
+    flatpackable: true # SCM: false > true, industry parts are only for MMC, nothing left to bypass
     requirements:
       Capacitor: 4
       Manipulator: 2
@@ -56,14 +56,14 @@
       Glass: 10
       Steel: 10
       Uranium: 5
-    # tagRequirements: # Commented by LuaM: industry parts are only for MMC
-      # ComponentBrickEconomy1: # Commented by LuaM: industry parts are only for MMC
+    # tagRequirements: # Commented by SCM: industry parts are only for MMC
+      # ComponentBrickEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 1
       #   defaultPrototype: ComponentBrickEconomy1
-      # ElectromagnetEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # ElectromagnetEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 2
       #   defaultPrototype: ElectromagnetEconomy1
-      # MicroprocessorEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # MicroprocessorEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 2
       #   defaultPrototype: MicroprocessorEconomy1
 
@@ -73,11 +73,11 @@
   name: low-power gunnery control server board
   description: A machine board for a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - WeaponsSystems
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: security
   - type: MachineBoard
@@ -88,11 +88,11 @@
     stackRequirements:
       Glass: 10
       Steel: 10
-    # tagRequirements: # Commented by LuaM: industry parts are only for MMC
-      # MicroprocessorEconomy1: # Commented by LuaM: industry parts are only for MMC
+    # tagRequirements: # Commented by SCM: industry parts are only for MMC
+      # MicroprocessorEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 2
       #   defaultPrototype: MicroprocessorEconomy1
-      # RadioEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # RadioEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 1
       #   defaultPrototype: RadioEconomy1
 
@@ -102,11 +102,11 @@
   name: medium-power gunnery control server board
   description: A machine board for a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - WeaponsSystems
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: security
   - type: MachineBoard
@@ -117,11 +117,11 @@
     stackRequirements:
       Glass: 10
       Steel: 10
-    # tagRequirements: # Commented by LuaM: industry parts are only for MMC
-      # MicroprocessorEconomy1: # Commented by LuaM: industry parts are only for MMC
+    # tagRequirements: # Commented by SCM: industry parts are only for MMC
+      # MicroprocessorEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 3
       #   defaultPrototype: MicroprocessorEconomy1
-      # RadioEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # RadioEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 1
       #   defaultPrototype: RadioEconomy1
 
@@ -131,11 +131,11 @@
   name: high-power gunnery control server board
   description: A machine board for a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - WeaponsSystems
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: security
   - type: MachineBoard
@@ -146,11 +146,11 @@
     stackRequirements:
       Glass: 10
       Steel: 10
-    # tagRequirements: # Commented by LuaM: industry parts are only for MMC
-      # MicroprocessorEconomy1: # Commented by LuaM: industry parts are only for MMC
+    # tagRequirements: # Commented by SCM: industry parts are only for MMC
+      # MicroprocessorEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 4
       #   defaultPrototype: MicroprocessorEconomy1
-      # RadioEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # RadioEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 2
       #   defaultPrototype: RadioEconomy1
 
@@ -160,11 +160,11 @@
   name: ultra-high-power gunnery control server board
   description: A machine board for a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - WeaponsSystems
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: security
   - type: MachineBoard
@@ -175,11 +175,11 @@
     stackRequirements:
       Glass: 10
       Steel: 10
-    # tagRequirements: # Commented by LuaM: industry parts are only for MMC
-      # MicroprocessorEconomy2: # Commented by LuaM: industry parts are only for MMC
+    # tagRequirements: # Commented by SCM: industry parts are only for MMC
+      # MicroprocessorEconomy2: # Commented by SCM: industry parts are only for MMC
       #   amount: 3
       #   defaultPrototype: MicroprocessorEconomy2
-      # RadioEconomy2: # Commented by LuaM: industry parts are only for MMC
+      # RadioEconomy2: # Commented by SCM: industry parts are only for MMC
       #   amount: 2
       #   defaultPrototype: RadioEconomy2
 
@@ -189,11 +189,11 @@
   name: station gunnery control server board
   description: A machine board for a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - WeaponsSystems
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: security
   - type: MachineBoard
@@ -204,11 +204,11 @@
     stackRequirements:
       Glass: 10
       Steel: 10
-    # tagRequirements: # Commented by LuaM: industry parts are only for MMC
-      # MicroprocessorEconomy2: # Commented by LuaM: industry parts are only for MMC
+    # tagRequirements: # Commented by SCM: industry parts are only for MMC
+      # MicroprocessorEconomy2: # Commented by SCM: industry parts are only for MMC
       #   amount: 10
       #   defaultPrototype: MicroprocessorEconomy2
-      # RadioEconomy2: # Commented by LuaM: industry parts are only for MMC
+      # RadioEconomy2: # Commented by SCM: industry parts are only for MMC
       #   amount: 4
       #   defaultPrototype: RadioEconomy2
 
@@ -222,7 +222,7 @@
     state: security
   - type: MachineBoard
     prototype: MachineFTLDrive25S
-    flatpackable: true # LuaM: false > true, industry parts are only for MMC, nothing left to bypass
+    flatpackable: true # SCM: false > true, industry parts are only for MMC, nothing left to bypass
     requirements:
       Capacitor: 8
       Manipulator: 4
@@ -230,17 +230,17 @@
       Glass: 20
       Steel: 20
       UraniumFissile: 2
-    # tagRequirements: # Commented by LuaM: industry parts are only for MMC
-      # ComponentBrickEconomy1: # Commented by LuaM: industry parts are only for MMC
+    # tagRequirements: # Commented by SCM: industry parts are only for MMC
+      # ComponentBrickEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 1
       #   defaultPrototype: ComponentBrickEconomy1
-      # ElectromagnetEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # ElectromagnetEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 4
       #   defaultPrototype: ElectromagnetEconomy1
-      # MicroprocessorEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # MicroprocessorEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 4
       #   defaultPrototype: MicroprocessorEconomy1
-      # RadioEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # RadioEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 1
       #   defaultPrototype: RadioEconomy1
 
@@ -254,7 +254,7 @@
     state: security
   - type: MachineBoard
     prototype: MachineFTLDrive50
-    flatpackable: true # LuaM: false > true, industry parts are only for MMC, nothing left to bypass
+    flatpackable: true # SCM: false > true, industry parts are only for MMC, nothing left to bypass
     requirements:
       Capacitor: 8
       Manipulator: 4
@@ -262,17 +262,17 @@
       Glass: 20
       Steel: 20
       UraniumFissile: 2
-    # tagRequirements: # Commented by LuaM: industry parts are only for MMC
-      # ComponentBrickEconomy1: # Commented by LuaM: industry parts are only for MMC
+    # tagRequirements: # Commented by SCM: industry parts are only for MMC
+      # ComponentBrickEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 1
       #   defaultPrototype: ComponentBrickEconomy1
-      # ElectromagnetEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # ElectromagnetEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 4
       #   defaultPrototype: ElectromagnetEconomy1
-      # MicroprocessorEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # MicroprocessorEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 4
       #   defaultPrototype: MicroprocessorEconomy1
-      # RadioEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # RadioEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 1
       #   defaultPrototype: RadioEconomy1
 
@@ -289,13 +289,13 @@
       Capacitor: 4
     stackRequirements:
       Steel: 20
-    # tagRequirements: # Commented by LuaM: industry parts are only for MMC
-      # ComponentBrickEconomy1: # Commented by LuaM: industry parts are only for MMC
+    # tagRequirements: # Commented by SCM: industry parts are only for MMC
+      # ComponentBrickEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 1
       #   defaultPrototype: ComponentBrickEconomy1
-      # ElectromagnetEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # ElectromagnetEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 4
       #   defaultPrototype: ElectromagnetEconomy1
-      # ArmorPlateEconomy1: # Commented by LuaM: industry parts are only for MMC
+      # ArmorPlateEconomy1: # Commented by SCM: industry parts are only for MMC
       #   amount: 4
       #   defaultPrototype: ArmorPlateEconomy1

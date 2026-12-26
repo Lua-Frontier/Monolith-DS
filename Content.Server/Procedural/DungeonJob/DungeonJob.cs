@@ -22,7 +22,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using IDunGenLayer = Content.Shared.Procedural.IDunGenLayer;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -126,7 +126,7 @@ public sealed partial class DungeonJob : Job<List<Dungeon>>
 
         for (var i = 0; i < count; i++)
         {
-            position += SeededRandom.NextPolarVector2(random, config.MinOffset, config.MaxOffset).Floored(); // LuaM
+            position += SeededRandom.NextPolarVector2(random, config.MinOffset, config.MaxOffset).Floored(); // SCM
 
             foreach (var layer in layers)
             {
@@ -154,7 +154,7 @@ public sealed partial class DungeonJob : Job<List<Dungeon>>
         _sawmill.Info($"Generating dungeon {_genId} with seed {_seed} on {_entManager.ToPrettyString(_gridUid)}"); // Frontier: _gen<_genId
         _grid.CanSplit = false;
         var random = new Random(_seed);
-        var position = (_position + SeededRandom.NextPolarVector2(random, _gen.MinOffset, _gen.MaxOffset)).Floored(); // LuaM
+        var position = (_position + SeededRandom.NextPolarVector2(random, _gen.MinOffset, _gen.MaxOffset)).Floored(); // SCM
 
         // Tiles we can no longer generate on due to being reserved elsewhere.
         var reservedTiles = new HashSet<Vector2i>();
@@ -274,7 +274,7 @@ public sealed partial class DungeonJob : Job<List<Dungeon>>
                 break;
             case PrototypeDunGen prototypo:
                 var groupConfig = _prototype.Index(prototypo.Proto);
-                position = (position + SeededRandom.NextPolarVector2(random, groupConfig.MinOffset, groupConfig.MaxOffset)).Floored(); // LuaM
+                position = (position + SeededRandom.NextPolarVector2(random, groupConfig.MinOffset, groupConfig.MaxOffset)).Floored(); // SCM
 
                 var dataCopy = groupConfig.Data.Clone();
                 dataCopy.Apply(data);

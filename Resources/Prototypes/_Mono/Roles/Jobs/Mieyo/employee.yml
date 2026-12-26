@@ -3,14 +3,14 @@
   name: job-name-mmc-employee
   description: job-description-mmc-employee
   playTimeTracker: JobMMCEmployee
-  requirements: # LuaM
-  - !type:OverallPlaytimeRequirement # LuaM
+  requirements: # SCM
+  - !type:OverallPlaytimeRequirement # SCM
     time: 72000 # 20 hrs
-  - !type:TraitsRequirement # LuaM: heretics can't take this job
+  - !type:TraitsRequirement # SCM: heretics can't take this job
     inverted: true
     traits:
     - Heretic
-    - FederationWanted # LuaM
+    - FederationWanted # SCM
   # No requirements. Anyone can be my slave.
   startingGear: MMCEmployeeGear
   alwaysUseSpawner: true
@@ -25,10 +25,10 @@
   - GeneralAccess
   access:
   - Mieyo
-  # LuaM-start: faction overview first, production guides remain available.
+  # SCM-start: faction overview first, production guides remain available.
   guides:
-  - ColossusMMCRoles # LuaM: complete organization help
-  # LuaM-end
+  - ColossusMMCRoles # SCM: complete organization help
+  # SCM-end
   special:
   - !type:AddImplantSpecial
     implants: [ MieyoTrackingImplant ]

@@ -3,24 +3,24 @@
   name: Urist McAnt
   parent: BaseMobSpeciesOrganic
   id: BaseMobChitinid
-  suffix: Chitinid # LuaM
+  suffix: Chitinid # SCM
   abstract: true
   components:
-  # LuaM-start
+  # SCM-start
   - type: Inventory
     maleDisplacements:
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: narrow-bra
   - type: Hands
     handDisplacement:
       sizeMaps:
         32:
-          sprite: _LuaM/Mobs/Species/inhand_displacement.rsi
+          sprite: _SCM/Mobs/Species/inhand_displacement.rsi
           state: low
-  # LuaM-end
+  # SCM-end
 
   - type: HumanoidAppearance
     species: Chitinid
@@ -94,7 +94,7 @@
 
   - type: Fixtures
     fixtures:
-      # LuaM-start
+      # SCM-start
       mobPush:
         shape:
           !type:PhysShapeCircle
@@ -103,7 +103,7 @@
         hard: false
         mask:
         - MobPushTarget
-      # LuaM-end
+      # SCM-end
       fix1:
         shape:
           !type:PhysShapeCircle
@@ -144,11 +144,11 @@
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
       - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - map: [ "underwearb" ] # LuaM
-      - map: [ "underweart" ] # LuaM
+      - map: [ "underwearb" ] # SCM
+      - map: [ "underweart" ] # SCM
       - map: [ "enum.HumanoidVisualLayers.LFoot" ]
       - map: [ "enum.HumanoidVisualLayers.RFoot" ]
-      - map: [ "socks" ] # LuaM
+      - map: [ "socks" ] # SCM
       - map: [ "jumpsuit" ]
       - map: [ "balaclava" ]
       - map: [ "enum.HumanoidVisualLayers.LHand" ]
@@ -158,7 +158,7 @@
         sprite: Objects/Misc/handcuffs.rsi
         state: body-overlay-2
         visible: false
-      - map: [ "finger" ] # LuaM
+      - map: [ "finger" ] # SCM
       - map: [ "gloves" ]
       - map: [ "ears" ]
       - map: [ "outerClothing" ]
@@ -167,8 +167,8 @@
       - map: [ "belt" ]
       - map: [ "id" ]
       - map: [ "back" ]
-      - map: [ "necklace" ] # LuaM
-      - map: [ "bodycam" ] # LuaM
+      - map: [ "necklace" ] # SCM
+      - map: [ "bodycam" ] # SCM
       - map: [ "neck" ]
       - map: [ "enum.HumanoidVisualLayers.Tail" ] #in the utopian future we should probably have a wings enum inserted here so everyhting doesn't break
       - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
@@ -176,8 +176,8 @@
       - map: [ "enum.HumanoidVisualLayers.Hair" ]
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
       - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "watches" ] # LuaM
-      - map: [ "hairpin" ] # LuaM
+      - map: [ "watches" ] # SCM
+      - map: [ "hairpin" ] # SCM
       - map: [ "head" ]
       - map: [ "helmetcover" ]
       - map: [ "helmetattachment" ]
@@ -193,17 +193,17 @@
 - type: entity
   parent: BaseSpeciesDummy
   id: MobChitinidDummy
-  suffix: Chitinid # LuaM
+  suffix: Chitinid # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: Inventory
     maleDisplacements:
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: narrow-bra
-  # LuaM-end
+  # SCM-end
   - type: HumanoidAppearance
     species: Chitinid

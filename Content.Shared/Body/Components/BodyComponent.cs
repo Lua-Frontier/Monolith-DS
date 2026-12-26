@@ -42,14 +42,14 @@ public sealed partial class BodyComponent : Component
     [DataField, AutoNetworkedField]
     public HashSet<EntityUid> LegEntities = new();
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Base speed of a body without legs crawling on both arms, before the laying down modifier.
     /// Each working arm gives half of it.
     /// </summary>
     [DataField, AutoNetworkedField]
     public float LeglessCrawlSpeed = 2f;
-    // LuaM-end
+    // SCM-end
 
     // WD EDIT START
     [DataField, AutoNetworkedField]

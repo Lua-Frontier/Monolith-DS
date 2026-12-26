@@ -8,7 +8,7 @@
   components:
   - type: AutoSurgeon
     targetBodyPart: Torso
-    targetOrgan: Cns # LuaM: Heart > Cns
+    targetOrgan: Cns # SCM: Heart > Cns
     newPartProto: OrganCNSTSFSandevistan
 
 - type: entity
@@ -17,12 +17,12 @@
   name: TSF autosurgeon (WJY-21X sandevistan) flatpack
   description: A flatpack used for constructing a TSF autosurgeon.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Flatpack
     entity: AutosurgeonSandevistanTSF
   - type: StaticPrice
@@ -39,7 +39,7 @@
   components:
   - type: AutoSurgeon
     targetBodyPart: Torso
-    targetOrgan: Cns # LuaM: Heart > Cns
+    targetOrgan: Cns # SCM: Heart > Cns
     newPartProto: OrganCNSTSFShunt
 
 - type: entity
@@ -48,12 +48,12 @@
   name: TSF autosurgeon (KR-22 shunt device) flatpack
   description: A flatpack used for constructing a TSF autosurgeon.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Flatpack
     entity: AutosurgeonShuntTSF
   - type: StaticPrice
@@ -81,12 +81,12 @@
   name: PDV autosurgeon (LS-210 IAS) flatpack
   description: A flatpack used for constructing a PDV autosurgeon.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Flatpack
     entity: AutosurgeonIASPDV
   - type: StaticPrice
@@ -102,9 +102,9 @@
   parent: BaseAutosurgeonMieyo
   id: AutosurgeonDermalArmorPDV
   name: PDV autosurgeon (E-SAPI dermal armor)
-  description: Implants an array of E-SAPI armor plates into the body. Makes you more vulnerable to shock and a bit slower, but makes you more resistant to bullets and heat. # LuaM: heat moved to the resistances, 5% slowdown
+  description: Implants an array of E-SAPI armor plates into the body. Makes you more vulnerable to shock and a bit slower, but makes you more resistant to bullets and heat. # SCM: heat moved to the resistances, 5% slowdown
   components:
-  - type: AutoSurgeon # LuaM: the armor is an organ in the subdermal armor slot now
+  - type: AutoSurgeon # SCM: the armor is an organ in the subdermal armor slot now
     targetBodyPart: Torso
     targetOrgan: Subdermal
     newPartProto: OrganDermalArmorPDV
@@ -115,12 +115,12 @@
   name: PDV autosurgeon (E-SAPI dermal armor) flatpack
   description: A flatpack used for constructing a PDV autosurgeon.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Flatpack
     entity: AutosurgeonDermalArmorPDV
   - type: StaticPrice
@@ -146,12 +146,12 @@
   name: PDV autosurgeon (VV/KE prosthetic heart) flatpack
   description: A flatpack used for constructing a PDV autosurgeon.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Flatpack
     entity: AutosurgeonAdvHeartPDV
   - type: StaticPrice
@@ -178,7 +178,7 @@
   components:
   - type: AutoSurgeon
     targetBodyPart: Torso
-    targetOrgan: Cns # LuaM: Heart > Cns
+    targetOrgan: Cns # SCM: Heart > Cns
     newPartProto: OrganCNSMMCSakimoto
 
 - type: entity
@@ -187,12 +187,12 @@
   name: MMC autosurgeon (EVT-001 Sakimoto) flatpack
   description: A flatpack used for constructing a MMC autosurgeon.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Flatpack
     entity: AutosurgeonAdvHeartMMC
   - type: StaticPrice
@@ -212,7 +212,7 @@
   components:
   - type: AutoSurgeon
     targetBodyPart: Torso
-    humanityCost: 1 # LuaM
+    humanityCost: 1 # SCM
     componentsToUser:
     - type: DashAction
       actionProto: ActionDashMuscleFibersImplant
@@ -223,12 +223,12 @@
   name: MMC autosurgeon (muscle fibers suite) flatpack
   description: A flatpack used for constructing a MMC autosurgeon.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Flatpack
     entity: AutosurgeonMuscleFibersMieyo
   - type: StaticPrice
@@ -238,7 +238,7 @@
     - state: medical_lathe
 
 # Mantis blades
-# LuaM: the right and left autosurgeons are merged, the blades now go into the arm implant slot of both arms
+# SCM: the right and left autosurgeons are merged, the blades now go into the arm implant slot of both arms
 
 - type: entity
   parent: BaseAutosurgeonMieyo
@@ -246,12 +246,12 @@
   name: MMC autosurgeon (mantis blades)
   description: Implants a pair of covert deployable mantis blades into both of your arms. That's really cool.
   components:
-  # LuaM-start: contextual cybernetics guide.
+  # SCM-start: contextual cybernetics guide.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
     - ColossusMantisBlades
-  # LuaM-end
+  # SCM-end
   - type: AutoSurgeon
     targetBodyPart: Arm
     organForEachPart: OrganArmMantisBlade
@@ -262,12 +262,12 @@
   name: MMC autosurgeon (mantis blades) flatpack
   description: A flatpack used for constructing a MMC autosurgeon.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusMantisBlades
-  # LuaM-end
+  # SCM-end
   - type: Flatpack
     entity: AutosurgeonMantisBladesMieyo
   - type: StaticPrice
@@ -286,7 +286,7 @@
   components:
   - type: AutoSurgeon
     targetBodyPart: Torso
-    targetOrgan: Cns # LuaM: Heart > Cns
+    targetOrgan: Cns # SCM: Heart > Cns
     newPartProto: OrganCNSMMCSandevistan
 
 - type: entity
@@ -295,12 +295,12 @@
   name: MMC autosurgeon (EVT-002 Lotus) flatpack
   description: A flatpack used for constructing a MMC autosurgeon.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Flatpack
     entity: AutosurgeonSandevistanMieyo
   - type: StaticPrice

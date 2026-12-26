@@ -14,10 +14,10 @@ public sealed partial class MobsterAccentSystem : EntitySystem
     private static readonly Regex RegexUpperAr = new(@"(?<=\w)A[Rr](?=\w)");
     private static readonly Regex RegexFirstWord = new(@"^(\S+)");
     private static readonly Regex RegexLastWord = new(@"(\S+)$");
-// LuaM-start:
+// SCM-start:
     private static readonly Regex RegexRussianIng = new(@"(?<=\w\w)(ов)а(?!\w)", RegexOptions.IgnoreCase);
     private static readonly Regex RegexTrailingPunctuation = new(@"[\s\.!\?‽…]+$");
-// LuaM-end.
+// SCM-end.
 
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ReplacementAccentSystem _replacement = default!;
@@ -42,9 +42,9 @@ public sealed partial class MobsterAccentSystem : EntitySystem
         // king -> king
         //Uses captures groups to make sure the captialization of IN is kept
         msg = RegexIng.Replace(msg, "$1'");
-// LuaM-start:
+// SCM-start:
         msg = RegexRussianIng.Replace(msg, "$1$2");
-// LuaM-end.
+// SCM-end.
 
         // or -> uh and ar -> ah in the middle of words (fuhget, tahget)
         msg = RegexLowerOr.Replace(msg, "uh");
@@ -91,7 +91,7 @@ public sealed partial class MobsterAccentSystem : EntitySystem
             }
             if (lastWordAllCaps)
                 suffix = suffix.ToUpper();
-            msg = RegexTrailingPunctuation.Replace(msg, "") + suffix; // LuaM: msg += suffix > RegexTrailingPunctuation
+            msg = RegexTrailingPunctuation.Replace(msg, "") + suffix; // SCM: msg += suffix > RegexTrailingPunctuation
         }
 
         return msg;

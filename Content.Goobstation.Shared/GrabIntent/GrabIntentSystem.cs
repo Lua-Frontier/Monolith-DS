@@ -38,7 +38,7 @@ namespace Content.Goobstation.Shared.GrabIntent;
 /// </summary>
 public sealed partial class GrabIntentSystem : EntitySystem
 {
-    // LuaM-start
+    // SCM-start
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private ActionBlockerSystem _blocker = default!;
@@ -54,7 +54,7 @@ public sealed partial class GrabIntentSystem : EntitySystem
     [Dependency] private SharedVirtualItemSystem _virtualItem = default!;
     [Dependency] private StaminaSystem _stamina = default!;
     [Dependency] private StandingStateSystem _standing = default!;
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {

@@ -32,10 +32,10 @@ namespace Content.Client.MainMenu
         private ISawmill _sawmill = default!;
 
         private MainMenuControl _mainMenuControl = default!;
-        // LuaM-start
-        private _LuaM.Captcha.CaptchaWindow? _captcha;
+        // SCM-start
+        private _SCM.Captcha.CaptchaWindow? _captcha;
         private string _captchaAddress = "";
-        // LuaM-end
+        // SCM-end
         private bool _isConnecting;
         private bool _shouldGoLobby;
 
@@ -77,7 +77,7 @@ namespace Content.Client.MainMenu
             _client.RunLevelChanged -= RunLevelChanged;
             _netManager.ConnectFailed -= _onConnectFailed;
 
-            _captcha?.Close(); // LuaM
+            _captcha?.Close(); // SCM
             _mainMenuControl.Orphan();
         }
 
@@ -122,10 +122,10 @@ namespace Content.Client.MainMenu
 
         private void TryConnect(string address)
         {
-            // LuaM-start
+            // SCM-start
             _captcha?.Close();
             _captchaAddress = address;
-            // LuaM-end
+            // SCM-end
             var inputName = _mainMenuControl.UsernameBox.Text.Trim();
             if (!UsernameHelpers.IsNameValid(inputName, out var reason))
             {
@@ -213,8 +213,8 @@ namespace Content.Client.MainMenu
 
         private void _onConnectFailed(object? _, NetConnectFailArgs args)
         {
-            // LuaM-start
-            _captcha = _LuaM.Captcha.CaptchaWindow.ShowChallenge(args, _client, () => TryConnect(_captchaAddress));
+            // SCM-start
+            _captcha = _SCM.Captcha.CaptchaWindow.ShowChallenge(args, _client, () => TryConnect(_captchaAddress));
             if (_captcha != null)
             {
                 _netManager.ConnectFailed -= _onConnectFailed;
@@ -222,7 +222,7 @@ namespace Content.Client.MainMenu
                 _captcha.OnClose += () => _setConnectingState(false);
                 return;
             }
-            // LuaM-end
+            // SCM-end
             _userInterfaceManager.Popup(Loc.GetString("main-menu-failed-to-connect",("reason", args.Reason)));
             _netManager.ConnectFailed -= _onConnectFailed;
             _setConnectingState(false);

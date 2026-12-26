@@ -1,5 +1,5 @@
-using Content.Server._Funkystation.Explosion.EntitySystems; // LuaM: RMC explosion visuals
-using Content.Shared._LuaM.Explosion; // LuaM
+using Content.Server._Funkystation.Explosion.EntitySystems; // SCM: RMC explosion visuals
+using Content.Shared._SCM.Explosion; // SCM
 using System.Linq;
 using System.Numerics;
 using Content.Server.Administration.Logs;
@@ -52,7 +52,7 @@ namespace Content.Server.Explosion.EntitySystems;
 public sealed partial class ExplosionSystem : SharedExplosionSystem
 {
     [Dependency] private IRobustRandom _robustRandom = default!;
-    [Dependency] private ExplosionEffectSystem _explosionEffect = default!; // LuaM: RMC explosion visuals
+    [Dependency] private ExplosionEffectSystem _explosionEffect = default!; // SCM: RMC explosion visuals
     [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
@@ -129,7 +129,7 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
         // handled in ExplosionSystemAirtight.cs
         SubscribeLocalEvent<AirtightComponent, DamageChangedEvent>(OnAirtightDamaged);
-        InitializeWallCover(); // LuaM
+        InitializeWallCover(); // SCM
         SubscribeCvars();
         InitAirtightMap();
         InitVisuals();
@@ -233,10 +233,10 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             explosive.CanCreateVacuum,
             user);
 
-        // LuaM-start
+        // SCM-start
         var detonated = new ExplosiveDetonatedEvent((float) totalIntensity * mult, explosive.IntensitySlope, explosive.MaxIntensity);
         RaiseLocalEvent(uid, ref detonated);
-        // LuaM-end
+        // SCM-end
 
         if (explosive.DeleteAfterExplosion ?? delete)
             QueueDel(uid);
@@ -297,7 +297,7 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
     /// <summary>
     ///     Queue an explosions, centered on some entity.
     /// </summary>
-    public override void QueueExplosion(EntityUid uid, // LuaM
+    public override void QueueExplosion(EntityUid uid, // SCM
         string typeId,
         float totalIntensity,
         float slope,
@@ -318,10 +318,10 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
         if (!posFound)
             return;
 
-        // LuaM-start
+        // SCM-start
         if (TryQueueMicroExplosion(gridPos!.Value, typeId, totalIntensity, maxTileIntensity, tileBreakScale, maxTileBreak, canCreateVacuum, uid))
             return;
-        // LuaM-end
+        // SCM-end
 
         // Mono - MapCoordinates -> EntityCoordinates
         QueueExplosion(gridPos!.Value, typeId, totalIntensity, slope, maxTileIntensity, uid, tileBreakScale, maxTileBreak, canCreateVacuum, addLog: false);
@@ -404,13 +404,13 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
                 continue;
 
             var dst = queued.Proto.MaxCombineDistance;
-            dst = CombineDistance(queued, epicenter, totalIntensity, dst); // LuaM
+            dst = CombineDistance(queued, epicenter, totalIntensity, dst); // SCM
             if (!epicenter.TryDistance(EntityManager, queued.Epicenter, out var distance) || distance > dst)
                 continue;
 
             // they are close enough to combine so just add total intensity and prevent queuing another one
             queued.TotalIntensity += totalIntensity;
-            queued.MaxTileIntensity = MathF.Max(queued.MaxTileIntensity, maxTileIntensity); // LuaM
+            queued.MaxTileIntensity = MathF.Max(queued.MaxTileIntensity, maxTileIntensity); // SCM
             queued.Silent &= silent; // WOLFGATE(Planets): one audible contributor is enough to make the merged blast audible.
             return;
         }
@@ -464,14 +464,14 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
         var visualEnt = CreateExplosionVisualEntity(pos, queued.Proto.ID, spaceMatrix, spaceData, gridData.Values, iterationIntensity);
 
-        // LuaM start: RMC explosion visuals from forky-station #136 for every explosion with the plain fire, ship shells included.
+        // SCM start: RMC explosion visuals from forky-station #136 for every explosion with the plain fire, ship shells included.
         // The fire tiles of such an explosion are hidden, so the two animations don't stack. Coloured fire (radioactive, cryo) stays.
         if (queued.Proto.FireColor == null)
         {
             AddComp<ExplosionHideFireComponent>(visualEnt);
             _explosionEffect.SpawnEffects(pos, iterationIntensity.Count);
         }
-        // LuaM end
+        // SCM end
 
         // WOLFGATE(Planets) START: a silent blast still carves its crater, it just does not shake, push or sound.
         // See QueuedExplosion.Silent. The upstream shake and sound are only re-indented under this guard.
@@ -481,8 +481,8 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             CameraShake(iterationIntensity.Count * 4f, pos, queued.TotalIntensity);
         }
 
-        var smallSound = iterationIntensity.Count < queued.Proto.SmallSoundIterationThreshold; // LuaM
-        if (!queued.Silent && (!smallSound || CanPlaySmallExplosionSound(pos))) // LuaM
+        var smallSound = iterationIntensity.Count < queued.Proto.SmallSoundIterationThreshold; // SCM
+        if (!queued.Silent && (!smallSound || CanPlaySmallExplosionSound(pos))) // SCM
         {
             // play sound.
             // for the normal audio, we want everyone in pvs range
@@ -496,7 +496,7 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             // So actually maybe don't use Filter.Pvs at all and only use AddInRange?
             var audioRange = Math.Min(iterationIntensity.Count * 2, MaxExplosionAudioRange);
             var filter = Filter.Pvs(pos).AddInRange(pos, audioRange);
-            var sound = smallSound // LuaM
+            var sound = smallSound // SCM
                 ? queued.Proto.SmallSound
                 : queued.Proto.Sound;
 
@@ -505,8 +505,8 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             // play far sound
             // far sound should play for anyone who wasn't in range of any of the effects of the bomb
             var farAudioRange = iterationIntensity.Count * 5;
-            var farFilter = Filter.Empty().AddInRange(pos, farAudioRange).RemovePlayers(filter.Recipients); // LuaM
-            var farSound = smallSound // LuaM
+            var farFilter = Filter.Empty().AddInRange(pos, farAudioRange).RemovePlayers(filter.Recipients); // SCM
+            var farSound = smallSound // SCM
                 ? queued.Proto.SmallSoundFar
                 : queued.Proto.SoundFar;
 

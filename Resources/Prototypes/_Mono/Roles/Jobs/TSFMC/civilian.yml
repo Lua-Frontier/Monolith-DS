@@ -1,4 +1,4 @@
-# Commented by LuaM: TSF civilian role is disabled on our server
+# Commented by SCM: TSF civilian role is disabled on our server
 #- type: job
 #  id: TsfCivilian
 #  name: job-name-tsf-civilian

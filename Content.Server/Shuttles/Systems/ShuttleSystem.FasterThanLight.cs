@@ -316,13 +316,13 @@ public sealed partial class ShuttleSystem
         float? hyperspaceTime = null,
         string? priorityTag = null)
     {
-        // LuaM-start
+        // SCM-start
         if (!coordinates.IsValid(EntityManager) || !double.IsFinite(angle.Theta))
         {
             Log.Error($"Found invalid FTL destination with coordinates {coordinates} and angle {angle} for shuttle {shuttleUid}");
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         // Check if destination is an expedition map
         bool isExpedition = IsTargetExpedition(coordinates);
@@ -991,11 +991,11 @@ public sealed partial class ShuttleSystem
                 case FTLState.Cooldown:
                     UpdateFTLCooldown(entity);
                     break;
-// LuaM-start:
+// SCM-start:
                 case FTLState.Available:
                     RemCompDeferred<FTLComponent>(uid);
                     break;
-// LuaM-end.
+// SCM-end.
                 default:
                     Log.Error($"Found invalid FTL state {comp.State} for {uid}");
                     RemCompDeferred<FTLComponent>(uid);
@@ -1173,7 +1173,7 @@ public sealed partial class ShuttleSystem
     /// </summary>
     /// <param name="minOffset">Min offset for the final FTL.</param>
     /// <param name="maxOffset">Max offset for the final FTL from the box we spawn.</param>
-    internal bool TryGetFTLProximity( // LuaM: validate event arrivals before moving the grid
+    internal bool TryGetFTLProximity( // SCM: validate event arrivals before moving the grid
         EntityUid shuttleUid,
         EntityCoordinates targetCoordinates,
         out EntityCoordinates coordinates, out Angle angle,
@@ -1288,7 +1288,7 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     var margin = _random.NextFloat(-maxMargin, maxMargin);
-                    // LuaM: the offset can exceed the box width. Move both edges together.
+                    // SCM: the offset can exceed the box width. Move both edges together.
                     targetAABB = targetAABB.Translated(new Vector2(margin, 0f));
                 }
 
@@ -1307,7 +1307,7 @@ public sealed partial class ShuttleSystem
                 else
                 {
                     var margin = _random.NextFloat(-maxMargin, maxMargin);
-                    // LuaM: the offset can exceed the box height. Move both edges together.
+                    // SCM: the offset can exceed the box height. Move both edges together.
                     targetAABB = targetAABB.Translated(new Vector2(0f, margin));
                 }
             }

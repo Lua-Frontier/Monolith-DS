@@ -10,7 +10,7 @@
   - type: Damageable
     damageContainer: Silicon
   - type: Cybernetics
-  - type: CyberwareHumanity # LuaM
+  - type: CyberwareHumanity # SCM
     cost: 0.5
   - type: PirateBountyItem # Mono
     id: Cybernetics
@@ -116,7 +116,7 @@
       pryPowered: true
     - type: UseDelay # For insta prying
       delay: 1 # whoever ported the hands didnt see this part so theyre technically already insta prying, lmao
-  - type: PirateBountyItem # LuaM
+  - type: PirateBountyItem # SCM
     id: PirateBountyCybernetics
 
 - type: entity
@@ -146,7 +146,7 @@
     onAdd:
     - type: NoSlip
     - type: ProtectedFromStepTriggers
-  - type: PirateBountyItem # LuaM
+  - type: PirateBountyItem # SCM
     id: PirateBountyCybernetics
 
 - type: entity
@@ -162,7 +162,7 @@
     onAdd:
     - type: NoSlip
     - type: ProtectedFromStepTriggers
-  - type: PirateBountyItem # LuaM
+  - type: PirateBountyItem # SCM
     id: PirateBountyCybernetics
 
 - type: entity
@@ -173,7 +173,7 @@
   components:
   - type: DoAfterDelayMultiplier
     multiplier: 0.8
-  - type: PirateBountyItem # LuaM
+  - type: PirateBountyItem # SCM
     id: PirateBountyCybernetics
 
 - type: entity
@@ -184,5 +184,5 @@
   components:
   - type: DoAfterDelayMultiplier
     multiplier: 0.8
-  - type: PirateBountyItem # LuaM
+  - type: PirateBountyItem # SCM
     id: PirateBountyCybernetics

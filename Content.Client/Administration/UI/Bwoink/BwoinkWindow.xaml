@@ -1,4 +1,4 @@
-﻿ <!-- LuaM: SetSize: 920 520 > 1020 520 -->
+﻿ <!-- SCM: SetSize: 920 520 > 1020 520 -->
 <DefaultWindow xmlns="https://spacestation14.io"
                xmlns:cc="clr-namespace:Content.Client.Administration.UI.Bwoink" 
                SetSize="1020 520"
@@ -6,8 +6,8 @@
                HeaderClass="DS14MenuHeader"
                TitleClass="DS14MenuTitle"
                Title="{Loc 'bwoink-user-title'}">
-    <!-- LuaM-start: Dead Space 14 AHelp visual -->
+    <!-- SCM-start: Dead Space 14 AHelp visual -->
     <cc:BwoinkControl Name="Bwoink"
                       Access="Public" />
-    <!-- LuaM-end -->
+    <!-- SCM-end -->
 </DefaultWindow>

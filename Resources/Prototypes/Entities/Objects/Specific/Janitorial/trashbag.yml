@@ -22,7 +22,7 @@
       tags:
         - Cartridge
         - Trash
-        - TrashBagWhitelist # LuaM
+        - TrashBagWhitelist # SCM
   - type: UseDelay
     delay: 0.5
   - type: Tag

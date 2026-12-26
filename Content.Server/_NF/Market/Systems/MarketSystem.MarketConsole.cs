@@ -12,10 +12,10 @@ using Content.Shared.Power;
 using Content.Shared.Stacks;
 using Content.Shared.Storage;
 using Content.Shared.Materials;
-using Content.Shared.Item; // LuaM
-using Content.Shared.Tag; // LuaM
-using Content.Shared.Whitelist; // LuaM
-using Robust.Shared.Containers; // LuaM
+using Content.Shared.Item; // SCM
+using Content.Shared.Tag; // SCM
+using Content.Shared.Whitelist; // SCM
+using Robust.Shared.Containers; // SCM
 using Robust.Shared.Prototypes;
 
 
@@ -31,11 +31,11 @@ public sealed partial class MarketSystem
         SubscribeLocalEvent<MarketConsoleComponent, BoundUIOpenedEvent>(OnConsoleUiOpened);
         SubscribeLocalEvent<MarketConsoleComponent, MarketConsoleCartMessage>(OnCartMessage);
         SubscribeLocalEvent<MarketConsoleComponent, PowerChangedEvent>(OnPowerChanged);
-        SubscribeLocalEvent<MarketConsoleComponent, EntInsertedIntoContainerMessage>(OnCashChanged); // LuaM
-        SubscribeLocalEvent<MarketConsoleComponent, EntRemovedFromContainerMessage>(OnCashChanged); // LuaM
+        SubscribeLocalEvent<MarketConsoleComponent, EntInsertedIntoContainerMessage>(OnCashChanged); // SCM
+        SubscribeLocalEvent<MarketConsoleComponent, EntRemovedFromContainerMessage>(OnCashChanged); // SCM
     }
 
-    // LuaM-start: cash in or out updates the shown cash
+    // SCM-start: cash in or out updates the shown cash
     private void OnCashChanged(EntityUid uid, MarketConsoleComponent component, ContainerModifiedMessage args)
     {
         if (!_consoleCash.IsCashSlot(uid, args.Container.ID))
@@ -48,7 +48,7 @@ public sealed partial class MarketSystem
                 RefreshState(uid, bank.Balance, marketMultiplier, component);
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnPowerChanged(EntityUid uid, MarketConsoleComponent component, ref PowerChangedEvent args)
     {
@@ -63,7 +63,7 @@ public sealed partial class MarketSystem
     /// <param name="entitySoldEvent">The details of the event</param>
     private void OnEntitySoldEvent(ref EntitySoldEvent entitySoldEvent)
     {
-        // LuaM: sales anywhere go into the shared buyback pool
+        // SCM: sales anywhere go into the shared buyback pool
         if (!TryGetSaleMarket(entitySoldEvent.Grid, out var market))
             return;
 
@@ -206,7 +206,7 @@ public sealed partial class MarketSystem
             if (!entProto.TryComp<PhysicalCompositionComponent>(out var composition, Factory))
                 continue;
 
-            // LuaM: same market whitelist/blacklist as single sold items, e.g. no fissile uranium out of a sold silo
+            // SCM: same market whitelist/blacklist as single sold items, e.g. no fissile uranium out of a sold silo
             if (!IsMarketAllowed(marketDataComponent, entProto))
                 continue;
 
@@ -221,17 +221,17 @@ public sealed partial class MarketSystem
             _sharedMaterialStorageSystem.TrySetMaterialAmount(sold, materialProto, overflowMaterial, materialStorageComponent);
 
 
-            // LuaM: use the stack prototype, not the sheet entity id, so buyback spawns proper stacks
+            // SCM: use the stack prototype, not the sheet entity id, so buyback spawns proper stacks
             string? stackPrototypeId = null;
             if (entProto.TryComp<StackComponent>(out var stack, Factory))
                 stackPrototypeId = stack.StackTypeId;
 
             // Increase the count in the MarketData for this material
-            marketDataComponent.MarketDataList.Upsert(entProto.ID, amountToSpawn, price, stackPrototypeId); // LuaM: material.StackEntity > stackPrototypeId
+            marketDataComponent.MarketDataList.Upsert(entProto.ID, amountToSpawn, price, stackPrototypeId); // SCM: material.StackEntity > stackPrototypeId
         }
     }
 
-    // LuaM-start: whitelist checks for materials that only exist as numbers inside a material storage
+    // SCM-start: whitelist checks for materials that only exist as numbers inside a material storage
     private bool IsMarketAllowed(CargoMarketDataComponent market, EntityPrototype proto)
     {
         return (market.Whitelist == null || IsPrototypeValid(market.Whitelist, proto)) &&
@@ -272,7 +272,7 @@ public sealed partial class MarketSystem
 
         return list.RequireAll;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Calculates the total number of entities in the market data list, taking into account the maximum stack count for stackable items.
@@ -483,7 +483,7 @@ public sealed partial class MarketSystem
             component.TransactionCost,
             CalculateEntityAmount(cartData)
         );
-        newState.Cash = _consoleCash.GetCash(consoleUid); // LuaM
+        newState.Cash = _consoleCash.GetCash(consoleUid); // SCM
         _ui.SetUiState(consoleUid, MarketConsoleUiKey.Default, newState);
     }
 }

@@ -3,11 +3,11 @@
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       MouseFilter="Stop"
                       MinWidth="200" MinHeight="150">
-    <PanelContainer Name="WindowBackground" StyleClasses="AngleRect" /> <!-- LuaM: named for UseDeadSpaceMenuStyle -->
+    <PanelContainer Name="WindowBackground" StyleClasses="AngleRect" /> <!-- SCM: named for UseDeadSpaceMenuStyle -->
 
     <BoxContainer Orientation="Vertical">
         <Control>
-            <PanelContainer Name="WindowHeading" StyleClasses="WindowHeadingBackground" /> <!-- LuaM: named for UseDeadSpaceMenuStyle -->
+            <PanelContainer Name="WindowHeading" StyleClasses="WindowHeadingBackground" /> <!-- SCM: named for UseDeadSpaceMenuStyle -->
             <BoxContainer Margin="4 2 8 0" Orientation="Horizontal">
                 <Label Name="WindowTitle"
                        HorizontalExpand="True" VAlign="Center" StyleClasses="FancyWindowTitle" />

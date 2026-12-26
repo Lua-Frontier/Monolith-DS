@@ -9,7 +9,7 @@ using Content.Shared._NF.Shipyard.Components;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Physics; // Mono
 using Robust.Shared.Physics.Components;
-using Robust.Shared.Timing; // LuaM
+using Robust.Shared.Timing; // SCM
 
 namespace Content.Server.Shuttles.Systems;
 
@@ -18,16 +18,16 @@ public sealed partial class ShuttleSystem
     [Dependency] private RadarConsoleSystem _radarConsole = default!;
 
     private const float SpaceFrictionStrength = 0.0075f;
-    public const float DampenDampingStrength = 0.25f; // LuaM  private > public
+    public const float DampenDampingStrength = 0.25f; // SCM  private > public
     private const float AnchorDampingStrength = 2.5f;
-    // LuaM-start:
+    // SCM-start:
     private readonly Dictionary<EntityUid, TimeSpan> _unmannedSince = new();
     private static readonly TimeSpan UnmannedGracePeriod = TimeSpan.FromSeconds(3);
     private static readonly TimeSpan UnmannedDampenPeriod = TimeSpan.FromSeconds(4);
-    // LuaM-end
+    // SCM-end
     private void NfInitialize()
     {
-        // LuaM-start
+        // SCM-start
         Subs.BuiEvents<ShuttleConsoleComponent>(ShuttleConsoleUiKey.Key, subs =>
         {
             subs.Event<SetInertiaDampeningRequest>(OnSetInertiaDampening);
@@ -35,16 +35,16 @@ public sealed partial class ShuttleSystem
             subs.Event<SetTargetCoordinatesRequest>(NfSetTargetCoordinates);
             subs.Event<SetHideTargetRequest>(NfSetHideTarget);
         });
-        // LuaM-end
+        // SCM-end
     }
 
-    // LuaM-start:
+    // SCM-start:
     private void NfOnShuttleShutdown(EntityUid uid)
     {
         _unmannedSince.Remove(uid);
         _impactedAt.Remove(uid);
     }
-    // LuaM-end
+    // SCM-end
 
     public bool SetInertiaDampening(EntityUid uid, PhysicsComponent physicsComponent, ShuttleComponent shuttleComponent, TransformComponent transform, InertiaDampeningMode mode)
     {
@@ -113,7 +113,7 @@ public sealed partial class ShuttleSystem
             maxSpeed = Math.Max(speed, 0f);
 
         pilot.SetMaxVelocity = maxSpeed;
-        component.AutopilotMaxSpeed = maxSpeed; // LuaM sync max speed
+        component.AutopilotMaxSpeed = maxSpeed; // SCM sync max speed
 
         // Refresh the shuttle consoles to update the UI
         _console.RefreshShuttleConsoles(xform.GridUid.Value);
@@ -167,7 +167,7 @@ public sealed partial class ShuttleSystem
             }
         }
     }
-    // LuaM-start: | stop shuttles without control
+    // SCM-start: | stop shuttles without control
     private void UpdateUnmannedShuttles()
     {
         var now = _gameTiming.CurTime;
@@ -202,7 +202,7 @@ public sealed partial class ShuttleSystem
             SetInertiaDampening(uid, physics, shuttle, xform, targetMode);
         }
     }
-    // LuaM-end
+    // SCM-end
     public void NfSetTargetCoordinates(EntityUid uid, ShuttleConsoleComponent component, SetTargetCoordinatesRequest args)
     {
         if (!TryComp<RadarConsoleComponent>(uid, out var radarConsole))

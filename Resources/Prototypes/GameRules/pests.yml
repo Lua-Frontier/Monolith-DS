@@ -85,9 +85,9 @@
       prob: 0.05 # Mono
     - id: MobMothroach
       prob: 0.005 # Mono
-    - id: MobMothroachRosy # Frontier # LuaM: MobRosyMothroach > MobMothroachRosy
+    - id: MobMothroachRosy # Frontier # SCM: MobRosyMothroach > MobMothroachRosy
       prob: 0.005 # Mono
-# LuaM-start:
+# SCM-start:
     - id: MobMothroachLeopard # Frontier
       prob: 0.0005 # Mono
     - id: MobMothroachCecropia # Frontier
@@ -108,7 +108,7 @@
       prob: 0.0025
     - id: MobSquackroach
       prob: 0.0025
-# LuaM-end.
+# SCM-end.
     specialEntries: # Mono
     - id: MobCorticalBorer # Mono
       prob: 0.001 # Mono

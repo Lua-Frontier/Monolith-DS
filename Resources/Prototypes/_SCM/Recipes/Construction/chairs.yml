@@ -1,0 +1,237 @@
+- type: construction
+  id: SCMChairPizzeria
+  name: pizzeria chair
+  description: It looks spooky.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchairpizzeria
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: pizza_chair
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairRed
+  name: red chair
+  description: It looks comfy.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchairred
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: red_chair
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairWhite
+  name: white chair
+  description: It looks comfy.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchairwhite
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: white_chair
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairBarStool
+  name: bar stool
+  description: This is a chair.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchairbarstool
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: bar-stool
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairBarStool2
+  name: swivel bar stool
+  description: This is a chair.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchairbarstool2
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: bar-stool2
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairComfyBlack
+  name: comfy black chair
+  description: This is a chair.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchaircomfyblack
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: comfy_black
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairComfyMaroon
+  name: comfy maroon chair
+  description: This is a chair.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchaircomfymaroon
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: comfy_maroon
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairComfyWhite
+  name: comfy white chair
+  description: This is a chair.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchaircomfywhite
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: comfy_white
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairKing
+  name: king chair
+  description: This is a chair.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchairking
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: king
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairRich
+  name: rich chair
+  description: This is a chair.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchairrich
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: rich
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairRichWhite
+  name: rich white chair
+  description: This is a chair.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchairrichwhite
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: rich_white
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairStyle
+  name: style chair
+  description: This is a chair.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchairstyle
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: style
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairWoodenStool
+  name: wooden stool
+  description: This is a chair.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchairwoodenstool
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: wooden-stool
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
+
+- type: construction
+  id: SCMChairWoodenStool2
+  name: small wooden chair
+  description: This is a chair.
+  graph: SCMSeat
+  startNode: start
+  targetNode: scmchairwoodenstool2
+  category: construction-category-furniture
+  icon:
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: wooden-stool2
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked

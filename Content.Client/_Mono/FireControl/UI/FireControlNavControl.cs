@@ -38,11 +38,11 @@ public sealed class FireControlNavControl : ShuttleNavControl
     private float _lastCursorUpdateTime = 0f;
     private const float CursorUpdateInterval = 0.1f; // 10 updates per second
 
-    // LuaM-start
+    // SCM-start
     private static readonly TimeSpan LosInterval = TimeSpan.FromSeconds(0.1);
     private readonly Dictionary<NetEntity, bool> _los = new();
     private TimeSpan _nextLos;
-    // LuaM-end
+    // SCM-end
 
     public FireControlNavControl() : base(64f, 512f, 512f)
     {
@@ -91,12 +91,12 @@ public sealed class FireControlNavControl : ShuttleNavControl
         foreach (var blip in blips)
             _blipColors[blip.NetUid] = blip.Config.Color;
 
-        // LuaM-start
+        // SCM-start
         var now = Timing.RealTime;
         var recheck = now >= _nextLos;
         if (recheck)
             _nextLos = now + LosInterval;
-        // LuaM-end
+        // SCM-end
 
         if (_controllables != null)
         {
@@ -113,7 +113,7 @@ public sealed class FireControlNavControl : ShuttleNavControl
                     var cursorWorldPos = Vector2.Transform(cursorViewPos, viewToWorld);
 
                     var direction = cursorWorldPos - worldPos;
-                    // LuaM-start
+                    // SCM-start
                     if (!controllable.IgnoresLos && (recheck || !_los.ContainsKey(controllable.NetEntity)))
                     {
                         var ray = new CollisionRay(worldPos, direction.Normalized(), (int)CollisionGroup.Impassable);
@@ -122,7 +122,7 @@ public sealed class FireControlNavControl : ShuttleNavControl
 
                     if ((controllable.IgnoresLos || _los.GetValueOrDefault(controllable.NetEntity)) && _blipColors.TryGetValue(controllable.NetEntity, out var color))
                         handle.DrawLine(Vector2.Transform(worldPos, worldToView), cursorViewPos, color.WithAlpha(0.3f));
-                    // LuaM-end
+                    // SCM-end
                 }
             }
         }
@@ -132,7 +132,7 @@ public sealed class FireControlNavControl : ShuttleNavControl
     {
         _activeConsole = console;
         _controllables = controllables;
-        _los.Clear(); // LuaM
+        _los.Clear(); // SCM
     }
 
     public void UpdateSelectedWeapons(HashSet<NetEntity> selectedWeapons)

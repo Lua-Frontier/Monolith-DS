@@ -43,7 +43,7 @@ public sealed partial class DoorSystem : SharedDoorSystem
         if (args.Powered)
         {
             if (ent.Comp.BoltWireCut)
-                TrySetBoltDown(ent, true); // LuaM
+                TrySetBoltDown(ent, true); // SCM
         }
 
         ent.Comp.Powered = args.Powered;

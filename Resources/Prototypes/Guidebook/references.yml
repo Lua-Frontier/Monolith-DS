@@ -1,20 +1,20 @@
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: References
-  name: guide-entry-colossus-catalogue # LuaM: compatible entry for previous references root.
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Index.xml
-# LuaM-end
+  name: guide-entry-colossus-catalogue # SCM: compatible entry for previous references root.
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Index.xml
+# SCM-end
 
 - type: guideEntry
   id: Drinks
-  priority: 150 # LuaM: catalog order
+  priority: 150 # SCM: catalog order
   name: guide-entry-drinks
   text: "/ServerInfo/Guidebook/ReferenceTables/Drinks.xml"
   filterEnabled: True
 
 - type: guideEntry
   id: FoodRecipes
-  priority: 160 # LuaM: catalog order
+  priority: 160 # SCM: catalog order
   name: guide-entry-foodrecipes
   text: "/ServerInfo/Guidebook/Service/FoodRecipes.xml"
   filterEnabled: True

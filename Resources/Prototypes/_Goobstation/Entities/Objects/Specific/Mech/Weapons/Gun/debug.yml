@@ -62,7 +62,7 @@
     availableModes:
       - FullAuto
     soundGunshot:
-      path: /Audio/_LuaM/Weapons/Guns/EG-P/shot.ogg
+      path: /Audio/_SCM/Weapons/Guns/EG-P/shot.ogg
   - type: AmmoCounter
 
 - type: entity

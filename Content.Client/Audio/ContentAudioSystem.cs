@@ -7,7 +7,7 @@ namespace Content.Client.Audio;
 public sealed partial class ContentAudioSystem : SharedContentAudioSystem
 {
     // Need how much volume to change per tick and just remove it when it drops below "0"
-    private readonly Dictionary<EntityUid, (float VolumeChange, MusicChannel Channel)> _fadingOut = new(); // LuaM
+    private readonly Dictionary<EntityUid, (float VolumeChange, MusicChannel Channel)> _fadingOut = new(); // SCM
 
     // Need volume change per tick + target volume.
     private readonly Dictionary<EntityUid, (float VolumeChange, float TargetVolume)> _fadingIn = new();
@@ -32,9 +32,9 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
     public const float TtsMultiplier = 3f; // Corvax-TTS
     public const float CombatMultiplier = 3f; //Mono
 
-    // LuaM-start: the music sliders display whole percentages, including for saved settings.
+    // SCM-start: the music sliders display whole percentages, including for saved settings.
     internal static float NormalizeMusicGain(float gain, float scale) => gain <= 0.005f * scale ? 0f : gain;
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
@@ -96,13 +96,13 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
 
     public void FadeOut(EntityUid? stream, AudioComponent? component = null, float duration = DefaultDuration)
     {
-        if (stream == null || duration <= 0f || !Resolve(stream.Value, ref component, false)) // LuaM: the stream may have already ended
+        if (stream == null || duration <= 0f || !Resolve(stream.Value, ref component, false)) // SCM: the stream may have already ended
             return;
 
         // Just in case
         // TODO: Maybe handle the removals by making it seamless?
         _fadingIn.Remove(stream.Value);
-        // LuaM start
+        // SCM start
         var diff = component.Params.Volume - MinVolume;
         if (!float.IsFinite(diff) || diff <= 0f)
         {
@@ -113,10 +113,10 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
 
         var channel = stream == _ambientMusicStream ? _playingChannel : MusicChannel.None;
         _fadingOut[stream.Value] = (diff / duration, channel);
-        // LuaM end
+        // SCM end
     }
 
-    // LuaM-start
+    // SCM-start
     private void SilenceMusicStream(EntityUid stream)
     {
         _fadingIn.Remove(stream);
@@ -128,11 +128,11 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
         _audio.SetGain(stream, 0f, component);
         _audio.Stop(stream, component);
     }
-    // LuaM-end
+    // SCM-end
 
     public void FadeIn(EntityUid? stream, AudioComponent? component = null, float duration = DefaultDuration)
     {
-        // LuaM start
+        // SCM start
         if (stream == null || duration <= 0f || !Resolve(stream.Value, ref component, false) || !float.IsFinite(component.Params.Volume) || component.Params.Volume <= MinVolume)
             return;
 
@@ -141,14 +141,14 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
         var change = (MinVolume - curVolume) / duration;
         _fadingIn[stream.Value] = (change, curVolume);
         _audio.SetVolume(stream, MinVolume, component);
-        // LuaM end
+        // SCM end
     }
 
     private void UpdateFades(float frameTime)
     {
         _fadeToRemove.Clear();
 
-        foreach (var (stream, (change, _)) in _fadingOut) // LuaM
+        foreach (var (stream, (change, _)) in _fadingOut) // SCM
         {
             if (!TryComp(stream, out AudioComponent? component))
             {
@@ -156,11 +156,11 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
                 continue;
             }
 
-            var volume = component.Params.Volume - change * frameTime; // LuaM
-            volume = float.IsFinite(volume) ? MathF.Max(MinVolume, volume) : MinVolume; // LuaM
+            var volume = component.Params.Volume - change * frameTime; // SCM
+            volume = float.IsFinite(volume) ? MathF.Max(MinVolume, volume) : MinVolume; // SCM
             _audio.SetVolume(stream, volume, component);
 
-            if (volume <= MinVolume) // LuaM
+            if (volume <= MinVolume) // SCM
             {
                 _audio.Stop(stream);
                 _fadeToRemove.Add(stream);
@@ -183,11 +183,11 @@ public sealed partial class ContentAudioSystem : SharedContentAudioSystem
                 continue;
             }
 
-            var volume = component.Params.Volume - change * frameTime; // LuaM
-            volume = float.IsFinite(volume) ? MathF.Min(target, volume) : target; // LuaM
+            var volume = component.Params.Volume - change * frameTime; // SCM
+            volume = float.IsFinite(volume) ? MathF.Min(target, volume) : target; // SCM
             _audio.SetVolume(stream, volume, component);
 
-            if (volume >= target) // LuaM
+            if (volume >= target) // SCM
             {
                 _fadeToRemove.Add(stream);
             }

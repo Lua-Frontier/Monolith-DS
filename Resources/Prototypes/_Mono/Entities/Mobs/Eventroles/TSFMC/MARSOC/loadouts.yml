@@ -1,8 +1,8 @@
 - type: startingGear
   id: MarsocOperativeGear
   equipment:
-    jumpsuit: ClothingUniformTSFMC # LuaM: ClothingUniformTsfmcMopp > ClothingUniformTSFMC
-    back: ClothingBackpackHolding # LuaM: ClothingBackpackERTLeader > ClothingBackpackHolding
+    jumpsuit: ClothingUniformTSFMC # SCM: ClothingUniformTsfmcMopp > ClothingUniformTSFMC
+    back: ClothingBackpackHolding # SCM: ClothingBackpackERTLeader > ClothingBackpackHolding
     eyes: ClothingEyesHudNfsd
     ears: ClothingHeadsetAltTsfmcMarsoc
     gloves: ClothingHandsGlovesTacticalCombatBlack
@@ -13,14 +13,14 @@
     pocket2: WeaponPistolMk58
     belt: ClothingBeltWebbingsNormalTSFMC
     neck: ClothingNeckIFFCyan
-    suitstorage: JetpackVoidTSFFilled # LuaM: suitStorage > suitstorage, slot names are case-sensitive; OxygenTankFilled > JetpackVoidTSFFilled
+    suitstorage: JetpackVoidTSFFilled # SCM: suitStorage > suitstorage, slot names are case-sensitive; OxygenTankFilled > JetpackVoidTSFFilled
   inhand:
   - WeaponLMGMR8B
   - GunAttachmentGripErebusLAM
   storage:
     back:
     - RadioHandheldNF
-    - BaseSecurityUplinkRadioMarsocGhost # LuaM: BaseSecurityUplinkRadioDeputy > BaseSecurityUplinkRadioMarsocGhost
+    - BaseSecurityUplinkRadioMarsocGhost # SCM: BaseSecurityUplinkRadioDeputy > BaseSecurityUplinkRadioMarsocGhost
     - DoubleEmergencyOxygenTank
     - MedkitCombatFilled
     - MedkitCombatFilled
@@ -30,7 +30,7 @@
     - EnergySwordNfsd
     - BluespaceLifelineImplanter
     - PinpointerUniversal
-    # LuaM-start: overwatch, the MARSOC kit tools and the ERT medical pouch
+    # SCM-start: overwatch, the MARSOC kit tools and the ERT medical pouch
     - TSFHandheldOverwatchConsole
     - JawsOfLifeTSF
     - PowerDrillTSF
@@ -42,7 +42,7 @@
     - CQCManual
     - PowerCellAntiqueProto
     - PowerCellAntiqueProto
-    # LuaM-end
+    # SCM-end
     belt:
     - Magazine8x65mmSKR
     - Magazine8x65mmSKR

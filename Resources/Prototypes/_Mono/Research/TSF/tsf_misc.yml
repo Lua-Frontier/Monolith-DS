@@ -2,71 +2,71 @@
   id: TsfForensics
   name: research-technology-tsfmc-forensics
   entityIcon: ForensicScanner
-  discipline: TsfmcEquipment # LuaM TsfmcGear > TsfmcEquipment
+  discipline: TsfmcEquipment # SCM TsfmcGear > TsfmcEquipment
   tier: 1
-  cost: 15000 # LuaM: 5000 > 15000
+  cost: 15000 # SCM: 5000 > 15000
   recipeUnlocks:
   - ForensicsScannerTSF
   - DemagTSF
-  # - ClothingEyesNightVisionGoggles # Commented by LuaM
+  # - ClothingEyesNightVisionGoggles # Commented by SCM
   - MotionDetectorTSF
   - CrowbarPocketTSF
   technologyPrerequisites:
   - UniversalMaterialResearchT1
-  position: 7, 7 # LuaM: 12, -1 > 7, 7
+  position: 7, 7 # SCM: 12, -1 > 7, 7
 
 - type: technology
   id: TsfEshield
   name: research-technology-tsfmc-eshield
   entityIcon: EnergyShield
-  discipline: TsfmcEquipment # LuaM TsfmcWeaponry > TsfmcEquipment
+  discipline: TsfmcEquipment # SCM TsfmcWeaponry > TsfmcEquipment
   tier: 2
   cost: 30000
   recipeUnlocks:
   - EnergyShieldTSF
-  - EnergySwordTSF # LuaM
+  - EnergySwordTSF # SCM
   technologyPrerequisites:
-  # - UniversalMaterialResearchT2 # Commented by LuaM
-# LuaM-start:
+  # - UniversalMaterialResearchT2 # Commented by SCM
+# SCM-start:
   - TsfAdvancedWeapons
   - TsfPortableRecharger
-# LuaM-end.
-  position: 6, 10 # LuaM: 12, 9 > 6, 10
+# SCM-end.
+  position: 6, 10 # SCM: 12, 9 > 6, 10
 
 - type: technology
   id: TsfTierOneVouchers
   name: research-technology-tsfmc-tier-one-vouchers
   entityIcon: ShipVoucherTsfT0
-  discipline: TsfmcEquipment # LuaM TsfmcShipyard > TsfmcEquipment
+  discipline: TsfmcEquipment # SCM TsfmcShipyard > TsfmcEquipment
   tier: 1
   cost: 40000
   recipeUnlocks:
   - ShipVoucherTsfT0Recipe
   - ShipVoucherTsfT1Recipe
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
+  # - UniversalMaterialResearchT1 # Commented by SCM
   - TsfForensics
-  position: 6, 6 # LuaM: 11, 1 > 6, 6
+  position: 6, 6 # SCM: 11, 1 > 6, 6
 
 - type: technology
   id: TsfTierTwoVouchers
   name: research-technology-tsfmc-tier-two-vouchers
   entityIcon: ShipVoucherTsfT2
-  discipline: TsfmcEquipment # LuaM TsfmcShipyard > TsfmcEquipment
+  discipline: TsfmcEquipment # SCM TsfmcShipyard > TsfmcEquipment
   tier: 2
   cost: 60000
   recipeUnlocks:
   - ShipVoucherTsfT2Recipe
   technologyPrerequisites:
   - TsfTierOneVouchers
-  # - UniversalMaterialResearchT2 # Commented by LuaM
-  position: 5, 6 # LuaM: 11, 7 > 5, 6
+  # - UniversalMaterialResearchT2 # Commented by SCM
+  position: 5, 6 # SCM: 11, 7 > 5, 6
 
 - type: technology
   id: TsfTierThreeVouchers
   name: research-technology-tsfmc-tier-three-vouchers
   entityIcon: ShipVoucherLuda
-  discipline: TsfmcEquipment # LuaM TsfmcShipyard > TsfmcEquipment
+  discipline: TsfmcEquipment # SCM TsfmcShipyard > TsfmcEquipment
   tier: 3
   cost: 150000
   recipeUnlocks:
@@ -74,15 +74,15 @@
   - ShipVoucherPolarisRecipe
   technologyPrerequisites:
   - TsfTierTwoVouchers
-  # - UniversalMaterialResearchT3 # Commented by LuaM
+  # - UniversalMaterialResearchT3 # Commented by SCM
   - UniveralSandboxCruiseMissiles
-  position: 4, 6 # LuaM: 11, 12 > 4, 6
+  position: 4, 6 # SCM: 11, 12 > 4, 6
 
 - type: technology
   id: TsfMeds
   name: research-technology-tsfmc-advanced-meds
   entityIcon: MedkitCombatFilled
-  discipline: CivilianServices # LuaM: TsfmcGear > CivilianServices
+  discipline: CivilianServices # SCM: TsfmcGear > CivilianServices
   tier: 2
   cost: 20000
   recipeUnlocks:
@@ -90,67 +90,67 @@
   - MeshTSF
   technologyPrerequisites:
   - UniversalMaterialResearchT1
-  - AdvancedTreatment # LuaM
-  position: 4, 9 # LuaM: 12, -2 > 4, 9
+  - AdvancedTreatment # SCM
+  position: 4, 9 # SCM: 12, -2 > 4, 9
 
 - type: technology
   id: TsfNanofoam
   name: research-technology-tsfmc-nanofoam
   entityIcon: NanolaminateFoamGrenade
-  discipline: TsfmcEquipment # LuaM TsfmcGear > TsfmcEquipment
+  discipline: TsfmcEquipment # SCM TsfmcGear > TsfmcEquipment
   tier: 2
   cost: 15000
   recipeUnlocks:
   - NanolaminateFoamGrenadeTSF
   technologyPrerequisites:
-  # - UniversalMaterialResearchT2 # Commented by LuaM
-  - TsfForensics # LuaM
-  position: 8, 6 # LuaM: 12, 10 > 8, 6
+  # - UniversalMaterialResearchT2 # Commented by SCM
+  - TsfForensics # SCM
+  position: 8, 6 # SCM: 12, 10 > 8, 6
 
 - type: technology
   id: TsfPortableRecharger
   name: research-technology-tsfmc-portable-recharger
   entityIcon: PortableRecharger
-  discipline: TsfmcEquipment # LuaM TsfmcGear > TsfmcEquipment
+  discipline: TsfmcEquipment # SCM TsfmcGear > TsfmcEquipment
   tier: 1
   cost: 15000
   recipeUnlocks:
   - PortableRecharger
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
-  - TsfForensics # LuaM
-  - PortableFission # LuaM
-  position: 8, 8 # LuaM: 12, -3 > 8, 8
+  # - UniversalMaterialResearchT1 # Commented by SCM
+  - TsfForensics # SCM
+  - PortableFission # SCM
+  position: 8, 8 # SCM: 12, -3 > 8, 8
 
 - type: technology
   id: TSFBasicBorgModule
   name: research-technology-tsfmc-basic-module
   entityIcon: BorgModuleTSFStandardWeapon
-  discipline: TsfmcEquipment # LuaM TsfmcGear > TsfmcEquipment
+  discipline: TsfmcEquipment # SCM TsfmcGear > TsfmcEquipment
   tier: 1
   cost: 10000
   recipeUnlocks:
   - BasicBorgCombatModuleTSF
   - BorgIFFTSF
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
-  - TsfPortableRecharger # LuaM
-  position: 9, 9 # LuaM: 12, -4 > 9, 9
+  # - UniversalMaterialResearchT1 # Commented by SCM
+  - TsfPortableRecharger # SCM
+  position: 9, 9 # SCM: 12, -4 > 9, 9
 
 - type: technology
   id: TSFAdvancedBorgModule
   name: research-technology-tsfmc-advanced-module
   entityIcon: BorgModuleTSFAdvancedWeapon
-  discipline: TsfmcEquipment # LuaM TsfmcGear > TsfmcEquipment
+  discipline: TsfmcEquipment # SCM TsfmcGear > TsfmcEquipment
   tier: 3
-  cost: 45000 # LuaM: 65000 > 45000
+  cost: 45000 # SCM: 65000 > 45000
   recipeUnlocks:
   - AdvancedBorgCombatModuleTSF
   technologyPrerequisites:
   - TSFBasicBorgModule
-  position: 10, 9 # LuaM: 12, 14 > 10, 9
+  position: 10, 9 # SCM: 12, 14 > 10, 9
 
-- type: technology # LuaM
+- type: technology # SCM
   id: TsfmcMopp
   name: research-technology-tsfmc-mopp-equipment
   entityIcon: ClothingUniformTsfmcMopp
@@ -169,21 +169,21 @@
   id: TSFAdvancedBionics
   name: research-technology-tsfmc-sandevistan
   entityIcon: OrganCNSTSFSandevistan
-  discipline: TsfmcEquipment # LuaM TsfmcGear > TsfmcEquipment
+  discipline: TsfmcEquipment # SCM TsfmcGear > TsfmcEquipment
   tier: 3
   cost: 75000
   recipeUnlocks:
   - AutosurgeonSandevistanTSF
-  # LuaM-start: humanity chips
+  # SCM-start: humanity chips
   - AutosurgeonHumanityChipMk2Recipe
-  # LuaM-end
-  - AutosurgeonDermalArmorReflectiveRecipe # LuaM
-  - AutosurgeonMantisBladesMaxTacRecipe # LuaM
+  # SCM-end
+  - AutosurgeonDermalArmorReflectiveRecipe # SCM
+  - AutosurgeonMantisBladesMaxTacRecipe # SCM
   technologyPrerequisites:
   # - UniversalMaterialResearchT3
-  - Hypospray # LuaM
-  - AdvancedTreatment # LuaM
-  position: 11, 8 # LuaM 2, -28 > 11< 8
+  - Hypospray # SCM
+  - AdvancedTreatment # SCM
+  position: 11, 8 # SCM 2, -28 > 11< 8
 
 #- type: technology
 #  id: TSFExperimentalBionics

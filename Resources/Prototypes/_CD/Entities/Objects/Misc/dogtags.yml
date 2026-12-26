@@ -9,7 +9,7 @@
     layers:
     - state: dogtag
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: _CD/Objects/Misc/dogtags.rsi
   - type: Appearance
   - type: Engraveable

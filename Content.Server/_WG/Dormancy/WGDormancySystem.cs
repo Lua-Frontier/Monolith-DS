@@ -6,7 +6,7 @@ using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Shuttles.Components;
 using Content.Shared._WG.Planets;
-using Content.Shared._LuaM.CCVar; // LuaM
+using Content.Shared._SCM.CCVar; // SCM
 using Robust.Shared.Configuration;
 using Robust.Shared.Enums;
 using Robust.Shared.Player;
@@ -69,7 +69,7 @@ public sealed partial class WGDormancySystem : EntitySystem
         _mindQuery = GetEntityQuery<MindContainerComponent>();
         _ftlQuery = GetEntityQuery<FTLComponent>();
 
-        Subs.CVar(_cfg, LuaMCVars.OffPlanetDormancy /* LuaM: WolfmedCVars */, value => _offPlanetDormancy = value, true);
+        Subs.CVar(_cfg, SCMCVars.OffPlanetDormancy /* SCM: WolfmedCVars */, value => _offPlanetDormancy = value, true);
         SubscribeLocalEvent<PlayerAttachedEvent>(_ => _nextRefresh = TimeSpan.Zero);
     }
 
@@ -143,10 +143,10 @@ public sealed partial class WGDormancySystem : EntitySystem
         if (_offPlanetActive.Contains((map, ChunkOf(_transform.GetWorldPosition(xform)))))
             return false;
 
-        return !_mobState.IsCritical(uid) && !(TryComp<Content.Server.Body.Components.BloodstreamComponent>(uid, out var blood) && blood.BleedAmount > 0f) /* LuaM: Wolfmed bleed rate */;
+        return !_mobState.IsCritical(uid) && !(TryComp<Content.Server.Body.Components.BloodstreamComponent>(uid, out var blood) && blood.BleedAmount > 0f) /* SCM: Wolfmed bleed rate */;
     }
 
-    // LuaM: MoverController checks the existing physics query before calling IsActive.
+    // SCM: MoverController checks the existing physics query before calling IsActive.
 
     /// <summary>Whether any player is anywhere on the planet a map belongs to; true off-planet.</summary>
     public bool IsMapActive(EntityUid map)

@@ -5,7 +5,7 @@ using Content.Shared.Buckle.Components;
 using Content.Shared.CombatMode;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Damage;
-using Content.Shared.Damage.Components; // LuaM
+using Content.Shared.Damage.Components; // SCM
 using Content.Shared.Damage.Systems;
 using Content.Shared.Gravity;
 using Content.Shared.Input;
@@ -23,7 +23,7 @@ using Robust.Shared.Input.Binding;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
-using System.Diagnostics.CodeAnalysis; // LuaM
+using System.Diagnostics.CodeAnalysis; // SCM
 using System.Numerics;
 
 namespace Content.Goobstation.Shared.Sprinting;
@@ -89,10 +89,10 @@ public abstract partial class SharedSprintingSystem : EntitySystem
         if (_net.IsClient)
             return;
 
-        var query = EntityQueryEnumerator<SprinterComponent, InputMoverComponent>(); // LuaM: InputMoverComponent
-        while (query.MoveNext(out var uid, out var sprinter, out var mover)) // LuaM: mover
+        var query = EntityQueryEnumerator<SprinterComponent, InputMoverComponent>(); // SCM: InputMoverComponent
+        while (query.MoveNext(out var uid, out var sprinter, out var mover)) // SCM: mover
         {
-            // LuaM-start
+            // SCM-start
             if (!sprinter.IsSprinting)
             {
                 if (sprinter.PendingStaminaDrain > 0f)
@@ -125,11 +125,11 @@ public abstract partial class SharedSprintingSystem : EntitySystem
 
             sprinter.FallWarned = true;
             _popupSystem.PopupEntity(Loc.GetString("sprint-fall-warning"), uid, uid, PopupType.MediumCaution);
-            // LuaM-end
+            // SCM-end
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private const float FallWarningTime = 1.5f;
     private const float StaminaDrainInterval = 0.5f;
 
@@ -153,7 +153,7 @@ public abstract partial class SharedSprintingSystem : EntitySystem
         drained = stamina.StaminaDamage - before;
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnRefreshSpeed(Entity<SprinterComponent> ent, ref RefreshMovementSpeedModifiersEvent args)
     {
@@ -200,7 +200,7 @@ public abstract partial class SharedSprintingSystem : EntitySystem
 
         component.LastSprint = _timing.CurTime;
         component.IsSprinting = newSprintState;
-        component.FallWarned = false; // LuaM
+        component.FallWarned = false; // SCM
 
         if (newSprintState)
         {

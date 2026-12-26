@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Shared._LuaM.Research; // LuaM
+using Content.Shared._SCM.Research; // SCM
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
 using JetBrains.Annotations;
@@ -38,7 +38,7 @@ public sealed class FancyResearchConsoleBoundUserInterface : BoundUserInterface
             SendMessage(new ConsoleServerSelectionMessage());
         };
 
-        // LuaM-start:: research a whole discipline or everything
+        // SCM-start:: research a whole discipline or everything
         _consoleMenu.OnUnlockAllPressed += discipline =>
         {
             SendMessage(new ConsoleUnlockAllTechnologiesMessage(discipline));
@@ -48,7 +48,7 @@ public sealed class FancyResearchConsoleBoundUserInterface : BoundUserInterface
         {
             SendMessage(new ConsoleUnlockWithPrerequisitesMessage(technology));
         };
-		// LuaM-end.
+		// SCM-end.
     }
 
     public override void OnProtoReload(PrototypesReloadedEventArgs args)

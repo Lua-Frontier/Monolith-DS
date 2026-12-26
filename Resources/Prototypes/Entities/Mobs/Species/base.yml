@@ -11,9 +11,9 @@
   abstract: true
   components:
   - type: Sprinter # Goobstation
-    sprintSpeedMultiplier: 1.25 # LuaM: 1.45 > 1.25
-    staminaDrainRate: 6 # LuaM: 9 > 6 (-33%)
-  - type: Humanity # LuaM: cyberware limit and cyberpsychosis
+    sprintSpeedMultiplier: 1.25 # SCM: 1.45 > 1.25
+    staminaDrainRate: 6 # SCM: 9 > 6 (-33%)
+  - type: Humanity # SCM: cyberware limit and cyberpsychosis
     speciesBonus:
       Human: 1 # racial feature of humans
   - type: Sprite
@@ -26,15 +26,15 @@
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-    - map: [ "underwearb" ] # LuaM
-    - map: [ "underweart" ] # LuaM
+    - map: [ "underwearb" ] # SCM
+    - map: [ "underweart" ] # SCM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
-    - map: [ "socks" ] # LuaM
+    - map: [ "socks" ] # SCM
     - map: ["jumpsuit"]
     - map: ["enum.HumanoidVisualLayers.LHand"]
     - map: ["enum.HumanoidVisualLayers.RHand"]
-    - map: [ "finger" ] # LuaM
+    - map: [ "finger" ] # SCM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "id" ] # Mono - move from between belt and back
@@ -51,11 +51,11 @@
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "enum.HumanoidVisualLayers.Wings" ] # For IPC wings porting from SimpleStation
-    - map: [ "watches" ] # LuaM
-    - map: [ "hairpin" ] # LuaM
+    - map: [ "watches" ] # SCM
+    - map: [ "hairpin" ] # SCM
     - map: [ "head" ]
-    - map: [ "necklace" ] # LuaM
-    - map: [ "bodycam" ] # LuaM
+    - map: [ "necklace" ] # SCM
+    - map: [ "bodycam" ] # SCM
     - map: [ "neck" ]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
@@ -94,8 +94,8 @@
   - type: StatusIcon
     bounds: -0.5,-0.5,0.5,0.5
   - type: RotationVisuals
-    defaultRotation: -90 # LuaM: 90 > -90, head to the right
-    horizontalRotation: -90 # LuaM: 90 > -90
+    defaultRotation: -90 # SCM: 90 > -90, head to the right
+    horizontalRotation: -90 # SCM: 90 > -90
   - type: HumanoidAppearance
     species: Human
   - type: SlowOnDamage
@@ -104,7 +104,7 @@
       80: 0.5
   - type: Fixtures
     fixtures:
-      # LuaM-start
+      # SCM-start
       mobPush:
         shape:
           !type:PhysShapeCircle
@@ -113,7 +113,7 @@
         hard: false
         mask:
         - MobPushTarget
-      # LuaM-end
+      # SCM-end
       fix1:
         shape:
           !type:PhysShapeCircle
@@ -222,7 +222,7 @@
       enum.SurgeryUIKey.Key:
         type: SurgeryBui
   - type: Puller
-  - type: GrabIntent # LuaM: grab stages
+  - type: GrabIntent # SCM: grab stages
   - type: Speech
     speechSounds: Alto
   - type: DamageForceSay
@@ -256,9 +256,9 @@
   - type: Targeting # Shitmed Change
   - type: SurgeryTarget # Shitmed Change
   - type: ExaminableCharacter # WWDP
-  - type: RpPanelOwner # LuaM
+  - type: RpPanelOwner # SCM
   # Mono
-  - type: ShipNpcTarget # Commented by LuaM
+  - type: ShipNpcTarget # Commented by SCM
     needGrid: NoGrid
     maxTargetRange: 50
 
@@ -273,7 +273,7 @@
   id: BaseMobSpeciesOrganic
   abstract: true
   components:
-  - type: CritCrying # LuaM
+  - type: CritCrying # SCM
   - type: Barotrauma
     damage:
       types:
@@ -372,11 +372,11 @@
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-    - map: [ "underwearb" ] # LuaM
-    - map: [ "underweart" ] # LuaM
+    - map: [ "underwearb" ] # SCM
+    - map: [ "underweart" ] # SCM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
-    - map: [ "socks" ] # LuaM
+    - map: [ "socks" ] # SCM
     - map: ["jumpsuit"]
     - map: [ "balaclava" ]
     - map: ["enum.HumanoidVisualLayers.LHand"]
@@ -386,7 +386,7 @@
       sprite: Objects/Misc/handcuffs.rsi
       state: body-overlay-2
       visible: false
-    - map: [ "finger" ] # LuaM
+    - map: [ "finger" ] # SCM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ] # mono - i hate you upstream
@@ -395,8 +395,8 @@
     - map: [ "belt" ]
     - map: [ "id" ]
     - map: [ "back" ]
-    - map: [ "necklace" ] # LuaM
-    - map: [ "bodycam" ] # LuaM
+    - map: [ "necklace" ] # SCM
+    - map: [ "bodycam" ] # SCM
     - map: [ "neck" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "mask" ]
@@ -406,8 +406,8 @@
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
-    - map: [ "watches" ] # LuaM
-    - map: [ "hairpin" ] # LuaM
+    - map: [ "watches" ] # SCM
+    - map: [ "hairpin" ] # SCM
     - map: [ "head" ]
     - map: [ "pocket1" ]
     - map: [ "pocket2" ]

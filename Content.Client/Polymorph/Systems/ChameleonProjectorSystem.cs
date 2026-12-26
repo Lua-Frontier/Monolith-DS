@@ -33,11 +33,11 @@ public sealed partial class ChameleonProjectorSystem : SharedChameleonProjectorS
     private void OnHandleState(Entity<ChameleonDisguiseComponent> ent, ref AfterAutoHandleStateEvent args)
     {
         CopyComp<SpriteComponent>(ent);
-        // LuaM-start
+        // SCM-start
         // -- Рантайм-пост-шейдеры источника (обводка при наведении) копируются без прототипа и шейдера и роняют инициализацию спрайта
         if (_spriteQuery.TryComp(ent, out var disguiseSprite))
             _sprite.ClearPostShaders((ent, disguiseSprite));
-        // LuaM-end
+        // SCM-end
         CopyComp<GenericVisualizerComponent>(ent);
         CopyComp<SolutionContainerVisualsComponent>(ent);
         CopyComp<BurnStateVisualsComponent>(ent);

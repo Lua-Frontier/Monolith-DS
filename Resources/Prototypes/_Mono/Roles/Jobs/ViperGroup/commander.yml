@@ -3,22 +3,22 @@
   name: job-name-vg-commander
   description: job-description-vg-commander
   playTimeTracker: JobVGCommander
-  whitelisted: false # LuaM: true > false
-  requirements: # LuaM
-  - !type:TraitsRequirement # LuaM: heretics can't take this job
+  whitelisted: false # SCM: true > false
+  requirements: # SCM
+  - !type:TraitsRequirement # SCM: heretics can't take this job
     inverted: true
     traits:
     - Heretic
-  - !type:RoleTimeRequirement # LuaM: 10 hours as a VG lieutenant
+  - !type:RoleTimeRequirement # SCM: 10 hours as a VG lieutenant
     role: JobVGLieutenant
     time: 36000 # 10 hours
   - !type:SpeciesRequirement
     species:
     - Human
     - Dwarf
-    - IPC # LuaM
-    - Demon # LuaM: Arcana
-    - Oni # LuaM
+    - IPC # SCM
+    - Demon # SCM: Arcana
+    - Oni # SCM
   startingGear: ViperCommanderGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true
@@ -51,7 +51,7 @@
   accessGroups:
   - GeneralAccess
   - ViperHigh
-  - USSPAA # LuaM: VG and USSP share their access, the commander gets the commissar access
+  - USSPAA # SCM: VG and USSP share their access, the commander gets the commissar access
 
 - type: startingGear
   id: ViperCommanderGear
@@ -59,5 +59,5 @@
     back:
     - RadioHandheldNF
     - VGHandheldOverwatchConsole
-    - ShipVoucherVGKeelback # LuaM
-    - CQCManual # LuaM
+    - ShipVoucherVGKeelback # SCM
+    - CQCManual # SCM

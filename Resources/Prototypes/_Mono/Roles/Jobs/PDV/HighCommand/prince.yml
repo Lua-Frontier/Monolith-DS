@@ -3,8 +3,8 @@
   name: job-name-pdv-prince
   description: job-description-pdv-prince
   playTimeTracker: JobPDVPrince
-  requirements: # LuaM
-    - !type:TraitsRequirement # LuaM: Nordfall can't be wanted by the Federation
+  requirements: # SCM
+    - !type:TraitsRequirement # SCM: Nordfall can't be wanted by the Federation
       inverted: true
       traits:
       - FederationWanted

@@ -68,6 +68,6 @@
     - FederalNanites
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-pdv-objective # LuaM
+    - description: extend-desc-pdv-objective # SCM
       color: "#4f94ad"
       requireDetailRange: false

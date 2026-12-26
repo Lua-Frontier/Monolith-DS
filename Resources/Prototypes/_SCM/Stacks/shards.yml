@@ -1,0 +1,26 @@
+# Stack types of glass shards: a broken window leaves one pile instead of a scatter of shards.
+
+- type: stack
+  id: SCMShardGlass
+  spawn: ShardGlass
+  maxCount: 100
+
+- type: stack
+  id: SCMShardGlassReinforced
+  spawn: ShardGlassReinforced
+  maxCount: 100
+
+- type: stack
+  id: SCMShardGlassPlasma
+  spawn: ShardGlassPlasma
+  maxCount: 100
+
+- type: stack
+  id: SCMShardGlassUranium
+  spawn: ShardGlassUranium
+  maxCount: 100
+
+- type: stack
+  id: SCMShardGlassClockwork
+  spawn: ShardGlassClockwork
+  maxCount: 100

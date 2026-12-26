@@ -17,12 +17,12 @@ namespace Content.Server.Speech.EntitySystems
             { "Ah", "Arf" },
             { "oh", "oof" },
             { "Oh", "Oof" },
-// LuaM-start:
+// SCM-start:
             { "га", "гаф" },
             { "Га", "Гаф" },
             { "угу", "вуф" },
             { "Угу", "Вуф" },
-// LuaM-end.
+// SCM-end.
         };
 
         public override void Initialize()
@@ -39,10 +39,10 @@ namespace Content.Server.Speech.EntitySystems
 
             return message.Replace("!", _random.Pick(Barks))
                 .Replace("l", "r").Replace("L", "R")
-// LuaM-start:
+// SCM-start:
                 .Replace("l", "r").Replace("L", "R")
                 .Replace("л", "р").Replace("Л", "Р");
-// LuaM-end.
+// SCM-end.
         }
 
         private void OnAccent(EntityUid uid, BarkAccentComponent component, AccentGetEvent args)

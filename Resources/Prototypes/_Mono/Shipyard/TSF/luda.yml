@@ -1,14 +1,14 @@
 - type: vessel
   id: Luda
-  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  parent: BaseVessel # SCM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSFN Luda
   description: Type-96 Luda-class destroyers are heavy backline strategic vessels. They carry multiple SS-N-40 launchers capable of firing long-range nuclear-capable cruise missiles, but they lack in any other anti-ship armaments compared to other capitals. If the war ever goes all-out, these are the ships that will end it in a week.
-  locName: vessel-luda-name # LuaM
-  locDescription: vessel-luda-desc # LuaM
+  locName: vessel-luda-name # SCM
+  locDescription: vessel-luda-desc # SCM
   limit: 1
   hyperwarLimit: 2
   hyperwarTimelock: 3600
-  price: 549200 # LuaM: 750000 > 504000 > 549200, capital walls, appraised at ~476722
+  price: 549200 # SCM: 750000 > 504000 > 549200, capital walls, appraised at ~476722
   category: Large
   purchasable: false # voucher only - T4
   group: Security
@@ -34,8 +34,8 @@
       - type: VesselInfo
         description: "Revelations, 0-1: “Look to the sky!” the unknowing ones chanted, looking at the skies.
                       A brilliant streak of white light and plasma lit up the night and dark sky like a false star." # This is what we have a lore advisor for.
-      - type: ShipPurchaseAnnouncement # LuaM: T4, the TSF tells the sector about its arrival
-        message: luam-ship-purchase-announcement-luda
+      - type: ShipPurchaseAnnouncement # SCM: T4, the TSF tells the sector about its arrival
+        message: scm-ship-purchase-announcement-luda
         sender: comms-console-announcement-title-tsf
         color: "#5ABEFF"
         style: Tsf

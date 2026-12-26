@@ -1,8 +1,8 @@
 using System.Numerics;
-// LuaM-start
+// SCM-start
 using Content.Client.Overlays;
 using Content.Shared.StatusIcon.Components;
-// LuaM-end
+// SCM-end
 using Content.Shared.DoAfter;
 using Content.Client.UserInterface.Systems;
 using Robust.Client.GameObjects;
@@ -28,7 +28,7 @@ public sealed class DoAfterOverlay : Overlay
     private readonly ProgressColorSystem _progressColor;
     private readonly SharedContainerSystem _container;
     private readonly SpriteSystem _sprite;
-    private readonly IOverlayManager _overlays; // LuaM
+    private readonly IOverlayManager _overlays; // SCM
 
     private readonly Texture _barTexture;
     private readonly SpriteSpecifier _cogTexture; // Europa
@@ -54,12 +54,12 @@ public sealed class DoAfterOverlay : Overlay
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
-    public DoAfterOverlay(IEntityManager entManager, IPrototypeManager protoManager, IGameTiming timing, IPlayerManager player, IOverlayManager overlays) // LuaM
+    public DoAfterOverlay(IEntityManager entManager, IPrototypeManager protoManager, IGameTiming timing, IPlayerManager player, IOverlayManager overlays) // SCM
     {
         _entManager = entManager;
         _timing = timing;
         _player = player;
-        _overlays = overlays; // LuaM
+        _overlays = overlays; // SCM
         _transform = _entManager.EntitySysManager.GetEntitySystem<SharedTransformSystem>();
         _meta = _entManager.EntitySysManager.GetEntitySystem<MetaDataSystem>();
         _container = _entManager.EntitySysManager.GetEntitySystem<SharedContainerSystem>();
@@ -75,7 +75,7 @@ public sealed class DoAfterOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var handle = args.WorldHandle;
-        _overlays.TryGetOverlay<EntityHealthBarOverlay>(out var bars); // LuaM
+        _overlays.TryGetOverlay<EntityHealthBarOverlay>(out var bars); // SCM
         var rotation = args.Viewport.Eye?.Rotation ?? Angle.Zero;
         var xformQuery = _entManager.GetEntityQuery<TransformComponent>();
 
@@ -121,7 +121,7 @@ public sealed class DoAfterOverlay : Overlay
             var matty = Matrix3x2.Multiply(rotationMatrix, scaledWorld);
             handle.SetTransform(matty);
 
-            // LuaM-start
+            // SCM-start
             var spriteBounds = _sprite.GetLocalBounds((uid, sprite));
             var yFinished = spriteBounds.Height / 2f + 0.05f;
             var yStart = yFinished / 6f;
@@ -133,7 +133,7 @@ public sealed class DoAfterOverlay : Overlay
                 yStart = MathF.Max(yStart, minY);
                 yFinished = MathF.Max(yFinished, minY);
             }
-            // LuaM-end
+            // SCM-end
 
             var offset = 0f;
 
@@ -154,7 +154,7 @@ public sealed class DoAfterOverlay : Overlay
 
                 var elapsed = time - doAfter.StartTime;
 
-                // LuaM-start
+                // SCM-start
                 if (doAfter.Args.Event is Content.Shared.Exchanger.ExchangerDoAfterEvent &&
                     doAfter.Args.DistanceThreshold != null && doAfter.CancelledTime == null &&
                     elapsed > TimeSpan.Zero && elapsed < doAfter.Args.Delay &&
@@ -169,7 +169,7 @@ public sealed class DoAfterOverlay : Overlay
                     if (uid != localEnt)
                         handle.UseShader(null);
                 }
-                // LuaM-end
+                // SCM-end
 
                 var alpha = MathHelper.Lerp(0f, maxAlpha, (float)Math.Clamp(elapsed / MaxAlphaTime, 0.0, 1.0));
                 // fade out if doafter finished
@@ -183,11 +183,11 @@ public sealed class DoAfterOverlay : Overlay
                 var position = new Vector2(-_barTexture.Width / 2f / EyeManager.PixelsPerMeter,
                     yOffset / scale + offset / EyeManager.PixelsPerMeter * scale);
 
-                // LuaM-start
+                // SCM-start
                 // The cog artwork starts 9 pixels from the left and 1 from the bottom of its frame.
                 var cogPos = position + new Vector2(_barTexture.Width + 1 - 9, -1) / EyeManager.PixelsPerMeter;
                 var cogTexture = _sprite.GetFrame(_cogTexture, curTime);
-                // LuaM-end
+                // SCM-end
 
                 // Draw the underlying bar texture
                 handle.DrawTexture(_barTexture, position, Color.White.WithAlpha(alpha));
@@ -223,7 +223,7 @@ public sealed class DoAfterOverlay : Overlay
         handle.SetTransform(Matrix3x2.Identity);
     }
 
-    // LuaM-start
+    // SCM-start
     private static readonly Color ExchangeViolet = Color.FromHex("#B08AFF");
 
     private static void DrawExchange(DrawingHandleWorld handle, Vector2 start, Vector2 end, float progress)
@@ -316,7 +316,7 @@ public sealed class DoAfterOverlay : Overlay
             handle.DrawLine(point, point + radial * (0.18f * radius), Color.White.WithAlpha(power));
         }
     }
-    // LuaM-end
+    // SCM-end
 
     public Color GetProgressColor(float progress, float alpha = 1f)
     {

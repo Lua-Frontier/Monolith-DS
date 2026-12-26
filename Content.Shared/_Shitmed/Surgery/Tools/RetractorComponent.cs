@@ -5,8 +5,8 @@ namespace Content.Shared._Shitmed.Medical.Surgery.Tools;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class RetractorComponent : Component, ISurgeryToolComponent
 {
-    public string ToolName => "itemswitch-component-state-retractor"; // LuaM: a retractor > itemswitch-component-state-retractor
-    [DataField] // LuaM
+    public string ToolName => "itemswitch-component-state-retractor"; // SCM: a retractor > itemswitch-component-state-retractor
+    [DataField] // SCM
     public bool? Used { get; set; } = null;
     
     /// <summary>

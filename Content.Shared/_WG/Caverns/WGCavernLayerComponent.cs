@@ -15,7 +15,7 @@ public sealed partial class WGCavernLayerComponent : Component
     [ViewVariables]
     public EntityUid Ground;
 
-    // LuaM: server-only. Keep mapped stairs and underground lighting without generating a gate or encounters.
+    // SCM: server-only. Keep mapped stairs and underground lighting without generating a gate or encounters.
     [ViewVariables]
     public bool CityBasement;
 }

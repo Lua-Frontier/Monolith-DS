@@ -1,0 +1,27 @@
+﻿scm-accent-arcan-words-1 = хах
+scm-accent-arcan-words-1-2 = ахах
+scm-accent-arcan-words-replace-1 = хи-хи..
+scm-accent-arcan-words-2 = меня
+scm-accent-arcan-words-replace-2 = меня...
+scm-accent-arcan-words-3 = м
+scm-accent-arcan-words-3-2 = мм
+scm-accent-arcan-words-3-3 = ммм
+scm-accent-arcan-words-replace-3 = мм-х..
+scm-accent-arcan-words-4 = вас
+scm-accent-arcan-words-replace-4 = Вас
+scm-accent-arcan-words-5 = вы
+scm-accent-arcan-words-replace-5 = Вы
+scm-accent-arcan-words-6 = вам
+scm-accent-arcan-words-replace-6 = Вам
+scm-accent-arcan-words-7 = привет
+scm-accent-arcan-words-replace-7 = приветик
+scm-accent-arcan-words-8 = спасибо
+scm-accent-arcan-words-replace-8 = спасибочки
+scm-accent-arcan-words-9 = ай
+scm-accent-arcan-words-9-2 = ой
+scm-accent-arcan-words-replace-9 = ах-х...
+
+scm-accent-arcan-prefix-1 = Ах..
+scm-accent-arcan-prefix-2 = Мх...
+scm-accent-arcan-prefix-3 = Ммм..
+scm-accent-arcan-prefix-4 = Хи-хи..

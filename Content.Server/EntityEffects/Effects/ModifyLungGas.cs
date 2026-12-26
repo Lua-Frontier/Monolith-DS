@@ -1,6 +1,6 @@
 using Content.Shared.Atmos;
 using Content.Shared.Body.Components;
-using Content.Shared.Body.Systems; // LuaM
+using Content.Shared.Body.Systems; // SCM
 using Content.Shared.EntityEffects;
 using Robust.Shared.Prototypes;
 
@@ -37,13 +37,13 @@ public sealed partial class ModifyLungGas : EntityEffect
 
         if (lung != null)
         {
-            var lungSystem = args.EntityManager.System<LungSystem>(); // LuaM
+            var lungSystem = args.EntityManager.System<LungSystem>(); // SCM
             foreach (var (gas, ratio) in _ratios)
             {
                 var quantity = ratio * amount / Atmospherics.BreathMolesToReagentMultiplier;
                 if (quantity < 0)
                     quantity = Math.Max(quantity, -lung.Air[(int) gas]);
-                lungSystem.AdjustAirMoles(lung, gas, quantity); // LuaM
+                lungSystem.AdjustAirMoles(lung, gas, quantity); // SCM
             }
         }
     }

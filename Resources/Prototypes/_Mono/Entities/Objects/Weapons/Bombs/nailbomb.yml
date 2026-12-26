@@ -25,7 +25,7 @@
   #   intensitySlope: 5
   #   maxIntensity: 6
   #   canCreateVacuum: false
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
     radius: 2
   - type: ProjectileGrenade
     fillPrototype: PelletClusterLethal
@@ -49,7 +49,7 @@
   - type: Construction
     graph: NailBomb
     node: gunpowder
-    defaultTarget: nailbomb # LuaM: pipebomb > nailbomb, the graph has no pipebomb node
+    defaultTarget: nailbomb # SCM: pipebomb > nailbomb, the graph has no pipebomb node
 
 - type: entity
   parent: BaseItem

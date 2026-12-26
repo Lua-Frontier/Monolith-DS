@@ -1,0 +1,573 @@
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedL85
+  name: "L85 14mm autocannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/l85.rsi
+  - type: Construction
+    graph: SCMShipGunFrameLightBallistic
+    node: l85_body
+    defaultTarget: l85
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedAdder
+  name: "Adder scattercannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/adder.rsi
+  - type: Construction
+    graph: SCMShipGunFrameLightBallistic
+    node: adder_body
+    defaultTarget: adder
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedRAC30
+  name: "RAC-30 Draupnir Autocannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/rac30.rsi
+  - type: Construction
+    graph: SCMShipGunFrameLightBallistic
+    node: rac30_body
+    defaultTarget: rac30
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedAC35
+  name: "AC-35 Chaingun (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/ac35.rsi
+  - type: Construction
+    graph: SCMShipGunFrameLightBallistic
+    node: ac35_body
+    defaultTarget: ac35
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedFlare
+  name: "GS-002 Sunny flare system (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/flare.rsi
+  - type: Construction
+    graph: SCMShipGunFrameLightBallistic
+    node: flare_body
+    defaultTarget: flare
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedAK570
+  name: "AK570 40mm autocannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/ak570.rsi
+  - type: Construction
+    graph: SCMShipGunFrameArtillery
+    node: ak570_body
+    defaultTarget: ak570
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedDravon
+  name: "ADBP-7 DRAVON 57mm Autocannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/dravon.rsi
+  - type: Construction
+    graph: SCMShipGunFrameArtillery
+    node: dravon_body
+    defaultTarget: dravon
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedFang
+  name: "Fang heavy 57mm autocannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/fang.rsi
+  - type: Construction
+    graph: SCMShipGunFrameArtillery
+    node: fang_body
+    defaultTarget: fang
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedAK800
+  name: "AK800 100mm autocannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/ak800.rsi
+  - type: Construction
+    graph: SCMShipGunFrameArtillery
+    node: ak800_body
+    defaultTarget: ak800
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedTarnyx
+  name: "ADBX-31 TARNYX 90mm EMP Cannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/tarnyx.rsi
+  - type: Construction
+    graph: SCMShipGunFrameArtillery
+    node: tarnyx_body
+    defaultTarget: tarnyx
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedEquinox
+  name: "GS-001 EQUINOX 90mm AP Cannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/equinox.rsi
+  - type: Construction
+    graph: SCMShipGunFrameArtillery
+    node: equinox_body
+    defaultTarget: equinox
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedBofors
+  name: "Bofors 203mm cannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/bofors.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyArtillery
+    node: bofors_body
+    defaultTarget: bofors
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedCyrexa
+  name: "CYREXA 130mm cannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/cyrexa.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyArtillery
+    node: cyrexa_body
+    defaultTarget: cyrexa
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedKargil
+  name: "KARGIL 130mm cannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/kargil.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyArtillery
+    node: kargil_body
+    defaultTarget: kargil
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedAK820
+  name: "AK820 100mm autocannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/ak820.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyArtillery
+    node: ak820_body
+    defaultTarget: ak820
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedHades
+  name: "HADES 203mm cannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/hades.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyArtillery
+    node: hades_body
+    defaultTarget: hades
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedLongbow
+  name: "L/65 'Longbow' 85mm autocannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/longbow.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyArtillery
+    node: longbow_body
+    defaultTarget: longbow
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedR300
+  name: "R-300 430mm howitzer (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/r300.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyArtillery
+    node: r300_body
+    defaultTarget: r300
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedHydra
+  name: "Hydra 130mm battery (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/hydra.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyArtillery
+    node: hydra_body
+    defaultTarget: hydra
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedEchidna
+  name: "Echidna 130mm cannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/echidna.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyArtillery
+    node: echidna_body
+    defaultTarget: echidna
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedLeviathan
+  name: "LEVIATHAN 380mm howitzer (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/leviathan.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyArtillery
+    node: leviathan_body
+    defaultTarget: leviathan
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedCharonette
+  name: "M194 CHARONETTE mass driver (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/charonette.rsi
+  - type: Construction
+    graph: SCMShipGunFrameMassDriver
+    node: charonette_body
+    defaultTarget: charonette
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedType35
+  name: "Type-35 MARAUDER-type plasma cannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/type35.rsi
+  - type: Construction
+    graph: SCMShipGunFrameLightEnergy
+    node: type35_body
+    defaultTarget: type35
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedCerberus
+  name: "TPC Cerberus Plasma scattercannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/cerberus.rsi
+  - type: Construction
+    graph: SCMShipGunFrameLightEnergy
+    node: cerberus_body
+    defaultTarget: cerberus
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedM220
+  name: "M220 RUBICON EMP launcher (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/m220.rsi
+  - type: Construction
+    graph: SCMShipGunFrameLightEnergy
+    node: m220_body
+    defaultTarget: m220
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedPhalanx
+  name: "L-1 Phalanx (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/phalanx.rsi
+  - type: Construction
+    graph: SCMShipGunFrameLightEnergy
+    node: phalanx_body
+    defaultTarget: phalanx
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedMoros
+  name: "SL-170 «Moros» (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/moros.rsi
+  - type: Construction
+    graph: SCMShipGunFrameLightEnergy
+    node: moros_body
+    defaultTarget: moros
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedImpulseLaser
+  name: "pulse laser (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/impulselaser.rsi
+  - type: Construction
+    graph: SCMShipGunFrameLightEnergy
+    node: impulselaser_body
+    defaultTarget: impulselaser
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedType54
+  name: "Type-54C plasma autopulser (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/type54.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyEnergy
+    node: type54_body
+    defaultTarget: type54
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedPrometheus
+  name: "TPC Prometheus Laser Cannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/prometheus.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyEnergy
+    node: prometheus_body
+    defaultTarget: prometheus
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedApollo
+  name: "L-20 Apollo Mining Laser Cannon (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/apollo.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyEnergy
+    node: apollo_body
+    defaultTarget: apollo
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedShkval
+  name: "HL-220 «Shkval» (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/shkval.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyEnergy
+    node: shkval_body
+    defaultTarget: shkval
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedScylla
+  name: "TPC Scylla plasma impulse driver (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/scylla.rsi
+  - type: Construction
+    graph: SCMShipGunFrameHeavyEnergy
+    node: scylla_body
+    defaultTarget: scylla
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedVespera
+  name: "ADMP-50 VESPERA Missile Rack (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/vespera.rsi
+  - type: Construction
+    graph: SCMShipGunFrameMissilePlatform
+    node: vespera_body
+    defaultTarget: vespera
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedVanyk
+  name: "ASM-150 'Vanyk' Missile Pod (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/vanyk.rsi
+  - type: Construction
+    graph: SCMShipGunFrameMissilePlatform
+    node: vanyk_body
+    defaultTarget: vanyk
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedLightMunitionsBay
+  name: "GPOB-L Light Munitions Bay (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/lightmunitionsbay.rsi
+  - type: Construction
+    graph: SCMShipGunFrameMissilePlatform
+    node: lightmunitionsbay_body
+    defaultTarget: lightmunitionsbay
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedSerpent
+  name: "Serpent torpedo launcher (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/serpent.rsi
+  - type: Construction
+    graph: SCMShipGunFrameMissilePlatform
+    node: serpent_body
+    defaultTarget: serpent
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedTovek
+  name: "ADMX-250 TOVEK Missile Pod (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/tovek.rsi
+  - type: Construction
+    graph: SCMShipGunFrameMissilePlatform
+    node: tovek_body
+    defaultTarget: tovek
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedTrident
+  name: "ASM-220 'Trident' Torpedo Rack (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/trident.rsi
+  - type: Construction
+    graph: SCMShipGunFrameMissilePlatform
+    node: trident_body
+    defaultTarget: trident
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedPaladin
+  name: "MLRS-382 'Paladin' Missile Pod (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/paladin.rsi
+  - type: Construction
+    graph: SCMShipGunFrameMissilePlatform
+    node: paladin_body
+    defaultTarget: paladin
+    deconstructionTarget: null
+
+- type: entity
+  parent: SCMShipGunFrameBase
+  id: SCMShipGunUnfinishedVanquisher
+  name: "SRM-573 'Vanquisher' Missile Pod (assembly)"
+  description: Body of a ship weapon being assembled. Examine it to see the next step.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/ShipGunAssembly/Unfinished/vanquisher.rsi
+  - type: Construction
+    graph: SCMShipGunFrameMissilePlatform
+    node: vanquisher_body
+    defaultTarget: vanquisher
+    deconstructionTarget: null

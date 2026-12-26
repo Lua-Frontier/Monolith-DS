@@ -1,7 +1,7 @@
 using System.Threading.Tasks;
 using Content.Server._EinsteinEngines.Language;
 using Content.Server.Chat.Systems;
-using Content.Server.NPC.HTN; // LuaM
+using Content.Server.NPC.HTN; // SCM
 using Content.Shared._EinsteinEngines.Language;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
@@ -24,7 +24,7 @@ public sealed partial class TTSSystem : EntitySystem
     [Dependency] private TTSManager _ttsManager = default!;
     [Dependency] private IRobustRandom _rng = default!;
     [Dependency] private LanguageSystem _language = default!;
-    [Dependency] private INetConfigurationManager _netCfg = default!; // LuaM
+    [Dependency] private INetConfigurationManager _netCfg = default!; // SCM
 
     private readonly List<string> _sampleText =
     [
@@ -80,17 +80,17 @@ public sealed partial class TTSSystem : EntitySystem
         RaiseNetworkEvent(new PlayTTSEvent(soundData), Filter.SinglePlayer(args.SenderSession));
     }
 
-    // LuaM-start
+    // SCM-start
     public bool IsAiSpeaker(EntityUid uid)
         => HasComp<HTNComponent>(uid) && !HasComp<ActorComponent>(uid);
-    // LuaM-end
+    // SCM-end
 
     private void OnEntitySpoke(EntityUid uid, TTSComponent component, EntitySpokeEvent args)
     {
         var voiceId = component.VoicePrototypeId;
         if (!_isEnabled ||
             args.Message.Length > MaxMessageChars ||
-            voiceId == null || IsAiSpeaker(uid)) // LuaM
+            voiceId == null || IsAiSpeaker(uid)) // SCM
             return;
 
         var voiceEv = new TransformSpeakerVoiceEvent(uid, voiceId);
@@ -114,7 +114,7 @@ public sealed partial class TTSSystem : EntitySystem
         var voiceId = component.VoicePrototypeId;
         if (!_isEnabled ||
             args.Message.Length > MaxMessageChars ||
-            voiceId == null || IsAiSpeaker(uid)) // LuaM
+            voiceId == null || IsAiSpeaker(uid)) // SCM
             return;
 
         var voiceEv = new TransformSpeakerVoiceEvent(uid, voiceId);
@@ -135,7 +135,7 @@ public sealed partial class TTSSystem : EntitySystem
             return;
 
         var voiceId = component.VoicePrototypeId;
-        if (voiceId == null || IsAiSpeaker(args.Source)) // LuaM
+        if (voiceId == null || IsAiSpeaker(args.Source)) // SCM
             return;
 
         var voiceEv = new TransformSpeakerVoiceEvent(args.Source, voiceId);
@@ -158,7 +158,7 @@ public sealed partial class TTSSystem : EntitySystem
 
         if (args.Source is { Valid: true } source)
         {
-            if (IsAiSpeaker(source)) // LuaM
+            if (IsAiSpeaker(source)) // SCM
                 return;
 
             var voiceEv = new TransformSpeakerVoiceEvent(source, voiceId);
@@ -186,8 +186,8 @@ public sealed partial class TTSSystem : EntitySystem
 
         foreach (var session in recipients)
         {
-            if (TerminatingOrDeleted(uid)) // LuaM
-                return; // LuaM
+            if (TerminatingOrDeleted(uid)) // SCM
+                return; // SCM
 
             if (session.AttachedEntity is not { Valid: true } listener)
                 continue;
@@ -225,7 +225,7 @@ public sealed partial class TTSSystem : EntitySystem
 
         foreach (var target in targets)
         {
-            if (!sent.Add(target) || TerminatingOrDeleted(target)) // LuaM
+            if (!sent.Add(target) || TerminatingOrDeleted(target)) // SCM
                 continue;
 
             if (_language.CanUnderstand(target, language.ID))
@@ -247,7 +247,7 @@ public sealed partial class TTSSystem : EntitySystem
         LanguagePrototype language,
         string speaker)
     {
-        // LuaM-start
+        // SCM-start
         // Capture the session as well as the receiver. An actor can change while synthesis is pending.
         List<(EntityUid Receiver, ICommonSession Session)>? listeners = null;
         foreach (var receiver in receivers)
@@ -287,7 +287,7 @@ public sealed partial class TTSSystem : EntitySystem
             ? session
             : null;
     }
-    // LuaM-end
+    // SCM-end
 
     private async void HandleAnnounce(string message, LanguagePrototype? language, string speaker, Filter filter)
     {

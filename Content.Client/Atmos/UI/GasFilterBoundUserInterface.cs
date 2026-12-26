@@ -65,6 +65,6 @@ namespace Content.Client.Atmos.UI
             // Funky Station - UI updated using hashset of gases
         }
 
-        // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
+        // SCM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
     }
 }

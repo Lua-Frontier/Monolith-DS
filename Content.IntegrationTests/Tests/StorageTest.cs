@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using System.Linq;
 using Content.Server.Storage.Components;
 using Content.Shared.Item;
-// LuaM-start
+// SCM-start
 using Content.Shared._Goobstation.ChronoLegionnaire.Components;
 using Robust.Shared.Containers;
-// LuaM-end
+// SCM-end
 using Content.Shared.Prototypes;
 using Content.Shared.Stacks;
 using Content.Shared.Storage;
 using Content.Shared.Storage.Components;
 using Content.Shared.Storage.EntitySystems;
-using Robust.Shared.EntitySerialization.Systems; // LuaM
+using Robust.Shared.EntitySerialization.Systems; // SCM
 using Robust.Shared.GameObjects;
-using Robust.Shared.Map; // LuaM
-using Robust.Shared.Utility; // LuaM
+using Robust.Shared.Map; // SCM
+using Robust.Shared.Utility; // SCM
 using Robust.Shared.Prototypes;
 using Robust.Shared.IoC;
 
@@ -87,7 +87,7 @@ namespace Content.IntegrationTests.Tests
             await pair.CleanReturnAsync();
         }
 
-        // LuaM-start
+        // SCM-start
         [Test]
         public async Task StasisCageOnlyFreezesActualOccupants()
         {
@@ -139,7 +139,7 @@ namespace Content.IntegrationTests.Tests
                     "AmmoBox12_gaugeBigBuckshot", "AmmoBox12_gaugeBigBuckshot",
                 }));
 
-                var path = new ResPath("/SharedMaps/_LuaM/Shuttles/Expedition/dovakin.yml");
+                var path = new ResPath("/SharedMaps/_SCM/Shuttles/Expedition/dovakin.yml");
                 Assert.That(server.System<MapLoaderSystem>().TryLoadGrid(mapId, path, out var grid));
                 var packs = 0;
                 var query = entities.AllEntityQueryEnumerator<MetaDataComponent, TransformComponent>();
@@ -157,7 +157,7 @@ namespace Content.IntegrationTests.Tests
             });
             await pair.CleanReturnAsync();
         }
-        // LuaM-end
+        // SCM-end
 
         [Test]
         public async Task TestSufficientSpaceForFill()

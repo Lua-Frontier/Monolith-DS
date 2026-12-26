@@ -5,9 +5,9 @@
 
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
-using Content.Shared._CE.ZLevels.Flight.Components; // LuaM
+using Content.Shared._CE.ZLevels.Flight.Components; // SCM
 using Content.Shared.Movement.Components;
-using Robust.Shared.Timing; // LuaM
+using Robust.Shared.Timing; // SCM
 
 namespace Content.Shared._CE.ZLevels.Flight;
 
@@ -22,14 +22,14 @@ public sealed partial class CEZJetpackFlightSystem : EntitySystem
     private const float SettleZone = 0.25f;
 
     [Dependency] private CESharedZLevelsSystem _zLevels = default!;
-    [Dependency] private IGameTiming _luamTiming = default!; // LuaM
-    [Dependency] private Robust.Shared.Configuration.IConfigurationManager _luamCfg = default!; // LuaM
-    private bool _luamEnabled; // LuaM
+    [Dependency] private IGameTiming _scmTiming = default!; // SCM
+    [Dependency] private Robust.Shared.Configuration.IConfigurationManager _scmCfg = default!; // SCM
+    private bool _scmEnabled; // SCM
 
     public override void Initialize()
     {
         base.Initialize();
-        Subs.CVar(_luamCfg, Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelsGridNetworks, value => _luamEnabled = value, true); // LuaM
+        Subs.CVar(_scmCfg, Content.Shared._SCM.CCVar.SCMCVars.ZLevelsGridNetworks, value => _scmEnabled = value, true); // SCM
 
         SubscribeLocalEvent<JetpackUserComponent, ComponentStartup>(OnJetpackStart);
         SubscribeLocalEvent<JetpackUserComponent, ComponentShutdown>(OnJetpackStop);
@@ -40,30 +40,30 @@ public sealed partial class CEZJetpackFlightSystem : EntitySystem
 
     private void OnJetpackStart(Entity<JetpackUserComponent> ent, ref ComponentStartup args)
     {
-        if (!_luamEnabled) // LuaM
+        if (!_scmEnabled) // SCM
             return;
 
         // No Z levels to move through.
         if (!TryComp<CEZPhysicsComponent>(ent, out var zPhys))
             return;
 
-        RefreshThrust((ent.Owner, zPhys)); // LuaM
+        RefreshThrust((ent.Owner, zPhys)); // SCM
     }
 
     private void OnJetpackStop(Entity<JetpackUserComponent> ent, ref ComponentShutdown args)
     {
-        if (!_luamEnabled) // LuaM
+        if (!_scmEnabled) // SCM
             return;
 
         if (!TryComp<CEZPhysicsComponent>(ent, out var zPhys))
             return;
 
-        RefreshThrust((ent.Owner, zPhys)); // LuaM
+        RefreshThrust((ent.Owner, zPhys)); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     public bool HasThrust(EntityUid uid) =>
-        _luamEnabled && TryComp<JetpackUserComponent>(uid, out var user) && user.LifeStage < ComponentLifeStage.Stopping;
+        _scmEnabled && TryComp<JetpackUserComponent>(uid, out var user) && user.LifeStage < ComponentLifeStage.Stopping;
 
     // Wings can start or stop while the pack is active. Restoring a saved flag
     // would leave thrust off, or permanently enabled, after removing the pack.
@@ -71,7 +71,7 @@ public sealed partial class CEZJetpackFlightSystem : EntitySystem
     {
         // While applying state the two flight components may be updated in either
         // order. The server already supplied both thrust and gravity on the body.
-        if (_luamTiming.ApplyingState)
+        if (_scmTiming.ApplyingState)
             return;
 
         var enabled = HasThrust(body.Owner) || TryComp<CEZFlyerComponent>(body, out var flyer) && flyer.Active;
@@ -87,7 +87,7 @@ public sealed partial class CEZJetpackFlightSystem : EntitySystem
 
     public void WakeForInput(EntityUid user)
     {
-        if (!_luamEnabled || !HasComp<CEZMapComponent>(Transform(user).MapUid) ||
+        if (!_scmEnabled || !HasComp<CEZMapComponent>(Transform(user).MapUid) ||
             !TryComp<CEZPhysicsComponent>(user, out var body))
             return;
 
@@ -96,11 +96,11 @@ public sealed partial class CEZJetpackFlightSystem : EntitySystem
         body.SleepTimer = 0f;
         _zLevels.WakeBody((user, body));
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnGetGravity(Entity<JetpackUserComponent> ent, ref CECheckGravityEvent args)
     {
-        if (!_luamEnabled) // LuaM
+        if (!_scmEnabled) // SCM
             return;
 
         if (ent.Comp.LifeStage >= ComponentLifeStage.Stopping)
@@ -112,7 +112,7 @@ public sealed partial class CEZJetpackFlightSystem : EntitySystem
 
     private void OnGetZVelocity(Entity<JetpackUserComponent> ent, ref CEGetZVelocityEvent args)
     {
-        if (!_luamEnabled) // LuaM
+        if (!_scmEnabled) // SCM
             return;
 
         if (!TryComp<JetpackComponent>(ent.Comp.Jetpack, out var jetpack))

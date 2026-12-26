@@ -15,19 +15,19 @@ public abstract partial class CESharedZLevelsSystem
     private readonly List<EntityUid> _activeBodies = new();
 
     /// <summary>
-    /// LuaM: the same bodies as <see cref="_activeBodies"/> for membership checks. Every item, structure and mob has z-physics,
+    /// SCM: the same bodies as <see cref="_activeBodies"/> for membership checks. Every item, structure and mob has z-physics,
     /// and a map load or a crowd of moving mobs made the list scans quadratic.
     /// </summary>
     private readonly HashSet<EntityUid> _activeBodiesSet = new();
-    private readonly HashSet<EntityUid> _luamSpawnGroundChecks = new(); // LuaM
+    private readonly HashSet<EntityUid> _scmSpawnGroundChecks = new(); // SCM
 
     public IReadOnlyList<EntityUid> ActiveBodies => _activeBodies;
 
     private void InitializeActivation()
     {
         SubscribeLocalEvent<CEZPhysicsComponent, MapInitEvent>(OnMapInit);
-        if (_net.IsServer) // LuaM
-            SubscribeLocalEvent<CEZPhysicsComponent, ComponentStartup>(LuaMOnBodyStartup); // LuaM
+        if (_net.IsServer) // SCM
+            SubscribeLocalEvent<CEZPhysicsComponent, ComponentStartup>(SCMOnBodyStartup); // SCM
         SubscribeLocalEvent<CEZPhysicsComponent, ComponentShutdown>(OnShutdown);
 
         SubscribeLocalEvent<CEZPhysicsComponent, AnchorStateChangedEvent>(OnAnchorStateChanged);
@@ -51,16 +51,16 @@ public abstract partial class CESharedZLevelsSystem
         DirtyField(entity, entity.Comp, nameof(CEZPhysicsComponent.CurrentZLevel));
     }
 
-    // LuaM-start
-    private void LuaMOnBodyStartup(Entity<CEZPhysicsComponent> entity, ref ComponentStartup args)
+    // SCM-start
+    private void SCMOnBodyStartup(Entity<CEZPhysicsComponent> entity, ref ComponentStartup args)
     {
         if (_net.IsServer && _zMapQuery.HasComp(Transform(entity).MapUid))
-            _luamSpawnGroundChecks.Add(entity);
+            _scmSpawnGroundChecks.Add(entity);
     }
 
-    private void LuaMCheckSpawnGround()
+    private void SCMCheckSpawnGround()
     {
-        foreach (var uid in _luamSpawnGroundChecks)
+        foreach (var uid in _scmSpawnGroundChecks)
         {
             if (TerminatingOrDeleted(uid)
                 || !ZPhysicsQuery.TryComp(uid, out var zPhysics)
@@ -82,9 +82,9 @@ public abstract partial class CESharedZLevelsSystem
             RefreshBody((uid, zPhysics));
         }
 
-        _luamSpawnGroundChecks.Clear();
+        _scmSpawnGroundChecks.Clear();
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnShutdown(Entity<CEZPhysicsComponent> entity, ref ComponentShutdown args)
     {
@@ -108,11 +108,11 @@ public abstract partial class CESharedZLevelsSystem
         RefreshBody(entity);
         SnapOutOfTransitMap(entity);
 
-        // LuaM-start: a reparent can preserve both local XY coordinates.
+        // SCM-start: a reparent can preserve both local XY coordinates.
         entity.Comp.CachedTile = null;
         if (!Transform(entity).Anchored)
-            LuaMQueueMovement(entity);
-        // LuaM-end
+            SCMQueueMovement(entity);
+        // SCM-end
 
         // Drop leftover altitude that can no longer resolve to the ground here, before the
         // eye offset, sprite lift, and depth blur latch onto a height this map can't shed:
@@ -167,14 +167,14 @@ public abstract partial class CESharedZLevelsSystem
         if (!Resolve(entity, ref entity.Comp, false))
             return;
 
-        if (_activeBodiesSet.Contains(entity)) // LuaM: set instead of list scan
+        if (_activeBodiesSet.Contains(entity)) // SCM: set instead of list scan
             return;
 
         entity.Comp.Sleeping = false;
         entity.Comp.SleepTimer = 0f;
 
         _activeBodies.Add(entity);
-        _activeBodiesSet.Add(entity); // LuaM
+        _activeBodiesSet.Add(entity); // SCM
     }
 
     [PublicAPI]
@@ -186,7 +186,7 @@ public abstract partial class CESharedZLevelsSystem
         entity.Comp.Sleeping = true;
         entity.Comp.SleepTimer = 0f;
 
-        if (_activeBodiesSet.Remove(entity)) // LuaM: most bodies put to sleep were never active, don't scan the list for them
+        if (_activeBodiesSet.Remove(entity)) // SCM: most bodies put to sleep were never active, don't scan the list for them
             _activeBodies.Remove(entity);
     }
 

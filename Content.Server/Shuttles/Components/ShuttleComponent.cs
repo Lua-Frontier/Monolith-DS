@@ -53,7 +53,7 @@ namespace Content.Server.Shuttles.Components
         /// </summary>
         public readonly List<EntityUid> AngularThrusters = new();
 
-        public bool? AngularFiring; // LuaM
+        public bool? AngularFiring; // SCM
 
         [ViewVariables]
         public float AngularThrust = 0f;

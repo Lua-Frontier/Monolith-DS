@@ -12,7 +12,7 @@
     - type: GoblinAccent # Frontier
     - type: LizardAccent
     - type: MothAccent
-    - type: OwOAccent # LuaM
+    - type: OwOAccent # SCM
     - type: ReplacementAccent
       accent: dwarf
 
@@ -94,7 +94,7 @@
     accent: liar
 
 # Mono
-#- type: trait # Commented by LuaM
+#- type: trait # Commented by SCM
 #  id: RussianAccent
 #  name: trait-russian-name
 #  description: trait-russian-desc
@@ -113,7 +113,7 @@
   cost: 2
   components:
   - type: StutteringAccent
-    matchRandomProb: 0.3 # LuaM: 0.1 > 0.3, only word starts
+    matchRandomProb: 0.3 # SCM: 0.1 > 0.3, only word starts
     fourRandomProb: 0
     threeRandomProb: 0
     cutRandomProb: 0

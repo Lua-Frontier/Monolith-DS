@@ -1,6 +1,6 @@
 using System.Linq;
-using Content.Client._LuaM.Botany.UI;
-using Content.Client._LuaM.UserInterface.Hud;
+using Content.Client._SCM.Botany.UI;
+using Content.Client._SCM.UserInterface.Hud;
 using Content.Client.Atmos.EntitySystems;
 using Content.Shared._Mono.PlantAnalyzer;
 using Content.Shared.Atmos;
@@ -13,7 +13,7 @@ using FancyWindow = Content.Client.UserInterface.Controls.FancyWindow;
 
 namespace Content.Client._Mono.PlantAnalyzer.UI;
 
-// LuaM: rewritten after the space-wizards plant analyzer window.
+// SCM: rewritten after the space-wizards plant analyzer window.
 [GenerateTypedNameReferences]
 public sealed partial class PlantAnalyzerWindow : FancyWindow
 {

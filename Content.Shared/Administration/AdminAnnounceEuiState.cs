@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Announcements; // LuaM
+using Content.Shared._SCM.Announcements; // SCM
 using Content.Shared.Eui;
 using Robust.Shared.Serialization;
 
@@ -9,10 +9,10 @@ namespace Content.Shared.Administration
         Station,
         Server,
         Antag, // Frontier
-        Overwatch, // LuaM: faction-only administrative transmission.
+        Overwatch, // SCM: faction-only administrative transmission.
     }
 
-    // LuaM: faction delivery accepts only styles with a real company audience.
+    // SCM: faction delivery accepts only styles with a real company audience.
     public static class AdminAnnounceStyles
     {
         public static bool IsFaction(ScreenAnnouncementStyle style) => style is
@@ -21,7 +21,7 @@ namespace Content.Shared.Administration
             ScreenAnnouncementStyle.Colossus;
     }
 
-    // LuaM-start: portrait sources are resolved and validated by the server.
+    // SCM-start: portrait sources are resolved and validated by the server.
     [Serializable, NetSerializable]
     public enum AdminAnnouncePortraitMode : byte
     {
@@ -29,12 +29,12 @@ namespace Content.Shared.Administration
         Self,
         Entity,
     }
-    // LuaM-end
+    // SCM-end
 
     [Serializable, NetSerializable]
     public sealed class AdminAnnounceEuiState : EuiStateBase
     {
-        public string ErrorMessage = string.Empty; // LuaM
+        public string ErrorMessage = string.Empty; // SCM
     }
 
     public static class AdminAnnounceEuiMsg
@@ -46,13 +46,13 @@ namespace Content.Shared.Administration
             public string Announcer = default!;
             public string Announcement = default!;
             public AdminAnnounceType AnnounceType;
-            // LuaM-start
+            // SCM-start
             public ScreenAnnouncementStyle ScreenStyle = ScreenAnnouncementStyle.System;
             public AdminAnnouncePortraitMode PortraitMode;
             public string PortraitEntity = string.Empty;
             public string PortraitName = string.Empty;
             public bool PlaySound = true;
-            // LuaM-end
+            // SCM-end
 // Corvax-TTS-start:
             public string Voice = default!;
             public bool EnableTTS;

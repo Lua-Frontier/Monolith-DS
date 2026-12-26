@@ -72,7 +72,7 @@ namespace Content.Shared.Access.Systems
             return !Resolve(uid, ref access) ? null : access.Tags;
         }
 
-        // LuaM-start
+        // SCM-start
         public bool TryAddTags(EntityUid uid, IEnumerable<ProtoId<AccessLevelPrototype>> newTags, AccessComponent? access = null)
         {
             if (!Resolve(uid, ref access))
@@ -85,7 +85,7 @@ namespace Content.Shared.Access.Systems
 
             return true;
         }
-        // LuaM-end
+        // SCM-end
 
         public bool TryAddGroups(EntityUid uid, IEnumerable<ProtoId<AccessGroupPrototype>> newGroups, AccessComponent? access = null)
         {

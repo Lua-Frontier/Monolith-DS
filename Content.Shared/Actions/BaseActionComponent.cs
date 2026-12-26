@@ -232,9 +232,9 @@ public abstract class BaseActionComponentState : ComponentState
         EntityIcon = entManager.GetNetEntity(component.EntIcon);
         AttachedEntity = entManager.GetNetEntity(component.AttachedEntity);
         RaiseOnUser = component.RaiseOnUser;
-        #pragma warning disable CS0618 // LuaM
+        #pragma warning disable CS0618 // SCM
         RaiseOnAction = component.RaiseOnAction;
-        #pragma warning restore CS0618 // LuaM
+        #pragma warning restore CS0618 // SCM
         Icon = component.Icon;
         IconOn = component.IconOn;
         IconColor = component.IconColor;

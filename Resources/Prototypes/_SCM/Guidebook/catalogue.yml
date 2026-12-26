@@ -1,0 +1,134 @@
+# SCM - AGPLv3. See AGPLv3.txt.
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogue
+  name: guide-architecture-colossus-catalogue # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Index.xml
+  bookRoot: true # SCM: guidebook architecture v2.1
+  priority: 50 # SCM: guidebook architecture v2.1
+  children: # SCM: scenario-based guidebook navigation
+  - ColossusReferenceEquipment
+  - ColossusReferenceResources
+  - Chemicals
+  - ColossusRecipes
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueShipyards
+  name: guide-architecture-colossus-catalogue-shipyards # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Shipyards.xml
+  priority: 10 # SCM: 0 > 10 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueArmor
+  name: guide-entry-catalogue-armor
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Armor.xml
+  priority: 20 # SCM: 0 > 20 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueWeapons
+  name: guide-entry-catalogue-weapons
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Weapons.xml
+  priority: 30 # SCM: 0 > 30 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueAmmo
+  name: guide-entry-catalogue-ammo
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Ammo.xml
+  priority: 40 # SCM: 0 > 40 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueShipWeapons
+  name: guide-architecture-colossus-catalogue-ship-weapons # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/ShipWeapons.xml
+  priority: 50 # SCM: 0 > 50 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueEngineering
+  name: guide-architecture-colossus-catalogue-engineering # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Engineering.xml
+  priority: 60 # SCM: 0 > 60 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueUplinks
+  name: guide-entry-catalogue-uplinks
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Uplinks.xml
+  priority: 70 # SCM: 0 > 70 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueResearch
+  name: guide-architecture-colossus-catalogue-research # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Research.xml
+  priority: 80 # SCM: 0 > 80 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueObjects
+  name: guide-architecture-lua-m-world-objects # SCM: sector navigation
+  text: /ServerInfo/_SCM/Guidebook/Sector/Objects.xml # SCM: sector navigation
+  priority: 90 # SCM: 0 > 90 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueDrones
+  name: guide-architecture-colossus-catalogue-drones # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Drones.xml
+  priority: 100 # SCM: 0 > 100 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueOres
+  name: guide-architecture-lua-m-asteroids # SCM: sector navigation
+  text: /ServerInfo/_SCM/Guidebook/Sector/Asteroids.xml # SCM: sector navigation
+  priority: 110 # SCM: 0 > 110 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCatalogueSpecies
+  name: guide-entry-catalogue-species
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Index.xml
+  priority: 120 # SCM: 0 > 120 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCataloguePrices
+  name: guide-architecture-colossus-catalogue-prices # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Prices.xml
+  priority: 130 # SCM: 0 > 130 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusBotany
+  name: guide-entry-colossus-botany
+  text: "/ServerInfo/_SCM/Guidebook/Activities/Botany.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/Botany.xml > /ServerInfo/_SCM/Guidebook/Activities/Botany.xml
+  priority: 20 # SCM: 0 > 20 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusSurgery
+  name: guide-architecture-colossus-surgery # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Medicine/Surgery.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/Surgery.xml > /ServerInfo/_SCM/Guidebook/Medicine/Surgery.xml
+  priority: 20 # SCM: medical guide order
+# SCM-end

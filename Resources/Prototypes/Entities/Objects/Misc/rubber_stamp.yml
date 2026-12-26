@@ -28,7 +28,7 @@
         length: 1.0 # Frontier: 1 second between stampings, avoid spam for reapplied stamps
   - type: ExtendDescription # Mono
     descriptionList:
-    - description: extend-desc-dries-in-deposit-box # LuaM
+    - description: extend-desc-dries-in-deposit-box # SCM
       color: "#4f94ad"
       requireDetailRange: true
 

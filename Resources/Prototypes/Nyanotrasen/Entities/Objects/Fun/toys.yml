@@ -8,16 +8,16 @@
     netsync: false
   - type: EmitSoundOnUse
     sound:
-      path: /Audio/Voice/Moth/moth_squeak.ogg # LuaM
+      path: /Audio/Voice/Moth/moth_squeak.ogg # SCM
   - type: EmitSoundOnLand
     sound:
-      path: /Audio/Voice/Moth/moth_scream.ogg # LuaM
+      path: /Audio/Voice/Moth/moth_scream.ogg # SCM
   - type: EmitSoundOnActivate
     sound:
-      path: /Audio/Voice/Moth/moth_squeak.ogg # LuaM
+      path: /Audio/Voice/Moth/moth_squeak.ogg # SCM
   - type: EmitSoundOnTrigger
     sound:
-      path: /Audio/Voice/Moth/moth_squeak.ogg # LuaM
+      path: /Audio/Voice/Moth/moth_squeak.ogg # SCM
   - type: UseDelay
     delay: 2
 

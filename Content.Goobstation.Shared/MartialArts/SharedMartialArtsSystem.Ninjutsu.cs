@@ -63,7 +63,7 @@ public abstract partial class SharedMartialArtsSystem
 
     private void OnLossOfSurpriseEnded(EntityUid uid, NinjutsuSneakAttackComponent comp, StatusEffectEndedEvent args)
     {
-        if (args.Key == LossOfSurpriseKey && TryComp<MartialArtsKnowledgeComponent>(uid, out var knowledge) && knowledge.Enabled) // LuaM
+        if (args.Key == LossOfSurpriseKey && TryComp<MartialArtsKnowledgeComponent>(uid, out var knowledge) && knowledge.Enabled) // SCM
             _alerts.ShowAlert(uid, comp.Alert);
     }
 
@@ -84,10 +84,10 @@ public abstract partial class SharedMartialArtsSystem
     /// </summary>
     private void ResetSurprise(Entity<NinjutsuSneakAttackComponent> ent)
     {
-        // LuaM-start
+        // SCM-start
         if (!TryComp<MartialArtsKnowledgeComponent>(ent, out var knowledge) || !knowledge.Enabled)
             return;
-        // LuaM-end
+        // SCM-end
 
         _status.TryAddStatusEffect<NinjutsuLossOfSurpriseComponent>(ent, LossOfSurpriseKey, ent.Comp.LossOfSurpriseTime, true);
     }
@@ -100,7 +100,7 @@ public abstract partial class SharedMartialArtsSystem
             || ev.NewMobState != MobState.Dead
             || ev.Origin is not { } origin
             || !TryComp(origin, out MartialArtsKnowledgeComponent? knowledge)
-            || !knowledge.Enabled // LuaM
+            || !knowledge.Enabled // SCM
             || knowledge.MartialArtsForm != MartialArtsForms.Ninjutsu)
             return;
 
@@ -114,7 +114,7 @@ public abstract partial class SharedMartialArtsSystem
     {
         if (_net.IsClient
             || args.User == args.Target
-            || !TryComp<MartialArtsKnowledgeComponent>(args.User, out var knowledge) || !knowledge.Enabled // LuaM
+            || !TryComp<MartialArtsKnowledgeComponent>(args.User, out var knowledge) || !knowledge.Enabled // SCM
             || !TryComp<NinjutsuSneakAttackComponent>(args.User, out var sneakAttack)
             || !HasComp<MobStateComponent>(args.Target))
             return;

@@ -99,11 +99,11 @@
   #  access: [["Engineering"]]
   - type: Lock
     unlockOnClick: false
-  # LuaM-start: contextual help uses the Colossus guide.
+  # SCM-start: contextual help uses the Colossus guide.
   - type: GuideHelp
     guides:
     - ShipyardNFROperation
-  # LuaM-end
+  # SCM-end
   # Mono
   - type: RequiresGrid
   - type: ShipRepairable

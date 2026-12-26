@@ -1,10 +1,10 @@
 using System.Numerics;
 using Content.Server.Atmos.EntitySystems;
-using Content.Shared._WG.CCVar; // LuaM
+using Content.Shared._WG.CCVar; // SCM
 using Content.Shared._WG.GroundCover;
 using Content.Shared._WG.WolfWeather;
 using Content.Shared.Atmos;
-using Robust.Shared.Configuration; // LuaM
+using Robust.Shared.Configuration; // SCM
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -16,7 +16,7 @@ namespace Content.Server._WG.GroundCover;
 /// </summary>
 public sealed partial class WGGroundCoverSystem : EntitySystem
 {
-    [Dependency] private IConfigurationManager _cfg = default!; // LuaM
+    [Dependency] private IConfigurationManager _cfg = default!; // SCM
     [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -56,7 +56,7 @@ public sealed partial class WGGroundCoverSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        if (!PlanetCVars.NetworksEnabled(_cfg)) // LuaM: ordinary rounds must not scan viewers, heaters and outdoor water
+        if (!PlanetCVars.NetworksEnabled(_cfg)) // SCM: ordinary rounds must not scan viewers, heaters and outdoor water
             return;
 
         var now = _timing.CurTime;

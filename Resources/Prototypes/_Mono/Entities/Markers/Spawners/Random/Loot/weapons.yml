@@ -97,12 +97,12 @@
         - id: WeaponDP29
         - id: WeaponRifleAk
         - id: WeaponRevolverMateba
-        # - id: WeaponShotgunBulldog # LuaM: Bulldog is Nordfall Vanguard only
+        # - id: WeaponShotgunBulldog # SCM: Bulldog is Nordfall Vanguard only
         - id: WeaponLMGGrizzly
         - id: WeaponDP29
         - id: WeaponSubMachineGunWt550
         - id: WeaponSubMachineGunAtreides
-        # - id: WeaponSniperHristov # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+        # - id: WeaponSniperHristov # SCM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
         - id: WeaponRifleXlr556
         - id: WeaponRifleMR8C
         - id: WeaponRifleAnnie
@@ -272,7 +272,7 @@
       - !type:GroupSelector
         weight: 0.05
         children:
-        - id: AmmoBox357_magnumPlasteelAP # LuaM: AmmoBox357_magnumAP removed
+        - id: AmmoBox357_magnumPlasteelAP # SCM: AmmoBox357_magnumAP removed
         - id: AmmoBox127x99mmExplosive
         - id: AmmoBox8x65mmSKRIncendiary
         - id: AmmoBox635x40mmCaselessBig

@@ -219,7 +219,7 @@
   - type: Bloodstream
     bloodReagent: Gestalzitine
     bloodMaxVolume: 0.01
-  - type: NightVision # LuaM edit start:
+  - type: NightVision # SCM edit start:
     relayOverlay: true
     goggleEffect: true
     viewCircleRadius: 880
@@ -227,7 +227,7 @@
     viewCircleSpacing: 1
     action: ActionToggleNightVision
     phosphorColor: "#986033"
-    lightingColor: "#ffffff52" #LuaM edit end.
+    lightingColor: "#ffffff52" #SCM edit end.
   - type: CollectiveMind
     channels:
     - MonolithicMind
@@ -500,7 +500,7 @@
       damage:
         types:
           Slash: 5
-          Piercing: 3 # LuaM
+          Piercing: 3 # SCM
           Heat: 3
           Structural: 30
       altDisarm: false

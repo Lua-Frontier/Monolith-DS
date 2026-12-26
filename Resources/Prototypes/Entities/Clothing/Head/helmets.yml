@@ -67,7 +67,7 @@
   parent: [ClothingHeadBase, BaseFactionGearOtherFactionT2]
   id: ClothingHeadHelmetSwat
   name: SWAT helmet
-  description: An extremely robust helmet, commonly used by paramilitary forces. This one has the NanoTrasen logo emblazoned on the top. # LuaM
+  description: An extremely robust helmet, commonly used by paramilitary forces. This one has the NanoTrasen logo emblazoned on the top. # SCM
   components:
   - type: Sprite
     sprite: Clothing/Head/Helmets/swat.rsi
@@ -362,7 +362,7 @@
   parent: ClothingHeadHelmetBase
   id: ClothingHeadHelmetERTLeader
   name: ERT leader helmet
-  description: An in-atmosphere helmet once worn by the leader of a NanoTrasen Emergency Response Team. Has blue highlights. # LuaM
+  description: An in-atmosphere helmet once worn by the leader of a NanoTrasen Emergency Response Team. Has blue highlights. # SCM
   components:
   - type: Sprite
     sprite: Clothing/Head/Helmets/ert_leader.rsi
@@ -377,7 +377,7 @@
   parent: ClothingHeadHelmetBase
   id: ClothingHeadHelmetERTSecurity
   name: ERT security helmet
-  description: An in-atmosphere helmet once worn by security members of the NanoTrasen Emergency Response Team. Has red highlights. # LuaM
+  description: An in-atmosphere helmet once worn by security members of the NanoTrasen Emergency Response Team. Has red highlights. # SCM
   components:
   - type: Sprite
     sprite: Clothing/Head/Helmets/ert_security.rsi
@@ -392,7 +392,7 @@
   parent: ClothingHeadHelmetBase
   id: ClothingHeadHelmetERTMedic
   name: ERT medic helmet
-  description: An in-atmosphere helmet once worn by medical members of the NanoTrasen Emergency Response Team. Has white highlights. # LuaM
+  description: An in-atmosphere helmet once worn by medical members of the NanoTrasen Emergency Response Team. Has white highlights. # SCM
   components:
   - type: Sprite
     sprite: Clothing/Head/Helmets/ert_medic.rsi
@@ -407,7 +407,7 @@
   parent: ClothingHeadHelmetBase
   id: ClothingHeadHelmetERTEngineer
   name: ERT engineer helmet
-  description: An in-atmosphere helmet once worn by engineering members of the NanoTrasen Emergency Response Team. Has orange highlights. # LuaM
+  description: An in-atmosphere helmet once worn by engineering members of the NanoTrasen Emergency Response Team. Has orange highlights. # SCM
   components:
   - type: Sprite
     sprite: Clothing/Head/Helmets/ert_engineer.rsi
@@ -422,7 +422,7 @@
   parent: ClothingHeadHelmetBase
   id: ClothingHeadHelmetERTJanitor
   name: ERT janitor helmet
-  description: An in-atmosphere helmet once worn by janitorial members of the NanoTrasen Emergency Response Team. Has dark purple highlights. # LuaM
+  description: An in-atmosphere helmet once worn by janitorial members of the NanoTrasen Emergency Response Team. Has dark purple highlights. # SCM
   components:
   - type: Sprite
     sprite: Clothing/Head/Helmets/ert_janitor.rsi
@@ -536,7 +536,7 @@
     energy: 1.4
     color: red
     netsync: false
-    lightMask: DoubleCone # LuaM
+    lightMask: DoubleCone # SCM
   - type: RotatingLight
     speed: 360
   - type: PowerCellSlot

@@ -1,17 +1,17 @@
 - type: entity
-  id: WeaponTurretASM220Base # LuaM: WeaponTurretASM220 > WeaponTurretASM220Base, shared with the movable crafted version
-  abstract: true # LuaM
+  id: WeaponTurretASM220Base # SCM: WeaponTurretASM220 > WeaponTurretASM220Base, shared with the movable crafted version
+  abstract: true # SCM
   name: ASM-220 "Trident" Torpedo Rack
   parent:
-  - BallisticArtilleryBaseCartridge # LuaM: BallisticArtilleryUnanchorableCartridge > BallisticArtilleryBaseCartridge, RequiresGrid moved to WeaponTurretASM220
+  - BallisticArtilleryBaseCartridge # SCM: BallisticArtilleryUnanchorableCartridge > BallisticArtilleryBaseCartridge, RequiresGrid moved to WeaponTurretASM220
   - BallisticArtilleryTier4HP
   description: A heavy built-in torpedo rack for cruisers which relies on manual loading, usually done at harbor. Despite this, it has the largest missiles in the sector.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 10000
   - type: Sprite
@@ -23,7 +23,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashASM220 # LuaM
+    muzzleFlash: SCMMuzzleFlashASM220 # SCM
     fireRate: 0.1
     recoil: 10
     shootThermalSignature: 16000000 # 4000m after firing
@@ -56,15 +56,15 @@
     repairCost: 100
   - type: HardpointAnchorableOnly
     class: Missile
-    size: Superheavy # LuaM: Heavy > Superheavy
-  # LuaM-start: 12 fire control points instead of the 6 of its weapon class
+    size: Superheavy # SCM: Heavy > Superheavy
+  # SCM-start: 12 fire control points instead of the 6 of its weapon class
   - type: FireControllable
     processingPowerCost: 12
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   id: WeaponTurretASM220Station
-  suffix: Supercap/Station, Infinite HE, I'll kill you if you put this on a normal capital. Bolted. # LuaM: added Bolted
+  suffix: Supercap/Station, Infinite HE, I'll kill you if you put this on a normal capital. Bolted. # SCM: added Bolted
   parent:
   - WeaponTurretASM220
   description: A heavy built-in torpedo rack for cruisers which relies on manual loading, usually done at harbor. Despite this, it has the largest missiles in the sector. This one is connected to a system for autoloading the VLS from a capital or stations reserves.
@@ -84,11 +84,11 @@
     class: Missile
     size: Superheavy
 
-# LuaM-start: mapped guns stay bolted to the grid, the movable crafted ones are in _LuaM/Entities/SpaceArtillery/movable.yml
+# SCM-start: mapped guns stay bolted to the grid, the movable crafted ones are in _SCM/Entities/SpaceArtillery/movable.yml
 - type: entity
   id: WeaponTurretASM220
   parent: WeaponTurretASM220Base
   suffix: Bolted
   components:
   - type: RequiresGrid
-# LuaM-end
+# SCM-end

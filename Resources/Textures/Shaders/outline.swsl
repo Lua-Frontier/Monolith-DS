@@ -34,19 +34,19 @@ uniform highp float light_boost; // = 4.0;
 uniform highp float light_gamma; // = 1.0;
 uniform highp float light_whitepoint; // = 1.0;
 
-// LuaM-start
+// SCM-start
 uniform bool ignore_isolated;
 
 highp float outlineSample(highp vec2 uv) {
     highp vec2 margin = TEXTURE_PIXEL_SIZE * 0.5;
     return texture2D(TEXTURE, clamp(uv, margin, vec2(1.0) - margin)).a;
 }
-// LuaM-end
+// SCM-end
 
 void fragment() {
 	highp vec4 col = zTexture(UV);
 	highp vec2 ps = TEXTURE_PIXEL_SIZE;
-	// LuaM-start
+	// SCM-start
 	highp vec2 d = outline_width * ps;
 	highp vec4 sides = vec4(outlineSample(UV + vec2(0.0, d.y)), outlineSample(UV - vec2(0.0, d.y)),
 	                         outlineSample(UV + vec2(d.x, 0.0)), outlineSample(UV - vec2(d.x, 0.0)));
@@ -59,14 +59,14 @@ void fragment() {
 	    highp float support = dot(sides + corners, vec4(1.0)) - maxa;
 	    maxa *= smoothstep(0.01, 0.1, support);
 	}
-	// LuaM-end
+	// SCM-end
 
 	lowp float sampledLight = outline_fullbright ? 1.0 : clamp( (pow( zGrayscale_BT601(lightSample.rgb) * light_whitepoint, light_gamma) / light_whitepoint ) * light_boost, 0.0, 1.0);
-	// LuaM-start
+	// SCM-start
 	highp float outlineAmount = max(maxa - col.a, 0.0);
 	highp float outlineAlpha = outline_color.a * sampledLight * outlineAmount;
 	highp vec4 outline = vec4(outline_color.rgb * outlineAlpha, outlineAlpha);
 	COLOR = mix(outline, col, step(0.01, col.a));
-	// LuaM-end
+	// SCM-end
 	lightSample = vec3(1.0);
 }

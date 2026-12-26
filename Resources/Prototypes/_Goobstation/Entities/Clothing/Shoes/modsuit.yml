@@ -7,7 +7,7 @@
   description: A special modular suit boots designed for compact folding inside modular suit control.
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ItemSlots
   - type: ContainerContainer
     containers:
@@ -19,7 +19,7 @@
         swap: false
         whitelist:
           tags: [ ModsuitModuleBoots ]
-  # LuaM-end
+  # SCM-end
   - type: Appearance
   - type: Sprite
     sprite: _Goobstation/Clothing/Shoes/Modsuits/standard.rsi

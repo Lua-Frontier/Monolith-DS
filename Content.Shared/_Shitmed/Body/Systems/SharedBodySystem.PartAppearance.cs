@@ -43,12 +43,12 @@ public partial class SharedBodySystem
             || !TryComp(body, out HumanoidAppearanceComponent? bodyAppearance))
             return;
 
-        // LuaM-start
+        // SCM-start
         InitializePartAppearance(component, part, bodyAppearance, relevantLayer);
-        // LuaM-end
+        // SCM-end
     }
 
-    // LuaM-start
+    // SCM-start
     private void InitializePartAppearance(
         BodyPartAppearanceComponent component,
         BodyPartComponent part,
@@ -62,7 +62,7 @@ public partial class SharedBodySystem
 
         part.Species = bodyAppearance.Species;
 
-        if (useCustomBaseLayer && customLayers.ContainsKey(component.Type)) // LuaM
+        if (useCustomBaseLayer && customLayers.ContainsKey(component.Type)) // SCM
         {
             component.ID = customLayers[component.Type].Id;
             component.Color = customLayers[component.Type].Color;
@@ -93,7 +93,7 @@ public partial class SharedBodySystem
 
         component.Markings = markingsByLayer;
     }
-    // LuaM-end
+    // SCM-end
 
     private string? CreateIdFromPart(HumanoidAppearanceComponent bodyAppearance, HumanoidVisualLayers part)
     {
@@ -152,7 +152,7 @@ public partial class SharedBodySystem
             || !TryComp(uid, out HumanoidAppearanceComponent? bodyAppearance))
             return;
 
-        // LuaM-start: initialize natural parts attached after spawn so they replace stale prosthetic visuals.
+        // SCM-start: initialize natural parts attached after spawn so they replace stale prosthetic visuals.
         if (partAppearance.ID == null
             && TryComp(args.Part, out BodyPartComponent? part)
             && part.BaseLayerId == null
@@ -163,7 +163,7 @@ public partial class SharedBodySystem
             InitializePartAppearance(partAppearance, part, bodyAppearance, relevantLayer, useCustomBaseLayer: false);
             Dirty(args.Part, partAppearance);
         }
-        // LuaM-end
+        // SCM-end
 
         if (partAppearance.ID != null)
             _humanoid.SetBaseLayerId(uid, partAppearance.Type, partAppearance.ID, sync: true, bodyAppearance);
@@ -209,7 +209,7 @@ public partial class SharedBodySystem
             _humanoid.SetLayerVisibility((target, bodyAppearance), visualLayer, true, null);
             foreach (var marking in markingList)
             {
-                if (HasMarkingVariant(bodyAppearance, marking.MarkingId)) // LuaM
+                if (HasMarkingVariant(bodyAppearance, marking.MarkingId)) // SCM
                     continue;
 
                 _humanoid.AddMarking(target, marking.MarkingId, marking.MarkingColors, true, true, bodyAppearance);
@@ -219,7 +219,7 @@ public partial class SharedBodySystem
         Dirty(target, bodyAppearance);
     }
 
-    // LuaM start
+    // SCM start
     private const string AnimatedMarkingSuffix = "Animated";
 
     private static string StaticMarkingId(string markingId)
@@ -243,7 +243,7 @@ public partial class SharedBodySystem
 
         return false;
     }
-    // LuaM end
+    // SCM end
 
     protected void RemoveAppearance(EntityUid entity, BodyPartAppearanceComponent component, EntityUid partEntity)
     {

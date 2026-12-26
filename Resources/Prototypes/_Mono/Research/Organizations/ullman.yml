@@ -9,8 +9,8 @@
   - UllmanWeaponPulsePistol
   technologyPrerequisites:
   - UniversalMaterialResearchT1
-  - PortableMicrofusionWeaponry # LuaM
-  position: 8, 7 # LuaM: 16, 2 > 8, 7
+  - PortableMicrofusionWeaponry # SCM
+  position: 8, 7 # SCM: 16, 2 > 8, 7
 
 - type: technology
   id: UllmanWeaponHiEnd
@@ -26,12 +26,12 @@
   - UllmanWeaponSmartMagnum
   - MagazineSmartMagnum
   - MagazineSmartMagnumExt
-  - AmmoBox55_SAM # LuaM
-  - AmmoBox55_SAMBig # LuaM
+  - AmmoBox55_SAM # SCM
+  - AmmoBox55_SAMBig # SCM
   technologyPrerequisites:
-  # - UniversalMaterialResearchT2 # Comented by LuaM
+  # - UniversalMaterialResearchT2 # Comented by SCM
   - UllmanPulseAdv
-  position: 8, 6 # LuaM: 16, 8 > 8, 6
+  position: 8, 6 # SCM: 16, 8 > 8, 6
 
 - type: technology
   id: UllmanHardsuitBasic
@@ -45,8 +45,8 @@
   - UllmanHardsuitEngineer
   technologyPrerequisites:
   - UniversalMaterialResearchT1
-  - HardsuitsArmoredAdvanced # LuaM
-  position: 2, 6 # LuaM: 16, 1 > 2, 6
+  - HardsuitsArmoredAdvanced # SCM
+  position: 2, 6 # SCM: 16, 1 > 2, 6
 
 - type: technology
   id: UllmanHardsuitHiEnd
@@ -59,9 +59,9 @@
   - UllmanHardsuitEnforcer
   - UllmanHardsuitEnforcerMKII
   technologyPrerequisites:
-  # - UniversalMaterialResearchT2 # Comented by LuaM
-  - UllmanHardsuitBasic # LuaM
-  position: 2, 5 # LuaM: 16, 7 > 2, 5
+  # - UniversalMaterialResearchT2 # Comented by SCM
+  - UllmanHardsuitBasic # SCM
+  position: 2, 5 # SCM: 16, 7 > 2, 5
 
 
 

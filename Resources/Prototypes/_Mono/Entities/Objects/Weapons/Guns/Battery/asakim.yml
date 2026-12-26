@@ -46,9 +46,9 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 60
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
-    - SafetyDepositBlacklist # LuaM: can't be kept in safety deposit boxes
+    - SafetyDepositBlacklist # SCM: can't be kept in safety deposit boxes
 
 - type: entity
   name: kunisa-pattern plasma autopulser
@@ -91,9 +91,9 @@
   - type: BatterySelfRecharger
     autoRecharge: true
     autoRechargeRate: 60
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
-    - SafetyDepositBlacklist # LuaM: can't be kept in safety deposit boxes
+    - SafetyDepositBlacklist # SCM: can't be kept in safety deposit boxes
   - type: Multishot # боргам уже надоело то насколько оно косое
     missChance: 0
     spreadAddition: 0

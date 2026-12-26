@@ -1,6 +1,6 @@
 - type: gcQueue
   id: SpaceDebris
-  depth: 300 # LuaM: 150 > 300
-  minAge: 60 # LuaM
+  depth: 300 # SCM: 150 > 300
+  minAge: 60 # SCM
   minDepthToProcess: 25 # Mono
 #  trySkipQueue: true  # Frontier - Attempt immediate removal if possible # Mono Revert

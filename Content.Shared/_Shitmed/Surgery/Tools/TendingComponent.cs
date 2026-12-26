@@ -8,8 +8,8 @@ namespace Content.Shared._Shitmed.Medical.Surgery.Tools;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class TendingComponent : Component, ISurgeryToolComponent
 {
-    public string ToolName => "itemswitch-component-state-wound-tender"; // LuaM: a wound tender > itemswitch-component-state-wound-tender
-    [DataField] // LuaM
+    public string ToolName => "itemswitch-component-state-wound-tender"; // SCM: a wound tender > itemswitch-component-state-wound-tender
+    [DataField] // SCM
     public bool? Used { get; set; } = null;
     [DataField]
     public float Speed { get; set; } = 1f;

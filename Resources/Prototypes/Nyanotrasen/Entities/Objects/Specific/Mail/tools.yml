@@ -4,11 +4,11 @@
   parent: BaseStorageItem
   description: Here's the mail, it never fails...
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCourier
-  # LuaM-end
+  # SCM-end
   # Frontier: layered sprite
   - type: Sprite
     sprite: Nyanotrasen/Clothing/Belt/mailbag.rsi

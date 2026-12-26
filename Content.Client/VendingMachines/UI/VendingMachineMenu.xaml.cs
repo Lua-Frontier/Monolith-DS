@@ -99,7 +99,7 @@ namespace Content.Client.VendingMachines.UI
 
                 MainContainer.AddChild(outOfStockLabel);
 
-                return; // LuaM
+                return; // SCM
             }
 
             var listData = new List<VendorItemsListData>();
@@ -134,7 +134,7 @@ namespace Content.Client.VendingMachines.UI
                 listData.Add(new VendorItemsListData(prototype!.ID, itemText, i)); // Frontier: prototype<prototype!
             }
 
-            VendingContents.PopulateList(listData); // LuaM
+            VendingContents.PopulateList(listData); // SCM
         }
 
         // Mono: Moved out frontier pricing logic to the separate method

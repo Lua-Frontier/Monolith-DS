@@ -13,7 +13,7 @@
     - state: server_o
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
   - type: ResearchServer
-  - type: ResearchServerMagnet # LuaM
+  - type: ResearchServerMagnet # SCM
   - type: ResearchPointSource
     pointsPerSecond: 30
     active: true
@@ -59,7 +59,7 @@
     sound:
       path: /Audio/Ambience/Objects/server_fans.ogg
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - IndustryResearch
     - ColossusCatalogueResearch
 
@@ -78,10 +78,10 @@
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
   - type: TechnologyDatabase
     supportedDisciplines:
-    # - TsfmcWeaponry # LuaM: moved to TsfmcEquipment
-    # - TsfmcGear # LuaM: moved to TsfmcEquipment
+    # - TsfmcWeaponry # SCM: moved to TsfmcEquipment
+    # - TsfmcGear # SCM: moved to TsfmcEquipment
     - TsfmcEquipment
-    # - TsfmcShipyard # LuaM: moved to TsfmcEquipment
+    # - TsfmcShipyard # SCM: moved to TsfmcEquipment
     - FactionUniversal
     - Industrial
     - Arsenal
@@ -104,10 +104,10 @@
       map: ["enum.WiresVisualLayers.MaintenancePanel"]
   - type: TechnologyDatabase
     supportedDisciplines:
-    # - RogueWeaponry # LuaM: moved to RogueEquipment
-    # - RogueGear # LuaM: moved to RogueEquipment
+    # - RogueWeaponry # SCM: moved to RogueEquipment
+    # - RogueGear # SCM: moved to RogueEquipment
     - RogueEquipment
-    # - RogueShipyard # LuaM: moved to RogueEquipment
+    # - RogueShipyard # SCM: moved to RogueEquipment
     - FactionUniversal
     - Industrial
     - Arsenal
@@ -131,7 +131,7 @@
   - type: TechnologyDatabase
     supportedDisciplines:
     - Ussp
-    # - ViperGroup # Commented by LuaM
+    # - ViperGroup # Commented by SCM
     - FactionUniversal
     - Industrial
     - Arsenal
@@ -166,7 +166,7 @@
   id: ResearchAndDevelopmentServerDebug
   parent: BaseRdServerFaction
   name: debug R&D server
-  suffix: Debug # LuaM
+  suffix: Debug # SCM
   description: Contains the collective knowledge of Everyone. Damn
   components:
   - type: TechnologyDatabase
@@ -175,21 +175,21 @@
     - Arsenal
     - Experimental
     - CivilianServices
-    # - TsfmcWeaponry # LuaM: moved to TsfmcEquipment
-    # - TsfmcGear # LuaM: moved to TsfmcEquipment
+    # - TsfmcWeaponry # SCM: moved to TsfmcEquipment
+    # - TsfmcGear # SCM: moved to TsfmcEquipment
     - TsfmcEquipment
-    # - TsfmcShipyard # LuaM: moved to TsfmcEquipment
-    # - RogueWeaponry # LuaM: moved to RogueEquipment
-    # - RogueGear # LuaM: moved to RogueEquipment
+    # - TsfmcShipyard # SCM: moved to TsfmcEquipment
+    # - RogueWeaponry # SCM: moved to RogueEquipment
+    # - RogueGear # SCM: moved to RogueEquipment
     - RogueEquipment
-    # - RogueShipyard # LuaM: moved to RogueEquipment
+    # - RogueShipyard # SCM: moved to RogueEquipment
     - Ussp
-#    - UsspShipyard # Commented by LuaM
-#    - UsspEquipment # Commented by LuaM
-#    - UsspWeapons # Commented by LuaM
-    # - ViperGroup # Commented by LuaM
+#    - UsspShipyard # Commented by SCM
+#    - UsspEquipment # Commented by SCM
+#    - UsspWeapons # Commented by SCM
+    # - ViperGroup # Commented by SCM
     - Mieyo
-    - Colossus # LuaM
+    - Colossus # SCM
     - FactionUniversal
     - MechaEngineering
 

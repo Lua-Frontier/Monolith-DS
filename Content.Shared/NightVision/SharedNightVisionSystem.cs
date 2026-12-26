@@ -1,5 +1,5 @@
 using Content.Shared.Actions;
-using Content.Shared.Clothing.Components; // LuaM
+using Content.Shared.Clothing.Components; // SCM
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Overlays;
@@ -47,10 +47,10 @@ public abstract partial class SharedNightVisionSystem : EntitySystem
         if (!ent.Comp.RelayOverlay)
             return;
 
-        // LuaM-start: storage slots do not grant the wearable's toggle.
+        // SCM-start: storage slots do not grant the wearable's toggle.
         if (TryComp<ClothingComponent>(ent.Owner, out var clothing) && (clothing.Slots & args.SlotFlags) == 0)
             return;
-        // LuaM-end
+        // SCM-end
 
         RefreshOverlay(args.Equipee);
         _actions.AddAction(args.Equipee, ref ent.Comp.ActionEntity, ent.Comp.Action, ent);
@@ -60,7 +60,7 @@ public abstract partial class SharedNightVisionSystem : EntitySystem
         if (!ent.Comp.RelayOverlay)
             return;
 
-        SetEnabled((ent, ent.Comp), false, args.Equipee); // LuaM: Enabled = false, RefreshOverlay(ent) > SetEnabled
+        SetEnabled((ent, ent.Comp), false, args.Equipee); // SCM: Enabled = false, RefreshOverlay(ent) > SetEnabled
     }
     protected virtual void OnRefreshEquipmentHud(Entity<NightVisionComponent> ent, ref InventoryRelayedEvent<RefreshNightVisionEvent> args)
     {

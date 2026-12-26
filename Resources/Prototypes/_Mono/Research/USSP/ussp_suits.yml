@@ -2,22 +2,22 @@
   id: UsspBasicSuits
   name: research-technology-ussp-suits-basic
   entityIcon: ClothingOuterHardsuitUsspL10
-  discipline: Ussp # LuaM: UsspEquipment > Ussp
+  discipline: Ussp # SCM: UsspEquipment > Ussp
   tier: 1
   cost: 25000
   recipeUnlocks:
   - ClothingOuterHardsuitUsspL10USSP
   - ClothingOuterHardsuitUsspL10AUSSP
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
-  - UsspMediumGuns # LuaM
-  position: 6, 6 # LuaM: 12, 1 > 6, 6
+  # - UniversalMaterialResearchT1 # Commented by SCM
+  - UsspMediumGuns # SCM
+  position: 6, 6 # SCM: 12, 1 > 6, 6
 
 - type: technology
   id: UsspMediumSuits
   name: research-technology-ussp-suits-medium
   entityIcon: ClothingOuterHardsuitUsspL27
-  discipline: Ussp # LuaM: UsspEquipment > Ussp
+  discipline: Ussp # SCM: UsspEquipment > Ussp
   tier: 2
   cost: 45000
   recipeUnlocks:
@@ -25,24 +25,24 @@
   - ClothingOuterHardsuitUsspM10USSP
   technologyPrerequisites:
   - UsspBasicSuits
-  position: 5, 6 # LuaM: 12, 7 > 5, 6
+  position: 5, 6 # SCM: 12, 7 > 5, 6
 
 - type: technology
   id: UsspAdvancedSuits
   name: research-technology-ussp-suits-advanced
   entityIcon: ClothingModsuitUSSPZastavnik
-  discipline: Ussp # LuaM UsspEquipment > Ussp
+  discipline: Ussp # SCM UsspEquipment > Ussp
   tier: 3
   cost: 85000
   recipeUnlocks:
   - ClothingModsuitUSSPVaryagUSSP
   - ClothingModsuitUSSPZastavnikUSSP
-  # LuaM-start
+  # SCM-start
   - ModsuitModuleShieldImproved
   - ModsuitModuleGauge12
   - ModsuitModuleMagnum
   - ModsuitModuleGauge4
-  # LuaM-end
+  # SCM-end
   technologyPrerequisites:
   - UsspMediumSuits
-  position: 4, 6 # LuaM 12, 13 > 4, 6
+  position: 4, 6 # SCM 12, 13 > 4, 6

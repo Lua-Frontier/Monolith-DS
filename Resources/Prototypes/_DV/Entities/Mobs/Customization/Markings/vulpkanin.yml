@@ -295,24 +295,24 @@
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin, Felinid]
-  hidden: true # LuaM
+  hidden: true # SCM
   sprites:
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
-      state: vulp # LuaM
+      state: vulp # SCM
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
-      state: vulp-tip # LuaM
+      state: vulp-tip # SCM
 
 - type: marking
   id: VulpTailWagTip
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin, Felinid]
-  hidden: true # LuaM
+  hidden: true # SCM
   sprites:
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
-      state: vulp # LuaM
+      state: vulp # SCM
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
-      state: vulp-tip # LuaM
+      state: vulp-tip # SCM
 
 - type: marking
   id: VulpTailAlt
@@ -342,9 +342,9 @@
   markingCategory: Tail
   speciesRestriction: [Vulpkanin, Felinid]
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
       state: long
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
       state: long-tip
 
 - type: marking
@@ -374,24 +374,24 @@
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin, Felinid]
-  hidden: true # LuaM
+  hidden: true # SCM
   sprites:
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
-      state: fox # LuaM
+      state: fox # SCM
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
-      state: fox-fade # LuaM
+      state: fox-fade # SCM
 
 - type: marking
   id: VulpTailFoxWagTip
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin, Felinid]
-  hidden: true # LuaM
+  hidden: true # SCM
   sprites:
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
-      state: fox # LuaM
+      state: fox # SCM
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
-      state: fox-tip # LuaM
+      state: fox-tip # SCM
 
 - type: marking
   id: VulpTailBushy
@@ -407,10 +407,10 @@
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin]
-  hidden: true # LuaM
+  hidden: true # SCM
   sprites:
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
-      state: bushfluff # LuaM
+      state: bushfluff # SCM
 
 - type: marking
   id: VulpTailCoyote
@@ -426,10 +426,10 @@
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Vulpkanin, Felinid]
-  hidden: true # LuaM
+  hidden: true # SCM
   sprites:
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
-      state: coyote # LuaM
+      state: coyote # SCM
 
 - type: marking
   id: VulpTailCorgiWag
@@ -437,8 +437,8 @@
   markingCategory: Tail
   speciesRestriction: [Vulpkanin]
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
-      state: corgi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
+      state: corgi # SCM
 
 - type: marking
   id: VulpTailHusky
@@ -446,9 +446,9 @@
   markingCategory: Tail
   speciesRestriction: [Vulpkanin, Felinid]
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
       state: husky-inner
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
       state: husky-outer
 
 - type: marking
@@ -457,7 +457,7 @@
   markingCategory: Tail
   speciesRestriction: [Vulpkanin, Felinid]
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
       state: husky
 
 - type: marking
@@ -486,7 +486,7 @@
   markingCategory: Tail
   speciesRestriction: [Vulpkanin, Felinid]
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
       state: fennec
 
 - type: marking
@@ -504,7 +504,7 @@
   markingCategory: Tail
   speciesRestriction: [Vulpkanin, Felinid]
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
       state: fluffy
 
 - type: marking
@@ -513,10 +513,10 @@
   markingCategory: Tail
   speciesRestriction: [Vulpkanin]
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
-      state: dalmatian # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
+      state: dalmatian # SCM
 
-# LuaM start
+# SCM start
 - type: marking
   id: VulpTailAnimated
   bodyPart: Tail
@@ -589,9 +589,9 @@
   markingCategory: Tail
   speciesRestriction: []
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: long-wagging
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: long-wagging-tip
 
 - type: marking
@@ -689,9 +689,9 @@
   markingCategory: Tail
   speciesRestriction: []
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: husky-wagging-inner
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: husky-wagging-outer
 
 - type: marking
@@ -700,7 +700,7 @@
   markingCategory: Tail
   speciesRestriction: []
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: husky-wagging
 
 - type: marking
@@ -709,7 +709,7 @@
   markingCategory: Tail
   speciesRestriction: []
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: fennec-wagging
 
 - type: marking
@@ -729,7 +729,7 @@
   markingCategory: Tail
   speciesRestriction: []
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: fennec-wagging
 
 - type: marking
@@ -747,7 +747,7 @@
   markingCategory: Tail
   speciesRestriction: []
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: fluffy-wagging
 
 - type: marking
@@ -759,7 +759,7 @@
     - sprite: _DV/Mobs/Customization/Vulpkanin/tail_markings.rsi
       state: dalmatian_wag
 
-# LuaM end
+# SCM end
 
 # Body Markings (Chest)
 - type: marking
@@ -825,7 +825,7 @@
   bodyPart: RFoot
   speciesRestriction: [Vulpkanin]
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/body_markings.rsi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/body_markings.rsi # SCM
       state: points_feet
 
 - type: marking
@@ -834,7 +834,7 @@
   bodyPart: LLeg
   speciesRestriction: [Vulpkanin]
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/body_markings.rsi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/body_markings.rsi # SCM
       state: points_crest-legs
 
 - type: marking
@@ -843,7 +843,7 @@
   bodyPart: LLeg
   speciesRestriction: [Vulpkanin]
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/body_markings.rsi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/body_markings.rsi # SCM
       state: points_fade-legs
 
 - type: marking
@@ -852,7 +852,7 @@
   bodyPart: LLeg
   speciesRestriction: [Vulpkanin]
   sprites:
-    - sprite: _LuaM/Mobs/Customization/Vulpkanin/body_markings.rsi # LuaM
+    - sprite: _SCM/Mobs/Customization/Vulpkanin/body_markings.rsi # SCM
       state: points_sharp-legs
 
 # Arm Markings

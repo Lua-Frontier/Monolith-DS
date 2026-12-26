@@ -1,7 +1,7 @@
 using System.Linq;
 using Content.Server.Actions;
 using Content.Server.Administration.Logs;
-using Content.Server.GameTicking; // LuaM
+using Content.Server.GameTicking; // SCM
 using Content.Server.PDA.Ringer;
 using Content.Server.Stack;
 using Content.Server.Store.Components;
@@ -31,7 +31,7 @@ public sealed partial class StoreSystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private StackSystem _stack = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
-    [Dependency] private GameTicker _gameTicker = default!; // LuaM
+    [Dependency] private GameTicker _gameTicker = default!; // SCM
 
     private void InitializeUi()
     {
@@ -155,10 +155,10 @@ public sealed partial class StoreSystem
                 return;
         }
 
-        // LuaM-start: the client only greys out a listing that isn't restocked yet, so the server has to refuse it too
+        // SCM-start: the client only greys out a listing that isn't restocked yet, so the server has to refuse it too
         if (listing.RestockTime > _gameTicker.RoundDuration())
             return;
-        // LuaM-end
+        // SCM-end
 
         //check that we have enough money
         var cost = listing.Cost;

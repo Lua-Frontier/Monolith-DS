@@ -125,14 +125,14 @@
     allowedStates:
     - Dead
   - type: Inventory
-    # LuaM-start
+    # SCM-start
     displacements:
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: diona-bra
-    # LuaM-end
+    # SCM-end
     #templateId: diona #Monolith Change: Adds Boot Slots so Dionae can wear Modsuits
     femaleDisplacements:
       jumpsuit:
@@ -152,14 +152,14 @@
   - type: HumanoidAppearance
     species: Diona
   - type: Inventory
-    # LuaM-start
+    # SCM-start
     displacements:
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: diona-bra
-    # LuaM-end
+    # SCM-end
     #templateId: diona #Monolith Change: Adds Boot Slots so Dionae can wear Modsuits
     femaleDisplacements:
       jumpsuit:

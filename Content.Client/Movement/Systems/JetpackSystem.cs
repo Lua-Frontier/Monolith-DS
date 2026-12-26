@@ -1,11 +1,11 @@
-using Content.Shared._WG.Planets.Jetpack; // LuaM
-using Content.Shared._LuaM.Movement; // LuaM
-using Robust.Client.Player; // LuaM
-using Content.Shared._LuaM.Clothing.ModsuitModules; // LuaM
-using Content.Shared.Clothing; // LuaM
+using Content.Shared._WG.Planets.Jetpack; // SCM
+using Content.Shared._SCM.Movement; // SCM
+using Robust.Client.Player; // SCM
+using Content.Shared._SCM.Clothing.ModsuitModules; // SCM
+using Content.Shared.Clothing; // SCM
 using Content.Shared.Clothing.Components;
 using Content.Shared.Clothing.EntitySystems;
-using Content.Shared.Item.ItemToggle; // LuaM
+using Content.Shared.Item.ItemToggle; // SCM
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using Robust.Client.GameObjects;
@@ -18,10 +18,10 @@ namespace Content.Client.Movement.Systems;
 
 public sealed partial class JetpackSystem : SharedJetpackSystem
 {
-    [Dependency] private IPlayerManager _player = default!; // LuaM
+    [Dependency] private IPlayerManager _player = default!; // SCM
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ClothingSystem _clothing = default!;
-    [Dependency] private ItemToggleSystem _toggle = default!; // LuaM
+    [Dependency] private ItemToggleSystem _toggle = default!; // SCM
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedMapSystem _mapSystem = default!;
     [Dependency] private SpriteSystem _sprite = default!;
@@ -34,21 +34,21 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
 
     protected override bool CanEnable(EntityUid uid, EntityUid user, JetpackComponent component)
     {
-        // LuaM-start: only welding-fuel packs expose their fuel through a replicated
+        // SCM-start: only welding-fuel packs expose their fuel through a replicated
         // solution. Ordinary gas packs still wait for server-side tank validation.
         return HasComp<WGAtmosphericJetpackComponent>(uid) && base.CanEnable(uid, user, component);
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnJetpackAppearance(EntityUid uid, JetpackComponent component, ref AppearanceChangeEvent args)
     {
-        // LuaM-start: modsuits use their own control and sealed sprites.
+        // SCM-start: modsuits use their own control and sealed sprites.
         if (HasComp<ModsuitControllerComponent>(uid))
             return;
-        // LuaM-end
+        // SCM-end
 
         Appearance.TryGetData<bool>(uid, JetpackVisuals.Enabled, out var enabled, args.Component);
-        enabled |= HasComp<MagbootsComponent>(uid) && _toggle.IsActivated(uid); // LuaM
+        enabled |= HasComp<MagbootsComponent>(uid) && _toggle.IsActivated(uid); // SCM
 
         var state = "icon" + (enabled ? "-on" : "");
         if (args.Sprite != null)
@@ -62,12 +62,12 @@ public sealed partial class JetpackSystem : SharedJetpackSystem
     {
         base.Update(frameTime);
 
-        // LuaM-start: replay movement on every prediction pass, particles only once.
+        // SCM-start: replay movement on every prediction pass, particles only once.
         if (_player.LocalEntity is { } wearer &&
             TryComp<ArmedJetpackComponent>(wearer, out var armed) &&
             TryComp<PhysicsComponent>(wearer, out var physics) && physics.Predict)
             UpdateThrust(wearer, armed, prediction: true);
-        // LuaM-end
+        // SCM-end
 
         if (!_timing.IsFirstTimePredicted)
             return;

@@ -1,4 +1,4 @@
-<!-- LuaM: palette colors -->
+<!-- SCM: palette colors -->
 <Control xmlns="https://spacestation14.io"
          xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
          MaxWidth="400">

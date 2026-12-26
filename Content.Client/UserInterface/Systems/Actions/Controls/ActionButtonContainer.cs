@@ -12,7 +12,7 @@ namespace Content.Client.UserInterface.Systems.Actions.Controls;
 [Virtual]
 public partial class ActionButtonContainer : GridContainer
 {
-    // LuaM-start
+    // SCM-start
     public const int SlotsPerLine = 10;
     public const int LinesPerPreset = 2;
     public const int SlotsPerPreset = SlotsPerLine * LinesPerPreset;
@@ -23,7 +23,7 @@ public partial class ActionButtonContainer : GridContainer
     private bool _layoutVertical;
 
     public bool Advanced { get; private set; }
-    // LuaM-end
+    // SCM-end
 
     [Dependency] private IEntityManager _entity = default!;
     [Dependency] private IInputManager _input = default!;
@@ -44,7 +44,7 @@ public partial class ActionButtonContainer : GridContainer
 
     public void SetActionData(ActionsSystem system, params EntityUid?[] actionTypes)
     {
-        var uniqueCount = Advanced // LuaM
+        var uniqueCount = Advanced // SCM
             ? Math.Max(SlotsPerPreset, actionTypes.Length)
             : Math.Min(system.GetClientActions().Count(), actionTypes.Length + 1);
         var keys = ContentKeyFunctions.GetHotbarBoundKeys();
@@ -76,19 +76,19 @@ public partial class ActionButtonContainer : GridContainer
             button.KeyBind = boundKey;
             if (_input.TryGetKeyBinding(boundKey, out var binding))
             {
-                button.Label.Text = GetCompactKeyString(binding); // LuaM
+                button.Label.Text = GetCompactKeyString(binding); // SCM
             }
 
-            // LuaM-start
+            // SCM-start
             button.Label.ClipText = true;
             button.Label.HorizontalAlignment = HAlignment.Stretch;
-            // LuaM-end
+            // SCM-end
 
             return button;
         }
     }
 
-    // LuaM-start
+    // SCM-start
     public void SetAdvanced(bool advanced)
     {
         Advanced = advanced;
@@ -144,7 +144,7 @@ public partial class ActionButtonContainer : GridContainer
 
         return $"{_input.GetKeyName(binding.Mod1)}+{key}";
     }
-    // LuaM-end
+    // SCM-end
 
     public void ClearActionData()
     {

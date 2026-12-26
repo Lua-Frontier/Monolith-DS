@@ -5,8 +5,8 @@ using Content.Server.Temperature.Components;
 using Content.Server.Temperature.Systems;
 using Content.Shared.IgnitionSource;
 using Content.Shared.Item.ItemToggle.Components;
-using Content.Shared._LuaM.Performance; // LuaM
-using Robust.Shared.Timing; // LuaM
+using Content.Shared._SCM.Performance; // SCM
+using Robust.Shared.Timing; // SCM
 
 namespace Content.Server._Mono.Temperature.Systems;
 
@@ -18,25 +18,25 @@ public sealed partial class EntityRadiusHeaterSystem : EntitySystem
     [Dependency] private TemperatureSystem _temp = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
 
-    [Dependency] private IGameTiming _timing = default!; // LuaM
+    [Dependency] private IGameTiming _timing = default!; // SCM
 
     private float _updateCooldown = 1f;
 
     public override void Update(float frameTime)
     {
-        // LuaM-start
+        // SCM-start
         var period = TickSpread.Period(_timing, _updateCooldown);
         var tick = _timing.CurTick;
-        // LuaM-end
+        // SCM-end
 
         var eqe = EntityQueryEnumerator<EntityRadiusHeaterComponent>();
 
         while (eqe.MoveNext(out var uid, out var comp))
         {
-            // LuaM-start
+            // SCM-start
             if (!TickSpread.Due(uid, tick, period))
                 continue;
-            // LuaM-end
+            // SCM-end
 
             if (comp.RequireActivation && TryComp<IgnitionSourceComponent>(uid, out var ignite)
                                        && !ignite.Ignited)
@@ -49,7 +49,7 @@ public sealed partial class EntityRadiusHeaterSystem : EntitySystem
             if (!this.IsPowered(uid, EntityManager))
                 continue;
 
-            var nearby = _lookup.GetEntitiesInRange<TemperatureComponent>(Transform(uid).Coordinates, comp.Radius, LookupFlags.Dynamic | LookupFlags.Sundries); // LuaM
+            var nearby = _lookup.GetEntitiesInRange<TemperatureComponent>(Transform(uid).Coordinates, comp.Radius, LookupFlags.Dynamic | LookupFlags.Sundries); // SCM
             var xform = Transform(uid);
             foreach (var ent in nearby)
             {
@@ -81,7 +81,7 @@ public sealed partial class EntityRadiusHeaterSystem : EntitySystem
         return d;
     }
 
-    // LuaM-start: shared activation check for WGGroundCoverSystem (snow melting round heaters)
+    // SCM-start: shared activation check for WGGroundCoverSystem (snow melting round heaters)
     public bool IsActive(EntityUid uid, EntityRadiusHeaterComponent comp)
     {
         if (comp.RequireActivation && TryComp<IgnitionSourceComponent>(uid, out var ignite) && !ignite.Ignited)
@@ -92,5 +92,5 @@ public sealed partial class EntityRadiusHeaterSystem : EntitySystem
 
         return this.IsPowered(uid, EntityManager);
     }
-    // LuaM-end
+    // SCM-end
 }

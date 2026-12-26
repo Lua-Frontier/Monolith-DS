@@ -4,7 +4,7 @@
   id: BaseAmmoBox127x99mm
   name: ammunition box (12.7x99mm anti-material)
   components:
-  - type: AmmoBox # LuaM: ammo boxes can not be stashed in a safety deposit box
+  - type: AmmoBox # SCM: ammo boxes can not be stashed in a safety deposit box
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
@@ -36,16 +36,16 @@
 - type: entity
   parent: BaseAmmoBox127x99mm
   id: AmmoBox127x99mm
-  # LuaM-start
+  # SCM-start
   components:
   - type: Sprite
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-12_7x99
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-am
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   parent: BaseAmmoBox127x99mm
@@ -55,12 +55,12 @@
   - type: BallisticAmmoProvider
     capacity: 30
     proto: Cartridge127x99mmExplosive
-  # LuaM-start
+  # SCM-start
   - type: Sprite
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-12_7x99
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-he
-  # LuaM-end
+  # SCM-end

@@ -8,7 +8,7 @@ using Robust.Client;
 using Robust.Client.ResourceManagement;
 using Robust.Client.State;
 using Robust.Shared.Audio;
-using Robust.Shared.Audio.Components; // LuaM
+using Robust.Shared.Audio.Components; // SCM
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
@@ -41,7 +41,7 @@ public sealed partial class ContentAudioSystem
     /// </summary>
     private LobbySoundtrackInfo? _lobbySoundtrackInfo;
 
-    private TimeSpan? _lobbyPausedAt; // LuaM
+    private TimeSpan? _lobbyPausedAt; // SCM
 
     private Action<LobbySoundtrackChangedEvent>? _lobbySoundtrackChanged;
 
@@ -162,7 +162,7 @@ public sealed partial class ContentAudioSystem
     /// <param name="playlist">Array of soundtrack filenames for lobby playlist.</param>
     private void StartLobbyMusic(string[] playlist)
     {
-        _lobbyPlaylist = playlist; // LuaM
+        _lobbyPlaylist = playlist; // SCM
         if (_lobbySoundtrackInfo != null || !_configManager.GetCVar(CCVars.LobbyMusicEnabled))
             return;
 
@@ -178,7 +178,7 @@ public sealed partial class ContentAudioSystem
     {
         if (!_resourceCache.TryGetResource(new ResPath(soundtrackFilename), out AudioResource? audio))
         {
-            Log.Warning($"Failed to load lobby soundtrack {soundtrackFilename}"); // LuaM
+            Log.Warning($"Failed to load lobby soundtrack {soundtrackFilename}"); // SCM
             return;
         }
 
@@ -196,7 +196,7 @@ public sealed partial class ContentAudioSystem
             return;
         }
 
-        _lobbyPausedAt = null; // LuaM
+        _lobbyPausedAt = null; // SCM
         var nextTrackOn = _timing.CurTime + audio.AudioStream.Length;
         _lobbySoundtrackInfo = new LobbySoundtrackInfo(soundtrackFilename, nextTrackOn, playResult.Value.Entity);
 
@@ -211,10 +211,10 @@ public sealed partial class ContentAudioSystem
             return;
         }
 
-        if (Exists(_lobbySoundtrackInfo.MusicStreamEntityUid)) // LuaM: _audio.Stop > Del
+        if (Exists(_lobbySoundtrackInfo.MusicStreamEntityUid)) // SCM: _audio.Stop > Del
             Del(_lobbySoundtrackInfo.MusicStreamEntityUid);
         _lobbySoundtrackInfo = null;
-        _lobbyPausedAt = null; // LuaM
+        _lobbyPausedAt = null; // SCM
         var lobbySongChangedEvent = new LobbySoundtrackChangedEvent();
         _lobbySoundtrackChanged?.Invoke(lobbySongChangedEvent);
     }
@@ -251,12 +251,12 @@ public sealed partial class ContentAudioSystem
     {
         if (
             _lobbySoundtrackInfo != null
-            && _lobbyPausedAt == null // LuaM
-            && (_timing.CurTime >= _lobbySoundtrackInfo.NextTrackOn || !Exists(_lobbySoundtrackInfo.MusicStreamEntityUid)) // LuaM
+            && _lobbyPausedAt == null // SCM
+            && (_timing.CurTime >= _lobbySoundtrackInfo.NextTrackOn || !Exists(_lobbySoundtrackInfo.MusicStreamEntityUid)) // SCM
             && _lobbyPlaylist?.Length > 0
             )
         {
-            SkipLobbyTrack(1); // LuaM
+            SkipLobbyTrack(1); // SCM
         }
     }
 
@@ -278,7 +278,7 @@ public sealed partial class ContentAudioSystem
     /// <param name="MusicStreamEntityUid">
     /// EntityUid of launched soundtrack (from <see cref="SharedAudioSystem.PlayGlobal(string,Robust.Shared.Player.Filter,bool,System.Nullable{Robust.Shared.Audio.AudioParams})"/>).
     /// </param>
-    // LuaM-start
+    // SCM-start
     public void SkipLobbyTrack(int delta)
     {
         if (_lobbyPlaylist is not { Length: > 0 } playlist || !_configManager.GetCVar(CCVars.LobbyMusicEnabled))
@@ -317,7 +317,7 @@ public sealed partial class ContentAudioSystem
         _audio.SetState(info.MusicStreamEntityUid, AudioState.Paused);
         _lobbyPausedAt = _timing.CurTime;
     }
-    // LuaM-end
+    // SCM-end
 
     private sealed record LobbySoundtrackInfo(string Filename, TimeSpan NextTrackOn, EntityUid MusicStreamEntityUid);
 }

@@ -10,23 +10,23 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: NFNotDoc
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   storage:
     back:
     - EncryptionKeyMedical
 
-# LuaM: ContractorEncryptionKeyCargo removed, no supply key
+# SCM: ContractorEncryptionKeyCargo removed, no supply key
 
 - type: loadout
   id: ContractorEncryptionKeyEngineering
-  price: 150 # Mono # LuaM: 0 > 150
+  price: 150 # Mono # SCM: 0 > 150
   storage:
     back:
     - EncryptionKeyEngineering
 
 - type: loadout
   id: ContractorEncryptionKeyScience
-  price: 150 # Mono # LuaM: 0 > 150
+  price: 150 # Mono # SCM: 0 > 150
   storage:
     back:
     - EncryptionKeyScience

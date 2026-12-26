@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Vehicles; // LuaM
+using Content.Shared._SCM.Vehicles; // SCM
 using System.Numerics;
 using Content.Shared._Starfall.Particles;
 using Content.Shared.CCVar;
@@ -29,11 +29,11 @@ public sealed partial class ParticleSystem : EntitySystem
     [Dependency] private IEyeManager _eye = default!;
     [Dependency] private IResourceCache _resourceCache = default!;
     [Dependency] private SpriteSystem _spriteSystem = default!;
-    [Dependency] private GridVehicleMoverSystem _vehicleMover = default!; // LuaM
+    [Dependency] private GridVehicleMoverSystem _vehicleMover = default!; // SCM
 
     private readonly List<ActiveEmitter> _emitters = new();
 
-    // LuaM: resolved RSI frames per effect, so a shot does not look the RSI up again
+    // SCM: resolved RSI frames per effect, so a shot does not look the RSI up again
     private readonly Dictionary<string, (Texture[] Frames, float[] Delays)> _frameCache = new();
     private readonly List<(ProtoId<ParticleEffectPrototype> Id, MapCoordinates Coords)> _pendingSubEmitters = new();
     private ParticleOverlay _overlay = default!;
@@ -81,10 +81,10 @@ public sealed partial class ParticleSystem : EntitySystem
 
         _cfg.OnValueChanged(CCVars.ParticleQuality, OnQualityChanged, invokeImmediately: true);
         _cfg.OnValueChanged(CCVars.ParticleGlobalBudget, v => _globalBudget = v, invokeImmediately: true);
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded); // LuaM
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded); // SCM
     }
 
-    // LuaM: drop cached frames when effects are reloaded
+    // SCM: drop cached frames when effects are reloaded
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
         if (args.WasModified<ParticleEffectPrototype>())
@@ -139,8 +139,8 @@ public sealed partial class ParticleSystem : EntitySystem
         { // EN start - burst bypasses velocity which lives in the tick loop so it has to be done this way
             if (TryComp<PhysicsComponent>(attachedEntity, out var physics))
                 emitter.EmitterVelocity = physics.LinearVelocity;
-            if (attachedEntity is { } carried) // LuaM
-                emitter.EmitterVelocity += _vehicleMover.GetCarrierVelocity(carried); // LuaM
+            if (attachedEntity is { } carried) // SCM
+                emitter.EmitterVelocity += _vehicleMover.GetCarrierVelocity(carried); // SCM
             BurstEmit(emitter);
         } // EN end
 
@@ -310,12 +310,12 @@ public sealed partial class ParticleSystem : EntitySystem
 
             if (inView)
             {
-                remainingBudget -= emitter.LiveCount; // LuaM: was a scan over the whole pool
+                remainingBudget -= emitter.LiveCount; // SCM: was a scan over the whole pool
                 TickEmitter(emitter, frameTime, eyeAngle, ref remainingBudget);
             }
             else
             {
-                // LuaM: off-screen emitters still age, before they never finished and piled up for the whole round
+                // SCM: off-screen emitters still age, before they never finished and piled up for the whole round
                 AgeOffscreen(emitter, frameTime);
             }
 
@@ -387,7 +387,7 @@ public sealed partial class ParticleSystem : EntitySystem
     public static void UpdateIntensity(ActiveEmitter emitter, float intensity) => emitter.Intensity = intensity;
 
     /// <summary>
-    /// LuaM: cheap tick for emitters out of view. No simulation and no new particles, only ageing,
+    /// SCM: cheap tick for emitters out of view. No simulation and no new particles, only ageing,
     /// so they finish and get removed instead of waiting until the player looks at them again.
     /// </summary>
     private static void AgeOffscreen(ActiveEmitter emitter, float dt)
@@ -511,7 +511,7 @@ public sealed partial class ParticleSystem : EntitySystem
         }
 
         // =^..^= Simulate live particles =^..^=
-        var step = TimeSpan.FromSeconds(dt); // LuaM: once per tick instead of per particle
+        var step = TimeSpan.FromSeconds(dt); // SCM: once per tick instead of per particle
         foreach (var p in emitter.Particles)
         {
             if (!p.Alive)
@@ -530,7 +530,7 @@ public sealed partial class ParticleSystem : EntitySystem
 
                 p.Alive = false;
                 emitter.FreePool.Enqueue(p);
-                emitter.LiveCount--; // LuaM
+                emitter.LiveCount--; // SCM
                 continue;
             }
 
@@ -566,7 +566,7 @@ public sealed partial class ParticleSystem : EntitySystem
             // Bypass quality settings for gameplay-critical particles
             var qualityMult = proto.IgnoreQualitySettings ? 1f : QualityMultipliers[Math.Clamp(_quality, 0, QualityMultipliers.Length - 1)];
             var scaledMax = (int)Math.Ceiling(Math.Min(maxCount, HardMaxParticles) * qualityMult * emitter.Intensity);
-            var canEmit = Math.Min(scaledMax - emitter.LiveCount, remainingBudget); // LuaM: liveCount > emitter.LiveCount
+            var canEmit = Math.Min(scaledMax - emitter.LiveCount, remainingBudget); // SCM: liveCount > emitter.LiveCount
             if (canEmit > 0)
             {
                 // EmissionOverTime rate multiplier
@@ -629,7 +629,7 @@ public sealed partial class ParticleSystem : EntitySystem
         }
 
         p.Alive = true;
-        emitter.LiveCount++; // LuaM
+        emitter.LiveCount++; // SCM
 
         // Resolve spawn time overridable fields
         var ovr = emitter.Overrides;
@@ -781,7 +781,7 @@ public sealed partial class ParticleSystem : EntitySystem
 
     private void ResolveFrames(ActiveEmitter emitter)
     {
-        // LuaM start: frames are cached per effect
+        // SCM start: frames are cached per effect
         if (_frameCache.TryGetValue(emitter.Proto.ID, out var cached))
         {
             emitter.Frames = cached.Frames;
@@ -795,7 +795,7 @@ public sealed partial class ParticleSystem : EntitySystem
 
     private void ResolveFramesUncached(ActiveEmitter emitter)
     {
-        // LuaM end
+        // SCM end
         switch (emitter.Proto.Sprite)
         {
             case SpriteSpecifier.Rsi rsi:

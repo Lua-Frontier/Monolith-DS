@@ -1,7 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
-// LuaM-start
+// SCM-start
 using Content.Server._WG.Planets;
 using Content.Server.Ame.Components;
 using Content.Server.Ame.EntitySystems;
@@ -13,7 +13,7 @@ using Content.Shared._WG.Planets;
 using Content.Shared._WG.Planets.Flight;
 using Content.Shared.Power.Components;
 using Content.Shared.Power.Generator;
-// LuaM-end
+// SCM-end
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Server.Shuttles.Components;
 using Content.Server.Station.Components;
@@ -43,7 +43,7 @@ public sealed partial class WGPlanetPoiSystem
 {
     [Dependency] private EntityTableSystem _entityTables = default!;
 
-    // LuaM-start
+    // SCM-start
     [Dependency] private AmeControllerSystem _wreckAme = default!;
     [Dependency] private GeneratorSystem _wreckGenerators = default!;
     [Dependency] private BatterySystem _wreckBatteries = default!;
@@ -57,7 +57,7 @@ public sealed partial class WGPlanetPoiSystem
             .OrderBy(vessel => vessel.ID)
             .ToList();
     }
-    // LuaM-end
+    // SCM-end
 
     private const string WreckName = "wg-poi-wreck";
     private const int WreckAttempts = 64;
@@ -79,13 +79,13 @@ public sealed partial class WGPlanetPoiSystem
             return;
         }
 
-        var pool = WreckPool(wrecks); // LuaM
+        var pool = WreckPool(wrecks); // SCM
         if (pool.Count == 0)
             return;
 
-        record.WreckTable = table.ID; // LuaM
+        record.WreckTable = table.ID; // SCM
         var count = _random.Next(wrecks.MinCount, wrecks.MaxCount + 1);
-        // LuaM-start: a large hull may find no dry site. Retry with other designs without relaxing clearance.
+        // SCM-start: a large hull may find no dry site. Retry with other designs without relaxing clearance.
         var placed = 0;
         var attempts = count * Math.Max(1, wrecks.HullAttempts);
         for (var i = 0; i < attempts && placed < count && pool.Count > 0; i++)
@@ -102,7 +102,7 @@ public sealed partial class WGPlanetPoiSystem
 
         if (placed < count && !TerminatingOrDeleted(ground))
             Log.Warning($"Only {placed}/{count} wrecks fit on {ToPrettyString(ground)}.");
-        // LuaM-end
+        // SCM-end
     }
 
     private async Task<bool> TryPlaceWreckAsync(EntityUid ground, MapGridComponent grid, BiomeComponent biome, EntityUid orbit, Vector2 centre, float radius,
@@ -116,12 +116,12 @@ public sealed partial class WGPlanetPoiSystem
                 return false;
             var hull = ship.Comp.LocalAABB;
             var reach = hull.Size.Length() / 2f;
-            // LuaM-start
+            // SCM-start
             if (!TryWreckSpot((ground, biome), grid, centre, radius, table, reach, out var spot, wrecks.EdgeMargin,
                     sweepRing: wrecks.HullAttempts <= 1, sites: record)
                 || !WreckHull(ship, theme, wrecks.Breach))
                 return false;
-            // LuaM-end
+            // SCM-end
 
             // The hull comes to rest at any angle, its middle on the spot.
             var angle = _random.NextAngle();
@@ -133,7 +133,7 @@ public sealed partial class WGPlanetPoiSystem
             await InitializeTransferredAsync(ship.Owner, _maps.IsInitialized(targetMap), _maps.IsPaused(targetMap));
             if (TerminatingOrDeleted(ground) || TerminatingOrDeleted(ship))
                 return false;
-            DisableWreckPower(ship.Owner); // LuaM: portable generators can start in MapInit.
+            DisableWreckPower(ship.Owner); // SCM: portable generators can start in MapInit.
             SettleWreck(ship);
 
             // Clear and pin the ground under it, so nothing the biome grows comes up through the deck.
@@ -204,7 +204,7 @@ public sealed partial class WGPlanetPoiSystem
     /// </summary>
     private bool TryWreckSpot(Entity<BiomeComponent> ground, MapGridComponent grid, Vector2 centre, float radius, WGPlanetPoiTablePrototype table,
         float reach, out Vector2 spot, int? edgeMargin = null, bool sweepRing = true,
-        WGPlanetPoiComponent? sites = null, WGPlanetNetworkComponent? falling = null) // LuaM
+        WGPlanetPoiComponent? sites = null, WGPlanetNetworkComponent? falling = null) // SCM
     {
         spot = default;
         var inner = table.CentreClear + reach + WreckClearance;
@@ -215,14 +215,14 @@ public sealed partial class WGPlanetPoiSystem
         var clear = reach + WreckClearance;
         bool Free(Vector2 candidate)
         {
-            // LuaM-start
+            // SCM-start
             if (sites != null && table.Wrecks is { } settings
                 && !ClearOfSites(candidate, reach, sites, settings, falling != null))
                 return false;
             if (falling != null && (_maps.GetTileRef(ground.Owner, grid, candidate.Floored()).Tile.IsEmpty
                                      || !ClearDescent(falling, candidate, clear)))
                 return false;
-            // LuaM-end
+            // SCM-end
 
             for (var x = (int) MathF.Floor(candidate.X - clear); x <= (int) MathF.Ceiling(candidate.X + clear); x++)
             for (var y = (int) MathF.Floor(candidate.Y - clear); y <= (int) MathF.Ceiling(candidate.Y + clear); y++)
@@ -267,7 +267,7 @@ public sealed partial class WGPlanetPoiSystem
         return false;
     }
 
-    // LuaM-start
+    // SCM-start
     internal static bool ClearOfSites(Vector2 centre, float reach, WGPlanetPoiComponent sites, WGPlanetWrecks settings,
         bool falling = false)
     {
@@ -439,15 +439,15 @@ public sealed partial class WGPlanetPoiSystem
             lost.Glide = Vector2.Zero;
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>Tears the hull open where it hit, lets the world creep over the deck and grow on it.</summary>
-    private bool WreckHull(Entity<MapGridComponent> ship, WGWreckThemePrototype theme, float breach) // LuaM
+    private bool WreckHull(Entity<MapGridComponent> ship, WGWreckThemePrototype theme, float breach) // SCM
     {
         ship.Comp.CanSplit = false;
         var tiles = _maps.GetAllTiles(ship.Owner, ship.Comp).Select(t => t.GridIndices).ToHashSet();
         if (tiles.Count == 0)
-            return false; // LuaM
+            return false; // SCM
 
         // The breach: a ragged bite out of the hull's edge.
         var edge = tiles.Where(t => !tiles.Contains(t + Vector2i.Up) || !tiles.Contains(t + Vector2i.Down)
@@ -461,7 +461,7 @@ public sealed partial class WGPlanetPoiSystem
             return distance <= bite || distance <= bite + 1.5f && _random.Prob(0.5f);
         }).ToHashSet();
 
-        if (torn.Count == tiles.Count) // LuaM
+        if (torn.Count == tiles.Count) // SCM
             return false;
 
         var children = new List<EntityUid>();
@@ -498,7 +498,7 @@ public sealed partial class WGPlanetPoiSystem
             }
         }
 
-        return true; // LuaM
+        return true; // SCM
     }
 
     /// <summary>A wreck is ground now: it doesn't fly, fall, belong to anyone or count as a vessel, and it has gravity and a roof.</summary>
@@ -556,20 +556,20 @@ public sealed partial class WGPlanetPoiSystem
     /// <summary>The wildlife that moved in, what's left in the hold and what's left of the crew.</summary>
     internal async Task SpawnWreckFaunaAsync(Entity<MapGridComponent> ship, WGWreckThemePrototype theme)
     {
-        if (theme.Fauna == null && theme.Loot == null && theme.Crew == null) // LuaM
+        if (theme.Fauna == null && theme.Loot == null && theme.Crew == null) // SCM
             return;
         var solid = SolidTiles(ship);
         var open = _maps.GetAllTiles(ship.Owner, ship.Comp).Select(t => t.GridIndices).Where(t => !solid.Contains(t)).ToList();
         if (open.Count == 0)
             return;
 
-        // LuaM-start: a wreck can have cargo or crew even when the world has no fauna table.
+        // SCM-start: a wreck can have cargo or crew even when the world has no fauna table.
         if (theme.Fauna is { } fauna)
         {
             var count = _random.Next(theme.MinFauna, theme.MaxFauna + 1);
             for (var i = 0; i < count; i++)
             {
-                foreach (var id in _entityTables.GetSpawns(fauna)) // LuaM: IRobustRandom overload
+                foreach (var id in _entityTables.GetSpawns(fauna)) // SCM: IRobustRandom overload
                 {
                     await _preload.Breathe();
                     if (TerminatingOrDeleted(ship))
@@ -578,11 +578,11 @@ public sealed partial class WGPlanetPoiSystem
                 }
             }
         }
-        // LuaM-end
+        // SCM-end
 
         if (theme.Loot is { } loot && _random.Prob(theme.LootChance))
         {
-            foreach (var id in _entityTables.GetSpawns(loot)) // LuaM: IRobustRandom overload
+            foreach (var id in _entityTables.GetSpawns(loot)) // SCM: IRobustRandom overload
                 Spawn(id, new EntityCoordinates(ship.Owner, (Vector2) _random.Pick(open) + new Vector2(0.5f)));
         }
 
@@ -591,7 +591,7 @@ public sealed partial class WGPlanetPoiSystem
         var survivors = _random.Next(theme.MinCrew, theme.MaxCrew + 1);
         for (var i = 0; i < survivors; i++)
         {
-            foreach (var id in _entityTables.GetSpawns(crew)) // LuaM: IRobustRandom overload
+            foreach (var id in _entityTables.GetSpawns(crew)) // SCM: IRobustRandom overload
             {
                 await _preload.Breathe();
                 if (TerminatingOrDeleted(ship))

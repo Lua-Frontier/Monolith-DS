@@ -20,7 +20,7 @@
   - NFBlueprintSyringeBluespace
   - NFBlueprintJugBluespace
   - NFBlueprintVialBluespace
-  - MedicalPouch # LuaM add
+  - MedicalPouch # SCM add
   # Salvage
   - NFBlueprintOreBagOfHolding
   - NFBlueprintMiningDrillDiamond

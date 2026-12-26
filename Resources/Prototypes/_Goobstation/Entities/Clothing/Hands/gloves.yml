@@ -4,13 +4,13 @@
   name: futuristic gloves
   description: Futuristic gloves made of an unknown material that doesn't leave any trace
   components:
-  # LuaM-start
+  # SCM-start
   - type: Tag
     tags:
     - ClothMade
     - WhitelistChameleon
     - SafetyDepositBlacklist
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/Hands/Gloves/chronolegioneer.rsi
   - type: Clothing

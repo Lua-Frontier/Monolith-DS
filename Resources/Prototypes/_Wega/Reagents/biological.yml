@@ -13,7 +13,7 @@
     params:
       volume: 6
   metabolisms:
-#    Medicine: # Commented by LuaM
+#    Medicine: # Commented by SCM
 #      effects:
 #      - !type:HealthChange
 #        damage:
@@ -29,7 +29,7 @@
 #           Asphyxiation: -1
 #           Bloodloss: -1
 #       conditions:
-# LuaM-start:
+# SCM-start:
     Drink:
       effects:
       - !type:SatiateThirst
@@ -52,28 +52,28 @@
         damage:
           Brute: -0.5
           Burn: -0.25
-# LuaM-end.
+# SCM-end.
       - !type:HealthChange
         damage:
           types:
-            Poison: 2 # LuaM: 1 > 2
+            Poison: 2 # SCM: 1 > 2
         conditions:
         - !type:OrganType
           type: Demon
           shouldHave: true
       - !type:ChemVomit
-        probability: 0.75 # LuaM: 0.5 > 0.75
+        probability: 0.75 # SCM: 0.5 > 0.75
         conditions:
         - !type:OrganType
           type: Demon
           shouldHave: true
-#      - !type:SatiateThirst # Commented by LuaM
+#      - !type:SatiateThirst # Commented by SCM
 #        factor: 4
 #        conditions:
 #        - !type:OrganType
 #          type: Demon
 #          shouldHave: false
-#      - !type:ModifyBloodLevel # Commented by LuaM
+#      - !type:ModifyBloodLevel # Commented by SCM
 #        amount: 4
 #        conditions:
 #        - !type:OrganType

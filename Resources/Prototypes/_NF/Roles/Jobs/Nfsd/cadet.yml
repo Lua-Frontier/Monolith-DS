@@ -14,7 +14,7 @@
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   startingGear: CadetGear
   icon: JobIconCadetNF
   supervisors: job-supervisors-cadet
@@ -26,7 +26,7 @@
   accessGroups:
   - CadetNfsdAccess
   guides:
-  - ColossusTSFRoles # LuaM: complete organization help
+  - ColossusTSFRoles # SCM: complete organization help
   special:
   - !type:AddComponentSpecial
     components:

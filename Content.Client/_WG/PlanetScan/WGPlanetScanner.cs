@@ -54,7 +54,7 @@ public sealed partial class WGPlanetScanner : Control
     private float _fade;
     private float _refresh;
 
-    // LuaM-start: on the sector map the right column shows the world, so the scan only brackets it and reads it on demand
+    // SCM-start: on the sector map the right column shows the world, so the scan only brackets it and reads it on demand
     public bool ShowCallout = true;
     public bool ShowBrackets = true;
 
@@ -67,7 +67,7 @@ public sealed partial class WGPlanetScanner : Control
             : (MapCoordinates?) null;
         return _reader.TryRead(body, pilot, reading);
     }
-    // LuaM-end
+    // SCM-end
 
     private enum LineKind : byte
     {
@@ -96,7 +96,7 @@ public sealed partial class WGPlanetScanner : Control
         _reader = new WGPlanetScanReader(_entities, _prototypes);
         var cache = IoCManager.Resolve<IResourceCache>();
         _title = new VectorFont(cache.GetResource<FontResource>("/Fonts/RobotoMono/RobotoMono-Bold.ttf"), 11);
-        _text = new VectorFont(cache.GetResource<FontResource>("/Fonts/RobotoMono/RobotoMono-Bold.ttf"), 10); // LuaM: Regular was cut from our fonts
+        _text = new VectorFont(cache.GetResource<FontResource>("/Fonts/RobotoMono/RobotoMono-Bold.ttf"), 10); // SCM: Regular was cut from our fonts
     }
 
     protected override void FrameUpdate(FrameEventArgs args)
@@ -176,7 +176,7 @@ public sealed partial class WGPlanetScanner : Control
 
         if (reading.Climate is { } climate)
             _lines.Add(new Line(LineKind.Text, Loc.GetString(climate)));
-        _lines.Add(new Line(LineKind.Text, Loc.GetString("wg-planet-scan-profile"), Color: skin.TextMuted)); // LuaM
+        _lines.Add(new Line(LineKind.Text, Loc.GetString("wg-planet-scan-profile"), Color: skin.TextMuted)); // SCM
         _lines.Add(new Line(LineKind.Pair, Loc.GetString("wg-planet-scan-gravity"),
             Loc.GetString("wg-planet-scan-gravity-value", ("gravity", reading.Gravity.ToString("0.0#"))),
             reading.Gravity >= 1.5f ? skin.Caution : null));
@@ -255,10 +255,10 @@ public sealed partial class WGPlanetScanner : Control
         }
 
         var half = size * (1.12f + 0.9f * (1f - lockIn)) + 4f * UIScale;
-        if (ShowBrackets) // LuaM
+        if (ShowBrackets) // SCM
             WGMiningGauges.Brackets(handle, anchor, half, (1f - lockIn) * MathF.PI / 4f, color, UIScale);
 
-        if (lockIn < 0.6f || !ShowCallout) // LuaM: || !ShowCallout
+        if (lockIn < 0.6f || !ShowCallout) // SCM: || !ShowCallout
             return;
 
         var shown = Math.Min(_lines.Count, (int) ((_lockAge - LockTime * 0.6f) * RevealRate) + 1);

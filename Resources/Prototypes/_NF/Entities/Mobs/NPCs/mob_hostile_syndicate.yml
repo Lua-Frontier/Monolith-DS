@@ -29,7 +29,7 @@
     #- DeathAcidifierImplantNF
     #- DeathAcidifierImplant
     #- MicroBombImplant
-  - type: TTS # LuaM: Они и так с голосом говорят стандартным, я просто заменил на другой подходящий ТТС.
+  - type: TTS # SCM: Они и так с голосом говорят стандартным, я просто заменил на другой подходящий ТТС.
     voice: Hagraven
   - type: RechargeBasicEntityAmmo
     rechargeCooldown: 1
@@ -50,14 +50,14 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 4.5
     baseSprintSpeed : 4.5
-  # LuaM-start: magboots always on without slowdown, 250u of blood that can't be restored from outside
+  # SCM-start: magboots always on without slowdown, 250u of blood that can't be restored from outside
   - type: Magboots
   - type: NoSlip
   - type: Bloodstream
     bloodMaxVolume: 250
   - type: NoExternalBloodRestore
-  # LuaM-end
-  # LuaM-start: 50 more health before the critical state, the same regeneration as the PDV and TSFMC mobs
+  # SCM-end
+  # SCM-start: 50 more health before the critical state, the same regeneration as the PDV and TSFMC mobs
   - type: MobThresholds
     thresholds:
       0: Alive
@@ -74,7 +74,7 @@
       groups:
         Brute: -1
         Burn: -1
-  # LuaM-end
+  # SCM-end
 
 # Humans
 # Syndicate Captain, "armed" with AP Python
@@ -93,7 +93,7 @@
       rechargeSound:
         path: /Audio/_NF/Effects/silence.ogg
     - type: BasicEntityAmmoProvider
-      proto: Bullet357_magnumFMJ # LuaM: Bullet357_magnumAP removed
+      proto: Bullet357_magnumFMJ # SCM: Bullet357_magnumAP removed
       capacity: 1
       count: 1
     - type: Gun
@@ -396,7 +396,7 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalGrenadierGearA
-    # LuaM-start: no death acidifier, twice the health and 50% resistances
+    # SCM-start: no death acidifier, twice the health and 50% resistances
     # - type: AutoImplant
     #   implants:
     #   - DeathAcidifierImplantNF
@@ -419,7 +419,7 @@
           damage: 800 # 400 > 800
         behaviors:
         - !type:GibBehavior { }
-    # LuaM-end
+    # SCM-end
     - type: RechargeBasicEntityAmmo
       rechargeCooldown: 5
       rechargeSound:

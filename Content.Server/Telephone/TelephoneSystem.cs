@@ -1,13 +1,13 @@
 using Content.Server.Access.Systems;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
-using Content.Server.Corvax.TTS; // LuaM
+using Content.Server.Corvax.TTS; // SCM
 using Content.Server.Interaction;
 using Content.Server.Power.EntitySystems;
 using Content.Server.Speech;
 using Content.Server.Speech.Components;
 using Content.Server._EinsteinEngines.Language;
-using Content.Server._LuaM.Telephone; // LuaM
+using Content.Server._SCM.Telephone; // SCM
 using Content.Shared.Chat;
 using Content.Shared.Corvax.TTS; // Corvax-TTS
 using Content.Shared.Database;
@@ -18,8 +18,8 @@ using Content.Shared.Silicons.StationAi;
 using Content.Shared.Silicons.Borgs.Components;
 using Content.Shared.Speech;
 using Content.Shared.Telephone;
-using Content.Shared._LuaM.HoloComms; // LuaM
-using Content.Shared._EinsteinEngines.Language; // LuaM
+using Content.Shared._SCM.HoloComms; // SCM
+using Content.Shared._EinsteinEngines.Language; // SCM
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Timing;
@@ -33,7 +33,7 @@ namespace Content.Server.Telephone;
 
 public sealed partial class TelephoneSystem : SharedTelephoneSystem
 {
-    [Dependency] private TTSSystem _tts = default!; // LuaM
+    [Dependency] private TTSSystem _tts = default!; // SCM
     [Dependency] private AppearanceSystem _appearanceSystem = default!;
     [Dependency] private InteractionSystem _interaction = default!;
     [Dependency] private IdCardSystem _idCardSystem = default!;
@@ -45,12 +45,12 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IReplayRecordingManager _replay = default!;
     [Dependency] private LanguageSystem _language = default!; // Einstein Engines - Language
-    [Dependency] private TelephoneRelayChatSystem _relayChat = default!; // LuaM
+    [Dependency] private TelephoneRelayChatSystem _relayChat = default!; // SCM
 
     // Has set used to prevent telephone feedback loops
     private HashSet<(EntityUid, string, Entity<TelephoneComponent>)> _recentChatMessages = new();
 
-    // LuaM - a ship line can hear one speaker through several of its points, the other side gets the line once
+    // SCM - a ship line can hear one speaker through several of its points, the other side gets the line once
     private HashSet<(EntityUid, string, EntityUid)> _recentRelayedMessages = new();
 
     public override void Initialize()
@@ -101,7 +101,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
         if (!_recentChatMessages.Add((args.Source, args.Message, entity)))
             return;
 
-        SendTelephoneMessage(args.Source, args.Message, entity, language: args.Language); // LuaM - the other side hears the language it was spoken in
+        SendTelephoneMessage(args.Source, args.Message, entity, language: args.Language); // SCM - the other side hears the language it was spoken in
     }
 
     private void OnTelephoneMessageReceived(Entity<TelephoneComponent> entity, ref TelephoneMessageReceivedEvent args)
@@ -120,7 +120,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
         // Determine if speech should be relayed via the telephone itself or a designated speaker
         var speaker = entity.Comp.Speaker != null ? entity.Comp.Speaker.Value.Owner : entity.Owner;
 
-        // LuaM - another point of the same side close by already said it
+        // SCM - another point of the same side close by already said it
         if (!_relayChat.TrySay(speaker, args.MessageSource, args.Message))
             return;
 
@@ -130,11 +130,11 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
             ("originalName", nameEv.VoiceName),
             ("speaker", Name(speaker)));
 
-        // LuaM - only broadcasts stay out of the chat, a ship line links several points without muting them
+        // SCM - only broadcasts stay out of the chat, a ship line links several points without muting them
         var range = args.TelephoneSource.Comp.LinkedTelephones.Count > 1 && entity.Comp.Muted ? ChatTransmitRange.HideChat : ChatTransmitRange.GhostRangeLimit;
         var volume = entity.Comp.SpeakerVolume == TelephoneVolume.Speak ? InGameICChatType.Speak : InGameICChatType.Whisper;
 
-        using (_relayChat.Relay(speaker, args.MessageSource, args.Message)) // LuaM - the chat gets the line once from all the telephones of a side
+        using (_relayChat.Relay(speaker, args.MessageSource, args.Message)) // SCM - the chat gets the line once from all the telephones of a side
             _chat.TrySendInGameICMessage(speaker, args.Message, volume, range, nameOverride: name, checkRadioPrefix: false, languageOverride: args.Language); // Einstein Engines - Language
     }
 
@@ -144,7 +144,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
         var speakerTts = EnsureComp<TTSComponent>(speaker);
         if (!TryComp<TTSComponent>(messageSource, out var sourceTts) ||
             string.IsNullOrEmpty(sourceTts.VoicePrototypeId) ||
-            _tts.IsAiSpeaker(messageSource)) // LuaM
+            _tts.IsAiSpeaker(messageSource)) // SCM
         {
             speakerTts.VoicePrototypeId = null;
             return;
@@ -212,7 +212,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
         }
 
         _recentChatMessages.Clear();
-        _recentRelayedMessages.Clear(); // LuaM
+        _recentRelayedMessages.Clear(); // SCM
     }
 
     public void BroadcastCallToTelephones(Entity<TelephoneComponent> source, HashSet<Entity<TelephoneComponent>> receivers, EntityUid user, TelephoneCallOptions? options = null)
@@ -238,7 +238,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
     }
 
     /// <summary>
-    /// LuaM - links one more receiver to a call the source is already placing or holding,
+    /// SCM - links one more receiver to a call the source is already placing or holding,
     /// <see cref="TelephoneCallOptions.ForceJoin"/> connects it right away if the receiver is in a call.
     /// Unlike <see cref="CallTelephone"/>, a failure leaves the call of the source as it is.
     /// </summary>
@@ -377,7 +377,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
         SetTelephoneMicrophoneState(entity, false);
     }
 
-    private void SendTelephoneMessage(EntityUid messageSource, string message, Entity<TelephoneComponent> source, bool escapeMarkup = true, LanguagePrototype? language = null) // LuaM - language
+    private void SendTelephoneMessage(EntityUid messageSource, string message, Entity<TelephoneComponent> source, bool escapeMarkup = true, LanguagePrototype? language = null) // SCM - language
     {
         // This method assumes that you've already checked that this
         // telephone is able to transmit messages and that it can
@@ -420,12 +420,12 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
         RaiseLocalEvent(source, ref evSentMessage);
         source.Comp.StateStartTime = _timing.CurTime;
 
-        var evReceivedMessage = new TelephoneMessageReceivedEvent(message, chatMsg, messageSource, source, language); // LuaM - language
+        var evReceivedMessage = new TelephoneMessageReceivedEvent(message, chatMsg, messageSource, source, language); // SCM - language
 
-        // LuaM - the loud ones first, of a few points near each other only the first says the line
+        // SCM - the loud ones first, of a few points near each other only the first says the line
         foreach (var receiver in source.Comp.LinkedTelephones.OrderByDescending(r => r.Comp.SpeakerVolume == TelephoneVolume.Speak))
         {
-            // LuaM - the same speaker was already relayed to this receiver through another point of the ship
+            // SCM - the same speaker was already relayed to this receiver through another point of the ship
             if (!_recentRelayedMessages.Add((messageSource, message, receiver.Owner)))
                 continue;
 
@@ -544,7 +544,7 @@ public sealed partial class TelephoneSystem : SharedTelephoneSystem
 
     public bool IsTelephonePowered(Entity<TelephoneComponent> entity)
     {
-        // LuaM - the hidden holopad of a console runs on the console's power
+        // SCM - the hidden holopad of a console runs on the console's power
         if (TryComp<HoloCommsModuleComponent>(entity, out var module) && module.Console is { } console)
             return this.IsPowered(console, EntityManager);
 

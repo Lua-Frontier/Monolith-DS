@@ -236,7 +236,7 @@ public partial class SharedBodySystem
         BodyPartComponent? rootPart = null)
     {
         if (!Resolve(id, ref body, logMissing: false)
-            || body.RootContainer?.ContainedEntity is null // LuaM
+            || body.RootContainer?.ContainedEntity is null // SCM
             || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
         {
             yield break;
@@ -260,7 +260,7 @@ public partial class SharedBodySystem
     {
         if (id is null
             || !Resolve(id.Value, ref body, logMissing: false)
-            || body.RootContainer?.ContainedEntity is null // LuaM: the container only exists after ComponentInit
+            || body.RootContainer?.ContainedEntity is null // SCM: the container only exists after ComponentInit
             || !Resolve(body.RootContainer.ContainedEntity.Value, ref rootPart))
         {
             yield break;
@@ -299,7 +299,7 @@ public partial class SharedBodySystem
         BodyComponent? body = null)
     {
         if (!Resolve(bodyId, ref body, logMissing: false)
-            || body.RootContainer?.ContainedEntity is null) // LuaM
+            || body.RootContainer?.ContainedEntity is null) // SCM
         {
             yield break;
         }
@@ -476,7 +476,7 @@ public partial class SharedBodySystem
         if (TryGetPartFromSlotContainer(args.Slot, out var bodyPart)
             && bodyPart is not null)
         {
-            // LuaM-start: paired limbs use named slots such as "left hand" and "right foot".
+            // SCM-start: paired limbs use named slots such as "left hand" and "right foot".
             if (GetBodyChildrenOfType(args.EquipTarget, bodyPart.Value, targetBody).Any())
                 return;
 
@@ -488,7 +488,7 @@ public partial class SharedBodySystem
                     Prototypes.Index(part).TryComp(out BodyPartComponent? component, Factory) &&
                     component.PartType == bodyPart.Value)
                 : prototype.Slots.Values.Any(slot => slot.Connections.Contains(bodyPartString));
-            // LuaM-end
+            // SCM-end
 
             if (requiresPart)
             {

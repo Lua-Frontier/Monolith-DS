@@ -25,7 +25,7 @@
     size: Tiny
   - type: StaticPrice
     price: 1
-    vendPrice: 125 # LuaM
+    vendPrice: 125 # SCM
 # Snacks
 
 # "Snacks" means food in a packet. Down the line this stuff can have multiple
@@ -215,7 +215,7 @@
   - type: FlavorProfile
     flavors:
       - corn
-      - salty # LuaM: salt > salty, there is no such flavor
+      - salty # SCM: salt > salty, there is no such flavor
       - butter
   - type: Sprite
     state: popcorn

@@ -644,8 +644,8 @@
 - type: entity
   parent: PosterBase
   id: PosterLegitNanotrasenLogo
-  name: "NanoTrasen Logo" # LuaM
-  description: "A poster depicting the NanoTrasen logo." # LuaM
+  name: "NanoTrasen Logo" # SCM
+  description: "A poster depicting the NanoTrasen logo." # SCM
   components:
   - type: Sprite
     state: poster2_legit
@@ -861,7 +861,7 @@
   parent: PosterBase
   id: PosterLegit50thAnniversaryVintageReprint
   name: "50th Anniversary Vintage Reprint"
-  description: "A reprint of a poster from 2505, commemorating the 50th Anniversary of Nanoposters Manufacturing, a subsidiary of NanoTrasen." # LuaM
+  description: "A reprint of a poster from 2505, commemorating the 50th Anniversary of Nanoposters Manufacturing, a subsidiary of NanoTrasen." # SCM
   components:
   - type: Sprite
     state: poster26_legit
@@ -879,7 +879,7 @@
   parent: PosterBase
   id: PosterLegitPDAAd
   name: "PDA Ad"
-  description: "An old poster advertising a PDA from NanoTrasen suppliers." # LuaM
+  description: "An old poster advertising a PDA from NanoTrasen suppliers." # SCM
   components:
   - type: Sprite
     state: poster28_legit
@@ -888,7 +888,7 @@
   parent: PosterBase
   id: PosterLegitEnlist
   name: "Enlist"
-  description: "An old NanoTrasen poster recruiting volunteers for the Deathsquadron reserves." # LuaM
+  description: "An old NanoTrasen poster recruiting volunteers for the Deathsquadron reserves." # SCM
   components:
   - type: Sprite
     state: poster29_legit
@@ -933,7 +933,7 @@
   parent: PosterBase
   id: PosterLegitNoERP
   name: "No ERP"
-  description: "This poster reminded the crew that Eroticism and Pornography were banned on NanoTrasen stations." # LuaM
+  description: "This poster reminded the crew that Eroticism and Pornography were banned on NanoTrasen stations." # SCM
   components:
   - type: Sprite
     state: poster34_legit
@@ -1058,8 +1058,8 @@
 - type: entity
   parent: PosterBase
   id: PosterLegitVacation
-  name: "NanoTrasen Corporate Perks: Vacation" # LuaM
-  description: "This informational poster provides information on some of the prizes once available via the NT Corporate Perks program, including a two-week vacation for two on the resort world Idyllus." # LuaM
+  name: "NanoTrasen Corporate Perks: Vacation" # SCM
+  description: "This informational poster provides information on some of the prizes once available via the NT Corporate Perks program, including a two-week vacation for two on the resort world Idyllus." # SCM
   components:
     - type: Sprite
       state: poster48_legit
@@ -1085,8 +1085,8 @@
 - type: entity
   parent: PosterBase
   id: PosterLegitNTTGC
-  name: "NanoTrasen Tactical Game Cards" # LuaM
-  description: "An advertisement for NanoTrasen's TCG cards: WE'LL SEND THE PINKERTONS." # LuaM
+  name: "NanoTrasen Tactical Game Cards" # SCM
+  description: "An advertisement for NanoTrasen's TCG cards: WE'LL SEND THE PINKERTONS." # SCM
   components:
     - type: Sprite
       state: poster51_legit

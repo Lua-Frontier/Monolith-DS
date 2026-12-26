@@ -1,5 +1,5 @@
 using Content.Server.Administration.Logs;
-using Content.Server._LuaM.Body; // LuaM
+using Content.Server._SCM.Body; // SCM
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
 using Content.Server.Medical.Components;
@@ -89,7 +89,7 @@ public sealed partial class HealingSystem : EntitySystem
 
         // Restores missing blood
         if (healing.ModifyBloodLevel != 0
-            && !(healing.ModifyBloodLevel > 0 && HasComp<NoExternalBloodRestoreComponent>(entity.Owner))) // LuaM
+            && !(healing.ModifyBloodLevel > 0 && HasComp<NoExternalBloodRestoreComponent>(entity.Owner))) // SCM
             _bloodstreamSystem.TryModifyBloodLevel(entity.Owner, healing.ModifyBloodLevel);
 
         var healed = _damageable.TryChangeDamage(entity.Owner, healing.Damage, true, origin: args.User, canSever: false); // Shitmed Change

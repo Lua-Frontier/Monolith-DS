@@ -1,6 +1,6 @@
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared.Climbing.Components;
-using Content.Shared.Disposal.Components; // LuaM
+using Content.Shared.Disposal.Components; // SCM
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
@@ -23,7 +23,7 @@ public sealed class CEZLevelClimbingSystem : EntitySystem
         if (!TryComp<PhysicsComponent>(ent, out var physics) || physics.BodyStatus != BodyStatus.InAir)
             return;
 
-        if (HasComp<DisposalUnitComponent>(args.OtherEntity) && !HasComp<CEZMapComponent>(Transform(ent).MapUid)) // LuaM
+        if (HasComp<DisposalUnitComponent>(args.OtherEntity) && !HasComp<CEZMapComponent>(Transform(ent).MapUid)) // SCM
             return;
 
         if (HasComp<ClimbableComponent>(args.OtherEntity))

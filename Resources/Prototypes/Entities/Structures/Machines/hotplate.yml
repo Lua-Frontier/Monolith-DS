@@ -1,4 +1,4 @@
-# LuaM: hotplate restored, upstream replaced it with the thermobath
+# SCM: hotplate restored, upstream replaced it with the thermobath
 # heats an entity or solution placed on it
 - type: entity
   abstract: true
@@ -59,11 +59,11 @@
         enum.SolutionHeaterVisuals.IsOn:
           True: { visible: true }
           False: { visible: false }
-      # LuaM-start: cooling mode indicator
+      # SCM-start: cooling mode indicator
       enum.SolutionHeaterVisuals.IsCooling:
         enum.SolutionHeaterVisuals.IsOn:
           True: { state: cooling }
           False: { state: on }
-      # LuaM-end
+      # SCM-end
   - type: PirateBountyItem # Frontier
     id: ChemistryHotplate # Frontier

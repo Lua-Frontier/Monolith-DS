@@ -6,11 +6,11 @@
   - BallisticArtilleryTier5HP
   description: A strategic cruise missile launcher, able to fire extremely fast, long-ranged and nuclear-capable SARH munitions. Born from an almost genetic fear from long ago, this weapon system has long brought peace... until now.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 50000
   - type: Sprite
@@ -26,7 +26,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashSandbox # LuaM
+    muzzleFlash: SCMMuzzleFlashSandbox # SCM
     fireRate: 0.02 # 1.2RPM
     recoil: 10
     shootThermalSignature: 32000000 # 8000m after firing

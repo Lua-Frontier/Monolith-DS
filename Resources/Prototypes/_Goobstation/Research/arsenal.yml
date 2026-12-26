@@ -9,10 +9,10 @@
   - WeaponSubMachineSmart
   - MagazineSmart
   - MagazineSmartLMG
-  - AmmoBoxSmart # LuaM
-  - AmmoBoxSmartBig # LuaM
+  - AmmoBoxSmart # SCM
+  - AmmoBoxSmartBig # SCM
   - ASMGTUniversallyHostile
   technologyPrerequisites:
   - BasicParts
-  - MercArmementAdvanced # LuaM
-  position: 13, 8 # LuaM: 2, 4 > 13, 8
+  - MercArmementAdvanced # SCM
+  position: 13, 8 # SCM: 2, 4 > 13, 8

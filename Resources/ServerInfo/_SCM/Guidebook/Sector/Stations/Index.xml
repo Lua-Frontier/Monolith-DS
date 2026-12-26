@@ -1,0 +1,9 @@
+<Document>
+# Станции
+
+Основные станции сектора — места начала работы, снабжения и встречи экипажей.
+
+<GuideHub Root="SCMStations"/>
+
+[textlink="Другие постоянные объекты" link="SCMWorldObjects"] · [textlink="Объекты событий" link="SCMGameModes"]
+</Document>

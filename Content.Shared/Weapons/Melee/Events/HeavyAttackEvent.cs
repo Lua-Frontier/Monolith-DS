@@ -14,9 +14,9 @@ public sealed class HeavyAttackEvent : AttackEvent
     /// <summary>
     /// As what the client swung at will not match server we'll have them tell us what they hit so we can verify.
     /// </summary>
-    public HashSet<NetEntity> Entities; // LuaM
+    public HashSet<NetEntity> Entities; // SCM
 
-    public HeavyAttackEvent(NetEntity weapon, HashSet<NetEntity> entities, NetCoordinates coordinates) : base(coordinates) // LuaM
+    public HeavyAttackEvent(NetEntity weapon, HashSet<NetEntity> entities, NetCoordinates coordinates) : base(coordinates) // SCM
     {
         Weapon = weapon;
         Entities = entities;

@@ -16,7 +16,7 @@ public sealed partial class WGPlanetPoiComponent : Component
     [ViewVariables]
     public bool NetworkReady;
 
-    public ProtoId<WGPlanetPoiTablePrototype>? WreckTable; // LuaM: keep the actual table, including an admin override.
+    public ProtoId<WGPlanetPoiTablePrototype>? WreckTable; // SCM: keep the actual table, including an admin override.
 
     /// <summary>Creatures to let loose once the whole ground exists, so none starts on terrain that isn't there yet.</summary>
     [ViewVariables]

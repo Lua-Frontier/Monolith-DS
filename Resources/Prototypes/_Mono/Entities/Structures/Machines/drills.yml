@@ -4,11 +4,11 @@
   name: ship drill
   description: A small ship drill, capable of digging into asteroids.
   components:
-  # LuaM-start: contextual equipment guide.
+  # SCM-start: contextual equipment guide.
   - type: GuideHelp
     guides:
     - IndustryDrilling
-  # LuaM-end
+  # SCM-end
   - type: Transform
     anchored: true
     noRot: false

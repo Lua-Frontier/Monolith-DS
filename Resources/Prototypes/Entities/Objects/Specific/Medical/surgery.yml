@@ -3,15 +3,15 @@
 # Base
 
 - type: entity
-  parent: [BaseItem, RecyclableItemSteelMedium] # LuaM RecyclableItemSteelMedium
+  parent: [BaseItem, RecyclableItemSteelMedium] # SCM RecyclableItemSteelMedium
   id: BaseToolSurgery
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
   - type: StaticPrice
     price: 40 # 20->40 Mono
@@ -31,7 +31,7 @@
   parent: BaseToolSurgery
   description: A surgical tool used to cauterize open wounds.
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Steel: 100
   - type: Sprite
@@ -62,7 +62,7 @@
   parent: BaseToolSurgery
   description: A surgical drill for making holes into hard material.
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Steel: 100
   - type: Sprite
@@ -95,7 +95,7 @@
   parent: BaseToolSurgery
   description: A surgical tool used to make incisions into flesh.
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Steel: 100
   - type: Sharp
@@ -189,7 +189,7 @@
   parent: BaseToolSurgery
   description: A surgical tool used to hold open incisions.
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Steel: 100
   - type: Sprite
@@ -214,7 +214,7 @@
   parent: BaseToolSurgery # Shitmed Change
   description: A surgical tool used to compress blood vessels to prevent bleeding.
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Steel: 100
   - type: Sprite
@@ -247,7 +247,7 @@
   - type: Item
     sprite: _Shitmed/Objects/Specific/Medical/Surgery/bonesetter.rsi
   - type: BoneSetter
-  - type: SurgeryTool # LuaM
+  - type: SurgeryTool # SCM
     startSound:
       path: /Audio/_Shitmed/Medical/Surgery/bone_setter.ogg
     endSound:
@@ -273,7 +273,7 @@
   parent: BaseToolSurgery
   description: For cutting wood and other objects to pieces. Or sawing bones, in case of emergency.
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Steel: 100
   - type: Sharp
@@ -394,9 +394,9 @@
         Piercing: 10
         Heat: 1
   - type: Cautery
-    speed: 3 # LuaM: 1.5 > 3
+    speed: 3 # SCM: 1.5 > 3
   - type: Drill
-    speed: 3 # LuaM: 1.5 > 3
+    speed: 3 # SCM: 1.5 > 3
   - type: StaticPrice # Mono
     price: 120
 
@@ -427,9 +427,9 @@
         Slash: 10
         Heat: 1
   - type: Scalpel
-    speed: 3 # LuaM: 1.5 > 3
+    speed: 3 # SCM: 1.5 > 3
   - type: BoneSaw
-    speed: 3 # LuaM: 1.5 > 3
+    speed: 3 # SCM: 1.5 > 3
   - type: StaticPrice # Mono
     price: 120
 
@@ -460,13 +460,13 @@
         Slash: 6.5
         Heat: 1
   - type: Hemostat
-    speed: 3 # LuaM: 1.5 > 3
+    speed: 3 # SCM: 1.5 > 3
   - type: Retractor
-    speed: 3 # LuaM: 1.5 > 3
+    speed: 3 # SCM: 1.5 > 3
   - type: Tweezers
-    speed: 3 # LuaM: 1.5 > 3
+    speed: 3 # SCM: 1.5 > 3
   - type: Tending
-    speed: 3 # LuaM: 1.5 > 3
+    speed: 3 # SCM: 1.5 > 3
   - type: StaticPrice # Mono
     price: 120
 
@@ -515,7 +515,7 @@
   - type: Item
     size: Small
     heldPrefix: evil
-  # LuaM-start
+  # SCM-start
   - type: Hemostat
     speed: 3.6
   - type: Scalpel
@@ -536,4 +536,4 @@
     speed: 3.6
   - type: Tending
     speed: 3.6
-  # LuaM-end
+  # SCM-end

@@ -1,4 +1,4 @@
-using Content.Server._WG.Liquids; // LuaM
+using Content.Server._WG.Liquids; // SCM
 using Content.Server.DoAfter;
 using Content.Server.Popups;
 using Content.Shared.Chemistry.EntitySystems;
@@ -16,16 +16,16 @@ using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Robust.Shared.Timing; // LuaM
+using Robust.Shared.Timing; // SCM
 using Robust.Shared.Utility;
-using Content.Shared._LuaM.Performance; // LuaM
+using Content.Shared._SCM.Performance; // SCM
 
 namespace Content.Server.Fluids.EntitySystems;
 
 public sealed partial class DrainSystem : SharedDrainSystem
 {
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private WGFloodSystem _flood = default!; // LuaM
+    [Dependency] private WGFloodSystem _flood = default!; // SCM
     [Dependency] private SharedSolutionContainerSystem _solutionContainerSystem = default!;
     [Dependency] private SharedAmbientSoundSystem _ambientSoundSystem = default!;
     [Dependency] private SharedAudioSystem _audioSystem = default!;
@@ -40,8 +40,8 @@ public sealed partial class DrainSystem : SharedDrainSystem
 
     // Mono
     private float _updateInterval = 1f;
-    [Dependency] private IGameTiming _timing = default!; // LuaM
-    private readonly Dictionary<EntityUid, TimeSpan> _idleUntil = new(); // LuaM
+    [Dependency] private IGameTiming _timing = default!; // SCM
+    private readonly Dictionary<EntityUid, TimeSpan> _idleUntil = new(); // SCM
 
     public override void Initialize()
     {
@@ -50,7 +50,7 @@ public sealed partial class DrainSystem : SharedDrainSystem
         SubscribeLocalEvent<DrainComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<DrainComponent, AfterInteractUsingEvent>(OnInteract);
         SubscribeLocalEvent<DrainComponent, DrainDoAfterEvent>(OnDoAfter);
-        SubscribeLocalEvent<DrainComponent, ComponentShutdown>((uid, _, _) => _idleUntil.Remove(uid)); // LuaM
+        SubscribeLocalEvent<DrainComponent, ComponentShutdown>((uid, _, _) => _idleUntil.Remove(uid)); // SCM
     }
 
     private void AddEmptyVerb(Entity<DrainComponent> entity, ref GetVerbsEvent<Verb> args)
@@ -126,18 +126,18 @@ public sealed partial class DrainSystem : SharedDrainSystem
     {
         base.Update(frameTime);
 
-        // LuaM-start
+        // SCM-start
         var period = TickSpread.Period(_timing, _updateInterval);
         var tick = _timing.CurTick;
         var now = _timing.CurTime;
-        // LuaM-end
+        // SCM-end
 
         var managerQuery = GetEntityQuery<SolutionContainerManagerComponent>();
 
         var query = EntityQueryEnumerator<DrainComponent>();
         while (query.MoveNext(out var uid, out var drain))
         {
-            // LuaM-start
+            // SCM-start
             if (!TickSpread.Due(uid, tick, period))
                 continue;
 
@@ -148,7 +148,7 @@ public sealed partial class DrainSystem : SharedDrainSystem
 
                 _idleUntil.Remove(uid);
             }
-            // LuaM-end
+            // SCM-end
 
             if (!managerQuery.TryGetComponent(uid, out var manager))
                 continue;
@@ -174,7 +174,7 @@ public sealed partial class DrainSystem : SharedDrainSystem
 
             if (drain.AutoDrain)
             {
-                // LuaM-start
+                // SCM-start
                 /* LuaCorp - Flooded compartments - Adapted from Wolfgate #1207.
                 This code is licensed under AGPLv3. See AGPLv3.txt */
                 if (_flood.DrawUnder(uid, FixedPoint2.Min(FixedPoint2.New(amount), drainSolution.AvailableVolume)) is { } sample)
@@ -184,14 +184,14 @@ public sealed partial class DrainSystem : SharedDrainSystem
                     continue;
                 }
                 // Конец изменённого кода
-                // LuaM-end
+                // SCM-end
 
                 _puddles.Clear();
                 _lookup.GetEntitiesInRange(Transform(uid).Coordinates, drain.Range, _puddles);
 
                 if (_puddles.Count == 0 && drainSolution.Volume <= 0)
                 {
-                    _idleUntil[uid] = now + TimeSpan.FromSeconds(5); // LuaM
+                    _idleUntil[uid] = now + TimeSpan.FromSeconds(5); // SCM
                     _ambientSoundSystem.SetAmbience(uid, false);
                     continue;
                 }

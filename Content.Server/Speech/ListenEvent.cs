@@ -1,4 +1,4 @@
-using Content.Shared._EinsteinEngines.Language; // LuaM
+using Content.Shared._EinsteinEngines.Language; // SCM
 
 namespace Content.Server.Speech;
 
@@ -8,11 +8,11 @@ public sealed class ListenEvent : EntityEventArgs
     public readonly EntityUid Source;
 
     /// <summary>
-    /// LuaM - the language the message was spoken in, so devices that pass speech on keep it.
+    /// SCM - the language the message was spoken in, so devices that pass speech on keep it.
     /// </summary>
     public readonly LanguagePrototype? Language;
 
-    public ListenEvent(string message, EntityUid source, LanguagePrototype? language = null) // LuaM - language
+    public ListenEvent(string message, EntityUid source, LanguagePrototype? language = null) // SCM - language
     {
         Message = message;
         Source = source;

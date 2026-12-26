@@ -7,12 +7,12 @@ using System.Numerics;
 using Content.Client._CE.ZLevels.Core.Overlays;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
-using Content.Shared._LuaM.Planets; // LuaM
+using Content.Shared._SCM.Planets; // SCM
 using Content.Shared.Camera;
 using Content.Shared.StatusEffect;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.Player; // LuaM
+using Robust.Client.Player; // SCM
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
@@ -26,41 +26,41 @@ public sealed partial class CEClientZLevelsSystem : CESharedZLevelsSystem
 {
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private IEyeManager _eye = default!;
-    [Dependency] private IPlayerManager _luamPlayers = default!; // LuaM
-    [Dependency] private Robust.Shared.Configuration.IConfigurationManager _luamCfg = default!; // LuaM
+    [Dependency] private IPlayerManager _scmPlayers = default!; // SCM
+    [Dependency] private Robust.Shared.Configuration.IConfigurationManager _scmCfg = default!; // SCM
 
     public override void Initialize()
     {
         base.Initialize();
         _overlay.AddOverlay(new CEZLevelBlurOverlay());
-        // LuaM-start: тени слоёв только с механиками #4690
-        Subs.CVar(_luamCfg, Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelsGridNetworks, enabled =>
+        // SCM-start: тени слоёв только с механиками #4690
+        Subs.CVar(_scmCfg, Content.Shared._SCM.CCVar.SCMCVars.ZLevelsGridNetworks, enabled =>
         {
             if (enabled && !_overlay.HasOverlay<CEZLevelShadowOverlay>())
                 _overlay.AddOverlay(new CEZLevelShadowOverlay(EntityManager));
             else if (!enabled)
                 _overlay.RemoveOverlay<CEZLevelShadowOverlay>();
         }, true);
-        Subs.CVar(_luamCfg, Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelOffset, value => ZLevelOffset = Math.Clamp(value, 0f, 1f), true);
-        Subs.CVar(_luamCfg, Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelBlur, value => CEZLevelBlurOverlay.StrengthPerLevel = Math.Clamp(value, 0f, 1f), true);
-        Subs.CVar(_luamCfg, Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelShadow, value => CEZLevelShadowOverlay.MaxShadowAlpha = Math.Clamp(value, 0f, 1f), true);
-        // LuaM-end
+        Subs.CVar(_scmCfg, Content.Shared._SCM.CCVar.SCMCVars.ZLevelOffset, value => ZLevelOffset = Math.Clamp(value, 0f, 1f), true);
+        Subs.CVar(_scmCfg, Content.Shared._SCM.CCVar.SCMCVars.ZLevelBlur, value => CEZLevelBlurOverlay.StrengthPerLevel = Math.Clamp(value, 0f, 1f), true);
+        Subs.CVar(_scmCfg, Content.Shared._SCM.CCVar.SCMCVars.ZLevelShadow, value => CEZLevelShadowOverlay.MaxShadowAlpha = Math.Clamp(value, 0f, 1f), true);
+        // SCM-end
 
         SubscribeLocalEvent<CEZPhysicsComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<CEZPhysicsComponent, GetEyeOffsetEvent>(OnEyeOffset);
-        // LuaM-start
+        // SCM-start
         SubscribeLocalEvent<CEZPhysicsComponent, AfterAutoHandleStateEvent>((uid, comp, _) =>
         {
             WGNoteHeight(uid, comp.LocalPosition);
-            LuaMInvalidatePrediction((uid, comp));
+            SCMInvalidatePrediction((uid, comp));
         });
-        SubscribeLocalEvent<LuaMPhysicalRoofComponent, AfterAutoHandleStateEvent>((uid, _, _) =>
+        SubscribeLocalEvent<SCMPhysicalRoofComponent, AfterAutoHandleStateEvent>((uid, _, _) =>
         {
-            if (_luamPlayers.LocalEntity is { } player && ZPhysicsQuery.TryComp(player, out var zPhysics) &&
+            if (_scmPlayers.LocalEntity is { } player && ZPhysicsQuery.TryComp(player, out var zPhysics) &&
                 Transform(player).MapUid is { } map && TryMapDown(map, out var below) && below.Owner == uid)
-                LuaMInvalidatePrediction((player, zPhysics));
+                SCMInvalidatePrediction((player, zPhysics));
         });
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnEyeOffset(Entity<CEZPhysicsComponent> ent, ref GetEyeOffsetEvent args)
@@ -125,7 +125,7 @@ internal sealed partial class CEClientZLevelsPreAnimSystem : EntitySystem
             // WOLFGATE END
 
             var localPosition = zPhys.LocalPosition;
-            if (sprite.Offset != zPhys.SpriteOffsetDefault) // LuaM: SetOffset rebuilds the sprite matrix even for the same value
+            if (sprite.Offset != zPhys.SpriteOffsetDefault) // SCM: SetOffset rebuilds the sprite matrix even for the same value
                 _sprite.SetOffset((uid, sprite), zPhys.SpriteOffsetDefault);
 
             // WOLFGATE(Species) START: only touch the draw depth when the entity takes off or lands
@@ -158,7 +158,7 @@ internal sealed partial class CEClientZLevelsPreAnimSystem : EntitySystem
             if (!_zPhysQuery.TryComp(parent, out var parentZPhys))
                 continue;
             var zOffset = new Vector2(0, parentZPhys.LocalPosition * CESharedZLevelsSystem.ZLevelOffset);
-            if (sprite.Offset != zOffset) // LuaM
+            if (sprite.Offset != zOffset) // SCM
                 _sprite.SetOffset((uid, sprite), zOffset);
         }
     }

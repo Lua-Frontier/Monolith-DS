@@ -3,12 +3,12 @@
   parent: BaseItem
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusHeadImplants
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: Mobs/Species/Arachnid/organs.rsi
   - type: Organ
@@ -30,7 +30,7 @@
   - type: Tag
     tags:
     - Meat
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
 
 - type: entity
   id: OrganArachnidStomach
@@ -62,12 +62,12 @@
   name: lungs
   description: "Filters oxygen from an atmosphere... just more greedily."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     layers:
     - state: lung-l
@@ -105,12 +105,12 @@
   name: heart
   description: "A disgustingly persistent little biological pump made for spiders."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: heart-on
   - type: Item
@@ -133,7 +133,7 @@
     - Meat
     - Organ
     - Heart
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
 
 - type: entity
   id: OrganArachnidLiver
@@ -142,12 +142,12 @@
   description: "Pairing suggestion: chianti and fava beans."
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Item
     size: Small
     heldPrefix: liver
@@ -168,7 +168,7 @@
     - Meat
     - Organ
     - Liver
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
 
 - type: entity
   id: OrganArachnidKidneys
@@ -177,12 +177,12 @@
   description: "Filters toxins from the bloodstream."
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Organ # Shitmed
     slotId: kidneys
   - type: Sprite
@@ -216,7 +216,7 @@
     - Meat
     - Organ
     - Eyes
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
   - type: Item
     size: Small
     heldPrefix: eyeballs

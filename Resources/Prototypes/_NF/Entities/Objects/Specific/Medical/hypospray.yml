@@ -1,18 +1,18 @@
 - type: entity
   name: NTCS-101 hypospray
   parent: BaseItem
-  description: A commercial hypospray designed by NanoTrasen Chemical Supply. It has two built in safety features for the consumer market, a small chemical reservoir and an injection delay. # LuaM
+  description: A commercial hypospray designed by NanoTrasen Chemical Supply. It has two built in safety features for the consumer market, a small chemical reservoir and an injection delay. # SCM
   id: HypoMini
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Specific/Medical/hypomini.rsi # LuaM _NF/Objects/Specific/Medical/hypomini.rsi > _LuaM/Objects/Specific/Medical/hypomini.rsi
+    sprite: _SCM/Objects/Specific/Medical/hypomini.rsi # SCM _NF/Objects/Specific/Medical/hypomini.rsi > _SCM/Objects/Specific/Medical/hypomini.rsi
     state: hypo
   - type: Item
-    sprite: _LuaM/Objects/Specific/Medical/hypomini.rsi # LuaM  _NF/Objects/Specific/Medical/hypomini.rsi > _LuaM/Objects/Specific/Medical/hypomini.rsi
+    sprite: _SCM/Objects/Specific/Medical/hypomini.rsi # SCM  _NF/Objects/Specific/Medical/hypomini.rsi > _SCM/Objects/Specific/Medical/hypomini.rsi
   - type: SolutionContainerManager
     solutions:
       hypospray:
-        maxVol: 10 # LuaM: 20 > 10
+        maxVol: 10 # SCM: 20 > 10
   - type: RefillableSolution
     solution: hypospray
   - type: ExaminableSolution
@@ -30,7 +30,7 @@
 - type: entity
   name: NTCS-102 hypospray
   parent: HypoMini
-  description: A commercial hypospray designed by NanoTrasen Chemical Supply. It has a larger chemical reservoir compared to its commercial version and a slightly lowered injection delay. # Mono # LuaM
+  description: A commercial hypospray designed by NanoTrasen Chemical Supply. It has a larger chemical reservoir compared to its commercial version and a slightly lowered injection delay. # Mono # SCM
   id: HypoBrigmedic
   components:
   - type: Sprite
@@ -41,7 +41,7 @@
   - type: SolutionContainerManager # Mono
     solutions:
       hypospray:
-        maxVol: 15 # why is a lawenforcement version the same as a civilian version? # LuaM: 25 > 15
+        maxVol: 15 # why is a lawenforcement version the same as a civilian version? # SCM: 25 > 15
   - type: RefillableSolution
     solution: hypospray
   - type: ExaminableSolution
@@ -56,31 +56,31 @@
 - type: entity
   name: NTCS-103 hypospray
   parent: HypoMini
-  description: A modified, experimental hypospray designed as a limited edition by the NanoTrasen Chemical Supply. It has a lowered injection delay and a slighlty modified chemical reservoir. # LuaM
+  description: A modified, experimental hypospray designed as a limited edition by the NanoTrasen Chemical Supply. It has a lowered injection delay and a slighlty modified chemical reservoir. # SCM
   id: HypoMiniLimitedEdition
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Specific/Medical/hypominilimitededition.rsi # LuaM _NF/Objects/Specific/Medical/hypominilimitededition.rsi > _LuaM/Objects/Specific/Medical/hypominilimitededition.rsi
+    sprite: _SCM/Objects/Specific/Medical/hypominilimitededition.rsi # SCM _NF/Objects/Specific/Medical/hypominilimitededition.rsi > _SCM/Objects/Specific/Medical/hypominilimitededition.rsi
     state: hypo
   - type: Item
-    sprite: _LuaM/Objects/Specific/Medical/hypominilimitededition.rsi # LuaM _NF/Objects/Specific/Medical/hypominilimitededition.rsi > _LuaM/Objects/Specific/Medical/hypominilimitededition.rsi
+    sprite: _SCM/Objects/Specific/Medical/hypominilimitededition.rsi # SCM _NF/Objects/Specific/Medical/hypominilimitededition.rsi > _SCM/Objects/Specific/Medical/hypominilimitededition.rsi
   - type: StaticPrice # Mono
     price: 20 # 20 whole dollars
     vendPrice: 10000
   - type: UseDelay
     delay: 0.65
-  - type: SolutionContainerManager # LuaM
+  - type: SolutionContainerManager # SCM
     solutions:
       hypospray:
-        maxVol: 20 # LuaM: 15 > 20
+        maxVol: 20 # SCM: 15 > 20
 
 - type: entity
   name: empty medipen
   parent: BaseItem
-  description: A empty medipen with endless potential. Does not allow for deviation from NanoTrasen recipes. # LuaM
+  description: A empty medipen with endless potential. Does not allow for deviation from NanoTrasen recipes. # SCM
   id: BlankMediPen
   components:
-  - type: Tag # LuaM: ingredient of the dragon hardsuit
+  - type: Tag # SCM: ingredient of the dragon hardsuit
     tags:
     - BlankMediPen
   - type: Sprite

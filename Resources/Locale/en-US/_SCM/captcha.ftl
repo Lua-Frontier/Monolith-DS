@@ -1,0 +1,9 @@
+﻿scm-captcha-title = Bot check
+scm-captcha-prompt = Enter the six digits in the image to join.
+scm-captcha-placeholder = Digits from the image
+scm-captcha-submit = Submit
+scm-captcha-refresh = New image ({ $count })
+scm-captcha-tries = Attempts left: { $count }
+scm-captcha-time = Time left: { $seconds } s
+scm-captcha-limit = No attempts left. Try again in 3 minutes.
+scm-captcha-busy = Too many verification requests. Please try again later.

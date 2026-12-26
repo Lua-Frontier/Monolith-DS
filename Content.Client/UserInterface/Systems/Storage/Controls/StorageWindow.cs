@@ -211,7 +211,7 @@ public sealed partial class StorageWindow : BaseWindow
         }
     }
 
-    // LuaM-start
+    // SCM-start
     public void CloseToParent()
     {
         var position = Position;
@@ -229,7 +229,7 @@ public sealed partial class StorageWindow : BaseWindow
             parentBui.Show(position);
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private void BuildGridRepresentation()
     {
@@ -394,7 +394,7 @@ public sealed partial class StorageWindow : BaseWindow
         draggingGhost.Location = location;
         var controlIndex = GetGridIndex(draggingGhost);
 
-        // LuaM-start
+        // SCM-start
         if (location.Position.X < 0 || location.Position.X >= _pieceGrid.Columns
             || controlIndex < 0 || controlIndex >= _controlGrid.Count)
         {
@@ -405,7 +405,7 @@ public sealed partial class StorageWindow : BaseWindow
             FlagDirty();
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         _pieces[draggingGhost.Entity] = (location, draggingGhost);
         _controlGrid[controlIndex].AddChild(draggingGhost);

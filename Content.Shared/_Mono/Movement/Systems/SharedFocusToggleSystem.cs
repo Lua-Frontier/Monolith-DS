@@ -1,4 +1,4 @@
-// LuaM-start: Закомменчено из-за ненадобности
+// SCM-start: Закомменчено из-за ненадобности
 // using Content.Shared.Input;
 // using Content.Shared.Shuttles.Components;
 // using Robust.Shared.Input.Binding;
@@ -58,4 +58,4 @@
 //
 // [Serializable, NetSerializable]
 // public sealed class ToggleEyeCursorOffsetEvent : EntityEventArgs;
-// LuaM-end
+// SCM-end

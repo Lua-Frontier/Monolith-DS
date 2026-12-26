@@ -23,8 +23,8 @@
   - type: Tag
     tags:
     - Igniter
-  - type: PhysicalComposition # LuaM recyclable
+  - type: PhysicalComposition # SCM recyclable
     materialComposition:
-      Steel: 150 # LuaM 300 > 150
-      Plastic: 50 # LuaM 100 > 50
-      Glass: 50 # LuaM 100 > 50
+      Steel: 150 # SCM 300 > 150
+      Plastic: 50 # SCM 100 > 50
+      Glass: 50 # SCM 100 > 50

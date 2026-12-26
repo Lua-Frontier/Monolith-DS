@@ -3,7 +3,7 @@
   name: Urist McHarpy
   parent: BaseMobHuman
   id: MobHarpyBase
-  suffix: Harpy # LuaM
+  suffix: Harpy # SCM
   abstract: true
   components:
   # WOLFGATE(Planets) START: z-level flight is back on, which Monolith#4812 turned off
@@ -52,11 +52,11 @@
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-    - map: [ "underwearb" ] # LuaM
-    - map: [ "underweart" ] # LuaM
+    - map: [ "underwearb" ] # SCM
+    - map: [ "underweart" ] # SCM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
-    - map: [ "socks" ] # LuaM
+    - map: [ "socks" ] # SCM
     - map: [ "jumpsuit" ]
     - map: [ "balaclava" ]
     - map: ["enum.HumanoidVisualLayers.LHand"]
@@ -67,7 +67,7 @@
       state: body-overlay-2
       visible: false
     - map: [ "id" ]
-    - map: [ "finger" ] # LuaM
+    - map: [ "finger" ] # SCM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ]
@@ -75,8 +75,8 @@
     - map: [ "eyes" ]
     - map: [ "belt" ]
     - map: [ "back" ]
-    - map: [ "necklace" ] # LuaM
-    - map: [ "bodycam" ] # LuaM
+    - map: [ "necklace" ] # SCM
+    - map: [ "bodycam" ] # SCM
     - map: [ "neck" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
@@ -93,8 +93,8 @@
     - map: [ "mask" ]
     - map: [ "enum.HumanoidVisualLayers.Hair" ]
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-    - map: [ "watches" ] # LuaM
-    - map: [ "hairpin" ] # LuaM
+    - map: [ "watches" ] # SCM
+    - map: [ "hairpin" ] # SCM
     - map: [ "head" ]
     - map: [ enum.InstrumentVisuals.Layer ]
       sprite: _DV/Effects/harpysinger.rsi
@@ -104,7 +104,7 @@
     species: Harpy
   - type: Fixtures
     fixtures:
-      # LuaM-start
+      # SCM-start
       mobPush:
         shape:
           !type:PhysShapeCircle
@@ -113,7 +113,7 @@
         hard: false
         mask:
         - MobPushTarget
-      # LuaM-end
+      # SCM-end
       fix1:
         shape:
           !type:PhysShapeCircle
@@ -138,13 +138,13 @@
   - type: Speech
     speechSounds: Harpy
     speechVerb: Harpy
-    allowedEmotes: ['Meow', 'Hiss', 'Mew', 'Purr', 'Growl', 'Bark', 'Snarl', 'Whine', 'Howl', 'Awoo', 'HarpyHonk', 'HarpyRing', 'HarpyPew', 'HarpyBang', 'HarpyBeep', 'HarpyRev', 'HarpyCaw', 'Squish', 'Chitter', 'Squeak', 'Click', 'Belch', 'Squish', Bagawk, 'Chirp', 'Bubble', 'Pop', 'Yip', 'HarpyToy'] # Frontier: add Belch, Squish # LuaM: add Chirp, Bubble, Pop, Yip, HarpyToy
+    allowedEmotes: ['Meow', 'Hiss', 'Mew', 'Purr', 'Growl', 'Bark', 'Snarl', 'Whine', 'Howl', 'Awoo', 'HarpyHonk', 'HarpyRing', 'HarpyPew', 'HarpyBang', 'HarpyBeep', 'HarpyRev', 'HarpyCaw', 'Squish', 'Chitter', 'Squeak', 'Click', 'Belch', 'Squish', Bagawk, 'Chirp', 'Bubble', 'Pop', 'Yip', 'HarpyToy'] # Frontier: add Belch, Squish # SCM: add Chirp, Bubble, Pop, Yip, HarpyToy
   - type: Vocal
     sounds:
       Male: SoundsHarpy
       Female: SoundsHarpy
       Unsexed: SoundsHarpy
-  # LuaM start
+  # SCM start
   - type: HarpyMimicry
     sounds:
       HarpyBang:
@@ -184,7 +184,7 @@
       - name: harpy-mimicry-laser
         icon: WeaponLaserCarbine
         sound:
-          path: /Audio/_LuaM/Weapons/Guns/EG-P/shot.ogg
+          path: /Audio/_SCM/Weapons/Guns/EG-P/shot.ogg
           params:
             volume: -5
       - name: harpy-mimicry-laser-cannon
@@ -283,7 +283,7 @@
       - name: harpy-mimicry-pistol-cock
         icon: WeaponPistolMk58
         sound:
-          path: /Audio/Weapons/Guns/Cock/pistol_cock.ogg # LuaM
+          path: /Audio/Weapons/Guns/Cock/pistol_cock.ogg # SCM
       HarpyToy:
       - name: harpy-mimicry-toy-shark
         icon: PlushieSharkBlue
@@ -313,7 +313,7 @@
         icon: PlushieLizardInversed
         sound:
           path: /Audio/Items/Toys/hew.ogg
-  # LuaM end
+  # SCM end
   - type: LanguageKnowledge # Einstein Engines - Language
     speaks:
     - TauCetiBasic
@@ -335,32 +335,32 @@
   - type: Inventory
     speciesId: harpy
     displacements:
-      # LuaM-start
+      # SCM-start
       underwearb:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: harpy-bottom
       socks:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: harpy-socks
       hardsuit:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: harpy
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
             sprite: _DV/Mobs/Species/Harpy/displacement.rsi
             state: jumpsuit
-      outerClothing: # LuaM
+      outerClothing: # SCM
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/Harpy/displacement.rsi
+            sprite: _SCM/Mobs/Species/Harpy/displacement.rsi
             state: outerClothing
     femaleDisplacements: {} # Frontier: female jumpsuit displacement
   - type: HarpyVisuals
@@ -375,7 +375,7 @@
   save: false
   name: Urist McHands
   parent: MobHumanDummy
-  suffix: Harpy # LuaM
+  suffix: Harpy # SCM
   id: MobHarpyDummy
   categories: [ HideSpawnMenu ]
   description: A dummy Harpy meant to be used in character setup.
@@ -385,32 +385,32 @@
   - type: Inventory
     speciesId: harpy
     displacements:
-      # LuaM-start
+      # SCM-start
       underwearb:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: harpy-bottom
       socks:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: harpy-socks
       hardsuit:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: harpy
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
             sprite: _DV/Mobs/Species/Harpy/displacement.rsi
             state: jumpsuit
-      outerClothing: # LuaM
+      outerClothing: # SCM
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/Harpy/displacement.rsi
+            sprite: _SCM/Mobs/Species/Harpy/displacement.rsi
             state: outerClothing
     femaleDisplacements: {} # Frontier: female jumpsuit displacement
   - type: Sprite
@@ -424,25 +424,25 @@
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-    - map: [ "underwearb" ] # LuaM
-    - map: [ "underweart" ] # LuaM
+    - map: [ "underwearb" ] # SCM
+    - map: [ "underweart" ] # SCM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
-    - map: [ "socks" ] # LuaM
+    - map: [ "socks" ] # SCM
     - map: [ "jumpsuit" ]
     - map: [ "balaclava" ]
     - map: ["enum.HumanoidVisualLayers.LHand"]
     - map: ["enum.HumanoidVisualLayers.RHand"]
     - map: [ "id" ]
-    - map: [ "finger" ] # LuaM
+    - map: [ "finger" ] # SCM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "outerClothing" ]
     - map: [ "shoes" ]
     - map: [ "eyes" ]
     - map: [ "belt" ]
-    - map: [ "necklace" ] # LuaM
-    - map: [ "bodycam" ] # LuaM
+    - map: [ "necklace" ] # SCM
+    - map: [ "bodycam" ] # SCM
     - map: [ "neck" ]
     - map: [ "back" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
@@ -460,8 +460,8 @@
     - map: [ "enum.HumanoidVisualLayers.RArmExtension" ] # Frontier
     - map: [ "mask" ]
     - map: [ "enum.HumanoidVisualLayers.Hair" ]
-    - map: [ "watches" ] # LuaM
-    - map: [ "hairpin" ] # LuaM
+    - map: [ "watches" ] # SCM
+    - map: [ "hairpin" ] # SCM
     - map: [ "head" ]
 
 - type: entity

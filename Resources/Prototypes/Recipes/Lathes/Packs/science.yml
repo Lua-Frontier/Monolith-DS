@@ -94,11 +94,11 @@
   - AnalysisComputerCircuitboard
   - AnomalyVesselCircuitboard
   - AnomalyVesselExperimentalCircuitboard
-  # - AnomalySynchronizerCircuitboard # LuaM
+  # - AnomalySynchronizerCircuitboard # SCM
   - APECircuitboard
   - ArtifactAnalyzerMachineCircuitboard
   - ArtifactCrusherMachineCircuitboard
-#  - DataFarmResearchCircuitboard # Commented by LuaM
+#  - DataFarmResearchCircuitboard # Commented by SCM
 
 - type: latheRecipePack
   id: CameraBoards

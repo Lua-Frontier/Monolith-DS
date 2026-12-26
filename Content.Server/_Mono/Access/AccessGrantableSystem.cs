@@ -1,6 +1,6 @@
 using Content.Server.Popups;
 using Content.Shared.Access.Components;
-using Content.Shared.Access.Systems; // LuaM
+using Content.Shared.Access.Systems; // SCM
 using Content.Shared.Interaction;
 
 namespace Content.Server._Mono.Access;
@@ -8,7 +8,7 @@ namespace Content.Server._Mono.Access;
 public sealed partial class AccessGrantableSystem : EntitySystem
 {
     [Dependency] private PopupSystem _popupSystem = default!;
-    [Dependency] private SharedAccessSystem _access = default!; // LuaM
+    [Dependency] private SharedAccessSystem _access = default!; // SCM
 
     public override void Initialize()
     {
@@ -26,7 +26,7 @@ public sealed partial class AccessGrantableSystem : EntitySystem
             return;
 
         var beforeLength = ourAccess.Tags.Count;
-        _access.TryAddTags(ent, cardAccess.Tags, ourAccess); // LuaM
+        _access.TryAddTags(ent, cardAccess.Tags, ourAccess); // SCM
         var addedLength = ourAccess.Tags.Count - beforeLength;
 
         if (addedLength == 0)

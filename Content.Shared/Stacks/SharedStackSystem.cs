@@ -1,6 +1,6 @@
 using System.Numerics;
-using Content.Shared._LuaM.Stacks; // LuaM
-using Content.Shared._LuaM.Vehicles; // LuaM
+using Content.Shared._SCM.Stacks; // SCM
+using Content.Shared._SCM.Vehicles; // SCM
 using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -25,7 +25,7 @@ namespace Content.Shared.Stacks
         [Dependency] private IViewVariablesManager _vvm = default!;
         [Dependency] protected SharedAppearanceSystem Appearance = default!;
         [Dependency] protected SharedHandsSystem Hands = default!;
-        [Dependency] protected VehicleSeatsSystem Vehicles = default!; // LuaM
+        [Dependency] protected VehicleSeatsSystem Vehicles = default!; // SCM
         [Dependency] protected SharedTransformSystem Xform = default!;
         [Dependency] private EntityLookupSystem _entityLookup = default!;
         [Dependency] private SharedPhysicsSystem _physics = default!;
@@ -65,7 +65,7 @@ namespace Content.Shared.Stacks
             if (args.Handled)
                 return;
 
-            if (!TryComp(args.Used, out StackComponent? recipientStack) || !Vehicles.CanReachItem(args.User, uid)) // LuaM
+            if (!TryComp(args.Used, out StackComponent? recipientStack) || !Vehicles.CanReachItem(args.User, uid)) // SCM
                 return;
 
             var localRotation = Transform(args.Used).LocalRotation;
@@ -126,7 +126,7 @@ namespace Content.Shared.Stacks
             if (string.IsNullOrEmpty(recipientStack.StackTypeId) || !recipientStack.StackTypeId.Equals(donorStack.StackTypeId))
                 return false;
 
-            if (!CanMerge(donor, recipient)) // LuaM
+            if (!CanMerge(donor, recipient)) // SCM
                 return false;
 
             transferred = Math.Min(donorStack.Count, GetAvailableSpace(recipientStack));
@@ -361,7 +361,7 @@ namespace Content.Shared.Stacks
             if (insertStack.StackTypeId != targetStack.StackTypeId)
                 return false;
 
-            if (!CanMerge(insertEnt, targetEnt)) // LuaM
+            if (!CanMerge(insertEnt, targetEnt)) // SCM
                 return false;
 
             var available = GetAvailableSpace(targetStack);
@@ -376,14 +376,14 @@ namespace Content.Shared.Stacks
             return true;
         }
 
-        // LuaM-start: stacks of the same type can still refuse to merge, e.g. produce with different genes
+        // SCM-start: stacks of the same type can still refuse to merge, e.g. produce with different genes
         public bool CanMerge(EntityUid donor, EntityUid recipient)
         {
             var ev = new StackMergeAttemptEvent(donor);
             RaiseLocalEvent(recipient, ref ev);
             return !ev.Cancelled;
         }
-        // LuaM-end
+        // SCM-end
 
         private void OnStackStarted(EntityUid uid, StackComponent component, ComponentStartup args)
         {

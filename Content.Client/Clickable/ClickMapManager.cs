@@ -1,4 +1,4 @@
-using System.Numerics; // LuaM
+using System.Numerics; // SCM
 using System.Text;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -96,7 +96,7 @@ namespace Content.Client.Clickable
             return SampleClickMap(rsiData.ClickMap, pos, rsi.Size, offset);
         }
 
-        // LuaM-start
+        // SCM-start
         // At any rotation, the projected extrema lie on the two ends of an opaque row.
         // Use the raw mask without the extra hit radius used by clicks.
         public (Box2 Bounds, Vector2[] Outline) GetOpaqueFrame(Texture texture, RSI? rsi, RSI.StateId state,
@@ -167,9 +167,9 @@ namespace Content.Client.Clickable
             Array.Resize(ref outline, count);
             return (new Box2(left - width / 2f, height / 2f - bottom, right - width / 2f, height / 2f - top), outline);
         }
-        // LuaM-end
+        // SCM-end
 
-        // LuaM-start
+        // SCM-start
         public bool IsOccludingExact(Texture texture, Vector2i pos)
         {
             return _textureMaps.TryGetValue(texture, out var clickMap)
@@ -196,7 +196,7 @@ namespace Content.Client.Clickable
 
             return map.IsOccluded(pos + offset);
         }
-        // LuaM-end
+        // SCM-end
 
         private static bool SampleClickMap(ClickMap map, Vector2i pos, Vector2i bounds, Vector2i offset)
         {
@@ -315,14 +315,14 @@ namespace Content.Client.Clickable
     {
         public bool IsOccluding(Texture texture, Vector2i pos);
 
-        (Box2 Bounds, Vector2[] Outline) GetOpaqueFrame(Texture texture, RSI? rsi, RSI.StateId state, RsiDirection dir, int frame, Span<int> rowCoverage = default); // LuaM
+        (Box2 Bounds, Vector2[] Outline) GetOpaqueFrame(Texture texture, RSI? rsi, RSI.StateId state, RsiDirection dir, int frame, Span<int> rowCoverage = default); // SCM
 
         public bool IsOccluding(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos);
 
-        // LuaM-start
+        // SCM-start
         public bool IsOccludingExact(Texture texture, Vector2i pos);
 
         public bool IsOccludingExact(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos);
-        // LuaM-end
+        // SCM-end
     }
 }

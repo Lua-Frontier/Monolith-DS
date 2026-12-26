@@ -4,9 +4,9 @@ using Content.Client.Message;
 using Content.Shared.Atmos;
 using Content.Client.UserInterface.Controls;
 using Content.Shared._Shitmed.Targeting; // Shitmed
-using Content.Shared._LuaM.Addiction; // LuaM
+using Content.Shared._SCM.Addiction; // SCM
 using Content.Shared.Alert;
-using Content.Shared.Chemistry.Reagent; // LuaM
+using Content.Shared.Chemistry.Reagent; // SCM
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
@@ -125,7 +125,7 @@ namespace Content.Client.HealthAnalyzer.UI
             SetActiveButtons(_entityManager.HasComponent<TargetingComponent>(_target.Value));
 
             ReturnButton.Visible = isPart;
-            ReturnPanel.Visible = isPart; // LuaM: no empty box while no part is open
+            ReturnPanel.Visible = isPart; // SCM: no empty box while no part is open
             PartNameLabel.Visible = isPart;
 
             if (part != null)
@@ -184,7 +184,7 @@ namespace Content.Client.HealthAnalyzer.UI
 
             DamageLabel.Text = damageable.TotalDamage.ToString();
 
-            // LuaM-start: humanity, the server only sends it for bodies that have it
+            // SCM-start: humanity, the server only sends it for bodies that have it
             var showHumanity = msg.HumanityLeft != null && msg.HumanityMax != null;
             HumanityTextLabel.Visible = showHumanity;
             HumanityLabel.Visible = showHumanity;
@@ -225,7 +225,7 @@ namespace Content.Client.HealthAnalyzer.UI
             DependencyLabel.Visible = dependencies.Count > 0;
             if (dependencies.Count > 0)
                 DependencyLabel.SetMessage(ColoredText(string.Join(", ", dependencies), Color.FromHex("#ff9100"))); // wraps long names
-            // LuaM-end
+            // SCM-end
 
             // Alerts
 
@@ -233,7 +233,7 @@ namespace Content.Client.HealthAnalyzer.UI
 
             AlertsDivider.Visible = showAlerts;
             AlertsContainer.Visible = showAlerts;
-            AlertsPanel.Visible = showAlerts; // LuaM: no empty box without alerts
+            AlertsPanel.Visible = showAlerts; // SCM: no empty box without alerts
 
             if (showAlerts)
                 AlertsContainer.RemoveAllChildren();
@@ -274,11 +274,11 @@ namespace Content.Client.HealthAnalyzer.UI
 
             DrawDiagnosticGroups(damageSortedGroups, damagePerType);
 
-            DrawPartDamage(msg); // LuaM
-            DrawBloodChemicals(msg.BloodChemicals); // LuaM
+            DrawPartDamage(msg); // SCM
+            DrawBloodChemicals(msg.BloodChemicals); // SCM
         }
 
-        // LuaM-start: reagents in the bloodstream
+        // SCM-start: reagents in the bloodstream
         private void DrawBloodChemicals(Dictionary<string, FixedPoint2>? chemicals)
         {
             ChemicalsContainer.RemoveAllChildren();
@@ -318,9 +318,9 @@ namespace Content.Client.HealthAnalyzer.UI
             message.Pop();
             return message;
         }
-        // LuaM-end
+        // SCM-end
 
-        // LuaM-start: damaged body parts listed in the right column
+        // SCM-start: damaged body parts listed in the right column
         private static readonly TargetBodyPart[] PartOrder =
         {
             TargetBodyPart.Head,
@@ -335,7 +335,7 @@ namespace Content.Client.HealthAnalyzer.UI
             TargetBodyPart.LeftFoot,
         };
 
-        private static readonly Color PartBorderColor = Color.FromHex("#3D484D"); // LuaM: #333333 > #3D484D
+        private static readonly Color PartBorderColor = Color.FromHex("#3D484D"); // SCM: #333333 > #3D484D
         private static readonly Color PartBorderHoverColor = Color.FromHex("#ff9100");
 
         private void DrawPartDamage(HealthAnalyzerScannedUserMessage msg)
@@ -389,7 +389,7 @@ namespace Content.Client.HealthAnalyzer.UI
         {
             var style = new StyleBoxFlat
             {
-                BackgroundColor = Color.FromHex("#07090A"), // LuaM: #181818 > #07090A
+                BackgroundColor = Color.FromHex("#07090A"), // SCM: #181818 > #07090A
                 BorderColor = PartBorderColor,
                 BorderThickness = new Thickness(1),
             };
@@ -490,7 +490,7 @@ namespace Content.Client.HealthAnalyzer.UI
                 _ => "health-analyzer-window-entity-unknown-text",
             };
         }
-        // LuaM-end
+        // SCM-end
         // Shitmed Change End
         private static string GetStatus(MobState mobState)
         {

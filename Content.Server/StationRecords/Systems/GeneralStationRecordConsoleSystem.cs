@@ -61,7 +61,7 @@ public sealed partial class GeneralStationRecordConsoleSystem : EntitySystem
     }
 
     // Frontier: advertisements
-    // LuaM: job slots are managed from the admin panel now, see AdminStationJobsSystem
+    // SCM: job slots are managed from the admin panel now, see AdminStationJobsSystem
     private void OnFiltersChanged(Entity<GeneralStationRecordConsoleComponent> ent, ref SetStationRecordFilter msg)
     {
         if (ent.Comp.Filter == null ||

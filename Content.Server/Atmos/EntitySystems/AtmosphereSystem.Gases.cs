@@ -10,7 +10,7 @@ namespace Content.Server.Atmos.EntitySystems
 {
     public sealed partial class AtmosphereSystem
     {
-        // LuaM-start - space-wizards/space-station-14#35211, #42801
+        // SCM-start - space-wizards/space-station-14#35211, #42801
         public static void SampleVolume(GasMixture source, float volume, Span<float> sample)
         {
             var ratio = source.Volume > 0f ? Math.Clamp(volume / source.Volume, 0f, 1f) : 0f;
@@ -131,7 +131,7 @@ namespace Content.Server.Atmos.EntitySystems
 
             return (float) Math.Clamp(moles / available, 0d, 1d);
         }
-        // LuaM-end
+        // SCM-end
 
         [Dependency] private IPrototypeManager _protoMan = default!;
 
@@ -181,7 +181,7 @@ namespace Content.Server.Atmos.EntitySystems
             =>  GetHeatCapacityCalculation(mixture.Moles, mixture.Immutable);
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        private float GetHeatCapacityCalculation(ReadOnlySpan<float> moles, bool space) // LuaM
+        private float GetHeatCapacityCalculation(ReadOnlySpan<float> moles, bool space) // SCM
         {
             // Little hack to make space gas mixtures have heat capacity, therefore allowing them to cool down rooms.
             if (space && MathHelper.CloseTo(NumericsHelpers.HorizontalAdd(moles), 0f))

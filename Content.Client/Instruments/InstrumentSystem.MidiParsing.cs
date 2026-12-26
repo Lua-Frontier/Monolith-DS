@@ -5,7 +5,7 @@ namespace Content.Client.Instruments;
 
 public sealed partial class InstrumentSystem
 {
-    // LuaM-start
+    // SCM-start
     private void SetChannels(EntityUid uid, MidiTrack[] tracks)
     {
         var resolvedTracks = new List<MidiTrack?>();
@@ -14,7 +14,7 @@ public sealed partial class InstrumentSystem
             var midiTrack = tracks[index];
             if (midiTrack.ProgramName is { } key)
                 midiTrack.ProgramName = Loc.GetString(key);
-            // LuaM-end
+            // SCM-end
             if (midiTrack is { TrackName: null, ProgramName: null, InstrumentName: null})
                 continue;
 
@@ -33,7 +33,7 @@ public sealed partial class InstrumentSystem
 
         }
 
-        RaiseNetworkEvent(new InstrumentSetChannelsEvent(GetNetEntity(uid), resolvedTracks.ToArray())); // LuaM
+        RaiseNetworkEvent(new InstrumentSetChannelsEvent(GetNetEntity(uid), resolvedTracks.ToArray())); // SCM
         Log.Debug($"Resolved {resolvedTracks.Count} channels.");
     }
 }

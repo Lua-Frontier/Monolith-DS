@@ -2,10 +2,10 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsUSSPVaryag
   name: Ruki Varyaga
-  description: Sealed gauntlets for the Varyag modsuit. # LuaM
+  description: Sealed gauntlets for the Varyag modsuit. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM: bonuses provided by modsuit modules
+  # SCM: bonuses provided by modsuit modules
   - type: Sprite
     sprite: _Mono/Clothing/Hands/Modsuits/ussp-varyag.rsi
   - type: SealableClothingVisuals
@@ -20,7 +20,7 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsUSSPZastavnik
   name: Kuvshiny Zastavnika
-  description: Oversized Zastavnik gauntlets with a socket for a weapon module. # LuaM
+  description: Oversized Zastavnik gauntlets with a socket for a weapon module. # SCM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -37,11 +37,11 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsRogue
   name: RX-01 modsuit gauntlets
-  description: Dense mesh and pressure-sealed seams. Surprisingly legal. Proudly produced in Sector by Ullman Industries. # LuaM
+  description: Dense mesh and pressure-sealed seams. Surprisingly legal. Proudly produced in Sector by Ullman Industries. # SCM
   categories: [HideSpawnMenu]
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/Hands/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
+    sprite: _SCM/Clothing/Hands/Modsuits/rogue.rsi # SCM: _Mono > _SCM, the CV-32 colours
   - type: SealableClothingVisuals
     spriteLayer: sealed
     clothingVisuals:
@@ -73,7 +73,7 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsMercenary
   name: mercenary modsuit gauntlets
-  description: The knuckle guards glow when you seal the suit for no apparent reason. # LuaM
+  description: The knuckle guards glow when you seal the suit for no apparent reason. # SCM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite

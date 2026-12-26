@@ -59,7 +59,7 @@ public sealed partial class ExplosionSystem
         List<EntityUid> localGrids,
         float maxDistance)
     {
-        // LuaM-start: keep the complete projection for callers that inspect the entire map.
+        // SCM-start: keep the complete projection for callers that inspect the entire map.
         var (edges, size) = TransformGridEdges(epicentre, referenceGrid, localGrids, maxDistance, out var localEdges);
         if (localEdges != null)
         {
@@ -94,7 +94,7 @@ public sealed partial class ExplosionSystem
         localEdges = null;
         if (referenceGrid is { } uid)
             _gridEdges.TryGetValue(uid, out localEdges);
-        // LuaM-end
+        // SCM-end
         Dictionary<Vector2i, BlockedSpaceTile> transformedEdges = new();
 
         var targetMatrix = Matrix3x2.Identity;
@@ -304,7 +304,7 @@ public sealed partial class ExplosionSystem
 
             // finally check if the new tile is itself an edge tile
             if (IsEdge((ev.Entity, grid), change.GridIndices, out var spaceDir))
-                edges[change.GridIndices] = spaceDir; // LuaM
+                edges[change.GridIndices] = spaceDir; // SCM
         }
     }
 

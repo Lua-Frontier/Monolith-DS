@@ -13,9 +13,9 @@
           category: FacialHair
         - !type:SkinColoring
   sprites:
-  - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
-    state: tail_fox_stripes_prime # LuaM
-  - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
-    state: tail_fox_stripes_second # LuaM
-  - sprite: _LuaM/Mobs/Customization/Vulpkanin/tail_markings.rsi # LuaM
-    state: tail_fox_stripes_third # LuaM
+  - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
+    state: tail_fox_stripes_prime # SCM
+  - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
+    state: tail_fox_stripes_second # SCM
+  - sprite: _SCM/Mobs/Customization/Vulpkanin/tail_markings.rsi # SCM
+    state: tail_fox_stripes_third # SCM

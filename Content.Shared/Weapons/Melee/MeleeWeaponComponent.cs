@@ -111,10 +111,10 @@ public sealed partial class MeleeWeaponComponent : Component
     public Angle Angle = Angle.FromDegrees(60);
 
     [ViewVariables(VVAccess.ReadWrite), DataField, AutoNetworkedField]
-    public EntProtoId Animation = ItemLightAnimation; // LuaM: WeaponArcPunch > WeaponArcThrust
+    public EntProtoId Animation = ItemLightAnimation; // SCM: WeaponArcPunch > WeaponArcThrust
 
-    public static readonly EntProtoId ItemLightAnimation = "WeaponArcThrust"; // LuaM
-    public static readonly EntProtoId UnarmedLightAnimation = "WeaponArcPunch"; // LuaM
+    public static readonly EntProtoId ItemLightAnimation = "WeaponArcThrust"; // SCM
+    public static readonly EntProtoId UnarmedLightAnimation = "WeaponArcPunch"; // SCM
 
     [ViewVariables(VVAccess.ReadWrite), DataField, AutoNetworkedField]
     public EntProtoId WideAnimation = "WeaponArcSlash";
@@ -126,17 +126,17 @@ public sealed partial class MeleeWeaponComponent : Component
     [ViewVariables(VVAccess.ReadWrite), DataField]
     public Angle WideAnimationRotation = Angle.Zero;
 
-    [ViewVariables(VVAccess.ReadWrite), DataField, AutoNetworkedField] // LuaM: AutoNetworkedField
+    [ViewVariables(VVAccess.ReadWrite), DataField, AutoNetworkedField] // SCM: AutoNetworkedField
     public bool SwingLeft;
 
     [DataField, AutoNetworkedField]
-    public bool SwingBeverage = true; // LuaM
+    public bool SwingBeverage = true; // SCM
 
     [DataField, AutoNetworkedField]
-    public float AnimationOffset = 1f; // LuaM
+    public float AnimationOffset = 1f; // SCM
 
     [AutoNetworkedField]
-    public bool SwingFlipped; // LuaM
+    public bool SwingFlipped; // SCM
 
 
     // Sounds
@@ -179,13 +179,13 @@ public sealed partial class MeleeWeaponComponent : Component
     public float ArmorPenetration;
     // Harmony End
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Armor penetration of wide attacks. Uses <see cref="ArmorPenetration"/> when not set.
     /// </summary>
     [DataField, AutoNetworkedField]
     public float? HeavyArmorPenetration;
-    // LuaM-end
+    // SCM-end
 
     // Shitmed Change Start
 

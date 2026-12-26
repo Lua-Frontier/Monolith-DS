@@ -5,7 +5,7 @@ wg-planet-scan-range = Range
 wg-planet-scan-metres = {$metres} m
 wg-planet-scan-kilometres = {$kilometres} km
 wg-planet-scan-no-surface = No landing surface charted.
-# LuaM
+# SCM
 wg-planet-scan-profile = Planet reference data
 wg-planet-scan-gravity = Gravity
 wg-planet-scan-gravity-value = {$gravity} g

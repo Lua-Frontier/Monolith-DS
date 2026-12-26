@@ -1,5 +1,5 @@
 ﻿mmc-bounty-name-econgood-generic = Экономические компоненты
-# LuaM-start
+# SCM-start
 mmc-bounty-name-compbins-t1 = { ent-MatterBinEconomy1 }
 mmc-bounty-name-compbins-t2 = { ent-MatterBinEconomy2 }
 mmc-bounty-name-compbins-t3 = { ent-MatterBinEconomy3 }
@@ -30,6 +30,6 @@ mmc-bounty-name-iridite = { ent-MaterialIridite }
 mmc-bounty-name-plastitanium = { ent-SheetPlastitanium }
 mmc-bounty-name-plasteel = { ent-SheetPlasteel }
 mmc-bounty-name-steel = { ent-SheetSteel }
-# LuaM-end
+# SCM-end
 mmc-bounty-desc-generic = Мы требуем доставить это обратно для оценки качества производства.
 mmc-bounty-desc-money = Докажите, что способны поддерживать прибыль, прежде чем мы снабдим вас ещё.

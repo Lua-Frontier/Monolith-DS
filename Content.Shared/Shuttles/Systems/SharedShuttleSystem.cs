@@ -1,5 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
-using Content.Shared._LuaM.Shuttles; // LuaM
+using Content.Shared._SCM.Shuttles; // SCM
 using Content.Shared._Mono.Ships;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Power.EntitySystems;
@@ -21,7 +21,7 @@ public abstract partial class SharedShuttleSystem : EntitySystem
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private SharedPowerReceiverSystem _powerReceiverSystem = default!;
 
-    // LuaM-start
+    // SCM-start
     [Dependency] private MapRadiusIndicatorSystem _zoneIndicators = default!;
 
     public bool IsInsideNoFlyZone(MapCoordinates mapCoordinates)
@@ -39,7 +39,7 @@ public abstract partial class SharedShuttleSystem : EntitySystem
 
         return false;
     }
-    // LuaM-end
+    // SCM-end
 
     public const float FTLRange = 0f;
     public const float FTLBufferRange = 20f;
@@ -252,13 +252,13 @@ public abstract partial class SharedShuttleSystem : EntitySystem
     /// </summary>
     public bool FTLFree(EntityUid shuttleUid, EntityCoordinates coordinates, Angle angle, List<ShuttleExclusionObject>? exclusionZones)
     {
-        // LuaM-start
+        // SCM-start
         if (!coordinates.IsValid(EntityManager) || !double.IsFinite(angle.Theta))
         {
             Log.Error($"Found invalid FTL destination with coordinates {coordinates} and angle {angle} for shuttle {shuttleUid}");
             return false;
         }
-        // LuaM-end
+        // SCM-end
 
         if (!_physicsQuery.TryGetComponent(shuttleUid, out var shuttlePhysics) ||
             !_xformQuery.TryGetComponent(shuttleUid, out var shuttleXform))
@@ -283,10 +283,10 @@ public abstract partial class SharedShuttleSystem : EntitySystem
             return false;
         }
 
-        // LuaM-start: temporary zones are globally replicated, including to already open consoles.
+        // SCM-start: temporary zones are globally replicated, including to already open consoles.
         if (IsInsideNoFlyZone(mapCoordinates))
             return false;
-        // LuaM-end
+        // SCM-end
 
         // Check exclusion zones.
         // This needs to be passed in manually due to PVS.

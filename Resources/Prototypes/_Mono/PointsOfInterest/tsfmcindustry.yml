@@ -5,7 +5,7 @@
 # Notes: Wow.
 
 
-# Commented by LuaM: TSF-CIV outpost is not used on our server
+# Commented by SCM: TSF-CIV outpost is not used on our server
 #- type: pointOfInterest
 #  id: TSFMCIndustry
 #  parent: [BasePOI, BaseRepairablePOI]

@@ -4,13 +4,13 @@ namespace Content.Client._Lua.Tick;
 
 public sealed class ClientServerPerfSystem : EntitySystem
 {
-    // LuaM-start
+    // SCM-start
     public float ServerFps { get; private set; }
     public float ServerRealTps { get; private set; }
     public ushort ServerTickRate { get; private set; }
     public float ServerTickLoad { get; private set; }
     public bool HasData { get; private set; }
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
@@ -20,12 +20,12 @@ public sealed class ClientServerPerfSystem : EntitySystem
 
     private void OnPerfUpdate(ServerPerfUpdateEvent ev)
     {
-        // LuaM-start
+        // SCM-start
         ServerFps = ev.ServerFps;
         ServerRealTps = ev.ServerRealTps;
         ServerTickRate = ev.ServerTickRate;
         ServerTickLoad = ev.ServerTickLoad;
         HasData = true;
-        // LuaM-end
+        // SCM-end
     }
 }

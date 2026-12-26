@@ -3,7 +3,7 @@ using Content.Shared.Hands;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
 using Content.Shared.Popups;
-using Content.Shared._NF.Shipyard; // LuaM
+using Content.Shared._NF.Shipyard; // SCM
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Ghost
@@ -52,7 +52,7 @@ namespace Content.Shared.Ghost
                 return;
 
             component.CanReturnToBody = value;
-            Dirty(uid, component); // LuaM
+            Dirty(uid, component); // SCM
         }
     }
 
@@ -102,7 +102,7 @@ namespace Content.Shared.Ghost
         public bool AdminOnly { get; }
         // End Frontier
 
-        // LuaM-start
+        // SCM-start
         /// <summary>
         /// Должность игрока, по ней клиент раскладывает телепорты по категориям
         /// </summary>
@@ -122,7 +122,7 @@ namespace Content.Shared.Ghost
         /// Группа верфи купленного корабля, по ней корабли фракций уходят в свои секции
         /// </summary>
         public ShipyardConsoleUiKey? ShipGroup { get; init; }
-        // LuaM-end
+        // SCM-end
     }
 
     /// <summary>

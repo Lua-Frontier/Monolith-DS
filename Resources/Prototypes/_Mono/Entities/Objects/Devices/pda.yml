@@ -9,8 +9,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge
@@ -89,7 +89,7 @@
 #TSF
 
 - type: entity
-  parent: BaseTSFPDA # LuaM
+  parent: BaseTSFPDA # SCM
   id: TsfEngiPDA
   name: TSFMC engineer PDA
   description: A standard TSFMC personal computer.
@@ -100,12 +100,12 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-engineer # LuaM
+        pda-engineer # SCM
   - type: PdaBorderColor
     borderColor: "#edb015"
     accentHColor: "#ed2715"
   - type: Icon
-    state: pda-engineer # LuaM
+    state: pda-engineer # SCM
   - type: Geiger # Mono
     showExamine: true
     showControl: true
@@ -120,7 +120,7 @@
   components:
   - type: Pda
     id: TsfMarsocIDCard
-  # LuaM-start
+  # SCM-start
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
@@ -128,14 +128,14 @@
         pda-marsoc
   - type: Icon
     state: pda-marsoc
-  # LuaM-end
+  # SCM-end
   - type: CartridgeLoader
     uiKey: enum.PdaUiKey.Key
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - MedTekCartridge
     - WantedListCartridge
@@ -158,13 +158,13 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge
   - type: Sprite
-    sprite: _LuaM/Objects/Devices/pda_pdv.rsi # LuaM: the Vanguard colours
+    sprite: _SCM/Objects/Devices/pda_pdv.rsi # SCM: the Vanguard colours
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
       state: "pda"
@@ -177,7 +177,7 @@
       shader: "unshaded"
       visible: false
   - type: Icon
-    sprite: _LuaM/Objects/Devices/pda_pdv.rsi # LuaM: the Vanguard colours
+    sprite: _SCM/Objects/Devices/pda_pdv.rsi # SCM: the Vanguard colours
     state: pda
 
 - type: entity
@@ -187,10 +187,10 @@
   components:
   - type: Pda
     id: PDVRakhshanIDCard
-  # LuaM-start
+  # SCM-start
   - type: Icon
     state: pda-rakhshan
-  # LuaM-end
+  # SCM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
@@ -202,8 +202,8 @@
     isEnabled: true
     attachedToSuit: true # Mono
   - type: PdaBorderColor
-    borderColor: "#29292b" # LuaM
-    accentHColor: "#b52727" # LuaM
+    borderColor: "#29292b" # SCM
+    accentHColor: "#b52727" # SCM
 
 - type: entity
   parent: BasePDVPDA
@@ -212,10 +212,10 @@
   components:
   - type: Pda
     id: PDVGrandVizierIDCard
-  # LuaM-start
+  # SCM-start
   - type: Icon
     state: pda-grand-vizier
-  # LuaM-end
+  # SCM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
@@ -231,14 +231,14 @@
     - LedgerCartridge
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge
   - type: PdaBorderColor
-    borderColor: "#8f1c1c" # LuaM
-    accentHColor: "#dddbdf" # LuaM
+    borderColor: "#8f1c1c" # SCM
+    accentHColor: "#dddbdf" # SCM
 
 - type: entity
   parent: BasePDVPDA
@@ -247,15 +247,15 @@
   components:
   - type: Pda
     id: PDVAmbassadorIDCard
-  # LuaM-start
+  # SCM-start
   - type: Icon
     state: pda-ambassador
-  # LuaM-end
+  # SCM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-ambassador # LuaM
+        pda-ambassador # SCM
   - type: Geiger # Mono
     showExamine: true
     showControl: true
@@ -266,14 +266,14 @@
     - LedgerCartridge
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge
   - type: PdaBorderColor
-    borderColor: "#8f1c1c" # LuaM
-    accentHColor: "#dddbdf" # LuaM
+    borderColor: "#8f1c1c" # SCM
+    accentHColor: "#dddbdf" # SCM
 
 - type: entity
   parent: BasePDVPDA
@@ -282,15 +282,15 @@
   components:
   - type: Pda
     id: PDVPrinceIDCard
-  # LuaM-start
+  # SCM-start
   - type: Icon
     state: pda-prince
-  # LuaM-end
+  # SCM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-prince # LuaM
+        pda-prince # SCM
   - type: Geiger # Mono
     showExamine: true
     showControl: true
@@ -301,14 +301,14 @@
     - LedgerCartridge
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge
   - type: PdaBorderColor
-    borderColor: "#8f1c1c" # LuaM
-    accentHColor: "#dddbdf" # LuaM
+    borderColor: "#8f1c1c" # SCM
+    accentHColor: "#dddbdf" # SCM
 
 - type: entity
   parent: BasePDVPDA
@@ -317,10 +317,10 @@
   components:
   - type: Pda
     id: PDVTarkhanIDCard
-  # LuaM-start
+  # SCM-start
   - type: Icon
     state: pda-tarkhan
-  # LuaM-end
+  # SCM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
@@ -336,14 +336,14 @@
     - LedgerCartridge
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge
   - type: PdaBorderColor
     borderColor: "#EEEEEE"
-    accentHColor: "#b52727" # LuaM
+    accentHColor: "#b52727" # SCM
 
 
 - type: entity
@@ -353,10 +353,10 @@
   components:
   - type: Pda
     id: PDVAsvaranIDCard
-  # LuaM-start
+  # SCM-start
   - type: Icon
     state: pda-asvaran
-  # LuaM-end
+  # SCM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
@@ -368,8 +368,8 @@
     isEnabled: true
     attachedToSuit: true # Mono
   - type: PdaBorderColor
-    borderColor: "#29292b" # LuaM
-    accentHColor: "#b52727" # LuaM
+    borderColor: "#29292b" # SCM
+    accentHColor: "#b52727" # SCM
 
 
 - type: entity
@@ -379,23 +379,23 @@
   components:
   - type: Pda
     id: PDVSpasakaIDCard
-  # LuaM-start
+  # SCM-start
   - type: Icon
     state: pda-spasaka
-  # LuaM-end
+  # SCM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-spasaka # LuaM
+        pda-spasaka # SCM
   - type: Geiger # Mono
     showExamine: true
     showControl: true
     isEnabled: true
     attachedToSuit: true # Mono
   - type: PdaBorderColor
-    borderColor: "#29292b" # LuaM
-    accentHColor: "#b52727" # LuaM
+    borderColor: "#29292b" # SCM
+    accentHColor: "#b52727" # SCM
 
 - type: entity
   parent: BasePDVPDA
@@ -404,10 +404,10 @@
   components:
   - type: Pda
     id: PDVDenasvarIDCard
-  # LuaM-start
+  # SCM-start
   - type: Icon
     state: pda-denasvar
-  # LuaM-end
+  # SCM-end
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
@@ -418,9 +418,9 @@
     showControl: true
     isEnabled: true
     attachedToSuit: true # Mono
-  - type: PdaBorderColor # LuaM
-    borderColor: "#29292b" # LuaM
-    accentHColor: "#b52727" # LuaM
+  - type: PdaBorderColor # SCM
+    borderColor: "#29292b" # SCM
+    accentHColor: "#b52727" # SCM
 
 # Viper Group
 
@@ -434,8 +434,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge
@@ -518,8 +518,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge
@@ -578,8 +578,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge

@@ -148,7 +148,7 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
             });
         }
 
-        // LuaM-start
+        // SCM-start
         if (!doDirectMove
             && _entManager.TryGetComponent<NPCSteeringComponent>(owner, out var currentSteering)
             && !currentSteering.DirectMove
@@ -161,7 +161,7 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
                 {NPCBlackboard.OwnerCoordinates, targetCoordinates}
             });
         }
-        // LuaM-end
+        // SCM-end
 
         // Monolith - early port of wizden#38846
         if (!doDirectMove)
@@ -198,7 +198,7 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
 
     // Given steering is complicated we'll hand it off to a dedicated system rather than this singleton operator.
 
-    private const string TargetLostKey = "LuaMMoveTargetLost"; // LuaM
+    private const string TargetLostKey = "SCMMoveTargetLost"; // SCM
 
     public override void Startup(NPCBlackboard blackboard)
     {
@@ -207,7 +207,7 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
         // Need to remove the planning value for execution.
         blackboard.Remove<EntityCoordinates>(NPCBlackboard.OwnerCoordinates);
         var uid = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
-        // LuaM-start
+        // SCM-start
         blackboard.Remove<bool>(TargetLostKey);
         if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var targetCoordinates, _entManager)
             || _entManager.Deleted(targetCoordinates.EntityId))
@@ -215,7 +215,7 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
             targetCoordinates = _entManager.GetComponent<TransformComponent>(uid).Coordinates;
             blackboard.SetValue(TargetLostKey, true);
         }
-        // LuaM-end
+        // SCM-end
 
         // Re-use the path we may have if applicable.
         var comp = _steering.Register(uid, targetCoordinates);
@@ -255,8 +255,8 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
         if (!_entManager.TryGetComponent<NPCSteeringComponent>(owner, out var steering))
             return HTNOperatorStatus.Failed;
 
-        if (blackboard.ContainsKey(TargetLostKey)) // LuaM
-            return HTNOperatorStatus.Failed; // LuaM
+        if (blackboard.ContainsKey(TargetLostKey)) // SCM
+            return HTNOperatorStatus.Failed; // SCM
 
         // Just keep moving in the background and let the other tasks handle it.
         if (ShutdownState == HTNPlanState.PlanFinished && steering.Status == SteeringStatus.Moving)
@@ -276,7 +276,7 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
     public void ConditionalShutdown(NPCBlackboard blackboard)
     {
         // Cleanup the blackboard and remove steering.
-        blackboard.Remove<bool>(TargetLostKey); // LuaM
+        blackboard.Remove<bool>(TargetLostKey); // SCM
         if (blackboard.TryGetValue<CancellationTokenSource>(MovementCancelToken, out var cancelToken, _entManager))
         {
             cancelToken.Cancel();

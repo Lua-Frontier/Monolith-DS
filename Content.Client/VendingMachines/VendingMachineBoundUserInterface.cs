@@ -66,10 +66,10 @@ namespace Content.Client.VendingMachines
 
         public override void Update()
         {
-// LuaM-start:
+// SCM-start:
             if (_menu == null || !EntMan.HasComponent<VendingMachineComponent>(Owner))
                 return;
-// LuaM-end.
+// SCM-end.
             var system = EntMan.System<VendingMachineSystem>();
             _cachedInventory = system.GetAllInventory(Owner);
 

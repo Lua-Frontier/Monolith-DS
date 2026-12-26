@@ -21,13 +21,13 @@ public sealed partial class AtmosphereSystem
     /// </summary>
     public const int DeltaPressurePreAllocateLength = 1000;
 
-    // LuaM-start
+    // SCM-start
     [System.Runtime.CompilerServices.InlineArray(Atmospherics.Directions)]
     private struct DeltaPressureTileBuffer
     {
         private TileAtmosphere? _element0;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Processes a singular entity, determining the pressures it's experiencing and applying damage based on that.
@@ -36,7 +36,7 @@ public sealed partial class AtmosphereSystem
     /// <param name="gridAtmosComp">The <see cref="GridAtmosphereComponent"/> that belongs to the entity's GridUid.</param>
     private void ProcessDeltaPressureEntity(Entity<DeltaPressureComponent> ent, GridAtmosphereComponent gridAtmosComp)
     {
-        if (ent.Comp.RandomDamageChance < 1f && !_random.Prob(ent.Comp.RandomDamageChance)) // LuaM
+        if (ent.Comp.RandomDamageChance < 1f && !_random.Prob(ent.Comp.RandomDamageChance)) // SCM
             return;
 
         /*
@@ -47,10 +47,10 @@ public sealed partial class AtmosphereSystem
          so simple vector operations like min/max/abs can be performed on them.
          */
 
-        // LuaM-start
+        // SCM-start
         var tileBuffer = new DeltaPressureTileBuffer();
         Span<TileAtmosphere?> tiles = tileBuffer;
-        // LuaM-end
+        // SCM-end
         for (var i = 0; i < Atmospherics.Directions; i++)
         {
             var direction = (AtmosDirection)(1 << i);
@@ -109,7 +109,7 @@ public sealed partial class AtmosphereSystem
     /// as the tile array.</param>
     /// <remarks>This is for internal use of the DeltaPressure system -
     /// it may not be a good idea to use this generically.</remarks>
-    private static void GetBulkTileAtmospherePressures(Span<TileAtmosphere?> tiles, Span<float> pressures) // LuaM
+    private static void GetBulkTileAtmospherePressures(Span<TileAtmosphere?> tiles, Span<float> pressures) // SCM
     {
         #if DEBUG
         // Just in case someone tries to use this method incorrectly.

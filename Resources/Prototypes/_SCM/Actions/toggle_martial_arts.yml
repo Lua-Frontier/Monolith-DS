@@ -1,0 +1,16 @@
+# SCM - This file is licensed under AGPLv3
+# Copyright (c) 2026 SCM Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  id: ActionToggleMartialArts
+  name: Toggle martial arts
+  description: Enable or disable your learned martial art.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    useDelay: 0.5
+    icon:
+      sprite: _Goobstation/Actions/kravmaga.rsi
+      state: lungpunch
+    event: !type:ToggleMartialArtsActionEvent

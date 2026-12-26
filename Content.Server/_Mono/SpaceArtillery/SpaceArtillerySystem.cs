@@ -72,7 +72,7 @@ public sealed partial class SpaceArtillerySystem : EntitySystem
 
         if (!TryComp<ApcPowerReceiverComponent>(uid, out var apc) && !hasBattery)
         {
-            TryFireArtillery(uid, Transform(uid), component); // LuaM
+            TryFireArtillery(uid, Transform(uid), component); // SCM
             return;
         }
 

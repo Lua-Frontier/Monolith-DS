@@ -1,5 +1,5 @@
-using Content.Shared._LuaM.Vehicles; // LuaM
-using Content.Shared._LuaM.Vehicles.Components; // LuaM
+using Content.Shared._SCM.Vehicles; // SCM
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
@@ -18,7 +18,7 @@ namespace Content.Server.Destructible.Thresholds.Behaviors
         public void Execute(EntityUid owner, DestructibleSystem system, EntityUid? cause = null)
         {
             var pos = system.EntityManager.GetComponent<TransformComponent>(owner).Coordinates;
-            // LuaM-start
+            // SCM-start
             var audio = system.EntityManager.System<SharedAudioSystem>();
             if (cause is { } vehicle && system.EntityManager.HasComponent<GridVehicleMoverComponent>(vehicle) &&
                 system.EntityManager.System<GridVehicleMoverSystem>().PredictedBreakDriver(vehicle, owner, Sound) is { } driver)
@@ -26,7 +26,7 @@ namespace Content.Server.Destructible.Thresholds.Behaviors
                 audio.PlayPredicted(Sound, pos, driver);
                 return;
             }
-            // LuaM-end
+            // SCM-end
 
             audio.PlayPvs(Sound, pos);
         }

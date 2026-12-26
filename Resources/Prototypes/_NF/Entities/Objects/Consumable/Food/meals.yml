@@ -182,7 +182,7 @@
       - avocado
       - bread
       - egg
-      - cheesy # LuaM: cheese > cheesy, there is no such flavor
+      - cheesy # SCM: cheese > cheesy, there is no such flavor
   - type: Sprite
     sprite: _NF/Objects/Consumable/Food/Baked/bread.rsi
     state: breakfastbagel
@@ -209,7 +209,7 @@
       - avocado
       - bread
       - egg
-      - cheesy # LuaM: cheese > cheesy, there is no such flavor
+      - cheesy # SCM: cheese > cheesy, there is no such flavor
   - type: Sprite
     sprite: _NF/Objects/Consumable/Food/Baked/bread.rsi
     state: breakfastbagelpoppy
@@ -688,7 +688,7 @@
   - type: Tag
     tags:
     - Meat
-    - BountyTonkatsuNoodles # LuaM
+    - BountyTonkatsuNoodles # SCM
 
 - type: entity
   name: battered tofu slice
@@ -717,7 +717,7 @@
   - type: Tag
     tags:
     - Cooked
-    - BountyFriedTofu # LuaM
+    - BountyFriedTofu # SCM
   - type: FlavorProfile
     flavors:
       - oily
@@ -764,6 +764,6 @@
   - type: Tag
     tags:
     - Meat
-    - BountyChickenParmesan # LuaM
+    - BountyChickenParmesan # SCM
 
 # Lua end

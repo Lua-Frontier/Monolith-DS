@@ -43,7 +43,7 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
 
 - type: entity
   id: JupiterCarrierComputer
@@ -63,11 +63,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_pdv
     - map: ["computerLayerKeys"]
@@ -96,11 +96,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_blackmarket
     - map: ["computerLayerKeys"]

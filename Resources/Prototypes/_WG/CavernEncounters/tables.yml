@@ -1,4 +1,4 @@
-# LuaM: only abandoned camps until NPCs are ported; the original weights are in Wolfgate.
+# SCM: only abandoned camps until NPCs are ported; the original weights are in Wolfgate.
 # Which encounters each world's cavern holds. The count follows the cavern's area (perArea, default 1.4 per 10,000
 # square tiles: about one every couple of minutes of exploring), the first two go near the gate, and kinds are picked
 # by weight up to their limits. The Old Wise Miner, the Echo and the Lamplighter are one of a kind; the paying

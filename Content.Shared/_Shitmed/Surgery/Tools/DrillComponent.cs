@@ -5,8 +5,8 @@ namespace Content.Shared._Shitmed.Medical.Surgery.Tools;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class DrillComponent : Component, ISurgeryToolComponent
 {
-    public string ToolName => "itemswitch-component-state-drill"; // LuaM: a drill > itemswitch-component-state-drill
-    [DataField] // LuaM
+    public string ToolName => "itemswitch-component-state-drill"; // SCM: a drill > itemswitch-component-state-drill
+    [DataField] // SCM
     public bool? Used { get; set; } = null;
     
     /// <summary>

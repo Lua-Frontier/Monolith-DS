@@ -3,7 +3,7 @@
 - type: entity
   abstract: true
   id: AU14TrafficDirectorProp
-  parent: LuaMStreetMetalProp # LuaM
+  parent: SCMStreetMetalProp # SCM
   categories: [ WGStreets, WGStreetsSigns ]
   placement:
     mode: SnapgridCenter
@@ -19,13 +19,13 @@
           !type:PhysShapeAabb
           bounds: "-0.5,-0.5,1.4,0.5"
         density: 190
-        layer: [ MobMask, BulletImpassable, LaserImpassable ] # LuaM
+        layer: [ MobMask, BulletImpassable, LaserImpassable ] # SCM
   - type: Sprite
     sprite: _WG/Streets/CMU/Structures/trafficdirectors.rsi
     offset: "0.5, 0.5"
     noRot: true
   - type: Clickable
-  # LuaM-start
+  # SCM-start
   - type: VehicleCrushable
     minSpeed: 8
     hullDamage: 30
@@ -33,7 +33,7 @@
     drop: SheetSteel1
     sound:
       collection: MetalBreak
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   parent: AU14TrafficDirectorProp

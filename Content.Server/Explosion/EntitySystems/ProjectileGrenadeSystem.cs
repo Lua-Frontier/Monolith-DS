@@ -1,8 +1,8 @@
 ﻿using Content.Server.Explosion.Components;
-using System.Numerics; // LuaM
+using System.Numerics; // SCM
 using Content.Server.Weapons.Ranged.Systems;
-using Content.Shared.Projectiles; // LuaM
-using Robust.Shared.Physics.Components; // LuaM
+using Content.Shared.Projectiles; // SCM
+using Robust.Shared.Physics.Components; // SCM
 using Robust.Server.GameObjects;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
@@ -59,13 +59,13 @@ public sealed partial class ProjectileGrenadeSystem : EntitySystem
     private void FragmentIntoProjectiles(EntityUid uid, ProjectileGrenadeComponent component)
     {
         var grenadeCoord = _transformSystem.GetMapCoordinates(uid);
-        // LuaM-start
+        // SCM-start
         if (component.ConeDegrees > 0f)
         {
             FragmentIntoCone(uid, component, grenadeCoord);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         var shootCount = 0;
         var totalCount = component.Container.ContainedEntities.Count + component.UnspawnedCount;
@@ -90,12 +90,12 @@ public sealed partial class ProjectileGrenadeSystem : EntitySystem
             // slightly uneven, doesn't really change much, but it looks better
             var direction = angle.ToVec().Normalized();
             var velocity = _random.NextVector2(component.MinVelocity, component.MaxVelocity);
-            _gun.ShootProjectile(contentUid, direction, velocity, uid, CompOrNull<Content.Shared.Projectiles.ProjectileComponent>(uid)?.Shooter); // LuaM: fragments keep the real shooter
-            DetachFromSource(uid, contentUid); // LuaM
+            _gun.ShootProjectile(contentUid, direction, velocity, uid, CompOrNull<Content.Shared.Projectiles.ProjectileComponent>(uid)?.Shooter); // SCM: fragments keep the real shooter
+            DetachFromSource(uid, contentUid); // SCM
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private void FragmentIntoCone(EntityUid uid, ProjectileGrenadeComponent component, MapCoordinates coords)
     {
         var forward = TryComp<PhysicsComponent>(uid, out var body) && body.LinearVelocity.LengthSquared() > 0.01f
@@ -131,7 +131,7 @@ public sealed partial class ProjectileGrenadeSystem : EntitySystem
 
         Dirty(fragment, projectile);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Spawns one instance of the fill prototype or contained entity at the coordinate indicated

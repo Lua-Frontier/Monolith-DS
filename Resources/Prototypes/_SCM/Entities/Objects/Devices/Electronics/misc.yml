@@ -1,0 +1,64 @@
+- type: entity
+  parent: BaseElectronics
+  id: FanElectronics
+  name: fan electronics
+  description: An electronics board used in fans.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: door_electronics
+  - type: Tag
+    tags:
+    - FanElectronics
+  - type: StaticPrice
+    price: 55
+
+- type: entity
+  parent: BaseElectronics
+  id: CrateBluespaceElectronics
+  name: crate bluespace electronics
+  description: An electronics board used in bluespace storages.
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Misc/module.rsi
+    # SCM-start
+    layers:
+    - state: bluespace_electronics
+    - state: electronics-unlit
+      shader: unshaded
+    # SCM-end
+  - type: Tag
+    tags:
+    - CrateBluespaceElectronics
+  - type: StaticPrice
+    price: 125
+
+- type: entity
+  parent: BaseElectronics
+  id: SinkElectronics
+  name: sink electronics
+  description: An electronics board that controls the faucet and the drain of a sink.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: door_electronics
+  - type: Tag
+    tags:
+    - SinkElectronics
+  - type: StaticPrice
+    price: 55
+
+- type: entity
+  parent: BaseElectronics
+  id: SinkWideElectronics
+  name: wide sink electronics
+  description: An electronics board that controls the faucets and the drain of a wide sink.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/module.rsi
+    state: door_electronics
+  - type: Tag
+    tags:
+    - SinkWideElectronics
+  - type: StaticPrice
+    price: 75

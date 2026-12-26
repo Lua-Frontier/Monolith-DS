@@ -7,7 +7,7 @@
   components:
     - type: Tag
       tags:
-      - ConstructionLoot # LuaM
+      - ConstructionLoot # SCM
     - type: MachineBoard
     - type: Sprite
       sprite: Objects/Misc/module.rsi

@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Vehicles; // LuaM
+using Content.Shared._SCM.Vehicles; // SCM
 using Content.Shared._NF.LoggingExtensions; // Frontier
 using Content.Shared._NF.Item; // Frontier
 using Content.Shared.Clothing.Components;
@@ -14,7 +14,7 @@ namespace Content.Shared.Hands.EntitySystems;
 
 public abstract partial class SharedHandsSystem : EntitySystem
 {
-    [Dependency] private VehicleSeatsSystem _vehicles = default!; // LuaM
+    [Dependency] private VehicleSeatsSystem _vehicles = default!; // SCM
 
     private void InitializePickup()
     {
@@ -99,7 +99,7 @@ public abstract partial class SharedHandsSystem : EntitySystem
         bool animate = true,
         HandsComponent? handsComp = null,
         ItemComponent? item = null,
-        bool receiving = false) // LuaM
+        bool receiving = false) // SCM
     {
         if (!Resolve(uid, ref handsComp, false))
             return false;
@@ -107,13 +107,13 @@ public abstract partial class SharedHandsSystem : EntitySystem
         if (!Resolve(entity, ref item, false))
             return false;
 
-        // LuaM-start
+        // SCM-start
         if (!CanPickupToHand(uid, entity, hand, checkActionBlocker, handsComp, item, showPopup: true, receiving: receiving))
             return false;
 
         if (!BeforeDoPickup((uid, handsComp), entity))
             return false;
-        // LuaM-end
+        // SCM-end
 
         if (animate)
         {
@@ -144,10 +144,10 @@ public abstract partial class SharedHandsSystem : EntitySystem
         if (!Resolve(uid, ref handsComp, false))
             return false;
 
-        // LuaM-start: do not free a hand for an unreachable item.
+        // SCM-start: do not free a hand for an unreachable item.
         if (checkActionBlocker && !_vehicles.CanReachItem(uid, entity))
             return false;
-        // LuaM-end
+        // SCM-end
 
         if (TryPickupAnyHand(uid, entity, checkActionBlocker: checkActionBlocker, handsComp: handsComp))
             return true;
@@ -163,7 +163,7 @@ public abstract partial class SharedHandsSystem : EntitySystem
         return false;
     }
 
-    public bool CanPickupAnyHand(EntityUid uid, EntityUid entity, bool checkActionBlocker = true, HandsComponent? handsComp = null, ItemComponent? item = null, bool showPopup = false) // LuaM
+    public bool CanPickupAnyHand(EntityUid uid, EntityUid entity, bool checkActionBlocker = true, HandsComponent? handsComp = null, ItemComponent? item = null, bool showPopup = false) // SCM
     {
         if (!Resolve(uid, ref handsComp, false))
             return false;
@@ -171,24 +171,24 @@ public abstract partial class SharedHandsSystem : EntitySystem
         if (!TryGetEmptyHand(uid, out var hand, handsComp))
             return false;
 
-        return CanPickupToHand(uid, entity, hand, checkActionBlocker, handsComp, item, showPopup); // LuaM
+        return CanPickupToHand(uid, entity, hand, checkActionBlocker, handsComp, item, showPopup); // SCM
     }
 
     /// <summary>
     ///     Checks whether a given item will fit into a specific user's hand. Unless otherwise specified, this will also check the general CanPickup action blocker.
     /// </summary>
-    public bool CanPickupToHand(EntityUid uid, EntityUid entity, Hand hand, bool checkActionBlocker = true, HandsComponent? handsComp = null, ItemComponent? item = null, bool showPopup = false, bool receiving = false) // LuaM
+    public bool CanPickupToHand(EntityUid uid, EntityUid entity, Hand hand, bool checkActionBlocker = true, HandsComponent? handsComp = null, ItemComponent? item = null, bool showPopup = false, bool receiving = false) // SCM
     {
         if (!Resolve(uid, ref handsComp, false))
             return false;
 
-        // LuaM-start: unequipping and ejecting slots may already have detached the item.
+        // SCM-start: unequipping and ejecting slots may already have detached the item.
         if (checkActionBlocker && !receiving &&
             (!_vehicles.CanReachItem(uid, entity) ||
              !TryComp(entity, out TransformComponent? itemXform) ||
              itemXform.MapUid is { } location && location != Transform(uid).MapUid))
             return false;
-        // LuaM-end
+        // SCM-end
 
         var handContainer = hand.Container;
         if (handContainer == null || handContainer.ContainedEntity != null)
@@ -200,12 +200,12 @@ public abstract partial class SharedHandsSystem : EntitySystem
         if (TryComp(entity, out PhysicsComponent? physics) && physics.BodyType == BodyType.Static && !item.PickupStatic) // Mono
             return false;
 
-        if (checkActionBlocker && !_actionBlocker.CanPickup(uid, entity, showPopup)) // LuaM
+        if (checkActionBlocker && !_actionBlocker.CanPickup(uid, entity, showPopup)) // SCM
             return false;
 
         if (ContainerSystem.TryGetContainingContainer((entity, null, null), out var container))
         {
-            if (checkActionBlocker && !_vehicles.CanAccessTrunk(container.Owner, uid)) // LuaM
+            if (checkActionBlocker && !_vehicles.CanAccessTrunk(container.Owner, uid)) // SCM
                 return false;
 
             if (!ContainerSystem.CanRemove(entity, container))
@@ -238,7 +238,7 @@ public abstract partial class SharedHandsSystem : EntitySystem
         if (uid == null
             || !Resolve(uid.Value, ref handsComp, false)
             || !TryGetEmptyHand(uid.Value, out var hand, handsComp)
-            || !TryPickup(uid.Value, entity, hand, checkActionBlocker, animate, handsComp, item, receiving: true)) // LuaM
+            || !TryPickup(uid.Value, entity, hand, checkActionBlocker, animate, handsComp, item, receiving: true)) // SCM
         {
             // TODO make this check upwards for any container, and parent to that.
             // Currently this just checks the direct parent, so items can still teleport through containers.
@@ -251,7 +251,7 @@ public abstract partial class SharedHandsSystem : EntitySystem
         }
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Last step before <see cref="DoPickup"/>: raises cancellable before-pickup events
     /// that may have side effects, unlike <see cref="GettingPickedUpAttemptEvent"/>.
@@ -272,7 +272,7 @@ public abstract partial class SharedHandsSystem : EntitySystem
 
         return !itemEv.Cancelled;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     Puts an entity into the player's hand, assumes that the insertion is allowed. In general, you should not be calling this function directly.

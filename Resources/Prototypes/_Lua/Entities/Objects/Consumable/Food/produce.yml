@@ -4,12 +4,12 @@
   description: IT BURNS!! IT BURNS!!!
   parent: ProduceBase
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceFoodFireAloe
+    stackType: SCMProduceFoodFireAloe
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Lua/Objects/Specific/Hydroponics/firealoe.rsi
   - type: Item
@@ -63,12 +63,12 @@
   parent: FoodProduceBase
   id: FoodMint
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceFoodMint
+    stackType: SCMProduceFoodMint
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Lua/Objects/Specific/Hydroponics/mint.rsi
     state: produce
@@ -100,12 +100,12 @@
     state: produce
   - type: Item
     heldPrefix: produce
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceFoodJuniper
+    stackType: SCMProduceFoodJuniper
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: Produce
     seedId: juniper
   - type: SolutionContainerManager

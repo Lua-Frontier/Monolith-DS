@@ -3,15 +3,15 @@ using Robust.Shared.Prototypes;
 using Robust.Client.Graphics;
 using Robust.Shared.Timing;
 using Content.Shared._Crescent.Vessel;
-using Robust.Client.UserInterface; // LuaM
-using Robust.Client.UserInterface.Controls; // LuaM
+using Robust.Client.UserInterface; // SCM
+using Robust.Client.UserInterface.Controls; // SCM
 
 namespace Content.Client._Crescent.SpaceBiomes;
 
 public sealed partial class SpaceTextDisplaySystem : EntitySystem
 {
     [Dependency] private IPrototypeManager _protMan = default!;
-    [Dependency] private IUserInterfaceManager _ui = default!; // LuaM: full-window HUD layer.
+    [Dependency] private IUserInterfaceManager _ui = default!; // SCM: full-window HUD layer.
 
     private SpaceBiomeTextOverlay _overlay = default!;
 
@@ -21,23 +21,23 @@ public sealed partial class SpaceTextDisplaySystem : EntitySystem
         SubscribeLocalEvent<SpaceBiomeSwapMessage>(OnSwap);
         SubscribeLocalEvent<PlayerParentChangedMessage>(OnNewVesselEntered);
         _overlay = new();
-        // LuaM-start: keep the announcement outside the clipped game viewport.
+        // SCM-start: keep the announcement outside the clipped game viewport.
         _ui.WindowRoot.AddChild(_overlay);
         LayoutContainer.SetAnchorPreset(_overlay, LayoutContainer.LayoutPreset.Wide);
-        // LuaM-end
+        // SCM-end
     }
 
-    // LuaM-start
+    // SCM-start
     public override void Shutdown()
     {
         _overlay.Orphan();
         base.Shutdown();
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnSwap(ref SpaceBiomeSwapMessage ev)
     {
-        // LuaM: ContentAudioSystem owns track changes, including combat and ship priority.
+        // SCM: ContentAudioSystem owns track changes, including combat and ship priority.
         SpaceBiomePrototype biome = _protMan.Index<SpaceBiomePrototype>(ev.Id);
         _overlay.Reset();
         _overlay.ResetDescription();

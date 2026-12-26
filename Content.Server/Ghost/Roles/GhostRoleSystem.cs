@@ -35,7 +35,7 @@ using Robust.Shared.Collections;
 using Content.Shared.Ghost.Roles.Components;
 using Content.Shared.Roles.Jobs;
 using Content.Server._NF.Players.GhostRole.Events; // Frontier
-using Content.Shared._LuaM.Ghost; // LuaM
+using Content.Shared._SCM.Ghost; // SCM
 
 namespace Content.Server.Ghost.Roles;
 
@@ -54,7 +54,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
-    [Dependency] private GhostCategorySystem _ghostCategory = default!; // LuaM
+    [Dependency] private GhostCategorySystem _ghostCategory = default!; // SCM
 
     private uint _nextRoleIdentifier;
     private bool _needsUpdateGhostRoleCount = true;
@@ -146,14 +146,14 @@ public sealed partial class GhostRoleSystem : EntitySystem
         if (session.AttachedEntity == null)
             return;
 
-        CloseMakeGhostRoleEui(session); // LuaM
+        CloseMakeGhostRoleEui(session); // SCM
 
         var eui = _openMakeGhostRoleUis[session] = new MakeGhostRoleEui(EntityManager, GetNetEntity(uid));
         _euiManager.OpenEui(eui, session);
         eui.StateDirty();
     }
 
-    // LuaM-start
+    // SCM-start
     // Closed is also called on disconnect. Only forget the matching window, never send a second close.
     internal void OnEuiClosed(GhostRolesEui ui)
     {
@@ -166,14 +166,14 @@ public sealed partial class GhostRoleSystem : EntitySystem
         if (_openMakeGhostRoleUis.TryGetValue(ui.Player, out var current) && current == ui)
             _openMakeGhostRoleUis.Remove(ui.Player);
     }
-    // LuaM-end
+    // SCM-end
 
     public void CloseEui(ICommonSession session)
     {
-        // LuaM-start
+        // SCM-start
         if (_openUis.Remove(session, out var eui))
             eui.Close();
-        // LuaM-end
+        // SCM-end
     }
 
     public void CloseMakeGhostRoleEui(ICommonSession session)
@@ -306,11 +306,11 @@ public sealed partial class GhostRoleSystem : EntitySystem
 
     private void RemoveRaffleAndUpdateEui(EntityUid entityUid, GhostRoleRaffleComponent raffle)
     {
-        // LuaM-start
+        // SCM-start
         // A successful takeover may already have unregistered the role and removed its raffle.
         if (raffle.Deleted)
             return;
-        // LuaM-end
+        // SCM-end
 
         _ghostRoleRaffles.Remove(raffle.Identifier);
         RemComp(entityUid, raffle);
@@ -627,14 +627,14 @@ public sealed partial class GhostRoleSystem : EntitySystem
                 Prototype = role.Prototype, // Frontier
                 RafflePlayerCount = rafflePlayerCount,
                 RaffleEndTime = raffleEndTime,
-                Category = GetRoleCategory(uid, role), // LuaM
+                Category = GetRoleCategory(uid, role), // SCM
             });
         }
 
         return roles.ToArray();
     }
 
-    // LuaM-start: секция роли в окне гостролей
+    // SCM-start: секция роли в окне гостролей
     private string GetRoleCategory(EntityUid uid, GhostRoleComponent role)
     {
         if (role.Category is { } category)
@@ -658,7 +658,7 @@ public sealed partial class GhostRoleSystem : EntitySystem
 
         return GhostCategorySystem.Other;
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnPlayerAttached(PlayerAttachedEvent message)
     {

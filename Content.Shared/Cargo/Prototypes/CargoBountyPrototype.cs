@@ -11,9 +11,9 @@ namespace Content.Shared.Cargo.Prototypes;
 /// to receive a monetary reward.
 /// </summary>
 [Prototype, Serializable, NetSerializable]
-#pragma warning disable RA0037, RA0038 // LuaM
+#pragma warning disable RA0037, RA0038 // SCM
 public sealed partial class CargoBountyPrototype : IPrototype
-#pragma warning restore RA0037, RA0038 // LuaM
+#pragma warning restore RA0037, RA0038 // SCM
 {
     /// <inheritdoc/>
     [IdDataField]
@@ -53,18 +53,18 @@ public sealed partial class CargoBountyPrototype : IPrototype
     /// A prefix appended to the beginning of a bounty's ID.
     /// </summary>
     [DataField]
-    public string IdPrefix = "CC"; // LuaM
+    public string IdPrefix = "CC"; // SCM
     
-    // LuaM-start:
+    // SCM-start:
     /// <summary>
     /// Additional item rewards for completing the bounty.
     /// </summary>
     [DataField]
     public List<CargoBountyBonusReward> BonusRewards = new();
-    // LuaM-end
+    // SCM-end
 }
 
-// LuaM-start:
+// SCM-start:
 [DataDefinition, Serializable, NetSerializable]
 public partial record struct CargoBountyBonusReward()
 {
@@ -74,7 +74,7 @@ public partial record struct CargoBountyBonusReward()
     [DataField]
     public int Amount { get; init; } = 1;
 }
-// LuaM-end
+// SCM-end
 
 [DataDefinition, Serializable, NetSerializable]
 public readonly partial record struct CargoBountyItemEntry()

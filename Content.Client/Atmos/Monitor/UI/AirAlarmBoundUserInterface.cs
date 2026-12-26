@@ -70,5 +70,5 @@ public sealed class AirAlarmBoundUserInterface : BoundUserInterface
         _window.UpdateState(cast);
     }
 
-    // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
+    // SCM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
 }

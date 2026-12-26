@@ -1,4 +1,4 @@
-using Content.Client.DamageState; // LuaM
+using Content.Client.DamageState; // SCM
 using Content.Shared.Rotation;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
@@ -11,14 +11,14 @@ public sealed partial class RotationVisualizerSystem : SharedRotationVisualsSyst
 
     [Dependency] private AppearanceSystem _appearance = default!;
     [Dependency] private AnimationPlayerSystem _animation = default!;
-    [Dependency] private SpriteSystem _sprite = default!; // LuaM
+    [Dependency] private SpriteSystem _sprite = default!; // SCM
 
-    private readonly Dictionary<EntityUid, Angle> _rotationTargets = new(); // LuaM
+    private readonly Dictionary<EntityUid, Angle> _rotationTargets = new(); // SCM
 
-    // LuaM-start
+    // SCM-start
     private const int LyingDrawDepth = (int) Shared.DrawDepth.DrawDepth.Items;
     private readonly Dictionary<EntityUid, int> _standingDrawDepths = new();
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
@@ -27,12 +27,12 @@ public sealed partial class RotationVisualizerSystem : SharedRotationVisualsSyst
         SubscribeLocalEvent<RotationVisualsComponent, AppearanceChangeEvent>(OnAppearanceChange);
         SubscribeLocalEvent<RotationVisualsComponent, ComponentShutdown>((uid, _, _) =>
         {
-            _rotationTargets.Remove(uid); // LuaM
-            _standingDrawDepths.Remove(uid); // LuaM
+            _rotationTargets.Remove(uid); // SCM
+            _standingDrawDepths.Remove(uid); // SCM
         });
     }
 
-    // LuaM-start
+    // SCM-start
     private void UpdateLyingDrawDepth(EntityUid uid, SpriteComponent sprite, bool lying)
     {
         if (lying)
@@ -53,7 +53,7 @@ public sealed partial class RotationVisualizerSystem : SharedRotationVisualsSyst
         else if (TryComp<DamageStateVisualsComponent>(uid, out var damageVisuals) && damageVisuals.OriginalDrawDepth == LyingDrawDepth)
             damageVisuals.OriginalDrawDepth = original;
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnAppearanceChange(EntityUid uid, RotationVisualsComponent component, ref AppearanceChangeEvent args)
     {
@@ -63,7 +63,7 @@ public sealed partial class RotationVisualizerSystem : SharedRotationVisualsSyst
         if (!_appearance.TryGetData<RotationState>(uid, RotationVisuals.RotationState, out var state, args.Component))
             return;
 
-        UpdateLyingDrawDepth(uid, args.Sprite, state == RotationState.Horizontal); // LuaM
+        UpdateLyingDrawDepth(uid, args.Sprite, state == RotationState.Horizontal); // SCM
 
         switch (state)
         {
@@ -88,15 +88,15 @@ public sealed partial class RotationVisualizerSystem : SharedRotationVisualsSyst
 
         var animationComp = EnsureComp<AnimationPlayerComponent>(uid);
         const string animationKey = "rotate";
-        // LuaM start
+        // SCM start
         var running = _animation.HasRunningAnimation(animationComp, animationKey);
         if (running && _rotationTargets.TryGetValue(uid, out var target) && target.Equals(rotation))
             return;
 
         _rotationTargets[uid] = rotation;
-        // LuaM end
+        // SCM end
         // Stop the current rotate animation and then start a new one
-        if (running) // LuaM
+        if (running) // SCM
         {
             _animation.Stop((uid, animationComp), animationKey);
         }

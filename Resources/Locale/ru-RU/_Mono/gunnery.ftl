@@ -2,7 +2,7 @@ gunnery-window-title = Управление орудиями
 gunnery-window-disconnected = ОТКЛЮЧЕНО
 gunnery-window-connected = ПОДКЛЮЧЕНО
 gunnery-select-all = Выбрать всё
-# LuaM: Отменить выбор > Снять выбор
+# SCM: Отменить выбор > Снять выбор
 gunnery-unselect-all = Снять выбор
 gunnery-guns = Орудия
 gunnery-shield-label = Состояние щита

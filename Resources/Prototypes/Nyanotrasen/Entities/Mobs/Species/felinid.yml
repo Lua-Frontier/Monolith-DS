@@ -4,14 +4,14 @@
   id: MobFelinidBase
   abstract: true
   components:
-  - type: Wagging # LuaM
+  - type: Wagging # SCM
   - type: Sprite
     scale: 0.8, 0.8
   - type: HumanoidAppearance
     species: Felinid
   - type: Fixtures
     fixtures:
-      # LuaM-start
+      # SCM-start
       mobPush:
         shape:
           !type:PhysShapeCircle
@@ -20,7 +20,7 @@
         hard: false
         mask:
         - MobPushTarget
-      # LuaM-end
+      # SCM-end
       fix1:
         shape:
           !type:PhysShapeCircle
@@ -86,7 +86,7 @@
       Female: FemaleFelinid
       Unsexed: MaleFelinid
   - type: Felinid
-  - type: OwOAccent # LuaM
+  - type: OwOAccent # SCM
   - type: NpcFactionMember
     factions:
     - NanoTrasen

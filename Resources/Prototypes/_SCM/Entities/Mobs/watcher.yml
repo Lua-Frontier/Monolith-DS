@@ -1,0 +1,62 @@
+# SCM - This file is licensed under AGPLv3
+# Copyright (c) 2026 SCM Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  id: SCMWatcher
+  name: Watcher
+  description: A tall figure in a dark suit. Its face tells you nothing.
+  save: false
+  components:
+  - type: Watcher
+  - type: Sprite
+    sprite: _SCM/Mobs/Watcher/watcher.rsi
+    drawdepth: Mobs
+    noRot: true
+    offset: 0, 0.5
+    layers:
+    - state: front
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Damageable
+  - type: Physics
+    bodyType: KinematicController
+  - type: Fixtures
+    fixtures:
+      watcher:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.28
+        density: 50
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: MindContainer
+  - type: InputMover
+  - type: Input
+    context: "human"
+  - type: MobMover
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 1.8
+    baseSprintSpeed: 2.4
+  - type: Eye
+  - type: ContentEye
+  - type: Examiner
+  - type: ComplexInteraction
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+  - type: Actions
+
+- type: entity
+  parent: SCMWatcher
+  id: SCMWatcherAdmeme
+  suffix: Admeme
+  components:
+  - type: Watcher
+    scareSound: /Audio/_SCM/Mobs/Watcher/screamer2.ogg
+    downSound: /Audio/_SCM/Mobs/Watcher/downmeme.ogg
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 3.6
+    baseSprintSpeed: 4.8

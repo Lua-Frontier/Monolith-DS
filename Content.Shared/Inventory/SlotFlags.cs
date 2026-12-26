@@ -32,7 +32,7 @@ public enum SlotFlags
     ARMBANDLEFT = 1 << 19,
     HELMETCOVER = 1 << 20,
     HELMETATTACHMENT = 1 << 21, //Mono end
-    // LuaM-start
+    // SCM-start
     UNDERWEART = 1 << 22,
     UNDERWEARB = 1 << 23,
     SOCKS = 1 << 24,
@@ -41,7 +41,7 @@ public enum SlotFlags
     WATCHES = 1 << 27,
     HAIRPIN = 1 << 28,
     BODYCAM = 1 << 29,
-    // LuaM-end
+    // SCM-end
     All = ~NONE,
 
     WITHOUT_POCKET = All & ~POCKET

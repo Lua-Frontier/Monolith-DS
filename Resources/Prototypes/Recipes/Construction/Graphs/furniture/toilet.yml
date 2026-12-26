@@ -12,7 +12,7 @@
               amount: 5
               doAfter: 1
     - node: toilet
-      entity: ConstructedToilet # LuaM
+      entity: ConstructedToilet # SCM
       edges:
         - to: start
           completed:

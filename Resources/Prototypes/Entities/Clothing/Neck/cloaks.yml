@@ -34,7 +34,7 @@
     stealGroup:
     - HeadCloak
 
-- type: entity #LuaM Corvax port
+- type: entity #SCM Corvax port
   parent: ClothingNeckBase
   id: ClothingNeckCloakMarsh
   name: marshal's cloak
@@ -117,8 +117,8 @@
 - type: entity
   parent: ClothingNeckBase
   id: ClothingNeckCloakNanotrasen
-  name: NanoTrasen cloak # LuaM
-  description: A stately blue cloak once worn by representatives of the now-defunct NanoTrasen corporation. # LuaM
+  name: NanoTrasen cloak # SCM
+  description: A stately blue cloak once worn by representatives of the now-defunct NanoTrasen corporation. # SCM
   components:
   - type: Sprite
     sprite: Clothing/Neck/Cloaks/nanotrasen.rsi
@@ -291,7 +291,7 @@
   parent: ClothingNeckBase
   id: ClothingNeckCloakGay
   name: multi-level marketing cloak
-  description: This cloak was once highly sought after in the NanoTrasen Marketing Offices. # LuaM
+  description: This cloak was once highly sought after in the NanoTrasen Marketing Offices. # SCM
   components:
   - type: Sprite
     sprite: Clothing/Neck/Cloaks/gay.rsi

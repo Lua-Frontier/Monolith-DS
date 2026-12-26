@@ -10,7 +10,7 @@ public sealed class CargoConsoleInterfaceState : BoundUserInterfaceState
     public int Capacity;
     public int Balance;
     public List<CargoOrderData> Orders;
-    public int Cash; // LuaM: spesos in the console's cash slot, spent before the bank account
+    public int Cash; // SCM: spesos in the console's cash slot, spent before the bank account
 
     public CargoConsoleInterfaceState(string name, int count, int capacity, int balance, List<CargoOrderData> orders)
     {

@@ -33,19 +33,19 @@ public sealed partial class DamageOverlayUiController : UIController
 
     private void OnPlayerAttach(LocalPlayerAttachedEvent args)
     {
-        // LuaM-start
+        // SCM-start
         _overlay.Reset();
         if (!EntityManager.TryGetComponent<MobStateComponent>(args.Entity, out var mobState))
             return;
         UpdateOverlays(args.Entity, mobState);
-        // LuaM-end
+        // SCM-end
         _overlayManager.AddOverlay(_overlay);
     }
 
     private void OnPlayerDetached(LocalPlayerDetachedEvent args)
     {
         _overlayManager.RemoveOverlay(_overlay);
-        _overlay.Reset(); // LuaM
+        _overlay.Reset(); // SCM
     }
 
     private void OnMobStateChanged(MobStateChangedEvent args)
@@ -77,7 +77,7 @@ public sealed partial class DamageOverlayUiController : UIController
 
         if (!thresholds.ShowOverlays)
         {
-            _overlay.Reset(); // LuaM
+            _overlay.Reset(); // SCM
             return; //this entity intentionally has no overlays
         }
 

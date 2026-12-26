@@ -215,7 +215,7 @@ public sealed partial class MarkingPicker : Control
         _selectedUnusedMarking = null;
 
         var sortedMarkings = GetMarkings(_selectedMarkingCategory).Values.Where(m =>
-            (IgnoreSpecies || !m.Hidden) && // LuaM
+            (IgnoreSpecies || !m.Hidden) && // SCM
             (m.ID.ToLower().Contains(filter.ToLower()) ||
             GetMarkingName(m).ToLower().Contains(filter.ToLower()))
         ).OrderBy(p => Loc.GetString(GetMarkingName(p)));

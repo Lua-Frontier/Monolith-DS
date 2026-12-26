@@ -35,13 +35,13 @@ public sealed partial class MapTextSystem : SharedMapTextSystem
         DebugTools.Assert(_prototypeManager.HasIndex<FontPrototype>(SharedMapTextComponent.DefaultFont));
     }
 
-    // LuaM-start: the overlay manager outlives a reconnect, the overlay must not keep the old systems
+    // SCM-start: the overlay manager outlives a reconnect, the overlay must not keep the old systems
     public override void Shutdown()
     {
         base.Shutdown();
         _overlayManager.RemoveOverlay(_overlay);
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnComponentStartup(Entity<MapTextComponent> ent, ref ComponentStartup args)
     {
@@ -79,15 +79,15 @@ public sealed partial class MapTextSystem : SharedMapTextSystem
             component.Color = Color.Red;
 
             if(_prototypeManager.TryIndex<FontPrototype>(SharedMapTextComponent.DefaultFont, out var @default))
-                #pragma warning disable CS0618 // LuaM
+                #pragma warning disable CS0618 // SCM
                 component.CachedFont = new VectorFont(_resourceCache.GetResource<FontResource>(@default.Path), 14);
-                #pragma warning restore CS0618 // LuaM
+                #pragma warning restore CS0618 // SCM
             return;
         }
 
-        #pragma warning disable CS0618 // LuaM
+        #pragma warning disable CS0618 // SCM
         var fontResource = _resourceCache.GetResource<FontResource>(fontPrototype.Path);
-        #pragma warning restore CS0618 // LuaM
+        #pragma warning restore CS0618 // SCM
         component.CachedFont = new VectorFont(fontResource, component.FontSize);
     }
 }

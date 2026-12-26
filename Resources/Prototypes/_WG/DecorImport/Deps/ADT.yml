@@ -1,4 +1,4 @@
-# LuaM: prototypes DecorImport furniture and its construction recipes need, from Wolfgate's ADT content.
+# SCM: prototypes DecorImport furniture and its construction recipes need, from Wolfgate's ADT content.
 
 # ADT/Entities/Structures/Furniture/beds.yml
 - type: entity

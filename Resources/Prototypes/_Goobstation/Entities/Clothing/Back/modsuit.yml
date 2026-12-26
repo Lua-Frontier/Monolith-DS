@@ -25,12 +25,12 @@
     - back
   - type: Storage # satchel
     grid:
-    # LuaM-start: duffel bag size, expanded by storage modules
+    # SCM-start: duffel bag size, expanded by storage modules
     # - 0,0,1,3
     # - 3,0,6,3
     # - 8,0,9,3
     - 0,0,7,4
-    # LuaM-end
+    # SCM-end
     maxItemSize: Huge
   - type: ContainerContainer
     containers:
@@ -38,8 +38,8 @@
         ents: []
       toggleable-clothing: !type:Container
       cell_slot: !type:ContainerSlot
-      storage_module: !type:ContainerSlot # LuaM
-      mod_jet: !type:ContainerSlot # LuaM
+      storage_module: !type:ContainerSlot # SCM
+      mod_jet: !type:ContainerSlot # SCM
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:
@@ -65,7 +65,7 @@
   - type: ItemSlotsRequirePanel
     slots:
       cell_slot: true
-      storage_module: true # LuaM
+      storage_module: true # SCM
   - type: PowerCellDraw
     drawRate: 0.1 # Sealed draw rate
     useRate: 0.5 # Draw rate for sealing
@@ -75,7 +75,7 @@
   - type: DoAfter
   - type: SealableClothingControl
   - type: SealableClothingRequiresPower
-  # LuaM-start
+  # SCM-start
   - type: ModsuitController
   - type: ModsuitSockets
     sockets:
@@ -91,7 +91,7 @@
       whitelist:
         components:
         - ModsuitStorageModule
-  # LuaM-end
+  # SCM-end
   - type: SealableClothingVisuals
     spriteLayer: sealed
     clothingVisuals:
@@ -156,8 +156,8 @@
         ents: []
       toggleable-clothing: !type:Container
       cell_slot: !type:ContainerSlot
-      storage_module: !type:ContainerSlot # LuaM
-      mod_jet: !type:ContainerSlot # LuaM
+      storage_module: !type:ContainerSlot # SCM
+      mod_jet: !type:ContainerSlot # SCM
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:
@@ -244,7 +244,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitParamedic
   name: sanitater hardsuit control unit
-  description: A medical modsuit supplied with a removable paramedic module in the gauntlets. # LuaM
+  description: A medical modsuit supplied with a removable paramedic module in the gauntlets. # SCM
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Back/Modsuits/paramedic.rsi
@@ -281,7 +281,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitEngineer
   name: engineer sapper hardsuit control unit
-  description: A modsuit control unit for station engineers. # LuaM
+  description: A modsuit control unit for station engineers. # SCM
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Back/Modsuits/engineer.rsi
@@ -320,7 +320,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitAtmostech
   name: atmospheric technician aeolus hardsuit control unit
-  description: An atmospheric technician’s modsuit control unit. # LuaM
+  description: An atmospheric technician’s modsuit control unit. # SCM
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Back/Modsuits/atmostech.rsi
@@ -359,7 +359,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitResearchDirector
   name: RD's minerva hardsuit control unit
-  description: The research director’s modsuit control unit. # LuaM
+  description: The research director’s modsuit control unit. # SCM
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Back/Modsuits/researchdirector.rsi
@@ -393,7 +393,7 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitCaptain
   name: captain's magnate hardsuit control unit
-  description: A mirror-polished captain’s modsuit control unit. Every gemstone has a story. # LuaM
+  description: A mirror-polished captain’s modsuit control unit. Every gemstone has a story. # SCM
   components:
   - type: Sprite
     sprite: _Goobstation/Clothing/Back/Modsuits/captain.rsi

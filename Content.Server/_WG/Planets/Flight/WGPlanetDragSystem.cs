@@ -4,12 +4,12 @@ using Content.Server._WG.Planets.Bounds;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._WG.Planets.Flight;
 using Content.Shared._WG.Planets;
-// LuaM-start
+// SCM-start
 using Content.Server.Shuttles.Components;
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.Physics.Events;
-// LuaM-end
+// SCM-end
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
@@ -21,11 +21,11 @@ namespace Content.Server._WG.Planets.Flight;
 // A per-tick sweep, not subscriptions: grids change maps through transit, FTL and CE hops this module doesn't own.
 public sealed partial class WGPlanetDragSystem : EntitySystem
 {
-    [Dependency] private IConfigurationManager _config = default!; // LuaM
+    [Dependency] private IConfigurationManager _config = default!; // SCM
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private WGPlanetBoundsSystem _bounds = default!;
-    [Dependency] private Content.Server._CE.ZLevels.Core.CEZLevelsSystem _zLevels = default!; // LuaM
+    [Dependency] private Content.Server._CE.ZLevels.Core.CEZLevelsSystem _zLevels = default!; // SCM
 
     /// <summary>Speed cap multiplier for a hull that has lost lift and is gliding.</summary>
     public const float LiftLostAllowance = 1.5f;
@@ -44,10 +44,10 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
         base.Initialize();
         _layerQuery = GetEntityQuery<WGPlanetLayerComponent>();
         _transitQuery = GetEntityQuery<CEZTransitMapComponent>();
-        SubscribeLocalEvent<ShuttleComponent, PhysicsBodyStatusChangedEvent>(OnShuttleStatusChanged); // LuaM
+        SubscribeLocalEvent<ShuttleComponent, PhysicsBodyStatusChangedEvent>(OnShuttleStatusChanged); // SCM
     }
 
-    // LuaM-start: adapted from Wolfgate #1185.
+    // SCM-start: adapted from Wolfgate #1185.
     private void OnShuttleStatusChanged(Entity<ShuttleComponent> ent, ref PhysicsBodyStatusChangedEvent args)
     {
         if (args.NewStatus != BodyStatus.InAir || !ent.Comp.Running || !_zLevels.WgIsPlanetFlight(ent))
@@ -64,7 +64,7 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
 
         _physics.SetAngularDamping(ent, args.PhysicsComponent, damping);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <inheritdoc/>
     public override void Update(float frameTime)
@@ -84,7 +84,7 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
                 continue;
 
             // Every layer of a bounded world turns hulls back at its edge, the ground and the gaps between layers too.
-            if (!_transitQuery.HasComp(map) && !_layerQuery.HasComp(map)) // LuaM: gaps are dragged too, below
+            if (!_transitQuery.HasComp(map) && !_layerQuery.HasComp(map)) // SCM: gaps are dragged too, below
                 continue;
 
             TurnBack(uid, body, xform);
@@ -92,12 +92,12 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
             if (!TryGetLimits(uid, xform, out var maxSpeed, out var damping))
                 continue;
 
-            // LuaM-start: no damping keeps the hull's own
+            // SCM-start: no damping keeps the hull's own
             if (damping > 0f)
                 Hold(uid, body, damping);
             else
                 Release(uid, body);
-            // LuaM-end
+            // SCM-end
             Clamp(uid, body, maxSpeed);
         }
 
@@ -136,7 +136,7 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
             return;
 
         // On the ground friction eats the push, so the margin is hard there too.
-        var grounded = _zLevels.WgIsGroundUnder(grid, map); // LuaM: a city roof too
+        var grounded = _zLevels.WgIsGroundUnder(grid, map); // SCM: a city roof too
         if (grounded || distance + reach > radius + WGPlanetBoundsSystem.HullMargin)
         {
             _bounds.ClampHull(grid);
@@ -163,7 +163,7 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
         if (xform.MapUid is not { } mapUid)
             return false;
 
-        // LuaM-start: a gap between a planet's layers flies like the air layer under it, or a hull between two levels
+        // SCM-start: a gap between a planet's layers flies like the air layer under it, or a hull between two levels
         // outran one at a level
         if (_transitQuery.TryComp(mapUid, out var transit))
         {
@@ -176,13 +176,13 @@ public sealed partial class WGPlanetDragSystem : EntitySystem
             damping = lowerLayer.LinearDamping;
             return true;
         }
-        // LuaM-end
+        // SCM-end
 
         if (!_layerQuery.TryComp(mapUid, out var layer))
             return false;
 
         // The ground layer is left to CE friction and skids.
-        if (_zLevels.WgIsGroundUnder(grid, mapUid)) // LuaM: a city roof too
+        if (_zLevels.WgIsGroundUnder(grid, mapUid)) // SCM: a city roof too
             return false;
 
         if (HasComp<WGDetachedTerrainComponent>(grid) || HasComp<ForceAnchorComponent>(grid))

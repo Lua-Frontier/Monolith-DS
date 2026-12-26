@@ -7,7 +7,7 @@ namespace Content.Client.UserInterface.Systems.Inventory.Controls;
 
 public sealed class InventoryDisplay : LayoutContainer
 {
-    // LuaM-start
+    // SCM-start
     private const int DefaultCellSize = 75;
     private const int DefaultButtonSpacing = 5;
     private const int DefaultMarginThickness = 10;
@@ -98,5 +98,5 @@ public sealed class InventoryDisplay : LayoutContainer
         _resizer.SetHeight = maxY * CellSize + ButtonSpacing * 2 + MarginThickness;
         _resizer.SetWidth = maxX * CellSize + ButtonSpacing * 2 + MarginThickness;
     }
-    // LuaM-end
+    // SCM-end
 }

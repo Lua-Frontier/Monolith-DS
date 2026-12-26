@@ -173,8 +173,8 @@ public sealed class BodyPrototypeSerializer : ITypeReader<BodyPrototype, Mapping
             slots.Add(slotId, slot);
         }
 
-        #pragma warning disable RA0039 // LuaM
+        #pragma warning disable RA0039 // SCM
         return new BodyPrototype(id, name, root, slots);
-        #pragma warning restore RA0039 // LuaM
+        #pragma warning restore RA0039 // SCM
     }
 }

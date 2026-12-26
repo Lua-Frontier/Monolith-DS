@@ -80,14 +80,14 @@
   - type: Speech
     speechVerb: SmallMob
   - type: NonSpreaderZombie
-  - type: Destructible # LuaM
+  - type: Destructible # SCM
     thresholds:
     - trigger:
         !type:DamageTypeTrigger
         damageType: Blunt
         damage: 400
       behaviors:
-      - !type:GibBehavior # LuaM
+      - !type:GibBehavior # SCM
         recursive: false
         gibContents: Skip
 

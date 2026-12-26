@@ -2,7 +2,7 @@
               xmlns:controls="using:Content.Client.UserInterface.Controls"
               Orientation="Vertical">
     <Control MinSize="0 5" />
-    <!-- LuaM-changes: added Access="Public" -->
+    <!-- SCM-changes: added Access="Public" -->
     <LineEdit Name="FilterLineEdit"
               Access="Public"
               MinSize="100 0"

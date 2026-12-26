@@ -89,12 +89,12 @@
   - type: TimedDespawn
     lifetime: 5
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     color: orange
     energy: 0.5
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 8
@@ -151,12 +151,12 @@
   - type: TimedDespawn
     lifetime: 12
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     color: orange
     energy: 0.5
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 50
@@ -187,7 +187,7 @@
     scanArc: 0
     launchSpeed: 90
     maxSpeed: 300
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 30
@@ -219,12 +219,12 @@
   - type: TimedDespawn
     lifetime: 16
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     color: orange
     energy: 0.5
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 130
@@ -267,12 +267,12 @@
   - type: TimedDespawn
     lifetime: 16
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     color: orange
     energy: 0.5
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 70
@@ -315,7 +315,7 @@
   - type: TimedDespawn
     lifetime: 14
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     color: orange
     energy: 0.5
@@ -324,7 +324,7 @@
     energyConsumption: 2700000
     disableDuration: 5
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 40
@@ -369,12 +369,12 @@
   - type: TimedDespawn
     lifetime: 36
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 5
     color: orange
     energy: 2
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 600
@@ -433,12 +433,12 @@
   - type: TimedDespawn
     lifetime: 13
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 5
     color: orange
     energy: 2
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: HardBombShipGun
     maxIntensity: 450

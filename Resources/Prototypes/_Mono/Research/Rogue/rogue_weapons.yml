@@ -2,39 +2,39 @@
   id: RogueMeleeWeapons
   name: research-technology-rogue-advanced-melee-weapon
   entityIcon: HeavyBallisticShield
-  discipline: RogueEquipment # LuaM RogueWeaponry > RogueEquipment
+  discipline: RogueEquipment # SCM RogueWeaponry > RogueEquipment
   tier: 3
-  cost: 30000 # LuaM: 25000 > 30000
+  cost: 30000 # SCM: 25000 > 30000
   recipeUnlocks:
   - HeavyBallisticShield
-  - TelescopicShieldPDVRecipe # LuaM: TelescopicShield > TelescopicShieldPDVRecipe
-  - EnergySwordPDVRecipe # LuaM: EnergySwordRogue > EnergySwordPDVRecipe
+  - TelescopicShieldPDVRecipe # SCM: TelescopicShield > TelescopicShieldPDVRecipe
+  - EnergySwordPDVRecipe # SCM: EnergySwordRogue > EnergySwordPDVRecipe
   - EnergyDaggerRogue
   technologyPrerequisites:
-  # - UniversalMaterialResearchT2 # Commented by LuaM
-  - RogueAdvancedGuns # LuaM
-  position: 3, 6 # LuaM: 12, 9 > 3, 6
+  # - UniversalMaterialResearchT2 # Commented by SCM
+  - RogueAdvancedGuns # SCM
+  position: 3, 6 # SCM: 12, 9 > 3, 6
 
 - type: technology
   id: HFSwordTech
   name: research-technology-rogue-hf-sword
   entityIcon: WeaponVT7
-  discipline: RogueEquipment # LuaM RogueWeaponry > RogueEquipment
+  discipline: RogueEquipment # SCM RogueWeaponry > RogueEquipment
   tier: 3
   cost: 45000
   recipeUnlocks:
   - HFSwordVT7
   technologyPrerequisites:
   - RogueMeleeWeapons
-  position: 2, 5 # LuaM: 12, 14 > 2, 5
+  position: 2, 5 # SCM: 12, 14 > 2, 5
 
 - type: technology
   id: RogueBasicGuns
   name: research-technology-rogue-basic-guns
   entityIcon: WeaponSubMachineGunC20r
-  discipline: RogueEquipment # LuaM RogueWeaponry > RogueEquipment
+  discipline: RogueEquipment # SCM RogueWeaponry > RogueEquipment
   tier: 1
-  cost: 25000 # LuaM: 15000 > 25000
+  cost: 25000 # SCM: 15000 > 25000
   recipeUnlocks:
   - WeaponSubMachineGunC20rRogue
   - WeaponRifleVympelRogue
@@ -42,15 +42,15 @@
   - WeaponShotgunSultanPulsar
   - PrintableDirtyBomb
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
-  - RogueBasicEquipment # LuaM
-  position: 5, 6 # LuaM: 12, 2 > 5, 6
+  # - UniversalMaterialResearchT1 # Commented by SCM
+  - RogueBasicEquipment # SCM
+  position: 5, 6 # SCM: 12, 2 > 5, 6
 
 - type: technology
   id: RogueAdvancedGuns
   name: research-technology-rogue-advanced-guns
   entityIcon: WeaponRifleM90
-  discipline: RogueEquipment # LuaM RogueWeaponry > RogueEquipment
+  discipline: RogueEquipment # SCM RogueWeaponry > RogueEquipment
   tier: 2
   cost: 55000
   recipeUnlocks:
@@ -59,62 +59,62 @@
   - WeaponShotgunBulldogRogue
   - WeaponLauncherPanzeroRogue
   technologyPrerequisites:
-  # - UniversalMaterialResearchT2 # Commented by LuaM
+  # - UniversalMaterialResearchT2 # Commented by SCM
   - RogueBasicGuns
-  position: 4, 5 # LuaM: 12, 8 > 4, 5
+  position: 4, 5 # SCM: 12, 8 > 4, 5
 
 - type: technology
   id: RogueHeavyWeapons
   name: research-technology-rogue-heavy-weapons
   entityIcon: WeaponLightMachineGunL6
-  discipline: RogueEquipment # LuaM RogueWeaponry > RogueEquipment
+  discipline: RogueEquipment # SCM RogueWeaponry > RogueEquipment
   tier: 3
   cost: 75000
   recipeUnlocks:
-  # - WeaponSniperHristovRogue # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+  # - WeaponSniperHristovRogue # SCM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
   - WeaponLightMachineGunL6Rogue
   - WeaponRifleBurnerRogue
-  - WeaponLMGPKMSPDV # LuaM
-  - WeaponLauncherChinaLakePDV # LuaM
-  # LuaM-start: grenades for the China Lake
+  - WeaponLMGPKMSPDV # SCM
+  - WeaponLauncherChinaLakePDV # SCM
+  # SCM-start: grenades for the China Lake
   - 40mmGrenadeFragmentationPDV
   - 40mmGrenadeBatonPDV
   - 40mmGrenadeThermobaric
   - 40mmGrenadeFlash
   - 40mmGrenadeEMP
-  # LuaM-end
+  # SCM-end
   - Magazine762x39mmBox
   - Magazine127x99mm
   - AmmoBox127x99mm
-  - AmmoBox127x99mmBig # LuaM
-  - Magazine127x99mmExplosive # LuaM
-  - AmmoBox127x99mmExplosive # LuaM
+  - AmmoBox127x99mmBig # SCM
+  - Magazine127x99mmExplosive # SCM
+  - AmmoBox127x99mmExplosive # SCM
   - AmmoBox145x114mm
   - AmmoBox145x114mmEMP
   - AmmoBox145x114mmBig
   - WeaponDEWBasilisk
   - Magazine10Phz # for basilisk
   - AmmoBox10Phz # for basilisk
-  # LuaM-start: big boxes of the ammo variants
+  # SCM-start: big boxes of the ammo variants
   - AmmoBox127x99mmBigExplosive
   - AmmoBox145x114mmBigEMP
-  # LuaM-end
+  # SCM-end
   technologyPrerequisites:
-  # - UniversalMaterialResearchT3 # Commented by LuaM
+  # - UniversalMaterialResearchT3 # Commented by SCM
   - RogueAdvancedGuns
-  - UniversalPlastitaniumCore # LuaM
-  position: 4, 4 # LuaM: 12, 13 > 4, 4
+  - UniversalPlastitaniumCore # SCM
+  position: 4, 4 # SCM: 12, 13 > 4, 4
 
 - type: technology
   id: RogueSubsonic
   name: research-technology-rogue-subsonic
   entityIcon: WeaponSubMachineGunMla73
-  discipline: RogueEquipment # LuaM RogueWeaponry > RogueEquipment
+  discipline: RogueEquipment # SCM RogueWeaponry > RogueEquipment
   tier: 2
   cost: 35000
   recipeUnlocks:
   - WeaponRifleWSPRRogue
-  - WeaponPistolHawk4PDV # LuaM
+  - WeaponPistolHawk4PDV # SCM
   - Magazine762x39mmSubsonic
   - AmmoBox762x39mmSubsonic
   - WeaponSubMachineGunMla73Rogue
@@ -122,9 +122,9 @@
   - AmmoBox635x40mmCaseless
   - MagazineAsmgtUniversal635x40mm
   - AmmoBox635x40mmCaselessBig
-  # LuaM-start: big boxes of the ammo variants
+  # SCM-start: big boxes of the ammo variants
   - AmmoBox762x39mmBigSubsonic
-  # LuaM-end
+  # SCM-end
   technologyPrerequisites:
   - RogueAdvancedGuns
-  position: 3, 4 # LuaM: 13, 8 > 3, 4
+  position: 3, 4 # SCM: 13, 8 > 3, 4

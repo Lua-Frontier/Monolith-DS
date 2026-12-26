@@ -15,7 +15,7 @@ public sealed partial class ShuttleMapControl
         var worldToScreen = mapTransform *
                             Matrix3x2.CreateScale(new Vector2(MinimapScale, -MinimapScale)) *
                             Matrix3x2.CreateTranslation(MidPointVector);
-//        NebulaRadarDraw.Draw(handle, EntManager, ViewingMap, worldToScreen, viewBox, 27f * UIScale); // Commented by LuaM
-        NebulaRadarDraw.Draw(handle, EntManager, ViewingMap, worldToScreen, viewBox, 27f * UIScale, FtlMode ? null : GetLocalPosition(_inputs.MouseScreenPosition)); // LuaM: harmless nebulae show their edge under the mouse
+//        NebulaRadarDraw.Draw(handle, EntManager, ViewingMap, worldToScreen, viewBox, 27f * UIScale); // Commented by SCM
+        NebulaRadarDraw.Draw(handle, EntManager, ViewingMap, worldToScreen, viewBox, 27f * UIScale, FtlMode ? null : GetLocalPosition(_inputs.MouseScreenPosition)); // SCM: harmless nebulae show their edge under the mouse
     }
 }

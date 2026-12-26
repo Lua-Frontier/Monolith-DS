@@ -11,7 +11,7 @@ namespace Content.Shared._WG.Planets;
 public static class WGPlanetView
 {
     /// <summary>Each planet layer below the observer is drawn this much smaller, as every z-level was before Monolith set the factor to 1.</summary>
-    public const float LayerShrink = 1f; // LuaM: no perspective, a city's storeys line up over each other (Wolfgate 0.85)
+    public const float LayerShrink = 1f; // SCM: no perspective, a city's storeys line up over each other (Wolfgate 0.85)
 
     /// <summary>The smallest a lower layer is drawn; past it the ground from orbit would fill the view with five screens of terrain.</summary>
     public const float MinLayerScale = 0.6f;
@@ -40,7 +40,7 @@ public static class WGPlanetView
         if (entMan.TryGetComponent(uid, out CEZTransitMapComponent? transit))
             uid = transit.LowerMap ?? transit.UpperMap ?? uid;
 
-        return entMan.HasComponent<WGPlanetLayerComponent>(uid) /* LuaM: WGMappingPerspectiveComponent */
+        return entMan.HasComponent<WGPlanetLayerComponent>(uid) /* SCM: WGMappingPerspectiveComponent */
             ? LayerShrink
             : CESharedZLevelsSystem.ZLevelViewShrink;
     }

@@ -1,4 +1,4 @@
-# LuaM: the smoke cloud (ExplosionEffectGrenadeSmoke, ExplosionSmoke) is removed, it covered too much
+# SCM: the smoke cloud (ExplosionEffectGrenadeSmoke, ExplosionSmoke) is removed, it covered too much
 - type: entity
   id: ExplosionEffectGrenade
   categories: [ HideSpawnMenu ]
@@ -62,7 +62,7 @@
   - type: TimedDespawn
     lifetime: 0.5
   - type: DeleteOnCollide
-  # LuaM: ParticleOnThrown > ParticleEmitter, shrapnel is thrown by the server and the client never gets the thrown event.
+  # SCM: ParticleOnThrown > ParticleEmitter, shrapnel is thrown by the server and the client never gets the thrown event.
   # The emitter follows the shrapnel and stops when it is deleted.
   - type: ParticleEmitter
     effect: ExplosionShrapnelTrail

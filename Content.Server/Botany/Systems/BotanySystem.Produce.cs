@@ -1,6 +1,6 @@
 using Content.Server.Botany.Components;
-using Content.Shared.Botany; // LuaM
-using Content.Shared.Chemistry.Components; // LuaM
+using Content.Shared.Botany; // SCM
+using Content.Shared.Chemistry.Components; // SCM
 using Content.Shared.EntityEffects;
 using Content.Shared.FixedPoint;
 
@@ -40,7 +40,7 @@ public sealed partial class BotanySystem
         }
     }
 
-    // LuaM-start: produce stacks
+    // SCM-start: produce stacks
     /// <summary>
     /// Makes a unit split off a produce stack the same as the stack: same seed, mutations, contents and name.
     /// </summary>
@@ -69,5 +69,5 @@ public sealed partial class BotanySystem
         _metaData.SetEntityName(target, meta.EntityName);
         _metaData.SetEntityDescription(target, meta.EntityDescription);
     }
-    // LuaM-end
+    // SCM-end
 }

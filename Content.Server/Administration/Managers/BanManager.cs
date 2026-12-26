@@ -12,7 +12,7 @@ using Content.Shared.Database;
 using Content.Shared.Players;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Roles;
-using Robust.Server.Console; // LuaM
+using Robust.Server.Console; // SCM
 using Robust.Server.Player;
 using Robust.Shared.Asynchronous;
 using Robust.Shared.Collections;
@@ -41,12 +41,12 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     [Dependency] private ITaskManager _taskManager = default!;
     [Dependency] private UserDbDataManager _userDbData = default!;
 
-    // LuaM-start
+    // SCM-start
     [Dependency] private IServerConsoleHost _console = default!;
     [Dependency] private IAdminManager _admins = default!;
     private readonly HashSet<NetUserId> _pendingRaidBans = new();
     internal const string RaidBanReason = "-П.0 Набег-Рейд. Обжалование в дискорде https://discord.gg/7xheNEwJT9";
-    // LuaM-end
+    // SCM-end
 
     private ISawmill _sawmill = default!;
 
@@ -59,7 +59,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
     public void Initialize()
     {
-        _console.RemoteCommandFilter = AllowRemoteCommand; // LuaM
+        _console.RemoteCommandFilter = AllowRemoteCommand; // SCM
         _netManager.RegisterNetMessage<MsgRoleBans>();
 
         _db.SubscribeToJsonNotification<BanNotificationData>(
@@ -147,7 +147,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
     }
 
     #region Server Bans
-    // LuaM-start
+    // SCM-start
     internal static bool IsExplainSpam(ReadOnlySpan<char> text)
     {
         const string token = "explain";
@@ -212,7 +212,7 @@ public sealed partial class BanManager : IBanManager, IPostInjectInit
 
     private async Task CreateServerBanAsync(NetUserId? target, string? targetUsername, NetUserId? banningAdmin, (IPAddress, int)? addressRange, ImmutableTypedHwid? hwid, uint? minutes, NoteSeverity severity, string reason)
     {
-        // LuaM-end
+        // SCM-end
         DateTimeOffset? expires = null;
         if (minutes > 0)
         {

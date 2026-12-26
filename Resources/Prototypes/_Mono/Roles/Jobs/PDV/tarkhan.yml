@@ -3,25 +3,25 @@
   name: job-name-pdv-tarkhan
   description: job-description-pdv-tarkhan
   playTimeTracker: JobPDVTarkhan
-  whitelisted: true # LuaM
+  whitelisted: true # SCM
   requirements:
-#  - !type:DepartmentTimeRequirement # Requires time in both factions # Commented by LuaM: whitelist only, no playtime
-#    department: Security # Commented by LuaM
-#    time: 14400 # 4 hours # mono # Commented by LuaM
-#  - !type:DepartmentTimeRequirement # Requires time in both factions # Commented by LuaM
-#    department: Antag # Commented by LuaM
-#    time: 108000 # 30 hours # mono # Commented by LuaM
-  # LuaM-start: no vox Tarkhans
+#  - !type:DepartmentTimeRequirement # Requires time in both factions # Commented by SCM: whitelist only, no playtime
+#    department: Security # Commented by SCM
+#    time: 14400 # 4 hours # mono # Commented by SCM
+#  - !type:DepartmentTimeRequirement # Requires time in both factions # Commented by SCM
+#    department: Antag # Commented by SCM
+#    time: 108000 # 30 hours # mono # Commented by SCM
+  # SCM-start: no vox Tarkhans
   - !type:SpeciesRequirement
     inverted: true
     species:
     - Vox
-  # LuaM-end
+  # SCM-end
   - !type:TraitsRequirement # The trait doesn't do anything if you're PDV anyways, but this is 1 step closer to letting it actually give you points
     inverted: true
     traits:
     - Heretic
-    - FederationWanted # LuaM
+    - FederationWanted # SCM
   startingGear: PDVTarkhanGear
   icon: JobIconPDVTarkhan
   supervisors: job-supervisors-nobody
@@ -38,7 +38,7 @@
   accessGroups:
   - GeneralAccess
   guides:
-  - ColossusNordfallRoles # LuaM: complete organization help
+  - ColossusNordfallRoles # SCM: complete organization help
   special:
   - !type:AddComponentSpecial
     components:
@@ -58,23 +58,23 @@
 - type: startingGear
   id: PDVTarkhanGear
   equipment:
-    jumpsuit: ClothingUniformJumpsuitTarkhan # LuaM: ClothingUniformJumpsuitNfsdTacCream > ClothingUniformJumpsuitTarkhan
+    jumpsuit: ClothingUniformJumpsuitTarkhan # SCM: ClothingUniformJumpsuitNfsdTacCream > ClothingUniformJumpsuitTarkhan
     back: ClothingBackpackPDVTarkhan
-    ears: ClothingHeadsetAltTarkhan # LuaM: ClothingHeadsetAltVanguardCommand > ClothingHeadsetAltTarkhan
-    gloves: ClothingHandsGlovesTarkhan # LuaM: ClothingHandsGlovesTacticalCombatBlack > ClothingHandsGlovesTarkhan
+    ears: ClothingHeadsetAltTarkhan # SCM: ClothingHeadsetAltVanguardCommand > ClothingHeadsetAltTarkhan
+    gloves: ClothingHandsGlovesTarkhan # SCM: ClothingHandsGlovesTacticalCombatBlack > ClothingHandsGlovesTarkhan
     outerClothing: ClothingOuterHardsuitTarkhan
-    suitstorage: JetpackTarkhanFilled # LuaM
-    shoes: ClothingShoesBootsMagTarkhan # LuaM: ClothingShoesBootsMagAshen > ClothingShoesBootsMagPDVAdvanced > ClothingShoesBootsMagTarkhan
-    mask: ClothingMaskGasTarkhan # LuaM
+    suitstorage: JetpackTarkhanFilled # SCM
+    shoes: ClothingShoesBootsMagTarkhan # SCM: ClothingShoesBootsMagAshen > ClothingShoesBootsMagPDVAdvanced > ClothingShoesBootsMagTarkhan
+    mask: ClothingMaskGasTarkhan # SCM
     id: PDVTarkhanPDA
     pocket1: CrowbarPocket
     pocket2: RadioHandheldNF
     belt: ClothingBeltWebbingsPDVTarkhan
     neck: ClothingNeckIFFOrange
-  storage: # LuaM: the same uplink as the PDV commander
+  storage: # SCM: the same uplink as the PDV commander
     back:
-    - BookNordfallSOP # LuaM: faction service handbook
+    - BookNordfallSOP # SCM: faction service handbook
     - BasePirateUplinkRadioPirateCaptain
-    - PDVHandheldOverwatchConsole # LuaM
+    - PDVHandheldOverwatchConsole # SCM
   inhand:
   - UndeterminedPDVTarkhanKit

@@ -6,7 +6,7 @@
   abstract: true
   components:
   - type: GridSpawner
-    avoidHazardNebulae: true # LuaM
+    avoidHazardNebulae: true # SCM
     addComponents:
     - type: IFF
       flags: AlwaysShowColor
@@ -35,7 +35,7 @@
   parent: MarkerBase
   categories: [Spawner]
   components:
-  - type: DroneDebris # LuaM
+  - type: DroneDebris # SCM
   - type: RandomSpawner
     prototypes:
     - SpawnDroneMote
@@ -47,7 +47,7 @@
   parent: MarkerBase
   categories: [Spawner]
   components:
-  - type: DroneDebris # LuaM
+  - type: DroneDebris # SCM
   - type: RandomSpawner
     prototypes:
     - SpawnDroneBasicSmall
@@ -60,7 +60,7 @@
   parent: MarkerBase
   categories: [Spawner]
   components:
-  - type: DroneDebris # LuaM
+  - type: DroneDebris # SCM
   - type: RandomSpawner
     prototypes:
     - SpawnDroneWasp
@@ -73,7 +73,7 @@
   parent: MarkerBase
   categories: [Spawner]
   components:
-  - type: DroneDebris # LuaM
+  - type: DroneDebris # SCM
   - type: EntityTableSpawner
     table: !type:NestedSelector
       tableId: DroneSpawnTableT2Middle
@@ -83,7 +83,7 @@
   parent: MarkerBase
   categories: [Spawner]
   components:
-  - type: DroneDebris # LuaM
+  - type: DroneDebris # SCM
   - type: EntityTableSpawner
     table: !type:NestedSelector
       tableId: DroneSpawnTableT2Far

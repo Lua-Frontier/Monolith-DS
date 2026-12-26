@@ -1,0 +1,29 @@
+- type: entity
+  id: SCMSpawnerVehicleSportsCar
+  parent: MarkerBase
+  name: random painted sports car spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+    - sprite: _SCM/Structures/Vehicles/SportsCars/coupe.rsi
+      state: icon
+  - type: VehicleParkingSpawner
+    vehicles: [ SCMVehicleSport, SCMVehicleCoupe ]
+    colors: [ "#EE3232", "#FF862E", "#EACA35", "#39B36C", "#21A4AE", "#3778E3", "#9E55DD", "#CB477D", "#464B55", "#939EAD" ]
+
+- type: entity
+  id: SCMSpawnerVehicleMedicalParking
+  parent: MarkerBase
+  name: ambulance parking spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: green
+  - type: VehicleParkingSpawner
+    vehicles: [ SCMVehicleHumveeMedical ]
+    count: 2
+    spaces:
+    - -3.5, 0
+    - -0.5, 0
+    - 2.25, 0

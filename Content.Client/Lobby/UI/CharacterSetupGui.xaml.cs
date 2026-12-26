@@ -44,12 +44,12 @@ namespace Content.Client.Lobby.UI
             };
             back.SetPatchMargin(StyleBox.Margin.All, 10);
 
-            // LuaM
+            // SCM
 
             _createNewCharacterButton = new Button
             {
                 Text = Loc.GetString("character-setup-gui-create-new-character-button"),
-                StyleClasses = { Content.Client.Stylesheets.LobbyHudStyles.Button }, // LuaM
+                StyleClasses = { Content.Client.Stylesheets.LobbyHudStyles.Button }, // SCM
             };
 
             _createNewCharacterButton.OnPressed += args =>
@@ -60,7 +60,7 @@ namespace Content.Client.Lobby.UI
             };
 
             CharEditor.AddChild(profileEditor);
-// LuaM-start
+// SCM-start
             CharacterHeader.Orphan();
             profileEditor.SetCharacterHeader(CharacterHeader);
             CharacterSelectButton.OnPressed += _ => CharactersPanel.Visible = !CharactersPanel.Visible;
@@ -70,9 +70,9 @@ namespace Content.Client.Lobby.UI
                 ReloadCharacterPickers();
                 CharactersPanel.Visible = true;
             };
-            Dock.PanelOverride = Content.Client._LuaM.UserInterface.Hud.StyleBoxHud.Frame(null, null, 4);
-            CloseIcon.IconColor = Content.Client._LuaM.UserInterface.Hud.HudPalette.Bad;
-// LuaM-end
+            Dock.PanelOverride = Content.Client._SCM.UserInterface.Hud.StyleBoxHud.Frame(null, null, 4);
+            CloseIcon.IconColor = Content.Client._SCM.UserInterface.Hud.HudPalette.Bad;
+// SCM-end
             RulesButton.OnPressed += _ => new RulesAndInfoWindow().Open();
 
             StatsButton.OnPressed += _ => new PlaytimeStatsWindow().OpenCentered();
@@ -111,19 +111,19 @@ namespace Content.Client.Lobby.UI
                     character,
                     slot == selectedSlot);
 
-                characterPickerButton.SetSlotCode(slot); // LuaM
+                characterPickerButton.SetSlotCode(slot); // SCM
                 Characters.AddChild(characterPickerButton);
 
                 characterPickerButton.OnPressed += args =>
                 {
-                    CharactersPanel.Visible = false; // LuaM
+                    CharactersPanel.Visible = false; // SCM
                     SelectCharacter?.Invoke(slot);
                 };
 
-// LuaM-start
+// SCM-start
                 if (slot == selectedSlot)
                     CharacterSelectButton.Text = $"A{slot + 1:00} · {character.Name}   ▼";
-// LuaM-end
+// SCM-end
 
                 characterPickerButton.OnDeletePressed += () =>
                 {
@@ -132,9 +132,9 @@ namespace Content.Client.Lobby.UI
             }
 
             _createNewCharacterButton.Disabled = numberOfFullSlots >= _preferencesManager.Settings.MaxCharacterSlots;
-            SlotsLabel.Text = Loc.GetString("character-setup-gui-slots", ("used", numberOfFullSlots), ("max", _preferencesManager.Settings.MaxCharacterSlots)); // LuaM
+            SlotsLabel.Text = Loc.GetString("character-setup-gui-slots", ("used", numberOfFullSlots), ("max", _preferencesManager.Settings.MaxCharacterSlots)); // SCM
             Characters.AddChild(_createNewCharacterButton);
-            NewCharacterButton.Disabled = _createNewCharacterButton.Disabled; // LuaM
+            NewCharacterButton.Disabled = _createNewCharacterButton.Disabled; // SCM
         }
     }
 }

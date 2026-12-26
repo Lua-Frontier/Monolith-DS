@@ -104,7 +104,7 @@ namespace Content.Server.Research.Systems
             var allServers = EntityQueryEnumerator<ResearchServerComponent>();
             var list = new List<string>();
 
-            while (allServers.MoveNext(out var uid, out var comp)) // LuaM: station-only > IsSameResearchNetwork
+            while (allServers.MoveNext(out var uid, out var comp)) // SCM: station-only > IsSameResearchNetwork
             {
                 if (IsSameResearchNetwork(gridUid, uid))
                     list.Add(comp.ServerName);
@@ -119,7 +119,7 @@ namespace Content.Server.Research.Systems
             var allServers = EntityQueryEnumerator<ResearchServerComponent>();
             var list = new List<int>();
 
-            while (allServers.MoveNext(out var uid, out var comp)) // LuaM: station-only > IsSameResearchNetwork
+            while (allServers.MoveNext(out var uid, out var comp)) // SCM: station-only > IsSameResearchNetwork
             {
                 if (IsSameResearchNetwork(gridUid, uid))
                     list.Add(comp.Id);
@@ -129,7 +129,7 @@ namespace Content.Server.Research.Systems
             return serverList;
         }
 
-        // LuaM-start
+        // SCM-start
         private bool IsSameResearchNetwork(EntityUid client, EntityUid server)
         {
             if (_station.GetOwningStation(client) is { } station)
@@ -137,7 +137,7 @@ namespace Content.Server.Research.Systems
 
             return Transform(client).GridUid is { } grid && Transform(server).GridUid == grid;
         }
-        // LuaM-end
+        // SCM-end
 
         public override void Update(float frameTime)
         {

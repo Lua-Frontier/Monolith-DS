@@ -16,9 +16,9 @@
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   enforcedPlayTime: true #Monolith
-  whitelisted: true # LuaM
+  whitelisted: true # SCM
   startingGear: SheriffGear
   alwaysUseSpawner: true
   icon: JobIconSheriff
@@ -29,19 +29,19 @@
   assignedCompany: TSF
   canBeAntag: false
   accessGroups:
-  - TsfCommandAccess # LuaM: AllAccessMono > TsfCommandAccess, no Colossus medical and mail #Mono Start
+  - TsfCommandAccess # SCM: AllAccessMono > TsfCommandAccess, no Colossus medical and mail #Mono Start
   access:
   - TsfmcEngineering
   - HeadOfSecurity
   - Bailiff
   - Sergeant
   - Armory #Mono End
-  # - Frontier # LuaM: the Colossus station access
-# LuaM-start:
+  # - Frontier # SCM: the Colossus station access
+# SCM-start:
   - Detective
-# LuaM-end.
+# SCM-end.
   guides:
-  - ColossusTSFRoles # LuaM: complete organization help
+  - ColossusTSFRoles # SCM: complete organization help
   special:
   - !type:AddComponentSpecial
     components:
@@ -76,5 +76,5 @@
     - RubberStampTSFColonel #Mono. Look, it had comments on the Bailiff/Captain file.
     - TSFHandheldOverwatchConsole
     - BookTSFSOP
-    - CQCManual # LuaM
-#    - WarDeclaratorTsf # LuaM: war is declared from the communications console
+    - CQCManual # SCM
+#    - WarDeclaratorTsf # SCM: war is declared from the communications console

@@ -131,15 +131,15 @@ public sealed partial class SprinterComponent : Component
     public float StaminaPenaltyOnShove = 25f;
 
     [ViewVariables]
-    public bool FallWarned; // LuaM
+    public bool FallWarned; // SCM
 
-    // LuaM-start
+    // SCM-start
     [ViewVariables]
     public float PendingStaminaDrain;
 
     [ViewVariables]
     public float PendingDrainTime;
-    // LuaM-end
+    // SCM-end
 }
 
 [Serializable, NetSerializable]

@@ -13,31 +13,31 @@
 - type: pointOfInterest
   id: TSFMCHalcyon
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
-  minimumDistance: 8000 # LuaM: 2500 > 8000
-  maximumDistance: 10000 # LuaM: 3500 > 10000
-  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraTsf > MonoChimeraTsfPdv
+  name: 'Флагман TSF-113 «Халкион»' # SCM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+  minimumDistance: 8000 # SCM: 2500 > 8000
+  maximumDistance: 10000 # SCM: 3500 > 10000
+  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # SCM: MonoChimeraTsf > MonoChimeraTsfPdv
   spawnGroup: Required
-  separationGroup: FactionBases # LuaM: never closer than 7.5 km to Helios and Camelot
-  separationDistance: 7500 # LuaM
-  gridPath: /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml # LuaM: /Maps/_Mono/POI/tsfmchalcyon.yml > /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml
+  separationGroup: FactionBases # SCM: never closer than 7.5 km to Helios and Camelot
+  separationDistance: 7500 # SCM
+  gridPath: /Maps/_SCM/POI/tsfmchalcyonSCM.yml # SCM: /Maps/_Mono/POI/tsfmchalcyon.yml > /Maps/_SCM/POI/tsfmchalcyonSCM.yml
   addComponents:
-  - type: WallStyle # LuaM: walls of the faction
+  - type: WallStyle # SCM: walls of the faction
     style: TSF
-  - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
+  - type: MapRadiusIndicator # SCM: faction zone on the shuttle map
     radius: 500
-    stationFaction: Tsf # LuaM
+    stationFaction: Tsf # SCM
     color: "#047abd"
     fillAlpha: 0.15
     outlineAlpha: 0.35
   - type: IFF
     color: "#047abd"
     readOnly: true
-  - type: Company # LuaM: faction outpost
+  - type: Company # SCM: faction outpost
     companyName: TSF
   - type: SolarPoweredGrid
     doNotCull: true
-  - type: NebulaWeatherExclusion # LuaM: no hazardous nebulae near the station
+  - type: NebulaWeatherExclusion # SCM: no hazardous nebulae near the station
   - type: WorldGenDistanceCarver
     distanceThresholds:
     # Dead zone
@@ -45,7 +45,7 @@
       prob: 0.0
     - maxDistance: 1500
       prob: 0.3
-    droneDistanceThresholds: # LuaM: only drones are kept 5 km away, the asteroid clusters nearby stay
+    droneDistanceThresholds: # SCM: only drones are kept 5 km away, the asteroid clusters nearby stay
     - maxDistance: 5000
       prob: 0.0
     - maxDistance: 6500
@@ -53,8 +53,8 @@
 
 - type: gameMap
   id: TSFMCHalcyon
-  mapName: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
-  mapPath: /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml # LuaM: /Maps/_Mono/POI/tsfmchalcyon.yml > /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml
+  mapName: 'Флагман TSF-113 «Халкион»' # SCM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+  mapPath: /Maps/_SCM/POI/tsfmchalcyonSCM.yml # SCM: /Maps/_Mono/POI/tsfmchalcyon.yml > /Maps/_SCM/POI/tsfmchalcyonSCM.yml
   minPlayers: 0
   randomRotation: false
   stations:
@@ -62,10 +62,10 @@
       stationProto: SecurityFrontierOutpost
       gridComponents:
       - type: VesselInfo
-        description: "Бывший флагман Транс-Солнечной Федерации, давно списанный с действительной службы. Был отправлен в сектор Колосс и развёрнут как мобильная база Корпуса морской пехоты ТСФ для 113-й бригады." # LuaM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
+        description: "Бывший флагман Транс-Солнечной Федерации, давно списанный с действительной службы. Был отправлен в сектор Колосс и развёрнут как мобильная база Корпуса морской пехоты ТСФ для 113-й бригады." # SCM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+          mapNameTemplate: 'Флагман TSF-113 «Халкион»' # SCM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
         - type: ExtraStationInformation
           icon:
             sprite: _NF/Structures/Decoration/banner.rsi
@@ -78,7 +78,7 @@
             #TsfCivilian: [ -1, -1 ]
             Sheriff: [ 1, 1 ]
             Bailiff: [1, 1 ]
-            # TsfMarsoc: [ 1, 1 ] # LuaM # Commented by LuaM: the MARSOC role is disabled
+            # TsfMarsoc: [ 1, 1 ] # SCM # Commented by SCM: the MARSOC role is disabled
             SeniorOfficer: [ 3, 3 ] # Mono
             Brigmedic: [ 2, 2 ] # Mono
             Deputy: [ -1, -1 ] # Mono
@@ -96,32 +96,32 @@
 - type: pointOfInterest
   id: TSFMCHalcyonHyperwar
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+  name: 'Флагман TSF-113 «Халкион»' # SCM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
   minimumDistance: 4500
   maximumDistance: 5500
   spawnGamePreset: [ MonoRogueTSFHyperwar ]
   spawnGroup: Required
   gridPath: /Maps/_Mono/POI/tsfmchalcyon_hw.yml
   addComponents:
-  - type: WallStyle # LuaM: walls of the faction
+  - type: WallStyle # SCM: walls of the faction
     style: TSF
-  - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
+  - type: MapRadiusIndicator # SCM: faction zone on the shuttle map
     radius: 500
-    stationFaction: Tsf # LuaM
+    stationFaction: Tsf # SCM
     color: "#047abd"
     fillAlpha: 0.15
     outlineAlpha: 0.35
   - type: IFF
     color: "#047abd"
     readOnly: true
-  - type: Company # LuaM: faction outpost
+  - type: Company # SCM: faction outpost
     companyName: TSF
   - type: SolarPoweredGrid
     doNotCull: true
 
 - type: gameMap
   id: TSFMCHalcyonHyperwar
-  mapName: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+  mapName: 'Флагман TSF-113 «Халкион»' # SCM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
   mapPath: /Maps/_Mono/POI/tsfmchalcyon_hw.yml
   minPlayers: 0
   randomRotation: false
@@ -130,13 +130,13 @@
       stationProto: SecurityFrontierOutpost
       gridComponents:
       - type: VesselInfo
-        description: "Бывший флагман Транс-Солнечной Федерации, давно списанный с действительной службы. Был отправлен в сектор Колосс и развёрнут как мобильная база Корпуса морской пехоты ТСФ для 113-й бригады." # LuaM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
+        description: "Бывший флагман Транс-Солнечной Федерации, давно списанный с действительной службы. Был отправлен в сектор Колосс и развёрнут как мобильная база Корпуса морской пехоты ТСФ для 113-й бригады." # SCM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
       - type: Tag
         tags:
         - TsfStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+          mapNameTemplate: 'Флагман TSF-113 «Халкион»' # SCM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
         - type: StationEventEligible
         - type: NpcFactionMember
           factions:
@@ -151,7 +151,7 @@
         - type: StationJobs
           availableJobs:
             Sheriff: [ 1, 1 ]
-            # TsfMarsoc: [ 3, 3 ] # Commented by LuaM: the MARSOC role is disabled
+            # TsfMarsoc: [ 3, 3 ] # Commented by SCM: the MARSOC role is disabled
             Bailiff: [ 3, 3 ]
             SeniorOfficer: [ 6, 6 ] # Mono
             Brigmedic: [ 4, 4 ] # Mono

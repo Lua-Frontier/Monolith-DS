@@ -1,0 +1,391 @@
+# Stack types of produce: identical produce lying around or stored together merges into one stack.
+
+- type: stack
+  id: SCMProduceCottonBol
+  spawn: CottonBol
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceDeathNettle
+  spawn: DeathNettle
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodAloe
+  spawn: FoodAloe
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodAmbrosiaDeus
+  spawn: FoodAmbrosiaDeus
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodAmbrosiaVulgaris
+  spawn: FoodAmbrosiaVulgaris
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodAnomalyBerry
+  spawn: FoodAnomalyBerry
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodApple
+  spawn: FoodApple
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodAvocado
+  spawn: FoodAvocado
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodBanana
+  spawn: FoodBanana
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodBerries
+  spawn: FoodBerries
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodBloodTomato
+  spawn: FoodBloodTomato
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodBluePumpkin
+  spawn: FoodBluePumpkin
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodBlueTomato
+  spawn: FoodBlueTomato
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodBungo
+  spawn: FoodBungo
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodCabbage
+  spawn: FoodCabbage
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodCarrot
+  spawn: FoodCarrot
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodCherry
+  spawn: FoodCherry
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodChiliPepper
+  spawn: FoodChiliPepper
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodChillyPepper
+  spawn: FoodChillyPepper
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodCocoaPod
+  spawn: FoodCocoaPod
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodCoffee
+  spawn: FoodCoffee
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodCorn
+  spawn: FoodCorn
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodCucumber
+  spawn: FoodCucumber
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodEggplant
+  spawn: FoodEggplant
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodEveryspice
+  spawn: FoodEveryspice
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodExtradimensionalOrange
+  spawn: FoodExtradimensionalOrange
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodFakeCapfruit
+  spawn: FoodFakeCapfruit
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodFireAloe
+  spawn: FoodFireAloe
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodFlyAmanita
+  spawn: FoodFlyAmanita
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodGalaxythistle
+  spawn: FoodGalaxythistle
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodGarlic
+  spawn: FoodGarlic
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodGatfruit
+  spawn: FoodGatfruit
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodGlasstle
+  spawn: FoodGlasstle
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodGoldenApple
+  spawn: FoodGoldenApple
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodGrape
+  spawn: FoodGrape
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodHolymelon
+  spawn: FoodHolymelon
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodHoneyComb
+  spawn: FoodHoneyComb
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodJuniper
+  spawn: FoodJuniper
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodKoibean
+  spawn: FoodKoibean
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodLaughinPeaPod
+  spawn: FoodLaughinPeaPod
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodLemon
+  spawn: FoodLemon
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodLemoon
+  spawn: FoodLemoon
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodLily
+  spawn: FoodLily
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodLime
+  spawn: FoodLime
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodLingzhi
+  spawn: FoodLingzhi
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodMimana
+  spawn: FoodMimana
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodMint
+  spawn: FoodMint
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodMonkanana
+  spawn: FoodMonkanana
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodMushroom
+  spawn: FoodMushroom
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodOnion
+  spawn: FoodOnion
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodOnionRed
+  spawn: FoodOnionRed
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodOrange
+  spawn: FoodOrange
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodPeaPod
+  spawn: FoodPeaPod
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodPear
+  spawn: FoodPear
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodPineapple
+  spawn: FoodPineapple
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodPoppy
+  spawn: FoodPoppy
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodPotato
+  spawn: FoodPotato
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodPumpkin
+  spawn: FoodPumpkin
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodRealCapfruit
+  spawn: FoodRealCapfruit
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodSoybeans
+  spawn: FoodSoybeans
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodSpacemansTrumpet
+  spawn: FoodSpacemansTrumpet
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodTomato
+  spawn: FoodTomato
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodWatermelon
+  spawn: FoodWatermelon
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceFoodWorldPeas
+  spawn: FoodWorldPeas
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceLeavesCannabis
+  spawn: LeavesCannabis
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceLeavesCannabisRainbow
+  spawn: LeavesCannabisRainbow
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceLeavesTea
+  spawn: LeavesTea
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceLeavesTobacco
+  spawn: LeavesTobacco
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceLog
+  spawn: Log
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceMeatwheatBushel
+  spawn: MeatwheatBushel
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceNettle
+  spawn: Nettle
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceOatBushel
+  spawn: OatBushel
+  maxCount: 100
+
+- type: stack
+  id: SCMProducePapercane
+  spawn: Papercane
+  maxCount: 100
+
+- type: stack
+  id: SCMProducePyrottonBol
+  spawn: PyrottonBol
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceRiceBushel
+  spawn: RiceBushel
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceSteelLog
+  spawn: SteelLog
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceSugarcane
+  spawn: Sugarcane
+  maxCount: 100
+
+- type: stack
+  id: SCMProduceWheatBushel
+  spawn: WheatBushel
+  maxCount: 100

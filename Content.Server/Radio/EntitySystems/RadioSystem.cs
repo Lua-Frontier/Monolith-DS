@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Radio; // LuaM
+using Content.Shared._SCM.Radio; // SCM
 using Content.Server._NF.Radio; // Frontier
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
@@ -22,8 +22,8 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Replays;
 using Robust.Shared.Utility;
-using Content.Server._LuaM.Hearing; // LuaM
-using Content.Server._LuaM.Planets; // LuaM
+using Content.Server._SCM.Hearing; // SCM
+using Content.Server._SCM.Planets; // SCM
 
 namespace Content.Server.Radio.EntitySystems;
 
@@ -39,9 +39,9 @@ public sealed partial class RadioSystem : EntitySystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private LanguageSystem _language = default!; // Einstein Engines - Language
-    [Dependency] private DeafSpeechSystem _deafSpeech = default!; // LuaM
-    [Dependency] private LuaMPlanetRadioSystem _planetRadio = default!; // LuaM
-    [Dependency] private SharedTransformSystem _transform = default!; // LuaM
+    [Dependency] private DeafSpeechSystem _deafSpeech = default!; // SCM
+    [Dependency] private SCMPlanetRadioSystem _planetRadio = default!; // SCM
+    [Dependency] private SharedTransformSystem _transform = default!; // SCM
 
     // set used to prevent radio feedback loops.
     private readonly HashSet<string> _messages = new();
@@ -72,7 +72,7 @@ public sealed partial class RadioSystem : EntitySystem
     /// </summary>
     public int GetFrequency(EntityUid source, RadioChannelPrototype channel)
     {
-        // LuaM: headsets tune their built-in radio channel on their own
+        // SCM: headsets tune their built-in radio channel on their own
         if (TryComp<HeadsetTunableRadioComponent>(source, out var tunable) && tunable.Channel == channel.ID)
             return tunable.Frequency;
 
@@ -93,7 +93,7 @@ public sealed partial class RadioSystem : EntitySystem
             if (!_language.CanUnderstand(listener, args.Language.ID))
                 msg = args.LanguageObfuscatedChatMsg;
 
-            // LuaM-start: deaf creatures hear no radio, a concussed one makes out only part of the words
+            // SCM-start: deaf creatures hear no radio, a concussed one makes out only part of the words
             if (_deafSpeech.IsDeaf(listener, out var partialSpeech))
             {
                 if (!partialSpeech || _deafSpeech.Garble(msg) is not { } garbled)
@@ -101,7 +101,7 @@ public sealed partial class RadioSystem : EntitySystem
 
                 msg = garbled;
             }
-            // LuaM-end
+            // SCM-end
 
             _netMan.ServerSendMessage(new MsgChatMessage { Message = msg }, actor.PlayerSession.Channel);
             // Einstein Engines - Languages end
@@ -238,7 +238,7 @@ public sealed partial class RadioSystem : EntitySystem
         var sourceMapId = Transform(radioSource).MapID;
         var hasActiveServer = HasActiveServer(sourceMapId, channel.ID);
         var sourceServerExempt = _exemptQuery.HasComp(radioSource);
-        var luamSourcePlanet = _planetRadio.GetPlanet(Transform(radioSource).MapUid); // LuaM: под небом планеты
+        var scmSourcePlanet = _planetRadio.GetPlanet(Transform(radioSource).MapUid); // SCM: под небом планеты
 
         var radioQuery = EntityQueryEnumerator<ActiveRadioComponent, TransformComponent>();
 
@@ -267,20 +267,20 @@ public sealed partial class RadioSystem : EntitySystem
                 var targetPos = transform.Coordinates;
 
                 // Check distance between sender and receiver
-                var inRange = sourcePos.TryDistance(EntityManager, targetPos, out var distance); // LuaM: inRange
-                // LuaM-start: слои одной планеты лежат друг над другом, ближний канал меряет между ними по горизонтали
-                if (!inRange && luamSourcePlanet != null && _planetRadio.GetPlanet(transform.MapUid) == luamSourcePlanet)
+                var inRange = sourcePos.TryDistance(EntityManager, targetPos, out var distance); // SCM: inRange
+                // SCM-start: слои одной планеты лежат друг над другом, ближний канал меряет между ними по горизонтали
+                if (!inRange && scmSourcePlanet != null && _planetRadio.GetPlanet(transform.MapUid) == scmSourcePlanet)
                 {
                     distance = (_transform.GetWorldPosition(radioSource) - _transform.GetWorldPosition(transform)).Length();
                     inRange = true;
                 }
-                // LuaM-end
-                if (!inRange || distance > channel.MaxRange.Value) // LuaM: inRange
+                // SCM-end
+                if (!inRange || distance > channel.MaxRange.Value) // SCM: inRange
                     continue;
             }
 
             // don't need telecom server for long range channels or handheld radios and intercoms
-            var needServer = !channel.LongRange && !sourceServerExempt && luamSourcePlanet == null; // LuaM: на планете серверов нет, ближний канал идёт без них
+            var needServer = !channel.LongRange && !sourceServerExempt && scmSourcePlanet == null; // SCM: на планете серверов нет, ближний канал идёт без них
             if (needServer && !hasActiveServer)
                 continue;
 
@@ -328,7 +328,7 @@ public sealed partial class RadioSystem : EntitySystem
             ("verb", _chat.PickSpeechVerb(speech, language)),
             ("channel", $"\\[{channel.LocalizedName}\\]"),
             ("name", name),
-            ("message", FormattedMessage.EscapeText(message)), // LuaM message > FormattedMessage.EscapeText(message)
+            ("message", FormattedMessage.EscapeText(message)), // SCM message > FormattedMessage.EscapeText(message)
             ("language", _chat.GetLanguageDisplay(language)));
     }
     // Einstein Engines - Language end

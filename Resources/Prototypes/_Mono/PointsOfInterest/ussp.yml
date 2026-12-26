@@ -11,27 +11,27 @@
 - type: pointOfInterest
   id: USSPCamelot
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Станция «Камелот»' # LuaM: 'Camelot Station' > 'Станция «Камелот»'
+  name: 'Станция «Камелот»' # SCM: 'Camelot Station' > 'Станция «Камелот»'
   minimumDistance: 10650
   maximumDistance: 12400
-  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueUSSP, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraTsf/MonoChimeraPdv > MonoChimeraTsfPdv
+  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueUSSP, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # SCM: MonoChimeraTsf/MonoChimeraPdv > MonoChimeraTsfPdv
   spawnGroup: Required
-  separationGroup: FactionBases # LuaM: never closer than 7.5 km to Helios and Halcyon
-  separationDistance: 7500 # LuaM
-  gridPath: /Maps/_LuaM/POI/camelotLuaM.yml # LuaM: /Maps/_Mono/POI/camelot.yml > /Maps/_LuaM/POI/camelotLuaM.yml
+  separationGroup: FactionBases # SCM: never closer than 7.5 km to Helios and Halcyon
+  separationDistance: 7500 # SCM
+  gridPath: /Maps/_SCM/POI/camelotSCM.yml # SCM: /Maps/_Mono/POI/camelot.yml > /Maps/_SCM/POI/camelotSCM.yml
   addComponents:
-  - type: WallStyle # LuaM: walls of the faction
+  - type: WallStyle # SCM: walls of the faction
     style: ViperGroup
-  - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
+  - type: MapRadiusIndicator # SCM: faction zone on the shuttle map
     radius: 500
-    stationFaction: Camelot # LuaM
+    stationFaction: Camelot # SCM
     color: "#B01340"
     outlineColor: "#8C191E"
     fillAlpha: 0.15
     outlineAlpha: 0.35
   - type: IFF
     color: "#ccaa55"
-  - type: NebulaWeatherExclusion # LuaM: no hazardous nebulae near the station
+  - type: NebulaWeatherExclusion # SCM: no hazardous nebulae near the station
   - type: WorldGenDistanceCarver
     distanceThresholds:
     # Dead zone
@@ -39,7 +39,7 @@
       prob: 0.0
     - maxDistance: 1500
       prob: 0.3
-    droneDistanceThresholds: # LuaM: only drones are kept 5 km away, the asteroid clusters nearby stay
+    droneDistanceThresholds: # SCM: only drones are kept 5 km away, the asteroid clusters nearby stay
     - maxDistance: 5000
       prob: 0.0
     - maxDistance: 6500
@@ -47,8 +47,8 @@
 
 - type: gameMap
   id: USSPCamelot
-  mapName: 'Станция «Камелот»' # LuaM: 'Freeport Camelot' > 'Станция «Камелот»'
-  mapPath: /Maps/_LuaM/POI/camelotLuaM.yml # LuaM: /Maps/_Mono/POI/camelot.yml > /Maps/_LuaM/POI/camelotLuaM.yml
+  mapName: 'Станция «Камелот»' # SCM: 'Freeport Camelot' > 'Станция «Камелот»'
+  mapPath: /Maps/_SCM/POI/camelotSCM.yml # SCM: /Maps/_Mono/POI/camelot.yml > /Maps/_SCM/POI/camelotSCM.yml
   minPlayers: 0
   stations:
     USSPCamelot:
@@ -57,10 +57,10 @@
         - type: VesselMusic
           ambientMusicPrototype: CamelotMusic
         - type: VesselInfo
-          description: "Ветхая станция, циклами собиравшаяся из того, что было под рукой. Стала опорной базой экспедиционного контингента СССП, отрезанного от Союза в секторе Колосс. Здесь же базируется ЧВК «Вайпер»." # LuaM: "A rickety old station that has been cobbled together over many many cycles..." > translated
+          description: "Ветхая станция, циклами собиравшаяся из того, что было под рукой. Стала опорной базой экспедиционного контингента СССП, отрезанного от Союза в секторе Колосс. Здесь же базируется ЧВК «Вайпер»." # SCM: "A rickety old station that has been cobbled together over many many cycles..." > translated
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Станция «Камелот»' # LuaM: 'Freeport Camelot' > 'Станция «Камелот»'
+          mapNameTemplate: 'Станция «Камелот»' # SCM: 'Freeport Camelot' > 'Станция «Камелот»'
         - type: ExtraStationInformation
           icon:
             sprite: _NF/Structures/Storage/Crates/secure_ammo.rsi
@@ -71,12 +71,12 @@
         - type: StationJobs
           availableJobs:
             USSPCommissar: [1, 1]
-            USSPSergeant: [3, 3] # LuaM: 4 > 3
-            USSPRifleman: [5, 5] # LuaM: -1 > 5
+            USSPSergeant: [3, 3] # SCM: 4 > 3
+            USSPRifleman: [5, 5] # SCM: -1 > 5
             VGCommander: [1, 1]
             VGLieutenant: [2, 2]
-            VGInfanteer: [5, 5] # LuaM: -1 > 5
-#            Contractor: [-1, -1] # Commented by LuaM
+            VGInfanteer: [5, 5] # SCM: -1 > 5
+#            Contractor: [-1, -1] # Commented by SCM
             #Pilot: [0, -1]
             #Mercenary: [0, -1]
           tags:

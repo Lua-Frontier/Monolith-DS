@@ -1,6 +1,6 @@
 using Content.Shared._Goobstation.Sandevistan;
 using Content.Shared.Actions;
-using Content.Shared.Damage; // LuaM
+using Content.Shared.Damage; // SCM
 using Robust.Shared.Audio;
 
 // Ideally speaking this should be on the heart itself... but this also works.
@@ -15,7 +15,7 @@ public sealed partial class SandevistanUserComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public ActiveSandevistanUserComponent? Active;
 
-    // LuaM start: the Sandevistan no longer shuts down by itself, it starts hurting the user instead
+    // SCM start: the Sandevistan no longer shuts down by itself, it starts hurting the user instead
     /// <summary>
     /// Time when the safe running time of the active Sandevistan ends.
     /// </summary>
@@ -76,7 +76,7 @@ public sealed partial class SandevistanUserComponent : Component
     [DataField]
     public TimeSpan OverloadInterval = TimeSpan.FromSeconds(1);
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// If set, dealt instead of <see cref="OverloadDamage"/> once the implant has been running
     /// for <see cref="HeavyOverloadAfter"/>.
@@ -101,8 +101,8 @@ public sealed partial class SandevistanUserComponent : Component
     /// </summary>
     [ViewVariables]
     public TimeSpan ActivatedAt;
-    // LuaM-end
-    // LuaM end
+    // SCM-end
+    // SCM end
 
     /// <summary>
     /// Time when the Sandevistan will finish recharging and become usable again.
@@ -115,7 +115,7 @@ public sealed partial class SandevistanUserComponent : Component
     /// Configured by the implant's YAML prototype.
     /// </summary>
     [DataField]
-    public TimeSpan SafeDuration = TimeSpan.FromSeconds(10); // LuaM: ActiveDuration 8 > SafeDuration 10
+    public TimeSpan SafeDuration = TimeSpan.FromSeconds(10); // SCM: ActiveDuration 8 > SafeDuration 10
 
     /// <summary>
     /// How long the Sandevistan must recharge after being disabled.
@@ -127,7 +127,7 @@ public sealed partial class SandevistanUserComponent : Component
     [DataField]
     public string ActionProto = "ActionToggleSandevistan";
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Whether guns are blocked while running. The Kerenzikov lets its user shoot.
     /// </summary>
@@ -146,7 +146,7 @@ public sealed partial class SandevistanUserComponent : Component
     /// </summary>
     [DataField]
     public float ProjectileDodgeChance;
-    // LuaM-end
+    // SCM-end
 
     [ViewVariables(VVAccess.ReadOnly)]
     public EntityUid? ActionUid;
@@ -155,7 +155,7 @@ public sealed partial class SandevistanUserComponent : Component
     public float MovementSpeedModifier = 2f;
 
     [DataField]
-    public float AttackSpeedModifier = 1.25f; // LuaM
+    public float AttackSpeedModifier = 1.25f; // SCM
 
     [DataField]
     public SoundSpecifier? StartSound = new SoundPathSpecifier("/Audio/_Goobstation/Misc/sande_start.ogg");

@@ -37,7 +37,7 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
     private readonly GuidebookSystem _guidebookSystem;
 
     public bool Interactive;
-    public bool PreviewPowered; // LuaM: explicit illustration state, applied only to the local preview.
+    public bool PreviewPowered; // SCM: explicit illustration state, applied only to the local preview.
 
     // The preview entity is only spawned while the embed is in the UI tree.
     private EntProtoId? _entityProto;
@@ -66,12 +66,12 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
         MouseFilter = MouseFilterMode.Stop;
     }
 
-    public GuideEntityEmbed(string proto, bool caption, bool interactive, bool compact = false) : this() // LuaM: optional icon-only layout
+    public GuideEntityEmbed(string proto, bool caption, bool interactive, bool compact = false) : this() // SCM: optional icon-only layout
     {
         Interactive = interactive;
         _entityProto = proto;
 
-        // LuaM-start: recipe icons must not reserve the gallery's 170x106 layout.
+        // SCM-start: recipe icons must not reserve the gallery's 170x106 layout.
         if (compact && !caption)
         {
             SetSize = new Vector2(32, 32);
@@ -80,20 +80,20 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
             View.SetSize = new Vector2(32, 32);
             Caption.Visible = false;
         }
-        // LuaM-end
+        // SCM-end
 
         if (caption)
-            Caption.SetMessage(FormattedMessage.FromUnformatted(_prototype.Index<EntityPrototype>(proto).Name)); // LuaM: preserve literal localized names
+            Caption.SetMessage(FormattedMessage.FromUnformatted(_prototype.Index<EntityPrototype>(proto).Name)); // SCM: preserve literal localized names
     }
 
-    // LuaM-start
+    // SCM-start
     public GuideEntityEmbed Compact()
     {
         SetWidth = float.NaN;
         View.SetSize = new Vector2(float.NaN, float.NaN);
         return this;
     }
-    // LuaM-end
+    // SCM-end
 
     protected override void EnteredTree()
     {
@@ -108,14 +108,14 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
         View.SetEntity(ent);
         if (_mapInitEntity)
             _entityManager.RunMapInit(ent, _entityManager.GetComponent<MetaDataComponent>(ent));
-        // LuaM-start: keep the complete layered sprite and show the requested operating state.
+        // SCM-start: keep the complete layered sprite and show the requested operating state.
         if (PreviewPowered)
         {
             var appearance = _entityManager.System<SharedAppearanceSystem>();
             appearance.SetData(ent, Content.Shared.Computer.ComputerVisuals.Powered, true);
             appearance.SetData(ent, Content.Shared.PowerCell.PowerCellSlotVisuals.Enabled, true);
         }
-        // LuaM-end
+        // SCM-end
     }
 
     protected override void ExitedTree()
@@ -207,7 +207,7 @@ public sealed partial class GuideEntityEmbed : BoxContainer, IDocumentTag
             caption = entityProto.Name;
 
         if (!string.IsNullOrEmpty(caption))
-            Caption.SetMessage(FormattedMessage.FromUnformatted(caption)); // LuaM: wrap the complete caption, without parsing item names as markup
+            Caption.SetMessage(FormattedMessage.FromUnformatted(caption)); // SCM: wrap the complete caption, without parsing item names as markup
         // else:
         //   caption text already defaults to null
 

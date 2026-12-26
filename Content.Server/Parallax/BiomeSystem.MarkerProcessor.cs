@@ -7,14 +7,14 @@ using Robust.Shared.Collections;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.Parallax;
 
 public sealed partial class BiomeSystem
 {
-    private readonly List<Vector2i> _markerToBuild = new(); // LuaM
-    private readonly List<EntityUid> _markerForcedDelete = new(); // LuaM
+    private readonly List<Vector2i> _markerToBuild = new(); // SCM
+    private readonly List<EntityUid> _markerForcedDelete = new(); // SCM
 
     private void InitializeMarkerProcessor()
     {
@@ -30,7 +30,7 @@ public sealed partial class BiomeSystem
         var markers = _markerChunks[component];
         var loadedMarkers = component.LoadedMarkers;
         var idx = 0;
-        _markerForcedDelete.Clear(); // LuaM
+        _markerForcedDelete.Clear(); // SCM
 
         foreach (var (layer, chunks) in markers)
         {
@@ -38,7 +38,7 @@ public sealed partial class BiomeSystem
             idx++;
             var localIdx = idx;
 
-            // LuaM-start
+            // SCM-start
             _markerToBuild.Clear();
             loadedMarkers.TryGetValue(layer, out var built);
 
@@ -50,11 +50,11 @@ public sealed partial class BiomeSystem
 
             if (_markerToBuild.Count == 0)
                 continue;
-            // LuaM-end
+            // SCM-end
 
-            Parallel.ForEach(_markerToBuild, new ParallelOptions() { MaxDegreeOfParallelism = _parallel.ParallelProcessCount }, chunk => // LuaM
+            Parallel.ForEach(_markerToBuild, new ParallelOptions() { MaxDegreeOfParallelism = _parallel.ParallelProcessCount }, chunk => // SCM
             {
-                // LuaM: unique, unbuilt chunks were selected before the parallel loop.
+                // SCM: unique, unbuilt chunks were selected before the parallel loop.
                 // Other workers may already be writing to loadedMarkers.
                 var forced = component.ForcedMarkerLayers.Contains(layer);
 
@@ -72,17 +72,17 @@ public sealed partial class BiomeSystem
                 count = Math.Min(count, layerProto.MaxCount);
 
                 GetMarkerNodes(gridUid, component, grid, layerProto, forced, bounds, count, rand,
-                    out var spawnSet, out var existing, collectMasks: false); // LuaM: only keys are used here
+                    out var spawnSet, out var existing, collectMasks: false); // SCM: only keys are used here
 
                 // Forcing markers to spawn so delete any that were found to be in the way.
                 if (forced && existing.Count > 0)
                 {
-                    // LuaM-start
+                    // SCM-start
                     lock (_markerForcedDelete)
                     {
                         _markerForcedDelete.AddRange(existing);
                     }
-                    // LuaM-end
+                    // SCM-end
                 }
 
                 foreach (var node in spawnSet.Keys)
@@ -131,14 +131,14 @@ public sealed partial class BiomeSystem
             });
         }
 
-        // LuaM-start
+        // SCM-start
         foreach (var ent in _markerForcedDelete)
         {
             Del(ent);
         }
 
         _markerForcedDelete.Clear();
-        // LuaM-end
+        // SCM-end
 
         component.ForcedMarkerLayers.Clear();
     }
@@ -159,14 +159,14 @@ public sealed partial class BiomeSystem
         out Dictionary<Vector2i, string?> spawnSet,
         out HashSet<EntityUid> existingEnts,
         bool emptyTiles = true,
-        bool collectMasks = true) // LuaM: dungeon generation also consumes the masks
+        bool collectMasks = true) // SCM: dungeon generation also consumes the masks
     {
         DebugTools.Assert(count > 0);
         var remainingTiles = _tilePool.Get();
-        // LuaM-start: only forced layers can replace existing entities.
+        // SCM-start: only forced layers can replace existing entities.
         Dictionary<Vector2i, EntityUid>? nodeEntities = null;
         Dictionary<Vector2i, string>? nodeMask = null;
-        // LuaM-end
+        // SCM-end
 
         // Okay so originally we picked a random tile and BFS outwards
         // the problem is if you somehow get a cooked frontier then it might drop entire veins
@@ -208,12 +208,12 @@ public sealed partial class BiomeSystem
 
                 DebugTools.Assert(layerProto.EntityMask.Count == 0 || !string.IsNullOrEmpty(proto));
                 remainingTiles.Add(node);
-                // LuaM-start
+                // SCM-start
                 if (existing is { } uid)
                     (nodeEntities ??= new()).Add(node, uid);
                 if (collectMasks && proto != null)
                     (nodeMask ??= new()).Add(node, proto);
-                // LuaM-end
+                // SCM-end
             }
         }
 
@@ -233,7 +233,7 @@ public sealed partial class BiomeSystem
             // While we have remaining tiles keep iterating
             while (groupSize > 0 && remainingTiles.Count > 0)
             {
-                var startNode = SeededRandom.PickAndTake(rand, remainingTiles); // LuaM
+                var startNode = SeededRandom.PickAndTake(rand, remainingTiles); // SCM
                 frontier.Clear();
                 frontier.Add(startNode);
 
@@ -261,12 +261,12 @@ public sealed partial class BiomeSystem
                     }
 
                     // Tile valid salad so add it.
-                    // LuaM-start
+                    // SCM-start
                     spawnSet.Add(node, nodeMask?.GetValueOrDefault(node));
                     groupSize--;
                     if (nodeEntities != null && nodeEntities.TryGetValue(node, out var existing))
                         existingEnts.Add(existing);
-                    // LuaM-end
+                    // SCM-end
                 }
             }
 
@@ -345,12 +345,12 @@ public sealed partial class BiomeSystem
             component.ModifiedTiles.Remove(chunk);
             _tilePool.Return(modified);
         }
-        // LuaM-start
+        // SCM-start
         else
         {
             component.ModifiedTiles[chunk] = modified;
         }
-        // LuaM-end
+        // SCM-end
 
         component.PendingMarkers.Remove(chunk);
     }

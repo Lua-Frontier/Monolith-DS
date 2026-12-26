@@ -20,17 +20,17 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
 
     private void OnAfterInteract(Entity<ShipRepairToolComponent> ent, ref AfterInteractEvent args)
     {
-//        if (!args.CanReach) // Commented by LuaM
+//        if (!args.CanReach) // Commented by SCM
 //            return;
         var ourXform = Transform(ent);
         var clickPos = args.ClickLocation;
-        var userXform = Transform(args.User); // LuaM
+        var userXform = Transform(args.User); // SCM
         var clickWorld = _transform.ToWorldPosition(clickPos);
-// LuaM-start:
+// SCM-start:
         var userWorld = _transform.ToWorldPosition(userXform.Coordinates);
         if ((clickWorld - userWorld).Length() > ent.Comp.MaxRepairDistance)
             return;
-// LuaM-end.
+// SCM-end.
         var grids = new List<Entity<MapGridComponent>>();
         _map.FindGridsIntersecting(ourXform.MapID, Box2.CenteredAround(clickWorld, new Vector2(1.5f, 1.5f)), ref grids, false, false);
         if (grids.Count == 0 && ourXform.GridUid == null)
@@ -95,11 +95,11 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
                 var cost = repairable.RepairCost;
 
                 // only consider it if it's close enough to the clicked location, ignoring reach/visibility
-//                 if ((spec.LocalPosition - clickPos.Position).Length() > ent.Comp.EntitySearchRadius) // Commented by LuaM
-// LuaM-start:
+//                 if ((spec.LocalPosition - clickPos.Position).Length() > ent.Comp.EntitySearchRadius) // Commented by SCM
+// SCM-start:
                 var entityWorldPos = _transform.ToWorldPosition(new EntityCoordinates(targetGrid, spec.LocalPosition));
                 if ((entityWorldPos - clickWorld).Length() > ent.Comp.EntitySearchRadius)
-// LuaM-end.
+// SCM-end.
                     continue;
 
                 var needsRepair = true;
@@ -248,7 +248,7 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
                     return;
 
                 if (!chunk.Entities.TryGetValue(id, out var spec))
-                    continue; // LuaM: return > continue, one missing entry should not stop the rest of the batch
+                    continue; // SCM: return > continue, one missing entry should not stop the rest of the batch
 
                 // this is technically copypaste code but it's different each time
                 var origUid = spec.OriginalEntity == null ? (EntityUid?)null : GetEntity(spec.OriginalEntity.Value);
@@ -258,7 +258,7 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
                     RaiseLocalEvent(origUid.Value, ref ev);
                     // abort if we can't repair now
                     if (!ev.Handled || !ev.Repairable)
-                        continue; // LuaM: return > continue, skip only this entity, the rest of the batch is paid for
+                        continue; // SCM: return > continue, skip only this entity, the rest of the batch is paid for
                 }
 
                 var protoId = repairData.EntityPalette[spec.ProtoIndex];

@@ -1,5 +1,5 @@
 - type: guideEntry
   id: Goblin
-  priority: 90 # LuaM: alphabetical species order
+  priority: 90 # SCM: alphabetical species order
   name: species-name-goblin
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Goblin.xml # LuaM: standardized species article
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Goblin.xml # SCM: standardized species article

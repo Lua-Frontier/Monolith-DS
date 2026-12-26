@@ -382,8 +382,8 @@ namespace Content.Server.PDA
             if (!TryComp(station, out WarLevelComponent? warComp))
                 return;
             pda.WarLevel = warComp.PostWar ? Loc.GetString("comp-pda-ui-station-war-level-post")
-                : warComp.White ? Loc.GetString("comp-pda-ui-station-war-level-white") // LuaM
-                : warComp.Pending ? Loc.GetString("comp-pda-ui-station-war-level-pending") // LuaM
+                : warComp.White ? Loc.GetString("comp-pda-ui-station-war-level-white") // SCM
+                : warComp.Pending ? Loc.GetString("comp-pda-ui-station-war-level-pending") // SCM
                 : Loc.GetString("comp-pda-ui-station-war-level-pre");
         }
 

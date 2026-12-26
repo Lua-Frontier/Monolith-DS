@@ -64,7 +64,7 @@
     # inHandsFillBaseName: -fill-
   - type: PhysicalComposition
     materialComposition:
-      Paper: 25 # LuaM: 50 > 25, half of the crafting cost
+      Paper: 25 # SCM: 50 > 25, half of the crafting cost
   - type: StaticPrice
     price: 1
 

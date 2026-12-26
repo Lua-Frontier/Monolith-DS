@@ -11,7 +11,7 @@
        !type:String
        pda
   - type: Sprite
-    scale: 0.5, 0.5 # LuaM
+    scale: 0.5, 0.5 # SCM
     sprite: _NF/Objects/Devices/pda.rsi # Frontier
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
@@ -48,7 +48,7 @@
         - IdCard
   - type: PdaVisuals
   - type: Item
-    inventoryScale: 2 # LuaM
+    inventoryScale: 2 # SCM
     size: Small
   - type: ContainerContainer
     containers:
@@ -82,8 +82,8 @@
     preinstalled:
       - CrewManifestCartridge
       - NotekeeperCartridge
-      - YupiCartridge # LuaM
-      - DeliveryCartridge # LuaM
+      - YupiCartridge # SCM
+      - DeliveryCartridge # SCM
       - NewsReaderCartridge
       - BountyContractsCartridge # Frontier
       - AstroNavCartridge # Frontier
@@ -139,7 +139,7 @@
   - type: CargoSellBlacklist # Frontier: Liltenhead moment
   - type: PirateBountyItem
     id: Pda
-#  - type: ToggleableGhostRole # Frontier: Literally only for the wipe verb and nothing else. # Commented by LuaM
+#  - type: ToggleableGhostRole # Frontier: Literally only for the wipe verb and nothing else. # Commented by SCM
 #    wipeVerbText: pda-wipe-device-verb-text # Frontier
 #    wipeVerbPopup: pda-wiped-device # Frontier
 #    mindRoles: [] # Frontier: no default value here
@@ -156,8 +156,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge # Frontier
     - AstroNavCartridge # Frontier
@@ -173,8 +173,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge # Frontier
     - AstroNavCartridge # Frontier
@@ -889,8 +889,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - WantedListCartridge
     - LogProbeCartridge
@@ -959,13 +959,13 @@
     preinstalled:
       - CrewManifestCartridge
       - NotekeeperCartridge
-      - YupiCartridge # LuaM
-      - DeliveryCartridge # LuaM
+      - YupiCartridge # SCM
+      - DeliveryCartridge # SCM
       - NewsReaderCartridge
       - MedTekCartridge
       - WantedListCartridge
       - LogProbeCartridge
-      - BountyContractsCartridge # LuaM
+      - BountyContractsCartridge # SCM
       - AstroNavCartridge
 
 - type: entity
@@ -993,8 +993,8 @@
     preinstalled:
       - CrewManifestCartridge
       - NotekeeperCartridge
-      - YupiCartridge # LuaM
-      - DeliveryCartridge # LuaM
+      - YupiCartridge # SCM
+      - DeliveryCartridge # SCM
       - NewsReaderCartridge
       - LogProbeCartridge
       - WantedListCartridge
@@ -1118,10 +1118,10 @@
     uiKey: enum.PdaUiKey.Key
     preinstalled:
       - NotekeeperCartridge
-      - YupiCartridge # LuaM
-      - DeliveryCartridge # LuaM
-      - NewsReaderCartridge # LuaM
-      - BountyContractsCartridge # LuaM
+      - YupiCartridge # SCM
+      - DeliveryCartridge # SCM
+      - NewsReaderCartridge # SCM
+      - BountyContractsCartridge # SCM
       - AstroNavCartridge # Frontier
 
 - type: entity
@@ -1149,8 +1149,8 @@
     preinstalled:
       - CrewManifestCartridge
       - NotekeeperCartridge
-      - YupiCartridge # LuaM
-      - DeliveryCartridge # LuaM
+      - YupiCartridge # SCM
+      - DeliveryCartridge # SCM
       - NewsReaderCartridge
       - MedTekCartridge
       - WantedListCartridge
@@ -1333,8 +1333,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - WantedListCartridge
     - LogProbeCartridge
@@ -1362,8 +1362,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - WantedListCartridge
     - MedTekCartridge
@@ -1492,8 +1492,8 @@
      enum.PdaVisuals.PdaType:
        !type:String
        pda-pirate
-  - type: PdaBorderColor # LuaM
-    borderColor: "#333333" # LuaM
+  - type: PdaBorderColor # SCM
+    borderColor: "#333333" # SCM
   - type: Icon
     state: pda-pirate
 
@@ -1518,8 +1518,8 @@
     uiKey: enum.PdaUiKey.Key
     preinstalled:
       - NotekeeperCartridge
-      - YupiCartridge # LuaM
-      - DeliveryCartridge # LuaM
+      - YupiCartridge # SCM
+      - DeliveryCartridge # SCM
       - MedTekCartridge
 
 - type: entity

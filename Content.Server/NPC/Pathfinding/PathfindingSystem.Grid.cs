@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
-using System.Runtime.InteropServices; // LuaM
-using System.Text; // LuaM
+using System.Runtime.InteropServices; // SCM
+using System.Text; // SCM
 using System.Threading;
 using System.Threading.Tasks;
 using Content.Shared.NPC;
@@ -10,8 +10,8 @@ using Robust.Shared.Collections;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
-using Robust.Shared.Physics.Components; // LuaM
-using Robust.Shared.Physics.Dynamics; // LuaM
+using Robust.Shared.Physics.Components; // SCM
+using Robust.Shared.Physics.Dynamics; // SCM
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
@@ -22,11 +22,11 @@ public sealed partial class PathfindingSystem
 {
     private static readonly TimeSpan UpdateCooldown = TimeSpan.FromSeconds(0.45);
 
-    // LuaM-start
+    // SCM-start
     private const int MaxChunksPerTick = 16;
     private static readonly TimeSpan GridBuildBudget = TimeSpan.FromMilliseconds(5);
     private static readonly TimeSpan SlowGridBuild = TimeSpan.FromMilliseconds(100);
-    // LuaM-end
+    // SCM-end
 
     // What relevant collision groups we track for pathfinding.
     // Stuff like chairs have collision but aren't relevant for mobs.
@@ -95,7 +95,7 @@ public sealed partial class PathfindingSystem
         var updateCount = 0;
 #endif
         _stopwatch.Restart();
-        var builtChunks = 0; // LuaM
+        var builtChunks = 0; // SCM
 
         // We defer chunk updates because rebuilding a navmesh is hella costly
         // Still run even when paused.
@@ -112,10 +112,10 @@ public sealed partial class PathfindingSystem
                 continue;
             }
 
-            // LuaM-start
+            // SCM-start
             if (builtChunks >= MaxChunksPerTick || _stopwatch.Elapsed >= GridBuildBudget)
                 break;
-            // LuaM-end
+            // SCM-end
 
             var dirtyPortals = comp.DirtyPortals;
             dirtyPortals.Clear();
@@ -127,25 +127,25 @@ public sealed partial class PathfindingSystem
             if (building.Count == 0)
                 continue;
 
-            var dirt = new GridPathfindingChunk[Math.Min(building.Count, MaxChunksPerTick - builtChunks)]; // LuaM
+            var dirt = new GridPathfindingChunk[Math.Min(building.Count, MaxChunksPerTick - builtChunks)]; // SCM
             var idx = 0;
 
             // foreach (var origin in comp.DirtyChunks)
             foreach (var origin in building)
             // WOLFGATE END
             {
-                // LuaM-start
+                // SCM-start
                 if (idx >= dirt.Length)
                     break;
-                // LuaM-end
+                // SCM-end
                 var chunk = GetChunk(origin, uid, pathfinding);
                 dirt[idx] = chunk;
                 idx++;
             }
 
-            builtChunks += dirt.Length; // LuaM
-            CollectionsMarshal.GetValueRefOrAddDefault(_navBuilt, uid, out _) += dirt.Length; // LuaM
-            var gridStart = _stopwatch.Elapsed; // LuaM
+            builtChunks += dirt.Length; // SCM
+            CollectionsMarshal.GetValueRefOrAddDefault(_navBuilt, uid, out _) += dirt.Length; // SCM
+            var gridStart = _stopwatch.Elapsed; // SCM
 
             // We force clear portals in a single-threaded context to be safe
             // as they may not be thread-safe to touch.
@@ -168,12 +168,12 @@ public sealed partial class PathfindingSystem
             // This is for map <> grid pathfinding
 
             // Without parallel this is roughly 3x slower on my desktop.
-            using (_prof.Group("Navmesh breadcrumbs")) // LuaM
+            using (_prof.Group("Navmesh breadcrumbs")) // SCM
             Parallel.For(0, dirt.Length, options, i =>
             {
                 BuildBreadcrumbs(dirt[i], (uid, mapGridComp));
             });
-            var breadcrumbsTime = _stopwatch.Elapsed - gridStart; // LuaM
+            var breadcrumbsTime = _stopwatch.Elapsed - gridStart; // SCM
 
             const int Division = 4;
 
@@ -200,7 +200,7 @@ public sealed partial class PathfindingSystem
                     if (index != it1)
                         return;
 
-                    ClearOldPolys(uid, chunk); // LuaM
+                    ClearOldPolys(uid, chunk); // SCM
                 });
             }
 
@@ -227,7 +227,7 @@ public sealed partial class PathfindingSystem
                 });
             }
 
-            var navmeshTime = _stopwatch.Elapsed - gridStart; // LuaM
+            var navmeshTime = _stopwatch.Elapsed - gridStart; // SCM
 
             // Handle portals at the end after having cleared their neighbors above.
             // We do this because there's no guarantee of where these are for chunks.
@@ -249,7 +249,7 @@ public sealed partial class PathfindingSystem
                 AddNeighbors(polyA, polyB);
             }
 
-            // LuaM-start
+            // SCM-start
             var gridTime = _stopwatch.Elapsed - gridStart;
             if (gridTime > SlowGridBuild)
             {
@@ -268,13 +268,13 @@ public sealed partial class PathfindingSystem
             {
                 comp.DirtyChunks.Remove(chunk.Origin);
             }
-            // LuaM-end
+            // SCM-end
         }
 
-        ReportNavBuilds(curTime); // LuaM
+        ReportNavBuilds(curTime); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     private static readonly TimeSpan NavReportPeriod = TimeSpan.FromMinutes(10);
     private readonly Dictionary<EntityUid, int> _navBuilt = new();
     private readonly List<KeyValuePair<EntityUid, int>> _navSorted = new();
@@ -311,7 +311,7 @@ public sealed partial class PathfindingSystem
         _navBuilt.Clear();
         _nextNavReport = curTime + NavReportPeriod;
     }
-    // LuaM-end
+    // SCM-end
 
     private bool IsBodyRelevant(FixturesComponent fixtures)
     {
@@ -363,11 +363,11 @@ public sealed partial class PathfindingSystem
         }
     }
 
-    [Dependency] private EntityQuery<PhysicsComponent> _moveBodyQuery = default!; // LuaM
+    [Dependency] private EntityQuery<PhysicsComponent> _moveBodyQuery = default!; // SCM
 
     private void OnMoveEvent(ref MoveEvent ev)
     {
-        // LuaM-start
+        // SCM-start
         if (_moveBodyQuery.TryGetComponent(ev.Sender, out var moveBody) &&
             (!moveBody.Hard ||
              ((moveBody.CollisionMask & PathfindingCollisionLayer) == 0x0 &&
@@ -375,7 +375,7 @@ public sealed partial class PathfindingSystem
         {
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (!_fixturesQuery.TryGetComponent(ev.Sender, out var fixtures) ||
             !IsBodyRelevant(fixtures) ||
@@ -454,7 +454,7 @@ public sealed partial class PathfindingSystem
         var chunks = comp.DirtyChunks;
 
         // This assumes you never have bounds equal to or larger than 2 * ChunkSize.
-        // LuaM-start
+        // SCM-start
         var left = (int) Math.Floor(aabb.Left / ChunkSize);
         var right = (int) Math.Floor(aabb.Right / ChunkSize);
         var bottom = (int) Math.Floor(aabb.Bottom / ChunkSize);
@@ -463,7 +463,7 @@ public sealed partial class PathfindingSystem
         chunks.Add(new Vector2i(right, top));
         chunks.Add(new Vector2i(right, bottom));
         chunks.Add(new Vector2i(left, top));
-        // LuaM-end
+        // SCM-end
     }
 
     private GridPathfindingChunk GetChunk(Vector2i origin, EntityUid uid, GridPathfindingComponent? component = null)
@@ -512,14 +512,14 @@ public sealed partial class PathfindingSystem
         // sw.Start();
         var points = chunk.Points;
         var gridOrigin = chunk.Origin * ChunkSize;
-        // LuaM-start: wizden#44340
+        // SCM-start: wizden#44340
         var tileEntities = new ValueList<Entity<FixturesComponent>>();
         var fixtureList = new ValueList<(EntityUid, TransformComponent, ValueList<Fixture>)>();
-        // LuaM-end
-        var available = new HashSet<EntityUid>(); // LuaM
+        // SCM-end
+        var available = new HashSet<EntityUid>(); // SCM
         var chunkPolys = chunk.BufferPolygons;
 
-        chunkPolys.Clear(); // LuaM
+        chunkPolys.Clear(); // SCM
 
         var tilePolys = new ValueList<Box2i>(SubStep);
 
@@ -539,10 +539,10 @@ public sealed partial class PathfindingSystem
                 // var isBorder = x < 0 || y < 0 || x == ChunkSize - 1 || y == ChunkSize - 1;
 
                 tileEntities.Clear();
-                // LuaM-start
+                // SCM-start
                 available.Clear();
                 _lookup.GetLocalEntitiesIntersecting(grid.Owner, tilePos, available, flags: LookupFlags.Dynamic | LookupFlags.Static, gridComp: grid.Comp);
-                // LuaM-end
+                // SCM-end
 
                 foreach (var ent in available)
                 {
@@ -561,10 +561,10 @@ public sealed partial class PathfindingSystem
                         continue;
                     }
 
-                    tileEntities.Add((ent, fixtures)); // LuaM
+                    tileEntities.Add((ent, fixtures)); // SCM
                 }
 
-                // LuaM-start: wizden#44340
+                // SCM-start: wizden#44340
                 fixtureList.Clear();
                 foreach (var ent in tileEntities)
                 {
@@ -580,7 +580,7 @@ public sealed partial class PathfindingSystem
 
                     fixtureList.Add((ent.Owner, entXform, entFixtures));
                 }
-                // LuaM-end
+                // SCM-end
 
                 for (var subX = 0; subX < SubStep; subX++)
                 {
@@ -595,14 +595,14 @@ public sealed partial class PathfindingSystem
                         var collisionLayer = 0x0;
                         var damage = 0f;
 
-                        foreach (var (ent, xform, fixtures) in fixtureList) // LuaM: wizden#44340
+                        foreach (var (ent, xform, fixtures) in fixtureList) // SCM: wizden#44340
                         {
                             var colliding = false;
 
-                            foreach (var fixture in fixtures) // LuaM: wizden#44340
+                            foreach (var fixture in fixtures) // SCM: wizden#44340
                             {
                                 // Don't need to re-do it.
-                                if ((collisionMask & fixture.CollisionMask) == fixture.CollisionMask && // LuaM: hard fixtures only, filtered above
+                                if ((collisionMask & fixture.CollisionMask) == fixture.CollisionMask && // SCM: hard fixtures only, filtered above
                                     (collisionLayer & fixture.CollisionLayer) == fixture.CollisionLayer)
                                 {
                                     continue;
@@ -617,10 +617,10 @@ public sealed partial class PathfindingSystem
                                         continue;
 
                                     intersects = true;
-                                    break; // LuaM
+                                    break; // SCM
                                 }
 
-                                if (!intersects) // LuaM
+                                if (!intersects) // SCM
                                 {
                                     continue;
                                 }
@@ -738,7 +738,7 @@ public sealed partial class PathfindingSystem
                     }
                 }
 
-                var tileIndex = GetIndex(x, y); // LuaM
+                var tileIndex = GetIndex(x, y); // SCM
                 var polyOffset = gridOrigin + new Vector2(x, y);
 
                 foreach (var poly in tilePolys)
@@ -747,7 +747,7 @@ public sealed partial class PathfindingSystem
                         (Vector2) (poly.TopRight + Vector2i.One) / SubStep + polyOffset);
                     var polyData = points[x * SubStep + poly.Left, y * SubStep + poly.Bottom].Data;
 
-                    chunkPolys.Add((tileIndex, box, polyData)); // LuaM
+                    chunkPolys.Add((tileIndex, box, polyData)); // SCM
                 }
             }
         }
@@ -784,10 +784,10 @@ public sealed partial class PathfindingSystem
         }
         // If any paths have a ref to it let them know that the class is no longer a valid node.
         poly.Data.Flags = PathfindingBreadcrumbFlag.Invalid;
-        // LuaM: avoid materializing a new neighbor set for an isolated poly.
+        // SCM: avoid materializing a new neighbor set for an isolated poly.
     }
 
-    // LuaM-start: this phase runs after the parallel geometry pass, before rebuilding edges.
+    // SCM-start: this phase runs after the parallel geometry pass, before rebuilding edges.
     private void ClearOldPolys(EntityUid grid, GridPathfindingChunk chunk)
     {
         var buffer = CollectionsMarshal.AsSpan(chunk.BufferPolygons);
@@ -821,11 +821,11 @@ public sealed partial class PathfindingSystem
                 existing.Add(new PathPoly(grid, chunk.Origin, poly.Tile, poly.Box, poly.Data));
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private void BuildNavmesh(GridPathfindingChunk chunk, Entity<GridPathfindingComponent> pathfinding)
     {
-        var chunkPolys = chunk.Polygons; // LuaM: timing is already collected by UpdateGrid
+        var chunkPolys = chunk.Polygons; // SCM: timing is already collected by UpdateGrid
         var component = pathfinding.Comp;
         component.Chunks.TryGetValue(chunk.Origin + new Vector2i(-1, 0), out var leftChunk);
         component.Chunks.TryGetValue(chunk.Origin + new Vector2i(0, -1), out var bottomChunk);
@@ -859,17 +859,17 @@ public sealed partial class PathfindingSystem
                         AddNeighbors(poly, neighbor);
                     }
 
-                    // LuaM: same-tile pairs were linked above. Internal pairs are bidirectional,
+                    // SCM: same-tile pairs were linked above. Internal pairs are bidirectional,
                     // but all four chunk borders must work when only this chunk is rebuilt.
                     for (var ix = -1; ix <= 1; ix++)
                     {
                         for (var iy = -1; iy <= 1; iy++)
                         {
-                            // LuaM-start
+                            // SCM-start
                             if ((ix == 0 && iy == 0) || (ix != 0 && iy != 0)
                                 || (ix == -1 && x != 0) || (iy == -1 && y != 0))
                                 continue;
-                            // LuaM-end
+                            // SCM-end
 
                             var neighborX = x + ix;
                             var neighborY = y + iy;

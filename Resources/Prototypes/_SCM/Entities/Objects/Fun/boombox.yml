@@ -1,0 +1,105 @@
+# SCM - This file is licensed under AGPLv3
+# Copyright (c) 2026 SCM Contributors
+# See AGPLv3.txt for details.
+
+- type: boomboxPlaylist
+  id: standard
+  useJukebox: true
+
+- type: entity
+  id: PortableBoombox
+  parent: BaseItem
+  name: boombox
+  description: A portable music player with a replaceable chip. It keeps playing in a backpack.
+  components:
+  - type: Boombox
+  - type: StaticPrice
+    price: 1000
+    vendPrice: 10000
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,2,2
+    sprite: _SCM/Objects/Fun/boombox.rsi
+  - type: Sprite
+    sprite: _SCM/Objects/Fun/boombox.rsi
+    layers:
+    - state: "off"
+      map: [body]
+    - state: chip
+      visible: false
+      map: [insert]
+    - state: chip-unlit
+      shader: unshaded
+      visible: false
+      map: [glow]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.BoomboxVisuals.Playing:
+        body:
+          "False": { state: "off" }
+          "True": { state: "on" }
+      enum.BoomboxVisuals.Chip:
+        insert:
+          empty: { visible: false }
+          standard: { state: chip, visible: true }
+          ussp: { state: chip-ussp, visible: true }
+          viper: { state: chip-viper, visible: true }
+          tsf: { state: chip-tsf, visible: true }
+          vanguard: { state: chip-vanguard, visible: true }
+          mmc: { state: chip-mmc, visible: true }
+          forgotten: { state: chip-forgotten, visible: true }
+      enum.BoomboxVisuals.Light:
+        glow:
+          empty: { visible: false }
+          standard: { state: chip-unlit, shader: unshaded, visible: true }
+          ussp: { state: chip-ussp-unlit, shader: unshaded, visible: true }
+          viper: { state: chip-viper-unlit, shader: unshaded, visible: true }
+          tsf: { state: chip-tsf-unlit, shader: unshaded, visible: true }
+          vanguard: { state: chip-vanguard-unlit, shader: unshaded, visible: true }
+          mmc: { state: chip-mmc-unlit, shader: unshaded, visible: true }
+          forgotten: { state: chip-forgotten-unlit, shader: unshaded, visible: true }
+  - type: ContainerContainer
+    containers:
+      music_chip: !type:ContainerSlot {}
+  - type: ItemSlots
+    slots:
+      music_chip:
+        name: scm-boombox-slot
+        startingItem: BoomboxMusicChipStandard
+        swap: true
+        whitelist:
+          components:
+          - BoomboxChip
+  - type: ActivatableUI
+    key: enum.BoomboxUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.BoomboxUiKey.Key:
+        type: BoomboxBoundUserInterface
+
+- type: entity
+  abstract: true
+  id: SCMVehicleRadio
+  components:
+  - type: VehicleRadio
+  - type: Boombox
+  - type: ContainerContainer
+    containers:
+      music_chip: !type:ContainerSlot {}
+  - type: ItemSlots
+    slots:
+      music_chip:
+        name: scm-boombox-slot
+        swap: true
+        ejectOnBreak: true
+        playSoundOnUser: true # SCM
+        whitelist:
+          components:
+          - BoomboxChip
+  - type: UserInterface
+    interfaces:
+      enum.BoomboxUiKey.Key:
+        type: BoomboxBoundUserInterface
+        interactionRange: 2

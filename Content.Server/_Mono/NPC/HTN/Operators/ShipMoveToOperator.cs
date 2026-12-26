@@ -137,7 +137,7 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
     [DataField]
     public bool RequireAnchored = true;
 
-    // LuaM-start
+    // SCM-start
     [DataField]
     public bool AnchorInRange;
 
@@ -149,7 +149,7 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
 
     [DataField]
     public bool StopAtNebulae;
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Whether to require us to be powered, if we have ApcPowerReceiver.
@@ -171,7 +171,7 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
 
     private const string MovementCancelToken = "ShipMovementCancelToken";
 
-    // LuaM: why the move ended, kept per blackboard since one operator instance serves every NPC with this task
+    // SCM: why the move ended, kept per blackboard since one operator instance serves every NPC with this task
     private const string StopReasonKey = "ShipMoveStopReason";
 
     // needed so it doesn't do it twice
@@ -203,7 +203,7 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
         base.Startup(blackboard);
 
         _raisedEvent = false;
-        blackboard.Remove<ShipMoveStopReason>(StopReasonKey); // LuaM
+        blackboard.Remove<ShipMoveStopReason>(StopReasonKey); // SCM
 
         // Need to remove the planning value for execution.
         blackboard.Remove<EntityCoordinates>(NPCBlackboard.OwnerCoordinates);
@@ -235,7 +235,7 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
         comp.Range = Range;
         comp.RangeTolerance = RangeTolerance;
         comp.TargetRotation = TargetRotation;
-        // LuaM-start
+        // SCM-start
         comp.AnchorInRange = AnchorInRange;
         comp.AvoidNebulae = AvoidNebulae;
         comp.StopAtNebulae = StopAtNebulae;
@@ -245,14 +245,14 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
         comp.NebulaDetourField = null;
         if (RotationTolerance is { } rotationTolerance)
             comp.RotationTolerance = rotationTolerance;
-        // LuaM-end
+        // SCM-end
     }
 
     public override HTNOperatorStatus Update(NPCBlackboard blackboard, float frameTime)
     {
         var owner = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
 
-        // LuaM-start: each failure records its reason, the console otherwise reported every stop as an arrival
+        // SCM-start: each failure records its reason, the console otherwise reported every stop as an arrival
         if (!_entManager.TryGetComponent<ShipSteererComponent>(owner, out var steerer)
             || !blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var target, _entManager)
             || !_entManager.TryGetComponent<TransformComponent>(owner, out var xform))
@@ -270,7 +270,7 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
         var comp = _steering.Steer(owner, target);
         if (comp == null)
             return Stop(blackboard, ShipMoveStopReason.Lost, HTNOperatorStatus.Failed);
-        // LuaM-end
+        // SCM-end
 
         Angle? targetAngle = blackboard.TryGetValue<Angle>(AngleKey, out var keyAngle, _entManager) ? keyAngle : null;
         comp.InRangeRotation = targetAngle;
@@ -282,11 +282,11 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
         }
 
         if (RequireSolo && _entManager.TryGetComponent<PilotedShuttleComponent>(xform.GridUid, out var piloted) && piloted.ActiveSources > 1)
-            return Stop(blackboard, ShipMoveStopReason.OtherPilot, HTNOperatorStatus.Finished); // LuaM
+            return Stop(blackboard, ShipMoveStopReason.OtherPilot, HTNOperatorStatus.Finished); // SCM
 
         return steerer.Status switch
         {
-            ShipSteeringStatus.InRange => Stop(blackboard, ShipMoveStopReason.Arrived, HTNOperatorStatus.Finished), // LuaM
+            ShipSteeringStatus.InRange => Stop(blackboard, ShipMoveStopReason.Arrived, HTNOperatorStatus.Finished), // SCM
             ShipSteeringStatus.Moving => HTNOperatorStatus.Continuing,
             _ => throw new ArgumentOutOfRangeException()
         };
@@ -312,23 +312,23 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
         if (!_raisedEvent)
         {
             _raisedEvent = true;
-            // LuaM-start: no recorded reason means the plan was cut from outside (NPC put to sleep, replanned)
+            // SCM-start: no recorded reason means the plan was cut from outside (NPC put to sleep, replanned)
             var reason = blackboard.TryGetValue<ShipMoveStopReason>(StopReasonKey, out var stored, _entManager)
                 ? stored
                 : ShipMoveStopReason.Interrupted;
             blackboard.Remove<ShipMoveStopReason>(StopReasonKey);
             _entManager.EventBus.RaiseLocalEvent(uid, new SteeringDoneEvent(reason), false);
-            // LuaM-end
+            // SCM-end
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private static HTNOperatorStatus Stop(NPCBlackboard blackboard, ShipMoveStopReason reason, HTNOperatorStatus status)
     {
         blackboard.SetValue(StopReasonKey, reason);
         return status;
     }
-    // LuaM-end
+    // SCM-end
 
     public override void PlanShutdown(NPCBlackboard blackboard)
     {
@@ -338,9 +338,9 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
     }
 }
 
-public record struct SteeringDoneEvent(ShipMoveStopReason Reason = ShipMoveStopReason.Arrived); // LuaM: Reason
+public record struct SteeringDoneEvent(ShipMoveStopReason Reason = ShipMoveStopReason.Arrived); // SCM: Reason
 
-// LuaM-start
+// SCM-start
 public enum ShipMoveStopReason : byte
 {
     Arrived,
@@ -350,4 +350,4 @@ public enum ShipMoveStopReason : byte
     NoPower,
     OtherPilot,
 }
-// LuaM-end
+// SCM-end

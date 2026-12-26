@@ -1,4 +1,4 @@
-using Content.Shared._CE.ZLevels.Core.Components; // LuaM
+using Content.Shared._CE.ZLevels.Core.Components; // SCM
 using Content.Shared._WG.LandingGuide;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Map.Components;
@@ -54,17 +54,17 @@ public sealed partial class CEZLevelsSystem
     /// <summary>Whether a hull with lift holds its height over this plane until its pilot holds descend: a planet's ground.</summary>
     private bool WgHoldsOverGround(EntityUid grid, EntityUid plane)
     {
-        return WgIsGroundUnder(grid, plane) && WgIsPlanetFlight(grid); // LuaM: WgIsGroundUnder, a city roof too
+        return WgIsGroundUnder(grid, plane) && WgIsPlanetFlight(grid); // SCM: WgIsGroundUnder, a city roof too
     }
 
-    // LuaM-start: use the landing check for both the planet surface and city roofs (Wolfgate #1100).
-    public bool LuaMHoversOverGround(EntityUid grid)
+    // SCM-start: use the landing check for both the planet surface and city roofs (Wolfgate #1100).
+    public bool SCMHoversOverGround(EntityUid grid)
     {
         return TryComp<CEZTransitMapComponent>(Transform(grid).MapUid, out var transit)
             && transit.LowerMap is { } lower
             && WgHoldsOverGround(grid, lower);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>Whether anything hard and anchored on the ground below stands under one of the hull's real tiles.</summary>
     public bool WgObstacleUnder(EntityUid hull, EntityUid ground)

@@ -4,11 +4,11 @@
   name: flippers
   description: A pair of rubber flippers that improves swimming ability when worn.
   components:
-  # LuaM-start
+  # SCM-start
   - type: WGSwimGear
     speed: 1.55
     effort: 0.65
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: Clothing/Shoes/Misc/flippers.rsi
   - type: Clothing
@@ -158,8 +158,8 @@
       cell_slot:
         name: power-cell-slot-component-slot-name-default
   - type: Tag
-    tags: # LuaM: [] > SafetyDepositBlacklist
-    - SafetyDepositBlacklist # LuaM: can not be kept in safety deposit boxes
+    tags: # SCM: [] > SafetyDepositBlacklist
+    - SafetyDepositBlacklist # SCM: can not be kept in safety deposit boxes
 
 - type: entity
   id: ActionToggleSpeedBoots

@@ -30,7 +30,7 @@ public partial class SharedBodySystem
 
     [Dependency] private RandomHelperSystem _randomHelper = default!; // Shitmed Change
 
-    // LuaM: invalidate in-flight damage lookups even when a nested callback changes the body.
+    // SCM: invalidate in-flight damage lookups even when a nested callback changes the body.
     private uint _partTreeRevision;
 
     private void InitializeParts()
@@ -75,7 +75,7 @@ public partial class SharedBodySystem
 
     private void OnBodyPartRemove(Entity<BodyPartComponent> ent, ref ComponentRemove args)
     {
-        _partTreeRevision++; // LuaM
+        _partTreeRevision++; // SCM
         if (ent.Comp.PartType == BodyPartType.Torso)
             _slots.RemoveItemSlot(ent, ent.Comp.ItemInsertionSlot);
     }
@@ -91,13 +91,13 @@ public partial class SharedBodySystem
         {
             EnablePart(partEnt);
             if (partEnt.Comp.Body is { Valid: true } bodyEnt)
-                RaiseLocalEvent(partEnt, new BodyPartComponentsModifyEvent(bodyEnt, true, EnableChanged: true)); // LuaM: EnableChanged
+                RaiseLocalEvent(partEnt, new BodyPartComponentsModifyEvent(bodyEnt, true, EnableChanged: true)); // SCM: EnableChanged
         }
         else
         {
             DisablePart(partEnt);
             if (partEnt.Comp.Body is { Valid: true } bodyEnt)
-                RaiseLocalEvent(partEnt, new BodyPartComponentsModifyEvent(bodyEnt, false, EnableChanged: true)); // LuaM: EnableChanged
+                RaiseLocalEvent(partEnt, new BodyPartComponentsModifyEvent(bodyEnt, false, EnableChanged: true)); // SCM: EnableChanged
         }
 
         Dirty(partEnt, partEnt.Comp);
@@ -121,7 +121,7 @@ public partial class SharedBodySystem
                 RaiseLocalEvent(partEnt.Comp.Body.Value, ref ev);
             }
 
-            AddLeg(partEnt, (partEnt.Comp.Body.Value, body)); // LuaM: legless crawling speed
+            AddLeg(partEnt, (partEnt.Comp.Body.Value, body)); // SCM: legless crawling speed
         }
 
         if (partEnt.Comp.PartType == BodyPartType.Hand)
@@ -165,7 +165,7 @@ public partial class SharedBodySystem
                 RaiseLocalEvent(partEnt.Comp.Body.Value, ref ev);
             }
 
-            RemoveLeg(partEnt, (partEnt.Comp.Body.Value, body)); // LuaM: legless crawling speed
+            RemoveLeg(partEnt, (partEnt.Comp.Body.Value, body)); // SCM: legless crawling speed
         }
 
         if (partEnt.Comp.PartType == BodyPartType.Hand)
@@ -339,7 +339,7 @@ public partial class SharedBodySystem
         Entity<BodyPartComponent> partEnt,
         string slotId)
     {
-        _partTreeRevision++; // LuaM
+        _partTreeRevision++; // SCM
         Dirty(partEnt, partEnt.Comp);
         partEnt.Comp.Body = bodyEnt;
 
@@ -357,7 +357,7 @@ public partial class SharedBodySystem
         Entity<BodyPartComponent> partEnt,
         string slotId)
     {
-        _partTreeRevision++; // LuaM
+        _partTreeRevision++; // SCM
         Resolve(bodyEnt, ref bodyEnt.Comp, logMissing: false);
         Dirty(partEnt, partEnt.Comp);
 
@@ -388,12 +388,12 @@ public partial class SharedBodySystem
             // Mono
             Standing.Stand(bodyEnt, force: !HasComp<LayingDownComponent>(bodyEnt));
         }
-        // LuaM-start: legless crawling speed depends on the arms
+        // SCM-start: legless crawling speed depends on the arms
         else if (legEnt.Comp.PartType == BodyPartType.Arm && bodyEnt.Comp.LegEntities.Count == 0)
         {
             UpdateMovementSpeed(bodyEnt);
         }
-        // LuaM-end
+        // SCM-end
     }
 
     private void RemoveLeg(Entity<BodyPartComponent> legEnt, Entity<BodyComponent?> bodyEnt)
@@ -409,12 +409,12 @@ public partial class SharedBodySystem
             if (bodyEnt.Comp.LegEntities.Count == 0 && bodyEnt.Comp.RequiredLegs > 0) // Mono
                 Standing.Down(bodyEnt); // Shitmed Change
         }
-        // LuaM-start: legless crawling speed depends on the arms
+        // SCM-start: legless crawling speed depends on the arms
         else if (legEnt.Comp.PartType == BodyPartType.Arm && bodyEnt.Comp.LegEntities.Count == 0)
         {
             UpdateMovementSpeed(bodyEnt);
         }
-        // LuaM-end
+        // SCM-end
     }
 
     private void PartRemoveDamage(Entity<BodyComponent?> bodyEnt, Entity<BodyPartComponent> partEnt)
@@ -601,7 +601,7 @@ public partial class SharedBodySystem
     public (EntityUid Entity, BodyPartComponent BodyPart)? GetRootPartOrNull(EntityUid bodyId, BodyComponent? body = null)
     {
         if (!Resolve(bodyId, ref body)
-            || body.RootContainer?.ContainedEntity is null) // LuaM
+            || body.RootContainer?.ContainedEntity is null) // SCM
         {
             return null;
         }
@@ -838,7 +838,7 @@ public partial class SharedBodySystem
         sprintSpeed /= body.RequiredLegs;
         acceleration /= body.RequiredLegs;
 
-        // LuaM-start: without legs the body crawls on its arms
+        // SCM-start: without legs the body crawls on its arms
         if (body.LegEntities.Count == 0)
         {
             var arms = 0;
@@ -852,7 +852,7 @@ public partial class SharedBodySystem
             sprintSpeed = walkSpeed;
             acceleration = arms > 0 ? MovementSpeedModifierComponent.DefaultAcceleration : 0f;
         }
-        // LuaM-end
+        // SCM-end
 
         Movement.ChangeBaseSpeed(bodyId, walkSpeed, sprintSpeed, acceleration, movement);
     }
@@ -1149,8 +1149,8 @@ public partial class SharedBodySystem
     {
         containerNames = partType switch
         {
-            BodyPartType.Hand => new() { "gloves", "watches", "finger" }, // LuaM
-            BodyPartType.Foot => new() { "shoes", "socks" }, // LuaM
+            BodyPartType.Hand => new() { "gloves", "watches", "finger" }, // SCM
+            BodyPartType.Foot => new() { "shoes", "socks" }, // SCM
             BodyPartType.Head => new() { "eyes", "ears", "head", "mask" },
             _ => new()
         };
@@ -1161,8 +1161,8 @@ public partial class SharedBodySystem
     {
         partType = slot switch
         {
-            "gloves" or "watches" or "finger" => BodyPartType.Hand, // LuaM
-            "shoes" or "socks" => BodyPartType.Foot, // LuaM
+            "gloves" or "watches" or "finger" => BodyPartType.Hand, // SCM
+            "shoes" or "socks" => BodyPartType.Foot, // SCM
             "eyes" or "ears" or "head" or "mask" => BodyPartType.Head,
             _ => null
         };

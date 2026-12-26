@@ -1,6 +1,6 @@
 @echo off
 setlocal
-rem LuaM-start
+rem SCM-start
 pushd "%~dp0" || (pause & exit /b 1)
 if not exist "Scripts\logs\" mkdir "Scripts\logs"
 set "log=Scripts\logs\Content.YAMLLinter.log"
@@ -18,4 +18,4 @@ if "%result%"=="0" (
 popd
 pause
 exit /b %result%
-rem LuaM-end
+rem SCM-end

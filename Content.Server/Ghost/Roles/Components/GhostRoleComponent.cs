@@ -1,10 +1,10 @@
-using Content.Server.EntityEffects.Effects; // LuaM
+using Content.Server.EntityEffects.Effects; // SCM
 using Content.Server.Ghost.Roles.Raffles;
 using Content.Server.Mind.Commands;
-using Content.Server.Puppet; // LuaM
-using Content.Server.StationEvents.Events; // LuaM
-using Content.Server.Zombies; // LuaM
-using Content.Shared._LuaM.Ghost; // LuaM
+using Content.Server.Puppet; // SCM
+using Content.Server.StationEvents.Events; // SCM
+using Content.Server.Zombies; // SCM
+using Content.Shared._SCM.Ghost; // SCM
 using Content.Shared.Ghost.Roles;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
@@ -44,7 +44,7 @@ public sealed partial class GhostRoleComponent : Component
 
     [ViewVariables(VVAccess.ReadWrite)]
     [Access(typeof(GhostRoleSystem), typeof(MakeSentient), typeof(MakeGhostRoleCommand), typeof(MakeRaffledGhostRoleCommand),
-        typeof(ToggleableGhostRoleSystem), typeof(VentriloquistPuppetSystem), typeof(RandomSentienceRule), typeof(ZombieSystem))] // LuaM
+        typeof(ToggleableGhostRoleSystem), typeof(VentriloquistPuppetSystem), typeof(RandomSentienceRule), typeof(ZombieSystem))] // SCM
     public string RoleName
     {
         get => Loc.GetString(_roleName);
@@ -57,7 +57,7 @@ public sealed partial class GhostRoleComponent : Component
 
     [ViewVariables(VVAccess.ReadWrite)]
     [Access(typeof(GhostRoleSystem), typeof(MakeSentient), typeof(MakeGhostRoleCommand), typeof(MakeRaffledGhostRoleCommand),
-        typeof(ToggleableGhostRoleSystem), typeof(VentriloquistPuppetSystem), typeof(RandomSentienceRule), typeof(ZombieSystem))] // LuaM
+        typeof(ToggleableGhostRoleSystem), typeof(VentriloquistPuppetSystem), typeof(RandomSentienceRule), typeof(ZombieSystem))] // SCM
     public string RoleDescription
     {
         get => Loc.GetString(_roleDescription);
@@ -70,7 +70,7 @@ public sealed partial class GhostRoleComponent : Component
 
     [ViewVariables(VVAccess.ReadWrite)]
     [Access(typeof(GhostRoleSystem), typeof(MakeSentient), typeof(MakeGhostRoleCommand), typeof(MakeRaffledGhostRoleCommand),
-        typeof(ToggleableGhostRoleSystem), typeof(ZombieSystem))] // LuaM
+        typeof(ToggleableGhostRoleSystem), typeof(ZombieSystem))] // SCM
     public string RoleRules
     {
         get => Loc.GetString(_roleRules);
@@ -110,14 +110,14 @@ public sealed partial class GhostRoleComponent : Component
     /// If set, ghost role is raffled, otherwise it is first-come-first-serve.
     /// </summary>
     [DataField("raffle")]
-    [Access(typeof(GhostRoleSystem), typeof(MakeRaffledGhostRoleCommand))] // LuaM
+    [Access(typeof(GhostRoleSystem), typeof(MakeRaffledGhostRoleCommand))] // SCM
     public GhostRoleRaffleConfig? RaffleConfig { get; set; }
 
     /// <summary>
     /// Job the entity will receive after adding the mind.
     /// </summary>
     [DataField("job")]
-    [Access(typeof(GhostRoleSystem), typeof(ToggleableGhostRoleSystem))] // LuaM
+    [Access(typeof(GhostRoleSystem), typeof(ToggleableGhostRoleSystem))] // SCM
     public ProtoId<JobPrototype>? JobProto = null;
 
     // Frontier: per-role ghost role whitelisting
@@ -129,12 +129,12 @@ public sealed partial class GhostRoleComponent : Component
     public ProtoId<GhostRolePrototype>? Prototype { get; set; }
     // End Frontier
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Секция в окне гостролей. Если не задана, определяется по должности, фракции, компонентам и mind-роли
     /// </summary>
     [DataField]
     public ProtoId<GhostCategoryPrototype>? Category;
-    // LuaM-end
+    // SCM-end
 }
 

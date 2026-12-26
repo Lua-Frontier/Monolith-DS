@@ -155,7 +155,7 @@ public sealed partial class GeneratorSystem : SharedGeneratorSystem
             component.Multiplier,
             availableMaterial);
 
-        if (toRemove != 0) // LuaM
+        if (toRemove != 0) // SCM
             _materialStorage.TryChangeMaterialAmount(uid, component.FuelMaterial, -toRemove);
     }
 

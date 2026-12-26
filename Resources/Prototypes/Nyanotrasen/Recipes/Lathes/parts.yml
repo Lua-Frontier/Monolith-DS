@@ -4,39 +4,39 @@
   result: QuadraticCapacitorStockPart
   completetime: 3
   materials:
-    # LuaM-start
+    # SCM-start
     Steel: 450
     Plastic: 450
     Plasma: 225
     Gold: 225
     UraniumFissile: 30
-    # LuaM-end
-    Bluespace: 125 # LuaM
+    # SCM-end
+    Bluespace: 125 # SCM
 
 - type: latheRecipe
   id: FemtoManipulatorStockPart
   result: FemtoManipulatorStockPart
   completetime: 3
   materials:
-    # LuaM-start
+    # SCM-start
     Steel: 450
     Plastic: 450
     Plasma: 225
     Gold: 225
     UraniumFissile: 30
-    # LuaM-end
-    Bluespace: 125 # LuaM
+    # SCM-end
+    Bluespace: 125 # SCM
 
 - type: latheRecipe
   id: BluespaceMatterBinStockPart
   result: BluespaceMatterBinStockPart
   completetime: 3
   materials:
-    # LuaM-start
+    # SCM-start
     Steel: 450
     Plastic: 450
     Plasma: 225
     Gold: 225
     UraniumFissile: 30
-    # LuaM-end
-    Bluespace: 125 # LuaM
+    # SCM-end
+    Bluespace: 125 # SCM

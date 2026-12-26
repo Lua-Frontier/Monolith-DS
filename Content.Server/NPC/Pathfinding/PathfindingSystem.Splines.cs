@@ -1,6 +1,6 @@
 using Robust.Shared.Collections;
 using Robust.Shared.Random;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.NPC.Pathfinding;
 
@@ -87,7 +87,7 @@ public sealed partial class PathfindingSystem
                 var perpLine = pointBPerp - pointAPerp;
                 var perpHalfway = perpLine.Length() / 2f;
 
-                var splinePoint = (pointAPerp + perpLine.Normalized() * SeededRandom.NextFloat(random, -args.MaxRatio, args.MaxRatio) * perpHalfway).Floored(); // LuaM
+                var splinePoint = (pointAPerp + perpLine.Normalized() * SeededRandom.NextFloat(random, -args.MaxRatio, args.MaxRatio) * perpHalfway).Floored(); // SCM
 
                 // We essentially take (A, B) and turn it into (A, C) & (C, B)
                 pairs[i] = (pointA, splinePoint);

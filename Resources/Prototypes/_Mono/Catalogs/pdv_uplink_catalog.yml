@@ -55,7 +55,7 @@
     Doubloon: 5
   categories:
   - UplinkPirateMedical
-  # - UplinkPdvMaterials # Commented by LuaM
+  # - UplinkPdvMaterials # Commented by SCM
   conditions:
   - !type:StoreWhitelistCondition
     whitelist:
@@ -282,7 +282,7 @@
     whitelist:
       tags:
       - PirateUplink
-  #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+  #- !type:BuyerJobCondition # SCM: open to every rank of the faction
   # whitelist:
   #   - PirateCaptain
 
@@ -305,7 +305,7 @@
   id: UplinkPirateSyndicateJetpack
   name: uplink-pirate-syndicate-jetpack-name
   description: uplink-pirate-syndicate-jetpack-desc
-  productEntity: JetpackPDVFilled # LuaM: JetpackBlackFilled > JetpackPDVFilled
+  productEntity: JetpackPDVFilled # SCM: JetpackBlackFilled > JetpackPDVFilled
   cost:
     Doubloon: 5
   categories:
@@ -521,8 +521,8 @@
   id: UplinkPirateJaws
   name: uplink-pirate-jaws-name
   description: uplink-pirate-jaws-desc
-  productEntity: JawsOfLifePDV # LuaM: SyndicateJawsOfLife > JawsOfLifePDV
-  icon: { sprite: _LuaM/Objects/Tools/jaws_of_life_pdv.rsi, state: jaws_pry } # LuaM: jaws_of_life.rsi > jaws_of_life_pdv.rsi
+  productEntity: JawsOfLifePDV # SCM: SyndicateJawsOfLife > JawsOfLifePDV
+  icon: { sprite: _SCM/Objects/Tools/jaws_of_life_pdv.rsi, state: jaws_pry } # SCM: jaws_of_life.rsi > jaws_of_life_pdv.rsi
   cost:
     Doubloon: 15
   categories:
@@ -565,7 +565,7 @@
       tags:
       - PirateUplink
 
-#- type: listing # Commented by LuaM
+#- type: listing # Commented by SCM
 #  id: UplinkPirateCash10000
 #  name: uplink-pirate-cash10000-name
 #  description: uplink-pirate-cash10000-desc
@@ -581,7 +581,7 @@
 #      tags:
 #      - PirateUplink
 
-#- type: listing # Commented by LuaM
+#- type: listing # Commented by SCM
 #  id: UplinkPirateCash100000
 #  name: uplink-pirate-cash100000-name
 #  description: uplink-pirate-cash100000-desc
@@ -633,9 +633,9 @@
   id: UplinkPirateSyndicateApplicator
   name: uplink-syndicate-applicator-name
   description: uplink-syndicate-applicator-desc
-  productEntity: NaniteApplicatorExperimental # LuaM NaniteApplicatorSyndicate > NaniteApplicatorExperimental
+  productEntity: NaniteApplicatorExperimental # SCM NaniteApplicatorSyndicate > NaniteApplicatorExperimental
   cost:
-    Doubloon: 15 # LuaM 35 > 15
+    Doubloon: 15 # SCM 35 > 15
   categories:
   - UplinkPirateUtility
   conditions:
@@ -908,7 +908,7 @@
   id: UplinkPirateEnergySword
   name: uplink-pirate-energy-sword-name
   description: uplink-pirate-energy-sword-desc
-  productEntity: EnergySwordPDV # LuaM: EnergySword > EnergySwordPDV
+  productEntity: EnergySwordPDV # SCM: EnergySword > EnergySwordPDV
   cost:
     Doubloon: 30
   categories:
@@ -924,7 +924,7 @@
   name: uplink-pirate-vt7-name
   description: uplink-pirate-vt7-desc
   productEntity: WeaponVT7
-  icon: { sprite: _LuaM/Objects/Weapons/Melee/murasama_pdv.rsi, state: icon } # LuaM: murasama.rsi > murasama_pdv.rsi
+  icon: { sprite: _SCM/Objects/Weapons/Melee/murasama_pdv.rsi, state: icon } # SCM: murasama.rsi > murasama_pdv.rsi
   cost:
      Doubloon: 60
   categories:
@@ -940,7 +940,7 @@
   name: uplink-pirate-c20-name
   description: uplink-pirate-c20-desc
   productEntity: ClothingBackpackDuffelPDVFilledSMG
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/SMGs/c20r_pdv.rsi, state: icon } # LuaM: c20r.rsi > c20r_pdv.rsi
+  icon: { sprite: _SCM/Objects/Weapons/Guns/SMGs/c20r_pdv.rsi, state: icon } # SCM: c20r.rsi > c20r_pdv.rsi
   cost:
     Doubloon: 20
   categories:
@@ -956,7 +956,7 @@
   name: uplink-pirate-atreides-name
   description: uplink-pirate-atreides-desc
   productEntity: ClothingBackpackDuffelPDVFilledAtreides
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/SMGs/atreides_pdv.rsi, state: icon } # LuaM: atreides.rsi > atreides_pdv.rsi
+  icon: { sprite: _SCM/Objects/Weapons/Guns/SMGs/atreides_pdv.rsi, state: icon } # SCM: atreides.rsi > atreides_pdv.rsi
   cost:
     Doubloon: 100
   categories:
@@ -972,7 +972,7 @@
   name: uplink-pirate-bulldog-name
   description: uplink-pirate-bulldog-desc
   productEntity: ClothingBackpackDuffelPDVFilledShotgun
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/Shotguns/bulldog_pdv.rsi, state: icon } # LuaM: bulldog.rsi > bulldog_pdv.rsi
+  icon: { sprite: _SCM/Objects/Weapons/Guns/Shotguns/bulldog_pdv.rsi, state: icon } # SCM: bulldog.rsi > bulldog_pdv.rsi
   cost:
     Doubloon: 75
   categories:
@@ -988,7 +988,7 @@
   name: uplink-pirate-python-name
   description: uplink-pirate-python-desc
   productEntity: WeaponRevolverPython
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/Revolvers/python_pdv.rsi, state: icon } # LuaM: python.rsi > python_pdv.rsi
+  icon: { sprite: _SCM/Objects/Weapons/Guns/Revolvers/python_pdv.rsi, state: icon } # SCM: python.rsi > python_pdv.rsi
   cost:
     Doubloon: 20
   categories:
@@ -1051,7 +1051,7 @@
   name: uplink-pirate-burner-name
   description: uplink-pirate-burner-desc
   productEntity: ClothingBackpackDuffelPDVBurner
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/Rifles/burner_pdv.rsi, state: icon } # LuaM: burner.rsi > burner_pdv.rsi
+  icon: { sprite: _SCM/Objects/Weapons/Guns/Rifles/burner_pdv.rsi, state: icon } # SCM: burner.rsi > burner_pdv.rsi
   cost:
     Doubloon: 125
   categories:
@@ -1083,7 +1083,7 @@
   name: uplink-pirate-wspr-name
   description: uplink-pirate-wspr-desc
   productEntity: ClothingBackpackDuffelPDVFilledWSPR
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_pdv.rsi, state: icon } # LuaM: wspr.rsi > wspr_pdv.rsi
+  icon: { sprite: _SCM/Objects/Weapons/Guns/Rifles/wspr_pdv.rsi, state: icon } # SCM: wspr.rsi > wspr_pdv.rsi
   cost:
     Doubloon: 75
   categories:
@@ -1130,7 +1130,7 @@
   name: uplink-pirate-grenade-launcher-bundle-name
   description: uplink-pirate-grenade-launcher-bundle-desc
   productEntity: ClothingBackpackDuffelPDVFilledGrenadeLauncher
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/Launchers/china_lake_pdv.rsi, state: icon } # LuaM: china_lake.rsi > china_lake_pdv.rsi
+  icon: { sprite: _SCM/Objects/Weapons/Guns/Launchers/china_lake_pdv.rsi, state: icon } # SCM: china_lake.rsi > china_lake_pdv.rsi
   cost:
     Doubloon: 150 # Mono #25 Mono Edit
   categories:
@@ -1145,7 +1145,7 @@
   id: UplinkPirateL6SawBundle
   name: uplink-l6-saw-bundle-name
   description: uplink-l6-saw-bundle-desc
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/LMGs/l6_pdv.rsi, state: icon } # LuaM: l6.rsi > l6_pdv.rsi
+  icon: { sprite: _SCM/Objects/Weapons/Guns/LMGs/l6_pdv.rsi, state: icon } # SCM: l6.rsi > l6_pdv.rsi
   productEntity: ClothingBackpackDuffelPDVFilledLMG
   cost:
     Doubloon: 100
@@ -1172,7 +1172,7 @@
     whitelist:
       tags:
       - PirateUplink
-  #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+  #- !type:BuyerJobCondition # SCM: open to every rank of the faction
   # whitelist:
   #   - PDVDenasvar
   #   - PirateFirstMate
@@ -1185,7 +1185,7 @@
   name: uplink-pirate-combat-hardsuit-name
   description: uplink-pirate-combat-hardsuit-desc
   productEntity: ClothingOuterHardsuitPirateScaf
-  icon: { sprite: _LuaM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi, state: icon } # LuaM: _Mono > _LuaM
+  icon: { sprite: _SCM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi, state: icon } # SCM: _Mono > _SCM
   cost:
     Doubloon: 15
   categories:
@@ -1231,8 +1231,8 @@
   id: UplinkPirateSyndieMask
   name: uplink-pirate-syndie-mask-name
   description: uplink-pirate-syndie-mask-desc
-  productEntity: ClothingMaskGasPDV # LuaM: ClothingMaskGasSyndicate > ClothingMaskGasPDV
-  icon: { sprite: _LuaM/Clothing/Mask/gaspdv.rsi, state: icon } # LuaM: gassyndicate.rsi > gaspdv.rsi
+  productEntity: ClothingMaskGasPDV # SCM: ClothingMaskGasSyndicate > ClothingMaskGasPDV
+  icon: { sprite: _SCM/Clothing/Mask/gaspdv.rsi, state: icon } # SCM: gassyndicate.rsi > gaspdv.rsi
   cost:
     Doubloon: 15
   categories:
@@ -1482,14 +1482,14 @@
   description: uplink-pdv-t0-voucher-desc
   productEntity: ShipVoucherPdvT0
   cost:
-    Doubloon: 15 # LuaM: 25 > 15
+    Doubloon: 15 # SCM: 25 > 15
   categories:
   - UplinkPdvVouchers
   conditions:
   - !type:StoreWhitelistCondition
     whitelist:
       tags:
-      - PirateUplink # LuaM FactionStaticUplinkPdv > PirateUplink
+      - PirateUplink # SCM FactionStaticUplinkPdv > PirateUplink
 
 - type: listing
   id: UplinkPDVT1Voucher
@@ -1497,14 +1497,14 @@
   description: uplink-pdv-t1-voucher-desc
   productEntity: ShipVoucherPdvT1
   cost:
-    Doubloon: 36 # +10 tax from mat cost since no research cost # LuaM: 60 > 36
+    Doubloon: 36 # +10 tax from mat cost since no research cost # SCM: 60 > 36
   categories:
   - UplinkPdvVouchers
   conditions:
   - !type:StoreWhitelistCondition
     whitelist:
       tags:
-      - PirateUplink # LuaM FactionStaticUplinkPdv > PirateUplink
+      - PirateUplink # SCM FactionStaticUplinkPdv > PirateUplink
 
 - type: listing
   id: UplinkPDVT2Voucher
@@ -1512,16 +1512,16 @@
   description: uplink-pdv-t2-voucher-desc
   productEntity: ShipVoucherPdvT2
   cost:
-    Doubloon: 105 # +25 tax from mat cost since no research cost # LuaM: 175 > 105
+    Doubloon: 105 # +25 tax from mat cost since no research cost # SCM: 175 > 105
   categories:
   - UplinkPdvVouchers
   conditions:
   - !type:StoreWhitelistCondition
     whitelist:
       tags:
-      - PirateUplink # LuaM FactionStaticUplinkPdv > PirateUplink
+      - PirateUplink # SCM FactionStaticUplinkPdv > PirateUplink
 
-#- type: listing # Commented by LuaM
+#- type: listing # Commented by SCM
 #  id: UplinkSecurityT1VoucherScorpion
 #  name:  uplink-pdv-t1-scorpion-voucher-name
 #  description: uplink-pdv-t1-scorpion-voucher-desc
@@ -1534,21 +1534,21 @@
 #  - !type:StoreWhitelistCondition
 #    whitelist:
 #      tags:
-#      - PirateUplink # LuaM FactionStaticUplinkPdv > PirateUplink
+#      - PirateUplink # SCM FactionStaticUplinkPdv > PirateUplink
 - type: listing
   id: UplinkPDVT3Voucher
   name:  uplink-pdv-t3-voucher-name
   description: uplink-pdv-t3-voucher-desc
   productEntity: ShipVoucherPdvT3
   cost:
-    Doubloon: 390 # +50 tax from mat cost since no research cost # LuaM: 650 > 390
+    Doubloon: 390 # +50 tax from mat cost since no research cost # SCM: 650 > 390
   categories:
   - UplinkPdvVouchers
   conditions:
   - !type:StoreWhitelistCondition
     whitelist:
       tags:
-      - PirateUplink # LuaM FactionStaticUplinkPdv > PirateUplink
+      - PirateUplink # SCM FactionStaticUplinkPdv > PirateUplink
 
 - type: listing
   id: UplinkPirateT4VoucherSaturn
@@ -1556,14 +1556,14 @@
   description: uplink-pdv-t4-saturn-voucher-desc
   productEntity: ShipVoucherSaturn
   cost:
-    Doubloon: 750 # +100 tax from mat cost since no research cost # LuaM: 1250 > 750
+    Doubloon: 750 # +100 tax from mat cost since no research cost # SCM: 1250 > 750
   categories:
   - UplinkPdvVouchers
   conditions:
   - !type:StoreWhitelistCondition
     whitelist:
       tags:
-      - PirateUplink # LuaM FactionStaticUplinkPdv > PirateUplink
+      - PirateUplink # SCM FactionStaticUplinkPdv > PirateUplink
 
 - type: listing
   id: UplinkHardBombPDV
@@ -1580,6 +1580,6 @@
     whitelist:
       tags:
       - PirateUplink
-      - PirateUplink # LuaM FactionStaticUplinkPdv > PirateUplink
+      - PirateUplink # SCM FactionStaticUplinkPdv > PirateUplink
 
 # end T1

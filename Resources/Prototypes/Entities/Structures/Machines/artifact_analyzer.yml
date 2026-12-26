@@ -69,7 +69,7 @@
     energy: 3.0
     color: "#b53ca1"
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusArtifacts
   - type: LitOnPowered
   - type: Appearance

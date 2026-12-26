@@ -195,7 +195,7 @@
         state: inhand-left
   - type: RandomSpawner
     prototypes:
-    - MobSyndicateNavalGrenadierA # LuaM: the only grenadier left
+    - MobSyndicateNavalGrenadierA # SCM: the only grenadier left
     chance: 1
     offset: 0.0
 
@@ -267,7 +267,7 @@
       - sprite: _NF/Mobs/Species/Templates/human.rsi
         state: human
       - sprite: Clothing/Head/Hardsuits/syndicate.rsi
-        state: off-equipped-HELMET # LuaM: combat-equipped-HELMET > off-equipped-HELMET
+        state: off-equipped-HELMET # SCM: combat-equipped-HELMET > off-equipped-HELMET
       - sprite: Clothing/OuterClothing/Hardsuits/syndicate.rsi
         state: equipped-OUTERCLOTHING
       - sprite: Objects/Weapons/Guns/Rifles/ak.rsi
@@ -418,11 +418,11 @@
         state: inhand-right
   - type: RandomSpawner
     prototypes:
-    # LuaM-start: only one grenadier is left, three entries keep the old odds
+    # SCM-start: only one grenadier is left, three entries keep the old odds
     - MobSyndicateNavalGrenadierA
     - MobSyndicateNavalGrenadierA
     - MobSyndicateNavalGrenadierA
-    # LuaM-end
+    # SCM-end
     - MobSyndicateNavalChemwarriorB
     - MobSyndicateNavalChemwarriorC
     - MobSyndicateNavalChemwarriorD

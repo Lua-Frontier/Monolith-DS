@@ -38,7 +38,7 @@
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
   id: WeaponRifleVulcanMerc
-  result: WeaponRifleVulcan # LuaM: WeaponRifleVulcanRegistered > WeaponRifleVulcan
+  result: WeaponRifleVulcan # SCM: WeaponRifleVulcanRegistered > WeaponRifleVulcan
   categories:
   - Rifles
   - Ballistic
@@ -51,7 +51,7 @@
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
   id: WeaponShotgunEnforcerMerc
-  result: WeaponShotgunEnforcer # LuaM: WeaponShotgunEnforcerRegistered > WeaponShotgunEnforcer
+  result: WeaponShotgunEnforcer # SCM: WeaponShotgunEnforcerRegistered > WeaponShotgunEnforcer
   categories:
   - Shotguns
   - Ballistic
@@ -104,7 +104,7 @@
 - type: latheRecipe
   id: WeaponSubMachineGunVector9x19mm
   parent: BaseWeaponRecipeLong
-  result: WeaponSubMachineGunVector9x19mm # LuaM: WeaponSubMachineGunVector9x19mmRegistered > WeaponSubMachineGunVector9x19mm
+  result: WeaponSubMachineGunVector9x19mm # SCM: WeaponSubMachineGunVector9x19mmRegistered > WeaponSubMachineGunVector9x19mm
   categories:
   - SMGs
   - Ballistic

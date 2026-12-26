@@ -1,4 +1,4 @@
-# Original code REMOVED by LuaM. If you need to find the original code, look for a file with this (or similar) name in the original repository - https://github.com/Monolith-Station/Monolith
+# Original code REMOVED by SCM. If you need to find the original code, look for a file with this (or similar) name in the original repository - https://github.com/Monolith-Station/Monolith
 - type: localizedDataset
   id: NamesArachnidFirst
   values:
@@ -9,4 +9,4 @@
   id: NamesArachnidLast
   values:
     prefix: names-arachnid-last-dataset-
-    count: 68 # LuaM - 73 -> 68
+    count: 68 # SCM - 73 -> 68

@@ -4,11 +4,11 @@
   id: SpawnContrabandCrate
   parent: MarkerBase
   components:
-    # LuaM-start: contextual guidebook route.
+    # SCM-start: contextual guidebook route.
     - type: GuideHelp
       guides:
-      - LuaMContraband
-    # LuaM-end
+      - SCMContraband
+    # SCM-end
     - type: Sprite
       layers:
         - state: red
@@ -47,11 +47,11 @@
   id: SpawnEventContrabandCrate
   parent: MarkerBase
   components:
-    # LuaM-start: contextual guidebook route.
+    # SCM-start: contextual guidebook route.
     - type: GuideHelp
       guides:
-      - LuaMContraband
-    # LuaM-end
+      - SCMContraband
+    # SCM-end
     - type: Sprite
       layers:
         - state: red

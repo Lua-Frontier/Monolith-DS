@@ -44,10 +44,10 @@ public sealed partial class MeleeWeaponSystem
             return;
         }
 
-// LuaM-start:
+// SCM-start:
         var length = 1f;
         var offset = 1f;
-// LuaM-end.
+// SCM-end.
 
         var spriteRotation = Angle.Zero;
         if (arcComponent.Animation != WeaponArcAnimation.None
@@ -58,14 +58,14 @@ public sealed partial class MeleeWeaponSystem
                 _sprite.CopySprite((weapon, weaponSpriteComponent), (animationUid, sprite));
 
             spriteRotation = meleeWeaponComponent.WideAnimationRotation;
-//            var distance = Math.Clamp(localPos.Length() / 2f, 0.2f, 1f); // Commented by LuaM
-            if (meleeWeaponComponent.SwingLeft != meleeWeaponComponent.SwingFlipped) // LuaM: SwingFlipped
+//            var distance = Math.Clamp(localPos.Length() / 2f, 0.2f, 1f); // Commented by SCM
+            if (meleeWeaponComponent.SwingLeft != meleeWeaponComponent.SwingFlipped) // SCM: SwingFlipped
                 angle *= -1;
 
-// LuaM-start:
+// SCM-start:
             length = Math.Clamp(1 / MathF.Max(meleeWeaponComponent.AttackRate, 0.01f) * 0.6f, 0.15f, 1f);
             offset = meleeWeaponComponent.AnimationOffset;
-// LuaM-end.
+// SCM-end.
         }
         _sprite.SetRotation((animationUid, sprite), localPos.ToWorldAngle());
 
@@ -77,16 +77,16 @@ public sealed partial class MeleeWeaponSystem
             case WeaponArcAnimation.Slash:
                 track = EnsureComp<TrackUserComponent>(animationUid);
                 track.User = user;
-                _animation.Play(animationUid, GetSlashAnimation(sprite, angle, spriteRotation, length, offset), SlashAnimationKey); // LuaM: added length, offset
+                _animation.Play(animationUid, GetSlashAnimation(sprite, angle, spriteRotation, length, offset), SlashAnimationKey); // SCM: added length, offset
                 if (arcComponent.Fadeout)
-                    _animation.Play(animationUid, GetFadeAnimation(sprite, length * 0.5f, length * 0.5f), FadeAnimationKey); // LuaM: sprite, 0.065f, 0.065f + 0.05f > sprite, length * 0.5f, length * 0.5f
+                    _animation.Play(animationUid, GetFadeAnimation(sprite, length * 0.5f, length * 0.5f), FadeAnimationKey); // SCM: sprite, 0.065f, 0.065f + 0.05f > sprite, length * 0.5f, length * 0.5f
                 break;
             case WeaponArcAnimation.Thrust:
                 track = EnsureComp<TrackUserComponent>(animationUid);
                 track.User = user;
-                _animation.Play(animationUid, GetThrustAnimation((animationUid, sprite), offset, spriteRotation, length), ThrustAnimationKey); // LuaM: removed distance, added length, offset
+                _animation.Play(animationUid, GetThrustAnimation((animationUid, sprite), offset, spriteRotation, length), ThrustAnimationKey); // SCM: removed distance, added length, offset
                 if (arcComponent.Fadeout)
-                    _animation.Play(animationUid, GetFadeAnimation(sprite, length * 0.5f, length * 0.5f), FadeAnimationKey); // LuaM: sprite, 0.05f, 0.15f > sprite, length * 0.5f, length * 0.5f
+                    _animation.Play(animationUid, GetFadeAnimation(sprite, length * 0.5f, length * 0.5f), FadeAnimationKey); // SCM: sprite, 0.05f, 0.15f > sprite, length * 0.5f, length * 0.5f
                 break;
             case WeaponArcAnimation.None:
                 var (mapPos, mapRot) = TransformSystem.GetWorldPositionRotation(userXform);
@@ -99,7 +99,7 @@ public sealed partial class MeleeWeaponSystem
         }
     }
 
-    private Animation GetSlashAnimation(SpriteComponent sprite, Angle arc, Angle spriteRotation, float length, float offset) // LuaM: added float length, float offset
+    private Animation GetSlashAnimation(SpriteComponent sprite, Angle arc, Angle spriteRotation, float length, float offset) // SCM: added float length, float offset
     {
         var startRotation = sprite.Rotation + arc * 0.5f;
         var endRotation = sprite.Rotation - arc * 0.5f;
@@ -122,16 +122,16 @@ public sealed partial class MeleeWeaponSystem
                     Property = nameof(SpriteComponent.Rotation),
                     KeyFrames =
                     {
-//                       new AnimationTrackProperty.KeyFrame(startRotation, 0f), // Commented by LuaM
-//                       new AnimationTrackProperty.KeyFrame(startRotation, slashStart), // Commented by LuaM
-//                       new AnimationTrackProperty.KeyFrame(endRotation, slashEnd) // Commented by LuaM
-// LuaM-start:
+//                       new AnimationTrackProperty.KeyFrame(startRotation, 0f), // Commented by SCM
+//                       new AnimationTrackProperty.KeyFrame(startRotation, slashStart), // Commented by SCM
+//                       new AnimationTrackProperty.KeyFrame(endRotation, slashEnd) // Commented by SCM
+// SCM-start:
                         new AnimationTrackProperty.KeyFrame(Angle.Lerp(startRotation, endRotation, 0.0f), length * 0.0f),
                         new AnimationTrackProperty.KeyFrame(Angle.Lerp(startRotation, endRotation, 0.5f), length * 0.10f),
                         new AnimationTrackProperty.KeyFrame(Angle.Lerp(startRotation, endRotation, 1.0f), length * 0.15f),
                         new AnimationTrackProperty.KeyFrame(Angle.Lerp(startRotation, endRotation, 0.9f), length * 0.20f),
                         new AnimationTrackProperty.KeyFrame(Angle.Lerp(startRotation, endRotation, 0.8f), length * 0.55f, Easings.OutQuart),
-// LuaM-end.
+// SCM-end.
                     },
                 },
                 new AnimationTrackComponentProperty()
@@ -140,31 +140,31 @@ public sealed partial class MeleeWeaponSystem
                     Property = nameof(SpriteComponent.Offset),
                     KeyFrames =
                     {
-//                        new AnimationTrackProperty.KeyFrame(startRotationOffset, 0f), // Commented by LuaM
-//                        new AnimationTrackProperty.KeyFrame(startRotationOffset, slashStart), // Commented by LuaM
-//                        new AnimationTrackProperty.KeyFrame(endRotationOffset, slashEnd) // Commented by LuaM
-// LuaM-start:
+//                        new AnimationTrackProperty.KeyFrame(startRotationOffset, 0f), // Commented by SCM
+//                        new AnimationTrackProperty.KeyFrame(startRotationOffset, slashStart), // Commented by SCM
+//                        new AnimationTrackProperty.KeyFrame(endRotationOffset, slashEnd) // Commented by SCM
+// SCM-start:
                         new AnimationTrackProperty.KeyFrame(Vector2.Lerp(startRotationOffset, endRotationOffset, 0.0f), length * 0.0f),
                         new AnimationTrackProperty.KeyFrame(minRotationOffset, length * 0.10f),
                         new AnimationTrackProperty.KeyFrame(Vector2.Lerp(startRotationOffset, endRotationOffset, 1.0f), length * 0.15f),
                         new AnimationTrackProperty.KeyFrame(Vector2.Lerp(startRotationOffset, endRotationOffset, 0.8f), length * 0.75f, Easings.OutQuart),
-// LuaM-end.
+// SCM-end.
                     },
                 },
             },
         };
     }
 
-    private Animation GetThrustAnimation(Entity<SpriteComponent> sprite, float offset, Angle spriteRotation, float length) // LuaM: added offset, float length. Removed distance
+    private Animation GetThrustAnimation(Entity<SpriteComponent> sprite, float offset, Angle spriteRotation, float length) // SCM: added offset, float length. Removed distance
     {
-//        const float thrustEnd = 0.05f; // Commented by LuaM
-//        const float length = 0.15f; // Commented by LuaM
-//        var startOffset = sprite.Rotation.RotateVec(new Vector2(0f, -distance / 5f)); // Commented by LuaM
-//        var endOffset = sprite.Rotation.RotateVec(new Vector2(0f, -distance)); // Commented by LuaM
-// LuaM-start:
+//        const float thrustEnd = 0.05f; // Commented by SCM
+//        const float length = 0.15f; // Commented by SCM
+//        var startOffset = sprite.Rotation.RotateVec(new Vector2(0f, -distance / 5f)); // Commented by SCM
+//        var endOffset = sprite.Rotation.RotateVec(new Vector2(0f, -distance)); // Commented by SCM
+// SCM-start:
         var startOffset = Vector2.Zero;
         var endOffset = sprite.Comp.Rotation.RotateVec(new Vector2(0f, -offset * 1.2f));
-// LuaM-end.
+// SCM-end.
         _sprite.SetRotation(sprite.AsNullable(), sprite.Comp.Rotation + spriteRotation);
 
         return new Animation()
@@ -178,16 +178,16 @@ public sealed partial class MeleeWeaponSystem
                     Property = nameof(SpriteComponent.Offset),
                     KeyFrames =
                     {
-//                        new AnimationTrackProperty.KeyFrame(startOffset, 0f), // Commented by LuaM
-//                        new AnimationTrackProperty.KeyFrame(endOffset, thrustEnd), // Commented by LuaM
-//                        new AnimationTrackProperty.KeyFrame(endOffset, length), // Commented by LuaM
-// LuaM-start:
+//                        new AnimationTrackProperty.KeyFrame(startOffset, 0f), // Commented by SCM
+//                        new AnimationTrackProperty.KeyFrame(endOffset, thrustEnd), // Commented by SCM
+//                        new AnimationTrackProperty.KeyFrame(endOffset, length), // Commented by SCM
+// SCM-start:
                         new AnimationTrackProperty.KeyFrame(Vector2.Lerp(startOffset, endOffset, 0f), length * 0f),
                         new AnimationTrackProperty.KeyFrame(Vector2.Lerp(startOffset, endOffset, 0.65f), length * 0.10f),
                         new AnimationTrackProperty.KeyFrame(Vector2.Lerp(startOffset, endOffset, 1f), length * 0.20f),
                         new AnimationTrackProperty.KeyFrame(Vector2.Lerp(startOffset, endOffset, 0.9f), length * 0.30f),
                         new AnimationTrackProperty.KeyFrame(Vector2.Lerp(startOffset, endOffset, 0.7f), length * 0.40f, Easings.OutQuart),
-// LuaM-end.
+// SCM-end.
                     },
                 },
             },
@@ -198,7 +198,7 @@ public sealed partial class MeleeWeaponSystem
     {
         return new Animation
         {
-            Length = TimeSpan.FromSeconds(start + end), // LuaM: end > start + end
+            Length = TimeSpan.FromSeconds(start + end), // SCM: end > start + end
             AnimationTracks =
             {
                 new AnimationTrackComponentProperty()
@@ -234,13 +234,13 @@ public sealed partial class MeleeWeaponSystem
                     InterpolationMode = AnimationInterpolationMode.Linear,
                     KeyFrames =
                     {
-//                        new AnimationTrackProperty.KeyFrame(direction.Normalized() * 0.15f, 0f), // Commented by LuaM
-//                        new AnimationTrackProperty.KeyFrame(Vector2.Zero, length) // Commented by LuaM
-// LuaM-start:
+//                        new AnimationTrackProperty.KeyFrame(direction.Normalized() * 0.15f, 0f), // Commented by SCM
+//                        new AnimationTrackProperty.KeyFrame(Vector2.Zero, length) // Commented by SCM
+// SCM-start:
                         new AnimationTrackProperty.KeyFrame(Vector2.Zero, 0f),
                         new AnimationTrackProperty.KeyFrame(direction.Normalized() * 0.15f, length * 0.4f),
                         new AnimationTrackProperty.KeyFrame(Vector2.Zero, length * 0.6f),
-// LuaM-end.
+// SCM-end.
                     }
                 }
             }
@@ -255,7 +255,7 @@ public sealed partial class MeleeWeaponSystem
         var query = EntityQueryEnumerator<TrackUserComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var arcComponent, out var xform))
         {
-            if (arcComponent.User == null || EntityManager.Deleted(arcComponent.User) || !xform.ParentUid.IsValid()) // LuaM: added || EntityManager.Deleted(arcComponent.User) || !xform.ParentUid.IsValid()) 
+            if (arcComponent.User == null || EntityManager.Deleted(arcComponent.User) || !xform.ParentUid.IsValid()) // SCM: added || EntityManager.Deleted(arcComponent.User) || !xform.ParentUid.IsValid())
                 continue;
 
             Vector2 targetPos = TransformSystem.GetWorldPosition(arcComponent.User.Value);
@@ -266,11 +266,11 @@ public sealed partial class MeleeWeaponSystem
                 targetPos += entRotation.RotateVec(arcComponent.Offset);
             }
 
-//            TransformSystem.SetWorldPosition(uid, targetPos); // Commented by LuaM
-// LuaM-start:
+//            TransformSystem.SetWorldPosition(uid, targetPos); // Commented by SCM
+// SCM-start:
             var localPos = Vector2.Transform(targetPos, TransformSystem.GetInvWorldMatrix(xform.ParentUid));
             TransformSystem.SetLocalPositionNoLerp(uid, localPos, xform);
-// LuaM-end.
+// SCM-end.
         }
     }
 }

@@ -95,10 +95,10 @@ public sealed partial class WGPlanetPoiSystem
                 {
                     built = await BuildCityAsync(plan, levels, ground, grid, network, orbit, centre, radius,
                         table, record, initialPins, created, createdDecals, changed);
-                    // LuaM-start: a target layer vanished after the merge started.
+                    // SCM-start: a target layer vanished after the merge started.
                     if (built.Count == 0 && !TerminatingOrDeleted(ground))
                         throw new InvalidOperationException($"Failed to finish the floors of {plan.City.ID}.");
-                    // LuaM-end
+                    // SCM-end
                 }
             }
             finally
@@ -241,7 +241,7 @@ public sealed partial class WGPlanetPoiSystem
             var strip = depth < 0 && HasComp<BiomeComponent>(network.LowerLayers[-depth - 1]) ? city.Terrain : null;
             if (await LoadCityLevelAsync(depth, path, strip) is not { } level)
             {
-                throw new InvalidOperationException($"{city.ID}: cannot load {path} at depth {depth}."); // LuaM
+                throw new InvalidOperationException($"{city.ID}: cannot load {path} at depth {depth}."); // SCM
             }
 
             levels.Add(level);
@@ -346,7 +346,7 @@ public sealed partial class WGPlanetPoiSystem
             ? await Task.Run(() => TakePlainEntities(data, ((ValueDataNode) roots[0]).Value))
             : new List<DeferredSpawn>();
         var staging = _maps.CreateMap(out var stagingId, runMapInit: false);
-        // LuaM-start: the caller only owns the staging map after this level has been returned.
+        // SCM-start: the caller only owns the staging map after this level has been returned.
         try
         {
             var options = new MapLoadOptions { MergeMap = stagingId, ExpectedCategory = FileCategory.Grid };
@@ -368,11 +368,11 @@ public sealed partial class WGPlanetPoiSystem
             QueueDel(staging);
             throw;
         }
-        // LuaM-end
+        // SCM-end
     }
 
-    // LuaM-start: a swapped-in ground tile takes a variant from its position, or a whole lawn repeats one picture
-    private byte LuaMSwapVariant(int tileId, Vector2i indices)
+    // SCM-start: a swapped-in ground tile takes a variant from its position, or a whole lawn repeats one picture
+    private byte SCMSwapVariant(int tileId, Vector2i indices)
     {
         var variants = _tiles[tileId] is ContentTileDefinition def ? def.Variants : (byte) 1;
         if (variants <= 1)
@@ -381,7 +381,7 @@ public sealed partial class WGPlanetPoiSystem
         var hash = unchecked((uint) (indices.X * 73856093 ^ indices.Y * 19349663));
         return (byte) (hash % variants);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>Swaps or removes the prototypes the city lists, drops anything standing off the tiles and strips godmode.</summary>
     private async Task PrepareCityLevelAsync(WGFixedCityPrototype city, CityLevel level, Box2i footprint)
@@ -395,7 +395,7 @@ public sealed partial class WGPlanetPoiSystem
             while (all.MoveNext(out var tileRef))
             {
                 if (swaps.TryGetValue(tileRef.Value.Tile.TypeId, out var swap))
-                    swapped.Add((tileRef.Value.GridIndices, new Tile(swap, variant: LuaMSwapVariant(swap, tileRef.Value.GridIndices)))); // LuaM
+                    swapped.Add((tileRef.Value.GridIndices, new Tile(swap, variant: SCMSwapVariant(swap, tileRef.Value.GridIndices)))); // SCM
             }
 
             _maps.SetTiles(grid.Owner, grid.Comp, swapped);
@@ -523,7 +523,7 @@ public sealed partial class WGPlanetPoiSystem
         var siteTiles = new HashSet<Vector2i>();
         // A floor is under cover wherever any level above it has a tile: the separate grids of the upper levels don't
         // roof what is below them the way a planet's own layers do.
-        var tilesByDepth = levels.ToDictionary(level => level.Depth, level => LuaMOpaqueLevelTiles(level.Grid)); // LuaM
+        var tilesByDepth = levels.ToDictionary(level => level.Depth, level => SCMOpaqueLevelTiles(level.Grid)); // SCM
         var floors = new List<CityFloor>();
         foreach (var level in levels.OrderBy(level => level.Depth))
         {
@@ -549,7 +549,7 @@ public sealed partial class WGPlanetPoiSystem
             else
             {
                 var layer = level.Depth > 0 ? network.Layers[level.Depth] : network.LowerLayers[-level.Depth - 1];
-                target = HasComp<MapGridComponent>(layer) ? layer : LuaMMakeFloorLayer(city, layer); // LuaM
+                target = HasComp<MapGridComponent>(layer) ? layer : SCMMakeFloorLayer(city, layer); // SCM
             }
 
             var targetGrid = Comp<MapGridComponent>(target);
@@ -568,8 +568,8 @@ public sealed partial class WGPlanetPoiSystem
                 return new HashSet<Vector2i>();
             EnsureComp<RoofComponent>(target);
             await SetRoofsAsync((target, targetGrid, null), tiles, roofs);
-            if (HasComp<WGPlanetCityGridComponent>(target)) // LuaM: the floor's tiles are built, its rooms take the layer's air
-                _terrainAtmos.LuaMAddToFloorLayer(target);
+            if (HasComp<WGPlanetCityGridComponent>(target)) // SCM: the floor's tiles are built, its rooms take the layer's air
+                _terrainAtmos.SCMAddToFloorLayer(target);
 
             floors.Add(new CityFloor(level.Depth, (target, targetGrid), tiles, tiles.Where(roofs.Contains).ToHashSet(),
                 level.Paved.Select(tile => tile + origin).ToHashSet()));
@@ -585,8 +585,8 @@ public sealed partial class WGPlanetPoiSystem
         if (TerminatingOrDeleted(ground))
             return new HashSet<Vector2i>();
 
-        var stairwells = OpenStairwells(ground, grid, floors, out var luamOpenings); // LuaM
-        _luamCityRoofs.RecalculateCity(floors.Select(floor => (floor.Depth, floor.Grid.Owner, floor.Tiles, floor.Indoor))); // LuaM
+        var stairwells = OpenStairwells(ground, grid, floors, out var scmOpenings); // SCM
+        _scmCityRoofs.RecalculateCity(floors.Select(floor => (floor.Depth, floor.Grid.Owner, floor.Tiles, floor.Indoor))); // SCM
         var site = new WGPlanetPoiSite
         {
             MapPath = entry.MapPath,
@@ -627,10 +627,10 @@ public sealed partial class WGPlanetPoiSystem
         // The game map's station, without the z-level loader: its levels are already on the world's layers.
         var overrides = new ComponentRegistry();
         var zLevels = _factory.GetComponentName<CEStationZLevelsComponent>();
-        var luamJobs = _factory.GetComponentName<Content.Server.Station.Components.StationJobsComponent>(); // LuaM
+        var scmJobs = _factory.GetComponentName<Content.Server.Station.Components.StationJobsComponent>(); // SCM
         foreach (var (name, component) in config.StationComponentOverrides)
         {
-            if (name != zLevels && name != luamJobs) // LuaM: no spawn jobs on planets yet, the lobby hides a station without them
+            if (name != zLevels && name != scmJobs) // SCM: no spawn jobs on planets yet, the lobby hides a station without them
                 overrides.Add(name, component);
         }
 
@@ -640,7 +640,7 @@ public sealed partial class WGPlanetPoiSystem
             StationComponentOverrides = overrides,
             gridComponents = config.gridComponents,
         };
-        // LuaM-start: only the authored tiles of each floor belong to the city.
+        // SCM-start: only the authored tiles of each floor belong to the city.
         using (_preload.Time($"making {city.ID}'s station"))
         {
             var station = _station.InitializeNewStation(stationConfig, null);
@@ -652,7 +652,7 @@ public sealed partial class WGPlanetPoiSystem
                     _station.AddCityFloor(station, floor.Grid.Owner, BoundsOf(floor.Tiles), floor.Tiles);
             }
         }
-        // LuaM-end
+        // SCM-end
         await NextTick();
         if (TerminatingOrDeleted(ground))
             return new HashSet<Vector2i>();
@@ -662,25 +662,25 @@ public sealed partial class WGPlanetPoiSystem
             return new HashSet<Vector2i>();
         await RollCityFateAsync(city, floors, created);
         Log.Info($"Built {city.ID} on {ToPrettyString(ground)} at {origin}, {levels.Count} levels.");
-        return siteTiles.Union(stairwells).Union(luamOpenings).ToHashSet(); // LuaM
+        return siteTiles.Union(stairwells).Union(scmOpenings).ToHashSet(); // SCM
     }
 
     /// <summary>
     /// Keeps open the street's holes over stairs on the level below: pinned empty, or the biome would grow its ground
     /// over them once their chunk loads and close the way down. A cavern under them fits them out as stairwells.
     /// </summary>
-    // LuaM: openings are the street's enclosed holes over the level below's floor, such as the pits in front of the metro's
-    // stairs (LuaMEnclosedStreetHoles); only those over stairs are stairwells, the rest stay open without the cavern
+    // SCM: openings are the street's enclosed holes over the level below's floor, such as the pits in front of the metro's
+    // stairs (SCMEnclosedStreetHoles); only those over stairs are stairwells, the rest stay open without the cavern
     // fitting them out.
     private HashSet<Vector2i> OpenStairwells(EntityUid ground, MapGridComponent grid, List<CityFloor> floors, out HashSet<Vector2i> openings)
     {
         var stairwells = new HashSet<Vector2i>();
-        openings = new HashSet<Vector2i>(); // LuaM
+        openings = new HashSet<Vector2i>(); // SCM
         if (floors.FirstOrDefault(floor => floor.Depth == 0) is not { } street
             || floors.FirstOrDefault(floor => floor.Depth == -1) is not { } under)
             return stairwells;
 
-        openings.UnionWith(LuaMEnclosedStreetHoles(street.Tiles, under.Tiles)); // LuaM
+        openings.UnionWith(SCMEnclosedStreetHoles(street.Tiles, under.Tiles)); // SCM
 
         foreach (var tile in under.Tiles)
         {
@@ -698,16 +698,16 @@ public sealed partial class WGPlanetPoiSystem
             }
         }
 
-        openings.UnionWith(stairwells); // LuaM
-        if (openings.Count == 0) // LuaM
+        openings.UnionWith(stairwells); // SCM
+        if (openings.Count == 0) // SCM
             return stairwells;
 
-        // LuaM-start
+        // SCM-start
         ClearForCity(ground, grid, openings);
         _maps.SetTiles(ground, grid, openings.Select(tile => (tile, Tile.Empty)).ToList());
         if (TryComp<BiomeComponent>(ground, out var biome))
             _biome.WgPinTiles((ground, biome), openings);
-        // LuaM-end
+        // SCM-end
 
         // Holes that were never ground raise no tile change, so the cavern hears of them here.
         if (TryComp<WGCavernGroundComponent>(ground, out var cavern))
@@ -716,20 +716,20 @@ public sealed partial class WGPlanetPoiSystem
         return stairwells;
     }
 
-    [Dependency] private Content.Server._LuaM.Planets.LuaMCityRoofSystem _luamCityRoofs = default!; // LuaM
+    [Dependency] private Content.Server._SCM.Planets.SCMCityRoofSystem _scmCityRoofs = default!; // SCM
 
-    // LuaM-start
+    // SCM-start
     /// <summary>Largest street hole, in tiles, still taken for a pit; anything bigger is open ground beside the street.</summary>
-    private const int LuaMMaxStreetHole = 256;
+    private const int SCMMaxStreetHole = 256;
 
-    private static readonly Vector2i[] LuaMSides = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
+    private static readonly Vector2i[] SCMSides = { new(1, 0), new(-1, 0), new(0, 1), new(0, -1) };
 
     /// <summary>
     /// The level below's tiles under holes in the street: gaps ringed by street tiles on every side, such as the pits in
     /// front of the metro's stairs. Ground beside the city, or a bay cut into its edge, reaches past the street and is
     /// no hole.
     /// </summary>
-    private static HashSet<Vector2i> LuaMEnclosedStreetHoles(HashSet<Vector2i> street, HashSet<Vector2i> under)
+    private static HashSet<Vector2i> SCMEnclosedStreetHoles(HashSet<Vector2i> street, HashSet<Vector2i> under)
     {
         var holes = new HashSet<Vector2i>();
         if (street.Count == 0)
@@ -758,14 +758,14 @@ public sealed partial class WGPlanetPoiSystem
             while (queue.TryDequeue(out var cell))
             {
                 if (cell.X <= min.X || cell.Y <= min.Y || cell.X >= max.X || cell.Y >= max.Y
-                    || group.Count >= LuaMMaxStreetHole)
+                    || group.Count >= SCMMaxStreetHole)
                 {
                     enclosed = false;
                     break;
                 }
 
                 group.Add(cell);
-                foreach (var side in LuaMSides)
+                foreach (var side in SCMSides)
                 {
                     var next = cell + side;
                     if (!street.Contains(next) && seen.Add(next))
@@ -785,15 +785,15 @@ public sealed partial class WGPlanetPoiSystem
 
         return holes;
     }
-    // LuaM-end
+    // SCM-end
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Makes a layer with no ground of its own the floor's ground: the layer's map becomes its grid, as the street is the
     /// ground layer's. A hull settles on it, hits its walls and carries its crew the way it does on the ground; a separate
     /// grid laid over the layer overlapped every hull resting on it instead.
     /// </summary>
-    private EntityUid LuaMMakeFloorLayer(WGFixedCityPrototype city, EntityUid layer)
+    private EntityUid SCMMakeFloorLayer(WGFixedCityPrototype city, EntityUid layer)
     {
         var grid = EnsureComp<MapGridComponent>(layer);
         grid.CanSplit = false;
@@ -802,7 +802,7 @@ public sealed partial class WGPlanetPoiSystem
             marker.City = city.ID;
         return layer;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Spawns a level's bare walls, rock, cables and water where the merged level now stands, within the generation
@@ -880,8 +880,8 @@ public sealed partial class WGPlanetPoiSystem
         return roofs;
     }
 
-    // LuaM-start
-    private HashSet<Vector2i> LuaMOpaqueLevelTiles(Entity<MapGridComponent> grid)
+    // SCM-start
+    private HashSet<Vector2i> SCMOpaqueLevelTiles(Entity<MapGridComponent> grid)
     {
         var result = new HashSet<Vector2i>();
         foreach (var tile in _maps.GetAllTiles(grid.Owner, grid.Comp))
@@ -892,5 +892,5 @@ public sealed partial class WGPlanetPoiSystem
 
         return result;
     }
-    // LuaM-end
+    // SCM-end
 }

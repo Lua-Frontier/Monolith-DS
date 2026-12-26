@@ -83,7 +83,7 @@
     - id: NFWallCobblebrickBluespace
       weight: 0.0003
     - id: SalvageSpawnerMobMiningAsteroid # Lua: goliaths, hivelords and basilisks on asteroids, as in sector-frontier-14
-      weight: 0.011 # LuaM: 0.1 > 0.011, about 4-5 mobs on a big (ExtraMassive) asteroid instead of ~24
+      weight: 0.011 # SCM: 0.1 > 0.011, about 4-5 mobs on a big (ExtraMassive) asteroid instead of ~24
 
 - type: entity
   id: NFRockMineralHard
@@ -667,13 +667,13 @@
   id: NFSandMineralHardRich
   table: !type:GroupSelector
     children:
-    - id: NFWallSandstone # LuaM
+    - id: NFWallSandstone # SCM
       weight: 0.3
-    - id: NFWallSandstoneArtifactFragment # LuaM
+    - id: NFWallSandstoneArtifactFragment # SCM
       weight: 0.3
-    - id: NFWallSandstoneBluespace # LuaM
+    - id: NFWallSandstoneBluespace # SCM
       weight: 0.1
-    - id: NFWallSandstoneDiamond # LuaM
+    - id: NFWallSandstoneDiamond # SCM
       weight: 0.3
 
 - type: entity
@@ -807,13 +807,13 @@
   id: NFChromiteMineralHardRich
   table: !type:GroupSelector
     children:
-    - id: NFWallChromiteCobblebrick # LuaM
+    - id: NFWallChromiteCobblebrick # SCM
       weight: 0.3
-    - id: NFWallChromiteCobblebrickArtifactFragment # LuaM
+    - id: NFWallChromiteCobblebrickArtifactFragment # SCM
       weight: 0.25
-    - id: NFWallChromiteCobblebrickBluespace # LuaM
+    - id: NFWallChromiteCobblebrickBluespace # SCM
       weight: 0.25
-    - id: NFWallChromiteCobblebrickDiamond # LuaM
+    - id: NFWallChromiteCobblebrickDiamond # SCM
       weight: 0.2
 
 - type: entity

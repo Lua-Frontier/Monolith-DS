@@ -1,4 +1,4 @@
-using Content.Shared.Dataset; // LuaM
+using Content.Shared.Dataset; // SCM
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Humanoid.Prototypes;
@@ -81,7 +81,7 @@ public sealed partial class SpeciesPrototype : IPrototype
     [DataField(required: true)]
     public HumanoidSkinColor SkinColoration { get; private set; }
 
-// Commented by LuaM
+// Commented by SCM
 /*
     [DataField]
     public string MaleFirstNames { get; private set; } = "NamesFirstMale";
@@ -92,7 +92,7 @@ public sealed partial class SpeciesPrototype : IPrototype
     [DataField]
     public string LastNames { get; private set; } = "NamesLast";
 */
-// LuaM-start:
+// SCM-start:
     [DataField]
     public ProtoId<LocalizedDatasetPrototype> MaleFirstNames { get; private set; } = "NamesFirstMale";
 
@@ -101,10 +101,10 @@ public sealed partial class SpeciesPrototype : IPrototype
 
     [DataField]
     public ProtoId<LocalizedDatasetPrototype> LastNames { get; private set; } = "NamesLast";
-// LuaM-end.
+// SCM-end.
 
     /// <summary>
-    ///     LuaM: extra trait points in the categories that allow a species bonus.
+    ///     SCM: extra trait points in the categories that allow a species bonus.
     /// </summary>
     [DataField]
     public int BonusTraitPoints { get; private set; }
@@ -140,7 +140,7 @@ public sealed partial class SpeciesPrototype : IPrototype
     [DataField]
     public int MaxAge = 120;
 
-    // LuaM-start (port EE height/width sliders):
+    // SCM-start (port EE height/width sliders):
 	
     /// <summary>
     ///     The minimum height and width ratio for this species
@@ -152,7 +152,7 @@ public sealed partial class SpeciesPrototype : IPrototype
     ///     The minimum height for this species
     /// </summary>
     [DataField]
-    public float MinHeight = 0.8f; // LuaM: match slider defaults
+    public float MinHeight = 0.8f; // SCM: match slider defaults
 
     /// <summary>
     ///     The default height for this species
@@ -164,13 +164,13 @@ public sealed partial class SpeciesPrototype : IPrototype
     ///     The maximum height for this species
     /// </summary>
     [DataField]
-    public float MaxHeight = 1.2f; // LuaM
+    public float MaxHeight = 1.2f; // SCM
 
     /// <summary>
     ///     The minimum width for this species
     /// </summary>
     [DataField]
-    public float MinWidth = 0.8f; // LuaM
+    public float MinWidth = 0.8f; // SCM
 
     /// <summary>
     ///     The default width for this species
@@ -182,7 +182,7 @@ public sealed partial class SpeciesPrototype : IPrototype
     ///     The maximum width for this species
     /// </summary>
     [DataField]
-    public float MaxWidth = 1.2f; // LuaM
+    public float MaxWidth = 1.2f; // SCM
 
     /// <summary>
     ///     The average height in centimeters for this species, used to calculate player facing height values in UI elements
@@ -199,7 +199,7 @@ public sealed partial class SpeciesPrototype : IPrototype
     [DataField]
     public bool SizeFromSpriteScale;
 
-    // LuaM-end (port EE height/width sliders).
+    // SCM-end (port EE height/width sliders).
 }
 
 public enum SpeciesNaming : byte

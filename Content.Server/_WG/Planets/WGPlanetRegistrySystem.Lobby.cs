@@ -70,7 +70,7 @@ public sealed partial class WGPlanetRegistrySystem
         }
         else if (_prebuildQueue.TryDequeue(out var next))
         {
-            if (_ticker.RunLevel != GameRunLevel.PreRoundLobby || !PlanetCVars.NetworksEnabled(_cfg)) // LuaM
+            if (_ticker.RunLevel != GameRunLevel.PreRoundLobby || !PlanetCVars.NetworksEnabled(_cfg)) // SCM
                 _prebuildQueue.Clear();
             else if (_networks.Prebuild(next.Surface, next.Centre, next.Name))
                 _prebuildBuilt++;
@@ -113,7 +113,7 @@ public sealed partial class WGPlanetRegistrySystem
             foreach (var entry in system.Planets)
             {
                 if (!_surfaces.TryGetValue(entry.Planet, out var surface) || !surface.BuildAtRoundStart
-                    || !PlanetCVars.SurfaceEnabled(_cfg, surface)) // LuaM
+                    || !PlanetCVars.SurfaceEnabled(_cfg, surface)) // SCM
                     continue;
 
                 if (!_proto.TryIndex(entry.Planet, out var type))

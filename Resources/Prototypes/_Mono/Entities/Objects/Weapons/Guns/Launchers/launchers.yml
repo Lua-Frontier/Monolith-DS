@@ -85,14 +85,14 @@
   description: Based on old designs, the "Panzero" is a (relatively) easy-to-carry disposable anti-tank rocket launcher. Devastating against mechs and walls, not very good at much else.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/Launchers/panzero_pdv.rsi # LuaM: panzero.rsi > panzero_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Launchers/panzero_pdv.rsi # SCM: panzero.rsi > panzero_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
   - type: Clothing
-    sprite: _LuaM/Objects/Weapons/Guns/Launchers/panzero_pdv_inhands_32x.rsi # LuaM: panzero_inhands_32x.rsi > panzero_pdv_inhands_32x.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Launchers/panzero_pdv_inhands_32x.rsi # SCM: panzero_inhands_32x.rsi > panzero_pdv_inhands_32x.rsi, the CV-32 colours
     slots:
     - Back
     - suitStorage
@@ -122,7 +122,7 @@
     preventFiring: true
   - type: Appearance
   - type: Item
-    sprite: _LuaM/Objects/Weapons/Guns/Launchers/panzero_pdv_inhands_32x.rsi # LuaM: panzero_inhands_32x.rsi > panzero_pdv_inhands_32x.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Launchers/panzero_pdv_inhands_32x.rsi # SCM: panzero_inhands_32x.rsi > panzero_pdv_inhands_32x.rsi, the CV-32 colours
     storedRotation: -90
     #storedSprite:
     #  state: storage
@@ -140,7 +140,7 @@
     rsi:
       sprite: _RMC14/Interface/MousePointer/explosive_mouse.rsi
       state: all
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
     - GrenadeLauncher
 
@@ -251,7 +251,7 @@
     baseDelay: 2
     modifiedDelay: 2
     preventFiring: true
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
     - GrenadeLauncher
 
@@ -264,7 +264,7 @@
   description: A precision magfed grenade rifle with an inbuilt fire-control system, originally intended for use against fortifications & counterinsurgency. Fires 35mm grenades with high-velocity and precision.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/Launchers/mk6-tpgl_tsf.rsi # LuaM: mk6-tpgl.rsi > mk6-tpgl_tsf.rsi, more detail
+    sprite: _SCM/Objects/Weapons/Guns/Launchers/mk6-tpgl_tsf.rsi # SCM: mk6-tpgl.rsi > mk6-tpgl_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -360,12 +360,12 @@
       collection: MetalThud
   - type: AltFireMelee
     attackType: Light
-# LuaM-start:
+# SCM-start:
   - type: Tag
     tags:
     - GrenadeLauncher
   - type: HoloCigarBlacklist
-# LuaM-end.
+# SCM-end.
 
 - type: entity
   name: TCA QLU-907 Anubis TPGL (35x53mm grenade)

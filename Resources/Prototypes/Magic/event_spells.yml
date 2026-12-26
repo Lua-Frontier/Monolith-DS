@@ -72,7 +72,7 @@
         orGroup: Guns
       - id: WeaponSniperMosin
         orGroup: Guns
-      # - id: WeaponSniperHristov # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+      # - id: WeaponSniperHristov # SCM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
         # orGroup: Guns
       - id: Musket
         orGroup: Guns
@@ -146,7 +146,7 @@
         orGroup: Guns
       - id: WeaponWaterBlaster
         orGroup: Guns
-#      - id: WeaponWaterBlasterSuper # Commented by LuaM
+#      - id: WeaponWaterBlasterSuper # Commented by SCM
 #        orGroup: Guns
       - id: RevolverCapGun
         orGroup: Guns

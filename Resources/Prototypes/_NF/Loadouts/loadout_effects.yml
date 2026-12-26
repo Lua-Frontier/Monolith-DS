@@ -31,9 +31,9 @@
     - Yowie # Goob
     - Tajaran # Goob
     - Hydrakin # Mono
-    - Avali # LuaM
-    - Ariral # LuaM
-    - Demon # LuaM
+    - Avali # SCM
+    - Ariral # SCM
+    - Demon # SCM
 
 - type: loadoutEffectGroup
   id: ShoesCapableNF
@@ -62,9 +62,9 @@
     - Demon # Wega
     - Hydrakin # Mono
     - Feroxi # Mono/DV
-    - Avali # LuaM
-    - Shark # LuaM
-    - Ariral # LuaM
+    - Avali # SCM
+    - Shark # SCM
+    - Ariral # SCM
 
 - type: loadoutEffectGroup
   id: NFNotDocOrStc

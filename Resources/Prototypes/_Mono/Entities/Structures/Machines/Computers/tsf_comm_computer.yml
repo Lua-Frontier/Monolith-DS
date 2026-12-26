@@ -17,17 +17,17 @@
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: AccessReader
-    access: [["HeadOfSecurity"]] # LuaM: [["HeadOfPersonnel"], ["HeadOfSecurity"]] > [["HeadOfSecurity"]], the Colossus commandant has HeadOfPersonnel
+    access: [["HeadOfSecurity"]] # SCM: [["HeadOfPersonnel"], ["HeadOfSecurity"]] > [["HeadOfSecurity"]], the Colossus commandant has HeadOfPersonnel
   - type: CommunicationsConsole
-    screenStyle: Tsf # LuaM
-    title: comms-console-announcement-title-tsf # LuaM: faction heading instead of generic station
-    color: "#5ABEFF" # LuaM: Gold > TSF blue
+    screenStyle: Tsf # SCM
+    title: comms-console-announcement-title-tsf # SCM: faction heading instead of generic station
+    color: "#5ABEFF" # SCM: Gold > TSF blue
     canShuttle: false
     global: true #SR WILL NOT BE IGNORED
-  - type: ConsoleWarDeclarator # LuaM
+  - type: ConsoleWarDeclarator # SCM
     faction: TSF
     warDeclarationMessage: comms-console-war-declaration-tsf
-    warDeclarationSound: /Audio/_LuaM/WarDeclaration/war-tsf.ogg
+    warDeclarationSound: /Audio/_SCM/WarDeclaration/war-tsf.ogg
   - type: DeviceNetwork
     deviceNetId: Wireless # Frontier
     transmitFrequencyId: ShuttleTimer

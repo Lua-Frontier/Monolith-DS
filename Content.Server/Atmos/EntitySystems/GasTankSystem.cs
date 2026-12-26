@@ -38,11 +38,11 @@ namespace Content.Server.Atmos.EntitySystems
             SubscribeLocalEvent<GasTankComponent, EntParentChangedMessage>(OnParentChange);
             SubscribeLocalEvent<GasTankComponent, GasAnalyzerScanEvent>(OnAnalyzed);
             SubscribeLocalEvent<GasTankComponent, PriceCalculationEvent>(OnGasTankPrice);
-            SubscribeLocalEvent<GasTankComponent, ComponentStartup>(OnTankStartup); // LuaM
+            SubscribeLocalEvent<GasTankComponent, ComponentStartup>(OnTankStartup); // SCM
             Subs.CVar(_cfg, CCVars.AtmosTankFragment, UpdateMaxRange, true);
         }
 
-        // LuaM-start
+        // SCM-start
         private void OnTankStartup(Entity<GasTankComponent> ent, ref ComponentStartup args)
         {
             UpdatePressureIndicator(ent);
@@ -59,7 +59,7 @@ namespace Content.Server.Atmos.EntitySystems
             tank.Comp.PressurePercent = percent;
             Dirty(tank);
         }
-        // LuaM-end
+        // SCM-end
 
         private void UpdateMaxRange(float value)
         {
@@ -119,7 +119,7 @@ namespace Content.Server.Atmos.EntitySystems
                     _atmosphereSystem.React(comp.Air, comp);
                 }
 
-                UpdatePressureIndicator(gasTank); // LuaM
+                UpdatePressureIndicator(gasTank); // SCM
                 CheckStatus(gasTank);
 
                 if ((comp.IsConnected || comp.IsValveOpen) && _ui.IsUiOpen(uid, SharedGasTankUiKey.Key))

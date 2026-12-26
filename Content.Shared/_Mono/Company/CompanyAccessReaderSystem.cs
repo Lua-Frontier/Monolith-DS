@@ -1,5 +1,5 @@
-using Content.Shared.Ghost; // LuaM
-using Content.Shared.Item.ItemToggle.Components; // LuaM
+using Content.Shared.Ghost; // SCM
+using Content.Shared.Item.ItemToggle.Components; // SCM
 using Content.Shared.Popups;
 using Content.Shared.UserInterface;
 
@@ -18,7 +18,7 @@ public sealed partial class CompanyAccessReaderSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<CompanyAccessReaderComponent, ActivatableUIOpenAttemptEvent>(OnUIOpenAttempt);
-        SubscribeLocalEvent<CompanyAccessReaderComponent, ItemToggleActivateAttemptEvent>(OnToggleAttempt); // LuaM: company biocode also gates weapon activation
+        SubscribeLocalEvent<CompanyAccessReaderComponent, ItemToggleActivateAttemptEvent>(OnToggleAttempt); // SCM: company biocode also gates weapon activation
     }
 
     private void OnUIOpenAttempt(Entity<CompanyAccessReaderComponent> entity, ref ActivatableUIOpenAttemptEvent args)
@@ -26,10 +26,10 @@ public sealed partial class CompanyAccessReaderSystem : EntitySystem
         if (args.Cancelled)
             return;
 
-        // LuaM-start: the admin ghost ignores every company biocode, like the ship access readers
+        // SCM-start: the admin ghost ignores every company biocode, like the ship access readers
         if (TryComp<GhostComponent>(args.User, out var ghost) && ghost.CanGhostInteract)
             return;
-        // LuaM-end
+        // SCM-end
 
         if (!HasCompanyAccess(args.User, entity.Comp))
         {
@@ -39,7 +39,7 @@ public sealed partial class CompanyAccessReaderSystem : EntitySystem
         }
     }
 
-    // LuaM-start: apply TSF biocode to toggleable equipment, including energy swords
+    // SCM-start: apply TSF biocode to toggleable equipment, including energy swords
     private void OnToggleAttempt(Entity<CompanyAccessReaderComponent> entity, ref ItemToggleActivateAttemptEvent args)
     {
         if (args.Cancelled)
@@ -61,9 +61,9 @@ public sealed partial class CompanyAccessReaderSystem : EntitySystem
         args.Cancelled = true;
         args.Popup = entity.Comp.PopupMessage is { } popupWhenDenied ? Loc.GetString(popupWhenDenied) : null;
     }
-    // LuaM-end
+    // SCM-end
 
-    // LuaM-start: share the existing company-access rules with blink abilities
+    // SCM-start: share the existing company-access rules with blink abilities
     public bool HasCompanyAccess(EntityUid user, CompanyAccessReaderComponent reader)
     {
         if (TryComp<GhostComponent>(user, out var ghost) && ghost.CanGhostInteract)
@@ -74,5 +74,5 @@ public sealed partial class CompanyAccessReaderSystem : EntitySystem
 
         return reader.RequiredCompanies.Contains(company.CompanyName) != reader.Inverted;
     }
-    // LuaM-end
+    // SCM-end
 }

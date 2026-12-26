@@ -7,6 +7,6 @@ namespace Content.Shared.Fluids
     {
         CurrentVolume,
         SolutionColor,
-        Reflectivity, // LuaM
+        Reflectivity, // SCM
     }
 }

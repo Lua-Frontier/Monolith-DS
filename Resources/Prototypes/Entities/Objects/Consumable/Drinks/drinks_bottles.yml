@@ -1006,7 +1006,7 @@
   name: beverage jug
   description: A jug for storing custom made drinks.
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Plastic: 75
   - type: SolutionContainerManager

@@ -1,6 +1,6 @@
 - type: reagent
   id: Astrotame
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-astrotame
   group: Foods
   desc: reagent-desc-astrotame
@@ -11,7 +11,7 @@
 
 - type: reagent
   id: BbqSauce
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-bbq-sauce
   group: Foods
   desc: reagent-desc-bbq-sauce
@@ -22,7 +22,7 @@
 
 - type: reagent
   id: Coldsauce
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-coldsauce
   group: Foods
   desc: reagent-desc-coldsauce
@@ -32,7 +32,7 @@
 
 - type: reagent
   id: Cornoil
-  puddleReflectivity: 0.9 # LuaM
+  puddleReflectivity: 0.9 # SCM
   name: reagent-name-cornoil
   group: Foods
   desc: reagent-desc-cornoil
@@ -43,7 +43,7 @@
 
 - type: reagent
   id: HorseradishSauce
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-horseradish-sauce
   group: Foods
   desc: reagent-desc-horseradish-sauce
@@ -54,7 +54,7 @@
 
 - type: reagent
   id: Hotsauce
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-hotsauce
   group: Foods
   desc: reagent-desc-hotsauce
@@ -65,7 +65,7 @@
 
 - type: reagent
   id: Ketchup
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-ketchup
   group: Foods
   desc: reagent-desc-ketchup
@@ -76,7 +76,7 @@
 
 - type: reagent
   id: Ketchunaise
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-ketchunaise
   group: Foods
   desc: reagent-desc-ketchunaise
@@ -87,7 +87,7 @@
 
 - type: reagent
   id: LaughinSyrup
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-laughin-syrup
   group: Foods
   desc: reagent-desc-laughin-syrup
@@ -98,7 +98,7 @@
 
 - type: reagent
   id: Mayo
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-mayo
   group: Foods
   desc: reagent-desc-mayo
@@ -109,7 +109,7 @@
 
 - type: reagent
   id: Mustard
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-mustard
   group: Foods
   desc: reagent-desc-mustard
@@ -120,7 +120,7 @@
 
 - type: reagent
   id: Vinaigrette
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-vinaigrette
   group: Foods
   desc: reagent-desc-vinaigrette
@@ -131,7 +131,7 @@
 
 - type: reagent
   id: Soysauce
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-soysauce
   group: Foods
   desc: reagent-desc-soysauce
@@ -149,7 +149,7 @@
 
 - type: reagent
   id: TableSalt
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-table-salt
   group: Foods
   desc: reagent-desc-table-salt
@@ -181,7 +181,7 @@
 
 - type: reagent
   id: Syrup
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-syrup
   group: Foods
   desc: reagent-desc-syrup

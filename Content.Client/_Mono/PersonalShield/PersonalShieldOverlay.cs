@@ -70,11 +70,11 @@ public sealed partial class PersonalShieldOverlay : Overlay
             if (shield.Runtime.Form <= 0f && shield.Runtime.Shatter <= 0f)
                 continue;
 
-            // LuaM-start
+            // SCM-start
             EntityUid? wearer = uid;
             if (!shield.VehicleMounted && !_inventory.TryGetContainingEntity(uid, out wearer))
                 continue;
-            // LuaM-end
+            // SCM-end
 
             if (!_entManager.TryGetComponent(wearer, out SpriteComponent? sprite) || !sprite.Visible)
                 continue;
@@ -85,11 +85,11 @@ public sealed partial class PersonalShieldOverlay : Overlay
             if (!TryGetHitboxSize(wearer.Value, sprite, out var extents))
                 continue;
 
-            // LuaM-start
+            // SCM-start
             // Круглая оболочка накрывает ствол даже при развороте башни поперёк корпуса.
             if (shield.VehicleMounted)
                 extents = new Vector2(MathF.Max(extents.X, extents.Y));
-            // LuaM-end
+            // SCM-end
             var size = extents * shield.Visuals.Scale;
 
             var shader = GetShader(uid);
@@ -117,10 +117,10 @@ public sealed partial class PersonalShieldOverlay : Overlay
             handle.UseShader(shader);
 
             var worldPos = _transform.GetWorldPosition(xform);
-            // LuaM-start
+            // SCM-start
             if (shield.VehicleMounted)
                 worldPos += _transform.GetWorldRotation(xform).RotateVec(sprite.Offset);
-            // LuaM-end
+            // SCM-end
             handle.SetTransform(Matrix3x2.Multiply(counterRot, Matrix3Helpers.CreateTranslation(worldPos)));
             handle.DrawTextureRect(Texture.White, Box2.CenteredAround(Vector2.Zero, size));
         }

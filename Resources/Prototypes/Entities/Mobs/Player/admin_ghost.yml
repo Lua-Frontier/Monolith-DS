@@ -116,12 +116,12 @@
     - Biological
     - Inorganic
   - type: ShowSyndicateIcons # Monolith
-# LuaM-start:
+# SCM-start:
   - type: MovementSpeedModifier
     baseWalkSpeed: 35 
     baseSprintSpeed: 15 
   - type: SurgeryIgnoreClothing
-# LuaM-end.
+# SCM-end.
 
 - type: entity
   id: ActionAGhostShowSolar

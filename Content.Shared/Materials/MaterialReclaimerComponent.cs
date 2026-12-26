@@ -37,20 +37,20 @@ public sealed partial class MaterialReclaimerComponent : Component
     public bool Broken;
 
     /// <summary>
-    /// LuaM: reclaimed materials stay in the material storage (or a linked silo) instead of dropping as stacks.
+    /// SCM: reclaimed materials stay in the material storage (or a linked silo) instead of dropping as stacks.
     /// </summary>
     [DataField]
     public bool StoreMaterials;
 
     /// <summary>
-    /// LuaM: items without a material composition return this part of their lathe recipe.
+    /// SCM: items without a material composition return this part of their lathe recipe.
     /// 0 disables it, such items are not accepted unless the whitelist allows them.
     /// </summary>
     [DataField]
     public float RecipeReturn;
 
     /// <summary>
-    /// LuaM: materials never returned from a lathe recipe.
+    /// SCM: materials never returned from a lathe recipe.
     /// </summary>
     [DataField]
     public List<ProtoId<MaterialPrototype>> RecipeReturnBlacklist = new();
@@ -173,7 +173,7 @@ public sealed partial class MaterialReclaimerComponent : Component
 }
 
 [NetSerializable, Serializable]
-public enum MaterialReclaimerUiKey : byte // LuaM
+public enum MaterialReclaimerUiKey : byte // SCM
 {
     Key
 }

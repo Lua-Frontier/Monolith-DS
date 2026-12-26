@@ -4,11 +4,11 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMechsHub
-  # LuaM-end
+  # SCM-end
   - type: Mech
     equipmentWhitelist:
       tags:
@@ -20,11 +20,11 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMechsHub
-  # LuaM-end
+  # SCM-end
   - type: Mech
     equipmentWhitelist:
       tags:
@@ -37,11 +37,11 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMechsHub
-  # LuaM-end
+  # SCM-end
   - type: Mech
     equipmentWhitelist:
       tags:
@@ -54,11 +54,11 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMechsHub
-  # LuaM-end
+  # SCM-end
   - type: Mech
     equipmentWhitelist:
       tags:
@@ -72,11 +72,11 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMechsHub
-  # LuaM-end
+  # SCM-end
   - type: Mech
     equipmentWhitelist:
       tags:
@@ -107,7 +107,7 @@
     baseState: tsfgygax
     openState: tsfgygax-open
     brokenState: tsfgygax-broken
-    maxIntegrity: 1800 # LuaM: 1500 > 1800, as the base Gygax
+    maxIntegrity: 1800 # SCM: 1500 > 1800, as the base Gygax
   - type: RadarBlip # Mono
     radarColor: "#028EDE"
     scale: 1.5
@@ -135,7 +135,7 @@
     baseState: pdvgygax
     openState: pdvgygax-open
     brokenState: pdvgygax-broken
-    maxIntegrity: 1800  # LuaM: 1500 > 1800, as the base Gygax
+    maxIntegrity: 1800  # SCM: 1500 > 1800, as the base Gygax
   - type: RadarBlip # Mono
     radarColor: "#ffde21"
     scale: 1.5
@@ -163,7 +163,7 @@
     baseState: tsfdurand
     openState: tsfdurand-open
     brokenState: tsfdurand-broken
-    maxIntegrity: 1950  # LuaM: 2400 > 1950, as the base Durand
+    maxIntegrity: 1950  # SCM: 2400 > 1950, as the base Durand
   - type: RadarBlip # Mono
     radarColor: "#028EDE"
     scale: 1.5
@@ -191,7 +191,7 @@
     baseState: pdvdurand
     openState: pdvdurand-open
     brokenState: pdvdurand-broken
-    maxIntegrity: 1950  # LuaM: 2400 > 1950, as the base Durand
+    maxIntegrity: 1950  # SCM: 2400 > 1950, as the base Durand
   - type: RadarBlip # Mono
     radarColor: "#ffde21"
     scale: 1.5
@@ -242,7 +242,7 @@
     criticalPowerStateSpeedPenalty: 0.75
     maxEquipmentAmount: 3
     airtight: true
-    maxIntegrity: 6937  # LuaM 1750 > 9250 > 6937
+    maxIntegrity: 6937  # SCM 1750 > 9250 > 6937
     pilotWhitelist:
       components:
         - HumanoidAppearance
@@ -253,13 +253,13 @@
     attackRate: 1
     damage:
       types:
-        Blunt: 180  # LuaM 25 > 180
-        Structural: 2600  # LuaM 260 > 2600
+        Blunt: 180  # SCM 25 > 180
+        Structural: 2600  # SCM 260 > 2600
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 6957 # LuaM 5000 > 9270 > 6957
+        damage: 6957 # SCM 5000 > 9270 > 6957
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -268,8 +268,8 @@
         node: start
       - !type:DoActsBehavior
         acts: ["Destruction"]
-      - !type:ExplodeBehavior # LuaM
-  - type: Explosive # LuaM
+      - !type:ExplodeBehavior # SCM
+  - type: Explosive # SCM
     explosionType: HardBombShipGun
     totalIntensity: 3700.0
     intensitySlope: 40
@@ -281,9 +281,9 @@
   - type: GenericVisualizer
   # EXTREMELY slow in gravity. Only really good to taxi, and that's about it.
   - type: MovementSpeedModifier
-    baseWalkSpeed: 0.5 # LuaM 0.75 > 0.5
-    baseSprintSpeed: 1 # LuaM 1.33 > 1
-    baseWeightlessModifier: 30 # LuaM 60 > 30
+    baseWalkSpeed: 0.5 # SCM 0.75 > 0.5
+    baseSprintSpeed: 1 # SCM 1.33 > 1
+    baseWeightlessModifier: 30 # SCM 60 > 30
   - type: RadarBlip
     radarColor: "#E3E3E3"
     scale: 3
@@ -306,7 +306,7 @@
     speedModifier: 3
     useSound:
       path: /Audio/Items/jaws_pry.ogg
-  - type: DamageProtectionBuff  # LuaM
+  - type: DamageProtectionBuff  # SCM
     modifiers:
       dermal:
         id: MechProtection
@@ -351,7 +351,7 @@
     scale: 3
     requireNoGrid: true
     shape: square
-  - type: DamageProtectionBuff # LuaM
+  - type: DamageProtectionBuff # SCM
     modifiers:
       dermal:
         id: MechProtection
@@ -378,7 +378,7 @@
     scale: 3
     requireNoGrid: true
     shape: square
-  - type: DamageProtectionBuff # LuaM
+  - type: DamageProtectionBuff # SCM
     modifiers:
       dermal:
         id: MechProtection
@@ -402,16 +402,16 @@
     openState: broadsword-open
     brokenState: broadsword-broken
     mechToPilotDamageMultiplier: 0
-    criticalPowerStateSpeedPenalty: 0.35 # LuaM 0.85 > 0.35
+    criticalPowerStateSpeedPenalty: 0.35 # SCM 0.85 > 0.35
     maxEquipmentAmount: 3
     airtight: true
-    maxIntegrity: 9562 # LuaM 2150 > 12750 > 9562
+    maxIntegrity: 9562 # SCM 2150 > 12750 > 9562
     pilotWhitelist:
       components:
         - HumanoidAppearance
         - BorgChassis
-    zoom: 1.5, 1.5  # LuaM 1.75, 1.75 > 1.5, 1.5
-  - type: MeleeWeapon # LuaM
+    zoom: 1.5, 1.5  # SCM 1.75, 1.75 > 1.5, 1.5
+  - type: MeleeWeapon # SCM
     hidden: true
     attackRate: 1
     damage:
@@ -422,7 +422,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 9582  # LuaM 3000 > 12770 > 9582
+        damage: 9582  # SCM 3000 > 12770 > 9582
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -431,8 +431,8 @@
         node: start
       - !type:DoActsBehavior
         acts: ["Destruction"]
-      - !type:ExplodeBehavior # LuaM
-  - type: Explosive # LuaM
+      - !type:ExplodeBehavior # SCM
+  - type: Explosive # SCM
     explosionType: HardBombShipGun
     totalIntensity: 3700.0
     intensitySlope: 40
@@ -440,9 +440,9 @@
     canCreateVacuum: False
   # EXTREMELY slow in gravity. Only really good to taxi, and that's about it.
   - type: MovementSpeedModifier
-    baseWalkSpeed: 0.4 # LuaM 0.75 > 0.4
-    baseSprintSpeed: 0.6 # LuaM 1.33 > 0.6
-    baseWeightlessModifier: 20 # LuaM 50 > 20
+    baseWalkSpeed: 0.4 # SCM 0.75 > 0.4
+    baseSprintSpeed: 0.6 # SCM 1.33 > 0.6
+    baseWeightlessModifier: 20 # SCM 50 > 20
   - type: Damageable
     damageModifierSet: MechArmorHeavy
   - type: Tag
@@ -451,9 +451,9 @@
     - FootstepSound
     - Halberd
     - MilitaryMechBounty
-  - type: ShipNpcTarget # LuaM
+  - type: ShipNpcTarget # SCM
     needGrid: NoGrid
-  - type: DamageProtectionBuff # LuaM
+  - type: DamageProtectionBuff # SCM
     modifiers:
       dermal:
         id: MechProtection
@@ -480,7 +480,7 @@
     scale: 3
     requireNoGrid: true
     shape: square
-  - type: DamageProtectionBuff # LuaM
+  - type: DamageProtectionBuff # SCM
     modifiers:
       dermal:
         id: MechProtection
@@ -506,7 +506,7 @@
     scale: 3
     requireNoGrid: true
     shape: square
-  - type: DamageProtectionBuff # LuaM
+  - type: DamageProtectionBuff # SCM
     modifiers:
       dermal:
         id: MechProtection
@@ -617,7 +617,7 @@
     speedModifier: 5
     useSound:
       path: /Audio/Items/jaws_pry.ogg
-  - type: ShipNpcTarget # LuaM
+  - type: ShipNpcTarget # SCM
     needGrid: NoGrid
 
 - type: entity
@@ -720,7 +720,7 @@
     - FootstepSound
     - Spyglass
     - MilitaryMechBounty
-  - type: ShipNpcTarget # LuaM
+  - type: ShipNpcTarget # SCM
     needGrid: NoGrid
 
 - type: entity
@@ -769,7 +769,7 @@
     criticalPowerStateSpeedPenalty: 0.95
     maxEquipmentAmount: 1
     airtight: true
-    maxIntegrity: 4000 # LuaM: 2000 > 4000
+    maxIntegrity: 4000 # SCM: 2000 > 4000
     pilotWhitelist:
       components:
         - HumanoidAppearance
@@ -778,7 +778,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 6000 # LuaM: 4000 > 6000
+        damage: 6000 # SCM: 4000 > 6000
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -797,7 +797,7 @@
     - FootstepSound
     - Mace
     - MilitaryMechBounty
-  - type: ShipNpcTarget # LuaM
+  - type: ShipNpcTarget # SCM
     needGrid: NoGrid
 
 - type: entity

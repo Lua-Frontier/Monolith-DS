@@ -28,9 +28,9 @@ public sealed partial class SlotDefinition
     [DataField("stripTime")] public TimeSpan StripTime { get; private set; } = TimeSpan.FromSeconds(4f);
 
     [DataField("uiWindowPos", required: true)]
-    public Vector2 UIWindowPosition { get; private set; } // LuaM
+    public Vector2 UIWindowPosition { get; private set; } // SCM
 
-    [DataField] public bool Compact { get; private set; } // LuaM
+    [DataField] public bool Compact { get; private set; } // SCM
 
     [DataField("strippingWindowPos", required: true)]
     public Vector2i StrippingWindowPos { get; private set; }

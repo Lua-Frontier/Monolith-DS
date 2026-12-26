@@ -4,24 +4,24 @@
 - type: pointOfInterest
   id: Hokkaido
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'ММС «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'ММС «Хоккайдо»'
+  name: 'ММС «Хоккайдо»' # SCM: 'MMC Hokkaido' > 'ММС «Хоккайдо»'
   minimumDistance: 2000
   maximumDistance: 8000
   spawnGroup: Required
-  gridPath: /Maps/_LuaM/POI/hokkaidoLuaM.yml # LuaM: /Maps/_Mono/POI/hokkaido.yml > /Maps/_LuaM/POI/hokkaidoLuaM.yml
+  gridPath: /Maps/_SCM/POI/hokkaidoSCM.yml # SCM: /Maps/_Mono/POI/hokkaido.yml > /Maps/_SCM/POI/hokkaidoSCM.yml
   addComponents:
-  - type: WallStyle # LuaM
-    style: MMC # LuaM
-  - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
+  - type: WallStyle # SCM
+    style: MMC # SCM
+  - type: MapRadiusIndicator # SCM: faction zone on the shuttle map
     radius: 500
-    stationFaction: Mmc # LuaM
+    stationFaction: Mmc # SCM
     color: "#fca503"
     fillAlpha: 0.15
     outlineAlpha: 0.35
   - type: IFF
-    color: "#fca503" # LuaM: #EEEEEE > #fca503 (MMC color)
+    color: "#fca503" # SCM: #EEEEEE > #fca503 (MMC color)
     readOnly: true # mono
-  - type: Company # LuaM: faction outpost
+  - type: Company # SCM: faction outpost
     companyName: MMC
   - type: WorldGenDistanceCarver
     distanceThresholds:
@@ -33,18 +33,18 @@
 
 - type: gameMap
   id: Hokkaido
-  mapName: 'ММС «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'ММС «Хоккайдо»'
-  mapPath: /Maps/_LuaM/POI/hokkaidoLuaM.yml # LuaM: /Maps/_Mono/POI/hokkaido.yml > /Maps/_LuaM/POI/hokkaidoLuaM.yml
+  mapName: 'ММС «Хоккайдо»' # SCM: 'MMC Hokkaido' > 'ММС «Хоккайдо»'
+  mapPath: /Maps/_SCM/POI/hokkaidoSCM.yml # SCM: /Maps/_Mono/POI/hokkaido.yml > /Maps/_SCM/POI/hokkaidoSCM.yml
   minPlayers: 0
   stations:
     Hokkaido:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Центр промышленной и торговой деятельности ММС в секторе. Здесь куют прибыль, а не войну."
       stationProto: RecordsFrontierOutpostCargo
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'ММС «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'ММС «Хоккайдо»'
+          mapNameTemplate: 'ММС «Хоккайдо»' # SCM: 'MMC Hokkaido' > 'ММС «Хоккайдо»'
         - type: ExtraStationInformation
           icon: /Textures/_Mono/Interface/Misc/LateJoin/lathe.png
           stationSubtext: 'frontier-lobby-hokkaido-subtext'
@@ -52,8 +52,8 @@
         - type: StationJobs
           availableJobs:
             MMCLiason: [ 1, 1 ]
-            MMCSecurity: [ 2, 2 ] # LuaM: 5 > 2
-            MMCEmployee: [ 5, 5 ] # LuaM: -1 > 5
+            MMCSecurity: [ 2, 2 ] # SCM: 5 > 2
+            MMCEmployee: [ 5, 5 ] # SCM: -1 > 5
           tags:
           - MieyoLiason
         - type: StationDeadDropHintExempt

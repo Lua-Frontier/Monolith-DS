@@ -2,7 +2,7 @@ using System.Numerics;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared._WG.Caverns;
-using Content.Shared._WG.PlanetCities; // LuaM
+using Content.Shared._WG.PlanetCities; // SCM
 using Content.Shared._WG.Planets;
 using Content.Shared.Doors.Components;
 using Content.Shared.Mining.Components;
@@ -102,7 +102,7 @@ public sealed partial class WGLandingSurveySystem : EntitySystem
                 return false;
             level = lower;
         }
-        else if (IsGroundUnder(hull, map)) // LuaM: on a city floor as on the ground, the hull has landed
+        else if (IsGroundUnder(hull, map)) // SCM: on a city floor as on the ground, the hull has landed
         {
             return false;
         }
@@ -111,10 +111,10 @@ public sealed partial class WGLandingSurveySystem : EntitySystem
             || HasComp<WGCavernLayerComponent>(level))
             return false;
 
-        const int surveyDepth = 10; // LuaM: a shorter camera range must not blind the landing instruments.
+        const int surveyDepth = 10; // SCM: a shorter camera range must not blind the landing instruments.
         for (var i = 0; i <= surveyDepth; i++)
         {
-            if (IsGroundUnder(hull, level)) // LuaM: the first layer with ground under the hull
+            if (IsGroundUnder(hull, level)) // SCM: the first layer with ground under the hull
             {
                 ground = level;
                 return _gridQuery.HasComp(level);
@@ -129,7 +129,7 @@ public sealed partial class WGLandingSurveySystem : EntitySystem
         return false;
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Whether a hull has ground under it on a map: the planet's ground layer, or a layer a city's floor was merged into
     /// with that floor holding the hull up (<see cref="CityFloorHolds"/>). A hull settles on either the same way.
@@ -164,7 +164,7 @@ public sealed partial class WGLandingSurveySystem : EntitySystem
 
         return false;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>Whether anything hard and anchored on the ground stands under one of the hull's real tiles.</summary>
     public bool ObstacleUnder(Entity<MapGridComponent> hull, Entity<MapGridComponent> ground)

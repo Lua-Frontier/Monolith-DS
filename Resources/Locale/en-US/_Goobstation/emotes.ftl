@@ -1,10 +1,10 @@
 chat-emote-name-spin = Spin
 chat-emote-name-jump = Jump
-# LuaM: flip emote removed
+# SCM: flip emote removed
 # chat-emote-name-flip = Do a flip
 chat-emote-msg-spin = spins!
 chat-emote-msg-jump = jumps!
-# LuaM: flip emote removed
+# SCM: flip emote removed
 # chat-emote-msg-flip = does a flip!
 
 

@@ -3,8 +3,8 @@
               Margin="5 5 5 5"
               SetWidth="170"
               VerticalAlignment="Top"
-              xmlns:guide="clr-namespace:Content.Client._LuaM.Guidebook">
-    <!-- LuaM: equal image slots align captions; long localized names wrap without abbreviations. -->
+              xmlns:guide="clr-namespace:Content.Client._SCM.Guidebook">
+    <!-- SCM: equal image slots align captions; long localized names wrap without abbreviations. -->
     <SpriteView Name="View" SetSize="96 96" HorizontalAlignment="Center"/>
     <guide:GuideCaption Name="Caption" HorizontalExpand="True"/>
 </BoxContainer>

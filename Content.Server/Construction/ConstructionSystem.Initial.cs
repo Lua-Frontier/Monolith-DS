@@ -1,7 +1,7 @@
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Content.Server._LuaM.Stacks; // LuaM
+using Content.Server._SCM.Stacks; // SCM
 using Content.Server.Construction.Components;
 using Content.Shared._Goobstation.Construction;
 using Content.Shared.ActionBlocker;
@@ -35,7 +35,7 @@ namespace Content.Server.Construction
         [Dependency] private EntityLookupSystem _lookupSystem = default!;
         [Dependency] private SharedTransformSystem _transformSystem = default!;
         [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
-        [Dependency] private UnitStackSystem _unitStack = default!; // LuaM
+        [Dependency] private UnitStackSystem _unitStack = default!; // SCM
 
         // --- WARNING! LEGACY CODE AHEAD! ---
         // This entire file contains the legacy code for initial construction.
@@ -222,7 +222,7 @@ namespace Content.Server.Construction
                         break;
 
                     case ArbitraryInsertConstructionGraphStep arbitraryStep:
-                        foreach (var nearby in new HashSet<EntityUid>(EnumerateNearby(user))) // LuaM: entity > nearby
+                        foreach (var nearby in new HashSet<EntityUid>(EnumerateNearby(user))) // SCM: entity > nearby
                         {
                             if (!arbitraryStep.EntityValid(nearby, EntityManager, Factory))
                                 continue;
@@ -230,7 +230,7 @@ namespace Content.Server.Construction
                             if (used.Contains(nearby))
                                 continue;
 
-                            var entity = _unitStack.TakeOne(nearby, user.ToCoordinates(0, 0)); // LuaM: one shard or fruit, not the whole stack
+                            var entity = _unitStack.TakeOne(nearby, user.ToCoordinates(0, 0)); // SCM: one shard or fruit, not the whole stack
 
                             // Dump out any stored entities in used entity
                             if (TryComp<StorageComponent>(entity, out var storage))
@@ -270,9 +270,9 @@ namespace Content.Server.Construction
                 return null;
             }
 
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             var doAfterArgs = new DoAfterArgs(EntityManager, user, doAfterTime, new AwaitedDoAfterEvent(), null)
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
             {
                 BreakOnDamage = true,
                 BreakOnMove = true,
@@ -282,9 +282,9 @@ namespace Content.Server.Construction
                 BlockDuplicate = false,
             };
 
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             if (await _doAfterSystem.WaitDoAfter(doAfterArgs) == DoAfterStatus.Cancelled)
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
             {
                 FailCleanup();
                 return null;

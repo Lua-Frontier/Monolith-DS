@@ -81,33 +81,33 @@ entities:
             angle: -1.570796 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorCobweb1
+            id: SCMDecorCobweb1
           decals:
             279: 7,0
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorCobweb1
+            id: SCMDecorCobweb1
           decals:
             280: -2,2
         - node:
             angle: 1.570796 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorCobweb1
+            id: SCMDecorCobweb1
           decals:
             281: 4,-14
         - node:
             angle: -1.570796 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorCobweb2
+            id: SCMDecorCobweb2
           decals:
             282: 7,-14
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorCobweb2
+            id: SCMDecorCobweb2
           decals:
             283: 0,2
         - node:

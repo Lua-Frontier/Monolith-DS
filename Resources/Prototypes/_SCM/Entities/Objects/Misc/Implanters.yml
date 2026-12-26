@@ -1,0 +1,14 @@
+- type: entity
+  id: MMCUplinkImplanter
+  suffix: uplink
+  parent:
+    - BaseImplantOnlyImplanterSyndi
+  components:
+  # SCM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusServiceImplants
+  # SCM-end
+  - type: Implanter
+    implant: MMCUplinkImplant

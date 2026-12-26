@@ -5,7 +5,7 @@
   maxLimit: 1
   loadouts:
   # TSF playtime guns
-  - ContractorSpecialGunEg4 # LuaM: returned
+  - ContractorSpecialGunEg4 # SCM: returned
   #- ContractorSpecialGunAnnie
   #- ContractorSpecialGunVulcan
   - ContractorSpecialGunEnforcer
@@ -24,16 +24,16 @@
   - ContractorSpecialGunMla34
   #- ContractorSpecialGunMla79
   - ContractorSpecialGunMalandro
-  # - ContractorSpecialWeapon101 # LuaM # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
-  - ContractorSpecialGunIroh # LuaM
-  - ContractorSpecialGunAK12 # LuaM
-  - ContractorSpecialGunSaiga # LuaM
-  - ContractorSpecialGunKedr # LuaM
+  # - ContractorSpecialWeapon101 # SCM # SCM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+  - ContractorSpecialGunIroh # SCM
+  - ContractorSpecialGunAK12 # SCM
+  - ContractorSpecialGunSaiga # SCM
+  - ContractorSpecialGunKedr # SCM
 # TSF playtime weapons
 
 - type: loadout
   id: ContractorSpecialGunEg4
-  #name: EG-4 gun case # Commented by LuaM
+  #name: EG-4 gun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivTSFVet
@@ -43,7 +43,7 @@
 
 - type: loadout
   id: ContractorSpecialGunAnnie
-  #name: annie gun case # Commented by LuaM
+  #name: annie gun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivTSFVet
@@ -53,7 +53,7 @@
 
 - type: loadout
   id: ContractorSpecialGunVulcan
-  #name: vulcan gun case # Commented by LuaM
+  #name: vulcan gun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivTSFVet
@@ -63,7 +63,7 @@
 
 - type: loadout
   id: ContractorSpecialGunEnforcer
-  #name: enforcer gun case # Commented by LuaM
+  #name: enforcer gun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivTSFVet
@@ -73,7 +73,7 @@
 
 - type: loadout
   id: ContractorSpecialGunVector9mm
-  #name: vector gun case (9mm) # Commented by LuaM
+  #name: vector gun case (9mm) # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivTSFVet
@@ -83,7 +83,7 @@
 
 - type: loadout
   id: ContractorSpecialGunVector45Acp
-  #name: vector gun case (.45 ACP) # Commented by LuaM
+  #name: vector gun case (.45 ACP) # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivTSFVet
@@ -93,7 +93,7 @@
 
 - type: loadout
   id: ContractorSpecialGunBandit
-  #name: MR-3C bandit gun case # Commented by LuaM
+  #name: MR-3C bandit gun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivTSFVet
@@ -105,7 +105,7 @@
 
 - type: loadout
   id: ContractorSpecialGunAk502
-  #name: AK-502 gun case # Commented by LuaM
+  #name: AK-502 gun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivVet
@@ -115,7 +115,7 @@
 
 - type: loadout
   id: ContractorSpecialGunBigLeady
-  #name: big leady gun case # Commented by LuaM
+  #name: big leady gun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivVet
@@ -125,7 +125,7 @@
 
 - type: loadout
   id: ContractorSpecialGunMalandro
-  #name: RS-2 Malandro gun case # Commented by LuaM
+  #name: RS-2 Malandro gun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivVet
@@ -138,7 +138,7 @@
 
 - type: loadout
   id: ContractorSpecialGunAnaconda
-  #name: anaconda gun case # Commented by LuaM
+  #name: anaconda gun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivRogueDefector
@@ -148,7 +148,7 @@
 
 - type: loadout
   id: ContractorSpecialGunMla73
-  name: MlA-73 gun case # Commented by LuaM
+  name: MlA-73 gun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivRogueDefector
@@ -158,7 +158,7 @@
 
 - type: loadout
   id: ContractorSpecialGunWspr
-  name: WSPR gun case # Commented by LuaM
+  name: WSPR gun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivRogueDefector
@@ -170,7 +170,7 @@
 
 - type: loadout
   id: ContractorSpecialGunSmartSMG
-  name: abielle smartgun case # Commented by LuaM
+  name: abielle smartgun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivSkilled
@@ -180,7 +180,7 @@
 
 - type: loadout
   id: ContractorSpecialGunMla34
-  name: MlA-34 smartgun case # Commented by LuaM
+  name: MlA-34 smartgun case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivSkilled
@@ -190,7 +190,7 @@
 
 - type: loadout
   id: ContractorSpecialGunMla79
-  name: MlA-79 smart LMG case # Commented by LuaM
+  name: MlA-79 smart LMG case # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: MonoCivPro

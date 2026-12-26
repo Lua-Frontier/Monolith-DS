@@ -8,7 +8,7 @@
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
     state: buckshot
   - type: Projectile
-    deleteOnCollide: true # LuaM
+    deleteOnCollide: true # SCM
     damage:
       types:
         Blunt: 4
@@ -27,7 +27,7 @@
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
     state: buckshot
   - type: Projectile
-    deleteOnCollide: true # LuaM
+    deleteOnCollide: true # SCM
     damage:
       types:
         Piercing: 45
@@ -44,7 +44,7 @@
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
     state: buckshot-flare
   - type: Projectile
-    deleteOnCollide: true # LuaM
+    deleteOnCollide: true # SCM
     damage:
       types:
         Blunt: 1

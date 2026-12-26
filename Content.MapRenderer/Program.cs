@@ -27,7 +27,7 @@ namespace Content.MapRenderer
 
         internal static async Task Main(string[] args)
         {
-            // LuaM-start: guidebook catalogue export.
+            // SCM-start: guidebook catalogue export.
             if (args.Contains("--guidebook-catalog"))
             {
                 Environment.SetEnvironmentVariable("COLOSS_GUIDEBOOK_WORKER", "1");
@@ -38,7 +38,7 @@ namespace Content.MapRenderer
                     await pair.Server.WaitPost(() =>
                     {
                         var catalogue = pair.Server.ResolveDependency<Robust.Shared.GameObjects.IEntityManager>()
-                            .System<Content.Server._LuaM.Guidebook.GuidebookCatalogSystem>().BuildSnapshot();
+                            .System<Content.Server._SCM.Guidebook.GuidebookCatalogSystem>().BuildSnapshot();
                         File.WriteAllText(args[Array.IndexOf(args, "--guidebook-catalog") + 1],
                             System.Text.Json.JsonSerializer.Serialize(catalogue, new System.Text.Json.JsonSerializerOptions { IncludeFields = true, WriteIndented = true }));
                     });
@@ -47,7 +47,7 @@ namespace Content.MapRenderer
                 PoolManager.Shutdown();
                 return;
             }
-            // LuaM-end
+            // SCM-end
 
             if (!CommandLineArguments.TryParse(args, out var arguments))
                 return;

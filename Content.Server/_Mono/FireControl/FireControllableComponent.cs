@@ -32,18 +32,18 @@ public sealed partial class FireControllableComponent : Component
     [DataField]
     public bool IgnoreLos = false;
 
-    // LuaM
+    // SCM
     /// <summary>
     /// When the weapon last fired, shown on the gunnery console as the start of its reload.
     /// </summary>
     [ViewVariables]
     public TimeSpan LastShot = TimeSpan.Zero;
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Fire control processing power used by this weapon. When unset, it comes from the weapon's ship gun class.
     /// </summary>
     [DataField]
     public int? ProcessingPowerCost;
-    // LuaM-end
+    // SCM-end
 }

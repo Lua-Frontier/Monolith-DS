@@ -354,7 +354,7 @@
     - FoodBreadMoldySlice
     - FoodBreadMoldy
     - FoodPizzaMoldySlice
-    - FoodMeatDragon # LuaM
+    - FoodMeatDragon # SCM
     rareChance: 0.05
 
 - type: entity
@@ -383,7 +383,7 @@
     - CutterMachineFlatpack
     - DawInstrumentFlatpack
     - MinimoogInstrumentFlatpack
-    # - ComputerIFFFlatpack # LuaM: only VG and Syndicate ships have this console
+    # - ComputerIFFFlatpack # SCM: only VG and Syndicate ships have this console
     - JukeboxFlatpack
     - VendingMachineBoozeFlatpack
     - VendingMachineCigsFlatpack
