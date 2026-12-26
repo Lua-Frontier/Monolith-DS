@@ -1,0 +1,31 @@
+# Made by Maksimvini (Discord) 2025 CC-BY-SA 3.0, Ported from Lua to Sector Coloss on 26.12.2026
+
+- type: entity
+  parent: VendingMachine
+  id: UnderwearDrobe22T
+  name: UnderwearDrobe
+  description: Selling you that one pair of socks that you forgot
+  components:
+  - type: VendingMachine
+    pack: UnderwearDrobeInventoryAux
+    offState: off
+    brokenState: broken
+    normalState: normal-unshaded
+  - type: DatasetVocalizer
+    dataset: UnderwearDrobeADV
+  - type: SpeakOnUIClosed
+    pack: UnderwearDrobeADV
+  - type: Sprite
+    sprite: _SCM/Structures/Machines/VendingMachines/UnderwearDrob.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#326e3f"
