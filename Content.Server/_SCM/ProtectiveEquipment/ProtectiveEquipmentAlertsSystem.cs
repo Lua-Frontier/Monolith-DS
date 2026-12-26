@@ -61,7 +61,7 @@ public sealed partial class ProtectiveEquipmentAlertsSystem : EntitySystem
             if (shield == null)
                 _alerts.ClearAlert(uid, ShieldAlert);
             else
-                _alerts.ShowAlert(uid, ShieldAlert, GetDurabilityValue(shield.Runtime.Charge));
+                _alerts.ShowAlert(uid, ShieldAlert, GetShieldAlertValue(shield));
 
             if (plateHolder == null || plateUid == EntityUid.Invalid ||
                 !TryComp<ArmorPlateItemComponent>(plateUid, out var plate) || plate.MaxDurability <= 0 ||
@@ -79,5 +79,13 @@ public sealed partial class ProtectiveEquipmentAlertsSystem : EntitySystem
     private static short GetDurabilityValue(float current)
     {
         return (short)Math.Clamp((int)MathF.Round(current), 0, short.MaxValue);
+    }
+
+    private static short GetShieldAlertValue(PersonalShieldComponent shield)
+    {
+        if (shield.Runtime.Offline > 0f || shield.Runtime.Shatter > 0f)
+            return (short)Math.Clamp((int)MathF.Ceiling(shield.Runtime.Offline), 0, short.MaxValue);
+
+        return GetDurabilityValue(shield.Runtime.Charge);
     }
 }

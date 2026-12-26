@@ -7,14 +7,18 @@ using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
+using Content.Shared.Input;
 using Content.Shared.Item.ItemToggle;
 using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Power.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Projectiles;
+using Content.Shared.Verbs;
+using Robust.Shared.Input.Binding;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Timing;
+using Robust.Shared.Utility;
 
 namespace Content.Shared._Mono.PersonalShield;
 
@@ -45,8 +49,56 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
         SubscribeLocalEvent<PersonalShieldComponent, ItemToggleActivateAttemptEvent>(OnActivateAttempt);
         SubscribeLocalEvent<PersonalShieldComponent, GotUnequippedEvent>(OnUnequipped);
         SubscribeLocalEvent<PersonalShieldComponent, ExaminedEvent>(OnExamined);
+        // LuaM-start
+        SubscribeLocalEvent<PersonalShieldComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
         SubscribeLocalEvent<ProjectileComponent, ProjectileHitEvent>(OnProjectileHit);
+
+        CommandBinds.Builder
+            .Bind(ContentKeyFunctions.ToggleHardsuitShield,
+                InputCmdHandler.FromDelegate(ToggleWornHardsuitShield, handle: false, outsidePrediction: false))
+            .Register<SharedPersonalShieldSystem>();
     }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        CommandBinds.Unregister<SharedPersonalShieldSystem>();
+    }
+
+    private void ToggleWornHardsuitShield(ICommonSession? session)
+    {
+        if (session?.AttachedEntity is not { Valid: true } wearer || !Exists(wearer) ||
+            !_inventory.TryGetSlotEntity(wearer, "outerClothing", out var suit) ||
+            !TryComp<PersonalShieldComponent>(suit.Value, out _) ||
+            !_itemToggleQuery.TryComp(suit.Value, out var toggle))
+            return;
+
+        _toggle.Toggle((suit.Value, toggle), wearer);
+    }
+
+    private void OnGetVerbs(Entity<PersonalShieldComponent> ent, ref GetVerbsEvent<Verb> args)
+    {
+        if (!args.CanAccess || !args.CanInteract)
+            return;
+
+        var isBroken = ent.Comp.Runtime.Offline > 0f || ent.Comp.Runtime.Shatter > 0f;
+        args.Verbs.Add(new Verb
+        {
+            Text = Loc.GetString("personal-shield-reset-verb"),
+            Icon = new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/VerbIcons/refresh.svg.192dpi.png")),
+            Disabled = isBroken,
+            Message = isBroken ? Loc.GetString("personal-shield-reset-already-broken") : null,
+            Act = () =>
+            {
+                if (!TryComp<PersonalShieldComponent>(ent, out var shield) ||
+                    shield.Runtime.Offline > 0f || shield.Runtime.Shatter > 0f)
+                    return;
+
+                Fracture((ent, shield));
+            },
+        });
+    }
+        // LuaM-end
 
     private void OnAction(Entity<PersonalShieldComponent> ent, ref PersonalShieldActionEvent ev)
     {

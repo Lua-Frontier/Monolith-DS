@@ -1,4 +1,4 @@
-## General stuff
+﻿## General stuff
 
 ui-options-title = Игровые настройки
 ui-options-tab-accessibility = Доступность
@@ -138,6 +138,7 @@ ui-options-function-activate-item-in-hand = Использовать предм�
 ui-options-function-alt-activate-item-in-hand = Альтернативно использовать предмет в руке
 ui-options-function-rack-gun = Передёрнуть затвор
 ui-options-function-toggle-aim = Поднять или опустить прицел
+ui-options-function-toggle-hardsuit-shield = Переключить щит скафандра
 ui-options-function-activate-item-in-world = Использовать предмет в мире
 ui-options-function-alt-activate-item-in-world = Альтернативно использовать предмет в мире
 ui-options-function-drop = Положить предмет

@@ -72,6 +72,7 @@ namespace Content.Client.Input
             human.AddFunction(ContentKeyFunctions.AltUseItemInHand);
             human.AddFunction(ContentKeyFunctions.RackGun); // SCM
             human.AddFunction(ContentKeyFunctions.ToggleAim); // SCM
+            human.AddFunction(ContentKeyFunctions.ToggleHardsuitShield); // SCM
             human.AddFunction(ContentKeyFunctions.OpenCharacterMenu);
             human.AddFunction(ContentKeyFunctions.OpenEmotesMenu);
             human.AddFunction(ContentKeyFunctions.OpenLanguageMenu); // Einstein Engines - Language

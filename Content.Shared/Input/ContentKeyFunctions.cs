@@ -9,6 +9,7 @@ namespace Content.Shared.Input
         public static readonly BoundKeyFunction AltUseItemInHand = "AltActivateItemInHand";
         public static readonly BoundKeyFunction RackGun = "RackGun"; // SCM
         public static readonly BoundKeyFunction ToggleAim = "ToggleAim"; // SCM
+        public static readonly BoundKeyFunction ToggleHardsuitShield = "ToggleHardsuitShield"; // SCM
         public static readonly BoundKeyFunction ActivateItemInWorld = "ActivateItemInWorld";
         public static readonly BoundKeyFunction AltActivateItemInWorld = "AltActivateItemInWorld";
         public static readonly BoundKeyFunction Drop = "Drop";

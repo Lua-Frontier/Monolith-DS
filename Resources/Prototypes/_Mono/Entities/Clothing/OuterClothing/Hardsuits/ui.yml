@@ -66,7 +66,7 @@
       maxCharge: 250 # SCM 600 > 250
       regenRate: 6
       spinupTime: 1
-      breakCooldown: 60 # SCM 30 > 60
+      breakCooldown: 25 # SCM: 60 > 25
       powerDraw: 0.5
   - type: Battery
     maxCharge: 60
