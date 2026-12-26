@@ -1,6 +1,5 @@
 using System.Numerics;
 using Content.Shared._Crescent.ShipShields;
-using Content.Shared._SCM.Performance;
 using Content.Shared.Projectiles;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -26,8 +25,12 @@ public sealed partial class ProjectileSystem
 
     private readonly List<FlightRay> _rays = new();
     private int _rayCount;
-    private bool _shortRays;
-    private bool _parallelRays;
+
+    /// <summary>Tests turn this off to compare with the engine's ray.</summary>
+    public bool UseShortRays = true;
+
+    /// <summary>Tests turn this off to compare with a single thread.</summary>
+    public bool UseParallelRays = true;
 
     /// <summary>One projectile's search, reused between ticks.</summary>
     private sealed class FlightRay
@@ -54,12 +57,6 @@ public sealed partial class ProjectileSystem
         public bool Near;
 
         public readonly List<(EntityUid Entity, float Distance)> Hits = new();
-    }
-
-    private void InitializeRays()
-    {
-        Subs.CVar(_config, PerformanceCVars.ProjectileShortRays, value => _shortRays = value, true);
-        Subs.CVar(_config, PerformanceCVars.ProjectileParallelRays, value => _parallelRays = value, true);
     }
 
     private FlightRay NextRay()
@@ -106,7 +103,7 @@ public sealed partial class ProjectileSystem
 
     private void CastRays()
     {
-        if (!_shortRays)
+        if (!UseShortRays)
         {
             for (var i = 0; i < _rayCount; i++)
             {
@@ -124,7 +121,7 @@ public sealed partial class ProjectileSystem
             return;
         }
 
-        if (_parallelRays)
+        if (UseParallelRays)
         {
             _parallelManager.ProcessNow(new RayJob(this), _rayCount);
             return;

@@ -3,7 +3,6 @@ using Content.Server._Mono.Projectiles.TargetGuided;
 using Content.Server._Mono.Projectiles.TargetSeeking;
 using Content.Server.Explosion.Components;
 using Content.Shared._Mono.SpaceArtillery;
-using Content.Shared._SCM.Performance;
 using Content.Shared.CCVar;
 using Content.Shared.Projectiles;
 using Robust.Shared;
@@ -30,7 +29,9 @@ public sealed partial class ProjectileSystem
     [Dependency] private EntityQuery<TriggerOnProximityComponent> _proximityQuery;
     [Dependency] private EntityQuery<JointComponent> _jointQuery;
 
-    private bool _freeFlight;
+    /// <summary>Tests turn this off to compare with the solver. Needs <see cref="UseShortRays"/>.</summary>
+    public bool UseFreeFlight = true;
+
     private float _minFriction;
     private float _maxFlightSpeed;
 
@@ -40,7 +41,6 @@ public sealed partial class ProjectileSystem
         SubscribeLocalEvent<ProjectileComponent, EntityTerminatingEvent>(OnFlightTerminating);
         SubscribeLocalEvent<ProjectileComponent, ComponentShutdown>(OnFlightShutdown);
 
-        Subs.CVar(_config, PerformanceCVars.ProjectileFreeFlight, value => _freeFlight = value, true);
         Subs.CVar(_config, CCVars.MinFriction, value => _minFriction = value, true);
         Subs.CVar(_config, CVars.MaxLinVelocity, _ => UpdateMaxFlightSpeed(), true);
         Subs.CVar(_config, CVars.NetTickrate, _ => UpdateMaxFlightSpeed());
@@ -74,7 +74,7 @@ public sealed partial class ProjectileSystem
     /// <summary>Moves a shot whose path is clear for this tick, if the solver would do nothing else with it.</summary>
     private void TryFreeFlight(EntityUid uid, ProjectileComponent projectile, PhysicsComponent body, TransformComponent xform, float frameTime)
     {
-        if (!_freeFlight
+        if (!UseFreeFlight
             || !_shipShotQuery.HasComp(uid)
             || projectile.LinearDampening != 0f
             || _minFriction > 0f

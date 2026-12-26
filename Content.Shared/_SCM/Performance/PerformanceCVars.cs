@@ -47,18 +47,6 @@ public sealed class PerformanceCVars
     public static readonly CVarDef<bool> IdleHelmsSkipWorldgen =
         CVarDef.Create("scm.worldgen.idle_helms_skip", true, CVar.SERVERONLY);
 
-    /// <summary>Fast ship shots with nothing near their path are moved once per tick outside of the physics solver. Needs <see cref="ProjectileShortRays"/>.</summary>
-    public static readonly CVarDef<bool> ProjectileFreeFlight =
-        CVarDef.Create("scm.projectile.free_flight", true, CVar.SERVERONLY);
-
-    /// <summary>Fast projectiles search only the stretch they cover this tick instead of their whole line across the map.</summary>
-    public static readonly CVarDef<bool> ProjectileShortRays =
-        CVarDef.Create("scm.projectile.short_rays", true, CVar.SERVERONLY);
-
-    /// <summary>Searches of fast projectiles run on several threads. Needs <see cref="ProjectileShortRays"/>.</summary>
-    public static readonly CVarDef<bool> ProjectileParallelRays =
-        CVarDef.Create("scm.projectile.parallel_rays", true, CVar.SERVERONLY);
-
     public static readonly CVarDef<float> ThrowSweepSpeed =
         CVarDef.Create("scm.throw_sweep_speed", 6f, CVar.SERVERONLY);
 

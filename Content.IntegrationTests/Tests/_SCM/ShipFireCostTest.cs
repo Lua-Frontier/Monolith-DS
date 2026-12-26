@@ -8,7 +8,6 @@ using Content.Server._Mono.FireControl;
 using Content.Server.Projectiles;
 using Content.Shared._Crescent.ShipShields;
 using Content.Shared._Mono.Weapons.Ranged.Components;
-using Content.Shared._SCM.Performance;
 using Content.Shared.Damage;
 using Content.Shared.Physics;
 using Content.Shared.Power.EntitySystems;
@@ -223,7 +222,7 @@ public sealed class ShipFireCostTest
 
         await server.WaitPost(() =>
         {
-            server.CfgMan.SetCVar(PerformanceCVars.ProjectileFreeFlight, freeFlight);
+            server.System<ProjectileSystem>().UseFreeFlight = freeFlight;
             maps.CreateMap(out mapId);
 
             var turning = Ship(new Vector2(0, 0));
@@ -255,13 +254,13 @@ public sealed class ShipFireCostTest
                 Velocity = physics.GetMapLinearVelocity(clear),
                 LeftSolver = !solved,
             };
-            server.CfgMan.SetCVar(PerformanceCVars.ProjectileFreeFlight, false);
+            server.System<ProjectileSystem>().UseFreeFlight = false;
         });
         await server.WaitRunTicks(14);
 
         await server.WaitPost(() =>
         {
-            server.CfgMan.SetCVar(PerformanceCVars.ProjectileFreeFlight, freeFlight);
+            server.System<ProjectileSystem>().UseFreeFlight = freeFlight;
             flight = flight with
             {
                 BackInSolver = physics.AwakeBodies.Contains((clear, ent.GetComponent<PhysicsComponent>(clear), ent.GetComponent<TransformComponent>(clear))),
@@ -270,7 +269,7 @@ public sealed class ShipFireCostTest
                 Gone = !ent.EntityExists(hitting),
             };
             maps.DeleteMap(mapId);
-            server.CfgMan.SetCVar(PerformanceCVars.ProjectileFreeFlight, true);
+            server.System<ProjectileSystem>().UseFreeFlight = true;
         });
         await server.WaitRunTicks(2);
         return flight;
@@ -370,8 +369,8 @@ public sealed class ShipFireCostTest
 
             List<(EntityUid Entity, float Distance)>[] Find(bool shortRays, bool parallel)
             {
-                server.CfgMan.SetCVar(PerformanceCVars.ProjectileShortRays, shortRays);
-                server.CfgMan.SetCVar(PerformanceCVars.ProjectileParallelRays, parallel);
+                server.System<ProjectileSystem>().UseShortRays = shortRays;
+                server.System<ProjectileSystem>().UseParallelRays = parallel;
                 return system.FindHits(shot, stretches);
             }
 
@@ -419,8 +418,8 @@ public sealed class ShipFireCostTest
             MapId mapId = default;
             await server.WaitPost(() =>
             {
-                server.CfgMan.SetCVar(PerformanceCVars.ProjectileFreeFlight, current);
-                server.CfgMan.SetCVar(PerformanceCVars.ProjectileShortRays, current);
+                server.System<ProjectileSystem>().UseFreeFlight = current;
+                server.System<ProjectileSystem>().UseShortRays = current;
                 maps.CreateMap(out mapId);
                 for (var i = 0; i < lanes; i++)
                 {
@@ -444,8 +443,8 @@ public sealed class ShipFireCostTest
                     touched[i] = ent.GetComponent<DamageableComponent>(walls[i]).TotalDamage > 0;
 
                 maps.DeleteMap(mapId);
-                server.CfgMan.SetCVar(PerformanceCVars.ProjectileFreeFlight, true);
-                server.CfgMan.SetCVar(PerformanceCVars.ProjectileShortRays, true);
+                server.System<ProjectileSystem>().UseFreeFlight = true;
+                server.System<ProjectileSystem>().UseShortRays = true;
             });
             await server.WaitRunTicks(2);
             return touched;

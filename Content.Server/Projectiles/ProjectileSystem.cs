@@ -50,7 +50,6 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         // Mono
         UpdatesBefore.Add(typeof(SharedPhysicsSystem));
         InitializeFreeFlight(); // SCM
-        InitializeRays(); // SCM
     }
 
     public override DamageSpecifier? ProjectileCollide(Entity<ProjectileComponent, PhysicsComponent> projectile, EntityUid target, MapCoordinates? collisionCoordinates, bool predicted = false)
