@@ -145,11 +145,6 @@
   cost: { MonolithicCrystal: 3 }
   categories: [ UplinkColossusImplants ]
 
-- type: listing
-  id: UplinkColossusPlateletFactoriesPDVAutosurgeon
-  productEntity: AutosurgeonPlateletFactoriesPDVFlatpack
-  cost: { MonolithicCrystal: 4 }
-  categories: [ UplinkColossusImplants ]
 # SCM-end
 
 # Ammo

@@ -187,7 +187,6 @@
   - AutosurgeonDermalArmorReflectiveRecipe
   - AutosurgeonPlateletFactoriesRecipe
   - AutosurgeonPlateletFactoriesMk2Recipe
-  - AutosurgeonPlateletFactoriesMk3Recipe
   technologyPrerequisites:
   - ColossusBasicArmor
   position: 8, 7
