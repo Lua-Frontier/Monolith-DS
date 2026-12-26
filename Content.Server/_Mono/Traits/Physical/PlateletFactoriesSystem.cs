@@ -46,6 +46,10 @@ public sealed partial class PlateletFactoriesSystem : EntitySystem
 
             var interval = TimeSpan.FromSeconds(Math.Max(0.1f, comp.IntervalSeconds));
             comp.NextUpdate += interval;
+            // SCM-start: an upgrade resets the timer, don't heal every tick to catch up with the server uptime
+            if (comp.NextUpdate <= curTime)
+                comp.NextUpdate = curTime + interval;
+            // SCM-end
 
             Tick(uid, comp);
         }
