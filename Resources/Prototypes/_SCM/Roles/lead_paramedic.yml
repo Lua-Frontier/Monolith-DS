@@ -184,8 +184,11 @@
 - type: loadout
   id: SCMLeadParamedicSeniorPDA
   effects:
-  - !type:GroupLoadoutEffect
-    proto: ContractorT2
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobSCMLeadParamedic
+      time: 360000 # 100 hours
   price: 500
   equipment:
     id: SCMLeadParamedicSeniorPDA

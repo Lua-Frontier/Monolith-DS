@@ -20,6 +20,34 @@ namespace Content.IntegrationTests.Tests._SCM;
 
 public sealed class NewYearTreeTest : InteractionTest
 {
+    // SCM-start
+    [Test]
+    public async Task FireworksLifecycle()
+    {
+        await SpawnTarget("SCMNewYearFireworks");
+        var box = STarget!.Value;
+        var fireworks = SEntMan.GetComponent<Content.Server._SCM.NewYear.SCMFireworksComponent>(box);
+        await InteractUsing("Wrench");
+        await DeleteHeldEntity();
+        Assert.That(fireworks.Started, Is.False);
+        await Interact();
+        Assert.That(fireworks.Salvo, Is.Not.Null);
+        var salvo = fireworks.Salvo!.Value;
+        var timer = SEntMan.GetComponent<Robust.Shared.Spawners.TimedDespawnComponent>(salvo);
+        Assert.That(timer.Lifetime, Is.InRange(295f, 300f));
+        await InteractUsing("Screwdriver");
+        Assert.That(SEntMan.EntityExists(box));
+        await Server.WaitPost(() => timer.Lifetime = 0);
+        await RunTicks(5);
+        Assert.That(SEntMan.EntityExists(salvo), Is.False);
+        await DeleteHeldEntity();
+        await Interact();
+        Assert.That(fireworks.Salvo, Is.EqualTo(salvo));
+        await InteractUsing("Screwdriver");
+        Assert.That(SEntMan.EntityExists(box), Is.False);
+    }
+    // SCM-end
+
     [Test]
     public async Task MediumTreeRequiresBothHands()
     {

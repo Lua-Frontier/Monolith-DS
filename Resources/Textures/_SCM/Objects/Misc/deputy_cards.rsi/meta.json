@@ -18,6 +18,12 @@
     },
     {
       "name": "lead_paramedic"
+    },
+    {
+      "name": "security_guard"
+    },
+    {
+      "name": "paramedic"
     }
   ]
 }

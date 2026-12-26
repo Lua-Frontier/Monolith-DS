@@ -18,6 +18,10 @@
     size: Large
     sprite: _SCM/NewYear/trees_inhand.rsi
     heldPrefix: small
+  - type: PointLight
+    color: "#ffcb91"
+    radius: 2.5
+    energy: 1
   - type: Sprite
     sprite: _SCM/NewYear/trees.rsi
     layers:
@@ -46,6 +50,10 @@
   - type: HeldSpeedModifier
     walkModifier: 0.7
     sprintModifier: 0.7
+  - type: PointLight
+    color: "#ffcb91"
+    radius: 3.25
+    energy: 1
   - type: Sprite
     sprite: _SCM/NewYear/trees.rsi
     layers:
@@ -69,6 +77,10 @@
   - type: InteractionOutline
   - type: Pullable
     fixedRotation: true
+  - type: PointLight
+    color: "#ffcb91"
+    radius: 4
+    energy: 1
   - type: Sprite
     sprite: _SCM/NewYear/trees.rsi
     layers:
@@ -107,6 +119,10 @@
   parent: SCMNewYearTreeSnowBase
   name: small snow-covered New Year tree
   components:
+  - type: PointLight
+    color: "#ffcb91"
+    radius: 2.5
+    energy: 1
   - type: Sprite
     layers:
     - state: small-snow
@@ -119,6 +135,10 @@
   parent: SCMNewYearTreeSnowBase
   name: medium snow-covered New Year tree
   components:
+  - type: PointLight
+    color: "#ffcb91"
+    radius: 3.25
+    energy: 1
   - type: Sprite
     layers:
     - state: medium-snow
@@ -131,6 +151,10 @@
   parent: SCMNewYearTreeSnowBase
   name: large snow-covered New Year tree
   components:
+  - type: PointLight
+    color: "#ffcb91"
+    radius: 4
+    energy: 1
   - type: Sprite
     layers:
     - state: large-snow
@@ -202,8 +226,18 @@
     drawdepth: Overdoors
 
 - type: entity
-  id: SCMNewYearGarlandRed
+  abstract: true
+  id: SCMNewYearGarlandBase
   parent: SCMNewYearStrandBase
+  components:
+  - type: PointLight
+    castShadows: false
+    radius: 1.6
+    energy: 0.75
+
+- type: entity
+  id: SCMNewYearGarlandRed
+  parent: SCMNewYearGarlandBase
   name: red festive lights
   description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
   components:
@@ -221,12 +255,10 @@
     base: red
   - type: PointLight
     color: "#ff374c"
-    radius: 1.6
-    energy: 0.75
 
 - type: entity
   id: SCMNewYearGarlandOrange
-  parent: SCMNewYearStrandBase
+  parent: SCMNewYearGarlandBase
   name: orange festive lights
   description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
   components:
@@ -244,12 +276,10 @@
     base: orange
   - type: PointLight
     color: "#ff9031"
-    radius: 1.6
-    energy: 0.75
 
 - type: entity
   id: SCMNewYearGarlandYellow
-  parent: SCMNewYearStrandBase
+  parent: SCMNewYearGarlandBase
   name: yellow festive lights
   description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
   components:
@@ -267,12 +297,10 @@
     base: yellow
   - type: PointLight
     color: "#ffe239"
-    radius: 1.6
-    energy: 0.75
 
 - type: entity
   id: SCMNewYearGarlandGreen
-  parent: SCMNewYearStrandBase
+  parent: SCMNewYearGarlandBase
   name: green festive lights
   description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
   components:
@@ -290,12 +318,10 @@
     base: green
   - type: PointLight
     color: "#41ef7a"
-    radius: 1.6
-    energy: 0.75
 
 - type: entity
   id: SCMNewYearGarlandCyan
-  parent: SCMNewYearStrandBase
+  parent: SCMNewYearGarlandBase
   name: cyan festive lights
   description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
   components:
@@ -313,12 +339,10 @@
     base: cyan
   - type: PointLight
     color: "#36edff"
-    radius: 1.6
-    energy: 0.75
 
 - type: entity
   id: SCMNewYearGarlandBlue
-  parent: SCMNewYearStrandBase
+  parent: SCMNewYearGarlandBase
   name: blue festive lights
   description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
   components:
@@ -336,12 +360,10 @@
     base: blue
   - type: PointLight
     color: "#5183ff"
-    radius: 1.6
-    energy: 0.75
 
 - type: entity
   id: SCMNewYearGarlandPurple
-  parent: SCMNewYearStrandBase
+  parent: SCMNewYearGarlandBase
   name: purple festive lights
   description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
   components:
@@ -359,12 +381,10 @@
     base: purple
   - type: PointLight
     color: "#b86aff"
-    radius: 1.6
-    energy: 0.75
 
 - type: entity
   id: SCMNewYearGarlandPink
-  parent: SCMNewYearStrandBase
+  parent: SCMNewYearGarlandBase
   name: pink festive lights
   description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
   components:
@@ -382,12 +402,10 @@
     base: pink
   - type: PointLight
     color: "#ff7ccc"
-    radius: 1.6
-    energy: 0.75
 
 - type: entity
   id: SCMNewYearGarlandRainbow
-  parent: SCMNewYearStrandBase
+  parent: SCMNewYearGarlandBase
   name: rainbow festive lights
   description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
   components:
@@ -405,8 +423,6 @@
     base: rainbow
   - type: PointLight
     color: "#ffe1cc"
-    radius: 1.6
-    energy: 0.75
 
 - type: entity
   id: SCMNewYearTinselRed
@@ -713,6 +729,16 @@
     sprite: _SCM/NewYear/frost-hat.rsi
   - type: Clothing
     sprite: _SCM/NewYear/frost-hat.rsi
+    # SCM-start
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: 0, 0.15625
+  - type: HideLayerClothing
+    layers:
+      HeadTop: HEAD
+      HeadSide: HEAD
+  # SCM-end
 
 - type: entity
   id: SCMNewYearSocksFrost
@@ -763,6 +789,16 @@
     sprite: _SCM/NewYear/holly-hat.rsi
   - type: Clothing
     sprite: _SCM/NewYear/holly-hat.rsi
+    # SCM-start
+    clothingVisuals:
+      head:
+      - state: equipped-HELMET
+        offset: 0, 0.15625
+  - type: HideLayerClothing
+    layers:
+      HeadTop: HEAD
+      HeadSide: HEAD
+  # SCM-end
 
 - type: entity
   id: SCMNewYearSocksHolly
@@ -888,18 +924,16 @@
   id: SCMNewYearFireworks
   parent: BaseItem
   name: midnight fireworks box
-  description: Use in hand to launch a single fireworks display.
+  description: Secure with a wrench and click to start a five-minute display. Dismantle the spent box with a screwdriver.
   components:
   - type: Sprite
     sprite: _SCM/NewYear/boxes.rsi
     state: fireworks
   - type: Item
     size: Normal
-  - type: SpawnItemsOnUse
-    items:
-    - id: SCMNewYearSalvo
-    sound:
-      path: /Audio/Effects/balloon-pop.ogg
+  - type: Anchorable
+  - type: Appearance
+  - type: SCMFireworks
 
 - type: entity
   id: SCMNewYearSalvo
@@ -915,7 +949,11 @@
     - state: launch
       shader: unshaded
   - type: TimedDespawn
-    lifetime: 4.8
+    lifetime: 300
+  - type: PointLight
+    color: "#ffcb91"
+    radius: 3
+    energy: 0.65
 
 # SCM-start
 - type: Tag
@@ -949,9 +987,11 @@
   name: garland spool
   components:
   - type: Sprite
+    scale: 0.5, 0.5
     sprite: _SCM/NewYear/rolls.rsi
     state: garland
   - type: Item
+    inventoryScale: 2
     sprite: _SCM/NewYear/rolls.rsi
     heldPrefix: garland
   - type: Stack
@@ -979,9 +1019,11 @@
   name: tinsel spool
   components:
   - type: Sprite
+    scale: 0.5, 0.5
     sprite: _SCM/NewYear/rolls.rsi
     state: tinsel
   - type: Item
+    inventoryScale: 2
     sprite: _SCM/NewYear/rolls.rsi
     heldPrefix: tinsel
   - type: Stack

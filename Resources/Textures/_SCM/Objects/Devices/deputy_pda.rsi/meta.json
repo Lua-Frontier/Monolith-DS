@@ -21,6 +21,30 @@
     },
     {
       "name": "pda-lead-paramedic-senior"
+    },
+    {
+      "name": "pda-security-guard"
+    },
+    {
+      "name": "pda-md-medic"
+    },
+    {
+      "name": "pda-md-medic-senior"
+    },
+    {
+      "name": "pda-medical-director-gold"
+    },
+    {
+      "name": "pda-md-medic-gold"
+    },
+    {
+      "name": "pda-security-guard-gold"
+    },
+    {
+      "name": "pda-marshal-gold"
+    },
+    {
+      "name": "pda-commandant-gold"
     }
   ]
 }

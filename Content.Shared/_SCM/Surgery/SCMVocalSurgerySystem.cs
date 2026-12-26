@@ -2,9 +2,11 @@ using Content.Shared._Shitmed.Medical.Surgery;
 using Content.Shared._Shitmed.Medical.Surgery.Conditions;
 using Content.Shared._Shitmed.Medical.Surgery.Steps;
 using Content.Shared._Shitmed.Medical.Surgery.Tools;
+using Content.Shared.Body.Components; // SCM
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
 using Content.Shared.Corvax.TTS;
+using Content.Shared.Speech; // SCM
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -62,10 +64,28 @@ public sealed class SCMVocalSurgerySystem : EntitySystem
 
     public override void Initialize()
     {
+        SubscribeLocalEvent<BodyComponent, SpeakAttemptEvent>(OnSpeakAttempt); // SCM
         SubscribeLocalEvent<SCMVocalSurgeryComponent, SurgeryValidEvent>(OnValid);
         SubscribeLocalEvent<SCMVocalStepComponent, SurgeryStepCompleteCheckEvent>(OnCheck);
         SubscribeLocalEvent<SCMVocalStepComponent, SurgeryStepEvent>(OnStep);
     }
+
+    // SCM-start
+    private void OnSpeakAttempt(Entity<BodyComponent> ent, ref SpeakAttemptEvent args)
+    {
+        foreach (var (uid, head) in _body.GetBodyChildrenOfType(ent.Owner, BodyPartType.Head, ent.Comp))
+        {
+            if (head.Organs.ContainsKey("tongue") && !HasTongue(uid, head))
+            {
+                args.Cancel();
+                return;
+            }
+        }
+    }
+
+    private bool HasTongue(EntityUid uid, BodyPartComponent head)
+        => _body.TryGetBodyPartOrgans(uid, typeof(SCMTongueComponent), out var organs, head) && organs.Count > 0;
+    // SCM-end
 
     private void OnValid(Entity<SCMVocalSurgeryComponent> ent, ref SurgeryValidEvent args)
     {
@@ -80,7 +100,7 @@ public sealed class SCMVocalSurgerySystem : EntitySystem
         var op = ent.Comp.Operation;
         var open = cords?.Open == true;
         var busy = cords != null && cords.Operation != SCMVocalOperation.None && cords.Operation != op;
-        var tongue = _body.TryGetBodyPartOrgans(args.Part, typeof(SCMTongueComponent), out var organs) && organs.Count > 0;
+        var tongue = HasTongue(args.Part, head); // SCM
         args.Cancelled |= op switch
         {
             SCMVocalOperation.RemoveTongue => busy || open || !tongue,

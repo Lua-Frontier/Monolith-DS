@@ -83,7 +83,7 @@ ent-SCMNewYearGiftToys = toys holiday gift
     .desc = Unwrap in hand to discover the contents.
 
 ent-SCMNewYearFireworks = midnight fireworks box
-    .desc = Use in hand to launch a single fireworks display.
+    .desc = Secure with a wrench and click to start a five-minute display. Dismantle the spent box with a screwdriver.
 
 ent-SCMNewYearSalvo = midnight fireworks
     .desc = A cascade of colorful sparks.

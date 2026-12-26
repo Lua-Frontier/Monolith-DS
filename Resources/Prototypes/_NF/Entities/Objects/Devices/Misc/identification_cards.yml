@@ -183,6 +183,12 @@
   components:
   - type: PresetIdCard
     job: SecurityGuard
+  # SCM-start
+  - type: Sprite
+    layers:
+    - sprite: _SCM/Objects/Misc/deputy_cards.rsi
+      state: security_guard
+  # SCM-end
 
 - type: entity
   parent: ERTChaplainIDCard

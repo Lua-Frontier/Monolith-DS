@@ -8,9 +8,10 @@
 - type: loadoutGroup
   id: USSPRiflemanPDA
   name: loadout-group-contractor-id
-  hidden: true # No point in showing this, it gets auto-selected.
+  hidden: false # SCM
   loadouts:
   - USSPRiflemanPDA
+  - SCMUSSPRiflemanGoldPDA # SCM
   fallbacks:
   - USSPRiflemanPDA
 
@@ -24,9 +25,10 @@
 - type: loadoutGroup
   id: USSPSergeantPDA
   name: loadout-group-contractor-id
-  hidden: true # No point in showing this, it gets auto-selected.
+  hidden: false # SCM
   loadouts:
   - USSPSergeantPDA
+  - SCMUSSPSergeantGoldPDA # SCM
   fallbacks:
   - USSPSergeantPDA
 
@@ -40,8 +42,47 @@
 - type: loadoutGroup
   id: USSPCommissarPDA
   name: loadout-group-contractor-id
-  hidden: true # No point in showing this, it gets auto-selected.
+  hidden: false # SCM
   loadouts:
   - USSPCommissarPDA
+  - SCMUSSPCommissarGoldPDA # SCM
   fallbacks:
   - USSPCommissarPDA
+
+# SCM-start
+- type: loadout
+  id: SCMUSSPRiflemanGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobUSSPRifleman
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMUSSPRiflemanGoldPDA
+
+- type: loadout
+  id: SCMUSSPSergeantGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobUSSPSergeant
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMUSSPSergeantGoldPDA
+
+- type: loadout
+  id: SCMUSSPCommissarGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobUSSPCommissar
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMUSSPCommissarGoldPDA
+# SCM-end

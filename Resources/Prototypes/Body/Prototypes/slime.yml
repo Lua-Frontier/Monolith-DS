@@ -7,6 +7,8 @@
       part: HeadSlime
       connections:
       - torso
+      organs: # SCM
+        tongue: OrganHumanTongue # SCM
     torso:
       part: TorsoSlime
       connections:

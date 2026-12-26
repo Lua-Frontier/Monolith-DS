@@ -2,3 +2,17 @@
   id: StationRepSrPDA
   equipment:
     id: SrPDA
+
+# SCM-start
+- type: loadout
+  id: SCMSrGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobHeadOfPersonnel
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMSrGoldPDA
+# SCM-end

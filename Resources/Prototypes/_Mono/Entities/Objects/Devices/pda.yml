@@ -18,7 +18,7 @@
     sprite: _Mono/Objects/Devices/pda.rsi
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
-      state: "pda"
+      state: "pda-ussprifleman" # SCM
     - state: "light_overlay"
       map: [ "enum.PdaVisualLayers.Flashlight" ]
       shader: "unshaded"
@@ -29,7 +29,7 @@
       visible: false
   - type: Icon
     sprite: _Mono/Objects/Devices/pda.rsi
-    state: pda
+    state: pda-ussprifleman # SCM
 
 - type: entity
   parent: BaseUSSPPDA
@@ -38,11 +38,16 @@
   components:
   - type: Pda
     id: USSPRiflemanIDCard
+  # SCM-start
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
         pda-ussprifleman
+  - type: PdaBorderColor
+    borderColor: "#535B3D"
+    accentVColor: "#D12429"
+  # SCM-end
   - type: Geiger # Mono
     showExamine: true
     showControl: true
@@ -57,11 +62,30 @@
   components:
   - type: Pda
     id: USSPSergeantIDCard
+  # SCM-start
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-usspsergeant
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-usspsergeant
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
         pda-usspsergeant
+  - type: PdaBorderColor
+    borderColor: "#424B46"
+    accentVColor: "#D12429"
+  # SCM-end
   - type: Geiger # Mono
     showExamine: true
     showControl: true
@@ -75,16 +99,121 @@
   components:
   - type: Pda
     id: USSPCommissarIDCard
+  # SCM-start
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-usspcommissar
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-usspcommissar
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
         pda-usspcommissar
+  - type: PdaBorderColor
+    borderColor: "#2B3553"
+    accentVColor: "#D12429"
+  # SCM-end
   - type: Geiger # Mono
     showExamine: true
     showControl: true
     isEnabled: true
     attachedToSuit: true # Mono
+
+# SCM-start
+- type: entity
+  parent: USSPRiflemanPDA
+  id: SCMUSSPRiflemanGoldPDA
+  name: gilded USSP rifleman PDA
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-ussprifleman-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-ussprifleman-gold
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-ussprifleman-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentVColor: "#FFE2A0"
+
+- type: entity
+  parent: USSPSergeantPDA
+  id: SCMUSSPSergeantGoldPDA
+  name: gilded USSP sergeant PDA
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-usspsergeant-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-usspsergeant-gold
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-usspsergeant-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentVColor: "#FFE2A0"
+
+- type: entity
+  parent: USSPCommissarPDA
+  id: SCMUSSPCommissarGoldPDA
+  name: gilded USSP commissar PDA
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-usspcommissar-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-usspcommissar-gold
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-usspcommissar-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentVColor: "#FFE2A0"
+# SCM-end
 
 #TSF
 
@@ -443,7 +572,7 @@
     sprite: _Mono/Objects/Devices/pda.rsi
     layers:
     - map: [ "enum.PdaVisualLayers.Base" ]
-      state: "pda"
+      state: "pda-viperlow" # SCM
     - state: "light_overlay"
       map: [ "enum.PdaVisualLayers.Flashlight" ]
       shader: "unshaded"
@@ -454,7 +583,7 @@
       visible: false
   - type: Icon
     sprite: _Mono/Objects/Devices/pda.rsi
-    state: pda
+    state: pda-viperlow # SCM
 
 - type: entity
   parent: BaseVGPDA
@@ -484,11 +613,27 @@
   components:
   - type: Pda
     id: VGLieutenantIDCard
+  # SCM-start
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-viperhigh
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-viperhigh
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
         pda-viperhigh
+  # SCM-end
   - type: Geiger # Mono
     showExamine: true
     showControl: true
@@ -505,6 +650,116 @@
   components:
   - type: Pda
     id: VGCommanderIDCard
+  # SCM-start
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-viper-commander
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-viper-commander
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-viper-commander
+  - type: PdaBorderColor
+    borderColor: "#801226"
+    accentVColor: "#FFB341"
+  # SCM-end
+
+# SCM-start
+- type: entity
+  parent: VGInfanteerPDA
+  id: SCMVGInfanteerGoldPDA
+  name: gilded VG infanteer PDA
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-viperlow-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-viperlow-gold
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-viperlow-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentVColor: "#FFE2A0"
+
+- type: entity
+  parent: VGLieutenantPDA
+  id: SCMVGLieutenantGoldPDA
+  name: gilded VG lieutenant PDA
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-viperhigh-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-viperhigh-gold
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-viperhigh-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentVColor: "#FFE2A0"
+
+- type: entity
+  parent: VGCommanderPDA
+  id: SCMVGCommanderGoldPDA
+  name: gilded VG commander PDA
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-viper-commander-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-viper-commander-gold
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-viper-commander-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentVColor: "#FFE2A0"
+# SCM-end
 
 # Mieyo
 
@@ -568,6 +823,27 @@
   components:
   - type: Pda
     id: MieyoSecurityIDCard
+  # SCM-start
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-mieyo-security
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-mieyo-security
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-mieyo-security
+  # SCM-end
 
 - type: entity
   parent: BaseMMCPDA
@@ -586,6 +862,113 @@
     - LedgerCartridge
   - type: Pda
     id: MieyoLiasonIDCard
+  # SCM-start
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-mieyo-liason
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-mieyo-liason
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-mieyo-liason
+  # SCM-end
+
+# SCM-start
+- type: entity
+  parent: MieyoEmployeePDA
+  id: SCMMieyoEmployeeGoldPDA
+  name: gilded MMC employee PDA
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-mieyo-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-mieyo-gold
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-mieyo-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentHColor: "#FFE2A0"
+
+- type: entity
+  parent: MieyoSecurityPDA
+  id: SCMMieyoSecurityGoldPDA
+  name: gilded MMC security PDA
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-mieyo-security-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-mieyo-security-gold
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-mieyo-security-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentHColor: "#FFE2A0"
+
+- type: entity
+  parent: MieyoLiasonPDA
+  id: SCMMieyoLiasonGoldPDA
+  name: gilded MMC director PDA
+  components:
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      state: pda-mieyo-liason-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pda-mieyo-liason-gold
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-mieyo-liason-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentHColor: "#FFE2A0"
+# SCM-end
 
 # ER
 
@@ -595,6 +978,33 @@
   components:
   - type: Pda
     id: MedMedicIDCard
+  # SCM-start
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-md-medic
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-md-medic
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-md-medic
+  - type: PdaBorderColor
+    borderColor: "#DBF0EE"
+    accentHColor: "#009CA6"
+    accentVColor: "#07677D"
+  # SCM-end
 
 - type: entity
   parent: SeniorPhysicianPDA
@@ -602,4 +1012,63 @@
   components:
   - type: Pda
     id: MedMedicIDCard
+  # SCM-start
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-md-medic-senior
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-md-medic-senior
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-md-medic-senior
+  - type: PdaBorderColor
+    borderColor: "#366580"
+    accentHColor: "#09C8CA"
+    accentVColor: "#154467"
+  # SCM-end
 
+# SCM-start
+- type: entity
+  parent: ERMedicalPDA
+  id: SCMMdMedicGoldPDA
+  name: gilded paramedic PDA
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-md-medic-gold
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-md-medic-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-md-medic-gold
+  - type: PdaBorderColor
+    borderColor: "#DBF0EE"
+    accentHColor: "#009CA6"
+    accentVColor: "#D5AA59"
+# SCM-end

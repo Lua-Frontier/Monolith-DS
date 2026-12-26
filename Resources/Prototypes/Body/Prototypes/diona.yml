@@ -9,6 +9,7 @@
       - torso
       organs:
         brain: OrganDionaBrainNymph
+        tongue: OrganHumanTongue # SCM
     torso:
       part: TorsoDiona
       connections:

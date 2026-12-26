@@ -10,6 +10,7 @@
       organs:
         brain: OrganVoxBrain
         eyes: OrganVoxEyes
+        tongue: OrganVoxTongueA # SCM
     torso:
       part: TorsoVox
       connections:

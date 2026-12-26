@@ -6,9 +6,10 @@
 - type: loadoutGroup
   id: MieyoEmployeePDA
   name: loadout-group-contractor-id
-  hidden: true # No point in showing this, it gets auto-selected.
+  hidden: false # SCM
   loadouts:
   - MieyoEmployeePDA
+  - SCMMieyoEmployeeGoldPDA # SCM
   fallbacks:
   - MieyoEmployeePDA
 
@@ -20,9 +21,10 @@
 - type: loadoutGroup
   id: MieyoSecurityPDA
   name: loadout-group-contractor-id
-  hidden: true # No point in showing this, it gets auto-selected.
+  hidden: false # SCM
   loadouts:
   - MieyoSecurityPDA
+  - SCMMieyoSecurityGoldPDA # SCM
   fallbacks:
   - MieyoSecurityPDA
 
@@ -34,8 +36,47 @@
 - type: loadoutGroup
   id: MieyoLiasonPDA
   name: loadout-group-contractor-id
-  hidden: true # No point in showing this, it gets auto-selected.
+  hidden: false # SCM
   loadouts:
   - MieyoLiasonPDA
+  - SCMMieyoLiasonGoldPDA # SCM
   fallbacks:
   - MieyoLiasonPDA
+
+# SCM-start
+- type: loadout
+  id: SCMMieyoEmployeeGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMMCEmployee
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMMieyoEmployeeGoldPDA
+
+- type: loadout
+  id: SCMMieyoSecurityGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMMCSecurity
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMMieyoSecurityGoldPDA
+
+- type: loadout
+  id: SCMMieyoLiasonGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMMCLiason
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMMieyoLiasonGoldPDA
+# SCM-end

@@ -10,6 +10,7 @@
       organs:
         brain: OrganProtogenBrain
         eyes: OrganProtogenEyes
+        tongue: OrganProtogenTongue # SCM
     torso:
       part: TorsoProtogen
       connections:
