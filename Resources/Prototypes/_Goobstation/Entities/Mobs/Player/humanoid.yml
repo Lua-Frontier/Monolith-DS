@@ -167,7 +167,7 @@
   name: Urist McRaptor
   suffix: Random Appearance
   components:
-  - type: RandomHumanoidAppearance # LuaM: RandomMetadata [NamesResomiUnisex] removed, the dataset is gone and this already names by species
+  - type: RandomHumanoidAppearance # SCM: RandomMetadata [NamesResomiUnisex] removed, the dataset is gone and this already names by species
 
 - type: entity # mono
   parent: MobHydrakin
@@ -178,7 +178,7 @@
   - type: RandomHumanoidAppearance
   - type: RandomMetadata
     nameSegments:
-    - NamesHydrakinUnisex # LuaM: names_hydrakin_unisex > NamesHydrakinUnisex
+    - NamesHydrakinUnisex # SCM: names_hydrakin_unisex > NamesHydrakinUnisex
 
 - type: entity
   parent: MobGoblin
@@ -241,8 +241,8 @@
   - type: RandomHumanoidAppearance
   - type: RandomMetadata
     nameSegments:
-    - NamesTajaranFirst # LuaM: names_tajaran_first > NamesTajaranFirst
-    - NamesTajaranLast # LuaM: names_tajaran_last > NamesTajaranLast
+    - NamesTajaranFirst # SCM: names_tajaran_first > NamesTajaranFirst
+    - NamesTajaranLast # SCM: names_tajaran_last > NamesTajaranLast
 
 # Goob Central Command!
 
@@ -431,7 +431,7 @@
   - type: RandomMetadata
     nameSegments:
     - NamesMilitaryFirstPolitical
-    - NamesLast # LuaM: names_last > NamesLast
+    - NamesLast # SCM: names_last > NamesLast
   - type: RandomHumanoidSpawner
     settings: DiplomatGear
 
@@ -451,7 +451,7 @@
   - type: RandomMetadata
     nameSegments:
     - NamesMilitaryFirstPolitical
-    - NamesLast # LuaM: names_last > NamesLast
+    - NamesLast # SCM: names_last > NamesLast
   - type: LanguageKnowledge
     speaks:
     - SolCommon

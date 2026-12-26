@@ -94,7 +94,7 @@
                     </PanelContainer>
                 </BoxContainer>
 
-                <!-- LuaM: a ship holopad can stop the whole ship from taking calls -->
+                <!-- SCM: a ship holopad can stop the whole ship from taking calls -->
                 <BoxContainer Name="DoNotDisturbContainer" Orientation="Vertical" ReservesSpace="False" Visible="False">
                     <Button Name="DoNotDisturbButton" Text="{Loc 'holo-comms-do-not-disturb'}" ToolTip="{Loc 'holo-comms-do-not-disturb-tooltip'}"
                             ToggleMode="True" Margin="10 0 10 5"/>

@@ -3,12 +3,12 @@
   parent: BaseVessel
   name: CASC Petra
   description: Petra-class corvettes are bulky area-defense corvettes and carry heavy main battery armaments, but have poor manuvering and 0 missile defense except for a shield. Long-range usage without an escort is not recommended; they are built purely for standing up to larger ships until support can arrive.
-  locDescription: vessel-petra-desc # LuaM
-  price: 133500 # LuaM: 212000 > 129000 > 133500, capital walls, appraised at ~115660
+  locDescription: vessel-petra-desc # SCM
+  price: 133500 # SCM: 212000 > 129000 > 133500, capital walls, appraised at ~115660
   purchasable: false # T1 - voucher only
   category: Medium
   group: Sr
-  access: ColossusSecurity # LuaM: Brig > ColossusSecurity, the station guards lost Brig
+  access: ColossusSecurity # SCM: Brig > ColossusSecurity, the station guards lost Brig
   mapchecker_group_override: Security
   shuttlePath: /SharedMaps/_Mono/Shuttles/CSec/petra.yml
   guidebookPage: Null

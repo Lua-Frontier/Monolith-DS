@@ -103,7 +103,7 @@ public sealed partial class CEZLevelsSystem
     /// </summary>
     private void OnGridTileFriction(Entity<CEZGridFallerComponent> ent, ref TileFrictionEvent args)
     {
-        if (!_luamGridNetworks) // LuaM
+        if (!_scmGridNetworks) // SCM
             return;
 
         var grip = GetGroundGrip(ent.Owner);
@@ -147,7 +147,7 @@ public sealed partial class CEZLevelsSystem
     /// </summary>
     public float GetGroundGrip(EntityUid grid)
     {
-        if (!_luamGridNetworks) // LuaM
+        if (!_scmGridNetworks) // SCM
             return 0f;
 
         return GetGroundSample(grid).Grip;

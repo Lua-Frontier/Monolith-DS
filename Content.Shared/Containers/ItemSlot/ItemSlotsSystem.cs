@@ -1,5 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
-using Content.Shared._LuaM.Vehicles; // LuaM
+using Content.Shared._SCM.Vehicles; // SCM
 using Content.Shared._NF.LoggingExtensions;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
@@ -35,7 +35,7 @@ namespace Content.Shared.Containers.ItemSlots
         [Dependency] private SharedHandsSystem _handsSystem = default!;
         [Dependency] private SharedAudioSystem _audioSystem = default!;
         [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
-        [Dependency] private VehicleSeatsSystem _vehicles = default!; // LuaM
+        [Dependency] private VehicleSeatsSystem _vehicles = default!; // SCM
 
         public override void Initialize()
         {
@@ -257,20 +257,20 @@ namespace Content.Shared.Containers.ItemSlots
                 return;
             }
 
-            // LuaM-start
+            // SCM-start
             slots.Sort(SortEmpty);
             if (UserChangeHandled(uid, args.User, slots[0], args.Used))
             {
                 args.Handled = true;
                 return;
             }
-            // LuaM-end
+            // SCM-end
 
             // Drop the held item onto the floor. Return if the user cannot drop.
             if (_handsSystem.IsHolding(args.User, args.Used) && !_handsSystem.TryDrop(args.User, args.Used, handsComp: hands)) // Goobstation - don't try to drop if not holding
                 return;
 
-            foreach (var slot in slots) // LuaM: sorted above
+            foreach (var slot in slots) // SCM: sorted above
             {
                 if (slot.Item != null)
                     _handsSystem.TryPickupAnyHand(args.User, slot.Item.Value, handsComp: hands);
@@ -285,14 +285,14 @@ namespace Content.Shared.Containers.ItemSlots
             }
         }
 
-        // LuaM-start
+        // SCM-start
         private bool UserChangeHandled(EntityUid uid, EntityUid user, ItemSlot slot, EntityUid? inserted)
         {
             var ev = new ItemSlotUserChangeEvent(user, slot, inserted);
             RaiseLocalEvent(uid, ref ev);
             return ev.Handled;
         }
-        // LuaM-end
+        // SCM-end
 
         #endregion
 
@@ -324,8 +324,8 @@ namespace Content.Shared.Containers.ItemSlots
                     $"{ToPrettyString(user.Value)} inserted {ToPrettyString(item)}{extraLogs} into {slot.ContainerSlot?.ID + " slot of "}{ToPrettyString(uid)}");
             }
 
-            var source = slot.PlaySoundOnUser ? user ?? uid : uid; // LuaM
-            _audioSystem.PlayPredicted(slot.InsertSound, source, excludeUserAudio ? user : null); // LuaM
+            var source = slot.PlaySoundOnUser ? user ?? uid : uid; // SCM
+            _audioSystem.PlayPredicted(slot.InsertSound, source, excludeUserAudio ? user : null); // SCM
         }
 
         /// <summary>
@@ -552,10 +552,10 @@ namespace Content.Shared.Containers.ItemSlots
             if (slot.ContainerSlot?.ContainedEntity is not { } item)
                 return false;
 
-            // LuaM-start: check while the item is still inside its slot.
+            // SCM-start: check while the item is still inside its slot.
             if (user is { } actor && !_vehicles.CanReachItem(actor, item))
                 return false;
-            // LuaM-end
+            // SCM-end
 
             var ev = new ItemSlotEjectAttemptEvent(uid, item, user, slot);
             RaiseLocalEvent(uid, ref ev);
@@ -583,8 +583,8 @@ namespace Content.Shared.Containers.ItemSlots
                     LogImpact.Low,
                     $"{ToPrettyString(user.Value)} ejected {ToPrettyString(item)} from {slot.ContainerSlot?.ID + " slot of "}{ToPrettyString(uid)}");
 
-            var source = slot.PlaySoundOnUser ? user ?? uid : uid; // LuaM
-            _audioSystem.PlayPredicted(slot.EjectSound, source, excludeUserAudio ? user : null); // LuaM
+            var source = slot.PlaySoundOnUser ? user ?? uid : uid; // SCM
+            _audioSystem.PlayPredicted(slot.EjectSound, source, excludeUserAudio ? user : null); // SCM
         }
 
         /// <summary>
@@ -606,7 +606,7 @@ namespace Content.Shared.Containers.ItemSlots
             item = slot.Item;
 
             // This handles user logic
-            if (user != null && item != null && !_actionBlockerSystem.CanPickup(user.Value, item.Value, showPopup: true)) // LuaM
+            if (user != null && item != null && !_actionBlockerSystem.CanPickup(user.Value, item.Value, showPopup: true)) // SCM
                 return false;
 
             Eject(uid, slot, item!.Value, user, excludeUserAudio);
@@ -684,13 +684,13 @@ namespace Content.Shared.Containers.ItemSlots
                     AlternativeVerb verb = new()
                     {
                         IconEntity = GetNetEntity(args.Using),
-                        // LuaM-start
+                        // SCM-start
                         Act = () =>
                         {
                             if (!UserChangeHandled(uid, args.User, slot, args.Using.Value))
                                 Insert(uid, slot, args.Using.Value, args.User, excludeUserAudio: true);
                         }
-                        // LuaM-end
+                        // SCM-end
                     };
 
                     if (slot.InsertVerbText != null)
@@ -744,13 +744,13 @@ namespace Content.Shared.Containers.ItemSlots
                 AlternativeVerb verb = new()
                 {
                     IconEntity = GetNetEntity(slot.Item),
-                    // LuaM-start
+                    // SCM-start
                     Act = () =>
                     {
                         if (!UserChangeHandled(uid, args.User, slot, null))
                             TryEjectToHands(uid, slot, args.User, excludeUserAudio: true);
                     }
-                    // LuaM-end
+                    // SCM-end
                 };
 
                 if (slot.EjectVerbText == null)
@@ -791,13 +791,13 @@ namespace Content.Shared.Containers.ItemSlots
                 InteractionVerb takeVerb = new()
                 {
                     IconEntity = GetNetEntity(slot.Item),
-                    // LuaM-start
+                    // SCM-start
                     Act = () =>
                     {
                         if (!UserChangeHandled(uid, args.User, slot, null))
                             TryEjectToHands(uid, slot, args.User, excludeUserAudio: true);
                     }
-                    // LuaM-end
+                    // SCM-end
                 };
 
                 if (slot.EjectVerbText == null)
@@ -825,13 +825,13 @@ namespace Content.Shared.Containers.ItemSlots
                 InteractionVerb insertVerb = new()
                 {
                     IconEntity = GetNetEntity(args.Using),
-                    // LuaM-start
+                    // SCM-start
                     Act = () =>
                     {
                         if (!UserChangeHandled(uid, args.User, slot, args.Using.Value))
                             Insert(uid, slot, args.Using.Value, args.User, excludeUserAudio: true);
                     }
-                    // LuaM-end
+                    // SCM-end
                 };
 
                 if (slot.InsertVerbText != null)

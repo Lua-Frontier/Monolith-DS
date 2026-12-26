@@ -4,7 +4,7 @@ using Content.Shared.Procedural.PostGeneration;
 using Content.Shared.Storage;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Random;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -23,11 +23,11 @@ public sealed partial class DungeonJob
 
         foreach (var tile in dungeon.CorridorTiles)
         {
-            // LuaM-start
+            // SCM-start
             await SuspendDungeon();
             if (!ValidateResume())
                 return;
-            // LuaM-end
+            // SCM-end
 
             if (reservedTiles.Contains(tile))
                 continue;
@@ -52,7 +52,7 @@ public sealed partial class DungeonJob
                 if (!blocked)
                     continue;
 
-                if (SeededRandom.Prob(random, gen.Chance)) // LuaM
+                if (SeededRandom.Prob(random, gen.Chance)) // SCM
                 {
                     var coords = _maps.GridTileToLocal(_gridUid, _grid, tile);
                     var protos = EntitySpawnCollection.GetSpawns(_prototype.Index(corner).Entries, random);

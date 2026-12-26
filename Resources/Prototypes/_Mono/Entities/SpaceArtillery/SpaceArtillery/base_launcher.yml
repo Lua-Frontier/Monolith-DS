@@ -6,11 +6,11 @@
   placement:
     mode: SnapgridCenter
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: WallDefense2
@@ -64,7 +64,7 @@
       rotate: true
       bounds: "-1,-1,1,1"
   - type: ShipGunType
-    shipType: Ballistic # LuaM
+    shipType: Ballistic # SCM
   - type: ShipGunClass
     shipClass: Medium
   - type: LightningTarget
@@ -105,11 +105,11 @@
   placement:
     mode: SnapgridCenter
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
@@ -163,7 +163,7 @@
     soundEmpty:
       path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
   - type: ShipGunType
-    shipType: Ballistic # LuaM
+    shipType: Ballistic # SCM
   - type: ShipGunClass
     shipClass: Medium
   - type: BallisticAmmoProvider
@@ -207,11 +207,11 @@
   placement:
     mode: SnapgridCenter
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
@@ -266,7 +266,7 @@
     soundEmpty:
       path: /Audio/Weapons/Guns/EmptyAlarm/smg_empty_alarm.ogg
   - type: ShipGunType
-    shipType: Ballistic # LuaM
+    shipType: Ballistic # SCM
   - type: ShipGunClass
     shipClass: Medium
   - type: MagazineAmmoProvider
@@ -288,7 +288,7 @@
   - type: Repairable
     qualities:
     - Applicating
-  - type: GravityAffected # LuaM 
+  - type: GravityAffected # SCM
 
 - type: entity
   id: BallisticArtilleryMagazine

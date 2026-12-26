@@ -12,7 +12,7 @@ public sealed class HoloCigarBlacklistSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<HoloCigarBlacklistComponent, MapInitEvent>(OnBlacklistMapInit); // LuaM
+        SubscribeLocalEvent<HoloCigarBlacklistComponent, MapInitEvent>(OnBlacklistMapInit); // SCM
         SubscribeLocalEvent<HoloCigarAffectedGunComponent, ComponentAdd>(OnAffectedGunAdded);
         SubscribeLocalEvent<HoloCigarBlacklistComponent, ExaminedEvent>(OnExamined);
     }
@@ -22,7 +22,7 @@ public sealed class HoloCigarBlacklistSystem : EntitySystem
         args.PushMarkup(Loc.GetString("holocigar-blacklist-examine"));
     }
 
-    private void OnBlacklistMapInit(Entity<HoloCigarBlacklistComponent> ent, ref MapInitEvent args) // LuaM
+    private void OnBlacklistMapInit(Entity<HoloCigarBlacklistComponent> ent, ref MapInitEvent args) // SCM
     {
         RemoveHoloCigarEffects(ent);
     }

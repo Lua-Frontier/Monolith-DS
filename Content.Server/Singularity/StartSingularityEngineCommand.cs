@@ -22,8 +22,8 @@ namespace Content.Server.Singularity
         [Dependency] private MultipartMachineSystem _multipartSystem = default!;
         [Dependency] private ParticleAcceleratorSystem  _paSystem = default!;
         [Dependency] private RadiationCollectorSystem _radCollectorSystem = default!;
-        [Dependency] private IPrototypeManager _prototype = default!; // LuaM
-        [Dependency] private IComponentFactory _componentFactory = default!; // LuaM
+        [Dependency] private IPrototypeManager _prototype = default!; // SCM
+        [Dependency] private IComponentFactory _componentFactory = default!; // SCM
 
         public override string Command => "startsingularityengine";
 
@@ -35,7 +35,7 @@ namespace Content.Server.Singularity
                 return;
             }
 
-            // LuaM-start
+            // SCM-start
             var fieldTags = new Dictionary<EntityUid, HashSet<string>>();
             var generatorQuery = EntityManager.EntityQueryEnumerator<ContainmentFieldGeneratorComponent, TransformComponent>();
             while (generatorQuery.MoveNext(out _, out var generator, out var generatorXform))
@@ -59,7 +59,7 @@ namespace Content.Server.Singularity
 
                 _emitterSystem.SwitchOn(uid, emitterComponent);
             }
-            // LuaM-end
+            // SCM-end
 
             // Turn on radiation collectors
             var radiationCollectorQuery = EntityManager.EntityQueryEnumerator<RadiationCollectorComponent>();

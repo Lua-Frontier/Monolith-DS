@@ -26,7 +26,7 @@
   - bounces!
   event: !type:AnimationJumpEmoteEvent
 
-# LuaM: flip emote removed, the animation looked out of place
+# SCM: flip emote removed, the animation looked out of place
 #- type: emote
 #  id: Flip
 #  name: chat-emote-name-flip

@@ -25,10 +25,10 @@ public abstract partial class SharedPowerCellSystem : EntitySystem
         SubscribeLocalEvent<PowerCellSlotComponent, ContainerIsInsertingAttemptEvent>(OnCellInsertAttempt);
 
         SubscribeLocalEvent<PowerCellComponent, EmpAttemptEvent>(OnCellEmpAttempt);
-        SubscribeLocalEvent<PowerCellComponent, ContainerGettingInsertedAttemptEvent>(OnCellGettingInserted); // LuaM
+        SubscribeLocalEvent<PowerCellComponent, ContainerGettingInsertedAttemptEvent>(OnCellGettingInserted); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     private void OnCellGettingInserted(EntityUid uid, PowerCellComponent cell, ContainerGettingInsertedAttemptEvent args)
     {
         if (!cell.MechOnly)
@@ -44,7 +44,7 @@ public abstract partial class SharedPowerCellSystem : EntitySystem
             TryComp<PowerCellSlotComponent>(owner, out var slot) && id == slot.CellSlotId)
             args.Cancel();
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnMapInit(Entity<PowerCellDrawComponent> ent, ref MapInitEvent args)
     {

@@ -49,6 +49,6 @@
   - FloorTileItemOldConcrete
   - FloorTileItemOldConcreteMono
   - FloorTileItemOldConcreteSmooth
-  - FloorTileItemMechanicalPanel # LuaM
-  - FloorTileItemMechanicalPlate # LuaM
-  - FloorTileItemMechanicalTread # LuaM
+  - FloorTileItemMechanicalPanel # SCM
+  - FloorTileItemMechanicalPlate # SCM
+  - FloorTileItemMechanicalTread # SCM

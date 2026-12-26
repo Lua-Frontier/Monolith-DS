@@ -20,7 +20,7 @@ public abstract partial class SharedMobCollisionSystem : EntitySystem
     [Dependency] protected SharedPhysicsSystem Physics = default!;
     [Dependency] private   SharedTransformSystem _xformSystem = default!;
 
-    [Dependency] private FixtureSystem _fixtures = default!; // LuaM
+    [Dependency] private FixtureSystem _fixtures = default!; // SCM
 
     protected EntityQuery<MobCollisionComponent> MobQuery;
     protected EntityQuery<PhysicsComponent> PhysicsQuery;
@@ -222,12 +222,12 @@ public abstract partial class SharedMobCollisionSystem : EntitySystem
 
         var (worldPos, worldRot) = _xformSystem.GetWorldPositionRotation(xform);
         var ourTransform = new Transform(worldPos, worldRot);
-        // LuaM-start
+        // SCM-start
         // Species overriding Fixtures replace the entire dictionary.
         var pushFixture = _fixtures.GetFixtureOrNull(entity.Owner, "mobPush") != null
             ? "mobPush"
             : entity.Comp1.FixtureId;
-        // LuaM-end
+        // SCM-end
         var contacts = Physics.GetContacts(entity.Owner);
         var direction = Vector2.Zero;
         var contactCount = 0;
@@ -241,7 +241,7 @@ public abstract partial class SharedMobCollisionSystem : EntitySystem
 
             var ourFixture = contact.OurFixture(entity.Owner);
 
-            if (ourFixture.Id != pushFixture) // LuaM
+            if (ourFixture.Id != pushFixture) // SCM
                 continue;
 
             var other = contact.OtherEnt(entity.Owner);

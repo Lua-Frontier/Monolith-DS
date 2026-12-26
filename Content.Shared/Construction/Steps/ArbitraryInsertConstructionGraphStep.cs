@@ -14,10 +14,10 @@ namespace Content.Shared.Construction.Steps
             if (string.IsNullOrEmpty(Name))
                 return;
 
-            // LuaM-start: name is usually a locale key, the examine text showed the raw key
+            // SCM-start: name is usually a locale key, the examine text showed the raw key
             var stepName = IoCManager.Resolve<ILocalizationManager>().TryGetString(Name, out var localized) ? localized : Name;
             examinedEvent.PushMarkup(Loc.GetString("construction-insert-arbitrary-entity", ("stepName", stepName)));
-            // LuaM-end
+            // SCM-end
         }
 
         public override ConstructionGuideEntry GenerateGuideEntry()

@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Shared._LuaM.Throwing; // LuaM
+using Content.Shared._SCM.Throwing; // SCM
 using Content.Shared.Administration.Logs;
 using Content.Shared.Buckle.Components; // Frontier: throwing on vehicles in space
 using Content.Shared.Camera;
@@ -12,7 +12,7 @@ using Content.Shared.Gravity;
 using Content.Shared.Projectiles;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
-using Robust.Shared.Network; // LuaM
+using Robust.Shared.Network; // SCM
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
@@ -40,7 +40,7 @@ public sealed partial class ThrowingSystem : EntitySystem
     private float _airDamping;
 
     [Dependency] private IGameTiming _gameTiming = default!;
-    [Dependency] private INetManager _net = default!; // LuaM
+    [Dependency] private INetManager _net = default!; // SCM
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -75,7 +75,7 @@ public sealed partial class ThrowingSystem : EntitySystem
         bool playSound = true,
         bool doSpin = true,
         ThrowingUnanchorStrength unanchor = ThrowingUnanchorStrength.None,
-        bool predicted = false) // LuaM
+        bool predicted = false) // SCM
     {
         var thrownPos = _transform.GetMapCoordinates(uid);
         var mapPos = _transform.ToMapCoordinates(coordinates);
@@ -83,7 +83,7 @@ public sealed partial class ThrowingSystem : EntitySystem
         if (mapPos.MapId != thrownPos.MapId)
             return;
 
-        TryThrow(uid, mapPos.Position - thrownPos.Position, baseThrowSpeed, user, pushbackRatio, friction, compensateFriction: compensateFriction, recoil: recoil, animated: animated, playSound: playSound, doSpin: doSpin, unanchor: unanchor, predicted: predicted); // LuaM
+        TryThrow(uid, mapPos.Position - thrownPos.Position, baseThrowSpeed, user, pushbackRatio, friction, compensateFriction: compensateFriction, recoil: recoil, animated: animated, playSound: playSound, doSpin: doSpin, unanchor: unanchor, predicted: predicted); // SCM
     }
 
     /// <summary>
@@ -109,7 +109,7 @@ public sealed partial class ThrowingSystem : EntitySystem
         bool playSound = true,
         bool doSpin = true,
         ThrowingUnanchorStrength unanchor = ThrowingUnanchorStrength.None,
-        bool predicted = false) // LuaM
+        bool predicted = false) // SCM
     {
         var physicsQuery = GetEntityQuery<PhysicsComponent>();
         if (!physicsQuery.TryGetComponent(uid, out var physics))
@@ -126,7 +126,7 @@ public sealed partial class ThrowingSystem : EntitySystem
             baseThrowSpeed,
             user,
             pushbackRatio,
-            friction, compensateFriction: compensateFriction, recoil: recoil, animated: animated, playSound: playSound, doSpin: doSpin, unanchor: unanchor, predicted: predicted); // LuaM
+            friction, compensateFriction: compensateFriction, recoil: recoil, animated: animated, playSound: playSound, doSpin: doSpin, unanchor: unanchor, predicted: predicted); // SCM
     }
 
     /// <summary>
@@ -155,7 +155,7 @@ public sealed partial class ThrowingSystem : EntitySystem
         bool playSound = true,
         bool doSpin = true,
         ThrowingUnanchorStrength unanchor = ThrowingUnanchorStrength.None,
-        bool predicted = false) // LuaM
+        bool predicted = false) // SCM
     {
         if (baseThrowSpeed <= 0 || direction == Vector2Helpers.Infinity || direction == Vector2Helpers.NaN || direction == Vector2.Zero || friction < 0)
             return;
@@ -174,18 +174,18 @@ public sealed partial class ThrowingSystem : EntitySystem
         if (projectileQuery.TryGetComponent(uid, out var proj) && !proj.OnlyCollideWhenShot)
             return;
 
-        // LuaM-start
-        if (HasComp<Content.Shared._LuaM.Vehicles.Components.GridVehicleMoverComponent>(uid))
+        // SCM-start
+        if (HasComp<Content.Shared._SCM.Vehicles.Components.GridVehicleMoverComponent>(uid))
             return;
-        // LuaM-end
+        // SCM-end
 
         var comp = new ThrownItemComponent
         {
-            Thrower = user is { } thrower && TerminatingOrDeleted(thrower) ? null : user, // LuaM
+            Thrower = user is { } thrower && TerminatingOrDeleted(thrower) ? null : user, // SCM
             Animate = animated,
         };
-        if (comp.Thrower is { } tracked) // LuaM
-            EntityManager.System<Content.Shared._LuaM.Throwing.ThrowerSystem>().Track(tracked, uid); // LuaM
+        if (comp.Thrower is { } tracked) // SCM
+            EntityManager.System<Content.Shared._SCM.Throwing.ThrowerSystem>().Track(tracked, uid); // SCM
 
         // if not given, get the default friction value for distance calculation
         var tileFriction = friction ?? _frictionModifier * TileFrictionMod;
@@ -203,7 +203,7 @@ public sealed partial class ThrowingSystem : EntitySystem
         comp.PlayLandSound = playSound;
         AddComp(uid, comp, true);
 
-        // LuaM start
+        // SCM start
         if (predicted)
         {
             var predictedComp = EnsureComp<PredictedThrownItemComponent>(uid);
@@ -216,7 +216,7 @@ public sealed partial class ThrowingSystem : EntitySystem
             // -- Предмет перебросили в полёте уже без предсказания: метка прошлого броска глушила бы звуки для его автора
             RemComp<PredictedThrownItemComponent>(uid);
         }
-        // LuaM end
+        // SCM end
 
         ThrowingAngleComponent? throwingAngle = null;
 
@@ -263,10 +263,10 @@ public sealed partial class ThrowingSystem : EntitySystem
         if (user == null)
             return;
 
-        // LuaM start
+        // SCM start
         if (predicted)
             recoil &= _net.IsClient && _gameTiming.IsFirstTimePredicted;
-        // LuaM end
+        // SCM end
 
         if (recoil)
             _recoil.KickCamera(user.Value, -direction * 0.04f);

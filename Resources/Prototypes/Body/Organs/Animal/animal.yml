@@ -3,11 +3,11 @@
   parent: BaseItem
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Organ
   - type: Food
   #    quality: Nasty # Frontier
@@ -28,7 +28,7 @@
   - type: Tag
     tags:
     - Meat
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
 
 - type: entity
   id: BaseAnimalOrgan
@@ -43,12 +43,12 @@
   name: lungs
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     layers:
     - state: lung-l
@@ -84,12 +84,12 @@
   name: stomach
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: stomach
   - type: Organ
@@ -134,12 +134,12 @@
   name: liver
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: liver
   - type: Organ
@@ -156,7 +156,7 @@
     - Meat
     - Organ
     - Liver
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
   - type: Item
     size: Small
     heldPrefix: liver
@@ -167,12 +167,12 @@
   name: heart
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: heart-on
   - type: Organ
@@ -191,7 +191,7 @@
     - Meat
     - Organ
     - Heart
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
   - type: Item
     size: Small
     heldPrefix: heart
@@ -202,12 +202,12 @@
   name: kidneys
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     layers:
     - state: kidney-l

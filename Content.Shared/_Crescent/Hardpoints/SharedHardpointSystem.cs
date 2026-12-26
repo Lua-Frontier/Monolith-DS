@@ -73,7 +73,7 @@ public partial class SharedHardpointSystem : EntitySystem
             {
                 //_transformSystem.Unanchor(uid); //if it's not / we dont have a hardpoint under it, kick that shit out
                 //play sound effect
-                _popup.PopupPredicted(Loc.GetString("gunnery-hardpoint-not-mounted"), uid, null); // LuaM: raw english text > gunnery-hardpoint-not-mounted
+                _popup.PopupPredicted(Loc.GetString("gunnery-hardpoint-not-mounted"), uid, null); // SCM: raw english text > gunnery-hardpoint-not-mounted
                 return;
             }
         }
@@ -84,7 +84,7 @@ public partial class SharedHardpointSystem : EntitySystem
             return;
         }
 
-        // LuaM: the hardpoint under the gun may be gone already (destroyed or deleted), so there is nothing to free.
+        // SCM: the hardpoint under the gun may be gone already (destroyed or deleted), so there is nothing to free.
         // Calling Transform on it threw and broke the unanchor of the gun.
         if (TerminatingOrDeleted(component.anchoredTo.Value) || !HasComp<HardpointComponent>(component.anchoredTo.Value))
         {
@@ -106,13 +106,13 @@ public partial class SharedHardpointSystem : EntitySystem
     {
         if (args.Anchored || comp.anchoring is null || TerminatingOrDeleted(target))
             return;
-        // LuaM-start
+        // SCM-start
         if (TerminatingOrDeleted(comp.anchoring.Value))
         {
             comp.anchoring = null;
             return;
         }
-        // LuaM-end
+        // SCM-end
         _transformSystem.Unanchor(comp.anchoring.Value);
     }
 
@@ -145,7 +145,7 @@ public partial class SharedHardpointSystem : EntitySystem
     /// <param name="args"></param>
     public void OnShipgunRemove(EntityUid uid, HardpointAnchorableOnlyComponent component, ComponentRemove args)
     {
-        // LuaM: the gun being deleted (destroyed, deconstructed, sold) is exactly when the hardpoint must be freed.
+        // SCM: the gun being deleted (destroyed, deconstructed, sold) is exactly when the hardpoint must be freed.
         // Bailing out on TerminatingOrDeleted(uid) left the hardpoint taken by a deleted gun, so no new gun could mount it.
         if (component.anchoredTo is null || TerminatingOrDeleted(component.anchoredTo.Value))
         {
@@ -154,7 +154,7 @@ public partial class SharedHardpointSystem : EntitySystem
         var gridUid = Transform(component.anchoredTo.Value).GridUid;
         if (gridUid is null)
             return;
-        if (!TryComp<HardpointComponent>(component.anchoredTo.Value, out var hardpointComp)) // LuaM
+        if (!TryComp<HardpointComponent>(component.anchoredTo.Value, out var hardpointComp)) // SCM
             return;
         var hardpointUid = component.anchoredTo.Value;
         hardpointComp.anchoring = null;
@@ -163,7 +163,7 @@ public partial class SharedHardpointSystem : EntitySystem
         arg.gridUid = gridUid.Value;
         RaiseLocalEvent(hardpointUid, arg);
         component.anchoredTo = null;
-        if (!TerminatingOrDeleted(uid)) // LuaM: no need to dirty a gun that is going away
+        if (!TerminatingOrDeleted(uid)) // SCM: no need to dirty a gun that is going away
             DirtyEntity(uid);
         DirtyEntity(hardpointUid);
         //Dirty(arg.CannonUid, component);
@@ -195,9 +195,9 @@ public partial class SharedHardpointSystem : EntitySystem
         {
             if (!TryComp<HardpointComponent>(entity, out var hardComp))
                 continue;
-            if (hardComp.anchoring == uid && component.anchoredTo == entity) // LuaM: already mounted on this hardpoint
+            if (hardComp.anchoring == uid && component.anchoredTo == entity) // SCM: already mounted on this hardpoint
                 return true;
-            if (hardComp.anchoring is not null && !IsStaleAnchoring(entity, hardComp)) // LuaM: free hardpoints taken by gone guns
+            if (hardComp.anchoring is not null && !IsStaleAnchoring(entity, hardComp)) // SCM: free hardpoints taken by gone guns
                 continue;
             if ((hardComp.CompatibleTypes & component.CompatibleTypes) == 0)
                 continue;
@@ -210,7 +210,7 @@ public partial class SharedHardpointSystem : EntitySystem
         return false;
     }
 
-    // LuaM
+    // SCM
     /// <summary>
     /// Whether the hardpoint still points to a gun that was deleted or no longer sits on it.
     /// </summary>
@@ -223,7 +223,7 @@ public partial class SharedHardpointSystem : EntitySystem
                || gunComp.anchoredTo != hardpoint
                || !Transform(gun).Anchored;
     }
-    // End LuaM
+    // End SCM
 
     private void OnExamined(Entity<HardpointAnchorableOnlyComponent> ent, ref ExaminedEvent args)
     {

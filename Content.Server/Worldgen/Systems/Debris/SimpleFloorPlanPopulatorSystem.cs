@@ -3,7 +3,7 @@ using Content.Shared.Maps;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
-using Stopwatch = System.Diagnostics.Stopwatch; // LuaM
+using Stopwatch = System.Diagnostics.Stopwatch; // SCM
 
 namespace Content.Server.Worldgen.Systems.Debris;
 
@@ -17,7 +17,7 @@ public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private TurfSystem _turf = default!;
 
-    // LuaM-start: the entities spawn over several ticks within a time budget
+    // SCM-start: the entities spawn over several ticks within a time budget
     private static readonly TimeSpan PopulateBudget = TimeSpan.FromMilliseconds(6);
 
     private readonly Queue<PopulateJob> _populateJobs = new();
@@ -30,7 +30,7 @@ public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
         public readonly List<Vector2i> Tiles = new();
         public int Next;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <inheritdoc />
     public override void Initialize()
@@ -41,7 +41,7 @@ public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
     private void OnFloorPlanBuilt(EntityUid uid, SimpleFloorPlanPopulatorComponent component,
         LocalStructureLoadedEvent args)
     {
-        // LuaM-start: queued, populated in Update
+        // SCM-start: queued, populated in Update
         var grid = Comp<MapGridComponent>(uid);
         var job = new PopulateJob(uid, component);
         var enumerator = _map.GetAllTiles(uid, grid);
@@ -51,10 +51,10 @@ public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
         }
 
         _populateJobs.Enqueue(job);
-        // LuaM-end
+        // SCM-end
     }
 
-    // LuaM-start
+    // SCM-start
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
@@ -103,5 +103,5 @@ public sealed partial class SimpleFloorPlanPopulatorSystem : BaseWorldSystem
             Spawn(proto, coords);
         }
     }
-    // LuaM-end
+    // SCM-end
 }

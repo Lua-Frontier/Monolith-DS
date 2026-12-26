@@ -1,21 +1,21 @@
-<!-- LuaM -->
+<!-- SCM -->
 <BoxContainer xmlns="https://spacestation14.io"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:humanoid="clr-namespace:Content.Client.Humanoid"
          xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
          xmlns:ui="clr-namespace:Content.Client.Lobby.UI"
-         xmlns:hud="clr-namespace:Content.Client._LuaM.UserInterface.Hud"
+         xmlns:hud="clr-namespace:Content.Client._SCM.UserInterface.Hud"
          HorizontalExpand="True" Orientation="Vertical" SeparationOverride="12">
     <BoxContainer Name="TabStripSlot" Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 206 0" />
     <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="16">
     <!-- Left side -->
-    <PanelContainer Name="EditorWindow" StyleClasses="LuaMHudWindow" VerticalExpand="True">
+    <PanelContainer Name="EditorWindow" StyleClasses="SCMHudWindow" VerticalExpand="True">
     <BoxContainer Orientation="Vertical" SeparationOverride="6">
         <hud:HudHeader Name="EditorHeader" Id="CHR-01" Title="{Loc 'character-setup-gui-window'}" />
         <BoxContainer Name="CharacterHeaderSlot" Orientation="Vertical" Margin="0 4 0 0" />
         <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalExpand="True">
             <LineEdit Name="NameEdit" HorizontalExpand="True" VerticalAlignment="Center" />
-            <Button Name="NameRandomize" StyleClasses="LuaMHudIcon" SetSize="32 32"
+            <Button Name="NameRandomize" StyleClasses="SCMHudIcon" SetSize="32 32"
                     ToolTip="{Loc 'humanoid-profile-editor-name-random-tooltip'}">
                 <hud:HudIcon Kind="Dice" SetSize="20 20" />
             </Button>
@@ -29,7 +29,7 @@
                 <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                     <!-- appearanceList -->
                     <BoxContainer Orientation="Vertical" Margin="0 0 8 0" SeparationOverride="10">
-                        <PanelContainer StyleClasses="LuaMHudWindow">
+                        <PanelContainer StyleClasses="SCMHudWindow">
                         <BoxContainer Orientation="Vertical">
                         <hud:HudHeader Id="BSC-01" Title="{Loc 'humanoid-profile-editor-section-basic'}" />
                         <BoxContainer Orientation="Vertical" SeparationOverride="4" Margin="0 8 0 0">
@@ -75,14 +75,14 @@
                             <BoxContainer HorizontalExpand="True" Visible="False" Name="TTSContainer">
                                 <Label Text="{Loc 'humanoid-profile-editor-voice-label'}" />
                                 <Control HorizontalExpand="True"/>
-                                <OptionButton Name="VoiceButton" HorizontalAlignment="Right" Filterable="True" /> <!-- LuaM: Filterable -->
+                                <OptionButton Name="VoiceButton" HorizontalAlignment="Right" Filterable="True" /> <!-- SCM: Filterable -->
                                 <Button Name="VoicePlayButton" Text="{Loc 'humanoid-profile-editor-voice-play'}" HorizontalAlignment="Right" />
                             </BoxContainer>
                             </BoxContainer>
                         </BoxContainer>
                         </BoxContainer>
                         </PanelContainer>
-                        <PanelContainer Name="ColorsWindow" StyleClasses="LuaMHudWindow">
+                        <PanelContainer Name="ColorsWindow" StyleClasses="SCMHudWindow">
                         <BoxContainer Name="ColorsBox" Orientation="Vertical" SeparationOverride="6">
                             <hud:HudHeader Id="CLR-02" Title="{Loc 'humanoid-profile-editor-section-colors'}" />
                             <Control Margin="0 2 0 0" />
@@ -92,7 +92,7 @@
                         </BoxContainer>
                         </PanelContainer>
                         <!-- Hair -->
-                        <PanelContainer Name="HairPanel" StyleClasses="LuaMHudWindow">
+                        <PanelContainer Name="HairPanel" StyleClasses="SCMHudWindow">
                         <BoxContainer Orientation="Vertical">
                             <hud:HudHeader Id="HAR-03" Title="{Loc 'humanoid-profile-editor-section-hair'}" />
                             <BoxContainer Orientation="Horizontal" Margin="0 6 0 0" SeparationOverride="16">
@@ -127,7 +127,7 @@
             </BoxContainer>
             <!-- Monolith: Company Tab -->
             <BoxContainer Orientation="Vertical">
-                <PanelContainer StyleClasses="LuaMHudWindow" VerticalExpand="True">
+                <PanelContainer StyleClasses="SCMHudWindow" VerticalExpand="True">
                 <BoxContainer Orientation="Vertical">
                 <hud:HudHeader Id="CMP-05" Title="{Loc 'humanoid-profile-editor-section-company'}" />
                 <!-- Company -->
@@ -155,7 +155,7 @@
                 </PanelContainer>
             </BoxContainer>
             <BoxContainer Name="MarkingsTab" Orientation="Vertical">
-                <PanelContainer StyleClasses="LuaMHudWindow" VerticalExpand="True">
+                <PanelContainer StyleClasses="SCMHudWindow" VerticalExpand="True">
                 <BoxContainer Orientation="Vertical">
                 <hud:HudHeader Id="MRK-06" Title="{Loc 'humanoid-profile-editor-section-markings'}" />
                 <!-- Markings -->
@@ -165,7 +165,7 @@
             </BoxContainer>
         </TabContainer>
         <BoxContainer Name="ProfileHighlight" Orientation="Horizontal" SeparationOverride="6">
-            <Button Name="FileMenuButton" StyleClasses="LuaMHudIcon" SetSize="34 34" ToggleMode="True"
+            <Button Name="FileMenuButton" StyleClasses="SCMHudIcon" SetSize="34 34" ToggleMode="True"
                     ToolTip="{Loc 'character-setup-gui-file-menu'}">
                 <hud:HudIcon Kind="More" SetSize="20 20" />
             </Button>
@@ -183,15 +183,15 @@
     </PanelContainer>
 
     <BoxContainer Name="PreviewPanel" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="12">
-        <PanelContainer StyleClasses="LuaMHudWindow" HorizontalAlignment="Stretch" VerticalExpand="True">
+        <PanelContainer StyleClasses="SCMHudWindow" HorizontalAlignment="Stretch" VerticalExpand="True">
         <BoxContainer Orientation="Vertical" SeparationOverride="8">
             <hud:HudHeader Name="PreviewHeader" Id="CHR-02" Title="{Loc 'character-setup-gui-preview'}" />
             <BoxContainer Orientation="Horizontal" SeparationOverride="10" Margin="0 4 0 0" VerticalExpand="True">
                 <BoxContainer Orientation="Vertical" SeparationOverride="6">
-                    <Label Text="{Loc 'humanoid-profile-editor-height-short'}" StyleClasses="LuaMHudMonoDim" HorizontalAlignment="Center" />
+                    <Label Text="{Loc 'humanoid-profile-editor-height-short'}" StyleClasses="SCMHudMonoDim" HorizontalAlignment="Center" />
                     <hud:HudVerticalSlider Name="HeightSlider" MinValue="0.8" MaxValue="1.2" Value="1.0"
                                            VerticalExpand="True" HorizontalAlignment="Center" />
-                    <Label Name="HeightLabel" Text="100" StyleClasses="LuaMHudMono" HorizontalAlignment="Center" />
+                    <Label Name="HeightLabel" Text="100" StyleClasses="SCMHudMono" HorizontalAlignment="Center" />
                 </BoxContainer>
                 <PanelContainer Name="SpriteBox" HorizontalExpand="True" VerticalExpand="True">
                     <PanelContainer.PanelOverride>
@@ -201,20 +201,20 @@
                 </PanelContainer>
             </BoxContainer>
             <BoxContainer Orientation="Horizontal" SeparationOverride="8">
-                <Label Text="{Loc 'humanoid-profile-editor-width-short'}" StyleClasses="LuaMHudMonoDim" VAlign="Center" MinWidth="58" />
+                <Label Text="{Loc 'humanoid-profile-editor-width-short'}" StyleClasses="SCMHudMonoDim" VAlign="Center" MinWidth="58" />
                 <hud:HudVerticalSlider Name="WidthSlider" Horizontal="True" MinValue="0.8" MaxValue="1.2" Value="1.0" HorizontalExpand="True" VerticalAlignment="Center" />
-                <Label Name="WidthLabel" Text="100" StyleClasses="LuaMHudMono" VAlign="Center" MinWidth="110" />
+                <Label Name="WidthLabel" Text="100" StyleClasses="SCMHudMono" VAlign="Center" MinWidth="110" />
             </BoxContainer>
             <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalAlignment="Center">
-                <Button Name="SpriteRotateLeft" StyleClasses="LuaMHudIcon" SetSize="34 34"
+                <Button Name="SpriteRotateLeft" StyleClasses="SCMHudIcon" SetSize="34 34"
                         ToolTip="{Loc 'humanoid-profile-editor-rotate-tooltip'}">
                     <hud:HudIcon Kind="RotateLeft" SetSize="20 20" />
                 </Button>
-                <Button Name="SpriteRotateRight" StyleClasses="LuaMHudIcon" SetSize="34 34"
+                <Button Name="SpriteRotateRight" StyleClasses="SCMHudIcon" SetSize="34 34"
                         ToolTip="{Loc 'humanoid-profile-editor-rotate-tooltip'}">
                     <hud:HudIcon Kind="RotateRight" SetSize="20 20" />
                 </Button>
-                <Button Name="ShowClothes" Pressed="True" ToggleMode="True" StyleClasses="LuaMHudIcon" SetSize="34 34"
+                <Button Name="ShowClothes" Pressed="True" ToggleMode="True" StyleClasses="SCMHudIcon" SetSize="34 34"
                         ToolTip="{Loc 'humanoid-profile-editor-clothes-tooltip'}">
                     <hud:HudIcon Kind="Shirt" SetSize="20 20" />
                 </Button>

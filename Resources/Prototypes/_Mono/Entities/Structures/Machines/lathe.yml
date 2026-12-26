@@ -1,6 +1,6 @@
 - type: entity
   id: FactionLathe
-  parent: [BaseLatheBeakerSlot, BaseLatheLube] # LuaM: added BaseLatheBeakerSlot
+  parent: [BaseLatheBeakerSlot, BaseLatheLube] # SCM: added BaseLatheBeakerSlot
   name: military multi-purpose assembler
   description: Capable of producing a wide variety of things. Compatible with all kinds of fabrication template encryptions.
   components:
@@ -29,10 +29,10 @@
     - RoundstartShipgunAmmo
     - StaticGrenades
     - MonoAttachmentsStatic
-    - MonoRestraintsStatic # LuaM
+    - MonoRestraintsStatic # SCM
     dynamicPacks:
     # rogue start
-    # LuaM-comment-start:
+    # SCM-comment-start:
     # - MonoRogueWeaponsDynamicMelee
     # - MonoRogueWeaponsDynamicRanged
     # - MonoRogueVouchersDynamic
@@ -45,7 +45,7 @@
     # - MonoTSFVouchersDynamic
     # - MonoTSFMiscDynamic
     # - MonoTSFGearDynamic
-    # LuaM-comment-end
+    # SCM-comment-end
     # USSP start
     # - MonoUSSPArmorDynamic
     # - MonoUSSPMiscDynamic
@@ -63,15 +63,15 @@
     - ResearchedExplosives
     - SecurityEquipment
     - SmartGun
-    # LuaM-start:
+    # SCM-start:
     - TechDiskRecipes
     - ArmorBasic
     - ArmorAdvanced
     - PunkGear
     - BluespaceAirTanks
     - GlassesContractor
-    - LuaMShipGunAssemblyCivilian
-    # LuaM-end
+    - SCMShipGunAssemblyCivilian
+    # SCM-end
   - type: MaterialStorage
     whitelist:
       tags:
@@ -116,7 +116,7 @@
     capacity: 75
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-lathe-components # LuaM
+    - description: extend-desc-lathe-components # SCM
       color: "#4f94ad"
       requireDetailRange: true
 
@@ -124,15 +124,15 @@
 
 - type: entity
   id: USSPLathe
-  parent: [BaseLatheBeakerSlot, BaseLatheLube] # LuaM: added BaseLatheBeakerSlot
+  parent: [BaseLatheBeakerSlot, BaseLatheLube] # SCM: added BaseLatheBeakerSlot
   name: USSP field assembler
   description: Capable of manufacturing equipment to USSP design specifications. Often issued throughout the Armed Forces to support the inherent industrial tendencies of its service members.
   components:
-  # LuaM-start: contextual equipment guide.
+  # SCM-start: contextual equipment guide.
   - type: GuideHelp
     guides:
     - IndustryFabricators
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Structures/Machines/techfab.rsi
     layers:
@@ -159,8 +159,8 @@
     - StaticGrenades
     - MonoAttachmentsStatic
     - MonoUSSPStatic
-    - MonoViperGroupStatic # LuaM
-    - MonoRestraintsStatic # LuaM
+    - MonoViperGroupStatic # SCM
+    - MonoRestraintsStatic # SCM
     dynamicPacks:
     # USSP start
     - MonoUSSPArmorDynamic
@@ -178,7 +178,7 @@
     - ResearchedExplosives
     - SecurityEquipment
     - SmartGun
-    # LuaM-start:
+    # SCM-start:
     - ArmorBasic
     - ArmorAdvanced
     - PunkGear
@@ -188,9 +188,9 @@
     - GlassesContractor
     - TechDiskRecipes
     - MonoViperGroupDynamic
-    - LuaMShipGunAssemblyUssp
-    # LuaM-end
-  - type: CompanyAccessReader # LuaM
+    - SCMShipGunAssemblyUssp
+    # SCM-end
+  - type: CompanyAccessReader # SCM
     requiredCompanies:
     - USSP
     - TheViperGroup
@@ -212,15 +212,15 @@
 
 - type: entity
   id: ViperLathe
-  parent: [BaseLatheBeakerSlot, BaseLatheLube] # LuaM: added BaseLatheBeakerSlot
+  parent: [BaseLatheBeakerSlot, BaseLatheLube] # SCM: added BaseLatheBeakerSlot
   name: Viper Group precision lathe
   description: Capable of producing equipment to Viper Group standards. The parts making up the lathe are stamped with the logos of long-forgotten brands from the corporate era.
   components:
-  # LuaM-start: contextual equipment guide.
+  # SCM-start: contextual equipment guide.
   - type: GuideHelp
     guides:
     - IndustryFabricators
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Structures/Machines/techfab.rsi
     layers:
@@ -244,11 +244,11 @@
     - StaticAmmoRecipePack
     - NFMercenaryTechfabDeprecatedStatic
     - RoundstartShipgunAmmo
-    - MonoUSSPStatic # LuaM
+    - MonoUSSPStatic # SCM
     - StaticGrenades
     - MonoAttachmentsStatic
     - MonoViperGroupStatic
-    - MonoRestraintsStatic # LuaM
+    - MonoRestraintsStatic # SCM
     dynamicPacks:
     # Viper Group start
     - MonoViperGroupDynamic
@@ -263,7 +263,7 @@
     - ResearchedExplosives
     - SecurityEquipment
     - SmartGun
-    # LuaM-start:
+    # SCM-start:
     - ArmorBasic
     - ArmorAdvanced
     - PunkGear
@@ -276,8 +276,8 @@
     - MonoUSSPMiscDynamic
     - MonoUSSPWeaponsDynamicRanged
     - MonoUSSPVouchersDynamic
-    - LuaMShipGunAssemblyUssp
-    # LuaM-end.
+    - SCMShipGunAssemblyUssp
+    # SCM-end.
   - type: MaterialStorage
     whitelist:
       tags:
@@ -285,7 +285,7 @@
       - RawMaterial
       - Ingot
   - type: RequireProjectileTarget
-  - type: CompanyAccessReader # LuaM
+  - type: CompanyAccessReader # SCM
     requiredCompanies:
     - USSP
     - TheViperGroup
@@ -299,15 +299,15 @@
 
 - type: entity
   id: MMCLathe
-  parent: [BaseLatheBeakerSlot, BaseLatheLube] # LuaM: added BaseLatheBeakerSlot
+  parent: [BaseLatheBeakerSlot, BaseLatheLube] # SCM: added BaseLatheBeakerSlot
   name: MMC multipurpose assembler
   description: Capable of manufacturing equipment from MMC design patterns. Sent to anywhere that needs a large-scale industrial startup.
   components:
-  # LuaM-start: contextual equipment guide.
+  # SCM-start: contextual equipment guide.
   - type: GuideHelp
     guides:
     - IndustryFabricators
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Structures/Machines/techfab.rsi
     layers:
@@ -332,13 +332,13 @@
     - RoundstartShipgunAmmo
     - StaticGrenades
     - MonoMMCUtilityStatic
-    # - MonoMMCProductionStatic # Commented by LuaM
+    # - MonoMMCProductionStatic # Commented by SCM
     - MonoMMCGearStatic
-    # LuaM-start:
+    # SCM-start:
     - MonoRestraintsStatic
     - NFMercenaryTechfabDeprecatedStatic
     - MonoAttachmentsStatic
-    # LuaM-end
+    # SCM-end
     dynamicPacks:
     # Universal shit (stuff like shipgun ammo)
     - UniversalRailgunAmmo
@@ -353,7 +353,7 @@
     # Civ military tech
     - SecurityEquipment
     - SmartGun
-    # LuaM-start:
+    # SCM-start:
     - NFMercenaryTechfabDeprecated
     - ResearchedExplosives
     - TechDiskRecipes
@@ -362,8 +362,8 @@
     - PunkGear
     - BluespaceAirTanks
     - GlassesContractor
-    - LuaMShipGunAssemblyMmc
-    # LuaM-end
+    - SCMShipGunAssemblyMmc
+    # SCM-end
   - type: MaterialStorage
     whitelist:
       tags:
@@ -371,7 +371,7 @@
       - RawMaterial
       - Ingot
   - type: RequireProjectileTarget
-  - type: CompanyAccessReader # LuaM
+  - type: CompanyAccessReader # SCM
     requiredCompanies:
     - MMC
 
@@ -470,7 +470,7 @@
       - Ingot
   - type: RequireProjectileTarget
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - MMC
     - Economy
 
@@ -512,7 +512,7 @@
       - Ingot
   - type: RequireProjectileTarget
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - MMC
     - Economy
 
@@ -556,7 +556,7 @@
       - Ingot
   - type: RequireProjectileTarget
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - MMC
     - Economy
 
@@ -598,7 +598,7 @@
       - Ingot
   - type: RequireProjectileTarget
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - MMC
     - Economy
 
@@ -608,11 +608,11 @@
   name: industrial arc furnace
   description: An advanced arc furnace capable of melting ore and refining material through heat. Essential for creating advanced alloys.
   components:
-  # LuaM-start: contextual equipment guide.
+  # SCM-start: contextual equipment guide.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ArcFurnace
-  # LuaM-end
+  # SCM-end
   - type: Animateable
   - type: Transform
     noRot: false
@@ -752,12 +752,12 @@
   name: precision assembler
   description: A high-accuracy microfabricator capable of manipulating almost all forms of matter in the right circumstances. Astoundingly useful for creating advanced components of all kinds.
   components:
-  # LuaM-start: contextual equipment guide.
+  # SCM-start: contextual equipment guide.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - MMC
     - Economy
-  # LuaM-end
+  # SCM-end
   - type: Appearance
   - type: Animateable
   - type: Transform
@@ -947,7 +947,7 @@
   - type: OreSiloClient
 
 - type: entity
-  parent: [BaseLatheBeakerSlot, BaseLatheLube] # LuaM BaseLatheAssembler > BaseLatheLube, BaseLatheBeakerSlot | Crafting only with materials and reagents.
+  parent: [BaseLatheBeakerSlot, BaseLatheLube] # SCM BaseLatheAssembler > BaseLatheLube, BaseLatheBeakerSlot | Crafting only with materials and reagents.
   id: SecurityTechFabCaelestinus # Exists because anything given to the regular secfab is also given to the TSFMCfab.
   name: caelestinus security techfab
   description: A techfab used by members of the Caelestinus Security Detachment.
@@ -961,13 +961,13 @@
     - StaticAmmoRecipePack
     - StaticGrenades
     - SecurityWeaponsStatic
-    # - MonoCaelestinusVouchersStatic # Commented by LuaM: moved to research pack
-    # LuaM-start:
+    # - MonoCaelestinusVouchersStatic # Commented by SCM: moved to research pack
+    # SCM-start:
     - MonoAttachmentsStatic
     - RoundstartShipgunAmmo
     - NFMercenaryTechfabDeprecatedStatic
     - MonoRestraintsStatic
-    # LuaM-end
+    # SCM-end
     dynamicPacks:
     - SecurityEquipment
     - SecurityExplosives
@@ -992,7 +992,7 @@
     - UniversalOrdinance
     - NFMercenaryTechfabDeprecated
     # Mono end
-    # LuaM-start:
+    # SCM-start:
     - ColossusResearch
     - TechDiskRecipes
     - ArmorBasic
@@ -1000,7 +1000,7 @@
     - PunkGear
     - BluespaceAirTanks
     - GlassesContractor
-    # LuaM-end
+    # SCM-end
   - type: MaterialStorage
     whitelist:
       tags:

@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using Content.Shared._ES.Weapons.Ranged.Attachments.Components;
-using Content.Shared._LuaM.Weapons; // LuaM
+using Content.Shared._SCM.Weapons; // SCM
 using Content.Shared.ActionBlocker;
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Examine;
@@ -30,7 +30,7 @@ public abstract partial class ESSharedGunAttachmentsSystem : EntitySystem
     [Dependency] private ISerializationManager _serializationManager = default!; // Mono
     [Dependency] private IGameTiming _timing = default!; // Mono
     [Dependency] private SharedWieldableSystem _wield = default!; // Mono
-    [Dependency] private GunAimToggleSystem _aimToggle = default!; // LuaM
+    [Dependency] private GunAimToggleSystem _aimToggle = default!; // SCM
 
     private EntityQuery<ESGunAttachmentComponent> _attachmentQuery;
 
@@ -72,7 +72,7 @@ public abstract partial class ESSharedGunAttachmentsSystem : EntitySystem
         var containerId = args.Container.ID;
         if (!ent.Comp.Slots.Any(s => s.ContainerId.Equals(containerId)))
             return;
-        if (TerminatingOrDeleted(ent)) // LuaM: attachments get removed while the gun is being deleted
+        if (TerminatingOrDeleted(ent)) // SCM: attachments get removed while the gun is being deleted
             return;
         _gun.RefreshModifiers(ent.Owner);
         _wield.RefreshModifiers(ent.Owner);
@@ -152,10 +152,10 @@ public abstract partial class ESSharedGunAttachmentsSystem : EntitySystem
     }
     private void OnGunWieldRecoilRefreshModifiers(Entity<ESGunWieldRecoilAttachmentComponent> ent, ref WieldRefreshModifiersEvent args)
     {
-        // LuaM-start: an optic gives no wielded bonus while the sight is lowered
+        // SCM-start: an optic gives no wielded bonus while the sight is lowered
         if (_aimToggle.IsOpticLowered(args.Gun.Owner, ent))
             return;
-        // LuaM-end
+        // SCM-end
 
         args.MinAngle = args.MinAngle * ent.Comp.WieldMinSpreadModifier;
         args.MaxAngle = args.MaxAngle * ent.Comp.WieldMaxSpreadModifier;
@@ -255,7 +255,7 @@ public abstract partial class ESSharedGunAttachmentsSystem : EntitySystem
         if (_timing.ApplyingState)
             return;
         var target = args.Gun.Owner;
-        if (TerminatingOrDeleted(target)) // LuaM
+        if (TerminatingOrDeleted(target)) // SCM
             return;
         EntityManager.AddComponents(target, component.Components);
     }
@@ -263,7 +263,7 @@ public abstract partial class ESSharedGunAttachmentsSystem : EntitySystem
     private void OnCompAttachmentUnequip(EntityUid uid, ESGunComponentAttachmentComponent component, EntGotRemovedFromContainerMessage args)
     {
         var target = args.Container.Owner;
-        if (TerminatingOrDeleted(target)) // LuaM
+        if (TerminatingOrDeleted(target)) // SCM
             return;
         EntityManager.RemoveComponents(target, component.Components);
     }

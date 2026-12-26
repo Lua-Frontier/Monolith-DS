@@ -94,7 +94,7 @@
   components:
   - type: StorageFill
     contents:
-    - id: WeaponLauncherChinaLakePDV # LuaM: WeaponLauncherChinaLake > WeaponLauncherChinaLakePDV
+    - id: WeaponLauncherChinaLakePDV # SCM: WeaponLauncherChinaLake > WeaponLauncherChinaLakePDV
     - id: 40mmGrenadeThermobaric
       amount: 4
     - id: 40mmGrenadeFragmentation

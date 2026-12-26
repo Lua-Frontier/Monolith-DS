@@ -1,0 +1,47 @@
+# Author Info
+# GitHub: fox76055
+# Discord: daeqa1us_
+
+# Shuttle Notes:
+#
+- type: vessel
+  id: Phoenix
+  parent: BaseVessel
+  name: vessel-phoenix-name
+  description: vessel-phoenix-desc
+  limit: 2
+  price: 443000 # appraised at ~384702
+  category: Large
+  group: Expedition
+  access: Mercenary
+  shuttlePath: /SharedMaps/_SCM/Shuttles/Expedition/Phoenix.yml
+  guidebookPage: Null
+  class:
+  - Medical
+  - Chemistry
+  - Pursuit
+  - Expedition
+  - Science
+  - Salvage
+  engine:
+  - NFR
+
+- type: gameMap
+  id: Phoenix
+  mapName: 'FXD Phoenix'
+  mapPath: /SharedMaps/_SCM/Shuttles/Expedition/Phoenix.yml
+  minPlayers: 0
+  stations:
+    Phoenix:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'FXD Phoenix{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            Pilot: [ 0, 0 ]
+            Mercenary: [ 0, 0 ]

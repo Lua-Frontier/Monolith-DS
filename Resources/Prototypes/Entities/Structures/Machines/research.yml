@@ -12,7 +12,7 @@
       - state: server_o
         map: ["enum.WiresVisualLayers.MaintenancePanel"]
   - type: ResearchServer
-  - type: ResearchServerMagnet # LuaM
+  - type: ResearchServerMagnet # SCM
   - type: TechnologyDatabase
     supportedDisciplines:
     - Industrial
@@ -62,7 +62,7 @@
       machine_board: !type:Container
       machine_parts: !type:Container
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - IndustryResearch
     - ColossusCatalogueResearch
 

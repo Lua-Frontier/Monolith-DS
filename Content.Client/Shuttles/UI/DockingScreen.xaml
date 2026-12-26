@@ -2,15 +2,15 @@
                HorizontalExpand="True"
                xmlns:controls="https://spacestation14.io"
                xmlns:ui="clr-namespace:Content.Client.Shuttles.UI">
-    <!-- LuaM: Dead Space 14 menu colors (LuaMConsole* style classes) -->
+    <!-- SCM: Dead Space 14 menu colors (SCMConsole* style classes) -->
     <ui:ShuttleDockControl Name="DockingControl"
                        MouseFilter="Stop"
                        VerticalAlignment="Stretch"
                        VerticalExpand="True"
                        HorizontalExpand="True"
                        Margin="0 0 6 0"/>
-    <!-- LuaM: HorizontalExpand True > False, the window got wider and the panel stretched -->
-    <controls:PanelContainer StyleClasses="LuaMConsoleSection" VerticalExpand="True" HorizontalExpand="False">
+    <!-- SCM: HorizontalExpand True > False, the window got wider and the panel stretched -->
+    <controls:PanelContainer StyleClasses="SCMConsoleSection" VerticalExpand="True" HorizontalExpand="False">
     <controls:BoxContainer Name="RightDisplayDock"
                            VerticalAlignment="Stretch"
                            MinWidth="256"
@@ -19,30 +19,30 @@
                            SeparationOverride="4"
                            Orientation="Vertical">
         <!-- FTL Lock Section -->
-        <controls:PanelContainer StyleClasses="LuaMConsoleHeader">
-            <controls:Label Text="{controls:Loc 'shuttle-console-ftl-lock'}" StyleClasses="LuaMConsoleHeaderLabel" HorizontalAlignment="Center"/>
+        <controls:PanelContainer StyleClasses="SCMConsoleHeader">
+            <controls:Label Text="{controls:Loc 'shuttle-console-ftl-lock'}" StyleClasses="SCMConsoleHeaderLabel" HorizontalAlignment="Center"/>
         </controls:PanelContainer>
         <controls:BoxContainer Orientation="Horizontal" HorizontalAlignment="Stretch" SeparationOverride="4">
             <controls:Button Name="FTLLockEnabledButton"
                              Text="{controls:Loc 'shuttle-console-ftl-lock-enabled'}"
                              ToggleMode="True"
                              HorizontalExpand="True"
-                             StyleClasses="LuaMConsoleButton LuaMLampGreen"/>
+                             StyleClasses="SCMConsoleButton SCMLampGreen"/>
             <controls:Button Name="FTLLockDisabledButton"
                              Text="{controls:Loc 'shuttle-console-ftl-lock-disabled'}"
                              ToggleMode="True"
                              HorizontalExpand="True"
-                             StyleClasses="LuaMConsoleButton LuaMLampRed"/>
+                             StyleClasses="SCMConsoleButton SCMLampRed"/>
         </controls:BoxContainer>
 
         <!-- Docks Section -->
-        <controls:PanelContainer StyleClasses="LuaMConsoleHeader">
-            <controls:Label Text="{controls:Loc 'shuttle-console-docks-label'}" StyleClasses="LuaMConsoleHeaderLabel" HorizontalAlignment="Center"/>
+        <controls:PanelContainer StyleClasses="SCMConsoleHeader">
+            <controls:Label Text="{controls:Loc 'shuttle-console-docks-label'}" StyleClasses="SCMConsoleHeaderLabel" HorizontalAlignment="Center"/>
         </controls:PanelContainer>
         <controls:Button Name="UndockAllButton"
                          Text="{controls:Loc 'shuttle-console-undock-all'}"
-                         StyleClasses="LuaMConsoleThin"/>
-        <controls:PanelContainer StyleClasses="LuaMConsoleInset" VerticalExpand="True">
+                         StyleClasses="SCMConsoleThin"/>
+        <controls:PanelContainer StyleClasses="SCMConsoleInset" VerticalExpand="True">
             <controls:ScrollContainer VerticalExpand="True" HScrollEnabled="False"
                                       ReturnMeasure="True" Margin="4">
                 <controls:BoxContainer Name="DockPorts" Orientation="Vertical"/>

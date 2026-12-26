@@ -74,20 +74,20 @@ public sealed partial class WGPlanetSurfacePrototype : IPrototype
 
     /// <summary>Speed cap (m/s) for a grid on one of this world's air layers, stamped onto every layer marker.</summary>
     [DataField]
-    public float AirMaxSpeed = 30f; // LuaM: was 12
+    public float AirMaxSpeed = 30f; // SCM: was 12
 
     /// <summary>Linear damping a grid flying one of this world's air layers runs under; 0 keeps the hull's own.</summary>
     [DataField]
-    public float AirDamping; // LuaM: was 1.5, a hull at a level crawled while one between levels flew
+    public float AirDamping; // SCM: was 1.5, a hull at a level crawled while one between levels flew
 
     /// <summary>Whether the network is built eagerly when the sector body spawns at round start.</summary>
     [DataField]
     public bool BuildAtRoundStart;
 
-    // LuaM-start: which cvar builds this world; None leaves its sector body a decoration
-    [DataField("luamSwitch")]
-    public LuaMPlanetSwitch LuaMSwitch = LuaMPlanetSwitch.None;
-    // LuaM-end
+    // SCM-start: which cvar builds this world; None leaves its sector body a decoration
+    [DataField("scmSwitch")]
+    public SCMPlanetSwitch SCMSwitch = SCMPlanetSwitch.None;
+    // SCM-end
 
     /// <summary>Whether this world is sanctioned; entering an unsanctioned world's orbit asks for confirmation.</summary>
     [DataField]
@@ -134,12 +134,12 @@ public sealed partial class WGPlanetSurfacePrototype : IPrototype
     public List<LocId> Hazards = new();
 }
 
-// LuaM-start
-public enum LuaMPlanetSwitch : byte
+// SCM-start
+public enum SCMPlanetSwitch : byte
 {
     None,
-    Networks, // luam.planet_networks
-    Verda, // luam.planet_verda
-    Neris, // luam.planet_neris
+    Networks, // scm.planet_networks
+    Verda, // scm.planet_verda
+    Neris, // scm.planet_neris
 }
-// LuaM-end
+// SCM-end

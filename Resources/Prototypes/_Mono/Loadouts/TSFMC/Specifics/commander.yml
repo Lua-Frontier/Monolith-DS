@@ -1,45 +1,45 @@
 - type: loadoutGroup
   id: TsfmcNeckCommander
   name: loadout-group-contractor-neck
-  minLimit: 0 # LuaM: 1 > 0
+  minLimit: 0 # SCM: 1 > 0
   loadouts:
   - TsfmcClothingNeckIFFCyan
   - SheriffClothingNeckMantleSheriff
   - TsfClothingNeckColonelCloak
   - TsfClothingNeckCaptainCloak
   - TsfClothingNeckCloak
-  # LuaM: camera moved to TsfmcBodycam
+  # SCM: camera moved to TsfmcBodycam
   fallbacks:
   - TsfmcClothingNeckIFFCyan
 
 - type: loadoutGroup
   id: TsfmcNeckCaptain
   name: loadout-group-contractor-neck
-  minLimit: 0 # LuaM: 1 > 0
+  minLimit: 0 # SCM: 1 > 0
   loadouts:
   - TsfmcClothingNeckIFFCyan
   - TsfClothingNeckCaptainCloak
   - TsfClothingNeckCloak
   - TsfClothingNeckCaptainFormal
-  # LuaM: camera moved to TsfmcBodycam
+  # SCM: camera moved to TsfmcBodycam
   fallbacks:
   - TsfmcClothingNeckIFFCyan
 
 - type: loadoutGroup
   id: TsfmcNeckFTL
   name: loadout-group-contractor-neck
-  minLimit: 0 # LuaM: allow the camera without a paid neck item
+  minLimit: 0 # SCM: allow the camera without a paid neck item
   loadouts:
   - TsfmcClothingNeckIFFCyan
   - TsfClothingNeckCloak
-  # LuaM: camera moved to TsfmcBodycam
+  # SCM: camera moved to TsfmcBodycam
   fallbacks:
   - TsfmcClothingNeckIFFCyan
 
 - type: loadoutGroup
   id: TsfmcEarsCommander
   name: loadout-group-contractor-ears
-  hidden: true # LuaM
+  hidden: true # SCM
   minLimit: 1
   loadouts:
   - TsfmcCommanderHeadset
@@ -51,13 +51,13 @@
 
 - type: loadout
   id: TsfClothingNeckColonelCloak
-  price: 100 # LuaM
+  price: 100 # SCM
   equipment:
     neck: ClothingNeckColonelCloak
 
 - type: loadout
   id: TsfClothingNeckCaptainCloak
-  price: 100 # LuaM
+  price: 100 # SCM
   equipment:
     neck: ClothingNeckCaptainCloak
 

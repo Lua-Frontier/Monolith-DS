@@ -115,12 +115,12 @@
   - type: Construction
     graph: Toilet
     node: toilet
-  # LuaM-start
+  # SCM-start
   - type: PlungerUse
   - type: RatKingRummageable
-  # LuaM-end
+  # SCM-end
 
-# LuaM-start
+# SCM-start
 - type: entity
   parent: BaseToilet
   id: ConstructedToilet
@@ -131,7 +131,7 @@
   - type: Construction
     graph: Toilet
     node: toilet
-# LuaM-end
+# SCM-end
 
 - type: entity
   id: ToiletDirtyWater
@@ -185,10 +185,10 @@
           IngotGold1:
             min: 5
             max: 5
-  # LuaM-start
+  # SCM-start
   - type: PlungerUse
   - type: RatKingRummageable
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   id: ToiletGoldenDirtyWater

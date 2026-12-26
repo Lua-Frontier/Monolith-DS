@@ -553,7 +553,7 @@
   - type: Prying
     enabled: false
   - type: UseDelay # Goobstation - For insta prying
-    delay: 0.5 # LuaM: 1 > 0.5
+    delay: 0.5 # SCM: 1 > 0.5
   - type: Tool
     qualities:
     - Screwing

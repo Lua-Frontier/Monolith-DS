@@ -180,7 +180,7 @@ marking-VulpFacialHairElder = Старший
 marking-VulpFacialHairElderChin = Старческий подбородок
 marking-VulpFacialHairKita = Кита
 
-# LuaM start
+# SCM start
 marking-VulpTailWag-vulp = Хвост
 marking-VulpTailWag-vulp-tip = Кончик хвоста
 marking-VulpTailWagTip-vulp = Хвост
@@ -217,4 +217,4 @@ marking-VulpTailFennecAnimated = Вульпканин-фенек (виляет)
 marking-VulpTailOtieAnimated = Вульпканин-Оти (виляет)
 marking-VulpTailFluffyAnimated = Вульпканин-пушистый (виляет)
 marking-VulpTailDalmatianWagAnimated = Вульпканин-далматин (виляет)
-# LuaM end
+# SCM end

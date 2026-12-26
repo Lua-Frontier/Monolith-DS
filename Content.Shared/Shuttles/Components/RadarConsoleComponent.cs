@@ -15,9 +15,9 @@ public sealed partial class RadarConsoleComponent : Component
         set => IoCManager
             .Resolve<IEntitySystemManager>()
             .GetEntitySystem<SharedRadarConsoleSystem>()
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             .SetRange(Owner, value, this);
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
     }
 
     [DataField, AutoNetworkedField]
@@ -51,7 +51,7 @@ public sealed partial class RadarConsoleComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public Vector2? Target;
 
-    [ViewVariables(VVAccess.ReadWrite)] // LuaM: runtime only, an entity uid must not be saved
+    [ViewVariables(VVAccess.ReadWrite)] // SCM: runtime only, an entity uid must not be saved
     public EntityUid TargetEntity = EntityUid.Invalid;
     // End Frontier
 

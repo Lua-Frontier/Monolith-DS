@@ -1,0 +1,30 @@
+- type: animatedLobbyBackground
+  id: SCMGalaxy1
+  path: /Textures/_SCM/LobbyScreens/SCMGalaxy1/
+  frames: 14
+  frameTime: 0.15
+  default: true
+
+- type: animatedLobbyBackground
+  id: SCMPlanets2
+  path: /Textures/_SCM/LobbyScreens/SCMPlanets2/
+  frames: 15
+  frameTime: 0.1
+
+- type: animatedLobbyBackground
+  id: SCMPlanets1
+  path: /Textures/_SCM/LobbyScreens/SCMPlanets1/
+  frames: 20
+  frameTime: 0.2
+
+- type: animatedLobbyBackground
+  id: SCMSpace3
+  path: /Textures/_SCM/LobbyScreens/SCMSpace3/
+  frames: 20
+  frameTime: 0.1
+
+- type: animatedLobbyBackground
+  id: SCMSky2
+  path: /Textures/_SCM/LobbyScreens/SCMSky2/
+  frames: 10
+  frameTime: 0.08

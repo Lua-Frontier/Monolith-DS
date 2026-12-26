@@ -24,7 +24,7 @@
   - type: Sprite
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
     state: slug
-  - type: ConcussiveFlash # LuaM
+  - type: ConcussiveFlash # SCM
   - type: FlashOnTrigger
     range: 10
   - type: SpawnOnTrigger
@@ -302,13 +302,13 @@
     damage:
       types:
         Piercing: 6
-        Structural: 15 # LuaM
+        Structural: 15 # SCM
     armorPenetration: 1
-    # LuaM-start
+    # SCM-start
     penetrationThreshold: 105
     penetrateMobs: true
     penetrateMaxThickness: 5
-    # LuaM-end
+    # SCM-end
   - type: Tracer
     color: "#6f7c82ff"
     length: 3

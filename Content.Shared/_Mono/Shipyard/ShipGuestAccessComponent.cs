@@ -5,18 +5,18 @@ namespace Content.Shared._Mono.Shipyard;
 /// <summary>
 /// Component that tracks which users have guest access to a ship.
 /// </summary>
-[RegisterComponent, NetworkedComponent] // LuaM
+[RegisterComponent, NetworkedComponent] // SCM
 public sealed partial class ShipGuestAccessComponent : Component
 {
     /// <summary>
     /// Set of ID card EntityUids that have been granted guest access to this ship.
     /// </summary>
-    [DataField] // LuaM
+    [DataField] // SCM
     public HashSet<EntityUid> GuestIdCards = new();
 
     /// <summary>
     /// Set of cyborg EntityUids that have been granted guest access to this ship.
     /// </summary>
-    [DataField] // LuaM
+    [DataField] // SCM
     public HashSet<EntityUid> GuestCyborgs = new();
 }

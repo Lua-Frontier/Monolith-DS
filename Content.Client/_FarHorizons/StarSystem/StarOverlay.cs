@@ -1,13 +1,13 @@
 using System.Numerics;
 using Content.Client.Parallax;
-using Content.Client._LuaM.Parallax; // LuaM
+using Content.Client._SCM.Parallax; // SCM
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
-using Robust.Shared.Map.Components; // LuaM
+using Robust.Shared.Map.Components; // SCM
 using Robust.Shared.Prototypes;
-using Robust.Shared.Timing; // LuaM
+using Robust.Shared.Timing; // SCM
 
 namespace Content.Client._FarHorizons.StarSystem;
 
@@ -16,14 +16,14 @@ public sealed class StarOverlay : Overlay
     private readonly IEntityManager _entMan;
     private readonly IPrototypeManager _protoMan;
 
-    private readonly ILightManager _lights = IoCManager.Resolve<ILightManager>(); // LuaM
+    private readonly ILightManager _lights = IoCManager.Resolve<ILightManager>(); // SCM
 
     private Star? _star = null;
     private ShaderInstance? _shaderInstance = null;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowWorld;
 
-    // LuaM-start: Wolfgate BlackHole background lensing (AGPL-3.0-or-later).
+    // SCM-start: Wolfgate BlackHole background lensing (AGPL-3.0-or-later).
     internal const float BackgroundParallax = 0.05f;
     private const float BlackHoleRadius = 12f;
     private const float BlackHoleEffectRadius = 5.2f;
@@ -41,7 +41,7 @@ public sealed class StarOverlay : Overlay
     private readonly IGameTiming _timing = IoCManager.Resolve<IGameTiming>();
     public override bool RequestScreenTexture => IsBlackHole(_star) ||
         (_star?.Shader == "SupernovaStar" && _timing.RealTime.TotalSeconds % 36.0 is >= 4.9 and < 20.0);
-    // LuaM-end
+    // SCM-end
 
     public StarOverlay(IEntityManager entMan, IPrototypeManager protoMan)
     {
@@ -62,7 +62,7 @@ public sealed class StarOverlay : Overlay
 
         var star = starSystem.StarSystem.Star;
 
-        // LuaM-start: avoid a screen copy when the whole lensing field is offscreen.
+        // SCM-start: avoid a screen copy when the whole lensing field is offscreen.
         if (RefractsBackground(star))
         {
             var eye = args.WorldAABB.Center;
@@ -74,7 +74,7 @@ public sealed class StarOverlay : Overlay
             if (Vector2.DistanceSquared(center, args.WorldAABB.ClosestPoint(center)) > radius * radius)
                 return false;
         }
-        // LuaM-end
+        // SCM-end
 
         if (_star == star)
             return true;
@@ -91,12 +91,12 @@ public sealed class StarOverlay : Overlay
         var handle = args.WorldHandle;
         var viewportBounds = args.WorldAABB;
 
-        var view = _entMan.System<ZoneParallaxSystem>().GetSkyView(args); // LuaM
-        _shaderInstance.SetParameter("viewportMin", view.Min); // LuaM
+        var view = _entMan.System<ZoneParallaxSystem>().GetSkyView(args); // SCM
+        _shaderInstance.SetParameter("viewportMin", view.Min); // SCM
         _shaderInstance.SetParameter("viewportSize", viewportBounds.Size);
-        _shaderInstance.SetParameter("parallaxCenter", view.Center); // LuaM
+        _shaderInstance.SetParameter("parallaxCenter", view.Center); // SCM
         
-        // LuaM-start: the depth map is current only when Clyde drew FOV for this eye.
+        // SCM-start: the depth map is current only when Clyde drew FOV for this eye.
         var useFov = _lights.Enabled && _lights.DrawHardFov &&
             args.Viewport.Eye is { DrawFov: true, DrawLight: true } &&
             _entMan.TryGetComponent<MapComponent>(args.MapUid, out var map) && map.LightingEnabled;
@@ -106,15 +106,15 @@ public sealed class StarOverlay : Overlay
             _shaderInstance.SetParameter("fovOrigin", view.FovOrigin);
             _shaderInstance.SetParameter("fovDepth", args.Viewport.FovRenderTarget.Texture);
         }
-        // LuaM-end
+        // SCM-end
 
-        PrepareRefractionShader(args); // LuaM
+        PrepareRefractionShader(args); // SCM
         handle.UseShader(_shaderInstance);
         handle.DrawRect(viewportBounds, Color.White);
         handle.UseShader(null);
     }
 
-    // LuaM-start: adapted from Wolfgate BlackHole, without Lattice state.
+    // SCM-start: adapted from Wolfgate BlackHole, without Lattice state.
     private void PrepareRefractionShader(in OverlayDrawArgs args)
     {
         if (!RefractsBackground(_star) || _shaderInstance == null)
@@ -145,11 +145,11 @@ public sealed class StarOverlay : Overlay
         _shaderInstance.SetParameter("worldToScreenX", right);
         _shaderInstance.SetParameter("worldToScreenY", up);
     }
-    // LuaM-end
+    // SCM-end
 
-    private ShaderInstance? SetupStarShader(Star star) => CreateStarShader(star, _protoMan); // LuaM
+    private ShaderInstance? SetupStarShader(Star star) => CreateStarShader(star, _protoMan); // SCM
 
-    // LuaM: shared shader construction for the sector and navigation displays.
+    // SCM: shared shader construction for the sector and navigation displays.
     public static ShaderInstance? CreateStarShader(Star star, IPrototypeManager prototypes)
     {
         if (!prototypes.TryIndex<ShaderPrototype>(star.Shader, out var shaderProto))
@@ -161,7 +161,7 @@ public sealed class StarOverlay : Overlay
         var starColor = new Vector3(star!.Color.R, star!.Color.G, star!.Color.B);
 
         shader.SetParameter("starWorldPos", starPos);
-        shader.SetParameter("starRadius", star.VisualRadius); // LuaM
+        shader.SetParameter("starRadius", star.VisualRadius); // SCM
         shader.SetParameter("starColor", starColor);
         shader.SetParameter("starLuminosity", star.Luminocity);
         shader.SetParameter("rotationAngle", star.Rotation);

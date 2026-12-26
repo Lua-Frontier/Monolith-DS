@@ -1,6 +1,6 @@
 - type: reagent
   id: EZNutrient
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-e-z-nutrient
   group: Botanical
   desc: reagent-desc-e-z-nutrient
@@ -20,7 +20,7 @@
 
 - type: reagent
   id: Left4Zed
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-left4-zed
   group: Botanical
   desc: reagent-desc-left4-zed
@@ -221,13 +221,13 @@
             Caustic: 1
     Gas:
       effects:
-      - !type:Oxygenate # LuaM
+      - !type:Oxygenate # SCM
         conditions:
         - !type:OrganType
           type: Hydrakin
       - !type:HealthChange
         conditions:
-        - !type:OrganType # LuaM
+        - !type:OrganType # SCM
           type: Hydrakin
           shouldHave: false
         - !type:OrganType # Goobstation - Yowie
@@ -246,7 +246,7 @@
       - !type:ChemVomit
         probability: 0.12
         conditions:
-        - !type:OrganType # LuaM
+        - !type:OrganType # SCM
           type: Hydrakin
           shouldHave: false
         - !type:OrganType # Goobstation - Yowie
@@ -267,7 +267,7 @@
         messages: [ "ammonia-smell" ]
         probability: 0.1
         conditions:
-        - !type:OrganType # LuaM
+        - !type:OrganType # SCM
           type: Hydrakin
           shouldHave: false
         - !type:ReagentThreshold

@@ -1,7 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Server._NF.Shuttles.Components;
-using Content.Server._LuaM.Shuttles.FtlEffects; // LuaM: Content.Server._WG.FtlEffects
+using Content.Server._SCM.Shuttles.FtlEffects; // SCM: Content.Server._WG.FtlEffects
 using Content.Server._WG.Planets.Bounds;
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;

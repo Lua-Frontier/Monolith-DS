@@ -1,7 +1,0 @@
-- type: marking
-  id: HumanHairGoodBedhead
-  bodyPart: Hair
-  markingCategory: Hair
-  sprites:
-    - sprite: _LuaM/Mobs/Customization/human_hair.rsi
-      state: good_bedhead

@@ -147,7 +147,7 @@
     availableModes:
     - SemiAuto
     - Burst
-  - type: HitscanBatteryAmmoProvider # LuaM: 20 shots
+  - type: HitscanBatteryAmmoProvider # SCM: 20 shots
     proto: RedMediumLaser
     fireCost: 50
   - type: StaticPrice # Mono

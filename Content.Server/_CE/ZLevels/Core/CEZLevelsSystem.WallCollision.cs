@@ -5,10 +5,10 @@
 
 using System.Numerics;
 using Content.Server._CE.ZLevels.Core.Components;
-using Content.Shared._CE.ZLevels.Core.Components; // LuaM
+using Content.Shared._CE.ZLevels.Core.Components; // SCM
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
-using Content.Server.Explosion.EntitySystems; // LuaM
-using Robust.Shared.Map; // LuaM
+using Content.Server.Explosion.EntitySystems; // SCM
+using Robust.Shared.Map; // SCM
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
@@ -136,8 +136,8 @@ public sealed partial class CEZLevelsSystem
             _physics.SetLinearVelocity(grid, velocity, body: body);
     }
 
-    // LuaM-start
-    private List<Entity<MapGridComponent>> _luamGapGrids = new();
+    // SCM-start
+    private List<Entity<MapGridComponent>> _scmGapGrids = new();
 
     /// <summary>
     /// A hull flying in the gap between two levels flies through the storey of the level below it: that level's walls
@@ -146,7 +146,7 @@ public sealed partial class CEZLevelsSystem
     /// above it the level above. Only grid contacts the hull moved into this tick count; overlap left by crossing the
     /// middle of the gap vertically is the ceiling and landing checks' job.
     /// </summary>
-    private void LuaMUpdateGapCollision(float frameTime)
+    private void SCMUpdateGapCollision(float frameTime)
     {
         var query = EntityQueryEnumerator<CEZGridFallerComponent, MapGridComponent, PhysicsComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var faller, out var grid, out var body, out var xform))
@@ -163,34 +163,34 @@ public sealed partial class CEZLevelsSystem
             {
                 GetWallContacts(uid, _wallContacts, storey);
                 // Only a wall under the floor above stands the storey high; rock and fences in the open stay under the hull.
-                _wallContacts.RemoveAll(contact => !LuaMFloorAbove(transit.UpperMap, contact.WallTile.Center));
+                _wallContacts.RemoveAll(contact => !SCMFloorAbove(transit.UpperMap, contact.WallTile.Center));
             }
 
             if ((zPhys.LocalPosition <= 0.5f ? transit.LowerMap : transit.UpperMap) is { } level)
-                LuaMGetGapContacts((uid, grid), level, body.LinearVelocity * frameTime, _wallContacts);
+                SCMGetGapContacts((uid, grid), level, body.LinearVelocity * frameTime, _wallContacts);
 
             if (_wallContacts.Count == 0)
                 continue;
 
-            LuaMRamCrash((uid, faller, body), map);
+            SCMRamCrash((uid, faller, body), map);
             ResolveWallCollision(uid, body);
         }
     }
 
     /// <summary>Speed (m/s) at or above which a hull ramming a grid between levels crashes into it instead of bouncing.</summary>
-    public const float LuaMRamCrashSpeed = 8f;
+    public const float SCMRamCrashSpeed = 8f;
 
     /// <summary>A ram's blast on each side grows with the hull's speed squared: 32 at the crash speed, 200 at 20 m/s.</summary>
-    private const float LuaMRamIntensityPerSpeedSquared = 0.5f;
+    private const float SCMRamIntensityPerSpeedSquared = 0.5f;
 
     /// <summary>The most a ram's blast on each side grows to, reached at 20 m/s.</summary>
-    private const float LuaMRamMaxIntensity = 200f;
+    private const float SCMRamMaxIntensity = 200f;
 
-    private readonly Dictionary<EntityUid, (Vector2 Sum, int Count)> _luamRamPoints = new();
+    private readonly Dictionary<EntityUid, (Vector2 Sum, int Count)> _scmRamPoints = new();
 
-    private const float LuaMRamSlope = 3f;
-    private const float LuaMRamMaxTileIntensity = 10f;
-    private static readonly TimeSpan LuaMRamCooldown = TimeSpan.FromSeconds(1);
+    private const float SCMRamSlope = 3f;
+    private const float SCMRamMaxTileIntensity = 10f;
+    private static readonly TimeSpan SCMRamCooldown = TimeSpan.FromSeconds(1);
 
     /// <summary>
     /// A fast ram tears into both the hull and what it hit, as a ram at a level does; the rebound after it keeps the
@@ -198,23 +198,23 @@ public sealed partial class CEZLevelsSystem
     /// alongside it at full speed scrapes and bounces, it does not crash. Each map hit blasts at the middle of its own
     /// contacts, the hull's gap at the middle of all of them.
     /// </summary>
-    private void LuaMRamCrash(Entity<CEZGridFallerComponent, PhysicsComponent> hull, EntityUid hullMap)
+    private void SCMRamCrash(Entity<CEZGridFallerComponent, PhysicsComponent> hull, EntityUid hullMap)
     {
-        var speed = LuaMSpeedIntoContacts(hull.Comp2.LinearVelocity);
-        if (!float.IsFinite(speed) || speed < LuaMRamCrashSpeed || _timing.CurTime < hull.Comp1.LuaMNextRamCrash)
+        var speed = SCMSpeedIntoContacts(hull.Comp2.LinearVelocity);
+        if (!float.IsFinite(speed) || speed < SCMRamCrashSpeed || _timing.CurTime < hull.Comp1.SCMNextRamCrash)
             return;
 
-        _luamRamPoints.Clear();
+        _scmRamPoints.Clear();
         var all = Vector2.Zero;
         var count = 0;
         foreach (var contact in _wallContacts)
         {
-            if (!LuaMOverlaps(contact.ShipTile, contact.WallTile) || Transform(contact.Wall).MapUid is not { } map)
+            if (!SCMOverlaps(contact.ShipTile, contact.WallTile) || Transform(contact.Wall).MapUid is not { } map)
                 continue;
 
             var point = contact.ShipTile.Intersect(contact.WallTile).Center;
-            var (sum, hits) = _luamRamPoints.GetValueOrDefault(map);
-            _luamRamPoints[map] = (sum + point, hits + 1);
+            var (sum, hits) = _scmRamPoints.GetValueOrDefault(map);
+            _scmRamPoints[map] = (sum + point, hits + 1);
             all += point;
             count++;
         }
@@ -222,29 +222,29 @@ public sealed partial class CEZLevelsSystem
         if (count == 0)
             return;
 
-        hull.Comp1.LuaMNextRamCrash = _timing.CurTime + LuaMRamCooldown;
-        _luamRamPoints[hullMap] = (all, count);
+        hull.Comp1.SCMNextRamCrash = _timing.CurTime + SCMRamCooldown;
+        _scmRamPoints[hullMap] = (all, count);
 
-        var intensity = MathF.Min(LuaMRamIntensityPerSpeedSquared * speed * speed, LuaMRamMaxIntensity);
-        foreach (var (map, (sum, hits)) in _luamRamPoints)
+        var intensity = MathF.Min(SCMRamIntensityPerSpeedSquared * speed * speed, SCMRamMaxIntensity);
+        foreach (var (map, (sum, hits)) in _scmRamPoints)
         {
             _explosion.QueueExplosion(new MapCoordinates(sum / hits, Transform(map).MapID),
                 ExplosionSystem.DefaultExplosionPrototypeId,
                 intensity,
-                LuaMRamSlope,
-                LuaMRamMaxTileIntensity,
+                SCMRamSlope,
+                SCMRamMaxTileIntensity,
                 cause: hull);
         }
     }
 
-    private bool LuaMFloorAbove(EntityUid? upper, Vector2 position)
+    private bool SCMFloorAbove(EntityUid? upper, Vector2 position)
     {
         return upper is { } map && _mapGridQuery.TryComp(map, out var floor)
             && _map.TryGetTileRef(map, floor, _map.WorldToTile(map, floor, position), out var tile) && !tile.Tile.IsEmpty;
     }
 
     /// <summary>The velocity's part along the contacts' normal, by the same least-overlap axis the rebound uses.</summary>
-    private float LuaMSpeedIntoContacts(Vector2 velocity)
+    private float SCMSpeedIntoContacts(Vector2 velocity)
     {
         var normal = Vector2.Zero;
         foreach (var contact in _wallContacts)
@@ -267,16 +267,16 @@ public sealed partial class CEZLevelsSystem
         return MathF.Max(0f, Vector2.Dot(velocity, Vector2.Normalize(normal)));
     }
 
-    private void LuaMGetGapContacts(Entity<MapGridComponent> hull, EntityUid level, Vector2 step, List<CESharedZLevelsSystem.CEWallContact> contacts)
+    private void SCMGetGapContacts(Entity<MapGridComponent> hull, EntityUid level, Vector2 step, List<CESharedZLevelsSystem.CEWallContact> contacts)
     {
         var hullMatrix = _transform.GetWorldMatrix(hull);
         var hullBounds = hullMatrix.TransformBox(hull.Comp.LocalAABB);
-        _luamGapGrids.Clear();
-        _map.FindGridsIntersecting(level, hullBounds, ref _luamGapGrids, approx: true, includeMap: false);
+        _scmGapGrids.Clear();
+        _map.FindGridsIntersecting(level, hullBounds, ref _scmGapGrids, approx: true, includeMap: false);
 
         var tileSize = hull.Comp.TileSize;
         var tileHalf = new Vector2(tileSize * 0.5f);
-        foreach (var other in _luamGapGrids)
+        foreach (var other in _scmGapGrids)
         {
             if (other.Owner == level || other.Owner == hull.Owner)
                 continue;
@@ -298,7 +298,7 @@ public sealed partial class CEZLevelsSystem
                 foreach (var wallTile in _map.GetTilesIntersecting(other, other.Comp, before))
                 {
                     var wallCentre = Vector2.Transform((wallTile.GridIndices + new Vector2(0.5f)) * other.Comp.TileSize, otherMatrix);
-                    if (!LuaMOverlaps(before, new Box2(wallCentre - otherHalf, wallCentre + otherHalf)))
+                    if (!SCMOverlaps(before, new Box2(wallCentre - otherHalf, wallCentre + otherHalf)))
                         continue;
 
                     wasOver = true;
@@ -312,7 +312,7 @@ public sealed partial class CEZLevelsSystem
                 {
                     var wallCentre = Vector2.Transform((wallTile.GridIndices + new Vector2(0.5f)) * other.Comp.TileSize, otherMatrix);
                     var wallBox = new Box2(wallCentre - otherHalf, wallCentre + otherHalf);
-                    if (!LuaMOverlaps(shipBox, wallBox))
+                    if (!SCMOverlaps(shipBox, wallBox))
                         continue;
 
                     contacts.Add(new CESharedZLevelsSystem.CEWallContact(shipBox, wallBox, other));
@@ -321,12 +321,12 @@ public sealed partial class CEZLevelsSystem
         }
     }
 
-    private static bool LuaMOverlaps(Box2 a, Box2 b)
+    private static bool SCMOverlaps(Box2 a, Box2 b)
     {
         return MathF.Min(a.Right, b.Right) - MathF.Max(a.Left, b.Left) > WallPenetrationDeadZone
             && MathF.Min(a.Top, b.Top) - MathF.Max(a.Bottom, b.Bottom) > WallPenetrationDeadZone;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Reflects one velocity axis if it is moving into a wall on that side: a wall on the +side

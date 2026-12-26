@@ -23,7 +23,7 @@ public sealed partial class ShipRepairDataComponent : Component
     [DataField, AutoNetworkedField]
     public List<EntProtoId> EntityPalette = new();
 
-    public override bool SessionSpecific => true; // LuaM
+    public override bool SessionSpecific => true; // SCM
 }
 
 [DataDefinition, Serializable, NetSerializable]

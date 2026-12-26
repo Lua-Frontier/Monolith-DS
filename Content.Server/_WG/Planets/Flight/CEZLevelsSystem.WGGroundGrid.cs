@@ -1,4 +1,4 @@
-using Content.Shared._WG.Liquids; // LuaM
+using Content.Shared._WG.Liquids; // SCM
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
 
@@ -14,7 +14,7 @@ public sealed partial class CEZLevelsSystem
     /// <summary>Whether a grid can fly between z-levels: a real hull with a body, never a map's own grid.</summary>
     public bool WgIsFlyableGrid(EntityUid grid)
     {
-        // LuaM-start
+        // SCM-start
         return !HasComp<MapComponent>(grid) && HasComp<PhysicsComponent>(grid) &&
                !HasComp<WGSwimBelowComponent>(Transform(grid).MapUid);
     }
@@ -22,7 +22,7 @@ public sealed partial class CEZLevelsSystem
     private string WgGroundRefusal(EntityUid grid) =>
         Loc.GetString(HasComp<WGSwimBelowComponent>(Transform(grid).MapUid)
             ? "wg-liquids-seabed-anchored" : "wg-liftoff-refused-ground");
-    // LuaM-end
+    // SCM-end
 
     /// <summary>Refuses vertical input from a console on ground that can't fly, saying so now and then.</summary>
     private bool WgRefusesGroundInput(EntityUid pilot, EntityUid console, EntityUid grid)
@@ -33,7 +33,7 @@ public sealed partial class CEZLevelsSystem
         if (_timing.CurTime >= _wgNextLiftoffInputPopup.GetValueOrDefault(console))
         {
             _wgNextLiftoffInputPopup[console] = _timing.CurTime + WGLiftoffInputPopupCooldown;
-            _popup.PopupEntity(WgGroundRefusal(grid), console, pilot); // LuaM
+            _popup.PopupEntity(WgGroundRefusal(grid), console, pilot); // SCM
         }
 
         return true;

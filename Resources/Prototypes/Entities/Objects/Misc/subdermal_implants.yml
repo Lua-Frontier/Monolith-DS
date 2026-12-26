@@ -4,12 +4,12 @@
   description: A microscopic chip that's injected under the skin.
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusServiceImplants
-  # LuaM-end
+  # SCM-end
   - type: SubdermalImplant
   - type: Tag
     tags:
@@ -51,7 +51,7 @@
       enabled: false
       radius: 2.5
       softness: 5
-      lightMask: Cone # LuaM
+      lightMask: Cone # SCM
       autoRot: true
     - type: Tag
       tags:
@@ -120,7 +120,7 @@
   description: This implant grants hidden storage within a person's body using bluespace technology.
   categories: [ HideSpawnMenu ]
   components:
-    - type: CyberwareHumanity # LuaM: installed by an autosurgeon, costs humanity
+    - type: CyberwareHumanity # SCM: installed by an autosurgeon, costs humanity
       cost: 1
     - type: SubdermalImplant
       implantAction: ActionOpenStorageImplant
@@ -146,7 +146,7 @@
   description: This implant lets the user break out of hand restraints up to three times before ceasing to function anymore.
   categories: [ HideSpawnMenu ]
   components:
-    - type: CyberwareHumanity # LuaM: installed by an autosurgeon, costs humanity
+    - type: CyberwareHumanity # SCM: installed by an autosurgeon, costs humanity
       cost: 1
     - type: SubdermalImplant
       implantAction: ActionActivateFreedomImplant
@@ -193,7 +193,7 @@
   description: This implant creates a 2.75 m, 10 s, 2.7 MJ electromagnetic pulse when activated. # Frontier: add units
   categories: [ HideSpawnMenu ]
   components:
-    - type: CyberwareHumanity # LuaM: installed by an autosurgeon, costs humanity
+    - type: CyberwareHumanity # SCM: installed by an autosurgeon, costs humanity
       cost: 1
     - type: SubdermalImplant
       implantAction: ActionActivateEmpImplant
@@ -210,7 +210,7 @@
   description: This implant randomly teleports the user within a large radius when activated.
   categories: [ HideSpawnMenu ]
   components:
-    - type: CyberwareHumanity # LuaM: installed by an autosurgeon, costs humanity
+    - type: CyberwareHumanity # SCM: installed by an autosurgeon, costs humanity
       cost: 2
     - type: SubdermalImplant
       implantAction: ActionActivateScramImplant
@@ -249,7 +249,7 @@
     - type: ExplodeOnTrigger
     - type: GibOnTrigger
       deleteItems: true
-    - type: ConcussiveExplosive # LuaM
+    - type: ConcussiveExplosive # SCM
     - type: Explosive
       explosionType: MicroBomb
       totalIntensity: 120
@@ -286,7 +286,7 @@
     - type: ExplodeOnTrigger
     - type: GibOnTrigger
       deleteItems: true
-    - type: ConcussiveExplosive # LuaM
+    - type: ConcussiveExplosive # SCM
     - type: Explosive
       explosionType: Default
       totalIntensity: 3500
@@ -345,7 +345,7 @@
   parent: BaseSubdermalImplant
   id: FakeMindShieldImplant
   name: fake mindshield implant
-  description: This implant allows the implanter to produce a fake signal that legacy NanoTrasen security HUDs use to identify individuals implanted with a mindshield. # LuaM
+  description: This implant allows the implanter to produce a fake signal that legacy NanoTrasen security HUDs use to identify individuals implanted with a mindshield. # SCM
   categories: [ HideSpawnMenu ]
   components:
       - type: SubdermalImplant

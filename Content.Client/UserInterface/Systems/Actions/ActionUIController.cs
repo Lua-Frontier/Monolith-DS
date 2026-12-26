@@ -83,7 +83,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
     {
         base.Initialize();
 
-        InitializeLayout(); // LuaM
+        InitializeLayout(); // SCM
 
         var gameplayStateLoad = UIManager.GetUIController<GameplayStateLoadController>();
         gameplayStateLoad.OnScreenLoad += OnScreenLoad;
@@ -355,7 +355,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
     private void TriggerAction(int index)
     {
         if (_actionsSystem == null ||
-            !_actions.TryGetValue(CurrentPresetStart + index, out var actionId) || // LuaM
+            !_actions.TryGetValue(CurrentPresetStart + index, out var actionId) || // SCM
             !_actionsSystem.TryGetActionData(actionId, out var baseAction))
         {
             return;
@@ -382,7 +382,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (_actions.Contains(actionId))
             return;
 
-        // LuaM-start
+        // SCM-start
         if (!_advancedHotbar)
         {
             _actions.Add(actionId);
@@ -391,7 +391,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
 
         RebuildLayout();
         UpdateActionBar();
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnActionRemoved(EntityUid actionId)
@@ -402,7 +402,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (actionId == SelectingTargetFor)
             StopTargeting();
 
-        // LuaM-start
+        // SCM-start
         if (!_advancedHotbar)
         {
             _actions.RemoveAll(x => x == actionId);
@@ -411,14 +411,14 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
 
         RebuildLayout();
         UpdateActionBar();
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnActionsUpdated()
     {
         QueueWindowUpdate();
 
-        RefreshActionBar(); // LuaM
+        RefreshActionBar(); // SCM
     }
 
     private void ActionButtonPressed(ButtonEventArgs args)
@@ -565,7 +565,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         PopulateActions(actions);
     }
 
-    private void SetAction(ActionButton button, EntityUid? actionId, bool updateSlots = true, bool hide = true) // LuaM: hide
+    private void SetAction(ActionButton button, EntityUid? actionId, bool updateSlots = true, bool hide = true) // SCM: hide
     {
         if (_actionsSystem == null)
             return;
@@ -574,11 +574,11 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
 
         if (actionId == null)
         {
-            var oldAction = button.ActionId; // LuaM
+            var oldAction = button.ActionId; // SCM
             button.ClearData();
             if (_container?.TryGetButtonIndex(button, out position) ?? false)
             {
-                // LuaM-start
+                // SCM-start
                 if (!_advancedHotbar)
                 {
                     if (_actions.Count > position && position >= 0)
@@ -593,14 +593,14 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
                     if (hide)
                         HideAction(oldAction);
                 }
-                // LuaM-end
+                // SCM-end
             }
         }
         else if (button.TryReplaceWith(actionId.Value, _actionsSystem) &&
             _container != null &&
             _container.TryGetButtonIndex(button, out position))
         {
-            // LuaM-start
+            // SCM-start
             if (!_advancedHotbar)
             {
                 if (position >= _actions.Count)
@@ -617,11 +617,11 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
                 _actions[globalIndex] = actionId;
                 ReserveSlot(globalIndex, actionId.Value);
             }
-            // LuaM-end
+            // SCM-end
         }
 
         if (updateSlots)
-            CommitActionBar(); // LuaM
+            CommitActionBar(); // SCM
     }
 
     private void DragAction()
@@ -641,9 +641,9 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         }
 
         if (dragged.Parent is ActionButtonContainer)
-            SetAction(dragged, swapAction, false, currentlyHovered is not Controls.ActionButton); // LuaM: hide
+            SetAction(dragged, swapAction, false, currentlyHovered is not Controls.ActionButton); // SCM: hide
 
-        CommitActionBar(); // LuaM
+        CommitActionBar(); // SCM
 
         _menuDragHelper.EndDrag();
     }
@@ -798,10 +798,10 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
             return;
         }
 
-        // LuaM-start
+        // SCM-start
         ActionsBar.PageButtons.LeftArrow.OnPressed -= OnLeftArrowPressed;
         ActionsBar.PageButtons.RightArrow.OnPressed -= OnRightArrowPressed;
-        // LuaM-end
+        // SCM-end
 
         if (_window != null)
         {
@@ -833,12 +833,12 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
             return;
         }
 
-        // LuaM-start
+        // SCM-start
         ActionsBar.PageButtons.LeftArrow.OnPressed += OnLeftArrowPressed;
         ActionsBar.PageButtons.RightArrow.OnPressed += OnRightArrowPressed;
         UpdatePresetLabel();
         ApplyHotbarMode();
-        // LuaM-end
+        // SCM-end
 
         RegisterActionContainer(ActionsBar.ActionsContainer);
 
@@ -868,7 +868,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (_actionsSystem == null)
             return;
 
-        // LuaM-start
+        // SCM-start
         if (!_advancedHotbar)
         {
             _actions.Clear();
@@ -887,7 +887,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         }
 
         CommitLayout();
-        // LuaM-end
+        // SCM-end
     }
 
     public void RemoveActionContainer()
@@ -923,7 +923,7 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         if (_actionsSystem == null)
             return;
 
-        // LuaM-start
+        // SCM-start
         LoadDefaultActions();
         if (_advancedHotbar)
         {
@@ -934,17 +934,17 @@ public sealed partial class ActionUIController : UIController, IOnStateChanged<G
         }
 
         RefreshActionBar();
-        // LuaM-end
+        // SCM-end
         QueueWindowUpdate();
     }
 
     private void OnComponentUnlinked()
     {
-        // LuaM-start
+        // SCM-start
         SaveLayout();
         _layoutLoaded = false;
         _currentProfileKey = null;
-        // LuaM-end
+        // SCM-end
         _container?.ClearActionData();
         QueueWindowUpdate();
         StopTargeting();

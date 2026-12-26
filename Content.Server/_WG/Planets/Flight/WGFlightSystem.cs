@@ -333,7 +333,7 @@ public sealed partial class WGFlightSystem : EntitySystem
         {
             stage = WGFlightAlarmStage.DontSink;
         }
-        else if (transit.LowerMap is { } lower && _zLevels.WgIsGroundUnder(grid, lower)) // LuaM: a city roof too
+        else if (transit.LowerMap is { } lower && _zLevels.WgIsGroundUnder(grid, lower)) // SCM: a city roof too
         {
             stage = WGFlightAlarmStage.TooLowTerrain;
         }
@@ -350,7 +350,7 @@ public sealed partial class WGFlightSystem : EntitySystem
     /// <summary>Starts and repeats the pull-up callout near the bottom of the last gap.</summary>
     private void UpdateFinalApproach(EntityUid grid, WGLiftLostComponent comp, CEZTransitMapComponent transit)
     {
-        if (transit.LowerMap is not { } lower || !_zLevels.WgIsGroundUnder(grid, lower)) // LuaM: a city roof too
+        if (transit.LowerMap is not { } lower || !_zLevels.WgIsGroundUnder(grid, lower)) // SCM: a city roof too
             return;
 
         if (!TryComp<CEZPhysicsComponent>(grid, out var zPhys) || zPhys.LocalPosition > PullUpProgress)
@@ -402,7 +402,7 @@ public sealed partial class WGFlightSystem : EntitySystem
             return;
 
         _alert.SetCode(grid, code, announce: false);
-        if (code.Id != AlertLiftLost && proto.Sound != null) // LuaM
+        if (code.Id != AlertLiftLost && proto.Sound != null) // SCM
             _audio.PlayGlobal(proto.Sound, _audience.Aboard(grid), true);
 
     }

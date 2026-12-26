@@ -138,7 +138,7 @@
     animatePanel: false
     openUnlitVisible: true
     # needed so that windoors will close regardless of whether there are people in it; it doesn't crush after all
-    safety: true # LuaM: false > true
+    safety: true # SCM: false > true
   - type: NavMapDoor
   - type: DoorBolt
   - type: Electrified

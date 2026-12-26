@@ -7,7 +7,7 @@ using Robust.Shared.Prototypes;
 using Content.Shared.Atmos;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
-using Robust.Shared.Localization; // LuaM
+using Robust.Shared.Localization; // SCM
 using System.Numerics;
 
 namespace Content.Client._Funkystation.Atmos
@@ -33,7 +33,7 @@ namespace Content.Client._Funkystation.Atmos
         {
             RobustXamlLoader.Load(this);
             IoCManager.InjectDependencies(this);
-            ApplyLocalization(); // LuaM
+            ApplyLocalization(); // SCM
             InitializeRecipeButtons();
 
             GasInput.OnValueChanged += args => OnGasInputChanged?.Invoke(args.Value);
@@ -41,7 +41,7 @@ namespace Content.Client._Funkystation.Atmos
 
         private void ApplyLocalization()
         {
-// LuaM-start:
+// SCM-start:
             ControlsLabel.Text = Loc.GetString("crystallizer-ui-controls");
             PowerLabel.Text = Loc.GetString("crystallizer-ui-power");
             RecipeSelectLabel.Text = Loc.GetString("crystallizer-ui-recipe");
@@ -56,7 +56,7 @@ namespace Content.Client._Funkystation.Atmos
 
         private static string GetRecipeName(CrystallizerRecipePrototype recipe) =>
             Loc.GetString($"crystallizer-recipe-{recipe.ID}");
-// LuaM-end.
+// SCM-end.
 
         public void SetActive(bool active)
         {
@@ -163,7 +163,7 @@ namespace Content.Client._Funkystation.Atmos
             RecipesContainer.Children.Clear();
             _buttonToRecipeId.Clear();
 
-            _nothingButton.Text = Loc.GetString("crystallizer-ui-nothing"); // LuaM: "Nothing" > Loc.GetString("crystallizer-ui-nothing")
+            _nothingButton.Text = Loc.GetString("crystallizer-ui-nothing"); // SCM: "Nothing" > Loc.GetString("crystallizer-ui-nothing")
             _nothingButton.HorizontalExpand = true;
             _nothingButton.Pressed = true;
 
@@ -181,7 +181,7 @@ namespace Content.Client._Funkystation.Atmos
             {
                 var button = new Button
                 {
-                    Text = GetRecipeName(recipe), // LuaM: recipe.Name > GetRecipeName(recipe)
+                    Text = GetRecipeName(recipe), // SCM: recipe.Name > GetRecipeName(recipe)
                     HorizontalExpand = true
                 };
 
@@ -230,33 +230,33 @@ namespace Content.Client._Funkystation.Atmos
 
             if (recipe == null)
             {
-                var selectMessage = new Label { Text = Loc.GetString("crystallizer-ui-select-recipe") }; // LuaM: "Please select a recipe." > Loc.GetString("crystallizer-ui-select-recipe")
+                var selectMessage = new Label { Text = Loc.GetString("crystallizer-ui-select-recipe") }; // SCM: "Please select a recipe." > Loc.GetString("crystallizer-ui-select-recipe")
                 RequirementsContainer.AddChild(selectMessage);
                 GasList.Children.Clear();
                 return;
             }
 
-            var label = new Label { Text = Loc.GetString("crystallizer-ui-temperature") }; // LuaM: $"Temperature:" > crystallizer-ui-temperature
+            var label = new Label { Text = Loc.GetString("crystallizer-ui-temperature") }; // SCM: $"Temperature:" > crystallizer-ui-temperature
             RequirementsContainer.AddChild(label);
-//			  label = new Label { Text = $" - Minimum: {recipe.MinimumTemperature}K" }; // Commented by LuaM
-// LuaM-start:
+//			  label = new Label { Text = $" - Minimum: {recipe.MinimumTemperature}K" }; // Commented by SCM
+// SCM-start:
             label = new Label
             {
                 Text = Loc.GetString("crystallizer-ui-temp-minimum", ("temp", recipe.MinimumTemperature))
             };
-// LuaM-end.
+// SCM-end.
             RequirementsContainer.AddChild(label);
-// 			  label = new Label { Text = $" - Maximum: {recipe.MaximumTemperature}K" }; // Commented by LuaM
-// LuaM-start:
+// 			  label = new Label { Text = $" - Maximum: {recipe.MaximumTemperature}K" }; // Commented by SCM
+// SCM-start:
             label = new Label
             {
                 Text = Loc.GetString("crystallizer-ui-temp-maximum", ("temp", recipe.MaximumTemperature))
             };
 
-// LuaM-end.
+// SCM-end.
             RequirementsContainer.AddChild(label);
 
-            label = new Label { Text = Loc.GetString("crystallizer-ui-gases") }; // LuaM: $"Gases:" > Loc.GetString("crystallizer-ui-gases"
+            label = new Label { Text = Loc.GetString("crystallizer-ui-gases") }; // SCM: $"Gases:" > Loc.GetString("crystallizer-ui-gases"
             RequirementsContainer.AddChild(label);
             for (int i = 0; i < recipe.MinimumRequirements.Length && i < Atmospherics.TotalNumberOfGases; i++)
             {
@@ -265,15 +265,15 @@ namespace Content.Client._Funkystation.Atmos
                     var gas = (Gas) i;
                     if (Atmospherics.GasNames.TryGetValue(gas, out var gasName))
                     {
-//                        var gasLabel = new Label { Text = $" - {gasName}: {recipe.MinimumRequirements[i]} moles" }; // Commented by LuaM
-// LuaM-start:
+//                        var gasLabel = new Label { Text = $" - {gasName}: {recipe.MinimumRequirements[i]} moles" }; // Commented by SCM
+// SCM-start:
                         var gasLabel = new Label
                         {
                             Text = Loc.GetString("crystallizer-ui-gas-requirement",
                                 ("gas", gasName),
                                 ("amount", recipe.MinimumRequirements[i]))
                         };
-// LuaM-end.
+// SCM-end.
                         RequirementsContainer.AddChild(gasLabel);
                     }
                 }
@@ -281,15 +281,15 @@ namespace Content.Client._Funkystation.Atmos
 
             label = new Label { Text = $" " };
             RequirementsContainer.AddChild(label);
-//            label = new Label { Text = recipe.EnergyRelease > 0 ? "This reaction will be exothermic." : "This reaction will be endothermic." }; // Commented by LuaM
-// LuaM-start:
+//            label = new Label { Text = recipe.EnergyRelease > 0 ? "This reaction will be exothermic." : "This reaction will be endothermic." }; // Commented by SCM
+// SCM-start:
             label = new Label
             {
                 Text = recipe.EnergyRelease > 0
                     ? Loc.GetString("crystallizer-ui-exothermic")
                     : Loc.GetString("crystallizer-ui-endothermic")
             };
-// LuaM-end.
+// SCM-end.
             RequirementsContainer.AddChild(label);
 
             // Update GasList
@@ -315,14 +315,14 @@ namespace Content.Client._Funkystation.Atmos
                         var moles = _gasMixture != null ? _gasMixture.GetMoles(i) : 0f;
                         var gasLabel = new Label { Text = gasName, Margin = new Thickness(5) };
                         var gasControl = new Control { HorizontalExpand = true };
-//						  var molesLabel = new Label { Text = $"{moles:F2} moles", Margin = new Thickness(5) }; // Commented by LuaM
-// LuaM-start:
+//						  var molesLabel = new Label { Text = $"{moles:F2} moles", Margin = new Thickness(5) }; // Commented by SCM
+// SCM-start:
                         var molesLabel = new Label
                         {
                             Text = Loc.GetString("crystallizer-ui-moles", ("amount", moles.ToString("F2"))),
                             Margin = new Thickness(5)
                         };
-// LuaM-end.
+// SCM-end.
 
                         gasContainer.AddChild(gasLabel);
                         gasContainer.AddChild(gasControl);

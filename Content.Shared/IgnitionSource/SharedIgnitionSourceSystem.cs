@@ -42,13 +42,13 @@ public abstract partial class SharedIgnitionSourceSystem : EntitySystem
             return;
 
         ent.Comp.Ignited = ignited;
-        IgnitedChanged(ent, ignited); // LuaM
+        IgnitedChanged(ent, ignited); // SCM
         Dirty(ent, ent.Comp);
     }
 
-    // LuaM-start
+    // SCM-start
     protected virtual void IgnitedChanged(EntityUid uid, bool ignited)
     {
     }
-    // LuaM-end
+    // SCM-end
 }

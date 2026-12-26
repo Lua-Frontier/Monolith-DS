@@ -3,10 +3,10 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared.Weapons.Ranged.Components;
 
-[RegisterComponent, NetworkedComponent] // LuaM
-[Access(typeof(SharedGunSystem), typeof(Content.Shared._LuaM.Performance.DeletedRefStateSystem))] // LuaM
+[RegisterComponent, NetworkedComponent] // SCM
+[Access(typeof(SharedGunSystem), typeof(Content.Shared._SCM.Performance.DeletedRefStateSystem))] // SCM
 public sealed partial class TargetedProjectileComponent : Component
 {
-    [DataField] // LuaM
+    [DataField] // SCM
     public EntityUid Target;
 }

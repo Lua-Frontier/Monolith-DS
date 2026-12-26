@@ -3,7 +3,7 @@
   name: trait-pacifist-name
   description: trait-pacifist-desc
   category: Quirks
-  # LuaM-start: armed factions and station security can not be pacifists
+  # SCM-start: armed factions and station security can not be pacifists
   departmentBlacklist:
   - Security # TSF
   - Antag # Vanguard
@@ -11,7 +11,7 @@
   jobBlacklist:
   - SecurityGuard
   - StationRepresentative
-  # LuaM-end
+  # SCM-end
   components:
   - type: Pacified
 

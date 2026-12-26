@@ -22,7 +22,7 @@
     - MonoWorldgenVeryFarT2Inner
     - MonoWorldgenVeryFarT2Middle
     - MonoWorldgenVeryFarT2Far
-    # LuaM-start:
+    # SCM-start:
     - MonoWildsCorePieceful
     - MonoWildsPieceful
     - MonoWildsOutskirtsPieceful
@@ -30,17 +30,17 @@
     - MonoWorldgenVeryFarT2InnerPieceful
     - MonoWorldgenVeryFarT2MiddlePieceful
     - MonoWorldgenVeryFarT2FarPieceful
-    # LuaM-end
+    # SCM-end
   # Lua-start: nebulae
   - type: AmbientSpaceFieldPlacerController
-    minCount: 24 # LuaM: 14 > 24
-    maxCount: 30 # LuaM: 18 > 30
-    minDistance: 2000 # LuaM: 1000 > 2000
-    maxDistance: 22000 # LuaM: 28000 > 22000
-    spacing: 1800 # LuaM: 200 > 1800
-    radiusScale: 4 # LuaM
-    gridClearance: 600 # LuaM
-    dangerCount: 10 # LuaM: 7 > 10, weather excludes protected stations
+    minCount: 24 # SCM: 14 > 24
+    maxCount: 30 # SCM: 18 > 30
+    minDistance: 2000 # SCM: 1000 > 2000
+    maxDistance: 22000 # SCM: 28000 > 22000
+    spacing: 1800 # SCM: 200 > 1800
+    radiusScale: 4 # SCM
+    gridClearance: 600 # SCM
+    dangerCount: 10 # SCM: 7 > 10, weather excludes protected stations
     dangerClearance: 500
     fieldPrototype: AmbientSpaceFieldNebula
   # Lua-end

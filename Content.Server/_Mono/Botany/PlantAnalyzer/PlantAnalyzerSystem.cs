@@ -1,9 +1,9 @@
 using System.Linq;
 using Content.Server.Botany;
-using Content.Server._LuaM.Botany; // LuaM
+using Content.Server._SCM.Botany; // SCM
 using Content.Server.Botany.Components;
-using Content.Server.Botany.Systems; // LuaM
-using Content.Shared._LuaM.Botany; // LuaM
+using Content.Server.Botany.Systems; // SCM
+using Content.Shared._SCM.Botany; // SCM
 using Content.Shared._Mono.PlantAnalyzer;
 using Content.Shared.Atmos;
 using Content.Shared.DoAfter;
@@ -20,7 +20,7 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._Mono.Botany.PlantAnalyzer;
 
-// LuaM: gene extraction, implanting, mutation removal and the gene databank are removed, the analyzer only scans.
+// SCM: gene extraction, implanting, mutation removal and the gene databank are removed, the analyzer only scans.
 public sealed partial class PlantAnalyzerSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
@@ -30,9 +30,9 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
     [Dependency] private TransformSystem _transform = default!;
-    [Dependency] private PlantTrayUiSystem _trayUi = default!; // LuaM
+    [Dependency] private PlantTrayUiSystem _trayUi = default!; // SCM
 
-    private Dictionary<string, SeedPrototype>? _species; // LuaM: seed species by name
+    private Dictionary<string, SeedPrototype>? _species; // SCM: seed species by name
 
     public override void Initialize()
     {
@@ -42,7 +42,7 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
         SubscribeLocalEvent<PlantAnalyzerComponent, EntGotInsertedIntoContainerMessage>(OnStored);
         SubscribeLocalEvent<PlantAnalyzerComponent, ItemToggledEvent>(OnToggled);
         SubscribeLocalEvent<PlantAnalyzerComponent, DroppedEvent>(OnDropped);
-        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded); // LuaM
+        SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded); // SCM
         Subs.BuiEvents<PlantAnalyzerComponent>(PlantAnalyzerUiKey.Key, subs =>
         {
             subs.Event<BoundUIClosedEvent>(OnUiClosed);
@@ -122,7 +122,7 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
     {
         ent.Comp.ScannedEntity = null;
         _ui.CloseUi(ent.Owner, PlantAnalyzerUiKey.Key);
-        _ui.SetUiState(ent.Owner, PlantAnalyzerUiKey.Key, null); // LuaM: the scan is over, do not keep or network it
+        _ui.SetUiState(ent.Owner, PlantAnalyzerUiKey.Key, null); // SCM: the scan is over, do not keep or network it
         _toggle.TryDeactivate(ent.Owner);
     }
 
@@ -179,7 +179,7 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
         return false;
     }
 
-    // LuaM-start: data for the analyzer window ported from space-wizards
+    // SCM-start: data for the analyzer window ported from space-wizards
     private void SendScanState(Entity<PlantAnalyzerComponent> ent, SeedData seed, EntityUid target, bool tray)
     {
         var state = new PlantAnalyzerScannedSeedPlantInformation
@@ -296,5 +296,5 @@ public sealed partial class PlantAnalyzerSystem : EntitySystem
         if (!seed.Viable) flags |= MutationFlags.Unviable;
         return flags;
     }
-    // LuaM-end
+    // SCM-end
 }

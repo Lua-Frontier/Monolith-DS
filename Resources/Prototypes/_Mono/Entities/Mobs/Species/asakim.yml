@@ -22,7 +22,7 @@
     modifier: 0.2 # Slowed down by clothing less.
   - type: Fixtures
     fixtures:
-      # LuaM-start
+      # SCM-start
       mobPush:
         shape:
           !type:PhysShapeCircle
@@ -31,7 +31,7 @@
         hard: false
         mask:
         - MobPushTarget
-      # LuaM-end
+      # SCM-end
       fix1:
         shape:
           !type:PhysShapeCircle
@@ -130,13 +130,13 @@
     speciesId: asakim
     # WWDP-Edit-Start
     femaleDisplacements:
-      # LuaM-start
+      # SCM-start
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: scaled-bra
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -148,18 +148,18 @@
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
     displacements:
-      # LuaM-start
+      # SCM-start
       hardsuit:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: asakim
       hardsuitHelmet:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: asakim-helmet
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -205,13 +205,13 @@
   - type: Inventory
     speciesId: asakim
     femaleDisplacements:
-      # LuaM-start
+      # SCM-start
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: scaled-bra
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -223,18 +223,18 @@
             sprite: _White/Mobs/Species/displacement.rsi
             state: shoes
     displacements:
-      # LuaM-start
+      # SCM-start
       hardsuit:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: asakim
       hardsuitHelmet:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: asakim-helmet
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:

@@ -1,6 +1,6 @@
 using System.Linq;
-using Content.Client._LuaM.Lobby;
-using Content.Shared._LuaM.Loadouts;
+using Content.Client._SCM.Lobby;
+using Content.Shared._SCM.Loadouts;
 using Content.Shared.Clothing;
 using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
@@ -16,13 +16,13 @@ namespace Content.Client.Lobby.UI.Loadouts;
 [GenerateTypedNameReferences]
 public sealed partial class LoadoutGroupContainer : BoxContainer
 {
-    private const int FlatListLimit = 10; // LuaM
-    private const int PinnedLimit = 12; // LuaM
+    private const int FlatListLimit = 10; // SCM
+    private const int PinnedLimit = 12; // SCM
 
     private readonly LoadoutGroupPrototype _groupProto;
-    private readonly HashSet<string> _expanded = new(); // LuaM
-    private readonly Dictionary<string, EntProtoId?> _icons = new(); // LuaM
-    private readonly IRobustRandom _random = IoCManager.Resolve<IRobustRandom>(); // LuaM
+    private readonly HashSet<string> _expanded = new(); // SCM
+    private readonly Dictionary<string, EntProtoId?> _icons = new(); // SCM
+    private readonly IRobustRandom _random = IoCManager.Resolve<IRobustRandom>(); // SCM
 
     public event Action<ProtoId<LoadoutPrototype>>? OnLoadoutPressed;
     public event Action<ProtoId<LoadoutPrototype>>? OnLoadoutUnpressed;
@@ -76,7 +76,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
 
         var selected = loadout.SelectedLoadouts[_groupProto.ID];
 
-        // LuaM-start
+        // SCM-start
         var entries = new List<(LoadoutPrototype Proto, Func<LoadoutContainer> Create, bool Pressed, bool Direct, EntProtoId? Icon)>();
         var seen = new HashSet<string>();
 
@@ -138,7 +138,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
             return;
         }
 
-        var preferred = _groupProto.GetFallbacks(loadout.Role, includeOptional: true); // LuaM
+        var preferred = _groupProto.GetFallbacks(loadout.Role, includeOptional: true); // SCM
         var pinDirect = _groupProto.Subgroups.Count > 0 && entries.Count(e => e.Direct) <= PinnedLimit;
         var categorizer = new LoadoutCategorizer(protoMan, loadoutSystem);
         var pinned = new List<Func<LoadoutContainer>>();
@@ -146,7 +146,7 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
 
         foreach (var entry in entries)
         {
-            if (entry.Direct && pinDirect || preferred.Contains(entry.Proto.ID)) // LuaM
+            if (entry.Direct && pinDirect || preferred.Contains(entry.Proto.ID)) // SCM
             {
                 pinned.Add(entry.Create);
                 continue;
@@ -236,6 +236,6 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
             LoadoutsContainer.AddChild(header);
             LoadoutsContainer.AddChild(body);
         }
-        // LuaM-end
+        // SCM-end
     }
 }

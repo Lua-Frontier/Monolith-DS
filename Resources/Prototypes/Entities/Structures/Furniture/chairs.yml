@@ -211,8 +211,8 @@
   components:
   - type: Sprite
     state: shuttle
-  - type: Rotatable #LuaM
-    rotateWhileAnchored: true #LuaM  
+  - type: Rotatable #SCM
+    rotateWhileAnchored: true #SCM
   - type: Construction
     graph: Seat
     node: chairPilotSeat

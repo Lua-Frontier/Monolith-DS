@@ -137,6 +137,6 @@
     activatedDamage:
       types:
         Blunt: 8
-        Slash: 16 # LuaM: Shock 16 > Slash 16
+        Slash: 16 # SCM: Shock 16 > Slash 16
   - type: StaticPrice # Mono
     price: 1250

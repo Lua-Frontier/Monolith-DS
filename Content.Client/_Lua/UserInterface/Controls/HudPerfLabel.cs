@@ -10,7 +10,7 @@ public sealed class HudPerfLabel : RichTextLabel
     private readonly IGameTiming _gameTiming;
     private readonly ClientServerPerfSystem _serverPerf;
 
-    // LuaM-start: setting the text parses its markup and relayouts the label, so it isn't done every frame
+    // SCM-start: setting the text parses its markup and relayouts the label, so it isn't done every frame
     private static readonly TimeSpan UpdateInterval = TimeSpan.FromSeconds(0.25);
     private TimeSpan _nextUpdate;
     private string? _lastText;
@@ -18,7 +18,7 @@ public sealed class HudPerfLabel : RichTextLabel
     private const string Good = "#00FF00";
     private const string Medium = "#FFFF00";
     private const string Bad = "#FF0000";
-    // LuaM-end
+    // SCM-end
 
     public HudPerfLabel(IGameTiming gameTiming, ClientServerPerfSystem serverPerf)
     {
@@ -30,7 +30,7 @@ public sealed class HudPerfLabel : RichTextLabel
     {
         if (!VisibleInTree)
             return;
-        // LuaM-start
+        // SCM-start
         var now = _gameTiming.RealTime;
         if (now < _nextUpdate)
             return;
@@ -69,15 +69,15 @@ public sealed class HudPerfLabel : RichTextLabel
             return;
         _lastText = text;
         Text = text;
-        // LuaM-end
+        // SCM-end
     }
 
-    // LuaM-start
+    // SCM-start
     private static string Color(int level) => level switch
     {
         0 => Good,
         1 => Medium,
         _ => Bad,
     };
-    // LuaM-end
+    // SCM-end
 }

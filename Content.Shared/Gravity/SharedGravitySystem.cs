@@ -1,7 +1,7 @@
 using Content.Shared.Alert;
 using Content.Shared.Inventory;
 using Robust.Shared.Map;
-using Robust.Shared.Map.Components; // LuaM
+using Robust.Shared.Map.Components; // SCM
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
@@ -21,11 +21,11 @@ public abstract partial class SharedGravitySystem : EntitySystem
     [Dependency] protected EntityQuery<GravityComponent> GravityQuery = new();
     [Dependency] private EntityQuery<GravityAffectedComponent> _weightlessQuery = new();
     [Dependency] private EntityQuery<PhysicsComponent> _physicsQuery = new();
-    [Dependency] private EntityQuery<TransformComponent> _xformQuery = new(); // LuaM
-    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = new(); // LuaM
+    [Dependency] private EntityQuery<TransformComponent> _xformQuery = new(); // SCM
+    [Dependency] private EntityQuery<MapGridComponent> _gridQuery = new(); // SCM
 
-    private readonly Stack<EntityUid> _gravityPending = new(); // LuaM
-    private readonly List<Entity<GravityAffectedComponent>> _gravityChanged = new(); // LuaM
+    private readonly Stack<EntityUid> _gravityPending = new(); // SCM
+    private readonly List<Entity<GravityAffectedComponent>> _gravityChanged = new(); // SCM
 
     public override void Initialize()
     {
@@ -80,7 +80,7 @@ public abstract partial class SharedGravitySystem : EntitySystem
     /// <param name="entity">The entity we are updating the weightless status of</param>
     public void RefreshWeightless(Entity<GravityAffectedComponent?> entity)
     {
-        if (!_weightlessQuery.Resolve(entity, ref entity.Comp, false)) // LuaM
+        if (!_weightlessQuery.Resolve(entity, ref entity.Comp, false)) // SCM
             return;
 
         UpdateWeightless(entity!);
@@ -94,7 +94,7 @@ public abstract partial class SharedGravitySystem : EntitySystem
     /// <param name="weightless">The weightless value we are trying to change to, helps avoid needless networking</param>
     public void RefreshWeightless(Entity<GravityAffectedComponent?> entity, bool weightless)
     {
-        if (!_weightlessQuery.Resolve(entity, ref entity.Comp, false)) // LuaM
+        if (!_weightlessQuery.Resolve(entity, ref entity.Comp, false)) // SCM
             return;
 
         // Only update if we're changing our weightless status
@@ -179,7 +179,7 @@ public abstract partial class SharedGravitySystem : EntitySystem
 
     private void OnGravityChange(ref GravityChangedEvent args)
     {
-        // LuaM-start
+        // SCM-start
         // -- Раньше здесь перебирались все сущности мира с гравитацией ради одного грида: десятки миллисекунд
         // -- на каждое переключение генератора. Теперь обходится только дерево самого грида
         if (!_gridQuery.HasComp(args.ChangedGridIndex))
@@ -214,7 +214,7 @@ public abstract partial class SharedGravitySystem : EntitySystem
         }
 
         _gravityChanged.Clear();
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnAlertsSync(AlertSyncEvent ev)

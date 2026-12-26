@@ -1,0 +1,408 @@
+- type: parallax
+  id: SCMZoneNebulaBlue
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_blue.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_blue_wisps.png"
+    slowness: 0.992
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+    scrolling: "0.002, 0.001"
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_blue.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneNebulaTeal
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_teal.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_teal_wisps.png"
+    slowness: 0.992
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+    scrolling: "0.002, 0.001"
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_teal.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneNebulaGreen
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_green.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_green_wisps.png"
+    slowness: 0.992
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+    scrolling: "0.002, 0.001"
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_green.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneNebulaGold
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_gold.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_gold_wisps.png"
+    slowness: 0.992
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+    scrolling: "0.002, 0.001"
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_gold.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneNebulaRed
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_red.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_red_wisps.png"
+    slowness: 0.992
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+    scrolling: "0.002, 0.001"
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_red.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneNebulaViolet
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_violet.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_violet_wisps.png"
+    slowness: 0.992
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+    scrolling: "0.002, 0.001"
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_violet.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneNebulaOrange
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_orange.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_orange_wisps.png"
+    slowness: 0.992
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+    scrolling: "0.002, 0.001"
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/nebula_orange.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneSpaceInner
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/space_inner.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/space_inner.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneSpaceMiddle
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/space_middle.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/rocks_sparse.png"
+    slowness: 0.994
+    scale: 0.5, 0.5
+    shader: SCMZoneRocks
+    scrolling: "0.002, -0.001"
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/space_middle.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneSpaceOuter
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/space_outer.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/space_outer.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneSpaceDeep
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/space_deep.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/space_deep.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneFieldGold
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/field_gold.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/field_gold_far.png"
+    slowness: 0.993
+    scale: 0.5, 0.5
+    shader: SCMZoneRocks
+    scrolling: "0.003, 0.0015"
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/field_gold_near.png"
+    slowness: 0.988
+    scale: 0.5, 0.5
+    shader: SCMZoneRocks
+    scrolling: "-0.005, 0.003"
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/field_gold.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false
+
+- type: parallax
+  id: SCMZoneFieldIce
+  layers:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/field_ice.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/star_tile.png"
+    slowness: 0.9975
+    scale: 48, 48
+    bake: SCMZoneStars
+    shader: SCMZoneStarsBaked
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/field_ice_far.png"
+    slowness: 0.993
+    scale: 0.5, 0.5
+    shader: SCMZoneRocks
+    scrolling: "0.003, 0.0015"
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/field_ice_near.png"
+    slowness: 0.988
+    scale: 0.5, 0.5
+    shader: SCMZoneRocks
+    scrolling: "-0.005, 0.003"
+  layersLQ:
+  - texture:
+      !type:ImageParallaxTextureSource
+      path: "/Textures/_SCM/Parallaxes/Zones/field_ice.png"
+    slowness: 0.998
+    scale: 1, 1
+    shader: SCMZoneBackdrop
+  layersLQUseHQ: false

@@ -1239,7 +1239,7 @@
         - SpeedLoaderCap
         - Cartridge357_magnumFMJ
         - SpeedLoader357_magnumFMJ
-    proto: Cartridge357_magnumPlasteelAP # LuaM: Cartridge357_magnumAP removed
+    proto: Cartridge357_magnumPlasteelAP # SCM: Cartridge357_magnumAP removed
 
 - type: entity
   parent: BaseItem
@@ -1303,7 +1303,7 @@
   parent: BaseItem
   id: BeachBall
   name: beach ball
-  description: The simple beach ball was one of NanoTrasen's most popular products. # LuaM
+  description: The simple beach ball was one of NanoTrasen's most popular products. # SCM
   components:
   - type: Sprite
     sprite: Objects/Fun/toys.rsi
@@ -1355,7 +1355,7 @@
   - type: Tag
     tags:
     - Balloon
-    - Recyclable # LuaM 
+    - Recyclable # SCM
 
 - type: entity
   parent: BaseItem

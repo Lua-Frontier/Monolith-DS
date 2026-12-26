@@ -1,0 +1,57 @@
+<controls:SurgeryOperationWindow
+    xmlns="https://spacestation14.io"
+    xmlns:controls="clr-namespace:Content.Client._SCM.Surgery"
+    MinSize="720 480"
+    SetSize="820 560">
+    <!-- SCM: the look of the shuttle console, the window shell is set in code -->
+    <BoxContainer Orientation="Horizontal" Margin="8 6 8 8" SeparationOverride="6">
+        <BoxContainer Orientation="Vertical" SetWidth="300" SeparationOverride="6">
+            <PanelContainer StyleClasses="SCMConsoleSection">
+                <BoxContainer Orientation="Horizontal" Margin="4" SeparationOverride="8">
+                    <PanelContainer StyleClasses="SCMConsoleInset" SetSize="34 34" VerticalAlignment="Center">
+                        <TextureRect Name="PatientIcon" Access="Public" SetSize="32 32" Stretch="KeepAspectCentered"
+                                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </PanelContainer>
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
+                        <Label Name="PatientName" Access="Public" StyleClasses="SCMHudBodyBold" ClipText="True" />
+                        <Label Name="PatientInfo" Access="Public" StyleClasses="SCMConsoleCaption" ClipText="True" />
+                    </BoxContainer>
+                </BoxContainer>
+            </PanelContainer>
+            <PanelContainer Name="ScannerPanel" VerticalExpand="True">
+                <controls:SurgeryDollControl Name="Doll" Access="Public" HorizontalExpand="True" VerticalExpand="True" />
+                <Label Text="{Loc 'scm-surgery-ui-scan'}" StyleClasses="SCMConsoleCaption"
+                       HorizontalAlignment="Left" VerticalAlignment="Top" Margin="14 7 0 0" />
+                <Label Name="PartLabel" Access="Public" StyleClasses="SCMConsoleCaption" ClipText="True" MaxWidth="170"
+                       HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0 7 14 0" />
+            </PanelContainer>
+            <BoxContainer Name="ExtraBox" Access="Public" Orientation="Horizontal" SeparationOverride="8" Margin="4 0">
+                <Label Text="{Loc 'scm-surgery-ui-other'}" StyleClasses="SCMConsoleCaption" VerticalAlignment="Center" />
+                <BoxContainer Name="ExtraParts" Access="Public" Orientation="Horizontal" SeparationOverride="4" />
+            </BoxContainer>
+        </BoxContainer>
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+            <PanelContainer StyleClasses="SCMConsoleSection">
+                <BoxContainer Orientation="Horizontal" Margin="4" SeparationOverride="8">
+                    <PanelContainer StyleClasses="SCMConsoleInset" SetSize="34 34" VerticalAlignment="Center">
+                        <TextureRect Name="PartIcon" Access="Public" SetSize="32 32" Stretch="KeepAspectCentered"
+                                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </PanelContainer>
+                    <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
+                        <Label Text="{Loc 'scm-surgery-ui-operations'}" StyleClasses="SCMConsoleCaption" />
+                        <Label Name="OperationsHeader" Access="Public" StyleClasses="SCMHudLabel" ClipText="True" />
+                    </BoxContainer>
+                    <Label Name="AvailableLabel" Access="Public" StyleClasses="SCMConsoleCaption"
+                           VerticalAlignment="Center" Margin="0 0 6 0" />
+                </BoxContainer>
+            </PanelContainer>
+            <PanelContainer StyleClasses="SCMConsoleInset" VerticalExpand="True">
+                <ScrollContainer HScrollEnabled="False" VerticalExpand="True" HorizontalExpand="True">
+                    <BoxContainer Name="Operations" Access="Public" Orientation="Vertical" HorizontalExpand="True"
+                                  Margin="4 4 10 4" SeparationOverride="3" />
+                </ScrollContainer>
+            </PanelContainer>
+            <Label Text="{Loc 'scm-surgery-ui-hint'}" StyleClasses="SCMConsoleCaption" HorizontalAlignment="Center" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:SurgeryOperationWindow>

@@ -11,7 +11,7 @@ public abstract partial class SharedStationSystem
         SubscribeLocalEvent<StationTrackerComponent, MapInitEvent>(OnTrackerMapInit);
         SubscribeLocalEvent<StationTrackerComponent, ComponentRemove>(OnTrackerRemove);
         SubscribeLocalEvent<StationTrackerComponent, GridUidChangedEvent>(OnTrackerGridChanged);
-        SubscribeLocalEvent<StationTrackerComponent, MoveEvent>(OnTrackerMoved); // LuaM
+        SubscribeLocalEvent<StationTrackerComponent, MoveEvent>(OnTrackerMoved); // SCM
         SubscribeLocalEvent<StationTrackerComponent, MetaFlagRemoveAttemptEvent>(OnMetaFlagRemoveAttempt);
     }
 
@@ -31,13 +31,13 @@ public abstract partial class SharedStationSystem
         UpdateStationTracker((ent, ent.Comp, args.Transform));
     }
 
-    // LuaM-start: walking between districts does not raise GridUidChangedEvent.
+    // SCM-start: walking between districts does not raise GridUidChangedEvent.
     private void OnTrackerMoved(Entity<StationTrackerComponent> ent, ref MoveEvent args)
     {
         if (!args.OnlyRotation && args.Component.GridUid is { } grid && _cityAreas.HasComponent(grid))
             UpdateStationTracker((ent.Owner, ent.Comp, args.Component));
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnMetaFlagRemoveAttempt(Entity<StationTrackerComponent> ent, ref MetaFlagRemoveAttemptEvent args)
     {
@@ -69,13 +69,13 @@ public abstract partial class SharedStationSystem
             return;
         }
 
-        // LuaM-start
+        // SCM-start
         if (_cityAreas.TryComp(xform.GridUid.Value, out var areas))
         {
             SetStation(ent, GetCityStation(xform.GridUid.Value, areas, xform));
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         // Check if the grid is part of a station
         if (!_stationMemberQuery.TryGetComponent(xform.GridUid.Value, out var stationMember))

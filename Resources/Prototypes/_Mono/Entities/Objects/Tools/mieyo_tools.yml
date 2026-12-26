@@ -1,6 +1,6 @@
 - type: entity
   name: mieyo nanite applicator
-  parent: NaniteApplicatorExperimental # LuaM NaniteApplicator > NaniteApplicatorExperimental
+  parent: NaniteApplicatorExperimental # SCM NaniteApplicator > NaniteApplicatorExperimental
   id: NaniteApplicatorMMC
   description: "Advanced tool that uses nanotechnology to repair structures. Faster variant manufactured by MMC."
   components:
@@ -20,7 +20,7 @@
   - type: StaticPrice
     price: 20
     vendPrice: 4000
-  - type: WeldingHealing # LuaM: nerfed for balance
+  - type: WeldingHealing # SCM: nerfed for balance
     qualityNeeded: Applicating
     damageContainers:
       - Silicon
@@ -37,15 +37,15 @@
 - type: entity
   id: ShipRepairDeviceMMC
   name: mieyo SRD
-  description: A Ship Repair Device that can reconstruct destroyed sections of ships. Holds 800 charges. Faster variant manufactured by MMC. # LuaM: 300 > 800
+  description: A Ship Repair Device that can reconstruct destroyed sections of ships. Holds 800 charges. Faster variant manufactured by MMC. # SCM: 300 > 800
   parent: ShipRepairDeviceBase
   components:
   - type: LimitedCharges
-    maxCharges: 800 # LuaM: 300 > 800
+    maxCharges: 800 # SCM: 300 > 800
     charges: 100
   - type: ShipRepairTool
-    repairTimeMultiplier: 0.5 # LuaM: 2 > 0.5, it is a time multiplier, 2 made it twice slower than the regular SRD
-    maxRepairDistance: 5 # LuaM: 3 (default) > 5
+    repairTimeMultiplier: 0.5 # SCM: 2 > 0.5, it is a time multiplier, 2 made it twice slower than the regular SRD
+    maxRepairDistance: 5 # SCM: 3 (default) > 5
   - type: Sprite
     scale: 0.8, 0.8
     sprite: _Mono/Objects/Tools/mieyo_srd.rsi

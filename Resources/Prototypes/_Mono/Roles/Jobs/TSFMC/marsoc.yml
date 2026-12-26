@@ -3,27 +3,27 @@
   name: job-name-tsf-marsoc
   description: job-description-tsf-marsoc
   playTimeTracker: JobTsfMarsoc
-  whitelisted: true # LuaM
+  whitelisted: true # SCM
   requirements:
-#  - !type:DepartmentTimeRequirement # Requires time in both factions # Commented by LuaM: whitelist only, no playtime
-#    department: Antag # Commented by LuaM
-#    time: 14400 # 4 hours # mono # Commented by LuaM
-#  - !type:DepartmentTimeRequirement # Requires time in both factions # Commented by LuaM
-#    department: Security # Commented by LuaM
-#    time: 108000 # 30 hours # mono # Commented by LuaM
-# LuaM-start: only these species can be MARSOC
+#  - !type:DepartmentTimeRequirement # Requires time in both factions # Commented by SCM: whitelist only, no playtime
+#    department: Antag # Commented by SCM
+#    time: 14400 # 4 hours # mono # Commented by SCM
+#  - !type:DepartmentTimeRequirement # Requires time in both factions # Commented by SCM
+#    department: Security # Commented by SCM
+#    time: 108000 # 30 hours # mono # Commented by SCM
+# SCM-start: only these species can be MARSOC
   - !type:SpeciesRequirement
     species:
     - Human
     - Dwarf
     - Demon # Arkana
     - SlimePerson
-# LuaM-end
+# SCM-end
   - !type:TraitsRequirement # The trait is intended for members of the civilian population or other neutral groups. TSF are already all implicitly heretics.
     inverted: true
     traits:
     - Heretic
-    - FederationWanted # LuaM
+    - FederationWanted # SCM
   startingGear: MarsocOperativeGearHyperwarRole
   icon: JobIconTSFMarsoc
   supervisors: job-supervisors-ws
@@ -33,18 +33,18 @@
   canBeAntag: false
   setPreference: true
   accessGroups:
-  - TsfCommandAccess # LuaM: AllAccess > TsfCommandAccess, the same as the colonel, no Colossus access
+  - TsfCommandAccess # SCM: AllAccess > TsfCommandAccess, the same as the colonel, no Colossus access
   access:
   - TsfmcEngineering
-  # LuaM-start
+  # SCM-start
   - HeadOfSecurity
   - Bailiff
   - Sergeant
   - Armory
   - Detective
-  # LuaM-end
+  # SCM-end
   guides:
-  - ColossusTSFRoles # LuaM: complete organization help
+  - ColossusTSFRoles # SCM: complete organization help
   special:
   - !type:AddComponentSpecial
     components:
@@ -70,17 +70,17 @@
     ears: ClothingHeadsetAltTsfmcMarsoc
     gloves: ClothingHandsGlovesTacticalCombatBlack
     outerClothing: ClothingOuterHardsuitM86Mk4
-    suitstorage: JetpackVoidTSFFilled # LuaM
+    suitstorage: JetpackVoidTSFFilled # SCM
     shoes: ClothingShoesBootsMagAdv
     id: MarsocPDA
     pocket1: CrowbarPocket
     pocket2: RadioHandheldNF
     belt: ClothingBeltWebbingsNormalTSFMC
     neck: ClothingNeckIFFCyan
-  storage: # LuaM: the same uplink as the TSF colonel
+  storage: # SCM: the same uplink as the TSF colonel
     back:
-    - BookTSFSOP # LuaM: faction service handbook
+    - BookTSFSOP # SCM: faction service handbook
     - BaseSecurityUplinkRadioSheriff
-    - TSFHandheldOverwatchConsole # LuaM
+    - TSFHandheldOverwatchConsole # SCM
   inhand:
   - UndeterminedTSFMarsocKit

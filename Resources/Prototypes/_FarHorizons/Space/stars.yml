@@ -2,36 +2,36 @@
 
 - type: starType
   id: TypeMStar
-  name: Арктур # LuaM
+  name: Арктур # SCM
   shader: MainSequenceStar
   solarMass: 0.26
   color: '#E62A10'
 
 - type: starType
   id: TypeKStar
-  name: Поллукс # LuaM
+  name: Поллукс # SCM
   shader: MainSequenceStar
   solarMass: 0.62
   color: '#FF8A1C'
 
 - type: starType
   id: TypeGStar
-  name: Центаври # LuaM
+  name: Центаври # SCM
   shader: MainSequenceStar
   solarMass: 0.92
   color: '#FFD13B'
 
 - type: starType
   id: TypeFStar
-  name: Эридани # LuaM
+  name: Эридани # SCM
   shader: MainSequenceStar
   solarMass: 1.22
-  color: '#B8A078' # LuaM: muted, darker beige
+  color: '#B8A078' # SCM: muted, darker beige
 
-# LuaM: unused white and blue star prototypes removed.
+# SCM: unused white and blue star prototypes removed.
 - type: starType
   id: StarKyphrus
-  name: Кипрус # LuaM
+  name: Кипрус # SCM
   shader: MainSequenceStar
   solarMass: 0.62
   color: '#FFD2A1'

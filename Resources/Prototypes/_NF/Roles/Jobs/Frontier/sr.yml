@@ -8,8 +8,8 @@
       time: 360000 # 100 hrs
     - !type:RoleTimeRequirement
       role: JobSecurityGuard
-      time: 36000 # LuaM: 18000 > 36000, 10 hrs as security guard instead of the TSF and Vanguard hours
-    # LuaM-start: only the security guard hours are required now
+      time: 36000 # SCM: 18000 > 36000, 10 hrs as security guard instead of the TSF and Vanguard hours
+    # SCM-start: only the security guard hours are required now
     # Factions are required here because Overseer needs to actually understand how both factions work.
     # - !type:RoleTimeRequirement
     #   role: JobPirate
@@ -17,13 +17,13 @@
     # - !type:DepartmentTimeRequirement
     #   department: Security
     #   time: 36000 # 10 hours
-    # LuaM-end
-    - !type:TraitsRequirement # LuaM: heretics can't take this job
+    # SCM-end
+    - !type:TraitsRequirement # SCM: heretics can't take this job
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
-  whitelisted: true # LuaM
+      - FederationWanted # SCM
+  whitelisted: true # SCM
   startingGear: SrGear
   alwaysUseSpawner: true
   assignedCompany: Colonial
@@ -34,7 +34,7 @@
   displayWeight: 60 # Top
   canBeAntag: false
   accessGroups:
-  - ColossusCommandAccess # LuaM: AllAccessMono > ColossusCommandAccess, no TSF access
+  - ColossusCommandAccess # SCM: AllAccessMono > ColossusCommandAccess, no TSF access
   guides:
   - Caelestinus
   special:
@@ -53,7 +53,7 @@
   - !type:GiveItemOnHolidaySpecial
     holiday: FrontierBirthday
     prototype: FrontierBirthdayGift
-  - !type:AddLanguageSpecial # LuaM
+  - !type:AddLanguageSpecial # SCM
     languagesSpoken:
     - SolCommon
     - Freespeak
@@ -70,11 +70,11 @@
     - Flash
     - RubberStampSr
     - DoorRemoteCommand
-    - ColossusUplinkRadio3 # LuaM
+    - ColossusUplinkRadio3 # SCM
     - EncryptionKeyCentCom
     - EncryptionKeyStationMasterSR #Mono start
     - EncryptionKeyDiplomacy
   # - ShipVoucherFrontierGuard # Mono
     - PhoneInstrumentHigh
     - CCHandheldOverwatchConsole
-    - CQCManual # LuaM
+    - CQCManual # SCM

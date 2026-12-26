@@ -188,20 +188,20 @@
         enum.GeneratorVisualLayers.Body:
           True: { state: portgen0on }
           False: { state: portgen0 }
-  # LuaM-start
+  # SCM-start
   - type: UpgradePowerSupplier
     powerSupplyMultiplier: 1.25
     scaling: Exponential
   - type: Machine
     board: GeneratorCRPinchMachineCircuitboard
   - type: WiresPanel
-  # LuaM-end
+  # SCM-end
   - type: FuelGenerator
     minTargetPower: 50000
     maxTargetPower: 160000
     targetPower: 105000
     optimalPower: 105000
-    optimalBurnRate: 0.033333333 # LuaM: 50 min at 105 kW with a full tank
+    optimalBurnRate: 0.033333333 # SCM: 50 min at 105 kW with a full tank
     fuelEfficiencyConstant: 0.95
     radiationColor: "#662040"
   - type: SolidFuelGeneratorAdapter

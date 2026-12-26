@@ -94,8 +94,8 @@
     - MobMothroach # Frontier: enforced rarity
     - MobMothroach # Frontier
     - MobMothroach # Frontier
-    - MobMothroachRosy # Frontier # LuaM: MobRosyMothroach > MobMothroachRosy
-# LuaM-start:
+    - MobMothroachRosy # Frontier # SCM: MobRosyMothroach > MobMothroachRosy
+# SCM-start:
     - MobMothroachRosy
     - MobMothroachLeopard
     - MobMothroachLeopard
@@ -106,7 +106,7 @@
     - MobMothroachCecropia
     - MobMothroachCecropia
     - MobMoproach
-# LuaM-end.
+# SCM-end.
 
 - type: entity
   parent: MonkeyCube

@@ -228,7 +228,7 @@ public sealed partial class ShipAccessReaderSystem : EntitySystem
     /// </summary>
     /// <param name="user">The user to check</param>
     /// <returns>Collection of accessible ID card entities</returns>
-    public HashSet<EntityUid> FindAccessibleIdCards(EntityUid user) // LuaM: private > public
+    public HashSet<EntityUid> FindAccessibleIdCards(EntityUid user) // SCM: private > public
     {
         var cards = new HashSet<EntityUid>();
 
@@ -264,7 +264,7 @@ public sealed partial class ShipAccessReaderSystem : EntitySystem
     /// </summary>
     /// <param name="user">The user to check</param>
     /// <returns>Collection of accessible voucher entities</returns>
-    public HashSet<EntityUid> FindAccessibleVouchers(EntityUid user) // LuaM: private > public
+    public HashSet<EntityUid> FindAccessibleVouchers(EntityUid user) // SCM: private > public
     {
         var vouchers = new HashSet<EntityUid>();
 
@@ -272,7 +272,7 @@ public sealed partial class ShipAccessReaderSystem : EntitySystem
         foreach (var item in _handsSystem.EnumerateHeld(user))
         {
             // Check if the item is a voucher
-            if (HasComp<ShipyardVoucherComponent>(item)) // LuaM
+            if (HasComp<ShipyardVoucherComponent>(item)) // SCM
                 vouchers.Add(item);
         }
 
@@ -280,7 +280,7 @@ public sealed partial class ShipAccessReaderSystem : EntitySystem
         if (_inventorySystem.TryGetSlotEntity(user, "id", out var idUid))
         {
             // Check if the item is a voucher
-            if (HasComp<ShipyardVoucherComponent>(idUid.Value)) // LuaM
+            if (HasComp<ShipyardVoucherComponent>(idUid.Value)) // SCM
                 vouchers.Add(idUid.Value);
         }
 

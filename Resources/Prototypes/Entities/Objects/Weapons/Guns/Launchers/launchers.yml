@@ -46,12 +46,12 @@
   description: PLOOP.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/Launchers/china_lake_pdv.rsi # LuaM: china_lake.rsi > china_lake_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Launchers/china_lake_pdv.rsi # SCM: china_lake.rsi > china_lake_pdv.rsi, the CV-32 colours
     layers:
       - state: icon
         map: ["enum.GunVisualLayers.Base"]
   - type: Clothing
-    sprite: _LuaM/Objects/Weapons/Guns/Launchers/china_lake_pdv.rsi # LuaM: china_lake.rsi > china_lake_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Launchers/china_lake_pdv.rsi # SCM: china_lake.rsi > china_lake_pdv.rsi, the CV-32 colours
     slots:
     - Back
     - suitStorage
@@ -67,18 +67,18 @@
     whitelist:
       tags:
         - Grenade
-        - LessLethalGrenade # LuaM: baton, flash and EMP grenades have only this tag
+        - LessLethalGrenade # SCM: baton, flash and EMP grenades have only this tag
     capacity: 3
     proto: 40mmGrenadeFragmentation
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
-# LuaM-start:
+# SCM-start:
   - type: Tag
     tags:
     - GrenadeLauncher
   - type: HoloCigarBlacklist
   - type: GunRequiresWield
-# LuaM-end.
+# SCM-end.
 
 - type: entity
   name: PA RPG-7
@@ -113,13 +113,13 @@
     steps: 2
     zeroVisible: false
   - type: Appearance
-# LuaM-start:
+# SCM-start:
   - type: Tag
     tags:
     - GrenadeLauncher
   - type: HoloCigarBlacklist
   - type: GunRequiresWield
-# LuaM-end.
+# SCM-end.
 
 - type: entity
   name: multiple rocket launcher
@@ -155,7 +155,7 @@
     steps: 2
     zeroVisible: true
   - type: Appearance
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
     - GrenadeLauncher
 
@@ -190,7 +190,7 @@
       proto: CannonBall
       soundInsert:
         path: /Audio/Weapons/Guns/Gunshots/grenade_launcher.ogg
-    - type: Tag # LuaM
+    - type: Tag # SCM
       tags:
       - GrenadeLauncher
 
@@ -323,11 +323,11 @@
     - type: Tag # Frontier
       tags: # Frontier
       - Sidearm # Frontier
-    - type: PhysicalComposition # LuaM recyclable
+    - type: PhysicalComposition # SCM recyclable
       materialComposition:
-        Steel: 250 # LuaM 500 > 250
-        Glass: 200 # LuaM 400 > 200
-        Gold: 50 # LuaM 100 > 50
+        Steel: 250 # SCM 500 > 250
+        Glass: 200 # SCM 400 > 200
+        Gold: 50 # SCM 100 > 50
 
 # Admeme
 - type: entity

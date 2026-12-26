@@ -4,7 +4,7 @@
 
 using System.Linq;
 using Content.Server._Mono.AmmoLoader;
-using Content.Server._Mono.SpaceArtillery.Components; // LuaM
+using Content.Server._Mono.SpaceArtillery.Components; // SCM
 using Content.Shared._Lua.AmmoLoader;
 using Content.Shared._Mono.AmmoLoader;
 using Content.Shared.Hands.EntitySystems;
@@ -37,7 +37,7 @@ public sealed partial class AmmoLoaderUiSystem : EntitySystem
         SubscribeLocalEvent<AmmoLoaderComponent, ContainerIsInsertingAttemptEvent>(OnInsertAttempt);
         SubscribeLocalEvent<AmmoLoaderComponent, EntInsertedIntoContainerMessage>(OnEntInserted);
         SubscribeLocalEvent<AmmoLoaderComponent, EntRemovedFromContainerMessage>(OnEntRemoved);
-        SubscribeLocalEvent<SpaceArtilleryComponent, AnchorStateChangedEvent>(OnArtilleryAnchorChanged); // LuaM
+        SubscribeLocalEvent<SpaceArtilleryComponent, AnchorStateChangedEvent>(OnArtilleryAnchorChanged); // SCM
 
         Subs.BuiEvents<AmmoLoaderComponent>(AmmoLoaderUiKey.Key, subs =>
         {
@@ -55,7 +55,7 @@ public sealed partial class AmmoLoaderUiSystem : EntitySystem
         UpdateUi(ent);
     }
 
-    // LuaM-start: a gun was installed, removed or destroyed while somebody has a loader window open
+    // SCM-start: a gun was installed, removed or destroyed while somebody has a loader window open
     private void OnArtilleryAnchorChanged(Entity<SpaceArtilleryComponent> ent, ref AnchorStateChangedEvent args)
     {
         if (args.Transform.GridUid is not { } grid)
@@ -68,7 +68,7 @@ public sealed partial class AmmoLoaderUiSystem : EntitySystem
                 UpdateUi((uid, loader));
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnEntInserted(Entity<AmmoLoaderComponent> ent, ref EntInsertedIntoContainerMessage args)
     {

@@ -37,13 +37,13 @@ public static partial class PoolManager
         (CCVars.GameLobbyDefaultPreset.Name, "secret"), // Frontier: Adventure takes ages, default to secret
         (CCVars.StaticStorageUI.Name, "true"),// Frontier: causes storage test failures
         // -- Иначе первый же рестарт сыгранного раунда выключает тестовый сервер и ломает пул пар
-        (CCVars.ServerRestartOnRoundEnd.Name, "false"), // LuaM
-        (Content.Shared._LuaM.Performance.PerformanceCVars.SlowTickThresholdMs.Name, "0"), // LuaM
+        (CCVars.ServerRestartOnRoundEnd.Name, "false"), // SCM
+        (Content.Shared._SCM.Performance.PerformanceCVars.SlowTickThresholdMs.Name, "0"), // SCM
         ("wg.planet_site_stash", "false"), // WOLFGATE(Dormancy): tests look at a formed world's sites with nobody near
         ("wg.caverns", "false"), // WOLFGATE(Caverns): tests that want a cavern turn caverns on themselves
-        (Content.Shared._LuaM.CCVar.LuaMCVars.PlanetVerda.Name, "false"), // LuaM: on by default for live servers; tests that want Verda turn it on
-        (Content.Shared._LuaM.CCVar.LuaMCVars.PlanetNeris.Name, "false"), // LuaM
-        (Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelsGridNetworks.Name, "false"), // LuaM: the same, planet tests turn it on with Verda
+        (Content.Shared._SCM.CCVar.SCMCVars.PlanetVerda.Name, "false"), // SCM: on by default for live servers; tests that want Verda turn it on
+        (Content.Shared._SCM.CCVar.SCMCVars.PlanetNeris.Name, "false"), // SCM
+        (Content.Shared._SCM.CCVar.SCMCVars.ZLevelsGridNetworks.Name, "false"), // SCM: the same, planet tests turn it on with Verda
         (CCVars.StorageLimit.Name, "1")// Frontier: test failures with multiple storage
     };
 }

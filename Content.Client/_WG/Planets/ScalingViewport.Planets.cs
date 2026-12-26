@@ -10,7 +10,7 @@ public sealed partial class ScalingViewport
     /// Whether a planet's air layer below the observer has nothing in view, no grid and no loose entity, so its pass
     /// can be skipped: each pass is a whole render, and from orbit most of the layers are empty sky.
     /// </summary>
-    public static bool WgNothingInView(IEntityManager entities, EntityUid map, Box2 view) // LuaM
+    public static bool WgNothingInView(IEntityManager entities, EntityUid map, Box2 view) // SCM
     {
         if (!entities.HasComponent<WGPlanetLayerComponent>(map)
             || entities.HasComponent<CEZGroundLayerComponent>(map)
@@ -18,7 +18,7 @@ public sealed partial class ScalingViewport
             || !entities.TryGetComponent(map, out MapComponent? mapComp))
             return false;
 
-        // LuaM-start: the city storey is a sparse grid on the map itself, present even
+        // SCM-start: the city storey is a sparse grid on the map itself, present even
         // far from the city. Keep independent hulls and loose objects in the pass.
         var maps = entities.System<SharedMapSystem>();
         var hull = false;
@@ -46,6 +46,6 @@ public sealed partial class ScalingViewport
         }
 
         return !entities.System<EntityLookupSystem>().AnyEntitiesIntersecting(mapComp.MapId, view);
-        // LuaM-end
+        // SCM-end
     }
 }

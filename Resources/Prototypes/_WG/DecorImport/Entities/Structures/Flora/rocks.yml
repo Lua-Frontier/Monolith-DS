@@ -71,7 +71,7 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: VehicleCrushable # LuaM: vehicles knock it over like FloraRockSolid
+  - type: VehicleCrushable # SCM: vehicles knock it over like FloraRockSolid
     minSpeed: 9
     hullDamage: 60
     speedMultiplier: 0.5
@@ -254,7 +254,7 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: VehicleCrushable # LuaM: vehicles knock it over like FloraRockSolid
+  - type: VehicleCrushable # SCM: vehicles knock it over like FloraRockSolid
     minSpeed: 9
     hullDamage: 60
     speedMultiplier: 0.5
@@ -329,7 +329,7 @@
   placement:
     mode: SnapgridCenter
   components:
-  - type: VehicleCrushable # LuaM: vehicles knock it over like FloraRockSolid
+  - type: VehicleCrushable # SCM: vehicles knock it over like FloraRockSolid
     minSpeed: 9
     hullDamage: 60
     speedMultiplier: 0.5

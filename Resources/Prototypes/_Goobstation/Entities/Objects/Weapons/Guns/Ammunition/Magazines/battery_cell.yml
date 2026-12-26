@@ -23,7 +23,7 @@
 #    solution: battery
   - type: Appearance
   - type: PowerCellVisuals
-    chargeBars: true # LuaM
+    chargeBars: true # SCM
   - type: Riggable
   - type: HitscanBatteryAmmoProvider
     proto: SmallRedLaser

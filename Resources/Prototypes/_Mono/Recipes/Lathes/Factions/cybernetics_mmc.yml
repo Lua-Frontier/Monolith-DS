@@ -1,6 +1,6 @@
 - type: latheRecipe
   parent: BaseToolRecipe
-  id: AutosurgeonMantisBladesMMC # LuaM: right and left recipes merged, costs doubled
+  id: AutosurgeonMantisBladesMMC # SCM: right and left recipes merged, costs doubled
   result: AutosurgeonMantisBladesMieyoFlatpack
   materialDiscountScale: 0
   materials:

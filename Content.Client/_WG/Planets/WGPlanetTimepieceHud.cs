@@ -1,11 +1,11 @@
 using System.Numerics;
-using Content.Client._LuaM.UserInterface.Hud; // LuaM
-using Content.Client.Stylesheets; // LuaM
+using Content.Client._SCM.UserInterface.Hud; // SCM
+using Content.Client.Stylesheets; // SCM
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
-using Robust.Shared.Input; // LuaM
+using Robust.Shared.Input; // SCM
 
 namespace Content.Client._WG.Planets;
 
@@ -24,7 +24,7 @@ public sealed class WGPlanetTimepieceHud : PanelContainer
     private readonly Label _here;
     private readonly Label _feel;
 
-    public bool GaugeVisible => false; // LuaM: модуль Warmth не переносим, шкалы тепла тела нет
+    public bool GaugeVisible => false; // SCM: модуль Warmth не переносим, шкалы тепла тела нет
     public string PlanetText => _planet.Text ?? string.Empty;
     public string TimeText => _time.Text ?? string.Empty;
     public string WeatherText => _weather.Text ?? string.Empty;
@@ -36,7 +36,7 @@ public sealed class WGPlanetTimepieceHud : PanelContainer
     {
         MinSize = new Vector2(PanelWidth, PanelHeight);
         MaxWidth = MaxPanelWidth;
-        // LuaM-start: dragged by the mouse, styled as the lobby HUD
+        // SCM-start: dragged by the mouse, styled as the lobby HUD
         MouseFilter = Control.MouseFilterMode.Stop;
         DefaultCursorShape = CursorShape.Move;
 
@@ -47,7 +47,7 @@ public sealed class WGPlanetTimepieceHud : PanelContainer
 
         var regular = LobbyHudStyles.UiFont(resources, 10);
         var clock = LobbyHudStyles.MonoFont(resources, 20, semi: true);
-        // LuaM-end
+        // SCM-end
 
         var column = new BoxContainer
         {
@@ -57,10 +57,10 @@ public sealed class WGPlanetTimepieceHud : PanelContainer
         };
         AddChild(column);
 
-        _planet = MakeLabel(regular, HudPalette.FgLabel); // LuaM
-        _time = MakeLabel(clock, HudPalette.Fg); // LuaM
-        _weather = MakeLabel(regular, HudPalette.TextDim); // LuaM
-        _climate = MakeLabel(regular, HudPalette.Text); // LuaM
+        _planet = MakeLabel(regular, HudPalette.FgLabel); // SCM
+        _time = MakeLabel(clock, HudPalette.Fg); // SCM
+        _weather = MakeLabel(regular, HudPalette.TextDim); // SCM
+        _climate = MakeLabel(regular, HudPalette.Text); // SCM
 
         column.AddChild(_planet);
         column.AddChild(_time);
@@ -101,7 +101,7 @@ public sealed class WGPlanetTimepieceHud : PanelContainer
     {
         if (_climate.Text != climate)
             _climate.Text = climate;
-        _climate.FontColorOverride = climateColor ?? HudPalette.Text; // LuaM
+        _climate.FontColorOverride = climateColor ?? HudPalette.Text; // SCM
         if (_planet.Text != planet)
             _planet.Text = planet;
         if (_time.Text != time)
@@ -110,7 +110,7 @@ public sealed class WGPlanetTimepieceHud : PanelContainer
             _weather.Text = weather;
     }
 
-    // LuaM-start: the player drags the readout where it doesn't cover the view; the system keeps the spot
+    // SCM-start: the player drags the readout where it doesn't cover the view; the system keeps the spot
     public event Action<Vector2>? Dragged;
     public bool Dragging { get; private set; }
     private Vector2 _grab;
@@ -145,7 +145,7 @@ public sealed class WGPlanetTimepieceHud : PanelContainer
         var pos = Vector2.Clamp(args.GlobalPosition - _grab, Vector2.Zero, Vector2.Max(Vector2.Zero, Parent.Size - Size));
         LayoutContainer.SetPosition(this, pos);
     }
-    // LuaM-end
+    // SCM-end
 
     private static Label MakeLabel(Font font, Color color)
     {

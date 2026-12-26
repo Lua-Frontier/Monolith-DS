@@ -18,10 +18,10 @@ public sealed partial class LagCompensationSystem : EntitySystem
     // Max ping I've had is 350ms from aus to spain.
     public static readonly TimeSpan BufferTime = TimeSpan.FromMilliseconds(750);
 
-    // LuaM-start
+    // SCM-start
     private readonly HashSet<EntityUid> _holding = new();
     private readonly List<EntityUid> _drained = new();
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
@@ -39,7 +39,7 @@ public sealed partial class LagCompensationSystem : EntitySystem
 
         // Cull any old ones from active updates
         // Probably fine to include ignored.
-        // LuaM-start
+        // SCM-start
         _drained.Clear();
         foreach (var uid in _holding)
         {
@@ -48,7 +48,7 @@ public sealed partial class LagCompensationSystem : EntitySystem
                 _drained.Add(uid);
                 continue;
             }
-        // LuaM-end
+        // SCM-end
 
             while (comp.Positions.TryPeek(out var pos))
             {
@@ -61,18 +61,18 @@ public sealed partial class LagCompensationSystem : EntitySystem
                 break;
             }
 
-            // LuaM-start
+            // SCM-start
             if (comp.Positions.Count == 0)
                 _drained.Add(uid);
-            // LuaM-end
+            // SCM-end
         }
 
-        // LuaM-start
+        // SCM-start
         foreach (var uid in _drained)
         {
             _holding.Remove(uid);
         }
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnLagMove(EntityUid uid, LagCompensationComponent component, ref MoveEvent args)
@@ -81,7 +81,7 @@ public sealed partial class LagCompensationSystem : EntitySystem
             return; // probably being sent to nullspace for deletion.
 
         component.Positions.Enqueue((_timing.CurTime, args.NewPosition, args.NewRotation));
-        _holding.Add(uid); // LuaM
+        _holding.Add(uid); // SCM
     }
 
     public (EntityCoordinates Coordinates, Angle Angle) GetCoordinatesAngle(EntityUid uid, ICommonSession? pSession,

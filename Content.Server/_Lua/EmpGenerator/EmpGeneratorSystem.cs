@@ -53,12 +53,12 @@ public sealed partial class EmpGeneratorSystem : EntitySystem
         _lookup.GetEntitiesInRange(coords.MapId, coords.Position, ent.Comp.Range, _targets);
         foreach (var target in _targets)
         {
-            // LuaM-start
+            // SCM-start
             if (!TryComp(target, out TransformComponent? targetXform))
                 continue;
 
             var gridUid = targetXform.GridUid;
-            // LuaM-end
+            // SCM-end
             if (gridUid != null
                 && (gridUid == ownGrid
                     || TryComp<ProtectedGridComponent>(gridUid, out var prot) && prot.PreventEmpEvents))

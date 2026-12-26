@@ -9,8 +9,8 @@
   parent: BaseVessel
   name: MI-COR Kunai
   description: A high-end Martian Corvette, legitimately salvaged by Militia Ironworks. Armed with 4 30mms, 2 20mms, 1 torpedo tube and 1 AK 50mm cannon. Includes a small medical bay and crew quarters with a galley for long patrols.  FTL capable.
-  locDescription: vessel-kunai-desc # LuaM
-  price: 72000 # LuaM: 130700 > 72000, appraised at ~62588
+  locDescription: vessel-kunai-desc # SCM
+  price: 72000 # SCM: 130700 > 72000, appraised at ~62588
   category: medium
   group: Shipyard
   access: Mercenary
@@ -29,7 +29,7 @@
   minPlayers: 0
   stations:
     Kunai:
-      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      stationProto: StandardFrontierExpeditionVessel # SCM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Kunai MIL{1}'

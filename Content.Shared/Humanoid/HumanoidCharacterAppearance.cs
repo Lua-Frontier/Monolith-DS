@@ -192,12 +192,12 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
                 break;
         }
 
-        // LuaM start
+        // SCM start
         // -- Случайный вид должен проходить ту же проверку, что и сохранение на сервере: проверяем уже округлённый цвет, как его увидит сервер
         newSkinColor = ClampColor(newSkinColor);
         if (!Humanoid.SkinColor.VerifySkinColor(skinType, newSkinColor))
             newSkinColor = ClampColor(Humanoid.SkinColor.ValidSkinTone(skinType, newSkinColor));
-        // LuaM end
+        // SCM end
 
         var newHeight = random.NextFloat(0.95f, 1.05f); // Random height between 95% and 105% of normal
         var newWidth = random.NextFloat(0.95f, 1.05f); // Random width between 95% and 105% of normal
@@ -211,7 +211,7 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
 
     public static Color ClampColor(Color color)
     {
-        // LuaM start
+        // SCM start
         // -- RByte отбрасывает дробную часть: 42/255 давало 41, и каждое сохранение затемняло цвет на единицу
         return new(ToByte(color.R), ToByte(color.G), ToByte(color.B));
 
@@ -219,7 +219,7 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
         {
             return (byte) Math.Clamp(MathF.Round(channel * byte.MaxValue), 0f, byte.MaxValue);
         }
-        // LuaM end
+        // SCM end
     }
 
     public static HumanoidCharacterAppearance EnsureValid(HumanoidCharacterAppearance appearance, string species, Sex sex)
@@ -260,7 +260,7 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             markingSet.EnsureSexes(sex, markingManager);
         }
 
-        // LuaM: per-species size limits
+        // SCM: per-species size limits
         var height = ClampSize(appearance.Height);
         var width = ClampSize(appearance.Width);
         if (speciesProto != null)
@@ -277,11 +277,11 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             eyeColor,
             skinColor,
             markingSet.GetForwardEnumerator().ToList(),
-            height, // LuaM
-            width); // LuaM
+            height, // SCM
+            width); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Limits of the height and width sliders in the character editor. A profile loaded from a file or sent by
     /// a modified client went straight through with any size.
@@ -296,7 +296,7 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
 
         return Math.Clamp(size, MinSize, MaxSize);
     }
-    // LuaM-end
+    // SCM-end
 
     public bool MemberwiseEquals(ICharacterAppearance maybeOther)
     {

@@ -7,7 +7,7 @@
   - type: Execution
     doAfterDuration: 4.0
   - type: MeleeWeapon
-    range: 1.8 # LuaM: melee range +20% for swords, sabres and mantis blades
+    range: 1.8 # SCM: melee range +20% for swords, sabres and mantis blades
     wideAnimationRotation: -135
   - type: Sprite
     state: icon
@@ -205,9 +205,9 @@
       damage:
         types:
           Structural: 150
-          Slash: 40 # LuaM: 20 > 40, Heat 20 moved to Slash #Horror
+          Slash: 40 # SCM: 20 > 40, Heat 20 moved to Slash #Horror
           Blunt: 20
-          # Heat: 20 # Commented by LuaM: moved to Slash
+          # Heat: 20 # Commented by SCM: moved to Slash
           Piercing: 20
           Radiation: 10
       soundHit:

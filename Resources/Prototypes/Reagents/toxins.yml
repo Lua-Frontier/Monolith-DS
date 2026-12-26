@@ -1,6 +1,6 @@
 - type: reagent
   id: Toxin
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-toxin
   group: Toxins
   desc: reagent-desc-toxin
@@ -132,7 +132,7 @@
 
 - type: reagent
   id: Mold
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-mold
   group: Toxins
   desc: reagent-desc-mold
@@ -230,8 +230,8 @@
   color: "#5050ff"
   boilingPoint: 165
   meltingPoint: -87
-#  tileReactions: # Mono - alien romulus # LuaM
-#  - !type:PryTileReaction # LuaM
+#  tileReactions: # Mono - alien romulus # SCM
+#  - !type:PryTileReaction # SCM
   reactiveEffects:
     Acidic:
       methods: [ Touch ]
@@ -370,7 +370,7 @@
 
 - type: reagent
   id: MindbreakerToxin
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-mindbreaker-toxin
   group: Toxins
   desc: reagent-desc-mindbreaker-toxin
@@ -432,7 +432,7 @@
 
 - type: reagent
   id: Theobromine
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-theobromine
   group: Toxins
   desc: reagent-desc-theobromine
@@ -479,7 +479,7 @@
 
 - type: reagent
   id: VentCrud
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-vent-crud
   group: Toxins
   desc: reagent-desc-vent-crud
@@ -500,7 +500,7 @@
 
 - type: reagent
   id: Romerol
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-romerol
   group: Toxins
   desc: reagent-desc-romerol
@@ -518,7 +518,7 @@
 
 - type: reagent
   id: UncookedAnimalProteins
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-uncooked-animal-proteins
   group: Foods
   desc: reagent-desc-uncooked-animal-proteins
@@ -667,7 +667,7 @@
 
 - type: reagent
   id: Lead
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-lead
   group: Toxins
   desc: reagent-desc-lead

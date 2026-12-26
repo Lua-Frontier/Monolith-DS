@@ -128,7 +128,7 @@
   components:
   - type: FlavorProfile
     flavors:
-      - meaty # LuaM: meat > meaty, there is no such flavor
+      - meaty # SCM: meat > meaty, there is no such flavor
       - honey
       - salty
   - type: Sprite
@@ -161,7 +161,7 @@
   components:
   - type: FlavorProfile
     flavors:
-      - meaty # LuaM: meat > meaty, there is no such flavor
+      - meaty # SCM: meat > meaty, there is no such flavor
       - honey
       - salty
   - type: SolutionContainerManager
@@ -295,7 +295,7 @@
     tags:
     - Cooked
     - Meat
-    - BountyWholeChicken # LuaM
+    - BountyWholeChicken # SCM
 
 - type: entity
   name: whole cooked duck
@@ -322,7 +322,7 @@
     tags:
     - Cooked
     - Meat
-    - BountyWholeDuck # LuaM
+    - BountyWholeDuck # SCM
 
 - type: entity
   name: whole cooked penguin
@@ -350,6 +350,6 @@
     tags:
     - Cooked
     - Meat
-    - BountyWholePenguin # LuaM
+    - BountyWholePenguin # SCM
 
 # Lua end

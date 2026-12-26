@@ -113,7 +113,7 @@
     enabled: false
     radius: 3.5
     softness: 2
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
   - type: Destructible
     thresholds:
@@ -245,7 +245,7 @@
       map: ["enum.VehicleVisualLayers.AutoAnimate"]
     noRot: true
   - type: RandomMetadata
-    descriptionSegments: # LuaM: [ATVDescriptions] > [ DescriptionsATV ]
+    descriptionSegments: # SCM: [ATVDescriptions] > [ DescriptionsATV ]
   - type: MovementSpeedModifier
     acceleration: 1
     friction: 1
@@ -259,7 +259,7 @@
     enabled: false
     radius: 3.5
     softness: 2
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
   - type: ItemSlots
     slots:
@@ -349,7 +349,7 @@
       enabled: false
       radius: 3.5
       softness: 2
-      lightMask: Cone # LuaM
+      lightMask: Cone # SCM
       autoRot: true
     - type: ItemSlots
       slots:

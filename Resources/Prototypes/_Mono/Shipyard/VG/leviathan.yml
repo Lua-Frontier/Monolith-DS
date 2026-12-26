@@ -8,24 +8,24 @@
   parent: BaseVessel
   name: VG Leviathan
   limit: 1
-  description: Чудовищный фрегат Viper Group, способный выступать в качестве автономной базы. Вооружён одним W-194 "Хейдес", двумя AC-35, двумя ASM-302 "Ванык", двумя SRM-573 "Ванквер", двумя L-85 "Рупор", двумя импульсными лазерами, двумя L-65 "Лонгбоу" и четырьмя ADBP-7 "Дравон" # LuaM: AK-800 "Фанг" > импульсные лазеры
-  locDescription: vessel-leviathan-desc # LuaM
-  price: 529300 # LuaM: 540000 > 509000 > 511000 > 529300, blast doors, capital walls, appraised at ~460113
+  description: Чудовищный фрегат Viper Group, способный выступать в качестве автономной базы. Вооружён одним W-194 "Хейдес", двумя AC-35, двумя ASM-302 "Ванык", двумя SRM-573 "Ванквер", двумя L-85 "Рупор", двумя импульсными лазерами, двумя L-65 "Лонгбоу" и четырьмя ADBP-7 "Дравон" # SCM: AK-800 "Фанг" > импульсные лазеры
+  locDescription: vessel-leviathan-desc # SCM
+  price: 529300 # SCM: 540000 > 509000 > 511000 > 529300, blast doors, capital walls, appraised at ~460113
   purchasable: false # Voucher only
   category: Large
   group: Viper
   access: Viper
-  shuttlePath: /SharedMaps/_LuaM/Shuttles/VG/Levi2.yml #LuaM/SharedMaps/_Mono/Shuttles/VG/leviathan.yml > /SharedMaps/_LuaM/Shuttles/VG/Levi2.yml
+  shuttlePath: /SharedMaps/_SCM/Shuttles/VG/Levi2.yml #SCM/SharedMaps/_Mono/Shuttles/VG/leviathan.yml > /SharedMaps/_SCM/Shuttles/VG/Levi2.yml
   guidebookPage: ShipyardNFROperation
   class:
   - Frigate
   engine:
-  - Plasma #LuaM NFR > Plasma
+  - Plasma #SCM NFR > Plasma
 
 - type: gameMap
   id: Leviathan
   mapName: 'VG Leviathan'
-  mapPath: /SharedMaps/_LuaM/Shuttles/VG/Levi2.yml #Luam/SharedMaps/_Mono/Shuttles/VG/leviathan.yml > /SharedMaps/_LuaM/Shuttles/VG/Levi2.yml
+  mapPath: /SharedMaps/_SCM/Shuttles/VG/Levi2.yml #SCM/SharedMaps/_Mono/Shuttles/VG/leviathan.yml > /SharedMaps/_SCM/Shuttles/VG/Levi2.yml
   minPlayers: 0
   stations:
     Leviathan:

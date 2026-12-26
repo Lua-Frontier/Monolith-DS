@@ -32,7 +32,7 @@
       - Cash
       - Paper
       - NFCoin
-      - ShipyardVoucher # LuaM
+      - ShipyardVoucher # SCM
       - Card # single cards
     blacklist:
       tags:
@@ -51,7 +51,7 @@
         whitelist:
           components:
           - Paper
-          - ShipyardVoucher # LuaM
+          - ShipyardVoucher # SCM
           - Card
       closed-cash:
         whitelist:

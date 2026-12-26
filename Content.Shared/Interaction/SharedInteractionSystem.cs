@@ -419,11 +419,11 @@ namespace Content.Shared.Interaction
                     return;
             }
 
-            // LuaM-start: a click on this map can still reference a target on the previous floor.
+            // SCM-start: a click on this map can still reference a target on the previous floor.
             // Reject it before the alternate and ranged paths, which can run outside reach.
             if (checkAccess && target is { } clicked && Transform(clicked).MapID != Transform(user).MapID)
                 return;
-            // LuaM-end
+            // SCM-end
 
             if (!ValidateInteractAndFace(user, coordinates))
                 return;

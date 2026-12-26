@@ -16,12 +16,12 @@
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: smart
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#85e7ff"
-    # LuaM-end
+    # SCM-end
   - type: Appearance
   - type: SpentAmmoVisuals
   - type: StaticPrice

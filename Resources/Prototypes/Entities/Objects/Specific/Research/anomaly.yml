@@ -17,11 +17,11 @@
         type: AnomalyScannerBoundUserInterface
   - type: AnomalyScanner
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusAnomalies
   - type: Item
     storedRotation: -90
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
     - ScienceDevice
 
@@ -63,7 +63,7 @@
       params:
         maxDistance: 1
         volume: -8
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
     - ScienceDevice
 
@@ -72,11 +72,11 @@
   parent: [ AnomalyLocatorUnpowered, PowerCellSlotSmallItem ]
   suffix: Powered
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusAnomalies
-  # LuaM-end
+  # SCM-end
   - type: PowerCellDraw
     drawRate: 1
     useRate: 0
@@ -111,11 +111,11 @@
   parent: [ AnomalyLocatorWideUnpowered, PowerCellSlotSmallItem ]
   suffix: Powered
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusAnomalies
-  # LuaM-end
+  # SCM-end
   - type: PowerCellDraw
     drawRate: 1
     useRate: 0
@@ -177,6 +177,6 @@
         Cold: 100
         Radiation: 100
     slots: NONE
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
     - ScienceDevice

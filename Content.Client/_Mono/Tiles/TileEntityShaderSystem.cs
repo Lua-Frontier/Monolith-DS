@@ -1,6 +1,6 @@
 using System.Numerics;
-using Content.Client.Graphics; // LuaM
-using Content.Shared._WG.Liquids; // LuaM
+using Content.Client.Graphics; // SCM
+using Content.Shared._WG.Liquids; // SCM
 using Content.Shared.Maps;
 using Content.Shared._Mono.Tiles;
 using Robust.Client.GameObjects;
@@ -21,11 +21,11 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
     [Dependency] private SpriteSystem _sprite = default!;
     [Dependency] private TurfSystem _turf = default!;
 
-    // LuaM-start: support ocean and flooded decks (Wolfgate #1207).
+    // SCM-start: support ocean and flooded decks (Wolfgate #1207).
     [Dependency] private WGLiquidSystem _liquids = default!;
-    private const string OceanShader = "LuaMOceanSubmerged";
+    private const string OceanShader = "SCMOceanSubmerged";
     private const string TileShaderId = "TileEntityShader";
-    // LuaM-end
+    // SCM-end
 
     private readonly Dictionary<EntityUid, (string Id, ShaderInstance Instance)> _instances = new();
 
@@ -40,7 +40,7 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<TileShaderTargetComponent, BeforePostShaderRenderEvent>(OnBeforeRender);
-        SubscribeLocalEvent<TileShaderTargetComponent, ComponentShutdown>(OnWaterExit); // LuaM
+        SubscribeLocalEvent<TileShaderTargetComponent, ComponentShutdown>(OnWaterExit); // SCM
     }
 
     private void OnBeforeRender(Entity<TileShaderTargetComponent> ent, ref BeforePostShaderRenderEvent args)
@@ -65,7 +65,7 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
         if (!_map.TryGetTile(grid, tile, out var ownTile))
             return;
 
-        var shaderId = owned.Id; // LuaM: a flooded tile overrides its dry shader.
+        var shaderId = owned.Id; // SCM: a flooded tile overrides its dry shader.
 
         // Everything below is in tiles measured from the entity itself, expressed in the viewport's
         // frame. Nothing here refers to the post-shader render target: it is shared and grown to fit
@@ -79,10 +79,10 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
 
         // Pixels per world unit, measured off the viewport rather than assumed, so zoom is accounted
         // for. Only a scale: the frame of reference is the sprite itself, via UV.
-        // LuaM-start: the Y projection alone vanishes after a quarter turn.
+        // SCM-start: the Y projection alone vanishes after a quarter turn.
         var pixelsPerUnit = Vector2.Distance(
             args.Viewport.WorldToLocal(world + Vector2.UnitY), args.Viewport.WorldToLocal(world));
-        // LuaM-end
+        // SCM-end
 
         if (pixelsPerUnit <= 0f)
             return;
@@ -112,16 +112,16 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
     /// <summary>
     /// Whether the neighbouring tile carries the same shader.
     /// </summary>
-    private bool Matching(EntityUid gridUid, MapGridComponent grid, Vector2i indices, string? shaderId) // LuaM
+    private bool Matching(EntityUid gridUid, MapGridComponent grid, Vector2i indices, string? shaderId) // SCM
     {
         if (!_map.TryGetTile(grid, indices, out var tile))
             return false;
 
-        // LuaM-start
+        // SCM-start
         if (shaderId == OceanShader)
             return _liquids.At(gridUid, indices, tile) is { Depth: > 0f, Frozen: false };
         return _turf.GetContentTileDefinition(tile).EntityShader == shaderId;
-        // LuaM-end
+        // SCM-end
     }
 
     public override void FrameUpdate(float frameTime)
@@ -133,7 +133,7 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
 
         while (query.MoveNext(out var uid, out _, out var sprite, out var xform))
         {
-            var wanted = GetTileShader(uid, xform); // LuaM
+            var wanted = GetTileShader(uid, xform); // SCM
             var owned = _instances.TryGetValue(uid, out var existing) ? existing : default;
 
             if (owned.Instance != null && wanted != owned.Id)
@@ -153,16 +153,16 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
                 continue;
             }
 
-            // LuaM-start: permit the ocean pass under outlines and stealth.
+            // SCM-start: permit the ocean pass under outlines and stealth.
             if (_sprite.HasPostShader(sprite, TileShaderId) ||
                 wanted != OceanShader && _sprite.GetPostShaders(sprite).Count != 0)
                 continue;
-            // LuaM-end
+            // SCM-end
 
             var instance = owned.Instance ?? _proto.Index<ShaderPrototype>(wanted).InstanceUnique();
             _instances[uid] = (wanted, instance);
 
-            // LuaM-start
+            // SCM-start
             _sprite.SetPostShader(sprite, new SpriteComponent.PostShaderArgs(TileShaderId, instance)
             {
                 RaiseShaderEvent = true,
@@ -184,11 +184,11 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
             owned.Instance.Dispose();
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private void Release(EntityUid uid, SpriteComponent sprite, ShaderInstance instance)
     {
-        // LuaM: release only the entry installed by this system.
+        // SCM: release only the entry installed by this system.
         if (_sprite.TryGetPostShader(sprite, TileShaderId, out var entry) && entry.Shader == instance)
             _sprite.RemovePostShader(sprite, TileShaderId);
 
@@ -196,9 +196,9 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
         instance.Dispose();
     }
 
-    private string? GetTileShader(EntityUid uid, TransformComponent xform) // LuaM
+    private string? GetTileShader(EntityUid uid, TransformComponent xform) // SCM
     {
-        // LuaM-start: sample the actual deck, including under overlapping hulls.
+        // SCM-start: sample the actual deck, including under overlapping hulls.
         if (xform.GridUid is not { } grid || !TryComp<MapGridComponent>(grid, out var gridComp) ||
             !_map.TryGetTileRef(grid, gridComp, xform.Coordinates, out var tile))
             return null;
@@ -212,7 +212,7 @@ public sealed partial class TileEntityShaderSystem : EntitySystem
                 return null;
         }
         return def.EntityShader;
-        // LuaM-end
+        // SCM-end
     }
 
 }

@@ -18,17 +18,17 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.5 # LuaM: 0.67 > 0.5
+        Blunt: 0.5 # SCM: 0.67 > 0.5
         Slash: 0.5
         Piercing: 0.5
-        Heat: 0.5 # LuaM: 0.67 > 0.5
+        Heat: 0.5 # SCM: 0.67 > 0.5
         Radiation: 0.5
         Caustic: 0.5
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.8 # LuaM: 0.9 > 0.8, all suits are 0.1 slower
-    sprintModifier: 0.8 # LuaM: 0.9 > 0.8, all suits are 0.1 slower
+    walkModifier: 0.8 # SCM: 0.9 > 0.8, all suits are 0.1 slower
+    sprintModifier: 0.8 # SCM: 0.9 > 0.8, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -74,8 +74,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.67
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
+    walkModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
+    sprintModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -123,8 +123,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.34
   - type: ClothingSpeedModifier
-    walkModifier: 0.65 # LuaM: 0.75 > 0.65, all suits are 0.1 slower
-    sprintModifier: 0.65 # LuaM: 0.75 > 0.65, all suits are 0.1 slower
+    walkModifier: 0.65 # SCM: 0.75 > 0.65, all suits are 0.1 slower
+    sprintModifier: 0.65 # SCM: 0.75 > 0.65, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -147,7 +147,7 @@
   name: MEDUSA mk.VI viper hardsuit
   description: A heavy combat hardsuit adorned with signature markings of the Viper Group. The armor features a personal shield projector integrated into the suit.
   components:
-  - type: SpeedTieredFootsteps # LuaM: always heavy steps, whatever the slowdown
+  - type: SpeedTieredFootsteps # SCM: always heavy steps, whatever the slowdown
     forcedTier: Heavy
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Hardsuits/viper_group_shield.rsi
@@ -174,8 +174,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.34
   - type: ClothingSpeedModifier
-    walkModifier: 0.65 # LuaM: 0.75 > 0.65, all suits are 0.1 slower
-    sprintModifier: 0.65 # LuaM: 0.75 > 0.65, all suits are 0.1 slower
+    walkModifier: 0.65 # SCM: 0.75 > 0.65, all suits are 0.1 slower
+    sprintModifier: 0.65 # SCM: 0.75 > 0.65, all suits are 0.1 slower
   - type: HeldSpeedModifier
   # Mono - Shielding comps
   - type: PersonalShield
@@ -186,7 +186,7 @@
       color: "#eb772a"
       scale: 1.6
     shield:
-      maxCharge: 350 # LuaM: 250 > 350
+      maxCharge: 350 # SCM: 250 > 350
       regenRate: 5
       spinupTime: 1
       breakCooldown: 20
@@ -207,16 +207,16 @@
     autoRechargePauseTime: 10
   - type: UseDelay
     delay: 10
-  # LuaM: footsteps come from SpeedTieredFootsteps, the own heavy step sound is removed
+  # SCM: footsteps come from SpeedTieredFootsteps, the own heavy step sound is removed
   # - type: FootstepModifier # Mono
   #   footstepSoundCollection:
   #     path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-toggle-shielding # LuaM
+    - description: extend-desc-toggle-shielding # SCM
       color: "#4f94ad"
       requireDetailRange: true
-    - description: extend-desc-shield-medusa # LuaM
+    - description: extend-desc-shield-medusa # SCM
       color: "#94768c"
       requireDetailRange: true
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
@@ -256,15 +256,15 @@
       coefficients:
         Blunt: 0.8
         Slash: 0.88
-        Piercing: 0.55 # LuaM: 0.67 > 0.55
+        Piercing: 0.55 # SCM: 0.67 > 0.55
         Heat: 0.84
         Radiation: 0.5
         Caustic: 0.5
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.67
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
+    walkModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
+    sprintModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing

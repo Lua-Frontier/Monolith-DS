@@ -2,7 +2,7 @@ using System.Numerics;
 using Content.Client.Parallax.Managers;
 using Content.Client.Viewport; // CrystallEdge
 using Content.Client._WG.Caverns; // WOLFGATE(Caverns)
-using Content.Client._LuaM.Parallax; // LuaM
+using Content.Client._SCM.Parallax; // SCM
 using Content.Shared._CE.ZLevels.Core.Components; // CrystallEdge
 using Content.Shared._CE.ZLevels.Core.EntitySystems; // CrystallEdge
 using Content.Shared.CCVar;
@@ -66,12 +66,12 @@ public sealed partial class ParallaxOverlay : Overlay
         if (!_configurationManager.GetCVar(CCVars.ParallaxEnabled))
             return;
 
-        var position = args.WorldAABB.Center; // LuaM
+        var position = args.WorldAABB.Center; // SCM
         var worldHandle = args.WorldHandle;
 
         var realTime = (float) _timing.RealTime.TotalSeconds;
 
-        // LuaM-start
+        // SCM-start
         var zones = _entManager.System<ZoneParallaxSystem>();
         var skyOffset = zones.GetSkyOffset(args);
         if (zones.TryGetBlend(args.MapUid, out var blend, out var underlay))
@@ -95,7 +95,7 @@ public sealed partial class ParallaxOverlay : Overlay
     private void DrawLayers(DrawingHandleWorld worldHandle, Box2 worldAABB, ParallaxLayerPrepared[] layers, Vector2 position, Vector2 skyOffset, float realTime, float alpha)
     {
         Color? modulate = alpha < 1f ? Color.White.WithAlpha(alpha) : null;
-        // LuaM-end
+        // SCM-end
         foreach (var layer in layers)
         {
             ShaderInstance? shader;
@@ -111,10 +111,10 @@ public sealed partial class ParallaxOverlay : Overlay
             // Size of the texture in world units.
             var size = (tex.Size / (float) EyeManager.PixelsPerMeter) * layer.Config.Scale;
 
-            // LuaM-start
+            // SCM-start
             if (layer.Config.Bake is { } bake)
                 tex = _entManager.System<ParallaxBakeSystem>().GetTexture(worldHandle, bake, tex, size.X);
-            // LuaM-end
+            // SCM-end
 
             // The "home" position is the effective origin of this layer.
             // Parallax shifting is relative to the home, and shifts away from the home and towards the Eye centre.
@@ -122,7 +122,7 @@ public sealed partial class ParallaxOverlay : Overlay
             // (For values 0.0 to 1.0 this is in effect a lerp, but it's deliberately unclamped.)
             // The ParallaxAnchor adapts the parallax for station positioning and possibly map-specific tweaks.
             var home = layer.Config.WorldHomePosition + _manager.ParallaxAnchor;
-            if (layer.Config.Slowness != 0f) // LuaM: слой с нулевым параллаксом закреплён в мире
+            if (layer.Config.Slowness != 0f) // SCM: слой с нулевым параллаксом закреплён в мире
                 home += skyOffset;
             var scrolled = layer.Config.Scrolling * realTime;
 
@@ -153,13 +153,13 @@ public sealed partial class ParallaxOverlay : Overlay
                 {
                     for (var y = flooredBL.Y; y < worldAABB.Top; y += size.Y)
                     {
-                        worldHandle.DrawTextureRect(tex, Box2.FromDimensions(new Vector2(x, y), size), modulate); // LuaM: modulate
+                        worldHandle.DrawTextureRect(tex, Box2.FromDimensions(new Vector2(x, y), size), modulate); // SCM: modulate
                     }
                 }
             }
             else
             {
-                worldHandle.DrawTextureRect(tex, Box2.FromDimensions(originBL, size), modulate); // LuaM: modulate
+                worldHandle.DrawTextureRect(tex, Box2.FromDimensions(originBL, size), modulate); // SCM: modulate
             }
         }
     }

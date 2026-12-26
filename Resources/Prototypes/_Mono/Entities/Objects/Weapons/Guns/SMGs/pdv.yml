@@ -5,7 +5,7 @@
   description: A reliable and precise PDW design, commonly issued to pilots and AFV crewmen. This one has been modified with an integral suppressor. Legends around this weapons say it's a Corporate-Era schematic that's been built by the Phaethon Dynasty. Can take 9x19mm smg magazines in a pinch. An Erebus railmount is present on the top and bottom of the handguard for optics and grips.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/SMGs/mla73_pdv.rsi # LuaM: mla73.rsi > mla73_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/SMGs/mla73_pdv.rsi # SCM: mla73.rsi > mla73_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -14,7 +14,7 @@
     - map: ["gripAttachment"]
     - map: ["opticAttachment"]
   - type: Clothing
-    sprite: _LuaM/Objects/Weapons/Guns/SMGs/mla73_pdv.rsi # LuaM: mla73.rsi > mla73_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/SMGs/mla73_pdv.rsi # SCM: mla73.rsi > mla73_pdv.rsi, the CV-32 colours
   - type: GunWieldBonus
     minAngle: -22
     maxAngle: -34
@@ -31,22 +31,22 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: Magazine68x52mmCaseless # LuaM Magazine635x40mmCaseless > Magazine68x52mmCaseless
+        startingItem: Magazine68x52mmCaseless # SCM Magazine635x40mmCaseless > Magazine68x52mmCaseless
         insertSound: /Audio/Weapons/Guns/MagIn/hpistol_magin.ogg
         ejectSound: /Audio/Weapons/Guns/MagOut/sfrifle_magout.ogg
         priority: 2
         whitelist:
           tags:
-          - Magazine68x52mmCaseless # LuaM Magazine635x40mmCaseless > Magazine68x52mmCaseless
-          # - Magazine9x19mmSubMachineGunFMJ # LuaM delete
+          - Magazine68x52mmCaseless # SCM Magazine635x40mmCaseless > Magazine68x52mmCaseless
+          # - Magazine9x19mmSubMachineGunFMJ # SCM delete
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
         name: Chamber
-        startingItem: Cartridge68x52mmCaseless # LuaM: Cartridge635x40mmCaseless > Cartridge68x52mmCaseless
+        startingItem: Cartridge68x52mmCaseless # SCM: Cartridge635x40mmCaseless > Cartridge68x52mmCaseless
         priority: 1
         whitelist:
           tags:
-          - Cartridge68x52mmCaseless # LuaM: Cartridge635x40mmCaseless > Cartridge68x52mmCaseless
+          - Cartridge68x52mmCaseless # SCM: Cartridge635x40mmCaseless > Cartridge68x52mmCaseless
       attachment_grip:
         insertSound: /Audio/Items/screwdriver2.ogg
         ejectSound: /Audio/Items/screwdriver2.ogg
@@ -129,14 +129,14 @@
   description: Midnight Arms Co. Streamlined SMG that's commonly found use among uprisings and criminals. Uses 5.7x28mm ammo.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/SMGs/atreides_pdv.rsi # LuaM: atreides.rsi > atreides_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/SMGs/atreides_pdv.rsi # SCM: atreides.rsi > atreides_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
-  - type: Clothing # LuaM
-    sprite: _LuaM/Objects/Weapons/Guns/SMGs/atreides_pdv.rsi
+  - type: Clothing # SCM
+    sprite: _SCM/Objects/Weapons/Guns/SMGs/atreides_pdv.rsi
   - type: Gun
     fireRate: 8.5
     soundGunshot:
@@ -175,19 +175,19 @@
   description: A Corporate-Era SMG, once used by Nuclear Operatives, it now finds purchase among the Phaethon Dynasty. Uses 9x19mm ammo.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/SMGs/c20r_pdv.rsi # LuaM: c20r.rsi > c20r_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/SMGs/c20r_pdv.rsi # SCM: c20r.rsi > c20r_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-0
       map: ["enum.GunVisualLayers.Mag"]
   - type: Clothing
-    sprite: _LuaM/Objects/Weapons/Guns/SMGs/c20r_pdv.rsi # LuaM: c20r.rsi > c20r_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/SMGs/c20r_pdv.rsi # SCM: c20r.rsi > c20r_pdv.rsi, the CV-32 colours
   - type: Wieldable
     unwieldOnUse: false
   - type: GunWieldBonus
     minAngle: -19
-    maxAngle: -27 # LuaM: -16 > -27
+    maxAngle: -27 # SCM: -16 > -27
   - type: Gun
     minAngle: 21
     maxAngle: 43

@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Client._LuaM.Shuttles; // LuaM
+using Content.Client._SCM.Shuttles; // SCM
 using Content.Client.Anomaly.Ui;
 using Content.Client.Overlays;
 using Content.Shared.IconSmoothing;
@@ -20,7 +20,7 @@ namespace Content.Client.IconSmoothing
     public sealed partial class IconSmoothSystem : EntitySystem
     {
         [Dependency] private SharedMapSystem _mapSystem = default!;
-        [Dependency] private WallStyleSystem _wallStyle = default!; // LuaM
+        [Dependency] private WallStyleSystem _wallStyle = default!; // SCM
 
         private readonly Queue<EntityUid> _dirtyEntities = new();
         private readonly Queue<EntityUid> _anchorChangedEntities = new();
@@ -197,7 +197,7 @@ namespace Content.Client.IconSmoothing
             }
         }
 
-        // LuaM-start
+        // SCM-start
         /// <summary>
         ///     Recalculates the sprite of one entity on the next frame, without its neighbours.
         /// </summary>
@@ -205,7 +205,7 @@ namespace Content.Client.IconSmoothing
         {
             _dirtyEntities.Enqueue(uid);
         }
-        // LuaM-end
+        // SCM-end
 
         private void DirtyEntities(AnchoredEntitiesEnumerator entities)
         {
@@ -242,7 +242,7 @@ namespace Content.Client.IconSmoothing
                 || !smooth.Enabled
                 || !smooth.Running)
             {
-                // LuaM-start: faction blast doors and directional windows, their sprite doesn't smooth
+                // SCM-start: faction blast doors and directional windows, their sprite doesn't smooth
                 if (smooth is { Mode: IconSmoothingMode.NoSprite, Running: true }
                     && smooth.UpdateGeneration != _generation
                     && spriteQuery.TryGetComponent(uid, out var noSmoothSprite))
@@ -250,7 +250,7 @@ namespace Content.Client.IconSmoothing
                     smooth.UpdateGeneration = _generation;
                     _wallStyle.UpdateWall((uid, noSmoothSprite), smooth, xformQuery.GetComponent(uid).GridUid);
                 }
-                // LuaM-end
+                // SCM-end
 
                 if (smooth is { Enabled: true } &&
                     TryComp<SmoothEdgeComponent>(uid, out var edge) &&
@@ -306,7 +306,7 @@ namespace Content.Client.IconSmoothing
                 }
             }
 
-            _wallStyle.UpdateWall(spriteEnt, smooth, gridEntity?.Owner); // LuaM: faction walls
+            _wallStyle.UpdateWall(spriteEnt, smooth, gridEntity?.Owner); // SCM: faction walls
 
             switch (smooth.Mode)
             {
@@ -475,12 +475,12 @@ namespace Content.Client.IconSmoothing
             CalculateEdge(sprite, directions, sprite);
         }
 
-        private bool MatchingEntity(IconSmoothComponent smooth, AnchoredEntitiesEnumerator candidates, EntityQuery<IconSmoothComponent> smoothQuery, Vector2 offset, bool ownKeyOnly = false) // LuaM: ownKeyOnly
+        private bool MatchingEntity(IconSmoothComponent smooth, AnchoredEntitiesEnumerator candidates, EntityQuery<IconSmoothComponent> smoothQuery, Vector2 offset, bool ownKeyOnly = false) // SCM: ownKeyOnly
         {
             while (candidates.MoveNext(out var entity))
             {
                 if (smoothQuery.TryGetComponent(entity, out var other) &&
-                    (other.SmoothKey == smooth.SmoothKey || !ownKeyOnly && SharesAdditionalKey(smooth, other)) && // LuaM: additional keys
+                    (other.SmoothKey == smooth.SmoothKey || !ownKeyOnly && SharesAdditionalKey(smooth, other)) && // SCM: additional keys
                     other.Enabled &&
                     EntityIsSmoothOnEdge(entity, other, offset)) // Frontier: added EntityIsSmoothOnEdge
                 {
@@ -491,7 +491,7 @@ namespace Content.Client.IconSmoothing
             return false;
         }
 
-        // LuaM-start: additional keys join both ways, so walls run on into a window that lists them
+        // SCM-start: additional keys join both ways, so walls run on into a window that lists them
         private static bool SharesAdditionalKey(IconSmoothComponent smooth, IconSmoothComponent other)
         {
             return other.SmoothKey != null && smooth.AdditionalKeys.Contains(other.SmoothKey)
@@ -577,7 +577,7 @@ namespace Content.Client.IconSmoothing
             South,
             West,
         }
-        // LuaM-end
+        // SCM-end
 
         private void CalculateNewSpriteCorners(Entity<MapGridComponent>? gridEntity, IconSmoothComponent smooth, Entity<SpriteComponent> spriteEnt, TransformComponent xform, EntityQuery<IconSmoothComponent> smoothQuery)
         {
@@ -611,7 +611,7 @@ namespace Content.Client.IconSmoothing
                 directions |= DirectionFlag.West;
 
             CalculateEdge(spriteEnt, directions, sprite);
-            CalculateJoints(gridEntity, smooth, spriteEnt, xform, smoothQuery); // LuaM
+            CalculateJoints(gridEntity, smooth, spriteEnt, xform, smoothQuery); // SCM
         }
 
         private (CornerFill ne, CornerFill nw, CornerFill sw, CornerFill se) CalculateCornerFill(Entity<MapGridComponent> gridEntity, IconSmoothComponent smooth, TransformComponent xform, EntityQuery<IconSmoothComponent> smoothQuery)

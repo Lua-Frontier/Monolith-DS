@@ -130,8 +130,8 @@ public abstract partial class SharedToolSystem : EntitySystem
         DoAfterEvent doAfterEv,
         float fuel = 0,
         ToolComponent? toolComponent = null,
-        bool breakOnMove = true, // LuaM defaut value
-        bool breakOnDamage = true) // LuaM defaut value
+        bool breakOnMove = true, // SCM defaut value
+        bool breakOnDamage = true) // SCM defaut value
     {
         return UseTool(tool,
             user,
@@ -142,8 +142,8 @@ public abstract partial class SharedToolSystem : EntitySystem
             out _,
             fuel,
             toolComponent,
-            breakOnMove, // LuaM 
-            breakOnDamage);  // LuaM 
+            breakOnMove, // SCM
+            breakOnDamage);  // SCM
     }
 
     /// <summary>
@@ -173,8 +173,8 @@ public abstract partial class SharedToolSystem : EntitySystem
         out DoAfterId? id,
         float fuel = 0,
         ToolComponent? toolComponent = null,
-        bool breakOnMove = true, // LuaM defaut value
-        bool breakOnDamage = true) // LuaM defaut value
+        bool breakOnMove = true, // SCM defaut value
+        bool breakOnDamage = true) // SCM defaut value
     
     {
         id = null;
@@ -188,8 +188,8 @@ public abstract partial class SharedToolSystem : EntitySystem
         var doAfterLength = delay / toolComponent.SpeedModifier; // Goob - doAfterLength var
         var doAfterArgs = new DoAfterArgs(EntityManager, user, doAfterLength, toolEvent, tool, target: target, used: tool)
         {
-            BreakOnMove = breakOnMove, // LuaM true > breakOnMove, from fixed value to changeble value
-            BreakOnDamage = breakOnDamage, // LuaM true > breakOnDamage, from fixed value to changeble value
+            BreakOnMove = breakOnMove, // SCM true > breakOnMove, from fixed value to changeble value
+            BreakOnDamage = breakOnDamage, // SCM true > breakOnDamage, from fixed value to changeble value
             BreakOnWeightlessMove = false,
             MovementThreshold = 0.5f, // # Mono - make tools more lenient in movement
             NeedHand = tool != user,
@@ -228,8 +228,8 @@ public abstract partial class SharedToolSystem : EntitySystem
         DoAfterEvent doAfterEv,
         float fuel = 0,
         ToolComponent? toolComponent = null,
-        bool breakOnMove = true, // LuaM defaut value
-        bool breakOnDamage = true) // LuaM defaut value
+        bool breakOnMove = true, // SCM defaut value
+        bool breakOnDamage = true) // SCM defaut value
     {
         return UseTool(
             tool,
@@ -241,8 +241,8 @@ public abstract partial class SharedToolSystem : EntitySystem
             out _,
             fuel,
             toolComponent,
-            breakOnMove, // LuaM 
-            breakOnDamage); // LuaM 
+            breakOnMove, // SCM
+            breakOnDamage); // SCM
     }
 
     /// <summary>

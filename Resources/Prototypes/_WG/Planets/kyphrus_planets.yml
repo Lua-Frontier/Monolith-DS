@@ -5,7 +5,7 @@
 - type: wgPlanetSurface
   id: WGSurfaceFervidus
   planetType: PlanetFervidus
-  luamSwitch: Networks # LuaM: luam.planet_networks
+  scmSwitch: Networks # SCM: scm.planet_networks
   ground: WGFervidusSurface
   airLayers: 3
   cloudLayer: false
@@ -69,7 +69,7 @@
 - type: wgPlanetSurface
   id: WGSurfaceMerak
   planetType: PlanetMerak
-  luamSwitch: Networks # LuaM: luam.planet_networks
+  scmSwitch: Networks # SCM: scm.planet_networks
   ground: WGMerakSurface
   airLayers: 3
   cloudLayer: false
@@ -194,7 +194,7 @@
 - type: wgPlanetSurface
   id: WGSurfaceThrascias
   planetType: PlanetThrascias
-  luamSwitch: Networks # LuaM: luam.planet_networks
+  scmSwitch: Networks # SCM: scm.planet_networks
   ground: WGThrasciasSurface
   airLayers: 3
   cloudLayer: false
@@ -255,13 +255,13 @@
   # Wild slime patches (_WG/WildSlimes) beside the crystal fields, over the terrain: the plasma pools' noise below the
   # field. The Rime Galleries' grotto layer shares both noises.
 
-# LuaM: selected on the server and replicated as the sector system ID.
+# SCM: selected on the server and replicated as the sector system ID.
 - type: starSystem
   id: WGSystemKyphrus
   star: StarKyphrus
   planets:
-    # LuaM-start: Fervidus, Merak and Thrascias are worlds with luam.planet_networks on, Verda and Neris have their own switches;
-    # a world switched off, Aerumna among them, stays a decoration with no maps (WGPlanetSurfacePrototype.LuaMSwitch)
+    # SCM-start: Fervidus, Merak and Thrascias are worlds with scm.planet_networks on, Verda and Neris have their own switches;
+    # a world switched off, Aerumna among them, stays a decoration with no maps (WGPlanetSurfacePrototype.SCMSwitch)
     - planet: PlanetFervidus
       distance: 6200
       angle: 0.35
@@ -285,4 +285,4 @@
     # - planet: WGPlanetCarcinoma
     #   distance: 14500
     #   angle: 0.0
-    # LuaM-end
+    # SCM-end

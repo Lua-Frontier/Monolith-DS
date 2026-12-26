@@ -1,27 +1,27 @@
 - type: loadout # Blunt/Slash armor plate
   id: ContractorArmorPlateBlunt_Slash
-  price: 4500 # LuaM: 1500 > 4500
+  price: 4500 # SCM: 1500 > 4500
   storage:
     back:
     - ArmorPlateBlunt_Slash
 
 - type: loadout # Pierce armor plate
   id: ContractorArmorPlatePierce
-  price: 4500 # LuaM: 1500 > 4500
+  price: 4500 # SCM: 1500 > 4500
   storage:
     back:
     - ArmorPlatePierce
 
 - type: loadout # Blunt/Slash armor plate
   id: FactionArmorPlateBlunt_Slash
-  price: 2000 # LuaM: 0 > 2000
+  price: 2000 # SCM: 0 > 2000
   storage:
     back:
     - ArmorPlateBlunt_Slash
 
 - type: loadout # Pierce armor plate
   id: FactionArmorPlatePierce
-  price: 2000 # LuaM: 0 > 2000
+  price: 2000 # SCM: 0 > 2000
   storage:
     back:
     - ArmorPlatePierce

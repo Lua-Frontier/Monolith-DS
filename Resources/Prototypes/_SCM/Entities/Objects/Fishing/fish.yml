@@ -1,0 +1,25 @@
+- type: entity
+  id: BullShark
+  parent: BaseFish
+  name: bull shark
+  description: Lives at depths of up to 164 m, but you caught it in a puddle.
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Fishing/fish.rsi
+    state: bull_shark
+  - type: MultiHandedItem
+  - type: Item
+    size: Huge
+    inhandVisuals:
+      left:
+      - state: inhand-left
+      right:
+      - state: inhand-right
+  - type: Butcherable
+    spawned:
+    - id: FoodMeatBullShark
+      amount: 3
+    - id: MaterialToothSpaceCarp1
+      amount: 2
+    - id: FoodMeatBullSharkFillet
+      amount: 2

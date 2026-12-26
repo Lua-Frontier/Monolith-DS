@@ -85,7 +85,7 @@ public sealed partial class PullController : VirtualController
     {
         CommandBinds.Builder
             .Bind(ContentKeyFunctions.MovePulledObject, new PointerInputCmdHandler(OnRequestMovePulledObject))
-            .Register<PullController>(); // LuaM: PullingSystem > PullController
+            .Register<PullController>(); // SCM: PullingSystem > PullController
 
         _physicsQuery = GetEntityQuery<PhysicsComponent>();
         _pullableQuery = GetEntityQuery<PullableComponent>();
@@ -146,13 +146,13 @@ public sealed partial class PullController : VirtualController
         }
         // WOLFGATE END
 
-        // LuaM-start
+        // SCM-start
         if (!float.IsFinite(coords.X) || !float.IsFinite(coords.Y) ||
             _transformSystem.ToMapCoordinates(coords, logError: false).MapId != Transform(player).MapID)
         {
             return false;
         }
-        // LuaM-end
+        // SCM-end
 
         pullerComp.NextThrow = _timing.CurTime + pullerComp.ThrowCooldown;
 
@@ -296,7 +296,7 @@ public sealed partial class PullController : VirtualController
             var diff = movingPosition - ownerPosition;
             var diffLength = diff.Length();
 
-            // LuaM-start
+            // SCM-start
             // Ctrl+ПКМ задаёт точку рядом с игроком. Не разгоняем тяжёлый груз обычным рывком.
             if (pullable.MoveToSpeed > 0f)
             {
@@ -326,7 +326,7 @@ public sealed partial class PullController : VirtualController
                 PhysicsSystem.ApplyLinearImpulse(pullableEnt, change, body: physics);
                 continue;
             }
-            // LuaM-end
+            // SCM-end
 
             if (diffLength < MaximumSettleDistance && physics.LinearVelocity.Length() < MaximumSettleVelocity)
             {

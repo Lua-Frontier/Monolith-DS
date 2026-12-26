@@ -133,12 +133,12 @@ namespace Content.Client.Stylesheets
             };
             var vScrollBarGrabberHover = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.Scrollbar.WithAlpha(0.35f), ContentMarginLeftOverride = DefaultGrabberSize, // LuaM: (140, 140, 140) > palette
+                BackgroundColor = SCMPalette.Scrollbar.WithAlpha(0.35f), ContentMarginLeftOverride = DefaultGrabberSize, // SCM: (140, 140, 140) > palette
                 ContentMarginTopOverride = DefaultGrabberSize
             };
             var vScrollBarGrabberGrabbed = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.ScrollbarHover.WithAlpha(0.35f), ContentMarginLeftOverride = DefaultGrabberSize, // LuaM: (160, 160, 160) > palette
+                BackgroundColor = SCMPalette.ScrollbarHover.WithAlpha(0.35f), ContentMarginLeftOverride = DefaultGrabberSize, // SCM: (160, 160, 160) > palette
                 ContentMarginTopOverride = DefaultGrabberSize
             };
 
@@ -148,11 +148,11 @@ namespace Content.Client.Stylesheets
             };
             var hScrollBarGrabberHover = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.Scrollbar.WithAlpha(0.35f), ContentMarginTopOverride = DefaultGrabberSize // LuaM: (140, 140, 140) > palette
+                BackgroundColor = SCMPalette.Scrollbar.WithAlpha(0.35f), ContentMarginTopOverride = DefaultGrabberSize // SCM: (140, 140, 140) > palette
             };
             var hScrollBarGrabberGrabbed = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.ScrollbarHover.WithAlpha(0.35f), ContentMarginTopOverride = DefaultGrabberSize // LuaM: (160, 160, 160) > palette
+                BackgroundColor = SCMPalette.ScrollbarHover.WithAlpha(0.35f), ContentMarginTopOverride = DefaultGrabberSize // SCM: (160, 160, 160) > palette
             };
 
 

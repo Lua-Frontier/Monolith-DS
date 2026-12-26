@@ -102,7 +102,7 @@
   id: ClothingBackpackDuffelEVABundleSr
   name: overseer EVA bundle
   suffix: Filled
-  components: # LuaM
+  components: # SCM
   - type: StorageFill
     contents:
     - id: OxygenTankFilled

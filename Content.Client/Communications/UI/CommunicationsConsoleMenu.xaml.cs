@@ -73,14 +73,14 @@ namespace Content.Client.Communications.UI
             EmergencyShuttleButton.OnPressed += _ => OnEmergencyLevel?.Invoke();
             EmergencyShuttleButton.Disabled = !CanCall;
 
-            InitializeWarDeclaration(); // LuaM
+            InitializeWarDeclaration(); // SCM
         }
 
         protected override void FrameUpdate(FrameEventArgs args)
         {
             base.FrameUpdate(args);
             UpdateCountdown();
-            UpdateWarDeclaration(); // LuaM
+            UpdateWarDeclaration(); // SCM
         }
 
         // The current alert could make levels unselectable, so we need to ensure that the UI reacts properly.

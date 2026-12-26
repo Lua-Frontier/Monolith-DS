@@ -41,8 +41,8 @@
         variation: 0.125
     activatedDamage:
       types:
-        Slash: 35 # LuaM: 15 > 35, Heat 20 moved to Slash
-        # Heat: 20 # Commented by LuaM: moved to Slash
+        Slash: 35 # SCM: 15 > 35, Heat 20 moved to Slash
+        # Heat: 20 # Commented by SCM: moved to Slash
         Structural: 20
   - type: MeleeWeapon
     heavyStaminaCost: 2.5 # goob edit
@@ -107,14 +107,14 @@
   - type: Tag  # Mono
     tags:
     - EnergySword
-    - EnergySwordCrafting # LuaM: ingredient of the double-bladed energy sword
+    - EnergySwordCrafting # SCM: ingredient of the double-bladed energy sword
   - type: Reflect
-    reflectProb: 0.35 #LuaM 0.5 > 0.35
+    reflectProb: 0.35 #SCM 0.5 > 0.35
     reflects:
     - Energy
-    - NonEnergy # LuaM add
+    - NonEnergy # SCM add
   - type: MeleeWeapon
-    range: 1.8 # LuaM: melee range +20% for swords, sabres and mantis blades
+    range: 1.8 # SCM: melee range +20% for swords, sabres and mantis blades
     heavyStaminaCost: 2.5 # goob edit
     wideAnimationRotation: -135
     attackRate: 1.2
@@ -124,8 +124,8 @@
   - type: ItemToggleMeleeWeapon
     activatedDamage:
       types:
-        Slash: 35 # LuaM: 50 > 35, Heat 20 moved to Slash
-        # Heat: 20 # Commented by LuaM: moved to Slash
+        Slash: 35 # SCM: 50 > 35, Heat 20 moved to Slash
+        # Heat: 20 # Commented by SCM: moved to Slash
         Structural: 100
 
 - type: entity
@@ -151,8 +151,8 @@
         variation: 0.250
     activatedDamage:
       types:
-        Slash: 20 # LuaM: 10 > 20, Heat 10 moved to Slash
-        # Heat: 10 # Commented by LuaM: moved to Slash
+        Slash: 20 # SCM: 10 > 20, Heat 10 moved to Slash
+        # Heat: 10 # Commented by SCM: moved to Slash
     deactivatedSecret: true
   - type: ItemToggleActiveSound
     activeSound:
@@ -167,7 +167,7 @@
     - type: Execution
       doAfterDuration: 4.0
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Melee/e_dagger_pdv.rsi # LuaM: e_dagger_loud.rsi > e_dagger_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Melee/e_dagger_pdv.rsi # SCM: e_dagger_loud.rsi > e_dagger_pdv.rsi, the CV-32 colours
     layers:
     - state: e_sword
     - state: e_sword_blade
@@ -185,7 +185,7 @@
         Blunt: 1
   - type: Item
     size: Tiny
-    sprite: _LuaM/Objects/Weapons/Melee/e_dagger_pdv.rsi # LuaM: e_dagger_loud.rsi > e_dagger_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Melee/e_dagger_pdv.rsi # SCM: e_dagger_loud.rsi > e_dagger_pdv.rsi, the CV-32 colours
   - type: PointLight
     enabled: false
     radius: 1.5
@@ -223,8 +223,8 @@
         variation: 0.250
     activatedDamage:
       types:
-        Slash: 20 # LuaM: 10 > 20, Heat 10 moved to Slash
-        # Heat: 10 # Commented by LuaM: moved to Slash
+        Slash: 20 # SCM: 10 > 20, Heat 10 moved to Slash
+        # Heat: 10 # Commented by SCM: moved to Slash
   - type: ComponentToggler
     components:
     - type: Sharp
@@ -286,13 +286,13 @@
   id: EnergyCutlass
   description: An exotic energy weapon.
   components:
-  - type: MeleeWeapon # LuaM
-    range: 1.8 # LuaM: melee range +20% for swords, sabres and mantis blades
+  - type: MeleeWeapon # SCM
+    range: 1.8 # SCM: melee range +20% for swords, sabres and mantis blades
   - type: ItemToggleMeleeWeapon
     activatedDamage:
       types:
-        Slash: 35 # LuaM: 15 > 35, Heat 20 moved to Slash
-        # Heat: 20 # Commented by LuaM: moved to Slash
+        Slash: 35 # SCM: 15 > 35, Heat 20 moved to Slash
+        # Heat: 20 # Commented by SCM: moved to Slash
         Structural: 15
     deactivatedSecret: true
   - type: Sprite
@@ -336,9 +336,9 @@
         variation: 0.250
     activatedDamage:
       types:
-        Slash: 45 # LuaM: 15 > 45, Heat 25 moved to Slash # Mono increased from 10 to 15 to be on-par with normal e-swords
-        # Heat: 25 # Commented by LuaM: moved to Slash
-        Structural: 125 # Mono increased from 25 to 100, keep in mind a breaching hammer does 300 a hit # LuaM: 100 > 125
+        Slash: 45 # SCM: 15 > 45, Heat 25 moved to Slash # Mono increased from 10 to 15 to be on-par with normal e-swords
+        # Heat: 25 # Commented by SCM: moved to Slash
+        Structural: 125 # Mono increased from 25 to 100, keep in mind a breaching hammer does 300 a hit # SCM: 100 > 125
   - type: ItemToggleActiveSound
     activeSound:
       path: /Audio/Weapons/ebladehum.ogg
@@ -354,7 +354,7 @@
   - type: Wieldable
     wieldSound: null # esword light sound instead
   - type: MeleeWeapon
-    range: 1.8 # LuaM: melee range +20% for swords, sabres and mantis blades
+    range: 1.8 # SCM: melee range +20% for swords, sabres and mantis blades
     heavyStaminaCost: 0 # goob edit
     wideAnimationRotation: -135
     attackRate: 1.3
@@ -375,15 +375,15 @@
     size: Small
     sprite: Objects/Weapons/Melee/e_sword_double-inhands.rsi
   - type: Reflect
-    reflectProb: 0.4 # LuaM: 0.5 > 0.4
+    reflectProb: 0.4 # SCM: 0.5 > 0.4
     spread: 75
   - type: PirateBountyItem # Mono
     id: TSFEnergyWeapon
-  # LuaM-start: crafted from two energy swords
+  # SCM-start: crafted from two energy swords
   - type: Construction
     graph: EnergySwordDouble
     node: energySwordDouble
-  # LuaM-end
+  # SCM-end
 
 # Item will look weird in handslot. Will need to adjust handstorage visuals in a future PR
 - type: entity
@@ -396,7 +396,7 @@
     wideAnimationRotation: 180
     attackRate: 0.8 #0.7 and below is too slow
     angle: 100
-    range: 2.4 # LuaM: 2.0 > 2.4, melee range +20% for swords
+    range: 2.4 # SCM: 2.0 > 2.4, melee range +20% for swords
     damage:
       types:
         Blunt: 4.5
@@ -408,11 +408,11 @@
         variation: 0.250
     activatedDamage:
       types:
-        Slash: 45 # LuaM: 20 > 45, Heat 25 moved to Slash
-        # Heat: 25 # Commented by LuaM: moved to Slash
+        Slash: 45 # SCM: 20 > 45, Heat 25 moved to Slash
+        # Heat: 25 # Commented by SCM: moved to Slash
         Structural: 25
   - type: MeleeRequiresWield
-  # LuaM: removed the movement penalty in both modes.
+  # SCM: removed the movement penalty in both modes.
   - type: UseDelay
     delay: 1.5
   - type: Sprite
@@ -433,7 +433,7 @@
     size: Small
     sprite: Objects/Weapons/Melee/hypereutactic_blade_inhands.rsi
   - type: Reflect
-    reflectProb: 0.4 # LuaM: 1.0 > 0.4
+    reflectProb: 0.4 # SCM: 1.0 > 0.4
     spread: 75
 
 # Borgs

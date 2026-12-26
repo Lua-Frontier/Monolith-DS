@@ -1,12 +1,12 @@
-<!-- LuaM: palette colors -->
+<!-- SCM: palette colors -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
                       xmlns:luaShipyard="clr-namespace:Content.Client._Lua.Shipyard.UI"
-                      xmlns:luamShipyard="clr-namespace:Content.Client._LuaM.Shipyard.UI"
+                      xmlns:scmShipyard="clr-namespace:Content.Client._SCM.Shipyard.UI"
                       MinSize="1100 640"
                       SetSize="1440 820">
-    <!-- LuaM: layout rebuilt around the live ship preview: catalog, preview, ship data with the dock radar, bottom bar -->
+    <!-- SCM: layout rebuilt around the live ship preview: catalog, preview, ship data with the dock radar, bottom bar -->
     <BoxContainer Orientation="Vertical">
         <BoxContainer Orientation="Horizontal"
                       HorizontalExpand="True"
@@ -43,7 +43,7 @@
                     <gfx:StyleBoxFlat BorderColor="#3D484D" BorderThickness="2"/>
                 </PanelContainer.PanelOverride>
                 <Control Margin="2" HorizontalExpand="True" VerticalExpand="True">
-                    <luamShipyard:ShipyardPreviewView Name="PreviewView" Access="Public"/>
+                    <scmShipyard:ShipyardPreviewView Name="PreviewView" Access="Public"/>
                     <PanelContainer HorizontalAlignment="Left"
                                     VerticalAlignment="Top"
                                     Margin="8 6">
@@ -130,15 +130,15 @@
                         MinHeight="28"
                         VerticalAlignment="Center"
                         Text="{Loc 'id-card-console-window-insert-button'}"/>
-                <!-- LuaM: confirm colors -->
-                <controls:ConfirmButton Name="PurchaseButton" StyleClasses="LuaMConfirmGood"
+                <!-- SCM: confirm colors -->
+                <controls:ConfirmButton Name="PurchaseButton" StyleClasses="SCMConfirmGood"
                                         Access="Public"
                                         HorizontalExpand="True"
                                         MinHeight="28"
                                         VerticalAlignment="Center"
                                         Text="{Loc 'shipyard-console-purchase-available'}"
                                         Disabled="True"/>
-                <controls:ConfirmButton Name="SellShipButton" StyleClasses="LuaMConfirmBad"
+                <controls:ConfirmButton Name="SellShipButton" StyleClasses="SCMConfirmBad"
                                         HorizontalExpand="True"
                                         MinHeight="28"
                                         VerticalAlignment="Center"
@@ -152,7 +152,7 @@
                                         Text="{Loc 'shipyard-console-unassign-deed'}"
                                         ConfirmationText="{Loc 'shipyard-console-confirm-unassign'}"
                                         Disabled="True"/>
-                <!-- LuaM: resave the repair blueprint of the registered shuttle -->
+                <!-- SCM: resave the repair blueprint of the registered shuttle -->
                 <controls:ConfirmButton Name="ResaveBlueprintButton"
                                         HorizontalExpand="True"
                                         MinHeight="28"
@@ -161,8 +161,8 @@
                                         ConfirmationText="{Loc 'shipyard-console-blueprint-confirm'}"
                                         ToolTip="{Loc 'shipyard-console-blueprint-tooltip'}"
                                         Disabled="True"/>
-                <!-- LuaM: instant repair of the registered shuttle from its blueprint -->
-                <controls:ConfirmButton Name="InstantRepairButton" StyleClasses="LuaMConfirmGood"
+                <!-- SCM: instant repair of the registered shuttle from its blueprint -->
+                <controls:ConfirmButton Name="InstantRepairButton" StyleClasses="SCMConfirmGood"
                                         HorizontalExpand="True"
                                         MinHeight="28"
                                         VerticalAlignment="Center"
@@ -194,7 +194,7 @@
             <BoxContainer Orientation="Horizontal" SeparationOverride="6" MinHeight="26">
                 <Label Text="{Loc 'bank-atm-menu-balance-label'}" FontColorOverride="Silver" VerticalAlignment="Center"/>
                 <Label Name="BalanceLabel" Text="{Loc 'shipyard-console-no-bank'}" VerticalAlignment="Center"/>
-                <!-- LuaM: cash in the console, spent before the bank account -->
+                <!-- SCM: cash in the console, spent before the bank account -->
                 <Label Name="CashTextLabel" Text="{Loc 'shipyard-console-cash-label'}" FontColorOverride="Silver" Margin="12 0 0 0" VerticalAlignment="Center" Visible="False"/>
                 <Label Name="CashLabel" VerticalAlignment="Center" Visible="False"/>
                 <Label Text="{Loc 'shipyard-console-deed-label'}" FontColorOverride="Silver" Margin="12 0 0 0" VerticalAlignment="Center"/>

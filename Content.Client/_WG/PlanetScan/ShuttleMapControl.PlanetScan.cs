@@ -14,7 +14,7 @@ public sealed partial class ShuttleMapControl
     private const float WgScopeMinRadius = 10f;
 
     private WGPlanetScopeSprites? _wgScopeSprites;
-    private WGPlanetScanner? _wgScanner; // LuaM
+    private WGPlanetScanner? _wgScanner; // SCM
 
     /// <summary>Lays the planet scan over the shuttle map.</summary>
     private void WgAddPlanetScanner()
@@ -24,10 +24,10 @@ public sealed partial class ShuttleMapControl
             WgScopeMinRadius)
         {
             Name = "PlanetScan",
-            ShowCallout = false, // LuaM: the right column shows the world
-            ShowBrackets = false, // LuaM: no hover frame on the sector map
+            ShowCallout = false, // SCM: the right column shows the world
+            ShowBrackets = false, // SCM: no hover frame on the sector map
         };
-        _wgScanner = scanner; // LuaM
+        _wgScanner = scanner; // SCM
         AddChild(scanner);
         LayoutContainer.SetAnchorPreset(scanner, LayoutContainer.LayoutPreset.Wide);
     }

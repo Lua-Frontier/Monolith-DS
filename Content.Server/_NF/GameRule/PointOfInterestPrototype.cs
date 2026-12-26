@@ -1,4 +1,4 @@
-using System.Numerics; // LuaM
+using System.Numerics; // SCM
 using Content.Server.GameTicking.Presets;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
@@ -65,44 +65,44 @@ public sealed partial class PointOfInterestPrototype : IPrototype, IInheritingPr
     public int PositionY { get; private set; } = 0;
 
     /// <summary>
-    ///     LuaM: whether the grid gets a random rotation. If false, it keeps the rotation of its map file.
+    ///     SCM: whether the grid gets a random rotation. If false, it keeps the rotation of its map file.
     /// </summary>
     [DataField]
     public bool RandomRotation { get; private set; } = true;
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
-    ///     LuaM: POIs with the same separation group never spawn closer to each other than
+    ///     SCM: POIs with the same separation group never spawn closer to each other than
     ///     <see cref="SeparationDistance"/> (the larger value of the pair is used).
     /// </summary>
     [DataField]
     public string? SeparationGroup { get; private set; }
 
     /// <summary>
-    ///     LuaM: minimum distance in meters to the other POIs of <see cref="SeparationGroup"/>.
+    ///     SCM: minimum distance in meters to the other POIs of <see cref="SeparationGroup"/>.
     /// </summary>
     [DataField]
     public float SeparationDistance { get; private set; } = 0f;
 
     /// <summary>
-    ///     LuaM: POIs of this separation group never spawn within <see cref="KeepOutRadius"/> of <see cref="KeepOutCenter"/>,
+    ///     SCM: POIs of this separation group never spawn within <see cref="KeepOutRadius"/> of <see cref="KeepOutCenter"/>,
     ///     no matter which of the POIs spawns first.
     /// </summary>
     [DataField]
     public string? KeepOutGroup { get; private set; }
 
     /// <summary>
-    ///     LuaM: absolute map position of the center of the area closed for <see cref="KeepOutGroup"/>.
+    ///     SCM: absolute map position of the center of the area closed for <see cref="KeepOutGroup"/>.
     /// </summary>
     [DataField]
     public Vector2 KeepOutCenter { get; private set; }
 
     /// <summary>
-    ///     LuaM: radius in meters of the area closed for <see cref="KeepOutGroup"/>.
+    ///     SCM: radius in meters of the area closed for <see cref="KeepOutGroup"/>.
     /// </summary>
     [DataField]
     public float KeepOutRadius { get; private set; }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     Components to be added to any spawned grids.

@@ -283,7 +283,7 @@
   parent: BaseCrossbowWieldable
   name: impovised crossbow
   components:
-  - type: PhysicalComposition # LuaM: half of the crafting cost
+  - type: PhysicalComposition # SCM: half of the crafting cost
     materialComposition:
       Steel: 150
   - type: UseDelay

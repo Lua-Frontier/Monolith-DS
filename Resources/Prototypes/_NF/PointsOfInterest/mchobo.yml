@@ -12,7 +12,7 @@
 - type: pointOfInterest
   id: McHobo
   parent: BasePOI
-  name:  Заброшенный МаКарго # LuaM: Derelict McCargo > Заброшенный МаКарго
+  name:  Заброшенный МаКарго # SCM: Derelict McCargo > Заброшенный МаКарго
   minimumDistance: 6250
   maximumDistance: 7600
   spawnGroup: Scrapyard
@@ -20,15 +20,15 @@
 
 - type: gameMap
   id: McHobo
-  mapName: "Заброшенный МаКарго" # LuaM: "Derelict McCargo" > "Заброшенный МаКарго"
+  mapName: "Заброшенный МаКарго" # SCM: "Derelict McCargo" > "Заброшенный МаКарго"
   mapPath: /Maps/_NF/POI/mchobo.yml
   minPlayers: 0
   stations:
     McHobo:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Заброшенная закусочная МаКарго. Когда-то здесь подавали лучшие бургеры сектора."
       stationProto: DeadDropRecordsFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: "Заброшенный МаКарго" # LuaM: "Derelict McCargo" > "Заброшенный МаКарго"
+          mapNameTemplate: "Заброшенный МаКарго" # SCM: "Derelict McCargo" > "Заброшенный МаКарго"

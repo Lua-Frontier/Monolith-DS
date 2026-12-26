@@ -25,9 +25,9 @@ namespace Content.Goobstation.Shared.TableSlam;
 /// <summary>
 /// Hitting a table while holding someone in a hard grab slams them onto it.
 /// </summary>
-public sealed partial class TableSlamSystem : EntitySystem // LuaM
+public sealed partial class TableSlamSystem : EntitySystem // SCM
 {
-    // LuaM-start
+    // SCM-start
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private DamageableSystem _damageable = default!;
@@ -37,7 +37,7 @@ public sealed partial class TableSlamSystem : EntitySystem // LuaM
     [Dependency] private StaminaSystem _stamina = default!;
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private ThrowingSystem _throwing = default!;
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {

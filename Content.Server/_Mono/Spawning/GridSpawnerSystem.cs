@@ -4,7 +4,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
-using Content.Server._LuaM.Nebula; // LuaM
+using Content.Server._SCM.Nebula; // SCM
 
 namespace Content.Server._Mono.Spawning;
 
@@ -15,7 +15,7 @@ public sealed partial class GridSpawnerSystem : EntitySystem
     [Dependency] private MapLoaderSystem _loader = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private NebulaAvoidanceSystem _nebulaAvoidance = default!; // LuaM
+    [Dependency] private NebulaAvoidanceSystem _nebulaAvoidance = default!; // SCM
 
     public override void Initialize()
     {
@@ -28,13 +28,13 @@ public sealed partial class GridSpawnerSystem : EntitySystem
     {
         var xform = Transform(ent.Owner);
 
-        // LuaM-start
+        // SCM-start
         if (ent.Comp.AvoidHazardNebulae && _nebulaAvoidance.IsInHazard(_transform.GetMapCoordinates(xform)))
         {
             QueueDel(ent.Owner);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (_loader.TryLoadGrid(xform.MapID, ent.Comp.Path, out var grid, offset: _transform.GetWorldPosition(xform)))
         {

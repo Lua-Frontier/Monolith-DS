@@ -79,7 +79,7 @@ public sealed partial class HolopadComponent : Component
     public string? StationNameSuffix { get; set; } = null;
 
     /// <summary>
-    /// LuaM - the hologram on the other end switches to whoever spoke last.
+    /// SCM - the hologram on the other end switches to whoever spoke last.
     /// Off for the shuttle console comms, there it shows the one closest to the console.
     /// </summary>
     [DataField]

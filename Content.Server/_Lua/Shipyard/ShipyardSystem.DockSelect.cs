@@ -129,7 +129,7 @@ public sealed partial class ShipyardSystem
             if (!TryAddShuttle(shuttlePath, out var shuttleGrid))
                 return false;
 
-            // LuaM-start
+            // SCM-start
             Content.Server.Shuttles.DockingConfig? config;
             using (_shipyardProfiler.Group("Shipyard: selected dock search"))
             {
@@ -137,14 +137,14 @@ public sealed partial class ShipyardSystem
                     ? _docking.GetDockingConfigForGridDock(shuttleGrid.Value, targetGrid, dockUid.Value, dockType: dockComp.DockType)
                     : null;
             }
-            // LuaM-end
+            // SCM-end
 
             if (config != null)
             {
                 _sawmill.Info($"Shuttle {shuttlePath} was purchased at {ToPrettyString(stationUid)} and docked to {ToPrettyString(dockUid.Value)}");
                 var ev = new ShipBoughtEvent();
                 RaiseLocalEvent(shuttleGrid.Value, ev);
-                using (_shipyardProfiler.Group("Shipyard: dock")) // LuaM
+                using (_shipyardProfiler.Group("Shipyard: dock")) // SCM
                     _shuttle.FTLDock((shuttleGrid.Value, Transform(shuttleGrid.Value)), config);
                 shuttleEntityUid = shuttleGrid;
                 return true;

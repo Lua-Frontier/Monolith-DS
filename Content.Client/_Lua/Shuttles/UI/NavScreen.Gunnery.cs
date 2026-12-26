@@ -5,7 +5,7 @@ using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Map;
 using Content.Client.Stylesheets;
-using Content.Client._LuaM.UserInterface.Hud; // LuaM
+using Content.Client._SCM.UserInterface.Hud; // SCM
 
 namespace Content.Client.Shuttles.UI;
 
@@ -21,9 +21,9 @@ public sealed partial class NavScreen
     private readonly Dictionary<NetEntity, ShipGunType> _weaponTypes = new();
     private FireControllableEntry[]? _weapons;
     private bool _gunneryConnected;
-    // LuaM-start
+    // SCM-start
     private static readonly List<NetEntity> EmptySelectedWeapons = new();
-    // LuaM-end
+    // SCM-end
 
     private void InitializeGunnery()
     {
@@ -45,7 +45,7 @@ public sealed partial class NavScreen
     {
         _gunneryConnected = connected;
         _weapons = connected ? weapons : null;
-        UpdateReloads(_weapons); // LuaM
+        UpdateReloads(_weapons); // SCM
 
         GunneryHeader.Visible = connected;
         GunneryControls.Visible = connected;
@@ -53,8 +53,8 @@ public sealed partial class NavScreen
         NavRadar.DefaultCursorShape = connected ? CursorShape.Crosshair : CursorShape.Arrow;
         NavRadar.SetGunneryControllables(_weapons);
 
-        GunneryStatus.Lead = Loc.GetString(connected ? "gunnery-window-connected" : "gunnery-window-disconnected").ToUpperInvariant(); // LuaM: callout
-        GunneryStatus.Status = connected ? HudStatus.Nominal : HudStatus.Warning; // LuaM
+        GunneryStatus.Lead = Loc.GetString(connected ? "gunnery-window-connected" : "gunnery-window-disconnected").ToUpperInvariant(); // SCM: callout
+        GunneryStatus.Status = connected ? HudStatus.Nominal : HudStatus.Warning; // SCM
 
         UpdateWeaponButtons();
         UpdateGunnerySelection();
@@ -65,7 +65,7 @@ public sealed partial class NavScreen
     /// </summary>
     private void UpdateWeaponsPanelVisibility()
     {
-        WeaponsPanel.Visible = _gunneryConnected || ShieldPanel.Visible || _holoCommsAvailable; // LuaM - and the comms button
+        WeaponsPanel.Visible = _gunneryConnected || ShieldPanel.Visible || _holoCommsAvailable; // SCM - and the comms button
     }
 
     private void OnGunneryRadarClick(EntityCoordinates coordinates)
@@ -88,9 +88,9 @@ public sealed partial class NavScreen
         if (!_gunneryConnected)
             return;
 
-        // LuaM-start
+        // SCM-start
         OnGunneryFire?.Invoke(EmptySelectedWeapons, _entManager.GetNetCoordinates(coordinates));
-        // LuaM-end
+        // SCM-end
     }
 
     private List<NetEntity> GetSelectedWeapons()
@@ -126,42 +126,42 @@ public sealed partial class NavScreen
             toRemove.Remove(weapon.NetEntity);
 
             var entity = _entManager.GetEntity(weapon.NetEntity);
-            if (weapon.GunType is { } sentType) // LuaM: the server sends the type
+            if (weapon.GunType is { } sentType) // SCM: the server sends the type
                 _weaponTypes[weapon.NetEntity] = sentType;
             else if (_entManager.TryGetComponent<ShipGunTypeComponent>(entity, out var typeComp))
                 _weaponTypes[weapon.NetEntity] = typeComp.Type;
 
             ShipGunType? gunType = _weaponTypes.TryGetValue(weapon.NetEntity, out var knownType) ? knownType : null;
-            // LuaM-start
+            // SCM-start
             if (_weaponButtons.TryGetValue(weapon.NetEntity, out var existingButton))
             {
                 ConsoleStyles.UpdateGunType(existingButton, gunType);
                 continue;
             }
-            // LuaM-end
+            // SCM-end
 
             var button = new Button
             {
                 ToggleMode = true,
                 Text = weapon.Name,
-                StyleClasses = { GunStyle(gunType) }, // LuaM: thin toggle in the weapon type color
+                StyleClasses = { GunStyle(gunType) }, // SCM: thin toggle in the weapon type color
                 HorizontalExpand = true,
-                ClipText = true, // LuaM
-                Margin = new Thickness(0, 2), // LuaM: (4, 2) > (0, 2), the list keeps the gap
+                ClipText = true, // SCM
+                Margin = new Thickness(0, 2), // SCM: (4, 2) > (0, 2), the list keeps the gap
             };
-            AddGunShape(button, GunShape(gunType)); // LuaM
-            HudMarquee.Attach(button); // LuaM
+            AddGunShape(button, GunShape(gunType)); // SCM
+            HudMarquee.Attach(button); // SCM
             button.OnToggled += _ => UpdateGunnerySelection();
 
-            GunneryWeaponsBox.AddChild(WithReloadBar(weapon.NetEntity, button)); // LuaM: button > button with its reload bar
+            GunneryWeaponsBox.AddChild(WithReloadBar(weapon.NetEntity, button)); // SCM: button > button with its reload bar
             _weaponButtons.Add(weapon.NetEntity, button);
         }
 
         foreach (var weapon in toRemove)
         {
             if (_weaponButtons.Remove(weapon, out var button))
-                GunneryWeaponsBox.RemoveChild(button.Parent ?? button); // LuaM: the button sits in a row with its reload bar
-            _reloadBars.Remove(weapon); // LuaM
+                GunneryWeaponsBox.RemoveChild(button.Parent ?? button); // SCM: the button sits in a row with its reload bar
+            _reloadBars.Remove(weapon); // SCM
         }
 
         var hasWeapons = _weaponButtons.Count > 0;
@@ -182,7 +182,7 @@ public sealed partial class NavScreen
             if (!_weaponButtons.TryGetValue(weapon.NetEntity, out var button))
                 continue;
 
-            // LuaM: texts are only written when they change, every write re-measures the list
+            // SCM: texts are only written when they change, every write re-measures the list
             var withAmmo = button.Pressed && weapon.HasManualReload && weapon.AmmoCount.HasValue;
             var text = withAmmo
                 ? Loc.GetString("gunnery-gun-select-ammo", ("name", weapon.Name), ("ammo", weapon.AmmoCount!.Value))

@@ -29,16 +29,16 @@
   components:
   - type: CartridgeAmmo
     proto: Bullet635x40mmCaseless
-  # LuaM-start
+  # SCM-start
   - type: Sprite
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: caseless
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#54ddff"
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   id: Cartridge635x40mmCaselessRubber
@@ -47,16 +47,16 @@
   components:
   - type: CartridgeAmmo
     proto: Bullet635x40mmCaselessRubber
-  # LuaM-start
+  # SCM-start
   - type: Sprite
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: caseless
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#719bff"
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   id: Cartridge635x40mmCaselessPractice
@@ -69,21 +69,21 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: caseless
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#61edcf"
-      # LuaM-end
+      # SCM-end
 
-#LuaM add:
+#SCM add:
 
 - type: entity
   id: Cartridge635x40mmCaselessPlasma
   name: cartridge (6.35x40mm caseless Plasma)
   parent: BaseCartridge635x40mmCaseless
   components:
-  - type: Tag # LuaM: can not be stashed in a safety deposit box
+  - type: Tag # SCM: can not be stashed in a safety deposit box
     tags:
       - Cartridge
       - Cartridge635x40mmCaseless
@@ -94,12 +94,12 @@
     layers:
     - state: base
       map: [ "enum.AmmoVisualLayers.Base" ]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: caseless
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#e885ff"
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Cartridge635x40mmCaselessHP
@@ -112,12 +112,12 @@
     layers:
     - state: base
       map: [ "enum.AmmoVisualLayers.Base" ]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: caseless
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#ffb43e"
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Cartridge635x40mmCaselessRIP
@@ -130,12 +130,12 @@
     layers:
     - state: base
       map: [ "enum.AmmoVisualLayers.Base" ]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: caseless
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#ff6699"
-    # LuaM-end
+    # SCM-end
 
 
 - type: entity
@@ -149,11 +149,11 @@
     layers:
     - state: base
       map: [ "enum.AmmoVisualLayers.Base" ]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: caseless
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#f3f6ff"
-    # LuaM-end
+    # SCM-end
 
-#LuaM end
+#SCM end

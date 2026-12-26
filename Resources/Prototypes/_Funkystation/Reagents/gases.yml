@@ -2,7 +2,7 @@
 
 - type: reagent
   id: BZ
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-bz
   desc: reagent-desc-bz
   physicalDesc: reagent-physical-desc-gaseous
@@ -30,11 +30,11 @@
         - !type:OrganType
           type: Hydrakin
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         - !type:OrganType
           type: IAS
           shouldHave: false
@@ -52,11 +52,11 @@
         - !type:OrganType
           type: Hydrakin
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         - !type:OrganType
           type: IAS
           shouldHave: false
@@ -68,7 +68,7 @@
             Poison: 1.5
       - !type:GenericStatusEffect
         conditions:
-        - !type:OrganType # LuaM
+        - !type:OrganType # SCM
           type: Hydrakin
           shouldHave: false
         - !type:ReagentThreshold
@@ -77,11 +77,11 @@
         - !type:OrganType
           type: Slime
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         key: SeeingRainbows
         component: SeeingRainbows
         type: Add
@@ -150,7 +150,7 @@
           min: 0.5
         - !type:OrganType
           type: Hydrakin
-        ignoreScale: true # LuaM
+        ignoreScale: true # SCM
         ignoreResistances: true
         damage:
           types:
@@ -159,7 +159,7 @@
 
 - type: reagent
   id: Healium
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-healium
   desc: reagent-desc-healium
   physicalDesc: reagent-physical-desc-gaseous
@@ -191,11 +191,11 @@
         conditions:
         - !type:ReagentThreshold
           reagent: Healium
-          min: 0.5 # LuaM
+          min: 0.5 # SCM
           max: 24
         - !type:OrganType
           type: Hydrakin
-        ignoreScale: true # LuaM
+        ignoreScale: true # SCM
         ignoreResistances: true
         damage:
           groups:
@@ -214,7 +214,7 @@
           Brute: -15
       - !type:PopupMessage
         conditions:
-        - !type:OrganType # LuaM
+        - !type:OrganType # SCM
           type: Hydrakin
           shouldHave: false
         - !type:ReagentThreshold
@@ -229,7 +229,7 @@
         probability: 0.01
       - !type:GenericStatusEffect
         conditions:
-        - !type:OrganType # LuaM
+        - !type:OrganType # SCM
           type: Hydrakin
           shouldHave: false
         - !type:ReagentThreshold
@@ -242,7 +242,7 @@
       - !type:Drunk
         boozePower: 45
         conditions:
-        - !type:OrganType # LuaM
+        - !type:OrganType # SCM
           type: Hydrakin
           shouldHave: false
         - !type:ReagentThreshold
@@ -275,7 +275,7 @@
 
 - type: reagent
   id: Nitrium
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-nitrium
   desc: reagent-desc-nitrium
   physicalDesc: reagent-physical-desc-gaseous
@@ -314,7 +314,7 @@
         amount: 2.5
       - !type:GenericStatusEffect
         conditions:
-        - !type:OrganType # LuaM
+        - !type:OrganType # SCM
           type: Hydrakin
           shouldHave: false
         - !type:ReagentThreshold
@@ -341,7 +341,7 @@
 
 - type: reagent
   id: Pluoxium
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-pluoxium
   desc: reagent-desc-pluoxium
   physicalDesc: reagent-physical-desc-gaseous
@@ -380,25 +380,25 @@
         conditions:
         - !type:OrganType
           type: Plant
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
       - !type:Oxygenate
         factor: 8
         conditions:
         - !type:OrganType
           type: Cybernetic
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
       # Convert Pluoxium into CO2.
       - !type:ModifyLungGas
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
         conditions:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
         ratios:
           CarbonDioxide: 1.0
           Pluoxium: -1.0
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
       - !type:ModifyLungGas
         conditions:
         - !type:OrganType
@@ -407,5 +407,5 @@
         ratios:
           CarbonDioxide: 0.5
           Pluoxium: -0.5
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
  

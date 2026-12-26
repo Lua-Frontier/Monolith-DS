@@ -27,7 +27,7 @@
   - MechEquipmentKineticAccelerator # Goobstation
   technologyPrerequisites:
   - BasicParts
-  position: 4, 13 # LuaM: -1, 1 > 4, 13
+  position: 4, 13 # SCM: -1, 1 > 4, 13
 
 - type: technology
   id: SpaceScanning
@@ -41,8 +41,8 @@
   - HandHeldMassScanner
   - BorgModuleGPS
   technologyPrerequisites:
-  - SalvageEquipment # LuaM: BasicParts > SalvageEquipment
-  position: 3, 12 # LuaM: -2, 0 > 3, 12
+  - SalvageEquipment # SCM: BasicParts > SalvageEquipment
+  position: 3, 12 # SCM: -2, 0 > 3, 12
 
 # - type: technology
 #   id: AdvancedPowercells
@@ -77,7 +77,7 @@
   - NFBlueprintRped
   technologyPrerequisites:
   - AdvancedParts
-  position: 1, 11 # LuaM: -1, 8 > 1, 11
+  position: 1, 11 # SCM: -1, 8 > 1, 11
 # Mono edit end
 
 - type: technology
@@ -98,7 +98,7 @@
   - LatheUpgradeKitCryo
   # End DeltaV Additions
   # Begin Mono Additions
-  # - IndustrialPressEconomyElectronicsMachineCircuitboard # Commented by LuaM: industry machines are only for MMC
+  # - IndustrialPressEconomyElectronicsMachineCircuitboard # Commented by SCM: industry machines are only for MMC
   # - IndustrialPressEconomyPlatesMachineCircuitboard
   # End Mono Additions
   # Begin Goobstation Additions
@@ -111,7 +111,7 @@
   - SheetifierMachineCircuitboard
   technologyPrerequisites:
   - MechanicalCompression
-  position: 2, 10 # LuaM: -1, 7 > 2, 10
+  position: 2, 10 # SCM: -1, 7 > 2, 10
 
 # Mono edit
 - type: technology
@@ -140,7 +140,7 @@
   technologyPrerequisites:
   - AdvancedParts
   - SpaceScanning
-  position: 7, 12 # LuaM: -2, 8 > 7, 12
+  position: 7, 12 # SCM: -2, 8 > 7, 12
 
 - type: technology
   id: AtmosphericTech
@@ -152,10 +152,10 @@
   recipeUnlocks:
   - ThermomachineFreezerMachineCircuitBoard
   - GasRecyclerMachineCircuitboard
-  - FanElectronics # LuaM
+  - FanElectronics # SCM
   technologyPrerequisites:
-  - PowerGeneration # LuaM: BasicParts > PowerGeneration
-  position: 12, 10 # LuaM: -2, 1 > 12, 10
+  - PowerGeneration # SCM: BasicParts > PowerGeneration
+  position: 12, 10 # SCM: -2, 1 > 12, 10
 
 # Tier 2
 
@@ -178,9 +178,9 @@
   - SmallThrusterMachineCircuitboard # Frontier
   - SmallGyroscopeMachineCircuitboard # Frontier
   technologyPrerequisites:
-#  - AdvancedParts # Commented by LuaM
-  - PowerGeneration # LuaM
-  position: 6, 11 # LuaM: -5, 7 > 6, 11
+#  - AdvancedParts # Commented by SCM
+  - PowerGeneration # SCM
+  position: 6, 11 # SCM: -5, 7 > 6, 11
 
 - type: technology
   id: AdvancedAtmospherics
@@ -197,7 +197,7 @@
   #  - FireExtinguisherBluespace # DeltaV
   technologyPrerequisites:
   - AtmosphericTech
-  position: 12, 8 # LuaM: -2, 2 > 12, 8
+  position: 12, 8 # SCM: -2, 2 > 12, 8
 
 - type: technology
   id: AdvancedToolsTechnology
@@ -205,7 +205,7 @@
   entityIcon: WelderExperimental
   discipline: Industrial
   tier: 2
-  cost: 25000 # LuaM: 23500 > 25000
+  cost: 25000 # SCM: 23500 > 25000
   recipeUnlocks:
   - WelderExperimental
   - PowerDrill
@@ -214,8 +214,8 @@
   - UtilityBeltChiefEngineer
   - BorgModuleAdvancedTool
   - ExperimentalNaniteApplicator # Monolith
-    # - Fulton # Commented by LuaM
-    # - FultonBeacon # Commented by LuaM
+    # - Fulton # Commented by SCM
+    # - FultonBeacon # Commented by SCM
   - BorgModuleJetpack # Frontier
   #- NFBlueprintPowerDrill # Frontier
   #- NFBlueprintJawsOfLife # Frontier
@@ -230,8 +230,8 @@
   # Mono edit end
   technologyPrerequisites:
   - SuperParts
-  - MassExcavation # LuaM
-  position: 4, 6 # LuaM: -1, 18 > 4, 6
+  - MassExcavation # SCM
+  position: 4, 6 # SCM: -1, 18 > 4, 6
 
 - type: technology
   id: MassExcavation
@@ -239,7 +239,7 @@
   entityIcon: MiningDrillDiamond
   discipline: Industrial
   tier: 2
-  cost: 25000 # aint that good tbh. # LuaM: 15000 > 25000
+  cost: 25000 # aint that good tbh. # SCM: 15000 > 25000
   recipeUnlocks:
   - OreBagOfHolding
   - MiningDrillDiamond
@@ -251,9 +251,9 @@
   - BorgModuleAdvancedMining # Frontier
   - MechEquipmentDrillDiamond
   technologyPrerequisites:
-  - SpaceScanning # LuaM: SalvageEquipment > SpaceScanning
+  - SpaceScanning # SCM: SalvageEquipment > SpaceScanning
   - AdvancedParts
-  position: 4, 11 # LuaM: -1, 2 > 4, 11
+  position: 4, 11 # SCM: -1, 2 > 4, 11
 
 # Tier 3
 
@@ -292,7 +292,7 @@
   technologyPrerequisites:
   - PowerGeneration
   - SuperParts
-  position: 8, 11 # LuaM: -2, 7 > 8, 11
+  position: 8, 11 # SCM: -2, 7 > 8, 11
 
 - type: technology
   id: MaterialSilo
@@ -300,13 +300,13 @@
   entityIcon: MachineMaterialSilo
   discipline: Industrial
   tier: 3
-  cost: 25000 # LuaM 50000 > 25000
+  cost: 25000 # SCM 50000 > 25000
   recipeUnlocks:
   - MaterialSiloMachineCircuitboard
   technologyPrerequisites:
   - SuperParts
-  - MechanicalCompression # LuaM
-  position: 1, 9 # LuaM -1, 6 > 1, 9
+  - MechanicalCompression # SCM
+  position: 1, 9 # SCM -1, 6 > 1, 9
 
 # Mono edit - research consolidation
 # - type: technology

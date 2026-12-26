@@ -17,7 +17,7 @@ public sealed partial class WarLevelSystem : EntitySystem
         return alert.PostWar;
     }
 
-    public void SetLevel(bool level, WarLevelComponent? component = null, bool playSound = true) // LuaM: playSound
+    public void SetLevel(bool level, WarLevelComponent? component = null, bool playSound = true) // SCM: playSound
     {
         EntityUid sectorEnt = _sectorService.GetServiceEntity();
         if (!TryComp<WarLevelComponent>(sectorEnt, out component))
@@ -27,20 +27,20 @@ public sealed partial class WarLevelSystem : EntitySystem
         }
 
         component.PostWar = level;
-        component.Pending = false; // LuaM
-        component.White = false; // LuaM
+        component.Pending = false; // SCM
+        component.White = false; // SCM
         Log.Info($"Setting WarLevelComponent for entity {sectorEnt} to {component.PostWar}. Input value {level}");
             _chatSystem.DispatchGlobalAnnouncement(
                 level ? Loc.GetString("war-level-announcement-post") :  Loc.GetString("war-level-announcement-pre"),
                 sender: Loc.GetString("war-level-announcement-sender"),
-                playSound: level && playSound, // LuaM
+                playSound: level && playSound, // SCM
                 announcementSound: level ? new SoundPathSpecifier("/Audio/Misc/gamma.ogg") : new SoundPathSpecifier("/Audio/Announcements/notice2.ogg"),
                 colorOverride: level ? Color.Crimson : Color.CornflowerBlue);
 
         RaiseLocalEvent(new WarLevelChangedEvent(level)); // Frontier: pass invalid, we have no station
     }
 
-    // LuaM start: yellow war level while waiting for the other side to declare war
+    // SCM start: yellow war level while waiting for the other side to declare war
     public void SetPending(bool pending)
     {
         var sectorEnt = _sectorService.GetServiceEntity();
@@ -65,7 +65,7 @@ public sealed partial class WarLevelSystem : EntitySystem
         component.White = true;
         RaiseLocalEvent(new WarLevelChangedEvent(false));
     }
-    // LuaM end
+    // SCM end
 }
 
 public sealed class WarLevelChangedEvent : EntityEventArgs

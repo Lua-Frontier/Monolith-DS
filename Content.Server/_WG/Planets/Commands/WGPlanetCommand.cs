@@ -53,7 +53,7 @@ public sealed partial class WGPlanetCommand : LocalizedEntityCommands
         }
 
         // Everything but the read-only listing needs the feature switched on.
-        if (args[0] != SubList && !PlanetCVars.NetworksEnabled(_cfg)) // LuaM
+        if (args[0] != SubList && !PlanetCVars.NetworksEnabled(_cfg)) // SCM
         {
             shell.WriteError(Loc.GetString("cmd-wgplanet-disabled"));
             return;
@@ -156,13 +156,13 @@ public sealed partial class WGPlanetCommand : LocalizedEntityCommands
             return;
         }
 
-        // LuaM-start: a world switched off stays a decoration here too
+        // SCM-start: a world switched off stays a decoration here too
         if (!PlanetCVars.SurfaceEnabled(_cfg, surface))
         {
             shell.WriteError(Loc.GetString("cmd-wgplanet-disabled"));
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         var displayName = _proto.TryIndex(surface.Ground, out var groundProto)
             ? Loc.GetString(groundProto.MapName)
@@ -249,7 +249,7 @@ public sealed partial class WGPlanetCommand : LocalizedEntityCommands
         if (planet.Comp.Network is not { } net
             || !EntityManager.TryGetEntity(net, out var network)
             || !EntityManager.TryGetComponent<WGPlanetNetworkComponent>(network, out var comp)
-            || comp.GenerationState != WGPlanetGenerationState.Ready) // LuaM
+            || comp.GenerationState != WGPlanetGenerationState.Ready) // SCM
         {
             shell.WriteError(Loc.GetString("cmd-wgplanet-not-built", ("planet", name)));
             return;

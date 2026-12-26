@@ -21,23 +21,23 @@ public sealed partial class LobbyCharacterPreviewPanel : Control
 
     private EntityUid? _previewDummy;
 
-    // LuaM-start
+    // SCM-start
     private float _lastBalanceWidth = -1f;
     private string? _lastBalanceText;
-    // LuaM-end
+    // SCM-end
 
     public LobbyCharacterPreviewPanel()
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
-// LuaM-start
+// SCM-start
         var parent = BalanceRow.Parent!;
         var index = BalanceRow.GetPositionInParent();
-        var strip = new Content.Client._LuaM.UserInterface.Hud.HudCallout { Status = Content.Client._LuaM.UserInterface.Hud.HudStatus.Nominal };
+        var strip = new Content.Client._SCM.UserInterface.Hud.HudCallout { Status = Content.Client._SCM.UserInterface.Hud.HudStatus.Nominal };
         strip.SetContent(BalanceRow);
         parent.AddChild(strip);
         strip.SetPositionInParent(index);
-// LuaM-end
+// SCM-end
     }
 
     public void SetLoaded(bool value)
@@ -55,7 +55,7 @@ public sealed partial class LobbyCharacterPreviewPanel : Control
     public void SetBankBalanceText(string value)
     {
         BankBalance.Text = value;
-        _lastBalanceText = null; // LuaM
+        _lastBalanceText = null; // SCM
     }
     // End Frontier
 
@@ -92,15 +92,15 @@ public sealed partial class LobbyCharacterPreviewPanel : Control
         var spriteView = new SpriteView
         {
             OverrideDirection = Direction.South,
-            Scale = new Vector2(5f, 5f), // LuaM
-            MaxSize = new Vector2(160, 160), // LuaM
+            Scale = new Vector2(5f, 5f), // SCM
+            MaxSize = new Vector2(160, 160), // SCM
             Stretch = SpriteView.StretchMode.Fill,
         };
         spriteView.SetEntity(uid);
         ViewBox.AddChild(spriteView);
     }
 
-    // LuaM-start
+    // SCM-start
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
@@ -119,5 +119,5 @@ public sealed partial class LobbyCharacterPreviewPanel : Control
                 break;
         }
     }
-    // LuaM-end
+    // SCM-end
 }

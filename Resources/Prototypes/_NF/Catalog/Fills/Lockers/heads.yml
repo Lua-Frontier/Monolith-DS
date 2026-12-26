@@ -50,7 +50,7 @@
       - id: WeaponOverseerMace # Mono
       - id: PhoneInstrumentHigh # Mono
       - id: WeaponCaseShortBombCollar # Mono
-      - id: ShipVoucherRosa # LuaM
+      - id: ShipVoucherRosa # SCM
 
 - type: entity
   id: LockerNfsdSheriffFilled
@@ -64,7 +64,7 @@
       - id: CommsComputerCircuitboard # Frontier
       - id: MedalCaseNfsd # Frontier
       - id: Demag # Frontier
-#      - id: RubberStampSheriff # Commented by LuaM
+#      - id: RubberStampSheriff # Commented by SCM
       - id: WeaponRevolverMateba #WeaponPistolMk58Nonlethal - Mono
       - id: SpeedLoader357_magnumFMJ # Mono
       - id: RadioHandheldNF # Mono
@@ -84,7 +84,7 @@
     - id: WeaponCaseHeavyCdet
 #    - id: WeaponPistolMk58
     - id: WeaponCaseHeavyAsmgt # Mono
-    - id: WeaponCaseMla79Rosenkavalier #LuaM Edited
+    - id: WeaponCaseMla79Rosenkavalier #SCM Edited
       amount: 1
     # - id: Magazine45_ACPPistolFMJ
     #   amount: 2

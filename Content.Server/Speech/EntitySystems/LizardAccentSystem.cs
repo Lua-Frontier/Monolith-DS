@@ -1,7 +1,7 @@
 ﻿using System.Text.RegularExpressions;
 using Content.Server.Speech.Components;
-using Robust.Shared.Random; // LuaM
-using Content.Shared.Speech; // LuaM
+using Robust.Shared.Random; // SCM
+using Content.Shared.Speech; // SCM
 
 namespace Content.Server.Speech.EntitySystems;
 
@@ -12,7 +12,7 @@ public sealed partial class LizardAccentSystem : EntitySystem
     private static readonly Regex RegexInternalX = new(@"(\w)x");
     private static readonly Regex RegexLowerEndX = new(@"\bx([\-|r|R]|\b)");
     private static readonly Regex RegexUpperEndX = new(@"\bX([\-|r|R]|\b)");
-    // LuaM-start
+    // SCM-start
     private static readonly Regex RegexRuLowerS = new("с+");
     private static readonly Regex RegexRuUpperS = new("С+");
     private static readonly Regex RegexRuLowerZ = new("з+");
@@ -27,9 +27,9 @@ public sealed partial class LizardAccentSystem : EntitySystem
     private static readonly string[] RuUpperShh = ["ШШ", "ШШШ"];
     private static readonly string[] RuLowerShch = ["щщ", "щщщ"];
     private static readonly string[] RuUpperShch = ["ЩЩ", "ЩЩЩ"];
-    // LuaM-end
+    // SCM-end
 
-    [Dependency] private IRobustRandom _random = default!; // LuaM
+    [Dependency] private IRobustRandom _random = default!; // SCM
 
     public override void Initialize()
     {
@@ -52,7 +52,7 @@ public sealed partial class LizardAccentSystem : EntitySystem
         // eckS
         message = RegexUpperEndX.Replace(message, "ECKS$1");
 
-// LuaM-start:
+// SCM-start:
         message = RegexRuLowerS.Replace(message, _random.Pick(RuLowerHiss));
         message = RegexRuUpperS.Replace(message, _random.Pick(RuUpperHiss));
         message = RegexRuLowerZ.Replace(message, _random.Pick(RuLowerHiss));
@@ -61,7 +61,7 @@ public sealed partial class LizardAccentSystem : EntitySystem
         message = RegexRuUpperSh.Replace(message, _random.Pick(RuUpperShh));
         message = RegexRuLowerCh.Replace(message, _random.Pick(RuLowerShch));
         message = RegexRuUpperCh.Replace(message, _random.Pick(RuUpperShch));
-// LuaM-end.
+// SCM-end.
 
         args.Message = message;
     }

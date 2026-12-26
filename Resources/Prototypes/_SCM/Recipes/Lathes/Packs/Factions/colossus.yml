@@ -1,0 +1,37 @@
+- type: latheRecipePack
+  id: ColossusResearch
+  recipes:
+  - ShipVoucherCaelestinusT0Recipe
+  - ShipVoucherCaelestinusT1Recipe
+  - WeaponRifleACRRecipe
+  - Magazine635x40mmCaselessBigRecipe
+  - Magazine635x40mmCaselessBigPlasmarecipe
+  # - WeaponSniperHunter101 # SCM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+  - WeaponRifleFPDMR
+  - WeaponPistolCCTCGalactica
+  - ClothingHeadHardsuitM92
+  - ClothingHeadHardsuitM92x
+  - ClothingOuterHardsuitM93
+  - ClothingShoesBootsMagColossusRecipe
+  - ClothingShoesBootsMagAdvColossusRecipe
+  - JetpackColossusRecipe
+  - JetpackVoidColossusRecipe
+  - ClothingMaskGasColossusRecipe
+  - JawsOfLifeColossusRecipe
+  - PowerDrillColossusRecipe
+  - WelderExperimentalColossusRecipe
+  - ClothingShoesBootsSpeedColossusRecipe # the speed boots tech disk
+  - ArmorPlateStorageT3Recipe
+  - ArmorPlateBlunt_Slash
+  - ArmorPlatePierce
+  - ArmorPlateHeat
+  - ArmorPlateSpeed
+  - WeaponSmartLmg
+  - ClothingBackpackERTSecurityRecipe
+  - WeaponEnergyRevolverRecipe
+  - WeaponShotgunEnforcerRubberRecipe
+  - DeployableBarrier
+  - HoloprojectorSecurity
+  - PortableFlasher
+  - MagazineAsmgtUniversal9x19mmRubber
+  - ASMGTUniversallyHostile

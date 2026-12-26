@@ -9,7 +9,7 @@ public sealed partial class CEZLevelThrowingSystem : EntitySystem
     [Dependency] private CESharedZLevelsSystem _zLevels = default!;
 
     // WOLFGATE(Planets) START: launch speed whose apex stays under one level (v² = 2gh, h = 0.8).
-    private float MaxArcVelocity => MathF.Sqrt(2f * _zLevels.ZGravityForce * 0.8f); // LuaM
+    private float MaxArcVelocity => MathF.Sqrt(2f * _zLevels.ZGravityForce * 0.8f); // SCM
     // WOLFGATE END
 
     public override void Initialize()
@@ -44,7 +44,7 @@ public sealed partial class CEZLevelThrowingSystem : EntitySystem
         if (distToGround > CESharedZLevelsSystem.AirborneHeightThreshold)
             return;
         // WOLFGATE END
-        var v0 = MathF.Max(0f, 0.5f * _zLevels.ZGravityForce * flyTime - distToGround / flyTime); // LuaM
+        var v0 = MathF.Max(0f, 0.5f * _zLevels.ZGravityForce * flyTime - distToGround / flyTime); // SCM
         v0 = MathF.Min(v0, MaxArcVelocity); // WOLFGATE(Planets): a long throw peaked above a level and landed on the one over it
         _zLevels.SetZVelocity((ent.Owner, ent.Comp), v0);
     }

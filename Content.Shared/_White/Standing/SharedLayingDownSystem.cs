@@ -21,7 +21,7 @@ public abstract partial class SharedLayingDownSystem : EntitySystem
     public override void Initialize()
     {
         CommandBinds.Builder
-            .Bind(ContentKeyFunctions.ToggleStanding, InputCmdHandler.FromDelegate(ToggleStanding, handle: false, outsidePrediction: false)) // LuaM: predicted input instead of a network event
+            .Bind(ContentKeyFunctions.ToggleStanding, InputCmdHandler.FromDelegate(ToggleStanding, handle: false, outsidePrediction: false)) // SCM: predicted input instead of a network event
             .Register<SharedLayingDownSystem>();
 
         SubscribeLocalEvent<StandingStateComponent, StandingUpDoAfterEvent>(OnStandingUpDoAfter);
@@ -38,7 +38,7 @@ public abstract partial class SharedLayingDownSystem : EntitySystem
         CommandBinds.Unregister<SharedLayingDownSystem>();
     }
 
-    // LuaM: runs on the client as a predicted input and on the server, so lying down no longer snaps the camera back
+    // SCM: runs on the client as a predicted input and on the server, so lying down no longer snaps the camera back
     private void ToggleStanding(ICommonSession? session)
     {
         if (session?.AttachedEntity is not { } uid ||
@@ -75,13 +75,13 @@ public abstract partial class SharedLayingDownSystem : EntitySystem
         if (args.Handled || args.Cancelled || HasComp<KnockedDownComponent>(uid) ||
             _mobState.IsIncapacitated(uid) || !_standing.Stand(uid))
         {
-            // LuaM-start
+            // SCM-start
             if (component.CurrentState == StandingState.GettingUp)
             {
                 component.CurrentState = StandingState.Lying;
                 Dirty(uid, component);
             }
-            // LuaM-end
+            // SCM-end
         }
     }
 
@@ -115,12 +115,12 @@ public abstract partial class SharedLayingDownSystem : EntitySystem
         _standing.Stand(uid, standingState);
     }
 
-    // LuaM-start
+    // SCM-start
     public virtual bool ShouldAutoGetUp(EntityUid uid, LayingDownComponent layingDown)
     {
         return layingDown.AutoGetUp;
     }
-    // LuaM-end
+    // SCM-end
 
     public bool TryStandUp(EntityUid uid, LayingDownComponent? layingDown = null, StandingStateComponent? standingState = null)
     {
@@ -145,7 +145,7 @@ public abstract partial class SharedLayingDownSystem : EntitySystem
             return false;
 
         standingState.CurrentState = StandingState.GettingUp;
-        Dirty(uid, standingState); // LuaM
+        Dirty(uid, standingState); // SCM
         return true;
     }
 

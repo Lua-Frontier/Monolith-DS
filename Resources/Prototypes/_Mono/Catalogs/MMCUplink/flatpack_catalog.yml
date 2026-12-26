@@ -312,7 +312,7 @@
       - MMCUplink
 
 - type: listing
-  id: MMCAutosurgeonMantisBladesMieyoFlatpack # LuaM: right and left merged
+  id: MMCAutosurgeonMantisBladesMieyoFlatpack # SCM: right and left merged
   productEntity: AutosurgeonMantisBladesMieyoFlatpack
   cost:
     MMCIndustrialCredit: 400

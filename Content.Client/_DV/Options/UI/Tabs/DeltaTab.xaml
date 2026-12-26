@@ -4,7 +4,7 @@
                   xmlns:xNamespace="http://schemas.microsoft.com/winfx/2006/xaml"
                   xmlns:s="clr-namespace:Content.Client.Stylesheets">
     <BoxContainer Orientation="Vertical">
-        <ScrollContainer VerticalExpand="True" HScrollEnabled="False"> <!-- LuaM -->
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False"> <!-- SCM -->
             <BoxContainer Orientation="Vertical" Margin="8 8 8 8">
                 <Label Text="{Loc 'ui-options-general-forknotice'}"
                        FontColorOverride="{xNamespace:Static s:StyleNano.ConcerningOrangeFore}"
@@ -13,9 +13,9 @@
                        FontColorOverride="{xNamespace:Static s:StyleNano.NanoGold}"
                        StyleClasses="LabelKeyText"/>
                 <CheckBox Name="DisableFiltersCheckBox" Text="{Loc 'ui-options-no-filters'}" />
-                <!-- LuaM -->
+                <!-- SCM -->
                 <CheckBox Name="RpPanelCheckBox" Text="{Loc 'ui-options-rp-panel'}" ToolTip="{Loc 'ui-options-rp-panel-tooltip'}" />
-                <CheckBox Name="ChatPanelCheckBox" Text="{Loc 'ui-options-chat-panel'}" ToolTip="{Loc 'ui-options-chat-panel-tooltip'}" /> <!-- LuaM -->
+                <CheckBox Name="ChatPanelCheckBox" Text="{Loc 'ui-options-chat-panel'}" ToolTip="{Loc 'ui-options-chat-panel-tooltip'}" /> <!-- SCM -->
             </BoxContainer>
         </ScrollContainer>
         <controls:StripeBack HasBottomEdge="False" HasMargins="False">

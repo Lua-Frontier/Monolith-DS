@@ -2,7 +2,7 @@
   id: UsspMediumGuns
   name: research-technology-ussp-guns-medium
   entityIcon: WeaponRifleAK502
-  discipline: Ussp # LuaM: UsspWeapons > Ussp
+  discipline: Ussp # SCM: UsspWeapons > Ussp
   tier: 2
   cost: 35000
   recipeUnlocks:
@@ -10,38 +10,38 @@
   - WeaponRevolverMatebaUSSP
   technologyPrerequisites:
   - UniversalMaterialResearchT1
-  position: 7, 7 # LuaM 12, 2 > 7, 7
+  position: 7, 7 # SCM 12, 2 > 7, 7
 
 - type: technology
   id: UsspAk410
   name: research-technology-ussp-guns-ak410
   entityIcon: WeaponRifleAK410
-  discipline: Ussp # LuaM: UsspWeapons > Ussp
+  discipline: Ussp # SCM: UsspWeapons > Ussp
   tier: 2
   cost: 25000
   recipeUnlocks:
   - WeaponRifleAK410USSP
   - AmmoBox762x39mmSubsonic
-  # LuaM-start: big boxes of the ammo variants
+  # SCM-start: big boxes of the ammo variants
   - AmmoBox762x39mmBigSubsonic
-  # LuaM-end
+  # SCM-end
   technologyPrerequisites:
   - UsspMediumGuns
-  position: 8, 6 # LuaM: 12, 8 > 8, 6
+  position: 8, 6 # SCM: 12, 8 > 8, 6
 
 - type: technology
   id: UsspAdvancedGuns
   name: research-technology-ussp-guns-advanced
   entityIcon: WeaponDP29
-  discipline: Ussp # LuaM: UsspWeapons > Ussp
+  discipline: Ussp # SCM: UsspWeapons > Ussp
   tier: 3
   cost: 80000
   recipeUnlocks:
   - WeaponDP29USSP
   - MagazineDP29
   - WeaponShotgunBigLeadyUSSP
-  - WeaponLMGHammerUSSP # LuaM
-  - Magazine762x39mmBox # LuaM
+  - WeaponLMGHammerUSSP # SCM
+  - Magazine762x39mmBox # SCM
   technologyPrerequisites:
   - UsspAk410
-  position: 9, 6 # LuaM: 12, 13 > 9, 6
+  position: 9, 6 # SCM: 12, 13 > 9, 6

@@ -109,13 +109,13 @@ public sealed partial class GunSystem : SharedGunSystem
             ? _transform.WithEntityId(fromCoordinates, gridUid)
             : _transform.ToCoordinates(fromMap);
 
-        // LuaM-start
+        // SCM-start
         if (!fromEnt.EntityId.Valid)
         {
             Log.Warning($"Tried to fire gun {ToPrettyString(gunUid)} at entity coordinates with an invalid EntityUid.");
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         // get gun's fromEnt-relative velocity
         var gunVelocity = Vector2.Zero;
@@ -162,7 +162,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
                         SetCartridgeSpent(ent.Value, cartridge, true);
 
-                        if (cartridge.DeleteOnSpawn && !KeepsSpentInGun(ent.Value)) // LuaM: bolt-action keeps it until cycled
+                        if (cartridge.DeleteOnSpawn && !KeepsSpentInGun(ent.Value)) // SCM: bolt-action keeps it until cycled
                             Del(ent.Value);
                     }
                     else
@@ -232,22 +232,22 @@ public sealed partial class GunSystem : SharedGunSystem
                 ShootOrThrow(ammoEnt, mapDirection, gunVelocity, gun, gunUid, user, offset, fromCoordinates);
                 shotProjectiles.Add(ammoEnt);
             }
-            // LuaM-start
+            // SCM-start
             if (IsVehicleMounted(gunUid, out var vehicle))
             {
                 MuzzleFlash(gunUid, muzzle, mapDirection.ToAngle());
                 Audio.PlayPvs(sound ?? gun.SoundGunshotModified, vehicle);
                 return;
             }
-            // LuaM-end
+            // SCM-end
 
             MuzzleFlash(gunUid, muzzle, mapDirection.ToAngle(), user);
-            // LuaM-start: glove shots originate on the server, so the wearer needs the sound too.
-            if (user is { } wearer && HasComp<Content.Shared._LuaM.Clothing.ModsuitModules.ModsuitModuleComponent>(gunUid))
+            // SCM-start: glove shots originate on the server, so the wearer needs the sound too.
+            if (user is { } wearer && HasComp<Content.Shared._SCM.Clothing.ModsuitModules.ModsuitModuleComponent>(gunUid))
                 Audio.PlayPvs(sound ?? gun.SoundGunshotModified, wearer);
             else
                 Audio.PlayPredicted(sound ?? gun.SoundGunshotModified, gunUid, user);
-            // LuaM-end
+            // SCM-end
         }
     }
 

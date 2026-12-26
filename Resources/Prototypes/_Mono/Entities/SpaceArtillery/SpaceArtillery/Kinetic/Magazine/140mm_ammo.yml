@@ -54,7 +54,7 @@
   - type: SpentAmmoVisuals
   - type: StaticPrice
     price: 1
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 100
@@ -121,7 +121,7 @@
   - type: SpentAmmoVisuals
   - type: StaticPrice
     price: 1
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 100

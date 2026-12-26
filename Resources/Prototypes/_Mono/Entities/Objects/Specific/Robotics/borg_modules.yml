@@ -425,7 +425,7 @@
 - type: entity
   id: XenoborgModuleChameleonProjector
   parent: [ BorgModuleXenoborgStealth, BaseProviderBorgModule, BaseFactionGearOtherFactionT3 ]
-  categories: [ HideSpawnMenu ] # LuaM
+  categories: [ HideSpawnMenu ] # SCM
   name: chameleon projector xenoborg module
   components:
   - type: Sprite

@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Performance; // LuaM
+using Content.Shared._SCM.Performance; // SCM
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.Components;
 using Content.Server.Fluids.EntitySystems;
@@ -42,7 +42,7 @@ public sealed partial class AtmosphereSystem : SharedAtmosphereSystem
     [Dependency] private DamageableSystem _damage = default!;
 
     private const float ExposedUpdateDelay = 1f;
-    private float _exposedTimer = ExposedUpdateDelay - TickSpread.ExposureDelay; // LuaM
+    private float _exposedTimer = ExposedUpdateDelay - TickSpread.ExposureDelay; // SCM
 
     private EntityQuery<GridAtmosphereComponent> _atmosQuery;
     private EntityQuery<MapAtmosphereComponent> _mapAtmosQuery;

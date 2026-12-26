@@ -12,9 +12,9 @@ namespace Content.Shared.Damage.Prototypes
     /// </remarks>
     [Prototype(2)]
     [Serializable, NetSerializable]
-    #pragma warning disable RA0037, RA0038 // LuaM
+    #pragma warning disable RA0037, RA0038 // SCM
     public sealed partial class DamageGroupPrototype : IPrototype
-    #pragma warning restore RA0037, RA0038 // LuaM
+    #pragma warning restore RA0037, RA0038 // SCM
     {
         [IdDataField] public string ID { get; private set; } = default!;
 

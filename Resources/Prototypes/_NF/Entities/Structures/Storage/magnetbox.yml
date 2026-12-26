@@ -138,7 +138,7 @@
       - RodMetal1
       - Sheet
       - CableCoil
-      - ConstructionLoot # LuaM
+      - ConstructionLoot # SCM
       components:
       - ConstructionMaterials
       - ResearchDisk # Mono

@@ -1,0 +1,94 @@
+# SCM - AGPLv3. See AGPLv3.txt.
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMLore
+  name: guide-architecture-lua-m-lore # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Lore/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Lore/Lore.xml > /ServerInfo/_SCM/Guidebook/Lore/Index.xml
+  bookRoot: true # SCM: guidebook architecture v2.1
+  priority: 60 # SCM: guidebook architecture v2.1
+  children: # SCM: scenario-based guidebook navigation
+  - Timeline
+  - SCMLoreSector
+  - MonoStarSystem
+  - SCMLoreMonolith
+  - SCMLoreColoss
+  - SCMLoreTSF
+  - SCMLoreAN
+  - SCMLoreUSSP
+  - SCMLoreViper
+  - SCMLoreJupiter
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMLoreSector
+  name: guide-entry-scmloresector
+  text: /ServerInfo/_SCM/Guidebook/Lore/Sector.xml
+  priority: 10 # SCM: 0 > 10 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMLoreMonolith
+  name: guide-entry-scmloremonolith
+  text: /ServerInfo/_SCM/Guidebook/Lore/Monolith.xml
+  priority: 40 # SCM: 0 > 40 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMLoreTSF
+  name: guide-entry-scmloretsf
+  text: "/ServerInfo/_SCM/Guidebook/Lore/TSF/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Lore/TSF.xml > /ServerInfo/_SCM/Guidebook/Lore/TSF/Index.xml
+  priority: 50 # SCM: 0 > 50 (section order)
+  children: # SCM: purpose-based guidebook navigation
+  - TSFMC_Brigade
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMLoreAN
+  name: guide-entry-scmlorean
+  text: /ServerInfo/_SCM/Guidebook/Lore/AN.xml
+  priority: 60 # SCM: 0 > 60 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMLoreColoss
+  name: guide-entry-scmlorecoloss
+  text: /ServerInfo/_SCM/Guidebook/Lore/Coloss.xml
+  priority: 70 # SCM: 0 > 70 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMLoreMMC
+  name: guide-architecture-lua-m-lore-m-m-c # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Lore/MMC.xml
+  priority: 80 # SCM: 0 > 80 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMLoreUSSP
+  name: guide-entry-scmloreussp
+  text: "/ServerInfo/_SCM/Guidebook/Lore/USSP/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Lore/USSP.xml > /ServerInfo/_SCM/Guidebook/Lore/USSP/Index.xml
+  priority: 90 # SCM: 0 > 90 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMLoreViper
+  name: guide-entry-scmloreviper
+  text: /ServerInfo/_SCM/Guidebook/Lore/Viper.xml
+  priority: 100 # SCM: 0 > 100 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: SCMLoreJupiter
+  name: guide-entry-scmlorejupiter
+  text: /ServerInfo/_SCM/Guidebook/Lore/Jupiter.xml
+  priority: 110
+# SCM-end

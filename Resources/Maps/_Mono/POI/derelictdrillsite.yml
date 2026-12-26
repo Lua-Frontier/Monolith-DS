@@ -15413,7 +15413,7 @@ entities:
     - type: Physics
       canCollide: False
       bodyType: Static
-- proto: LuaMVehicleHumveeTransport
+- proto: SCMVehicleHumveeTransport
   entities:
   - uid: 6417
     components:

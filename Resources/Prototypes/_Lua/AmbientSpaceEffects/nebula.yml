@@ -13,16 +13,16 @@
   lowerParallax: 0.85
   upperParallax: 1.15
   flowSpeed: 0.20
-  # LuaM-start: background per cloud color, same order as AmbientSpacePalette.Colors
+  # SCM-start: background per cloud color, same order as AmbientSpacePalette.Colors
   parallaxes:
-  - LuaMZoneNebulaBlue
-  - LuaMZoneNebulaTeal
-  - LuaMZoneNebulaGreen
-  - LuaMZoneNebulaGold
-  - LuaMZoneNebulaRed
-  - LuaMZoneNebulaViolet
-  - LuaMZoneNebulaOrange
-  # LuaM-end
+  - SCMZoneNebulaBlue
+  - SCMZoneNebulaTeal
+  - SCMZoneNebulaGreen
+  - SCMZoneNebulaGold
+  - SCMZoneNebulaRed
+  - SCMZoneNebulaViolet
+  - SCMZoneNebulaOrange
+  # SCM-end
 
 # Size, color and weather are rolled by AmbientSpaceFieldPlacerController, see the worldgen config.
 - type: entity
@@ -41,7 +41,7 @@
     radius: 900
     density: 0.5
     color: "#FFFFFFFF"
-  - type: NebulaDebris # LuaM
+  - type: NebulaDebris # SCM
     chance: 0.15
     minCount: 1
     maxCount: 2

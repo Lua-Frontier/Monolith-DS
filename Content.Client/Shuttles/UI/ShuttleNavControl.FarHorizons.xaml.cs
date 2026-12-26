@@ -1,10 +1,10 @@
 using System.Numerics;
-using Content.Client._LuaM.StarSystem; // LuaM
+using Content.Client._SCM.StarSystem; // SCM
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Content.Shared.Shuttles.Components;
 using Robust.Client.Graphics;
-using Robust.Shared.Prototypes; // LuaM
+using Robust.Shared.Prototypes; // SCM
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 
@@ -12,7 +12,7 @@ namespace Content.Client.Shuttles.UI;
 
 public partial class ShuttleNavControl
 {
-    // LuaM-start
+    // SCM-start
     private StarScopeSprite? _starScopeSprite;
 
     protected override void ExitedTree()
@@ -21,7 +21,7 @@ public partial class ShuttleNavControl
         _starScopeSprite = null;
         base.ExitedTree();
     }
-    // LuaM-end
+    // SCM-end
 
     private readonly List<BlipData> _beaconBlips = new();
 
@@ -34,11 +34,11 @@ public partial class ShuttleNavControl
         var worldToView = worldToShuttle * shuttleToView;
         var viewScale = MathF.Sqrt((worldToView.M11 * worldToView.M11) + (worldToView.M12 * worldToView.M12));
 
-        var centre = StarScopeSprite.DisplayCentre(EntManager, mapUid, starSystem.StarSystem.Star.Position); // LuaM
+        var centre = StarScopeSprite.DisplayCentre(EntManager, mapUid, starSystem.StarSystem.Star.Position); // SCM
         var starPos = Vector2.Transform(centre, worldToView);
-        var starRadius = Star.NAV_PIXEL_SIZE * starSystem.StarSystem.Star.VisualRadius * viewScale; // LuaM
+        var starRadius = Star.NAV_PIXEL_SIZE * starSystem.StarSystem.Star.VisualRadius * viewScale; // SCM
 
-        // LuaM-start: the stellar body stays below planets, grids and contacts.
+        // SCM-start: the stellar body stays below planets, grids and contacts.
         // Match the bright Proteus band to Vela's visible disk on the mass scanner only.
         // Accounts for the shared 1.65x scale and the faint outer dust beyond the band.
         if (starSystem.StarSystem.Star.Shader == "ProteusStar" && starSystem.StarSystem.AsteroidBelt != null)
@@ -49,7 +49,7 @@ public partial class ShuttleNavControl
         _starScopeSprite ??= new StarScopeSprite(IoCManager.Resolve<IPrototypeManager>());
         _starScopeSprite.Draw(handle, starSystem.StarSystem, starPos, starRadius,
             MathF.Atan2(worldToView.M12, worldToView.M11), new UIBox2(Vector2.Zero, PixelSize));
-        // LuaM-end
+        // SCM-end
 
         // WOLFGATE(PlanetScan): worlds draw as their own planet sprite, at a size that reads as a world.
         if (WgDrawScopePlanets(handle, starSystem.StarSystem, worldToView, mapUid)) return;
@@ -65,8 +65,8 @@ public partial class ShuttleNavControl
     // code stolen from IFF beacon rendering code for grids
     private void DrawIFFBeacons(DrawingHandleScreen handle, Matrix3x2 worldToView, MapCoordinates mapPos, EntityUid? mapUid)
     {
-//        if (!ShowIFF || mapUid == null) // Commented by LuaM: IFF off hides only the labels
-        if (mapUid == null) // LuaM
+//        if (!ShowIFF || mapUid == null) // Commented by SCM: IFF off hides only the labels
+        if (mapUid == null) // SCM
             return;
 
         _beaconBlips.Clear();
@@ -88,17 +88,17 @@ public partial class ShuttleNavControl
 
             var color = _shuttles.GetIFFColor(uid, self: false, iff);
             var worldPos = _transform.GetWorldPosition(uid);
-            // LuaM-start: project the star label with the sprite, retaining the actual beacon coordinates.
+            // SCM-start: project the star label with the sprite, retaining the actual beacon coordinates.
             var isStar = EntManager.GetComponent<MetaDataComponent>(uid).EntityPrototype?.ID == Star.STAR_ENTITY;
             var displayPos = isStar ? StarScopeSprite.DisplayCentre(EntManager, mapUid, worldPos) : worldPos;
             var anchor = Vector2.Transform(displayPos, worldToView);
             var uiPosition = anchor / UIScale;
-            // LuaM-end
+            // SCM-end
 
             var uiXOffset = uiPosition.X - uiXCentre;
             var uiYOffset = uiPosition.Y - uiYCentre;
             var uiDistance = (int)Math.Sqrt(Math.Pow(uiXOffset, 2) + Math.Pow(uiYOffset, 2));
-            if (uiDistance == 0) // LuaM: div by zero fix
+            if (uiDistance == 0) // SCM: div by zero fix
                 uiDistance = 1;
             var uiX = uiXCentre * uiXOffset / uiDistance;
             var uiY = uiYCentre * uiYOffset / uiDistance;
@@ -115,7 +115,7 @@ public partial class ShuttleNavControl
             // WOLFGATE(PlanetScan): a world on the scope has its sprite and hover scan instead of a blip and label.
             if (!isOutsideRadarCircle && WgIsScopePlanet(uid, uiPosition)) continue;
 
-// LuaM-start: beacons are scope contacts, the label goes through the shared layout
+// SCM-start: beacons are scope contacts, the label goes through the shared layout
             var distance = Vector2.Distance(worldPos, mapPos.Position);
             var beaconName = label.Split('\n')[0];
             var beacon = AddScopeContact(anchor, distance, beaconName, color, color, ScopeKind.Station,
@@ -129,8 +129,8 @@ public partial class ShuttleNavControl
             WgBeginTag(uiPosition * UIScale, (uiPosition + tagOffset) * UIScale);
             WgDrawPlanetSignalTag(handle, uid, uiPosition, tagOffset, beaconName); // WOLFGATE(PlanetSignals): what a world holds, over its name.
         }
-// LuaM-end
-// LuaM-commented-start
+// SCM-end
+// SCM-commented-start
 //          NfAddBlipToList(_beaconBlips, isOutsideRadarCircle, uiPosition, uiXCentre, uiYCentre, color);
 //
 //          var distance = Vector2.Distance(worldPos, mapPos.Position);
@@ -141,7 +141,7 @@ public partial class ShuttleNavControl
 //
 //          var labelOffset = new Vector2(blipSize, -handle.GetDimensions(Font, mainLabel, 0.9f).Y * 0.5f);
 //          handle.DrawString(Font, (uiPosition + labelOffset) * UIScale, mainLabel, UIScale * 0.9f, color);
-//          WgBeginTag(uiPosition * UIScale, (uiPosition + labelOffset) * UIScale); // LuaM: без раскладки тегов RadarLabels
+//          WgBeginTag(uiPosition * UIScale, (uiPosition + labelOffset) * UIScale); // SCM: без раскладки тегов RadarLabels
 //          WgDrawPlanetSignalTag(handle, uid, uiPosition, labelOffset, mainLabel); // WOLFGATE(PlanetSignals): what a world holds, over its name.
 //
 //          if (!ShowIFFDetailed)
@@ -160,6 +160,6 @@ public partial class ShuttleNavControl
 //      }
 //
 //      NfDrawBlips(handle, _beaconBlips);
-// LuaM-commented-end
+// SCM-commented-end
     }
 }

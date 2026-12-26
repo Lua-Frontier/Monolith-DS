@@ -47784,7 +47784,7 @@ entities:
       rot: 1.5707963267948966 rad
       pos: 13.5,-4.5
       parent: 1
-- proto: LuaMComputerPalletConsoleStationMarket
+- proto: SCMComputerPalletConsoleStationMarket
   entities:
   - uid: 4779
     components:
@@ -47796,7 +47796,7 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: LuaMComputerTabletopPalletConsoleStationMarket
+- proto: SCMComputerTabletopPalletConsoleStationMarket
   entities:
   - uid: 4814
     components:

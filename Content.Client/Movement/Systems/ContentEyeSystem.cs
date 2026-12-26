@@ -10,7 +10,7 @@ public sealed partial class ContentEyeSystem : SharedContentEyeSystem
 {
     [Dependency] private IPlayerManager _player = default!;
 
-    // LuaM-start
+    // SCM-start
     public override void Initialize()
     {
         base.Initialize();
@@ -19,7 +19,7 @@ public sealed partial class ContentEyeSystem : SharedContentEyeSystem
         UpdatesAfter.Add(typeof(Robust.Client.Physics.PhysicsSystem));
         UpdatesBefore.Add(typeof(EyeSystem));
     }
-    // LuaM-end
+    // SCM-end
 
     public void RequestZoom(EntityUid uid, Vector2 zoom, bool ignoreLimit, bool scalePvs, ContentEyeComponent? content = null)
     {

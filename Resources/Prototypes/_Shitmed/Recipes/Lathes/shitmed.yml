@@ -4,7 +4,7 @@
 - type: latheRecipe
   id: ShitmedOmnimedTool
   result: OmnimedTool
-  completetime: 8 # LuaM: 2 > 8
+  completetime: 8 # SCM: 2 > 8
   materials:
     Steel: 1200
     Glass: 300
@@ -12,7 +12,7 @@
     Silver: 300
     Plasma: 300 
 
-# LuaM port original Shitmed content
+# SCM port original Shitmed content
 - type: latheRecipe
   parent: BaseSurgicalRecipe
   id: AdvancedBoneGel

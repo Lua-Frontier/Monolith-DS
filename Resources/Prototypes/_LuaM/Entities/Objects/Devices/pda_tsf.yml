@@ -1,9 +1,0 @@
-- type: entity
-  abstract: true
-  parent: BaseSecurityPDA
-  id: BaseTSFPDA
-  components:
-  - type: Sprite
-    sprite: _LuaM/Objects/Devices/pda_tsf.rsi
-  - type: Icon
-    sprite: _LuaM/Objects/Devices/pda_tsf.rsi

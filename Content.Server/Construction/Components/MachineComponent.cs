@@ -11,7 +11,7 @@ public sealed partial class MachineComponent : Component
     [DataField]
     public EntProtoId<MachineBoardComponent>? Board { get; private set; }
 
-    [DataField] public bool Sealed; // LuaM: consume the board and parts permanently on assembly.
+    [DataField] public bool Sealed; // SCM: consume the board and parts permanently on assembly.
 
     [ViewVariables]
     public Container BoardContainer = default!;

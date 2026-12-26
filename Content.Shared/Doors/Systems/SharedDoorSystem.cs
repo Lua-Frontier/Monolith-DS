@@ -155,7 +155,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
         if (TryComp<DoorBoltComponent>(uid, out var doorBolt)
             && IsBolted(uid, doorBolt))
         {
-            TrySetBoltDown((uid, doorBolt), false, args.UserUid, true); // LuaM
+            TrySetBoltDown((uid, doorBolt), false, args.UserUid, true); // SCM
         }
         SetState(uid, DoorState.Closing, door);
 
@@ -395,7 +395,7 @@ public abstract partial class SharedDoorSystem : EntitySystem
             Audio.PlayPvs(door.OpenSound, uid, AudioParams.Default.WithVolume(-5));
 
         if (lastState == DoorState.Emagging && TryComp<DoorBoltComponent>(uid, out var doorBoltComponent))
-            TrySetBoltDown((uid, doorBoltComponent), !doorBoltComponent.BoltsDown, user, true); // LuaM
+            TrySetBoltDown((uid, doorBoltComponent), !doorBoltComponent.BoltsDown, user, true); // SCM
     }
 
     /// <summary>

@@ -641,7 +641,7 @@
     tags:
     - Meat
     - BountyDumplings # Mono
-  - type: StaticPrice #LuaM
+  - type: StaticPrice #SCM
     price: 50
     vendPrice: 200
 
@@ -964,7 +964,7 @@
   - type: Tag
     tags:
     - ClothMade
-    - BountyCottonGrilledCheeseSandwich # LuaM
+    - BountyCottonGrilledCheeseSandwich # SCM
   - type: SolutionContainerManager
     solutions:
       food:

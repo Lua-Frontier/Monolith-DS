@@ -41,7 +41,7 @@
     noRot: true
   - type: Physics
     bodyType: Static
-  # LuaM-start
+  # SCM-start
   - type: Fixtures
     fixtures:
       fix1:
@@ -55,7 +55,7 @@
         - MidImpassable
         - LowImpassable
         - BulletImpassable
-  # LuaM-end
+  # SCM-end
   - type: Anchorable
   - type: Pullable
   - type: Storage

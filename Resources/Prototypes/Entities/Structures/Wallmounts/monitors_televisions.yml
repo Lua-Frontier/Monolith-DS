@@ -4,7 +4,7 @@
   name: wooden television
   description: Finally, some decent reception around here...
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     noRot: true
@@ -38,7 +38,7 @@
   name: telescreen frame
   description: Finally, some decent reception around here...
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Construction
     graph: WallmountTelescreen
@@ -126,7 +126,7 @@
   name: television frame
   description: Finally, some decent reception around here...
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Fixtures
     fixtures:

@@ -126,7 +126,7 @@ public sealed class DrawLineOverlay : Overlay
             DrawNumAt(_originTile + new Vector2i(0, i), val);
             DrawNumAt(_originTile + new Vector2i(0, -i), val);
         }
-// Commented by LuaM
+// Commented by SCM
     /*
         void DrawLabelTiles(int tiles, string text)
         {

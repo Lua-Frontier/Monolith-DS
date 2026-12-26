@@ -20,7 +20,7 @@ public sealed partial class FTLMapComponent : Component
     /// What parallax to use for the background, immediately gets deffered to ParallaxComponent.
     /// </summary>
     [DataField]
-    public string Parallax = "LuaMZoneNebulaViolet"; // Mono // LuaM: FTL > zone parallax
+    public string Parallax = "SCMZoneNebulaViolet"; // Mono // SCM: FTL > zone parallax
 
     /// <summary>
     /// Mono - What ambient MapLight color to use?

@@ -39,8 +39,8 @@ using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Robust.Shared.GameObjects;
 using Content.Shared._Crescent.SpaceBiomes;
-using Content.Server._LuaM.Salvage; // LuaM
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Server._SCM.Salvage; // SCM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.Salvage;
 
@@ -258,7 +258,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
         if (config != SalvageMissionType.Mining) // Frontier: why?
         {
             var maxDungeonOffset = minDungeonOffset + 12;
-            var dungeonOffsetDistance = minDungeonOffset + (maxDungeonOffset - minDungeonOffset) * SeededRandom.NextFloat(random); // LuaM
+            var dungeonOffsetDistance = minDungeonOffset + (maxDungeonOffset - minDungeonOffset) * SeededRandom.NextFloat(random); // SCM
             dungeonOffset = new Vector2(0f, dungeonOffsetDistance);
             dungeonOffset = dungeonRotation.RotateVec(dungeonOffset);
             var dungeonMod = _prototypeManager.Index<SalvageDungeonModPrototype>(mission.Dungeon);
@@ -347,7 +347,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
                 throw new NotImplementedException();
         }
 
-        _entManager.System<ExpeditionHudSystem>().Setup(mapUid); // LuaM: expedition HUD
+        _entManager.System<ExpeditionHudSystem>().Setup(mapUid); // SCM: expedition HUD
 
         // Handle loot
         // We'll always add this loot if possible
@@ -441,7 +441,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
             var structureRoom = availableRooms[random.Next(availableRooms.Count)];
             validSpawns.Clear();
             validSpawns.AddRange(structureRoom.Tiles);
-            SeededRandom.Shuffle(random, validSpawns); // LuaM
+            SeededRandom.Shuffle(random, validSpawns); // SCM
 
             while (validSpawns.Count > 0)
             {
@@ -478,12 +478,12 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
 
         var faction = _prototypeManager.Index<SalvageFactionPrototype>(mission.Faction);
         var prototype = faction.Configs["Megafauna"];
-        // LuaM-start: megafauna is always an NPC, no ghost role for it
+        // SCM-start: megafauna is always an NPC, no ghost role for it
         var uid = _entManager.CreateEntityUninitialized(prototype, position);
         _entManager.RemoveComponent<GhostTakeoverAvailableComponent>(uid);
         _entManager.RemoveComponent<GhostRoleComponent>(uid);
         _entManager.InitializeAndStartEntity(uid);
-        // LuaM-end
+        // SCM-end
         var eliminationComp = _entManager.EnsureComponent<SalvageEliminationExpeditionComponent>(gridUid);
         eliminationComp.Megafauna.Add(uid);
 
@@ -500,7 +500,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
 
         for (var i = 0; i < groupSpawns; i++)
         {
-            var roll = SeededRandom.NextFloat(random) * groupSum; // LuaM
+            var roll = SeededRandom.NextFloat(random) * groupSum; // SCM
             var value = 0f;
 
             foreach (var group in faction.MobGroups)
@@ -517,7 +517,7 @@ public sealed class SpawnSalvageMissionJob : Job<bool>
                 var spawnRoom = dungeon.Rooms[spawnRoomIndex];
                 validSpawns.Clear();
                 validSpawns.AddRange(spawnRoom.Tiles);
-                SeededRandom.Shuffle(random, validSpawns); // LuaM
+                SeededRandom.Shuffle(random, validSpawns); // SCM
 
                 foreach (var entry in EntitySpawnCollection.GetSpawns(mobGroup.Entries, random))
                 {

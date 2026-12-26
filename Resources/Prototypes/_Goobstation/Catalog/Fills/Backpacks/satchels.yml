@@ -1,7 +1,7 @@
 - type: entity
   parent: ClothingBackpackSatchelLeather
   id: ClothingBackpackSatchelLeatherFilledNavyOfficer
-  suffix: Filled, Winter Solstice # LuaM
+  suffix: Filled, Winter Solstice # SCM
   components:
   - type: StorageFill
     contents:
@@ -12,7 +12,7 @@
 - type: entity
   parent: ClothingBackpackSatchelLeather
   id: ClothingBackpackSatchelLeatherFilledSpecOps
-  suffix: Filled, Winter Solstice, Nuclear Authentication Kit # LuaM
+  suffix: Filled, Winter Solstice, Nuclear Authentication Kit # SCM
   components:
   - type: StorageFill
     contents:

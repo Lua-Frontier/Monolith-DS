@@ -9,7 +9,7 @@ using Content.Shared.Paper;
 using JetBrains.Annotations;
 using Robust.Shared.Containers;
 using Robust.Shared.Utility;
-using Robust.Shared.Prototypes; // LuaM
+using Robust.Shared.Prototypes; // SCM
 
 namespace Content.Server.Labels
 {

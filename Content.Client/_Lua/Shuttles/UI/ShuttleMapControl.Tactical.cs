@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Client._Lua.UserInterface;
-using Content.Client._LuaM.UserInterface.Hud; // LuaM
+using Content.Client._SCM.UserInterface.Hud; // SCM
 using Robust.Client.Graphics;
 using Robust.Shared.Collections;
 
@@ -14,11 +14,11 @@ public sealed partial class ShuttleMapControl
     private void DrawTacticalMapBackground(DrawingHandleScreen handle, Matrix3x2 mapTransform, Box2 viewBox)
     {
         var bounds = UIBox2.FromDimensions(Vector2.Zero, PixelSize);
-//        handle.DrawRect(bounds, Color.FromHex("#0B0F14")); // Commented by LuaM
-//        handle.DrawRect(bounds, Color.FromHex("#243041").WithAlpha(0.7f), filled: false); // Commented by LuaM
-        handle.DrawRect(bounds, MapBackgroundColor); // LuaM
-        handle.DrawRect(bounds, HudPalette.LineDim, filled: false); // LuaM
-        DrawMapStars(handle); // LuaM
+//        handle.DrawRect(bounds, Color.FromHex("#0B0F14")); // Commented by SCM
+//        handle.DrawRect(bounds, Color.FromHex("#243041").WithAlpha(0.7f), filled: false); // Commented by SCM
+        handle.DrawRect(bounds, MapBackgroundColor); // SCM
+        handle.DrawRect(bounds, HudPalette.LineDim, filled: false); // SCM
+        DrawMapStars(handle); // SCM
 
         DrawCoordinateGrid(handle, mapTransform, viewBox);
         DrawMapCompass(handle);
@@ -31,17 +31,17 @@ public sealed partial class ShuttleMapControl
 
         var minorStep = GetNiceGridStep(46f / MinimapScale);
         var majorStep = minorStep * 4f;
-// LuaM-start: console palette
+// SCM-start: console palette
         var minorColor = HudPalette.LineDim.WithAlpha(0.55f);
         var majorColor = HudPalette.LineDim;
         var axisColor = HudPalette.Border;
         var labelColor = HudPalette.TextDim.WithAlpha(0.8f);
-// LuaM-end
+// SCM-end
         var labelShadow = Color.Black.WithAlpha(0.42f);
 
         DrawGridAxis(handle, mapTransform, viewBox.Left, viewBox.Right, viewBox.Bottom, viewBox.Top, minorStep, majorStep, minorColor, majorColor, axisColor, vertical: true);
         DrawGridAxis(handle, mapTransform, viewBox.Bottom, viewBox.Top, viewBox.Left, viewBox.Right, minorStep, majorStep, minorColor, majorColor, axisColor, vertical: false);
-        _mapLines.Draw(handle); // LuaM: the whole grid in one call per color
+        _mapLines.Draw(handle); // SCM: the whole grid in one call per color
         DrawCoordinateLabels(handle, mapTransform, viewBox, majorStep, labelColor, labelShadow);
     }
 
@@ -80,12 +80,12 @@ public sealed partial class ShuttleMapControl
 
             var a = vertical ? new Vector2(value, crossStart) : new Vector2(crossStart, value);
             var b = vertical ? new Vector2(value, crossEnd) : new Vector2(crossEnd, value);
-//            LunaDraw.Line(handle, MapToScreen(a, mapTransform), MapToScreen(b, mapTransform), color); // Commented by LuaM
-// LuaM-start
+//            LunaDraw.Line(handle, MapToScreen(a, mapTransform), MapToScreen(b, mapTransform), color); // Commented by SCM
+// SCM-start
             var lines = _mapLines.Get(color);
             lines.Add(MapToScreen(a, mapTransform));
             lines.Add(MapToScreen(b, mapTransform));
-// LuaM-end
+// SCM-end
         }
     }
 
@@ -159,7 +159,7 @@ public sealed partial class ShuttleMapControl
         DrawSoftMapText(handle, label, labelPos, 0.85f, color, Color.Black.WithAlpha(0.46f));
     }
 
-    private static readonly Vector2[] MapArrowScratch = new Vector2[6]; // LuaM
+    private static readonly Vector2[] MapArrowScratch = new Vector2[6]; // SCM
 
     private static void DrawMapArrowLine(DrawingHandleScreen handle, Vector2 start, Vector2 end, Color color, float headLength)
     {
@@ -169,7 +169,7 @@ public sealed partial class ShuttleMapControl
 
         direction = Vector2.Normalize(direction);
         var side = new Vector2(-direction.Y, direction.X);
-// LuaM-start: one draw call
+// SCM-start: one draw call
         var arrow = MapArrowScratch;
         arrow[0] = start;
         arrow[1] = end;
@@ -178,7 +178,7 @@ public sealed partial class ShuttleMapControl
         arrow[4] = end;
         arrow[5] = end - direction * headLength - side * (headLength * 0.45f);
         handle.DrawPrimitives(DrawPrimitiveTopology.LineList, arrow, color);
-// LuaM-end
+// SCM-end
     }
 
     private void DrawSoftMapText(DrawingHandleScreen handle, string text, Vector2 position, float scale, Color color, Color shadow)
@@ -213,13 +213,13 @@ public sealed partial class ShuttleMapControl
         if (count < 2)
             return;
 
-// LuaM-start: one draw call
+// SCM-start: one draw call
         var outline = new Vector2[count + 1];
         for (var i = 0; i < count; i++)
             outline[i] = mapObject[i];
         outline[count] = mapObject[0];
         handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, outline, color);
-// LuaM-end
+// SCM-end
     }
 
     private static void DrawBeaconGlyph(DrawingHandleScreen handle, Vector2 position, Color color)

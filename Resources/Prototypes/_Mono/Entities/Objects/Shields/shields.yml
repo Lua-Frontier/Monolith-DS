@@ -18,7 +18,7 @@
       activeSound:
         path: /Audio/Weapons/ebladehum.ogg
     - type: ItemToggleSize
-      activatedSize: Ginormous # LuaM: Huge > Ginormous
+      activatedSize: Ginormous # SCM: Huge > Ginormous
     - type: ComponentToggler
       components:
       - type: DisarmMalus
@@ -92,11 +92,11 @@
   description:
   components:
     - type: Sprite
-      sprite: _LuaM/Objects/Weapons/Melee/shield_pdv.rsi # LuaM: shields.rsi > shield_pdv.rsi, the CV-32 colours
+      sprite: _SCM/Objects/Weapons/Melee/shield_pdv.rsi # SCM: shields.rsi > shield_pdv.rsi, the CV-32 colours
       state: heavy-icon
     - type: Item
       size: Ginormous
-      sprite: _LuaM/Objects/Weapons/Melee/shield_pdv.rsi # LuaM: shields.rsi > shield_pdv.rsi, the CV-32 colours
+      sprite: _SCM/Objects/Weapons/Melee/shield_pdv.rsi # SCM: shields.rsi > shield_pdv.rsi, the CV-32 colours
       heldPrefix: heavy
     - type: Damageable
       damageContainer: ShieldHeavy

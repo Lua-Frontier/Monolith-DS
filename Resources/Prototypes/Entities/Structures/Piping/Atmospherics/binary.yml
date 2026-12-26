@@ -426,12 +426,12 @@
           map: [ "enum.SubfloorLayers.FirstLayer" ]
     - type: AtmosPipeLayers
       spriteRsiPaths: {}
-      # LuaM-start
+      # SCM-start
       alternativePrototypes:
         Primary: GasPort
         Secondary: GasPortAlt1
         Tertiary: GasPortAlt2
-      # LuaM-end
+      # SCM-end
     - type: Appearance
     - type: PipeColorVisuals
     - type: GasPort
@@ -472,12 +472,12 @@
           map: [ "enabled", "enum.SubfloorLayers.FirstLayer" ]
     - type: AtmosPipeLayers
       spriteRsiPaths: {}
-      # LuaM-start
+      # SCM-start
       alternativePrototypes:
         Primary: GasDualPortVentPump
         Secondary: GasDualPortVentPumpAlt1
         Tertiary: GasDualPortVentPumpAlt2
-      # LuaM-end
+      # SCM-end
     - type: GenericVisualizer
       visuals:
         enum.VentPumpVisuals.State:

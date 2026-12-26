@@ -10,14 +10,14 @@
   name: fish
   description: Water-born creature from the infinite sea... Or toilet.
   components:
-  - type: Butcherable # LuaM
+  - type: Butcherable # SCM
     spawned:
     - id: FoodCuredCarp
       amount: 2
   - type: Fish
     difficulty: 0.029
   - type: StaticPrice
-    price: 750 # LuaM 250 >750
+    price: 750 # SCM 250 >750
 
 - type: entity
   id: BaseFishRare
@@ -29,7 +29,7 @@
   - type: Fish
     difficulty: 0.038
   - type: StaticPrice
-    price: 2250 # LuaM 750 > 2250
+    price: 2250 # SCM 750 > 2250
 
 - type: entity
   id: FishAlien
@@ -54,7 +54,7 @@
     state: angler
   - type: Item
     sprite: _Goobstation/Objects/Specific/Fishing/fish.rsi
-  - type: Butcherable # LuaM
+  - type: Butcherable # SCM
     spawned:
     - id: FoodMeatXeno
       amount: 2 
@@ -156,7 +156,7 @@
     state: disk
   - type: Item
     sprite: _Goobstation/Objects/Specific/Fishing/fish.rsi
-  - type: Butcherable # LuaM
+  - type: Butcherable # SCM
     spawned:
     - id: NukeDiskFake
       amount: 1
@@ -174,7 +174,7 @@
     state: gib
   - type: Item
     sprite: _Goobstation/Objects/Specific/Fishing/fish.rsi
-  - type: Butcherable # LuaM
+  - type: Butcherable # SCM
     spawned:
     - id: FoodMeatGoliath
       amount: 2
@@ -208,7 +208,7 @@
     state: nuker
   - type: Item
     sprite: _Goobstation/Objects/Specific/Fishing/fish.rsi
-  - type: Butcherable # LuaM
+  - type: Butcherable # SCM
     spawned:
     - id: ToySword
       amount: 1
@@ -226,7 +226,7 @@
     state: pufferfish
   - type: Item
     sprite: _Goobstation/Objects/Specific/Fishing/fish.rsi
-  - type: Butcherable # LuaM
+  - type: Butcherable # SCM
     spawned:
     - id: FoodMeatFish
       amount: 2
@@ -242,7 +242,7 @@
     state: silverfish
   - type: Item
     sprite: _Goobstation/Objects/Specific/Fishing/fish.rsi
-  - type: Butcherable # LuaM
+  - type: Butcherable # SCM
     spawned:
     - id: FoodCuredCarp
       amount: 2
@@ -260,7 +260,7 @@
     state: sun_tropical
   - type: Item
     sprite: _Goobstation/Objects/Specific/Fishing/fish.rsi
-  - type: Butcherable # LuaM
+  - type: Butcherable # SCM
     spawned:
     - id: FoodCuredCarp
       amount: 1
@@ -276,7 +276,7 @@
     state: toxic
   - type: Item
     sprite: _Goobstation/Objects/Specific/Fishing/fish.rsi
-  - type: Butcherable # LuaM
+  - type: Butcherable # SCM
     spawned:
     - id: FoodMeatSlime
       amount: 2
@@ -301,7 +301,7 @@
   name: ian fish
   description: Water-born ian from the sea.
   components:
-  - type: Butcherable # LuaM
+  - type: Butcherable # SCM
     spawned:
     - id: FoodCuredCarp
       amount: 1

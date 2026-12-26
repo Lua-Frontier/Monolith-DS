@@ -3,8 +3,8 @@
   parent: BaseVessel
   name: TPC Pillbox
   description: A modified Takeaway shuttle, turned from a nice little restaurant into a travelling pharmacy and bar, with everything a chemist would need to peddle their wares. The Solars were sniped, and the generator replaced with a Pinch Fusion reactor
-  locDescription: vessel-pillbox-desc # LuaM
-  price: 102000 # LuaM: 116484 > 102000, appraised at ~88459
+  locDescription: vessel-pillbox-desc # SCM
+  price: 102000 # SCM: 116484 > 102000, appraised at ~88459
   category: Medium
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/pillbox.yml #As it can be ordered in the normal shipyard.
@@ -21,7 +21,7 @@
   minPlayers: 0
   stations:
     Pillbox:
-      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      stationProto: StandardFrontierExpeditionVessel # SCM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Pillbox CIV{1}'

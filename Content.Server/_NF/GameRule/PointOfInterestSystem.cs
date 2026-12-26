@@ -12,7 +12,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Content.Server._NF.Station.Systems;
 using Robust.Shared.EntitySerialization.Systems;
-using Content.Shared._LuaM.Shuttles; // LuaM
+using Content.Shared._SCM.Shuttles; // SCM
 
 namespace Content.Server._NF.GameRule;
 
@@ -33,14 +33,14 @@ public sealed partial class PointOfInterestSystem : EntitySystem
 
     private List<Vector2> _stationCoords = new();
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Spawned coordinates of the POIs with a separation group, with their separation distance.
     /// </summary>
     private readonly Dictionary<string, List<(Vector2 Coords, float Distance)>> _separatedCoords = new();
 
     private const int SeparationPlacementRetries = 1000;
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
@@ -52,7 +52,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
     private void OnRoundRestart(RoundRestartCleanupEvent ev)
     {
         _stationCoords.Clear();
-        _separatedCoords.Clear(); // LuaM
+        _separatedCoords.Clear(); // SCM
     }
 
     private void AddStationCoordsToSet(Vector2 coords)
@@ -135,7 +135,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             if (marketsAdded >= marketCount)
                 break;
 
-            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // LuaM: proto
+            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // SCM: proto
             Log.Info($"pre-offset coords for {proto.Name}: {offset.X}, {offset.Y}");
             var coords = new Vector2(offset.X + proto.PositionX, offset.Y + proto.PositionY);
             Log.Info($"post-offset coords for {proto.Name}: {coords.X}, {coords.Y}");
@@ -173,7 +173,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             if (optionalsAdded >= optionalCount)
                 break;
 
-            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // LuaM: proto
+            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // SCM: proto
             Log.Info($"pre-offset coords for {proto.Name}: {offset.X}, {offset.Y}");
             var coords = new Vector2(offset.X + proto.PositionX, offset.Y + proto.PositionY);
             Log.Info($"post-offset coords for {proto.Name}: {coords.X}, {coords.Y}");
@@ -205,7 +205,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             if (proto.SpawnGamePreset.Length > 0 && !proto.SpawnGamePreset.Contains(currentPreset))
                 continue;
 
-            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // LuaM: proto
+            var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // SCM: proto
             Log.Info($"pre-offset coords for {proto.Name}: {offset.X}, {offset.Y}");
             var coords = new Vector2(offset.X + proto.PositionX, offset.Y + proto.PositionY);
             Log.Info($"post-offset coords for {proto.Name}: {coords.X}, {coords.Y}");
@@ -246,7 +246,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
                 var chance = _random.NextFloat(0, 1);
                 if (chance <= proto.SpawnChance)
                 {
-                    var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // LuaM: proto
+                    var offset = GetRandomPOICoord(proto.MinimumDistance, proto.MaximumDistance, proto); // SCM: proto
                     Log.Info($"pre-offset coords for {proto.Name}: {offset.X}, {offset.Y}");
                     var coords = new Vector2(offset.X + proto.PositionX, offset.Y + proto.PositionY);
                     Log.Info($"post-offset coords for {proto.Name}: {coords.X}, {coords.Y}");
@@ -265,13 +265,13 @@ public sealed partial class PointOfInterestSystem : EntitySystem
     private bool TrySpawnPoiGrid(MapId mapUid, PointOfInterestPrototype proto, Vector2 offset, out EntityUid? gridUid, string? overrideName = null)
     {
         gridUid = null;
-        var rotation = proto.RandomRotation ? _random.NextAngle() : Angle.Zero; // LuaM
-        if (!_map.TryLoadGrid(mapUid, proto.GridPath, out var loadedGrid, offset: offset, rot: rotation)) // LuaM: _random.NextAngle() > rotation
+        var rotation = proto.RandomRotation ? _random.NextAngle() : Angle.Zero; // SCM
+        if (!_map.TryLoadGrid(mapUid, proto.GridPath, out var loadedGrid, offset: offset, rot: rotation)) // SCM: _random.NextAngle() > rotation
             return false;
         gridUid = loadedGrid.Value;
         List<EntityUid> gridList = [loadedGrid.Value];
 
-        // LuaM-start
+        // SCM-start
         if (proto.SeparationGroup is { } separationGroup)
         {
             if (!_separatedCoords.TryGetValue(separationGroup, out var separated))
@@ -279,7 +279,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
 
             separated.Add((offset, proto.SeparationDistance));
         }
-        // LuaM-end
+        // SCM-end
 
         string stationName = string.IsNullOrEmpty(overrideName) ? proto.Name : overrideName;
 
@@ -291,7 +291,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         _meta.SetEntityName(loadedGrid.Value, stationName, meta);
 
         EntityManager.AddComponents(loadedGrid.Value, proto.AddComponents);
-        EnsureComp<SectorLandmarkComponent>(loadedGrid.Value); // LuaM: listed first in the FTL destinations
+        EnsureComp<SectorLandmarkComponent>(loadedGrid.Value); // SCM: listed first in the FTL destinations
 
         // Rename warp points after set up if needed
         if (proto.NameWarp)
@@ -306,12 +306,12 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         return true;
     }
 
-    private Vector2 GetRandomPOICoord(float unscaledMinRange, float unscaledMaxRange, PointOfInterestPrototype? proto = null) // LuaM: proto
+    private Vector2 GetRandomPOICoord(float unscaledMinRange, float unscaledMaxRange, PointOfInterestPrototype? proto = null) // SCM: proto
     {
         int numRetries = int.Max(_cfg.GetCVar(NFCCVars.POIPlacementRetries), 0);
         float minDistance = float.Max(_cfg.GetCVar(NFCCVars.MinPOIDistance), 0); // Constant at the end to avoid NaN weirdness
 
-        // LuaM-start
+        // SCM-start
         if (proto?.SeparationGroup is { } separationGroup)
         {
             var separated = new List<(Vector2 Coords, float Distance)>();
@@ -332,7 +332,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
             if (separated.Count > 0)
                 return GetSeparatedPOICoord(unscaledMinRange, unscaledMaxRange, proto, separated, minDistance);
         }
-        // LuaM-end
+        // SCM-end
 
         Vector2 coords = _random.NextVector2(unscaledMinRange, unscaledMaxRange);
         for (int i = 0; i < numRetries; i++)
@@ -358,7 +358,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         return coords;
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Picks a position that is never closer than the given distances to the POIs of the same separation group
     /// and to the centers of the areas closed for it.
@@ -414,5 +414,5 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         Log.Error($"Could not place {proto.ID} at least {proto.SeparationDistance} m away from the other POIs of separation group {proto.SeparationGroup} and outside of the areas closed for it");
         return _random.NextVector2(unscaledMinRange, unscaledMaxRange);
     }
-    // LuaM-end
+    // SCM-end
 }

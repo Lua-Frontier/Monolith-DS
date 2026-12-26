@@ -21,8 +21,8 @@
 - type: entity
   parent: BaseFlag
   id: NTFlag
-  name: NanoTrasen flag # LuaM
-  description: The flag still reads “Glory to NanoTrasen!” It outlasted the corporation. # LuaM
+  name: NanoTrasen flag # SCM
+  description: The flag still reads “Glory to NanoTrasen!” It outlasted the corporation. # SCM
   components:
   - type: Sprite
     state: NT_flag
@@ -31,7 +31,7 @@
   parent: BaseFlag
   id: SyndieFlag
   name: syndicate flag
-  description: Smells bloody. An old slogan reads “Death to NanoTrasen!” # LuaM
+  description: Smells bloody. An old slogan reads “Death to NanoTrasen!” # SCM
   components:
   - type: Sprite
     state: syndie_flag
@@ -45,7 +45,7 @@
   - type: Sprite
     state: lgbtq_flag
     
-# LuaM: replaced by the pirate banner (BannerPirates), see mono_migration.yml
+# SCM: replaced by the pirate banner (BannerPirates), see mono_migration.yml
 #- type: entity
 #  parent: BaseFlag
 #  id: PirateFlag

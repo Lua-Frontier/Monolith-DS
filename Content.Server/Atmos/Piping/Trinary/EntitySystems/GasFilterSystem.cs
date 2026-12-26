@@ -55,13 +55,13 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
         private void OnFilterUpdated(EntityUid uid, GasFilterComponent filter, ref AtmosDeviceUpdateEvent args)
         {
             if (!filter.Enabled
-                || !_nodeContainer.TryGetNodes(uid, filter.InletName, filter.FilterName, filter.OutletName, out PipeNode? inletNode, out PipeNode? filterNode, out PipeNode? outletNode)) // LuaM
+                || !_nodeContainer.TryGetNodes(uid, filter.InletName, filter.FilterName, filter.OutletName, out PipeNode? inletNode, out PipeNode? filterNode, out PipeNode? outletNode)) // SCM
             {
                 _ambientSoundSystem.SetAmbience(uid, false);
                 return;
             }
 
-            // LuaM-start - limit each output independently (space-wizards/space-station-14#35211)
+            // SCM-start - limit each output independently (space-wizards/space-station-14#35211)
             var outlet = outletNode.Air;
             var filtered = filterNode.Air;
             const float max = Atmospherics.MaxOutputPressure;
@@ -99,7 +99,7 @@ namespace Content.Server.Atmos.Piping.Trinary.EntitySystems
 
             transferred += _atmosphereSystem.TransferLimited(source, outlet, sample, existing, max);
             _ambientSoundSystem.SetAmbience(uid, transferred > 0f);
-            // LuaM-end
+            // SCM-end
         }
 
         private void OnFilterLeaveAtmosphere(EntityUid uid, GasFilterComponent filter, ref AtmosDeviceDisabledEvent args)

@@ -85,7 +85,7 @@ public sealed partial class WGCavernEncounterSystem : EntitySystem
 
         // After the cavern system, which links the ground to its cavern, and the slimes, which find their grottos.
         SubscribeLocalEvent<WGPlanetNetworkBuiltEvent>(OnNetworkBuilt,
-            after: new[] { typeof(WGCavernSystem) }); // LuaM: WGWildSlimeSystem не переносим
+            after: new[] { typeof(WGCavernSystem) }); // SCM: WGWildSlimeSystem не переносим
     }
 
     private void OnNetworkBuilt(ref WGPlanetNetworkBuiltEvent args)
@@ -98,7 +98,7 @@ public sealed partial class WGCavernEncounterSystem : EntitySystem
         var centre = CompOrNull<WGPlanetNetworkComponent>(args.Network)?.Centre ?? Vector2.Zero;
         foreach (var map in args.Lower)
         {
-            if (TryComp<WGCavernLayerComponent>(map, out var layer) && !layer.CityBasement) // LuaM
+            if (TryComp<WGCavernLayerComponent>(map, out var layer) && !layer.CityBasement) // SCM
                 Plan(map, table, centre, args.Surface.Radius);
         }
     }

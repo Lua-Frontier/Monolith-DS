@@ -20,7 +20,7 @@
         volume: -6
     startOnStick: true
     canToggleStartOnStick: true
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: DemolitionCharge
     totalIntensity: 400 # mono

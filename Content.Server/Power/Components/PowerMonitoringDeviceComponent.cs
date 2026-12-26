@@ -59,9 +59,9 @@ public sealed partial class PowerMonitoringDeviceComponent : Component
     /// <remarks>
     ///     Used when grouping multiple entities into a single power monitoring console entry
     /// </remarks>
-    #pragma warning disable CS0618 // LuaM
+    #pragma warning disable CS0618 // SCM
     public bool IsCollectionMaster { get { return Owner == CollectionMaster; } }
-    #pragma warning restore CS0618 // LuaM
+    #pragma warning restore CS0618 // SCM
 
     /// <summary>
     ///     A list of other entities that are to be represented by this entity

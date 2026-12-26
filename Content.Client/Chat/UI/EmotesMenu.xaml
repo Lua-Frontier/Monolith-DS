@@ -17,7 +17,7 @@
         <ui:RadialMenuTextureButtonWithSector SetSize="64 64" ToolTip="{Loc 'emote-menu-category-hands'}" TargetLayer="Hands" Visible="False">
             <TextureRect VerticalAlignment="Center" HorizontalAlignment="Center" TextureScale="2 2" Name="HandsCategoryTexture"/>
         </ui:RadialMenuTextureButtonWithSector>
-        <!-- LuaM: prepared phrases -->
+        <!-- SCM: prepared phrases -->
         <ui:RadialMenuTextureButtonWithSector SetSize="64 64" ToolTip="{Loc 'emote-menu-category-phrases'}" TargetLayer="Phrases">
             <TextureRect VerticalAlignment="Center" HorizontalAlignment="Center" TextureScale="2 2" Name="PhrasesCategoryTexture"/>
         </ui:RadialMenuTextureButtonWithSector>
@@ -32,7 +32,7 @@
     <!-- Hands -->
     <ui:RadialContainer Name="Hands"  VerticalExpand="True" HorizontalExpand="True" InitialRadius="100"/>
 
-    <!-- LuaM: prepared phrases -->
+    <!-- SCM: prepared phrases -->
     <ui:RadialContainer Name="Phrases"  VerticalExpand="True" HorizontalExpand="True" InitialRadius="100"/>
 
 </ui:RadialMenu>

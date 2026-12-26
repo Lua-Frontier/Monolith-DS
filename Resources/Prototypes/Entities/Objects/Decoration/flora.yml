@@ -38,18 +38,18 @@
   description: Yep, it's a tree.
   abstract: true
   components:
-  - type: Transform # LuaM
-    gridTraversal: false # LuaM: a hull flying low over a loose tree no longer picks it up
-  - type: VehicleCrushable # LuaM
-    minSpeed: 9 # LuaM
-    hullDamage: 40 # LuaM
-    speedMultiplier: 0.5 # LuaM
-    drop: LuaMCrushedLog # LuaM
-    sound: # LuaM
-      path: /Audio/Effects/tree_fell.ogg # LuaM
-      params: # LuaM
-        volume: 5 # LuaM
-        variation: 0.05 # LuaM
+  - type: Transform # SCM
+    gridTraversal: false # SCM: a hull flying low over a loose tree no longer picks it up
+  - type: VehicleCrushable # SCM
+    minSpeed: 9 # SCM
+    hullDamage: 40 # SCM
+    speedMultiplier: 0.5 # SCM
+    drop: SCMCrushedLog # SCM
+    sound: # SCM
+      path: /Audio/Effects/tree_fell.ogg # SCM
+      params: # SCM
+        volume: 5 # SCM
+        variation: 0.05 # SCM
   - type: SpriteFade
   - type: Clickable
   - type: Sprite
@@ -161,15 +161,15 @@
   parent: BaseRock
   id: FloraRockSolid
   components:
-  - type: VehicleCrushable # LuaM
-    minSpeed: 9 # LuaM
-    hullDamage: 60 # LuaM
-    speedMultiplier: 0.5 # LuaM
-    sound: # LuaM
-      path: /Audio/Effects/break_stone.ogg # LuaM
-      params: # LuaM
-        volume: 5 # LuaM
-        variation: 0.05 # LuaM
+  - type: VehicleCrushable # SCM
+    minSpeed: 9 # SCM
+    hullDamage: 60 # SCM
+    speedMultiplier: 0.5 # SCM
+    sound: # SCM
+      path: /Audio/Effects/break_stone.ogg # SCM
+      params: # SCM
+        volume: 5 # SCM
+        variation: 0.05 # SCM
   - type: Sprite
     layers:
     - state: rocksolid01

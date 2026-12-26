@@ -20,24 +20,24 @@ public abstract partial class SharedShuttleSystem
             return IFFComponent.SelfColor;
         }
 
-        // LuaM-start: один источник цвета: компания грида, иначе IFF, сведённый к палитре кита
+        // SCM-start: один источник цвета: компания грида, иначе IFF, сведённый к палитре кита
         if (TryComp<CompanyComponent>(gridUid, out var company)
             && company.CompanyName != CompanyPrototype.NoCompany
             && IoCManager.Resolve<IPrototypeManager>().TryIndex(company.CompanyName, out var companyProto))
         {
             return companyProto.Color;
         }
-        // LuaM-end
+        // SCM-end
 
         if (!Resolve(gridUid, ref component, false))
         {
             return IFFComponent.IFFColor;
         }
 
-        return Content.Shared._LuaM.Shuttles.FactionPalette.Tone(component.Color); // LuaM: component.Color > Tone
+        return Content.Shared._SCM.Shuttles.FactionPalette.Tone(component.Color); // SCM: component.Color > Tone
     }
 
-    public string? GetIFFLabel(EntityUid gridUid, bool self = false, IFFComponent? component = null, bool ignoreHidden = false) // LuaM: ignoreHidden
+    public string? GetIFFLabel(EntityUid gridUid, bool self = false, IFFComponent? component = null, bool ignoreHidden = false) // SCM: ignoreHidden
     {
         var entName = MetaData(gridUid).EntityName;
 
@@ -46,7 +46,7 @@ public abstract partial class SharedShuttleSystem
             return entName;
         }
 
-        if (!ignoreHidden && Resolve(gridUid, ref component, false) && (component.Flags & (IFFFlags.HideLabel | IFFFlags.Hide)) != 0x0) // LuaM: ignoreHidden
+        if (!ignoreHidden && Resolve(gridUid, ref component, false) && (component.Flags & (IFFFlags.HideLabel | IFFFlags.Hide)) != 0x0) // SCM: ignoreHidden
         {
             return null;
         }

@@ -1,7 +1,7 @@
 using System.Globalization;
 using System.Linq;
 using System.Text.RegularExpressions;
-using Robust.Shared.Log; // LuaM
+using Robust.Shared.Log; // SCM
 using Robust.Shared.Utility;
 
 namespace Content.Shared.Localizations
@@ -9,11 +9,11 @@ namespace Content.Shared.Localizations
     public sealed partial class ContentLocalizationManager
     {
         [Dependency] private ILocalizationManager _loc = default!;
-        [Dependency] private ILogManager _logManager = default!; // LuaM
+        [Dependency] private ILogManager _logManager = default!; // SCM
 
         // If you want to change your codebase's language, do it here.
-        private const string Culture = "ru-RU"; // LuaM
-        private const string FallbackCulture = "en-US"; // LuaM: Culture > FallbackCulture
+        private const string Culture = "ru-RU"; // SCM
+        private const string FallbackCulture = "en-US"; // SCM: Culture > FallbackCulture
 
         /// <summary>
         /// Custom format strings used for parsing and displaying minutes:seconds timespans.
@@ -28,16 +28,16 @@ namespace Content.Shared.Localizations
 
         public void Initialize()
         {
-            _logManager.GetSawmill("loc").Level = LogLevel.Error; // LuaM
+            _logManager.GetSawmill("loc").Level = LogLevel.Error; // SCM
             var culture = new CultureInfo(Culture);
-            var fallbackCulture = new CultureInfo(FallbackCulture); // LuaM
+            var fallbackCulture = new CultureInfo(FallbackCulture); // SCM
 
             _loc.LoadCulture(culture);
-// LuaM-start:
+// SCM-start:
             _loc.LoadCulture(fallbackCulture);
             _loc.SetFallbackCulture(fallbackCulture);
             _loc.AddFunction(culture, "MANY", FormatMany);
-// LuaM-end.
+// SCM-end.
             _loc.AddFunction(culture, "PRESSURE", FormatPressure);
             _loc.AddFunction(culture, "POWERWATTS", FormatPowerWatts);
             _loc.AddFunction(culture, "POWERJOULES", FormatPowerJoules);
@@ -60,7 +60,7 @@ namespace Content.Shared.Localizations
 
             _loc.AddFunction(cultureEn, "MAKEPLURAL", FormatMakePlural);
             _loc.AddFunction(cultureEn, "MANY", FormatMany);
-// LuaM-start:
+// SCM-start:
             _loc.AddFunction(cultureEn, "PRESSURE", FormatPressure);
             _loc.AddFunction(cultureEn, "POWERWATTS", FormatPowerWatts);
             _loc.AddFunction(cultureEn, "POWERJOULES", FormatPowerJoules);
@@ -72,7 +72,7 @@ namespace Content.Shared.Localizations
             _loc.AddFunction(cultureEn, "NATURALPERCENT", FormatNaturalPercent);
             _loc.AddFunction(cultureEn, "PLAYTIME", FormatPlaytime);
             _loc.AddFunction(cultureEn, "GASQUANTITY", FormatGasQuantity);
-// LuaM-end.
+// SCM-end.
         }
 
         private ILocValue FormatMany(LocArgs args)
@@ -140,8 +140,8 @@ namespace Content.Shared.Localizations
             {
                 <= 0 => string.Empty,
                 1 => list[0],
-                2 => $"{list[0]} {Loc.GetString("comp-hands-examine-and")} {list[1]}", // LuaM: and > {Loc.GetString("comp-hands-examine-and")}
-                _ => $"{string.Join(", ", list.GetRange(0, list.Count - 1))}, {Loc.GetString("comp-hands-examine-and")} {list[^1]}"  // LuaM: and > {Loc.GetString("comp-hands-examine-and")}
+                2 => $"{list[0]} {Loc.GetString("comp-hands-examine-and")} {list[1]}", // SCM: and > {Loc.GetString("comp-hands-examine-and")}
+                _ => $"{string.Join(", ", list.GetRange(0, list.Count - 1))}, {Loc.GetString("comp-hands-examine-and")} {list[^1]}"  // SCM: and > {Loc.GetString("comp-hands-examine-and")}
             };
         }
 

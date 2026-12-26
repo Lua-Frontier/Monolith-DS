@@ -6,7 +6,7 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -108,7 +108,7 @@ public sealed partial class DungeonJob
             }
 
             // Iterate every pack
-            SeededRandom.Shuffle(random, availablePacks); // LuaM
+            SeededRandom.Shuffle(random, availablePacks); // SCM
             Matrix3x2 packTransform = default!;
             var found = false;
             DungeonRoomPackPrototype pack = default!;

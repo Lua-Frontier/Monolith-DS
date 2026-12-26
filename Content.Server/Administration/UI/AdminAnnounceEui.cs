@@ -1,5 +1,5 @@
-using Content.Shared._LuaM.Announcements; // LuaM
-using Content.Server._LuaM.Announcements; // LuaM
+using Content.Shared._SCM.Announcements; // SCM
+using Content.Server._SCM.Announcements; // SCM
 using Content.Server.Administration.Managers;
 using Content.Server.Chat;
 using Content.Server.Chat.Managers;
@@ -8,7 +8,7 @@ using Content.Server.EUI;
 using Content.Shared.Administration;
 using Content.Shared.Chat; // Corvax-TTS
 using Content.Shared.Eui;
-using Content.Shared.Humanoid; // LuaM
+using Content.Shared.Humanoid; // SCM
 using Robust.Shared.Audio; // Frontier
 using Robust.Shared.GameObjects; // Corvax-TTS
 using Robust.Shared.Player; // Corvax-TTS
@@ -21,7 +21,7 @@ namespace Content.Server.Administration.UI
         [Dependency] private IChatManager _chatManager = default!;
         [Dependency] private IEntityManager _entityManager = default!; // Corvax-TTS
         private readonly ChatSystem _chatSystem;
-        private string _errorMessage = string.Empty; // LuaM
+        private string _errorMessage = string.Empty; // SCM
 
         public AdminAnnounceEui()
         {
@@ -36,7 +36,7 @@ namespace Content.Server.Administration.UI
 
         public override EuiStateBase GetNewState()
         {
-            return new AdminAnnounceEuiState { ErrorMessage = _errorMessage }; // LuaM
+            return new AdminAnnounceEuiState { ErrorMessage = _errorMessage }; // SCM
         }
 
         public override void HandleMessage(EuiMessageBase msg)
@@ -52,7 +52,7 @@ namespace Content.Server.Administration.UI
                         break;
                     }
 
-                    // LuaM-start: validate all presentation metadata on the server. The client
+                    // SCM-start: validate all presentation metadata on the server. The client
                     // sends only an entity reference, never an arbitrary appearance snapshot.
                     _errorMessage = string.Empty;
                     if (!Enum.IsDefined(doAnnounce.ScreenStyle) || !Enum.IsDefined(doAnnounce.AnnounceType) ||
@@ -90,14 +90,14 @@ namespace Content.Server.Administration.UI
                     var portraitName = string.IsNullOrWhiteSpace(doAnnounce.PortraitName) ? null : doAnnounce.PortraitName.Trim();
                     var title = string.IsNullOrWhiteSpace(doAnnounce.Announcer)
                         ? Loc.GetString("chat-manager-sender-announcement") : doAnnounce.Announcer.Trim();
-                    // LuaM-end
+                    // SCM-end
 
                     switch (doAnnounce.AnnounceType)
                     {
                         case AdminAnnounceType.Server:
                             _chatManager.DispatchServerAnnouncement(doAnnounce.Announcement);
                             break;
-                        // LuaM: faction chat, HUD, sound and TTS all share the console's audience.
+                        // SCM: faction chat, HUD, sound and TTS all share the console's audience.
                         case AdminAnnounceType.Overwatch:
                             recipients = _entityManager.System<AdminOverwatchAnnouncementSystem>().Send(doAnnounce.Announcement,
                                 doAnnounce.ScreenStyle, doAnnounce.Announcer, speaker, portraitName, doAnnounce.PlaySound);
@@ -105,12 +105,12 @@ namespace Content.Server.Administration.UI
                         // TODO: Per-station announcement support
                         case AdminAnnounceType.Station:
                             _chatSystem.DispatchGlobalAnnouncement(doAnnounce.Announcement, title, playSound: doAnnounce.PlaySound,
-                                colorOverride: Color.Gold, style: doAnnounce.ScreenStyle, speaker: speaker, portraitName: portraitName); // LuaM
+                                colorOverride: Color.Gold, style: doAnnounce.ScreenStyle, speaker: speaker, portraitName: portraitName); // SCM
                             break;
                         case AdminAnnounceType.Antag: // Frontier
                             _chatSystem.DispatchGlobalAnnouncement(doAnnounce.Announcement, title, doAnnounce.PlaySound,
                                 new SoundPathSpecifier("/Audio/Announcements/war.ogg"), colorOverride: Color.Red,
-                                style: doAnnounce.ScreenStyle, speaker: speaker, portraitName: portraitName, includeDefaultSound: true); // LuaM
+                                style: doAnnounce.ScreenStyle, speaker: speaker, portraitName: portraitName, includeDefaultSound: true); // SCM
                             break;
                     }
 

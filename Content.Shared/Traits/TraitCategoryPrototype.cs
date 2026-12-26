@@ -27,7 +27,7 @@ public sealed partial class TraitCategoryPrototype : IPrototype
     public int? MaxTraitPoints;
 
     /// <summary>
-    ///     LuaM: whether the bonus trait points of the species count towards this category.
+    ///     SCM: whether the bonus trait points of the species count towards this category.
     /// </summary>
     [DataField]
     public bool SpeciesBonusPoints;

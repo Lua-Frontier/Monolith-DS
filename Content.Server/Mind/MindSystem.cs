@@ -63,7 +63,7 @@ public sealed partial class MindSystem : SharedMindSystem
         {
             TransferTo(mindId, visiting, mind: mind);
             if (TryComp(visiting, out GhostComponent? ghostComp))
-                _ghosts.SetCanReturnToBody(visiting, false, ghostComp); // LuaM
+                _ghosts.SetCanReturnToBody(visiting, false, ghostComp); // SCM
             return;
         }
 
@@ -218,7 +218,7 @@ public sealed partial class MindSystem : SharedMindSystem
             entity = Spawn(GameTicker.ObserverPrototypeName, position);
             component = EnsureComp<MindContainerComponent>(entity.Value);
             var ghostComponent = Comp<GhostComponent>(entity.Value);
-            _ghosts.SetCanReturnToBody(entity.Value, false, ghostComponent); // LuaM
+            _ghosts.SetCanReturnToBody(entity.Value, false, ghostComponent); // SCM
         }
 
         var oldEntity = mind.OwnedEntity;

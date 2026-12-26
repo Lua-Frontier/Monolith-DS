@@ -40,8 +40,8 @@ public sealed class SpeciesBUiTest
         {
             var bUiSys = server.System<SharedUserInterfaceSystem>();
 
-            EntProtoId baseSpecies = "BaseMobSpeciesTest"; // LuaM
-            Assert.That(proto.TryIndex(baseSpecies, out var baseEnt), Is.True); // LuaM
+            EntProtoId baseSpecies = "BaseMobSpeciesTest"; // SCM
+            Assert.That(proto.TryIndex(baseSpecies, out var baseEnt), Is.True); // SCM
             Assert.That(baseEnt, Is.Not.Null);
             Assert.That(baseEnt.TryComp<UserInterfaceComponent>(out var bUiBase, factoryComp), Is.True);
             Assert.That(bUiBase, Is.Not.Null);

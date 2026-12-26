@@ -1,4 +1,4 @@
-using Content.Server._LuaM.Turrets; // LuaM
+using Content.Server._SCM.Turrets; // SCM
 using Content.Server.Engineering.Components;
 using Content.Server.Stack;
 using Content.Shared.Coordinates.Helpers;
@@ -50,15 +50,15 @@ namespace Content.Server.Engineering.EntitySystems
 
             if (component.DoAfterTime > 0)
             {
-                #pragma warning disable CS0618 // LuaM
+                #pragma warning disable CS0618 // SCM
                 var doAfterArgs = new DoAfterArgs(EntityManager, args.User, component.DoAfterTime, new AwaitedDoAfterEvent(), null)
-                #pragma warning restore CS0618 // LuaM
+                #pragma warning restore CS0618 // SCM
                 {
                     BreakOnMove = true,
                 };
-                #pragma warning disable CS0618 // LuaM
+                #pragma warning disable CS0618 // SCM
                 var result = await _doAfterSystem.WaitDoAfter(doAfterArgs);
-                #pragma warning restore CS0618 // LuaM
+                #pragma warning restore CS0618 // SCM
 
                 if (result != DoAfterStatus.Finished)
                     return;
@@ -73,11 +73,11 @@ namespace Content.Server.Engineering.EntitySystems
                 return;
             }
 
-            // LuaM-start
+            // SCM-start
             var spawned = Spawn(component.Prototype, args.ClickLocation.SnapToGrid(grid));
             var spawnedEv = new SpawnedAfterInteractEvent(args.User);
             RaiseLocalEvent(spawned, ref spawnedEv);
-            // LuaM-end
+            // SCM-end
 
             if (component.RemoveOnInteract && stackComp == null)
                 QueueDel(uid); // Frontier: TryQueueDel<QueueDel

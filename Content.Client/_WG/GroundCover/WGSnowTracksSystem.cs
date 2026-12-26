@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Shared._WG.GroundCover;
-using Content.Shared._LuaM.Vehicles.Components; // LuaM
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Robust.Client.Graphics;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -99,7 +99,7 @@ public sealed partial class WGSnowTracksSystem : EntitySystem
     }
 
     /// <summary>Lays a pair of marks for every vehicle that moved a step on snow cover since it last did.</summary>
-    // -- LuaM: колеи рисуются за нашей техникой (VehicleEngineComponent), у Wolfgate — WGVehicleEngineComponent
+    // -- SCM: колеи рисуются за нашей техникой (VehicleEngineComponent), у Wolfgate — WGVehicleEngineComponent
     private void Drive()
     {
         var query = EntityQueryEnumerator<VehicleEngineComponent, TransformComponent>();

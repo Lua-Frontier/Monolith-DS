@@ -71,7 +71,7 @@ public sealed partial class WGPlanetNetworkSystem
             _prebuilt.RemoveAt(i);
 
             if (TerminatingOrDeleted(entry.Network) || !TryComp<WGPlanetNetworkComponent>(entry.Network, out var comp)
-                || comp.GenerationState == WGPlanetGenerationState.Failed) // LuaM: deletion is queued until the end of the tick.
+                || comp.GenerationState == WGPlanetGenerationState.Failed) // SCM: deletion is queued until the end of the tick.
                 return false;
 
             if (entry.DisplayName != displayName)

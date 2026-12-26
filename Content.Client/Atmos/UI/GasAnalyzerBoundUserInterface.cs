@@ -38,6 +38,6 @@ namespace Content.Client.Atmos.UI
             Close();
         }
 
-        // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
+        // SCM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
     }
 }

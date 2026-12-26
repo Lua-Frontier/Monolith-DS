@@ -1,0 +1,75 @@
+# Standard has no outside threat, so some of its events run twice as often:
+# the TSF vaults, the syndicate weapon cache, the unidentified shuttles (syndicate and pre-fracture) and the monolith fragments.
+# Each of them gets a second stream: an extra scheduler with the same timings that runs copies of these events.
+# The copies are separate events, so they don't share the repeat delay with the originals and can run alongside them.
+# The normal schedulers stay as they are, so the rest of the events keep their usual rate.
+
+- type: entity
+  id: SCMStandardBluespaceExtraEventScheduler
+  parent: BluespaceEventScheduler
+  components:
+  - type: BasicStationEventScheduler
+    scheduledGameRules: !type:NestedSelector
+      tableId: SCMStandardBluespaceExtraEventsTable
+    minimumTimeUntilFirstEvent: 2400 # 40 minutes, same as BluespaceEventScheduler
+    minMaxEventTiming:
+      min: 1800 # 30 minutes between events
+      max: 3000 # 50 minutes between events
+
+- type: entityTable
+  id: SCMStandardBluespaceExtraEventsTable
+  table: !type:AllSelector
+    children:
+    - id: SCMBluespaceCacheErrorExtra
+    - id: SCMBluespaceVaultErrorExtra
+    - id: SCMBluespaceVaultSmallErrorExtra
+    - id: SCMBluespaceSyndicateFTLInterceptionExtra
+    - id: SCMBluespacePreFractureFTLInterceptionExtra
+
+- type: entity
+  id: SCMBluespaceCacheErrorExtra
+  parent: BluespaceCacheError
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: SCMBluespaceVaultErrorExtra
+  parent: BluespaceVaultError
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: SCMBluespaceVaultSmallErrorExtra
+  parent: BluespaceVaultSmallError
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: SCMBluespaceSyndicateFTLInterceptionExtra
+  parent: BluespaceSyndicateFTLInterception
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: SCMBluespacePreFractureFTLInterceptionExtra
+  parent: BluespacePreFractureFTLInterception
+  categories: [ HideSpawnMenu ]
+
+- type: entity
+  id: SCMStandardMonolithicExtraEventsScheduler
+  parent: MonoMonolithicEventsScheduler
+  components:
+  - type: BasicStationEventScheduler
+    scheduledGameRules: !type:NestedSelector
+      tableId: SCMStandardMonolithicExtraEventsTable
+    minimumTimeUntilFirstEvent: 900 # 15 minutes, 5 later than MonoMonolithicEventsScheduler so two fragments don't appear at once
+    minMaxEventTiming:
+      min: 420 # 7 minutes between events
+      max: 1200 # 20 minutes between events
+
+- type: entityTable
+  id: SCMStandardMonolithicExtraEventsTable
+  table: !type:AllSelector
+    children:
+    - id: SCMMonolithFragmentSmallAppearanceExtra
+
+- type: entity
+  id: SCMMonolithFragmentSmallAppearanceExtra
+  parent: MonolithFragmentSmallAppearance
+  categories: [ HideSpawnMenu ]

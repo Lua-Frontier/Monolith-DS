@@ -4,7 +4,7 @@
   isVisibleLanguage: true
   speech:
     color: "#c9a7ebdd"
-  # LuaM-start
+  # SCM-start
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1
@@ -40,4 +40,4 @@
     - eir
     - ion
     - sae
-  # LuaM-end
+  # SCM-end

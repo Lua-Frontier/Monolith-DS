@@ -1,0 +1,10 @@
+guide-entry-scm-stations = Станции и события сектора
+guide-entry-scm-colossus-central = Колосс Централл
+guide-entry-scm-medical = Медицинский Центр
+guide-entry-scm-camelot = Камелот
+guide-entry-scm-halicon = Халикон
+guide-entry-scm-arcturus = Арктурус
+guide-entry-scm-trade-mall = Торговый Центр
+guide-entry-scm-bravo = Прослушка «Браво»
+guide-entry-scm-monolith-wreck = Крупный обломок Монолита
+guide-entry-scm-game-modes = Режимы и события смены

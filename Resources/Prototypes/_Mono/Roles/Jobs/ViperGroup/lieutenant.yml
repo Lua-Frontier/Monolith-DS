@@ -3,22 +3,22 @@
   name: job-name-vg-lieutenant
   description: job-description-vg-lieutenant
   playTimeTracker: JobVGLieutenant
-  whitelisted: false # LuaM: true > false
-  requirements: # LuaM
-  - !type:TraitsRequirement # LuaM: heretics can't take this job
+  whitelisted: false # SCM: true > false
+  requirements: # SCM
+  - !type:TraitsRequirement # SCM: heretics can't take this job
     inverted: true
     traits:
     - Heretic
-  - !type:RoleTimeRequirement # LuaM: 10 hours as a VG infanteer
+  - !type:RoleTimeRequirement # SCM: 10 hours as a VG infanteer
     role: JobVGInfanteer
     time: 36000 # 10 hours
   - !type:SpeciesRequirement
     species:
     - Human
     - Dwarf
-    - IPC # LuaM
-    - Demon # LuaM: Arcana
-    - Oni # LuaM
+    - IPC # SCM
+    - Demon # SCM: Arcana
+    - Oni # SCM
   startingGear: ViperRadioGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true
@@ -51,4 +51,4 @@
   accessGroups:
   - GeneralAccess
   - ViperHigh
-  - USSPHigh # LuaM: VG and USSP share their access
+  - USSPHigh # SCM: VG and USSP share their access

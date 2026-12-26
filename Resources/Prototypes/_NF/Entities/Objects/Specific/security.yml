@@ -81,10 +81,10 @@
   - type: Tag
     tags:
     - SecurityUplink
-  - type: CompanyAccessReader # LuaM add
+  - type: CompanyAccessReader # SCM add
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
 
 - type: entity
   parent: BaseSecurityUplinkRadio
@@ -102,7 +102,7 @@
   components:
   - type: Store
     balance:
-      FederationMilitaryCredit: 70 # LuaM: 75 > 35 > 70
+      FederationMilitaryCredit: 70 # SCM: 75 > 35 > 70
   - type: Tag
     tags:
       - SecurityUplink
@@ -115,7 +115,7 @@
   components:
   - type: Store
     balance:
-      FederationMilitaryCredit: 60 # LuaM: 75 > 30 > 60
+      FederationMilitaryCredit: 60 # SCM: 75 > 30 > 60
 
 - type: entity
   parent: BaseSecurityUplinkRadio
@@ -124,7 +124,7 @@
   components:
   - type: Store
     balance:
-      FederationMilitaryCredit: 50 # LuaM: 75 > 25 > 50
+      FederationMilitaryCredit: 50 # SCM: 75 > 25 > 50
 
 #Mono
 
@@ -135,7 +135,7 @@
   components:
   - type: Store
     balance:
-      FederationMilitaryCredit: 50 # LuaM: 75 > 25 > 50
+      FederationMilitaryCredit: 50 # SCM: 75 > 25 > 50
 
 #Mono End
 

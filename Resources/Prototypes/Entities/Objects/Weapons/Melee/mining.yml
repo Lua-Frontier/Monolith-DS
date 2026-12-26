@@ -4,11 +4,11 @@
   id: Pickaxe
   description: Notched to perfection, for jamming it into rocks.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMining
-  # LuaM-end
+  # SCM-end
   - type: Tag
     tags:
     - Pickaxe
@@ -51,11 +51,11 @@
   id: MiningDrill
   description: Powerful tool used to quickly drill through rocks.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMining
-  # LuaM-end
+  # SCM-end
   - type: Item
     storedRotation: -90
   - type: Tag
@@ -77,10 +77,10 @@
         Brute: 6
       types:
         Structural: 15
-  - type: PhysicalComposition # LuaM recyclable
+  - type: PhysicalComposition # SCM recyclable
     materialComposition:
-      Steel: 250 # LuaM 500 > 250
-      Plastic: 50 # LuaM 100 > 50
+      Steel: 250 # SCM 500 > 250
+      Plastic: 50 # SCM 100 > 50
 
 - type: entity
   name: diamond tipped mining drill
@@ -105,12 +105,12 @@
       types:
         Structural: 35
   - type: MiningGatheringHard # Frontier
-  - type: PhysicalComposition # LuaM recyclable
+  - type: PhysicalComposition # SCM recyclable
     materialComposition:
-      Steel: 300 # LuaM 600 > 300
-      Plastic: 100 # LuaM 200 > 100
-      Silver: 100 # LuaM 200 > 100
-      Diamond: 50 # LuaM 100 > 50
+      Steel: 300 # SCM 600 > 300
+      Plastic: 100 # SCM 200 > 100
+      Silver: 100 # SCM 200 > 100
+      Diamond: 50 # SCM 100 > 50
 
 
 - type: entity

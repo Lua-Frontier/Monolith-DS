@@ -1,4 +1,4 @@
-# LuaM: ship preview disabled since RT 291, kept for reference
+# SCM: ship preview disabled since RT 291, kept for reference
 # - type: entity
 #   parent: [Incorporeal, BaseMob]
 #   id: PreviewObserver

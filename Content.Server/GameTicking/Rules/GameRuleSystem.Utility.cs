@@ -149,7 +149,7 @@ public abstract partial class GameRuleSystem<T> where T: IComponent
             var randomY = RobustRandom.Next((int) aabb.Bottom, (int) aabb.Top);
 
             tile = new Vector2i(randomX, randomY);
-            if (!_map.TryGetTile(gridComp, tile, out var floor) || floor.IsEmpty // LuaM
+            if (!_map.TryGetTile(gridComp, tile, out var floor) || floor.IsEmpty // SCM
                 || _atmosphere.IsTileSpace(targetGrid, Transform(targetGrid).MapUid, tile)
                 || _atmosphere.IsTileAirBlocked(targetGrid, tile, mapGridComp: gridComp))
             {

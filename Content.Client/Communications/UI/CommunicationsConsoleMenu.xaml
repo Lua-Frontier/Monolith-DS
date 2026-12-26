@@ -57,7 +57,7 @@
                     Text="Placeholder Text"
                     ToolTip="{Loc 'comms-console-menu-emergency-shuttle-button-tooltip'}"/>
 
-                <!-- LuaM: war declaration -->
+                <!-- SCM: war declaration -->
                 <Button Name="DeclareWarButton"
                     Access="Public"
                     Visible="False"
@@ -66,7 +66,7 @@
                     Text="{Loc 'comms-console-menu-declare-war-button'}"
                     ToolTip="{Loc 'comms-console-menu-declare-war-button-tooltip'}"/>
 
-                <!-- LuaM: capitulation -->
+                <!-- SCM: capitulation -->
                 <controls:ConfirmButton Name="SurrenderButton"
                     Access="Public"
                     Visible="False"

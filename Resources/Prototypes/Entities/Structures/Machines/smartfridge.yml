@@ -56,7 +56,7 @@
       - ChemDispensable
       - Ointment
       - Brutepack
-      - FentanylCrystal # LuaM
+      - FentanylCrystal # SCM
   - type: ActivatableUI
     key: enum.SmartFridgeUiKey.Key
   - type: ActivatableUIRequiresPower

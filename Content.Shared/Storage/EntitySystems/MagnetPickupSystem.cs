@@ -10,7 +10,7 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using Content.Shared.Item; // Frontier
 using Content.Shared.Verbs; // Frontier
-using Robust.Shared.Random; // LuaM
+using Robust.Shared.Random; // SCM
 
 namespace Content.Shared.Storage.EntitySystems;
 
@@ -27,13 +27,13 @@ public sealed partial class MagnetPickupSystem : EntitySystem
     [Dependency] private SharedStorageSystem _storage = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private SharedItemSystem _item = default!; // Frontier
-    [Dependency] private IRobustRandom _random = default!; // LuaM
+    [Dependency] private IRobustRandom _random = default!; // SCM
 
 
     private static readonly TimeSpan ScanDelay = TimeSpan.FromSeconds(1);
     private const int MaxEntitiesToInsert = 15; // Frontier
 
-    private readonly HashSet<Entity<ItemComponent>> _nearby = new(); // LuaM
+    private readonly HashSet<Entity<ItemComponent>> _nearby = new(); // SCM
     private EntityQuery<PhysicsComponent> _physicsQuery;
 
     public override void Initialize()
@@ -47,7 +47,7 @@ public sealed partial class MagnetPickupSystem : EntitySystem
 
     private void OnMagnetMapInit(EntityUid uid, MagnetPickupComponent component, MapInitEvent args)
     {
-        component.NextScan = _timing.CurTime + _random.NextFloat() * ScanDelay; // LuaM: + _random.NextFloat() * ScanDelay
+        component.NextScan = _timing.CurTime + _random.NextFloat() * ScanDelay; // SCM: + _random.NextFloat() * ScanDelay
     }
 
 
@@ -106,10 +106,10 @@ public sealed partial class MagnetPickupSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        // LuaM-start
+        // SCM-start
         if (_timing.CurTick.Value % 3 != 2)
             return;
-        // LuaM-end
+        // SCM-end
 
         var query = EntityQueryEnumerator<MagnetPickupComponent, StorageComponent, TransformComponent, MetaDataComponent>();
         var currentTime = _timing.CurTime;
@@ -155,18 +155,18 @@ public sealed partial class MagnetPickupSystem : EntitySystem
             var moverCoords = _transform.GetMoverCoordinates(uid, xform);
             var count = 0; // Frontier
 
-            // LuaM-start: reused set, only entities that can be inserted at all
+            // SCM-start: reused set, only entities that can be inserted at all
             _nearby.Clear();
             _lookup.GetEntitiesInRange(_transform.GetMapCoordinates(uid, xform), comp.Range, _nearby, LookupFlags.Dynamic | LookupFlags.Sundries);
 
             foreach (var (near, item) in _nearby)
-            // LuaM-end
+            // SCM-end
             {
                 // Frontier: stop spamming bags
                 if (count >= MaxEntitiesToInsert)
                     break;
 
-                if (near == uid || near == parentUid) // LuaM: near == uid ||
+                if (near == uid || near == parentUid) // SCM: near == uid ||
                     continue;
 
                 if (!_physicsQuery.TryGetComponent(near, out var physics) || physics.BodyStatus != BodyStatus.OnGround)

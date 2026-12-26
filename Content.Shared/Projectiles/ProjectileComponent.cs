@@ -7,16 +7,16 @@ using System.Numerics;
 
 namespace Content.Shared.Projectiles;
 
-[RegisterComponent, NetworkedComponent] // LuaM
+[RegisterComponent, NetworkedComponent] // SCM
 public sealed partial class ProjectileComponent : Component
 {
     /// <summary>
     ///     The angle of the fired projectile.
     /// </summary>
-    [DataField] // LuaM
+    [DataField] // SCM
     public Angle Angle;
 
-    // LuaM-start
+    // SCM-start
     [DataField]
     public float SpeedMultiplier = 1f;
 
@@ -27,7 +27,7 @@ public sealed partial class ProjectileComponent : Component
     // Вторичный снаряд наследует оружие для учёта попаданий, но появляется в точке разрыва.
     [DataField]
     public bool IsFragment;
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     The effect that appears when a projectile collides with an entity.
@@ -38,19 +38,19 @@ public sealed partial class ProjectileComponent : Component
     /// <summary>
     ///     User that shot this projectile.
     /// </summary>
-    [DataField] // LuaM
+    [DataField] // SCM
     public EntityUid? Shooter;
 
     /// <summary>
     ///     Weapon used to shoot.
     /// </summary>
-    [DataField] // LuaM
+    [DataField] // SCM
     public EntityUid? Weapon;
 
     /// <summary>
     ///     The projectile spawns inside the shooter most of the time, this prevents entities from shooting themselves.
     /// </summary>
-    [DataField] // LuaM
+    [DataField] // SCM
     public bool IgnoreShooter = true;
 
     /// <summary>
@@ -92,7 +92,7 @@ public sealed partial class ProjectileComponent : Component
     /// <summary>
     ///     If true, the projectile has hit enough targets and should no longer interact with further collisions pending deletion.
     /// </summary>
-    [DataField] // Mono - networked // LuaM
+    [DataField] // Mono - networked // SCM
     public bool ProjectileSpent;
 
     /// <summary>
@@ -107,7 +107,7 @@ public sealed partial class ProjectileComponent : Component
     [DataField]
     public List<string>? PenetrationDamageTypeRequirement;
 
-    // LuaM-start
+    // SCM-start
     [DataField]
     public bool PenetrateMobs;
 
@@ -123,7 +123,7 @@ public sealed partial class ProjectileComponent : Component
     public EntityUid? PiercedStructure;
     public EntityUid? FirstPiercedMob;
     public EntityUid? SecondPiercedMob;
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     Tracks the amount of damage dealt for penetration purposes.

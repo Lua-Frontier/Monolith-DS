@@ -1,4 +1,4 @@
 - type: guideEntry
   id: Flight
-  name: guide-entry-colossus-flight # LuaM: Flight > guide-entry-colossus-flight
-  text: /ServerInfo/_LuaM/Guidebook/Start/Flight.xml # LuaM: maintained flight guide
+  name: guide-entry-colossus-flight # SCM: Flight > guide-entry-colossus-flight
+  text: /ServerInfo/_SCM/Guidebook/Start/Flight.xml # SCM: maintained flight guide

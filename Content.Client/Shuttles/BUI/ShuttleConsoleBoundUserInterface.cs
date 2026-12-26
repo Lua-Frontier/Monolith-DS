@@ -26,7 +26,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         base.Open();
         _window = this.CreateWindow<ShuttleConsoleWindow>();
 
-        _window.CameraRequested += view => SendMessage(new Content.Shared._LuaM.Shuttles.ShuttleCameraSetMessage(view)); // LuaM
+        _window.CameraRequested += view => SendMessage(new Content.Shared._SCM.Shuttles.ShuttleCameraSetMessage(view)); // SCM
         _window.RequestFTL += OnFTLRequest;
         _window.RequestBeaconFTL += OnFTLBeaconRequest;
         _window.RequestAutopilot += OnAutopilotRequest; // Mono
@@ -37,7 +37,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         _window.OnFireControlRefresh += () => SendMessage(new ShuttleConsoleRefreshFireControlMessage()); // Lua
         _window.OnGunneryFire += (selected, coordinates) => SendMessage(new ShuttleConsoleFireMessage(selected, coordinates)); // Lua
         NfOpen(); // Frontier
-        LuaMOpen(); // LuaM
+        SCMOpen(); // SCM
     }
 
     private void OnToggleFTLLockRequest(List<NetEntity> dockEntities, bool enabled)
@@ -96,7 +96,7 @@ public sealed partial class ShuttleConsoleBoundUserInterface : BoundUserInterfac
         });
     }
 
-    // LuaM: Dispose override with _window.Orphan() removed, CreateWindow already disposes the window in base.Dispose
+    // SCM: Dispose override with _window.Orphan() removed, CreateWindow already disposes the window in base.Dispose
 
     protected override void UpdateState(BoundUserInterfaceState state)
     {

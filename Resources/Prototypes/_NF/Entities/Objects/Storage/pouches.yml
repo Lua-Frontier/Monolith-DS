@@ -458,7 +458,7 @@
   id: NFPouchFirstAid
   parent: NFPouchBase
   name: first aid pouch
-  suffix: Red # LuaM
+  suffix: Red # SCM
   components:
   - type: Sprite
     layers:
@@ -510,7 +510,7 @@
   id: NFPouchFirstAidAlt
   parent: NFPouchFirstAid
   name: first aid pouch
-  suffix: Blue # LuaM
+  suffix: Blue # SCM
   components:
   - type: Sprite
     layers:

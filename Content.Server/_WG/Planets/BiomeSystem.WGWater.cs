@@ -1,5 +1,5 @@
-using Content.Shared._LuaM.Water; // LuaM
-using Content.Shared.Prototypes; // LuaM
+using Content.Shared._SCM.Water; // SCM
+using Content.Shared.Prototypes; // SCM
 using Content.Shared.Movement.Components;
 using Content.Shared.Parallax.Biomes;
 using Content.Shared.Parallax.Biomes.Layers;
@@ -29,11 +29,11 @@ public sealed partial class BiomeSystem
     {
         var layers = biome.Comp.Layers;
         var seed = biome.Comp.Seed;
-        // LuaM-start: the ocean is tile-based. Verda still uses water entities.
+        // SCM-start: the ocean is tile-based. Verda still uses water entities.
         if (HasComp<Content.Shared._WG.Liquids.WGSwimSurfaceComponent>(biome.Owner))
             return TryGetBiomeTile(indices, layers, seed, (Entity<MapGridComponent>?) null, out var sea)
                 && TileDefManager[sea.Value.TypeId] is Content.Shared.Maps.ContentTileDefinition { WGLiquidDepth: > 0 };
-        // LuaM-end
+        // SCM-end
         var open = false;
         foreach (var path in WgWaterGates(layers))
         {
@@ -83,7 +83,7 @@ public sealed partial class BiomeSystem
             var gate = new WgWaterGate(layer.Noise, layer.Invert, layer.Threshold);
             switch (layer)
             {
-                case BiomeEntityLayer entities when entities.Entities.Exists(e => WgIsWaterProto(e)): // LuaM: EntProtoId list
+                case BiomeEntityLayer entities when entities.Entities.Exists(e => WgIsWaterProto(e)): // SCM: EntProtoId list
                     paths.Add([..chain, gate]);
                     break;
                 case BiomeMetaLayer meta when ProtoManager.TryIndex<BiomeTemplatePrototype>(meta.Template, out var template):
@@ -100,10 +100,10 @@ public sealed partial class BiomeSystem
     {
         if (_wgWaterProtos.TryGetValue(id, out var water))
             return water;
-        // LuaM-start
+        // SCM-start
         water = ProtoManager.TryIndex<EntityPrototype>(id, out var proto)
-                && (proto.HasComponent<LuaMWaterComponent>(Factory) || proto.HasComponent<FloorOccluderComponent>(Factory));
-        // LuaM-end
+                && (proto.HasComponent<SCMWaterComponent>(Factory) || proto.HasComponent<FloorOccluderComponent>(Factory));
+        // SCM-end
         _wgWaterProtos[id] = water;
         return water;
     }

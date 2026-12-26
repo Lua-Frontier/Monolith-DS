@@ -8,13 +8,13 @@ using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
-using Content.Shared._WG.LandingGuide; // LuaM
-using Content.Shared._WG.PlanetCities; // LuaM
-using Content.Shared._WG.Planets; // LuaM
-using Content.Shared.Light.Components; // LuaM
+using Content.Shared._WG.LandingGuide; // SCM
+using Content.Shared._WG.PlanetCities; // SCM
+using Content.Shared._WG.Planets; // SCM
+using Content.Shared.Light.Components; // SCM
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Physics; // LuaM
+using Robust.Shared.Physics; // SCM
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 
@@ -32,7 +32,7 @@ public sealed partial class CEZLevelsSystem
         SubscribeLocalEvent<GridAddEvent>(OnGridAdd);
         SubscribeLocalEvent<MapGridComponent, EntParentChangedMessage>(OnGridParentChanged);
         SubscribeLocalEvent<CEZTransitMapComponent, ComponentShutdown>(OnTransitMapShutdown);
-        SubscribeLocalEvent<PostGridSplitEvent>(LuaMOnFallingDebrisSplit); // LuaM
+        SubscribeLocalEvent<PostGridSplitEvent>(SCMOnFallingDebrisSplit); // SCM
     }
 
     /// <summary>
@@ -299,7 +299,7 @@ public sealed partial class CEZLevelsSystem
         var children = Transform(mapUid).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
-            if (_mapGridQuery.HasComp(child) && LuaMIsTransitGrid(child, mapUid)) // LuaM
+            if (_mapGridQuery.HasComp(child) && SCMIsTransitGrid(child, mapUid)) // SCM
             {
                 grid = child;
                 return true;
@@ -348,7 +348,7 @@ public sealed partial class CEZLevelsSystem
     /// </summary>
     private void MoveGridSetToMap(HashSet<EntityUid> movedGrids, EntityUid targetMap, int offset, int depth)
     {
-        using var moveProfile = _ceProfile.Group("CEZ move set"); // LuaM
+        using var moveProfile = _ceProfile.Group("CEZ move set"); // SCM
         WgAdoptStanders(movedGrids); // WOLFGATE(Planets): crates and players the ground layer still owns ride the hull off the planet.
 
         foreach (var gridUid in movedGrids)
@@ -363,7 +363,7 @@ public sealed partial class CEZLevelsSystem
             var worldPos = _transform.GetWorldPosition(xform);
             var worldRot = _transform.GetWorldRotation(xform);
 
-            using (_ceProfile.Group("CEZ contacts")) // LuaM
+            using (_ceProfile.Group("CEZ contacts")) // SCM
                 WgDestroyRiderContacts(gridUid); // WOLFGATE(Planets): riders' contacts with the old map must not survive the move.
             // The map change wipes joints and can reset momentum, so save and restore it.
             var linVel = Vector2.Zero;
@@ -375,7 +375,7 @@ public sealed partial class CEZLevelsSystem
                 angVel = body.AngularVelocity;
             }
 
-            using (_ceProfile.Group("CEZ coordinates")) // LuaM
+            using (_ceProfile.Group("CEZ coordinates")) // SCM
                 _transform.SetCoordinates(gridUid, xform, new EntityCoordinates(targetMap, worldPos), rotation: worldRot);
 
             if (body != null)
@@ -388,16 +388,16 @@ public sealed partial class CEZLevelsSystem
         var ev = new CEZLevelMapMoveEvent(offset, depth);
         foreach (var gridUid in movedGrids)
         {
-            // LuaM-start
+            // SCM-start
             using (_ceProfile.Group("CEZ docking"))
             {
                 _dockSystem.RedockDocks(gridUid);
                 _console.RefreshShuttleConsoles(gridUid);
             }
-            // LuaM-end
+            // SCM-end
 
             RaiseLocalEvent(gridUid, ref ev);
-            using (_ceProfile.Group("CEZ passengers")) // LuaM
+            using (_ceProfile.Group("CEZ passengers")) // SCM
                 RaiseZMoveEventOnPassengers(gridUid, ref ev);
         }
     }
@@ -516,7 +516,7 @@ public sealed partial class CEZLevelsSystem
                 var zPhys = EnsureComp<CEZPhysicsComponent>(gridUid);
                 SetZPosition((gridUid, zPhys), progress);
 
-                // LuaM: the engine manages hull visibility. Nearby viewers use transit eyes, without
+                // SCM: the engine manages hull visibility. Nearby viewers use transit eyes, without
                 // broadcasting the entire contents of the ship to everyone.
 
                 // In transit = airborne: engines are live regardless of direction. Grids mapped
@@ -568,7 +568,7 @@ public sealed partial class CEZLevelsSystem
             // but never punches through the tiles themselves. Mirror of the descent rule (which
             // lands ON terrain, never past it). Clamp to the underside and stop.
             if (ConvoyBlockedByPlane(convoy[^1], topUpper)
-                || LuaMConvoyBlockedByGrids(convoy[^1], topUpper)) // LuaM: a hull parked above is as solid
+                || SCMConvoyBlockedByGrids(convoy[^1], topUpper)) // SCM: a hull parked above is as solid
             {
                 progress = 1f;
                 break;
@@ -609,11 +609,11 @@ public sealed partial class CEZLevelsSystem
             var convoy = GetConvoyMaps(transitMapUid);
             var bottomTransit = Comp<CEZTransitMapComponent>(convoy[0]);
 
-            // LuaM-start: a hull parked on the level below holds a gentle descent off; a fast one crashes into it
+            // SCM-start: a hull parked on the level below holds a gentle descent off; a fast one crashes into it
             var canCrash = TryComp<CEZGridFallerComponent>(grid, out var faller) && faller.Velocity >= faller.GridCrashVelocity;
-            if (!canCrash && bottomTransit.LowerMap is { } builtOver && LuaMConvoyBlockedByGrids(convoy[0], builtOver))
+            if (!canCrash && bottomTransit.LowerMap is { } builtOver && SCMConvoyBlockedByGrids(convoy[0], builtOver))
             {
-                LuaMRefuseDescent(grid);
+                SCMRefuseDescent(grid);
                 foreach (var hull in CollectGridsOnMap(convoy[0]))
                 {
                     if (TryComp<CEZGridFallerComponent>(hull, out var held))
@@ -623,7 +623,7 @@ public sealed partial class CEZLevelsSystem
                 progress = CeilingClearance;
                 break;
             }
-            // LuaM-end
+            // SCM-end
 
             // You can't fly below terrain — the convoy sets down on it instead.
             if (bottomTransit.LowerMap is not { } bottomLower || ConvoyBlockedByPlane(convoy[0], bottomLower))
@@ -652,7 +652,7 @@ public sealed partial class CEZLevelsSystem
         // would let the ship drift flush, then snap back down, once per overshoot.
         if (progress > 1f - CeilingClearance
             && Comp<CEZTransitMapComponent>(convoyMaps[^1]).UpperMap is { } ceiling
-            && (ConvoyBlockedByPlane(convoyMaps[^1], ceiling) || LuaMConvoyBlockedByGrids(convoyMaps[^1], ceiling))) // LuaM
+            && (ConvoyBlockedByPlane(convoyMaps[^1], ceiling) || SCMConvoyBlockedByGrids(convoyMaps[^1], ceiling))) // SCM
         {
             progress = 1f - CeilingClearance;
         }
@@ -669,8 +669,8 @@ public sealed partial class CEZLevelsSystem
         return true;
     }
 
-    // LuaM-start
-    private bool LuaMIsTransitGrid(EntityUid grid, EntityUid map) =>
+    // SCM-start
+    private bool SCMIsTransitGrid(EntityUid grid, EntityUid map) =>
         !TerminatingOrDeleted(grid) && !EntityManager.IsQueuedForDeletion(grid) && Transform(grid).MapUid == map;
 
     /// <summary>Keep occupied transit maps alive even when the driving hull is gone.</summary>
@@ -682,7 +682,7 @@ public sealed partial class CEZLevelsSystem
             if (TerminatingOrDeleted(uid) || EntityManager.IsQueuedForDeletion(uid))
                 continue;
 
-            if (transit.PrimaryGrid is { } primary && LuaMIsTransitGrid(primary, uid) && _mapGridQuery.HasComp(primary))
+            if (transit.PrimaryGrid is { } primary && SCMIsTransitGrid(primary, uid) && _mapGridQuery.HasComp(primary))
                 continue;
 
             if (TryGetAnyGrid(uid, out var survivor))
@@ -697,7 +697,7 @@ public sealed partial class CEZLevelsSystem
             QueueAllViewerUpdates();
         }
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Whether the z-level <paramref name="plane"/> stops the convoy's edge layer from passing
@@ -722,20 +722,20 @@ public sealed partial class CEZLevelsSystem
         return false;
     }
 
-    // LuaM-start: grids standing on a level (stations, other hulls) are as solid as its own tiles
+    // SCM-start: grids standing on a level (stations, other hulls) are as solid as its own tiles
 
-    private bool LuaMConvoyBlockedByGrids(EntityUid edgeTransitMap, EntityUid level)
+    private bool SCMConvoyBlockedByGrids(EntityUid edgeTransitMap, EntityUid level)
     {
         foreach (var hull in CollectGridsOnMap(edgeTransitMap))
         {
-            if (LuaMHullOverGrids(hull, level))
+            if (SCMHullOverGrids(hull, level))
                 return true;
         }
 
         return false;
     }
 
-    private bool LuaMHullOverGrids(EntityUid hull, EntityUid level, HashSet<EntityUid>? ignore = null)
+    private bool SCMHullOverGrids(EntityUid hull, EntityUid level, HashSet<EntityUid>? ignore = null)
     {
         if (!TryComp<FixturesComponent>(hull, out var fixtures))
             return false;
@@ -763,7 +763,7 @@ public sealed partial class CEZLevelsSystem
         return false;
     }
 
-    private void LuaMRefuseDescent(EntityUid grid)
+    private void SCMRefuseDescent(EntityUid grid)
     {
         if (_timing.CurTime < _wgNextLandingRefusal.GetValueOrDefault(grid))
             return;
@@ -778,7 +778,7 @@ public sealed partial class CEZLevelsSystem
                 _popup.PopupEntity(Loc.GetString("wg-flight-landing-blocked"), console, pilotUid);
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private bool LandTransitSet(Entity<MapGridComponent> grid)
     {
@@ -918,13 +918,13 @@ public sealed partial class CEZLevelsSystem
         foreach (var (convoyMap, destination, depth) in plans)
         {
             var movedGrids = CollectGridsOnMap(convoyMap);
-            // LuaM-start: trees under a landing hull break before it arrives, or its grid picks the loose ones up
+            // SCM-start: trees under a landing hull break before it arrives, or its grid picks the loose ones up
             if (!up)
             {
                 foreach (var gridUid in movedGrids)
-                    LuaMCrushUnder(gridUid, destination);
+                    SCMCrushUnder(gridUid, destination);
             }
-            // LuaM-end
+            // SCM-end
             MoveGridSetToMap(movedGrids, destination, up ? 1 : -1, depth);
 
             foreach (var gridUid in movedGrids)
@@ -935,21 +935,21 @@ public sealed partial class CEZLevelsSystem
                     SetZVelocity((gridUid, zPhys), 0f);
                 }
 
-                // LuaM-start: без механик #4690 корабль на земле паркуется, как раньше
-                if (!_luamGridNetworks && WgIsGroundUnder(gridUid, destination)) // and on a city roof
+                // SCM-start: без механик #4690 корабль на земле паркуется, как раньше
+                if (!_scmGridNetworks && WgIsGroundUnder(gridUid, destination)) // and on a city roof
                 {
                     _shuttle.Disable(gridUid);
                     _console.RefreshShuttleConsoles(gridUid);
                 }
-                // LuaM-end
+                // SCM-end
 
                 // Landing on a grid causes an explosion. Don't do that.
-                // LuaM-start
-                if (!up && LuaMTryBreakFallingDebris(gridUid, destination))
+                // SCM-start
+                if (!up && SCMTryBreakFallingDebris(gridUid, destination))
                     continue;
 
                 _shuttle.Smimsh(gridUid, explodeGrids: true, ignoredGrids: movedGrids);
-                // LuaM-end
+                // SCM-end
                 WgClearLandingObstacles(gridUid, clearance: WGSetDownClearance, grownOnly: true); // WOLFGATE(Planets): a hull that sets down breaks the trees and rocks it would rest against
                 WgBreakLandedContacts(gridUid); // WOLFGATE(Planets): whatever else the hull came down wedged on goes too, however it got there
             }
@@ -977,10 +977,10 @@ public sealed partial class CEZLevelsSystem
         if (TryGetMapNetwork(lowerMap, out var network) && network.Comp.Components.Count > 0)
             EntityManager.AddComponents(mapUid, network.Comp.Components, removeExisting: false);
 
-        // LuaM-start: the gap holds the air of the layer below it, not the network's stamp
-        if (TryComp<Content.Server.Atmos.Components.MapAtmosphereComponent>(lowerMap, out var luamAir))
-            _luamAtmos.SetMapAtmosphere(mapUid, luamAir.Space, luamAir.Mixture);
-        // LuaM-end
+        // SCM-start: the gap holds the air of the layer below it, not the network's stamp
+        if (TryComp<Content.Server.Atmos.Components.MapAtmosphereComponent>(lowerMap, out var scmAir))
+            _scmAtmos.SetMapAtmosphere(mapUid, scmAir.Space, scmAir.Mixture);
+        // SCM-end
 
         // Copy the lighting from the upper level (or lower if there isn't any above) so you can see.
         var light = EnsureComp<MapLightComponent>(mapUid);

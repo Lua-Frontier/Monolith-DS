@@ -104,7 +104,7 @@
   name: colony streetlight
   suffix: AU14
   components:
-  # LuaM-start
+  # SCM-start
   - type: VehicleCrushable
     minSpeed: 8
     hullDamage: 30
@@ -113,7 +113,7 @@
     ramDrop: SheetSteel1
     sound:
       collection: MetalGlassBreak
-  # LuaM-end
+  # SCM-end
   - type: Fixtures
     fixtures:
       fix1:
@@ -122,7 +122,7 @@
           bounds: "-0.1,-0.1,0.1,0.1"
         density: 50
         mask: [ MachineMask ]
-        layer: [ MachineLayer ] # LuaM
+        layer: [ MachineLayer ] # SCM
   - type: Sprite
     noRot: true
     sprite: _WG/Streets/Objects/Misc/Lights/streetlight.rsi
@@ -152,14 +152,14 @@
         acts: [ Destruction ]
 
 - type: entity
-  parent: RMCStreetlightBroken # LuaM
+  parent: RMCStreetlightBroken # SCM
   id: AU14StreetlightBroken
   categories: [ WGStreets, WGStreetsLighting ]
   name: broken colony streetlight
   suffix: AU14
   description: "A pasted on note says 'To fix, unscrew the panel, crowbar out the damaged assembly, weld it fixed, add 2 cable, then close the panel.'"
   components:
-  # LuaM-start
+  # SCM-start
   - type: RequireProjectileTarget
   - type: Fixtures
     fixtures:
@@ -170,4 +170,4 @@
         density: 50
         mask: [ None ]
         layer: [ BulletImpassable, LaserImpassable ]
-  # LuaM-end
+  # SCM-end

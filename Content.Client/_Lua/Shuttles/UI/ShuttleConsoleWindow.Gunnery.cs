@@ -1,4 +1,4 @@
-using Content.Shared._Mono.FireControl; // LuaM
+using Content.Shared._Mono.FireControl; // SCM
 using Robust.Shared.Map;
 
 namespace Content.Client.Shuttles.UI;
@@ -8,12 +8,12 @@ public sealed partial class ShuttleConsoleWindow
     public event Action? OnFireControlRefresh;
     public event Action<List<NetEntity>, NetCoordinates>? OnGunneryFire;
 
-    // LuaM-start
+    // SCM-start
     public void UpdateWeapons(FireControllableEntry[]? weapons)
     {
         NavContainer.UpdateWeapons(weapons != null, weapons);
     }
-    // LuaM-end
+    // SCM-end
 
     private void InitializeGunnery()
     {

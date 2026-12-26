@@ -80,7 +80,7 @@
       color: "#ffffff"
   - type: GuideHelp
     guides:
-    - ColossusTSFCode # LuaM: open the military code directly
+    - ColossusTSFCode # SCM: open the military code directly
   - type: Tag
     tags:
     - Book

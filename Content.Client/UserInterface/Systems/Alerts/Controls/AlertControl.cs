@@ -40,7 +40,7 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
 
         private readonly SpriteView _icon;
         private readonly CooldownGraphic _cooldownGraphic;
-        private readonly Label? _durabilityLabel; // LuaM
+        private readonly Label? _durabilityLabel; // SCM
 
         private EntityUid _spriteViewEntity;
 
@@ -72,7 +72,7 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
             SetupIcon();
 
             Children.Add(_icon);
-            // LuaM-start
+            // SCM-start
             if (Alert.ID is "ProtectiveShieldDurability" or "ProtectivePlateDurability")
             {
                 _durabilityLabel = new Label
@@ -85,7 +85,7 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
                 };
                 Children.Add(_durabilityLabel);
             }
-            // LuaM-end
+            // SCM-end
             _cooldownGraphic = new CooldownGraphic
             {
                 MaxSize = new Vector2(64, 64)
@@ -109,10 +109,10 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
                 return;
             _severity = severity;
 
-            // LuaM-start
+            // SCM-start
             if (_durabilityLabel != null)
                 _durabilityLabel.Text = GetDurabilityText(severity);
-            // LuaM-end
+            // SCM-end
 
             if (!_entityManager.TryGetComponent<SpriteComponent>(_spriteViewEntity, out var sprite))
                 return;
@@ -121,7 +121,7 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
                 _sprite.LayerSetSprite((_spriteViewEntity, sprite), layer, icon);
         }
 
-        // LuaM-start
+        // SCM-start
         private static string GetDurabilityText(short? severity)
         {
             return severity?.ToString() ?? "0";
@@ -133,7 +133,7 @@ namespace Content.Client.UserInterface.Systems.Alerts.Controls
                 ? 1
                 : severity;
         }
-        // LuaM-end
+        // SCM-end
 
         protected override void FrameUpdate(FrameEventArgs args)
         {

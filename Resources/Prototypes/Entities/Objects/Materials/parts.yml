@@ -28,8 +28,8 @@
   components:
   - type: PhysicalComposition
     materialComposition:
-      Steel: 25 # LuaM: 50 > 25, half of the crafting cost
-  - type: StackMagnet # LuaM: rods are no material, loose rods pull in rods like materials do
+      Steel: 25 # SCM: 50 > 25, half of the crafting cost
+  - type: StackMagnet # SCM: rods are no material, loose rods pull in rods like materials do
   - type: Stack
     stackType: MetalRod
     baseLayer: base

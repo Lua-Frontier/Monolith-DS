@@ -4,6 +4,6 @@
   description: Throw a hit with all of your strength. This will drain a lot of stamina.
   components:
   - type: InstantAction
-    icon: _LuaM/Interface/Actions/black_flash.png # LuaM
-    iconOn: _LuaM/Interface/Actions/black_flash_on.png # LuaM
+    icon: _SCM/Interface/Actions/black_flash.png # SCM
+    iconOn: _SCM/Interface/Actions/black_flash_on.png # SCM
     event: !type:BlackFlashActionEvent

@@ -61,8 +61,8 @@
   id: CrateNanotrasenLootFilledT1Trunk
   table: !type:AllSelector
     children:
-    - id: BlueprintModsuitModuleShieldAdvanced # LuaM
-      prob: 0.01 # LuaM
+    - id: BlueprintModsuitModuleShieldAdvanced # SCM
+      prob: 0.01 # SCM
     - id: MonolithicCrystalSmall
       prob: 0.5
     - id: ClothingBackpackRogueNanotrasenT1
@@ -79,8 +79,8 @@
   id: CrateNanotrasenLootFilledT2Trunk
   table: !type:AllSelector
     children:
-    - id: BlueprintModsuitModuleShieldAdvanced # LuaM
-      prob: 0.03 # LuaM
+    - id: BlueprintModsuitModuleShieldAdvanced # SCM
+      prob: 0.03 # SCM
     - id: MonolithicCrystalMedium
       prob: 0.5
     - id: ClothingBackpackRogueNanotrasenT1
@@ -105,8 +105,8 @@
   id: CrateNanotrasenLootFilledT3Trunk
   table: !type:AllSelector
     children:
-    - id: BlueprintModsuitModuleShieldAdvanced # LuaM
-      prob: 0.05 # LuaM
+    - id: BlueprintModsuitModuleShieldAdvanced # SCM
+      prob: 0.05 # SCM
     - id: MonolithicCrystalLarge
       prob: 0.5
     - id: ClothingBackpackRogueNanotrasenT2
@@ -156,7 +156,7 @@
         - id: ClothingOuterCoatHoSTrench
         - id: ClothingOuterWinterHoS
         - id: ClothingShoesBootsWinterHoS
-        - id: ClothingOuterHardsuitSecurity # LuaM: UndeterminedVoidsuitSecurity > ClothingOuterHardsuitSecurity
+        - id: ClothingOuterHardsuitSecurity # SCM: UndeterminedVoidsuitSecurity > ClothingOuterHardsuitSecurity
       - !type:GroupSelector
         weight: 0.05
         children:
@@ -166,7 +166,7 @@
         - id: ClothingOuterBioSecurity
         - id: ClothingNeckSecuritymedal
         - id: SecurityWhistle
-        - id: ClothingOuterHardsuitSecurityRed # LuaM: UndeterminedVoidsuitHeadOfSecurity > ClothingOuterHardsuitSecurityRed
+        - id: ClothingOuterHardsuitSecurityRed # SCM: UndeterminedVoidsuitHeadOfSecurity > ClothingOuterHardsuitSecurityRed
 
 - type: entityTable
   id: NTLootClothingT2Trunk

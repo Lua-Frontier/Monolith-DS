@@ -47,7 +47,7 @@ public sealed class MarketConsoleInterfaceState : BoundUserInterfaceState
     public int CartEntities;
 
     /// <summary>
-    /// LuaM: spesos in the console's cash slot, spent before the bank account.
+    /// SCM: spesos in the console's cash slot, spent before the bank account.
     /// </summary>
     public int Cash;
 

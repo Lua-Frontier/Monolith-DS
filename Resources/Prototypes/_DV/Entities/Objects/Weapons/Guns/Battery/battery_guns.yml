@@ -208,6 +208,6 @@
     - SafetyDepositBlacklist # Mono
   - type: StaticPrice
     price: 750
-  - type: Multishot # LuaM
+  - type: Multishot # SCM
   - type: PirateBountyItem # Mono
     id: ExperimentalFactionWeapon

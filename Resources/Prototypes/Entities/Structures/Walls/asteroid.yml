@@ -64,7 +64,7 @@
         - WallLayer
         density: 2000
   - type: SoundOnGather # Frontier
-#  - type: Gatherable # Frontier # Commented by LuaM
+#  - type: Gatherable # Frontier # Commented by SCM
 #    toolWhitelist: # Frontier
 #      tags: # Frontier
 #      - Pickaxe # Frontier

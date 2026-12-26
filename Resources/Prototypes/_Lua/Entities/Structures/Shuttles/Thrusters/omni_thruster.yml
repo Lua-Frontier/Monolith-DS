@@ -1,6 +1,6 @@
 - type: entity
   id: OmniThrusterCicads
-  parent: BaseThruster # LuaM: sealed thruster, no machine parts or board
+  parent: BaseThruster # SCM: sealed thruster, no machine parts or board
   name: omni thruster
   description: A compact multi-vector thruster that pushes the shuttle in every direction at once.
   placement:
@@ -11,16 +11,16 @@
     - OmniBurnAlwaysOn
   - type: Machine
     board: OmnidirectionalThrusterMachineCircuitboard
-    sealed: true # LuaM
+    sealed: true # SCM
   - type: ApcPowerReceiver
     powerLoad: 10000
   - type: Thruster
     thrusterType: Omnidirectional
     baseThrust: 1000
-    thrust: 1000 # LuaM: match stock thrust previously set by RefreshParts
+    thrust: 1000 # SCM: match stock thrust previously set by RefreshParts
     angularThrustExtra: 2850
-    burnShape: [] # LuaM: ["-0.3,0.5","0.7,2.2","1.7,2.2","2.3,0.5"] > [], no burn zone, it doesn't burn entities
-#    damage: # Commented by LuaM: it doesn't burn entities
+    burnShape: [] # SCM: ["-0.3,0.5","0.7,2.2","1.7,2.2","2.3,0.5"] > [], no burn zone, it doesn't burn entities
+#    damage: # Commented by SCM: it doesn't burn entities
 #      types:
 #        Heat: 120
 #        Structural: 120

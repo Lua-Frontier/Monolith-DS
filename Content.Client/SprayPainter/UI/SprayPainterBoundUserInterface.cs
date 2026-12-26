@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.SprayPainter; // LuaM
+using Content.Shared._SCM.SprayPainter; // SCM
 using Content.Shared.SprayPainter;
 using Content.Shared.SprayPainter.Components;
 using Robust.Client.UserInterface;
@@ -24,24 +24,24 @@ public sealed class SprayPainterBoundUserInterface : BoundUserInterface
         _window.OnSpritePicked = OnSpritePicked;
         _window.OnColorPicked = OnColorPicked;
 
-        // LuaM-start
+        // SCM-start
         _window.Decals.OnDecalSelected = id => SendPredictedMessage(new SprayPainterSetDecalMessage(id));
         _window.Decals.OnColorChanged = color => SendPredictedMessage(new SprayPainterSetDecalColorMessage(color));
         _window.Decals.OnAngleChanged = angle => SendPredictedMessage(new SprayPainterSetDecalAngleMessage(angle));
         _window.Decals.OnSnapChanged = snap => SendPredictedMessage(new SprayPainterSetDecalSnapMessage(snap));
         _window.OnVehicleColorPicked = hex => SendPredictedMessage(new SprayPainterVehicleColorMessage(hex));
         _window.PopulateDecals(EntMan.System<SprayPainterSystem>().Decals);
-        // LuaM-end
+        // SCM-end
 
         if (EntMan.TryGetComponent(Owner, out SprayPainterComponent? comp))
         {
             _window.Populate(EntMan.System<SprayPainterSystem>().Entries, comp.Index, comp.PickedColor, comp.ColorPalette);
         }
 
-        Update(); // LuaM
+        Update(); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     public override void Update()
     {
         if (_window == null || !EntMan.TryGetComponent(Owner, out SprayPainterComponent? comp))
@@ -53,7 +53,7 @@ public sealed class SprayPainterBoundUserInterface : BoundUserInterface
         _window.Decals.SetSnap(comp.SnapDecals);
         _window.SetVehicleColor(comp.VehicleColor);
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnSpritePicked(ItemList.ItemListSelectedEventArgs args)
     {

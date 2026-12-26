@@ -8,37 +8,37 @@
     sprite: _Mono/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
-    # LuaM-start
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
+    # SCM-start
     - map: ["computerLayerScreen"]
-      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      sprite: _SCM/Structures/Machines/faction_consoles.rsi
       state: nordfall_comms
     - map: ["computerLayerKeys"]
-      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      sprite: _SCM/Structures/Machines/faction_consoles.rsi
       state: nordfall_keys
-    # LuaM-end
+    # SCM-end
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: AccessReader
     access: [[ "Pirate" ]]
   - type: CommunicationsConsole
-    screenStyle: Vanguard # LuaM
+    screenStyle: Vanguard # SCM
     title: comms-console-announcement-title-rogue
-    color: "#c90a0a" # LuaM: D2B48C > c90a0a
+    color: "#c90a0a" # SCM: D2B48C > c90a0a
     canShuttle: false
     global: true #announce to everyone they're about to fuck shit up
     sound: /Audio/Announcements/announce.ogg
-  - type: ConsoleWarDeclarator # LuaM
+  - type: ConsoleWarDeclarator # SCM
     faction: PDV
     warDeclarationMessage: comms-console-war-declaration-pdv
-    warDeclarationSound: /Audio/_LuaM/WarDeclaration/war-pdv.ogg
+    warDeclarationSound: /Audio/_SCM/WarDeclaration/war-pdv.ogg
   - type: Computer
     board: RogueCommsComputerCircuitboard
   - type: PointLight
     radius: 1.5
     energy: 1.6
-    color: "#FA4647" # LuaM
+    color: "#FA4647" # SCM

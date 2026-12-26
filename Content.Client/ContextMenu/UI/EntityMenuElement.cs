@@ -113,14 +113,14 @@ namespace Content.Client.ContextMenu.UI
             }
             else
             {
-                // LuaM-start
+                // SCM-start
                 if (Identity.HiddenByFrenzy(entity.Value, _entityManager, _playerManager.LocalEntity))
                 {
                     Icon.SetEntity(null);
                     Text = Identity.Name(entity.Value, _entityManager, _playerManager.LocalEntity);
                     return;
                 }
-                // LuaM-end
+                // SCM-end
                 Icon.SetEntity(entity);
                 Text = GetEntityDescription(entity.Value);
             }

@@ -29,7 +29,7 @@ public sealed partial class MailJobVisualizerSystem : VisualizerSystem<MailCompo
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private SpriteSystem _spriteSystem = default!;
 
-    private static readonly ProtoId<JobIconPrototype> UnknownJobIcon = "JobIconUnknown"; // LuaM
+    private static readonly ProtoId<JobIconPrototype> UnknownJobIcon = "JobIconUnknown"; // SCM
 
     protected override void OnAppearanceChange(EntityUid uid, MailComponent component, ref AppearanceChangeEvent args)
     {
@@ -43,7 +43,7 @@ public sealed partial class MailJobVisualizerSystem : VisualizerSystem<MailCompo
 
         if (!_prototypeManager.TryIndex<JobIconPrototype>(job, out var icon))
         {
-            SpriteSystem.LayerSetTexture((uid, args.Sprite), MailVisualLayers.JobStamp, _spriteSystem.Frame0(_prototypeManager.Index(UnknownJobIcon).Icon)); // LuaM
+            SpriteSystem.LayerSetTexture((uid, args.Sprite), MailVisualLayers.JobStamp, _spriteSystem.Frame0(_prototypeManager.Index(UnknownJobIcon).Icon)); // SCM
             return;
         }
 

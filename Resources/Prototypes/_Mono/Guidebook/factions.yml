@@ -1,11 +1,11 @@
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Factions
-  name: guide-architecture-factions # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Factions/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Factions.xml > /ServerInfo/_LuaM/Guidebook/Factions/Index.xml
-  priority: 20 # LuaM: guidebook architecture v2.1
-  bookRoot: true # LuaM: guidebook architecture v2.1
-  children: # LuaM: scenario-based guidebook navigation
+  name: guide-architecture-factions # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Factions/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Factions.xml > /ServerInfo/_SCM/Guidebook/Factions/Index.xml
+  priority: 20 # SCM: guidebook architecture v2.1
+  bookRoot: true # SCM: guidebook architecture v2.1
+  children: # SCM: scenario-based guidebook navigation
   - ColossusMercenaries
   - ColossusMMCRoles
   - ColossusTSFRoles
@@ -15,125 +15,125 @@
   - Caelestinus
   - ColossusMedicalFaction
   - ColossusSpecialRoles
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: TSFMC_Entry
-  name: guide-architecture-t-s-f-m-c_-entry # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Factions/TSF/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/TSFMC_Entry.xml > /ServerInfo/_LuaM/Guidebook/Factions/TSF/Index.xml
-  priority: 10 # LuaM: 2 > 10 (section order)
-# LuaM-end
+  name: guide-architecture-t-s-f-m-c_-entry # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Factions/TSF/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/TSFMC_Entry.xml > /ServerInfo/_SCM/Guidebook/Factions/TSF/Index.xml
+  priority: 10 # SCM: 2 > 10 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: PDV_Entry
-  name: guide-architecture-p-d-v_-entry # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Factions/PDV/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/PDV_Entry.xml > /ServerInfo/_LuaM/Guidebook/Factions/PDV/Index.xml
-  priority: 20 # LuaM: 3 > 20 (section order)
-# LuaM-end
+  name: guide-architecture-p-d-v_-entry # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Factions/PDV/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/PDV_Entry.xml > /ServerInfo/_SCM/Guidebook/Factions/PDV/Index.xml
+  priority: 20 # SCM: 3 > 20 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Smuggling
-  name: guide-entry-nfsd-smuggling # LuaM: Smuggling > guide-entry-nfsd-smuggling
-  text: "/ServerInfo/_LuaM/Guidebook/Activities/Contraband.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/Smuggling.xml > /ServerInfo/_LuaM/Guidebook/Activities/Contraband.xml
+  name: guide-entry-nfsd-smuggling # SCM: Smuggling > guide-entry-nfsd-smuggling
+  text: "/ServerInfo/_SCM/Guidebook/Activities/Contraband.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/Smuggling.xml > /ServerInfo/_SCM/Guidebook/Activities/Contraband.xml
   priority: 4
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Defusal
-  name: guide-architecture-defusal # LuaM: guidebook architecture v2.1
+  name: guide-architecture-defusal # SCM: guidebook architecture v2.1
   text: "/ServerInfo/Guidebook/Security/Defusal.xml"
   priority: 5
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: TSFMC_SOP
-  name: guide-architecture-t-s-f-m-c_-s-o-p # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Factions/TSF/Service.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/TSFMC_SOP.xml > /ServerInfo/_LuaM/Guidebook/Factions/TSF/Service.xml
-  priority: 20 # LuaM: 0 > 20 (section order)
-# LuaM-end
+  name: guide-architecture-t-s-f-m-c_-s-o-p # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Factions/TSF/Service.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/TSFMC_SOP.xml > /ServerInfo/_SCM/Guidebook/Factions/TSF/Service.xml
+  priority: 20 # SCM: 0 > 20 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: TSFMC_org
-  name: guide-architecture-t-s-f-m-c_org # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Factions/TSF/Command.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/TSFMC_org.xml > /ServerInfo/_LuaM/Guidebook/Factions/TSF/Command.xml
-  priority: 10 # LuaM: 3 > 10 (section order)
-# LuaM-end
+  name: guide-architecture-t-s-f-m-c_org # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Factions/TSF/Command.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/TSFMC_org.xml > /ServerInfo/_SCM/Guidebook/Factions/TSF/Command.xml
+  priority: 10 # SCM: 3 > 10 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: TSFMC_Brigade
-  name: guide-entry-colossus-tsf-brigade # LuaM: 21st Brigade > guide-entry-colossus-tsf-brigade
-  text: "/ServerInfo/_LuaM/Guidebook/Lore/TSF/Brigade.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/TSFMC_Brigade.xml > /ServerInfo/_LuaM/Guidebook/Lore/TSF/Brigade.xml
-  priority: 10 # LuaM: 0 > 10 (section order)
-# LuaM-end
+  name: guide-entry-colossus-tsf-brigade # SCM: 21st Brigade > guide-entry-colossus-tsf-brigade
+  text: "/ServerInfo/_SCM/Guidebook/Lore/TSF/Brigade.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/TSFMC_Brigade.xml > /ServerInfo/_SCM/Guidebook/Lore/TSF/Brigade.xml
+  priority: 10 # SCM: 0 > 10 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: TSFMC_Ranks
-  name: guide-entry-colossus-tsf-ranks # LuaM: Ranks > guide-entry-colossus-tsf-ranks
-  text: "/ServerInfo/_LuaM/Guidebook/Factions/TSF/Command.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/TSFMC_Ranks.xml > /ServerInfo/_LuaM/Guidebook/Factions/TSF/Command.xml
+  name: guide-entry-colossus-tsf-ranks # SCM: Ranks > guide-entry-colossus-tsf-ranks
+  text: "/ServerInfo/_SCM/Guidebook/Factions/TSF/Command.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/TSFMC_Ranks.xml > /ServerInfo/_SCM/Guidebook/Factions/TSF/Command.xml
   priority: 0
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: TSFMC_Culture
-  name: guide-entry-colossus-tsf-culture # LuaM: Culture > guide-entry-colossus-tsf-culture
-  text: "/ServerInfo/_LuaM/Guidebook/Lore/TSF/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/TSFMC_Culture.xml > /ServerInfo/_LuaM/Guidebook/Lore/TSF/Index.xml
+  name: guide-entry-colossus-tsf-culture # SCM: Culture > guide-entry-colossus-tsf-culture
+  text: "/ServerInfo/_SCM/Guidebook/Lore/TSF/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/TSFMC_Culture.xml > /ServerInfo/_SCM/Guidebook/Lore/TSF/Index.xml
   priority: 0
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: USSP_Entry
-  name: guide-architecture-u-s-s-p_-entry # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Factions/USSP/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/USSP_Entry.xml > /ServerInfo/_LuaM/Guidebook/Factions/USSP/Index.xml
-  priority: 50 # LuaM: 7 > 50 (section order)
-# LuaM-end
+  name: guide-architecture-u-s-s-p_-entry # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Factions/USSP/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/USSP_Entry.xml > /ServerInfo/_SCM/Guidebook/Factions/USSP/Index.xml
+  priority: 50 # SCM: 7 > 50 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: USSP_SoP
-  name: guide-architecture-u-s-s-p_-so-p # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Factions/USSP/Service.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/USSP_SoP.xml > /ServerInfo/_LuaM/Guidebook/Factions/USSP/Service.xml
-  priority: 10 # LuaM: 8 > 10 (section order)
-# LuaM-end
+  name: guide-architecture-u-s-s-p_-so-p # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Factions/USSP/Service.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/USSP_SoP.xml > /ServerInfo/_SCM/Guidebook/Factions/USSP/Service.xml
+  priority: 10 # SCM: 8 > 10 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: USSP_Overview
-  name: guide-entry-colossus-ussp # LuaM: Union of Soviet Socialist Planets > guide-entry-colossus-ussp
-  text: "/ServerInfo/_LuaM/Guidebook/Lore/USSP/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/USSP_Overview.xml > /ServerInfo/_LuaM/Guidebook/Lore/USSP/Index.xml
+  name: guide-entry-colossus-ussp # SCM: Union of Soviet Socialist Planets > guide-entry-colossus-ussp
+  text: "/ServerInfo/_SCM/Guidebook/Lore/USSP/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/USSP_Overview.xml > /ServerInfo/_SCM/Guidebook/Lore/USSP/Index.xml
   priority: 9
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Viper_Group
-  name: guide-entry-colossus-viper # LuaM: The Viper Group > guide-entry-colossus-viper
-  text: "/ServerInfo/_LuaM/Guidebook/Factions/Viper/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/Viper_Group.xml > /ServerInfo/_LuaM/Guidebook/Factions/Viper/Index.xml
-  priority: 60 # LuaM: 11 > 60 (section order)
-# LuaM-end
+  name: guide-entry-colossus-viper # SCM: The Viper Group > guide-entry-colossus-viper
+  text: "/ServerInfo/_SCM/Guidebook/Factions/Viper/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/Viper_Group.xml > /ServerInfo/_SCM/Guidebook/Factions/Viper/Index.xml
+  priority: 60 # SCM: 11 > 60 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: MMC
-  name: guide-architecture-m-m-c # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/MMC/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Factions/mmc.xml > /ServerInfo/_LuaM/Guidebook/MMC/Index.xml
-  priority: 8 # LuaM: 12 > 8
-  bookRoot: false # LuaM: guidebook architecture v2.1
-# LuaM-end
+  name: guide-architecture-m-m-c # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/MMC/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Factions/mmc.xml > /ServerInfo/_SCM/Guidebook/MMC/Index.xml
+  priority: 8 # SCM: 12 > 8
+  bookRoot: false # SCM: guidebook architecture v2.1
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Caelestinus
-  name: guide-entry-caelestinus # LuaM: Caelestinus > guide-entry-caelestinus
-  text: "/ServerInfo/_LuaM/Guidebook/Factions/Coloss/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Factions/caelestinus.xml > /ServerInfo/_LuaM/Guidebook/Factions/Coloss/Index.xml
-  priority: 30 # LuaM: 4 > 30 (section order)
-# LuaM-end
+  name: guide-entry-caelestinus # SCM: Caelestinus > guide-entry-caelestinus
+  text: "/ServerInfo/_SCM/Guidebook/Factions/Coloss/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Factions/caelestinus.xml > /ServerInfo/_SCM/Guidebook/Factions/Coloss/Index.xml
+  priority: 30 # SCM: 4 > 30 (section order)
+# SCM-end

@@ -170,7 +170,7 @@
   # The pools, on whatever floor.
   - !type:BiomeEntityLayer
     allowedTiles: [FloorPlanetDirt, WGCavernFloorWetRock]
-    entities: [CEWater] # LuaM: CE water on every world
+    entities: [CEWater] # SCM: CE water on every world
     threshold: 0.3
     noise: { seed: 434, noiseType: OpenSimplex2, fractalType: FBm, octaves: 2, frequency: 0.045 }
 
@@ -209,9 +209,9 @@
     entities: [CrystalGreen, CrystalCyan]
     threshold: 0.99
     noise: { seed: 304, noiseType: OpenSimplex2, frequency: 1 }
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [FloorPlanetDirt, WGCavernFloorCaveSoil]
-    decals: [LuaMFloraGoonMushrooms, LuaMFloraGoonMushroomsType3, LuaMFloraGoonMushroomsType5]
+    decals: [SCMFloraGoonMushrooms, SCMFloraGoonMushroomsType3, SCMFloraGoonMushroomsType5]
     threshold: 0.96
     noise: { seed: 444, noiseType: OpenSimplex2, frequency: 1 }
   - !type:BiomeEntityLayer
@@ -229,5 +229,5 @@
     threshold: -1
   - !type:BiomeEntityLayer
     allowedTiles: [FloorPlanetDirt]
-    entities: [CEWater] # LuaM: CE water on every world
+    entities: [CEWater] # SCM: CE water on every world
     threshold: -1

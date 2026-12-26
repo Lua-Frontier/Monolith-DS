@@ -61,7 +61,7 @@
     enabled: false
     radius: 3
     energy: 2
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
     netsync: false
   - type: Tag

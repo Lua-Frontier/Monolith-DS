@@ -62,7 +62,7 @@ public sealed partial class WGAtmosphericJetpackSystem : EntitySystem
         [NotNullWhen(true)] out Entity<SolutionComponent>? soln,
         [NotNullWhen(true)] out Solution? solution)
     {
-        return _solution.TryGetSolution(pack.Comp.FuelModule ?? pack.Owner, pack.Comp.FuelSolutionName, out soln, out solution); // LuaM
+        return _solution.TryGetSolution(pack.Comp.FuelModule ?? pack.Owner, pack.Comp.FuelSolutionName, out soln, out solution); // SCM
     }
 
     /// <summary>Units of fuel left in the tank.</summary>

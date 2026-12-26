@@ -84,7 +84,7 @@ public sealed partial class TargetSeekingComponent : Component
     public bool SeekingDisabled;
 
     /// <summary>
-    /// LuaM: when a missile without a target may search for one again.
+    /// SCM: when a missile without a target may search for one again.
     /// </summary>
     public TimeSpan NextAcquire;
 

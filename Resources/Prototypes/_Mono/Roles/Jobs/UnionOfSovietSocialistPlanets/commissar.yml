@@ -4,7 +4,7 @@
   description: job-description-ussp-commissar
   playTimeTracker: JobUSSPCommissar
   requirements:
-  - !type:TraitsRequirement # LuaM: heretics and people wanted by the Federation can't take this job
+  - !type:TraitsRequirement # SCM: heretics and people wanted by the Federation can't take this job
     inverted: true
     traits:
     - Heretic
@@ -27,10 +27,10 @@
   weight: 40
   displayWeight: 40
   guides:
-  - ColossusUSSPRoles # LuaM: complete organization help
+  - ColossusUSSPRoles # SCM: complete organization help
   special:
   - !type:AddImplantSpecial
-    implants: [ UsspTrackingImplant, LuaMFreeportTrackingImplant ] # LuaM: LuaMFreeportTrackingImplant
+    implants: [ UsspTrackingImplant, SCMFreeportTrackingImplant ] # SCM: SCMFreeportTrackingImplant
   - !type:AddComponentSpecial
     components:
     - type: MailDisabled
@@ -47,13 +47,13 @@
   accessGroups:
   - GeneralAccess
   - USSPAA
-  - ViperHigh # LuaM: VG and USSP share their access
+  - ViperHigh # SCM: VG and USSP share their access
 
 - type: startingGear
   id: USSPCommissarGear
   equipment:
     pocket1: WeaponRevolverMatebaAP
-    pocket2: SpeedLoader357_magnumPlasteelAP # LuaM: SpeedLoader357_magnumAP removed
+    pocket2: SpeedLoader357_magnumPlasteelAP # SCM: SpeedLoader357_magnumAP removed
   storage:
     back:
     - RadioHandheldNF

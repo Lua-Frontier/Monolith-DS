@@ -928,7 +928,7 @@
     tags:
     - Cake
     - ClothMade
-    - BountyCottonCake # LuaM
+    - BountyCottonCake # SCM
   - type: SolutionContainerManager
     solutions:
       food:

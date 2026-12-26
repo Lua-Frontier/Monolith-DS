@@ -1115,7 +1115,7 @@
     tags:
     - Meat
     - Soup
-  - type: StaticPrice #LuaM
+  - type: StaticPrice #SCM
     price: 50
     vendPrice: 200
 

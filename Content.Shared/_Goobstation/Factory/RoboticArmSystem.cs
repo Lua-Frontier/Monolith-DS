@@ -63,12 +63,12 @@ public sealed partial class RoboticArmSystem : EntitySystem
         base.Update(frameTime);
 
         var now = _timing.CurTime;
-        // LuaM-start
+        // SCM-start
         if (now < _nextUpdate)
             return;
 
         _nextUpdate = now + _updateDelay;
-        // LuaM-end
+        // SCM-end
 
         var query = EntityQueryEnumerator<RoboticArmComponent>();
         while (query.MoveNext(out var uid, out var comp))

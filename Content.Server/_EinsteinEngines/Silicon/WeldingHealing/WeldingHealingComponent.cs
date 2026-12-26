@@ -26,7 +26,7 @@ namespace Content.Server._EinsteinEngines.Silicon.WeldingHealing
         /// </summary>
         [DataField]
         public int FuelCost = 5;
-// LuaM-start:          
+// SCM-start:
         /// <summary>
         ///     Whether repairing is interrupted when the user moves
         /// </summary>
@@ -38,7 +38,7 @@ namespace Content.Server._EinsteinEngines.Silicon.WeldingHealing
         /// </summary>
         [DataField] 
         public bool BreakOnDamage = true;
-// LuaM-end.
+// SCM-end.
 
         [DataField]
         public int DoAfterDelay = 3; 
@@ -47,7 +47,7 @@ namespace Content.Server._EinsteinEngines.Silicon.WeldingHealing
         ///     A multiplier that will be applied to the above if an entity is repairing themselves.
         /// </summary>
         [DataField]
-        public float SelfHealPenalty = 1.5f; // LuaM 3f > 1.5f
+        public float SelfHealPenalty = 1.5f; // SCM 3f > 1.5f
 
         /// <summary>
         ///     Whether or not an entity is allowed to repair itself.

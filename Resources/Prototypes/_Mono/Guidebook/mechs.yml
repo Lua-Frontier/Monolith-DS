@@ -1,30 +1,30 @@
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: MechsBase
-  name: guide-architecture-mechs-base # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Engineering/Mechs/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Reference/MechsBase.xml > /ServerInfo/_LuaM/Guidebook/Engineering/Mechs/Index.xml
-  priority: 40 # LuaM: 0 > 40 (section order)
+  name: guide-architecture-mechs-base # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Mechs/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Reference/MechsBase.xml > /ServerInfo/_SCM/Guidebook/Engineering/Mechs/Index.xml
+  priority: 40 # SCM: 0 > 40 (section order)
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: S1Mechs
-  name: guide-architecture-s1-mechs # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Engineering/Mechs/S1Mechs.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Reference/S1Mechs.xml > /ServerInfo/_LuaM/Guidebook/Engineering/Mechs/S1Mechs.xml
-  priority: 10 # LuaM: 0 > 10 (section order)
-# LuaM-end
+  name: guide-architecture-s1-mechs # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Mechs/S1Mechs.xml" # SCM: /ServerInfo/_SCM/Guidebook/Reference/S1Mechs.xml > /ServerInfo/_SCM/Guidebook/Engineering/Mechs/S1Mechs.xml
+  priority: 10 # SCM: 0 > 10 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: S2Mechs
-  name: guide-architecture-s2-mechs # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Engineering/Mechs/S2Mechs.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Reference/S2Mechs.xml > /ServerInfo/_LuaM/Guidebook/Engineering/Mechs/S2Mechs.xml
-  priority: 20 # LuaM: 0 > 20 (section order)
-# LuaM-end
+  name: guide-architecture-s2-mechs # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Mechs/S2Mechs.xml" # SCM: /ServerInfo/_SCM/Guidebook/Reference/S2Mechs.xml > /ServerInfo/_SCM/Guidebook/Engineering/Mechs/S2Mechs.xml
+  priority: 20 # SCM: 0 > 20 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: S4Mechs
-  name: guide-architecture-s4-mechs # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Engineering/Mechs/S4Mechs.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Reference/S4Mechs.xml > /ServerInfo/_LuaM/Guidebook/Engineering/Mechs/S4Mechs.xml
-  priority: 30 # LuaM: 0 > 30 (section order)
-# LuaM-end
+  name: guide-architecture-s4-mechs # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Mechs/S4Mechs.xml" # SCM: /ServerInfo/_SCM/Guidebook/Reference/S4Mechs.xml > /ServerInfo/_SCM/Guidebook/Engineering/Mechs/S4Mechs.xml
+  priority: 30 # SCM: 0 > 30 (section order)
+# SCM-end

@@ -219,7 +219,7 @@ public abstract partial class SharedResearchSystem : EntitySystem
 
     public void TrySetMainDiscipline(TechnologyPrototype prototype, EntityUid uid, TechnologyDatabaseComponent? component = null)
     {
-        // LuaM: research databases allow progression across disciplines.
+        // SCM: research databases allow progression across disciplines.
     }
 
     /// <summary>

@@ -100,7 +100,7 @@
     sprite: _Goobstation/Objects/Specific/Fishing/fishing_lure.rsi
     size: Normal
   - type: FishingLure
-  - type: WGBuoyant # LuaM: stay on the surface of Neris
+  - type: WGBuoyant # SCM: stay on the surface of Neris
 
 - type: entity
   id: FishingLureMakeshift

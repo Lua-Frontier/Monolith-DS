@@ -40,7 +40,7 @@ public sealed partial class ContentAudioSystem
     [Dependency] private CombatModeSystem _combatModeSystem = default!; //CLIENT ONE. WHY ARE THERE 3???
 
     //options menu ---
-    // LuaM-start
+    // SCM-start
     private enum MusicChannel : byte { None, Ambient, Combat }
 
     // The queued track can belong to a different channel than the current stream.
@@ -52,7 +52,7 @@ public sealed partial class ContentAudioSystem
     private bool _musicPending;
     private AmbientMusicPrototype? _playingPrototype;
     private float MusicGain => _isCombatMusicPlaying ? _combatGain : _ambientGain;
-    // LuaM-end
+    // SCM-end
     //options menu ---
 
     private const string NpcFactionPDV = "PirateNF"; //we should really fucking change these on monolith. wtf
@@ -127,7 +127,7 @@ public sealed partial class ContentAudioSystem
         if (!_timing.IsFirstTimePredicted) //otherwise this will tick like 5x faster on client. thanks prediction
             return;
 
-        if (_state.CurrentState is not GameplayState) // LuaM
+        if (_state.CurrentState is not GameplayState) // SCM
             return;
 
         WgUpdatePlanetMusic(); // WOLFGATE(Planets): planet soundscapes replace ordinary ambient music.
@@ -135,14 +135,14 @@ public sealed partial class ContentAudioSystem
         if (_initialStationMusicBool)
         {
             _initialStationMusicTimer += frameTime;
-            if (_initialStationMusicTimer > InitialStationMusicTimeToDrop) // LuaM
+            if (_initialStationMusicTimer > InitialStationMusicTimeToDrop) // SCM
             {
-                // LuaM-start: use the spawn timer only if playback never started.
+                // SCM-start: use the spawn timer only if playback never started.
                 if (_currentlyPlaying != MusicType.Combat && !_musicPending && !Exists(_ambientMusicStream))
                     ReplayAmbientMusic();
                 _initialStationMusicBool = false;
                 _initialStationMusicTimer = 0;
-                // LuaM-end
+                // SCM-end
             }
         }
         if (_replayAmbientMusicBool)
@@ -175,10 +175,10 @@ public sealed partial class ContentAudioSystem
             }
         }
 
-        // LuaM-start: a grid and a biome can change during the same update.
+        // SCM-start: a grid and a biome can change during the same update.
         if (_musicPending && MusicGain > 0f)
             StartPendingMusic();
-        // LuaM-end
+        // SCM-end
     }
 
     private void InitializeAmbientMusic()
@@ -244,7 +244,7 @@ public sealed partial class ContentAudioSystem
             _lastBiome = _proto.Index<SpaceBiomePrototype>(_defaultBiomeProto);
         }
 
-        QueueMusicTrack(restart: true); // LuaM
+        QueueMusicTrack(restart: true); // SCM
     }
 
     private void OnBiomeChange(ref SpaceBiomeSwapMessage ev)
@@ -330,7 +330,7 @@ public sealed partial class ContentAudioSystem
 
                 _currentlyPlaying = MusicType.Combat;
 
-                QueueMusicTrack(); // LuaM
+                QueueMusicTrack(); // SCM
                 return;
             }
             else
@@ -362,7 +362,7 @@ public sealed partial class ContentAudioSystem
                 _currentlyPlaying = MusicType.Grid;
 
                 _musicProto = _proto.Index<AmbientMusicPrototype>(music.AmbientMusicPrototype);
-                QueueMusicTrack(); // LuaM
+                QueueMusicTrack(); // SCM
                 return;
             }
             else
@@ -410,7 +410,7 @@ public sealed partial class ContentAudioSystem
             _lastGrid = newGrid;
             _currentlyPlaying = MusicType.Biome;
 
-            QueueMusicTrack(); // LuaM
+            QueueMusicTrack(); // SCM
             return;
         }
         else
@@ -424,7 +424,7 @@ public sealed partial class ContentAudioSystem
     }
 
 
-    // LuaM-start
+    // SCM-start
     private void QueueMusicTrack(bool restart = false)
     {
         _isCombatMusicPlaying = _currentlyPlaying == MusicType.Combat;
@@ -483,7 +483,7 @@ public sealed partial class ContentAudioSystem
         // Keep only the selected context until the volume is raised.
         _musicPending = true;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Helper function that fetches music tracks to set up the list to pull from on initialize.
@@ -508,7 +508,7 @@ public sealed partial class ContentAudioSystem
 
         return musictracks;
     }
-    // LuaM-start
+    // SCM-start
     private void AmbienceCVarChanged(float gain)
     {
         _ambientGain = NormalizeMusicGain(gain, AmbientMusicMultiplier);
@@ -545,7 +545,7 @@ public sealed partial class ContentAudioSystem
         _fadingIn.Remove(stream);
         _audio.SetVolume(stream, _playingPrototype.Sound.Params.Volume + SharedAudioSystem.GainToVolume(gain));
     }
-    // LuaM-end
+    // SCM-end
 
     private void CombatWindUpChanged(int obj)
     {
@@ -591,7 +591,7 @@ public sealed partial class ContentAudioSystem
     ///</summary>
     private void OnStateChange(StateChangedEventArgs obj)
     {
-        // LuaM start
+        // SCM start
         if (obj.NewState is GameplayState)
         {
             _initialStationMusicBool = true;
@@ -611,28 +611,28 @@ public sealed partial class ContentAudioSystem
         _lastGrid = null;
         _lastBiome = null;
         _musicProto = null;
-        // LuaM end
+        // SCM end
     }
 
     private void OnRoundEndMessage(RoundEndMessageEvent ev)
     {
-        // LuaM-start
+        // SCM-start
         _musicPending = false;
         _initialStationMusicBool = false;
         _replayAmbientMusicBool = false;
         _playingPrototype = null;
-        // LuaM-end
+        // SCM-end
         // If scoreboard shows then just stop the music
         _ambientMusicStream = _audio.Stop(_ambientMusicStream);
     }
     public void DisableAmbientMusic()
     {
-        // LuaM-start
+        // SCM-start
         _musicPending = false;
         _playingPrototype = null;
         _replayAmbientMusicBool = false;
         _replayAmbientMusicTimer = 0f;
-        // LuaM-end
+        // SCM-end
         if (_ambientMusicStream == null)
         {
             return;
@@ -641,7 +641,7 @@ public sealed partial class ContentAudioSystem
         _ambientMusicStream = null;
     }
 
-    // LuaM start
+    // SCM start
     private readonly HashSet<string> _musicSuppressors = new();
     private bool _musicSuppressed => _musicSuppressors.Count > 0;
 
@@ -668,6 +668,6 @@ public sealed partial class ContentAudioSystem
         ReplayAmbientMusic();
         _replayAmbientMusicTimer = 0;
     }
-    // LuaM end
+    // SCM end
 
 }

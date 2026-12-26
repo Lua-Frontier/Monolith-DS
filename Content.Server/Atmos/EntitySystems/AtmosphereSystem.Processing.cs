@@ -158,7 +158,7 @@ namespace Content.Server.Atmos.EntitySystems
                 if (!connected)
                 {
                     RemoveActiveTile(atmos, tile);
-                    LuaMUnlinkTile(tile); // LuaM: WOLFGATE(ShipRepair) WgUnlinkTile, planets trim bare ground tiles in bulk
+                    SCMUnlinkTile(tile); // SCM: WOLFGATE(ShipRepair) WgUnlinkTile, planets trim bare ground tiles in bulk
                     atmos.Tiles.Remove(tile.GridIndices);
                 }
             }
@@ -166,8 +166,8 @@ namespace Content.Server.Atmos.EntitySystems
             atmos.PossiblyDisconnectedTiles.Clear();
         }
 
-        // LuaM-start: a trimmed tile must not stay linked to its neighbours, or monstermos walks into a null adjacent tile
-        private static void LuaMUnlinkTile(TileAtmosphere tile)
+        // SCM-start: a trimmed tile must not stay linked to its neighbours, or monstermos walks into a null adjacent tile
+        private static void SCMUnlinkTile(TileAtmosphere tile)
         {
             for (var i = 0; i < Atmospherics.Directions; i++)
             {
@@ -189,7 +189,7 @@ namespace Content.Server.Atmos.EntitySystems
             tile.AdjacentBits = AtmosDirection.Invalid;
             tile.MonstermosInfo.CurrentTransferDirection = AtmosDirection.Invalid;
         }
-        // LuaM-end
+        // SCM-end
 
         /// <summary>
         /// Checks whether a tile has a corresponding grid-tile, or whether it is a "map" tile. Also checks whether the
@@ -286,7 +286,7 @@ namespace Content.Server.Atmos.EntitySystems
                 if (tile.Air == null)
                     return;
 
-                ShuntTileVolume(tile); // LuaM
+                ShuntTileVolume(tile); // SCM
                 return;
             }
 

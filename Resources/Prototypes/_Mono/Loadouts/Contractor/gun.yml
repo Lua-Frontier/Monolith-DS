@@ -10,11 +10,11 @@
   #- ContractorArgentiLoadout
   - ContractorSvalinnLoadout
   - ContractorDoubleBarreledLoadout
-  - MercenaryKammererLoadout # LuaM
-  - MercenaryPrometheusLoadout # LuaM
-  - MercenaryGestioLoadout # LuaM
-  - ContractorAkmLoadout # LuaM
-  - MercenaryNovaliteLoadout # LuaM
+  - MercenaryKammererLoadout # SCM
+  - MercenaryPrometheusLoadout # SCM
+  - MercenaryGestioLoadout # SCM
+  - ContractorAkmLoadout # SCM
+  - MercenaryNovaliteLoadout # SCM
   fallbacks:
   - ContractorMk32Loadout
 

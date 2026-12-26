@@ -19,10 +19,10 @@ public sealed class GridPathfindingChunk
     /// <summary>
     /// Store the recalculated polygons to know what needs changing.
     /// </summary>
-    // LuaM-start: built in tile index order. Keep value data until we know which tiles changed.
+    // SCM-start: built in tile index order. Keep value data until we know which tiles changed.
     internal readonly List<(byte Tile, Box2 Box, PathfindingData Data)> BufferPolygons =
         new(SharedPathfindingSystem.ChunkSize * SharedPathfindingSystem.ChunkSize);
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// The relevant polygon for this chunk's portals

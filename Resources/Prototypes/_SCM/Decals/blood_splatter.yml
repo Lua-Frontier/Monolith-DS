@@ -1,0 +1,51 @@
+# -- Капли крови на полу от брызг попадания; цвет задаётся при установке
+
+- type: decal
+  id: SCMBloodFloor1
+  tags: [ "station", "dirty" ]
+  defaultCleanable: true
+  defaultCustomColor: true
+  showMenu: false
+  sprite:
+    sprite: _SCM/Effects/blood_splatter.rsi
+    state: floor1
+
+- type: decal
+  id: SCMBloodFloor2
+  tags: [ "station", "dirty" ]
+  defaultCleanable: true
+  defaultCustomColor: true
+  showMenu: false
+  sprite:
+    sprite: _SCM/Effects/blood_splatter.rsi
+    state: floor2
+
+- type: decal
+  id: SCMBloodFloor3
+  tags: [ "station", "dirty" ]
+  defaultCleanable: true
+  defaultCustomColor: true
+  showMenu: false
+  sprite:
+    sprite: _SCM/Effects/blood_splatter.rsi
+    state: floor3
+
+- type: decal
+  id: SCMBloodFloor4
+  tags: [ "station", "dirty" ]
+  defaultCleanable: true
+  defaultCustomColor: true
+  showMenu: false
+  sprite:
+    sprite: _SCM/Effects/blood_splatter.rsi
+    state: floor4
+
+- type: decal
+  id: SCMBloodFloor5
+  tags: [ "station", "dirty" ]
+  defaultCleanable: true
+  defaultCustomColor: true
+  showMenu: false
+  sprite:
+    sprite: _SCM/Effects/blood_splatter.rsi
+    state: floor5

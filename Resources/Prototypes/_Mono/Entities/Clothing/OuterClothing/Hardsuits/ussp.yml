@@ -1,5 +1,5 @@
 - type: entity
-  parent: ClothingOuterHardsuitBase # removed by LuaM: BaseFactionGearOtherFactionT2
+  parent: ClothingOuterHardsuitBase # removed by SCM: BaseFactionGearOtherFactionT2
   id: ClothingOuterHardsuitUsspL27
   name: USSP L-27 tacsuit
   description: The standard combat suit of USSP naval operations.
@@ -27,8 +27,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.75 # LuaM: 0.85 > 0.75, all suits are 0.1 slower
-    sprintModifier: 0.7 # LuaM: 0.8 > 0.7, all suits are 0.1 slower
+    walkModifier: 0.75 # SCM: 0.85 > 0.75, all suits are 0.1 slower
+    sprintModifier: 0.7 # SCM: 0.8 > 0.7, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -41,7 +41,7 @@
   - type: StaticPrice
     price: 1250
     vendPrice: 7500
-#  - type: PirateBountyItem # Mono # Commented by LuaM
+#  - type: PirateBountyItem # Mono # Commented by SCM
 #    id: ClothingOuterHardsuitTacsuit
 
 - type: entity
@@ -73,8 +73,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.2
   - type: ClothingSpeedModifier
-    walkModifier: 0.9 # LuaM: 1 > 0.9, all suits are 0.1 slower
-    sprintModifier: 0.9 # LuaM: 1 > 0.9, all suits are 0.1 slower
+    walkModifier: 0.9 # SCM: 1 > 0.9, all suits are 0.1 slower
+    sprintModifier: 0.9 # SCM: 1 > 0.9, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -87,7 +87,7 @@
   - type: StaticPrice
     price: 420
     vendPrice: 2500
-#  - type: PirateBountyItem # Mono # Commented by LuaM
+#  - type: PirateBountyItem # Mono # Commented by SCM
 #    id: ClothingOuterHardsuitTacsuit
 
 - type: entity
@@ -119,8 +119,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
+    walkModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
+    sprintModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -133,7 +133,7 @@
   - type: StaticPrice
     price: 500
     vendPrice: 3000
-#  - type: PirateBountyItem # Mono # Commented by LuaM
+#  - type: PirateBountyItem # Mono # Commented by SCM
 #    id: ClothingOuterHardsuitTacsuit
 
 - type: entity
@@ -165,8 +165,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
+    walkModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
+    sprintModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false
@@ -208,8 +208,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.45
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
+    walkModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
+    sprintModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -252,8 +252,8 @@
   - type: StaminaDamageResistance
     coefficient: 0.35
   - type: ClothingSpeedModifier
-    walkModifier: 0.8 # LuaM: 0.90 > 0.8, all suits are 0.1 slower
-    sprintModifier: 0.8 # LuaM: 0.90 > 0.8, all suits are 0.1 slower
+    walkModifier: 0.8 # SCM: 0.90 > 0.8, all suits are 0.1 slower
+    sprintModifier: 0.8 # SCM: 0.90 > 0.8, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing

@@ -4,7 +4,7 @@
   entityIcon: NuclearReactorSmall # Mono
   discipline: Industrial
   tier: 1
-  cost: 75000 # LuaM: 7500 > 75000
+  cost: 75000 # SCM: 7500 > 75000
   recipeUnlocks:
   - NuclearFabricatorMachineCircuitboard
   - NuclearReactorMonitorComputerCircuitboard
@@ -22,12 +22,12 @@
   - PlasteelReactorHeatExchanger
   - PlasmaGlassReactorHeatExchanger
   technologyPrerequisites:
-  # - PowerGeneration # Сommented by LuaM
-  # - AdvancedParts # Mono # Сommented by LuaM
-  - PortableFission # LuaM
+  # - PowerGeneration # Сommented by SCM
+  # - AdvancedParts # Mono # Сommented by SCM
+  - PortableFission # SCM
   #radioChannels:
   #- Engineering
-  position: 9, 10 # Mono # LuaM: -3, 4 > 9, 10
+  position: 9, 10 # Mono # SCM: -3, 4 > 9, 10
 
 - type: technology
   id: NuclearPowerRecycling
@@ -35,7 +35,7 @@
   entityIcon: NuclearCentrifuge # Mono
   discipline: Industrial
   tier: 2
-  cost: 50000 # LuaM: 12500 > 50000
+  cost: 50000 # SCM: 12500 > 50000
   recipeUnlocks:
   - NuclearCentrifugeMachineCircuitboard
   - PlutoniumReactorFuelRod
@@ -50,4 +50,4 @@
   - NuclearPowerGeneration
   #radioChannels:
   #- Engineering
-  position: 10, 10 # Mono # LuaM: -3, 5 > 10, 10
+  position: 10, 10 # Mono # SCM: -3, 5 > 10, 10

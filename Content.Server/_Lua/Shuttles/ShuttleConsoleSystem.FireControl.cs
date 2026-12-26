@@ -23,7 +23,7 @@ public sealed partial class ShuttleConsoleSystem
         });
     }
 
-    // LuaM-start
+    // SCM-start
     public void UpdateConsoleWeapons(EntityUid console)
     {
         if (!_ui.IsUiOpen(console, ShuttleConsoleUiKey.Key))
@@ -32,7 +32,7 @@ public sealed partial class ShuttleConsoleSystem
         var weapons = _fireControl.GetShuttleConsoleWeapons(console);
         _ui.ServerSendUiMessage(console, ShuttleConsoleUiKey.Key, new ShuttleConsoleWeaponsMessage(weapons));
     }
-    // LuaM-end
+    // SCM-end
 
     private ShuttleBoundUserInterfaceState WithFireControl(EntityUid console, ShuttleBoundUserInterfaceState state)
     {
@@ -50,6 +50,6 @@ public sealed partial class ShuttleConsoleSystem
     private void OnShuttleConsoleRefreshFireControl(EntityUid uid, ShuttleConsoleComponent component, ShuttleConsoleRefreshFireControlMessage args)
     {
         _fireControl.RefreshShuttleConsoleWeapons(uid);
-        UpdateConsoleWeapons(uid); // LuaM
+        UpdateConsoleWeapons(uid); // SCM
     }
 }

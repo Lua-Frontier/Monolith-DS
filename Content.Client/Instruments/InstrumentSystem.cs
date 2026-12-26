@@ -139,23 +139,23 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         instrument.SequenceDelay = 0;
         instrument.SequenceStartTick = 0;
-        // LuaM-start
+        // SCM-start
         var start = _gameTiming.RealTime;
         instrument.Renderer = _midiManager.GetNewRenderer();
         ReportSlowMidi("synth setup", start);
         if (instrument.Renderer is not { } current)
             return;
-        // LuaM-end
+        // SCM-end
 
         current.SendMidiEvent(RobustMidiEvent.SystemReset(current.SequencerTick));
         UpdateRenderer(uid, instrument);
         current.OnMidiPlayerFinished += () =>
         {
-            // LuaM-start
+            // SCM-start
             // The old synth can finish on the audio thread after a new track has started.
             if (instrument.Renderer != current)
                 return;
-            // LuaM-end
+            // SCM-end
             instrument.PlaybackEndedInvoke();
             EndRenderer(uid, fromStateChange, instrument);
         };
@@ -232,7 +232,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (instrument.Renderer is { } renderer)
         {
-            renderer.OnMidiEvent -= instrument.MidiEventBuffer.Add; // LuaM
+            renderer.OnMidiEvent -= instrument.MidiEventBuffer.Add; // SCM
             renderer.Master = null;
             renderer.SystemReset();
             renderer.ClearAllEvents();
@@ -279,7 +279,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         SetMaster(uid, null);
         instrument.MidiEventBuffer.Clear();
-        instrument.Renderer.OnMidiEvent -= instrument.MidiEventBuffer.Add; // LuaM
+        instrument.Renderer.OnMidiEvent -= instrument.MidiEventBuffer.Add; // SCM
         instrument.Renderer.OnMidiEvent += instrument.MidiEventBuffer.Add;
         return true;
 
@@ -293,7 +293,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
     public bool OpenMidi(EntityUid uid, byte[] data, InstrumentComponent? instrument = null)
     {
-        // LuaM-start
+        // SCM-start
         if (data.Length is 0 or > MidiParser.MidiParser.FileSizeLimit)
             return false;
 
@@ -335,7 +335,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (elapsed.TotalMilliseconds >= 100)
             Log.Warning($"Slow MIDI {stage} ({elapsed.TotalMilliseconds:F0} ms)");
     }
-    // LuaM-end
+    // SCM-end
 
     public bool CloseInput(EntityUid uid, bool fromStateChange, InstrumentComponent? instrument = null)
     {
@@ -375,10 +375,10 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         MaxMidiEventsPerBatch = obj;
     }
 
-    // LuaM-start
+    // SCM-start
     internal static bool IsResetOnly(RobustMidiEvent[] events) =>
         events is [{ Status: 0xFF, Data1: 0, Data2: 0 }];
-    // LuaM-end
+    // SCM-end
 
     private void OnMidiEventRx(InstrumentMidiEventEvent midiEv)
     {
@@ -387,7 +387,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        // LuaM-start
+        // SCM-start
         if (midiEv.MidiEvent.Length == 0 || instrument.IsInputOpen || instrument.IsMidiOpen)
             return;
 
@@ -403,7 +403,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (instrument.Renderer is not { } renderer)
             return;
-        // LuaM-end
+        // SCM-end
 
         if (instrument.SequenceStartTick <= 0)
         {
@@ -511,7 +511,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
                 ? instrument.Renderer!.SequencerTick - bufferTicks
                 : int.MaxValue;
 
-            // LuaM-start
+            // SCM-start
             var buffer = instrument.MidiEventBuffer;
             var count = Math.Min(max, buffer.Count);
             var eventCount = 0;
@@ -523,7 +523,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
             var events = new RobustMidiEvent[eventCount];
             buffer.CopyTo(0, events, 0, eventCount);
-            // LuaM-end
+            // SCM-end
 
             RaiseNetworkEvent(new InstrumentMidiEventEvent(GetNetEntity(uid), events));
 

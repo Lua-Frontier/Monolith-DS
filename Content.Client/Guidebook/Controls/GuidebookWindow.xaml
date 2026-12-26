@@ -8,7 +8,7 @@
                 Title="{Loc 'guidebook-window-title'}">
     <SplitContainer Orientation="Horizontal" HorizontalExpand="True" Name="Split">
         <!-- Guide select -->
-        <!-- LuaM: fixed minimum, while long tree rows scroll within the user-chosen width. -->
+        <!-- SCM: fixed minimum, while long tree rows scroll within the user-chosen width. -->
         <BoxContainer Orientation="Horizontal" Name="TreeBox" MinWidth="160">
             <fancyTree:FancyTree Name="Tree" VerticalExpand="True" HorizontalExpand="True" Access="Public"/>
             <cc:VSeparator StyleClasses="LowDivider" Margin="0 -2"/>
@@ -22,7 +22,7 @@
                     Margin="0 5 10 5">
                 </LineEdit>
             </BoxContainer>
-            <!-- LuaM: InitializeLayout moves this control into the window title row. -->
+            <!-- SCM: InitializeLayout moves this control into the window title row. -->
             <BoxContainer Access="Internal" Name="ReturnContainer" Orientation="Horizontal" HorizontalAlignment="Right" Visible="False" SeparationOverride="2">
                 <Button Name="BackButton" Text="{Loc 'guidebook-navigation-back'}" Disabled="True"
                         StyleClasses="OpenRight"/>

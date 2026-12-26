@@ -4,7 +4,7 @@
   id: ShardBase
   description: It's a shard of some unknown material.
   components:
-  - type: UnitStack # LuaM: shards stack, see the stack types in _LuaM/Stacks/shards.yml
+  - type: UnitStack # SCM: shards stack, see the stack types in _SCM/Stacks/shards.yml
   - type: Sharp
   - type: Execution
     doAfterDuration: 4.0
@@ -94,11 +94,11 @@
   name: glass shard
   description: A small piece of glass.
   components:
-  # LuaM-start: shards stack
+  # SCM-start: shards stack
   - type: Stack
-    stackType: LuaMShardGlass
+    stackType: SCMShardGlass
     count: 1
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     color: "#bbeeff"
   - type: ToolRefinable
@@ -130,11 +130,11 @@
   name: reinforced glass shard
   description: A small piece of reinforced glass.
   components:
-  # LuaM-start: shards stack
+  # SCM-start: shards stack
   - type: Stack
-    stackType: LuaMShardGlassReinforced
+    stackType: SCMShardGlassReinforced
     count: 1
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     color: "#96cdef"
   - type: MeleeWeapon
@@ -171,11 +171,11 @@
   name: plasma glass shard
   description: A small piece of plasma glass.
   components:
-  # LuaM-start: shards stack
+  # SCM-start: shards stack
   - type: Stack
-    stackType: LuaMShardGlassPlasma
+    stackType: SCMShardGlassPlasma
     count: 1
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     color: "#FF72E7"
   - type: MeleeWeapon
@@ -214,11 +214,11 @@
   name: uranium glass shard
   description: A small piece of uranium glass.
   components:
-  # LuaM-start: shards stack
+  # SCM-start: shards stack
   - type: Stack
-    stackType: LuaMShardGlassUranium
+    stackType: SCMShardGlassUranium
     count: 1
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     color: "#8eff7a"
   - type: MeleeWeapon
@@ -259,11 +259,11 @@
   name: clockwork glass shard
   description: A small piece of brass-infused glass.
   components:
-  # LuaM-start: shards stack
+  # SCM-start: shards stack
   - type: Stack
-    stackType: LuaMShardGlassClockwork
+    stackType: SCMShardGlassClockwork
     count: 1
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     color: "#e0aa36"
   - type: ToolRefinable

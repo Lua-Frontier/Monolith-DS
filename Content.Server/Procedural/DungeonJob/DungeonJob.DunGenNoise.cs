@@ -6,7 +6,7 @@ using Content.Shared.Procedural.DungeonGenerators;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -37,7 +37,7 @@ public sealed partial class DungeonJob
         var frontier = new Queue<Vector2i>();
         var rooms = new List<DungeonRoom>();
         var tileCount = 0;
-        var tileCap = SeededRandom.NextGaussian(random, dungen.TileCap, dungen.CapStd); // LuaM
+        var tileCap = SeededRandom.NextGaussian(random, dungen.TileCap, dungen.CapStd); // SCM
         var visited = new HashSet<Vector2i>();
 
         while (iterations > 0 && tileCount < tileCap)

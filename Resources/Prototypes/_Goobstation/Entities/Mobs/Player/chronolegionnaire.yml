@@ -6,7 +6,7 @@
       sprite: Mobs/Species/Human/parts.rsi
       state: full
     - type: RandomMetadata
-      nameSegments: [ NamesBorer ] # LuaM: names_borer > NamesBorer
+      nameSegments: [ NamesBorer ] # SCM: names_borer > NamesBorer
     - type: RandomHumanoidSpawner
       settings: ChronoLegionnaire
 

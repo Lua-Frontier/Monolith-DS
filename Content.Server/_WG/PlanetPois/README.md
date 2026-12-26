@@ -54,7 +54,7 @@ them over: dark, with webs and bones along the edges and lurkers inside (`tunnel
 risen wreck crew). A tunnel keeps off the sites and clear of bends and junctions, and a footpath meeting the road
 inside one leaves a gap in its wall. Every road world has them.
 
-<!-- LuaM-start -->
+<!-- SCM-start -->
 The table's `wrecks` section selects purchasable shipyard hulls by size.
 Verda tries to place three or four, keeping the entire hull outside the configured
 city, road and site clearances. A different ship can be tried when a hull finds
@@ -64,13 +64,13 @@ cut happens after map initialization so that generators that start automatically
 shut down too. It drains network and equipment backup batteries and preserves
 loose power cells.
 
-The `LuaMPlanetWreck` rule uses the same ship pool and clearance checks during play.
+The `SCMPlanetWreck` rule uses the same ship pool and clearance checks during play.
 Every 15 minutes it rolls an 8% chance. A successful launch starts a one-hour
 cooldown and counts toward a three-launch round limit. The shuttle enters
 atmospheric transit without power. The normal Z-level impact system breaks the
 ship on touchdown. Players below orbit on the affected planet receive a warning
 with the estimated coordinates when the descent starts.
-<!-- LuaM-end -->
+<!-- SCM-end -->
 
 A placed wreck or camp hull is settled into the ground (`SettleWreck`): a city grid and z-level anchor with a static
 body, inherent gravity and a roof over every tile, and no shuttle. If one leaves its world's layers however it got out,

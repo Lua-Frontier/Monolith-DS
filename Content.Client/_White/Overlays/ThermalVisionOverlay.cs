@@ -4,14 +4,14 @@ using Content.Client.Stealth;
 using Content.Shared._White.Overlays;
 using Content.Shared.Body.Components;
 using Content.Shared.Chemistry.Components;
-using Content.Shared.Mobs.Components; // LuaM
+using Content.Shared.Mobs.Components; // SCM
 using Content.Shared.Stealth.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
-using Robust.Shared.Prototypes; // LuaM
+using Robust.Shared.Prototypes; // SCM
 using Robust.Shared.Timing;
 
 namespace Content.Client._White.Overlays;
@@ -21,15 +21,15 @@ public sealed partial class ThermalVisionOverlay : Overlay
     [Dependency] private IEntityManager _entity = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IPrototypeManager _prototype = default!; // LuaM
+    [Dependency] private IPrototypeManager _prototype = default!; // SCM
 
     private readonly TransformSystem _transform;
     private readonly StealthSystem _stealth;
     private readonly ContainerSystem _container;
     private readonly SharedPointLightSystem _light;
-    private readonly SpriteSystem _sprite; // LuaM
+    private readonly SpriteSystem _sprite; // SCM
 
-    private static readonly ProtoId<ShaderPrototype> ThermalShader = "ThermalVision"; // LuaM: Goobstation thermal shader
+    private static readonly ProtoId<ShaderPrototype> ThermalShader = "ThermalVision"; // SCM: Goobstation thermal shader
 
     public override bool RequestScreenTexture => true;
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
@@ -50,7 +50,7 @@ public sealed partial class ThermalVisionOverlay : Overlay
         _transform = _entity.System<TransformSystem>();
         _stealth = _entity.System<StealthSystem>();
         _light = _entity.System<SharedPointLightSystem>();
-        _sprite = _entity.System<SpriteSystem>(); // LuaM
+        _sprite = _entity.System<SpriteSystem>(); // SCM
 
         ZIndex = -1;
     }
@@ -91,22 +91,22 @@ public sealed partial class ThermalVisionOverlay : Overlay
         var eyeRot = eye.Rotation;
 
         _entries.Clear();
-        var visibilityMask = _entity.TryGetComponent<EyeComponent>(player, out var playerEye) ? playerEye.VisibilityMask : EyeComponent.DefaultVisibilityMask; // LuaM
+        var visibilityMask = _entity.TryGetComponent<EyeComponent>(player, out var playerEye) ? playerEye.VisibilityMask : EyeComponent.DefaultVisibilityMask; // SCM
         var entities = _entity.EntityQueryEnumerator<BodyComponent, SpriteComponent, TransformComponent>();
         while (entities.MoveNext(out var uid, out var body, out var sprite, out var xform))
         {
-            if (body.ThermalVisibility) // LuaM
+            if (body.ThermalVisibility) // SCM
                 TryAddEntry(uid, sprite, xform, mapId, eyeRot, visibilityMask);
         }
 
-        // LuaM start
+        // SCM start
         var mobs = _entity.EntityQueryEnumerator<MobStateComponent, SpriteComponent, TransformComponent>();
         while (mobs.MoveNext(out var uid, out _, out var sprite, out var xform))
         {
             if (!_entity.HasComponent<BodyComponent>(uid))
                 TryAddEntry(uid, sprite, xform, mapId, eyeRot, visibilityMask);
         }
-        // LuaM end
+        // SCM end
 
         foreach (var entry in _entries)
         {
@@ -121,12 +121,12 @@ public sealed partial class ThermalVisionOverlay : Overlay
         if (!CanSee(uid, sprite))
             return;
 
-        if (_entity.TryGetComponent<VisibilityComponent>(uid, out var visibility) && (visibility.Layer & visibilityMask) == 0) // LuaM
+        if (_entity.TryGetComponent<VisibilityComponent>(uid, out var visibility) && (visibility.Layer & visibilityMask) == 0) // SCM
             return;
 
         // Mono - teargas hides you from smoke
         if (_entity.HasComponent<SmokeAffectedComponent>(uid))
-            return; // LuaM: return > continue, one entity in smoke hid everyone from thermals
+            return; // SCM: return > continue, one entity in smoke hid everyone from thermals
 
         var entity = uid;
 
@@ -169,7 +169,7 @@ public sealed partial class ThermalVisionOverlay : Overlay
         var rotation = _transform.GetWorldRotation(xform);
 
 
-        // LuaM start: Goobstation thermal shader instead of a flat tint
+        // SCM start: Goobstation thermal shader instead of a flat tint
         // Layer shaders reset the handle shader, so they are taken off for the draw. Displaced clothing layers
         // need their shader to render right, those are hidden instead.
         var originalColor = sprite.Color;
@@ -200,12 +200,12 @@ public sealed partial class ThermalVisionOverlay : Overlay
             _sprite.LayerSetColor((uid, sprite), index, data.Color);
             _sprite.LayerSetVisible((uid, sprite), index, true);
         }
-        // LuaM end
+        // SCM end
     }
 
     private bool CanSee(EntityUid uid, SpriteComponent sprite)
     {
-        // LuaM: thermals see the body heat of stealthed people too, the stealth visibility check was removed
+        // SCM: thermals see the body heat of stealthed people too, the stealth visibility check was removed
         return sprite.Visible;
     }
 

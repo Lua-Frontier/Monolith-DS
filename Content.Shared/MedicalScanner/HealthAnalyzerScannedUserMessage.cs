@@ -19,7 +19,7 @@ public sealed class HealthAnalyzerScannedUserMessage : BoundUserInterfaceMessage
     public bool? Unrevivable;
     public bool? Uncloneable; // Frontier
 
-    // LuaM-start: humanity left and the humanity limit of the scanned person
+    // SCM-start: humanity left and the humanity limit of the scanned person
     public float? HumanityLeft;
     public float? HumanityMax;
 
@@ -34,11 +34,11 @@ public sealed class HealthAnalyzerScannedUserMessage : BoundUserInterfaceMessage
     public HashSet<string>? HeavyAddictions;
 
     // damage of every damaged body part
-    public List<Content.Shared._LuaM.Medical.HealthAnalyzerPartDamage>? PartDamage;
+    public List<Content.Shared._SCM.Medical.HealthAnalyzerPartDamage>? PartDamage;
 
     // reagents in the bloodstream and their amounts
     public Dictionary<string, Content.Shared.FixedPoint.FixedPoint2>? BloodChemicals;
-    // LuaM-end
+    // SCM-end
 
     public HealthAnalyzerScannedUserMessage(NetEntity? targetEntity, float temperature, float bloodLevel, bool? scanMode, bool? bleeding, bool? unrevivable, bool? uncloneable, Dictionary<TargetBodyPart, TargetIntegrity>? body, NetEntity? part = null) // Shitmed Change
     {

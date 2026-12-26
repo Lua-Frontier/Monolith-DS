@@ -15,12 +15,12 @@ public sealed partial class MiniTechnologyCardControl : Control
     /// The technology that this control represents
     public readonly TechnologyPrototype Technology;
 
-    // LuaM-start:
+    // SCM-start:
     /// <summary>
     /// Raised when the card is clicked, see <see cref="MakeSelectable"/>.
     /// </summary>
     public event Action<TechnologyPrototype>? OnSelected;
-    // LuaM-end.
+    // SCM-end.
 
     public MiniTechnologyCardControl(TechnologyPrototype technology, IPrototypeManager prototypeManager, SpriteSystem spriteSys, FormattedMessage description)
     {
@@ -63,7 +63,7 @@ public sealed partial class MiniTechnologyCardControl : Control
         Technology = technology;
     }
 
-    // LuaM
+    // SCM
     /// <summary>
     /// Lets the card be clicked to go to its technology, it is a disabled button by default.
     /// </summary>
@@ -72,5 +72,5 @@ public sealed partial class MiniTechnologyCardControl : Control
         Main.Disabled = false;
         Main.OnPressed += _ => OnSelected?.Invoke(Technology);
     }
-    // LuaM-end.
+    // SCM-end.
 }

@@ -1,5 +1,5 @@
 using Content.Shared._Crescent.ShipShields;
-using Content.Server.Construction; // LuaM
+using Content.Server.Construction; // SCM
 using Content.Server.Power.Components;
 using Content.Shared.Projectiles;
 using Robust.Shared.Physics.Components;
@@ -25,18 +25,18 @@ public partial class ShipShieldsSystem
     {
         SubscribeLocalEvent<ShipShieldEmitterComponent, ShieldDeflectedEvent>(OnShieldDeflected);
         SubscribeLocalEvent<ShipShieldEmitterComponent, ExaminedEvent>(OnExamined);
-        // LuaM: ComponentShutdown already drops the field owned by this emitter.
-        SubscribeLocalEvent<ShipShieldEmitterComponent, GetConstructionToolUseDurationEvent>(OnShieldDeconstruction); // LuaM
+        // SCM: ComponentShutdown already drops the field owned by this emitter.
+        SubscribeLocalEvent<ShipShieldEmitterComponent, GetConstructionToolUseDurationEvent>(OnShieldDeconstruction); // SCM
     }
 
 
-    // LuaM-start
+    // SCM-start
     private void OnShieldDeconstruction(Entity<ShipShieldEmitterComponent> ent, ref GetConstructionToolUseDurationEvent args)
     {
         if (args.Edge.Target == "machineFrame")
             args.Duration = TimeSpan.FromSeconds(60);
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnShieldDeflected(EntityUid uid, ShipShieldEmitterComponent component, ShieldDeflectedEvent args)
     {
@@ -63,7 +63,7 @@ public partial class ShipShieldsSystem
             return;
 
         args.PushMarkup(Loc.GetString("shield-emitter-examine", ("basedraw", component.BaseDraw), ("additional", CalculateLoadDamage(component))));
-        if (Transform(uid).GridUid is { } grid && ShieldForbidden(grid)) // LuaM
+        if (Transform(uid).GridUid is { } grid && ShieldForbidden(grid)) // SCM
             args.PushMarkup(Loc.GetString("shield-emitter-examine-invalid-grid"));
     }
 

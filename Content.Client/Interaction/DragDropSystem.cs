@@ -44,7 +44,7 @@ public sealed partial class DragDropSystem : SharedDragDropSystem
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
-    [Dependency] private SpriteSystem _sprite = default!; // LuaM
+    [Dependency] private SpriteSystem _sprite = default!; // SCM
 
     // how often to recheck possible targets (prevents calling expensive
     // check logic each update)
@@ -459,7 +459,7 @@ public sealed partial class DragDropSystem : SharedDragDropSystem
             }
 
             // highlight depending on whether its in or out of range
-            // LuaM: per-id post shaders since RT 286, the outline no longer has to wait for other shaders to go away
+            // SCM: per-id post shaders since RT 286, the outline no longer has to wait for other shaders to go away
             _sprite.SetPostShader((entity, inRangeSprite), new SpriteComponent.PostShaderArgs(ContentPostShaderIds.DragDropOutline, valid.Value ? _dropTargetInRangeShader! : _dropTargetOutOfRangeShader!)
             {
                 After = ContentPostShaderIds.AfterBaseEffects,
@@ -473,7 +473,7 @@ public sealed partial class DragDropSystem : SharedDragDropSystem
     {
         foreach (var highlightedSprite in _highlightedSprites)
         {
-            _sprite.RemovePostShader(highlightedSprite, ContentPostShaderIds.DragDropOutline); // LuaM
+            _sprite.RemovePostShader(highlightedSprite, ContentPostShaderIds.DragDropOutline); // SCM
             highlightedSprite.RenderOrder = 0;
         }
 

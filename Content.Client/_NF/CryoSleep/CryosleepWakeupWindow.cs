@@ -11,7 +11,7 @@ public sealed partial class CryosleepWakeupWindow : DefaultWindow
     public Button DenyButton;
     public Button AcceptButton;
 
-    public event Action? AcceptPressed; // LuaM
+    public event Action? AcceptPressed; // SCM
 
     public CryosleepWakeupWindow()
     {
@@ -73,16 +73,16 @@ public sealed partial class CryosleepWakeupWindow : DefaultWindow
 
     private void OnAccept()
     {
-        AcceptPressed?.Invoke(); // LuaM
+        AcceptPressed?.Invoke(); // SCM
 
         // Disable the buttons to make the user wait for a response
         AcceptButton.Disabled = true;
         DenyButton.Disabled = true;
     }
 
-    public void HandleWakeupResponse(ReturnToBodyStatus status) // LuaM
+    public void HandleWakeupResponse(ReturnToBodyStatus status) // SCM
     {
-        if (status == ReturnToBodyStatus.Success) // LuaM
+        if (status == ReturnToBodyStatus.Success) // SCM
         {
             Close();
             return;
@@ -90,13 +90,13 @@ public sealed partial class CryosleepWakeupWindow : DefaultWindow
 
         // Failure
         DenyButton.Disabled = false;
-        if (status == ReturnToBodyStatus.Occupied) // LuaM
+        if (status == ReturnToBodyStatus.Occupied) // SCM
             Label.SetMessage(Loc.GetString("cryo-wakeup-result-occupied"));
-        else if (status == ReturnToBodyStatus.NoCryopodAvailable) // LuaM
+        else if (status == ReturnToBodyStatus.NoCryopodAvailable) // SCM
             Label.SetMessage(Loc.GetString("cryo-wakeup-result-no-cryopod"));
-        else if (status == ReturnToBodyStatus.BodyMissing) // LuaM
+        else if (status == ReturnToBodyStatus.BodyMissing) // SCM
             Label.SetMessage(Loc.GetString("cryo-wakeup-result-no-body"));
-        else if (status == ReturnToBodyStatus.Disabled) // LuaM
+        else if (status == ReturnToBodyStatus.Disabled) // SCM
             Label.SetMessage(Loc.GetString("cryo-wakeup-result-disabled"));
     }
 }

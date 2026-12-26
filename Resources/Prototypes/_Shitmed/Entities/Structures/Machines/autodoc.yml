@@ -1,4 +1,4 @@
-# LuaM: working autodoc, ported from Nebula (Content.Medical Autodoc)
+# SCM: working autodoc, ported from Nebula (Content.Medical Autodoc)
 
 - type: entity
   parent: [ ConstructibleMachine, BaseMachinePowered ]
@@ -10,7 +10,7 @@
     guides:
     - ColossusSurgery
   - type: Sprite
-    sprite: _LuaM/Structures/Machines/autodoc.rsi
+    sprite: _SCM/Structures/Machines/autodoc.rsi
     snapCardinals: true
     layers:
     - state: idle

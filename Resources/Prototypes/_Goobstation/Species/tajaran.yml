@@ -7,9 +7,9 @@
   markingLimits: MobTajaranMarkingLimits
   dollPrototype: MobTajaranDummy
   skinColoration: Hues
-  maleFirstNames: NamesTajaranFirst # LuaM: names_tajaran_first > 
-  femaleFirstNames: NamesTajaranFirst # LuaM: names_tajaran_first > 
-  lastNames: NamesTajaranLast # LuaM: names_tajaran_last > 
+  maleFirstNames: NamesTajaranFirst # SCM: names_tajaran_first >
+  femaleFirstNames: NamesTajaranFirst # SCM: names_tajaran_first >
+  lastNames: NamesTajaranLast # SCM: names_tajaran_last >
 
 
 - type: markingPoints

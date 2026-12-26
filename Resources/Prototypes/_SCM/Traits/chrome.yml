@@ -1,0 +1,71 @@
+- type: trait
+  id: ChromeIntolerance
+  name: trait-scm-chrome-intolerance-name
+  description: trait-scm-chrome-intolerance-desc
+  category: Physical
+  cost: -3
+  mutuallyExclusiveTraits:
+  - ChromeLoyalty
+  # no chrome implants from traits
+  - PlasteelMantisBlades
+  - PrybarProsthetics
+  - BionicLegs
+  - DermalArmor
+  - ThermalEyeModules
+  speciesBlacklist:
+  - IPC
+  whitelist:
+    components:
+    - Humanity
+  components:
+  - type: ChromeIntolerance
+
+- type: trait
+  id: ChromeLoyalty
+  name: trait-scm-chrome-loyalty-name
+  description: trait-scm-chrome-loyalty-desc
+  category: Physical
+  cost: 5
+  mutuallyExclusiveTraits:
+  - ChromeIntolerance
+  speciesBlacklist:
+  - IPC
+  whitelist:
+    components:
+    - Humanity
+  components:
+  - type: ChromeLoyalty
+    bonus: 2
+
+- type: trait
+  id: PlasteelMantisBlades
+  name: trait-scm-plasteel-mantis-blades-name
+  description: trait-scm-plasteel-mantis-blades-desc
+  category: Physical
+  cost: 4
+  mutuallyExclusiveTraits:
+  - ChromeIntolerance
+  components:
+  - type: TraitOrganForEachPart
+    organ: OrganArmMantisBladePlasteel
+
+- type: trait
+  id: ThermalEyeModules
+  name: trait-scm-thermal-eye-modules-name
+  description: trait-scm-thermal-eye-modules-desc
+  category: Physical
+  cost: 4
+  mutuallyExclusiveTraits:
+  - ChromeIntolerance
+  speciesBlacklist:
+  # innate thermal vision
+  - Vulpkanin
+  - Protogen
+  # no eyes slot in the head
+  - Diona
+  - SlimePerson
+  components:
+  - type: TraitOrganForEachPart
+    organ: ThermalCyberneticEyesBlackMarket
+    partType: Head
+    replace: true

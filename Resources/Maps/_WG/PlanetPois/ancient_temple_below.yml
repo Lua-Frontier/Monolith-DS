@@ -65,7 +65,7 @@ entities:
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorCobweb1
+            id: SCMDecorCobweb1
           decals:
             0: 1,14
             1: 1,9
@@ -73,13 +73,13 @@ entities:
             angle: -1.570796 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorCobweb2
+            id: SCMDecorCobweb2
           decals:
             2: -11,4
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorCobweb2
+            id: SCMDecorCobweb2
           decals:
             3: 3,9
             4: 11,9
@@ -89,7 +89,7 @@ entities:
             angle: 1.570796 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorCobweb2
+            id: SCMDecorCobweb2
           decals:
             7: -13,8
 - proto: AberrantFleshDigestiveSack

@@ -49,10 +49,10 @@ public sealed partial class VignetteOverlaySystem : EntitySystem
     public void RemoveOverlay()
     {
         if (_overlayManager.HasOverlay<VignetteOverlay>())
-            _overlayManager.RemoveOverlay(_overlay); // LuaM: AddOverlay > RemoveOverlay, the overlay was never removed
+            _overlayManager.RemoveOverlay(_overlay); // SCM: AddOverlay > RemoveOverlay, the overlay was never removed
     }
 
-    public void SetStrength(float strength) // LuaM
+    public void SetStrength(float strength) // SCM
     {
         _overlay.Strength = strength;
     }

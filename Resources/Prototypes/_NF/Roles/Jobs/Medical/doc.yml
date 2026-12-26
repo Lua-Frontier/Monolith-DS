@@ -3,27 +3,27 @@
   name: job-name-doc
   description: job-description-doc
   playTimeTracker: JobDirectorOfCare
-  whitelisted: true # LuaM
+  whitelisted: true # SCM
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 162000 # mono - 45 hours
     - !type:DepartmentTimeRequirement
       department: Medical
       time: 72000 # mono - 20 hours
-    - !type:TraitsRequirement # LuaM: heretics can't take this job
+    - !type:TraitsRequirement # SCM: heretics can't take this job
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   alternateRequirementSets: # mono
     longerPlaytimeLessSec: # mono
     - !type:OverallPlaytimeRequirement # mono
       time: 234000 # mono 65 hours
-    - !type:TraitsRequirement # LuaM: heretics can't take this job
+    - !type:TraitsRequirement # SCM: heretics can't take this job
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   startingGear: DocGear
   alwaysUseSpawner: true
   assignedCompany: MD
@@ -34,9 +34,9 @@
   displayWeight: 60 # Second from the top # mono - first from top
   canBeAntag: false
   accessGroups:
-  - Medical # LuaM: AllAccessMono > Medical, medicine only, no TSF and Colossus access
+  - Medical # SCM: AllAccessMono > Medical, medicine only, no TSF and Colossus access
   guides:
-  - ColossusMedicalFaction # LuaM: Caelestinus > ColossusMedicalFaction
+  - ColossusMedicalFaction # SCM: Caelestinus > ColossusMedicalFaction
   special:
 # - !type:AddImplantSpecial
 #   implants: [ MindShieldImplant ] # Mono - remove TSFMC implants
@@ -53,7 +53,7 @@
   - !type:GiveItemOnHolidaySpecial
     holiday: FrontierBirthday
     prototype: FrontierBirthdayGift
-  - !type:AddLanguageSpecial # LuaM
+  - !type:AddLanguageSpecial # SCM
     languagesSpoken:
     - Freespeak
     languagesUnderstood:

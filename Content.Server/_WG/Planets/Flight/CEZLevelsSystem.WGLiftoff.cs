@@ -71,7 +71,7 @@ public sealed partial class CEZLevelsSystem
             return Loc.GetString("wg-liftoff-no-hull");
 
         if (!WgIsFlyableGrid(grid))
-            return WgGroundRefusal(grid); // LuaM
+            return WgGroundRefusal(grid); // SCM
 
         var transitSet = CollectTransitSet(grid);
         string? eventReason = null;
@@ -202,34 +202,34 @@ public sealed partial class CEZLevelsSystem
 
         if (TryComp<CEZTransitMapComponent>(map, out var transit))
         {
-            if (transit.LowerMap is not { } lower || !WgIsGroundUnder(grid, lower)) // LuaM: WgIsGroundUnder
+            if (transit.LowerMap is not { } lower || !WgIsGroundUnder(grid, lower)) // SCM: WgIsGroundUnder
                 return true;
 
             return TryComp<CEZPhysicsComponent>(grid, out var zPhysics) && zPhysics.LocalPosition >= WGTakeoffProgress;
         }
 
-        return HasComp<WGPlanetLayerComponent>(map) && !WgIsGroundUnder(grid, map); // LuaM: WgIsGroundUnder
+        return HasComp<WGPlanetLayerComponent>(map) && !WgIsGroundUnder(grid, map); // SCM: WgIsGroundUnder
     }
 
-    // LuaM-start: ship guns stay quiet on a planet's ground and until the hull has taken off from it
-    public const float LuaMShipGunsMinAltitude = 4f;
+    // SCM-start: ship guns stay quiet on a planet's ground and until the hull has taken off from it
+    public const float SCMShipGunsMinAltitude = 4f;
 
-    public bool LuaMNearPlanetGround(EntityUid grid)
+    public bool SCMNearPlanetGround(EntityUid grid)
     {
         if (Transform(grid).MapUid is not { } map || HasComp<WGOrbitLayerComponent>(map))
             return false;
 
         var onPlanet = HasComp<WGPlanetLayerComponent>(map) || HasComp<CEZTransitMapComponent>(map) && WgIsPlanetFlight(grid);
-        return onPlanet && GetAbsoluteAltitude(grid) < LuaMShipGunsMinAltitude;
+        return onPlanet && GetAbsoluteAltitude(grid) < SCMShipGunsMinAltitude;
     }
-    // LuaM-end
+    // SCM-end
 
     private bool WgIsGroundLayer(EntityUid map)
     {
         return HasComp<CEZGroundLayerComponent>(map) || TryComp<CEZMapComponent>(map, out var zMap) && zMap.Depth == 0;
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Whether a hull has ground under it on a map: the planet's ground layer, or a city floor's layer with the floor under
     /// the hull. One test for holding a hover, landing, drag and the lift-lost callouts.
@@ -238,7 +238,7 @@ public sealed partial class CEZLevelsSystem
     {
         return _wgLandingSurvey.IsGroundUnder(hull, map);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>Adds every valid latch to CE's ordinary per-grid upward input.</summary>
     private void WgCollectLiftoffInputs()

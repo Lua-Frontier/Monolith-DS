@@ -1,5 +1,5 @@
 using Content.Shared._Shitmed.Targeting;
-using Content.Shared._LuaM.Traits; // LuaM
+using Content.Shared._SCM.Traits; // SCM
 // Shitmed Change
 using Content.Shared.Body.Systems;
 using Content.Shared.CCVar;
@@ -37,7 +37,7 @@ namespace Content.Shared.Damage
 
         private EntityQuery<AppearanceComponent> _appearanceQuery;
         private EntityQuery<DamageableComponent> _damageableQuery;
-        private EntityQuery<HealingModifierComponent> _healingModifierQuery; // LuaM
+        private EntityQuery<HealingModifierComponent> _healingModifierQuery; // SCM
 
         public float UniversalAllDamageModifier { get; private set; } = 1f;
         public float UniversalAllHealModifier { get; private set; } = 1f;
@@ -60,7 +60,7 @@ namespace Content.Shared.Damage
 
             _appearanceQuery = GetEntityQuery<AppearanceComponent>();
             _damageableQuery = GetEntityQuery<DamageableComponent>();
-            _healingModifierQuery = GetEntityQuery<HealingModifierComponent>(); // LuaM
+            _healingModifierQuery = GetEntityQuery<HealingModifierComponent>(); // SCM
 
             // Damage modifier CVars are updated and stored here to be queried in other systems.
             // Note that certain modifiers requires reloading the guidebook.
@@ -109,7 +109,7 @@ namespace Content.Shared.Damage
             {
                 // Initialize damage dictionary, using the types and groups from the damage
                 // container prototype
-                // LuaM-start
+                // SCM-start
                 var capacity = damageContainerPrototype.SupportedTypes.Count;
                 foreach (var groupId in damageContainerPrototype.SupportedGroups)
                 {
@@ -117,7 +117,7 @@ namespace Content.Shared.Damage
                 }
 
                 component.Damage.DamageDict.EnsureCapacity(capacity);
-                // LuaM-end
+                // SCM-end
                 foreach (var type in damageContainerPrototype.SupportedTypes)
                 {
                     component.Damage.DamageDict.TryAdd(type, FixedPoint2.Zero);
@@ -135,7 +135,7 @@ namespace Content.Shared.Damage
             else
             {
                 // No DamageContainerPrototype was given. So we will allow the container to support all damage types
-                component.Damage.DamageDict.EnsureCapacity(_prototypeManager.Count<DamageTypePrototype>()); // LuaM
+                component.Damage.DamageDict.EnsureCapacity(_prototypeManager.Count<DamageTypePrototype>()); // SCM
                 foreach (var type in _prototypeManager.EnumeratePrototypes<DamageTypePrototype>())
                 {
                     component.Damage.DamageDict.TryAdd(type.ID, FixedPoint2.Zero);
@@ -188,7 +188,7 @@ namespace Content.Shared.Damage
             Barotrauma // flag set by BarotraumaSystem
         }
 
-        // LuaM-start
+        // SCM-start
         /// <summary>
         /// Multiplies only the healing part of the damage, the rest stays as it is.
         /// </summary>
@@ -205,7 +205,7 @@ namespace Content.Shared.Damage
 
             return scaled;
         }
-        // LuaM-end
+        // SCM-end
 
         /// <summary>
         ///     Applies damage specified via a <see cref="DamageSpecifier"/>.
@@ -246,12 +246,12 @@ namespace Content.Shared.Damage
             if (before.Cancelled)
                 return null;
 
-            damage = before.Damage; // LuaM: personal shields can absorb only part of a hit.
+            damage = before.Damage; // SCM: personal shields can absorb only part of a hit.
 
-            // LuaM-start: some bodies heal worse from any source, like IPCs with the complex construction trait
+            // SCM-start: some bodies heal worse from any source, like IPCs with the complex construction trait
             if (_healingModifierQuery.TryComp(uid.Value, out var healingModifier))
                 damage = ScaleHealing(damage, healingModifier.Multiplier);
-            // LuaM-end
+            // SCM-end
 
             // Shitmed Change Start
             var partDamage = new TryChangePartDamageEvent(damage, origin, targetPart, ignoreResistances, canSever ?? true, canEvade ?? false, partMultiplier ?? 1.00f);

@@ -34,7 +34,7 @@ entities:
     - type: Broadphase
     - type: OccluderTree
     - type: Parallax
-      parallax: LuaMZoneSpaceDeep
+      parallax: SCMZoneSpaceDeep
   - uid: 2
     components:
     - type: MetaData

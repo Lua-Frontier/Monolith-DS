@@ -28,7 +28,7 @@
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   startingGear: PDVDenasvarGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true
@@ -46,7 +46,7 @@
   accessGroups:
   - GeneralAccess
   guides:
-  - ColossusNordfallRoles # LuaM: complete organization help
+  - ColossusNordfallRoles # SCM: complete organization help
   special:
   - !type:AddComponentSpecial
     components:
@@ -58,7 +58,7 @@
       - PirateNF
   - !type:AddImplantSpecial
     implants: [ FreelanceTrackingImplant ]
-  - !type:AddImplantSpecial # LuaM add
+  - !type:AddImplantSpecial # SCM add
     implants: [ RadioImplantFreelance ]
   - !type:AddLanguageSpecial # Monolith - Languages
     languagesSpoken:
@@ -78,5 +78,5 @@
     #pocket2: AppraisalTool
   storage:
     back:
-    - BookNordfallSOP # LuaM: faction service handbook
+    - BookNordfallSOP # SCM: faction service handbook
     - RadioHandheldNF

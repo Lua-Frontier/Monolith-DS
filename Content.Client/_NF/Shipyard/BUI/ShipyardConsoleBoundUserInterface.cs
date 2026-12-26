@@ -1,8 +1,8 @@
-// using Content.Client._Mono.Shipyard; // LuaM: ship preview disabled
+// using Content.Client._Mono.Shipyard; // SCM: ship preview disabled
 using Content.Client._NF.Shipyard.UI;
 using Content.Shared._Lua.Shipyard.BUIStates; // Lua
 using Content.Shared._Lua.Shipyard.Events; // Lua
-using Content.Shared._LuaM.Shipyard; // LuaM
+using Content.Shared._SCM.Shipyard; // SCM
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared._NF.Shipyard.BUI;
 using Content.Shared._NF.Shipyard.Events;
@@ -14,7 +14,7 @@ namespace Content.Client._NF.Shipyard.BUI;
 public sealed partial class ShipyardConsoleBoundUserInterface : BoundUserInterface
 {
     private ShipyardConsoleMenu? _menu;
-    // [Dependency] private ShipyardPreviewSystem _preview = default!; // LuaM: ship preview disabled
+    // [Dependency] private ShipyardPreviewSystem _preview = default!; // SCM: ship preview disabled
     public int Balance { get; private set; }
 
     public int? ShipSellValue { get; private set; }
@@ -44,11 +44,11 @@ public sealed partial class ShipyardConsoleBoundUserInterface : BoundUserInterfa
         _menu.OnSellShip += SellShip;
         _menu.OnUnassignDeed += UnassignDeed;
         _menu.OnRenameShip += RenameShip;
-        _menu.OnResaveBlueprint += () => SendMessage(new ShipyardConsoleResaveBlueprintMessage()); // LuaM
-        _menu.OnInstantRepair += () => SendMessage(new ShipyardConsoleInstantRepairMessage()); // LuaM
+        _menu.OnResaveBlueprint += () => SendMessage(new ShipyardConsoleResaveBlueprintMessage()); // SCM
+        _menu.OnInstantRepair += () => SendMessage(new ShipyardConsoleInstantRepairMessage()); // SCM
         _menu.OnDockPortSelected += SelectDockPort; // Lua
         _menu.TargetIdButton.OnPressed += _ => SendMessage(new ItemSlotButtonPressedEvent("ShipyardConsole-targetId"));
-        // _menu.OnPreviewShip += PreviewShip; // LuaM: ship preview disabled
+        // _menu.OnPreviewShip += PreviewShip; // SCM: ship preview disabled
     }
 
     private void Populate(List<string> availablePrototypes, List<string> unavailablePrototypes, bool freeListings, bool validId)
@@ -126,11 +126,11 @@ public sealed partial class ShipyardConsoleBoundUserInterface : BoundUserInterfa
         SendMessage(new SelectDockPortMessage(port));
     }
 
-    // LuaM start: ship preview disabled
+    // SCM start: ship preview disabled
     // private void PreviewShip(VesselPrototype vessel) // Lua: ButtonEventArgs > VesselPrototype
     // {
     //     SendMessage(new ShipyardConsolePreviewMessage());
     //     _preview.TryPreviewGrid(vessel);
     // }
-    // LuaM end
+    // SCM end
 }

@@ -99,10 +99,10 @@
   - ContractorClothingUniformJumpskirtLawyerBlack
   - ContractorClothingUniformJumpsuitLawyerGood
   - ContractorClothingUniformJumpskirtLawyerGood
-  - ContractorClothingUniformJumpsuitRuggedCostume # LuaM
-  - ContractorClothingUniformJumpsuitExpensiveCostume # LuaM
-  - ContractorClothingUniformJumpsuitGoodClownCostume # LuaM
-  - ContractorClothingUniformJumpsuitEmeraldCostume # LuaM
+  - ContractorClothingUniformJumpsuitRuggedCostume # SCM
+  - ContractorClothingUniformJumpsuitExpensiveCostume # SCM
+  - ContractorClothingUniformJumpsuitGoodClownCostume # SCM
+  - ContractorClothingUniformJumpsuitEmeraldCostume # SCM
   - ContractorClothingUniformRandomPunkCroptop # Punkish (Randomized visuals)
   - ContractorClothingUniformRandomPunkTanktop # Punkish (Randomized visuals)
   - ContractorClothingUniformRandomArmlessNoSkirt # Punkish (Randomized visuals)
@@ -721,7 +721,7 @@
   - ContractorBotanistPDA
   - ContractorChaplainPDA
   - ContractorLibrarianPDA
-#  - ContractorMedicalPDA # Commented by LuaM
+#  - ContractorMedicalPDA # Commented by SCM
   - ContractorParamedicPDA
   - ContractorPsychologistPDA
   - ContractorChemistryPDA
@@ -820,7 +820,7 @@
 - type: loadoutGroup
   id: ContractorFace
   name: loadout-group-contractor-face
-  minLimit: 0 # LuaM
+  minLimit: 0 # SCM
   loadouts:
   - ContractorClothingMaskCOG # MONO
   - ContractorClothingMaskBreath
@@ -892,7 +892,7 @@
   #- ContractorSoapNT
   # Frontier - try to mirror the upstream trinkets here, but only if they arent job role restricted in some weird way
   - PlushieLizard
-  - BlueLobsterUncursed # LuaM
+  - BlueLobsterUncursed # SCM
   - ClothingNeckLGBTPin
   - ClothingNeckAllyPin
   - ClothingNeckAromanticPin
@@ -932,7 +932,7 @@
   loadouts:
   - ContractorEncryptionKeyTraffic
   - ContractorEncryptionKeyMedical
-#  - ContractorEncryptionKeyCargo # LuaM: no supply key
+#  - ContractorEncryptionKeyCargo # SCM: no supply key
   - ContractorEncryptionKeyEngineering
   - ContractorEncryptionKeyScience
   fallbacks:
@@ -951,7 +951,7 @@
   id: ContractorCartridge
   name: loadout-group-contractor-cartridge
   minLimit: 0
-  maxLimit: 4 # LuaM: 5 > 4
+  maxLimit: 4 # SCM: 5 > 4
   loadouts:
   - ContractorAppraisalCartridge
   - ContractorMedTekCartridge
@@ -962,7 +962,7 @@
   id: ContractorImplanter
   name: loadout-group-contractor-implanter
   minLimit: 0
-  maxLimit: 5 # LuaM: 2 > 5
+  maxLimit: 5 # SCM: 2 > 5
   loadouts:
   - ContractorMedicalTrackingImplanter
   - ContractorLightImplanter
@@ -981,11 +981,11 @@
   - ContractorBoxFolderMedicalDoctor
   - ContractorBrbSign
   - ContractorHandLabeler
-# - ContractorStampsApprovedDenied # Commented by LuaM
-# LuaM-start:
+# - ContractorStampsApprovedDenied # Commented by SCM
+# SCM-start:
   - ContractorRubberStampApproved
   - ContractorRubberStampDenied
-# LuaM-end.
+# SCM-end.
   - ContractorRubberStampCaptain
   - ContractorRubberStampChaplain
   - ContractorRubberStampDoctor

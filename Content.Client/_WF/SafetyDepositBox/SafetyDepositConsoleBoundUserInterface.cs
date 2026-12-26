@@ -57,5 +57,5 @@ public sealed class SafetyDepositConsoleBoundUserInterface : BoundUserInterface
         _window?.UpdateState(castState);
     }
 
-    // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
+    // SCM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
 }

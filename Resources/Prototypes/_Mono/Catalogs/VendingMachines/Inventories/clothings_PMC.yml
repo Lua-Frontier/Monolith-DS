@@ -17,7 +17,7 @@
     ClothingArmbandPurple: 4294967295 # Infinite
     ClothingArmbandDarkYellow: 4294967295 # Infinite
     ClothingArmbandYellow: 4294967295 # Infinite
-# LuaM-start:
+# SCM-start:
     # region Hats
     ClothingHead22TBeretBlackish: 4294967295 # Infinite
     ClothingHead22TBeretGreenish: 4294967295 # Infinite
@@ -46,9 +46,9 @@
     ClothingNeckMantle22TBSPurpleishCut: 4294967295 # Infinite
     ClothingNeckMantle22TBSWhiteishCut: 4294967295 # Infinite
     ClothingNeckMantle22TBSYellowishCut: 4294967295 # Infinite
- # LuaM-end.
+ # SCM-end.
     # region Balaclavas
-    # LuaM-start # Balaclava
+    # SCM-start # Balaclava
     ClothingBalaclavaSkiMaskWhite: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskBlack: 4294967295 # Infinite
     ClothingBalaclavaSkiMaskGray: 4294967295 # Infinite
@@ -93,7 +93,7 @@
     ClothingBalaclavaClassicMouthBlue: 4294967295 # Infinite
     ClothingBalaclavaClassicMouthPurple: 4294967295 # Infinite
     ClothingBalaclavaClassicMouthPink: 4294967295 # Infinite
-    # LuaM-end
+    # SCM-end
     # region Belts
     ClothingBeltMilitaryWebbing: 4294967295 # Infinite
     ClothingBeltWebbingsNormalBlack: 4294967295 # Infinite
@@ -133,14 +133,14 @@
     ClothingEyesGlassesMercenary: 4294967295 # Infinite
     ClothingEyesGlassesSunglasses: 4294967295 # Infinite
     # region Gloves
-# LuaM-start:
+# SCM-start:
     ClothingHandsGloves22TCombatGreyish: 4294967295 # Infinite
     ClothingHandsGloves22TCombatBlueish: 4294967295 # Infinite
     ClothingHandsGloves22TCombatGreenish: 4294967295 # Infinite
     ClothingHandsGloves22TCombatBattlecolored: 4294967295 # Infinite
     ClothingHandsGloves22TCombatPinkish: 4294967295 # Infinite
     ClothingHandsGloves22TCombatDesertyellow: 4294967295 # Infinite
- # LuaM-end.
+ # SCM-end.
     ClothingHandsGlovesTacticalCombatTan: 4294967295 # Infinite
     ClothingHandsGlovesTacticalCombatBlack: 4294967295 # Infinite
     ClothingHandsGlovesTacticalCombatRangerGreen: 4294967295 # Infinite

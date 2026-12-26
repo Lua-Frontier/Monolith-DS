@@ -17,9 +17,9 @@
   # - SiikMaasTranslator
   # - MarishTranslator
   - NewKinPidginTranslator
-  - AvaliTranslator # LuaM
-  - SharkTranslator # LuaM
-  - AriralTranslator # LuaM
+  - AvaliTranslator # SCM
+  - SharkTranslator # SCM
+  - AriralTranslator # SCM
 
 - type: latheRecipePack
   id: TranslatorImplanters
@@ -40,6 +40,6 @@
 #  - SiikMaasTranslatorImplanter
 #  - MarishTranslatorImplanter
   - NewKinPidginTranslatorImplanter
-  - AvaliTranslatorImplanter # LuaM
-  - SharkTranslatorImplanter # LuaM
-  - AriralTranslatorImplanter # LuaM
+  - AvaliTranslatorImplanter # SCM
+  - SharkTranslatorImplanter # SCM
+  - AriralTranslatorImplanter # SCM

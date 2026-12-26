@@ -19,7 +19,7 @@ using Robust.Shared.Physics.Components;
 using Content.Shared.Whitelist; // Frontier
 using Content.Shared.Buckle.Components; // Frontier
 using Content.Shared.Buckle; // Frontier
-using Content.Shared.Storage.Components; // LuaM
+using Content.Shared.Storage.Components; // SCM
 
 namespace Content.Server.Mech.Equipment.EntitySystems;
 
@@ -202,7 +202,7 @@ public sealed partial class MechGrabberSystem : EntitySystem
         }
         // End Frontier
 
-        // LuaM-start
+        // SCM-start
         if (TryComp<ContainerManagerComponent>(args.Args.Target, out var containerManager))
         {
             var coords = Transform(equipmentComponent.EquipmentOwner.Value).Coordinates;
@@ -222,7 +222,7 @@ public sealed partial class MechGrabberSystem : EntitySystem
                 }
             }
         }
-        // LuaM-end
+        // SCM-end
 
         _container.Insert(args.Args.Target.Value, component.ItemContainer);
         _mech.UpdateUserInterface(equipmentComponent.EquipmentOwner.Value);

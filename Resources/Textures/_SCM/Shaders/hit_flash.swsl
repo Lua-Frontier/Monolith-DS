@@ -1,0 +1,12 @@
+light_mode unshaded;
+
+// SCM-start
+uniform highp vec4 flashTint;
+
+void fragment() {
+    // Sprite post-shaders use premultiplied RGB. Keep alpha for cuts and outlines.
+    highp vec4 tex = zTexture(UV);
+    highp vec3 highlight = mix(vec3(tex.a), tex.rgb, 0.65);
+    COLOR = vec4(tex.rgb + highlight * flashTint.rgb * flashTint.a, tex.a);
+}
+// SCM-end

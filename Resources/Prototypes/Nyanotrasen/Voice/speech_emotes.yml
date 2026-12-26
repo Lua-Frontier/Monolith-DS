@@ -2,8 +2,8 @@
 - type: emote
   id: Hiss
   category: Vocal
-  name: chat-emote-name-hiss # LuaM: Hiss > chat-emote-name-hiss
-  icon: _LuaM/Interface/Emotes/hiss.png # LuaM: Interface/Actions/scream.png > hiss.png
+  name: chat-emote-name-hiss # SCM: Hiss > chat-emote-name-hiss
+  icon: _SCM/Interface/Emotes/hiss.png # SCM: Interface/Actions/scream.png > hiss.png
   available: false
   whitelist:
     components:
@@ -11,7 +11,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [chat-emote-msg-felinid-hiss] # LuaM: hisses. > chat-emote-msg-felinid-hiss
+  chatMessages: [chat-emote-msg-felinid-hiss] # SCM: hisses. > chat-emote-msg-felinid-hiss
   chatTriggers:
     - hiss
     - hisses
@@ -26,8 +26,8 @@
 - type: emote
   id: Meow
   category: Vocal
-  name: chat-emote-name-meow # LuaM: Meow > chat-emote-name-meow
-  icon: _LuaM/Interface/Emotes/meow.png # LuaM: Interface/Actions/scream.png > meow.png
+  name: chat-emote-name-meow # SCM: Meow > chat-emote-name-meow
+  icon: _SCM/Interface/Emotes/meow.png # SCM: Interface/Actions/scream.png > meow.png
   available: false
   whitelist:
     components:
@@ -35,7 +35,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [chat-emote-msg-felinid-meow] # LuaM: meows. > chat-emote-msg-felinid-meow
+  chatMessages: [chat-emote-msg-felinid-meow] # SCM: meows. > chat-emote-msg-felinid-meow
   chatTriggers:
     - meow
     - meows
@@ -68,8 +68,8 @@
 - type: emote
   id: Mew
   category: Vocal
-  name: chat-emote-name-mew # LuaM: Mew > chat-emote-name-mew
-  icon: _LuaM/Interface/Emotes/mew.png # LuaM: Interface/Actions/scream.png > mew.png
+  name: chat-emote-name-mew # SCM: Mew > chat-emote-name-mew
+  icon: _SCM/Interface/Emotes/mew.png # SCM: Interface/Actions/scream.png > mew.png
   available: false
   whitelist:
     components:
@@ -77,7 +77,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [chat-emote-msg-felinid-mew] # LuaM: mews. > chat-emote-msg-felinid-mew
+  chatMessages: [chat-emote-msg-felinid-mew] # SCM: mews. > chat-emote-msg-felinid-mew
   chatTriggers:
     - mew
     - mews
@@ -87,8 +87,8 @@
 - type: emote
   id: Growl
   category: Vocal
-  name: chat-emote-name-growl # LuaM: Growl > chat-emote-name-growl
-  icon: _LuaM/Interface/Emotes/growl.png # LuaM: Interface/Actions/scream.png > growl.png
+  name: chat-emote-name-growl # SCM: Growl > chat-emote-name-growl
+  icon: _SCM/Interface/Emotes/growl.png # SCM: Interface/Actions/scream.png > growl.png
   available: false
   whitelist:
     components:
@@ -96,7 +96,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [chat-emote-msg-felinid-growl] # LuaM: growls. > chat-emote-msg-felinid-growl
+  chatMessages: [chat-emote-msg-felinid-growl] # SCM: growls. > chat-emote-msg-felinid-growl
   chatTriggers:
     - growl
     - growls
@@ -106,8 +106,8 @@
 - type: emote
   id: Purr
   category: Vocal
-  name: chat-emote-name-purr # LuaM: Purr > chat-emote-name-purr
-  icon: _LuaM/Interface/Emotes/purr.png # LuaM: Interface/Actions/scream.png > purr.png
+  name: chat-emote-name-purr # SCM: Purr > chat-emote-name-purr
+  icon: _SCM/Interface/Emotes/purr.png # SCM: Interface/Actions/scream.png > purr.png
   available: false
   whitelist:
     components:
@@ -115,7 +115,7 @@
   blacklist:
     components:
     - BorgChassis
-  chatMessages: [chat-emote-msg-felinid-purr] # LuaM: purrs. > chat-emote-msg-felinid-purr
+  chatMessages: [chat-emote-msg-felinid-purr] # SCM: purrs. > chat-emote-msg-felinid-purr
   chatTriggers:
     - purr
     - purrs

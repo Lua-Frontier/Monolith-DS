@@ -2,7 +2,7 @@
   id: Whine
   name: chat-emote-name-whine
   category: Vocal
-  icon: _LuaM/Interface/Emotes/whine.png # LuaM
+  icon: _SCM/Interface/Emotes/whine.png # SCM
   available: false
   chatMessages: ["chat-emote-msg-whine"]
   whitelist:
@@ -19,7 +19,7 @@
   id: Yip
   name: chat-emote-name-yip
   category: Vocal
-  icon: _LuaM/Interface/Emotes/bark.png # LuaM
+  icon: _SCM/Interface/Emotes/bark.png # SCM
   available: false
   chatMessages: ["chat-emote-msg-yip"]
   whitelist:
@@ -31,8 +31,8 @@
   chatTriggers:
   - yip
   - yips
-  # LuaM start
+  # SCM start
   - тяв
   - тявк
   - тявкнуть
-  # LuaM end
+  # SCM end

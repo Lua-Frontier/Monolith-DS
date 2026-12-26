@@ -9,20 +9,20 @@
     time: 36000 # 10 hours
   - !type:OverallPlaytimeRequirement
     time: 72000 # 20 hrs
-  - !type:TraitsRequirement # LuaM: heretics can't take this job
+  - !type:TraitsRequirement # SCM: heretics can't take this job
     inverted: true
     traits:
     - Heretic
-    - FederationWanted # LuaM
+    - FederationWanted # SCM
   alternateRequirementSets:
     longerPlaytimeLessEmployee:
     - !type:OverallPlaytimeRequirement
-      time: 1080000 # LuaM 30 > 300 hours
-    - !type:TraitsRequirement # LuaM: heretics can't take this job
+      time: 1080000 # SCM 30 > 300 hours
+    - !type:TraitsRequirement # SCM: heretics can't take this job
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   startingGear: MMCSecurityGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true
@@ -37,10 +37,10 @@
   access:
   - Mieyo
   - MieyoSecurity
-  # LuaM-start: faction overview first, production guides remain available.
+  # SCM-start: faction overview first, production guides remain available.
   guides:
-  - ColossusMMCRoles # LuaM: complete organization help
-  # LuaM-end
+  - ColossusMMCRoles # SCM: complete organization help
+  # SCM-end
   special:
   - !type:AddImplantSpecial
     implants: [ MieyoTrackingImplant ]

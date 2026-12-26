@@ -1,4 +1,4 @@
-using Content.Client.Overlays; // LuaM
+using Content.Client.Overlays; // SCM
 using Content.Shared.StatusIcon;
 using Content.Shared.StatusIcon.Components;
 using Robust.Client.GameObjects;
@@ -18,9 +18,9 @@ public sealed partial class StatusIconOverlay : Overlay
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private IGameTiming _timing = default!;
 
-    [Dependency] private IOverlayManager _overlays = default!; // LuaM
+    [Dependency] private IOverlayManager _overlays = default!; // SCM
 
-    private readonly List<StatusIconData> _icons = new(); // LuaM
+    private readonly List<StatusIconData> _icons = new(); // SCM
     private readonly SpriteSystem _sprite;
     private readonly TransformSystem _transform;
     private readonly StatusIconSystem _statusIcon;
@@ -41,13 +41,13 @@ public sealed partial class StatusIconOverlay : Overlay
     protected override void Draw(in OverlayDrawArgs args)
     {
         var handle = args.WorldHandle;
-        var hideLeft = _entity.System<ShowHealthIconsSystem>().MedicalHudActive; // LuaM
-        _overlays.TryGetOverlay<EntityHealthBarOverlay>(out var bars); // LuaM
+        var hideLeft = _entity.System<ShowHealthIconsSystem>().MedicalHudActive; // SCM
+        _overlays.TryGetOverlay<EntityHealthBarOverlay>(out var bars); // SCM
 
         var eyeRot = args.Viewport.Eye?.Rotation ?? default;
 
         var xformQuery = _entity.GetEntityQuery<TransformComponent>();
-        var curTime = _timing.RealTime; // LuaM
+        var curTime = _timing.RealTime; // SCM
         var rotationMatrix = Matrix3Helpers.CreateRotation(-eyeRot);
 
         var query = _entity.AllEntityQueryEnumerator<StatusIconComponent, SpriteComponent, TransformComponent, MetaDataComponent>();
@@ -64,22 +64,22 @@ public sealed partial class StatusIconOverlay : Overlay
             if (!bounds.Translated(worldPos).Intersects(args.WorldAABB))
                 continue;
 
-            var icons = _statusIcon.GetStatusIcons(uid, meta, _icons); // LuaM
+            var icons = _statusIcon.GetStatusIcons(uid, meta, _icons); // SCM
             if (icons.Count == 0)
                 continue;
 
-            handle.SetTransform(rotationMatrix * Matrix3x2.CreateTranslation(worldPos)); // LuaM
+            handle.SetTransform(rotationMatrix * Matrix3x2.CreateTranslation(worldPos)); // SCM
 
             var countL = 0;
             var countR = 0;
             var accOffsetL = 8; // Frontier: 0<8 - do not overlap the speech bubble
             var accOffsetR = 0;
-            Vector2? jobPosition = null; // LuaM
+            Vector2? jobPosition = null; // SCM
             icons.Sort();
 
             foreach (var proto in icons)
             {
-                // LuaM-start: skip hidden icons before visibility checks and texture lookups.
+                // SCM-start: skip hidden icons before visibility checks and texture lookups.
                 var left = proto.LocationPreference == StatusIconLocationPreference.Left ||
                            proto.LocationPreference == StatusIconLocationPreference.None && countL <= countR;
                 if ((left && hideLeft) || !_statusIcon.IsVisible((uid, meta), proto))
@@ -90,7 +90,7 @@ public sealed partial class StatusIconOverlay : Overlay
                 float xOffset;
                 if (left)
                 {
-                    // LuaM-end
+                    // SCM-end
                     if (accOffsetL + texture.Height > spriteBounds.Height * EyeManager.PixelsPerMeter)
                         break;
                     if (proto.Layer == StatusIconLayer.Base)
@@ -116,7 +116,7 @@ public sealed partial class StatusIconOverlay : Overlay
 
                 }
 
-                // LuaM-start
+                // SCM-start
                 var position = new Vector2(xOffset, yOffset);
                 if (proto is JobIconPrototype && bars != null && bars.ShowsBar(uid, meta))
                 {
@@ -130,7 +130,7 @@ public sealed partial class StatusIconOverlay : Overlay
                     // The mind shield frames the job icon even when the medical HUD moves it.
                     position = job;
                 }
-                // LuaM-end
+                // SCM-end
 
                 if (proto.IsShaded)
                     handle.UseShader(null);

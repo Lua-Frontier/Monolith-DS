@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 using Content.IntegrationTests.Utility;
 using Content.Server.Administration.Systems;
 using Content.Server.GameTicking;
-using Content.Server.Maps; // LuaM
+using Content.Server.Maps; // SCM
 using Content.Server.Shuttles.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Spawners.Components;
@@ -494,13 +494,13 @@ namespace Content.IntegrationTests.Tests
             await using var pair = await PoolManager.GetServerClient();
             var server = pair.Server;
             var protoMan = server.ResolveDependency<IPrototypeManager>();
-            var cfg = server.ResolveDependency<IConfigurationManager>(); // LuaM
+            var cfg = server.ResolveDependency<IConfigurationManager>(); // SCM
 
-            // LuaM-start
+            // SCM-start
             var gameMaps = protoMan.Index<GameMapPoolPrototype>(cfg.GetCVar(CCVars.GameMapPool)).Maps;
 
             Assert.That(gameMaps, Is.SubsetOf(GameMaps), "Game map prototype missing from test cases.");
-            // LuaM-end
+            // SCM-end
 
             await pair.CleanReturnAsync();
         }

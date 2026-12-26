@@ -88,7 +88,7 @@ public sealed partial class SpaceCleanupSystem : BaseCleanupSystem<PhysicsCompon
         var price = 0f;
 
         return !_gridQuery.HasComp(uid)
-            && !_immuneQuery.HasComp(xform.MapUid) // LuaM
+            && !_immuneQuery.HasComp(xform.MapUid) // SCM
             && (xform.ParentUid == xform.MapUid // don't delete if on grid
                 || (isStuck |= GetWallStuck((uid, xform)))) // or wall-stuck
             && !_htnQuery.HasComp(uid) // handled by MobCleanupSystem
@@ -142,7 +142,7 @@ public sealed partial class SpaceCleanupSystem : BaseCleanupSystem<PhysicsCompon
             var xf = _physics.GetLocalPhysicsTransform(anch, xform);
             var shape = fix.Shape;
 
-            if ((bool?)_testOverlap.Invoke(_manifold, [shape, 0, shapeB, 0, xf, xfB, false]) ?? false) // LuaM: RT 288 added ignoreShapeSkin
+            if ((bool?)_testOverlap.Invoke(_manifold, [shape, 0, shapeB, 0, xf, xfB, false]) ?? false) // SCM: RT 288 added ignoreShapeSkin
                 return true;
         }
 

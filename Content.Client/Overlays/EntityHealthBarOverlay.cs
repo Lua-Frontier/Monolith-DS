@@ -11,11 +11,11 @@ using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility; // LuaM
+using Robust.Shared.Utility; // SCM
 
 namespace Content.Client.Overlays;
 
-// LuaM-start
+// SCM-start
 // Values are persisted in the client configuration.
 internal enum MedicalHudStyle
 {
@@ -27,7 +27,7 @@ internal enum MedicalHudStyle
     Reticle = 5,
     Hearts = 6,
 }
-// LuaM-end
+// SCM-end
 
 /// <summary>
 /// Overlay that shows a health bar on mobs.
@@ -43,13 +43,13 @@ public sealed class EntityHealthBarOverlay : Overlay
     private readonly StatusIconSystem _statusIconSystem;
     private readonly ProgressColorSystem _progressColor;
 
-    // LuaM-start
+    // SCM-start
     private sealed record BarSkin(Texture Frame, Texture Fill, Texture? Accent, Color Healthy,
         int Left, int Width, int JobIconLeft, int Top);
 
     private readonly BarSkin[] _skins;
     private readonly Texture _criticalMarker;
-    // LuaM-end
+    // SCM-end
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
     public HashSet<string> DamageContainers = new();
@@ -65,9 +65,9 @@ public sealed class EntityHealthBarOverlay : Overlay
         _statusIconSystem = _entManager.System<StatusIconSystem>();
         _progressColor = _entManager.System<ProgressColorSystem>();
 
-        // LuaM-start
+        // SCM-start
         Texture Load(string state) =>
-            _sprite.Frame0(new SpriteSpecifier.Rsi(new("/Textures/_LuaM/Interface/Hud/medical.rsi"), state));
+            _sprite.Frame0(new SpriteSpecifier.Rsi(new("/Textures/_SCM/Interface/Hud/medical.rsi"), state));
 
         BarSkin Skin(string name, string color, int left, int width, int iconLeft, int top, bool accent = false) =>
             new(Load(name), Load(name + "-fill"), accent ? Load(name + "-accent") : null,
@@ -85,7 +85,7 @@ public sealed class EntityHealthBarOverlay : Overlay
             Skin("hearts",   "#FF719C", -12, 20, 14, 4),
         ];
         _criticalMarker = Load("critical");
-        // LuaM-end
+        // SCM-end
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -113,14 +113,14 @@ public sealed class EntityHealthBarOverlay : Overlay
                 continue;
 
             // we use the status icon component bounds if specified otherwise use sprite
-            var statusIcons = _entManager.GetComponentOrNull<StatusIconComponent>(uid); // LuaM
+            var statusIcons = _entManager.GetComponentOrNull<StatusIconComponent>(uid); // SCM
             var bounds = statusIcons?.Bounds ?? _sprite.GetLocalBounds((uid, spriteComponent));
             var worldPos = _transform.GetWorldPosition(xform, xformQuery);
 
             if (!bounds.Translated(worldPos).Intersects(args.WorldAABB))
                 continue;
 
-            // LuaM-start: cull off-screen targets before resolving status visibility.
+            // SCM-start: cull off-screen targets before resolving status visibility.
             if (!MeetsThreshold(mobStateComponent, damageableComponent))
                 continue;
 
@@ -132,13 +132,13 @@ public sealed class EntityHealthBarOverlay : Overlay
             handle.SetTransform(rotationMatrix * Matrix3x2.CreateTranslation(worldPos));
             var center = BarCenterY(statusIcons?.Bounds, bounds);
             DrawHealthBar(handle, center, ratio, state == MobState.Critical, state == MobState.Dead);
-            // LuaM-end
+            // SCM-end
         }
 
         handle.SetTransform(Matrix3x2.Identity);
     }
 
-    // LuaM-start
+    // SCM-start
     private static readonly Color CriticalFill = Color.FromHex("#FF3845");
     private static readonly Color LowHealth = Color.FromHex("#FF6034");
     private static readonly Color HalfHealth = Color.FromHex("#FFBC39");
@@ -230,9 +230,9 @@ public sealed class EntityHealthBarOverlay : Overlay
         if (critical)
             handle.DrawTexture(_criticalMarker, position);
     }
-    // LuaM-end
+    // SCM-end
 
-    // LuaM-start
+    // SCM-start
     private float CalcProgress(EntityUid uid, MobState state, DamageableComponent damage, MobThresholdsComponent thresholds)
     {
         if (state == MobState.Alive)
@@ -266,5 +266,5 @@ public sealed class EntityHealthBarOverlay : Overlay
             ? Color.InterpolateBetween(LowHealth, HalfHealth, progress * 2)
             : Color.InterpolateBetween(HalfHealth, CurrentSkin.Healthy, progress * 2 - 1);
     }
-    // LuaM-end
+    // SCM-end
 }

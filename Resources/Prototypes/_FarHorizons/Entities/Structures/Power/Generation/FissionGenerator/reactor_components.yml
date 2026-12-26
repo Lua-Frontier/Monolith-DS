@@ -14,7 +14,7 @@
     tags:
     - ReactorPart
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusReactorParts
     - ShipyardNFROperation
 
@@ -48,7 +48,7 @@
           Quantity: 200
         canReact: false
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusReactorParts
     - ShipyardNFROperation
   - type: PassiveThermalSignature # Mono

@@ -1,6 +1,6 @@
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Dataset;
-using Content.Shared.Random.Helpers; // LuaM
+using Content.Shared.Random.Helpers; // SCM
 using Robust.Shared.Random;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Enums;
@@ -58,7 +58,7 @@ namespace Content.Shared.Humanoid
 
         public string GetFirstName(SpeciesPrototype speciesProto, Gender? gender = null)
         {
-// Commented by LuaM
+// Commented by SCM
             /*
             switch (gender)
             {
@@ -73,7 +73,7 @@ namespace Content.Shared.Humanoid
                         return _random.Pick(_prototypeManager.Index<DatasetPrototype>(speciesProto.FemaleFirstNames).Values);
             }
             */
-// LuaM-start:
+// SCM-start:
             switch (gender)
             {
                 case Gender.Male:
@@ -87,14 +87,14 @@ namespace Content.Shared.Humanoid
                         return _random.Pick(_prototypeManager.Index(speciesProto.FemaleFirstNames));
             }
         }
-// LuaM-end.
+// SCM-end.
         public string GetLastName(SpeciesPrototype speciesProto)
         {
-// Commented by LuaM
+// Commented by SCM
             /*
             return _random.Pick(_prototypeManager.Index<DatasetPrototype>(speciesProto.LastNames).Values);
             */
-            return _random.Pick(_prototypeManager.Index(speciesProto.LastNames)); // LuaM
+            return _random.Pick(_prototypeManager.Index(speciesProto.LastNames)); // SCM
         }
     }
 }

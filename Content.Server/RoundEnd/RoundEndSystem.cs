@@ -1,4 +1,4 @@
-using Content.Server._LuaM.Audio; // LuaM
+using Content.Server._SCM.Audio; // SCM
 using System.Threading;
 using Content.Server.Administration.Logs;
 using Content.Server.AlertLevel;
@@ -46,7 +46,7 @@ namespace Content.Server.RoundEnd
         [Dependency] private SharedAudioSystem _audio = default!;
         [Dependency] private StationSystem _stationSystem = default!;
         [Dependency] private SectorServiceSystem _sectorService = default!; // Frontier: sector-wide alerts
-        [Dependency] private AnnouncementAudioSystem _announcementAudio = default!; // LuaM
+        [Dependency] private AnnouncementAudioSystem _announcementAudio = default!; // SCM
 
         public TimeSpan DefaultCooldownDuration { get; set; } = TimeSpan.FromSeconds(30);
 
@@ -194,7 +194,7 @@ namespace Content.Server.RoundEnd
                 null,
                 Color.Gold);
 
-            _announcementAudio.Mark(_audio.PlayGlobal(new ResolvedPathSpecifier("/Audio/Announcements/shuttlecalled.ogg"), Filter.Broadcast(), true)); // LuaM
+            _announcementAudio.Mark(_audio.PlayGlobal(new ResolvedPathSpecifier("/Audio/Announcements/shuttlecalled.ogg"), Filter.Broadcast(), true)); // SCM
 
             LastCountdownStart = _gameTiming.CurTime;
             ExpectedCountdownEnd = _gameTiming.CurTime + countdownTime;
@@ -242,7 +242,7 @@ namespace Content.Server.RoundEnd
             _chatSystem.DispatchGlobalAnnouncement(Loc.GetString("round-end-system-shuttle-recalled-announcement"),
                 Loc.GetString("Station"), false, colorOverride: Color.Gold);
 
-            _announcementAudio.Mark(_audio.PlayGlobal(new ResolvedPathSpecifier("/Audio/Announcements/shuttlerecalled.ogg"), Filter.Broadcast(), true)); // LuaM
+            _announcementAudio.Mark(_audio.PlayGlobal(new ResolvedPathSpecifier("/Audio/Announcements/shuttlerecalled.ogg"), Filter.Broadcast(), true)); // SCM
 
             LastCountdownStart = null;
             ExpectedCountdownEnd = null;

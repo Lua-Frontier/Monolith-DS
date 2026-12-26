@@ -2,7 +2,7 @@
   parent: BaseItem
   id: ContrabandAppraisalTool
   name: contraband appraisal tool
-  description: An officer's best friend, with a quantum connection to an archived NanoTrasen database and the ability to appraise even the toughest items. # LuaM
+  description: An officer's best friend, with a quantum connection to an archived NanoTrasen database and the ability to appraise even the toughest items. # SCM
   components:
   - type: Sprite
     sprite: _NF/Objects/Tools/appraisal-tool.rsi

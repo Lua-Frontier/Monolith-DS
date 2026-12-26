@@ -258,7 +258,7 @@ namespace Content.Server.GameTicking
                         Loc.GetString("latejoin-arrival-sender"),
                         playDefaultSound: false,
                         colorOverride: Color.Gold,
-                        showOnScreen: false); // LuaM
+                        showOnScreen: false); // SCM
                 }
                 else
                 {
@@ -269,7 +269,7 @@ namespace Content.Server.GameTicking
                             ("job", CultureInfo.CurrentCulture.TextInfo.ToTitleCase(jobName))),
                         Loc.GetString("latejoin-arrival-sender"),
                         playDefaultSound: false,
-                        showOnScreen: false); // LuaM
+                        showOnScreen: false); // SCM
                 }
             }
 

@@ -5,8 +5,8 @@
   isVisibleLanguage: true
   speech:
     color: "#8282fbaa"
-    # fontId: NotoSansSC # Goob Edit - Chinese Characters Font # LuaM
-  # LuaM-start
+    # fontId: NotoSansSC # Goob Edit - Chinese Characters Font # SCM
+  # SCM-start
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1
@@ -188,4 +188,4 @@
     - zu
     - zun
     - zuo
-  # LuaM-end
+  # SCM-end

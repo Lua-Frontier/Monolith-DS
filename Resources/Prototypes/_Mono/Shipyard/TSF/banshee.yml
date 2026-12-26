@@ -1,15 +1,15 @@
 #kasature90 (github)/_starch_ (discord)
 - type: vessel
   id: Banshee
-  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  parent: BaseVessel # SCM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF-SKR Banshee
   description: A close-up brawler capable of eviscerating anything that dares to get in range with a large central impulse driver and 4 plasma cannons. Heavily lacking in the area of long-range weaponry though.
-  locName: vessel-banshee-name # LuaM
-  locDescription: vessel-banshee-desc # LuaM
+  locName: vessel-banshee-name # SCM
+  locDescription: vessel-banshee-desc # SCM
   limit: 3
   hyperwarLimit: 6
   hyperwarTimelock: 1800
-  price: 121000 # LuaM: 150000 > 121000, appraised at ~104630
+  price: 121000 # SCM: 150000 > 121000, appraised at ~104630
   purchasable: false # voucher only - T2
   category: Medium
   group: Security

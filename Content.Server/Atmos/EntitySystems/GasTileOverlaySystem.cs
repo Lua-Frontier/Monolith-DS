@@ -467,10 +467,10 @@ namespace Content.Server.Atmos.EntitySystems
                             dataToSend.Add(value);
                     }
 
-                    // LuaM-start
+                    // SCM-start
                     if (dataToSend.Count != 0)
                         ev.UpdatedChunks[netGrid] = dataToSend;
-                    // LuaM-end
+                    // SCM-end
 
                     previouslySent[netGrid] = gridChunks;
                     if (previousChunks != null)

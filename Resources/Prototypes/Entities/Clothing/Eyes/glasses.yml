@@ -185,7 +185,7 @@
   name: security glasses
   description: Upgraded sunglasses that provide flash immunity and a security HUD.
   components:
-  - type: PhysicalComposition # LuaM: half of the crafting cost
+  - type: PhysicalComposition # SCM: half of the crafting cost
     materialComposition:
       Steel: 35
   - type: Sprite
@@ -291,7 +291,7 @@
       - PetWearable
     
 - type: entity
-  parent: [ClothingEyesBase, NightVisionComfortBlue] # LuaM add NightVisionComfortBlue
+  parent: [ClothingEyesBase, NightVisionComfortBlue] # SCM add NightVisionComfortBlue
   id: ClothingEyesVisorNinja
   name: ninja visor
   description: An advanced visor protecting a ninja's eyes from flashing lights.

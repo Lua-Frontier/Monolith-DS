@@ -52,10 +52,10 @@ public sealed partial class LatheMenu : FancyWindow
 
     public EntityUid Entity;
 
-    // LuaM-start
+    // SCM-start
     private readonly List<(string Id, RecipeControl Control)> _recipeControls = new();
     private readonly List<(int Index, Label Label)> _queueRows = new();
-    // LuaM-end
+    // SCM-end
 
     public LatheMenu()
     {
@@ -149,10 +149,10 @@ public sealed partial class LatheMenu : FancyWindow
         if (!int.TryParse(AmountLineEdit.Text, out var quantity) || quantity <= 0)
             quantity = 1;
 
-        var sortedRecipesToShow = recipesToShow.OrderBy(_lathe.GetRecipeName).ToList(); // LuaM: added ToList
+        var sortedRecipesToShow = recipesToShow.OrderBy(_lathe.GetRecipeName).ToList(); // SCM: added ToList
         _entityManager.TryGetComponent(Entity, out LatheComponent? lathe);
 
-        // LuaM-start
+        // SCM-start
         if (sortedRecipesToShow.Count == _recipeControls.Count &&
             sortedRecipesToShow.Select(p => p.ID).SequenceEqual(_recipeControls.Select(c => c.Id)))
         {
@@ -165,7 +165,7 @@ public sealed partial class LatheMenu : FancyWindow
         }
 
         _recipeControls.Clear();
-        // LuaM-end
+        // SCM-end
         RecipeList.Children.Clear();
 
         foreach (var prototype in sortedRecipesToShow)
@@ -180,7 +180,7 @@ public sealed partial class LatheMenu : FancyWindow
                 RecipeQueueAction?.Invoke(s, amount);
             };
             RecipeList.AddChild(control);
-            _recipeControls.Add((prototype.ID, control)); // LuaM
+            _recipeControls.Add((prototype.ID, control)); // SCM
         }
     }
 
@@ -318,7 +318,7 @@ public sealed partial class LatheMenu : FancyWindow
     /// <param name="queue"></param>
     public void PopulateQueueList(List<LatheRecipeBatch> queue) // Frontier: LatheRecipePrototype<LatheRecipeBatch
     {
-        // LuaM-start
+        // SCM-start
         if (queue.Count == _queueRows.Count &&
             queue.Select(b => b.Index).SequenceEqual(_queueRows.Select(r => r.Index)))
         {
@@ -331,7 +331,7 @@ public sealed partial class LatheMenu : FancyWindow
         }
 
         _queueRows.Clear();
-        // LuaM-end
+        // SCM-end
         QueueList.RemoveAllChildren();
 
         var idx = 1;
@@ -344,8 +344,8 @@ public sealed partial class LatheMenu : FancyWindow
             queuedRecipeBox.AddChild(GetRecipeDisplayControl(batch.Recipe));
 
             var queuedRecipeLabel = new Label();
-            queuedRecipeLabel.Text = GetQueueLabelText(idx, batch); // LuaM: inline text > GetQueueLabelText
-            _queueRows.Add((batch.Index, queuedRecipeLabel)); // LuaM
+            queuedRecipeLabel.Text = GetQueueLabelText(idx, batch); // SCM: inline text > GetQueueLabelText
+            _queueRows.Add((batch.Index, queuedRecipeLabel)); // SCM
             // End Frontier
             queuedRecipeBox.AddChild(queuedRecipeLabel);
             // <Mono>
@@ -360,7 +360,7 @@ public sealed partial class LatheMenu : FancyWindow
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private string GetQueueLabelText(int idx, LatheRecipeBatch batch)
     {
         if (batch.ItemsRequested > 1)
@@ -368,7 +368,7 @@ public sealed partial class LatheMenu : FancyWindow
 
         return $"{idx}. {_lathe.GetRecipeName(batch.Recipe)}";
     }
-    // LuaM-end
+    // SCM-end
 
     public void SetQueueInfo(LatheRecipePrototype? recipe)
     {

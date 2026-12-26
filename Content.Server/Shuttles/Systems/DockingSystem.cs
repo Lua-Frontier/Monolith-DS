@@ -10,7 +10,7 @@ using Content.Shared.Shuttles.Events;
 using Content.Shared.Shuttles.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Physics; // LuaM
+using Robust.Shared.Physics; // SCM
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Dynamics.Joints;
 using Robust.Shared.Physics.Systems;
@@ -37,12 +37,12 @@ namespace Content.Server.Shuttles.Systems
 
         private readonly HashSet<Entity<DockingComponent>> _dockingSet = new();
         private readonly HashSet<Entity<DockingComponent, DoorBoltComponent>> _dockingBoltSet = new();
-        private readonly HashSet<EntityUid> _undockedGrids = new(); // LuaM
+        private readonly HashSet<EntityUid> _undockedGrids = new(); // SCM
 
         public override void Initialize()
         {
             base.Initialize();
-            UpdatesAfter.Add(typeof(SharedJointSystem)); // LuaM
+            UpdatesAfter.Add(typeof(SharedJointSystem)); // SCM
             _gridQuery = GetEntityQuery<MapGridComponent>();
             _physicsQuery = GetEntityQuery<PhysicsComponent>();
             _xformQuery = GetEntityQuery<TransformComponent>();
@@ -56,14 +56,14 @@ namespace Content.Server.Shuttles.Systems
 
             // Yes this isn't in shuttle console; it may be used by other systems technically.
             // in which case I would also add their subs here.
-            // LuaM-start
+            // SCM-start
             Subs.BuiEvents<ShuttleConsoleComponent>(ShuttleConsoleUiKey.Key, subs =>
             {
                 subs.Event<DockRequestMessage>(OnRequestDock);
                 subs.Event<UndockRequestMessage>(OnRequestUndock);
                 subs.Event<UndockAllRequestMessage>(OnRequestUndockAll);
             });
-            // LuaM-end
+            // SCM-end
         }
 
         public void UndockDocks(EntityUid gridUid)
@@ -100,7 +100,7 @@ namespace Content.Server.Shuttles.Systems
             foreach (var entity in _dockingBoltSet)
             {
                 _doorSystem.TryClose(entity);
-                _doorSystem.TrySetBoltDown((entity.Owner, entity.Comp2), enabled); // LuaM
+                _doorSystem.TrySetBoltDown((entity.Owner, entity.Comp2), enabled); // SCM
             }
         }
 
@@ -129,7 +129,7 @@ namespace Content.Server.Shuttles.Systems
             Cleanup(uid, component);
         }
 
-        // LuaM-start
+        // SCM-start
         public override void Update(float frameTime)
         {
             base.Update(frameTime);
@@ -142,7 +142,7 @@ namespace Content.Server.Shuttles.Systems
 
             _undockedGrids.Clear();
         }
-        // LuaM-end
+        // SCM-end
 
         private void Cleanup(EntityUid dockAUid, DockingComponent dockA)
         {
@@ -175,10 +175,10 @@ namespace Content.Server.Shuttles.Systems
             var gridAUid = Comp<TransformComponent>(dockAUid).GridUid;
             var gridBUid = Comp<TransformComponent>(dockBUid.Value).GridUid;
 
-            // LuaM-start
+            // SCM-start
             _undockedGrids.Add(gridAUid!.Value);
             _undockedGrids.Add(gridBUid!.Value);
-            // LuaM-end
+            // SCM-end
 
             var msg = new UndockEvent
             {
@@ -202,10 +202,10 @@ namespace Content.Server.Shuttles.Systems
             if (!Comp<TransformComponent>(uid).Anchored)
                 return;
 
-            // LuaM-start
+            // SCM-start
             if (Comp<TransformComponent>(uid).GridUid is { } grid)
                 EnsureComp<JointComponent>(grid);
-            // LuaM-end
+            // SCM-end
 
             // This little gem is for docking deserialization
             if (component.DockedWith != null)
@@ -326,7 +326,7 @@ namespace Content.Server.Shuttles.Systems
 
             if (TryComp(dockAUid, out DoorComponent? doorA))
             {
-                // LuaM-start
+                // SCM-start
                 var opened = true;
                 if (!Paused(dockAUid))
                     opened = _doorSystem.TryOpen(dockAUid, doorA);
@@ -334,7 +334,7 @@ namespace Content.Server.Shuttles.Systems
                     _doorSystem.StartOpening(dockAUid, doorA);
 
                 if (opened)
-                // LuaM-end
+                // SCM-end
                 {
                     if (TryComp<DoorBoltComponent>(dockAUid, out var airlockA))
                     {
@@ -346,7 +346,7 @@ namespace Content.Server.Shuttles.Systems
 
             if (TryComp(dockBUid, out DoorComponent? doorB))
             {
-                // LuaM-start
+                // SCM-start
                 var opened = true;
                 if (!Paused(dockBUid))
                     opened = _doorSystem.TryOpen(dockBUid, doorB);
@@ -354,7 +354,7 @@ namespace Content.Server.Shuttles.Systems
                     _doorSystem.StartOpening(dockBUid, doorB);
 
                 if (opened)
-                // LuaM-end
+                // SCM-end
                 {
                     if (TryComp<DoorBoltComponent>(dockBUid, out var airlockB))
                     {
@@ -469,8 +469,8 @@ namespace Content.Server.Shuttles.Systems
                 return;
 
             // -- Dock() болтит шлюзы без проверки питания, поэтому и снимать болты надо без неё, иначе обесточенный шлюз остаётся заболченным навсегда
-            if (TryComp<DoorBoltComponent>(dockUid, out var airlock) && airlock.BoltsDown) // LuaM
-                _doorSystem.SetBoltsDown((dockUid, airlock), false); // LuaM
+            if (TryComp<DoorBoltComponent>(dockUid, out var airlock) && airlock.BoltsDown) // SCM
+                _doorSystem.SetBoltsDown((dockUid, airlock), false); // SCM
 
             if (TryComp(dockUid, out DoorComponent? door) && _doorSystem.TryClose(dockUid, door))
                 door.ChangeAirtight = true;

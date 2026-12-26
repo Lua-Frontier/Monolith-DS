@@ -5,8 +5,8 @@
   name: Shield Generator
   abstract: true
   components:
-  - type: Anchorable # LuaM
-    unanchorDelay: 60 # LuaM
+  - type: Anchorable # SCM
+    unanchorDelay: 60 # SCM
   - type: AmbientOnPowered
   - type: AmbientSound
     volume: -5
@@ -96,7 +96,7 @@
     powerUpSound: !type:SoundPathSpecifier
         path: "/Audio/Effects/teleport_arrival.ogg"
         params:
-          pitch: 0.55 # LuaM: 0.5 > 0.55
+          pitch: 0.55 # SCM: 0.5 > 0.55
     powerDownSound: !type:SoundPathSpecifier
         path: "/Audio/Effects/teleport_departure.ogg"
         params:
@@ -119,7 +119,7 @@
 # POI
 - type: entity
   id: ShieldGeneratorPOI
-  parent: [ ShieldGeneratorBase , BaseStructureDisableAnchoring ] # LuaM add BaseStructureDisableAnchoring
+  parent: [ ShieldGeneratorBase , BaseStructureDisableAnchoring ] # SCM add BaseStructureDisableAnchoring
   name: FS-421 "Fortress" Outpost Shield Generator
   description: The Fortress. The latest and greatest in static, large-scale shielding.
   suffix: POI ONLY
@@ -226,7 +226,7 @@
     radius: 2
     energy: 1.5
     color: "#50C878"
-  - type: BioShield # LuaM
+  - type: BioShield # SCM
 
 - type: entity
   id: ShieldGeneratorPOIBioTsf
@@ -238,7 +238,7 @@
     radioChannel: Nfsd
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-letoferol-shield # LuaM
+    - description: extend-desc-letoferol-shield # SCM
       color: "#4f94ad"
       requireDetailRange: false
 
@@ -252,7 +252,7 @@
     radioChannel: Freelance
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-letoferol-shield # LuaM
+    - description: extend-desc-letoferol-shield # SCM
       color: "#4f94ad"
       requireDetailRange: false
 

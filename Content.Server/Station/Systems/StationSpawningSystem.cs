@@ -32,7 +32,7 @@ using Content.Server._Mono.Persistence; // Mono
 using Content.Server._NF.Bank; // Frontier
 using Content.Server.Preferences.Managers; // Frontier
 using System.Linq;
-using Content.Server._LuaM.Loadouts; // LuaM
+using Content.Server._SCM.Loadouts; // SCM
 using Content.Shared.NameIdentifier; // Frontier
 using Content.Server._EinsteinEngines.Silicon.IPC;
 using Content.Shared.Radio.Components; // Goobstation
@@ -63,7 +63,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
     [Dependency] private BankSystem _bank = default!; // Frontier
     [Dependency] private MonoCoinsManager _coins = default!; // Mono
     [Dependency] private PersistentProfileSystem _persistence = default!; // Mono
-    [Dependency] private LoadoutAutoUseSystem _loadoutAutoUse = default!; // LuaM
+    [Dependency] private LoadoutAutoUseSystem _loadoutAutoUse = default!; // SCM
     private bool _randomizeCharacters;
 
     /// <inheritdoc/>
@@ -189,8 +189,8 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
 
 
 
-        List<EntityUid> loadoutAutoUseItems = new(); // LuaM: loadout cartridges/implanters to use after spawn
-        List<(string Slot, EntProtoId Proto)> deferredLoadoutStorage = new(); // LuaM: loadout items for a backpack from the job gear
+        List<EntityUid> loadoutAutoUseItems = new(); // SCM: loadout cartridges/implanters to use after spawn
+        List<(string Slot, EntProtoId Proto)> deferredLoadoutStorage = new(); // SCM: loadout items for a backpack from the job gear
         if (loadout != null)
         {
             /// Frontier: overwriting EquipRoleLoadout
@@ -213,7 +213,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             // Order loadout selections by the order they appear on the prototype.
             foreach (var group in loadout.SelectedLoadouts.OrderBy(x => roleProto!.Groups.FindIndex(e => e == x.Key)))
             {
-                // LuaM: a saved loadout can still hold a group the role no longer has
+                // SCM: a saved loadout can still hold a group the role no longer has
                 if (!roleProto!.Groups.Contains(group.Key))
                     continue;
 
@@ -226,7 +226,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
                         continue;
                     }
 
-                    // LuaM: or an item taken out of the group, which must only come from where it's sold now
+                    // SCM: or an item taken out of the group, which must only come from where it's sold now
                     if (!GroupStillOffers(group.Key, items.Prototype))
                         continue;
 
@@ -238,7 +238,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
                     if (loadoutProto.Price <= bankBalance && (loadoutProto.Price <= 0 || hasBalance))
                     {
                         bankBalance -= int.Max(0, loadoutProto.Price); // Treat negatives as zero.
-                        EquipStartingGear(entity.Value, loadoutProto, raiseEvent: false, spawnedStorageItems: loadoutAutoUseItems, deferredStorage: deferredLoadoutStorage); // LuaM: spawnedStorageItems, deferredStorage
+                        EquipStartingGear(entity.Value, loadoutProto, raiseEvent: false, spawnedStorageItems: loadoutAutoUseItems, deferredStorage: deferredLoadoutStorage); // SCM: spawnedStorageItems, deferredStorage
                         equippedItems.Add(loadoutProto.ID);
 
                         // Add support for IPC encryption keys from loadout headsets
@@ -253,7 +253,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
                 if (_prototypeManager.TryIndex(group.Key, out var groupPrototype) &&
                     equippedItems.Count < groupPrototype.MinLimit)
                 {
-                    foreach (var fallback in groupPrototype.GetFallbacks(loadout.Role)) // LuaM
+                    foreach (var fallback in groupPrototype.GetFallbacks(loadout.Role)) // SCM
                     {
                         // Do not duplicate items in loadout
                         if (equippedItems.Contains(fallback))
@@ -273,7 +273,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
                             continue;
                         }
 
-                        EquipStartingGear(entity.Value, loadoutProto, raiseEvent: false, spawnedStorageItems: loadoutAutoUseItems, deferredStorage: deferredLoadoutStorage); // LuaM: spawnedStorageItems, deferredStorage
+                        EquipStartingGear(entity.Value, loadoutProto, raiseEvent: false, spawnedStorageItems: loadoutAutoUseItems, deferredStorage: deferredLoadoutStorage); // SCM: spawnedStorageItems, deferredStorage
                         equippedItems.Add(fallback);
 
                         // Add support for IPC encryption keys from loadout headsets
@@ -303,7 +303,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
                 }
             }
 
-            EquipDeferredStorage(entity.Value, deferredLoadoutStorage, loadoutAutoUseItems); // LuaM
+            EquipDeferredStorage(entity.Value, deferredLoadoutStorage, loadoutAutoUseItems); // SCM
 
             var bankComp = EnsureComp<BankAccountComponent>(entity.Value);
 
@@ -322,7 +322,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
 
         var gearEquippedEv = new StartingGearEquippedEvent(entity.Value);
         RaiseLocalEvent(entity.Value, ref gearEquippedEv);
-        _loadoutAutoUse.UseLoadoutItems(entity.Value, loadoutAutoUseItems); // LuaM
+        _loadoutAutoUse.UseLoadoutItems(entity.Value, loadoutAutoUseItems); // SCM
 
         if (profile != null)
         {
@@ -351,7 +351,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         return entity.Value;
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Whether the loadout group still has this loadout, directly or in one of its subgroups.
     /// </summary>
@@ -371,7 +371,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
 
         return false;
     }
-    // LuaM-end
+    // SCM-end
 
     private void DoJobSpecials(ProtoId<JobPrototype>? job, EntityUid entity)
     {

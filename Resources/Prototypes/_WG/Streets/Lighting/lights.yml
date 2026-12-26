@@ -207,14 +207,14 @@
         offset: 0
       - !type:DoActsBehavior
         acts: [ Destruction ]
-  - type: VehicleCrushable # LuaM: a hard ram or a hull setting down knocks it over
-    minSpeed: 8 # LuaM
-    hullDamage: 30 # LuaM
-    speedMultiplier: 0.6 # LuaM
-    drop: RMCStreetlightBroken # LuaM
-    ramDrop: SheetSteel1 # LuaM: avoid a second collision with the solid stump
-    sound: # LuaM
-      collection: MetalGlassBreak # LuaM
+  - type: VehicleCrushable # SCM: a hard ram or a hull setting down knocks it over
+    minSpeed: 8 # SCM
+    hullDamage: 30 # SCM
+    speedMultiplier: 0.6 # SCM
+    drop: RMCStreetlightBroken # SCM
+    ramDrop: SheetSteel1 # SCM: avoid a second collision with the solid stump
+    sound: # SCM
+      collection: MetalGlassBreak # SCM
 
 - type: entity
   parent: RMCFloodlightBroken
@@ -238,7 +238,7 @@
         density: 50
         mask: [ MachineMask ]
         layer: [ MachineLayer ]
-  # LuaM-start: the broken post breaks down to metal, from damage, a ram or a hull setting down
+  # SCM-start: the broken post breaks down to metal, from damage, a ram or a hull setting down
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible
@@ -264,7 +264,7 @@
     drop: SheetSteel1
     sound:
       collection: MetalBreak
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   abstract: true
@@ -329,7 +329,7 @@
   id: RMCTrafficLight
   categories: [ WGStreets, WGStreetsLighting ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: VehicleCrushable
     minSpeed: 8
     hullDamage: 30
@@ -338,7 +338,7 @@
     ramDrop: SheetSteel1
     sound:
       collection: MetalGlassBreak
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   parent: RMCStreetlightBroken

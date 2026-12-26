@@ -27,15 +27,15 @@
 - type: latheRecipePack
   id: SMCybernetics
   recipes:
-#  - JawsOfLifeLeftArm # Commented by LuaM
+#  - JawsOfLifeLeftArm # Commented by SCM
 #  - JawsOfLifeRightArm
 #  - SpeedLeftLeg
 #  - SpeedRightLeg
   - BasicCyberneticEyes
   - SecurityCyberneticEyes
   - MedicalCyberneticEyes
-  - DiagnosticCyberneticEyes # LuaM
-#  - DexLeftHand # Commented by LuaM
+  - DiagnosticCyberneticEyes # SCM
+#  - DexLeftHand # Commented by SCM
 #  - DexRightHand
 
 - type: latheRecipePack

@@ -10,7 +10,7 @@ public sealed partial class DrawLineCommand : IConsoleCommand
     [Dependency] private IEntityManager _entManager = default!;
 
     public string Command => "drawline";
-    public string Description => IoCManager.Resolve<ILocalizationManager>().GetString("cmd-drawline-desc"); // LuaM: ""Рисует крест квадратами до 1000 тайлов от вашей клетки (видно только вам)";"; > IoCManager.Resolve<ILocalizationManager>().GetString("cmd-drawline-desc")
+    public string Description => IoCManager.Resolve<ILocalizationManager>().GetString("cmd-drawline-desc"); // SCM: ""Рисует крест квадратами до 1000 тайлов от вашей клетки (видно только вам)";"; > IoCManager.Resolve<ILocalizationManager>().GetString("cmd-drawline-desc")
     public string Help => "drawline";
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)

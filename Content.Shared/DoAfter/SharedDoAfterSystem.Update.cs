@@ -24,7 +24,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         var xformQuery = GetEntityQuery<TransformComponent>();
         var handsQuery = GetEntityQuery<HandsComponent>();
 
-        // LuaM-start
+        // SCM-start
         _activeDoAfters.Clear();
         var enumerator = EntityQueryEnumerator<ActiveDoAfterComponent, DoAfterComponent>();
         while (enumerator.MoveNext(out var uid, out var active, out var comp))
@@ -41,10 +41,10 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         }
 
         _activeDoAfters.Clear();
-        // LuaM-end
+        // SCM-end
     }
 
-    private readonly List<(EntityUid, ActiveDoAfterComponent, DoAfterComponent)> _activeDoAfters = new(); // LuaM
+    private readonly List<(EntityUid, ActiveDoAfterComponent, DoAfterComponent)> _activeDoAfters = new(); // SCM
 
     protected void Update(
         EntityUid uid,
@@ -110,9 +110,9 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
     {
         var args = doAfter.Args;
 
-        #pragma warning disable CS0618 // LuaM
+        #pragma warning disable CS0618 // SCM
         if (args.ExtraCheck?.Invoke() == false)
-        #pragma warning restore CS0618 // LuaM
+        #pragma warning restore CS0618 // SCM
             return false;
 
         if (doAfter.AttemptEvent == null)

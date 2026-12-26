@@ -1,4 +1,4 @@
-<!-- LuaM: palette colors -->
+<!-- SCM: palette colors -->
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
     xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
@@ -6,7 +6,7 @@
     xmlns:ui="clr-namespace:Content.Client.Materials.UI"
     Title="{Loc 'flatpacker-ui-title'}"
     MinSize="550 350"
-    SetSize="750 500"> <!--LuaM-->
+    SetSize="750 500"> <!--SCM-->
     <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" Margin="10">
         <BoxContainer SizeFlagsStretchRatio="2" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
             <BoxContainer Orientation="Vertical">

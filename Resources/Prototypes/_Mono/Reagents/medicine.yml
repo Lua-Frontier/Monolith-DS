@@ -1,6 +1,6 @@
 - type: reagent
   id: Celoxradine
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-celoxradine
   group: Medicine
   desc: reagent-desc-celoxradine
@@ -87,7 +87,7 @@
 
 - type: reagent
   id: Mesotaxinide
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-mesotaxinide
   group: Special
   desc: reagent-desc-mesotaxinide
@@ -113,7 +113,7 @@
           type: Yowie
           shouldHave: false
         - !type:ReagentThreshold
-          min: 15 # LuaM: 17.5 > 15
+          min: 15 # SCM: 17.5 > 15
         damage:
           types:
             Cellular: 2
@@ -121,7 +121,7 @@
       - !type:Jitter
         conditions:
         - !type:ReagentThreshold
-          min: 15 # LuaM: 40 > 15
+          min: 15 # SCM: 40 > 15
       - !type:RevertPolymorph
         prototype: LetoferolMutation
         conditions:
@@ -131,7 +131,7 @@
         prototype: LetoferolMutationNatural
         conditions:
         - !type:ReagentThreshold
-          min: 25 # LuaM: 15 > 25
+          min: 25 # SCM: 15 > 25
       - !type:RevertPolymorph
         prototype: LetoferolMutationBeastNatural
         conditions:
@@ -139,10 +139,10 @@
           min: 15
       - !type:AdjustReagent
         reagent: Letoferol
-        amount: -4 # LuaM: -7.5 > -4
+        amount: -4 # SCM: -7.5 > -4
       - !type:AdjustReagent
         reagent: NaturalLetoferol
-        amount: -4 # LuaM: -7.5 > -4
+        amount: -4 # SCM: -7.5 > -4
 
 # cheap alternative to mesotaxinide
 
@@ -168,7 +168,7 @@
         prototype: LetoferolMutationNatural
         conditions:
         - !type:ReagentThreshold
-          min: 45 # LuaM: 40 > 45
+          min: 45 # SCM: 40 > 45
       - !type:RevertPolymorph
         prototype: LetoferolMutationBeastNatural
         conditions:
@@ -176,10 +176,10 @@
           min: 40
       - !type:AdjustReagent
         reagent: Letoferol
-        amount: -2 # LuaM: -3 > -2
+        amount: -2 # SCM: -3 > -2
       - !type:AdjustReagent
         reagent: NaturalLetoferol
-        amount: -2 # LuaM: -3 > -2
+        amount: -2 # SCM: -3 > -2
 
 # Stable version of Leporazine
 

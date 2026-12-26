@@ -6,11 +6,11 @@
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 14400 # 4 hours. It's a paramedic role dude.
-    - !type:TraitsRequirement # LuaM: heretics can't take this job
+    - !type:TraitsRequirement # SCM: heretics can't take this job
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   startingGear: MdMedicGear
   alwaysUseSpawner: true
   icon: "JobIconMedicalDoctor"
@@ -21,14 +21,14 @@
   canBeAntag: false
   accessGroups:
   - GeneralAccess
-  # - Medical # LuaM: the group has ChiefMedicalOfficer, the Director of Care access
+  # - Medical # SCM: the group has ChiefMedicalOfficer, the Director of Care access
   access:
   - Medical
-  - Chemistry # LuaM
+  - Chemistry # SCM
   guides:
-  - ColossusMedicalFaction # LuaM: Caelestinus > ColossusMedicalFaction
+  - ColossusMedicalFaction # SCM: Caelestinus > ColossusMedicalFaction
   special:
-#  - !type:AddImplantSpecial  # LuaM commented
+#  - !type:AddImplantSpecial  # SCM commented
 #    implants: [ MindShieldImplant, TrackingImplant ]
   - !type:AddComponentSpecial
     components:

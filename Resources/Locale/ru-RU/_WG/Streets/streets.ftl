@@ -5,7 +5,7 @@ wg-streets-entity-category-lighting = Уличное освещение
 wg-streets-entity-category-signs = Уличные знаки
 wg-streets-entity-category-yards = Дворы и контейнеры
 
-# LuaM-start
+# SCM-start
 ent-AU14TrafficDirectorProp = дорожное табло
     .desc = Передвижное электронное табло для водителей.
 ent-AU14PropTrafficDirector1 = { ent-AU14TrafficDirectorProp }
@@ -130,4 +130,4 @@ ent-AU14DumpsterPurple = { ent-AU14Dumpster }
 ent-AU14DumpsterWeYu = { ent-AU14Dumpster }
     .suffix = Вейланд-Ютани
     .desc = { ent-AU14Dumpster.desc }
-# LuaM-end
+# SCM-end

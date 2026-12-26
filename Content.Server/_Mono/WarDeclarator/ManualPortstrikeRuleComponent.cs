@@ -19,7 +19,7 @@ public sealed partial class ManualPortstrikeRuleComponent : Component
     [DataField]
     public bool WarLevel = true;
 
-    // LuaM start: automatic declaration for the side that did not answer
+    // SCM start: automatic declaration for the side that did not answer
     /// <summary>
     /// If one side declared war and the others did not within this time, war is declared for them automatically.
     /// </summary>
@@ -37,5 +37,5 @@ public sealed partial class ManualPortstrikeRuleComponent : Component
     /// </summary>
     [ViewVariables]
     public ProtoId<CompanyPrototype>? SurrenderedFaction;
-    // LuaM end
+    // SCM end
 }

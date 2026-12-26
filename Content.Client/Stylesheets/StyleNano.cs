@@ -119,20 +119,20 @@ namespace Content.Client.Stylesheets
         public const string StyleClassPopupMessageLarge = "PopupMessageLarge";
         public const string StyleClassPopupMessageLargeCaution = "PopupMessageLargeCaution";
 
-        public static readonly Color PanelDark = LuaMPalette.Panel; // LuaM: #1E1E1E > palette
+        public static readonly Color PanelDark = SCMPalette.Panel; // SCM: #1E1E1E > palette
 
-        public static readonly Color NanoGold = LuaMPalette.AccentText; // LuaM: #bdbdbd > palette
+        public static readonly Color NanoGold = SCMPalette.AccentText; // SCM: #bdbdbd > palette
         public static readonly Color GoodGreenFore = Color.FromHex("#31843E");
         public static readonly Color ConcerningOrangeFore = Color.FromHex("#A5762F");
         public static readonly Color DangerousRedFore = Color.FromHex("#BB3232");
         public static readonly Color DisabledFore = Color.FromHex("#5A5A5A");
 
-        public static readonly Color ButtonColorDefault = LuaMPalette.Button; // LuaM: #363636 > palette
+        public static readonly Color ButtonColorDefault = SCMPalette.Button; // SCM: #363636 > palette
         public static readonly Color ButtonColorDefaultRed = Color.FromHex("#D43B3B");
-        public static readonly Color ButtonColorHovered = LuaMPalette.ButtonHover; // LuaM: #878787 > palette
+        public static readonly Color ButtonColorHovered = SCMPalette.ButtonHover; // SCM: #878787 > palette
         public static readonly Color ButtonColorHoveredRed = Color.FromHex("#DF6B6B");
-        public static readonly Color ButtonColorPressed = LuaMPalette.ButtonPressed; // LuaM: #212121 > palette
-        public static readonly Color ButtonColorDisabled = LuaMPalette.ButtonDisabled; // LuaM: #1B1D1F > palette
+        public static readonly Color ButtonColorPressed = SCMPalette.ButtonPressed; // SCM: #212121 > palette
+        public static readonly Color ButtonColorDisabled = SCMPalette.ButtonDisabled; // SCM: #1B1D1F > palette
 
         public static readonly Color ButtonColorCautionDefault = Color.FromHex("#ab3232");
         public static readonly Color ButtonColorCautionHovered = Color.FromHex("#cf2f2f");
@@ -150,20 +150,20 @@ namespace Content.Client.Stylesheets
 
         // Context menu button colors
         public static readonly Color ButtonColorContext = Color.FromHex("#1119");
-        public static readonly Color ButtonColorContextHover = LuaMPalette.ButtonHover; // LuaM: #4a4a4a > palette
-        public static readonly Color ButtonColorContextPressed = LuaMPalette.ButtonPressed; // LuaM: #888888 > palette
+        public static readonly Color ButtonColorContextHover = SCMPalette.ButtonHover; // SCM: #4a4a4a > palette
+        public static readonly Color ButtonColorContextPressed = SCMPalette.ButtonPressed; // SCM: #888888 > palette
         public static readonly Color ButtonColorContextDisabled = Color.Black;
 
         // Examine button colors
         public static readonly Color ExamineButtonColorContext = Color.Transparent;
-        public static readonly Color ExamineButtonColorContextHover = LuaMPalette.ButtonHover; // LuaM: #4a4a4a > palette
-        public static readonly Color ExamineButtonColorContextPressed = LuaMPalette.ButtonPressed; // LuaM: #888888 > palette
+        public static readonly Color ExamineButtonColorContextHover = SCMPalette.ButtonHover; // SCM: #4a4a4a > palette
+        public static readonly Color ExamineButtonColorContextPressed = SCMPalette.ButtonPressed; // SCM: #888888 > palette
         public static readonly Color ExamineButtonColorContextDisabled = Color.FromHex("#5A5A5A");
 
         // Fancy Tree elements
-        public static readonly Color FancyTreeEvenRowColor = LuaMPalette.PanelRaised; // LuaM: #242424 > palette
+        public static readonly Color FancyTreeEvenRowColor = SCMPalette.PanelRaised; // SCM: #242424 > palette
         public static readonly Color FancyTreeOddRowColor = FancyTreeEvenRowColor * new Color(0.8f, 0.8f, 0.8f);
-        public static readonly Color FancyTreeSelectedRowColor = LuaMPalette.Selected; // LuaM: (63, 63, 63) > palette
+        public static readonly Color FancyTreeSelectedRowColor = SCMPalette.Selected; // SCM: (63, 63, 63) > palette
 
         //Used by the APC and SMES menus
         public const string StyleClassPowerStateNone = "PowerStateNone";
@@ -221,16 +221,16 @@ namespace Content.Client.Stylesheets
 //                PatchMarginBottom = 3,
 //                ExpandMarginBottom = 3,
 //                ContentMarginBottomOverride = 0
-//            }; // Commented by LuaM
-// LuaM-start: palette window header
+//            }; // Commented by SCM
+// SCM-start: palette window header
             var windowHeader = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.Header,
-                BorderColor = LuaMPalette.Border,
+                BackgroundColor = SCMPalette.Header,
+                BorderColor = SCMPalette.Border,
                 BorderThickness = new Thickness(0, 0, 0, 1),
             };
             windowHeader.SetContentMarginOverride(StyleBox.Margin.All, 0);
-// LuaM-end
+// SCM-end
             var windowHeaderAlertTex = resCache.GetTexture("/Textures/Interface/Nano/window_header_alert.png");
             var windowHeaderAlert = new StyleBoxTexture
             {
@@ -244,18 +244,18 @@ namespace Content.Client.Stylesheets
 //            {
 //                Texture = windowBackgroundTex,
 //            };
-//            windowBackground.SetPatchMargin(StyleBox.Margin.Horizontal | StyleBox.Margin.Bottom, 2); // Commented by LuaM
-// LuaM-start: palette window body
+//            windowBackground.SetPatchMargin(StyleBox.Margin.Horizontal | StyleBox.Margin.Bottom, 2); // Commented by SCM
+// SCM-start: palette window body
             var windowBackground = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.Panel,
-                BorderColor = LuaMPalette.Border,
+                BackgroundColor = SCMPalette.Panel,
+                BorderColor = SCMPalette.Border,
                 BorderThickness = new Thickness(1, 0, 1, 1),
             };
             windowBackground.SetContentMarginOverride(StyleBox.Margin.Horizontal | StyleBox.Margin.Bottom, 2);
             windowBackground.SetContentMarginOverride(StyleBox.Margin.Top, 0);
-// LuaM-end
-//            windowBackground.SetExpandMargin(StyleBox.Margin.Horizontal | StyleBox.Margin.Bottom, 2); // Commented by LuaM: flat boxes have no expand margin
+// SCM-end
+//            windowBackground.SetExpandMargin(StyleBox.Margin.Horizontal | StyleBox.Margin.Bottom, 2); // Commented by SCM: flat boxes have no expand margin
 
             var borderedWindowBackgroundTex = resCache.GetTexture("/Textures/Interface/Nano/window_background_bordered.png");
 //            var borderedWindowBackground = new StyleBoxTexture
@@ -268,24 +268,24 @@ namespace Content.Client.Stylesheets
 //            {
 //                Texture = borderedWindowBackgroundTex,
 //            };
-//            contextMenuBackground.SetPatchMargin(StyleBox.Margin.All, ContextMenuElement.ElementMargin); // Commented by LuaM
-// LuaM-start: palette bordered panels and context menus
+//            contextMenuBackground.SetPatchMargin(StyleBox.Margin.All, ContextMenuElement.ElementMargin); // Commented by SCM
+// SCM-start: palette bordered panels and context menus
             var borderedWindowBackground = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.Panel,
-                BorderColor = LuaMPalette.Border,
+                BackgroundColor = SCMPalette.Panel,
+                BorderColor = SCMPalette.Border,
                 BorderThickness = new Thickness(1),
             };
             borderedWindowBackground.SetContentMarginOverride(StyleBox.Margin.All, 2);
 
             var contextMenuBackground = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.Panel,
-                BorderColor = LuaMPalette.Border,
+                BackgroundColor = SCMPalette.Panel,
+                BorderColor = SCMPalette.Border,
                 BorderThickness = new Thickness(1),
             };
             contextMenuBackground.SetContentMarginOverride(StyleBox.Margin.All, ContextMenuElement.ElementMargin);
-// LuaM-end
+// SCM-end
 
             var invSlotBgTex = resCache.GetTexture("/Textures/Interface/Inventory/inv_slot_background.png");
             var invSlotBg = new StyleBoxTexture
@@ -307,16 +307,16 @@ namespace Content.Client.Stylesheets
 //            {
 //                Texture = borderedTransparentWindowBackgroundTex,
 //            };
-//            borderedTransparentWindowBackground.SetPatchMargin(StyleBox.Margin.All, 2); // Commented by LuaM
-// LuaM-start: palette, see-through
+//            borderedTransparentWindowBackground.SetPatchMargin(StyleBox.Margin.All, 2); // Commented by SCM
+// SCM-start: palette, see-through
             var borderedTransparentWindowBackground = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.Panel.WithAlpha(0.75f),
-                BorderColor = LuaMPalette.Border,
+                BackgroundColor = SCMPalette.Panel.WithAlpha(0.75f),
+                BorderColor = SCMPalette.Border,
                 BorderThickness = new Thickness(1),
             };
             borderedTransparentWindowBackground.SetContentMarginOverride(StyleBox.Margin.All, 2);
-// LuaM-end
+// SCM-end
 
             var hotbarBackground = new StyleBoxTexture
             {
@@ -437,16 +437,16 @@ namespace Content.Client.Stylesheets
 //            {
 //                Texture = lineEditTex,
 //            };
-//            lineEdit.SetPatchMargin(StyleBox.Margin.All, 3); // Commented by LuaM
-// LuaM-start: palette input
+//            lineEdit.SetPatchMargin(StyleBox.Margin.All, 3); // Commented by SCM
+// SCM-start: palette input
             var lineEdit = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.PanelDeep,
-                BorderColor = LuaMPalette.Border,
+                BackgroundColor = SCMPalette.PanelDeep,
+                BorderColor = SCMPalette.Border,
                 BorderThickness = new Thickness(1),
             };
             lineEdit.SetContentMarginOverride(StyleBox.Margin.Vertical, 3);
-// LuaM-end
+// SCM-end
             lineEdit.SetContentMarginOverride(StyleBox.Margin.Horizontal, 5);
 
             var chatBg = new StyleBoxFlat
@@ -473,25 +473,25 @@ namespace Content.Client.Stylesheets
 //            {
 //                Texture = tabContainerPanelTex,
 //            };
-//            tabContainerPanel.SetPatchMargin(StyleBox.Margin.All, 2); // Commented by LuaM
-// LuaM-start: palette tab panel
+//            tabContainerPanel.SetPatchMargin(StyleBox.Margin.All, 2); // Commented by SCM
+// SCM-start: palette tab panel
             var tabContainerPanel = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.Panel,
-                BorderColor = LuaMPalette.Border,
+                BackgroundColor = SCMPalette.Panel,
+                BorderColor = SCMPalette.Border,
                 BorderThickness = new Thickness(1),
             };
             tabContainerPanel.SetContentMarginOverride(StyleBox.Margin.All, 2);
-// LuaM-end
+// SCM-end
 
-            var tabContainerBoxActive = new StyleBoxFlat { BackgroundColor = LuaMPalette.Selected }; // LuaM: (64, 64, 64) > palette
+            var tabContainerBoxActive = new StyleBoxFlat { BackgroundColor = SCMPalette.Selected }; // SCM: (64, 64, 64) > palette
             tabContainerBoxActive.SetContentMarginOverride(StyleBox.Margin.Horizontal, 5);
-            var tabContainerBoxInactive = new StyleBoxFlat { BackgroundColor = LuaMPalette.PanelRaised }; // LuaM: (32, 32, 32) > palette
+            var tabContainerBoxInactive = new StyleBoxFlat { BackgroundColor = SCMPalette.PanelRaised }; // SCM: (32, 32, 32) > palette
             tabContainerBoxInactive.SetContentMarginOverride(StyleBox.Margin.Horizontal, 5);
 
             var progressBarBackground = new StyleBoxFlat
             {
-                BackgroundColor = LuaMPalette.PanelDeep // LuaM: (0.25f, 0.25f, 0.25f) > palette
+                BackgroundColor = SCMPalette.PanelDeep // SCM: (0.25f, 0.25f, 0.25f) > palette
             };
             progressBarBackground.SetContentMarginOverride(StyleBox.Margin.Vertical, 14.5f);
 
@@ -532,13 +532,13 @@ namespace Content.Client.Stylesheets
             placeholder.SetExpandMargin(StyleBox.Margin.All, -5);
             placeholder.Mode = StyleBoxTexture.StretchMode.Tile;
 
-            var itemListBackgroundSelected = new StyleBoxFlat { BackgroundColor = LuaMPalette.Selected }; // LuaM: (75, 75, 86) > palette
+            var itemListBackgroundSelected = new StyleBoxFlat { BackgroundColor = SCMPalette.Selected }; // SCM: (75, 75, 86) > palette
             itemListBackgroundSelected.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
             itemListBackgroundSelected.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
-            var itemListItemBackgroundDisabled = new StyleBoxFlat { BackgroundColor = LuaMPalette.PanelDeep }; // LuaM: (10, 10, 12) > palette
+            var itemListItemBackgroundDisabled = new StyleBoxFlat { BackgroundColor = SCMPalette.PanelDeep }; // SCM: (10, 10, 12) > palette
             itemListItemBackgroundDisabled.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
             itemListItemBackgroundDisabled.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
-            var itemListItemBackground = new StyleBoxFlat { BackgroundColor = LuaMPalette.PanelRaised }; // LuaM: (54, 54, 54) > palette
+            var itemListItemBackground = new StyleBoxFlat { BackgroundColor = SCMPalette.PanelRaised }; // SCM: (54, 54, 54) > palette
             itemListItemBackground.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
             itemListItemBackground.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
             var itemListItemBackgroundTransparent = new StyleBoxFlat { BackgroundColor = Color.Transparent };
@@ -582,7 +582,7 @@ namespace Content.Client.Stylesheets
             var sliderFillBox = new StyleBoxTexture
             {
                 Texture = sliderFillTex,
-                Modulate = LuaMPalette.Accent // LuaM: #3E6C45 > palette
+                Modulate = SCMPalette.Accent // SCM: #3E6C45 > palette
             };
 
             var sliderBackBox = new StyleBoxTexture
@@ -594,7 +594,7 @@ namespace Content.Client.Stylesheets
             var sliderForeBox = new StyleBoxTexture
             {
                 Texture = sliderOutlineTex,
-                Modulate = LuaMPalette.Border // LuaM: #363636 > palette
+                Modulate = SCMPalette.Border // SCM: #363636 > palette
             };
 
             var sliderGrabBox = new StyleBoxTexture
@@ -617,7 +617,7 @@ namespace Content.Client.Stylesheets
             var insetBack = new StyleBoxTexture
             {
                 Texture = buttonTex,
-                Modulate = LuaMPalette.PanelDeep, // LuaM: #292929 > palette
+                Modulate = SCMPalette.PanelDeep, // SCM: #292929 > palette
             };
             insetBack.SetPatchMargin(StyleBox.Margin.All, 10);
 
@@ -931,19 +931,19 @@ namespace Content.Client.Stylesheets
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassNormal)
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.Button), // LuaM: (65, 65, 65) > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.Button), // SCM: (65, 65, 65) > palette
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassHover)
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.ButtonHover), // LuaM: (78, 78, 78) > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.ButtonHover), // SCM: (78, 78, 78) > palette
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassPressed)
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.ButtonPressed), // LuaM: (78, 78, 78) > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.ButtonPressed), // SCM: (78, 78, 78) > palette
 
                 Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton)
                     .Pseudo(ContainerButton.StylePseudoClassDisabled)
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.ButtonDisabled), // LuaM: (10, 10, 12) > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.ButtonDisabled), // SCM: (10, 10, 12) > palette
 
                 // Main menu: Make those buttons bigger.
                 new StyleRule(new SelectorChild(
@@ -1159,7 +1159,7 @@ namespace Content.Client.Stylesheets
                 new StyleRule(new SelectorElement(typeof(ItemList), null, null, null), new[]
                 {
                     new StyleProperty(ItemList.StylePropertyBackground,
-                        new StyleBoxFlat {BackgroundColor = LuaMPalette.PanelDeep}), // LuaM: (37, 37, 37) > palette
+                        new StyleBoxFlat {BackgroundColor = SCMPalette.PanelDeep}), // SCM: (37, 37, 37) > palette
                     new StyleProperty(ItemList.StylePropertyItemBackground,
                         itemListItemBackground),
                     new StyleProperty(ItemList.StylePropertyDisabledItemBackground,
@@ -1196,10 +1196,10 @@ namespace Content.Client.Stylesheets
                 new StyleRule(new SelectorElement(typeof(Tree), null, null, null), new[]
                 {
                     new StyleProperty(Tree.StylePropertyBackground,
-                        new StyleBoxFlat {BackgroundColor = LuaMPalette.PanelDeep}), // LuaM: (37, 37, 37) > palette
+                        new StyleBoxFlat {BackgroundColor = SCMPalette.PanelDeep}), // SCM: (37, 37, 37) > palette
                     new StyleProperty(Tree.StylePropertyItemBoxSelected, new StyleBoxFlat
                     {
-                        BackgroundColor = LuaMPalette.Selected, // LuaM: (70, 70, 70) > palette
+                        BackgroundColor = SCMPalette.Selected, // SCM: (70, 70, 70) > palette
                         ContentMarginLeftOverride = 4
                     })
                 }),
@@ -1232,7 +1232,7 @@ namespace Content.Client.Stylesheets
                         new StyleProperty(Label.StylePropertyFontColor, NanoGold),
                     }),
 
-                // LuaM-start
+                // SCM-start
                 new StyleRule(new SelectorElement(typeof(RichTextLabel), new[] {StyleClassLabelHeading}, null, null), new[]
                 {
                     new StyleProperty(Label.StylePropertyFont, notoSansBold16),
@@ -1244,16 +1244,16 @@ namespace Content.Client.Stylesheets
                     new StyleProperty(Label.StylePropertyFont, notoSansBold20),
                     new StyleProperty(Control.StylePropertyModulateSelf, NanoGold),
                 }),
-                // LuaM-end
+                // SCM-end
 
-                // LuaM-start: guide titles wrap while keeping the same native heading fonts.
-                new StyleRule(new SelectorElement(typeof(Content.Client._LuaM.Guidebook.GuideHeading), new[] {StyleClassLabelHeadingBigger}, null, null),
+                // SCM-start: guide titles wrap while keeping the same native heading fonts.
+                new StyleRule(new SelectorElement(typeof(Content.Client._SCM.Guidebook.GuideHeading), new[] {StyleClassLabelHeadingBigger}, null, null),
                     new[] { new StyleProperty(Label.StylePropertyFont, notoSansBold20) }),
-                new StyleRule(new SelectorElement(typeof(Content.Client._LuaM.Guidebook.GuideHeading), new[] {StyleClassLabelHeading}, null, null),
+                new StyleRule(new SelectorElement(typeof(Content.Client._SCM.Guidebook.GuideHeading), new[] {StyleClassLabelHeading}, null, null),
                     new[] { new StyleProperty(Label.StylePropertyFont, notoSansBold16) }),
-                new StyleRule(new SelectorElement(typeof(Content.Client._LuaM.Guidebook.GuideHeading), new[] {StyleClassLabelKeyText}, null, null),
+                new StyleRule(new SelectorElement(typeof(Content.Client._SCM.Guidebook.GuideHeading), new[] {StyleClassLabelKeyText}, null, null),
                     new[] { new StyleProperty(Label.StylePropertyFont, notoSansBold12) }),
-                // LuaM-end
+                // SCM-end
                 // Small Label
                 new StyleRule(new SelectorElement(typeof(Label), new[] {StyleClassLabelSubText}, null, null), new[]
                 {
@@ -1521,7 +1521,7 @@ namespace Content.Client.Stylesheets
                 }),
 
                 Element<PanelContainer>().Class(OptionButton.StyleClassOptionsBackground)
-                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(LuaMPalette.Panel)), // LuaM: #292929 > palette
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(SCMPalette.Panel)), // SCM: #292929 > palette
 
                 new StyleRule(new SelectorElement(typeof(PanelContainer), new []{ ClassHighDivider}, null, null), new []
                 {
@@ -1543,22 +1543,22 @@ namespace Content.Client.Stylesheets
                 // Different Background shapes ---
                 Element<PanelContainer>().Class(ClassAngleRect)
                     .Prop(PanelContainer.StylePropertyPanel, BaseAngleRect)
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.Panel), // LuaM: #292929 > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.Panel), // SCM: #292929 > palette
 
                 Element<PanelContainer>().Class("BackgroundOpenRight")
                     .Prop(PanelContainer.StylePropertyPanel, BaseButtonOpenRight)
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.Panel), // LuaM: #292929 > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.Panel), // SCM: #292929 > palette
 
                 Element<PanelContainer>().Class("BackgroundOpenLeft")
                     .Prop(PanelContainer.StylePropertyPanel, BaseButtonOpenLeft)
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.Panel), // LuaM: #292929 > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.Panel), // SCM: #292929 > palette
                 // ---
 
                 // Dividers
                 Element<PanelContainer>().Class(ClassLowDivider)
                     .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat
                     {
-                        BackgroundColor = LuaMPalette.Border, // LuaM: #444 > palette
+                        BackgroundColor = SCMPalette.Border, // SCM: #444 > palette
                         ContentMarginLeftOverride = 2,
                         ContentMarginBottomOverride = 2
                     }),
@@ -1570,7 +1570,7 @@ namespace Content.Client.Stylesheets
 
                 Element<PanelContainer>().Class("WindowHeadingBackground")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenLeft) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.Header), // LuaM: #191919 > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.Header), // SCM: #191919 > palette
 
                 Element<PanelContainer>().Class("WindowHeadingBackgroundLight")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenLeft) { Padding = default }),
@@ -1589,15 +1589,15 @@ namespace Content.Client.Stylesheets
                 //The lengths you have to go through to change a background color smh
                 Element<PanelContainer>().Class("PanelBackgroundBaseDark")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenBoth) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.PanelDeep), // LuaM: #212121 > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.PanelDeep), // SCM: #212121 > palette
 
                 Element<PanelContainer>().Class("PanelBackgroundBaseLight") // Goob Station
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenBoth) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.PanelRaised), // LuaM: #2d2d39 > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.PanelRaised), // SCM: #2d2d39 > palette
 
                 Element<PanelContainer>().Class("PanelBackgroundLight")
                     .Prop("panel", new StyleBoxTexture(BaseButtonOpenBoth) { Padding = default })
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.Button), // LuaM: #454545 > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.Button), // SCM: #454545 > palette
 
                 // Window Footer
                 Element<TextureRect>().Class("NTLogoDark")
@@ -1724,7 +1724,7 @@ namespace Content.Client.Stylesheets
                 //PDA - Backgrounds
                 Element<PanelContainer>().Class("PdaContentBackground")
                     .Prop(PanelContainer.StylePropertyPanel, BaseButtonOpenBoth)
-                    .Prop(Control.StylePropertyModulateSelf, LuaMPalette.Panel), // LuaM: #262626 > palette
+                    .Prop(Control.StylePropertyModulateSelf, SCMPalette.Panel), // SCM: #262626 > palette
 
                 Element<PanelContainer>().Class("PdaBackground")
                     .Prop(PanelContainer.StylePropertyPanel, BaseButtonOpenBoth)
@@ -1738,7 +1738,7 @@ namespace Content.Client.Stylesheets
                     .Prop(PanelContainer.StylePropertyPanel, AngleBorderRect),
 
                 Element<PanelContainer>().Class("BackgroundDark")
-                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(LuaMPalette.PanelDeep)), // LuaM: #242424 > palette
+                    .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat(SCMPalette.PanelDeep)), // SCM: #242424 > palette
 
                 //PDA - Buttons
                 Element<PdaSettingsButton>().Pseudo(ContainerButton.StylePseudoClassNormal)
@@ -1890,8 +1890,8 @@ namespace Content.Client.Stylesheets
                     {
                         Modulate = ButtonColorGoodDefault
                     }),
-//            }).ToList()); // Commented by LuaM
-            }).Concat(HudThemeStyles.GetRules(resCache)).Concat(DeadSpaceAHelpStyles.GetRules(resCache)).Concat(ConsoleStyles.GetRules(resCache)).Concat(LobbyHudStyles.GetRules(resCache)).Concat(Content.Client._LuaM.RpPanel.RpPanelStyles.GetRules(resCache)).ToList()); // LuaM: register the Dead Space 14 AHelp visual rules in the legacy stylesheet pipeline. // LuaM: + console styles // LuaM: + lobby styles // LuaM: + hud theme
+//            }).ToList()); // Commented by SCM
+            }).Concat(HudThemeStyles.GetRules(resCache)).Concat(DeadSpaceAHelpStyles.GetRules(resCache)).Concat(ConsoleStyles.GetRules(resCache)).Concat(LobbyHudStyles.GetRules(resCache)).Concat(Content.Client._SCM.RpPanel.RpPanelStyles.GetRules(resCache)).ToList()); // SCM: register the Dead Space 14 AHelp visual rules in the legacy stylesheet pipeline. // SCM: + console styles // SCM: + lobby styles // SCM: + hud theme
         }
     }
 }

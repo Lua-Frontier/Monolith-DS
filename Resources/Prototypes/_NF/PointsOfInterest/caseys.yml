@@ -11,7 +11,7 @@
 - type: pointOfInterest
   id: CaseysCasino
   parent: [BasePOI, BaseRepairablePOI]
-  name: "Безумное Казино Кэсси" # LuaM: "Crazy Casey's Casino" > "Безумное Казино Кэсси"
+  name: "Безумное Казино Кэсси" # SCM: "Crazy Casey's Casino" > "Безумное Казино Кэсси"
   minimumDistance: 4250
   maximumDistance: 5600
   gridPath: /Maps/_NF/POI/caseyscasino.yml
@@ -23,7 +23,7 @@
   minPlayers: 0
   stations:
     CaseysCasino:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Казино, где ставки высоки, а удача капризна. Кэсси всегда рада новым гостям и их кредитам."
       stationProto: DeadDropFrontierOutpost

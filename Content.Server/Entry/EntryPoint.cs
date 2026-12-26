@@ -46,7 +46,7 @@ namespace Content.Server.Entry
         internal const string ConfigPresetsDir = "/ConfigPresets/";
         private const string ConfigPresetsDirBuild = $"{ConfigPresetsDir}Build/";
 
-        private Robust.Shared.Profiling.ProfManager _prof = default!; // LuaM
+        private Robust.Shared.Profiling.ProfManager _prof = default!; // SCM
         private EuiManager _euiManager = default!;
         private IVoteManager _voteManager = default!;
         private ServerUpdateManager _updateManager = default!;
@@ -64,9 +64,9 @@ namespace Content.Server.Entry
             var cfg = IoCManager.Resolve<IConfigurationManager>();
             var res = IoCManager.Resolve<IResourceManager>();
             var logManager = IoCManager.Resolve<ILogManager>();
-            _prof = IoCManager.Resolve<Robust.Shared.Profiling.ProfManager>(); // LuaM
+            _prof = IoCManager.Resolve<Robust.Shared.Profiling.ProfManager>(); // SCM
 
-            // LuaM: no grid splitting, shot-up ships stay one grid instead of spawning debris grids with their own physics.
+            // SCM: no grid splitting, shot-up ships stay one grid instead of spawning debris grids with their own physics.
             // Presets and server_config.toml can still turn it back on.
             cfg.OverrideDefault(Robust.Shared.CVars.GridSplitting, false);
 
@@ -182,25 +182,25 @@ namespace Content.Server.Entry
 
             switch (level)
             {
-                // LuaM-start
+                // SCM-start
                 case ModUpdateLevel.PreEngine:
-                    _sysMan?.GetEntitySystem<_LuaM.Performance.SlowTickReportSystem>().PreEngine();
+                    _sysMan?.GetEntitySystem<_SCM.Performance.SlowTickReportSystem>().PreEngine();
                     break;
 
                 case ModUpdateLevel.FramePreEngine:
-                    _sysMan?.GetEntitySystem<_LuaM.Performance.SlowTickReportSystem>().FramePreEngine();
+                    _sysMan?.GetEntitySystem<_SCM.Performance.SlowTickReportSystem>().FramePreEngine();
                     break;
-                // LuaM-end
+                // SCM-end
 
                 case ModUpdateLevel.PostEngine:
                 {
-                    // LuaM-start
+                    // SCM-start
                     using (_prof.Group("Server EUI"))
                         _euiManager.SendUpdates();
                     using (_prof.Group("Server votes"))
                         _voteManager.Update();
-                    // LuaM-end
-                    _sysMan?.GetEntitySystem<_LuaM.Performance.SlowTickReportSystem>().PostEngine(); // LuaM
+                    // SCM-end
+                    _sysMan?.GetEntitySystem<_SCM.Performance.SlowTickReportSystem>().PostEngine(); // SCM
                     break;
                 }
 
@@ -254,7 +254,7 @@ namespace Content.Server.Entry
             Load(CCVars.ConfigPresetDebug, "debug");
 #endif
 
-#if TOOLS || DEBUG // LuaM
+#if TOOLS || DEBUG // SCM
             void Load(CVarDef<bool> cVar, string name)
             {
                 var path = $"{ConfigPresetsDirBuild}{name}.toml";
@@ -264,7 +264,7 @@ namespace Content.Server.Entry
                     sawmill.Info("Loaded config preset: {Preset}", path);
                 }
             }
-#endif // LuaM
+#endif // SCM
         }
     }
 }

@@ -61,7 +61,7 @@
 - type: entity
   parent: PosterBase
   id: ShuttleMapBrigand
-  name: "Brigand" # LuaM
+  name: "Brigand" # SCM
   description: "Detailed map of a Brigand shuttle."
   categories: [ HideSpawnMenu ]
   components:
@@ -121,7 +121,7 @@
 - type: entity
   parent: PosterBase
   id: ShuttleMapComet
-  name: "Comet" # LuaM
+  name: "Comet" # SCM
   description: "Detailed map of a Comet shuttle."
   categories: [ HideSpawnMenu ]
   components:
@@ -133,7 +133,7 @@
 - type: entity
   parent: PosterBase
   id: ShuttleMapConstruct
-  name: "Construct" # LuaM
+  name: "Construct" # SCM
   description: "Detailed map of a Construct shuttle."
   categories: [ HideSpawnMenu ]
   components:
@@ -157,7 +157,7 @@
 - type: entity
   parent: PosterBase
   id: ShuttleMapGarden
-  name: "Garden" # LuaM
+  name: "Garden" # SCM
   description: "Detailed map of a Garden shuttle."
   categories: [ HideSpawnMenu ]
   components:
@@ -169,7 +169,7 @@
 - type: entity
   parent: PosterBase
   id: ShuttleMapGasbender
-  name: "Gasbender" # LuaM
+  name: "Gasbender" # SCM
   description: "Detailed map of a Gasbender shuttle."
   categories: [ HideSpawnMenu ]
   components:
@@ -205,7 +205,7 @@
 - type: entity
   parent: PosterBase
   id: ShuttleMapHonker
-  name: "Honker" # LuaM
+  name: "Honker" # SCM
   description: "Detailed map of a Honker shuttle."
   categories: [ HideSpawnMenu ]
   components:
@@ -229,7 +229,7 @@
 - type: entity
   parent: PosterBase
   id: ShuttleMapKestrel
-  name: "Kestrel" # LuaM
+  name: "Kestrel" # SCM
   description: "Detailed map of a Kestrel shuttle."
   categories: [ HideSpawnMenu ]
   components:
@@ -433,7 +433,7 @@
 - type: entity
   parent: PosterBase
   id: ShuttleMapVagabond
-  name: "Vagabond" # LuaM
+  name: "Vagabond" # SCM
   description: "Detailed map of a Vagabond shuttle."
   categories: [ HideSpawnMenu ]
   components:

@@ -6,7 +6,7 @@
   id: ChelseaMarket # Used for vox font
   path: /Fonts/_Goobstation/ChelseaMarket/ChelseaMarket.ttf
 
-# LuaM: Schoolbell removed
+# SCM: Schoolbell removed
 
 - type: font
   id: MinecraftEnchantment

@@ -8,7 +8,7 @@ using Robust.Shared;
 using Robust.Shared.Analyzers;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
-using Robust.Shared.Prototypes; // LuaM
+using Robust.Shared.Prototypes; // SCM
 
 namespace Content.Benchmarks;
 
@@ -22,7 +22,7 @@ public class SpawnEquipDeleteBenchmark
     private TestPair _pair = default!;
     private StationSpawningSystem _spawnSys = default!;
     private const string Mob = "MobHuman";
-    private static readonly ProtoId<StartingGearPrototype> CaptainGear = "CaptainGear"; // LuaM
+    private static readonly ProtoId<StartingGearPrototype> CaptainGear = "CaptainGear"; // SCM
     private StartingGearPrototype _gear = default!;
     private EntityUid _entity;
     private EntityCoordinates _coords;
@@ -41,7 +41,7 @@ public class SpawnEquipDeleteBenchmark
         var mapData = await _pair.CreateTestMap();
         _coords = mapData.GridCoords;
         _spawnSys = server.System<StationSpawningSystem>();
-        _gear = server.ProtoMan.Index(CaptainGear); // LuaM
+        _gear = server.ProtoMan.Index(CaptainGear); // SCM
     }
 
     [GlobalCleanup]

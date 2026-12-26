@@ -99,7 +99,7 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
             // Data will get set below.
             SelectedLoadouts[groupProto] = new List<Loadout>();
 
-            // LuaM-start: keep saved choices when a slot is split out of an existing group.
+            // SCM-start: keep saved choices when a slot is split out of an existing group.
             if (!protoManager.TryIndex(groupProto, out var destination) || destination.MigrateFrom == null)
                 continue;
 
@@ -117,7 +117,7 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
                     SelectedLoadouts[groupProto].Add(item);
                 }
             }
-            // LuaM-end
+            // SCM-end
         }
 
         // Reset points to recalculate.
@@ -193,9 +193,9 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
             if (loadouts.Count < groupProto.MinLimit)
             {
                 // Frontier: apply fallbacks first as default items for a role
-                if (groupProto.GetFallbacks(Role) is { Count: > 0 } fallbacks) // LuaM
+                if (groupProto.GetFallbacks(Role) is { Count: > 0 } fallbacks) // SCM
                 {
-                    foreach (var protoId in fallbacks) // LuaM
+                    foreach (var protoId in fallbacks) // SCM
                     {
                         // Apply default loadouts from fallbacks up to the minimum limit (bare minimum)
                         if (loadouts.Count >= groupProto.MinLimit)
@@ -286,9 +286,9 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
             SelectedLoadouts[group] = loadouts;
 
             // Frontier: apply fallbacks as default items for a role
-            if (groupProto.GetFallbacks(Role) is { Count: > 0 } fallbacks) // LuaM
+            if (groupProto.GetFallbacks(Role) is { Count: > 0 } fallbacks) // SCM
             {
-                foreach (var protoId in fallbacks) // LuaM
+                foreach (var protoId in fallbacks) // SCM
                 {
                     // Apply default loadouts from fallbacks up to the *maximum* limit
                     // Must respect maximum limit to be legal

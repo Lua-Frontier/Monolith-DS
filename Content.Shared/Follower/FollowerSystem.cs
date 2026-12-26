@@ -67,7 +67,7 @@ public sealed partial class FollowerSystem : EntitySystem
 
     private void OnBeforeSave(BeforeSerializationEvent ev)
     {
-        // LuaM-start
+        // SCM-start
         // Saving a single item also raises this event. Only detach unsavable followers
         // when their target is in a saved subtree, to avoid serializing dangling references.
         var query = AllEntityQuery<FollowerComponent, MetaDataComponent>();
@@ -88,7 +88,7 @@ public sealed partial class FollowerSystem : EntitySystem
                 target = Transform(target).ParentUid;
             }
         }
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnGetAlternativeVerbs(GetVerbsEvent<AlternativeVerb> ev)

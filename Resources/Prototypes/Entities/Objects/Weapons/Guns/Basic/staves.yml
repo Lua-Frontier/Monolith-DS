@@ -13,7 +13,7 @@
     heldPrefix: healing
   - type: Gun
     soundGunshot:
-      path: /Audio/Magic/staff_healing.ogg # LuaM
+      path: /Audio/Magic/staff_healing.ogg # SCM
   - type: BasicEntityAmmoProvider
     proto: ProjectileHealingBolt
     capacity: 10
@@ -32,7 +32,7 @@
     heldPrefix: door
   - type: Gun
     soundGunshot:
-      path: /Audio/Magic/staff_door.ogg # LuaM
+      path: /Audio/Magic/staff_door.ogg # SCM
   - type: BasicEntityAmmoProvider
     proto: ProjectilePolyboltDoor
     capacity: 10

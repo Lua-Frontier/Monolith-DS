@@ -1,3 +1,3 @@
 battery-drinker-verb-drink = Drain
-# LuaM
+# SCM
 battery-drinker-empty = {CAPITALIZE(THE($target))} is already empty!

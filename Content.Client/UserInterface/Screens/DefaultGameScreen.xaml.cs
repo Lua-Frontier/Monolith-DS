@@ -17,10 +17,10 @@ public sealed partial class DefaultGameScreen : InGameScreen
         SetAnchorPreset(MainViewport, LayoutPreset.Wide);
         SetAnchorPreset(ViewportContainer, LayoutPreset.Wide);
         SetAnchorAndMarginPreset(TopLeft, LayoutPreset.TopLeft, margin: 10);
-        // LuaM-start
+        // SCM-start
         SetAnchorAndMarginPreset(VoteMenu, LayoutPreset.CenterTop, margin: 10);
         SetGrowHorizontal(VoteMenu, GrowDirection.Both);
-        // LuaM-end
+        // SCM-end
         SetAnchorAndMarginPreset(Ghost, LayoutPreset.BottomWide, margin: 80);
         SetAnchorAndMarginPreset(Inventory, LayoutPreset.BottomLeft, margin: 5);
         SetAnchorAndMarginPreset(Hotbar, LayoutPreset.BottomWide, margin: 5);
@@ -38,7 +38,7 @@ public sealed partial class DefaultGameScreen : InGameScreen
     private void ResizeActionContainer()
     {
         float indent = Inventory.Size.Y + TopBar.Size.Y + 40;
-        Actions.ActionsContainer.SetFixedLayout(MainViewport.Size.Y - indent, true); // LuaM
+        Actions.ActionsContainer.SetFixedLayout(MainViewport.Size.Y - indent, true); // SCM
     }
 
     private void ResizeAlertsContainer()

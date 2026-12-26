@@ -46,10 +46,10 @@ public sealed partial class FishingSystem : SharedFishingSystem
         // Fishing spot logic
         var attachedEnt = args.OtherEntity;
 
-        // LuaM-start
+        // SCM-start
         if (ActiveFishSpotQuery.TryComp(ent.Comp.AttachedEntity, out var spot) && spot.AttachedFishingLure == ent.Owner)
             return;
-        // LuaM-end
+        // SCM-end
 
         if (HasComp<ActiveFishingSpotComponent>(attachedEnt))
             return;
@@ -67,7 +67,7 @@ public sealed partial class FishingSystem : SharedFishingSystem
         Anchor(ent, attachedEnt);
 
         // Currently we don't support multiple loots from this
-        var fish = spotComp.FishList.GetSpawns(new System.Random(_random.Next()), EntityManager, _proto).First(); // LuaM
+        var fish = spotComp.FishList.GetSpawns(new System.Random(_random.Next()), EntityManager, _proto).First(); // SCM
 
         // Get fish difficulty
         _proto.Index(fish).TryComp(out FishComponent? fishComp, _compFactory);

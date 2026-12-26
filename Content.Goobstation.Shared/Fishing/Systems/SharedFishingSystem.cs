@@ -15,7 +15,7 @@ using Robust.Shared.Timing;
 using Content.Shared.Actions;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Goobstation.Shared.Fishing.Systems;
 
@@ -206,10 +206,10 @@ public abstract partial class SharedFishingSystem : EntitySystem
         if (fishingRod.Comp.FishingLure == null)
             return;
 
-        // LuaM-start
+        // SCM-start
         if (FishLureQuery.TryComp(fishingRod.Comp.FishingLure, out var lureComp))
             ReleaseSpot((fishingRod.Comp.FishingLure.Value, lureComp));
-        // LuaM-end
+        // SCM-end
 
         FisherQuery.TryComp(fisher, out var fisherComp);
 
@@ -259,18 +259,18 @@ public abstract partial class SharedFishingSystem : EntitySystem
     /// </summary>
     private void TryStopFishing(Entity<FishingLureComponent> lure)
     {
-        // LuaM-start
+        // SCM-start
         if (!FishRodQuery.TryComp(lure.Comp.FishingRod, out var rodComp) || rodComp.FishingLure != lure.Owner)
         {
             ReleaseSpot(lure);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         TryStopFishing((lure.Comp.FishingRod, rodComp));
     }
 
-    // LuaM-start
+    // SCM-start
     private void ReleaseSpot(Entity<FishingLureComponent> lure)
     {
         if (!ActiveFishSpotQuery.TryComp(lure.Comp.AttachedEntity, out var spot) || spot.AttachedFishingLure != lure.Owner)
@@ -279,7 +279,7 @@ public abstract partial class SharedFishingSystem : EntitySystem
         spot.AttachedFishingLure = null;
         RemCompDeferred(lure.Comp.AttachedEntity.Value, spot);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Stops fishing by taking only the Active spot as an argument.
@@ -348,7 +348,7 @@ public abstract partial class SharedFishingSystem : EntitySystem
             var rand = new Random((int) Timing.CurTick.Value); // evil random prediction hack
 
             // Calculate throw direction
-            var direction = (playerCoords.Position - targetCoords.Position) * SeededRandom.NextFloat(rand, 0.2f, 0.85f); // LuaM
+            var direction = (playerCoords.Position - targetCoords.Position) * SeededRandom.NextFloat(rand, 0.2f, 0.85f); // SCM
 
             // Yeet
             Throwing.TryThrow(attachedEnt, direction, 4f, player);

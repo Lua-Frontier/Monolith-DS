@@ -128,7 +128,7 @@ namespace Content.Client.Kitchen.UI
             }
             else
             {
-                _menu.IngredientsPanel.PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#121618") }; // LuaM: #1B1B1E > #121618
+                _menu.IngredientsPanel.PanelOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#121618") }; // SCM: #1B1B1E > #121618
             }
         }
 

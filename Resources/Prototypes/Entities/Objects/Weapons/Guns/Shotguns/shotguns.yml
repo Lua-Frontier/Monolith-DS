@@ -5,7 +5,7 @@
   description: A rooty tooty point and shooty.
   abstract: true
   components:
-  - type: ParticleOnGunShot # LuaM: powder smoke particles from Hullrot
+  - type: ParticleOnGunShot # SCM: powder smoke particles from Hullrot
     effect: MuzzleSmoke
     inheritAngle: true
   - type: Sprite
@@ -101,11 +101,11 @@
   id: WeaponShotgunBulldog
   description: An automatic magazine-fed shotgun for close-quarters combat. Kicks like a mule on steroids. Uses 12 gauge shotgun shells.
   components:
-  - type: ParticleOnGunShot # LuaM: powder smoke particles from Hullrot, this gun is not made from the gun bases
+  - type: ParticleOnGunShot # SCM: powder smoke particles from Hullrot, this gun is not made from the gun bases
     effect: MuzzleSmoke
     inheritAngle: true
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/bulldog_pdv.rsi # LuaM: bulldog.rsi > bulldog_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Shotguns/bulldog_pdv.rsi # SCM: bulldog.rsi > bulldog_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -113,10 +113,10 @@
       map: ["enum.GunVisualLayers.Mag"]
   - type: Item
     size: Large
-    shape: # LuaM: 4x2 > 4x3
+    shape: # SCM: 4x2 > 4x3
     - 0,0,3,2
   - type: Clothing
-    sprite: _LuaM/Objects/Weapons/Guns/Shotguns/bulldog_pdv.rsi # LuaM: bulldog.rsi > bulldog_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Shotguns/bulldog_pdv.rsi # SCM: bulldog.rsi > bulldog_pdv.rsi, the CV-32 colours
     quickEquip: false
     slots:
     - Back
@@ -214,7 +214,7 @@
   - type: BallisticAmmoProvider
     capacity: 8 # 7->8 Mono
   - type: GunRequiresWield #remove when inaccuracy on spreads is fixed
-  - type: GunSpreadModifier # LuaM: reinforced, as it is used by the CC
+  - type: GunSpreadModifier # SCM: reinforced, as it is used by the CC
     spread: 0.6
   - type: Gun
     fireRate: 2.2 # Mono
@@ -330,7 +330,7 @@
   name: blunderbuss (12 gauge)
   parent: [BaseWeaponShotgun, BaseGunWieldable]
   id: WeaponShotgunBlunderbuss
-#  suffix: Pirate # Commented by LuaM
+#  suffix: Pirate # Commented by SCM
   description: Deadly at close range, an illegal shotgun often found at the side of a pirate.
   components:
   - type: Item
@@ -353,7 +353,7 @@
   parent: [BaseWeaponShotgun, BaseGunWieldable]
   id: WeaponShotgunImprovised
   description: A shitty, but legal, hand-made shotgun that uses 12 gauge shotgun shells. It can only hold one round in the chamber.
-  suffix: Empty # LuaM
+  suffix: Empty # SCM
   components:
   - type: Sprite
     sprite: Objects/Weapons/Guns/Shotguns/improvised_shotgun.rsi
@@ -380,7 +380,7 @@
 - type: entity
   name: improvised shotgun (12 gauge)
   parent: WeaponShotgunImprovised
-#  suffix: Loaded # Commented by LuaM
+#  suffix: Loaded # Commented by SCM
   id: WeaponShotgunImprovisedLoaded
   components:
   - type: BallisticAmmoProvider

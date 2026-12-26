@@ -24,9 +24,9 @@ public partial class SharedPseudoItemSystem
         // The fake component is never actually added to the entity
         item ??= new ItemComponent
         {
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             Owner = itemEnt,
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
             Shape = itemEnt.Comp.Shape,
             Size = itemEnt.Comp.Size,
             StoredOffset = itemEnt.Comp.StoredOffset

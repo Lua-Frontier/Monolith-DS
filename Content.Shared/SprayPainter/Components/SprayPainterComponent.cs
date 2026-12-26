@@ -1,13 +1,13 @@
-using Content.Shared._LuaM.SprayPainter; // LuaM
-using Content.Shared.Decals; // LuaM
+using Content.Shared._SCM.SprayPainter; // SCM
+using Content.Shared.Decals; // SCM
 using Content.Shared.DoAfter;
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
-using Robust.Shared.Prototypes; // LuaM
+using Robust.Shared.Prototypes; // SCM
 
 namespace Content.Shared.SprayPainter.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)] // LuaM: raise AfterAutoHandleStateEvent
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)] // SCM: raise AfterAutoHandleStateEvent
 public sealed partial class SprayPainterComponent : Component
 {
     [DataField]
@@ -38,7 +38,7 @@ public sealed partial class SprayPainterComponent : Component
     [DataField, AutoNetworkedField]
     public int Index;
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Whether clicking the floor paints decals, removes them, or does nothing.
     /// </summary>
@@ -83,5 +83,5 @@ public sealed partial class SprayPainterComponent : Component
 
     [DataField]
     public SoundSpecifier SoundSwitchDecalMode = new SoundPathSpecifier("/Audio/Machines/quickbeep.ogg", AudioParams.Default.WithVolume(1.5f));
-    // LuaM-end
+    // SCM-end
 }

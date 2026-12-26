@@ -30054,7 +30054,7 @@ entities:
     - type: Transform
       pos: -3.5,5.5
       parent: 1
-- proto: LuaMComputerPalletConsoleStationMarket
+- proto: SCMComputerPalletConsoleStationMarket
   entities:
   - uid: 2869
     components:

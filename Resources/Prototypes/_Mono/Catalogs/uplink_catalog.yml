@@ -68,7 +68,7 @@
         components:
           - SurplusBundle
 
-# LuaM: letoferol is not sold anymore
+# SCM: letoferol is not sold anymore
 # - type: listing
 #   id: UplinkLetoferolSyringe
 #   name: uplink-letoferol-name
@@ -83,8 +83,8 @@
   id: UplinkSyndicateApplicator
   name: uplink-syndicate-applicator-name
   description: uplink-syndicate-applicator-desc
-  productEntity: NaniteApplicatorExperimental # LuaM NaniteApplicatorSyndicate > NaniteApplicatorExperimental
+  productEntity: NaniteApplicatorExperimental # SCM NaniteApplicatorSyndicate > NaniteApplicatorExperimental
   cost:
-    Telecrystal: 15 # LuaM 35 > 15
+    Telecrystal: 15 # SCM 35 > 15
   categories:
   - UplinkDisruption

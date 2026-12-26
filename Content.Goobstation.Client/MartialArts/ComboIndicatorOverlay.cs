@@ -18,15 +18,15 @@ namespace Content.Goobstation.Client.MartialArts;
 /// <summary>
 /// Shows the last attacks of the combo chain next to the cursor.
 /// </summary>
-public sealed partial class ComboIndicatorOverlay : Overlay // LuaM
+public sealed partial class ComboIndicatorOverlay : Overlay // SCM
 {
-    // LuaM-start
+    // SCM-start
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IInputManager _input = default!;
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IResourceCache _cache = default!;
-    // LuaM-end
+    // SCM-end
 
     private static readonly ResPath IntentsRsi = new("/Textures/_Goobstation/Interface/Misc/intents.rsi");
 

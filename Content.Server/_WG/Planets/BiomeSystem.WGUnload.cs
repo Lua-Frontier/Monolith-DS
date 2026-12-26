@@ -274,7 +274,7 @@ public sealed partial class BiomeSystem
     /// <summary>Whether a grid is an asteroid rock or space debris, which never keeps or hurries planet ground.</summary>
     private bool WgSkipHull(EntityUid grid)
     {
-        return _wgDebrisQuery.HasComp(grid); // LuaM: WGAsteroidGridComponent не переносим
+        return _wgDebrisQuery.HasComp(grid); // SCM: WGAsteroidGridComponent не переносим
     }
 
     /// <summary>Unloads a layer's due chunks, oldest first, until the pass's time is spent; one always goes.</summary>

@@ -1,8 +1,8 @@
 # fallback action
 - type: entity
   id: ActionScrammerScram
-  name: scrammer-action-scram-name # LuaM-locale
-  description: scrammer-action-scram-desc # LuaM-locale
+  name: scrammer-action-scram-name # SCM-locale
+  description: scrammer-action-scram-desc # SCM-locale
   components:
   - type: InstantAction
     useDelay: 60
@@ -15,8 +15,8 @@
 
 - type: entity
   id: ActionScrammerScramADM
-  name: scrammer-action-scram-adm-name # LuaM-locale
-  description: scrammer-action-scram-adm-desc # LuaM-locale
+  name: scrammer-action-scram-adm-name # SCM-locale
+  description: scrammer-action-scram-adm-desc # SCM-locale
   components:
   - type: InstantAction
     useDelay: 60

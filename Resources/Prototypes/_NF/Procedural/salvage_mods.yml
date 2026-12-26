@@ -116,8 +116,8 @@
 - type: salvageTimeMod
   id: RushTime
   desc: salvage-time-mod-rush
-  minDuration: 2700 # Frontier # LuaM: 630 > 2700
-  maxDuration: 3600 # Frontier # LuaM: 840 > 3600
+  minDuration: 2700 # Frontier # SCM: 630 > 2700
+  maxDuration: 3600 # Frontier # SCM: 840 > 3600
   cost: 1
 
 # Weather mods
@@ -156,7 +156,7 @@
   - Grasslands
   - Snow
 
-# LuaM: removed AshfallHeavy and Ashfall, too dense to see anything
+# SCM: removed AshfallHeavy and Ashfall, too dense to see anything
 #- type: salvageWeatherMod
 #  id: AshfallHeavy
 #  desc: salvage-weather-mod-heavy-ashfall
@@ -194,7 +194,7 @@
   - Lava
   - Shadow
 
-# LuaM: removed SandstormHeavy and Sandstorm, too dense to see anything
+# SCM: removed SandstormHeavy and Sandstorm, too dense to see anything
 #- type: salvageWeatherMod
 #  id: SandstormHeavy
 #  desc: salvage-weather-mod-heavy-sandstorm

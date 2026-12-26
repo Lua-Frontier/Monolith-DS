@@ -5,7 +5,7 @@ using Content.Shared.Gibbing.Events;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Map;
-using Robust.Shared.Physics.Components; // LuaM
+using Robust.Shared.Physics.Components; // SCM
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -120,7 +120,7 @@ public sealed partial class GibbingSystem : EntitySystem
             new AttemptEntityContentsGibEvent(gibbable, gibContentsOption, allowedContainers, excludedContainers);
         RaiseLocalEvent(gibbable, ref gibContentsAttempt);
 
-        // LuaM-start: GetAllContainers without a ContainerManager returns an enumerable that throws
+        // SCM-start: GetAllContainers without a ContainerManager returns an enumerable that throws
         if (TryComp<ContainerManagerComponent>(gibbable, out var containerManager))
         {
             foreach (var container in _containerSystem.GetAllContainers(gibbable, containerManager))
@@ -134,7 +134,7 @@ public sealed partial class GibbingSystem : EntitySystem
                     validContainers.Add(container);
             }
         }
-        // LuaM-end
+        // SCM-end
 
         switch (gibContentsOption)
         {
@@ -322,13 +322,13 @@ public sealed partial class GibbingSystem : EntitySystem
     private void FlingDroppedEntity(EntityUid target, Vector2? direction, float impulse, float impulseVariance,
         Angle scatterConeAngle)
     {
-        if (!TryComp<PhysicsComponent>(target, out var body)) // LuaM
+        if (!TryComp<PhysicsComponent>(target, out var body)) // SCM
             return;
 
         var scatterAngle = direction?.ToAngle() ?? _random.NextAngle();
         var scatterVector = _random.NextAngle(scatterAngle - scatterConeAngle / 2, scatterAngle + scatterConeAngle / 2)
             .ToVec() * (impulse + _random.NextFloat(impulseVariance));
-        _physicsSystem.ApplyLinearImpulse(target, scatterVector, body: body); // LuaM: body
+        _physicsSystem.ApplyLinearImpulse(target, scatterVector, body: body); // SCM: body
     }
 
     private bool TryCreateRandomGiblet(GibbableComponent gibbable, EntityCoordinates coords,

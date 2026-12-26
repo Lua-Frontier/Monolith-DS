@@ -1,5 +1,5 @@
 - type: entity
-  parent: [BaseItem, RecyclableItemSteelTiny] # LuaM RecyclableItemSteelTiny
+  parent: [BaseItem, RecyclableItemSteelTiny] # SCM RecyclableItemSteelTiny
   id: BaseHealingItem
   abstract: true
   components:
@@ -222,7 +222,7 @@
 
 - type: entity
   name: blood pack
-  description: Contains a groundbreaking universal blood replacement created by NanoTrasen's advanced medical science. # LuaM
+  description: Contains a groundbreaking universal blood replacement created by NanoTrasen's advanced medical science. # SCM
   parent: BaseHealingItem
   id: Bloodpack
   suffix: Full
@@ -431,7 +431,7 @@
     contents:
     - id: PillDexalin
       amount: 7
-  - type: StaticPrice #LuaM
+  - type: StaticPrice #SCM
     price: 0
     vendPrice: 750    
 
@@ -467,7 +467,7 @@
     contents:
     - id: PillDylovene
       amount: 5
-  - type: StaticPrice #LuaM
+  - type: StaticPrice #SCM
     price: 0
     vendPrice: 750        
 
@@ -503,7 +503,7 @@
     contents:
     - id: PillHyronalin
       amount: 5
-  - type: StaticPrice #LuaM
+  - type: StaticPrice #SCM
     price: 0
     vendPrice: 750    
 
@@ -671,7 +671,7 @@
     contents:
     - id: PillDermaline
       amount: 5
-  - type: StaticPrice #LuaM
+  - type: StaticPrice #SCM
     price: 0
     vendPrice: 750    
 
@@ -722,7 +722,7 @@
       amount: 5
   - type: StaticPrice #Mono
     price: 0
-    vendPrice: 750 # LuaM: 625 > 750
+    vendPrice: 750 # SCM: 625 > 750
 
 - type: entity
   name: pill

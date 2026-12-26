@@ -67,7 +67,7 @@
         - to: Wired
           completed:
             - !type:GivePrototype
-              prototype: SurveillanceCameraMonitorCircuitboard # LuaM
+              prototype: SurveillanceCameraMonitorCircuitboard # SCM
               amount: 1
           steps:
             - tool: Prying
@@ -78,7 +78,7 @@
       entity: WallmountTelescreen
       edges:
         - to: Screen
-          completed: # LuaM
+          completed: # SCM
             - !type:GivePrototype
               prototype: SheetGlass1
               amount: 2
@@ -159,7 +159,7 @@
         - to: Wired
           completed:
             - !type:GivePrototype
-              prototype: ComputerTelevisionCircuitboard # LuaM
+              prototype: ComputerTelevisionCircuitboard # SCM
               amount: 1
           steps:
             - tool: Prying
@@ -170,7 +170,7 @@
       entity: WallmountTelevision
       edges:
         - to: Screen
-          completed: # LuaM
+          completed: # SCM
             - !type:GivePrototype
               prototype: SheetGlass1
               amount: 2

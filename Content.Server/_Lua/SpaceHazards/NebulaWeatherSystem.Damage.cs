@@ -53,7 +53,7 @@ public sealed partial class NebulaWeatherSystem
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private readonly List<EntityUid> _hullTargets = new();
 
     internal bool TryDamageTile(EntityUid gridUid, MapGridComponent grid, Vector2i tile, DamageSpecifier damage)
@@ -71,7 +71,7 @@ public sealed partial class NebulaWeatherSystem
             if (!xform.Anchored || xform.ParentUid != gridUid ||
                 _maps.TileIndicesFor(gridUid, grid, xform.Coordinates) != tile)
                 continue;
-            // LuaM-end
+            // SCM-end
 
             var delta = _damageable.TryChangeDamage(
                 ent,
@@ -183,9 +183,9 @@ public sealed partial class NebulaWeatherSystem
                 (position - fog.Position) / radius,
                 fog.Field.Seed,
                 fog.Field.Density,
-//                radius); // Commented by LuaM
-                radius, // LuaM
-                fog.Field.Shape); // LuaM
+//                radius); // Commented by SCM
+                radius, // SCM
+                fog.Field.Shape); // SCM
             strongest = MathF.Max(strongest, fog.Intensity * Math.Clamp(depth, 0.25f, 1f));
         }
 

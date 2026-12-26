@@ -57,7 +57,7 @@ namespace Content.Client.Chat.UI
         /// </summary>
         public const float SpeechMaxWidth = 256;
 
-        internal ChatChannel Channel { get; } // LuaM
+        internal ChatChannel Channel { get; } // SCM
         private readonly EntityUid _senderEntity;
 
         // Die() can be queued from several frames before it runs, the bubble must only report its death once.
@@ -82,7 +82,7 @@ namespace Content.Client.Chat.UI
         // man down
         public event Action<EntityUid, SpeechBubble>? OnDied;
 
-        public static SpeechBubble CreateSpeechBubble(SpeechType type, ChatMessage message, EntityUid senderEntity, bool showSpeaker = true) // LuaM
+        public static SpeechBubble CreateSpeechBubble(SpeechType type, ChatMessage message, EntityUid senderEntity, bool showSpeaker = true) // SCM
         {
             switch (type)
             {
@@ -90,10 +90,10 @@ namespace Content.Client.Chat.UI
                     return new TextSpeechBubble(message, senderEntity, "emoteBox");
 
                 case SpeechType.Say:
-                    return new FancyTextSpeechBubble(message, senderEntity, "sayBox", showSpeaker: showSpeaker); // LuaM
+                    return new FancyTextSpeechBubble(message, senderEntity, "sayBox", showSpeaker: showSpeaker); // SCM
 
                 case SpeechType.Whisper:
-                    return new FancyTextSpeechBubble(message, senderEntity, "whisperBox", showSpeaker: showSpeaker); // LuaM
+                    return new FancyTextSpeechBubble(message, senderEntity, "whisperBox", showSpeaker: showSpeaker); // SCM
 
                 case SpeechType.Looc:
                     return new TextSpeechBubble(message, senderEntity, "emoteBox", Color.FromHex("#48d1cc"));
@@ -103,17 +103,17 @@ namespace Content.Client.Chat.UI
             }
         }
 
-        public SpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null, bool showSpeaker = true) // LuaM
+        public SpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null, bool showSpeaker = true) // SCM
         {
             IoCManager.InjectDependencies(this);
-            Channel = message.Channel; // LuaM
+            Channel = message.Channel; // SCM
             _senderEntity = senderEntity;
             _transformSystem = _entityManager.System<SharedTransformSystem>();
 
             // Use text clipping so new messages don't overlap old ones being pushed up.
             RectClipContent = true;
 
-            var bubble = BuildBubble(message, speechStyleClass, fontColor, showSpeaker); // LuaM
+            var bubble = BuildBubble(message, speechStyleClass, fontColor, showSpeaker); // SCM
             // Arcane-start
             bubble.HorizontalAlignment = HAlignment.Center;
             bubble.VerticalAlignment = VAlignment.Bottom;
@@ -137,13 +137,13 @@ namespace Content.Client.Chat.UI
             // _deathTime = _timing.RealTime + TotalTime; Arcane delete
         }
 
-        protected abstract Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor, bool showSpeaker); // LuaM
+        protected abstract Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor, bool showSpeaker); // SCM
 
         protected override void FrameUpdate(FrameEventArgs args)
         {
             base.FrameUpdate(args);
 
-            var timeLeft = _persistent ? float.MaxValue : (float)(_deathTime - _timing.RealTime).TotalSeconds; // LuaM
+            var timeLeft = _persistent ? float.MaxValue : (float)(_deathTime - _timing.RealTime).TotalSeconds; // SCM
             if (_entityManager.Deleted(_senderEntity) || timeLeft <= 0)
             {
                 // Timer spawn to prevent concurrent modification exception.
@@ -321,7 +321,7 @@ namespace Content.Client.Chat.UI
             {
                 if (node.Name != null)
                 {
-                    // LuaM: AddMarkupOrThrow -> AddMarkupPermissive, this runs from FrameUpdate on every new letter,
+                    // SCM: AddMarkupOrThrow -> AddMarkupPermissive, this runs from FrameUpdate on every new letter,
                     // a tag that doesn't survive the round trip through markup must not throw in the UI update.
                     result.AddMarkupPermissive(node.ToString());
                     continue;
@@ -381,7 +381,7 @@ namespace Content.Client.Chat.UI
         }
         // Arcane-end
 
-        // LuaM-start
+        // SCM-start
         private bool _persistent;
 
         protected void MakePersistent()
@@ -402,7 +402,7 @@ namespace Content.Client.Chat.UI
             _persistent = false;
             _deathTime = _timing.RealTime + FadeTime;
         }
-        // LuaM-end
+        // SCM-end
 
         /// <summary>
         ///     Causes the speech bubble to start fading IMMEDIATELY.
@@ -420,7 +420,7 @@ namespace Content.Client.Chat.UI
             var msg = new FormattedMessage();
             if (fontColor != null)
                 msg.PushColor(fontColor.Value);
-            msg.AddMarkupPermissive(message); // LuaM
+            msg.AddMarkupPermissive(message); // SCM
             return msg;
         }
 
@@ -440,7 +440,7 @@ namespace Content.Client.Chat.UI
         {
         }
 
-        protected override Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor, bool showSpeaker) // LuaM
+        protected override Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor, bool showSpeaker) // SCM
         {
             var label = new RichTextLabel
             {
@@ -463,12 +463,12 @@ namespace Content.Client.Chat.UI
     public sealed class FancyTextSpeechBubble : SpeechBubble
     {
 
-        public FancyTextSpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null, bool showSpeaker = true) // LuaM
-            : base(message, senderEntity, speechStyleClass, fontColor, showSpeaker) // LuaM
+        public FancyTextSpeechBubble(ChatMessage message, EntityUid senderEntity, string speechStyleClass, Color? fontColor = null, bool showSpeaker = true) // SCM
+            : base(message, senderEntity, speechStyleClass, fontColor, showSpeaker) // SCM
         {
         }
 
-        protected override Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor, bool showSpeaker) // LuaM
+        protected override Control BuildBubble(ChatMessage message, string speechStyleClass, Color? fontColor, bool showSpeaker) // SCM
         {
             if (!ConfigManager.GetCVar(CCVars.ChatEnableFancyBubbles))
             {
@@ -498,7 +498,7 @@ namespace Content.Client.Chat.UI
             {
                 ModulateSelfOverride = Color.White.WithAlpha(ConfigManager.GetCVar(CCVars.SpeechBubbleTextOpacity)),
                 MaxWidth = SpeechMaxWidth,
-                Margin = new Thickness(2, 2, 2, 2), // LuaM Margin = new Thickness(2, 6, 2, 2), -> Margin = new Thickness(2, 2, 2, 2),
+                Margin = new Thickness(2, 2, 2, 2), // SCM Margin = new Thickness(2, 6, 2, 2), -> Margin = new Thickness(2, 2, 2, 2),
                 StyleClasses = { "bubbleContent" },
             };
 
@@ -517,10 +517,10 @@ namespace Content.Client.Chat.UI
                 Margin = new Thickness(4, 0, 4, 2) // Arcane Margin = new Thickness(4, 14, 4, 2) -> Margin = new Thickness(4, 0, 4, 2)
             };
 
-            // LuaM-start
+            // SCM-start
             if (!showSpeaker)
                 return mainPanel;
-            // LuaM-end
+            // SCM-end
 
             var headerPanel = new PanelContainer
             {
@@ -542,7 +542,7 @@ namespace Content.Client.Chat.UI
         }
     }
 
-    // LuaM-start
+    // SCM-start
     public sealed class SpeakerNameSpeechBubble : SpeechBubble
     {
         public readonly List<SpeechBubble> Members = new();
@@ -587,5 +587,5 @@ namespace Content.Client.Chat.UI
             base.FrameUpdate(args);
         }
     }
-    // LuaM-end
+    // SCM-end
 }

@@ -1,0 +1,196 @@
+- type: entity
+  id: SCMVehicleBase
+  abstract: true
+  components:
+  - type: Clickable
+  # SCM-start
+  - type: Storage
+    clickInsert: false
+    openOnActivate: false
+    openVerb: scm-vehicle-trunk-open
+    closeVerb: scm-vehicle-trunk-close
+    grid:
+    - 0,0,9,7
+    maxItemSize: Huge
+    blacklist:
+      components:
+      - HumanoidAppearance
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+        interactionRange: 2
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  # SCM-end
+  - type: InteractionOutline
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.VehicleVisuals.Damaged:
+        damaged:
+          True: { visible: true }
+          False: { visible: false }
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: true
+  - type: CEZPhysics # SCM: drops through holes to the level below like anything else on planets
+  - type: Strap
+    position: None
+    size: 500
+    buckleDoafterTime: 1
+    unbuckleDistanceSquared: 0.09
+    buckleSound:
+      path: /Audio/_SCM/Vehicles/Misc/vehicle_door_open.ogg
+      params:
+        volume: 2.5
+    unbuckleSound: /Audio/_SCM/Vehicles/Misc/vehicle_door_close.ogg
+  - type: GridVehicleMover
+    maxSpeed: 11.538
+    maxReverseSpeed: 4
+    acceleration: 6
+    reverseAcceleration: 4
+    deceleration: 10
+    maxRotationSpeedDegrees: 140
+    rotationAccelerationDegrees: 460
+    rotationDecelerationDegrees: 480
+    alignmentAssistDegrees: 8
+    ramMinSpeed: 3
+    ramStructureDamage: 12
+    ramHullDamage: 2
+    mobRamDamage: 2.5
+    mobRamSpeedMultiplier: 0.9
+    mobCollisionHullDamage: 4
+    speedAtZeroIntegrity: 0.6
+    driftMinSpeed: 9
+    driftGripDegrees: 82
+    driftRecoverDegrees: 240
+    driftMaxDegrees: 50
+    driftDrag: 10
+  - type: VehicleOvercharge
+    speedMultiplier: 1.3
+    duration: 3
+  - type: VehicleSound
+    hornSound: /Audio/_SCM/Vehicles/Misc/sound_vehicles_humvee_horn.ogg
+    collisionSound:
+      collection: SCMVehicleCrash
+      params:
+        volume: 4
+    collisionSoundCooldown: 1
+    mobCollisionSound:
+      path: /Audio/Effects/hit_kick.ogg
+      params:
+        volume: 4
+  - type: VehicleEngine
+    startSound: /Audio/_SCM/Vehicles/Misc/vehicle_start.ogg
+    stopSound: /Audio/_SCM/Vehicles/Misc/vehicle_turned_off.ogg
+    idleSound: /Audio/_SCM/Vehicles/Humvee/vehicle_idle.ogg
+    slowSound: /Audio/_SCM/Vehicles/Humvee/vehicle_slow.ogg
+    mediumSound: /Audio/_SCM/Vehicles/Humvee/vehicle_med.ogg
+    fastSound: /Audio/_SCM/Vehicles/Humvee/vehicle_fast.ogg
+    skidStartSound: /Audio/_SCM/Vehicles/Misc/vehicle_skid_1.ogg
+    skidSound: /Audio/_SCM/Vehicles/Misc/vehicle_skid_2.ogg
+    startDelay: 1.3
+  - type: VehicleSpotlight
+    radius: 24
+    energy: 4
+  - type: PointLight
+    enabled: false
+    radius: 24
+    energy: 4
+    softness: 1
+    lightMask: Cone
+    autoRot: true
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: SCMVehicleFrameHumvee
+  - type: VehicleIntegrity
+    maxIntegrity: 1000
+  - type: SolutionContainerManager
+    solutions:
+      fuel:
+        maxVol: 250
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 250
+  - type: RefillableSolution
+    solution: fuel
+  - type: VehicleFuel
+    consumptionPerMinute: 4
+  - type: Repairable
+    doAfterDelay: 10
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 2000
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalGlassBreak
+      - !type:ExplodeBehavior
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 60
+    intensitySlope: 5
+    maxIntensity: 10
+  - type: StaticPrice
+    price: 15000
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+  - type: Pullable
+    # SCM-start
+    fixedRotation: true
+    collideWithPuller: true
+    moveToSpeed: 0.19
+  # С учётом OnTowFriction получается 0,19 тайла/с против 0,38 у снятого Charon.
+  - type: HeldSpeedModifier
+    walkModifier: 0.427
+    sprintModifier: 0.427
+  # SCM-end
+  - type: GravityAffected
+
+- type: entity
+  parent: SCMVehicleBase
+  id: SCMHoverVehicleBase
+  abstract: true
+  components:
+  - type: HoverVehicle
+  # SCM-start
+  - type: CEZPhysics
+    gravityMultiplier: 0
+
+# Р—Р°РіР»СѓС€РєР° РґР»СЏ Р»С‘С‚РЅРѕР№ С‚РµС…РЅРёРєРё. РЎРєР°РЅРµСЂ РјР°СЃСЃ Рё СѓРїСЂР°РІР»РµРЅРёРµ РІС‹СЃРѕС‚РѕР№ РїРѕРєР° РЅРµ СЂРµР°Р»РёР·РѕРІР°РЅС‹.
+- type: entity
+  parent: SCMHoverVehicleBase
+  id: SCMFlightVehicleBase
+  abstract: true
+# SCM-end
+
+- type: entity
+  id: ActionSCMVehicleWindows
+  name: Toggle door windows
+  description: Open the windows to fire personal weapons. This reduces crew protection against explosions. # SCM
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    useDelay: 0.4
+    icon: { sprite: _SCM/Structures/Vehicles/controls.rsi, state: windows }
+    iconOn: { sprite: _SCM/Structures/Vehicles/controls.rsi, state: windows_on }
+    event: !type:VehicleWindowsActionEvent
+
+- type: entity
+  id: ActionSCMVehicleCursorSteering
+  name: Steer toward cursor
+  description: In combat mode, turn toward the cursor. A and D override the cursor. Throttle and brakes remain manual.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    useDelay: 0.4
+    icon: { sprite: _SCM/Structures/Vehicles/controls.rsi, state: cursor }
+    iconOn: { sprite: _SCM/Structures/Vehicles/controls.rsi, state: cursor_on }
+    event: !type:VehicleCursorSteeringActionEvent

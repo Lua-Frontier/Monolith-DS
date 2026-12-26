@@ -1,4 +1,4 @@
-<p align="center"> <img alt="Monolith DS" height="300" src="https://github.com/Lua-Frontier/Monolith-DS/blob/master/Resources/Textures/_LuaM/Logo/logogit.png?raw=true" /></p>
+<p align="center"> <img alt="Monolith DS" height="300" src="https://github.com/Lua-Frontier/Monolith-DS/blob/master/Resources/Textures/_SCM/Logo/logogit.png?raw=true" /></p>
 
 ![Alt](https://repobeats.axiom.co/api/embed/cfba1806606b5f66bb0bd62eebcd8941d9008e31.svg "Repobeats analytics image")
 
@@ -77,7 +77,7 @@ Monolith-DS — это форк [Monolith](https://github.com/Monolith-Station/M
 | `_Harmony` | Harmony | https://github.com/ss14-harmony/ss14-harmony | AGPL 3.0 |
 | `_Impstation` | Impstation | https://github.com/impstation/imp-station-14 | AGPL 3.0 |
 | `_Lua` | LuaCorp | https://github.com/Lua-Frontier/sector-frontier-14 | AGPL 3.0 |
-| `_LuaM` | Monolith DS | https://github.com/Lua-Frontier/Monolith-DS | AGPL 3.0 |
+| `_SCM` | Monolith DS | https://github.com/Lua-Frontier/Monolith-DS | AGPL 3.0 |
 | `_Moffstation` | Moff Station | https://github.com/moff-station/moff-station-14 | MIT |
 | `_Mono` | Monolith | https://github.com/Monolith-Station/Monolith | AGPL 3.0 |
 | `_NF` | Frontier Station | https://github.com/new-frontiers-14/frontier-station-14 | AGPL 3.0 |

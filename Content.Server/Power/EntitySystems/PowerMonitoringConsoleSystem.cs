@@ -27,7 +27,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
     // Note: this data does not need to be saved
     private Dictionary<EntityUid, Dictionary<Vector2i, PowerCableChunk>> _gridPowerCableChunks = new();
     private float _updateTimer = 1.0f;
-    private readonly HashSet<PowerState.NodeId> _countedApcNetworks = new(); // LuaM
+    private readonly HashSet<PowerState.NodeId> _countedApcNetworks = new(); // SCM
 
     private const float UpdateTime = 1.0f;
     private const float RoguePowerConsumerThreshold = 100000;
@@ -48,7 +48,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         // Grid events
         SubscribeLocalEvent<GridSplitEvent>(OnGridSplit);
-        SubscribeLocalEvent<GridRemovalEvent>(ev => _gridPowerCableChunks.Remove(ev.EntityUid)); // LuaM
+        SubscribeLocalEvent<GridRemovalEvent>(ev => _gridPowerCableChunks.Remove(ev.EntityUid)); // SCM
         SubscribeLocalEvent<CableComponent, CableAnchorStateChangedEvent>(OnCableAnchorStateChanged);
         SubscribeLocalEvent<PowerMonitoringDeviceComponent, AnchorStateChangedEvent>(OnDeviceAnchoringChanged);
         SubscribeLocalEvent<PowerMonitoringDeviceComponent, NodeGroupsRebuilt>(OnNodeGroupRebuilt);
@@ -85,7 +85,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
         var focus = GetEntity(args.FocusDevice);
         var group = args.FocusGroup;
 
-        // LuaM
+        // SCM
         if (focus != null &&
             (!TryComp(focus, out TransformComponent? focusXform) || focusXform.GridUid != Transform(uid).GridUid))
         {
@@ -205,10 +205,10 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
         if (gridUid == null)
             return;
 
-        // LuaM-start: the whole grid is being deleted, its devices and consoles go with it
+        // SCM-start: the whole grid is being deleted, its devices and consoles go with it
         if (TerminatingOrDeleted(gridUid.Value))
             return;
-        // LuaM-end
+        // SCM-end
 
         if (component.IsCollectionMasterOrChild)
             AssignEntityAsCollectionMaster(uid, component, xform);
@@ -331,7 +331,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
         var sourcesForFocus = new List<PowerMonitoringConsoleEntry>();
         var loadsForFocus = new List<PowerMonitoringConsoleEntry>();
         var flags = component.Flags;
-        _countedApcNetworks.Clear(); // LuaM
+        _countedApcNetworks.Clear(); // SCM
 
         // Reset RoguePowerConsumer flag
         component.Flags &= ~PowerMonitoringFlags.RoguePowerConsumer;
@@ -488,7 +488,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
                 stats.BatteryUsage += Math.Max(battery.CurrentSupply - battery.CurrentReceiving, 0d);
 
                 // Records loads attached to APCs
-                // LuaM: every APC on a shared LV network reports that network's whole demand, count it once
+                // SCM: every APC on a shared LV network reports that network's whole demand, count it once
                 if (device.Group == PowerMonitoringConsoleGroup.APC && battery.Enabled &&
                     _countedApcNetworks.Add(battery.NetworkBattery.LinkedNetworkDischarging))
                 {
@@ -546,9 +546,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         foreach (var powerSupplier in netQ.Suppliers)
         {
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             var ent = powerSupplier.Owner;
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
 
             if (uid == ent)
                 continue;
@@ -575,9 +575,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         foreach (var batteryDischarger in netQ.Dischargers)
         {
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             var ent = batteryDischarger.Owner;
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
 
             if (uid == ent)
                 continue;
@@ -615,9 +615,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         foreach (var batteryCharger in netQ.Chargers)
         {
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             var ent = batteryCharger.Owner;
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
 
             if (!TryComp<PowerNetworkBatteryComponent>(ent, out var entBattery))
                 continue;
@@ -666,9 +666,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         foreach (var powerConsumer in netQ.Consumers)
         {
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             var ent = powerConsumer.Owner;
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
 
             if (uid == ent)
                 continue;
@@ -695,9 +695,9 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
         foreach (var batteryCharger in netQ.Chargers)
         {
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             var ent = batteryCharger.Owner;
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
 
             if (uid == ent)
                 continue;
@@ -782,7 +782,7 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
             node.ReachableNodes.Count == 0)
         {
             // Make a child the new master of the collection if necessary
-            if (device.ChildDevices.TryFirstOrNull(child => !TerminatingOrDeleted(child.Key), out var kvp)) // LuaM
+            if (device.ChildDevices.TryFirstOrNull(child => !TerminatingOrDeleted(child.Key), out var kvp)) // SCM
             {
                 var newMaster = kvp.Value.Key;
                 var newMasterDevice = kvp.Value.Value;
@@ -792,8 +792,8 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
                 foreach ((var child, var childDevice) in device.ChildDevices)
                 {
-                    if (TerminatingOrDeleted(child)) // LuaM
-                        continue; // LuaM
+                    if (TerminatingOrDeleted(child)) // SCM
+                        continue; // SCM
 
                     newMasterDevice.ChildDevices.Add(child, childDevice);
 
@@ -863,10 +863,10 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
     private void UpdateCollectionChildMetaData(EntityUid child, EntityUid master)
     {
-        // LuaM-start
+        // SCM-start
         if (!TryComp(child, out TransformComponent? xform))
             return;
-        // LuaM-end
+        // SCM-end
 
         var netEntity = GetNetEntity(child);
 
@@ -888,10 +888,10 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
 
     private void UpdateCollectionMasterMetaData(EntityUid master, int childCount)
     {
-        // LuaM-start
+        // SCM-start
         if (!TryComp(master, out TransformComponent? xform))
             return;
-        // LuaM-end
+        // SCM-end
 
         var netEntity = GetNetEntity(master);
 

@@ -1,7 +1,7 @@
 ﻿using Content.Server.Administration;
-using Content.Server.Administration.Logs; // LuaM
+using Content.Server.Administration.Logs; // SCM
 using Content.Shared.Administration;
-using Content.Shared.Database; // LuaM
+using Content.Shared.Database; // SCM
 using Content.Shared.Players;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
@@ -16,7 +16,7 @@ namespace Content.Server.Roles
         [Dependency] private IPlayerManager _playerManager = default!;
         [Dependency] private SharedJobSystem _jobs = default!;
         [Dependency] private SharedRoleSystem _roles = default!;
-        [Dependency] private IAdminLogManager _adminLogger = default!; // LuaM
+        [Dependency] private IAdminLogManager _adminLogger = default!; // SCM
 
         public override string Command => "rmrole";
 
@@ -44,7 +44,7 @@ namespace Content.Server.Roles
                 return;
             }
 
-            // LuaM-start
+            // SCM-start
             if (_jobs.MindHasJobWithId(mind, args[1]) &&
                 _roles.MindRemoveRole<JobRoleComponent>(mind.Value))
             {
@@ -52,7 +52,7 @@ namespace Content.Server.Roles
                 _adminLogger.Add(LogType.AdminCommands, LogImpact.Medium,
                     $"{actor} removed job {args[1]} from {args[0]} via rmrole");
             }
-            // LuaM-end
+            // SCM-end
         }
     }
 }

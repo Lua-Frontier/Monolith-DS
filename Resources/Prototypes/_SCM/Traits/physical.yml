@@ -1,0 +1,145 @@
+- type: trait
+  id: SharpEye
+  name: trait-scm-sharp-eye-name
+  description: trait-scm-sharp-eye-desc
+  category: Physical
+  cost: 3
+  speciesBlacklist:
+  - IPC
+  components:
+  - type: SharpEye
+
+- type: trait
+  id: SCMEnhancedMotorics
+  name: trait-scm-enhanced-motorics-name
+  description: trait-scm-enhanced-motorics-desc
+  category: Physical
+  cost: 2
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: DoAfterDelayMultiplier
+    multiplier: 0.7
+
+- type: trait
+  id: SCMSyntheticLeukocytes
+  name: trait-scm-synthetic-leukocytes-name
+  description: trait-scm-synthetic-leukocytes-desc
+  category: Physical
+  cost: 4
+  mutuallyExclusiveTraits:
+  - Hemophilia
+  speciesBlacklist:
+  - IPC
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: BloodRecoveryModifier
+    bleedReductionMultiplier: 3
+    bloodlossDamageMultiplier: 0.4
+
+- type: trait
+  id: SCMAthletic
+  name: trait-scm-athletic-name
+  description: trait-scm-athletic-desc
+  category: Physical
+  cost: 12
+  speciesBlacklist:
+  - IPC
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: TraitSpeedModifier
+    walkModifier: 1.1
+    sprintModifier: 1.1
+  - type: NoSlip
+
+- type: trait
+  id: SCMReinforcedEndoskeleton
+  name: trait-scm-reinforced-endoskeleton-name
+  description: trait-scm-reinforced-endoskeleton-desc
+  category: Physical
+  cost: 4
+  mutuallyExclusiveTraits:
+  - OsteogenesisImperfecta
+  - SCMFragileBones
+  - IpcFlimsyBolts
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: SeverIntegrityModifier
+    multiplier: 1.33
+
+- type: trait
+  id: SCMFastMetabolism
+  name: trait-scm-fast-metabolism-name
+  description: trait-scm-fast-metabolism-desc
+  category: Physical
+  cost: 8
+  speciesBlacklist:
+  - IPC
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: MetabolismSpeedModifier
+    rateMultiplier: 1.25
+
+- type: trait
+  id: SCMFragileBones
+  name: trait-scm-fragile-bones-name
+  description: trait-scm-fragile-bones-desc
+  category: Physical
+  cost: -4
+  mutuallyExclusiveTraits:
+  - SCMReinforcedEndoskeleton
+  speciesBlacklist:
+  - IPC
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: SeverIntegrityModifier
+    multiplier: 0.5
+
+- type: trait
+  id: SCMFurAllergy
+  name: trait-scm-fur-allergy-name
+  description: trait-scm-fur-allergy-desc
+  category: Physical
+  cost: -1
+  speciesBlacklist: # robots and the furries themselves
+  - IPC
+  - Tajaran
+  - Vulpkanin
+  - Rodentia
+  - Yowie
+  - Ariral
+  - Monkey
+  - Avali
+  - Resomi
+  - Harpy
+  - Hydrakin
+  blacklist:
+    components:
+    - BorgChassis
+  components:
+  - type: FurAllergy
+    species:
+    - Tajaran
+    - Vulpkanin
+    - Rodentia
+    - Yowie
+    - Ariral
+    - Monkey
+    - Avali
+    - Resomi
+    - Harpy
+    - Hydrakin
+    chokeDamage:
+      types:
+        Asphyxiation: 2

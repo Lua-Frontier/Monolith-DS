@@ -526,14 +526,14 @@ public partial class SharedGunSystem
                 if (ent == null)
                     continue;
 
-                // LuaM-start
+                // SCM-start
                 if (Deleted(ent.Value))
                 {
                     component.AmmoSlots[index] = null;
                     component.Chambers[index] = null;
                     continue;
                 }
-                // LuaM-end
+                // SCM-end
 
                 if (TryComp<CartridgeAmmoComponent>(ent, out var cartridge))
                 {
@@ -617,7 +617,7 @@ public partial class SharedGunSystem
     {
         var currentIndex = ent.Comp.CurrentIndex;
 
-        var index = (currentIndex - 1 + ent.Comp.Capacity) % ent.Comp.Capacity; // LuaM
+        var index = (currentIndex - 1 + ent.Comp.Capacity) % ent.Comp.Capacity; // SCM
         var chamber = ent.Comp.Chambers[index];
         if (chamber == true)
         {

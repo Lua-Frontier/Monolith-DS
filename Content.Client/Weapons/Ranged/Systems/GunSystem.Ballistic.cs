@@ -1,4 +1,4 @@
-using Content.Client.Weapons.Ranged.Components; // LuaM
+using Content.Client.Weapons.Ranged.Components; // SCM
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Events;
 using Robust.Shared.Map;
@@ -11,10 +11,10 @@ public sealed partial class GunSystem
     {
         base.InitializeBallistic();
         SubscribeLocalEvent<BallisticAmmoProviderComponent, UpdateAmmoCounterEvent>(OnBallisticAmmoCount);
-        SubscribeLocalEvent<BallisticAmmoProviderComponent, AfterAutoHandleStateEvent>(OnBallisticAfterState); // LuaM
+        SubscribeLocalEvent<BallisticAmmoProviderComponent, AfterAutoHandleStateEvent>(OnBallisticAfterState); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     private readonly HashSet<EntityUid> _ammoCounterRefresh = new();
 
     private void OnBallisticAfterState(EntityUid uid, BallisticAmmoProviderComponent component, ref AfterAutoHandleStateEvent args)
@@ -39,7 +39,7 @@ public sealed partial class GunSystem
 
         _ammoCounterRefresh.Clear();
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnBallisticAmmoCount(EntityUid uid, BallisticAmmoProviderComponent component, UpdateAmmoCounterEvent args)
     {

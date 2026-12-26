@@ -1,4 +1,4 @@
-# LuaM: infantry roles and the Crocus mode stay disabled; the map is kept only as the source of the planet city
+# SCM: infantry roles and the Crocus mode stay disabled; the map is kept only as the source of the planet city
 # (WGPlanetCityPrototype "gameMap") and is in no map pool.
 - type: gameMap
   id: CrocusJianghuiIndustrial
@@ -20,7 +20,7 @@
         stationSubtext: 'frontier-lobby-crocus-subtext'
         stationDescription: 'frontier-lobby-crocus-description'
       - type: CEStationZLevels
-        mapsBelow: # LuaM
+        mapsBelow: # SCM
         - /Maps/_Mono/Crocus/jianghui_industrial_0.yml
         mapsAbove:
         - /Maps/_Mono/Crocus/jianghui_industrial_2.yml

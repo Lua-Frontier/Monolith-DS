@@ -2,7 +2,7 @@
   parent: [ BoxCardboard, BaseBagOpenClose ]
   id: CardBoxBase
   name: deck box
-  description: A cardboard box for storing playing cards. # LuaM
+  description: A cardboard box for storing playing cards. # SCM
   categories: [ HideSpawnMenu ]
   components:
   - type: Item

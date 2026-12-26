@@ -8,15 +8,15 @@
   recipeUnlocks:
   - ClothingOuterHardsuitM82cTsf
   - ClothingOuterHardsuitM82bTsf
-  # LuaM-start: the basic EVA gear
+  # SCM-start: the basic EVA gear
   - ClothingShoesBootsMagTSFRecipe
   - JetpackTSFRecipe
   - ClothingMaskGasTSFRecipe
-  # LuaM-end
+  # SCM-end
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # LuaM
-  - TsfForensics # LuaM
-  position: 9, 7 # LuaM: 12, 1 > 9, 7
+  # - UniversalMaterialResearchT1 # SCM
+  - TsfForensics # SCM
+  position: 9, 7 # SCM: 12, 1 > 9, 7
 
 - type: technology
   id: TsfmcAdvancedEquipment
@@ -30,7 +30,7 @@
   - MechIFFTSF
   technologyPrerequisites:
   - TsfmcBasicEquipment
-  position: 10, 6 # LuaM: 12, 7 > 10, 6
+  position: 10, 6 # SCM: 12, 7 > 10, 6
 
 - type: technology
   id: TsfmcExperimentalEquipment
@@ -43,4 +43,4 @@
   - ClothingOuterHardsuitM92XTsf
   technologyPrerequisites:
   - TsfmcAdvancedEquipment
-  position: 11, 6 # LuaM: 12, 12 > 11, 6
+  position: 11, 6 # SCM: 12, 12 > 11, 6

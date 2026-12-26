@@ -943,7 +943,7 @@
 - type: entity
   parent: BaseTgRoadsideBillboard
   id: TgBillboardNanotrasen
-  suffix: NanoTrasen # LuaM
+  suffix: NanoTrasen # SCM
   components:
   - type: Sprite
     layers:
@@ -1827,4 +1827,4 @@
     state: stone_window_pane
   - type: IconSmooth
     mode: NoSprite
-    additionalKeys: [] # LuaM
+    additionalKeys: [] # SCM

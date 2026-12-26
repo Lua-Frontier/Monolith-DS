@@ -1,6 +1,6 @@
 - type: reagent
   id: Letoferol
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-letoferol
   group: Special
   desc: reagent-desc-letoferol
@@ -74,7 +74,7 @@
 
 - type: reagent
   id: NaturalLetoferol
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-nat-letoferol
   group: Special
   desc: reagent-desc-nat-letoferol
@@ -166,7 +166,7 @@
 
 - type: reagent
   id: ProtoLetoferol
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-protoletoferol
   group: Special
   desc: reagent-desc-protoletoferol

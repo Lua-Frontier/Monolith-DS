@@ -6,7 +6,7 @@ using Content.Shared.Examine;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Shared.Player;
-using Robust.Shared.Prototypes; // LuaM
+using Robust.Shared.Prototypes; // SCM
 using Robust.Shared.Utility;
 
 namespace Content.Server.Construction
@@ -90,7 +90,7 @@ namespace Content.Server.Construction
                     }
                     else
                     {
-                        // LuaM-start
+                        // SCM-start
                         var targetName = target.Name;
                         if (target.Entity.GetId(uid, null, new GraphNodeEntityArgs(EntityManager)) is { } targetId
                             && PrototypeManager.TryIndex<EntityPrototype>(targetId, out var targetProto))
@@ -99,7 +99,7 @@ namespace Content.Server.Construction
                         args.PushMarkup(Loc.GetString(
                             "construction-component-to-create-header",
                             ("targetName", targetName)) + "\n");
-                        // LuaM-end
+                        // SCM-end
                     }
                 }
 
@@ -193,10 +193,10 @@ namespace Content.Server.Construction
                 // First steps are handled specially.
                 if (step == 1)
                 {
-                    // LuaM-start: several same items in a row are one line with the amount
+                    // SCM-start: several same items in a row are one line with the amount
                     string? lastName = null;
                     var amount = 0;
-                    // LuaM-end
+                    // SCM-end
 
                     foreach (var graphStep in edge.Steps)
                     {
@@ -204,7 +204,7 @@ namespace Content.Server.Construction
                         if (graphStep is not EntityInsertConstructionGraphStep insertStep)
                             return null;
 
-                        // LuaM-start
+                        // SCM-start
                         var name = (insertStep as ArbitraryInsertConstructionGraphStep)?.Name;
                         if (!string.IsNullOrEmpty(name) && name == lastName)
                         {
@@ -216,7 +216,7 @@ namespace Content.Server.Construction
 
                         lastName = name;
                         amount = 1;
-                        // LuaM-end
+                        // SCM-end
 
                         entries.Add(insertStep.GenerateGuideEntry());
                     }

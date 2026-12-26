@@ -5,7 +5,7 @@ using Content.Shared.Procedural;
 using Content.Shared.Procedural.PostGeneration;
 using Robust.Shared.Map;
 using Robust.Shared.Random;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -111,13 +111,13 @@ public sealed partial class DungeonJob
                 allTiles.Add(node);
                 Tile tile;
 
-                if (SeededRandom.Prob(random, 0.9f)) // LuaM
+                if (SeededRandom.Prob(random, 0.9f)) // SCM
                 {
                     tile = new Tile(_prototype.Index(widen).TileId);
                 }
                 else
                 {
-                    tile = SeededRandom.GetVariantTile(_tileDefManager[widen], random); // LuaM
+                    tile = SeededRandom.GetVariantTile(_tileDefManager[widen], random); // SCM
                 }
 
                 tiles.Add((node, tile));

@@ -180,13 +180,13 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
         if (GuidebookButton != null)
             GuidebookButton.SetClickPressed(!_guideWindow.IsOpen);
 
-        var fullBook = guides == null; // LuaM: contextual help keeps its own initial article.
+        var fullBook = guides == null; // SCM: contextual help keeps its own initial article.
         if (guides == null)
         {
             guides = _prototypeManager.EnumeratePrototypes<GuideEntryPrototype>()
                 .ToDictionary(x => new ProtoId<GuideEntryPrototype>(x.ID), x => (GuideEntry) x);
-            // LuaM: the full dictionary still supports contextual links; only the main contents are curated.
-            rootEntries ??= Content.Shared._LuaM.Guidebook.GuidebookNavigation.GetBookRoots(guides);
+            // SCM: the full dictionary still supports contextual links; only the main contents are curated.
+            rootEntries ??= Content.Shared._SCM.Guidebook.GuidebookNavigation.GetBookRoots(guides);
         }
         else if (includeChildren)
         {
@@ -206,7 +206,7 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
             }
             else
             {
-                // LuaM: the first ordinary opening starts on the navigation grid.
+                // SCM: the first ordinary opening starts on the navigation grid.
                 selected = fullBook && guides.ContainsKey("ColossusHome")
                     ? new ProtoId<GuideEntryPrototype>("ColossusHome")
                     : _configuration.GetCVar(CCVars.DefaultGuide);
@@ -214,7 +214,7 @@ public sealed partial class GuidebookUIController : UIController, IOnStateEntere
         }
         _guideWindow.UpdateGuides(guides, rootEntries, forceRoot, selected);
 
-        // LuaM: UpdateGuides reveals the selected path; unrelated roots remain collapsed.
+        // SCM: UpdateGuides reveals the selected path; unrelated roots remain collapsed.
 
         _guideWindow.OpenCenteredRight();
     }

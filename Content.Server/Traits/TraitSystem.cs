@@ -45,12 +45,12 @@ public sealed partial class TraitSystem : EntitySystem
                 _whitelistSystem.IsBlacklistPass(traitPrototype.Blacklist, args.Mob))
                 continue;
 
-            if (IsJobBlacklisted(traitPrototype, protoJob.ID)) // LuaM
-                continue; // LuaM
+            if (IsJobBlacklisted(traitPrototype, protoJob.ID)) // SCM
+                continue; // SCM
 
-            EntityManager.RemoveComponents(args.Mob, traitPrototype.RemoveComponents); // LuaM
+            EntityManager.RemoveComponents(args.Mob, traitPrototype.RemoveComponents); // SCM
 
-            MergeDamageProtection(args.Mob, traitPrototype.Components); // LuaM
+            MergeDamageProtection(args.Mob, traitPrototype.Components); // SCM
 
             // Add all components required by the prototype
             EntityManager.AddComponents(args.Mob, traitPrototype.Components, false);
@@ -92,7 +92,7 @@ public sealed partial class TraitSystem : EntitySystem
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private bool IsJobBlacklisted(TraitPrototype trait, ProtoId<JobPrototype> job)
     {
         if (trait.JobBlacklist.Contains(job))
@@ -106,5 +106,5 @@ public sealed partial class TraitSystem : EntitySystem
 
         return false;
     }
-    // LuaM-end
+    // SCM-end
 }

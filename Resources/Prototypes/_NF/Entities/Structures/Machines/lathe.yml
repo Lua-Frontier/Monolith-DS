@@ -45,7 +45,7 @@
     - ReportingStatic # DeltaV
     dynamicPacks:
     - NFServiceTechfabDeprecated
-    - PortableScreenTimer # LuaM
+    - PortableScreenTimer # SCM
   - type: EmagLatheRecipes
     emagStaticPacks:
     - NFServiceTechfabDeprecatedEmagStatic
@@ -83,17 +83,17 @@
     - GasMiningStatic
     - AutomationStatic
     # Mono End
-  # LuaM-start:
+  # SCM-start:
     - ElectronicsStatic
     - EngineeringBoardsStatic
-  # LuaM-end.
+  # SCM-end.
     dynamicPacks:
     - NFEngineeringTechfabDeprecated
     - RCD # Mono
-# LuaM-start:
+# SCM-start:
     - BluespaceAirTanks
     - PortableScreenTimer
-# LuaM-end.
+# SCM-end.
   - type: PirateBountyItem # Mono
     id: Techfab
 
@@ -126,11 +126,11 @@
     - NFSalvageTechfabDeprecatedStatic
     dynamicPacks:
     - NFSalvageTechfabDeprecated
-# LuaM-start:
+# SCM-start:
     - BluespaceAirTanks
     - GasDepositLocator
     - PortableScreenTimer
-# LuaM-end.
+# SCM-end.
   - type: EmagLatheRecipes
     emagStaticPacks:
     - NFSalvageTechfabDeprecatedEmag
@@ -139,16 +139,16 @@
 
 - type: entity
   id: NfsdTechFab
-  parent: [ BlueprintReceiverBase, SecurityTechFab, BaseLatheBeakerSlot] # LuaM: added BaseLatheBeakerSlot
+  parent: [ BlueprintReceiverBase, SecurityTechFab, BaseLatheBeakerSlot] # SCM: added BaseLatheBeakerSlot
   name: TSFMC techfab
   description: Prints equipment for use by TSFMC.
   components:
-  # LuaM-start: contextual equipment guide.
+  # SCM-start: contextual equipment guide.
   - type: GuideHelp
     guides:
     - IndustryFabricators
-  # LuaM-end
-  - type: ContainerContainer # LuaM
+  # SCM-end
+  - type: ContainerContainer # SCM
     containers:
       machine_board: !type:Container
       machine_parts: !type:Container
@@ -179,11 +179,11 @@
     - StaticGrenades
     - MonoAttachmentsStatic # Mono
     - ReportingStatic # DeltaV
-    # LuaM-start:
+    # SCM-start:
     - NFMercenaryTechfabDeprecatedStatic
     - MonoRestraintsStatic
-    - LuaMTsf8x65AmmoStatic
-    # LuaM-end
+    - SCMTsf8x65AmmoStatic
+    # SCM-end
     dynamicPacks:
     - NFNfsdTechfabDeprecated
     - DynamicAmmoRecipePack
@@ -197,7 +197,7 @@
     - UniversalOrdinance
     - ResearchedExplosives
     # Mono end
-# LuaM-start:
+# SCM-start:
     - MonoTSFVouchersDynamic
     - MonoTSFGearDynamic
     - ArmorBasic
@@ -209,25 +209,25 @@
     - SecurityEquipment
     - SmartGun
     - PunkGear
-    - LuaMShipGunAssemblyTsf
-# LuaM-end.
+    - SCMShipGunAssemblyTsf
+# SCM-end.
   - type: EmagLatheRecipes
     emagStaticPacks:
     - NFNfsdTechfabDeprecatedEmag
   - type: PirateBountyItem # Mono
     id: Techfab
-  - type: CompanyAccessReader # LuaM
+  - type: CompanyAccessReader # SCM
     requiredCompanies:
     - TSF
     - TSFHighComm
 
 - type: entity
   id: MercenaryTechFab
-  parent: [ BlueprintReceiverBase, BaseLatheLube, BaseLatheBeakerSlot] # LuaM: added BaseLatheBeakerSlot
+  parent: [ BlueprintReceiverBase, BaseLatheLube, BaseLatheBeakerSlot] # SCM: added BaseLatheBeakerSlot
   name: mercenary techfab
   description: Prints the bare minimum of tools of the trade that any budget mercenary or private security could need. Nothing fancy.
   components:
-  - type: ContainerContainer # LuaM
+  - type: ContainerContainer # SCM
     containers:
       machine_board: !type:Container
       machine_parts: !type:Container
@@ -253,16 +253,16 @@
     runningState: icon
     staticPacks:
     - NFMercenaryTechfabDeprecatedStatic
-    #- StaticAmmoRecipePack # Commented by LuaM
-    - LuaMMercenaryFMJAmmo # LuaM
+    #- StaticAmmoRecipePack # Commented by SCM
+    - SCMMercenaryFMJAmmo # SCM
     - MonoRestraintsStatic # Mono
-    #- RoundstartShipgunAmmo # Mono # Commented by LuaM
+    #- RoundstartShipgunAmmo # Mono # Commented by SCM
     - StaticGrenades
     - MonoAttachmentsStatic # Mono
     dynamicPacks:
-    - LuaMShipGunAssemblyCivilian # LuaM
+    - SCMShipGunAssemblyCivilian # SCM
     - NFMercenaryTechfabDeprecated
-    - DynamicAmmoRecipePack # LuaM
+    - DynamicAmmoRecipePack # SCM
     # Mono start
     # - MonoTSFWeaponsDynamicMelee
     # # - MonoTSFWeaponsDynamicRanged
@@ -274,11 +274,11 @@
     #- UniversalMissileAmmo
     #- UniversalShellAmmo
     # - UniversalOrdinance
-    # LuaM-comment-end
+    # SCM-comment-end
     - SecurityEquipment
     - SmartGun #Smart SMG
     # Mono end
-# LuaM-start:
+# SCM-start:
     - ResearchedExplosives
     - TechDiskRecipes
     - ArmorBasic
@@ -286,7 +286,7 @@
     - PunkGear
     - BluespaceAirTanks
     - GlassesContractor
-# LuaM-end.
+# SCM-end.
   - type: EmagLatheRecipes
     emagStaticPacks:
     - NFMercenaryTechfabDeprecatedEmag
@@ -333,15 +333,15 @@
     staticPacks:
     - NFHackedMercenaryTechfabDeprecatedStatic
     #- StaticAmmoRecipePack
-    - LuaMMercenaryFMJAmmo # LuaM
+    - SCMMercenaryFMJAmmo # SCM
     - MonoRestraintsStatic
     #- RoundstartShipgunAmmo # Mono
     - StaticGrenades
     - MonoAttachmentsStatic # Mono
     dynamicPacks:
-    - LuaMShipGunAssemblyCivilian # LuaM
+    - SCMShipGunAssemblyCivilian # SCM
     - NFHackedMercenaryTechfabDeprecated
-    - DynamicAmmoRecipePack # LuaM
+    - DynamicAmmoRecipePack # SCM
     - SmartGun # Goobstation
     # Mono start
     - MonoTSFWeaponsDynamicMelee
@@ -413,12 +413,12 @@
   name: blueprint lithograph
   description: Prints blueprints.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - IndustryResearch
     - ColossusCatalogueResearch
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _NF/Structures/Machines/blueprint_printer.rsi
     snapCardinals: true
@@ -448,11 +448,11 @@
   name: scrap processor
   description: It produces sheets and ingots using scrap.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMining
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _NF/Structures/Machines/scrap_processor.rsi
     layers:
@@ -481,7 +481,7 @@
     staticPacks:
     - NFScrapStatic
     - MonoTradeCratesScrapProcessor
-    - LuaMScrapStatic # LuaM
+    - SCMScrapStatic # SCM
 
 - type: entity
   id: MedicalAssembler

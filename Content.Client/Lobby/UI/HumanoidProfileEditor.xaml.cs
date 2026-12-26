@@ -117,8 +117,8 @@ namespace Content.Client.Lobby.UI
         private ColorSelectorSliders _rgbSkinColorSelector;
 
         private bool _isDirty;
-        private float _height = 1.0f; // LuaM
-       private float _width = 1.0f;   // LuaM
+        private float _height = 1.0f; // SCM
+       private float _width = 1.0f;   // SCM
 
         private static readonly ProtoId<GuideEntryPrototype> DefaultSpeciesGuidebook = "Species";
 
@@ -199,7 +199,7 @@ namespace Content.Client.Lobby.UI
             NameEdit.OnTextChanged += args => { SetName(args.Text); };
             NameRandomize.OnPressed += args => RandomizeName();
             RandomizeEverythingButton.OnPressed += args => { RandomizeEverything(); };
-            WarningLabel.SetMarkup($"[color=#C9CFD1]{Loc.GetString("humanoid-profile-editor-naming-rules-warning")}[/color]"); // LuaM
+            WarningLabel.SetMarkup($"[color=#C9CFD1]{Loc.GetString("humanoid-profile-editor-naming-rules-warning")}[/color]"); // SCM
 
             #endregion Name
 
@@ -500,7 +500,7 @@ namespace Content.Client.Lobby.UI
             // Add to TSF company dropdown
             for (var i = 0; i < companies.Count; i++)
             {
-                CompanyButton.AddItem(GetCompanyName(companies[i]), i); // LuaM
+                CompanyButton.AddItem(GetCompanyName(companies[i]), i); // SCM
                 //Logger.Debug($"Added company to dropdown: {i} - {companies[i].ID} - {companies[i].Name}");
             }
 
@@ -512,7 +512,7 @@ namespace Content.Client.Lobby.UI
                     var companyId = companies[args.Id].ID;
 
                     // Description of Company (pointed-to in prototype, defined in Locale)
-                    CompanyDescriptionLabel.SetMessage(GetCompanyDescription(companies[args.Id])); // LuaM
+                    CompanyDescriptionLabel.SetMessage(GetCompanyDescription(companies[args.Id])); // SCM
 
                     // Display company image if available
                     if (!string.IsNullOrEmpty(companies[args.Id].Image))
@@ -543,9 +543,9 @@ namespace Content.Client.Lobby.UI
             #region Markings
 
             TabContainer.SetTabTitle(4, Loc.GetString("humanoid-profile-editor-markings-tab"));
-            InitLoadoutEditor(); // LuaM
-            InitTraitsEditor(); // LuaM
-            InitHudStyle(); // LuaM
+            InitLoadoutEditor(); // SCM
+            InitTraitsEditor(); // SCM
+            InitHudStyle(); // SCM
 
             Markings.OnMarkingAdded += OnMarkingChange;
             Markings.OnMarkingRemoved += OnMarkingChange;
@@ -626,9 +626,9 @@ namespace Content.Client.Lobby.UI
             EnforceSpeciesTraitRestrictions();
 
             var traits = _prototypeManager.EnumeratePrototypes<TraitPrototype>().OrderBy(t => Loc.GetString(t.Name)).ToList();
-            TabContainer.SetTabTitle(TraitsList.Parent!.Parent!, Loc.GetString("humanoid-profile-editor-traits-tab")); // LuaM: index > control
+            TabContainer.SetTabTitle(TraitsList.Parent!.Parent!, Loc.GetString("humanoid-profile-editor-traits-tab")); // SCM: index > control
 
-            if (_traitsEditor != null) // LuaM
+            if (_traitsEditor != null) // SCM
             {
                 RefreshTraitsEditor();
                 return;
@@ -716,7 +716,7 @@ namespace Content.Client.Lobby.UI
                 {
                     category = _prototypeManager.Index<TraitCategoryPrototype>(categoryId);
                     categoryName = Loc.GetString(category.Name);
-                    maxTraitPoints = Profile?.GetMaxTraitPoints(category, _prototypeManager) ?? category.MaxTraitPoints; // LuaM: species bonus
+                    maxTraitPoints = Profile?.GetMaxTraitPoints(category, _prototypeManager) ?? category.MaxTraitPoints; // SCM: species bonus
                 }
                 else
                 {
@@ -769,7 +769,7 @@ namespace Content.Client.Lobby.UI
                                     names.Add($"[color=#ADD8E6]{Loc.GetString(exProto.Name)}[/color]");
                             }
                             if (names.Count > 0)
-                                tooltipParts.Add(Loc.GetString("trait-mutually-exclusive", ("traits", string.Join(", ", names)))); // LuaM: $"You must not have one of these traits: {string.Join(", ", names)}" > Loc.GetString("trait-mutually-exclusive", ("traits", string.Join(", ", names)))
+                                tooltipParts.Add(Loc.GetString("trait-mutually-exclusive", ("traits", string.Join(", ", names)))); // SCM: $"You must not have one of these traits: {string.Join(", ", names)}" > Loc.GetString("trait-mutually-exclusive", ("traits", string.Join(", ", names)))
                         }
 
                         if (trait.SpeciesBlacklist.Count > 0)
@@ -781,7 +781,7 @@ namespace Content.Client.Lobby.UI
                                     names.Add($"[color=#087209]{Loc.GetString(speciesProto.Name)}[/color]");
                             }
                             if (names.Count > 0)
-                                tooltipParts.Add(Loc.GetString("trait-species-blacklist", ("species", string.Join(", ", names)))); // LuaM: $"You must not be: {string.Join(", ", names)}" > Loc.GetString("trait-species-blacklist", ("species", string.Join(", ", names)))
+                                tooltipParts.Add(Loc.GetString("trait-species-blacklist", ("species", string.Join(", ", names)))); // SCM: $"You must not be: {string.Join(", ", names)}" > Loc.GetString("trait-species-blacklist", ("species", string.Join(", ", names)))
                         }
 
                         if (tooltipParts.Count > 0)
@@ -829,7 +829,7 @@ namespace Content.Client.Lobby.UI
                         }
                         else
                         {
-                            // LuaM-start: a perk giving points stays while other perks are paid with them,
+                            // SCM-start: a perk giving points stays while other perks are paid with them,
                             // otherwise the most expensive ones would silently be lost on save
                             var withoutTrait = Profile?.WithoutTraitPreference(trait.ID, _prototypeManager);
                             if (withoutTrait != null
@@ -841,7 +841,7 @@ namespace Content.Client.Lobby.UI
                             }
 
                             Profile = withoutTrait;
-                            // LuaM-end
+                            // SCM-end
                         }
 
                         SetDirty();
@@ -902,7 +902,7 @@ namespace Content.Client.Lobby.UI
                             }
 
                             // Update all trait colors based on the new point total
-                            RefreshTraitColors(categoryButton, maxTraitPoints, currentPoints); // LuaM: category > maxTraitPoints
+                            RefreshTraitColors(categoryButton, maxTraitPoints, currentPoints); // SCM: category > maxTraitPoints
                         }
                     };
                     selectors.Add(selector);
@@ -983,7 +983,7 @@ namespace Content.Client.Lobby.UI
         }
 
         // Helper method to refresh trait colors when points change
-        private void RefreshTraitColors(TraitCategoryButton categoryButton, int? maxTraitPoints, int currentPoints) // LuaM: category > maxTraitPoints
+        private void RefreshTraitColors(TraitCategoryButton categoryButton, int? maxTraitPoints, int currentPoints) // SCM: category > maxTraitPoints
         {
             // Skip the first child which is the points label
             for (int i = 1; i < categoryButton.TraitsContainer.ChildCount; i++)
@@ -1037,7 +1037,7 @@ namespace Content.Client.Lobby.UI
                         hide = true;
                     }
 
-                    if (thisProto.SpeciesWhitelist.Count > 0 && !thisProto.SpeciesWhitelist.Contains(speciesId)) // LuaM
+                    if (thisProto.SpeciesWhitelist.Count > 0 && !thisProto.SpeciesWhitelist.Contains(speciesId)) // SCM
                     {
                         hide = true;
                     }
@@ -1196,7 +1196,7 @@ namespace Content.Client.Lobby.UI
         public void RefreshLoadouts()
         {
             _loadoutWindow?.Orphan();
-            RefreshLoadoutEditor(); // LuaM
+            RefreshLoadoutEditor(); // SCM
         }
 
         /// <summary>
@@ -1215,7 +1215,7 @@ namespace Content.Client.Lobby.UI
 
             PreviewDummy = _controller.LoadProfileEntity(Profile, JobOverride, ShowClothes.Pressed);
             SpriteView.SetEntity(PreviewDummy);
-            _loadoutEditor?.SetPreview(PreviewDummy); // LuaM
+            _loadoutEditor?.SetPreview(PreviewDummy); // SCM
             _entManager.System<MetaDataSystem>().SetEntityName(PreviewDummy, Profile.Name);
 
             // Check and set the dirty flag to enable the save/reset buttons as appropriate.
@@ -1259,8 +1259,8 @@ namespace Content.Client.Lobby.UI
             UpdateCMarkingsHair();
             UpdateCMarkingsFacialHair();
             UpdateCompanyControls();
-            UpdateHeightControls(); // LuaM
-            UpdateWidthControls(); // LuaM
+            UpdateHeightControls(); // SCM
+            UpdateWidthControls(); // SCM
 
             RefreshAntags();
             RefreshJobs();
@@ -1458,15 +1458,15 @@ namespace Content.Client.Lobby.UI
 
                     category.AddChild(new PanelContainer
                     {
-                        PanelOverride = new StyleBoxFlat {BackgroundColor = Content.Client._LuaM.UserInterface.Hud.HudPalette.PanelRaised, BorderColor = Content.Client._LuaM.UserInterface.Hud.HudPalette.LineDim, BorderThickness = new Thickness(0, 0, 0, 1)}, // LuaM
+                        PanelOverride = new StyleBoxFlat {BackgroundColor = Content.Client._SCM.UserInterface.Hud.HudPalette.PanelRaised, BorderColor = Content.Client._SCM.UserInterface.Hud.HudPalette.LineDim, BorderThickness = new Thickness(0, 0, 0, 1)}, // SCM
                         Children =
                         {
                             new Label
                             {
                                 Text = Loc.GetString("humanoid-profile-editor-department-jobs-label",
                                     ("departmentName", departmentName)),
-                                Margin = new Thickness(8f, 4f, 0, 4f), // LuaM
-                                StyleClasses = { Content.Client.Stylesheets.LobbyHudStyles.LabelClass }, // LuaM
+                                Margin = new Thickness(8f, 4f, 0, 4f), // SCM
+                                StyleClasses = { Content.Client.Stylesheets.LobbyHudStyles.LabelClass }, // SCM
                             }
                         }
                     });
@@ -1501,7 +1501,7 @@ namespace Content.Client.Lobby.UI
                     };
                     var jobIcon = _prototypeManager.Index(job.Icon);
                     icon.Texture = _entManager.System<SpriteSystem>().Frame0(jobIcon.Icon);
-                    selector.Setup(items, job.LocalizedName, 320, job.LocalizedDescription, icon, job.Guides); // LuaM: 200 > 320
+                    selector.Setup(items, job.LocalizedName, 320, job.LocalizedDescription, icon, job.Guides); // SCM: 200 > 320
 
                     if (!_requirements.IsAllowed(job, (HumanoidCharacterProfile?)_preferencesManager.Preferences?.SelectedCharacter, out var reason))
                     {
@@ -1544,7 +1544,7 @@ namespace Content.Client.Lobby.UI
                     var loadoutWindowBtn = new Button()
                     {
                         Text = Loc.GetString("loadout-window"),
-                        StyleClasses = { Content.Client.Stylesheets.LobbyHudStyles.Button }, // LuaM
+                        StyleClasses = { Content.Client.Stylesheets.LobbyHudStyles.Button }, // SCM
                         HorizontalAlignment = HAlignment.Right,
                         VerticalAlignment = VAlignment.Center,
                         Margin = new Thickness(3f, 3f, 0f, 0f),
@@ -1561,16 +1561,16 @@ namespace Content.Client.Lobby.UI
                     // else
                     else
                     {
-                        loadoutWindowBtn.OnPressed += _ => OpenLoadoutTab(job); // LuaM: loadout window > loadout tab
+                        loadoutWindowBtn.OnPressed += _ => OpenLoadoutTab(job); // SCM: loadout window > loadout tab
                     }
 
                     _jobPriorities.Add((job.ID, selector));
                     jobContainer.AddChild(selector);
                     jobContainer.AddChild(loadoutWindowBtn);
-                    category.AddChild(new PanelContainer // LuaM
+                    category.AddChild(new PanelContainer // SCM
                     {
                         Margin = new Thickness(0, 2),
-                        PanelOverride = new Content.Client._LuaM.UserInterface.Hud.StyleBoxHud(Content.Client._LuaM.UserInterface.Hud.HudPalette.Panel, Content.Client._LuaM.UserInterface.Hud.HudPalette.Border),
+                        PanelOverride = new Content.Client._SCM.UserInterface.Hud.StyleBoxHud(Content.Client._SCM.UserInterface.Hud.HudPalette.Panel, Content.Client._SCM.UserInterface.Hud.HudPalette.Border),
                         Children = { jobContainer },
                     });
                 }
@@ -1821,11 +1821,11 @@ namespace Content.Client.Lobby.UI
             UpdateSexControls(); // update sex for new species
             UpdateTTSVoicesControls(); // Corvax-TTS
             UpdateSpeciesGuidebookIcon();
-            ClampSizeToSpecies(); // LuaM
+            ClampSizeToSpecies(); // SCM
             ReloadPreview();
         }
 
-        // LuaM: keep height/width inside the species limits when switching species
+        // SCM: keep height/width inside the species limits when switching species
         private void ClampSizeToSpecies()
         {
             if (Profile == null || !_prototypeManager.TryIndex<SpeciesPrototype>(Profile.Species, out var species))
@@ -1852,18 +1852,18 @@ namespace Content.Client.Lobby.UI
                     continue;
 
                 if (trait.SpeciesBlacklist.Contains(species)
-                    || trait.SpeciesWhitelist.Count > 0 && !trait.SpeciesWhitelist.Contains(species)) // LuaM
+                    || trait.SpeciesWhitelist.Count > 0 && !trait.SpeciesWhitelist.Contains(species)) // SCM
                     toRemove.Add(traitId);
             }
 
-            // LuaM-start: a species with fewer trait points can't keep everything, same choice as the server
+            // SCM-start: a species with fewer trait points can't keep everything, same choice as the server
             var validTraits = Profile.GetValidTraits(Profile.TraitPreferences, _prototypeManager);
             foreach (var traitId in Profile.TraitPreferences)
             {
                 if (!validTraits.Contains(traitId) && !toRemove.Contains(traitId))
                     toRemove.Add(traitId);
             }
-            // LuaM-end
+            // SCM-end
 
             foreach (var traitId in toRemove)
             {
@@ -1894,12 +1894,12 @@ namespace Content.Client.Lobby.UI
         private new void SetHeight(float newHeight)
         {
             Profile = Profile?.WithCharacterAppearance(Profile.Appearance.WithHeight(newHeight));
-// LuaM-start:
+// SCM-start:
             _height = newHeight;
             UpdateHeightLabel();
-// LuaM-end.
+// SCM-end.
             SetDirty();
-            ApplyPreviewScale(); // LuaM
+            ApplyPreviewScale(); // SCM
         }
 
         private void ResetHeight()
@@ -1911,12 +1911,12 @@ namespace Content.Client.Lobby.UI
         private new void SetWidth(float newWidth)
         {
             Profile = Profile?.WithCharacterAppearance(Profile.Appearance.WithWidth(newWidth));
-// LuaM-start:
+// SCM-start:
             _width = newWidth;
             UpdateWidthLabel();
-// LuaM-end.
+// SCM-end.
             SetDirty();
-            ApplyPreviewScale(); // LuaM
+            ApplyPreviewScale(); // SCM
         }
 
         private void ResetWidth()
@@ -2126,7 +2126,7 @@ namespace Content.Client.Lobby.UI
 
             SpawnPriorityButton.SelectId((int) Profile.SpawnPriority);
         }
-// Commented by LuaM
+// Commented by SCM
 /*
         private void UpdateHeightControls()
         {
@@ -2148,11 +2148,11 @@ namespace Content.Client.Lobby.UI
             WidthSlider.Value = Profile.Appearance.Width;
         }
 */
-// LuaM-start:
+// SCM-start:
         private void UpdateHeightControls()
         {
             if (Profile == null) return;
-            if (_prototypeManager.TryIndex<SpeciesPrototype>(Profile.Species, out var species)) // LuaM
+            if (_prototypeManager.TryIndex<SpeciesPrototype>(Profile.Species, out var species)) // SCM
             {
                 HeightSlider.MinValue = species.MinHeight;
                 HeightSlider.MaxValue = species.MaxHeight;
@@ -2165,7 +2165,7 @@ namespace Content.Client.Lobby.UI
         private void UpdateWidthControls()
         {
             if (Profile == null) return;
-            if (_prototypeManager.TryIndex<SpeciesPrototype>(Profile.Species, out var species)) // LuaM
+            if (_prototypeManager.TryIndex<SpeciesPrototype>(Profile.Species, out var species)) // SCM
             {
                 WidthSlider.MinValue = species.MinWidth;
                 WidthSlider.MaxValue = species.MaxWidth;
@@ -2189,7 +2189,7 @@ namespace Content.Client.Lobby.UI
             var width = MathF.Round(species.AverageWidth * _width);
             WidthLabel.Text = Loc.GetString("humanoid-profile-editor-width-label", ("width", (int)width));
         }
-// LuaM-end.
+// SCM-end.
         private void UpdateHairPickers()
         {
             if (Profile == null)
@@ -2415,7 +2415,7 @@ namespace Content.Client.Lobby.UI
             ExportButton.Disabled = false;
         }
 
-        // LuaM start
+        // SCM start
         private static string GetCompanyName(CompanyPrototype company)
         {
             return company.ID == CompanyPrototype.NoCompany.Id
@@ -2432,7 +2432,7 @@ namespace Content.Client.Lobby.UI
                 ? "humanoid-profile-editor-company-none-description"
                 : "humanoid-profile-editor-company-no-description");
         }
-        // LuaM end
+        // SCM end
 
         private void UpdateCompanyControls()
         {
@@ -2467,7 +2467,7 @@ namespace Content.Client.Lobby.UI
                 CompanyButton.SelectId(i);
 
                 // Description of Company (pointed-to in prototype, defined in Locale)
-                CompanyDescriptionLabel.SetMessage(GetCompanyDescription(companies[i])); // LuaM
+                CompanyDescriptionLabel.SetMessage(GetCompanyDescription(companies[i])); // SCM
 
                 // Display company image if available
                 if (!string.IsNullOrEmpty(companies[i].Image))
@@ -2490,7 +2490,7 @@ namespace Content.Client.Lobby.UI
                 //Logger.Debug($"Company {Profile.Company} not found in list, defaulting to None");
                 CompanyButton.SelectId(0);
                 CompanyImage.Visible = false;
-                // LuaM
+                // SCM
                 if (companies.Count > 0)
                     CompanyDescriptionLabel.SetMessage(GetCompanyDescription(companies[0]));
 

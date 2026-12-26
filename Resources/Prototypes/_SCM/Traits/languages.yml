@@ -1,0 +1,168 @@
+- type: trait
+  id: SCMLanguageCanilunzt
+  name: trait-language-scm-canilunzt-name
+  description: trait-language-scm-canilunzt-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - Canilunzt
+  languagesUnderstood:
+  - Canilunzt
+
+- type: trait
+  id: SCMLanguageAriral
+  name: trait-language-scm-ariral-name
+  description: trait-language-scm-ariral-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - Ariral
+  languagesUnderstood:
+  - Ariral
+
+- type: trait
+  id: SCMLanguageAvali
+  name: trait-language-scm-avali-name
+  description: trait-language-scm-avali-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - Avali
+  languagesUnderstood:
+  - Avali
+
+- type: trait
+  id: SCMLanguageShark
+  name: trait-language-scm-shark-name
+  description: trait-language-scm-shark-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - Shark
+  languagesUnderstood:
+  - Shark
+
+- type: trait
+  id: SCMLanguageHydraspeak
+  name: trait-language-scm-hydraspeak-name
+  description: trait-language-scm-hydraspeak-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - Hydraspeak
+  languagesUnderstood:
+  - Hydraspeak
+
+- type: trait
+  id: SCMLanguageDraconic
+  name: trait-language-scm-draconic-name
+  description: trait-language-scm-draconic-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - Draconic
+  languagesUnderstood:
+  - Draconic
+
+- type: trait
+  id: SCMLanguageMoffic
+  name: trait-language-scm-moffic-name
+  description: trait-language-scm-moffic-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - Moffic
+  languagesUnderstood:
+  - Moffic
+
+- type: trait
+  id: SCMLanguageChittin
+  name: trait-language-scm-chittin-name
+  description: trait-language-scm-chittin-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - Chittin
+  languagesUnderstood:
+  - Chittin
+
+- type: trait
+  id: SCMLanguageRootSpeak
+  name: trait-language-scm-rootspeak-name
+  description: trait-language-scm-rootspeak-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - RootSpeak
+  languagesUnderstood:
+  - RootSpeak
+
+- type: trait
+  id: SCMLanguageBubblish
+  name: trait-language-scm-bubblish-name
+  description: trait-language-scm-bubblish-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - Bubblish
+  languagesUnderstood:
+  - Bubblish
+
+- type: trait
+  id: SCMLanguageNewKinPidgin
+  name: trait-language-scm-newkinpidgin-name
+  description: trait-language-scm-newkinpidgin-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - NewKinPidgin
+  languagesUnderstood:
+  - NewKinPidgin
+
+- type: trait
+  id: SCMLanguageValyrianStandard
+  name: trait-language-scm-valyrianstandard-name
+  description: trait-language-scm-valyrianstandard-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - ValyrianStandard
+  languagesUnderstood:
+  - ValyrianStandard
+
+- type: trait
+  id: SCMLanguageMouse
+  name: trait-language-scm-mouse-name
+  description: trait-language-scm-mouse-desc
+  category: LanguageTraits
+  cost: 1
+  components:
+  - type: LanguageSpeaker
+  languagesSpoken:
+  - Mouse
+  languagesUnderstood:
+  - Mouse

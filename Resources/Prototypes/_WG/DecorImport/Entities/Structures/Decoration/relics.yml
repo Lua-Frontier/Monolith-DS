@@ -130,13 +130,13 @@
     noRot: false
     offset: "0,0.28"
     layers:
-    - state: pod # LuaM: our ClosetBase visuals set a Base layer
+    - state: pod # SCM: our ClosetBase visuals set a Base layer
       map: ["enum.StorageVisualLayers.Base"]
       visible: false
     - state: pod
       map: ["enum.StorageVisualLayers.Door"]
   - type: EntityStorageVisuals
-    stateBaseClosed: pod # LuaM
+    stateBaseClosed: pod # SCM
     stateDoorOpen: pod_open
     stateDoorClosed: pod
   - type: EntityStorage
@@ -151,13 +151,13 @@
     sprite: _RMC14/Structures/Machines/drop_pod.rsi
     offset: "0,0.5"
     layers:
-    - state: techpod_closed # LuaM: our ClosetBase visuals set a Base layer
+    - state: techpod_closed # SCM: our ClosetBase visuals set a Base layer
       map: ["enum.StorageVisualLayers.Base"]
       visible: false
     - state: techpod_closed
       map: ["enum.StorageVisualLayers.Door"]
   - type: EntityStorageVisuals
-    stateBaseClosed: techpod_closed # LuaM
+    stateBaseClosed: techpod_closed # SCM
     stateDoorOpen: techpod_open
     stateDoorClosed: techpod_closed
   - type: EntityStorage

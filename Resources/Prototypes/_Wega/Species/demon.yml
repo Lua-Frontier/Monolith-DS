@@ -8,16 +8,16 @@
   dollPrototype: MobDemonDummy
   defaultSkinTone: "#34a223"
   skinColoration: Hues
-  # LuaM commented start:
+  # SCM commented start:
   # MaleFirstNames: names_first_male
   # femaleFirstNames: names_first_female
   # lastNames: names_last
-  # LuaM commented end:
+  # SCM commented end:
   naming: FirstLast
-  minAge: 18 # LuaM: 50 > 18
-  youngAge: 30 # LuaM: 100 > 30
-  oldAge: 60 # LuaM: 350 > 60
-  maxAge: 120 # LuaM: 500 > 120
+  minAge: 18 # SCM: 50 > 18
+  youngAge: 30 # SCM: 100 > 30
+  oldAge: 60 # SCM: 350 > 60
+  maxAge: 120 # SCM: 500 > 120
 
 - type: speciesBaseSprites
   id: MobDemonSprites

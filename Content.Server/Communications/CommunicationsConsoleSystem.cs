@@ -64,7 +64,7 @@ namespace Content.Server.Communications
             // On console init, set cooldown
             SubscribeLocalEvent<CommunicationsConsoleComponent, MapInitEvent>(OnCommunicationsConsoleMapInit);
 
-            InitializeWarDeclaration(); // LuaM
+            InitializeWarDeclaration(); // SCM
         }
 
         public override void Update(float frameTime)
@@ -169,7 +169,7 @@ namespace Content.Server.Communications
                 }
             }
 
-            var state = new CommunicationsConsoleInterfaceState( // LuaM
+            var state = new CommunicationsConsoleInterfaceState( // SCM
                 CanAnnounce(comp),
                 CanCallOrRecall(comp),
                 levels,
@@ -177,8 +177,8 @@ namespace Content.Server.Communications
                 currentDelay,
                 _roundEndSystem.ExpectedCountdownEnd
             );
-            FillWarDeclarationState(uid, state); // LuaM
-            _uiSystem.SetUiState(uid, CommunicationsConsoleUiKey.Key, state); // LuaM
+            FillWarDeclarationState(uid, state); // SCM
+            _uiSystem.SetUiState(uid, CommunicationsConsoleUiKey.Key, state); // SCM
         }
 
         private static bool CanAnnounce(CommunicationsConsoleComponent comp)
@@ -243,7 +243,7 @@ namespace Content.Server.Communications
         {
             var maxLength = _cfg.GetCVar(CCVars.ChatMaxAnnouncementLength);
             var msg = SharedChatSystem.SanitizeAnnouncement(message.Message, maxLength);
-            // LuaM: author information belongs to the portrait, not an appended sender line.
+            // SCM: author information belongs to the portrait, not an appended sender line.
             if (message.Actor is { Valid: true } mob)
             {
                 if (!CanAnnounce(comp))
@@ -257,7 +257,7 @@ namespace Content.Server.Communications
                     return;
                 }
 
-                // LuaM: no identity lookup is needed for an appended sender suffix.
+                // SCM: no identity lookup is needed for an appended sender suffix.
             }
 
             comp.AnnouncementCooldownRemaining = comp.Delay;
@@ -271,7 +271,7 @@ namespace Content.Server.Communications
             title ??= comp.Title;
 
             var ttsMessage = msg; // Corvax-TTS
-            // LuaM: do not append an author suffix to the chat or HUD body.
+            // SCM: do not append an author suffix to the chat or HUD body.
 // Corvax-TTS-start:
             var voice = string.Empty;
             LanguagePrototype? language = null;
@@ -285,14 +285,14 @@ namespace Content.Server.Communications
 
             if (comp.Global)
             {
-                _chatSystem.DispatchGlobalAnnouncement(msg, title, announcementSound: comp.Sound, colorOverride: comp.Color, style: comp.ScreenStyle, speaker: message.Actor, includeDefaultSound: true); // LuaM
+                _chatSystem.DispatchGlobalAnnouncement(msg, title, announcementSound: comp.Sound, colorOverride: comp.Color, style: comp.ScreenStyle, speaker: message.Actor, includeDefaultSound: true); // SCM
                 TrySendTtsAnnouncement(voice, ttsMessage, Filter.Broadcast(), message.Actor, language); // Corvax-TTS
 
                 _adminLogger.Add(LogType.Chat, LogImpact.Low, $"{ToPrettyString(message.Actor):player} has sent the following global announcement: {msg}");
                 return;
             }
 
-            _chatSystem.DispatchStationAnnouncement(uid, msg, title, announcementSound: comp.Sound, colorOverride: comp.Color, style: comp.ScreenStyle, speaker: message.Actor, includeDefaultSound: true); // LuaM
+            _chatSystem.DispatchStationAnnouncement(uid, msg, title, announcementSound: comp.Sound, colorOverride: comp.Color, style: comp.ScreenStyle, speaker: message.Actor, includeDefaultSound: true); // SCM
 // Corvax-TTS-start:
             if (TryGetStationAnnouncementFilter(uid, out var filter))
                 TrySendTtsAnnouncement(voice, ttsMessage, filter, message.Actor, language);

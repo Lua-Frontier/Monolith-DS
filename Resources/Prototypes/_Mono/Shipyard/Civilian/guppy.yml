@@ -9,8 +9,8 @@
   parent: BaseVessel
   name: SHM Guppy
   description: A small mining vessel straight from the outer Perseus arm. Reliable, rugged, but rudimentary, the Guppy is a prime vessel for a novice contractor.
-  locDescription: vessel-guppy-desc # LuaM
-  price: 21000 # LuaM: 22000 > 21000, appraised at ~17555
+  locDescription: vessel-guppy-desc # SCM
+  price: 21000 # SCM: 22000 > 21000, appraised at ~17555
   category: Small
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/guppy.yml
@@ -27,7 +27,7 @@
   minPlayers: 0
   stations:
     Guppy:
-      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      stationProto: StandardFrontierExpeditionVessel # SCM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Guppy CIV{1}'

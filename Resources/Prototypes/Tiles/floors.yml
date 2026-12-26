@@ -635,7 +635,7 @@
     collection: FootstepHull
   itemDrop: PartRodMetal1
   heatCapacity: 10000
-  explosionResistance: 14.83 # LuaM: a sure break needs the same blast that destroys a T5 ship gun on this tile
+  explosionResistance: 14.83 # SCM: a sure break needs the same blast that destroys a T5 ship gun on this tile
 
 - type: tile
   id: FloorMono
@@ -1868,7 +1868,7 @@
   id: FloorChromite
   name: tiles-chromite
   sprite: /Textures/Tiles/chromite.png
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   variants: 7
   placementVariants:
   - 1.0

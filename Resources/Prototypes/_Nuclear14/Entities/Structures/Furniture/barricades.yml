@@ -10,12 +10,12 @@
     state: sandbag_single
   - type: Damageable
     damageModifierSet: Wood
-    damageContainer: StructuralInorganic # LuaM
+    damageContainer: StructuralInorganic # SCM
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 120 # LuaM
+        damage: 120 # SCM
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -43,7 +43,7 @@
     blocking: 80
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-fire-over # LuaM
+    - description: extend-desc-fire-over # SCM
       color: "#4f94ad"
       requireDetailRange: false
 
@@ -60,12 +60,12 @@
     snapCardinals: true
   - type: Damageable
     damageModifierSet: Metallic
-    damageContainer: StructuralInorganic # LuaM
+    damageContainer: StructuralInorganic # SCM
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 160 # LuaM
+        damage: 160 # SCM
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -84,7 +84,7 @@
         layer:
         - TableLayer
         - BulletImpassable
-        - LowImpassable # LuaM
+        - LowImpassable # SCM
   - type: BarricadeBlock
     bidirectional: true
     omnidirectional: false
@@ -92,7 +92,7 @@
     blocking: 10
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-fire-over # LuaM
+    - description: extend-desc-fire-over # SCM
       color: "#4f94ad"
       requireDetailRange: false
 
@@ -178,7 +178,7 @@
     state: black
   - type: Damageable
     damageModifierSet: Metallic
-    damageContainer: StructuralInorganic # LuaM
+    damageContainer: StructuralInorganic # SCM
   - type: BarricadeBlock
     bidirectional: true
     omnidirectional: false
@@ -186,7 +186,7 @@
     blocking: 100
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-fire-over # LuaM
+    - description: extend-desc-fire-over # SCM
       color: "#4f94ad"
       requireDetailRange: false
 

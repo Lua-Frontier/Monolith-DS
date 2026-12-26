@@ -86,6 +86,6 @@ namespace Content.Client.PDA.Ringer
         }
 
 
-        // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
+        // SCM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
     }
 }

@@ -5,7 +5,7 @@ namespace Content.Shared.Item;
 /// </summary>
 public sealed class PickupAttemptEvent : BasePickupAttemptEvent
 {
-    public PickupAttemptEvent(EntityUid user, EntityUid item, bool showPopup = false) : base(user, item, showPopup) { } // LuaM
+    public PickupAttemptEvent(EntityUid user, EntityUid item, bool showPopup = false) : base(user, item, showPopup) { } // SCM
 }
 
 /// <summary>
@@ -13,7 +13,7 @@ public sealed class PickupAttemptEvent : BasePickupAttemptEvent
 /// </summary>
 public sealed class GettingPickedUpAttemptEvent : BasePickupAttemptEvent
 {
-    public GettingPickedUpAttemptEvent(EntityUid user, EntityUid item, bool showPopup = false) : base(user, item, showPopup) { } // LuaM
+    public GettingPickedUpAttemptEvent(EntityUid user, EntityUid item, bool showPopup = false) : base(user, item, showPopup) { } // SCM
 }
 
 [Virtual]
@@ -22,7 +22,7 @@ public class BasePickupAttemptEvent : CancellableEntityEventArgs
     public readonly EntityUid User;
     public readonly EntityUid Item;
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Whether to show a popup telling the player why the attempt was cancelled.
     /// False when raised for verbs or other checks that do not perform the pickup.
@@ -35,5 +35,5 @@ public class BasePickupAttemptEvent : CancellableEntityEventArgs
         Item = item;
         ShowPopup = showPopup;
     }
-    // LuaM-end
+    // SCM-end
 }

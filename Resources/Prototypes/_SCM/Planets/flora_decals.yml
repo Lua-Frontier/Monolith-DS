@@ -1,0 +1,601 @@
+# SCM: planet flora without collision, drawn as decals instead of entities (generated from the entity prototypes).
+# The offset centres the texture on its tile, as the entity sprite was.
+
+- type: decal
+  id: SCMFloraAuroraAssunzioneBushFerny
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes.rsi
+    state: fernybush_1
+
+- type: decal
+  id: SCMFloraAuroraAssunzioneGrassAlt
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_grass.rsi
+    state: stalks_alt
+
+- type: decal
+  id: SCMFloraAuroraFloraBushGrove
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes.rsi
+    state: grove_bush1
+
+- type: decal
+  id: SCMFloraAuroraFloraBushKonyangReeds
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_grass.rsi
+    state: stalks
+
+- type: decal
+  id: SCMFloraAuroraFloraGrassDesert
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_grass.rsi
+    state: desert_grass
+
+- type: decal
+  id: SCMFloraCMBushDesertCactus
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_cacti.rsi
+    state: cactus_3
+
+- type: decal
+  id: SCMFloraCMDesertCactusMultiple
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_cacti.rsi
+    state: cacti_1
+
+- type: decal
+  id: SCMFloraCMFloraBushDesert
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes.rsi
+    state: tree_1
+
+- type: decal
+  id: SCMFloraCMGrassDesertHeavy
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_grass.rsi
+    state: heavygrass_1
+
+- type: decal
+  id: SCMFloraCMGrassDesertLightgrass10
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_grass.rsi
+    state: lightgrass_10
+
+- type: decal
+  id: SCMFloraCMGrassDesertLightgrass5
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_grass.rsi
+    state: lightgrass_5
+
+- type: decal
+  id: SCMFloraCMGrassDesertLightgrass7
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_grass.rsi
+    state: lightgrass_7
+
+- type: decal
+  id: SCMFloraCMGrassTallgrassDesert
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_grass.rsi
+    state: tallgrass_desert
+
+- type: decal
+  id: SCMFloraChompFloraDesertPlanetBarrelcacti
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_cacti.rsi
+    state: barrelcacti0
+
+- type: decal
+  id: SCMFloraChompFloraDesertPlanetBush
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes.rsi
+    state: bush0
+
+- type: decal
+  id: SCMFloraChompFloraDesertPlanetLbarrelcacti
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_cacti.rsi
+    state: lbarrelcacti0
+
+- type: decal
+  id: SCMFloraChompFloraDesertPlanetShrub
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes.rsi
+    state: shrub0
+
+- type: decal
+  id: SCMFloraChompFloraDesertPlanetThicket
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes.rsi
+    state: thicket0
+
+- type: decal
+  id: SCMFloraCobweb1
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: Structures/Decoration/cobweb.rsi
+    state: cobweb1
+
+- type: decal
+  id: SCMFloraCobweb2
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: Structures/Decoration/cobweb.rsi
+    state: cobweb2
+
+- type: decal
+  id: SCMFloraCoyoteFloraChompBarrelcacti1
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_cacti.rsi
+    state: barrelcacti1
+
+- type: decal
+  id: SCMFloraCoyoteFloraChompBarrelcacti2
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_cacti.rsi
+    state: barrelcacti2
+
+- type: decal
+  id: SCMFloraCoyoteFloraChompBarrelcacti3
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_cacti.rsi
+    state: barrelcacti3
+
+- type: decal
+  id: SCMFloraCoyoteFloraChompLbarrelcacti1
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_cacti.rsi
+    state: lbarrelcacti1
+
+- type: decal
+  id: SCMFloraCoyoteFloraWasteplantWildAgave
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_agave
+
+- type: decal
+  id: SCMFloraCoyoteFloraWasteplantWildDatura
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_datura
+
+- type: decal
+  id: SCMFloraCoyoteFloraWasteplantWildFeracactus
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_feracactus
+
+- type: decal
+  id: SCMFloraCoyoteFloraWasteplantWildFungus
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_fungus
+
+- type: decal
+  id: SCMFloraCoyoteFloraWasteplantWildHorsenettle
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_horsenettle
+
+- type: decal
+  id: SCMFloraCoyoteFloraWasteplantWildMesquite
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_mesquite
+
+- type: decal
+  id: SCMFloraCoyoteFloraWasteplantWildPrickly
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_prickly
+
+- type: decal
+  id: SCMFloraCoyoteFloraWasteplantWildTato
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_tato
+
+- type: decal
+  id: SCMFloraCoyoteFloraWasteplantWildXander
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_xander
+
+- type: decal
+  id: SCMFloraCoyoteFloraWasteplantWildYucca
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: wild_yucca
+
+- type: decal
+  id: SCMFloraCoyoteWildPlantFlowerBlue
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_blue
+  offset: 0.0004,0.0004
+
+- type: decal
+  id: SCMFloraCoyoteWildPlantFlowerOrange
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_orange
+  offset: 0.0004,0.0004
+
+- type: decal
+  id: SCMFloraCoyoteWildPlantFlowerPink
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_pink
+  offset: 0.0004,0.0004
+
+- type: decal
+  id: SCMFloraCoyoteWildPlantFlowerPurple
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_purple
+  offset: 0.0004,0.0004
+
+- type: decal
+  id: SCMFloraCoyoteWildPlantFlowerRed
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_red
+  offset: 0.0004,0.0004
+
+- type: decal
+  id: SCMFloraCoyoteWildPlantFlowerWhite
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_white
+  offset: 0.0004,0.0004
+
+- type: decal
+  id: SCMFloraCoyoteWildPlantFlowerYellowhite
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers_25x25.rsi
+    state: flower_yw
+  offset: 0.0004,0.0004
+
+- type: decal
+  id: SCMFloraDarkPackFloraDarkpackFlowerMarigold
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: marigold
+
+- type: decal
+  id: SCMFloraGoonFakeobjectLotus
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_water_plants_goonstation.rsi
+    state: lotus_1
+
+- type: decal
+  id: SCMFloraGoonMushrooms
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms_goonstation.rsi
+    state: mushroom7
+
+- type: decal
+  id: SCMFloraGoonMushroomsType1
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms_goonstation.rsi
+    state: mushroom1
+
+- type: decal
+  id: SCMFloraGoonMushroomsType2
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms_goonstation.rsi
+    state: mushroom2
+
+- type: decal
+  id: SCMFloraGoonMushroomsType3
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms_goonstation.rsi
+    state: mushroom3
+
+- type: decal
+  id: SCMFloraGoonMushroomsType4
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms_goonstation.rsi
+    state: mushroom4
+
+- type: decal
+  id: SCMFloraGoonMushroomsType5
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms_goonstation.rsi
+    state: mushroom5
+
+- type: decal
+  id: SCMFloraGoonMushroomsType6
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms_goonstation.rsi
+    state: mushroom6
+
+- type: decal
+  id: SCMFloraGoonShrub
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes_goonstation.rsi
+    state: shrub
+
+- type: decal
+  id: SCMFloraGoonShrubDead
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes_goonstation.rsi
+    state: shrub-dead
+
+- type: decal
+  id: SCMFloraGoonShrubDead2
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes_goonstation.rsi
+    state: shrub-dead
+
+- type: decal
+  id: SCMFloraGoonShrubDead3
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes_goonstation.rsi
+    state: shrub-dead
+
+- type: decal
+  id: SCMFloraGoonShrubDead4
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes_goonstation.rsi
+    state: shrub-dead
+
+- type: decal
+  id: SCMFloraGoonShrubSnow
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes_goonstation.rsi
+    state: snowshrub
+
+- type: decal
+  id: SCMFloraGoonShrubSnow2
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_bushes_goonstation.rsi
+    state: snowshrub
+
+- type: decal
+  id: SCMFloraNovaAshCapShroomColored
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: r_mushroom_red1
+
+- type: decal
+  id: SCMFloraNovaAshLeafShroomColored
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: s_mushroom_red1
+
+- type: decal
+  id: SCMFloraNovaAshTallShroomColored
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: l_mushroom_red1
+
+- type: decal
+  id: SCMFloraNovaCapShroomColoredBlue
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: r_mushroom_blue1
+
+- type: decal
+  id: SCMFloraNovaCapShroomColoredGreen
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: r_mushroom_green1
+
+- type: decal
+  id: SCMFloraNovaFloraMushroom
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: fake_stillcap_red
+
+- type: decal
+  id: SCMFloraNovaFloraMushroomBlue
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: fake_stillcap_blue
+
+- type: decal
+  id: SCMFloraNovaFloraMushroomGreen
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: fake_stillcap_green
+
+- type: decal
+  id: SCMFloraNovaTallShroomColoredBlue
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: l_mushroom_blue1
+
+- type: decal
+  id: SCMFloraNovaTallShroomColoredGreen
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_mushrooms.rsi
+    state: l_mushroom_green1
+
+- type: decal
+  id: SCMFloraShiptestFloraGrassBrown
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_grass.rsi
+    state: snowgrass1bb
+
+- type: decal
+  id: SCMFloraTgFloraAshPlasmaFlower
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: plasma_flower1
+
+- type: decal
+  id: SCMFloraTgFloraAshPodsneyzka
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_flowers.rsi
+    state: flower1
+
+- type: decal
+  id: SCMFloraLily1
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_water_plants.rsi
+    state: lilypad1
+
+- type: decal
+  id: SCMFloraLily2
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_water_plants.rsi
+    state: lilypad2
+
+- type: decal
+  id: SCMFloraLily3
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: _WG/DecorImport/Objects/Decoration/Flora/flora_water_plants.rsi
+    state: lilypad3
+
+- type: decal
+  id: SCMFloraWGCarcinomaTendons
+  showMenu: false
+  tags: ["planet", "flora"]
+  sprite:
+    sprite: Objects/Misc/fleshkudzu.rsi
+    state: kudzu_11

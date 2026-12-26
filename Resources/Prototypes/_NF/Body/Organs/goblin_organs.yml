@@ -19,7 +19,7 @@
   - type: Tag
     tags:
       - Meat
-      - TrashBagWhitelist # LuaM
+      - TrashBagWhitelist # SCM
 
 - type: entity
   parent: OrganHumanEyes
@@ -73,12 +73,12 @@
   suffix: Goblin
   description: "They breathe business."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _NF/Mobs/Species/Goblin/organs.rsi
     layers:

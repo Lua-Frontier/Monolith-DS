@@ -3,7 +3,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.CustomControls;
 using System.Linq;
 using System.Numerics;
-using Content.Client._LuaM.UserInterface.Hud; // LuaM
+using Content.Client._SCM.UserInterface.Hud; // SCM
 using Content.Shared.Input;
 using Robust.Client.Graphics;
 using Robust.Shared.Input;
@@ -11,7 +11,7 @@ using Robust.Shared.Input;
 namespace Content.Client.UserInterface.Controls;
 
 [Virtual]
-public class RadialMenu : BaseWindow, IWindowPopoutExcluded // LuaM: no popout button
+public class RadialMenu : BaseWindow, IWindowPopoutExcluded // SCM: no popout button
 {
     /// <summary>
     /// Contextual button used to traverse through previous layers of the radial menu
@@ -184,11 +184,11 @@ public class RadialMenu : BaseWindow, IWindowPopoutExcluded // LuaM: no popout b
         if (_path.Count > 0 && ContextualButton != null && BackButtonStyleClass != null)
             ContextualButton.SetOnlyStyleClass(BackButtonStyleClass);
 
-        OnLayerChanged(); // LuaM
+        OnLayerChanged(); // SCM
         return result;
     }
 
-    protected virtual void OnLayerChanged() { } // LuaM
+    protected virtual void OnLayerChanged() { } // SCM
 
     public void ReturnToPreviousLayer()
     {
@@ -216,7 +216,7 @@ public class RadialMenu : BaseWindow, IWindowPopoutExcluded // LuaM: no popout b
         if (_path.Count == 0 && ContextualButton != null && CloseButtonStyleClass != null)
             ContextualButton.SetOnlyStyleClass(CloseButtonStyleClass);
 
-        OnLayerChanged(); // LuaM
+        OnLayerChanged(); // SCM
     }
 }
 
@@ -232,14 +232,14 @@ public abstract class RadialMenuTextureButtonBase : BaseButton
         EnableAllKeybinds = true;
     }
 
-    // LuaM start
+    // SCM start
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
     {
         if (args.Function == EngineKeyFunctions.UIClick
             || args.Function == ContentKeyFunctions.AltActivateItemInWorld)
             base.KeyBindDown(args);
     }
-    // LuaM end
+    // SCM end
 
     /// <inheritdoc />
     protected override void KeyBindUp(GUIBoundKeyEventArgs args)
@@ -421,7 +421,7 @@ public class RadialMenuTextureButtonWithSector : RadialMenuTextureButton, IRadia
     /// </summary>
     public bool DrawSeparators { get; set; } = true;
 
-    public float? HitInnerRadius { get; set; } // LuaM
+    public float? HitInnerRadius { get; set; } // SCM
 
     /// <summary>
     /// Color of background in non-hovered state. Accepts RGB color, works with sRGB for DrawPrimitive internally.
@@ -551,8 +551,8 @@ public class RadialMenuTextureButtonWithSector : RadialMenuTextureButton, IRadia
         }
 
         var outerRadiusSquared = _outerRadius * _outerRadius;
-        var innerRadius = HitInnerRadius ?? _innerRadius; // LuaM
-        var innerRadiusSquared = innerRadius * innerRadius; // LuaM
+        var innerRadius = HitInnerRadius ?? _innerRadius; // SCM
+        var innerRadiusSquared = innerRadius * innerRadius; // SCM
 
         var distSquared = (point + Position - _parentCenter.Value).LengthSquared();
         var isInRadius = distSquared < outerRadiusSquared && distSquared > innerRadiusSquared;

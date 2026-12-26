@@ -1,10 +1,10 @@
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Species
   name: guide-entry-species
-  text: "/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/World/Species.xml > /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Index.xml
-  priority: 120 # LuaM: position in the catalog
-  children: # LuaM: scenario-based guidebook navigation
+  text: "/ServerInfo/_SCM/Guidebook/Catalogue/Species/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/World/Species.xml > /ServerInfo/_SCM/Guidebook/Catalogue/Species/Index.xml
+  priority: 120 # SCM: position in the catalog
+  children: # SCM: scenario-based guidebook navigation
   - Avali
   - Arachnid
   - Ariral
@@ -29,114 +29,114 @@
   - Chitinid
   - Human
   - Flight
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Arachnid
   name: species-name-arachnid
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Arachnid.xml # LuaM: standardized species article
-  priority: 20 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Arachnid.xml # SCM: standardized species article
+  priority: 20 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Diona
   name: species-name-diona
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Diona.xml # LuaM: standardized species article
-  priority: 110 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Diona.xml # SCM: standardized species article
+  priority: 110 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Dwarf
   name: species-name-dwarf
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Dwarf.xml # LuaM: standardized species article
-  priority: 100 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Dwarf.xml # SCM: standardized species article
+  priority: 100 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Human
   name: species-name-human
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Human.xml # LuaM: standardized species article
-  priority: 230 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Human.xml # SCM: standardized species article
+  priority: 230 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Moth
   name: species-name-moth
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Moth.xml # LuaM: standardized species article
-  priority: 130 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Moth.xml # SCM: standardized species article
+  priority: 130 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Reptilian
   name: species-name-reptilian
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Reptilian.xml # LuaM: standardized species article
-  priority: 200 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Reptilian.xml # SCM: standardized species article
+  priority: 200 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: SlimePerson
   name: species-name-slime
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/SlimePerson.xml # LuaM: standardized species article
-  priority: 180 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/SlimePerson.xml # SCM: standardized species article
+  priority: 180 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Vox
   name: species-name-vox
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Vox.xml # LuaM: standardized species article
-  priority: 50 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Vox.xml # SCM: standardized species article
+  priority: 50 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Resomi
   name: species-name-resomi
-  text: /ServerInfo/_LuaM/Guidebook/Contextual/Species/Resomi.xml # LuaM: standardized species article
-  priority: 150 # LuaM: 0 > 150 (section order)
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Contextual/Species/Resomi.xml # SCM: standardized species article
+  priority: 150 # SCM: 0 > 150 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Protogen
   name: species-name-protogen
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Protogen.xml # LuaM: standardized species article
-  priority: 160 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Protogen.xml # SCM: standardized species article
+  priority: 160 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: IPC
   name: species-name-ipc
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/IPC.xml # LuaM: standardized species article
-  priority: 120 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/IPC.xml # SCM: standardized species article
+  priority: 120 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Tajaran
   name: species-name-tajaran
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Tajaran.xml # LuaM: standardized species article
-  priority: 190 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Tajaran.xml # SCM: standardized species article
+  priority: 190 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Hydrakin
   name: species-name-hydrakin
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Hydrakin.xml # LuaM: standardized species article
-  priority: 80 # LuaM: alphabetical species order
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Hydrakin.xml # SCM: standardized species article
+  priority: 80 # SCM: alphabetical species order
+# SCM-end
 
-# LuaM: compatibility name for the Plafeim species guide.
+# SCM: compatibility name for the Plafeim species guide.
 - type: guideEntry
   id: Plafeim
   name: species-name-shark
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Shark.xml
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Shark.xml

@@ -59,11 +59,11 @@ public sealed partial class JukeboxSystem : SharedJukeboxSystem
                 return;
             }
 
-            // LuaM-start: network state updates apply the raw volume before the client mixes
+            // SCM-start: network state updates apply the raw volume before the client mixes
             // the listener's player slider and occlusion. Keep that initial gain silent.
             var audioStream = Audio.PlayPvs(jukeboxProto.Path, uid,
                 AudioParams.Default.WithMaxDistance(10f).WithVolume(float.NegativeInfinity))?.Entity;
-            // LuaM-end
+            // SCM-end
 
             if (audioStream != null && Exists(audioStream.Value) && HasComp<MetaDataComponent>(audioStream.Value))
             {

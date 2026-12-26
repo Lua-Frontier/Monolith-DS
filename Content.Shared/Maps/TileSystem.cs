@@ -8,7 +8,7 @@ using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Content.Shared.Tiles; // Frontier
 using Content.Shared._WG.Planets; // WOLFGATE(Planets)
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Shared.Maps;
 
@@ -29,7 +29,7 @@ public sealed partial class TileSystem : EntitySystem
     /// </summary>
     public byte PickVariant(ContentTileDefinition tile)
     {
-        return PickVariant(tile, _robustRandom.NextFloat()); // LuaM
+        return PickVariant(tile, _robustRandom.NextFloat()); // SCM
     }
 
     /// <summary>
@@ -46,10 +46,10 @@ public sealed partial class TileSystem : EntitySystem
     /// </summary>
     public byte PickVariant(ContentTileDefinition tile, System.Random random)
     {
-        return PickVariant(tile, SeededRandom.NextFloat(random)); // LuaM
+        return PickVariant(tile, SeededRandom.NextFloat(random)); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     private static byte PickVariant(ContentTileDefinition tile, float roll)
     {
         var variants = tile.PlacementVariants;
@@ -57,7 +57,7 @@ public sealed partial class TileSystem : EntitySystem
         var sum = variants.Sum();
         var accumulated = 0f;
         var rand = roll * sum;
-    // LuaM-end
+    // SCM-end
 
         for (byte i = 0; i < variants.Length; ++i)
         {

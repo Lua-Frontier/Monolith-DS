@@ -18,8 +18,8 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using System.Linq;
 using Content.Server._NF.Station.Systems; // Frontier
-using Content.Server._LuaM.HoloComms; // LuaM
-using Content.Shared._LuaM.HoloComms; // LuaM
+using Content.Server._SCM.HoloComms; // SCM
+using Content.Shared._SCM.HoloComms; // SCM
 
 namespace Content.Server.Holopad;
 
@@ -37,7 +37,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private PvsOverrideSystem _pvs = default!;
     [Dependency] private StationRenameHolopadsSystem _renameHolopads = default!; // Frontier
-    [Dependency] private ShipCommsLineSystem _shipCommsLine = default!; // LuaM
+    [Dependency] private ShipCommsLineSystem _shipCommsLine = default!; // SCM
 
     private float _updateTimer = 1.0f;
     private const float UpdateTime = 1.0f;
@@ -71,7 +71,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         SubscribeLocalEvent<HolopadUserComponent, ComponentShutdown>(OnHolopadUserShutdown);
 
         // Misc events
-        // LuaM - the emotes of everyone around a holopad, typed ones included, are relayed by HolopadEmoteRelaySystem
+        // SCM - the emotes of everyone around a holopad, typed ones included, are relayed by HolopadEmoteRelaySystem
         SubscribeLocalEvent<HolopadUserComponent, JumpToCoreEvent>(OnJumpToCore);
         SubscribeLocalEvent<HolopadComponent, GetVerbsEvent<AlternativeVerb>>(AddToggleProjectorVerb);
         SubscribeLocalEvent<HolopadComponent, EntRemovedFromContainerMessage>(OnAiRemove);
@@ -97,12 +97,12 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             return;
 
         var receiver = GetEntity(args.Receiver);
-        receiver = _shipCommsLine.ResolveCallTarget(source, receiver); // LuaM - another ship is listed once, call whichever of its points is free
+        receiver = _shipCommsLine.ResolveCallTarget(source, receiver); // SCM - another ship is listed once, call whichever of its points is free
 
         if (!TryComp<TelephoneComponent>(receiver, out var receiverTelephone))
             return;
 
-        if (!_shipCommsLine.CanCall((source, sourceTelephone), (receiver, receiverTelephone))) // LuaM
+        if (!_shipCommsLine.CanCall((source, sourceTelephone), (receiver, receiverTelephone))) // SCM
             return;
 
         LinkHolopadToUser(source, args.Actor);
@@ -289,7 +289,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
 
     private void OnTelephoneMessageSent(Entity<HolopadComponent> holopad, ref TelephoneMessageSentEvent args)
     {
-        // LuaM-start: the console comms keep showing the one closest to the console,
+        // SCM-start: the console comms keep showing the one closest to the console,
         // only take the speaker when nobody is shown, and bring the other side back to this point
         if (!holopad.Comp.LinkUserOnMessage)
         {
@@ -300,7 +300,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
 
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         LinkHolopadToUser(holopad, args.MessageSource);
     }
@@ -450,7 +450,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             var query = AllEntityQuery<HolopadComponent, TelephoneComponent, TransformComponent>();
             while (query.MoveNext(out var uid, out var holopad, out var telephone, out var xform))
             {
-                // LuaM - the contact list goes over every holopad, only build it for the windows that are open,
+                // SCM - the contact list goes over every holopad, only build it for the windows that are open,
                 // the state is never equal to the old one, so it went out to every client around each second
                 if (_userInterfaceSystem.IsUiOpen(uid, GetHolopadUiKey(uid)))
                     UpdateUIState((uid, holopad), telephone);
@@ -470,16 +470,16 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         if (!Resolve(entity.Owner, ref telephone, false))
             return;
 
-        // LuaM-start
+        // SCM-start
         if (!_userInterfaceSystem.IsUiOpen(entity.Owner, HolopadUiKey.InteractionWindow)
             && !_userInterfaceSystem.IsUiOpen(entity.Owner, HolopadUiKey.AiActionWindow))
             return;
-        // LuaM-end
+        // SCM-end
 
         var source = new Entity<TelephoneComponent>(entity, telephone);
         var holopads = new Dictionary<NetEntity, string>();
 
-        // LuaM - same list as the console comms: a ship is listed once by its name, ships that take no calls are left out
+        // SCM - same list as the console comms: a ship is listed once by its name, ships that take no calls are left out
         _contacts.Clear();
         _shipCommsLine.GetContacts(source, _contacts);
 
@@ -489,7 +489,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         _userInterfaceSystem.SetUiState(entity.Owner, GetHolopadUiKey(entity), new HolopadBoundInterfaceState(holopads));
     }
 
-    // LuaM-start
+    // SCM-start
     private readonly List<HoloCommsContact> _contacts = new();
 
     private HolopadUiKey GetHolopadUiKey(EntityUid holopad)
@@ -504,7 +504,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
     {
         LinkHolopadToUser(holopad, user);
     }
-    // LuaM-end
+    // SCM-end
 
     private void GenerateHologram(Entity<HolopadComponent> entity)
     {
@@ -582,9 +582,9 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             RemComp<HolopadUserComponent>(user.Value);
         }
     }
-    private void SyncHolopadHologramAppearanceWithTarget(Entity<HolopadComponent> entity, Entity<HolopadUserComponent>? user, bool onlyIfChanged = false) // LuaM - onlyIfChanged
+    private void SyncHolopadHologramAppearanceWithTarget(Entity<HolopadComponent> entity, Entity<HolopadUserComponent>? user, bool onlyIfChanged = false) // SCM - onlyIfChanged
     {
-        // LuaM-start: a ship talks through all of its points, so every point of the other side gets the update,
+        // SCM-start: a ship talks through all of its points, so every point of the other side gets the update,
         // not only the ones linked to this point. Losing the user here keeps showing anyone still standing
         // at another point of the ship, otherwise the hologram went blank while the pilot was still talking.
         foreach (var linkedHolopad in GetConversationTargets(entity))
@@ -594,7 +594,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
 
             var shown = user?.Owner ?? FindShownUser(linkedHolopad);
 
-            // LuaM - skip the network update when the hologram already shows them
+            // SCM - skip the network update when the hologram already shows them
             if (onlyIfChanged && linkedHolopad.Comp.Hologram.Value.Comp.LinkedEntity == shown)
                 continue;
 
@@ -604,10 +604,10 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             linkedHolopad.Comp.Hologram.Value.Comp.LinkedEntity = shown;
             Dirty(linkedHolopad.Comp.Hologram.Value);
         }
-        // LuaM-end
+        // SCM-end
     }
 
-    // LuaM-start
+    // SCM-start
     private readonly List<EntityUid> _sidePoints = new();
 
     /// <summary>
@@ -683,7 +683,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
 
         return null;
     }
-    // LuaM-end
+    // SCM-end
 
     private void ShutDownHolopad(Entity<HolopadComponent> entity)
     {

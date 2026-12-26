@@ -5,8 +5,8 @@
   isVisibleLanguage: true
   speech:
     color: "#a13a2ddd"
-    # fontId: NotoSansSC # Goob Edit - Chinese Characters Font # LuaM
-  # LuaM-start
+    # fontId: NotoSansSC # Goob Edit - Chinese Characters Font # SCM
+  # SCM-start
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1
@@ -119,4 +119,4 @@
     - юэ
     - ян
     - янь
-  # LuaM-end
+  # SCM-end

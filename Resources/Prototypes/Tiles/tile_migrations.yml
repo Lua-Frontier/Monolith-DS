@@ -71,8 +71,8 @@
   id: FloorSteelBurnt
   target: FloorSteelDamaged
 
-# LuaM start: VOREStation decor tiles lost the Vore prefix
+# SCM start: VOREStation decor tiles lost the Vore prefix
 - type: tileAlias
   id: VoreFloorWoodHardwood
   target: FloorWoodHardwood
-# LuaM end
+# SCM end

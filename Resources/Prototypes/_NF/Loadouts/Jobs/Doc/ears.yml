@@ -1,4 +1,4 @@
 - type: loadout
   id: DocClothingHeadsetDoc
   equipment:
-    ears: ClothingHeadsetAltCentComSR # LuaM: ClothingHeadsetDoc > ClothingHeadsetAltCentComSR
+    ears: ClothingHeadsetAltCentComSR # SCM: ClothingHeadsetDoc > ClothingHeadsetAltCentComSR

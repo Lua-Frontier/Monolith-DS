@@ -108,7 +108,7 @@ public sealed partial class AmeControllerSystem : EntitySystem
                 if (TryComp<PowerSupplierComponent>(uid, out var powerOutlet))
                     powerOutlet.MaxSupply = powerOutput;
                 fuelContainer.FuelAmount -= availableInject;
-                Dirty(controller.FuelSlot.Item!.Value, fuelContainer); // LuaM
+                Dirty(controller.FuelSlot.Item!.Value, fuelContainer); // SCM
                 // only play audio if we actually had an injection
                 if (availableInject > 0)
                     _audioSystem.PlayPvs(controller.InjectSound, uid, AudioParams.Default.WithVolume(overloading ? 5f : -5f));
@@ -137,13 +137,13 @@ public sealed partial class AmeControllerSystem : EntitySystem
         if (!_userInterfaceSystem.HasUi(uid, AmeControllerUiKey.Key))
             return;
 
-        // LuaM-start
+        // SCM-start
         if (!_userInterfaceSystem.IsUiOpen(uid, AmeControllerUiKey.Key))
         {
             controller.NextUIUpdate = _gameTiming.CurTime + controller.UpdateUIPeriod;
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         var state = GetUiState(uid, controller);
         _userInterfaceSystem.SetUiState(uid, AmeControllerUiKey.Key, state);

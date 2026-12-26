@@ -14,7 +14,7 @@
     - CableCoil
   - type: Stack
     stackType: Cable
-  - type: StackMagnet # LuaM: loose coils pull in coils of the same kind
+  - type: StackMagnet # SCM: loose coils pull in coils of the same kind
   - type: Sprite
     sprite: Objects/Tools/cable-coils.rsi
   - type: Item
@@ -47,7 +47,7 @@
   # EE Change End
   - type: Hemostat # Shitmed
     speed: 0.15
-    used: true # LuaM
+    used: true # SCM
   - type: SurgeryTool # Shitmed
     startSound:
       path: /Audio/_Shitmed/Medical/Surgery/retractor1.ogg

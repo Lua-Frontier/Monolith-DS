@@ -1,14 +1,14 @@
 - type: entity
   name: hypospray
   parent: BaseItem
-  description: The base, unrestricted hypospray. Designed by top NanoTrasen researchers, it features a large chemical storage, along with a next-to-zero injection delay. It has a warning on its side reading "FOR MEDICAL USE ONLY.". # LuaM
+  description: The base, unrestricted hypospray. Designed by top NanoTrasen researchers, it features a large chemical storage, along with a next-to-zero injection delay. It has a warning on its side reading "FOR MEDICAL USE ONLY.". # SCM
   id: Hypospray
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Specific/Medical/hypospray.rsi # LuaM Objects/Specific/Medical/hypospray.rsi > _LuaM/Objects/Specific/Medical/hypospray.rsi
+    sprite: _SCM/Objects/Specific/Medical/hypospray.rsi # SCM Objects/Specific/Medical/hypospray.rsi > _SCM/Objects/Specific/Medical/hypospray.rsi
     state: hypo
   - type: Item
-    sprite: _LuaM/Objects/Specific/Medical/hypospray.rsi # LuaM Objects/Specific/Medical/hypospray.rsi > _LuaM/Objects/Specific/Medical/hypospray.rsi
+    sprite: _SCM/Objects/Specific/Medical/hypospray.rsi # SCM Objects/Specific/Medical/hypospray.rsi > _SCM/Objects/Specific/Medical/hypospray.rsi
   - type: SolutionContainerManager
     solutions:
       hypospray:
@@ -35,14 +35,14 @@
   id: SyndiHypo
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Specific/Medical/syndihypo.rsi # LuaM Objects/Specific/Medical/syndihypo.rsi > _LuaM/Objects/Specific/Medical/syndihypo.rsi
+    sprite: _SCM/Objects/Specific/Medical/syndihypo.rsi # SCM Objects/Specific/Medical/syndihypo.rsi > _SCM/Objects/Specific/Medical/syndihypo.rsi
     state: hypo
   - type: Item
-    sprite: _LuaM/Objects/Specific/Medical/syndihypo.rsi # LuaM Objects/Specific/Medical/syndihypo.rsi > _LuaM/Objects/Specific/Medical/syndihypo.rsi
+    sprite: _SCM/Objects/Specific/Medical/syndihypo.rsi # SCM Objects/Specific/Medical/syndihypo.rsi > _SCM/Objects/Specific/Medical/syndihypo.rsi
   - type: SolutionContainerManager
     solutions:
       hypospray:
-        maxVol: 30 # LuaM: 20 > 30
+        maxVol: 30 # SCM: 20 > 30
   - type: RefillableSolution
     solution: hypospray
   - type: ExaminableSolution

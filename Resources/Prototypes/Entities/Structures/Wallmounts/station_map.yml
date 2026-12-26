@@ -43,7 +43,7 @@
   placement:
     mode: SnapgridCenter
   components:
-    - type: EdgeConnection # LuaM
+    - type: EdgeConnection # SCM
       allowedDirections: None
     - type: StationMap
     - type: Transform

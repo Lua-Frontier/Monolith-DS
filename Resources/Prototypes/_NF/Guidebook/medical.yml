@@ -1,7 +1,7 @@
 - type: guideEntry
   id: MedicalBounties
-  priority: 70 # LuaM: medical guide order
-  name: guide-architecture-medical-bounties # LuaM: guidebook architecture v2.1
+  priority: 70 # SCM: medical guide order
+  name: guide-architecture-medical-bounties # SCM: guidebook architecture v2.1
   text: "/ServerInfo/_NF/Guidebook/Medical/MedicalBounties.xml"
 
 - type: guideEntry

@@ -170,7 +170,7 @@
   parent: TechDiskBase
   id: TechDiskSpeedBoots
   name: pre-fracture speed manipulation tech disk
-  description: Unlocks speed boots and the modsuit speed module on a research server. # LuaM
+  description: Unlocks speed boots and the modsuit speed module on a research server. # SCM
   components:
   - type: Sprite
     layers:
@@ -184,11 +184,11 @@
   - type: TechnologyDisk
     recipes:
     - ClothingShoesBootsSpeed
-    - ModsuitModuleSpeed # LuaM
-    - ClothingShoesBootsSpeedPDVRecipe # LuaM: only the PDV techfab can print it
-    - ClothingShoesBootsSpeedTSFRecipe # LuaM: only the TSFMC techfab can print it
-    - ClothingShoesBootsSpeedViperRecipe # LuaM: only the USSP and Viper Group lathes can print it
-    - ClothingShoesBootsSpeedColossusRecipe # LuaM: only the Colossus security techfab can print it
+    - ModsuitModuleSpeed # SCM
+    - ClothingShoesBootsSpeedPDVRecipe # SCM: only the PDV techfab can print it
+    - ClothingShoesBootsSpeedTSFRecipe # SCM: only the TSFMC techfab can print it
+    - ClothingShoesBootsSpeedViperRecipe # SCM: only the USSP and Viper Group lathes can print it
+    - ClothingShoesBootsSpeedColossusRecipe # SCM: only the Colossus security techfab can print it
 
 - type: entity
   parent: TechDiskBase

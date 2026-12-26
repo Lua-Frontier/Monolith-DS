@@ -28,8 +28,8 @@
     - NamesLastMilitary
   - type: NpcFactionMember
     factions:
-    - SiliconsExpeditionNF # LuaM add
-    # - Syndicate # Commented by LuaM
+    - SiliconsExpeditionNF # SCM add
+    # - Syndicate # Commented by SCM
   - type: SurgerySpeedModifier
     speedModifier: 1.5
   - type: IntrinsicRadioReceiver

@@ -8,7 +8,7 @@
     sprite: _NF/Clothing/Uniforms/Jumpsuit/arcadia.rsi
   - type: Clothing
     sprite: _NF/Clothing/Uniforms/Jumpsuit/arcadia.rsi
-  - type: SuitSensor # LuaM
+  - type: SuitSensor # SCM
     randomMode: false
     mode: SensorVitals
 
@@ -89,7 +89,7 @@
     sprite: _NF/Clothing/Uniforms/Jumpsuit/nfsd_jump.rsi
   - type: Clothing
     sprite: _NF/Clothing/Uniforms/Jumpsuit/nfsd_jump.rsi
-  - type: SuitSensor # LuaM
+  - type: SuitSensor # SCM
     mode: SensorVitals
 
 - type: entity
@@ -102,7 +102,7 @@
     sprite: _NF/Clothing/Uniforms/Jumpsuit/nfsd_jump_short.rsi
   - type: Clothing
     sprite: _NF/Clothing/Uniforms/Jumpsuit/nfsd_jump_short.rsi
-  - type: SuitSensor # LuaM
+  - type: SuitSensor # SCM
     mode: SensorVitals
 
 - type: entity
@@ -115,7 +115,7 @@
     sprite: _NF/Clothing/Uniforms/Jumpsuit/nfsd_tac_black.rsi
   - type: Clothing
     sprite: _NF/Clothing/Uniforms/Jumpsuit/nfsd_tac_black.rsi
-  - type: SuitSensor # LuaM
+  - type: SuitSensor # SCM
     mode: SensorVitals
 
 - type: entity
@@ -128,7 +128,7 @@
     sprite: _NF/Clothing/Uniforms/Jumpsuit/nfsd_tac_gray.rsi
   - type: Clothing
     sprite: _NF/Clothing/Uniforms/Jumpsuit/nfsd_tac_gray.rsi
-  - type: SuitSensor # LuaM
+  - type: SuitSensor # SCM
     mode: SensorVitals
 
 - type: entity
@@ -141,7 +141,7 @@
     sprite: _NF/Clothing/Uniforms/Jumpsuit/nfsd_tac_camo.rsi
   - type: Clothing
     sprite: _NF/Clothing/Uniforms/Jumpsuit/nfsd_tac_camo.rsi
-  - type: SuitSensor # LuaM
+  - type: SuitSensor # SCM
     mode: SensorVitals
 
 - type: entity
@@ -156,7 +156,7 @@
     sprite: _NF/Clothing/Uniforms/Jumpsuit/nfsd_tac_cream.rsi
   - type: SuitSensor #Mono
     randomMode: false
-    mode: SensorVitals # LuaM SensorOff > SensorVital
+    mode: SensorVitals # SCM SensorOff > SensorVital
 
 - type: entity
   parent: ClothingUniformBase
@@ -225,7 +225,7 @@
     sprite: _NF/Clothing/Uniforms/Jumpsuit/private_security.rsi
   - type: Clothing
     sprite: _NF/Clothing/Uniforms/Jumpsuit/private_security.rsi
-  - type: SuitSensor # LuaM
+  - type: SuitSensor # SCM
     mode: SensorCords
 
 - type: entity

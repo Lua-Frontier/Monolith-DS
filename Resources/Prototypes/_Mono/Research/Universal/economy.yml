@@ -10,7 +10,7 @@
   - CentrifugeLatheMiniCircuitboard
   technologyPrerequisites:
   - UniversalMaterialResearchT1
-  position: 7, 10 # LuaM: 9, 1 > 7, 10
+  position: 7, 10 # SCM: 9, 1 > 7, 10
 
 - type: entity
   id: UraniumProcessingIcon
@@ -30,9 +30,9 @@
   - UraniumCentrifugeReprocessingMini
   - UraniumCentrifugeEnrichedProcessingMini
   technologyPrerequisites:
-  # - UniversalMaterialResearchT2 # Commented by LuaM
+  # - UniversalMaterialResearchT2 # Commented by SCM
   - BasicProcessing
-  position: 7, 9 # LuaM: 9,7 > 7, 9
+  position: 7, 9 # SCM: 9,7 > 7, 9
 
 - type: entity
   id: UraniumEnrichedProcessingIcon
@@ -41,7 +41,7 @@
     sprite: _Mono/Effects/processing.rsi
     state: processing_3
 
-# Commented by LuaM: moved to MieyoManufacturingPress, industry machines are only for MMC
+# Commented by SCM: moved to MieyoManufacturingPress, industry machines are only for MMC
 # - type: technology
 #   id: AdvancedProcessing
 #   name: research-technology-processing-advanced

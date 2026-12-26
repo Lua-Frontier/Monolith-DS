@@ -99,7 +99,7 @@ public abstract partial class SwitchableOverlaySystem<TComp, TEvent> : EntitySys
             DeactivateSound = component.DeactivateSound,
             ToggleAction = component.ToggleAction,
             LightRadius = component is ThermalVisionComponent thermal ? thermal.LightRadius : 0f,
-            PulseTime = component.PulseTime, // LuaM
+            PulseTime = component.PulseTime, // SCM
         };
     }
 
@@ -113,13 +113,13 @@ public abstract partial class SwitchableOverlaySystem<TComp, TEvent> : EntitySys
         component.ActivateSound = state.ActivateSound;
         component.DeactivateSound = state.DeactivateSound;
 
-        // LuaM start
+        // SCM start
         if (component.PulseTime != state.PulseTime)
         {
             component.PulseTime = state.PulseTime;
             component.PulseAccumulator = state.PulseTime;
         }
-        // LuaM end
+        // SCM end
 
         if (component.ToggleAction != state.ToggleAction)
         {

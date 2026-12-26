@@ -5,8 +5,8 @@
 
 using System.Linq;
 using System.Numerics;
-using Content.Client._LuaM.EmotePanel; // LuaM
-using Content.Client._LuaM.Phrases; // LuaM
+using Content.Client._SCM.EmotePanel; // SCM
+using Content.Client._SCM.Phrases; // SCM
 using Content.Shared.Chat;
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Speech;
@@ -28,8 +28,8 @@ public sealed partial class EmotesTabControl : BaseTabControl
     [Dependency] private ISharedPlayerManager _playerManager = default!;
     [Dependency] private IGameTiming _gameTiming = default!;
 
-    private readonly EmotePanelUIController _panel; // LuaM
-    private readonly ChatPhrasesUIController _phrases; // LuaM
+    private readonly EmotePanelUIController _panel; // SCM
+    private readonly ChatPhrasesUIController _phrases; // SCM
     private TimeSpan _lastEmoteTime;
     private static readonly TimeSpan EmoteCooldown = TimeSpan.FromSeconds(0);
 
@@ -37,13 +37,13 @@ public sealed partial class EmotesTabControl : BaseTabControl
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
-        // LuaM start
+        // SCM start
         _panel = UserInterfaceManager.GetUIController<EmotePanelUIController>();
         _phrases = UserInterfaceManager.GetUIController<ChatPhrasesUIController>();
-        // LuaM end
+        // SCM end
     }
 
-    // LuaM start
+    // SCM start
     public List<EmotePrototype> GetAvailableEmotes()
     {
         if (_playerManager.LocalEntity is not { Valid: true } player)
@@ -55,17 +55,17 @@ public sealed partial class EmotesTabControl : BaseTabControl
             .ThenBy(x => x.ID)
             .ToList();
     }
-    // LuaM end
+    // SCM end
 
     public override bool UpdateState()
     {
         EmotesList.RemoveAllChildren();
 
-        var emotes = GetAvailableEmotes(); // LuaM
+        var emotes = GetAvailableEmotes(); // SCM
         if (emotes.Count == 0)
             return false;
 
-        // LuaM start
+        // SCM start
         EmotesList.Columns = _panel.Columns;
         foreach (var emote in emotes.Where(_panel.IsShown))
         {
@@ -80,7 +80,7 @@ public sealed partial class EmotesTabControl : BaseTabControl
         }
 
         EmptyLabel.Visible = EmotesList.ChildCount == 0;
-        // LuaM end
+        // SCM end
 
         return true;
     }
@@ -96,7 +96,7 @@ public sealed partial class EmotesTabControl : BaseTabControl
 
     private Button CreateEmoteButton(EmotePrototype emote)
     {
-        var button = new EmotePanelButton(Loc.GetString(emote.Name)); // LuaM
+        var button = new EmotePanelButton(Loc.GetString(emote.Name)); // SCM
         button.OnPressed += _ => OnPlayEmote(new ProtoId<EmotePrototype>(emote.ID));
 
         return button;

@@ -102,9 +102,9 @@ public sealed class ActiveEmitter
     public readonly Queue<ParticleData> FreePool = new();
 
     /// <summary>
-    /// LuaM: number of alive particles, kept up to date on emit and death so nobody has to scan the pool.
+    /// SCM: number of alive particles, kept up to date on emit and death so nobody has to scan the pool.
     /// </summary>
     public int LiveCount;
 
-    public bool HasLiveParticles() => LiveCount > 0; // LuaM: was a scan over the whole pool
+    public bool HasLiveParticles() => LiveCount > 0; // SCM: was a scan over the whole pool
 }
