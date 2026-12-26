@@ -25,6 +25,16 @@ public sealed partial class ChemistryGuideDataSystem : SharedChemistryGuideDataS
 
     private readonly Dictionary<string, List<ReagentSourceData>> _reagentSources = new();
 
+    // SCM-start
+    private readonly Dictionary<string, List<ReactionPrototype>> _recipes = new();
+    private readonly HashSet<string> _dispensed = new();
+
+    public IReadOnlyList<ReactionPrototype> RecipesFor(string id) =>
+        _recipes.TryGetValue(id, out var recipes) ? recipes : Array.Empty<ReactionPrototype>();
+
+    public bool IsDispensed(string id) => _dispensed.Contains(id);
+    // SCM-end
+
     /// <inheritdoc/>
     public override void Initialize()
     {
@@ -52,6 +62,23 @@ public sealed partial class ChemistryGuideDataSystem : SharedChemistryGuideDataS
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs? ev)
     {
         // this doesn't check what prototypes are being reloaded because, to be frank, we use a lot of them.
+        // SCM-start
+        _recipes.Clear();
+        _dispensed.Clear();
+        if (PrototypeManager.TryIndex<Content.Shared.Chemistry.Dispenser.ReagentDispenserInventoryPrototype>("ChemDispenserStandardInventory", out var inventory))
+        {
+            foreach (var jug in inventory.Inventory)
+            {
+                if (!PrototypeManager.Index(jug).TryComp<SolutionContainerManagerComponent>(out var manager, EntityManager.ComponentFactory)
+                    || manager.Solutions == null)
+                    continue;
+
+                foreach (var solution in manager.Solutions.Values)
+                foreach (var (id, _) in solution.Contents)
+                    _dispensed.Add(id.Prototype);
+            }
+        }
+        // SCM-end
         _reagentSources.Clear();
         foreach (var reagent in PrototypeManager.EnumeratePrototypes<ReagentPrototype>())
         {
@@ -60,8 +87,19 @@ public sealed partial class ChemistryGuideDataSystem : SharedChemistryGuideDataS
 
         foreach (var reaction in PrototypeManager.EnumeratePrototypes<ReactionPrototype>())
         {
+            // SCM-start
             if (!reaction.Source)
+            {
+                foreach (var product in reaction.Products.Keys)
+                {
+                    if (!_recipes.TryGetValue(product, out var list))
+                        _recipes[product] = list = new();
+
+                    list.Add(reaction);
+                }
                 continue;
+            }
+            // SCM-end
 
             var data = new ReagentReactionSourceData(
                 reaction.MixingCategories ?? new () { DefaultMixingCategory },
@@ -71,6 +109,21 @@ public sealed partial class ChemistryGuideDataSystem : SharedChemistryGuideDataS
                 _reagentSources[product].Add(data);
             }
         }
+
+        // SCM-start
+        foreach (var recipes in _recipes.Values)
+        {
+            recipes.Sort((a, b) =>
+            {
+                var priority = a.Priority.CompareTo(b.Priority);
+                if (priority != 0)
+                    return priority;
+
+                var count = a.Products.Count.CompareTo(b.Products.Count);
+                return count != 0 ? count : string.CompareOrdinal(a.ID, b.ID);
+            });
+        }
+        // SCM-end
 
         foreach (var gas in PrototypeManager.EnumeratePrototypes<GasPrototype>())
         {

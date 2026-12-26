@@ -124,7 +124,7 @@ public sealed partial class ModsuitSocketsSystem : EntitySystem
 
         if (TryComp<PowerCellDrawComponent>(ent, out var draw))
         {
-            args.PushMarkup(Loc.GetString("modsuit-module-draw", ("draw", MathF.Round(draw.DrawRate, 2))));
+            args.PushMarkup(Loc.GetString("modsuit-module-draw", ("draw", $"{draw.DrawRate:0.##}"))); // SCM
             if (TryComp<ToggleableClothingComponent>(ent, out var clothing))
             {
                 foreach (var (part, _) in clothing.ClothingUids)

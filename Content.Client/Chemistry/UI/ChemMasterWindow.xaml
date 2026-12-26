@@ -7,8 +7,14 @@
                 Title="{Loc 'chem-master-bound-user-interface-title'}">
     <TabContainer Name="Tabs" Margin="5 5 7 5">
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="5" SeparationOverride="10">
-            <!-- SCM: reagent search, filters the container and the buffer by name -->
-            <LineEdit Name="SearchBar" HorizontalExpand="True" PlaceHolder="{Loc 'chem-master-window-search-placeholder'}" />
+            <!-- SCM: search only the internal buffer -->
+            <!-- SCM-start -->
+            <BoxContainer SeparationOverride="6">
+                <LineEdit Name="SearchBar" HorizontalExpand="True" PlaceHolder="{Loc 'chem-master-window-search-placeholder'}" />
+                <Button Name="ChemicalsButton" Access="Public" Visible="False"
+                        Text="{Loc 'scm-chem-guide-button'}" MinWidth="120" />
+            </BoxContainer>
+            <!-- SCM-end -->
 
             <!-- Input container info -->
             <BoxContainer Orientation="Horizontal">
@@ -64,6 +70,10 @@
             <BoxContainer Orientation="Horizontal">
                 <Label Text="{Loc 'chem-master-window-container-label'}" />
                 <Control HorizontalExpand="True" />
+                <!-- SCM-start -->
+                <Button Name="OutputChemicalsButton" Access="Public" Visible="False"
+                        Text="{Loc 'scm-chem-guide-button'}" MinWidth="120" Margin="0 0 8 0" />
+                <!-- SCM-end -->
                 <Button MinSize="80 0" Name="OutputEjectButton" Access="Public" Text="{Loc 'chem-master-window-eject-button'}" />
             </BoxContainer>
 
