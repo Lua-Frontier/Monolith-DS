@@ -151,4 +151,11 @@ public sealed partial class ProjectileComponent : Component
     // Mono
     [DataField]
     public float LinearDampening = 0f;
+
+    // SCM
+    /// <summary>
+    ///     Server only: the projectile system moves this shot instead of the physics solver, its path is clear.
+    /// </summary>
+    [ViewVariables]
+    public bool FreeFlight;
 }
