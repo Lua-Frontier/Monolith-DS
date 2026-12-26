@@ -25,13 +25,13 @@
   # End Frontier: sprite revisions
   - type: Clothing
     sprite: _NF/Objects/Specific/Mining/ore_bag_holding.rsi # Frontier
-    # LuaM-start
+    # SCM-start
     clothingVisuals:
       belt:
       - state: equipped-BELT
       - state: equipped-BELT-unlit
         shader: unshaded
-    # LuaM-end
+    # SCM-end
   - type: Storage
     grid:
     - 0,0,19,9

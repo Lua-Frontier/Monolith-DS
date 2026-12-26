@@ -5,20 +5,20 @@
   description: Used to purchase and sell shuttles
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipyards
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard
     - map: ["computerLayerKeys"]
@@ -42,7 +42,7 @@
     interfaces:
       enum.ShipyardConsoleUiKey.Shipyard:
         type: ShipyardConsoleBoundUserInterface
-  # LuaM-start: cash put into the console pays for a vessel before the bank account
+  # SCM-start: cash put into the console pays for a vessel before the bank account
   - type: CreditReceiver
     cashSlot:
       name: bank-ATM-cashSlot
@@ -52,13 +52,13 @@
       whitelist:
         components:
         - Cash
-  # LuaM-end
+  # SCM-end
   - type: ItemSlots
   - type: ContainerContainer
     containers:
       board: !type:Container
       ShipyardConsole-targetId: !type:ContainerSlot
-      cash_slot: !type:ContainerSlot # LuaM
+      cash_slot: !type:ContainerSlot # SCM
   - type: Computer
     board: Null
 
@@ -68,8 +68,8 @@
   id: ComputerShipyard
   components:
   - type: ShipyardConsole
-#    newJobTitle: Captain # Commented by LuaM
-  # - type: CompanyAccessReader # Commented by LuaM
+#    newJobTitle: Captain # Commented by SCM
+  # - type: CompanyAccessReader # Commented by SCM
   #   requiredCompanies:
   #   - TSF
   #   - PDV
@@ -77,7 +77,7 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
     inverted: true
 
 - type: entity
@@ -90,11 +90,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_security
     - map: ["computerLayerKeys"]
@@ -119,11 +119,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_nfsd
     - map: ["computerLayerKeys"]
@@ -137,10 +137,10 @@
   - type: ShipyardConsole
     shipyardChannel: Nfsd
     newAccessLevels: [Captain, Security, Brig]
-  - type: CompanyAccessReader # LuaM add
+  - type: CompanyAccessReader # SCM add
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
 
 - type: entity
   id: ComputerShipyardSyndicate
@@ -158,11 +158,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_blackmarket
     - map: ["computerLayerKeys"]
@@ -191,21 +191,21 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
-    # LuaM-start
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
+    # SCM-start
     - map: ["computerLayerScreen"]
-      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      sprite: _SCM/Structures/Machines/faction_consoles.rsi
       state: nordfall_shipyard
     - map: ["computerLayerKeys"]
-      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      sprite: _SCM/Structures/Machines/faction_consoles.rsi
       state: nordfall_keys
-    # LuaM-end
-  - type: PointLight # LuaM
-    color: "#FA4647" # LuaM
+    # SCM-end
+  - type: PointLight # SCM
+    color: "#FA4647" # SCM
   - type: ShipyardConsole
     shipyardChannel: Traffic # compromised comms shouldn't doxx PDV members. knowing Helios's locations and doing recon work near it is more fair.
     secretShipyardChannel: Nfsd
@@ -213,10 +213,10 @@
       BlackMarket: 0.30 # Made BM - Mono
     ignoreBaseSaleRate: true # Fixed 70% sale rate.
     canTransferDeed: false
-  - type: CompanyAccessReader # LuaM add
+  - type: CompanyAccessReader # SCM add
     requiredCompanies:
     - PDV
-    - PDVHighComm # LuaM
+    - PDVHighComm # SCM
 
 - type: entity
   id: ComputerShipyardExpedition
@@ -234,16 +234,16 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_expedition # Mono
     - map: ["computerLayerKeys"]
       state: telesci_key # Mono
-  # - type: CompanyAccessReader # LuaM delete
+  # - type: CompanyAccessReader # SCM delete
   #   requiredCompanies:
   #   - TSF
   #   - PDV
@@ -251,7 +251,7 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
     inverted: true
 
 - type: entity
@@ -270,16 +270,16 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_scrapyard # Mono
     - map: ["computerLayerKeys"]
       state: telesci_key # Mono
-  # - type: CompanyAccessReader # LuaM delete
+  # - type: CompanyAccessReader # SCM delete
   #   requiredCompanies:
   #   - TSF
   #   - PDV
@@ -287,7 +287,7 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
     inverted: true
 
 - type: entity
@@ -306,16 +306,16 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_medical
     - map: ["computerLayerKeys"]
       state: telesci_key
-  # - type: CompanyAccessReader # LuaM delete
+  # - type: CompanyAccessReader # SCM delete
   #   requiredCompanies:
   #   - TSF
   #   - PDV
@@ -323,7 +323,7 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
     inverted: true
 
 - type: entity
@@ -342,11 +342,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_sr
     - map: ["computerLayerKeys"]

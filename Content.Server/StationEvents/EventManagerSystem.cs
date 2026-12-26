@@ -61,7 +61,7 @@ public sealed partial class EventManagerSystem : EntitySystem
         var availableEvents = AvailableEvents(); // handles the player counts and individual event restrictions.
                                                  // Putting this here only makes any sense in the context of the toolshed commands in BasicStationEventScheduler. Kill me.
 
-        // LuaM-start
+        // SCM-start
         if (!TryBuildLimitedEvents(limitedEventsTable, availableEvents, out var limitedEvents, out var candidates))
         {
             var table = limitedEventsTable is NestedSelector nested ? nested.TableId.ToString() : limitedEventsTable.GetType().Name;
@@ -71,7 +71,7 @@ public sealed partial class EventManagerSystem : EntitySystem
                 Log.Warning($"Event table {table} produced no concrete station events.");
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         var randomLimitedEvent = FindEvent(limitedEvents); // this picks the event, It might be better to use the GetSpawns to do it, but that will be a major rebalancing fuck.
         if (randomLimitedEvent == null)
@@ -96,9 +96,9 @@ public sealed partial class EventManagerSystem : EntitySystem
         EntityTableSelector limitedEventsTable,
         Dictionary<EntityPrototype, StationEventComponent> availableEvents,
         out Dictionary<EntityPrototype, StationEventComponent> limitedEvents
-        ) => TryBuildLimitedEvents(limitedEventsTable, availableEvents, out limitedEvents, out _); // LuaM
+        ) => TryBuildLimitedEvents(limitedEventsTable, availableEvents, out limitedEvents, out _); // SCM
 
-    // LuaM-start
+    // SCM-start
     private bool TryBuildLimitedEvents(
         EntityTableSelector limitedEventsTable,
         Dictionary<EntityPrototype, StationEventComponent> availableEvents,
@@ -106,7 +106,7 @@ public sealed partial class EventManagerSystem : EntitySystem
         out int candidates)
     {
         candidates = 0;
-        // LuaM-end
+        // SCM-end
         limitedEvents = new Dictionary<EntityPrototype, StationEventComponent>();
 
         if (availableEvents.Count == 0)
@@ -117,12 +117,12 @@ public sealed partial class EventManagerSystem : EntitySystem
 
         var selectedEvents = _entityTable.GetSpawns(limitedEventsTable);
 
-        // LuaM: GetSpawns is lazy. Enumerate once so the table is only rolled once.
+        // SCM: GetSpawns is lazy. Enumerate once so the table is only rolled once.
         foreach (var eventid in selectedEvents)
         {
             if (!_prototype.TryIndex(eventid, out var eventproto))
             {
-                Log.Warning($"Unknown station event prototype {eventid}."); // LuaM
+                Log.Warning($"Unknown station event prototype {eventid}."); // SCM
                 continue;
             }
 
@@ -135,14 +135,14 @@ public sealed partial class EventManagerSystem : EntitySystem
             if (!eventproto.TryComp<StationEventComponent>(out var stationEvent, EntityManager.ComponentFactory))
                 continue;
 
-            candidates++; // LuaM
+            candidates++; // SCM
             if (!availableEvents.ContainsKey(eventproto))
                 continue;
 
             limitedEvents.Add(eventproto, stationEvent);
         }
 
-        return limitedEvents.Count != 0; // LuaM
+        return limitedEvents.Count != 0; // SCM
     }
 
     /// <summary>

@@ -6,9 +6,9 @@
               xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
               xmlns:wg="clr-namespace:Content.Client._WG.Planets"
               xmlns:shields="clr-namespace:Content.Client._Crescent.ShipShields.UI"
-              xmlns:hud="clr-namespace:Content.Client._LuaM.UserInterface.Hud">
-                <!-- LuaM: Align="Center" on the root, nothing in this row stretches anymore -->
-                <!-- LuaM: Dead Space 14 menu colors (LuaMConsole* style classes) -->
+              xmlns:hud="clr-namespace:Content.Client._SCM.UserInterface.Hud">
+                <!-- SCM: Align="Center" on the root, nothing in this row stretches anymore -->
+                <!-- SCM: Dead Space 14 menu colors (SCMConsole* style classes) -->
                 <!-- Lua-start: NAV layout from sector-frontier; gunnery and shield on the left, flat settings column on the right -->
                 <controls:BoxContainer Name="WeaponsPanel"
                                        Visible="False"
@@ -17,50 +17,50 @@
                                        MaxWidth="280"
                                        HorizontalExpand="False"
                                        Margin="0 0 6 0">
-                    <controls:PanelContainer StyleClasses="LuaMConsoleSection" VerticalExpand="True" HorizontalExpand="True">
+                    <controls:PanelContainer StyleClasses="SCMConsoleSection" VerticalExpand="True" HorizontalExpand="True">
                         <controls:BoxContainer Orientation="Vertical" Margin="4" SeparationOverride="4">
-                            <!-- LuaM: opens the holographic comms of the console -->
+                            <!-- SCM: opens the holographic comms of the console -->
                             <controls:Button Name="HoloCommsButton" Text="{controls:Loc 'holo-comms-button'}"
-                                             StyleClasses="LuaMConsoleThin" Visible="False"/>
+                                             StyleClasses="SCMConsoleThin" Visible="False"/>
                             <!-- Gunnery status -->
                             <controls:BoxContainer Name="GunneryHeader" Orientation="Vertical" SeparationOverride="4">
-                                <hud:HudCallout Name="GunneryStatus"/> <!-- LuaM: status callout like the lobby warnings -->
+                                <hud:HudCallout Name="GunneryStatus"/> <!-- SCM: status callout like the lobby warnings -->
                                 <controls:Button Name="GunneryRefreshButton" Text="{controls:Loc admin-logs-refresh}"
-                                                 StyleClasses="LuaMConsoleThin"/>
+                                                 StyleClasses="SCMConsoleThin"/>
                             </controls:BoxContainer>
                             <!-- Forge-Change-Start -->
-                            <controls:PanelContainer Name="ShieldPanel" Visible="False" StyleClasses="LuaMConsoleInset" HorizontalExpand="True">
+                            <controls:PanelContainer Name="ShieldPanel" Visible="False" StyleClasses="SCMConsoleInset" HorizontalExpand="True">
                                 <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Margin="6 4 6 6">
-                                    <controls:Label Text="{controls:Loc 'shuttle-console-shield-label'}" StyleClasses="LuaMConsoleCaption"/> <!-- LuaM -->
+                                    <controls:Label Text="{controls:Loc 'shuttle-console-shield-label'}" StyleClasses="SCMConsoleCaption"/> <!-- SCM -->
                                     <shields:ShipShieldBar Name="ShieldBar" HorizontalExpand="True" MinHeight="20"/>
                                 </controls:BoxContainer>
                             </controls:PanelContainer>
                             <!-- Forge-Change-End -->
                             <!-- Gunnery weapons -->
                             <controls:BoxContainer Name="GunneryControls" Orientation="Vertical" VerticalExpand="True" SeparationOverride="4">
-                                <controls:PanelContainer StyleClasses="LuaMConsoleHazard"> <!-- LuaM: hazard tape, full width like the buttons -->
-                                    <controls:Label Text="{controls:Loc 'gunnery-guns'}" HorizontalAlignment="Center" StyleClasses="LuaMConsoleHazardLabel"/>
+                                <controls:PanelContainer StyleClasses="SCMConsoleHazard"> <!-- SCM: hazard tape, full width like the buttons -->
+                                    <controls:Label Text="{controls:Loc 'gunnery-guns'}" HorizontalAlignment="Center" StyleClasses="SCMConsoleHazardLabel"/>
                                 </controls:PanelContainer>
                                 <controls:BoxContainer Orientation="Horizontal" SeparationOverride="4">
                                     <controls:Button Name="GunnerySelectAllButton" Text="{controls:Loc 'gunnery-select-all'}"
-                                                     StyleClasses="LuaMConsoleThin" HorizontalExpand="True" ClipText="True" MinWidth="0"/> <!-- LuaM: ClipText, MinWidth -->
+                                                     StyleClasses="SCMConsoleThin" HorizontalExpand="True" ClipText="True" MinWidth="0"/> <!-- SCM: ClipText, MinWidth -->
                                     <controls:Button Name="GunneryUnselectAllButton" Text="{controls:Loc 'gunnery-unselect-all'}"
-                                                     StyleClasses="LuaMConsoleThin" HorizontalExpand="True" ClipText="True" MinWidth="0"/> <!-- LuaM: ClipText, MinWidth -->
+                                                     StyleClasses="SCMConsoleThin" HorizontalExpand="True" ClipText="True" MinWidth="0"/> <!-- SCM: ClipText, MinWidth -->
                                 </controls:BoxContainer>
-                                <controls:PanelContainer StyleClasses="LuaMConsoleInset" HorizontalExpand="True">
+                                <controls:PanelContainer StyleClasses="SCMConsoleInset" HorizontalExpand="True">
                                     <controls:BoxContainer Orientation="Vertical" Margin="4" SeparationOverride="4">
                                         <controls:Button Name="GunneryBallisticButton" Text="{controls:Loc 'gunnery-select-ballistic'}"
-                                                         StyleClasses="LuaMGunBallisticPick" HorizontalExpand="True"/>
+                                                         StyleClasses="SCMGunBallisticPick" HorizontalExpand="True"/>
                                         <controls:Button Name="GunneryEnergyButton" Text="{controls:Loc 'gunnery-select-energy'}"
-                                                         StyleClasses="LuaMGunEnergyPick" HorizontalExpand="True"/>
+                                                         StyleClasses="SCMGunEnergyPick" HorizontalExpand="True"/>
                                         <controls:Button Name="GunneryMissileButton" Text="{controls:Loc 'gunnery-select-missiles'}"
-                                                         StyleClasses="LuaMGunMissilePick" HorizontalExpand="True"/>
+                                                         StyleClasses="SCMGunMissilePick" HorizontalExpand="True"/>
                                     </controls:BoxContainer>
                                 </controls:PanelContainer>
-                                <controls:PanelContainer StyleClasses="LuaMConsoleInset" VerticalExpand="True">
+                                <controls:PanelContainer StyleClasses="SCMConsoleInset" VerticalExpand="True">
                                     <controls:ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                                         <controls:BoxContainer Name="GunneryWeaponsBox" Orientation="Vertical"
-                                                               HorizontalExpand="True" Margin="2 4 10 4"/> <!-- LuaM: 4 > 2 4 10 4, room for the scrollbar -->
+                                                               HorizontalExpand="True" Margin="2 4 10 4"/> <!-- SCM: 4 > 2 4 10 4, room for the scrollbar -->
                                     </controls:ScrollContainer>
                                 </controls:PanelContainer>
                             </controls:BoxContainer>
@@ -78,9 +78,9 @@
                 </controls:LayoutContainer>
 
                 <!-- Nav controls -->
-                <controls:PanelContainer StyleClasses="LuaMConsoleSection" VerticalExpand="True" HorizontalExpand="False">
-                <controls:ScrollContainer HScrollEnabled="False" VScrollEnabled="True" VerticalExpand="True" MinWidth="300"> <!-- LuaM: scrolls only with the sections unfolded -->
-                <!-- LuaM -->
+                <controls:PanelContainer StyleClasses="SCMConsoleSection" VerticalExpand="True" HorizontalExpand="False">
+                <controls:ScrollContainer HScrollEnabled="False" VScrollEnabled="True" VerticalExpand="True" MinWidth="300"> <!-- SCM: scrolls only with the sections unfolded -->
+                <!-- SCM -->
                 <controls:BoxContainer Name="RightDisplayNav"
                       VerticalAlignment="Stretch"
                       HorizontalAlignment="Right"
@@ -90,22 +90,22 @@
                       Margin="4"
                       SeparationOverride="4"
                       Orientation="Vertical">
-                    <controls:PanelContainer StyleClasses="LuaMConsoleHeader">
+                    <controls:PanelContainer StyleClasses="SCMConsoleHeader">
                         <controls:Label Name="NavDisplayLabel" Text="{controls:Loc 'shuttle-console-display-label'}"
-                               StyleClasses="LuaMConsoleHeaderLabel"
+                               StyleClasses="SCMConsoleHeaderLabel"
                                HorizontalAlignment="Center"/>
                     </controls:PanelContainer>
-                    <controls:PanelContainer StyleClasses="LuaMConsoleInset">
-                    <!-- LuaM: speed readout over the readings -->
+                    <controls:PanelContainer StyleClasses="SCMConsoleInset">
+                    <!-- SCM: speed readout over the readings -->
                     <controls:BoxContainer Orientation="Vertical">
                     <controls:BoxContainer Orientation="Horizontal" Margin="10 6 10 0" SeparationOverride="6">
-                        <controls:Label Name="GridSpeed" Text="0.0" StyleClasses="LuaMConsoleReadout" HorizontalExpand="True"/>
-                        <controls:Label Text="{controls:Loc 'shuttle-console-speed-unit'}" StyleClasses="LuaMConsoleReadoutUnit" VAlign="Bottom" Margin="0 0 0 4"/>
+                        <controls:Label Name="GridSpeed" Text="0.0" StyleClasses="SCMConsoleReadout" HorizontalExpand="True"/>
+                        <controls:Label Text="{controls:Loc 'shuttle-console-speed-unit'}" StyleClasses="SCMConsoleReadoutUnit" VAlign="Bottom" Margin="0 0 0 4"/>
                     </controls:BoxContainer>
-                    <!-- LuaM: coordinates on a row of their own, the caption shortens for long numbers -->
+                    <!-- SCM: coordinates on a row of their own, the caption shortens for long numbers -->
                     <controls:BoxContainer Name="GridPositionRow" Orientation="Horizontal" Margin="6 4 6 0" SeparationOverride="8">
-                        <controls:Label Name="GridPositionCaption" Text="{controls:Loc 'shuttle-console-position'}" StyleClasses="LuaMConsoleKey"/>
-                        <controls:Label Name="GridPosition" StyleClasses="LuaMConsoleValue"
+                        <controls:Label Name="GridPositionCaption" Text="{controls:Loc 'shuttle-console-position'}" StyleClasses="SCMConsoleKey"/>
+                        <controls:Label Name="GridPosition" StyleClasses="SCMConsoleValue"
                                Text="0.0, 0.0"
                                HorizontalExpand="True"
                                Align="Right"/>
@@ -116,47 +116,47 @@
                                    HorizontalExpand="True"
                                    Margin="6 4 6 4"
                                    Name="ReadonlyDisplay">
-                        <controls:Label Text="{controls:Loc 'shuttle-console-designation'}" StyleClasses="LuaMConsoleKey"/>
-                        <controls:Label Name="ShuttleDesignation" StyleClasses="LuaMConsoleValue" ClipText="True"
+                        <controls:Label Text="{controls:Loc 'shuttle-console-designation'}" StyleClasses="SCMConsoleKey"/>
+                        <controls:Label Name="ShuttleDesignation" StyleClasses="SCMConsoleValue" ClipText="True"
                                Text="{controls:Loc 'shuttle-console-designation-unknown'}"
                                HorizontalExpand="True"
                                Align="Right"/>
-                        <controls:Label Text="{controls:Loc 'shuttle-console-orientation'}" StyleClasses="LuaMConsoleKey"/>
-                        <controls:Label Name="GridOrientation" StyleClasses="LuaMConsoleValue" ClipText="True"
+                        <controls:Label Text="{controls:Loc 'shuttle-console-orientation'}" StyleClasses="SCMConsoleKey"/>
+                        <controls:Label Name="GridOrientation" StyleClasses="SCMConsoleValue" ClipText="True"
                                Text="0.0"
                                HorizontalExpand="True"
                                Align="Right"/>
-                        <controls:Label Text="{controls:Loc 'shuttle-console-linear-velocity'}" StyleClasses="LuaMConsoleKey"/>
-                        <controls:Label Name="GridLinearVelocity" StyleClasses="LuaMConsoleValue" ClipText="True"
+                        <controls:Label Text="{controls:Loc 'shuttle-console-linear-velocity'}" StyleClasses="SCMConsoleKey"/>
+                        <controls:Label Name="GridLinearVelocity" StyleClasses="SCMConsoleValue" ClipText="True"
                                Text="0.0, 0.0"
                                HorizontalExpand="True"
                                Align="Right"/>
-                        <controls:Label Text="{controls:Loc 'shuttle-console-angular-velocity'}" StyleClasses="LuaMConsoleKey"/>
-                        <controls:Label Name="GridAngularVelocity" StyleClasses="LuaMConsoleValue" ClipText="True"
+                        <controls:Label Text="{controls:Loc 'shuttle-console-angular-velocity'}" StyleClasses="SCMConsoleKey"/>
+                        <controls:Label Name="GridAngularVelocity" StyleClasses="SCMConsoleValue" ClipText="True"
                                Text="0.0"
                                HorizontalExpand="True"
                                Align="Right"/>
                         <!-- Mono: z-level altimeter -->
-                        <controls:Label Name="GridAltitudeCaption" StyleClasses="LuaMConsoleKey"
+                        <controls:Label Name="GridAltitudeCaption" StyleClasses="SCMConsoleKey"
                                Text="{controls:Loc 'shuttle-console-altitude'}"
                                Visible="False"/>
-                        <controls:Label Name="GridAltitude" StyleClasses="LuaMConsoleValue" ClipText="True"
+                        <controls:Label Name="GridAltitude" StyleClasses="SCMConsoleValue" ClipText="True"
                                Text="-"
                                HorizontalExpand="True"
                                Align="Right"
                                Visible="False"/>
-                        <controls:Label Name="GridVerticalVelocityCaption" StyleClasses="LuaMConsoleKey"
+                        <controls:Label Name="GridVerticalVelocityCaption" StyleClasses="SCMConsoleKey"
                                Text="{controls:Loc 'shuttle-console-vertical-velocity'}"
                                Visible="False"/>
-                        <controls:Label Name="GridVerticalVelocity" StyleClasses="LuaMConsoleValue" ClipText="True"
+                        <controls:Label Name="GridVerticalVelocity" StyleClasses="SCMConsoleValue" ClipText="True"
                                Text="-"
                                HorizontalExpand="True"
                                Align="Right"
                                Visible="False"/>
-                        <controls:Label Name="GridTravelStateCaption" StyleClasses="LuaMConsoleKey"
+                        <controls:Label Name="GridTravelStateCaption" StyleClasses="SCMConsoleKey"
                                Text="{controls:Loc 'shuttle-console-travel-state'}"
                                Visible="False"/>
-                        <controls:Label Name="GridTravelState" StyleClasses="LuaMConsoleValue" ClipText="True"
+                        <controls:Label Name="GridTravelState" StyleClasses="SCMConsoleValue" ClipText="True"
                                Text="-"
                                HorizontalExpand="True"
                                Align="Right"
@@ -164,7 +164,7 @@
                     </controls:GridContainer>
                     </controls:BoxContainer>
                     </controls:PanelContainer>
-                    <!-- LuaM-start: right column variant B: the selected target, one autopilot block, the marker, folding sections -->
+                    <!-- SCM-start: right column variant B: the selected target, one autopilot block, the marker, folding sections -->
                     <ui:ContactTargetBlock Name="NavTargetBlock" Caption="{controls:Loc 'shuttle-console-target-header'}" EmptyText="{controls:Loc 'shuttle-console-target-none'}"/>
                     <ui:ConsoleFold Foldable="False" Title="{controls:Loc 'shuttle-console-autopilot-header'}">
                     <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
@@ -175,14 +175,14 @@
                                          TextAlign="Center"
                                          ToggleMode="True"
                                          HorizontalExpand="True"
-                                         StyleClasses="LuaMConsoleToggle"/>
+                                         StyleClasses="SCMConsoleToggle"/>
                         <controls:Button Name="AutopilotSourceMarker"
                                          Text="{controls:Loc 'shuttle-console-autopilot-source-marker'}"
                                          ToolTip="{controls:Loc 'shuttle-console-autopilot-source-marker-description'}"
                                          TextAlign="Center"
                                          ToggleMode="True"
                                          HorizontalExpand="True"
-                                         StyleClasses="LuaMConsoleToggle"/>
+                                         StyleClasses="SCMConsoleToggle"/>
                         <controls:Button Name="AutopilotSourceObject"
                                          Visible="False"
                                          Text="{controls:Loc 'shuttle-console-autopilot-source-object'}"
@@ -190,63 +190,63 @@
                                          TextAlign="Center"
                                          ToggleMode="True"
                                          HorizontalExpand="True"
-                                         StyleClasses="LuaMConsoleToggle"/>
+                                         StyleClasses="SCMConsoleToggle"/>
                     </controls:BoxContainer>
-                    <!-- LuaM-end -->
+                    <!-- SCM-end -->
                     <!-- Frontier - Inertia dampener controls-->
                     <controls:BoxContainer Name="DampenerModeButtons"
                                   Orientation="Horizontal"
                                   HorizontalAlignment="Stretch"
                                   HorizontalExpand="True"
                                   SeparationOverride="4">
-                        <!-- LuaM: one sliding switch, the three buttons stay hidden for the Frontier code -->
+                        <!-- SCM: one sliding switch, the three buttons stay hidden for the Frontier code -->
                         <ui:ShuttleModeSwitch Name="ModeSwitch"/>
                         <controls:Button Name="DampenerOff" Visible="False"
                                          Text="{controls:Loc 'shuttle-console-inertia-dampener-off'}"
                                          TextAlign="Center"
                                          ToggleMode="True"
                                          HorizontalExpand="True"
-                                         StyleClasses="LuaMConsoleButton LuaMLampYellow"/> <!-- LuaM -->
+                                         StyleClasses="SCMConsoleButton SCMLampYellow"/> <!-- SCM -->
                         <controls:Button Name="DampenerOn" Visible="False"
                                          Text="{controls:Loc 'shuttle-console-inertia-dampener-dampen'}"
                                          TextAlign="Center"
                                          ToggleMode="True"
                                          HorizontalExpand="True"
-                                         StyleClasses="LuaMConsoleButton LuaMLampGreen"/> <!-- LuaM -->
+                                         StyleClasses="SCMConsoleButton SCMLampGreen"/> <!-- SCM -->
                         <controls:Button Name="AnchorOn" Visible="False"
                                          Text="{controls:Loc 'shuttle-console-inertia-dampener-anchor'}"
                                          TextAlign="Center"
                                          ToggleMode="True"
                                          HorizontalExpand="True"
-                                         StyleClasses="LuaMConsoleButton LuaMLampBlue"/> <!-- LuaM -->
+                                         StyleClasses="SCMConsoleButton SCMLampBlue"/> <!-- SCM -->
                     </controls:BoxContainer>
                     <!-- End Frontier - Inertia dampener controls-->
-                    <!-- LuaM-start -->
+                    <!-- SCM-start -->
                     <controls:BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="3">
                         <controls:Button Name="AutopilotStart"
                                          Text="{controls:Loc 'shuttle-console-autopilot-start'}"
                                          TextAlign="Center"
                                          ToggleMode="True"
                                          HorizontalExpand="True"
-                                         StyleClasses="LuaMConsoleButton LuaMLampGreen"/>
+                                         StyleClasses="SCMConsoleButton SCMLampGreen"/>
                         <controls:Button Name="AutopilotStop"
                                          Text="{controls:Loc 'shuttle-console-autopilot-stop'}"
                                          ToolTip="{controls:Loc 'shuttle-console-autopilot-stop-description'}"
                                          TextAlign="Center"
                                          HorizontalExpand="True"
-                                         StyleClasses="LuaMConsoleThin"/>
+                                         StyleClasses="SCMConsoleThin"/>
                     </controls:BoxContainer>
                     </controls:BoxContainer>
                     </ui:ConsoleFold>
-                    <!-- LuaM-end -->
+                    <!-- SCM-end -->
 
                     <!-- Frontier - settable target -->
-                    <ui:ConsoleFold Foldable="False" Title="{controls:Loc 'shuttle-console-target'}"> <!-- LuaM: a kit panel -->
+                    <ui:ConsoleFold Foldable="False" Title="{controls:Loc 'shuttle-console-target'}"> <!-- SCM: a kit panel -->
                     <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="TargetCoordsBox" SeparationOverride="3">
                         <controls:BoxContainer Orientation="Horizontal"
                                                HorizontalExpand="True"
                                                SeparationOverride="3">
-                            <!-- LuaM-start -->
+                            <!-- SCM-start -->
                             <ui:CoordinateMarqueeInput Name="TargetX" HorizontalExpand="True" MinWidth="72"/>
                             <ui:CoordinateMarqueeInput Name="TargetY" HorizontalExpand="True" MinWidth="72"/>
                             <controls:Button Name="TargetSet"
@@ -254,28 +254,28 @@
                                             MinWidth="26"
                                             MaxWidth="26"
                                             ToolTip="{controls:Loc 'shuttle-console-set-target-description'}"
-                                            StyleClasses="LuaMConsoleThin"/>
+                                            StyleClasses="SCMConsoleThin"/>
                             <controls:Button Name="TargetHide"
                                             Text="{controls:Loc 'shuttle-console-hide-target'}"
                                             TextAlign="Center"
                                             ToggleMode="True"
                                             MinWidth="20"
                                             ToolTip="{controls:Loc 'shuttle-console-hide-target-description'}"
-                                            StyleClasses="LuaMConsoleToggle"/>
-                            <!-- LuaM-end -->
+                                            StyleClasses="SCMConsoleToggle"/>
+                            <!-- SCM-end -->
                         </controls:BoxContainer>
-                        <!-- LuaM: the autopilot to the marker moved into the autopilot block -->
+                        <!-- SCM: the autopilot to the marker moved into the autopilot block -->
                         <controls:Button Name="TargetClear"
                                         Text="{controls:Loc 'shuttle-console-clear-target'}"
                                         ToolTip="{controls:Loc 'shuttle-console-clear-target-description'}"
                                         TextAlign="Center"
                                         HorizontalExpand="True"
-                                        StyleClasses="LuaMConsoleThin"/>
+                                        StyleClasses="SCMConsoleThin"/>
                     </controls:BoxContainer>
                     </ui:ConsoleFold>
                     <!-- End Frontier - settable target -->
 
-                    <!-- LuaM-start: folding sections, folded by default -->
+                    <!-- SCM-start: folding sections, folded by default -->
                     <ui:ConsoleFold Name="DisplayFold" FoldKey="nav-display" Title="{controls:Loc 'shuttle-console-fold-display'}">
                         <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="3">
                             <controls:BoxContainer Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="3">
@@ -283,25 +283,25 @@
                                         Text="{controls:Loc 'shuttle-console-iff-toggle-short'}"
                                         TextAlign="Center"
                                         HorizontalExpand="True"
-                                        StyleClasses="LuaMConsoleToggle"
+                                        StyleClasses="SCMConsoleToggle"
                                         ToggleMode="True"/>
                                 <controls:Button Name="IFFDetailedToggle"
                                          Text="{controls:Loc 'shuttle-console-iff-detailed-short'}"
                                          TextAlign="Center"
                                          HorizontalExpand="True"
-                                         StyleClasses="LuaMConsoleToggle"
+                                         StyleClasses="SCMConsoleToggle"
                                          ToggleMode="True"/>
                                 <controls:Button Name="DockToggle"
                                         Text="{controls:Loc 'shuttle-console-dock-toggle-ports'}"
                                         ToolTip="{controls:Loc 'shuttle-console-dock-toggle'}"
                                         TextAlign="Center"
                                         HorizontalExpand="True"
-                                        StyleClasses="LuaMConsoleToggle"
+                                        StyleClasses="SCMConsoleToggle"
                                         ToggleMode="True"/>
                             </controls:BoxContainer>
                             <!-- Frontier - Maximum IFF Distance -->
                             <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="MaximumIFFDistanceBox">
-                                <controls:Label Text="{controls:Loc 'shuttle-console-maximum-iff-distance'}" StyleClasses="LuaMConsoleCaption"/>
+                                <controls:Label Text="{controls:Loc 'shuttle-console-maximum-iff-distance'}" StyleClasses="SCMConsoleCaption"/>
                                 <controls:SliderIntInput Name="MaximumIFFDistanceValue"
                                                          Access="Public"
                                                          MinValue="0"
@@ -315,16 +315,16 @@
                         <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="3">
                             <!-- Frontier - Maximum Shuttle Speed -->
                             <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="MaximumShuttleSpeedBox" SeparationOverride="3">
-                                <controls:Label Text="{controls:Loc 'shuttle-console-maximum-speed'}" StyleClasses="LuaMConsoleCaption"/>
+                                <controls:Label Text="{controls:Loc 'shuttle-console-maximum-speed'}" StyleClasses="SCMConsoleCaption"/>
                                 <controls:LineEdit Name="MaximumShuttleSpeedValue"
                                                    Access="Public"
                                                    HorizontalExpand="True"
-                                                   StyleClasses="LuaMConsoleInput"/>
+                                                   StyleClasses="SCMConsoleInput"/>
                             </controls:BoxContainer>
                             <!-- Frontier - IFF search -->
                             <controls:BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="IffSearchBox" SeparationOverride="3">
-                                <controls:Label Text="{controls:Loc 'shuttle-console-iff-search'}" StyleClasses="LuaMConsoleCaption"/>
-                                <controls:LineEdit Name="IffSearchCriteria" Access="Public" HorizontalExpand="True" StyleClasses="LuaMConsoleInput"/>
+                                <controls:Label Text="{controls:Loc 'shuttle-console-iff-search'}" StyleClasses="SCMConsoleCaption"/>
+                                <controls:LineEdit Name="IffSearchCriteria" Access="Public" HorizontalExpand="True" StyleClasses="SCMConsoleInput"/>
                             </controls:BoxContainer>
                             <!-- WOLFGATE(Planets): enter/leave planet orbit, which needs no FTL drive (xmlns:wg above). -->
                             <wg:WGOrbitButton Name="WgOrbitButton"/>
@@ -340,54 +340,54 @@
                             <controls:Button Name="DeviceButton1"
                                              Text="{controls:Loc 'shuttle-console-device-button-1'}"
                                              TextAlign="Center"
-                                             StyleClasses="LuaMConsoleThin"
+                                             StyleClasses="SCMConsoleThin"
                                              ToolTip="{controls:Loc 'shuttle-console-network-connect-tooltip'}"
                                              HorizontalExpand="True"/>
                             <controls:Button Name="DeviceButton3"
                                              Text="{controls:Loc 'shuttle-console-device-button-3'}"
                                              TextAlign="Center"
-                                             StyleClasses="LuaMConsoleThin"
+                                             StyleClasses="SCMConsoleThin"
                                              ToolTip="{controls:Loc 'shuttle-console-network-connect-tooltip'}"
                                              HorizontalExpand="True"/>
                             <controls:Button Name="DeviceButton5"
                                              Text="{controls:Loc 'shuttle-console-device-button-5'}"
                                              TextAlign="Center"
-                                             StyleClasses="LuaMConsoleThin"
+                                             StyleClasses="SCMConsoleThin"
                                              ToolTip="{controls:Loc 'shuttle-console-network-connect-tooltip'}"
                                              HorizontalExpand="True"/>
                             <controls:Button Name="DeviceButton7"
                                              Text="{controls:Loc 'shuttle-console-device-button-7'}"
                                              TextAlign="Center"
-                                             StyleClasses="LuaMConsoleThin"
+                                             StyleClasses="SCMConsoleThin"
                                              ToolTip="{controls:Loc 'shuttle-console-network-connect-tooltip'}"
                                              HorizontalExpand="True"/>
                             <controls:Button Name="DeviceButton2"
                                              Text="{controls:Loc 'shuttle-console-device-button-2'}"
                                              TextAlign="Center"
-                                             StyleClasses="LuaMConsoleThin"
+                                             StyleClasses="SCMConsoleThin"
                                              ToolTip="{controls:Loc 'shuttle-console-network-connect-tooltip'}"
                                              HorizontalExpand="True"/>
                             <controls:Button Name="DeviceButton4"
                                              Text="{controls:Loc 'shuttle-console-device-button-4'}"
                                              TextAlign="Center"
-                                             StyleClasses="LuaMConsoleThin"
+                                             StyleClasses="SCMConsoleThin"
                                              ToolTip="{controls:Loc 'shuttle-console-network-connect-tooltip'}"
                                              HorizontalExpand="True"/>
                             <controls:Button Name="DeviceButton6"
                                              Text="{controls:Loc 'shuttle-console-device-button-6'}"
                                              TextAlign="Center"
-                                             StyleClasses="LuaMConsoleThin"
+                                             StyleClasses="SCMConsoleThin"
                                              ToolTip="{controls:Loc 'shuttle-console-network-connect-tooltip'}"
                                              HorizontalExpand="True"/>
                             <controls:Button Name="DeviceButton8"
                                              Text="{controls:Loc 'shuttle-console-device-button-8'}"
                                              TextAlign="Center"
-                                             StyleClasses="LuaMConsoleThin"
+                                             StyleClasses="SCMConsoleThin"
                                              ToolTip="{controls:Loc 'shuttle-console-network-connect-tooltip'}"
                                              HorizontalExpand="True"/>
                         </controls:GridContainer>
                     </ui:ConsoleFold>
-                    <!-- LuaM-end -->
+                    <!-- SCM-end -->
                 </controls:BoxContainer>
                 </controls:ScrollContainer>
                 </controls:PanelContainer>

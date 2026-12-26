@@ -14,7 +14,7 @@
       tags:
         - Cartridge762x39mmFMJ
     proto: Cartridge762x39mmFMJ
-    capacity: 35 # LuaM 30 > 35
+    capacity: 35 # SCM 30 > 35
   - type: Item
     size: Small
   - type: ContainerContainer
@@ -39,7 +39,7 @@
   name: "L6 SAW magazine box (7.62x39mm FMJ)"
   parent: BaseMagazine762x39mm
   components:
-  - type: AmmoBox # LuaM: ammo boxes can not be stashed in a safety deposit box
+  - type: AmmoBox # SCM: ammo boxes can not be stashed in a safety deposit box
   - type: Tag
     tags:
       - Magazine762x39mmBox
@@ -49,16 +49,16 @@
   - type: Item
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/7.62x39mm/7.62x39mm_box.rsi
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: belt
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
   - type: MagazineVisuals
     magState: mag
     steps: 8
@@ -73,16 +73,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmFMJ
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: curve
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmEmpty
@@ -107,16 +107,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmPractice
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: curve
       color: "#61edcf"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmUranium
@@ -126,16 +126,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmUranium
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: curve
       color: "#8df34a"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmIncendiary
@@ -145,16 +145,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmIncendiary
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: curve
       color: "#ff5348"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmMaxim
@@ -169,23 +169,23 @@
     capacity: 96
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/7.62x39mm/maxim.rsi
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: maxim
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmPkBox
   name: "PK munitions box (7.62x39mm FMJ)"
   parent: BaseMagazine762x39mm
   components:
-  - type: AmmoBox # LuaM: ammo boxes can not be stashed in a safety deposit box
+  - type: AmmoBox # SCM: ammo boxes can not be stashed in a safety deposit box
   - type: Tag
     tags:
       - Magazine762x39mmBox
@@ -194,16 +194,16 @@
     capacity: 80
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/7.62x39mm/pk_box.rsi
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: pk
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
   - type: MagazineVisuals
     magState: mag
     steps: 8
@@ -219,16 +219,16 @@
     proto: Cartridge762x39mmRubber
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/7.62x39mm/7.62x39mm_mag.rsi
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: curve
       color: "#719bff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmLowCapacityEmpty
@@ -265,16 +265,16 @@
     size: Tiny
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/7.62x39mm/7.62x39mm_cap_mag.rsi
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: short
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmLowCapacityPractice
@@ -284,16 +284,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmPractice
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: short
       color: "#61edcf"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmLowCapacityRubber
@@ -303,16 +303,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmRubber
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: short
       color: "#719bff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmLowCapacityUranium
@@ -322,16 +322,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmUranium
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: short
       color: "#8df34a"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmLowCapacityIncendiary
@@ -341,16 +341,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmIncendiary
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: short
       color: "#ff5348"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmSubsonic
@@ -369,16 +369,16 @@
         - Cartridge762x39mmSubsonic
     capacity: 35
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: curve
       color: "#99abbf"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: MagazineDP29
@@ -393,16 +393,16 @@
     capacity: 48
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/7.62x39mm/dp29.rsi
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: pan
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
   - type: MagazineVisuals
     magState: mag
     steps: 8
@@ -422,16 +422,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmHP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: curve
       color: "#ffb43e"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine762x39mmRIP
@@ -441,16 +441,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmRIP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: curve
       color: "#ff6699"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 #armor-piercing:
 
@@ -462,13 +462,13 @@
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmPlasteelAP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: curve
       color: "#f3f6ff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end

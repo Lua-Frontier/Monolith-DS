@@ -5,7 +5,7 @@ namespace Content.Server.Speech.EntitySystems;
 
 public sealed partial class BleatingAccentSystem : EntitySystem
 {
-    private static readonly Regex BleatRegex = new("([бвгдклмнпрт])([еэ])", RegexOptions.IgnoreCase); // LuaM: ([mbdlpwhrkcnytfo])([aiu]) > cyrillic
+    private static readonly Regex BleatRegex = new("([бвгдклмнпрт])([еэ])", RegexOptions.IgnoreCase); // SCM: ([mbdlpwhrkcnytfo])([aiu]) > cyrillic
 
     public override void Initialize()
     {

@@ -5,7 +5,7 @@
   id: Magazine635x40mmCaseless
   result: Magazine635x40mmCaseless
 
-#LuaM Add:
+#SCM Add:
 - type: latheRecipe
   parent: BaseAmmoFMJIntermediateMagazineRecipe
   id: BaseMagazine635x40mmCaseless
@@ -75,7 +75,7 @@
     Steel: 500
     Plasteel: 500
   result: Magazine635x40mmCaselessAP
-#Luam end
+#SCM end
 
 #Ammo boxes
 

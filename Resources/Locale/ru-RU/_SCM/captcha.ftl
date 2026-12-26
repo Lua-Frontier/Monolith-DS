@@ -1,0 +1,9 @@
+﻿scm-captcha-title = Проверка на бота
+scm-captcha-prompt = Чтобы войти, введите шесть цифр с картинки.
+scm-captcha-placeholder = Цифры с картинки
+scm-captcha-submit = Ответить
+scm-captcha-refresh = Другая картинка ({ $count })
+scm-captcha-tries = Осталось попыток: { $count }
+scm-captcha-time = Осталось времени: { $seconds } с
+scm-captcha-limit = Попытки закончились. Повторите вход через 3 минуты.
+scm-captcha-busy = Слишком много проверок. Попробуйте позже.

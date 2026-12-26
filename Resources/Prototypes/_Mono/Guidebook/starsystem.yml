@@ -1,50 +1,50 @@
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: MonoStarSystem
   name: guide-entry-stars
-  text: "/ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/MonoStarSystem.xml > /ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml
-  priority: 30 # LuaM: 10 > 30 (section order)
-# LuaM-end
+  text: "/ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/MonoStarSystem.xml > /ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml
+  priority: 30 # SCM: 10 > 30 (section order)
+# SCM-end
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: Kyphrus
   name: guide-entry-kyphrus
-  text: "/ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/Kyphrus.xml > /ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml
+  text: "/ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/Kyphrus.xml > /ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml
   priority: 100
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: Asclepiu
   name: guide-entry-asclepiu
-  text: "/ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/Asclepiu.xml > /ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml
-# LuaM-end
+  text: "/ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/Asclepiu.xml > /ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml
+# SCM-end
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: Thrascias
   name: guide-entry-thrascias
-  text: "/ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/Thrascias.xml > /ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml
-# LuaM-end
+  text: "/ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/Thrascias.xml > /ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml
+# SCM-end
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: Fervidus
   name: guide-entry-fervidus
-  text: "/ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/Fervidus.xml > /ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml
-# LuaM-end
+  text: "/ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/Fervidus.xml > /ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml
+# SCM-end
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: Merak
   name: guide-entry-merak
-  text: "/ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/Merak.xml > /ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml
-# LuaM-end
+  text: "/ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/Merak.xml > /ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml
+# SCM-end
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: Aerumna
   name: guide-entry-aerumna
-  text: "/ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Setting/Aerumna.xml > /ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml
-# LuaM-end
+  text: "/ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml" # SCM: /ServerInfo/_SCM/Guidebook/Setting/Aerumna.xml > /ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml
+# SCM-end

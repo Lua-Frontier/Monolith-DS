@@ -1,13 +1,13 @@
 using System.Text;
 using Content.Server.Speech.Components;
-using Content.Shared.Speech; // LuaM
+using Content.Shared.Speech; // SCM
 using Robust.Shared.Random;
 
 namespace Content.Server.Speech.EntitySystems;
 
 public sealed partial class MonkeyAccentSystem : EntitySystem
 {
-    [Dependency] private IRobustRandom _random = default!; // LuaM: private > private readonly
+    [Dependency] private IRobustRandom _random = default!; // SCM: private > private readonly
 
     public override void Initialize()
     {
@@ -29,23 +29,23 @@ public sealed partial class MonkeyAccentSystem : EntitySystem
                 {
                     foreach (var _ in word)
                     {
-						accentedMessage.Append('У'); // LuaM: O > У
+						accentedMessage.Append('У'); // SCM: O > У
                     }
 
                     if (_random.NextDouble() >= 0.3)
-						accentedMessage.Append('К'); // LuaM: K > К
+						accentedMessage.Append('К'); // SCM: K > К
                 }
                 else
-                    accentedMessage.Append('У'); // LuaM: O > У
+                    accentedMessage.Append('У'); // SCM: O > У
             }
             else
             {
                 foreach (var _ in word)
                 {
                     if (_random.NextDouble() >= 0.8)
-						accentedMessage.Append('Г'); // LuaM: H > Г
+						accentedMessage.Append('Г'); // SCM: H > Г
                     else
-						accentedMessage.Append('А'); // LuaM: A > А
+						accentedMessage.Append('А'); // SCM: A > А
                 }
 
             }

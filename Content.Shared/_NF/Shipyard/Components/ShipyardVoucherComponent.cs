@@ -3,7 +3,7 @@ using Content.Shared._NF.Shipyard;
 using Content.Shared._NF.Shipyard.Prototypes;
 using Robust.Shared.Prototypes;
 
-namespace Content.Shared._NF.Shipyard.Components; // LuaM: Content.Server > Content.Shared
+namespace Content.Shared._NF.Shipyard.Components; // SCM: Content.Server > Content.Shared
 
 [RegisterComponent, AutoGenerateComponentPause]
 public sealed partial class ShipyardVoucherComponent : Component
@@ -67,7 +67,7 @@ public sealed partial class ShipyardVoucherComponent : Component
     [DataField]
     public bool CanBeUnassigned = true;
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     ///     Voucher tier of the vessels it buys. The shipyard shows it as a [T2]-style badge next to those vessels.
     /// </summary>
@@ -80,5 +80,5 @@ public sealed partial class ShipyardVoucherComponent : Component
     /// </summary>
     [DataField]
     public string? TierName;
-    // LuaM-end
+    // SCM-end
 }

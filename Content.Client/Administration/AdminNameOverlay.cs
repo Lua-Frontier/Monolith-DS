@@ -18,7 +18,7 @@ namespace Content.Client.Administration;
 
 internal sealed class AdminNameOverlay : Overlay
 {
-    private readonly Robust.Client.Player.IPlayerManager _viewer = IoCManager.Resolve<Robust.Client.Player.IPlayerManager>(); // LuaM
+    private readonly Robust.Client.Player.IPlayerManager _viewer = IoCManager.Resolve<Robust.Client.Player.IPlayerManager>(); // SCM
     private readonly AdminSystem _system;
     private readonly IEntityManager _entityManager;
     private readonly IEyeManager _eyeManager;
@@ -104,7 +104,7 @@ internal sealed class AdminNameOverlay : Overlay
         foreach (var info in _system.PlayerList)
         {
             var entity = _entityManager.GetEntity(info.NetEntity);
-            if (entity is { } uid && Content.Shared.IdentityManagement.Identity.HiddenByFrenzy(uid, _entityManager, _viewer.LocalEntity)) // LuaM
+            if (entity is { } uid && Content.Shared.IdentityManagement.Identity.HiddenByFrenzy(uid, _entityManager, _viewer.LocalEntity)) // SCM
                 continue;
 
             // If entity does not exist or is on a different map, skip

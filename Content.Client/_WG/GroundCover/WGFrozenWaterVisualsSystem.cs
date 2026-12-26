@@ -81,7 +81,7 @@ public sealed partial class WGFrozenWaterVisualsSystem : EntitySystem
         var rsi = ent.Comp1.Frozen ? ice : sprite.BaseRSI;
         for (var i = 0; _sprite.TryGetLayer((ent, sprite), i, out var layer, false); i++)
         {
-            // LuaM-start: only the water's own layers swap art; tile-smoothing corners and states the ice lacks stay
+            // SCM-start: only the water's own layers swap art; tile-smoothing corners and states the ice lacks stay
             if (layer.ActualRsi == rsi || layer.ActualRsi != (ent.Comp1.Frozen ? sprite.BaseRSI : ice))
                 continue;
 
@@ -89,7 +89,7 @@ public sealed partial class WGFrozenWaterVisualsSystem : EntitySystem
                 continue;
 
             _sprite.LayerSetRsi((ent, sprite), i, rsi, layer.State);
-            // LuaM-end
+            // SCM-end
         }
 
         _sprite.SetVisible((ent, sprite), !ent.Comp1.Frozen || !SnowCovered(ent));

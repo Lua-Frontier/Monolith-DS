@@ -27,17 +27,17 @@
   parent: BaseCartridge357_magnum
   components:
   - type: CartridgeAmmo
-    proto: Bullet357_magnumFMJPenetrating # LuaM: Magnum45 hitscan > a projectile that passes through people and walls
-  # LuaM-start
+    proto: Bullet357_magnumFMJPenetrating # SCM: Magnum45 hitscan > a projectile that passes through people and walls
+  # SCM-start
   - type: Sprite
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: pistol
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#54ddff"
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   id: Cartridge357_magnumPractice
@@ -50,12 +50,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: pistol
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#61edcf"
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   id: Cartridge357_magnumIncendiary
@@ -68,21 +68,21 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: pistol
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#ff5348"
-      # LuaM-end
+      # SCM-end
 
-# LuaM-start: .357 extreme armor-piercing removed
+# SCM-start: .357 extreme armor-piercing removed
 #- type: entity
 #  id: Cartridge357_magnumAP
 #  name: cartridge (.357 magnum armor-piercing)
 #  parent: BaseCartridge357_magnum
 #  components:
 #  - type: CartridgeAmmo
-#    proto: Bullet357_magnumAPPenetrating # LuaM: passes through people and walls
+#    proto: Bullet357_magnumAPPenetrating # SCM: passes through people and walls
 #  - type: Sprite
 #    layers:
 #      - state: base
@@ -90,7 +90,7 @@
 #      - state: tip
 #        map: [ "enum.AmmoVisualLayers.Tip" ]
 #        color: "#0a0a0a"
-# LuaM-end
+# SCM-end
 
 - type: entity
   id: Cartridge357_magnumUranium
@@ -103,12 +103,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: pistol
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#8df34a"
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   id: Cartridge357_magnumRubber
@@ -121,12 +121,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: pistol
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#719bff"
-      # LuaM-end
+      # SCM-end
 
 # Mono AP syst
 #anti-flesh:
@@ -141,14 +141,14 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: pistol
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#ffb43e"
-      # LuaM-end
+      # SCM-end
 
-# LuaM-start: .357 RIP removed
+# SCM-start: .357 RIP removed
 #- type: entity
 #  id: Cartridge357_magnumRIP
 #  name: cartridge (.357 magnum RIP)
@@ -163,7 +163,7 @@
 #      - state: tip
 #        map: [ "enum.AmmoVisualLayers.Tip" ]
 #        color: "#C04000"
-# LuaM-end
+# SCM-end
 
 #armor-piercing:
 
@@ -173,14 +173,14 @@
   parent: BaseCartridge357_magnum
   components:
   - type: CartridgeAmmo
-    proto: Bullet357_magnumPlasteelAPPenetrating # LuaM: passes through people and walls
+    proto: Bullet357_magnumPlasteelAPPenetrating # SCM: passes through people and walls
   - type: Sprite
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: pistol
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#f3f6ff"
-      # LuaM-end
+      # SCM-end

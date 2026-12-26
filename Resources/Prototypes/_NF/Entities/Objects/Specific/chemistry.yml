@@ -44,10 +44,10 @@
     sprite: _NF/Objects/Specific/Chemistry/vial_bluespace.rsi
     layers:
       - state: vialbluespace
-      # LuaM-start
+      # SCM-start
       - state: vial-unlit
         shader: unshaded
-      # LuaM-end
+      # SCM-end
       - state: vialbluespace-1
         map: ["enum.SolutionContainerLayers.Fill"]
         visible: false

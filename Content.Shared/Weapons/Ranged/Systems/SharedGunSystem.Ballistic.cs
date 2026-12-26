@@ -32,10 +32,10 @@ public abstract partial class SharedGunSystem
         SubscribeLocalEvent<BallisticAmmoProviderComponent, AfterInteractEvent>(OnBallisticAfterInteract);
         SubscribeLocalEvent<BallisticAmmoProviderComponent, AmmoFillDoAfterEvent>(OnBallisticAmmoFillDoAfter);
         SubscribeLocalEvent<BallisticAmmoProviderComponent, UseInHandEvent>(OnBallisticUse);
-        SubscribeLocalEvent<BallisticAmmoProviderComponent, EntRemovedFromContainerMessage>(OnBallisticEntRemoved); // LuaM
+        SubscribeLocalEvent<BallisticAmmoProviderComponent, EntRemovedFromContainerMessage>(OnBallisticEntRemoved); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     private void OnBallisticEntRemoved(EntityUid uid, BallisticAmmoProviderComponent component, EntRemovedFromContainerMessage args)
     {
         if (Timing.ApplyingState || args.Container.ID != "ballistic-ammo")
@@ -47,7 +47,7 @@ public abstract partial class SharedGunSystem
             DirtyField(uid, component, nameof(BallisticAmmoProviderComponent.Entities));
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnBallisticUse(EntityUid uid, BallisticAmmoProviderComponent component, UseInHandEvent args)
     {

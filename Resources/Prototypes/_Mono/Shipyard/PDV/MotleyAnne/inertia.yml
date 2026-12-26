@@ -7,18 +7,18 @@
 
 - type: vessel
   id: Inertia
-  parent: BaseVesselVanguard # LuaM: BaseVessel > BaseVesselVanguard, label hidden like on the Motley Anne
+  parent: BaseVesselVanguard # SCM: BaseVessel > BaseVesselVanguard, label hidden like on the Motley Anne
   name: IED Interceptor Drone 'Inertia'
   description: A fighter equipped with high mobility and two RAC-30 Draupnirs for shooting down artillery fire.
-  locName: vessel-inertia-name # LuaM
-  locDescription: vessel-inertia-desc # LuaM
+  locName: vessel-inertia-name # SCM
+  locDescription: vessel-inertia-desc # SCM
   limit: 6
-  price: 16100 # LuaM: 28897 > 16100, appraised at ~13967
+  price: 16100 # SCM: 28897 > 16100, appraised at ~13967
   purchasable: false #voucher only
   category: Small
   group: Custom
   mapchecker_group_override: BlackMarket
-  shuttlePath: /SharedMaps/_LuaM/Shuttles/Carrier/Inertia2.yml #LuaM /SharedMaps/_Mono/Shuttles/PDV/MotleyAnne/inertia.yml > /SharedMaps/_LuaM/Shuttles/Carrier/Inertia2.yml
+  shuttlePath: /SharedMaps/_SCM/Shuttles/Carrier/Inertia2.yml #SCM /SharedMaps/_Mono/Shuttles/PDV/MotleyAnne/inertia.yml > /SharedMaps/_SCM/Shuttles/Carrier/Inertia2.yml
   guidebookPage: Null
   class:
   - Fighter
@@ -29,7 +29,7 @@
 - type: gameMap
   id: Inertia
   mapName: 'Inertia'
-  mapPath: /SharedMaps/_LuaM/Shuttles/Carrier/Inertia2.yml #LuaM /SharedMaps/_Mono/Shuttles/PDV/MotleyAnne/inertia.yml > /SharedMaps/_LuaM/Shuttles/Carrier/Inertia2.yml
+  mapPath: /SharedMaps/_SCM/Shuttles/Carrier/Inertia2.yml #SCM /SharedMaps/_Mono/Shuttles/PDV/MotleyAnne/inertia.yml > /SharedMaps/_SCM/Shuttles/Carrier/Inertia2.yml
   minPlayers: 0
   stations:
     Inertia:

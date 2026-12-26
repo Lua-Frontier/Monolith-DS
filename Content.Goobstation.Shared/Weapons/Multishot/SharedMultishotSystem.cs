@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared.Silicons.Borgs.Components; // LuaM
+using Content.Shared.Silicons.Borgs.Components; // SCM
 using System.Linq;
 using Content.Goobstation.Common.Weapons.Multishot;
 using Content.Goobstation.Shared.Weapons.MissChance;
-using Content.Shared._LuaM.Cowboy; // LuaM
+using Content.Shared._SCM.Cowboy; // SCM
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
@@ -32,9 +32,9 @@ public sealed partial class SharedMultishotSystem : EntitySystem
     [Dependency] private SharedHandsSystem _handsSystem = default!;
     [Dependency] private MissChanceSystem _miss = default!;
     [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private StaminaSystem _stamina = default!; // LuaM - SharedStaminaSystem not ported
+    [Dependency] private StaminaSystem _stamina = default!; // SCM - SharedStaminaSystem not ported
     [Dependency] private DamageableSystem _damageableSystem = default!;
-    [Dependency] private CowboySystem _cowboy = default!; // LuaM
+    [Dependency] private CowboySystem _cowboy = default!; // SCM
 
     public override void Initialize()
     {
@@ -71,13 +71,13 @@ public sealed partial class SharedMultishotSystem : EntitySystem
             if (gunComp.Target == null || !gunComp.BurstActivated || !gunComp.LockOnTargetBurst)
                 gunComp.Target = target;
 
-            _gunSystem.AttemptShoot(user.Value, gunEnt, gunComp, shootCoords); // LuaM fix goob code port: _gunSystem.AttemptShoot(user.Value, (gunEnt, gunComp), shootCoords); -> _gunSystem.AttemptShoot(user.Value, gunEnt, gunComp, shootCoords);
+            _gunSystem.AttemptShoot(user.Value, gunEnt, gunComp, shootCoords); // SCM fix goob code port: _gunSystem.AttemptShoot(user.Value, (gunEnt, gunComp), shootCoords); -> _gunSystem.AttemptShoot(user.Value, gunEnt, gunComp, shootCoords);
         }
     }
 
     private void OnGunShot(EntityUid uid, MultishotComponent comp, ref GunShotEvent args)
     {
-        if (!comp.MultishotAffected || _cowboy.IgnoresMultishotDebuffs(uid)) // LuaM: cowboy trait, no penalties for pistols
+        if (!comp.MultishotAffected || _cowboy.IgnoresMultishotDebuffs(uid)) // SCM: cowboy trait, no penalties for pistols
             return;
 
         DamageHands(uid, comp, args.User);
@@ -86,7 +86,7 @@ public sealed partial class SharedMultishotSystem : EntitySystem
 
     private void OnAmmoShot(EntityUid uid, MultishotComponent comp, ref AmmoShotEvent args)
     {
-        if (!comp.MultishotAffected || _cowboy.IgnoresMultishotDebuffs(uid)) // LuaM: cowboy trait, no penalties for pistols
+        if (!comp.MultishotAffected || _cowboy.IgnoresMultishotDebuffs(uid)) // SCM: cowboy trait, no penalties for pistols
             return;
 
         args.FiredProjectiles.ForEach(ent => _miss.ApplyMissChance(ent, comp.MissChance));
@@ -97,7 +97,7 @@ public sealed partial class SharedMultishotSystem : EntitySystem
         if (component.StaminaDamage == 0)
             return;
 
-        _stamina.TakeStaminaDamage(target, component.StaminaDamage, source: target, with: weapon, visual: false); // LuaM - SharedStaminaSystem not ported: _staminaSystem -> _stamina
+        _stamina.TakeStaminaDamage(target, component.StaminaDamage, source: target, with: weapon, visual: false); // SCM - SharedStaminaSystem not ported: _staminaSystem -> _stamina
     }
 
     private void DamageHands(EntityUid weapon, MultishotComponent component, EntityUid target)
@@ -124,7 +124,7 @@ public sealed partial class SharedMultishotSystem : EntitySystem
 
     private void OnRefreshModifiers(EntityUid uid, MultishotComponent comp, ref GunRefreshModifiersEvent args)
     {
-        if (!comp.MultishotAffected || _cowboy.IgnoresMultishotDebuffs(uid)) // LuaM: cowboy trait, no penalties for pistols
+        if (!comp.MultishotAffected || _cowboy.IgnoresMultishotDebuffs(uid)) // SCM: cowboy trait, no penalties for pistols
             return;
 
         args.MaxAngle = args.MaxAngle * comp.SpreadMultiplier + Angle.FromDegrees(comp.SpreadAddition);
@@ -167,7 +167,7 @@ public sealed partial class SharedMultishotSystem : EntitySystem
 
     private void OnExamined(Entity<MultishotComponent> ent, ref ExaminedEvent args)
     {
-        // LuaM: a cowboy has no penalties with pistols and can't fire forbidden guns, the cowboy trait tells it instead
+        // SCM: a cowboy has no penalties with pistols and can't fire forbidden guns, the cowboy trait tells it instead
         if (_cowboy.HidesMultishotExamine(args.Examiner, ent))
             return;
 
@@ -184,12 +184,12 @@ public sealed partial class SharedMultishotSystem : EntitySystem
     {
         var itemList = new List<(EntityUid, GunComponent, MultishotComponent)>();
 
-        // LuaM-start
+        // SCM-start
         if (HasComp<BorgChassisComponent>(entity))
             return itemList;
 
         var handsItems = _handsSystem.EnumerateHeld(entity);
-        // LuaM-end
+        // SCM-end
         if (!handsItems.Any())
             return itemList;
 

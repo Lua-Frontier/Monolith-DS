@@ -5,12 +5,12 @@
   description: A modified, heavy Anaconda for the purpose of assassinating high value targets. This rare prototype is capable of printing armor penetrating bullets. A laser and holographic sight alongside a matte black chassis with a custom-built integrated silencer make for an exceedingly deadly stealth weapon.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/Pistols/hawk4_pdv.rsi # LuaM: hawk4.rsi > hawk4_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Pistols/hawk4_pdv.rsi # SCM: hawk4.rsi > hawk4_pdv.rsi, the CV-32 colours
     layers:
     - state: icon
       map: ["enum.GunVisualLayers.Base"]
   - type: Clothing
-    sprite: _LuaM/Objects/Weapons/Guns/Pistols/hawk4_pdv.rsi # LuaM: hawk4.rsi > hawk4_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Pistols/hawk4_pdv.rsi # SCM: hawk4.rsi > hawk4_pdv.rsi, the CV-32 colours
     quickEquip: false
     slots:
     - suitStorage
@@ -50,9 +50,9 @@
   - type: Projectile
     damage:
       types:
-        Piercing: 40 # LuaM
-        Structural: 25 # LuaM
-    armorPenetration: 0.2 # LuaM
+        Piercing: 40 # SCM
+        Structural: 25 # SCM
+    armorPenetration: 0.2 # SCM
 
 - type: entity
   parent: WeaponPistolAnaconda
@@ -61,7 +61,7 @@
   description: A heavy revolver, chambered in a replicating .500 magnum round. The Dragoon is a custom made revolver for the Grand Vizier of the PDV, meant to be a commanding presence in the hands of an experienced marshall.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/Pistols/vizier-revolver_pdv.rsi # LuaM: vizier-revolver.rsi > vizier-revolver_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Pistols/vizier-revolver_pdv.rsi # SCM: vizier-revolver.rsi > vizier-revolver_pdv.rsi, the CV-32 colours
     layers:
     - state: icon
       map: ["enum.GunVisualLayers.Base"]
@@ -112,10 +112,10 @@
     damage:
       types:
         Piercing: 50
-        Structural: 30 # LuaM
+        Structural: 30 # SCM
     armorPenetration: 0.20
-    # LuaM-start: passes through people and walls up to reinforced ones, like the .357
+    # SCM-start: passes through people and walls up to reinforced ones, like the .357
     penetrationThreshold: 105
     penetrateMobs: true
     penetrateMaxThickness: 5
-    # LuaM-end
+    # SCM-end

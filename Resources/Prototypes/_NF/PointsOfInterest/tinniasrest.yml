@@ -11,11 +11,11 @@
 - type: pointOfInterest
   id: Tinnia
   parent: [BasePOI, BaseRepairablePOI]
-  name: "Ресторан Тиннии" # LuaM: "Tinnia's Rest" > "Ресторан Тиннии"
+  name: "Ресторан Тиннии" # SCM: "Tinnia's Rest" > "Ресторан Тиннии"
   minimumDistance: 3400
   maximumDistance: 5800
   spawnGroup: RestStop
-  gridPath: /Maps/_LuaM/POI/TiniaLuaM.yml #LuaM: /Maps/_NF/POI/tinnia.yml > /Maps/_LuaM/POI/TiniaLuaM.yml
+  gridPath: /Maps/_SCM/POI/TiniaSCM.yml #SCM: /Maps/_NF/POI/tinnia.yml > /Maps/_SCM/POI/TiniaSCM.yml
   addComponents:
   - type: StationTransit
   - type: SolarPoweredGrid
@@ -25,11 +25,11 @@
 - type: gameMap
   id: Tinnia
   mapName: "Tinnia's Rest"
-  mapPath: /Maps/_LuaM/POI/TiniaLuaM.yml #LuaM: /Maps/_NF/POI/tinnia.yml > /Maps/_LuaM/POI/TiniaLuaM.yml
+  mapPath: /Maps/_SCM/POI/TiniaSCM.yml #SCM: /Maps/_NF/POI/tinnia.yml > /Maps/_SCM/POI/TiniaSCM.yml
   minPlayers: 0
   stations:
     Tinnia:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Уютный ресторан для путников, где можно перевести дух между перелётами."
       stationProto: DeadDropFrontierOutpost

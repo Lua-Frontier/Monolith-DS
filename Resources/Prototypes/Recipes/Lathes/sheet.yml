@@ -154,7 +154,7 @@
   name: materials-plasteel
   icon:
     sprite: Objects/Materials/Sheets/metal.rsi
-    state: plasteel # LuaM
+    state: plasteel # SCM
   materialResult:
     Plasteel: 100
   completetime: 0.06 # Frontier: 0<0.06 (~2/30)

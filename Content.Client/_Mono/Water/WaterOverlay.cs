@@ -1,5 +1,5 @@
-// LuaM-start: ocean rendering adapted from Wolfgate #1207 (810f086f60), Happyowl93 and pepe.
-using Content.Client._LuaM.Liquids;
+// SCM-start: ocean rendering adapted from Wolfgate #1207 (810f086f60), Happyowl93 and pepe.
+using Content.Client._SCM.Liquids;
 using Content.Client._WG.GroundCover;
 using Content.Client.Graphics;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
@@ -9,7 +9,7 @@ using Content.Shared.Inventory;
 using Robust.Client.GameObjects;
 using Robust.Client.ResourceManagement;
 using Robust.Shared.Utility;
-// LuaM-end
+// SCM-end
 using System.Numerics;
 using System.Runtime.InteropServices;
 using Content.Shared.Maps;
@@ -28,17 +28,17 @@ public sealed partial class WaterOverlay : GridOverlay
     [Dependency] private IEntityManager _entManager = default!;
     [Dependency] private IPrototypeManager _proto = default!;
 
-    // LuaM-start
+    // SCM-start
     private readonly WGLiquidSystem _wgWater;
     private readonly TurfSystem _wgTiles;
     private readonly ShaderInstance _oceanShader;
-    private static readonly ProtoId<ShaderPrototype> OceanShader = "LuaMOceanWater";
+    private static readonly ProtoId<ShaderPrototype> OceanShader = "SCMOceanWater";
     private float _wgDepth;
     private readonly Vector4[] _wgSamples = new Vector4[9];
     private Vector2i _wgCentre;
     private readonly Dictionary<Vector2i, (bool Known, WGLiquidColumn Water)> _wgNeighbours = new();
     private bool _ocean;
-    // LuaM-end
+    // SCM-end
     private readonly SharedMapSystem _mapSystem;
     private readonly SharedTransformSystem _xformSystem;
     private readonly EntityLookupSystem _lookup;
@@ -70,11 +70,11 @@ public sealed partial class WaterOverlay : GridOverlay
 
         _shader = _proto.Index(WaterShader).InstanceUnique();
         _white = Texture.White;
-        // LuaM-start
+        // SCM-start
         _wgWater = _entManager.System<WGLiquidSystem>();
         _wgTiles = _entManager.System<TurfSystem>();
         _oceanShader = _proto.Index(OceanShader).InstanceUnique();
-        // LuaM-end
+        // SCM-end
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -89,7 +89,7 @@ public sealed partial class WaterOverlay : GridOverlay
         var handle = args.WorldHandle;
         var tileSize = grid.Comp.TileSize;
 
-        // LuaM-start: retain the original pass for FloorWater on ordinary maps and mixed grids.
+        // SCM-start: retain the original pass for FloorWater on ordinary maps and mixed grids.
         var drew = false;
         var drewOcean = false;
         _vertices.Clear();
@@ -164,16 +164,16 @@ public sealed partial class WaterOverlay : GridOverlay
         _wgSamples[4] = new Vector4(column.Tint.R, column.Tint.G, column.Tint.B, _wgDepth);
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     private void AddTile(Entity<MapGridComponent> grid, TileRef tileRef, Box2 local, ushort tileSize)
     {
         var offset = (ushort) _vertices.Count;
-        // LuaM-start: the high bit selects natural surf instead of a raised rim.
+        // SCM-start: the high bit selects natural surf instead of a raised rim.
         var mask = _ocean && _wgDepth < 0f ? 0f : SideMask(grid, tileRef.GridIndices);
         if (_ocean && (_wgDepth == 0f || _wgDepth > 0f && _wgTiles.GetContentTileDefinition(tileRef).WGSeabedTile != null))
             mask += 256f;
-        // LuaM-end
+        // SCM-end
 
         _vertices.Add(Vertex(local.BottomLeft, tileSize, mask));
         _vertices.Add(Vertex(local.BottomRight, tileSize, mask));
@@ -227,7 +227,7 @@ public sealed partial class WaterOverlay : GridOverlay
     /// </summary>
     private bool IsCoast(Entity<MapGridComponent> grid, Vector2i indices)
     {
-        // LuaM-start
+        // SCM-start
         if (!_ocean)
             return _mapSystem.TryGetTile(grid.Comp, indices, out var ordinary) && ordinary.TypeId != _waterTileId!.Value;
 
@@ -283,7 +283,7 @@ public sealed partial class WaterOverlay : GridOverlay
         };
     }
 
-    // LuaM-end
+    // SCM-end
 
     private void Flush(DrawingHandleWorld handle, EntityUid gridUid, ref bool drew)
     {
@@ -296,7 +296,7 @@ public sealed partial class WaterOverlay : GridOverlay
             drew = true;
         }
 
-        handle.UseShader(_ocean ? _oceanShader : _shader); // LuaM
+        handle.UseShader(_ocean ? _oceanShader : _shader); // SCM
         handle.DrawPrimitives(
             DrawPrimitiveTopology.TriangleList,
             _white,
@@ -307,7 +307,7 @@ public sealed partial class WaterOverlay : GridOverlay
         _indices.Clear();
     }
 
-    // LuaM-start: combine Wolfgate's flora and seabed passes with this grid's water batch.
+    // SCM-start: combine Wolfgate's flora and seabed passes with this grid's water batch.
     [Dependency] private IOverlayManager _wgOverlays = default!;
     private WGLiquidNetworkSystem? _wgSurfaces;
     private readonly List<Box2> _wgWetBounds = new();
@@ -343,7 +343,7 @@ public sealed partial class WaterOverlay : GridOverlay
 
     private static readonly ResPath Flora = new("/Textures/_WG/DecorImport/Objects/Decoration/Flora/flora_water_plants.rsi");
     private readonly List<(Box2 Bounds, Texture Sprite, Color Tint)> _wgFlora = new();
-    private static readonly ResPath BedArt = new("/Textures/_LuaM/Liquids/seabed.rsi");
+    private static readonly ResPath BedArt = new("/Textures/_SCM/Liquids/seabed.rsi");
     private readonly Dictionary<string, Texture> _bedSprites = new();
 
     /// <summary>Identical local coordinates select the same colony above and below the waterline.</summary>
@@ -390,7 +390,7 @@ public sealed partial class WaterOverlay : GridOverlay
     }
 
     [Dependency] private IResourceCache _wgResources = default!;
-    private static readonly ProtoId<ShaderPrototype> DiverShader = "LuaMOceanSubmerged";
+    private static readonly ProtoId<ShaderPrototype> DiverShader = "SCMOceanSubmerged";
     private List<Entity<MapGridComponent>> _wgHulls = new();
     private Texture? _wgHull;
     private Texture? _wgRoofing;
@@ -555,5 +555,5 @@ public sealed partial class WaterOverlay : GridOverlay
         }
         handle.SetTransform(Matrix3x2.Identity);
     }
-    // LuaM-end
+    // SCM-end
 }

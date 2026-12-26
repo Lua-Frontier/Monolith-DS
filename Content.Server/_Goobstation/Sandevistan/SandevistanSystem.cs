@@ -1,11 +1,11 @@
 using Content.Shared._Goobstation.Sandevistan;
-using Content.Shared._LuaM.Sandevistan; // LuaM
-using Content.Shared.Damage; // LuaM
-using Content.Server._LuaM.Cyberware; // LuaM
-using Content.Shared.Projectiles; // LuaM
-using Content.Shared.Standing; // LuaM
-using Content.Shared.Stunnable; // LuaM
-using Robust.Shared.Random; // LuaM
+using Content.Shared._SCM.Sandevistan; // SCM
+using Content.Shared.Damage; // SCM
+using Content.Server._SCM.Cyberware; // SCM
+using Content.Shared.Projectiles; // SCM
+using Content.Shared.Standing; // SCM
+using Content.Shared.Stunnable; // SCM
+using Robust.Shared.Random; // SCM
 using Content.Shared.Actions;
 using Content.Shared.Mobs;
 using Content.Shared.Movement.Systems;
@@ -24,9 +24,9 @@ public sealed partial class SandevistanSystem : EntitySystem
     [Dependency] private MovementSpeedModifierSystem _speed = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private DamageableSystem _damageable = default!; // LuaM
-    [Dependency] private IRobustRandom _random = default!; // LuaM
-    [Dependency] private StandingStateSystem _standing = default!; // LuaM
+    [Dependency] private DamageableSystem _damageable = default!; // SCM
+    [Dependency] private IRobustRandom _random = default!; // SCM
+    [Dependency] private StandingStateSystem _standing = default!; // SCM
 
     public override void Initialize()
     {
@@ -38,11 +38,11 @@ public sealed partial class SandevistanSystem : EntitySystem
         SubscribeLocalEvent<SandevistanUserComponent, MeleeAttackEvent>(OnMeleeAttack);
         SubscribeLocalEvent<SandevistanUserComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<SandevistanUserComponent, ComponentShutdown>(OnShutdown);
-        SubscribeLocalEvent<SandevistanUserComponent, CyberpsychosisUseImplantsEvent>(OnPsychosisUse); // LuaM
-        SubscribeLocalEvent<SandevistanUserComponent, ProjectileReflectAttemptEvent>(OnProjectileDodge); // LuaM
+        SubscribeLocalEvent<SandevistanUserComponent, CyberpsychosisUseImplantsEvent>(OnPsychosisUse); // SCM
+        SubscribeLocalEvent<SandevistanUserComponent, ProjectileReflectAttemptEvent>(OnProjectileDodge); // SCM
     }
 
-    // LuaM-start: a running Sandevistan dodges some of the projectiles, they fly on through the user
+    // SCM-start: a running Sandevistan dodges some of the projectiles, they fly on through the user
     private void OnProjectileDodge(Entity<SandevistanUserComponent> ent, ref ProjectileReflectAttemptEvent args)
     {
         if (args.Cancelled
@@ -61,9 +61,9 @@ public sealed partial class SandevistanSystem : EntitySystem
 
         args.Cancelled = true;
     }
-    // LuaM-end
+    // SCM-end
 
-    // LuaM-start: the psycho starts the sandevistan once it is recharged, but never turns it off
+    // SCM-start: the psycho starts the sandevistan once it is recharged, but never turns it off
     private void OnPsychosisUse(Entity<SandevistanUserComponent> ent, ref CyberpsychosisUseImplantsEvent args)
     {
         if (ent.Comp.Active != null)
@@ -79,7 +79,7 @@ public sealed partial class SandevistanSystem : EntitySystem
 
         Activate(ent);
     }
-    // LuaM-end
+    // SCM-end
 
     public override void Update(float frameTime)
     {
@@ -99,7 +99,7 @@ public sealed partial class SandevistanSystem : EntitySystem
             if (comp.Active == null)
                 continue;
 
-            // LuaM start: no automatic shutdown, the user takes damage after the safe running time
+            // SCM start: no automatic shutdown, the user takes damage after the safe running time
             if (comp.HeavyOverloadDamage != null
                 && comp.HeavyOverloadWarning is { } heavyWarning
                 && !comp.HeavyOverloadWarned
@@ -110,7 +110,7 @@ public sealed partial class SandevistanSystem : EntitySystem
                 _audio.PlayEntity(comp.OverloadWarningSound, uid, uid);
             }
 
-            if (comp.OverloadWarnings // LuaM
+            if (comp.OverloadWarnings // SCM
                 && !comp.PreOverloadWarned
                 && comp.OverloadAt != null
                 && _timing.CurTime >= comp.OverloadAt - comp.OverloadWarningTime)
@@ -124,7 +124,7 @@ public sealed partial class SandevistanSystem : EntitySystem
             if (comp.OverloadAt != null
                 && _timing.CurTime >= comp.OverloadAt)
             {
-                // LuaM-start: silent implants still have a configured overload intensity.
+                // SCM-start: silent implants still have a configured overload intensity.
                 if (!comp.OverloadWarned)
                 {
                     comp.OverloadWarned = true;
@@ -135,12 +135,12 @@ public sealed partial class SandevistanSystem : EntitySystem
                         _audio.PlayEntity(comp.OverloadWarningSound, uid, uid);
                     }
                 }
-                // LuaM-end
+                // SCM-end
 
                 if (_timing.CurTime >= comp.NextOverloadDamage)
                 {
                     comp.NextOverloadDamage = _timing.CurTime + comp.OverloadInterval;
-                    // LuaM: heavier damage after running for a while, if the implant has it
+                    // SCM: heavier damage after running for a while, if the implant has it
                     var damage = comp.HeavyOverloadDamage != null && _timing.CurTime >= comp.ActivatedAt + comp.HeavyOverloadAfter
                         ? comp.HeavyOverloadDamage
                         : comp.OverloadDamage;
@@ -151,7 +151,7 @@ public sealed partial class SandevistanSystem : EntitySystem
                         continue;
                 }
             }
-            // LuaM end
+            // SCM end
         }
     }
 
@@ -167,7 +167,7 @@ public sealed partial class SandevistanSystem : EntitySystem
         // Currently active: turn it off.
         if (ent.Comp.Active != null)
         {
-            // LuaM: Disable stops the running sound.
+            // SCM: Disable stops the running sound.
             _audio.PlayEntity(ent.Comp.EndSound, ent, ent);
             Disable(ent, ent.Comp);
             return;
@@ -197,7 +197,7 @@ public sealed partial class SandevistanSystem : EntitySystem
         ent.Comp.Active =
             EnsureComp<ActiveSandevistanUserComponent>(ent);
 
-        // LuaM start
+        // SCM start
         ent.Comp.ActivatedAt = _timing.CurTime;
         ent.Comp.HeavyOverloadWarned = false;
         ent.Comp.OverloadAt = _timing.CurTime + ent.Comp.SafeDuration;
@@ -207,11 +207,11 @@ public sealed partial class SandevistanSystem : EntitySystem
         if (ent.Comp.BlockGuns)
             EnsureComp<SandevistanGunBlockComponent>(ent);
         SetGlitch(ent, ent.Comp.GlitchIntensity);
-        // LuaM end
+        // SCM end
 
         _speed.RefreshMovementSpeedModifiers(ent);
 
-        // LuaM: clients capture the trail directly from SandevistanGlitchComponent.
+        // SCM: clients capture the trail directly from SandevistanGlitchComponent.
         var audio = _audio.PlayEntity(
             ent.Comp.StartSound,
             ent,
@@ -273,9 +273,9 @@ public sealed partial class SandevistanSystem : EntitySystem
         RemComp<ActiveSandevistanUserComponent>(uid);
 
         comp.Active = null;
-        comp.OverloadAt = null; // LuaM: DisableAt > OverloadAt
-        RemComp<SandevistanGunBlockComponent>(uid); // LuaM
-        RemComp<SandevistanGlitchComponent>(uid); // LuaM
+        comp.OverloadAt = null; // SCM: DisableAt > OverloadAt
+        RemComp<SandevistanGunBlockComponent>(uid); // SCM
+        RemComp<SandevistanGlitchComponent>(uid); // SCM
         _audio.Stop(comp.RunningSound);
         comp.RunningSound = null;
         _speed.RefreshMovementSpeedModifiers(uid);
@@ -283,7 +283,7 @@ public sealed partial class SandevistanSystem : EntitySystem
         comp.RechargeAt = _timing.CurTime + comp.RechargeDuration;
     }
 
-    // LuaM start
+    // SCM start
     /// <summary>
     /// Shows the glitch screen effect to the user with the given strength.
     /// </summary>
@@ -296,5 +296,5 @@ public sealed partial class SandevistanSystem : EntitySystem
         glitch.Intensity = intensity;
         Dirty(uid, glitch);
     }
-    // LuaM end
+    // SCM end
 }

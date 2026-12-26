@@ -78,7 +78,7 @@ namespace Content.Server.DeviceLinking.Systems
                     bolt = state == SignalState.High;
                 }
 
-                _doorSystem.TrySetBoltDown((uid, bolts), bolt); // LuaM
+                _doorSystem.TrySetBoltDown((uid, bolts), bolt); // SCM
             }
         }
 

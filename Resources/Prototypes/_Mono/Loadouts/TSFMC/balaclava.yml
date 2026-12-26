@@ -1,11 +1,11 @@
 - type: loadout
   id: TsfmcBalaclava
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskBlack
 
 - type: loadout
   id: TsfmcBalaclavaAlt
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskGray

@@ -57,11 +57,11 @@ public abstract partial class ClothingSystem : EntitySystem
     {
         foreach (var slotDef in userEnt.Comp1.Slots)
         {
-            // LuaM-start: a pocket can store helmet accessories but cannot mount them.
+            // SCM-start: a pocket can store helmet accessories but cannot mount them.
             if (slotDef.SlotFlags == SlotFlags.POCKET &&
                 (toEquipEnt.Comp.Slots & (SlotFlags.HELMETATTACHMENT | SlotFlags.HELMETCOVER)) != 0)
                 continue;
-            // LuaM-end
+            // SCM-end
 
             if (!_invSystem.CanEquip(userEnt, toEquipEnt, slotDef.Name, out _, slotDef, userEnt, toEquipEnt))
                 continue;
@@ -72,10 +72,10 @@ public abstract partial class ClothingSystem : EntitySystem
                 if (TryComp(slotEntity, out ClothingComponent? item) && !item.QuickEquip)
                     continue;
 
-                if (!_invSystem.TryUnequip(userEnt, userEnt, slotDef.Name, out _, true, inventory: userEnt, checkDoafter: true, keepDependents: true)) // LuaM: keepDependents
+                if (!_invSystem.TryUnequip(userEnt, userEnt, slotDef.Name, out _, true, inventory: userEnt, checkDoafter: true, keepDependents: true)) // SCM: keepDependents
                     continue;
 
-                // LuaM start
+                // SCM start
                 var equipped = _invSystem.TryEquip(userEnt, toEquipEnt, slotDef.Name, true, inventory: userEnt, clothing: toEquipEnt, checkDoafter: true);
 
                 foreach (var dependent in userEnt.Comp1.Slots)
@@ -88,7 +88,7 @@ public abstract partial class ClothingSystem : EntitySystem
 
                 if (!equipped)
                     continue;
-                // LuaM end
+                // SCM end
 
                 _handsSystem.PickupOrDrop(userEnt, slotEntity.Value, handsComp: userEnt);
             }

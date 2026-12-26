@@ -16,7 +16,7 @@ public abstract partial class SharedInjectorSystem : EntitySystem
     /// <summary>
     ///     Default transfer amounts for the set-transfer verb.
     /// </summary>
-    public static readonly FixedPoint2[] TransferAmounts = { 1, 5, 10, 15, 25, 50 }; // LuaM: + 25, 50 for the bluespace syringe
+    public static readonly FixedPoint2[] TransferAmounts = { 1, 5, 10, 15, 25, 50 }; // SCM: + 25, 50 for the bluespace syringe
 
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] protected SharedSolutionContainerSystem SolutionContainers = default!;

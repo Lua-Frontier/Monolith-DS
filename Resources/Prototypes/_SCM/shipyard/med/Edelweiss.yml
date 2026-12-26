@@ -1,0 +1,33 @@
+- type: vessel
+  id: Edelweiss
+  parent: BaseVessel
+  name: NXL Edelweiss
+  description: vessel-edelweiss-desc
+  price: 105000
+  category: Small
+  group: Medical
+  shuttlePath: /SharedMaps/_SCM/Shuttles/Med/Edelweiss.yml
+  guidebookPage: null
+  class:
+  - Medical
+  - Chemistry
+  engine:
+  - Plasma
+
+- type: gameMap
+  id: Edelweiss
+  mapName: 'NXL Edelweiss'
+  mapPath: /SharedMaps/_SCM/Shuttles/Med/Edelweiss.yml
+  minPlayers: 0
+  stations:
+    Edelweiss:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'NXL Edelweiss MED{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            MdMedic: [ 0, 0 ]

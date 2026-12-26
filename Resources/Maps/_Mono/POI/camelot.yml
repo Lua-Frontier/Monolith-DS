@@ -59442,7 +59442,7 @@ entities:
     - type: Transform
       pos: 22.587248,-7.385188
       parent: 1
-- proto: LuaMComputerPalletConsoleStationMarket
+- proto: SCMComputerPalletConsoleStationMarket
   entities:
   - uid: 3394
     components:
@@ -59464,7 +59464,7 @@ entities:
       powerLoad: 5
     - type: Battery
       startingCharge: 0
-- proto: LuaMComputerTabletopPalletConsoleStationMarket
+- proto: SCMComputerTabletopPalletConsoleStationMarket
   entities:
   - uid: 3424
     components:

@@ -1,0 +1,16 @@
+light_mode unshaded;
+blend_mode none;
+
+highp vec3 emission(highp vec2 uv) {
+    highp vec4 pixel = zTexture(uv);
+    return pixel.rgb * pixel.a;
+}
+
+void fragment() {
+    // For 1:1 pixel art all taps hit the same source texel. Larger frames straddle texel edges.
+    highp vec2 d = TEXTURE_PIXEL_SIZE * 0.25;
+    highp vec3 rgb = emission(UV + d) + emission(UV - d)
+        + emission(UV + vec2(d.x, -d.y)) + emission(UV + vec2(-d.x, d.y));
+    // The mask pass writes foreground opacity into alpha.
+    COLOR = vec4(rgb * 0.25, 0.0); // SCM
+}

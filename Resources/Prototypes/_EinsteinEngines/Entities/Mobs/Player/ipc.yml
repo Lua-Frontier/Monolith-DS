@@ -4,7 +4,7 @@
   name: Urist McPositronic
   description: A positronic brain in a metal body.
   components:
-  - type: RpPanelOwner # LuaM
+  - type: RpPanelOwner # SCM
   - type: LanguageKnowledge # Einstein Engines - Languages
     speaks:
     - TauCetiBasic
@@ -32,7 +32,7 @@
         type: StrippableBoundUserInterface
       enum.SurgeryUIKey.Key: # Shitmed
         type: SurgeryBui
-      enum.HeadsetChannelsUiKey.Key: # LuaM
+      enum.HeadsetChannelsUiKey.Key: # SCM
         type: HeadsetChannelsBoundUserInterface
   - type: PowerCellSlot
     cellSlotId: cell_slot
@@ -43,7 +43,7 @@
         locked: true
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellMedium
-        blacklist: # LuaM: mech power cages are far too big for an IPC
+        blacklist: # SCM: mech power cages are far too big for an IPC
           tags:
           - PowerCage
   - type: BatterySlotRequiresLock
@@ -76,7 +76,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      150: Dead # LuaM - 100 -> 150
+      150: Dead # SCM - 100 -> 150
     stateAlertDict:
       Alive: BorgHealth
       Critical: BorgCrit
@@ -91,22 +91,22 @@
         damage: 400
       behaviors:
       - !type:GibBehavior { }
-  # LuaM: IPCs are not slowed down by damage
+  # SCM: IPCs are not slowed down by damage
   # - type: SlowOnDamage
   #   speedModifierThresholds:
-  #     90: 0.8 # LuaM 60 -> 90 / 0.7 -> 0.8
-  #     115: 0.5 # LuaM 90 -> 115
-  #     140: 0.3 # LuaM 120 -> 140
+  #     90: 0.8 # SCM 60 -> 90 / 0.7 -> 0.8
+  #     115: 0.5 # SCM 90 -> 115
+  #     140: 0.3 # SCM 120 -> 140
   - type: SiliconDownOnDead
   - type: Inventory
-    # LuaM-start
+    # SCM-start
     displacements:
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: ipc-bra
-    # LuaM-end
+    # SCM-end
     templateId: ipc
   - type: GuideHelp
     guides:
@@ -126,22 +126,22 @@
       0: 0.00
   - type: BatteryDrinker
   - type: EncryptionKeyHolder
-    keySlots: 18 # LuaM - 8 -> 18
+    keySlots: 18 # SCM - 8 -> 18
     examineWhileLocked: false
     keysExtractionMethod: Cutting
     keysUnlocked: false
   - type: ActiveRadio
   - type: IntrinsicRadioReceiver
   - type: IntrinsicRadioTransmitter
-  # LuaM start: same channels UI and built-in tunable radio as headsets
+  # SCM start: same channels UI and built-in tunable radio as headsets
   - type: HeadsetChannelToggle
   - type: HeadsetTunableRadio
-  # LuaM end
-  # LuaM-start: random error sound on shutdown, from damage or overheating alike
+  # SCM end
+  # SCM-start: random error sound on shutdown, from damage or overheating alike
   - type: DeathSound
     sound:
       collection: IpcShutdownError
-  # LuaM-end
+  # SCM-end
   - type: DeadStartupButton
     sound:
       path: /Audio/_EinsteinEngines/Effects/Silicon/startup.ogg
@@ -149,7 +149,7 @@
   #   - type: Wires
   #     layoutId: IPC
   - type: EmitBuzzWhileDamaged
-  - type: DamagedSiliconSpeech # LuaM
+  - type: DamagedSiliconSpeech # SCM
   - type: CanHostGuardian
   - type: WeldingHealable
   - type: RetroMonitorView # Mono
@@ -165,12 +165,12 @@
   - type: HumanoidAppearance
     species: IPC
   - type: Inventory
-    # LuaM-start
+    # SCM-start
     displacements:
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: ipc-bra
-    # LuaM-end
+    # SCM-end
     templateId: ipc

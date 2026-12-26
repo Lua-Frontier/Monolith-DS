@@ -147,7 +147,7 @@
   - type: Tag
     tags:
     - ClothMade
-    - BountyCottonCheeseburger # LuaM
+    - BountyCottonCheeseburger # SCM
   - type: SolutionContainerManager
     solutions:
       food:
@@ -181,7 +181,7 @@
   - type: Tag
     tags:
     - ClothMade
-    - BountyCottonBurger # LuaM
+    - BountyCottonBurger # SCM
   - type: SolutionContainerManager
     solutions:
       food:

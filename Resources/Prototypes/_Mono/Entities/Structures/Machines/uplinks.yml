@@ -4,11 +4,11 @@
   name: TSFMC equipment requisition station
   description: A central TSFMC material access lift. Lets you access deep storage at the cost of FMC, which represent merit and accumulated resources.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueUplinks
-  # LuaM-end
+  # SCM-end
   - type: VendingMachine
     offState: tsf
     brokenState: broken
@@ -46,14 +46,14 @@
     - UplinkSecurityVouchers # Mono
     - UplinkSecurityMaterials
     balance:
-      FederationMilitaryCredit: 0 # LuaM: 25 > 0
+      FederationMilitaryCredit: 0 # SCM: 25 > 0
   - type: AccessReader
     access: [["Security"]]
   - type: CompanyAccessReader
     requiredCompanies:
     - TSF
     - TSFCivilian
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
   - type: Tag
     tags:
     - SecurityUplink
@@ -69,11 +69,11 @@
   name: PDV equipment requisition station
   description: A central PDV material access lift. Lets you access deep storage at the cost of data chits, which represent merit and accumulated resources.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueUplinks
-  # LuaM-end
+  # SCM-end
   - type: VendingMachine
     offState: pdv
     brokenState: broken
@@ -102,14 +102,14 @@
     key: enum.StoreUiKey.Key
   - type: Store
     balance:
-      Doubloon: 0 # LuaM: 25 > 0
+      Doubloon: 0 # SCM: 25 > 0
   - type: AccessReader
     access: [["Pirate"]]
   - type: CompanyAccessReader
     requiredCompanies:
     - PDV
     - PDVCivilian
-    - PDVHighComm # LuaM
+    - PDVHighComm # SCM
     popupMessage: company-pdv-access-denied
   - type: Tag
     tags:
@@ -126,11 +126,11 @@
   name: MMC requisition kiosk
   description: A central MMC material access lift. Lets you access Hokkaido's deep storage at the cost of MIC, which represent your value to the board.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueUplinks
-  # LuaM-end
+  # SCM-end
   - type: VendingMachine
     offState: mmc
     brokenState: broken
@@ -160,7 +160,7 @@
   - type: Store
     name: store-preset-name-mmc-uplink
     categories:
-    # - UplinkMmcPayout # Commented by LuaM: no cash payouts
+    # - UplinkMmcPayout # Commented by SCM: no cash payouts
     - UplinkMmcProtection
     - UplinkMmcMunitions
     - UplinkMmcGear

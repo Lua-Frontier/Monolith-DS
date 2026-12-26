@@ -83,7 +83,7 @@
   - type: StorageFill
     contents:
       - id: WeaponRevolverPythonAP
-      - id: SpeedLoader357_magnumPlasteelAP # LuaM: SpeedLoader357_magnumAP removed
+      - id: SpeedLoader357_magnumPlasteelAP # SCM: SpeedLoader357_magnumAP removed
         amount: 2
 
 - type: entity

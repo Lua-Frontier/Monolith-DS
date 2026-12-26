@@ -1,5 +1,5 @@
 using Content.Shared.Humanoid.Prototypes;
-using Content.Shared.Roles; // LuaM
+using Content.Shared.Roles; // SCM
 using Content.Shared.Whitelist;
 using Robust.Shared.Prototypes;
 
@@ -45,8 +45,8 @@ public sealed partial class TraitPrototype : IPrototype
     [DataField]
     public ComponentRegistry Components { get; private set; } = default!;
 
-    [DataField] // LuaM
-    public ComponentRegistry RemoveComponents { get; private set; } = new(); // LuaM
+    [DataField] // SCM
+    public ComponentRegistry RemoveComponents { get; private set; } = new(); // SCM
 
     /// <summary>
     /// Gear that is given to the player, when they pick this trait.
@@ -78,10 +78,10 @@ public sealed partial class TraitPrototype : IPrototype
         [DataField]
         public HashSet<ProtoId<SpeciesPrototype>> SpeciesBlacklist { get; private set; } = new();
 
-        [DataField] // LuaM
-        public HashSet<ProtoId<SpeciesPrototype>> SpeciesWhitelist { get; private set; } = new(); // LuaM
+        [DataField] // SCM
+        public HashSet<ProtoId<SpeciesPrototype>> SpeciesWhitelist { get; private set; } = new(); // SCM
 
-    // LuaM-start: jobs that never get this trait, even when it is picked in the profile
+    // SCM-start: jobs that never get this trait, even when it is picked in the profile
     [DataField]
     public HashSet<ProtoId<JobPrototype>> JobBlacklist { get; private set; } = new();
 
@@ -90,7 +90,7 @@ public sealed partial class TraitPrototype : IPrototype
     /// </summary>
     [DataField]
     public HashSet<ProtoId<DepartmentPrototype>> DepartmentBlacklist { get; private set; } = new();
-    // LuaM-end
+    // SCM-end
 
     // Einstein Engines - Language begin (remove this if trait system refactor)
     /// <summary>

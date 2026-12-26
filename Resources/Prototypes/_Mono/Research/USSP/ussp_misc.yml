@@ -2,14 +2,14 @@
   id: UsspMediumExplosives
   name: research-technology-ussp-explosives-medium
   entityIcon: GrenadeShrapnel
-  discipline: Arsenal # LuaM: Ussp > Arsenal
+  discipline: Arsenal # SCM: Ussp > Arsenal
   tier: 1
   cost: 60000
   technologyPrerequisites:
-  - ExplosiveTechnology # LuaM: UniversalMaterialResearchT1 > ExplosiveTechnology
+  - ExplosiveTechnology # SCM: UniversalMaterialResearchT1 > ExplosiveTechnology
   recipeUnlocks:
   - GrenadeShrapnelUSSP
   - GrenadeIncendiaryUSSP
   - SeismicChargeUSSP
   - TearGasGrenadeUSSP
-  position: 9, 9 # LuaM 12, 3 > 9, 9
+  position: 9, 9 # SCM 12, 3 > 9, 9

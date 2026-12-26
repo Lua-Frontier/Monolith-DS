@@ -123,7 +123,7 @@
     Plasteel: 2000
     Plastic: 1200
 
-# LuaM-start: NT Vector for TSF, same cost as the blueprint recipe
+# SCM-start: NT Vector for TSF, same cost as the blueprint recipe
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
   id: WeaponSubMachineGunVectorNtsfHclmTSF
@@ -137,7 +137,7 @@
     Plasteel: 1500
     Plastic: 800
     Uranium: 300
-# LuaM-end
+# SCM-end
 
 - type: latheRecipe
   parent: BaseWeaponRecipeLong
@@ -233,7 +233,7 @@
 
 # TSF Shenzhen
 
-# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# SCM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
 # - type: latheRecipe
 #   parent: BaseWeaponRecipeLong
 #   id: WeaponAMRShenzhenTSF
@@ -251,7 +251,7 @@
 #     Gold: 500
 #     Silver: 500
 #     UraniumDepleted: 120 # For the mag it comes with + the bullet in the chamber. 20 DU per round, if you're adding any recipes yourself.
-# LuaM-end
+# SCM-end
 
 # TSF Shenzhen
 
@@ -471,7 +471,7 @@
 
 # hristov
 
-# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# SCM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
 # - type: latheRecipe
 #   parent: BaseWeaponRecipeLong
 #   id: WeaponSniperHristovRogue
@@ -488,7 +488,7 @@
 #     Plastic: 1000
 #     Silver: 2000
 #     Uranium: 400
-# LuaM-end
+# SCM-end
 
 # Ussp guns
 

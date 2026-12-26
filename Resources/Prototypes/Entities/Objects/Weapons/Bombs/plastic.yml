@@ -22,7 +22,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 150 # LuaM: 50 > 150, explosives are 3x tougher
+        damage: 150 # SCM: 50 > 150, explosives are 3x tougher
       behaviors:
       - !type:DoActsBehavior
         acts: ["Destruction"]
@@ -64,7 +64,7 @@
   - type: DeviceLinkSink
     ports:
       - Timer
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive # Powerful explosion in a very small radius. Doesn't break underplating.
     explosionType: DemolitionCharge
     totalIntensity: 325
@@ -79,12 +79,12 @@
   - type: HolidayRsiSwap
     sprite:
       festive: Objects/Weapons/Bombs/c4gift.rsi
-  # - type: EmbeddableProjectile # Commented by LuaM
+  # - type: EmbeddableProjectile # Commented by SCM
   #   offset: 0.3,0.0
   #   removalTime: 3.0
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-throw-to-stick # LuaM
+    - description: extend-desc-throw-to-stick # SCM
       color: "#4f94ad"
       requireDetailRange: true
 
@@ -101,7 +101,7 @@
     - state: icon
       map: ["base"]
   - type: OnUseTimerTrigger
-    delay: 5 # LuaM: 3 > 5
+    delay: 5 # SCM: 3 > 5
     delayOptions: [3, 5, 10, 15, 20]
     initialBeepDelay: 0
     beepSound:
@@ -114,11 +114,11 @@
   - type: DeviceLinkSink
     ports:
     - Timer
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Cryo
-    totalIntensity: 220 # LuaM: 120 > 220
-    intensitySlope: 3 # LuaM: 2 > 3
-    maxIntensity: 200 # LuaM: 30 > 90
+    totalIntensity: 220 # SCM: 120 > 220
+    intensitySlope: 3 # SCM: 2 > 3
+    maxIntensity: 200 # SCM: 30 > 90
     canCreateVacuum: false
   - type: ExplodeOnTrigger

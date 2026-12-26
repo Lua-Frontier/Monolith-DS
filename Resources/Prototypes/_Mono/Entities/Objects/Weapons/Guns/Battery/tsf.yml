@@ -6,7 +6,7 @@
   description: A cartridge-fed directed energy weapon used by Trans-Solarian Federation soldiers. Due to it using chemical-laser cartridges, it is unaffected by EMP, making it a favorite among the marines able to requisition one.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/Rifles/calico_tsf.rsi # LuaM: calico.rsi > calico_tsf.rsi, more detail
+    sprite: _SCM/Objects/Weapons/Guns/Rifles/calico_tsf.rsi # SCM: calico.rsi > calico_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -77,13 +77,13 @@
 
 - type: entity
   name: "QJH-50-C Smilodon automatic energy weapon"
-  # LuaM: Removed the secondary magazine slot
+  # SCM: Removed the secondary magazine slot
   parent: [BaseWeaponRifle, BaseGunWieldable, BaseC2ContrabandUnredeemable]
   id: WeaponDEWSmilodon
   description: Modified from the original Calico DEW, the Smilodon carries the philosophy of its predecessor into the world of LMGs - Capable of using battery boxes and chemical magazines, the Smilodon's only failures are the downsides of laser-based weapons and its bulky frame. Continued firing calibrates spread.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/LMGs/smilodon_tsf.rsi # LuaM: smilodon.rsi > smilodon_tsf.rsi, more detail
+    sprite: _SCM/Objects/Weapons/Guns/LMGs/smilodon_tsf.rsi # SCM: smilodon.rsi > smilodon_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -161,6 +161,6 @@
     maxAngle: 0
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-accuracy-builds # LuaM
+    - description: extend-desc-accuracy-builds # SCM
       color: "#4f94ad"
       requireDetailRange: true

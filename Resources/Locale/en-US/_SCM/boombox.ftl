@@ -1,0 +1,17 @@
+﻿scm-boombox-title = Boombox
+scm-boombox-eject = Eject
+scm-boombox-search = Search tracks...
+scm-boombox-previous = Previous
+scm-boombox-play = Play
+scm-boombox-stop = Stop
+scm-boombox-next = Next
+scm-boombox-pause = Pause
+scm-boombox-volume = Volume
+scm-boombox-empty = No chip inserted
+scm-boombox-no-tracks = No tracks
+scm-boombox-cycle = Change playback mode
+scm-boombox-single = One track, then stop
+scm-boombox-playlist = Play to the end of the playlist
+scm-boombox-repeat = Repeat current track
+scm-boombox-slot = Music chip
+scm-vehicle-radio-title = Radio

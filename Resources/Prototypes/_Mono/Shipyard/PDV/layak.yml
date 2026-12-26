@@ -1,12 +1,12 @@
 - type: vessel
   id: Layak
-  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
+  parent: BaseVesselVanguard # SCM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV-VI Layak
   description: A compact escort corvette with 4 flak guns for PD, and light armaments for dealing with smaller craft, plus a HYDRA on each side for larger threats. It even got a shield!
-  locName: vessel-layak-name # LuaM
-  locDescription: vessel-layak-desc # LuaM
+  locName: vessel-layak-name # SCM
+  locDescription: vessel-layak-desc # SCM
   hyperwarTimelock: 1800
-  price: 130600 # LuaM: 168000 > 123000 > 130600, capital walls, appraised at ~112908
+  price: 130600 # SCM: 168000 > 123000 > 130600, capital walls, appraised at ~112908
   purchasable: false # Voucher only - T1
   category: Large
   group: BlackMarket

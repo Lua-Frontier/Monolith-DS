@@ -1,6 +1,6 @@
 - type: material
   id: Bluespace
-  name: materials-bluespace # LuaM: bluespace > materials-bluespace
+  name: materials-bluespace # SCM: bluespace > materials-bluespace
   unit: materials-unit-crystal
   icon: { sprite: /Textures/Nyanotrasen/Objects/Materials/materials.rsi, state: bluespace }
   color: "#53a9ff"

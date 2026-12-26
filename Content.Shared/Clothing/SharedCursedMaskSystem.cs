@@ -5,7 +5,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Movement.Systems;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Shared.Clothing;
 
@@ -64,7 +64,7 @@ public abstract partial class SharedCursedMaskSystem : EntitySystem
     protected void RandomizeCursedMask(Entity<CursedMaskComponent> ent, EntityUid wearer)
     {
         var random = new System.Random((int) _timing.CurTick.Value);
-        ent.Comp.CurrentState = SeededRandom.Pick(random, Enum.GetValues<CursedMaskExpression>()); // LuaM
+        ent.Comp.CurrentState = SeededRandom.Pick(random, Enum.GetValues<CursedMaskExpression>()); // SCM
         _appearance.SetData(ent, CursedMaskVisuals.State, ent.Comp.CurrentState);
         _movementSpeedModifier.RefreshMovementSpeedModifiers(wearer);
     }

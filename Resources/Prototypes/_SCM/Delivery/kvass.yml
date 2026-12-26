@@ -1,0 +1,31 @@
+- type: flavor
+  id: scmkvass
+  flavorType: Complex
+  description: flavor-complex-scm-kvass
+
+- type: reagent
+  id: SCMKvass
+  puddleReflectivity: 0.45 # SCM
+  name: reagent-name-scm-kvass
+  parent: BaseSoda
+  desc: reagent-desc-scm-kvass
+  physicalDesc: reagent-physical-desc-fizzy
+  flavor: scmkvass
+  color: "#7a3c12"
+  recognizable: true
+  fizziness: 0.4
+
+- type: reaction
+  id: SCMKvass
+  reactants:
+    Water:
+      amount: 8
+    Flour:
+      amount: 1
+    Sugar:
+      amount: 1
+    Enzyme:
+      amount: 1
+      catalyst: true
+  products:
+    SCMKvass: 10

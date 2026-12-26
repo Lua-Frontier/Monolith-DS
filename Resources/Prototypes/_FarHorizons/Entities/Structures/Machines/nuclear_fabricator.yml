@@ -31,7 +31,7 @@
         - Sheet
         - RawMaterial
         - Ingot
-#  - type: OreSiloClient # Commented by LuaM
+#  - type: OreSiloClient # Commented by SCM
   - type: Construction # Mono
     graph: Machine2x1
   - type: Lathe

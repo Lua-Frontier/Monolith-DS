@@ -68,7 +68,7 @@ public abstract partial class SharedStationSpawningSystem : EntitySystem
             if (PrototypeManager.TryIndex(group.Key, out var groupPrototype) &&
                 equippedItems.Count < groupPrototype.MinLimit)
             {
-                foreach (var fallback in groupPrototype.GetFallbacks(loadout.Role)) // LuaM
+                foreach (var fallback in groupPrototype.GetFallbacks(loadout.Role)) // SCM
                 {
                     // Do not duplicate items in loadout
                     if (equippedItems.Contains(fallback))
@@ -126,16 +126,16 @@ public abstract partial class SharedStationSpawningSystem : EntitySystem
         }
     }
 
-    public void EquipStartingGear(EntityUid entity, LoadoutPrototype loadout, bool raiseEvent = true, List<EntityUid>? spawnedStorageItems = null, List<(string Slot, EntProtoId Proto)>? deferredStorage = null) // LuaM: spawnedStorageItems, deferredStorage
+    public void EquipStartingGear(EntityUid entity, LoadoutPrototype loadout, bool raiseEvent = true, List<EntityUid>? spawnedStorageItems = null, List<(string Slot, EntProtoId Proto)>? deferredStorage = null) // SCM: spawnedStorageItems, deferredStorage
     {
         EquipStartingGear(entity, loadout.StartingGear, raiseEvent);
-        EquipStartingGear(entity, (IEquipmentLoadout) loadout, raiseEvent, spawnedStorageItems, deferredStorage); // LuaM: spawnedStorageItems, deferredStorage
+        EquipStartingGear(entity, (IEquipmentLoadout) loadout, raiseEvent, spawnedStorageItems, deferredStorage); // SCM: spawnedStorageItems, deferredStorage
 
         // Mono - loadout comps
         EntityManager.AddComponents(entity, loadout.Components);
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Gives the storage items that were deferred because their slot was empty.
     /// They go into the slot storage, or into a free hand, or stay at the feet.
@@ -164,7 +164,7 @@ public abstract partial class SharedStationSpawningSystem : EntitySystem
                 _handsSystem.TryPickup(entity, spawnedEntity, emptyHand, checkActionBlocker: false, handsComp: handsComponent);
         }
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// <see cref="EquipStartingGear(Robust.Shared.GameObjects.EntityUid,System.Nullable{Robust.Shared.Prototypes.ProtoId{Content.Shared.Roles.StartingGearPrototype}},bool)"/>
@@ -189,17 +189,17 @@ public abstract partial class SharedStationSpawningSystem : EntitySystem
     /// <param name="entity">Entity to load out.</param>
     /// <param name="startingGear">Starting gear to use.</param>
     /// <param name="raiseEvent">Should we raise the event for equipped. Set to false if you will call this manually</param>
-    /// <param name="spawnedStorageItems">LuaM: if set, gets every entity spawned from the gear's storage list, even ones that did not fit into the storage.</param>
-    /// <param name="deferredStorage">LuaM: if set, gets the storage items whose slot is still empty instead of skipping them, see <see cref="EquipDeferredStorage"/>.</param>
-    public void EquipStartingGear(EntityUid entity, IEquipmentLoadout? startingGear, bool raiseEvent = true, List<EntityUid>? spawnedStorageItems = null, List<(string Slot, EntProtoId Proto)>? deferredStorage = null) // LuaM: spawnedStorageItems, deferredStorage
+    /// <param name="spawnedStorageItems">SCM: if set, gets every entity spawned from the gear's storage list, even ones that did not fit into the storage.</param>
+    /// <param name="deferredStorage">SCM: if set, gets the storage items whose slot is still empty instead of skipping them, see <see cref="EquipDeferredStorage"/>.</param>
+    public void EquipStartingGear(EntityUid entity, IEquipmentLoadout? startingGear, bool raiseEvent = true, List<EntityUid>? spawnedStorageItems = null, List<(string Slot, EntProtoId Proto)>? deferredStorage = null) // SCM: spawnedStorageItems, deferredStorage
     {
         if (startingGear == null)
             return;
 
-        // LuaM-start
+        // SCM-start
         if (TerminatingOrDeleted(entity))
             return;
-        // LuaM-end
+        // SCM-end
 
         var xform = _xformQuery.GetComponent(entity);
 
@@ -249,12 +249,12 @@ public abstract partial class SharedStationSpawningSystem : EntitySystem
                     foreach (var entProto in entProtos)
                     {
                         var spawnedEntity = Spawn(entProto, coords);
-                        spawnedStorageItems?.Add(spawnedEntity); // LuaM
+                        spawnedStorageItems?.Add(spawnedEntity); // SCM
 
                         _storage.Insert(slotEnt.Value, spawnedEntity, out _, storageComp: storage, playSound: false);
                     }
                 }
-                // LuaM-start: the backpack can come later from the job starting gear
+                // SCM-start: the backpack can come later from the job starting gear
                 else if (deferredStorage != null)
                 {
                     foreach (var entProto in entProtos)
@@ -262,7 +262,7 @@ public abstract partial class SharedStationSpawningSystem : EntitySystem
                         deferredStorage.Add((slotName, entProto));
                     }
                 }
-                // LuaM-end
+                // SCM-end
             }
         }
 

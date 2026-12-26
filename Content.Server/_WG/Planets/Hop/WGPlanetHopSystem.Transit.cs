@@ -1,7 +1,7 @@
 using System.Numerics;
 using Content.Server._NF.Shuttles.Components;
 using Content.Server.Shuttles.Components;
-using Content.Shared._LuaM.Shuttles.FtlEffects; // LuaM: Content.Shared._WG.FtlEffects
+using Content.Shared._SCM.Shuttles.FtlEffects; // SCM: Content.Shared._WG.FtlEffects
 using Content.Shared._WG.Planets;
 using Content.Shared.Physics;
 using Robust.Shared.Map;
@@ -41,7 +41,7 @@ public sealed partial class WGPlanetHopSystem
 
         var grid = Comp<MapGridComponent>(hull);
         var oldMatrix = _transform.GetWorldMatrix(xform);
-        MarkApproach(hull, hop, grid.LocalAABB.Center); // LuaM: sample the sector pose after warm-up.
+        MarkApproach(hull, hop, grid.LocalAABB.Center); // SCM: sample the sector pose after warm-up.
 
         _transform.SetCoordinates(hull, new EntityCoordinates(holdMap, -grid.LocalAABB.Center));
         _transform.SetWorldRotation(hull, Angle.Zero);

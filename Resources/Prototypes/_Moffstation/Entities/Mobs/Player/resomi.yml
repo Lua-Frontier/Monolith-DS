@@ -1,7 +1,7 @@
 - type: entity
   save: false
   name: Urist McChicken
-  suffix: Reosmi # LuaM
+  suffix: Reosmi # SCM
   parent: BaseMobResomi
   id: MobResomi
   # Monolith - Start - Mono/EE Languages

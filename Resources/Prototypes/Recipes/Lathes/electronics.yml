@@ -304,8 +304,8 @@
 
 - type: latheRecipe
   parent: BaseCircuitboardRecipe
-  id: HotplateMachineCircuitboard # LuaM: thermobath disabled, hotplate restored
-  result: HotplateMachineCircuitboard # LuaM
+  id: HotplateMachineCircuitboard # SCM: thermobath disabled, hotplate restored
+  result: HotplateMachineCircuitboard # SCM
 
 - type: latheRecipe
   parent: BaseGoldCircuitboardRecipe

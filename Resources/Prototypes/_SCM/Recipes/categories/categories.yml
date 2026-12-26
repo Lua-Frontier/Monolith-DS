@@ -1,0 +1,9 @@
+#region Lua
+
+- type: latheCategory
+  id: Mechs
+  name: Recipes-Economy-SCM-Mechs
+
+- type: latheCategory
+  id: SCMShipGunParts
+  name: lathe-category-scm-ship-gun-parts

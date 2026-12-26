@@ -2,7 +2,7 @@
   id: Human
   name: species-name-human
   roundStart: true
-  bonusTraitPoints: 2 # LuaM
+  bonusTraitPoints: 2 # SCM
   prototype: MobHuman
   sprites: MobHumanSprites
   markingLimits: MobHumanMarkingLimits

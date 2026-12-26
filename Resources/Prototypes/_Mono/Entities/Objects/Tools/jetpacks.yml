@@ -14,13 +14,13 @@
     sprite: _Mono/Objects/Tanks/Jetpacks/purple.rsi
   - type: Jetpack
     detectionRange: 16
-  # LuaM start
+  # SCM start
   - type: GasTank
     outputPressure: 5.0
     air:
       # 13 minutes of thrust
       volume: 50
-  # LuaM end
+  # SCM end
 
 #Filled ADM
 - type: entity
@@ -30,11 +30,11 @@
   suffix: Filled
   components:
   - type: GasTank
-    outputPressure: 5 # LuaM: 42.6 > 5
+    outputPressure: 5 # SCM: 42.6 > 5
     air:
       # 13 minutes thrust
-      volume: 50 # LuaM: 5 > 50
-      temperature: 72.0 # LuaM: 293.15 > 72.0 Сжижка для боргов темка.
+      volume: 50 # SCM: 5 > 50
+      temperature: 72.0 # SCM: 293.15 > 72.0 Сжижка для боргов темка.
       moles:
-        - 84.63 # oxygen # LuaM: 1.025689525 > 84.63
-      # - 1.025689525 # nitrogen # LuaM commented
+        - 84.63 # oxygen # SCM: 1.025689525 > 84.63
+      # - 1.025689525 # nitrogen # SCM commented

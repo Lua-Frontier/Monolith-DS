@@ -62,7 +62,7 @@ public sealed partial class GridPreloaderSystem : SharedGridPreloaderSystem
         if (!PreloadingEnabled)
             return;
 
-        // LuaM
+        // SCM
         if (_prototype.Count<PreloadedGridPrototype>() == 0)
             return;
 

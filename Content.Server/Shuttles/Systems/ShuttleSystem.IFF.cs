@@ -1,4 +1,4 @@
-using Content.Server._LuaM.Shuttles; // LuaM
+using Content.Server._SCM.Shuttles; // SCM
 using Content.Server.Shuttles.Components;
 using Content.Shared.CCVar;
 using Content.Shared.Shuttles.BUIStates;
@@ -38,7 +38,7 @@ public sealed partial class ShuttleSystem
         }
     }
 
-    // LuaM-start: consoles that only work on the ships of certain shipyards
+    // SCM-start: consoles that only work on the ships of certain shipyards
     private IFFFlags GetAllowedIFFFlags(IFFConsoleComponent component, EntityUid? grid)
     {
         if (component.AllowedShipGroups.Count == 0)
@@ -48,7 +48,7 @@ public sealed partial class ShuttleSystem
             ? component.AllowedFlags
             : IFFFlags.None;
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnIFFConsoleOpen(EntityUid uid, IFFConsoleComponent component, ref BoundUIOpenedEvent args)
     {
@@ -57,7 +57,7 @@ public sealed partial class ShuttleSystem
         {
             _uiSystem.SetUiState(uid, IFFConsoleUiKey.Key, new IFFConsoleBoundUserInterfaceState()
             {
-                AllowedFlags = GetAllowedIFFFlags(component, xform?.GridUid), // LuaM
+                AllowedFlags = GetAllowedIFFFlags(component, xform?.GridUid), // SCM
                 Flags = IFFFlags.None,
             });
             return;
@@ -67,7 +67,7 @@ public sealed partial class ShuttleSystem
         {
             _uiSystem.SetUiState(uid, IFFConsoleUiKey.Key, new IFFConsoleBoundUserInterfaceState()
             {
-                AllowedFlags = GetAllowedIFFFlags(component, xform?.GridUid), // LuaM
+                AllowedFlags = GetAllowedIFFFlags(component, xform?.GridUid), // SCM
                 Flags = IFFFlags.None,
             });
             return;
@@ -75,7 +75,7 @@ public sealed partial class ShuttleSystem
 
         _uiSystem.SetUiState(uid, IFFConsoleUiKey.Key, new IFFConsoleBoundUserInterfaceState()
         {
-            AllowedFlags = GetAllowedIFFFlags(component, xform.GridUid), // LuaM
+            AllowedFlags = GetAllowedIFFFlags(component, xform.GridUid), // SCM
             Flags = iff.Flags,
         });
     }
@@ -85,28 +85,28 @@ public sealed partial class ShuttleSystem
         if (!TryComp(uid, out TransformComponent? xform) || xform.GridUid == null)
             return;
 
-        // LuaM-start: ship check, and the imperial console hides the detection label as well
+        // SCM-start: ship check, and the imperial console hides the detection label as well
         var allowed = GetAllowedIFFFlags(component, xform.GridUid);
         if ((allowed & IFFFlags.HideLabel) == 0x0)
             return;
 
         var flags = IFFFlags.HideLabel | (allowed & IFFFlags.HideLabelAlways);
-        // LuaM-end
+        // SCM-end
 
         if (!args.Show)
         {
-            AddIFFFlag(xform.GridUid.Value, flags); // LuaM: HideLabel > flags
+            AddIFFFlag(xform.GridUid.Value, flags); // SCM: HideLabel > flags
         }
         else
         {
-            RemoveIFFFlag(xform.GridUid.Value, flags); // LuaM: HideLabel > flags
+            RemoveIFFFlag(xform.GridUid.Value, flags); // SCM: HideLabel > flags
         }
     }
 
     private void OnIFFShowVessel(EntityUid uid, IFFConsoleComponent component, IFFShowVesselMessage args)
     {
         if (!TryComp(uid, out TransformComponent? xform) || xform.GridUid == null ||
-            (GetAllowedIFFFlags(component, xform.GridUid) & IFFFlags.Hide) == 0x0) // LuaM: ship check
+            (GetAllowedIFFFlags(component, xform.GridUid) & IFFFlags.Hide) == 0x0) // SCM: ship check
         {
             return;
         }
@@ -130,7 +130,7 @@ public sealed partial class ShuttleSystem
         {
             _uiSystem.SetUiState(uid, IFFConsoleUiKey.Key, new IFFConsoleBoundUserInterfaceState()
             {
-                AllowedFlags = GetAllowedIFFFlags(component, Transform(uid).GridUid), // LuaM
+                AllowedFlags = GetAllowedIFFFlags(component, Transform(uid).GridUid), // SCM
                 Flags = IFFFlags.None,
             });
         }
@@ -138,7 +138,7 @@ public sealed partial class ShuttleSystem
         {
             _uiSystem.SetUiState(uid, IFFConsoleUiKey.Key, new IFFConsoleBoundUserInterfaceState()
             {
-                AllowedFlags = GetAllowedIFFFlags(component, xform.GridUid), // LuaM
+                AllowedFlags = GetAllowedIFFFlags(component, xform.GridUid), // SCM
                 Flags = iff.Flags,
             });
         }
@@ -156,7 +156,7 @@ public sealed partial class ShuttleSystem
 
             _uiSystem.SetUiState(uid, IFFConsoleUiKey.Key, new IFFConsoleBoundUserInterfaceState()
             {
-                AllowedFlags = GetAllowedIFFFlags(comp, gridUid), // LuaM
+                AllowedFlags = GetAllowedIFFFlags(comp, gridUid), // SCM
                 Flags = component.Flags,
             });
         }

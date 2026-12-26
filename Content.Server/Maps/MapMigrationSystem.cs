@@ -23,7 +23,7 @@ public sealed partial class MapMigrationSystem : EntitySystem
 
     private static readonly string[] MigrationFiles = { "/migration.yml", "/nf_migration.yml", "/mono_migration.yml" }; // Monolith: custom migration file
 
-    private List<MappingDataNode>? _mappings; // LuaM: parsed migration files
+    private List<MappingDataNode>? _mappings; // SCM: parsed migration files
 
     public override void Initialize()
     {
@@ -89,15 +89,15 @@ public sealed partial class MapMigrationSystem : EntitySystem
 
     private void OnBeforeReadEvent(BeforeEntityReadEvent ev)
     {
-//        if (!TryReadFiles(out var mappings)) // Commented by LuaM
-//            return; // Commented by LuaM
-// LuaM-start: the migration files are parsed once instead of on every map or grid load
+//        if (!TryReadFiles(out var mappings)) // Commented by SCM
+//            return; // Commented by SCM
+// SCM-start: the migration files are parsed once instead of on every map or grid load
         if (_mappings == null && TryReadFiles(out var read))
             _mappings = read;
 
         if (_mappings is not { } mappings)
             return;
-// LuaM-end
+// SCM-end
 
         // Delta-V: apply a set of mappings
         foreach (var mapping in mappings)

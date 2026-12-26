@@ -1,7 +1,7 @@
 using System.Numerics;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Shared.EntityTable.ValueSelector;
 
@@ -18,6 +18,6 @@ public sealed partial class RangeNumberSelector : NumberSelector
 
     public override float Get(System.Random rand, IEntityManager entMan, IPrototypeManager proto)
     {
-        return SeededRandom.NextFloat(rand, Range.X, Range.Y + 1); // LuaM
+        return SeededRandom.NextFloat(rand, Range.X, Range.Y + 1); // SCM
     }
 }

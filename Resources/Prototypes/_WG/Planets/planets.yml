@@ -2,8 +2,8 @@
 
 - type: wgPlanetSurface
   id: WGSurfaceAsclepiu
-  planetType: PlanetTypeHabitable # LuaM: Verda
-  luamSwitch: Verda # LuaM: luam.planet_verda
+  planetType: PlanetTypeHabitable # SCM: Verda
+  scmSwitch: Verda # SCM: scm.planet_verda
   ground: WGAsclepiuSurface
   radius: 384
   pois: WGPoisAsclepiu

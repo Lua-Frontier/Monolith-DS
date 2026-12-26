@@ -65,7 +65,7 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
     {
         network = EntityUid.Invalid;
 
-        if (!PlanetCVars.NetworksEnabled(_cfg) || planet.Comp.Surface is not { } surfaceId) // LuaM
+        if (!PlanetCVars.NetworksEnabled(_cfg) || planet.Comp.Surface is not { } surfaceId) // SCM
             return false;
 
         if (!_proto.TryIndex(surfaceId, out var surface))
@@ -74,7 +74,7 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
             return false;
         }
 
-        if (!PlanetCVars.SurfaceEnabled(_cfg, surface)) // LuaM: also gate adoption after a switch change
+        if (!PlanetCVars.SurfaceEnabled(_cfg, surface)) // SCM: also gate adoption after a switch change
             return false;
 
         if (planet.Comp.Network is { } already && TryGetEntity(already, out _))
@@ -98,10 +98,10 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
 
         network = built;
         planet.Comp.Network = GetNetEntity(built);
-        // LuaM-start: the orbit also receives drifting hulls through the gravity well.
+        // SCM-start: the orbit also receives drifting hulls through the gravity well.
         var stack = Comp<WGPlanetNetworkComponent>(built);
         planet.Comp.OrbitMap = stack.GenerationState == WGPlanetGenerationState.Ready ? GetNetEntity(stack.OrbitMap) : null;
-        // LuaM-end
+        // SCM-end
         Dirty(planet);
         return true;
     }
@@ -109,19 +109,19 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
     /// <summary>Builds a planet z-stack at a world position; returns its network, or null on failure.</summary>
     public EntityUid? BuildNetwork(WGPlanetSurfacePrototype surface, Vector2 centre, string displayName, EntityUid? planetEntity)
     {
-        // LuaM-start
+        // SCM-start
         // Standalone tools can explicitly build unlisted worlds such as Carcinoma.
-        var enabled = surface.LuaMSwitch == LuaMPlanetSwitch.None
+        var enabled = surface.SCMSwitch == SCMPlanetSwitch.None
             ? PlanetCVars.NetworksEnabled(_cfg)
             : PlanetCVars.SurfaceEnabled(_cfg, surface);
         if (!enabled)
         {
-            Log.Warning($"Refused to build a planet network for \"{surface.ID}\": surface or luam.zlevels_grid_networks is off.");
+            Log.Warning($"Refused to build a planet network for \"{surface.ID}\": surface or scm.zlevels_grid_networks is off.");
             return null;
         }
-        // LuaM-end
+        // SCM-end
 
-        // LuaM-start: synchronous setup also runs for streamed worlds that have no preload queue.
+        // SCM-start: synchronous setup also runs for streamed worlds that have no preload queue.
         var layers = new List<EntityUid>();
         var lower = new List<EntityUid>();
         EntityUid? network = null;
@@ -143,11 +143,11 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
     private EntityUid? BuildLayers(WGPlanetSurfacePrototype surface, Vector2 centre, string displayName,
         EntityUid? planetEntity, List<EntityUid> layers, List<EntityUid> lower, ref EntityUid? pendingNetwork)
     {
-        // LuaM-end
+        // SCM-end
 
         // Every map stays uninitialised until InitializeZNetwork, so the network registry lands on all of them at once.
         var ground = _planet.SpawnPlanet(surface.Ground, runMapInit: false);
-        layers.Add(ground); // LuaM
+        layers.Add(ground); // SCM
 
         // Set the seed before any chunk loads; EnsurePlanet otherwise rolls a random one.
         if (surface.Seed is { } biomeSeed && TryComp<BiomeComponent>(ground, out var groundBiome))
@@ -193,7 +193,7 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
         RaiseLocalEvent(ref lowerEv);
 
         var network = _zLevels.CreateMapNetwork(surface.NetworkComponents);
-        pendingNetwork = network.Owner; // LuaM
+        pendingNetwork = network.Owner; // SCM
         _meta.SetEntityName(network, Loc.GetString("wg-planet-network-name", ("planet", displayName)));
 
         for (var depth = 0; depth < layers.Count; depth++)
@@ -254,14 +254,14 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
             }
         }
 
-        // LuaM-start: every layer under the sky starts on the same standard air, whatever the planet; players change it from there
-        var luamAir = LuaMStandardAir();
+        // SCM-start: every layer under the sky starts on the same standard air, whatever the planet; players change it from there
+        var scmAir = SCMStandardAir();
         foreach (var layer in layers.Concat(lower))
         {
             if (layer != orbit)
-                _atmos.SetMapAtmosphere(layer, false, luamAir);
+                _atmos.SetMapAtmosphere(layer, false, scmAir);
         }
-        // LuaM-end
+        // SCM-end
 
         if (surface.GroundComponents is { } groundComponents)
             EntityManager.AddComponents(ground, groundComponents, removeExisting: false);
@@ -331,10 +331,10 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
     /// <summary>Deletes a half-built network and every map spawned for it.</summary>
     private void UnwindBuild(EntityUid? network, List<EntityUid> layers, List<EntityUid> lower)
     {
-        // LuaM-start
+        // SCM-start
         if (network is { } uid && !TerminatingOrDeleted(uid))
             _zLevels.DeleteMapNetwork(uid);
-        // LuaM-end
+        // SCM-end
 
         foreach (var layer in layers.Concat(lower))
         {
@@ -371,9 +371,9 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
         _zLevels.DeleteMapNetwork(network);
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>Station air at 101.325 kPa and 20 C, what fixgridatmos fills a grid with.</summary>
-    public static GasMixture LuaMStandardAir()
+    public static GasMixture SCMStandardAir()
     {
         var air = new GasMixture(Atmospherics.CellVolume) { Temperature = Atmospherics.T20C };
         air.AdjustMoles(Gas.Oxygen, Atmospherics.OxygenMolesStandard);
@@ -381,5 +381,5 @@ public sealed partial class WGPlanetNetworkSystem : EntitySystem
         air.MarkImmutable();
         return air;
     }
-    // LuaM-end
+    // SCM-end
 }

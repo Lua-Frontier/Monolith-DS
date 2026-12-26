@@ -2,7 +2,7 @@ using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
-using Robust.Client.Graphics; // LuaM
+using Robust.Client.Graphics; // SCM
 
 namespace Content.Client.PowerCell;
 
@@ -51,14 +51,14 @@ public sealed partial class PowerCellSystem : SharedPowerCellSystem
 
         if (_appearance.TryGetData<byte>(uid, PowerCellVisuals.ChargeLevel, out var level, args.Component))
         {
-            if (level == 0 || !component.ChargeBars && level == 1) // LuaM
+            if (level == 0 || !component.ChargeBars && level == 1) // SCM
             {
                 _sprite.LayerSetVisible((uid, args.Sprite), PowerCellVisualLayers.Unshaded, false);
                 return;
             }
 
-            _sprite.LayerSetVisible((uid, args.Sprite), PowerCellVisualLayers.Unshaded, true); // LuaM: false > true
-            // LuaM-start
+            _sprite.LayerSetVisible((uid, args.Sprite), PowerCellVisualLayers.Unshaded, true); // SCM: false > true
+            // SCM-start
             var state = component.ChargeBars ? $"o{level}" : $"o{level - 2}";
             if (_sprite.LayerMapTryGet((uid, args.Sprite), PowerCellVisualLayers.Unshaded, out var index, false)
                 && _sprite.LayerGetEffectiveRsi((uid, args.Sprite), index) is { } rsi
@@ -76,11 +76,11 @@ public sealed partial class PowerCellSystem : SharedPowerCellSystem
             }
 
             _sprite.LayerSetRsiState((uid, args.Sprite), PowerCellVisualLayers.Unshaded, state);
-            // LuaM-end
+            // SCM-end
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private static string? FindChargeState(RSI rsi, byte level)
     {
         const int maxState = 4;
@@ -103,7 +103,7 @@ public sealed partial class PowerCellSystem : SharedPowerCellSystem
 
         return null;
     }
-    // LuaM-end
+    // SCM-end
 
     private enum PowerCellVisualLayers : byte
     {

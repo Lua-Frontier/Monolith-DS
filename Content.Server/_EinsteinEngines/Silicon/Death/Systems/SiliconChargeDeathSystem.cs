@@ -29,7 +29,7 @@ public sealed partial class SiliconDeathSystem : EntitySystem
     {
         if (!_silicon.TryGetSiliconBattery(uid, out var batteryComp))
         {
-            if (!siliconDeadComp.Dead) // LuaM
+            if (!siliconDeadComp.Dead) // SCM
                 SiliconDead(uid, siliconDeadComp, batteryComp, uid);
             return;
         }

@@ -1,6 +1,6 @@
 - type: loadout
   id: MercenaryClothingHeadHatBH
-  price: 100 # LuaM: 0 > 100
+  price: 100 # SCM: 0 > 100
   equipment:
     head: ClothingHeadHatBH
 

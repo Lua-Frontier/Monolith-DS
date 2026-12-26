@@ -81,7 +81,7 @@
   # - ChemDispenserMachineCircuitboard # Frontier: dynamic
   # - ChemMasterMachineCircuitboard # Frontier: dynamic
   - CondenserMachineCircuitBoard
-  # - HotplateMachineCircuitboard # Frontier: dynamic # LuaM: thermobath disabled, hotplate restored
+  # - HotplateMachineCircuitboard # Frontier: dynamic # SCM: thermobath disabled, hotplate restored
   - OperatingTableCircuitboard # Shitmed Change
   - OrganHarvesterMachineCircuitboard # :)
 

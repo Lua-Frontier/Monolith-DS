@@ -4,26 +4,26 @@
   - ClothingOuterHardsuitPirateScafRogue
   - ClothingOuterVestWebRogue
   - ClothingOuterVestWebEliteRogue
-  # - ClothingOuterHardsuitPDVMedic # Commented by LuaM
+  # - ClothingOuterHardsuitPDVMedic # Commented by SCM
   - ClothingShoesBootsMagSyndieRogue
   - ClothingMaskGasSyndicateRogue
   - ClothingEyesThermalVisionGoggles
-  # LuaM-start:
+  # SCM-start:
   - ArmorPlateStorageT4PDVRecipe
   - ClothingBackpackPDVTarkhanRecipe
   - ClothingShoesBootsMagAdvPDVRecipe
-  - ModsuitModuleVoidAdvanced # LuaM
+  - ModsuitModuleVoidAdvanced # SCM
   - JetpackPDVRecipe
   - JetpackVoidPDVRecipe
   - ClothingShoesBootsSpeedPDVRecipe # the speed boots tech disk
-  # LuaM-end
+  # SCM-end
 
 - type: latheRecipePack
   id: MonoRogueGearProDynamic # for syndie hardsuits and shit
   recipes:
   - ClothingOuterHardsuitSyndieRogue
   - ClothingOuterHardsuitSyndieEliteRogue
-  - ClothingModsuitRogue # LuaM
+  - ClothingModsuitRogue # SCM
   - ClothingOuterHardsuitJuggernautRogue
   - ClothingOuterHardsuitCybersunStealthRogue
 # - ClothingOuterHardsuitSyndieCommanderRogue
@@ -31,10 +31,10 @@
 - type: latheRecipePack
   id: MonoRogueWeaponsDynamicMelee
   recipes:
-  - EnergySwordPDVRecipe # LuaM: EnergySwordRogue > EnergySwordPDVRecipe
+  - EnergySwordPDVRecipe # SCM: EnergySwordRogue > EnergySwordPDVRecipe
   - EnergyDaggerRogue
   - HeavyBallisticShield
-  - TelescopicShieldPDVRecipe # LuaM: TelescopicShield > TelescopicShieldPDVRecipe
+  - TelescopicShieldPDVRecipe # SCM: TelescopicShield > TelescopicShieldPDVRecipe
   - HFSwordVT7
 
 - type: latheRecipePack
@@ -48,19 +48,19 @@
   - WeaponSubMachineGunAtreidesRogue
   - WeaponLauncherPanzeroRogue
   - WeaponShotgunBulldogRogue
-  # - WeaponSniperHristovRogue # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+  # - WeaponSniperHristovRogue # SCM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
   - WeaponSubMachineGunMla73Rogue
   - WeaponDEWBasilisk
   - WeaponShotgunSultanPulsar
   - WeaponLightMachineGunL6Rogue
   - WeaponRifleBurnerRogue
-  - WeaponLMGPKMSPDV # LuaM
-  - WeaponPistolHawk4PDV # LuaM
-  - WeaponLauncherChinaLakePDV # LuaM
-  # LuaM-start: grenades for the China Lake, the other ones are in DynamicAmmoRecipePack
+  - WeaponLMGPKMSPDV # SCM
+  - WeaponPistolHawk4PDV # SCM
+  - WeaponLauncherChinaLakePDV # SCM
+  # SCM-start: grenades for the China Lake, the other ones are in DynamicAmmoRecipePack
   - 40mmGrenadeFragmentationPDV
   - 40mmGrenadeBatonPDV
-  # LuaM-end
+  # SCM-end
 
 - type: latheRecipePack
   id: MonoRogueVouchersDynamic
@@ -78,25 +78,25 @@
 - type: latheRecipePack
   id: MonoRogueMiscDynamic
   recipes:
-  # LuaM-start: JawsOfLifeRogue > the PDV tools, the Syndicate jaws stay on the tech disk
+  # SCM-start: JawsOfLifeRogue > the PDV tools, the Syndicate jaws stay on the tech disk
   - JawsOfLifePDVRecipe
   - PowerDrillPDVRecipe
   - WelderExperimentalPDVRecipe
   - AgentIDCardPDVRecipe
-  # LuaM-end
+  # SCM-end
   - HyposprayRogue
   - AccessBreakerRogue
   - EmagRogue
-  # - NaniteApplicatorSyndicate # Commented by LuaM
+  # - NaniteApplicatorSyndicate # Commented by SCM
   - BasicBorgCombatModulePDV
   - AdvancedBorgCombatModulePDV
   - PrintableDirtyBomb
   - AutosurgeonIASPDV
   - AutosurgeonAdvHeartPDV
-  # LuaM-start: humanity chips
+  # SCM-start: humanity chips
   - AutosurgeonHumanityChipMk2Recipe
   - AutosurgeonPlateletFactoriesMk3Recipe
   - AutosurgeonOpticalCamoPDVRecipe
   - AutosurgeonBerserkHeartPDVRecipe
-  # LuaM-end
+  # SCM-end
   - AutosurgeonDermalArmorPDV

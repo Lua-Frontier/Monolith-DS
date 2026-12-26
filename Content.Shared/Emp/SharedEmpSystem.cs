@@ -6,7 +6,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Timing;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
-using Content.Shared._NF.Emp.Components; // LuaM
+using Content.Shared._NF.Emp.Components; // SCM
 
 namespace Content.Shared.Emp;
 
@@ -20,7 +20,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
 
     private HashSet<EntityUid> _entSet = new();
 
-    // LuaM-start: the blast visual matches the pulse range instead of a fixed 5 tiles
+    // SCM-start: the blast visual matches the pulse range instead of a fixed 5 tiles
     private const float MinBlastVisualRange = 0.5f;
 
     private void SetBlastVisualRange(EntityUid blast, float range)
@@ -31,7 +31,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
         blastComp.VisualRange = MathF.Max(range, MinBlastVisualRange);
         Dirty(blast, blastComp);
     }
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
@@ -62,7 +62,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
         }
         // TODO: replace with PredictedSpawn once it works with animated sprites
         if (_net.IsServer)
-            SetBlastVisualRange(Spawn(EmpPulseEffectPrototype, mapCoordinates), range); // LuaM
+            SetBlastVisualRange(Spawn(EmpPulseEffectPrototype, mapCoordinates), range); // SCM
 
         var coordinates = _transform.ToCoordinates(mapCoordinates);
         _audio.PlayPredicted(EmpSound, coordinates, user);
@@ -86,7 +86,7 @@ public abstract partial class SharedEmpSystem : EntitySystem
         }
         // TODO: replace with PredictedSpawn once it works with animated sprites
         if (_net.IsServer)
-            SetBlastVisualRange(Spawn(EmpPulseEffectPrototype, coordinates), range); // LuaM
+            SetBlastVisualRange(Spawn(EmpPulseEffectPrototype, coordinates), range); // SCM
 
         _audio.PlayPredicted(EmpSound, coordinates, user);
     }

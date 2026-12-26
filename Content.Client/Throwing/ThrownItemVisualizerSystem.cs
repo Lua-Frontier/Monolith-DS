@@ -1,10 +1,10 @@
-﻿using System.Linq; // LuaM
-using System.Numerics; // LuaM
+﻿using System.Linq; // SCM
+using System.Numerics; // SCM
 using Content.Shared.Throwing;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
 using Robust.Shared.Animations;
-using Robust.Shared.Timing; // LuaM
+using Robust.Shared.Timing; // SCM
 
 namespace Content.Client.Throwing;
 
@@ -15,61 +15,61 @@ public sealed partial class ThrownItemVisualizerSystem : EntitySystem
 {
     [Dependency] private AnimationPlayerSystem _anim = default!;
     [Dependency] private SpriteSystem _sprite = default!;
-    [Dependency] private IGameTiming _timing = default!; // LuaM
+    [Dependency] private IGameTiming _timing = default!; // SCM
 
     private const string AnimationKey = "thrown-item";
 
-    // LuaM start
+    // SCM start
     // -- Предсказанный бросок анимируется один раз: состояния сервера и перепредсказание приходят с тем же ThrownTime.
     // -- Исходный масштаб хранится здесь, а не в компоненте: после сброса предсказания компонент полёта приходит новым,
     // -- и оборванная на увеличенном спрайте анимация иначе становилась новой базой, предмет рос с каждым броском
     private readonly Dictionary<EntityUid, (TimeSpan? ThrownTime, Vector2 BaseScale)> _animated = new();
-    // LuaM end
+    // SCM end
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<ThrownItemComponent, AfterAutoHandleStateEvent>(OnAutoHandleState);
-        SubscribeLocalEvent<ThrownItemComponent, ComponentStartup>(OnStartup); // LuaM
+        SubscribeLocalEvent<ThrownItemComponent, ComponentStartup>(OnStartup); // SCM
         SubscribeLocalEvent<ThrownItemComponent, ComponentShutdown>(OnShutdown);
     }
 
-    // LuaM start
+    // SCM start
     private void OnStartup(EntityUid uid, ThrownItemComponent component, ComponentStartup args)
     {
         if (_timing.IsFirstTimePredicted && !_timing.ApplyingState)
             TryAnimate(uid, component);
     }
-    // LuaM end
+    // SCM end
 
     private void OnAutoHandleState(EntityUid uid, ThrownItemComponent component, ref AfterAutoHandleStateEvent args)
     {
-        TryAnimate(uid, component); // LuaM
+        TryAnimate(uid, component); // SCM
     }
 
-    private void TryAnimate(EntityUid uid, ThrownItemComponent component) // LuaM
+    private void TryAnimate(EntityUid uid, ThrownItemComponent component) // SCM
     {
         if (!TryComp<SpriteComponent>(uid, out var sprite) || !component.Animate)
             return;
 
-        // LuaM start
+        // SCM start
         if (_animated.TryGetValue(uid, out var animated) && animated.ThrownTime == component.ThrownTime
             || component.LandTime is { } land && land <= _timing.CurTime)
             return;
-        // LuaM end
+        // SCM end
 
         var animationPlayer = EnsureComp<AnimationPlayerComponent>(uid);
 
         if (_anim.HasRunningAnimation(uid, animationPlayer, AnimationKey))
             return;
 
-        var baseScale = _animated.TryGetValue(uid, out var previous) ? previous.BaseScale : sprite.Scale; // LuaM
-        var anim = GetAnimation(component, baseScale); // LuaM: (uid, component, sprite) > component, baseScale
+        var baseScale = _animated.TryGetValue(uid, out var previous) ? previous.BaseScale : sprite.Scale; // SCM
+        var anim = GetAnimation(component, baseScale); // SCM: (uid, component, sprite) > component, baseScale
         if (anim == null)
             return;
 
-        // LuaM start
+        // SCM start
         if (_animated.Count > 256)
         {
             foreach (var stale in _animated.Keys.Where(e => !Exists(e)).ToList())
@@ -77,13 +77,13 @@ public sealed partial class ThrownItemVisualizerSystem : EntitySystem
         }
 
         _animated[uid] = (component.ThrownTime, baseScale);
-        // LuaM end
+        // SCM end
         _anim.Play((uid, animationPlayer), anim, AnimationKey);
     }
 
     private void OnShutdown(EntityUid uid, ThrownItemComponent component, ComponentShutdown args)
     {
-        // LuaM start
+        // SCM start
         if (_timing.ApplyingState && _animated.ContainsKey(uid) && component.LandTime > _timing.CurTime)
             return;
 
@@ -92,10 +92,10 @@ public sealed partial class ThrownItemVisualizerSystem : EntitySystem
 
         if (_anim.HasRunningAnimation(uid, AnimationKey))
             _anim.Stop(uid, AnimationKey);
-        // LuaM end
+        // SCM end
     }
 
-    private static Animation? GetAnimation(ThrownItemComponent component, Vector2 scale) // LuaM: Entity<ThrownItemComponent, SpriteComponent> > component, scale
+    private static Animation? GetAnimation(ThrownItemComponent component, Vector2 scale) // SCM: Entity<ThrownItemComponent, SpriteComponent> > component, scale
     {
         if (component.LandTime - component.ThrownTime is not { } length)
             return null;

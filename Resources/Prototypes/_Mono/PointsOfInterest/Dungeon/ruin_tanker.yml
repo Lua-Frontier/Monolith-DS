@@ -10,7 +10,7 @@
 - type: pointOfInterest
   id: AutomatedTanker
   parent: BaseMobilePOI
-  name: 'Автоматический Секториальный Танкер' # LuaM: 'Automated Inter Sector Tanker' > 'Автоматический Секториальный Танкер'
+  name: 'Автоматический Секториальный Танкер' # SCM: 'Automated Inter Sector Tanker' > 'Автоматический Секториальный Танкер'
   minimumDistance: 10000
   maximumDistance: 20000
   spawnGroup: Optional
@@ -23,18 +23,18 @@
 
 - type: gameMap
   id: AutomatedTanker
-  mapName: 'Автоматический Секториальный Танкер' # LuaM: 'Automated Inter Sector Tanker' > 'Автоматический Секториальный Танкер'
+  mapName: 'Автоматический Секториальный Танкер' # SCM: 'Automated Inter Sector Tanker' > 'Автоматический Секториальный Танкер'
   mapPath: /Maps/_Mono/POI/Dungeons/ruin_tanker.yml
   minPlayers: 0
   stations:
     AutomatedTanker:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Автоматический танкер, ходивший между секторами. Экипажа на борту нет и никогда не было, а вот груз ещё может найтись."
       stationProto: StandardFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Автоматический Секториальный Танкер' # LuaM: 'Automated Inter Sector Tanker' > 'Автоматический Секториальный Танкер'
+          mapNameTemplate: 'Автоматический Секториальный Танкер' # SCM: 'Automated Inter Sector Tanker' > 'Автоматический Секториальный Танкер'
         - type: StationJobs
           availableJobs: {}
         - type: StationDeadDropHintExempt

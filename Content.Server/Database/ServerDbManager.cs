@@ -257,7 +257,7 @@ namespace Content.Server.Database
         IAsyncEnumerable<SharedAdminLog> GetAdminLogs(LogFilter? filter = null);
         IAsyncEnumerable<JsonDocument> GetAdminLogsJson(LogFilter? filter = null);
         Task<int> CountAdminLogs(int round);
-        Task<(Dictionary<Guid, string> Players, int Count)?> GetAdminLogRound(int id, CancellationToken cancel); // LuaM
+        Task<(Dictionary<Guid, string> Players, int Count)?> GetAdminLogRound(int id, CancellationToken cancel); // SCM
 
         #endregion
 
@@ -493,7 +493,7 @@ namespace Content.Server.Database
             _db.Shutdown();
         }
 
-        // LuaM-start
+        // SCM-start
         // Reserve the order before Task.Run. Two split queries can otherwise both read the
         // same old job list and insert different high priorities for the same profile.
         private readonly PreferenceQueue _preferences = new();
@@ -541,7 +541,7 @@ namespace Content.Server.Database
                 }
             }
         }
-        // LuaM-end
+        // SCM-end
 
         public Task<PlayerPreferences> InitPrefsAsync(
             NetUserId userId,
@@ -549,37 +549,37 @@ namespace Content.Server.Database
             CancellationToken cancel)
         {
             DbWriteOpsMetric.Inc();
-            return _preferences.Run(userId, () => RunDbCommand(() => _db.InitPrefsAsync(userId, defaultProfile))); // LuaM
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.InitPrefsAsync(userId, defaultProfile))); // SCM
         }
 
         public Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
         {
             DbWriteOpsMetric.Inc();
-            return _preferences.Run(userId, () => RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index))); // LuaM
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.SaveSelectedCharacterIndexAsync(userId, index))); // SCM
         }
 
         public Task SaveCharacterSlotAsync(NetUserId userId, ICharacterProfile? profile, int slot)
         {
             DbWriteOpsMetric.Inc();
-            return _preferences.Run(userId, () => RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot))); // LuaM
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.SaveCharacterSlotAsync(userId, profile, slot))); // SCM
         }
 
         public Task DeleteSlotAndSetSelectedIndex(NetUserId userId, int deleteSlot, int newSlot)
         {
             DbWriteOpsMetric.Inc();
-            return _preferences.Run(userId, () => RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot))); // LuaM
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.DeleteSlotAndSetSelectedIndex(userId, deleteSlot, newSlot))); // SCM
         }
 
         public Task SaveAdminOOCColorAsync(NetUserId userId, Color color)
         {
             DbWriteOpsMetric.Inc();
-            return _preferences.Run(userId, () => RunDbCommand(() => _db.SaveAdminOOCColorAsync(userId, color))); // LuaM
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.SaveAdminOOCColorAsync(userId, color))); // SCM
         }
 
         public Task<PlayerPreferences?> GetPlayerPreferencesAsync(NetUserId userId, CancellationToken cancel)
         {
             DbReadOpsMetric.Inc();
-            return _preferences.Run(userId, () => RunDbCommand(() => _db.GetPlayerPreferencesAsync(userId, cancel))); // LuaM
+            return _preferences.Run(userId, () => RunDbCommand(() => _db.GetPlayerPreferencesAsync(userId, cancel))); // SCM
         }
 
         public Task<long> GetMonoCoinsAsync(NetUserId userId, CancellationToken cancel = default)
@@ -877,13 +877,13 @@ namespace Content.Server.Database
             return RunDbCommand(() => _db.GetAdminLogsJson(filter));
         }
 
-        // LuaM-start
+        // SCM-start
         public Task<(Dictionary<Guid, string> Players, int Count)?> GetAdminLogRound(int id, CancellationToken cancel)
         {
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetAdminLogRound(id, cancel));
         }
-        // LuaM-end
+        // SCM-end
 
         public Task<int> CountAdminLogs(int round)
         {

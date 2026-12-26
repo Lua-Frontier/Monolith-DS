@@ -161,6 +161,6 @@
     - LargeMilitaryPowerCell
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-fits-tsf-gpmg # LuaM
+    - description: extend-desc-fits-tsf-gpmg # SCM
       color: "#4f94ad"
       requireDetailRange: true

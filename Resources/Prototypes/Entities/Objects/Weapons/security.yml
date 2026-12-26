@@ -260,11 +260,11 @@
         enum.FlashVisualLayers.LightLayer:
           True: {visible: true}
           False: {visible: false}
-  - type: PhysicalComposition # LuaM recyclable
+  - type: PhysicalComposition # SCM recyclable
     materialComposition:
-      Steel: 50 # LuaM 100 > 50
-      Plastic: 100 # LuaM 200 > 100
-      Glass: 50 # LuaM 100 > 50
+      Steel: 50 # SCM 100 > 50
+      Plastic: 100 # SCM 200 > 100
+      Glass: 50 # SCM 100 > 50
 
 - type: entity
   name: flash

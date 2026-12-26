@@ -1,0 +1,25 @@
+trait-scm-ipc-corrosion-name = Corrosion Vulnerability
+trait-scm-ipc-corrosion-desc = Your chassis is poorly sealed against moisture and acid. Caustic damage is 50% higher, and water shorts your circuits: 5 shock damage for every 5 units.
+trait-scm-ipc-unstable-wiring-name = Unstable Wiring
+trait-scm-ipc-unstable-wiring-desc = Shock damage or a stamina crit shorts your wiring: you are stunned for 2.5 seconds, lose 25% of your battery and let out a discharge that deals 15 shock damage to you and everyone within 2.5 tiles. At most once every 30 seconds.
+trait-scm-ipc-power-hungry-name = Power Hungry
+trait-scm-ipc-power-hungry-desc = Your systems eat power: you use 15 charge per second, more than even a microreactor cell can recharge.
+trait-scm-ipc-fragile-chassis-name = Fragile Chassis
+trait-scm-ipc-fragile-chassis-desc = Your chassis is made of cheap alloys. Your health is 75 lower.
+trait-scm-ipc-complex-design-name = Complex Design
+trait-scm-ipc-complex-design-desc = You are hard to fix. Healing from any source, from nanites to welding, is half as strong, and welding repairs take twice as long.
+trait-scm-ipc-ancient-servos-name = Ancient Servos
+trait-scm-ipc-ancient-servos-desc = Your servos are long outdated. Your movement speed is 10% lower.
+
+unstable-wiring-short = The wiring sparks and shorts out!
+trait-scm-ipc-flimsy-bolts-name = Flimsy Bolts
+trait-scm-ipc-flimsy-bolts-desc = Your limbs are held on by cheap fasteners. They take half as much damage before they can be torn off, even while they still work.
+trait-scm-ipc-poor-thermal-insulation-name = Poor Thermal Insulation
+trait-scm-ipc-poor-thermal-insulation-desc = Your chassis barely holds heat, so in the cold your systems burn power to keep warm. While your chassis is below 0 °C, your charge drains twice as fast, whatever battery you put in.
+trait-scm-ipc-fragile-structure-name = Fragile Structure
+trait-scm-ipc-fragile-structure-desc = Your chassis is not sealed. Too low or too high pressure hurts you like it hurts organics, so you will not last long in space without a suit.
+trait-scm-ipc-auto-reboot-name = Automatic Reboot
+trait-scm-ipc-auto-reboot-desc = After a forced shutdown, such as from overheating or damage, you try to switch yourself back on every 60 seconds. It fails while you are still overheated, damaged past shutdown or out of charge.
+auto-reboot-failed = {$target} tries to reboot, but fails to switch on.
+trait-scm-ipc-conductive-shell-name = Conductive Shell
+trait-scm-ipc-conductive-shell-desc = Your punches send an electric discharge through the target: 7 shock damage and stamina loss. Punching a corpse works like a defibrillator, at most once every 5 seconds. Every hit costs 5% of your battery charge, no charge means no discharge.

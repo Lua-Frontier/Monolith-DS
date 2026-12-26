@@ -1,8 +1,8 @@
 using System.Numerics;
 using Content.Client._Lua.UserInterface;
 using Content.Client.Stylesheets;
-using Content.Client._LuaM.UserInterface.Hud; // LuaM
-using Content.Shared._LuaM.Shuttles; // LuaM
+using Content.Client._SCM.UserInterface.Hud; // SCM
+using Content.Shared._SCM.Shuttles; // SCM
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared.Shuttles.UI.MapObjects;
 using Robust.Client.Graphics;
@@ -20,13 +20,13 @@ public sealed partial class MapScreen
     private Font _mapObjectFont = default!;
     private Font _mapCompactFont = default!;
 
-    private readonly record struct MapObjectSortKey(int Group, string Name, bool Header = false); // LuaM: + Header
+    private readonly record struct MapObjectSortKey(int Group, string Name, bool Header = false); // SCM: + Header
 
-    private void InitializeLuaMap()
+    private void InitializeMapControls()
     {
         var cache = IoCManager.Resolve<IResourceCache>();
-        _mapObjectFont = LobbyHudStyles.MonoFont(cache, 9); // LuaM: NotoSans 9 > IBM Plex Mono 9
-        _mapCompactFont = LobbyHudStyles.MonoFont(cache, 9); // LuaM: NotoSans 10 > IBM Plex Mono 9
+        _mapObjectFont = LobbyHudStyles.MonoFont(cache, 9); // SCM: NotoSans 9 > IBM Plex Mono 9
+        _mapCompactFont = LobbyHudStyles.MonoFont(cache, 9); // SCM: NotoSans 10 > IBM Plex Mono 9
 
         MapZoomSlider.OnValueChanged += range => SetMapZoom(range.Value);
         MapRadar.WorldRangeChanged += _ => UpdateMapZoomDisplay();
@@ -54,7 +54,7 @@ public sealed partial class MapScreen
                 case Label label:
                     label.AddStyleClass(StyleNano.StyleClassLabelSmall);
                     break;
-                case Button button when !button.HasStyleClass(ConsoleStyles.Thin) && !button.HasStyleClass(ConsoleStyles.Toggle) && !button.HasStyleClass(ConsoleStyles.Stick) && !button.HasStyleClass(ConsoleStyles.StickToggle): // LuaM: thin and stick buttons keep their mono font
+                case Button button when !button.HasStyleClass(ConsoleStyles.Thin) && !button.HasStyleClass(ConsoleStyles.Toggle) && !button.HasStyleClass(ConsoleStyles.Stick) && !button.HasStyleClass(ConsoleStyles.StickToggle): // SCM: thin and stick buttons keep their mono font
                     button.Label.FontOverride = _mapCompactFont;
                     break;
                 case Slider slider:
@@ -70,7 +70,7 @@ public sealed partial class MapScreen
     {
         slider.BackgroundStyleBoxOverride = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#07090A"), // LuaM: #121512 > #07090A
+            BackgroundColor = Color.FromHex("#07090A"), // SCM: #121512 > #07090A
             ContentMarginTopOverride = 2,
             ContentMarginBottomOverride = 2,
         };
@@ -82,8 +82,8 @@ public sealed partial class MapScreen
         };
         slider.ForegroundStyleBoxOverride = new StyleBoxFlat
         {
-            BackgroundColor = Color.FromHex("#1A1F22"), // LuaM: #2A302A > #1A1F22
-            BorderColor = Color.FromHex("#3D484D"), // LuaM: #3E463E > #3D484D
+            BackgroundColor = Color.FromHex("#1A1F22"), // SCM: #2A302A > #1A1F22
+            BorderColor = Color.FromHex("#3D484D"), // SCM: #3E463E > #3D484D
             BorderThickness = new Thickness(1),
             ContentMarginTopOverride = 2,
             ContentMarginBottomOverride = 2,
@@ -121,10 +121,10 @@ public sealed partial class MapScreen
         gridButton.AddStyleClass(HudThemeStyles.ListRow);
         gridButton.Label.ClipText = true;
         gridButton.Label.Align = Label.AlignMode.Left;
-        gridButton.Label.FontColorOverride = GetMapObjectColor(mapObj); // LuaM: имя в цвете объекта
-        gridButton.Label.FontOverride = _mapCompactFont; // LuaM: строка списка моноширинным, как в ките
+        gridButton.Label.FontColorOverride = GetMapObjectColor(mapObj); // SCM: имя в цвете объекта
+        gridButton.Label.FontOverride = _mapCompactFont; // SCM: строка списка моноширинным, как в ките
         gridButton.OnPressed += _ => OnMapObjectPress(mapObj);
-        Content.Client._LuaM.UserInterface.Hud.HudMarquee.Attach(gridButton); // LuaM
+        Content.Client._SCM.UserInterface.Hud.HudMarquee.Attach(gridButton); // SCM
 
         var iconSlot = new CenterContainer()
         {
@@ -158,27 +158,27 @@ public sealed partial class MapScreen
                 MaxWidth = 32,
                 MinHeight = 18f,
             };
-            trackButton.AddStyleClass(ConsoleStyles.Button); // LuaM: ButtonSquare > console button
-            trackButton.AddChild(new MapTargetIcon()); // LuaM
+            trackButton.AddStyleClass(ConsoleStyles.Button); // SCM: ButtonSquare > console button
+            trackButton.AddChild(new MapTargetIcon()); // SCM
             trackButton.OnPressed += _ =>
             {
                 CentreMapOn(mapObj);
                 OnMapObjectPress(mapObj);
-            }; // LuaM: OnMapObjectTrackPress > the crosshair centres the map and selects the object
+            }; // SCM: OnMapObjectTrackPress > the crosshair centres the map and selects the object
             row.AddChild(trackButton);
         }
 
-        return WrapMapListRow(mapObj, row); // LuaM: row > WrapMapListRow
+        return WrapMapListRow(mapObj, row); // SCM: row > WrapMapListRow
     }
 
     private MapObjectSortKey GetMapObjectSortKey(IMapObject mapObj)
     {
-        // LuaM: the sector station and points of interest right under our own ship, then the rest
+        // SCM: the sector station and points of interest right under our own ship, then the rest
         var group = mapObj switch
         {
             GridMapObject grid when grid.Entity == _shuttleEntity => 0,
-            GridMapObject grid when IsMaskedGrid(grid) => 4, // LuaM: unknown signatures go last
-            GridMapObject grid when _entManager.HasComponent<SectorLandmarkComponent>(grid.Entity) => 1, // LuaM
+            GridMapObject grid when IsMaskedGrid(grid) => 4, // SCM: unknown signatures go last
+            GridMapObject grid when _entManager.HasComponent<SectorLandmarkComponent>(grid.Entity) => 1, // SCM
             GridMapObject grid when IsStationMapObject(grid) => 2,
             GridMapObject => 3,
             ShuttleBeaconObject => 5,
@@ -186,7 +186,7 @@ public sealed partial class MapScreen
             _ => 7,
         };
 
-        group = MapKindGroup(GetMapObjectKind(mapObj)); // LuaM: groups by the kind of the object, with a caption each
+        group = MapKindGroup(GetMapObjectKind(mapObj)); // SCM: groups by the kind of the object, with a caption each
         return new MapObjectSortKey(group, mapObj.Name);
     }
 
@@ -196,13 +196,13 @@ public sealed partial class MapScreen
         if (groupCompare != 0)
             return groupCompare;
 
-        if (x.Header != y.Header) // LuaM: the group caption goes first
+        if (x.Header != y.Header) // SCM: the group caption goes first
             return x.Header ? -1 : 1;
 
         return string.Compare(x.Name, y.Name, StringComparison.CurrentCultureIgnoreCase);
     }
 
-// LuaM-start: the same marks as on the sector map
+// SCM-start: the same marks as on the sector map
     private Control CreateMapObjectIcon(IMapObject mapObj)
     {
         return mapObj switch
@@ -219,8 +219,8 @@ public sealed partial class MapScreen
 
         return new MapGlyphIcon(kind, color);
     }
-// LuaM-end
-// LuaM-commented-start
+// SCM-end
+// SCM-commented-start
 //  private Control CreateMapObjectIcon(IMapObject mapObj)
 //  {
 //      if (mapObj is ShuttleBeaconObject)
@@ -229,7 +229,7 @@ public sealed partial class MapScreen
 //          return new MapObjectIconControl(MapObjectIconShape.Diamond, Color.FromHex("#E07070"), false);
 //      if (mapObj is GridMapObject grid)
 //      {
-//          if (IsMaskedGrid(grid)) // LuaM: a signature must not tell a ship from a station
+//          if (IsMaskedGrid(grid)) // SCM: a signature must not tell a ship from a station
 //              return new MapObjectIconControl(MapObjectIconShape.Hexagon, Color.FromHex("#8A96A8"), false);
 //
 //          if (IsStationMapObject(grid))
@@ -240,7 +240,7 @@ public sealed partial class MapScreen
 //
 //      return new MapObjectIconControl(MapObjectIconShape.Hexagon, Color.FromHex("#8A96A8"), false);
 //  }
-// LuaM-commented-end
+// SCM-commented-end
 
     /// <summary>
     /// Player shuttles carry a deed, anything else listed is a station or a point of interest.
@@ -257,8 +257,8 @@ public sealed partial class MapScreen
         Diamond,
     }
 
-// LuaM: the glyph control moved to MapGlyphIcon
-// LuaM-commented-start
+// SCM: the glyph control moved to MapGlyphIcon
+// SCM-commented-start
 //  private sealed class MapObjectIconControl : Control
 //  {
 //      private readonly MapObjectIconShape _shape;
@@ -303,5 +303,5 @@ public sealed partial class MapScreen
 //              _color);
 //      }
 //  }
-// LuaM-commented-end
+// SCM-commented-end
 }

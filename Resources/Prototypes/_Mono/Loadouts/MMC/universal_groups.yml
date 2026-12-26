@@ -11,11 +11,11 @@
   - MonoSecurityGuardBackpack
   - MonoSecurityGuardSatchel
   - MonoSecurityGuardDuffel
-  subgroups: # LuaM
-  - MercenaryBackpack # LuaM
-  - MonoMercenaryBackpack # LuaM
-  - PilotBackpack # LuaM
-  - MMCSubContractorBackpack # LuaM
+  subgroups: # SCM
+  - MercenaryBackpack # SCM
+  - MonoMercenaryBackpack # SCM
+  - PilotBackpack # SCM
+  - MMCSubContractorBackpack # SCM
   fallbacks:
   - ContractorClothingBackpack
 
@@ -27,12 +27,12 @@
   - MMCOfficeSuit
   - MMCOfficeSuitBlack
   - MMCWorkSuit
-  subgroups: # LuaM
-  - MercenaryJumpsuit # LuaM
-  - MonoMercenaryJumpsuit # LuaM
-  - LuaMMercenaryJumpsuit # LuaM
-  - PilotJumpsuit # LuaM
-  - ContractorJumpsuit # LuaM
+  subgroups: # SCM
+  - MercenaryJumpsuit # SCM
+  - MonoMercenaryJumpsuit # SCM
+  - SCMMercenaryJumpsuit # SCM
+  - PilotJumpsuit # SCM
+  - ContractorJumpsuit # SCM
   fallbacks:
   - MMCOfficeSuit
 
@@ -42,10 +42,10 @@
   minLimit: 0
   loadouts:
   - ContractorClothingBeltUtilityFilled
-  subgroups: # LuaM
-  - MMCSubMercenaryBeltEmployee # LuaM
-  - MonoMercenaryChestrig # LuaM
-  - MMCSubContractorBelt # LuaM
+  subgroups: # SCM
+  - MMCSubMercenaryBeltEmployee # SCM
+  - MonoMercenaryChestrig # SCM
+  - MMCSubContractorBelt # SCM
 
 - type: loadoutGroup
   id: MMCOuterClothing
@@ -56,10 +56,10 @@
   - MercenaryVestNormal
   - MercenaryClothingOuterArmorBPVestLight
   - MMCClothingOuterHardsuitMieyoMining
-  subgroups: # LuaM
-  - MMCSubLuaMMercenaryOuterClothing # LuaM
-  - MMCSubPilotOuterClothing # LuaM
-  - MMCSubContractorOuterClothing # LuaM
+  subgroups: # SCM
+  - MMCSubSCMMercenaryOuterClothing # SCM
+  - MMCSubPilotOuterClothing # SCM
+  - MMCSubContractorOuterClothing # SCM
 
 - type: loadoutGroup
   id: MMCEmployeeShoes
@@ -69,11 +69,11 @@
   - ContractorClothingShoesBootsLaceup
   - ContractorClothingShoesColorBlack
   - ContractorClothingShoesBootsSalvage
-  subgroups: # LuaM
-  - MercenaryShoes # LuaM
-  - LuaMMercenaryShoes # LuaM
-  - PilotShoes # LuaM
-  - MMCSubContractorShoes # LuaM
+  subgroups: # SCM
+  - MercenaryShoes # SCM
+  - SCMMercenaryShoes # SCM
+  - PilotShoes # SCM
+  - MMCSubContractorShoes # SCM
   fallbacks:
   - ContractorClothingShoesBootsLaceup
 
@@ -110,10 +110,10 @@
   - MercenaryClothingOuterArmorBPVestLight
   - MMCClothingOuterHardsuitMieyoMining
   - MMCClothingOuterHardsuitMieyoCombat
-  subgroups: # LuaM
-  - MMCSubLuaMMercenaryOuterClothing # LuaM
-  - MMCSubPilotOuterClothing # LuaM
-  - MMCSubContractorOuterClothing # LuaM
+  subgroups: # SCM
+  - MMCSubSCMMercenaryOuterClothing # SCM
+  - MMCSubPilotOuterClothing # SCM
+  - MMCSubContractorOuterClothing # SCM
   fallbacks:
   - MercenaryVestSlim
 
@@ -126,10 +126,10 @@
   - MercenaryClothingBeltWebbingsBigBlack
   - MercenaryClothingBeltSecurity
   - MercenaryClothingBeltSecurityEmpty
-  subgroups: # LuaM
-  - MMCSubMercenaryBeltCorpSec # LuaM
-  - MMCSubMonoMercenaryChestrig # LuaM
-  - ContractorBelt # LuaM
+  subgroups: # SCM
+  - MMCSubMercenaryBeltCorpSec # SCM
+  - MMCSubMonoMercenaryChestrig # SCM
+  - ContractorBelt # SCM
   fallbacks:
   - MercenaryClothingBeltWebbingsNormalBlack
 
@@ -140,11 +140,11 @@
   loadouts:
   - MercenaryClothingShoesBootsJack
   - MercenaryClothingShoesBootsCombat
-  subgroups: # LuaM
-  - MMCSubMercenaryShoes # LuaM
-  - LuaMMercenaryShoes # LuaM
-  - PilotShoes # LuaM
-  - ContractorShoes # LuaM
+  subgroups: # SCM
+  - MMCSubMercenaryShoes # SCM
+  - SCMMercenaryShoes # SCM
+  - PilotShoes # SCM
+  - ContractorShoes # SCM
   fallbacks:
   - MercenaryClothingShoesBootsCombat
 
@@ -156,11 +156,11 @@
   - MonoSecurityGuardBackpack
   - MonoSecurityGuardSatchel
   - MonoSecurityGuardDuffel
-  subgroups: # LuaM
-  - MercenaryBackpack # LuaM
-  - MonoMercenaryBackpack # LuaM
-  - PilotBackpack # LuaM
-  - ContractorBackpack # LuaM
+  subgroups: # SCM
+  - MercenaryBackpack # SCM
+  - MonoMercenaryBackpack # SCM
+  - PilotBackpack # SCM
+  - ContractorBackpack # SCM
   fallbacks:
   - MonoSecurityGuardBackpack
 
@@ -173,12 +173,12 @@
   - MMCFieldSuitJeans
   - MMCFieldSuitCargos
   - MMCFieldSuitWarm
-  subgroups: # LuaM
-  - MercenaryJumpsuit # LuaM
-  - MonoMercenaryJumpsuit # LuaM
-  - LuaMMercenaryJumpsuit # LuaM
-  - PilotJumpsuit # LuaM
-  - ContractorJumpsuit # LuaM
+  subgroups: # SCM
+  - MercenaryJumpsuit # SCM
+  - MonoMercenaryJumpsuit # SCM
+  - SCMMercenaryJumpsuit # SCM
+  - PilotJumpsuit # SCM
+  - ContractorJumpsuit # SCM
   fallbacks:
   - MMCFieldSuit
 
@@ -196,9 +196,9 @@
   name: loadout-group-contractor-balaclava
   minLimit: 0
   maxLimit: 1
-  loadouts: [] # LuaM # Balaclava
-  subgroups: # LuaM
-  - MMCSubMercenaryBalaclava # LuaM
+  loadouts: [] # SCM # Balaclava
+  subgroups: # SCM
+  - MMCSubMercenaryBalaclava # SCM
 
 - type: loadoutGroup
   id: MMCCorpSecGloves
@@ -208,11 +208,11 @@
   - MercenaryClothingHandsGlovesCombat
   - MercenaryClothingHandsGlovesTacticalCombatBlack
   - ContractorClothingHandsGlovesFingerless
-  subgroups: # LuaM
-  - MMCSubMercenaryGloves # LuaM
-  - MMCSubMonoMercenaryGloves # LuaM
-  - PilotGloves # LuaM
-  - MMCSubContractorGloves # LuaM
+  subgroups: # SCM
+  - MMCSubMercenaryGloves # SCM
+  - MMCSubMonoMercenaryGloves # SCM
+  - PilotGloves # SCM
+  - MMCSubContractorGloves # SCM
   fallbacks:
   - MercenaryClothingHandsGlovesCombat
 

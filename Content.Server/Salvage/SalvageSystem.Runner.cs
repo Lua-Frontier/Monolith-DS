@@ -17,8 +17,8 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
 using Content.Shared.Coordinates;
-using Content.Server._LuaM.Salvage; // LuaM
-using Content.Server._LuaM.Maps; // LuaM
+using Content.Server._SCM.Salvage; // SCM
+using Content.Server._SCM.Maps; // SCM
 
 namespace Content.Server.Salvage;
 
@@ -30,8 +30,8 @@ public sealed partial class SalvageSystem
 
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private GameTicker _gameTicker = default!;
-    [Dependency] private ExpeditionHudSystem _expeditionHud = default!; // LuaM
-    [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!; // LuaM
+    [Dependency] private ExpeditionHudSystem _expeditionHud = default!; // SCM
+    [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!; // SCM
     private void InitializeRunner()
     {
         SubscribeLocalEvent<FTLRequestEvent>(OnFTLRequest);
@@ -161,16 +161,16 @@ public sealed partial class SalvageSystem
         }
 
         // Last shuttle has left so finish the mission.
-        DeleteExpeditionMap(ev.FromMapUid.Value); // LuaM
+        DeleteExpeditionMap(ev.FromMapUid.Value); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     private void DeleteExpeditionMap(EntityUid map)
     {
         RemCompDeferred<SalvageExpeditionComponent>(map);
         _gradualMapDeletion.QueueDelete(map);
     }
-    // LuaM-end
+    // SCM-end
 
     // Runs the expedition
     private void UpdateRunner()
@@ -281,7 +281,7 @@ public sealed partial class SalvageSystem
 
             if (remaining < TimeSpan.Zero)
             {
-                DeleteExpeditionMap(uid); // LuaM
+                DeleteExpeditionMap(uid); // SCM
             }
         }
 
@@ -319,7 +319,7 @@ public sealed partial class SalvageSystem
                 Announce(uid, Loc.GetString("salvage-expedition-completed"));
             }
 
-            if (structureAnnounce || comp.Completed) // LuaM: expedition HUD
+            if (structureAnnounce || comp.Completed) // SCM: expedition HUD
                 _expeditionHud.SetObjectives(uid, structure.Structures.Count, comp.Completed);
         }
 
@@ -354,7 +354,7 @@ public sealed partial class SalvageSystem
                 Announce(uid, Loc.GetString("salvage-expedition-completed"));
             }
 
-            if (announce || comp.Completed) // LuaM: expedition HUD
+            if (announce || comp.Completed) // SCM: expedition HUD
                 _expeditionHud.SetObjectives(uid, elimination.Megafauna.Count, comp.Completed);
         }
     }

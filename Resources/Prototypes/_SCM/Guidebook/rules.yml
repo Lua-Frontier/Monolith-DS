@@ -1,0 +1,112 @@
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMRuleset
+  name: guide-architecture-lua-m-ruleset # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Rules/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Rules/SCMRuleset.xml > /ServerInfo/_SCM/Guidebook/Rules/Index.xml
+  priority: 70 # SCM: guidebook architecture v2.1
+  ruleEntry: true
+  children:
+    - SCMRule0
+    - SCMRule1
+    - SCMRule2
+    - SCMRule3
+    - SCMRule4
+    - SCMRule5
+    - SCMRule6
+    - SCMRule7
+    - SCMRule8
+    - SCMRule9
+
+# Основные правила:
+  bookRoot: true # SCM: guidebook architecture v2.1
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMRule0
+  name: guide-entry-scm-rule-zero
+  text: "/ServerInfo/_SCM/Guidebook/Rules/0.xml" # SCM: /ServerInfo/_SCM/Guidebook/Rules/List/0.xml > /ServerInfo/_SCM/Guidebook/Rules/0.xml
+  priority: 10 # SCM: 0 > 10 (section order)
+  ruleEntry: true
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMRule1
+  name: guide-entry-scm-rule-one
+  text: "/ServerInfo/_SCM/Guidebook/Rules/1.xml" # SCM: /ServerInfo/_SCM/Guidebook/Rules/List/1.xml > /ServerInfo/_SCM/Guidebook/Rules/1.xml
+  priority: 20 # SCM: 0 > 20 (section order)
+  ruleEntry: true
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMRule2
+  name: guide-entry-scm-rule-two
+  text: "/ServerInfo/_SCM/Guidebook/Rules/2.xml" # SCM: /ServerInfo/_SCM/Guidebook/Rules/List/2.xml > /ServerInfo/_SCM/Guidebook/Rules/2.xml
+  priority: 30 # SCM: 0 > 30 (section order)
+  ruleEntry: true
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMRule3
+  name: guide-entry-scm-rule-three
+  text: "/ServerInfo/_SCM/Guidebook/Rules/3.xml" # SCM: /ServerInfo/_SCM/Guidebook/Rules/List/3.xml > /ServerInfo/_SCM/Guidebook/Rules/3.xml
+  priority: 40 # SCM: 0 > 40 (section order)
+  ruleEntry: true
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMRule4
+  name: guide-entry-scm-rule-four
+  text: "/ServerInfo/_SCM/Guidebook/Rules/4.xml" # SCM: /ServerInfo/_SCM/Guidebook/Rules/List/4.xml > /ServerInfo/_SCM/Guidebook/Rules/4.xml
+  priority: 50 # SCM: 0 > 50 (section order)
+  ruleEntry: true
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMRule5
+  name: guide-entry-scm-rule-five
+  text: "/ServerInfo/_SCM/Guidebook/Rules/5.xml" # SCM: /ServerInfo/_SCM/Guidebook/Rules/List/5.xml > /ServerInfo/_SCM/Guidebook/Rules/5.xml
+  priority: 60 # SCM: 0 > 60 (section order)
+  ruleEntry: true
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMRule6
+  name: guide-entry-scm-rule-six
+  text: "/ServerInfo/_SCM/Guidebook/Rules/6.xml" # SCM: /ServerInfo/_SCM/Guidebook/Rules/List/6.xml > /ServerInfo/_SCM/Guidebook/Rules/6.xml
+  priority: 70 # SCM: 0 > 70 (section order)
+  ruleEntry: true
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMRule7
+  name: guide-entry-scm-rule-seven
+  text: "/ServerInfo/_SCM/Guidebook/Rules/7.xml" # SCM: /ServerInfo/_SCM/Guidebook/Rules/List/7.xml > /ServerInfo/_SCM/Guidebook/Rules/7.xml
+  priority: 80 # SCM: 0 > 80 (section order)
+  ruleEntry: true
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMRule8
+  name: guide-entry-scm-rule-eight
+  text: "/ServerInfo/_SCM/Guidebook/Rules/8.xml" # SCM: /ServerInfo/_SCM/Guidebook/Rules/List/8.xml > /ServerInfo/_SCM/Guidebook/Rules/8.xml
+  priority: 90 # SCM: 0 > 90 (section order)
+  ruleEntry: true
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMRule9
+  name: guide-entry-scm-rule-nine
+  text: "/ServerInfo/_SCM/Guidebook/Rules/9.xml" # SCM: /ServerInfo/_SCM/Guidebook/Rules/List/9.xml > /ServerInfo/_SCM/Guidebook/Rules/9.xml
+  priority: 100 # SCM: 0 > 100 (section order)
+  ruleEntry: true
+# SCM-end

@@ -141,8 +141,8 @@ public sealed partial class NebulaWeatherSystem : EntitySystem
             ? ClosestPointOnGrid(gridUid, grid, fieldPos)
             : _transform.GetWorldPosition(gridUid);
         var normalized = (samplePos - fieldPos) / radius;
-//        var intensity = AmbientSpaceNebulaNoise.SamplePresence(normalized, field.Seed, field.Density, radius); // Commented by LuaM
-        var intensity = AmbientSpaceNebulaNoise.SamplePresence(normalized, field.Seed, field.Density, radius, field.Shape); // LuaM
+//        var intensity = AmbientSpaceNebulaNoise.SamplePresence(normalized, field.Seed, field.Density, radius); // Commented by SCM
+        var intensity = AmbientSpaceNebulaNoise.SamplePresence(normalized, field.Seed, field.Density, radius, field.Shape); // SCM
 
         if (!_weatherSnapshots.TryGetValue(gridUid, out var snapshot))
         {

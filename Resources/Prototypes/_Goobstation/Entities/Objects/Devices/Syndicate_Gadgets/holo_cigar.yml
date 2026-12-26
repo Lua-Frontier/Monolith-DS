@@ -27,9 +27,9 @@
   - type: ClothingGrantComponent
     component:
     - type: TheManWhoSoldTheWorld
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
-    - SafetyDepositBlacklist # LuaM: can't be kept in safety deposit boxes
+    - SafetyDepositBlacklist # SCM: can't be kept in safety deposit boxes
 
 - type: entity
   parent: HoloCigar

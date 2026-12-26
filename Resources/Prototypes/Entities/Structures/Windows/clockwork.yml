@@ -42,7 +42,7 @@
         acts: [ "Destruction" ]
   - type: IconSmooth
     key: clockworkwindows # Mono
-    additionalKeys: [] # LuaM: clockwork windows keep to the clockwork walls
+    additionalKeys: [] # SCM: clockwork windows keep to the clockwork walls
     base: cwindow
   - type: Construction
     graph: Window
@@ -130,7 +130,7 @@
   - type: IconSmooth
     mode: Diagonal
     key: clockworkwindows # Mono
-    additionalKeys: [] # LuaM
+    additionalKeys: [] # SCM
     base: state
   - type: Icon
     sprite: Structures/Windows/clockwork_diagonal.rsi

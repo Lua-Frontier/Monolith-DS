@@ -1,0 +1,16 @@
+# SCM - This file is licensed under AGPLv3
+# Copyright (c) 2026 SCM Contributors
+# See AGPLv3.txt for details.
+
+- type: starType
+  id: StarSupernova
+  name: Супернова
+  shader: SupernovaStar
+  solarMass: 0.62
+  visualScale: 1.4
+  color: '#63B6FF'
+
+- type: shader
+  id: SupernovaStar
+  kind: source
+  path: "/Textures/_SCM/Shaders/supernova.swsl"

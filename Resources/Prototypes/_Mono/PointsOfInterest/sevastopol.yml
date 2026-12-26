@@ -10,7 +10,7 @@
 - type: pointOfInterest
   id: Sevastopol
   parent: BasePOI
-  name: 'Хранилище Технологий «Севастополь»' # LuaM: 'Sevastopol Data Storage Center' > 'Хранилище Технологий «Севастополь»'
+  name: 'Хранилище Технологий «Севастополь»' # SCM: 'Sevastopol Data Storage Center' > 'Хранилище Технологий «Севастополь»'
   minimumDistance: 3500
   maximumDistance: 7500
   spawnGroup: Required
@@ -21,17 +21,17 @@
 
 - type: gameMap
   id: Sevastopol
-  mapName: 'Хранилище Технологий «Севастополь»' # LuaM: 'Sevastopol Data Storage Center' > 'Хранилище Технологий «Севастополь»'
+  mapName: 'Хранилище Технологий «Севастополь»' # SCM: 'Sevastopol Data Storage Center' > 'Хранилище Технологий «Севастополь»'
   mapPath: /Maps/_Mono/POI/sevastopol.yml
   minPlayers: 0
   stations:
     Sevastopol:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Хранилище данных и технологий. Его серверы до сих пор хранят то, за чем охотятся все фракции сектора."
       stationProto: RecordsFrontierOutpostCargo
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Хранилище Технологий «Севастополь»' # LuaM: 'Sevastopol Data Storage Center' > 'Хранилище Технологий «Севастополь»'
+          mapNameTemplate: 'Хранилище Технологий «Севастополь»' # SCM: 'Sevastopol Data Storage Center' > 'Хранилище Технологий «Севастополь»'
         - type: StationDeadDrop
           maxDeadDrops: 6

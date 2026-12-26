@@ -1,4 +1,4 @@
-# LuaM: NPC- and creature encounters (miners, raiders, surveyors, crawlers, Echo, Lamplighter) are left for the NPC step.
+# SCM: NPC- and creature encounters (miners, raiders, surveyors, crawlers, Echo, Lamplighter) are left for the NPC step.
 # Cavern encounters (WGCavernEncounterSystem): each is a room cleared of rock in the cavern's own floor, laid out as
 # listed. tables.yml says which worlds get which.
 

@@ -6,10 +6,10 @@
 //
 // SPDX-License-Identifier: MPL-2.0
 
-// LuaM-start
-using Content.Shared._LuaM.Vehicles;
-using Content.Shared._LuaM.Vehicles.Components;
-// LuaM-end
+// SCM-start
+using Content.Shared._SCM.Vehicles;
+using Content.Shared._SCM.Vehicles.Components;
+// SCM-end
 using Content.Shared.Damage;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Map;
@@ -24,7 +24,7 @@ namespace Content.Server.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem
 {
-    [Dependency] private VehicleTurretSystem _vehicleTurrets = default!; // LuaM
+    [Dependency] private VehicleTurretSystem _vehicleTurrets = default!; // SCM
     [Dependency] public PopupSystem _popup = default!; // Frontier
     public override void Update(float frameTime)
     {
@@ -41,7 +41,7 @@ public sealed partial class GunSystem
         {
             if (gun.BurstActivated)
             {
-                // LuaM-start
+                // SCM-start
                 // Родитель пушки — съёмная башня. Вся очередь должна идти от исходного стрелка.
                 if (TryComp<HardpointItemComponent>(uid, out var mount))
                 {
@@ -66,7 +66,7 @@ public sealed partial class GunSystem
                     SetBurstState(uid, gun, false, 0);
                     continue;
                 }
-                // LuaM-end
+                // SCM-end
                 var parent = _transform.GetParentUid(uid);
                 if (_damageableQuery.HasComp(parent))
                     AttemptShoot(parent, uid, gun, gun.ShootCoordinates ?? new EntityCoordinates(uid, gun.DefaultDirection));

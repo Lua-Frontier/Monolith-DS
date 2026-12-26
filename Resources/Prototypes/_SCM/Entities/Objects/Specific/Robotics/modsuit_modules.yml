@@ -1,0 +1,509 @@
+- type: Tag
+  id: ModsuitModuleCarrier
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleCarrier
+  name: modsuit plate carrier
+  description: Allows armor plates in the chestpiece. Remove plates before detaching. Power draw — 0 units/s.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+    - state: icon-construction
+  - type: Tag
+    tags: [ ModsuitModuleCarrier ]
+  - type: ModsuitModule
+    draw: 0
+    plateCarrier: true
+
+- type: Tag
+  id: ModsuitModuleChest
+
+- type: Tag
+  id: ModsuitModuleJet
+
+- type: Tag
+  id: ModsuitModuleBoots
+
+- type: Tag
+  id: ModsuitModuleGloves
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleShield
+  name: basic modsuit shield module
+  description: Replaces the plate carrier. Provides a 200 HP shield and slows movement by 10% while enabled. Regenerates 5 HP/s. A broken shield takes 30 seconds to recharge. Power draw while sealed — 5 units/s, even when switched off.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#2878FF"
+    - state: icon-radiation
+  - type: Tag
+    tags: [ ModsuitModuleChest ]
+  - type: ModsuitModule
+    draw: 5
+  - type: ModsuitShield
+    color: "#2878FF"
+    capacity: 200
+    speed: 0.9
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleShieldImproved
+  name: improved modsuit shield module
+  description: Replaces the plate carrier. Provides a 300 HP shield and slows movement by 20% while enabled. Regenerates 5 HP/s. A broken shield takes 30 seconds to recharge. Power draw while sealed — 6 units/s, even when switched off.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#A040FF"
+    - state: icon-radiation
+  - type: Tag
+    tags: [ ModsuitModuleChest ]
+  - type: ModsuitModule
+    draw: 6
+  - type: ModsuitShield
+    color: "#A040FF"
+    capacity: 300
+    speed: 0.8
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleShieldAdvanced
+  name: advanced modsuit shield module
+  description: Replaces the plate carrier. Provides a 500 HP shield and slows movement by 35% while enabled. Regenerates 5 HP/s. A broken shield takes 30 seconds to recharge. Power draw while sealed — 7 units/s, even when switched off.
+  components:
+  - type: SafetyDepositBlocked
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#FF3030"
+    - state: icon-radiation
+  - type: Tag
+    tags: [ ModsuitModuleChest ]
+  - type: ModsuitModule
+    draw: 7
+  - type: ModsuitShield
+    color: "#FF3030"
+    capacity: 500
+    speed: 0.65
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleJetpack
+  name: standard modsuit jetpack module
+  description: A refillable 10 L jetpack for the modsuit backpack. Compatible with a storage expansion. Power draw while sealed — 5 units/s, even when switched off.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#FFD388"
+    - state: icon-fire-extinguisher
+  - type: Tag
+    tags: [ ModsuitModuleJet, GasTank ]
+  - type: ModsuitModule
+    draw: 5.0
+  - type: UseDelay
+    delays:
+      gasTank:
+        length: 1.0
+  - type: ActivatableUI
+    key: enum.SharedGasTankUiKey.Key
+    verbOnly: true
+  - type: UserInterface
+    interfaces:
+      enum.SharedGasTankUiKey.Key:
+        type: GasTankBoundUserInterface
+  - type: GasTank
+    outputPressure: 21.3
+    tankLowPressure: 30
+    air:
+      volume: 10
+      temperature: 293.15
+      moles:
+        Oxygen: 0.872
+        Nitrogen: 3.284
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 20
+
+- type: entity
+  parent: ModsuitModuleJetpack
+  id: ModsuitModuleJetpackVoid
+  name: void modsuit jetpack module
+  description: A refillable 50 L jetpack for the modsuit backpack. Compatible with a storage expansion. Power draw while sealed — 5.5 units/s, even when switched off.
+  components:
+  - type: SafetyDepositBlocked
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#A18BFF"
+    - state: icon-fire-extinguisher
+  - type: ModsuitModule
+    draw: 5.5
+  - type: GasTank
+    outputPressure: 21.3
+    tankLowPressure: 30
+    air:
+      volume: 50
+      temperature: 293.15
+      moles:
+        Oxygen: 4.36
+        Nitrogen: 16.42
+
+# SCM-start
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleJetpackAtmospheric
+  name: atmospheric modsuit jetpack module
+  description: Fits the jetpack socket under the backpack maintenance panel. Flies in planetary air up to 1.5 G. Remove the module to refill it with up to 100 units of welding fuel. Draws 5.5 units/s while sealed, even when switched off.
+  components:
+  - type: SafetyDepositBlocked
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#59CBB0"
+    - state: icon-fire-extinguisher
+  - type: Tag
+    tags: [ ModsuitModuleJet ]
+  - type: ModsuitModule
+    draw: 5.5
+  - type: WGAtmosphericJetpack
+  - type: SolutionContainerManager
+    solutions:
+      fuel:
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 100
+        maxVol: 100
+# SCM-end
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleMagnetic
+  name: standard modsuit magnetic boots module
+  description: Anchors the boots to the hull and prevents slipping while active. While active, slows walking and sprinting by 10% and halves the slowdown from injuries. Power draw while sealed — 1 units/s, even when switched off.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#A3B4D4"
+    - state: icon-tools
+  - type: Tag
+    tags: [ ModsuitModuleBoots ]
+  - type: ModsuitModule
+    draw: 1
+    bootModifiers:
+    - type: ClothingSpeedModifier
+      walkModifier: 0.9
+      sprintModifier: 0.9
+    - type: ClothingSlowOnDamageModifier
+      modifier: 0.5
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleMagneticAdvanced
+  name: advanced modsuit magnetic boots module
+  description: Anchors the boots to the hull and prevents slipping while active. While active, halves the slowdown from injuries without reducing movement speed. Power draw while sealed — 1.5 units/s, even when switched off.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#77E5FF"
+    - state: icon-tools
+  - type: Tag
+    tags: [ ModsuitModuleBoots ]
+  - type: ModsuitModule
+    draw: 1.5
+    bootModifiers:
+    - type: ClothingSlowOnDamageModifier
+      modifier: 0.5
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleSpeed
+  name: modsuit module (Speed)
+  description: Increases walking and sprinting speed by 20% while enabled. Power draw while sealed — 2 units/s, even when switched off.
+  components:
+  - type: SafetyDepositBlocked
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#8FFF96"
+    - state: icon-grappling-gun
+  - type: Tag
+    tags: [ ModsuitModuleBoots ]
+  - type: ModsuitModule
+    draw: 2
+    speed: 1.2
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleJump
+  name: modsuit jump module
+  description: Allows a forward jump of 4 tiles every 8 seconds under gravity when installed on the boots. Power draw while sealed — 1.5 units/s.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#FFAA66"
+    - state: icon-grappling-gun
+  - type: Tag
+    tags: [ ModsuitModuleBoots ]
+  - type: ModsuitModule
+    draw: 1.5
+  - type: JumpAbility
+    jumpDistance: 4
+    jumpSound: /Audio/Effects/Footsteps/suitstep2.ogg
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleVoid
+  name: standard modsuit voidboots module
+  description: Enables walking in open space and prevents slipping while active. Slows walking and sprinting by 15% while active. Power draw while sealed — 2 units/s, even when switched off.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#B58CFF"
+    - state: icon-gps
+  - type: Tag
+    tags: [ ModsuitModuleBoots ]
+  - type: ModsuitModule
+    draw: 2.0
+    requiresGrid: false
+    bootModifiers:
+    - type: ClothingSpeedModifier
+      walkModifier: 0.85
+      sprintModifier: 0.85
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleGauge12
+  name: modsuit module (Gauge12)
+  description: Holds 6 rounds of 12 gauge. In combat mode, click to fire up to twice per second. A gun in the active hand takes priority. Use a round or ammo box on the gloves to reload while sealed. Power draw while sealed — 1.5 units/s, even when switched off.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#FF6767"
+    - state: icon-syndicate
+  - type: Tag
+    tags: [ ModsuitModuleGloves ]
+  - type: ModsuitModule
+    draw: 1.5
+  - type: Gun
+    fireRate: 2
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    projectileSpeed: 65
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+  - type: BallisticAmmoProvider
+    capacity: 6
+    proto: ShellShotgun12_gaugeBuckshot
+    whitelist:
+      tags: [ ShellShotgun12_gaugeBuckshot ]
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleMagnum
+  name: modsuit module (Magnum)
+  description: Holds 6 rounds of .357 Magnum. In combat mode, click to fire up to twice per second. A gun in the active hand takes priority. Use a round or ammo box on the gloves to reload while sealed. Power draw while sealed — 1 units/s, even when switched off.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#FFD282"
+    - state: icon-syndicate
+  - type: Tag
+    tags: [ ModsuitModuleGloves ]
+  - type: ModsuitModule
+    draw: 1
+  - type: Gun
+    fireRate: 2
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    projectileSpeed: 65
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/python_fire.ogg
+  - type: BallisticAmmoProvider
+    capacity: 6
+    proto: Cartridge357_magnumFMJ
+    whitelist:
+      tags: [ Cartridge357_magnumFMJ ]
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleGauge4
+  name: modsuit module (Gauge4)
+  description: Holds 2 rounds of 23×75 mm. In combat mode, click to fire up to twice per second. A gun in the active hand takes priority. Use a round or ammo box on the gloves to reload while sealed. Power draw while sealed — 2 units/s, even when switched off.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#95CAFF"
+    - state: icon-syndicate
+  - type: Tag
+    tags: [ ModsuitModuleGloves ]
+  - type: ModsuitModule
+    draw: 2
+  - type: Gun
+    fireRate: 2
+    selectedMode: SemiAuto
+    availableModes: [ SemiAuto ]
+    projectileSpeed: 65
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/bigshotgun_fire.ogg
+  - type: BallisticAmmoProvider
+    capacity: 2
+    proto: ShellShotgun23x75mmBuckshot
+    whitelist:
+      tags: [ ShellShotgun23x75mmBuckshot ]
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+        ents: []
+
+- type: entity
+  parent: ModsuitModuleVoid
+  id: ModsuitModuleVoidImproved
+  name: improved modsuit voidboots module
+  description: Enables walking in open space and prevents slipping while active. Slows walking and sprinting by 10% while active. Power draw while sealed — 2.5 units/s, even when switched off.
+  components:
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#69D8FF"
+    - state: icon-gps
+  - type: ModsuitModule
+    draw: 2.5
+    requiresGrid: false
+    bootModifiers:
+    - type: ClothingSpeedModifier
+      walkModifier: 0.9
+      sprintModifier: 0.9
+
+- type: entity
+  parent: ModsuitModuleVoid
+  id: ModsuitModuleVoidAdvanced
+  name: advanced modsuit voidboots module
+  description: Enables walking in open space and prevents slipping while active. Slows walking and sprinting by 5% while active. Power draw while sealed — 3 units/s, even when switched off.
+  components:
+  - type: SafetyDepositBlocked
+  - type: Sprite
+    layers:
+    - state: generic
+      color: "#FFD36A"
+    - state: icon-gps
+  - type: ModsuitModule
+    draw: 3.0
+    requiresGrid: false
+    bootModifiers:
+    - type: ClothingSpeedModifier
+      walkModifier: 0.95
+      sprintModifier: 0.95
+
+- type: entity
+  id: ActionModsuitToggleSpeed
+  name: Toggle speed boost
+  description: Toggle a 20% boost to walking and sprinting speed.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Clothing/Shoes/Boots/speedboots.rsi
+      state: icon
+    iconOn:
+      sprite: Clothing/Shoes/Boots/speedboots.rsi
+      state: icon-on
+    event: !type:ToggleActionEvent
+
+- type: entity
+  parent: ActionToggleMagboots
+  id: ActionModsuitToggleMagboots
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Clothing/Shoes/Boots/magboots.rsi
+      state: icon
+    iconOn:
+      sprite: Clothing/Shoes/Boots/magboots.rsi
+      state: icon-on
+
+- type: entity
+  id: ActionModsuitToggleWeapon
+  name: Toggle gauntlet weapon
+  description: Toggle aimed fire from the gloves in combat mode. Use a cartridge or ammo box on your gloves to reload.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    icon:
+      sprite: _Goobstation/Actions/kravmaga.rsi
+      state: lungpunch
+    event: !type:ModsuitWeaponToggleEvent {}
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleSurgical
+  name: bluespace surgical modsuit module
+  description: Install on the gauntlets to perform surgery through clothing. Power draw while sealed — 2 units/s.
+  components:
+  - type: SafetyDepositBlocked
+  - type: Sprite
+    layers:
+    - state: medical
+      color: "#89CFFF"
+    - state: icon-advanced-surgery
+  - type: Tag
+    tags: [ ModsuitModuleGloves ]
+  - type: ModsuitModule
+    draw: 2
+    surgeryThroughClothing: true
+
+- type: entity
+  parent: ModsuitStorageModuleBase
+  id: ModsuitModuleParamedic
+  name: paramedic modsuit module
+  description: Toggle between normal punches and single-target healing strikes. Each hit heals 4 burn and 3 brute damage, up to 3 hits per second. Power draw while sealed — 3 units/s, even when switched off.
+  components:
+  - type: Sprite
+    layers:
+    - state: medical
+      color: "#8AFFAC"
+    - state: icon-surgery
+  - type: Tag
+    tags: [ ModsuitModuleGloves ]
+  - type: ModsuitModule
+    draw: 3
+    gloveModifiers:
+    - type: MeleeWeapon
+      canWideSwing: false
+      autoAttack: true
+      attackRate: 3
+      damage:
+        groups:
+          Burn: -4
+          Brute: -3
+
+- type: entity
+  parent: ActionModsuitToggleWeapon
+  id: ActionModsuitToggleParamedic
+  name: Toggle paramedic module
+  description: Switch between healing strikes and normal punches.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    icon:
+      sprite: Objects/Specific/Robotics/borgmodule.rsi
+      state: icon-surgery

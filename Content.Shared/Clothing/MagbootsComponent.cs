@@ -4,7 +4,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Clothing;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // LuaM
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // SCM
 [Access(typeof(SharedMagbootsSystem))]
 public sealed partial class MagbootsComponent : Component
 {
@@ -14,12 +14,12 @@ public sealed partial class MagbootsComponent : Component
     /// <summary>
     /// If true, the user must be standing on a grid or planet map to experience the weightlessness-canceling effect
     /// </summary>
-    [DataField, AutoNetworkedField] // LuaM
+    [DataField, AutoNetworkedField] // SCM
     public bool RequiresGrid = true;
 
     /// <summary>
     /// Goobstation - EquippedPrefix for enabled state
     /// </summary>
-    [DataField, AutoNetworkedField] // LuaM
+    [DataField, AutoNetworkedField] // SCM
     public string? EnabledPrefix = "on";
 }

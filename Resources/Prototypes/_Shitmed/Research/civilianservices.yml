@@ -13,8 +13,8 @@
   cost: 45000
   recipeUnlocks:
   - ShitmedOmnimedTool
-  - ModsuitModuleParamedic # LuaM
+  - ModsuitModuleParamedic # SCM
   - AutodocCircuitboard
   technologyPrerequisites:
-  - CyberneticOrgans # LuaM: CyberneticEnhancements > CyberneticOrgans
-  position: 7, 5 # LuaM: -2, 13 > 7, 5
+  - CyberneticOrgans # SCM: CyberneticEnhancements > CyberneticOrgans
+  position: 7, 5 # SCM: -2, 13 > 7, 5

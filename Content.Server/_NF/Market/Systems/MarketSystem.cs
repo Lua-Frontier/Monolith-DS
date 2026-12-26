@@ -30,6 +30,6 @@ public sealed partial class MarketSystem: SharedMarketSystem
 
         InitializeConsole();
         InitializeCrateMachine();
-        InitializeSharedPool(); // LuaM
+        InitializeSharedPool(); // SCM
     }
 }

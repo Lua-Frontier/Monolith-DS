@@ -1,11 +1,11 @@
 - type: vessel
   id: Kresta
-  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
+  parent: BaseVesselVanguard # SCM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV Kresta
   description: Krestas are thin-hulled but heavily equipped for their size, with 2 FANG 57x460mm autocannons supported by 2 AK570 40x360mm autocannons.
-  locName: vessel-kresta-name # LuaM
-  locDescription: vessel-kresta-desc # LuaM
-  price: 23800 # LuaM: 72000 > 23800, appraised at ~20653
+  locName: vessel-kresta-name # SCM
+  locDescription: vessel-kresta-desc # SCM
+  price: 23800 # SCM: 72000 > 23800, appraised at ~20653
   category: Small
   group: BlackMarket
   access: Pirate

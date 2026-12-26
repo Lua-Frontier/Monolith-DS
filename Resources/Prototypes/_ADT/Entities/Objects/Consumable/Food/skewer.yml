@@ -40,7 +40,7 @@
     tags:
     - Meat
     - Fruit
-    - BountyHawaiianKebab # LuaM
+    - BountyHawaiianKebab # SCM
 
 - type: entity
   name: meat kebab
@@ -58,7 +58,7 @@
   - type: Tag
     tags:
     - Meat
-    - BountyMeatKebab # LuaM
+    - BountyMeatKebab # SCM
 
 - type: entity
   name: human kebab
@@ -66,7 +66,7 @@
   id: FoodMeatHumanKebab
   description: Human meat. On a stick!
   components:
-  - type: Tag # LuaM: own list, so it doesn't count for the meat kebab bounty
+  - type: Tag # SCM: own list, so it doesn't count for the meat kebab bounty
     tags:
     - Meat
 
@@ -76,7 +76,7 @@
   id: FoodMeatLizardtailKebab
   description: Severed lizard tail on a stick.
   components:
-  - type: Tag # LuaM: food bounty tag, the parent's tags are kept
+  - type: Tag # SCM: food bounty tag, the parent's tags are kept
     tags:
     - Meat
     - BountyLizardTailKebab
@@ -91,7 +91,7 @@
   id: FoodMeatRatKebab
   description: Not so delicious rat meat, on a stick.
   components:
-  - type: Tag # LuaM: food bounty tag, the parent's tags are kept
+  - type: Tag # SCM: food bounty tag, the parent's tags are kept
     tags:
     - Meat
     - BountyRatKebab
@@ -114,7 +114,7 @@
   id: FoodMeatRatdoubleKebab
   description: A double serving of not so delicious rat meat, on a stick.
   components:
-  - type: Tag # LuaM: food bounty tag, the parent's tags are kept
+  - type: Tag # SCM: food bounty tag, the parent's tags are kept
     tags:
     - Meat
     - BountyDoubleRatKebab
@@ -138,7 +138,7 @@
   id: FoodMeatFiestaKebab
   description: Always a cruise ship party somewhere in the world, right?
   components:
-  - type: Tag # LuaM: food bounty tag
+  - type: Tag # SCM: food bounty tag
     tags:
     - BountyFiestaKebab
   - type: Sprite
@@ -155,7 +155,7 @@
   id: FoodMeatSnakeKebab
   description: Snake meat on a stick. It's a little tough.
   components:
-  - type: Tag # LuaM: food bounty tag
+  - type: Tag # SCM: food bounty tag
     tags:
     - BountySnakeKebab
   - type: Sprite

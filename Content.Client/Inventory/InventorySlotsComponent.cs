@@ -1,4 +1,4 @@
-using Content.Client.Clothing; // LuaM
+using Content.Client.Clothing; // SCM
 
 namespace Content.Client.Inventory;
 
@@ -16,6 +16,6 @@ public sealed partial class InventorySlotsComponent : Component
     ///     Data about the current layers that have been added to the players sprite due to the items in each equipment slot.
     /// </summary>
     [ViewVariables]
-    [Access(typeof(ClientInventorySystem), typeof(ClientClothingSystem))] // LuaM
+    [Access(typeof(ClientInventorySystem), typeof(ClientClothingSystem))] // SCM
     public readonly Dictionary<string, HashSet<string>> VisualLayerKeys = new();
 }

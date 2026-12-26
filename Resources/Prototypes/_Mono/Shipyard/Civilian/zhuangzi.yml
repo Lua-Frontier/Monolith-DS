@@ -3,8 +3,8 @@
   parent: BaseVessel
   name: MSH Zhuangzi
   description: A cheap long-range medium-sized freighter with a large singular cargo bay. Very modular, owing to a NFR able to supply power for any modifications and a large amount of empty hardpoints (for a cargo ship).
-  locDescription: vessel-zhuangzi-desc # LuaM
-  price: 73000 # LuaM: 92450 > 73000, appraised at ~62811
+  locDescription: vessel-zhuangzi-desc # SCM
+  price: 73000 # SCM: 92450 > 73000, appraised at ~62811
   category: Large
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/zhuangzi.yml
@@ -21,7 +21,7 @@
   minPlayers: 0
   stations:
     Zhuangzi:
-      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      stationProto: StandardFrontierExpeditionVessel # SCM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Zhuangzi CIV{1}'

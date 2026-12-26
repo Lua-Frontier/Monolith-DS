@@ -9,11 +9,11 @@
   description: A special modular suit spaceproof cover designed for compact folding inside modular suit control.
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: FireProtection
     reduction: 0.5
-  # LuaM-end
-  # LuaM-start
+  # SCM-end
+  # SCM-start
   - type: ItemSlots
   - type: ContainerContainer
     containers:
@@ -30,8 +30,8 @@
         swap: false
         whitelist:
           tags: [ ModsuitModuleCarrier, ModsuitModuleChest ]
-  # LuaM-end
-  - type: ClothingSpeedModifier # LuaM
+  # SCM-end
+  - type: ClothingSpeedModifier # SCM
     walkModifier: 0.9
     sprintModifier: 0.9
   - type: Appearance
@@ -72,7 +72,7 @@
   description: A special modular suit spaceproof cover designed for compact folding inside modular suit control.
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: StaminaDamageResistance
     coefficient: 0.9
   - type: Armor
@@ -83,7 +83,7 @@
         Piercing: 0.85
         Heat: 0.85
         Radiation: 0.6
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/standard.rsi
   - type: SealableClothingVisuals
@@ -98,10 +98,10 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateSecurity
   name: soldat MODsuit chestplate
-  description: A security chestpiece with a removable plate carrier. # LuaM
+  description: A security chestpiece with a removable plate carrier. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ClothingSpeedModifier
     walkModifier: 0.77
     sprintModifier: 0.77
@@ -120,7 +120,7 @@
         Caustic: 0.5
   - type: FireProtection
     reduction: 0.5
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/security.rsi
     layers:
@@ -149,10 +149,10 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateHeadOfSecurity
   name: bulwark modsuit chestplate
-  description: The head of security’s chestpiece comes with a removable plate carrier. # LuaM
+  description: The head of security’s chestpiece comes with a removable plate carrier. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ClothingSpeedModifier
     walkModifier: 0.8
     sprintModifier: 0.8
@@ -171,7 +171,7 @@
         Caustic: 0.35
   - type: FireProtection
     reduction: 0.5
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/headofsecurity.rsi
     layers:
@@ -199,10 +199,10 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateParamedic
   name: sanitater modsuit chestplate
-  description: A white and blue-grey chestpiece with a removable plate carrier. # LuaM
+  description: A white and blue-grey chestpiece with a removable plate carrier. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ClothingSpeedModifier
     walkModifier: 0.95
     sprintModifier: 0.95
@@ -220,7 +220,7 @@
         Poison: 0.6
   - type: StaminaDamageResistance
     coefficient: 0.9
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/paramedic.rsi
     layers:
@@ -240,10 +240,10 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateEngineer
   name: sapper modsuit chestplate
-  description: A chestpiece with sealed seams and a removable plate carrier. # LuaM
+  description: A chestpiece with sealed seams and a removable plate carrier. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ClothingSpeedModifier
     walkModifier: 0.85
     sprintModifier: 0.85
@@ -261,7 +261,7 @@
         Radiation: 0.1 # Mono
   - type: StaminaDamageResistance
     coefficient: 0.7 # Mono
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/engineer.rsi
     layers:
@@ -281,10 +281,10 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateAtmostech
   name: aeolus modsuit chestplate
-  description: An atmospheric technician’s chestpiece with a removable plate carrier. # LuaM
+  description: An atmospheric technician’s chestpiece with a removable plate carrier. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ClothingSpeedModifier
     walkModifier: 0.85
     sprintModifier: 0.85
@@ -302,7 +302,7 @@
     coefficient: 0.9
   - type: FireProtection
     reduction: 0.0
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/atmostech.rsi
     layers:
@@ -322,10 +322,10 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateResearchDirector
   name: minerva modsuit chestplate
-  description: A bulky steel chestpiece with a removable plate carrier. # LuaM
+  description: A bulky steel chestpiece with a removable plate carrier. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ClothingSpeedModifier
     walkModifier: 0.75
     sprintModifier: 0.75
@@ -343,7 +343,7 @@
         Radiation: 0.1
   - type: StaminaDamageResistance
     coefficient: 0.9
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/researchdirector.rsi
     layers:
@@ -363,10 +363,10 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateCaptain
   name: magnate modsuit chestplate
-  description: A diamond-studded chestpiece. Even the plate carrier buckles sparkle. # LuaM
+  description: A diamond-studded chestpiece. Even the plate carrier buckles sparkle. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ClothingSpeedModifier
     walkModifier: 0.8
     sprintModifier: 0.8
@@ -382,7 +382,7 @@
         Radiation: 0.4
   - type: StaminaDamageResistance
     coefficient: 0.7
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Modsuits/captain.rsi
     layers:

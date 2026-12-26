@@ -5,7 +5,7 @@
   description: A rooty tooty point and shooty.
   abstract: true
   components:
-  - type: ParticleOnGunShot # LuaM: powder smoke particles from Hullrot
+  - type: ParticleOnGunShot # SCM: powder smoke particles from Hullrot
     effect: MuzzleSmoke
     inheritAngle: true
   - type: Sprite
@@ -95,9 +95,9 @@
     attackType: Light
   # Mono end
   - type: Multishot # Goobstation V
-    missChance: 0.3 # LuaM: 0.4 > 0.3
-    spreadMultiplier: 2 # LuaM: 3 > 2
-    spreadAddition: 35 # LuaM: 50 > 35
+    missChance: 0.3 # SCM: 0.4 > 0.3
+    spreadMultiplier: 2 # SCM: 3 > 2
+    spreadAddition: 35 # SCM: 50 > 35
 
 # Mono - moved Drozd, C-20, & Atreides to _Mono.
 
@@ -165,11 +165,11 @@
     zeroVisible: true
   - type: Appearance
   - type: Multishot # Goobstation
-    missChance: 0.3 # LuaM: 0.3 > 0.2
-  # LuaM-start:
+    missChance: 0.3 # SCM: 0.3 > 0.2
+  # SCM-start:
     spreadMultiplier: 1.5
     spreadAddition: 30
-  # LuaM-end.
+  # SCM-end.
   - type: StaticPrice # Mono
     price: 1000
   - type: PirateBountyItem # Mono

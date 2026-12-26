@@ -60,7 +60,7 @@
   - MD
   - Cat
   - PetsNT
-  friendly: # LuaM
+  friendly: # SCM
   - SimpleNeutral
   - Mouse
   defaultHostile: true

@@ -1,10 +1,10 @@
 using System.Linq;
 using System.Numerics;
-using Content.Server._LuaM.Worldgen; // LuaM
+using Content.Server._SCM.Worldgen; // SCM
 using Content.Server._NF.Worldgen.Components.Carvers;
 using Content.Server.Worldgen.Systems.Debris;
-using Robust.Shared.Map; // LuaM
-using Robust.Shared.Prototypes; // LuaM
+using Robust.Shared.Map; // SCM
+using Robust.Shared.Prototypes; // SCM
 using Robust.Shared.Random;
 
 namespace Content.Server._NF.Worldgen.Systems.Carvers;
@@ -16,7 +16,7 @@ public sealed partial class PointSetDistanceCarverSystem : EntitySystem
 {
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private IPrototypeManager _proto = default!; // LuaM
+    [Dependency] private IPrototypeManager _proto = default!; // SCM
     // Cache points for lookup
 
     /// <inheritdoc />
@@ -24,19 +24,19 @@ public sealed partial class PointSetDistanceCarverSystem : EntitySystem
     {
         SubscribeLocalEvent<WorldGenDistanceCarverComponent, ComponentInit>(OnInit);
         SubscribeLocalEvent<PointSetDistanceCarverComponent, PrePlaceDebrisFeatureEvent>(OnPrePlaceDebris);
-        SubscribeLocalEvent<PointSetDistanceCarverComponent, PlaceDebrisAttemptEvent>(OnPlaceDebrisAttempt); // LuaM
+        SubscribeLocalEvent<PointSetDistanceCarverComponent, PlaceDebrisAttemptEvent>(OnPlaceDebrisAttempt); // SCM
     }
 
     private void OnInit(Entity<WorldGenDistanceCarverComponent> ent,
         ref ComponentInit args)
     {
-        // LuaM-start
+        // SCM-start
         ent.Comp.SquaredDistanceThresholds = SquareThresholds(ent.Comp.DistanceThresholds);
         ent.Comp.SquaredDroneDistanceThresholds = SquareThresholds(ent.Comp.DroneDistanceThresholds);
-        // LuaM-end
+        // SCM-end
     }
 
-    // LuaM-start
+    // SCM-start
     private static List<WorldGenDistanceThreshold> SquareThresholds(List<WorldGenDistanceThreshold> thresholds)
     {
         return thresholds
@@ -44,7 +44,7 @@ public sealed partial class PointSetDistanceCarverSystem : EntitySystem
             .Select(x => new WorldGenDistanceThreshold { MaxDistance = x.MaxDistance * x.MaxDistance, Prob = x.Prob })
             .ToList();
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnPrePlaceDebris(EntityUid uid, PointSetDistanceCarverComponent component,
         ref PrePlaceDebrisFeatureEvent args)
@@ -54,7 +54,7 @@ public sealed partial class PointSetDistanceCarverSystem : EntitySystem
             return;
         // End Frontier
 
-        // LuaM-start
+        // SCM-start
         if (!_random.Prob(GetSpawnProb(args.Coords, drone: false)))
             args.Handled = true;
     }
@@ -71,7 +71,7 @@ public sealed partial class PointSetDistanceCarverSystem : EntitySystem
     private float GetSpawnProb(EntityCoordinates entityCoords, bool drone)
     {
         var coords = _transform.ToMapCoordinates(entityCoords);
-        // LuaM-end
+        // SCM-end
 
         var prob = 1.0f;
         var query = EntityQueryEnumerator<WorldGenDistanceCarverComponent, TransformComponent>();
@@ -79,7 +79,7 @@ public sealed partial class PointSetDistanceCarverSystem : EntitySystem
         {
             var distanceSquared = Vector2.DistanceSquared(_transform.ToMapCoordinates(xform.Coordinates).Position, coords.Position);
             float? newProb = null;
-            foreach (var threshold in drone ? carver.SquaredDroneDistanceThresholds : carver.SquaredDistanceThresholds) // LuaM: drone
+            foreach (var threshold in drone ? carver.SquaredDroneDistanceThresholds : carver.SquaredDistanceThresholds) // SCM: drone
             {
                 if (distanceSquared > threshold.MaxDistance)
                     break;
@@ -90,7 +90,7 @@ public sealed partial class PointSetDistanceCarverSystem : EntitySystem
                 prob = float.Min(prob, newProb.Value);
         }
 
-        return prob; // LuaM
+        return prob; // SCM
     }
 }
 

@@ -481,7 +481,7 @@
     - VendingMachinePottedPlantVend
     - WaterCooler
     - SpawnDungeonMachineFrame
-    - VendingMachineChang # No food vendomats in expeds - buy from food ships or die # Uncommented by LuaM
+    - VendingMachineChang # No food vendomats in expeds - buy from food ships or die # Uncommented by SCM
     - VendingMachineDonut
     - VendingMachineDiscount
     - VendingMachineSnack
@@ -490,7 +490,7 @@
     - VendingMachineSnackOrange
     - VendingMachineSnackGreen
     - VendingMachineSnackTeal
-    - VendingMachineFuelVend # LuaM
+    - VendingMachineFuelVend # SCM
     chance: 1
     offset: 0.0
     rarePrototypes:
@@ -536,7 +536,7 @@
     - VendingMachineGeneDrobe
     - VendingMachineViroDrobe
     - VendingMachineClothingPunk
-    - VendingMachineClothingCapes # LuaM
+    - VendingMachineClothingCapes # SCM
     chance: 1
     offset: 0.0
     rarePrototypes:
@@ -546,7 +546,7 @@
     - VendingMachineSyndieDrobe #Mono in
     - VendingMachineSyndieContraband
     - SpawnDungeonMachineFrame
-    - VendingMachinePMCclothingsPOI # LuaM
+    - VendingMachinePMCclothingsPOI # SCM
     rareChance: 0.03
 
 - type: entity
@@ -570,11 +570,11 @@
     - VendingMachineRobotics
     - VendingMachineYouTool
     - VendingMachineSalvage
-# LuaM-start:
+# SCM-start:
     - VendingMachineEngivend
     - VendingMachineAtmosDrobe
     - VendingMachineFuelVend
-# LuaM-end.
+# SCM-end.
     chance: 1
     offset: 0.0
     rarePrototypes:
@@ -586,7 +586,7 @@
     - VendingMachineSec
     - VendingMachineArcadia
     - SpawnDungeonMachineFrame
-    - VendingMachineBluespaceDrive # LuaM
+    - VendingMachineBluespaceDrive # SCM
     rareChance: 0.03
 
 - type: entity
@@ -743,10 +743,10 @@
     - MedicalTechFabCircuitboard
     - OreProcessorIndustrialMachineCircuitboard
     - DawInstrumentMachineCircuitboard
-    # - ComputerIFFCircuitboard # LuaM: only VG and Syndicate ships have this console
+    # - ComputerIFFCircuitboard # SCM: only VG and Syndicate ships have this console
     - SpawnDungeonLootFlatpacks
     - MercenaryTechFabCircuitboardNF
-    - OperatingTableCircuitboard # LuaM
+    - OperatingTableCircuitboard # SCM
     chance: 1
     offset: 0.0
     rarePrototypes:
@@ -781,7 +781,7 @@
     - SpaceCash1000
     - SpaceCash1000
     - SpaceCash2500
-    - SpaceCashCounterfeit # LuaM
+    - SpaceCashCounterfeit # SCM
     chance: 0.95
     offset: 0.0
     rarePrototypes:
@@ -789,8 +789,8 @@
     - SpaceCash10000
     - SpaceCash20000
     - SpaceCash30000
-    - SpaceCashCounterfeit200000 # LuaM - trolling)
-    rareChance: 0.05 #0.05->0.15 # LuaM: 0.15 > 0.05
+    - SpaceCashCounterfeit200000 # SCM - trolling)
+    rareChance: 0.05 #0.05->0.15 # SCM: 0.15 > 0.05
 
 - type: entity
   name: random materials
@@ -819,17 +819,17 @@
     - SheetPlasma
     - SheetUranium
     - MaterialCloth
-# LuaM-start:
+# SCM-start:
     - SheetCopper50
     - SheetBrass
     - SheetLithium10
     - SheetLithium50
-# LuaM-end.
-# LuaM-start:
+# SCM-end.
+# SCM-start:
     - SheetIridite1
     - MaterialSheetMeat
     - SheetUraniumDepleted1
-# LuaM-end.
+# SCM-end.
     chance: 1
     offset: 0.0
     rarePrototypes:
@@ -864,11 +864,11 @@
     - SheetRUGlass
     - SheetPlasteel
     - MaterialDurathread
-# LuaM-start:
+# SCM-start:
     - SheetIridite10
     - SheetUraniumDepleted
     - IngotPlutonium1
-# LuaM-end.
+# SCM-end.
     chance: 0.9
     offset: 0.0
     rarePrototypes:
@@ -908,18 +908,18 @@
     - CableMVStack1
     - CableApcStack1
     - ShardGlass
-# LuaM-start:
+# SCM-start:
     - ShardGlassUranium
     - ShardGlassPlasma
     - ShardGlassClockwork
     - SheetCopper1
     - SheetClockworkGlass1
-# LuaM-end.
+# SCM-end.
     chance: 0.95
     offset: 0.0
     rarePrototypes:
     - MaterialBananium1
-    - MaterialBluespace1 # LuaM
+    - MaterialBluespace1 # SCM
     #- MaterialBones1 #Mono out
     rareChance: 0.01
 
@@ -946,10 +946,10 @@
     - SheetPlasteel1
     - MaterialDurathread1
     - ShardGlass
-# LuaM-start:
+# SCM-start:
     - SheetIridite1
     - IngotPlutonium1
-# LuaM-end.
+# SCM-end.
     chance: 0.95
     offset: 0.0
     rarePrototypes:
@@ -1040,16 +1040,16 @@
   - type: RandomSpawner
     prototypes:
     - CrateFunATV
-# LuaM-start:
+# SCM-start:
     - VehicleSecway
     - VehicleWheelchair
-# LuaM-end.
+# SCM-end.
     chance: 1
     offset: 0.0
     rarePrototypes:
     - CrateFunHoverbikeNF
-    - CrateFunSyndicateSegway # LuaM
-    rareChance: 0.2 # LuaM: 0.35 > 0.2
+    - CrateFunSyndicateSegway # SCM
+    rareChance: 0.2 # SCM: 0.35 > 0.2
 
 - type: entity
   name: random briefcase
@@ -1075,7 +1075,7 @@
     - BriefcaseSyndieLobbyingBundleFilled
     - BriefcaseSyndieLobbyingBundleFilled
     - BriefcaseThiefBribingBundleFilled
-    # - BriefcaseSyndieSniperBundleFilled # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+    # - BriefcaseSyndieSniperBundleFilled # SCM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
     rareChance: 0.01
 
 - type: entity
@@ -1102,7 +1102,7 @@
     - HoverbikeFlatpack
     - DawInstrumentFlatpack
     - MinimoogInstrumentFlatpack
-    # - ComputerIFFFlatpack # LuaM: only VG and Syndicate ships have this console
+    # - ComputerIFFFlatpack # SCM: only VG and Syndicate ships have this console
     - JukeboxFlatpack
     - VendingMachineBoozeFlatpack
     - VendingMachineCigsFlatpack
@@ -1112,18 +1112,18 @@
     - ResearchAndDevelopmentServerFlatpack
     - MercenaryTechFabFlatpack
     - LaserDrillFlatpack
-# LuaM-start:
+# SCM-start:
     - ResearchAndDevelopmentServerFlatpack
     - AutolatheFlatpack
     - VibraphoneInstrumentFlatpack
     - OreProcessorIndustrialFlatpack
     - OreBoxFlatpack
-# LuaM-end.
+# SCM-end.
     chance: 0.95
     offset: 0.0
     rarePrototypes:
     - AmmoTechFabFlatpack
-    - MedicalTechFabFlatpack # LuaM
+    - MedicalTechFabFlatpack # SCM
 #    - VendingMachineSyndieContrabandFlatpack # A bit less Syndicate loot
     rareChance: 0.05
 

@@ -294,11 +294,11 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
         control.MouseFilter = Control.MouseFilterMode.Pass;
 
         var localPlayer = _player.LocalEntity;
-        var originalLocation = GetStoredLocation(window, control); // LuaM
+        var originalLocation = GetStoredLocation(window, control); // SCM
         window.RemoveGrid(control);
         window.FlagDirty();
 
-        // LuaM-start
+        // SCM-start
         try
         {
             HandlePieceRelease(args, window, control, targetControl, targetStorage, localPlayer, originalLocation);
@@ -329,11 +329,11 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
         EntityUid? localPlayer,
         ItemStorageLocation originalLocation)
     {
-        // LuaM-end
+        // SCM-end
         // If we tried to drag it on top of another grid piece then cancel out.
         if (targetControl is ItemGridPiece || window.StorageEntity is not { } sourceStorage || localPlayer == null)
         {
-            window.Reclaim(originalLocation, control); // LuaM: control.Location > originalLocation
+            window.Reclaim(originalLocation, control); // SCM: control.Location > originalLocation
             args.Handle();
             return;
         }
@@ -350,7 +350,7 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
                 var position = targetStorage.GetMouseGridPieceLocation(dragEnt, dragLoc);
                 var newLocation = new ItemStorageLocation(DraggingRotation, position);
 
-                // LuaM-start
+                // SCM-start
                 if (!_storage.ItemFitsInGridLocation((dragEnt, null), (sourceStorage, null), newLocation))
                 {
                     window.Reclaim(originalLocation, control);
@@ -364,7 +364,7 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
 
                     window.Reclaim(newLocation, control);
                 }
-                // LuaM-end
+                // SCM-end
             }
             // Dragging to new storage
             else if (targetStorage?.StorageEntity != null && targetStorage != window)
@@ -390,15 +390,15 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
                 else
                 {
                     // Cancel it (rather than dropping).
-                    window.Reclaim(originalLocation, control); // LuaM: dragLoc > originalLocation
+                    window.Reclaim(originalLocation, control); // SCM: dragLoc > originalLocation
                 }
             }
-            // LuaM-start
+            // SCM-start
             else
             {
                 window.Reclaim(originalLocation, control);
             }
-            // LuaM-end
+            // SCM-end
 
             targetStorage?.FlagDirty();
         }
@@ -410,7 +410,7 @@ public sealed partial class StorageUIController : UIController, IOnSystemChanged
                 EntityManager.GetNetEntity(sourceStorage)));
         }
 
-        args.Handle(); // LuaM: EndDrag moved to finally
+        args.Handle(); // SCM: EndDrag moved to finally
     }
 
     private bool OnMenuBeginDrag()

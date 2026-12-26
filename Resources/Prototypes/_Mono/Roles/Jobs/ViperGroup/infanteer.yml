@@ -3,21 +3,21 @@
   name: job-name-vg-infanteer
   description: job-description-vg-infanteer
   playTimeTracker: JobVGInfanteer
-  whitelisted: false # LuaM: true > false
-  requirements: # LuaM
-  - !type:TraitsRequirement # LuaM: heretics can't take this job
+  whitelisted: false # SCM: true > false
+  requirements: # SCM
+  - !type:TraitsRequirement # SCM: heretics can't take this job
     inverted: true
     traits:
     - Heretic
-  - !type:OverallPlaytimeRequirement # LuaM
+  - !type:OverallPlaytimeRequirement # SCM
     time: 54000 # 15 hours
   - !type:SpeciesRequirement
     species:
     - Human
     - Dwarf
-    - IPC # LuaM
-    - Demon # LuaM: Arcana
-    - Oni # LuaM
+    - IPC # SCM
+    - Demon # SCM: Arcana
+    - Oni # SCM
   startingGear: ViperRadioGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true
@@ -42,22 +42,22 @@
       - VG
     - type: ChatRank
       rank: vg-infanteer
-  # LuaM-start: the same language as the VG officers and the USSP
+  # SCM-start: the same language as the VG officers and the USSP
   - !type:AddLanguageSpecial
     languagesSpoken:
     - NovaCygniBasic
     languagesUnderstood:
     - NovaCygniBasic
-  # LuaM-end
+  # SCM-end
   accessGroups:
   - GeneralAccess
   - ViperLow
-  - USSPLow # LuaM: VG and USSP share their access
+  - USSPLow # SCM: VG and USSP share their access
 
 - type: startingGear
   id: ViperRadioGear
   storage:
     back:
     - RadioHandheldNF
-    - CQCManual # LuaM
+    - CQCManual # SCM
 

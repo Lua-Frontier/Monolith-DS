@@ -8,7 +8,7 @@
   - type: Sprite
     noRot: true
     sprite: _Mono/Objects/Flora/flora.rsi
-  # LuaM-start: WOLFGATE(Performance)
+  # SCM-start: WOLFGATE(Performance)
   # - type: Physics
   #   bodyType: Static
   # - type: Fixtures
@@ -26,7 +26,7 @@
   #       - LowImpassable
   #       - DoorPassable
   #       hard: False
-  # LuaM-end
+  # SCM-end
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: Wood
@@ -175,7 +175,7 @@
     blocking: 40
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-fire-over # LuaM
+    - description: extend-desc-fire-over # SCM
       color: "#4f94ad"
       requireDetailRange: false
   - type: Physics
@@ -304,15 +304,15 @@
   name: crocus stump
   description: Yep, it's not a tree.
   components:
-  - type: VehicleCrushable # LuaM
-    minSpeed: 4 # LuaM
-    hullDamage: 10 # LuaM
-    speedMultiplier: 0.8 # LuaM
-    drop: LuaMCrushedLog # LuaM
-    sound: # LuaM
-      path: /Audio/Effects/chop.ogg # LuaM
-      params: # LuaM
-        variation: 0.05 # LuaM
+  - type: VehicleCrushable # SCM
+    minSpeed: 4 # SCM
+    hullDamage: 10 # SCM
+    speedMultiplier: 0.8 # SCM
+    drop: SCMCrushedLog # SCM
+    sound: # SCM
+      path: /Audio/Effects/chop.ogg # SCM
+      params: # SCM
+        variation: 0.05 # SCM
   - type: SpriteFade
   - type: RangedDamageSound # WOLFGATE - material bullet impacts
     soundGroups:
@@ -335,7 +335,7 @@
     noRot: true
     sprite: _Mono/Objects/Flora/flora_trees_crocus.rsi
     drawdepth: Overdoors
-    offset: 0,1.48 # LuaM: the stump is drawn at the bottom of a 64x128 frame
+    offset: 0,1.48 # SCM: the stump is drawn at the bottom of a 64x128 frame
     layers:
     - state: tree_stump
   - type: Physics
@@ -446,6 +446,6 @@
     blocking: 60
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-fire-over # LuaM
+    - description: extend-desc-fire-over # SCM
       color: "#4f94ad"
       requireDetailRange: false

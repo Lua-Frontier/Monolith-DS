@@ -17,12 +17,12 @@
   id: NaniteApplicatorSyndicate
   result: NaniteApplicatorSyndicate
   materials:
-    Steel: 1000 # LuaM 500 > 1000
-    # LuaM-start:
+    Steel: 1000 # SCM 500 > 1000
+    # SCM-start:
     Plasma: 500
     Gold: 500
     UraniumFissile: 50
-    # LuaM-end
+    # SCM-end
 
 
 - type: latheRecipe

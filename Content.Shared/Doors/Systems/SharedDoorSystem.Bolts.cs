@@ -77,7 +77,7 @@ public abstract partial class SharedDoorSystem
 
     public void SetBoltsDown(Entity<DoorBoltComponent> ent, bool value, EntityUid? user = null, bool predicted = false)
     {
-        // LuaM-start
+        // SCM-start
         ent.Comp.BoltsDown = value;
         Dirty(ent, ent.Comp);
         UpdateBoltLightStatus(ent);
@@ -91,7 +91,7 @@ public abstract partial class SharedDoorSystem
             Audio.PlayPredicted(sound, ent, user: user);
         else
             Audio.PlayPvs(sound, ent);
-        // LuaM-end
+        // SCM-end
     }
 
     public bool TrySetBoltDown(
@@ -106,7 +106,7 @@ public abstract partial class SharedDoorSystem
         if (ent.Comp.BoltsDown == value)
             return false;
 
-        SetBoltsDown(ent, value, user, predicted); // LuaM
+        SetBoltsDown(ent, value, user, predicted); // SCM
         return true;
     }
 

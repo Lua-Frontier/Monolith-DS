@@ -19,11 +19,11 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 using Content.Server._NF.Traits.Assorted; // Frontier
-using Content.Server._LuaM.Cyberware; // LuaM
-using Content.Shared._LuaM.Cyberware; // LuaM
-using Content.Shared._LuaM.Traits; // LuaM
-using Content.Shared._LuaM.Medical; // LuaM
-using Content.Shared.FixedPoint; // LuaM
+using Content.Server._SCM.Cyberware; // SCM
+using Content.Shared._SCM.Cyberware; // SCM
+using Content.Shared._SCM.Traits; // SCM
+using Content.Shared._SCM.Medical; // SCM
+using Content.Shared.FixedPoint; // SCM
 
 // Shitmed Change
 using Content.Shared.Body.Part;
@@ -45,7 +45,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     [Dependency] private UserInterfaceSystem _uiSystem = default!;
     [Dependency] private TransformSystem _transformSystem = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
-    [Dependency] private HumanitySystem _humanity = default!; // LuaM
+    [Dependency] private HumanitySystem _humanity = default!; // SCM
 
     public override void Initialize()
     {
@@ -279,7 +279,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         if (TryComp<UncloneableComponent>(target, out var uncloneableComp) && uncloneableComp.Analyzable) // Frontier
             uncloneable = true; // Frontier
 
-        var message = new HealthAnalyzerScannedUserMessage( // LuaM: kept in a variable to add humanity
+        var message = new HealthAnalyzerScannedUserMessage( // SCM: kept in a variable to add humanity
             GetNetEntity(target),
             bodyTemperature,
             bloodAmount,
@@ -292,7 +292,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             part != null ? GetNetEntity(part) : null
         );
 
-        // LuaM-start: humanity of the scanned person
+        // SCM-start: humanity of the scanned person
         if (TryComp<HumanityComponent>(target, out var humanity))
         {
             var max = _humanity.GetMaxHumanity((target, humanity));
@@ -342,12 +342,12 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
                 message.BloodChemicals[reagent.Prototype] = amount + quantity;
             }
         }
-        // LuaM-end
+        // SCM-end
 
         _uiSystem.ServerSendUiMessage(healthAnalyzer, HealthAnalyzerUiKey.Key, message);
     }
 
-    // LuaM-start
+    // SCM-start
     private List<HealthAnalyzerPartDamage> GetPartDamage(EntityUid target)
     {
         var result = new List<HealthAnalyzerPartDamage>();
@@ -371,5 +371,5 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
 
         return result;
     }
-    // LuaM-end
+    // SCM-end
 }

@@ -128,8 +128,8 @@ public sealed partial class PinpointerSystem : SharedPinpointerSystem
             return null;
 
         var mapId = transform.MapID;
-        EntityUid? closest = null; // LuaM
-        var closestDist = float.MaxValue; // LuaM
+        EntityUid? closest = null; // SCM
+        var closestDist = float.MaxValue; // SCM
         var worldPos = _transform.GetWorldPosition(transform);
 
         foreach (var (otherUid, _) in EntityManager.GetAllComponents(whitelist))
@@ -138,15 +138,15 @@ public sealed partial class PinpointerSystem : SharedPinpointerSystem
                 continue;
 
             var dist = (_transform.GetWorldPosition(compXform) - worldPos).LengthSquared();
-            if (dist >= closestDist) // LuaM
+            if (dist >= closestDist) // SCM
                 continue;
 
-            closest = otherUid; // LuaM
-            closestDist = dist; // LuaM
+            closest = otherUid; // SCM
+            closestDist = dist; // SCM
         }
 
         // return uid with a smallest distance
-        return closest; // LuaM
+        return closest; // SCM
     }
 
     /// <summary>
@@ -160,15 +160,15 @@ public sealed partial class PinpointerSystem : SharedPinpointerSystem
         if (!pinpointer.IsActive)
             return;
 
-        var oldDist = pinpointer.DistanceToTarget; // LuaM
+        var oldDist = pinpointer.DistanceToTarget; // SCM
         var target = pinpointer.Target;
-        if (target != null && !Exists(target.Value)) // LuaM
+        if (target != null && !Exists(target.Value)) // SCM
         {
             SetTarget(uid, null, pinpointer);
             return;
         }
 
-        var dirVec = target == null ? null : CalculateDirection(uid, target.Value); // LuaM
+        var dirVec = target == null ? null : CalculateDirection(uid, target.Value); // SCM
 
         // Frontier: if the pinpointer has a max range and the distance to target is greater than the max range, set the distance to unknown
         if (pinpointer.MaxRange > 0 && dirVec != null && dirVec.Value.LengthSquared() > pinpointer.MaxRange * pinpointer.MaxRange)
@@ -176,7 +176,7 @@ public sealed partial class PinpointerSystem : SharedPinpointerSystem
             SetDistance(uid, Distance.Unknown, pinpointer);
             TrySetArrowAngle(uid, Angle.Zero, pinpointer);
         }
-        else if (dirVec != null) // LuaM
+        else if (dirVec != null) // SCM
         {
             var angle = dirVec.Value.ToWorldAngle();
             TrySetArrowAngle(uid, angle, pinpointer);
@@ -198,9 +198,9 @@ public sealed partial class PinpointerSystem : SharedPinpointerSystem
     private Vector2? CalculateDirection(EntityUid pinUid, EntityUid trgUid)
     {
         // check if entities have transform component
-        if (!_xformQuery.TryGetComponent(pinUid, out var pin)) // LuaM
+        if (!_xformQuery.TryGetComponent(pinUid, out var pin)) // SCM
             return null;
-        if (!_xformQuery.TryGetComponent(trgUid, out var trg)) // LuaM
+        if (!_xformQuery.TryGetComponent(trgUid, out var trg)) // SCM
             return null;
 
         // check if they are on same map
@@ -208,7 +208,7 @@ public sealed partial class PinpointerSystem : SharedPinpointerSystem
             return null;
 
         // get world direction vector
-        var dir = _transform.GetWorldPosition(trg, _xformQuery) - _transform.GetWorldPosition(pin, _xformQuery); // LuaM
+        var dir = _transform.GetWorldPosition(trg, _xformQuery) - _transform.GetWorldPosition(pin, _xformQuery); // SCM
         return dir;
     }
 

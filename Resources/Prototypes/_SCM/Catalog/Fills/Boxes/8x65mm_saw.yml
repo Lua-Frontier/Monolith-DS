@@ -1,0 +1,105 @@
+- type: entity
+  abstract: true
+  id: BaseBoxMagazine8x65mmSAW
+  parent: BoxMagazine
+  components:
+  - type: AmmoBox
+  - type: Storage
+    grid:
+    - 0,0,3,1
+
+- type: entity
+  id: BoxMagazine8x65mmSAWFMJ
+  parent: BaseBoxMagazine8x65mmSAW
+  name: box of SAW magazines (8x65mm SKR FMJ)
+  description: Four loaded 80-round SAW magazines.
+  components:
+  - type: Sprite
+    layers:
+    - state: box_security
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: pack-fmj
+  - type: StorageFill
+    contents:
+    - id: Magazine8x65mmSKRBox
+      amount: 4
+
+- type: entity
+  id: BoxMagazine8x65mmSAWPlasteelAP
+  parent: BaseBoxMagazine8x65mmSAW
+  name: box of SAW magazines (8x65mm SKR AP)
+  description: Four loaded 80-round SAW magazines.
+  components:
+  - type: Sprite
+    layers:
+    - state: box_security
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: pack-ap
+  - type: StorageFill
+    contents:
+    - id: Magazine8x65mmSKRBoxPlasteelAP
+      amount: 4
+
+- type: entity
+  id: BoxMagazine8x65mmSAWUranium
+  parent: BaseBoxMagazine8x65mmSAW
+  name: box of SAW magazines (8x65mm SKR uranium)
+  description: Four loaded 80-round SAW magazines.
+  components:
+  - type: Sprite
+    layers:
+    - state: box_security
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: pack-u
+  - type: StorageFill
+    contents:
+    - id: Magazine8x65mmSKRBoxUranium
+      amount: 4
+
+- type: entity
+  id: BoxMagazine8x65mmSAWIncendiary
+  parent: BaseBoxMagazine8x65mmSAW
+  name: box of SAW magazines (8x65mm SKR incendiary)
+  description: Four loaded 80-round SAW magazines.
+  components:
+  - type: Sprite
+    layers:
+    - state: box_security
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: pack-inc
+  - type: StorageFill
+    contents:
+    - id: Magazine8x65mmSKRBoxIncendiary
+      amount: 4
+
+- type: entity
+  id: BoxMagazine8x65mmSAWPlasma
+  parent: BaseBoxMagazine8x65mmSAW
+  name: box of SAW magazines (8x65mm SKR plasma)
+  description: Four loaded 80-round SAW magazines.
+  components:
+  - type: Sprite
+    layers:
+    - state: box_security
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: pack-pl
+  - type: StorageFill
+    contents:
+    - id: Magazine8x65mmSKRBoxPlasma
+      amount: 4
+
+- type: entity
+  id: BoxMagazine8x65mmSAWHP
+  parent: BaseBoxMagazine8x65mmSAW
+  name: box of SAW magazines (8x65mm SKR hollow-point)
+  description: Four loaded 80-round SAW magazines.
+  components:
+  - type: Sprite
+    layers:
+    - state: box_security
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/8x65mm.rsi
+      state: pack-hp
+  - type: StorageFill
+    contents:
+    - id: Magazine8x65mmSKRBoxHP
+      amount: 4

@@ -1,0 +1,18 @@
+# SCM - AGPLv3. See AGPLv3.txt.
+- type: guideEntry
+  id: ColossusHandheldWeapons
+  name: guide-entry-colossus-handheld-weapons
+  text: /ServerInfo/_SCM/Guidebook/Combat/AcquiredWeapons.xml
+  priority: 30 # SCM: 0 > 30 (section order)
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusFactionUplinks
+  name: guide-entry-colossus-faction-uplinks
+  text: "/ServerInfo/_SCM/Guidebook/Catalogue/Uplinks.xml" # SCM: /ServerInfo/_SCM/Guidebook/Combat/FactionUplinks.xml > /ServerInfo/_SCM/Guidebook/Catalogue/Uplinks.xml
+# SCM-end
+
+- type: guideEntry
+  id: ColossusPersonalAmmo
+  name: guide-architecture-colossus-personal-ammo # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Combat/PersonalAmmo.xml
+  priority: 20 # SCM: 0 > 20 (section order)

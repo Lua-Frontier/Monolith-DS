@@ -29,7 +29,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
       - !type:ExplodeBehavior
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 20
@@ -64,12 +64,12 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: TimedDespawn
-    lifetime: 5.76 # LuaM: 8 > 5.76, same range at the faster muzzle speed
+    lifetime: 5.76 # SCM: 8 > 5.76, same range at the faster muzzle speed
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     deleteAfterExplosion: false
     explosionType: Default

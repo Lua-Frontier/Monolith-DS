@@ -45,13 +45,13 @@ public sealed partial class UserDbDataManager : IPostInjectInit
     public void ClientDisconnected(ICommonSession session)
     {
         _users.Remove(session.UserId, out var data);
-        // LuaM-start
+        // SCM-start
         if (data == null)
         {
             _sawmill.Warning($"Did not have cached data in ClientDisconnect for {session}");
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         data.Cancel.Cancel();
         data.Cancel.Dispose();

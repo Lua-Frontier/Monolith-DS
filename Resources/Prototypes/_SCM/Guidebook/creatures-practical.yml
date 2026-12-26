@@ -1,0 +1,15 @@
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ChimeraPracticalGuide
+  name: guide-entry-chimera-practical
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Creatures/Chimera.xml" # SCM: /ServerInfo/_SCM/Guidebook/Creatures/Chimera.xml > /ServerInfo/_SCM/Guidebook/Sector/Creatures/Chimera.xml
+  priority: 20 # SCM: 30 > 20 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: CorticalBorerPracticalGuide
+  name: guide-entry-cortical-borer-practical
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Creatures/CorticalBorer.xml" # SCM: /ServerInfo/_SCM/Guidebook/Creatures/CorticalBorer.xml > /ServerInfo/_SCM/Guidebook/Sector/Creatures/CorticalBorer.xml
+  priority: 10 # SCM: 31 > 10 (section order)
+# SCM-end

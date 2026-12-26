@@ -37,11 +37,11 @@
   components:
   - type: ContainerFill
     containers:
-      key_slots: # LuaM
+      key_slots: # SCM
       - EncryptionKeyCommon
       - EncryptionKeyNfsd
       - EncryptionKeyCommand
-      - EncryptionKeyTraffic # LuaM: short-range channel
+      - EncryptionKeyTraffic # SCM: short-range channel
   - type: Sprite
     sprite: _Mono/Clothing/Ears/Headsets/tsf.rsi
   - type: Clothing
@@ -149,9 +149,9 @@
           - EncryptionKeyVanguardCommand
           - EncryptionKeyCommon # Mono
     - type: Sprite
-      sprite:  _LuaM/Clothing/Ears/Headsets/vanguard.rsi # LuaM: Clothing/Ears/Headsets/freelance.rsi > _LuaM/Clothing/Ears/Headsets/vanguard.rsi
+      sprite:  _SCM/Clothing/Ears/Headsets/vanguard.rsi # SCM: Clothing/Ears/Headsets/freelance.rsi > _SCM/Clothing/Ears/Headsets/vanguard.rsi
     - type: Clothing
-      sprite: _LuaM/Clothing/Ears/Headsets/vanguard.rsi # LuaM: Clothing/Ears/Headsets/freelance.rsi > _LuaM/Clothing/Ears/Headsets/vanguard.rsi
+      sprite: _SCM/Clothing/Ears/Headsets/vanguard.rsi # SCM: Clothing/Ears/Headsets/freelance.rsi > _SCM/Clothing/Ears/Headsets/vanguard.rsi
 
 #Overseer (Locker spare)
 - type: entity

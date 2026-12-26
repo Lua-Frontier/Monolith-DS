@@ -9,10 +9,10 @@
   - type: LanguageKnowledge # Einstein Engines - Languages
     speaks:
     - TauCetiBasic # Nothing else because Rouge said she was adding a language for Oni
-    - Kelael # LuaM
+    - Kelael # SCM
     understands:
     - TauCetiBasic
-    - Kelael # LuaM
+    - Kelael # SCM
   - type: HumanoidAppearance
     species: Oni
   - type: Sprite
@@ -23,28 +23,28 @@
     spreadMultiplier: 15
     maxSpreadAngle: 180
   - type: BonusMeleeDamage
-    applyIfUser: true # LuaM: the bonus also works for punches
+    applyIfUser: true # SCM: the bonus also works for punches
     damageModifierSet:
       coefficients:
-        Blunt: 1.2 # LuaM: 1.2 > 1.45 > 1.2
-        Slash: 1.2 # LuaM: 1.2 > 1.45 > 1.2
-        Heat: 1.2 # LuaM add
+        Blunt: 1.2 # SCM: 1.2 > 1.45 > 1.2
+        Slash: 1.2 # SCM: 1.2 > 1.45 > 1.2
+        Heat: 1.2 # SCM add
         Piercing: 1.2
         Asphyxiation: 1.2
   - type: Damageable
     damageModifierSet: Oni
-  # LuaM-start: 15 more health than other species
+  # SCM-start: 15 more health than other species
   - type: MobThresholds
     thresholds:
       0: Alive
       115: Critical
       215: Dead
-  # LuaM-end
+  # SCM-end
   - type: Body
     prototype: Human
   - type: Fixtures
     fixtures:
-      # LuaM-start
+      # SCM-start
       mobPush:
         shape:
           !type:PhysShapeCircle
@@ -53,7 +53,7 @@
         hard: false
         mask:
         - MobPushTarget
-      # LuaM-end
+      # SCM-end
       fix1:
         shape:
           !type:PhysShapeCircle

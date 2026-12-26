@@ -1,7 +1,7 @@
 ﻿<Control
     xmlns="https://spacestation14.io"
     xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls">
-    <!-- LuaM-start: Dead Space 14 AHelp visual -->
+    <!-- SCM-start: Dead Space 14 AHelp visual -->
     <PanelContainer StyleClasses="DS14MenuShell">
         <BoxContainer Orientation="Vertical"
                       Margin="8"
@@ -36,5 +36,5 @@
             </BoxContainer>
         </BoxContainer>
     </PanelContainer>
-    <!-- LuaM-end -->
+    <!-- SCM-end -->
 </Control>

@@ -1,4 +1,4 @@
 <PanelContainer
     xmlns="https://spacestation14.io"
-    StyleClasses="LuaMHudPanel"> <!-- LuaM -->
+    StyleClasses="SCMHudPanel"> <!-- SCM -->
 </PanelContainer>

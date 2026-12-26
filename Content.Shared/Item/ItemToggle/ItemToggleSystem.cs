@@ -269,7 +269,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
     /// </summary>
     private void TurnOnOnWielded(Entity<ItemToggleComponent> ent, ref ItemWieldedEvent args)
     {
-        TryActivate((ent, ent.Comp), args.User); // LuaM: added args.User
+        TryActivate((ent, ent.Comp), args.User); // SCM: added args.User
     }
 
     public bool IsActivated(Entity<ItemToggleComponent?> ent)
@@ -293,7 +293,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
     /// </summary>
     private void UpdateActiveSound(Entity<ItemToggleActiveSoundComponent> ent, ref ItemToggledEvent args)
     {
-        // LuaM: the loop is owned by the server only, a predicted stream can't be stored and stopped reliably
+        // SCM: the loop is owned by the server only, a predicted stream can't be stored and stopped reliably
         if (_netManager.IsClient)
             return;
 
@@ -307,7 +307,7 @@ public sealed partial class ItemToggleSystem : EntitySystem
         if (comp.ActiveSound != null && comp.PlayingStream == null)
         {
             var loop = comp.ActiveSound.Params.WithLoop(true);
-            var stream = _audio.PlayPvs(comp.ActiveSound, uid, loop); // LuaM: PlayPredicted/PlayPvs > PlayPvs
+            var stream = _audio.PlayPvs(comp.ActiveSound, uid, loop); // SCM: PlayPredicted/PlayPvs > PlayPvs
             if (stream?.Entity is {} entity)
                 comp.PlayingStream = entity;
         }

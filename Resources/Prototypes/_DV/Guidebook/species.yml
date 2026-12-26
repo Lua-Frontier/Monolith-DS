@@ -1,43 +1,43 @@
 - type: guideEntry
   id: Felinid
-  priority: 210 # LuaM: alphabetical species order
+  priority: 210 # SCM: alphabetical species order
   name: species-name-felinid
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Felinid.xml # LuaM: standardized species article
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Felinid.xml # SCM: standardized species article
 
 - type: guideEntry
   id: Harpy
-  priority: 70 # LuaM: alphabetical species order
+  priority: 70 # SCM: alphabetical species order
   name: species-name-harpy
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Harpy.xml # LuaM: standardized species article
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Harpy.xml # SCM: standardized species article
 
 - type: guideEntry
   id: Vulpkanin
-  priority: 60 # LuaM: alphabetical species order
+  priority: 60 # SCM: alphabetical species order
   name: species-name-vulpkanin
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Vulpkanin.xml # LuaM: standardized species article
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Vulpkanin.xml # SCM: standardized species article
 
 - type: guideEntry
   id: Oni
-  priority: 140 # LuaM: alphabetical species order
+  priority: 140 # SCM: alphabetical species order
   name: species-name-oni
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Oni.xml # LuaM: standardized species article
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Oni.xml # SCM: standardized species article
 
 - type: guideEntry
   id: Rodentia
-  priority: 170 # LuaM: alphabetical species order
+  priority: 170 # SCM: alphabetical species order
   name: species-name-rodentia
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Rodentia.xml # LuaM: standardized species article
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Rodentia.xml # SCM: standardized species article
 
 - type: guideEntry
   id: Chitinid
-  priority: 220 # LuaM: alphabetical species order
+  priority: 220 # SCM: alphabetical species order
   name: species-name-chitinid
-  text: /ServerInfo/_LuaM/Guidebook/Catalogue/Species/Chitinid.xml # LuaM: standardized species article
+  text: /ServerInfo/_SCM/Guidebook/Catalogue/Species/Chitinid.xml # SCM: standardized species article
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: Feroxi
   name: species-name-feroxi
-  text: /ServerInfo/_LuaM/Guidebook/Contextual/Species/Feroxi.xml # LuaM: standardized species article
-  priority: 210 # LuaM: 0 > 210 (section order)
-# LuaM-end
+  text: /ServerInfo/_SCM/Guidebook/Contextual/Species/Feroxi.xml # SCM: standardized species article
+  priority: 210 # SCM: 0 > 210 (section order)
+# SCM-end

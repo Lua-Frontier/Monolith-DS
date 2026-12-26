@@ -22,7 +22,7 @@ public sealed partial class ItemMapperSystem : SharedItemMapperSystem
     {
         if (TryComp<SpriteComponent>(uid, out var sprite))
         {
-            // LuaM: BaseRSI! > BaseRSI?, client-side entities (e.g. the shipyard preview grid) may not have it yet, it is taken in InitLayers then
+            // SCM: BaseRSI! > BaseRSI?, client-side entities (e.g. the shipyard preview grid) may not have it yet, it is taken in InitLayers then
             component.RSIPath ??= sprite.BaseRSI?.Path;
         }
     }
@@ -46,11 +46,11 @@ public sealed partial class ItemMapperSystem : SharedItemMapperSystem
         if (!_appearance.TryGetData<ShowLayerData>(owner, StorageMapVisuals.InitLayers, out var wrapper, appearance))
             return;
 
-        // LuaM start: the base RSI may have been missing on startup
+        // SCM start: the base RSI may have been missing on startup
         component.RSIPath ??= spriteComponent.BaseRSI?.Path;
         if (component.RSIPath == null)
             return;
-        // LuaM end
+        // SCM end
 
         component.SpriteLayers.AddRange(wrapper.QueuedEntities);
 

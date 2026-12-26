@@ -16,10 +16,10 @@ public sealed partial class EmitSoundSystem : SharedEmitSoundSystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        // LuaM-start
+        // SCM-start
         if (_timing.CurTick.Value % 3 != 1)
             return;
-        // LuaM-end
+        // SCM-end
 
         var query = EntityQueryEnumerator<SpamEmitSoundComponent>();
 

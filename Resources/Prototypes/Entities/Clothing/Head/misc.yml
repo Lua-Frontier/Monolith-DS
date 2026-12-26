@@ -55,8 +55,8 @@
     slots:
     - HEAD
     - neck
-    - hairpin # LuaM
-    - necklace # LuaM
+    - hairpin # SCM
+    - necklace # SCM
   - type: Construction
     graph: flowerwreath
     node: flowerwreath
@@ -80,7 +80,7 @@
     enabled: false
     radius: 3
     energy: 1
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
     color: "#cc6600"
     netsync: false
@@ -370,7 +370,7 @@
     sprite: Clothing/Head/Misc/hairflower.rsi
   - type: Clothing
     sprite: Clothing/Head/Misc/hairflower.rsi
-    slots: [ head, hairpin ] # LuaM
+    slots: [ head, hairpin ] # SCM
   - type: Tag
     tags:
     - PetWearable

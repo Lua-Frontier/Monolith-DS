@@ -26,7 +26,7 @@
       tags:
       - MMCUplink
 
-# LuaM-start:
+# SCM-start:
 - type: listing
   id: MMCShipVoucherMieyoSunaru
   productEntity: ShipVoucherMieyoSunaru
@@ -52,7 +52,7 @@
     whitelist:
       tags:
       - MMCUplink
-# LuaM-end.
+# SCM-end.
 
 # Material supplies
 

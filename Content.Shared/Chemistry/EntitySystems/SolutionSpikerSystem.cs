@@ -56,10 +56,10 @@ public sealed partial class SolutionSpikerSystem : EntitySystem
             return false;
         }
 
-        // LuaM-start
+        // SCM-start
         if (!_solution.CanRefill(targetSoln.Value, sourceSolution, user))
             return true;
-        // LuaM-end
+        // SCM-end
 
         if (!_solution.ForceAddSolution(targetSoln.Value, sourceSolution))
             return false;

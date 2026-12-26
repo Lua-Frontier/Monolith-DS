@@ -22,7 +22,7 @@
   - type: PlantAnalyzer
     settings:
       scanDelay: 0.8
-    scanningEndSound: # LuaM: gene engineering sounds removed
+    scanningEndSound: # SCM: gene engineering sounds removed
       path: "/Audio/Items/Medical/healthscanner.ogg"
   - type: ItemToggle
     onUse: false

@@ -4,7 +4,7 @@
   id: BaseAmmoBox357_magnum
   name: ammunition box (.357 magnum FMJ)
   components:
-  - type: AmmoBox # LuaM: ammo boxes can not be stashed in a safety deposit box
+  - type: AmmoBox # SCM: ammo boxes can not be stashed in a safety deposit box
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
@@ -39,14 +39,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge357_magnumFMJ
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-_357
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-fmj
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   parent: BaseAmmoBox357_magnum
@@ -56,14 +56,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge357_magnumPractice
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-_357
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-tr
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   parent: BaseAmmoBox357_magnum
@@ -73,14 +73,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge357_magnumIncendiary
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-_357
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-inc
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: AmmoBox357_magnumUranium
@@ -90,14 +90,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge357_magnumUranium
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-_357
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-u
-    # LuaM-end
+    # SCM-end
 
 # Upstream
 - type: entity
@@ -108,17 +108,17 @@
   - type: BallisticAmmoProvider
     proto: Cartridge357_magnumRubber
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-_357
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-rb
-    # LuaM-end
+    # SCM-end
 
 #deprecated AP
-# LuaM-start: .357 extreme armor-piercing removed
+# SCM-start: .357 extreme armor-piercing removed
 #- type: entity
 #  id: AmmoBox357_magnumAP
 #  parent: BaseAmmoBox357_magnum
@@ -133,7 +133,7 @@
 #    - state: piercing
 
 ## Mono AP syst
-# LuaM-end
+# SCM-end
 #anti-flesh:
 - type: entity
   parent: BaseAmmoBox357_magnum
@@ -143,16 +143,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge357_magnumHP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-_357
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-hp
-    # LuaM-end
+    # SCM-end
 
-# LuaM-start: .357 RIP removed
+# SCM-start: .357 RIP removed
 #- type: entity
 #  parent: BaseAmmoBox357_magnum
 #  id: AmmoBox357_magnumRIP
@@ -165,7 +165,7 @@
 #    - state: base
 #      map: ["enum.GunVisualLayers.Base"]
 #    - state: RIP
-# LuaM-end
+# SCM-end
 
 #armor-piercing:
 
@@ -177,14 +177,14 @@
   - type: BallisticAmmoProvider
     proto: Cartridge357_magnumPlasteelAP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-_357
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-ap
-    # LuaM-end
+    # SCM-end
 
 #big ammo boxes
 - type: entity
@@ -200,12 +200,12 @@
     capacity: 100
     proto: Cartridge357_magnumFMJ
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: big-_357
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: big-fmj
-    # LuaM-end
+    # SCM-end
   - type: Appearance

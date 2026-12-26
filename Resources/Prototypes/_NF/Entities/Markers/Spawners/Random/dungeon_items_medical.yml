@@ -648,18 +648,18 @@
     - VendingMachineGeneDrobe
     - VendingMachineViroDrobe
     - SpawnDungeonMachineFrame
-# LuaM-start:
+# SCM-start:
     - VendingMachineMedical
     - VendingMachineCiviMedPlus
     - VendingMachineChemicals
-# LuaM-end.
+# SCM-end.
     chance: 1
     offset: 0.0
     rarePrototypes:
     - VendingMachineSyndieContraband
 #    - VendingMachineSyndieDrobe # A bit less Syndicate loot
     - VendingMachineRobotics
-    - VendingMachineChemicalsSyndicate # LuaM
+    - VendingMachineChemicalsSyndicate # SCM
     rareChance: 0.01
 
 # Other
@@ -745,14 +745,14 @@
     - CryoPodMachineCircuitboard
     - DiagnoserMachineCircuitboard
     - ElectrolysisUnitMachineCircuitboard
-    - HotplateMachineCircuitboard # LuaM: thermobath disabled, hotplate restored
+    - HotplateMachineCircuitboard # SCM: thermobath disabled, hotplate restored
     - MedicalScannerMachineCircuitboard
     - StasisBedMachineCircuitboard
     - VaccinatorMachineCircuitboard
     - OrganHarvesterMachineCircuitboard
     chance: 0.95
     offset: 0.0
-    # LuaM: the IFF board was the only rare item, only VG and Syndicate ships have this console
+    # SCM: the IFF board was the only rare item, only VG and Syndicate ships have this console
     # rarePrototypes:
     # - ComputerIFFCircuitboard
     # rareChance: 0.03
@@ -779,7 +779,7 @@
     - MachineElectrolysisUnitFlatpack
     - BaseGasCondenserFlatpack
     - MachineCentrifugeFlatpack
-    - ChemistryHotplateFlatpack # LuaM: thermobath disabled, hotplate restored
+    - ChemistryHotplateFlatpack # SCM: thermobath disabled, hotplate restored
     - KitchenReagentGrinderFlatpack
     - ComputerCrewMonitoringFlatpack
     - VendingMachineMedicalFlatpack

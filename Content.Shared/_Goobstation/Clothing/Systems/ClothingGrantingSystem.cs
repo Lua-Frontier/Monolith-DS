@@ -3,7 +3,7 @@ using Content.Shared.Clothing.Components;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Tag;
 using Robust.Shared.Serialization.Manager;
-using Robust.Shared.Timing; // LuaM
+using Robust.Shared.Timing; // SCM
 using YamlDotNet.Core.Tokens;
 
 namespace Content.Shared._Goobstation.Clothing.Systems;
@@ -12,7 +12,7 @@ public sealed partial class ClothingGrantingSystem : EntitySystem
 {
     [Dependency] private ISerializationManager _serializationManager = default!;
     [Dependency] private TagSystem _tagSystem = default!;
-    [Dependency] private IGameTiming _timing = default!; // LuaM: predict err fix
+    [Dependency] private IGameTiming _timing = default!; // SCM: predict err fix
 
     public override void Initialize()
     {
@@ -28,7 +28,7 @@ public sealed partial class ClothingGrantingSystem : EntitySystem
     // Monolith Cleanup - Below
     private void OnCompEquip(EntityUid uid, ClothingGrantComponentComponent component, GotEquippedEvent args)
     {
-        if (!_timing.IsFirstTimePredicted) // LuaM: predict err fix
+        if (!_timing.IsFirstTimePredicted) // SCM: predict err fix
             return;
 
         if (!TryComp<ClothingComponent>(uid, out var clothing))
@@ -54,7 +54,7 @@ public sealed partial class ClothingGrantingSystem : EntitySystem
 
     private void OnCompUnequip(EntityUid uid, ClothingGrantComponentComponent component, GotUnequippedEvent args)
     {
-        if (!_timing.IsFirstTimePredicted) // LuaM: predict err fix
+        if (!_timing.IsFirstTimePredicted) // SCM: predict err fix
             return;
 
         foreach (var (name, _) in component.Components)
@@ -72,7 +72,7 @@ public sealed partial class ClothingGrantingSystem : EntitySystem
 
     private void OnTagEquip(EntityUid uid, ClothingGrantTagComponent component, GotEquippedEvent args)
     {
-        if (!_timing.IsFirstTimePredicted) // LuaM: predict err fix
+        if (!_timing.IsFirstTimePredicted) // SCM: predict err fix
             return;
 
         if (!TryComp<ClothingComponent>(uid, out var clothing))
@@ -89,7 +89,7 @@ public sealed partial class ClothingGrantingSystem : EntitySystem
 
     private void OnTagUnequip(EntityUid uid, ClothingGrantTagComponent component, GotUnequippedEvent args)
     {
-        if (!_timing.IsFirstTimePredicted) // LuaM: predict err fix
+        if (!_timing.IsFirstTimePredicted) // SCM: predict err fix
             return;
 
         if (!component.IsActive)

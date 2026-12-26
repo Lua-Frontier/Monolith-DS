@@ -36,7 +36,7 @@ ShipBoforsProjectile: 255mmBulletAPHE
 
 SpeedLoader45_magnumRubber: SpeedLoader357_magnumRubber
 SpeedLoader45_magnumFMJ: SpeedLoader357_magnumFMJ
-SpeedLoader45_magnumAP: SpeedLoader357_magnumPlasteelAP # LuaM: SpeedLoader357_magnumAP removed
+SpeedLoader45_magnumAP: SpeedLoader357_magnumPlasteelAP # SCM: SpeedLoader357_magnumAP removed
 SpeedLoader45_magnumPractice: SpeedLoader357_magnumPractice
 AmmoBox45_magnumFMJ: AmmoBox357_magnumFMJ
 AmmoBox45_magnumBigFMJ: AmmoBox357_magnumBigFMJ
@@ -61,7 +61,7 @@ HyperlinkBookNfsdSop: null
 # base planet water replaced by CE water (z-level safe landing + distortion)
 FloorWaterEntity: CEWater
 
-# LuaM-start: thermobath disabled, hotplate restored
+# SCM-start: thermobath disabled, hotplate restored
 # #hotplate -> thermobath
 # ChemistryHotplate: MachineThermobath
 # HotplateMachineCircuitboard: ThermobathMachineCircuitboard
@@ -69,7 +69,7 @@ FloorWaterEntity: CEWater
 MachineThermobath: ChemistryHotplate
 ThermobathMachineCircuitboard: HotplateMachineCircuitboard
 MachineThermobathFlatpack: ChemistryHotplateFlatpack
-# LuaM-end
+# SCM-end
 
 # Shipyard culling
 MiningCarrierComputer: null
@@ -78,17 +78,17 @@ TSFCarrierComputer: null
 LedokolAttachmentComputer: null
 WindreignCarrierComputer: null
 RavagerCarrierComputer: null
-# BalorCarrierComputer: null # Commented by LuaM: Balor is back with its drone console
+# BalorCarrierComputer: null # Commented by SCM: Balor is back with its drone console
 
 # 25/09/2026 - Bounty rework
 ComputerPirateBountyRedemption: BaseComputer # no longer has a purpose
 ComputerPirateBountyRedemptionTabletop: ComputerTabletopFrame # ditto
 
-# LuaM: wallening (#4485) reverted - map new salvage airlocks back to pre-wallening ones
+# SCM: wallening (#4485) reverted - map new salvage airlocks back to pre-wallening ones
 AirlockSalvage: AirlockMining
 AirlockSalvageGlass: AirlockMiningGlass
 
-# LuaM: content removed upstream (Monolith #4624 shipyard refactor, #4018 USSP update)
+# SCM: content removed upstream (Monolith #4624 shipyard refactor, #4018 USSP update)
 LedokolAttatchmentComputer: null
 SpawnPointUSSPCorporal: SpawnPointUSSPRifleman
 SpawnPointUSSPMedic: SpawnPointUSSPRifleman
@@ -105,12 +105,12 @@ ShipVoucherVulture: ShipVoucherPdvT2
 ShipVoucherScorpionART: ShipVoucherPdvT1
 ShipVoucherScorpionMSL: ShipVoucherPdvT1
 ShipVoucherArrow: ShipVoucherTsfT2
-# LuaM: disabled role spawn points are kept (HideSpawnMenu), so they are not migrated away
+# SCM: disabled role spawn points are kept (HideSpawnMenu), so they are not migrated away
 # SpawnPointTSFCivilian:
 # SpawnPointPDVInfantry:
 # SpawnPointTsfInfantry:
 
-# LuaM: only the universal superheavy hardpoint is kept, heavy ones become it
+# SCM: only the universal superheavy hardpoint is kept, heavy ones become it
 HardpointDebugSuperlight: null
 HardpointDebugLight: null
 HardpointDebugMedium: null
@@ -132,10 +132,10 @@ HardpointBallisticSuperheavy: HardpointUniversalSuperheavy
 HardpointEnergySuperheavy: HardpointUniversalSuperheavy
 HardpointMissileSuperheavy: HardpointUniversalSuperheavy
 
-# LuaM: the old wall pirate flag is replaced by the pirate banner
+# SCM: the old wall pirate flag is replaced by the pirate banner
 PirateFlag: BannerPirates
 
-# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# SCM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
 WeaponSniperHristov: null
 WeaponSniperHristovEmpty: null
 WeaponSniperHristovEMPHE: null
@@ -146,9 +146,9 @@ WeaponCaseHunter101Registered: null
 TechDiskHristov: null
 WeaponCaseLongHristovExpedition: null
 BriefcaseSyndieSniperBundleFilled: null
-# LuaM-end
+# SCM-end
 
-# LuaM-start: faction thrusters now use the grid style
+# SCM-start: faction thrusters now use the grid style
 ThrusterSecurity: Thruster
 DebugThrusterSecurity: DebugThruster
 ThrusterLargeSecurity: ThrusterLarge
@@ -167,4 +167,4 @@ ThrusterLargeUSSP: ThrusterLarge
 ThrusterUSSPMachineCircuitboard: ThrusterMachineCircuitboard
 ThrusterNfsdStealh: ThrusterStealth
 ThrusterRogueStealth: ThrusterStealth
-# LuaM-end
+# SCM-end

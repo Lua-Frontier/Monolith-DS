@@ -43,7 +43,7 @@ namespace Content.Client.Viewport
 
         public int CurrentRenderScale => _curRenderScale;
 
-        // LuaM-start
+        // SCM-start
         public bool WheelZoom;
 
         protected override void MouseWheel(GUIMouseWheelEventArgs args)
@@ -53,10 +53,10 @@ namespace Content.Client.Viewport
             if (!WheelZoom || args.Handled || MathHelper.CloseToPercent(0f, args.Delta.Y))
                 return;
 
-            if (_entityManager.SystemOrNull<Content.Client._LuaM.Viewport.MouseWheelZoomSystem>()?.TryZoom(args.Delta.Y) == true)
+            if (_entityManager.SystemOrNull<Content.Client._SCM.Viewport.MouseWheelZoomSystem>()?.TryZoom(args.Delta.Y) == true)
                 args.Handle();
         }
-        // LuaM-end
+        // SCM-end
 
         /// <summary>
         ///     The eye to render.
@@ -289,7 +289,7 @@ namespace Content.Client.Viewport
             InvalidateViewport();
         }
 
-        // LuaM-start
+        // SCM-start
         protected override void ExitedTree()
         {
             base.ExitedTree();
@@ -298,7 +298,7 @@ namespace Content.Client.Viewport
             _transitViewport?.Dispose();
             _transitViewport = null;
         }
-        // LuaM-end
+        // SCM-end
 
         private void InvalidateViewport()
         {

@@ -7,10 +7,10 @@ namespace Content.Server.Cargo.Systems; // Needs to collide with base namespace
 public sealed partial class CargoSystem
 {
     private readonly List<EntityUid> _destinations = new();
-    // LuaM start
+    // SCM start
     // -- Одна очередь по сроку вместо Timer.Spawn на каждый ящик: за тик проверяется только ближайший срок
     private readonly PriorityQueue<EntityUid, TimeSpan> _expressQueue = new();
-    // LuaM end
+    // SCM end
 
     private void InitializeTradeCrates()
     {
@@ -68,11 +68,11 @@ public sealed partial class CargoSystem
         {
             ent.Comp.ExpressDeliveryTime = _timing.CurTime + ent.Comp.ExpressDeliveryDuration;
             _appearance.SetData(ent, TradeCrateVisuals.IsPriority, true);
-            _expressQueue.Enqueue(ent, ent.Comp.ExpressDeliveryTime.Value); // LuaM
+            _expressQueue.Enqueue(ent, ent.Comp.ExpressDeliveryTime.Value); // SCM
         }
     }
 
-    // LuaM start
+    // SCM start
     private void UpdateTradeCrates()
     {
         var now = _timing.CurTime;
@@ -98,7 +98,7 @@ public sealed partial class CargoSystem
             DisableTradeCratePriority(uid);
         }
     }
-    // LuaM end
+    // SCM end
 
     // TODO: move to shared, share delivery time?
     private void OnTradeCrateExamined(Entity<TradeCrateComponent> ent, ref ExaminedEvent ev)
@@ -115,21 +115,21 @@ public sealed partial class CargoSystem
             Loc.GetString("trade-crate-priority-active") :
             Loc.GetString("trade-crate-priority-inactive"));
 
-        // LuaM start
+        // SCM start
         // -- Показываем остаток или просрочку вместо момента от начала смены
         var left = ent.Comp.ExpressDeliveryTime.Value - _timing.CurTime;
         ev.PushMarkup(left >= TimeSpan.Zero
-            ? Loc.GetString("luam-trade-crate-time-left", ("time", FormatTradeCrateTime(left)))
-            : Loc.GetString("luam-trade-crate-past-due", ("time", FormatTradeCrateTime(-left))));
-        // LuaM end
+            ? Loc.GetString("scm-trade-crate-time-left", ("time", FormatTradeCrateTime(left)))
+            : Loc.GetString("scm-trade-crate-past-due", ("time", FormatTradeCrateTime(-left))));
+        // SCM end
     }
 
-    // LuaM start
+    // SCM start
     private static string FormatTradeCrateTime(TimeSpan time)
     {
         return time.TotalHours >= 1 ? time.ToString(@"h\:mm\:ss") : time.ToString(@"mm\:ss");
     }
-    // LuaM end
+    // SCM end
 
     private void DisableTradeCratePriority(EntityUid uid)
     {
@@ -150,6 +150,6 @@ public sealed partial class CargoSystem
     private void CleanupTradeCrateDestinations()
     {
         _destinations.Clear();
-        _expressQueue.Clear(); // LuaM
+        _expressQueue.Clear(); // SCM
     }
 }

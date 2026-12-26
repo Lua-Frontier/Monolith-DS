@@ -39,11 +39,11 @@ see_own_notes = true
 [mono]
 company_whitelist = false
 
-# LuaM: in development builds only Verda is a world, the other planets are decorations
-[luam]
+# SCM: in development builds only Verda is a world, the other planets are decorations
+[scm]
 planet_verda = true
 planet_networks = false
 
-# LuaM: no watchdog locally, a shutdown at round end would just close the server
+# SCM: no watchdog locally, a shutdown at round end would just close the server
 [server]
 restart_on_round_end = false

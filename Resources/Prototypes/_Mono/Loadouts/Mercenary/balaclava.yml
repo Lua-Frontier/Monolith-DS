@@ -1,266 +1,266 @@
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskWhite
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskWhite
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskBlack
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskBlack
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskGray
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskGray
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskRed
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskRed
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskOrange
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskOrange
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskYellow
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskYellow
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskGreen
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskGreen
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskCyan
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskCyan
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskBlue
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskBlue
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskPurple
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskPurple
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskPink
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskPink
 
-# LuaM # Balaclava
+# SCM # Balaclava
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskMouthWhite
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskMouthWhite
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskMouthBlack
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskMouthBlack
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskMouthGray
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskMouthGray
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskMouthRed
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskMouthRed
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskMouthOrange
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskMouthOrange
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskMouthYellow
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskMouthYellow
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskMouthGreen
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskMouthGreen
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskMouthCyan
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskMouthCyan
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskMouthBlue
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskMouthBlue
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskMouthPurple
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskMouthPurple
 
 - type: loadout
   id: MercenaryClothingBalaclavaSkiMaskMouthPink
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaSkiMaskMouthPink
 
-# LuaM # Balaclava
+# SCM # Balaclava
 - type: loadout
   id: MercenaryClothingBalaclavaClassicWhite
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicWhite
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicBlack
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicBlack
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicGray
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicGray
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicRed
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicRed
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicOrange
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicOrange
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicYellow
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicYellow
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicGreen
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicGreen
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicCyan
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicCyan
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicBlue
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicBlue
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicPurple
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicPurple
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicPink
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicPink
 
-# LuaM # Balaclava
+# SCM # Balaclava
 - type: loadout
   id: MercenaryClothingBalaclavaClassicMouthWhite
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicMouthWhite
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicMouthBlack
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicMouthBlack
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicMouthGray
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicMouthGray
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicMouthRed
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicMouthRed
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicMouthOrange
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicMouthOrange
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicMouthYellow
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicMouthYellow
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicMouthGreen
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicMouthGreen
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicMouthCyan
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicMouthCyan
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicMouthBlue
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicMouthBlue
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicMouthPurple
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicMouthPurple
 
 - type: loadout
   id: MercenaryClothingBalaclavaClassicMouthPink
-  price: 150 # LuaM
+  price: 150 # SCM
   equipment:
     balaclava: ClothingBalaclavaClassicMouthPink

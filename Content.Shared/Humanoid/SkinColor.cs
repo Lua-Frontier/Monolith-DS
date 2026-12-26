@@ -145,7 +145,7 @@ public static class SkinColor
         newColor.Y *= MaxTintedHuesSaturation;
         newColor.Z = MathHelper.Lerp(MinTintedHuesLightness, 1f, newColor.Z);
 
-        return Color.FromHsl(newColor); // LuaM: FromHsv > FromHsl, the value is HSL and the HSV result failed VerifyTintedHues
+        return Color.FromHsl(newColor); // SCM: FromHsv > FromHsl, the value is HSL and the HSV result failed VerifyTintedHues
     }
 
     /// <summary>

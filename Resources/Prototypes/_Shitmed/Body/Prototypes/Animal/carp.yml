@@ -8,10 +8,10 @@
       connections:
       - tail
       organs:
-        lungs: OrganAnimalLungs # Immunity to airloss # LuaM: OrganSpaceAnimalLungs > OrganAnimalLungs
+        lungs: OrganAnimalLungs # Immunity to airloss # SCM: OrganSpaceAnimalLungs > OrganAnimalLungs
         stomach: OrganAnimalStomach
         liver: OrganAnimalLiver
-        heart: OrganAnimalHeart # Immunity to cold # LuaM: OrganSpaceAnimalHeart > OrganAnimalHeart
+        heart: OrganAnimalHeart # Immunity to cold # SCM: OrganSpaceAnimalHeart > OrganAnimalHeart
         kidneys: OrganAnimalKidneys
     tail:
       part: TailCarp

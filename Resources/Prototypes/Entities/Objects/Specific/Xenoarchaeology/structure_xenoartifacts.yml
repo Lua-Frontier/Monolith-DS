@@ -44,7 +44,7 @@
   id: ComplexXenoArtifact
   components:
   - type: XenoArtifact
-    nodeCount: # LuaM: 9-13 > 12-17
+    nodeCount: # SCM: 9-13 > 12-17
       min: 12
       max: 17
 

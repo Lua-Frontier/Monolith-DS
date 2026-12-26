@@ -74,7 +74,7 @@
 
 - type: reagent
   id: Diphenhydramine
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-diphenhydramine
   group: Medicine
   desc: reagent-desc-diphenhydramine
@@ -98,7 +98,7 @@
 
 - type: reagent
   id: Ethylredoxrazine
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-ethylredoxrazine
   group: Medicine
   desc: reagent-desc-ethylredoxrazine
@@ -127,7 +127,7 @@
 
 - type: reagent
   id: Arithrazine
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-arithrazine
   group: Medicine
   desc: reagent-desc-arithrazine
@@ -146,7 +146,7 @@
 
 - type: reagent
   id: Bicaridine
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-bicaridine
   group: Medicine
   desc: reagent-desc-bicaridine
@@ -298,7 +298,7 @@
 
 - type: reagent
   id: Dexalin
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-dexalin
   group: Medicine
   desc: reagent-desc-dexalin
@@ -328,7 +328,7 @@
 
 - type: reagent
   id: DexalinPlus
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-dexalin-plus
   group: Medicine
   desc: reagent-desc-dexalin-plus
@@ -451,7 +451,7 @@
 
 - type: reagent
   id: Hyronalin
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-hyronalin
   group: Medicine
   desc: reagent-desc-hyronalin
@@ -489,7 +489,7 @@
 
 - type: reagent
   id: Ipecac
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-ipecac
   group: Medicine
   desc: reagent-desc-ipecac
@@ -510,7 +510,7 @@
 
 - type: reagent
   id: Inaprovaline
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-inaprovaline
   group: Medicine
   desc: reagent-desc-inaprovaline
@@ -616,7 +616,7 @@
 
 - type: reagent
   id: Barozine
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-barozine
   group: Medicine
   desc: reagent-desc-barozine
@@ -770,7 +770,7 @@
 
 - type: reagent
   id: PulpedBananaPeel
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-pulped-banana-peel
   group: Medicine
   desc: reagent-desc-pulped-banana-peel
@@ -785,7 +785,7 @@
 
 - type: reagent
   id: Saline
-  puddleReflectivity: 1 # LuaM
+  puddleReflectivity: 1 # SCM
   name: reagent-name-saline
   group: Medicine
   desc: reagent-desc-saline
@@ -885,7 +885,7 @@
 
 - type: reagent
   id: TranexamicAcid
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-tranexamic-acid
   group: Medicine
   desc: reagent-desc-tranexamic-acid
@@ -910,7 +910,7 @@
 
 - type: reagent
   id: Tricordrazine
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-tricordrazine
   group: Medicine
   desc: reagent-desc-tricordrazine
@@ -988,7 +988,7 @@
 
 - type: reagent
   id: Ultravasculine
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-ultravasculine
   group: Medicine
   desc: reagent-desc-ultravasculine
@@ -1130,7 +1130,7 @@
 
 - type: reagent
   id: Sigynate
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-sigynate
   group: Medicine
   desc: reagent-desc-sigynate
@@ -1193,7 +1193,7 @@
 
 - type: reagent
   id: Lacerinol
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-lacerinol
   group: Medicine
   desc: reagent-desc-lacerinol
@@ -1276,7 +1276,7 @@
 
 - type: reagent
   id: Holywater
-  puddleReflectivity: 1 # LuaM
+  puddleReflectivity: 1 # SCM
   name: reagent-name-holywater
   group: Medicine
   desc: reagent-desc-holywater
@@ -1324,7 +1324,7 @@
 
 - type: reagent
   id: Pyrazine
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-pyrazine
   group: Medicine
   desc: reagent-desc-pyrazine
@@ -1439,7 +1439,7 @@
 
 - type: reagent
   id: Necrosol
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-necrosol
   group: Medicine
   desc: reagent-desc-necrosol
@@ -1533,7 +1533,7 @@
 
 - type: reagent
   id : Mannitol # currently this is just a way to create psicodine
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-mannitol
   group: Medicine
   desc: reagent-desc-mannitol
@@ -1601,7 +1601,7 @@
 
 - type: reagent
   id: PotassiumIodide
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-potassium-iodide
   group: Medicine
   desc: reagent-desc-potassium-iodide
@@ -1630,7 +1630,7 @@
 
 - type: reagent
   id: Haloperidol
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-haloperidol
   group: Medicine
   desc: reagent-desc-haloperidol

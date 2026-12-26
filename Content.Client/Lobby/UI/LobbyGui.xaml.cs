@@ -18,15 +18,15 @@ namespace Content.Client.Lobby.UI
             IoCManager.InjectDependencies(this);
             SetAnchorPreset(MainContainer, LayoutPreset.Wide);
             SetAnchorPreset(Background, LayoutPreset.Wide);
-            SetAnchorPreset(Vignette, LayoutPreset.Wide); // LuaM
-// LuaM-start
+            SetAnchorPreset(Vignette, LayoutPreset.Wide); // SCM
+// SCM-start
             CallVoteButton.Text = null;
-            LeaveIcon.IconColor = Content.Client._LuaM.UserInterface.Hud.HudPalette.Bad;
+            LeaveIcon.IconColor = Content.Client._SCM.UserInterface.Hud.HudPalette.Bad;
             RulesButton.OnPressed += _ => new Content.Client.Info.RulesAndInfoWindow().Open();
             GuideButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client.UserInterface.Systems.Guidebook.GuidebookUIController>().ToggleGuidebook();
-            RoadmapButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client._LuaM.Roadmap.RoadmapUIController>().ToggleWindow();
+            RoadmapButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client._SCM.Roadmap.RoadmapUIController>().ToggleWindow();
             HideBannerDuplicates();
-// LuaM-end
+// SCM-end
 
             LobbySong.SetMarkup(Loc.GetString("lobby-state-song-no-song-text"));
 
@@ -45,7 +45,7 @@ namespace Content.Client.Lobby.UI
                     DefaultState.Visible = true;
                     break;
                 case LobbyGuiState.CharacterSetup:
-                    CharacterSetupState.Visible = true; // LuaM
+                    CharacterSetupState.Visible = true; // SCM
 
                     UserInterfaceManager.GetUIController<LobbyUIController>().ReloadCharacterSetup();
 

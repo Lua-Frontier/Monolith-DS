@@ -1,66 +1,66 @@
 - type: loadout
   id: MercenaryClothingBeltWebbingsBigBase
-  price: 1250 # LuaM: 0 > 1250
+  price: 1250 # SCM: 0 > 1250
   equipment:
     belt: ClothingBeltWebbingsBigBase
 
 - type: loadout
   id: MercenaryClothingBeltWebbingsNormalBlack
-  price: 500 # LuaM: 0 > 500
+  price: 500 # SCM: 0 > 500
   equipment:
     belt: ClothingBeltWebbingsNormalBlack
 
 - type: loadout
   id: MercenaryClothingBeltWebbingsBigBlack
-  price: 500 # LuaM: 0 > 500
+  price: 500 # SCM: 0 > 500
   equipment:
     belt: ClothingBeltWebbingsBigBlack
 
 - type: loadout
   id: MercenaryClothingBeltWebbingsNormalTan
-  price: 500 # LuaM: 0 > 500
+  price: 500 # SCM: 0 > 500
   equipment:
     belt: ClothingBeltWebbingsNormalTan
 
 - type: loadout
   id: MercenaryClothingBeltWebbingsBigTan
-  price: 500 # LuaM: 0 > 500
+  price: 500 # SCM: 0 > 500
   equipment:
     belt: ClothingBeltWebbingsBigTan
 
 - type: loadout
   id: MercenaryClothingBeltWebbingsNormalRangerGreen
-  price: 500 # LuaM: 0 > 500
+  price: 500 # SCM: 0 > 500
   equipment:
     belt: ClothingBeltWebbingsNormalRangerGreen
 
 - type: loadout
   id: MercenaryClothingBeltWebbingsBigRangerGreen
-  price: 500 # LuaM: 0 > 500
+  price: 500 # SCM: 0 > 500
   equipment:
     belt: ClothingBeltWebbingsBigRangerGreen
 
 - type: loadout
   id: MercenaryClothingBeltWebbingsNormalOlive
-  price: 500 # LuaM: 0 > 500
+  price: 500 # SCM: 0 > 500
   equipment:
     belt: ClothingBeltWebbingsNormalOlive
 
 - type: loadout
   id: MercenaryClothingBeltWebbingsBigOlive
-  price: 500 # LuaM: 0 > 500
+  price: 500 # SCM: 0 > 500
   equipment:
     belt: ClothingBeltWebbingsBigOlive
 
 - type: loadout
   id: MercenaryClothingBeltBandolier
-  price: 500 # LuaM: 0 > 500
+  price: 500 # SCM: 0 > 500
   equipment:
     belt: ClothingBeltBandolier
 
 - type: loadout
-#  name: security belt (empty) # Commented by LuaM
+#  name: security belt (empty) # Commented by SCM
   id: MercenaryClothingBeltSecurityEmpty
-  price: 500 # LuaM: 0 > 500
+  price: 500 # SCM: 0 > 500
   equipment:
     belt: ClothingBeltSecurity

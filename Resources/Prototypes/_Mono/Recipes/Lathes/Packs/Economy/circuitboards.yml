@@ -4,8 +4,8 @@
   - CentrifugeLatheMiniCircuitboard
   - IndustrialFurnaceEconomyCompactCircuitboard
   - PrecisionAssemblerEconomyCompactCircuitboard
-  # - IndustrialPressEconomyElectronicsMachineCircuitboard # Commented by LuaM: industry machines are only for MMC
-  # - IndustrialPressEconomyPlatesMachineCircuitboard # Commented by LuaM
+  # - IndustrialPressEconomyElectronicsMachineCircuitboard # Commented by SCM: industry machines are only for MMC
+  # - IndustrialPressEconomyPlatesMachineCircuitboard # Commented by SCM
   - IndustrialPressEconomyElectronicsMMCMachineCircuitboard
   - IndustrialPressEconomyPlatesMMCMachineCircuitboard
   # - IndustrialLatheMachineCircuitboard

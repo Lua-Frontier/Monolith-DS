@@ -3,7 +3,7 @@
   reward: 750
   rewardSuffix: MIC
   rewardProto: MMCIndustrialCredit
-  bonusRewards: # LuaM
+  bonusRewards: # SCM
   - prototype: CrateBluespaceElectronics
     amount: 1
   description: mmc-bounty-desc-generic
@@ -82,7 +82,7 @@
   reward: 1500
   rewardSuffix: MIC
   rewardProto: MMCIndustrialCredit
-  bonusRewards: # LuaM
+  bonusRewards: # SCM
   - prototype: CrateBluespaceElectronics
     amount: 1
   description: mmc-bounty-desc-generic
@@ -99,7 +99,7 @@
   reward: 1000
   rewardSuffix: MIC
   rewardProto: MMCIndustrialCredit
-  bonusRewards: # LuaM
+  bonusRewards: # SCM
   - prototype: CrateBluespaceElectronics
     amount: 1
   description: mmc-bounty-desc-generic
@@ -116,7 +116,7 @@
   reward: 500
   rewardSuffix: MIC
   rewardProto: MMCIndustrialCredit
-  bonusRewards: # LuaM
+  bonusRewards: # SCM
   - prototype: CrateBluespaceElectronics
     amount: 1
   description: mmc-bounty-desc-generic
@@ -133,7 +133,7 @@
   reward: 1000
   rewardSuffix: MIC
   rewardProto: MMCIndustrialCredit
-  bonusRewards: # LuaM
+  bonusRewards: # SCM
   - prototype: CrateBluespaceElectronics
     amount: 1
   description: mmc-bounty-desc-generic
@@ -150,7 +150,7 @@
   reward: 2000
   rewardSuffix: MIC
   rewardProto: MMCIndustrialCredit
-  bonusRewards: # LuaM
+  bonusRewards: # SCM
   - prototype: CrateBluespaceElectronics
     amount: 1
   description: mmc-bounty-desc-generic
@@ -167,7 +167,7 @@
   reward: 1000
   rewardSuffix: MIC
   rewardProto: MMCIndustrialCredit
-  bonusRewards: # LuaM
+  bonusRewards: # SCM
   - prototype: CrateBluespaceElectronics
     amount: 1
   description: mmc-bounty-desc-generic
@@ -184,7 +184,7 @@
   reward: 2000
   rewardSuffix: MIC
   rewardProto: MMCIndustrialCredit
-  bonusRewards: # LuaM
+  bonusRewards: # SCM
   - prototype: CrateBluespaceElectronics
     amount: 1
   description: mmc-bounty-desc-generic
@@ -211,7 +211,7 @@
   reward: 1500
   rewardSuffix: MIC
   rewardProto: MMCIndustrialCredit
-  bonusRewards: # LuaM
+  bonusRewards: # SCM
   - prototype: CrateBluespaceElectronics
     amount: 1
   description: mmc-bounty-desc-generic
@@ -232,7 +232,7 @@
     whitelist:
       tags:
       - ElectromagnetEconomy3
-  - name: mmc-bounty-name-armor-t3 # LuaM
+  - name: mmc-bounty-name-armor-t3 # SCM
     amount: 10
     whitelist:
       tags:

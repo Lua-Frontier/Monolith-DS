@@ -1,7 +1,7 @@
 using System.Numerics;
 using Content.Shared._Mono.Radar;
 using Robust.Shared.Map;
-using Robust.Shared.Map.Components; // LuaM
+using Robust.Shared.Map.Components; // SCM
 using Robust.Shared.Timing;
 using System.Linq;
 
@@ -27,7 +27,7 @@ public sealed partial class RadarBlipsSystem : EntitySystem
     private readonly List<BlipData> _cachedBlipData = new();
     private readonly List<MissileVectorData> _cachedMissileData = new();
 
-    // LuaM-start
+    // SCM-start
     private static readonly Color MissileLineColor = Color.FromHex("#00AACC");
     private static readonly Color MissileArcColor = Color.FromHex("#FF0040");
     private static readonly List<HitscanNetData> EmptyHitscans = new();
@@ -51,13 +51,13 @@ public sealed partial class RadarBlipsSystem : EntitySystem
     private TimeSpan _nextBlipGridLookup;
     private EntityQuery<MapGridComponent> _gridQuery;
     private EntityQuery<MapComponent> _mapQuery;
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
         base.Initialize();
-        _gridQuery = GetEntityQuery<MapGridComponent>(); // LuaM
-        _mapQuery = GetEntityQuery<MapComponent>(); // LuaM
+        _gridQuery = GetEntityQuery<MapGridComponent>(); // SCM
+        _mapQuery = GetEntityQuery<MapComponent>(); // SCM
         SubscribeNetworkEvent<GiveBlipsEvent>(HandleReceiveBlips);
         SubscribeNetworkEvent<BlipRemovalEvent>(RemoveBlip);
     }
@@ -69,14 +69,14 @@ public sealed partial class RadarBlipsSystem : EntitySystem
         _missiles = ev.Missiles;
         _hitscans = ev.HitscanLines;
         _lastUpdatedTime = _timing.CurTime;
-        _blipIndexDirty = true; // LuaM
-        _blipGridsDirty = true; // LuaM
-        _blipsVersion++; // LuaM
+        _blipIndexDirty = true; // SCM
+        _blipGridsDirty = true; // SCM
+        _blipsVersion++; // SCM
     }
 
     private void RemoveBlip(BlipRemovalEvent args)
     {
-        // LuaM-start: removing default(BlipNetData) when the blip isn't there is pointless, and the index has to follow the list
+        // SCM-start: removing default(BlipNetData) when the blip isn't there is pointless, and the index has to follow the list
         var idx = _blips.FindIndex(x => x.Uid == args.NetBlipUid);
         if (idx < 0)
             return;
@@ -85,7 +85,7 @@ public sealed partial class RadarBlipsSystem : EntitySystem
         _blipIndexDirty = true;
         _blipGridsDirty = true;
         _blipsVersion++;
-        // LuaM-end
+        // SCM-end
     }
 
     public void RequestBlips(EntityUid console)
@@ -110,20 +110,20 @@ public sealed partial class RadarBlipsSystem : EntitySystem
     /// </summary>
     public List<BlipData> GetCurrentBlips()
     {
-        // LuaM-start
+        // SCM-start
         if (_cachedBlipFrame == _timing.CurFrame && _cachedBlipVersion == _blipsVersion)
             return _cachedBlipData;
 
         _cachedBlipFrame = _timing.CurFrame;
         _cachedBlipVersion = _blipsVersion;
-        // LuaM-end
+        // SCM-end
 
         // clear the cache and bail early if the data is stale
         _cachedBlipData.Clear();
         if (_timing.CurTime.TotalSeconds - _lastUpdatedTime.TotalSeconds > BlipStaleSeconds)
             return _cachedBlipData;
 
-        // LuaM-start: grid lookups of blips in open space are refreshed 10 times a second, not on every frame
+        // SCM-start: grid lookups of blips in open space are refreshed 10 times a second, not on every frame
         var refreshGrids = _blipGridsDirty || _timing.RealTime >= _nextBlipGridLookup;
         if (refreshGrids)
         {
@@ -132,13 +132,13 @@ public sealed partial class RadarBlipsSystem : EntitySystem
             if (_blipGrids.Length < _blips.Count)
                 Array.Resize(ref _blipGrids, Math.Max(_blips.Count, _blipGrids.Length * 2));
         }
-        // LuaM-end
+        // SCM-end
 
         // populate the cached list instead of allocating a new one each frame
-//        foreach (var blip in _blips) // Commented by LuaM: by index for _blipGrids
-        for (var i = 0; i < _blips.Count; i++) // LuaM
+//        foreach (var blip in _blips) // Commented by SCM: by index for _blipGrids
+        for (var i = 0; i < _blips.Count; i++) // SCM
         {
-            var blip = _blips[i]; // LuaM
+            var blip = _blips[i]; // SCM
             var coord = GetCoordinates(blip.Position);
 
             if (!coord.IsValid(EntityManager))
@@ -151,8 +151,8 @@ public sealed partial class RadarBlipsSystem : EntitySystem
             var config = _configPalette[blip.ConfigIndex];
             var rotation = blip.Rotation;
             // hijack our shape if we're on a grid and we want to do that
-//            if (_map.TryFindGridAt(predictedMap, out var grid, out _) && grid != EntityUid.Invalid) // Commented by LuaM
-// LuaM-start: the server sends a blip on a grid relative to that grid, the tree of grids is only searched for blips in open space
+//            if (_map.TryFindGridAt(predictedMap, out var grid, out _) && grid != EntityUid.Invalid) // Commented by SCM
+// SCM-start: the server sends a blip on a grid relative to that grid, the tree of grids is only searched for blips in open space
             EntityUid? maybeGrid;
             if (_gridQuery.HasComp(coord.EntityId) && !_mapQuery.HasComp(coord.EntityId)) // a planet map is a grid too, grids over it are searched
             {
@@ -173,15 +173,15 @@ public sealed partial class RadarBlipsSystem : EntitySystem
             }
 
             if (maybeGrid is { } grid)
-// LuaM-end
+// SCM-end
             {
                 if (blip.OnGridConfigIndex is { } gridIdx)
                     config = _configPalette[gridIdx];
                 rotation += Transform(grid).LocalRotation;
             }
-//            var maybeGrid = grid != EntityUid.Invalid ? grid : (EntityUid?)null; // Commented by LuaM
+//            var maybeGrid = grid != EntityUid.Invalid ? grid : (EntityUid?)null; // Commented by SCM
 
-            _cachedBlipData.Add(new(blip.Uid, predictedPos, rotation, maybeGrid, config, predictedMap.Position)); // LuaM: map position
+            _cachedBlipData.Add(new(blip.Uid, predictedPos, rotation, maybeGrid, config, predictedMap.Position)); // SCM: map position
         }
 
         return _cachedBlipData;
@@ -198,7 +198,7 @@ public sealed partial class RadarBlipsSystem : EntitySystem
             return _cachedMissileData;
 
         // populate the cached list instead of allocating a new one each frame
-        // LuaM-start: blips are looked up by index, not by scanning the whole list for every missile each frame
+        // SCM-start: blips are looked up by index, not by scanning the whole list for every missile each frame
         if (_missiles.Count == 0)
             return _cachedMissileData;
 
@@ -212,11 +212,11 @@ public sealed partial class RadarBlipsSystem : EntitySystem
 
             _blipIndexDirty = false;
         }
-        // LuaM-end
+        // SCM-end
 
         foreach (var missile in _missiles)
         {
-            // LuaM-start: a missile without its blip used to draw its lines from the map origin
+            // SCM-start: a missile without its blip used to draw its lines from the map origin
             if (!_blipIndex.TryGetValue(missile.Uid, out var blipIdx))
                 continue;
 
@@ -224,7 +224,7 @@ public sealed partial class RadarBlipsSystem : EntitySystem
             var coord = tiedBlip.Position;
             var color = MissileLineColor;
             var colorArcs = MissileArcColor;
-            // LuaM-end
+            // SCM-end
 
             var predictedPosStart = new NetCoordinates(missile.Uid, coord.Position + tiedBlip.Vel * (float)(_timing.CurTime - _lastUpdatedTime).TotalSeconds);
             var posEnd = Vector2.Create(
@@ -257,7 +257,7 @@ public sealed partial class RadarBlipsSystem : EntitySystem
     public List<HitscanNetData> GetHitscanLines()
     {
         if (_timing.CurTime.TotalSeconds - _lastUpdatedTime.TotalSeconds > BlipStaleSeconds)
-            return EmptyHitscans; // LuaM: no new list every frame
+            return EmptyHitscans; // SCM: no new list every frame
 
         return _hitscans;
     }
@@ -270,7 +270,7 @@ public record struct BlipData
     Angle Rotation,
     EntityUid? GridUid,
     BlipConfig Config,
-    Vector2 MapPosition // LuaM: computed anyway, the radar transformed the position to the map a second time
+    Vector2 MapPosition // SCM: computed anyway, the radar transformed the position to the map a second time
 );
 
 public record struct MissileVectorData

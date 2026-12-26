@@ -75,14 +75,14 @@
   kind: source
   path: "/Textures/_FarHorizons/Shaders/StarSystem/asteroid_belt.swsl"
   params:
-    # LuaM-start: preserve sector coordinates for the ordinary belt
+    # SCM-start: preserve sector coordinates for the ordinary belt
     protostarGlowStrength: 0.0
     protostarFlowSpeed: 0.0
     protostarCoreScale: 0.0
     parallaxFactor: 1.0
     axialScale: 1.0
     rotationAngle: 0.0
-    # LuaM-end
+    # SCM-end
     bandFrequency: 6.0
     bandNoiseScale: 4.0
     edgeFeatherPower: 0.25

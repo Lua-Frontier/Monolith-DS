@@ -60,18 +60,18 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitRogue
   name: RX-01 hardsuit control unit
-  description: The RX-01 control unit comes with an advanced storage expansion module. # LuaM
+  description: The RX-01 control unit comes with an advanced storage expansion module. # SCM
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/Back/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
-  # LuaM: removed extra storage space, expanded by storage modules
+    sprite: _SCM/Clothing/Back/Modsuits/rogue.rsi # SCM: _Mono > _SCM, the CV-32 colours
+  # SCM: removed extra storage space, expanded by storage modules
   - type: ToggleableClothing
     clothingPrototypes:
       head: ClothingModsuitHelmetRogue
       gloves: ClothingModsuitGauntletsRogue
       outerClothing: ClothingModsuitChestplateRogue
       shoes: ClothingModsuitBootsRogue
-  # LuaM-start: comes with an advanced storage module
+  # SCM-start: comes with an advanced storage module
   - type: ModsuitStorageUpgrade
     moduleSlot:
       name: modsuit-storage-module-slot-name
@@ -80,7 +80,7 @@
       whitelist:
         components:
         - ModsuitStorageModule
-  # LuaM-end
+  # SCM-end
   - type: PowerCellDraw
     drawRate: 0.2 # Sealed draw rate
     useRate: 0.5 # Draw rate for sealing
@@ -107,11 +107,11 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitVolta
   name: TSF Volta Experimental Modsuit
-  description: A TSFMC modification of the sapper modsuit. # LuaM
+  description: A TSFMC modification of the sapper modsuit. # SCM
   components:
   - type: Sprite
     sprite: _Mono/Clothing/Back/Modsuits/tsfmc-volta.rsi
-  # LuaM: removed extra storage space, expanded by storage modules
+  # SCM: removed extra storage space, expanded by storage modules
   - type: ToggleableClothing
     clothingPrototypes:
       head: ClothingModsuitHelmetVolta
@@ -149,11 +149,11 @@
   parent: ClothingModsuitBase
   id: ClothingModsuitMercenary
   name: mercenary gallóglach hardsuit control unit
-  description: A modular control unit with separate jetpack and storage sockets. # LuaM
+  description: A modular control unit with separate jetpack and storage sockets. # SCM
   components:
   - type: Sprite
     sprite: _Mono/Clothing/Back/Modsuits/mercenary.rsi
-  # LuaM: removed extra storage space, expanded by storage modules
+  # SCM: removed extra storage space, expanded by storage modules
   - type: ToggleableClothing
     clothingPrototypes:
       head: ClothingModsuitHelmetMercenary

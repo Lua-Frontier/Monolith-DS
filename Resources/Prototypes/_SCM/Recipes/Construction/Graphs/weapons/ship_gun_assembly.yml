@@ -1,0 +1,2123 @@
+- type: constructionGraph
+  id: SCMShipGunFrameLightBallistic
+  start: frame
+  graph:
+  - node: frame
+    entity: SCMShipGunFrameLightBallistic
+    edges:
+    - to: l85_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelL85
+        name: construction-graph-tag-scm-ship-gun-barrel-l85
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/l85.rsi
+          state: icon
+        doAfter: 2
+    - to: adder_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelAdder
+        name: construction-graph-tag-scm-ship-gun-barrel-adder
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/adder.rsi
+          state: icon
+        doAfter: 2
+    - to: rac30_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelRAC30
+        name: construction-graph-tag-scm-ship-gun-barrel-r-a-c30
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/rac30.rsi
+          state: icon
+        doAfter: 3
+    - to: ac35_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelAC35
+        name: construction-graph-tag-scm-ship-gun-barrel-a-c35
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/ac35.rsi
+          state: icon
+        doAfter: 3
+    - to: flare_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelFlare
+        name: construction-graph-tag-scm-ship-gun-barrel-flare
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/flare.rsi
+          state: icon
+        doAfter: 2
+  - node: l85_body
+    entity: SCMShipGunUnfinishedL85
+    edges:
+    - to: l85
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 205
+      steps:
+      - tag: SCMShipGunBarrelL85
+        name: construction-graph-tag-scm-ship-gun-barrel-l85
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/l85.rsi
+          state: icon
+        doAfter: 2
+      - tag: SCMShipGunChargerMk1
+        name: construction-graph-tag-scm-ship-gun-charger-mk1
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk1
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 5
+        doAfter: 2
+      - material: Cable
+        amount: 5
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+      - tool: Welding
+        doAfter: 3
+  - node: adder_body
+    entity: SCMShipGunUnfinishedAdder
+    edges:
+    - to: adder
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 205
+      steps:
+      - tag: SCMShipGunBarrelAdder
+        name: construction-graph-tag-scm-ship-gun-barrel-adder
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/adder.rsi
+          state: icon
+        doAfter: 2
+      - tag: SCMShipGunChargerMk1
+        name: construction-graph-tag-scm-ship-gun-charger-mk1
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk1
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 5
+        doAfter: 2
+      - material: Cable
+        amount: 5
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+      - tool: Welding
+        doAfter: 3
+  - node: rac30_body
+    entity: SCMShipGunUnfinishedRAC30
+    edges:
+    - to: rac30
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 279
+      steps:
+      - tag: SCMShipGunBarrelRAC30
+        name: construction-graph-tag-scm-ship-gun-barrel-r-a-c30
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/rac30.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunBarrelRAC30
+        name: construction-graph-tag-scm-ship-gun-barrel-r-a-c30
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/rac30.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: ac35_body
+    entity: SCMShipGunUnfinishedAC35
+    edges:
+    - to: ac35
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 322
+      steps:
+      - tag: SCMShipGunBarrelAC35
+        name: construction-graph-tag-scm-ship-gun-barrel-a-c35
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/ac35.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: flare_body
+    entity: SCMShipGunUnfinishedFlare
+    edges:
+    - to: flare
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 205
+      steps:
+      - tag: SCMShipGunBarrelFlare
+        name: construction-graph-tag-scm-ship-gun-barrel-flare
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/flare.rsi
+          state: icon
+        doAfter: 2
+      - tag: SCMShipGunChargerMk1
+        name: construction-graph-tag-scm-ship-gun-charger-mk1
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk1
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 5
+        doAfter: 2
+      - material: Cable
+        amount: 5
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+      - tool: Welding
+        doAfter: 3
+  - node: l85
+    entity: WeaponTurretL85Autocannon
+  - node: adder
+    entity: WeaponTurretAdderScattercannon
+  - node: rac30
+    entity: WeaponTurretRAC30
+  - node: ac35
+    entity: WeaponTurretAC-35
+  - node: flare
+    entity: WeaponTurretFlare
+
+- type: constructionGraph
+  id: SCMShipGunFrameArtillery
+  start: frame
+  graph:
+  - node: frame
+    entity: SCMShipGunFrameArtillery
+    edges:
+    - to: ak570_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelAK570
+        name: construction-graph-tag-scm-ship-gun-barrel-a-k570
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/ak570.rsi
+          state: icon
+        doAfter: 3
+    - to: dravon_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelDravon
+        name: construction-graph-tag-scm-ship-gun-barrel-dravon
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/dravon.rsi
+          state: icon
+        doAfter: 3
+    - to: fang_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelFang
+        name: construction-graph-tag-scm-ship-gun-barrel-fang
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/fang.rsi
+          state: icon
+        doAfter: 3
+    - to: ak800_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelAK800
+        name: construction-graph-tag-scm-ship-gun-barrel-a-k800
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/ak800.rsi
+          state: icon
+        doAfter: 4
+    - to: tarnyx_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelTarnyx
+        name: construction-graph-tag-scm-ship-gun-barrel-tarnyx
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/tarnyx.rsi
+          state: icon
+        doAfter: 4
+    - to: equinox_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelEquinox
+        name: construction-graph-tag-scm-ship-gun-barrel-equinox
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/equinox.rsi
+          state: icon
+        doAfter: 4
+  - node: ak570_body
+    entity: SCMShipGunUnfinishedAK570
+    edges:
+    - to: ak570
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 397
+      steps:
+      - tag: SCMShipGunBarrelAK570
+        name: construction-graph-tag-scm-ship-gun-barrel-a-k570
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/ak570.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: dravon_body
+    entity: SCMShipGunUnfinishedDravon
+    edges:
+    - to: dravon
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 397
+      steps:
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: fang_body
+    entity: SCMShipGunUnfinishedFang
+    edges:
+    - to: fang
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 456
+      steps:
+      - tag: SCMShipGunBarrelFang
+        name: construction-graph-tag-scm-ship-gun-barrel-fang
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/fang.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: ak800_body
+    entity: SCMShipGunUnfinishedAK800
+    edges:
+    - to: ak800
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 5004
+      steps:
+      - tag: SCMShipGunChargerMk3
+        name: construction-graph-tag-scm-ship-gun-charger-mk3
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk3
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 10
+        doAfter: 4
+      - material: CableHV
+        amount: 10
+        doAfter: 3
+      - tool: Screwing
+        doAfter: 4
+      - tool: Welding
+        doAfter: 8
+  - node: tarnyx_body
+    entity: SCMShipGunUnfinishedTarnyx
+    edges:
+    - to: tarnyx
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 5004
+      steps:
+      - tag: SCMShipGunChargerMk3
+        name: construction-graph-tag-scm-ship-gun-charger-mk3
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk3
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 10
+        doAfter: 4
+      - material: CableHV
+        amount: 10
+        doAfter: 3
+      - tool: Screwing
+        doAfter: 4
+      - tool: Welding
+        doAfter: 8
+  - node: equinox_body
+    entity: SCMShipGunUnfinishedEquinox
+    edges:
+    - to: equinox
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 5004
+      steps:
+      - tag: SCMShipGunChargerMk3
+        name: construction-graph-tag-scm-ship-gun-charger-mk3
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk3
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 10
+        doAfter: 4
+      - material: CableHV
+        amount: 10
+        doAfter: 3
+      - tool: Screwing
+        doAfter: 4
+      - tool: Welding
+        doAfter: 8
+  - node: ak570
+    entity: WeaponTurretAK570
+  - node: dravon
+    entity: WeaponTurretDravon
+  - node: fang
+    entity: WeaponTurretFang
+  - node: ak800
+    entity: WeaponTurretAk800
+  - node: tarnyx
+    entity: WeaponTurretTarnyxMovable
+  - node: equinox
+    entity: WeaponTurretTarnyxReloadAPMovable
+
+- type: constructionGraph
+  id: SCMShipGunFrameHeavyArtillery
+  start: frame
+  graph:
+  - node: frame
+    entity: SCMShipGunFrameHeavyArtillery
+    edges:
+    - to: bofors_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelBofors
+        name: construction-graph-tag-scm-ship-gun-barrel-bofors
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/bofors.rsi
+          state: icon
+        doAfter: 5
+    - to: cyrexa_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelCyrexa
+        name: construction-graph-tag-scm-ship-gun-barrel-cyrexa
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/cyrexa.rsi
+          state: icon
+        doAfter: 5
+    - to: kargil_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelKargil
+        name: construction-graph-tag-scm-ship-gun-barrel-kargil
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/kargil.rsi
+          state: icon
+        doAfter: 3
+    - to: ak820_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelAK820
+        name: construction-graph-tag-scm-ship-gun-barrel-a-k820
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/ak820.rsi
+          state: icon
+        doAfter: 5
+    - to: hades_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelHades
+        name: construction-graph-tag-scm-ship-gun-barrel-hades
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/hades.rsi
+          state: icon
+        doAfter: 5
+    - to: longbow_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelLongbow
+        name: construction-graph-tag-scm-ship-gun-barrel-longbow
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/longbow.rsi
+          state: icon
+        doAfter: 5
+    - to: r300_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelR300
+        name: construction-graph-tag-scm-ship-gun-barrel-r300
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/r300.rsi
+          state: icon
+        doAfter: 5
+    - to: hydra_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelHydra
+        name: construction-graph-tag-scm-ship-gun-barrel-hydra
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/hydra.rsi
+          state: icon
+        doAfter: 5
+    - to: echidna_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelEchidna
+        name: construction-graph-tag-scm-ship-gun-barrel-echidna
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/echidna.rsi
+          state: icon
+        doAfter: 3
+    - to: leviathan_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelLeviathan
+        name: construction-graph-tag-scm-ship-gun-barrel-leviathan
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/leviathan.rsi
+          state: icon
+        doAfter: 5
+  - node: bofors_body
+    entity: SCMShipGunUnfinishedBofors
+    edges:
+    - to: bofors
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 8097
+      steps:
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: cyrexa_body
+    entity: SCMShipGunUnfinishedCyrexa
+    edges:
+    - to: cyrexa
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 8097
+      steps:
+      - tag: SCMShipGunBarrelCyrexa
+        name: construction-graph-tag-scm-ship-gun-barrel-cyrexa
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/cyrexa.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: kargil_body
+    entity: SCMShipGunUnfinishedKargil
+    edges:
+    - to: kargil
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 4511
+      steps:
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: ak820_body
+    entity: SCMShipGunUnfinishedAK820
+    edges:
+    - to: ak820
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 8097
+      steps:
+      - tag: SCMShipGunBarrelAK820
+        name: construction-graph-tag-scm-ship-gun-barrel-a-k820
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/ak820.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: hades_body
+    entity: SCMShipGunUnfinishedHades
+    edges:
+    - to: hades
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 10717
+      steps:
+      - tag: SCMShipGunBarrelHades
+        name: construction-graph-tag-scm-ship-gun-barrel-hades
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/hades.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: longbow_body
+    entity: SCMShipGunUnfinishedLongbow
+    edges:
+    - to: longbow
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 10717
+      steps:
+      - tag: SCMShipGunBarrelLongbow
+        name: construction-graph-tag-scm-ship-gun-barrel-longbow
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/longbow.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: r300_body
+    entity: SCMShipGunUnfinishedR300
+    edges:
+    - to: r300
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 8097
+      steps:
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: hydra_body
+    entity: SCMShipGunUnfinishedHydra
+    edges:
+    - to: hydra
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 8400
+      steps:
+      - tag: SCMShipGunBarrelHydra
+        name: construction-graph-tag-scm-ship-gun-barrel-hydra
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/hydra.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunBarrelHydra
+        name: construction-graph-tag-scm-ship-gun-barrel-hydra
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/hydra.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: echidna_body
+    entity: SCMShipGunUnfinishedEchidna
+    edges:
+    - to: echidna
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 3500
+      steps:
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 10
+        doAfter: 3
+      - material: CableHV
+        amount: 10
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 6
+  - node: leviathan_body
+    entity: SCMShipGunUnfinishedLeviathan
+    edges:
+    - to: leviathan
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 10717
+      steps:
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: bofors
+    entity: WeaponTurretBofors
+  - node: cyrexa
+    entity: WeaponTurretCyrexa
+  - node: kargil
+    entity: WeaponTurretKargil
+  - node: ak820
+    entity: WeaponTurretAk820
+  - node: hades
+    entity: WeaponTurretHades
+  - node: longbow
+    entity: WeaponTurretLongbowMovable
+  - node: r300
+    entity: WeaponTurretR300
+  - node: hydra
+    entity: WeaponTurretHydra
+  - node: echidna
+    entity: WeaponTurretEchidna
+  - node: leviathan
+    entity: WeaponTurretLeviathan
+
+- type: constructionGraph
+  id: SCMShipGunFrameMassDriver
+  start: frame
+  graph:
+  - node: frame
+    entity: SCMShipGunFrameMassDriver
+    edges:
+    - to: charonette_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelCharonette
+        name: construction-graph-tag-scm-ship-gun-barrel-charonette
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/charonette.rsi
+          state: icon
+        doAfter: 4
+  - node: charonette_body
+    entity: SCMShipGunUnfinishedCharonette
+    edges:
+    - to: charonette
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 7888
+      steps:
+      - tag: SCMShipGunChargerMk3
+        name: construction-graph-tag-scm-ship-gun-charger-mk3
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk3
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 10
+        doAfter: 4
+      - material: CableHV
+        amount: 10
+        doAfter: 3
+      - tool: Screwing
+        doAfter: 4
+      - tool: Welding
+        doAfter: 8
+  - node: charonette
+    entity: WeaponTurretCharonette
+
+- type: constructionGraph
+  id: SCMShipGunFrameLightEnergy
+  start: frame
+  graph:
+  - node: frame
+    entity: SCMShipGunFrameLightEnergy
+    edges:
+    - to: type35_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelType35
+        name: construction-graph-tag-scm-ship-gun-barrel-type35
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/type35.rsi
+          state: icon
+        doAfter: 3
+    - to: cerberus_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelCerberus
+        name: construction-graph-tag-scm-ship-gun-barrel-cerberus
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/cerberus.rsi
+          state: icon
+        doAfter: 4
+    - to: m220_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelM220
+        name: construction-graph-tag-scm-ship-gun-barrel-m220
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/m220.rsi
+          state: icon
+        doAfter: 3
+    - to: phalanx_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelPhalanx
+        name: construction-graph-tag-scm-ship-gun-barrel-phalanx
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/phalanx.rsi
+          state: icon
+        doAfter: 2
+    - to: moros_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelMoros
+        name: construction-graph-tag-scm-ship-gun-barrel-moros
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/moros.rsi
+          state: icon
+        doAfter: 3
+    - to: impulselaser_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelImpulseLaser
+        name: construction-graph-tag-scm-ship-gun-barrel-impulse-laser
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/impulselaser.rsi
+          state: icon
+        doAfter: 3
+  - node: type35_body
+    entity: SCMShipGunUnfinishedType35
+    edges:
+    - to: type35
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 402
+      steps:
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: cerberus_body
+    entity: SCMShipGunUnfinishedCerberus
+    edges:
+    - to: cerberus
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 2000
+      steps:
+      - tag: SCMShipGunBarrelCerberus
+        name: construction-graph-tag-scm-ship-gun-barrel-cerberus
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/cerberus.rsi
+          state: icon
+        doAfter: 4
+      - tag: SCMShipGunChargerMk3
+        name: construction-graph-tag-scm-ship-gun-charger-mk3
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk3
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 10
+        doAfter: 4
+      - material: CableHV
+        amount: 10
+        doAfter: 3
+      - tool: Screwing
+        doAfter: 4
+      - tool: Welding
+        doAfter: 8
+  - node: m220_body
+    entity: SCMShipGunUnfinishedM220
+    edges:
+    - to: m220
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 402
+      steps:
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: phalanx_body
+    entity: SCMShipGunUnfinishedPhalanx
+    edges:
+    - to: phalanx
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 344
+      steps:
+      - tag: SCMShipGunChargerMk1
+        name: construction-graph-tag-scm-ship-gun-charger-mk1
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk1
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 5
+        doAfter: 2
+      - material: Cable
+        amount: 5
+        doAfter: 1
+      - tool: Screwing
+        doAfter: 2
+      - tool: Welding
+        doAfter: 3
+  - node: moros_body
+    entity: SCMShipGunUnfinishedMoros
+    edges:
+    - to: moros
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 402
+      steps:
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: impulselaser_body
+    entity: SCMShipGunUnfinishedImpulseLaser
+    edges:
+    - to: impulselaser
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 402
+      steps:
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: type35
+    entity: WeaponTurretType35
+  - node: cerberus
+    entity: WeaponTurretCerberus
+  - node: m220
+    entity: WeaponTurretM220
+  - node: phalanx
+    entity: WeaponLaserTurretL1Phalanx
+  - node: moros
+    entity: WeaponTurretMoros
+  - node: impulselaser
+    entity: ImpulseLaserBase
+
+- type: constructionGraph
+  id: SCMShipGunFrameHeavyEnergy
+  start: frame
+  graph:
+  - node: frame
+    entity: SCMShipGunFrameHeavyEnergy
+    edges:
+    - to: type54_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelType54
+        name: construction-graph-tag-scm-ship-gun-barrel-type54
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/type54.rsi
+          state: icon
+        doAfter: 4
+    - to: prometheus_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelPrometheus
+        name: construction-graph-tag-scm-ship-gun-barrel-prometheus
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/prometheus.rsi
+          state: icon
+        doAfter: 4
+    - to: apollo_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelApollo
+        name: construction-graph-tag-scm-ship-gun-barrel-apollo
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/apollo.rsi
+          state: icon
+        doAfter: 4
+    - to: shkval_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelShkval
+        name: construction-graph-tag-scm-ship-gun-barrel-shkval
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/shkval.rsi
+          state: icon
+        doAfter: 5
+    - to: scylla_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelScylla
+        name: construction-graph-tag-scm-ship-gun-barrel-scylla
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/scylla.rsi
+          state: icon
+        doAfter: 5
+  - node: type54_body
+    entity: SCMShipGunUnfinishedType54
+    edges:
+    - to: type54
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 3957
+      steps:
+      - tag: SCMShipGunChargerMk3
+        name: construction-graph-tag-scm-ship-gun-charger-mk3
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk3
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 10
+        doAfter: 4
+      - material: CableHV
+        amount: 10
+        doAfter: 3
+      - tool: Screwing
+        doAfter: 4
+      - tool: Welding
+        doAfter: 8
+  - node: prometheus_body
+    entity: SCMShipGunUnfinishedPrometheus
+    edges:
+    - to: prometheus
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 5320
+      steps:
+      - tag: SCMShipGunChargerMk3
+        name: construction-graph-tag-scm-ship-gun-charger-mk3
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk3
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 10
+        doAfter: 4
+      - material: CableHV
+        amount: 10
+        doAfter: 3
+      - tool: Screwing
+        doAfter: 4
+      - tool: Welding
+        doAfter: 8
+  - node: apollo_body
+    entity: SCMShipGunUnfinishedApollo
+    edges:
+    - to: apollo
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 5320
+      steps:
+      - tag: SCMShipGunChargerMk3
+        name: construction-graph-tag-scm-ship-gun-charger-mk3
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk3
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 10
+        doAfter: 4
+      - material: CableHV
+        amount: 10
+        doAfter: 3
+      - tool: Screwing
+        doAfter: 4
+      - tool: Welding
+        doAfter: 8
+  - node: shkval_body
+    entity: SCMShipGunUnfinishedShkval
+    edges:
+    - to: shkval
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 8362
+      steps:
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: scylla_body
+    entity: SCMShipGunUnfinishedScylla
+    edges:
+    - to: scylla
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 8362
+      steps:
+      - tag: SCMShipGunBarrelScylla
+        name: construction-graph-tag-scm-ship-gun-barrel-scylla
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/scylla.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: type54
+    entity: WeaponTurretType54Movable
+  - node: prometheus
+    entity: WeaponLaserTurretPrometheus
+  - node: apollo
+    entity: WeaponLaserTurretApollo
+  - node: shkval
+    entity: WeaponTurretShkval
+  - node: scylla
+    entity: WeaponTurretScylla
+
+- type: constructionGraph
+  id: SCMShipGunFrameMissilePlatform
+  start: frame
+  graph:
+  - node: frame
+    entity: SCMShipGunFrameMissilePlatform
+    edges:
+    - to: vespera_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelVespera
+        name: construction-graph-tag-scm-ship-gun-barrel-vespera
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/vespera.rsi
+          state: icon
+        doAfter: 3
+    - to: vanyk_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelVanyk
+        name: construction-graph-tag-scm-ship-gun-barrel-vanyk
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/vanyk.rsi
+          state: icon
+        doAfter: 3
+    - to: lightmunitionsbay_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelLightMunitionsBay
+        name: construction-graph-tag-scm-ship-gun-barrel-light-munitions-bay
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/lightmunitionsbay.rsi
+          state: icon
+        doAfter: 3
+    - to: serpent_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelSerpent
+        name: construction-graph-tag-scm-ship-gun-barrel-serpent
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/serpent.rsi
+          state: icon
+        doAfter: 4
+    - to: tovek_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelTovek
+        name: construction-graph-tag-scm-ship-gun-barrel-tovek
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/tovek.rsi
+          state: icon
+        doAfter: 3
+    - to: trident_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelTrident
+        name: construction-graph-tag-scm-ship-gun-barrel-trident
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/trident.rsi
+          state: icon
+        doAfter: 3
+    - to: paladin_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelPaladin
+        name: construction-graph-tag-scm-ship-gun-barrel-paladin
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/paladin.rsi
+          state: icon
+        doAfter: 5
+    - to: vanquisher_body
+      conditions:
+      - !type:EntityAnchored {}
+      steps:
+      - tag: SCMShipGunBarrelVanquisher
+        name: construction-graph-tag-scm-ship-gun-barrel-vanquisher
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/vanquisher.rsi
+          state: icon
+        doAfter: 5
+  - node: vespera_body
+    entity: SCMShipGunUnfinishedVespera
+    edges:
+    - to: vespera
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 496
+      steps:
+      - tag: SCMShipGunBarrelVespera
+        name: construction-graph-tag-scm-ship-gun-barrel-vespera
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/vespera.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: vanyk_body
+    entity: SCMShipGunUnfinishedVanyk
+    edges:
+    - to: vanyk
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 496
+      steps:
+      - tag: SCMShipGunBarrelVanyk
+        name: construction-graph-tag-scm-ship-gun-barrel-vanyk
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/vanyk.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: lightmunitionsbay_body
+    entity: SCMShipGunUnfinishedLightMunitionsBay
+    edges:
+    - to: lightmunitionsbay
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 422
+      steps:
+      - tag: SCMShipGunBarrelLightMunitionsBay
+        name: construction-graph-tag-scm-ship-gun-barrel-light-munitions-bay
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/lightmunitionsbay.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: serpent_body
+    entity: SCMShipGunUnfinishedSerpent
+    edges:
+    - to: serpent
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 3702
+      steps:
+      - tag: SCMShipGunBarrelSerpent
+        name: construction-graph-tag-scm-ship-gun-barrel-serpent
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/serpent.rsi
+          state: icon
+        doAfter: 4
+      - tag: SCMShipGunChargerMk3
+        name: construction-graph-tag-scm-ship-gun-charger-mk3
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk3
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 10
+        doAfter: 4
+      - material: CableHV
+        amount: 10
+        doAfter: 3
+      - tool: Screwing
+        doAfter: 4
+      - tool: Welding
+        doAfter: 8
+  - node: tovek_body
+    entity: SCMShipGunUnfinishedTovek
+    edges:
+    - to: tovek
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 1852
+      steps:
+      - tag: SCMShipGunBarrelTovek
+        name: construction-graph-tag-scm-ship-gun-barrel-tovek
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/tovek.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: trident_body
+    entity: SCMShipGunUnfinishedTrident
+    edges:
+    - to: trident
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 1870
+      steps:
+      - tag: SCMShipGunBarrelTrident
+        name: construction-graph-tag-scm-ship-gun-barrel-trident
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/trident.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunBarrelTrident
+        name: construction-graph-tag-scm-ship-gun-barrel-trident
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/trident.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunBarrelTrident
+        name: construction-graph-tag-scm-ship-gun-barrel-trident
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/trident.rsi
+          state: icon
+        doAfter: 3
+      - tag: SCMShipGunChargerMk2
+        name: construction-graph-tag-scm-ship-gun-charger-mk2
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk2
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: CableMV
+        amount: 5
+        doAfter: 2
+      - tool: Screwing
+        doAfter: 3
+      - tool: Welding
+        doAfter: 5
+  - node: paladin_body
+    entity: SCMShipGunUnfinishedPaladin
+    edges:
+    - to: paladin
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 8725
+      steps:
+      - tag: SCMShipGunBarrelPaladin
+        name: construction-graph-tag-scm-ship-gun-barrel-paladin
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/paladin.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunBarrelPaladin
+        name: construction-graph-tag-scm-ship-gun-barrel-paladin
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/paladin.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunBarrelPaladin
+        name: construction-graph-tag-scm-ship-gun-barrel-paladin
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/paladin.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunBarrelPaladin
+        name: construction-graph-tag-scm-ship-gun-barrel-paladin
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/paladin.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunBarrelPaladin
+        name: construction-graph-tag-scm-ship-gun-barrel-paladin
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/paladin.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunBarrelPaladin
+        name: construction-graph-tag-scm-ship-gun-barrel-paladin
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/paladin.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunBarrelPaladin
+        name: construction-graph-tag-scm-ship-gun-barrel-paladin
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/paladin.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: vanquisher_body
+    entity: SCMShipGunUnfinishedVanquisher
+    edges:
+    - to: vanquisher
+      conditions:
+      - !type:EntityAnchored {}
+      completed:
+      - !type:SetAssembledShipGunPrice
+        price: 8089
+      steps:
+      - tag: SCMShipGunBarrelVanquisher
+        name: construction-graph-tag-scm-ship-gun-barrel-vanquisher
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/vanquisher.rsi
+          state: icon
+        doAfter: 5
+      - tag: SCMShipGunChargerMk4
+        name: construction-graph-tag-scm-ship-gun-charger-mk4
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: charger_mk4
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - tag: SCMShipGunFireControlModule
+        name: construction-graph-tag-scm-ship-gun-fire-control
+        icon:
+          sprite: _SCM/Objects/Specific/ShipGunAssembly/parts.rsi
+          state: fire_control
+        doAfter: 1
+      - material: Plasteel
+        amount: 20
+        doAfter: 5
+      - material: CableHV
+        amount: 20
+        doAfter: 4
+      - tool: Screwing
+        doAfter: 6
+      - tool: Welding
+        doAfter: 12
+  - node: vespera
+    entity: WeaponTurretVesperaMovable
+  - node: vanyk
+    entity: WeaponTurretVanykMovable
+  - node: lightmunitionsbay
+    entity: WeaponTurretLightMunitionsBay
+  - node: serpent
+    entity: WeaponTurretSerpentMissileMovable
+  - node: tovek
+    entity: WeaponTurretTovek
+  - node: trident
+    entity: WeaponTurretASM220Movable
+  - node: paladin
+    entity: WeaponTurretPaladin
+  - node: vanquisher
+    entity: WeaponTurretVanquisher

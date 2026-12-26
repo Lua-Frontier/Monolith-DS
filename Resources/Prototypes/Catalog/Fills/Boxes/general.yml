@@ -306,7 +306,7 @@
       components:
       - EncryptionKey
 
-# LuaM: BoxEncryptionKeyCargo removed, no supply key
+# SCM: BoxEncryptionKeyCargo removed, no supply key
 
 - type: entity
   name: engineering encryption key box

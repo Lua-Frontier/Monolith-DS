@@ -18,7 +18,7 @@ namespace Content.Client.Shuttles.UI
         public InertiaDampeningMode DampeningMode { get; set; }
 
         public bool HideTarget { get; set; } = false;
-        public bool HideCoords { get; set; } = false; // LuaM: removed upstream in Mono #4368, still used by map target drawing
+        public bool HideCoords { get; set; } = false; // SCM: removed upstream in Mono #4368, still used by map target drawing
         public Vector2? Target { get; set; } = null;
         public NetEntity? TargetEntity { get; set; } = null;
 
@@ -112,7 +112,7 @@ namespace Content.Client.Shuttles.UI
          * Frontier - Adds blip style triangles that are on ships or pointing towards ships on the edges of the radar.
          * Draws blips at the BlipData's uiPosition and uses VectorToPosition to rotate to point towards ships.
          */
-        // LuaM-start: the same triangles without a new dictionary and four arrays per blip on every frame
+        // SCM-start: the same triangles without a new dictionary and four arrays per blip on every frame
         private readonly RadarPrimitiveBatch _nfBlipBatch = new(DrawPrimitiveTopology.TriangleList);
 
         private void NfDrawBlips(DrawingHandleBase handle, List<BlipData> blipDataList)
@@ -148,6 +148,6 @@ namespace Content.Client.Shuttles.UI
             // One draw call for every color we have
             _nfBlipBatch.Draw(handle);
         }
-        // LuaM-end
+        // SCM-end
     }
 }

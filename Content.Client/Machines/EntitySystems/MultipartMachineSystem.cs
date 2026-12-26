@@ -58,12 +58,12 @@ public sealed partial class MultipartMachineSystem : SharedMultipartMachineSyste
 
             var entityCoords = new EntityCoordinates(ent.Owner, part.Offset);
             // -- Угол сразу при создании: SetLocalRotation на клиенте интерполируется и для клиентского призрака застревает на полпути
-            var ghostEnt = SpawnAttachedTo(_ghostPrototype, entityCoords, rotation: part.Rotation); // LuaM: Spawn > SpawnAttachedTo
+            var ghostEnt = SpawnAttachedTo(_ghostPrototype, entityCoords, rotation: part.Rotation); // SCM: Spawn > SpawnAttachedTo
 
             if (!XformQuery.TryGetComponent(ghostEnt, out var xform))
                 break;
 
-            // _transform.SetLocalRotation(ghostEnt, part.Rotation, xform); // LuaM
+            // _transform.SetLocalRotation(ghostEnt, part.Rotation, xform); // SCM
 
             Comp<MultipartMachineGhostComponent>(ghostEnt).LinkedMachine = ent;
 

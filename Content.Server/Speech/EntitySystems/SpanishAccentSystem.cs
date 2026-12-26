@@ -13,7 +13,7 @@ namespace Content.Server.Speech.EntitySystems
         {
             // Insert E before every S
             message = InsertS(message);
-            message = InsertRussianS(message);  // LuaM; ReplacePunctuation (¡¿) removed
+            message = InsertRussianS(message);  // SCM; ReplacePunctuation (¡¿) removed
             return message;
         }
 
@@ -35,7 +35,7 @@ namespace Content.Server.Speech.EntitySystems
             return msg;
         }
 
-// LuaM-start
+// SCM-start
         private string InsertRussianS(string message)
         {
             var msg = message.Replace(" с", " эс").Replace(" С", " Эс");
@@ -51,7 +51,7 @@ namespace Content.Server.Speech.EntitySystems
 
             return msg;
         }
-// LuaM-end
+// SCM-end
 
         private void OnAccent(EntityUid uid, SpanishAccentComponent component, AccentGetEvent args)
         {

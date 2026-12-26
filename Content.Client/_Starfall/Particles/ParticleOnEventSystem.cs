@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Weapons; // LuaM
+using Content.Shared._SCM.Weapons; // SCM
 using Content.Shared._Starfall.Particles;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
@@ -6,7 +6,7 @@ using Content.Shared.Projectiles;
 using Content.Shared.Throwing;
 using Content.Shared.Weapons.Melee.Events;
 using Content.Shared.Weapons.Ranged.Events;
-using Robust.Client.Graphics; // LuaM
+using Robust.Client.Graphics; // SCM
 using Robust.Shared.Containers; // EN
 using Robust.Shared.Prototypes;
 
@@ -20,7 +20,7 @@ public sealed partial class ParticleOnEventSystem : EntitySystem
     [Dependency] private ParticleSystem _particles = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedContainerSystem _containerSystem = default!; // EN
-    [Dependency] private IEyeManager _eye = default!; // LuaM
+    [Dependency] private IEyeManager _eye = default!; // SCM
 
     // Track emitters spawned by OnThrown so we can stop them when the entity lands
     private readonly Dictionary<EntityUid, ActiveEmitter> _thrownEmitters = new();
@@ -38,7 +38,7 @@ public sealed partial class ParticleOnEventSystem : EntitySystem
         SubscribeLocalEvent<ParticleOnThrownComponent, LandEvent>(OnThrownLanded);
         SubscribeLocalEvent<ParticleOnThrownComponent, ComponentShutdown>(OnThrownShutdown);
         SubscribeLocalEvent<ParticleOnLandedComponent, LandEvent>(OnLanded);
-        // LuaM: AmmoShotEvent > GunMuzzleFlashedEvent, ammo shot events are only raised on the server here
+        // SCM: AmmoShotEvent > GunMuzzleFlashedEvent, ammo shot events are only raised on the server here
         SubscribeLocalEvent<ParticleOnGunShotComponent, GunMuzzleFlashedEvent>(OnGunShot);
         SubscribeLocalEvent<ParticleOnGunShotProjectileComponent, AmmoShotEvent>(OnGunShotProjectile);
         SubscribeLocalEvent<ParticleOnProjectileHitComponent, ProjectileHitEvent>(OnProjectileHit);
@@ -95,7 +95,7 @@ public sealed partial class ParticleOnEventSystem : EntitySystem
     private void OnLanded(Entity<ParticleOnLandedComponent> ent, ref LandEvent args)
         => Spawn(ent.Comp, ent.Owner);
 
-    private void OnGunShot(Entity<ParticleOnGunShotComponent> ent, ref GunMuzzleFlashedEvent args) // EN start // LuaM: AmmoShotEvent > GunMuzzleFlashedEvent
+    private void OnGunShot(Entity<ParticleOnGunShotComponent> ent, ref GunMuzzleFlashedEvent args) // EN start // SCM: AmmoShotEvent > GunMuzzleFlashedEvent
     {
         var entity = ent.Owner;
         if (_containerSystem.TryGetContainingContainer(ent.Owner, out var container))
@@ -103,7 +103,7 @@ public sealed partial class ParticleOnEventSystem : EntitySystem
 
         if (ent.Comp.InheritAngle)
         {
-            // LuaM: the shot angle is in map space, particles emit in screen space, so the eye rotation is added.
+            // SCM: the shot angle is in map space, particles emit in screen space, so the eye rotation is added.
             // Without it the smoke was turned by the grid rotation on rotated shuttles and stations.
             Spawn(ent.Comp, entity, args.Angle + _eye.CurrentEye.Rotation);
         }

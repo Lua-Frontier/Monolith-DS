@@ -1,0 +1,14 @@
+﻿ent-SCMVehicleTankYutani = ховертанк M34A2 «Лонгстрит» Ютани
+    .desc = Тяжёлый пятиместный танк для боя на планете и в космосе. Эти парни взяли обычный танк и приварили к нему 4 ховер движка...
+ent-SCMVehicleTankYutaniOneMan = { ent-SCMVehicleTankYutani }
+    .suffix = Одноручный
+    .desc = { ent-SCMVehicleTankYutani.desc }
+ent-SCMYutaniTurret = башня M34A2 "Лонгстрит"
+    .desc = Полноповоротная башня ховертанка M34A2 с увеличенной боеукладкой.
+ent-SCMYutaniCannon = танковая пушка M34A2 "Лонгстрит"
+    .desc = Принимает по 24 фугасных, флешеттных и кумулятивных снаряда.
+ent-ActionSCMVehicleShield = Переключить щит танка
+    .desc = Включает или выключает защитное поле танка на 600 единиц. Работает при запущенном двигателе.
+scm-vehicle-shield-engine-off = Для включения щита заведите двигатель.
+ent-ActionSCMVehicleRadar = Сканер массы
+    .desc = Открывает или закрывает бортовой сканер массы.

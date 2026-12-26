@@ -694,7 +694,7 @@ entities:
       pos: 1.5,-3.5
     - type: DeltaPressure
       gridUid: 1
-- proto: LuaMSpawnerVehicleSportsCar
+- proto: SCMSpawnerVehicleSportsCar
   entities:
   - uid: 108
     components:

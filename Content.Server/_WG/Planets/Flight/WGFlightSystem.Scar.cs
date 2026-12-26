@@ -25,7 +25,7 @@ public sealed partial class WGFlightSystem
         if (!_zLevels.WgHasSkidGround(hull.Owner)
             || Transform(hull).MapUid is not { } ground
             || !TryComp<MapGridComponent>(ground, out var groundGrid)
-            || !HasComp<Content.Shared.Parallax.Biomes.BiomeComponent>(ground)) // LuaM: a city roof is no earth to scrape
+            || !HasComp<Content.Shared.Parallax.Biomes.BiomeComponent>(ground)) // SCM: a city roof is no earth to scrape
             return;
         if (skid.ScarMap != ground)
         {

@@ -130,10 +130,10 @@
     - WetFloorSign
     - DeskBell
     - BrbSign
-# LuaM-start:
+# SCM-start:
     - FireExtinguisherMini
     - JerryCan
-# LuaM-end.
+# SCM-end.
 
 - type: latheRecipePack
   id: NFServiceTechfabDeprecated
@@ -164,7 +164,7 @@
       - PlantBagOfHolding
       - PlantAnalyzer
       - JanicartFlatpack
-      - FireExtinguisherBluespace # DeltaV # Uncommented by LuaM
+      - FireExtinguisherBluespace # DeltaV # Uncommented by SCM
 
 - type: latheRecipePack
   id: NFServiceTechfabDeprecatedEmagStatic

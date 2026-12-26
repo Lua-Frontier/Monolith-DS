@@ -32,12 +32,12 @@
   name: liver
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Organ
     slotId: liver # Shitmed
   - type: Sprite
@@ -54,7 +54,7 @@
     - Meat
     - Organ
     - Liver
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
   - type: Item
     size: Small
     heldPrefix: liver

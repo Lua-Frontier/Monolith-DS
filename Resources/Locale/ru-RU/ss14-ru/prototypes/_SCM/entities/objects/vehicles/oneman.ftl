@@ -1,0 +1,15 @@
+﻿ent-SCMVehicleHumveeOneMan = { ent-SCMVehicleHumvee }
+    .desc = { ent-SCMVehicleHumvee.desc }
+    .suffix = Одноручный
+ent-SCMVehicleTankOneMan = { ent-SCMVehicleTank }
+    .desc = { ent-SCMVehicleTank.desc }
+    .suffix = Одноручный
+ent-SCMVehicleSPPVanOneMan = { ent-SCMVehicleSPPVan }
+    .desc = { ent-SCMVehicleSPPVan.desc }
+    .suffix = Одноручный
+ent-SCMVehicleBuggyOneMan = { ent-SCMVehicleBuggy }
+    .desc = { ent-SCMVehicleBuggy.desc }
+    .suffix = Одноручный
+ent-SCMVehicleTankSyndicateOneMan = { ent-SCMVehicleTankSyndicate }
+    .desc = { ent-SCMVehicleTankSyndicate.desc }
+    .suffix = Одноручный

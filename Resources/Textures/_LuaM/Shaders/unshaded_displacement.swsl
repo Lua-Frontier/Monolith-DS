@@ -1,6 +1,0 @@
-// LuaCorp - This file is licensed under AGPLv3
-// Copyright (c) 2026 LuaCorp Contributors
-// See AGPLv3.txt for details.
-
-light_mode unshaded;
-#include "/Textures/Shaders/displacement.swsl"

@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Client.Shuttles.Systems;
-using Content.Shared._LuaM.Shuttles; // LuaM
+using Content.Shared._SCM.Shuttles; // SCM
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
@@ -24,7 +24,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
     private readonly DockingSystem _dockSystem;
     private readonly SharedShuttleSystem _shuttles;
     private readonly SharedTransformSystem _xformSystem;
-    private readonly FriendlyIffSystem _friendlyIff; // LuaM
+    private readonly FriendlyIffSystem _friendlyIff; // SCM
 
     public NetEntity? HighlightedDock;
 
@@ -61,7 +61,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
 
     protected override bool AllowResize => true; // Lua
     protected override bool ScaleWithControlSize => true; // Lua
-    protected override Vector2 MidPointVector => new Vector2(PixelWidth * 0.5f, PixelHeight * 0.5f); // LuaM: centered when the area isn't square
+    protected override Vector2 MidPointVector => new Vector2(PixelWidth * 0.5f, PixelHeight * 0.5f); // SCM: centered when the area isn't square
 
     public ShuttleDockControl() : base(2f, 32f, 8f)
     {
@@ -69,7 +69,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         _dockSystem = EntManager.System<DockingSystem>();
         _shuttles = EntManager.System<SharedShuttleSystem>();
         _xformSystem = EntManager.System<SharedTransformSystem>();
-        _friendlyIff = EntManager.System<FriendlyIffSystem>(); // LuaM
+        _friendlyIff = EntManager.System<FriendlyIffSystem>(); // SCM
         MinSize = new Vector2(SizeFull, SizeFull);
     }
 
@@ -156,7 +156,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
 
             // Mono - hide color if needed
             var hideLabel = iffComp != null && (iffComp.Flags & IFFFlags.HideLabel) != 0x0
-                && !_friendlyIff.IsFriendlyToLocalPlayer(grid.Owner); // LuaM: own faction sees through IFF off
+                && !_friendlyIff.IsFriendlyToLocalPlayer(grid.Owner); // SCM: own faction sees through IFF off
             var hideColor = hideLabel && iffComp != null && (iffComp.Flags & IFFFlags.AlwaysShowColor) == 0x0;
             // this has no detection logic but this is probably fine
             var color = hideColor ? Color.White : _shuttles.GetIFFColor(grid.Owner, grid.Owner == GridEntity, component: iffComp);
@@ -331,11 +331,11 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         var invertedPosition = Vector2.Zero;
         invertedPosition.Y = -invertedPosition.Y;
         var rotation = Matrix3Helpers.CreateRotation(-_angle.Value + MathF.PI);
-        var ourDockConnection = SortedBox( // LuaM
+        var ourDockConnection = SortedBox( // SCM
             ScalePosition(Vector2.Transform(new Vector2(-0.2f, -0.7f), rotation)),
             ScalePosition(Vector2.Transform(new Vector2(0.2f, -0.5f), rotation)));
 
-        var ourDock = SortedBox( // LuaM
+        var ourDock = SortedBox( // SCM
             ScalePosition(Vector2.Transform(new Vector2(-0.5f, 0.5f), rotation)),
             ScalePosition(Vector2.Transform(new Vector2(0.5f, -0.5f), rotation)));
 
@@ -478,7 +478,7 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         }
     }
 
-    // LuaM: UIBox2 no longer accepts flipped corners
+    // SCM: UIBox2 no longer accepts flipped corners
     private static UIBox2 SortedBox(Vector2 a, Vector2 b)
     {
         return new UIBox2(Vector2.Min(a, b), Vector2.Max(a, b));

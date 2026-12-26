@@ -16,8 +16,8 @@
     preinstalled:
       - CrewManifestCartridge
       - NotekeeperCartridge
-      - YupiCartridge # LuaM
-      - DeliveryCartridge # LuaM
+      - YupiCartridge # SCM
+      - DeliveryCartridge # SCM
       - NewsReaderCartridge
       - BountyContractsCartridge
       - AstroNavCartridge
@@ -28,8 +28,8 @@
       - AppraisalCartridge
       - NetProbeCartridge
       - MedTekCartridge # Mono
-  - type: SentienceTarget # LuaM
-    weight: 0.0 # LuaM
+  - type: SentienceTarget # SCM
+    weight: 0.0 # SCM
 
 - type: entity
   parent: BasePDA
@@ -120,7 +120,7 @@
         - Write
 
 - type: entity
-  parent: BaseTSFPDA # LuaM
+  parent: BaseTSFPDA # SCM
   id: SheriffPDA
   name: TSFMC colonel PDA
   description: A standard TSFMC personal computer.
@@ -137,17 +137,17 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-colonel # LuaM
+        pda-colonel # SCM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-colonel # LuaM
+    state: pda-colonel # SCM
   - type: CartridgeLoader # Extended with the ledger
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge
@@ -155,7 +155,7 @@
     - LedgerCartridge
 
 - type: entity
-  parent: BaseTSFPDA # LuaM
+  parent: BaseTSFPDA # SCM
   id: CadetPDA
   name: TSF private PDA
   description: A standard TSFMC personal computer.
@@ -166,14 +166,14 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-cadet # LuaM
+        pda-cadet # SCM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-cadet # LuaM
+    state: pda-cadet # SCM
 
 - type: entity
-  parent: BaseTSFPDA # LuaM
+  parent: BaseTSFPDA # SCM
   id: DeputyPDA
   name: TSF marine PDA
   description: A standard TSFMC personal computer.
@@ -184,17 +184,17 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-private # LuaM
+        pda-private # SCM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-private # LuaM
+    state: pda-private # SCM
   - type: StealTarget
     stealGroup:
     - TSFPDAs
 
 - type: entity
-  parent: BaseTSFPDA # LuaM
+  parent: BaseTSFPDA # SCM
   id: BrigmedicNFPDA
   name: TSF corpsman PDA
   description: A standard TSFMC personal computer.
@@ -205,14 +205,14 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-medic # LuaM
+        pda-medic # SCM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-medic # LuaM
+    state: pda-medic # SCM
 
 - type: entity
-  parent: BaseTSFPDA # LuaM
+  parent: BaseTSFPDA # SCM
   id: SergeantPDA
   name: TSF fireteam leader PDA
   description: A standard TSFMC personal computer.
@@ -223,14 +223,14 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-sergeant # LuaM
+        pda-sergeant # SCM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-sergeant # LuaM
+    state: pda-sergeant # SCM
 
 - type: entity
-  parent: BaseTSFPDA # LuaM
+  parent: BaseTSFPDA # SCM
   id: BailiffPDA
   name: TSF captain PDA
   description: A standard TSFMC personal computer.
@@ -241,14 +241,14 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-captain # LuaM
+        pda-captain # SCM
   - type: PdaBorderColor
     borderColor: "#48484b"
   - type: Icon
-    state: pda-captain # LuaM
+    state: pda-captain # SCM
 
 - type: entity
-  parent: BaseTSFPDA # LuaM
+  parent: BaseTSFPDA # SCM
   id: NFDetectivePDA
   name: detective PDA
   description: Smells like rain... pouring down the rooftops...
@@ -318,8 +318,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge
@@ -392,8 +392,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - BountyContractsCartridge
     - AstroNavCartridge

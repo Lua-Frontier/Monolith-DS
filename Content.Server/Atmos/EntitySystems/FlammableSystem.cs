@@ -59,13 +59,13 @@ namespace Content.Server.Atmos.EntitySystems
 
         private static readonly TimeSpan UpdateTime = TimeSpan.FromSeconds(1);
 
-        // LuaM-start
+        // SCM-start
         private Dictionary<Entity<FlammableComponent>, float> _fireEvents = new();
         private Dictionary<Entity<FlammableComponent>, float> _processingFireEvents = new();
         private readonly List<Entity<FlammableComponent>> _dueFlammables = new();
         private static readonly TimeSpan SweepInterval = TimeSpan.FromSeconds(0.1);
         private TimeSpan _nextSweep;
-        // LuaM-end
+        // SCM-end
 
         public override void Initialize()
         {
@@ -426,13 +426,13 @@ namespace Content.Server.Atmos.EntitySystems
         public override void Update(float frameTime)
         {
             // process all fire events
-            // LuaM-start
+            // SCM-start
             (_fireEvents, _processingFireEvents) = (_processingFireEvents, _fireEvents);
             foreach (var (flammable, deltaTemp) in _processingFireEvents)
             {
                 if (flammable.Comp.Deleted || TerminatingOrDeleted(flammable.Owner))
                     continue;
-            // LuaM-end
+            // SCM-end
                 // 100 -> 1, 200 -> 2, 400 -> 3...
                 var fireStackMod = Math.Max(MathF.Log2(deltaTemp / 100) + 1, 0);
                 var fireStackDelta = fireStackMod - flammable.Comp.FireStacks;
@@ -443,22 +443,22 @@ namespace Content.Server.Atmos.EntitySystems
                 }
                 Ignite(flammableEntity, flammableEntity, flammable);
             }
-            _processingFireEvents.Clear(); // LuaM
+            _processingFireEvents.Clear(); // SCM
 
             if (WgSkipSweep()) // WOLFGATE(Dormancy): the once-a-second sweep runs ten times a second, not every tick.
                 return;
 
             var curTime = _timing.CurTime;
 
-            // LuaM-start
+            // SCM-start
             if (curTime < _nextSweep)
                 return;
 
             _nextSweep = curTime + SweepInterval;
-            // LuaM-end
+            // SCM-end
 
             // TODO: This needs cleanup to take off the crust from TemperatureComponent and shit.
-            // LuaM-start
+            // SCM-start
             _dueFlammables.Clear();
             var query = EntityQueryEnumerator<FlammableComponent, TransformComponent>();
             while (query.MoveNext(out var dueUid, out var dueFlammable, out _))
@@ -471,7 +471,7 @@ namespace Content.Server.Atmos.EntitySystems
             {
                 if (flammable.Deleted || TerminatingOrDeleted(uid))
                     continue;
-            // LuaM-end
+            // SCM-end
                 if (curTime < flammable.NextUpdate)
                     continue;
 

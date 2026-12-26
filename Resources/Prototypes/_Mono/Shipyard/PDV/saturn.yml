@@ -1,14 +1,14 @@
 - type: vessel
   id: Saturn
-  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
+  parent: BaseVesselVanguard # SCM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: HSS Saturn
   description: A heavy brute of a capital, with large main batteries, a thick interior structure of full plastitanium, and 2 bays for large mechs in the rear. This a ship fit for the Dynasty's finest and most prestigeous.
-  locName: vessel-saturn-name # LuaM
-  locDescription: vessel-saturn-desc # LuaM
+  locName: vessel-saturn-name # SCM
+  locDescription: vessel-saturn-desc # SCM
   limit: 1
   hyperwarLimit: 3
   hyperwarTimelock: 3600
-  price: 748700 # LuaM: 780000 > 637000 > 638200 > 748700, blast doors, capital walls, appraised at ~650312
+  price: 748700 # SCM: 780000 > 637000 > 638200 > 748700, blast doors, capital walls, appraised at ~650312
   category: Large
   purchasable: false # voucher only - T4
   group: BlackMarket
@@ -33,8 +33,8 @@
       gridComponents:
       - type: VesselInfo
         description: "There is a time for flee, and there is a time for fight. A wise leader knows when to make the right choice. But the strike cruisers are already here, Tarkhan, so your right of choice has been revoked."
-      - type: ShipPurchaseAnnouncement # LuaM: T4, the Vanguard tells the sector about its arrival
-        message: luam-ship-purchase-announcement-saturn
+      - type: ShipPurchaseAnnouncement # SCM: T4, the Vanguard tells the sector about its arrival
+        message: scm-ship-purchase-announcement-saturn
         sender: comms-console-announcement-title-rogue
         color: "#c90a0a"
         style: Vanguard

@@ -1,7 +1,7 @@
 using Content.Server.Atmos.Components;
-using Content.Shared._LuaM.Atmos; // LuaM
-using Content.Shared._LuaM.Performance; // LuaM
-using System.Numerics; // LuaM
+using Content.Shared._SCM.Atmos; // SCM
+using Content.Shared._SCM.Performance; // SCM
+using System.Numerics; // SCM
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Mobs.Components;
@@ -10,7 +10,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
-using Robust.Shared.Player; // LuaM
+using Robust.Shared.Player; // SCM
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
@@ -99,18 +99,18 @@ namespace Content.Server.Atmos.EntitySystems
             // TODO ATMOS finish this
 
             // Don't play the space wind sound on tiles that are on fire...
-            if (tile.PressureDifference > 15 && !tile.Hotspot.Valid && _spaceWindSoundCooldown == 0) // LuaM
+            if (tile.PressureDifference > 15 && !tile.Hotspot.Valid && _spaceWindSoundCooldown == 0) // SCM
             {
                 var coordinates = _mapSystem.ToCenterCoordinates(tile.GridIndex, tile.GridIndices);
                 if (!string.IsNullOrEmpty(SpaceWindSound))
                     _audio.PlayPvs(new ResolvedPathSpecifier(SpaceWindSound), coordinates, AudioParams.Default.WithVariation(0.125f).WithVolume(MathHelper.Clamp(tile.PressureDifference / 10, 10, 100)));
 
-                // LuaM-start
+                // SCM-start
                 var rotation = tile.PressureDirection != AtmosDirection.Invalid
                     ? tile.PressureDirection.ToAngle() - Angle.FromDegrees(90)
                     : _random.NextAngle();
                 RaiseNetworkEvent(new SpaceWindVisualEvent(GetNetCoordinates(coordinates), rotation), Filter.Pvs(coordinates, entityMan: EntityManager));
-                // LuaM-end
+                // SCM-end
             }
 
 
@@ -148,7 +148,7 @@ namespace Content.Server.Atmos.EntitySystems
                     tile.PressureSpecificTarget = curTile;
             }
 
-            _entSet.ClearAndTrim(); // LuaM
+            _entSet.ClearAndTrim(); // SCM
             _lookup.GetLocalEntitiesIntersecting(tile.GridIndex, tile.GridIndices, _entSet, 0f);
 
             foreach (var entity in _entSet)
@@ -246,13 +246,13 @@ namespace Content.Server.Atmos.EntitySystems
                     // TODO: Technically these directions won't be correct but uhh I'm just here for optimisations buddy not to fix my old bugs.
                     if (throwTarget != EntityCoordinates.Invalid)
                     {
-                        // LuaM-start
+                        // SCM-start
                         var toTarget = _transformSystem.ToMapCoordinates(throwTarget).Position - _transformSystem.GetWorldPosition(xform);
                         toTarget = toTarget.Normalized();
                         var pos = (toTarget + dirVec).Normalized();
                         if (!float.IsFinite(pos.X) || !float.IsFinite(pos.Y))
                             pos = Vector2.Zero;
-                        // LuaM-end
+                        // SCM-end
                         _physics.ApplyLinearImpulse(uid, pos * moveForce, body: physics);
                     }
                     else

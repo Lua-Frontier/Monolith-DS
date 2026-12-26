@@ -2,12 +2,12 @@
 
 - type: vessel
   id: Paladin
-  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  parent: BaseVessel # SCM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF Paladin
   description: A relatively cheap and ubiquitous defensive escort. Carries little offensive armament, but comes stocked with swathes of point defense. Keep at least one of these craft with your main cruisers.
-  locName: vessel-paladin-name # LuaM
-  locDescription: vessel-paladin-desc # LuaM
-  price: 66400 # LuaM: 66000 > 66400, appraised at ~57719
+  locName: vessel-paladin-name # SCM
+  locDescription: vessel-paladin-desc # SCM
+  price: 66400 # SCM: 66000 > 66400, appraised at ~57719
   category: Small
   hyperwarTimelock: 0
   group: Security

@@ -263,8 +263,8 @@
   - type: StorageFill
     contents:
       - id: MobMothroach
-        amount: 2 #  LuaM: 4 > 2
-# LuaM-start:
+        amount: 2 #  SCM: 4 > 2
+# SCM-start:
       - id: MobMothroachRosy
         prob: 0.3
       - id: MobMothroachMustard
@@ -279,7 +279,7 @@
         prob: 0.15
       - id: MobSquackroach
         prob: 0.15
-# LuaM-end.
+# SCM-end.
 
 - type: entity
   id: CrateNPCScurret

@@ -12,7 +12,7 @@ namespace Content.Client._Goobstation.Clothing.EntitySystems;
 public sealed partial class SealableClothingVisualizerSystem : VisualizerSystem<SealableClothingVisualsComponent>
 {
     [Dependency] private SharedItemSystem _itemSystem = default!;
-    [Dependency] private ClientClothingSystem _clothing = default!; // LuaM
+    [Dependency] private ClientClothingSystem _clothing = default!; // SCM
 
     public override void Initialize()
     {
@@ -48,7 +48,7 @@ public sealed partial class SealableClothingVisualizerSystem : VisualizerSystem<
         if (TryComp(args.Equipee, out InventoryComponent? inventory) &&
             inventory.SpeciesId != null &&
             comp.ClothingVisuals.TryGetValue($"{args.Slot}-{inventory.SpeciesId}", out var speciesLayers) &&
-            _clothing.HasLayerStates(uid, speciesLayers)) // LuaM
+            _clothing.HasLayerStates(uid, speciesLayers)) // SCM
             layers = speciesLayers;
 
         var i = 0;

@@ -1,6 +1,6 @@
 
 - type: loadout
   id: ContractorClothingHeadSanabi
-  price: 250 # LuaM: 0 > 250
+  price: 250 # SCM: 0 > 250
   equipment:
     head: ClothingHeadSanabi

@@ -10,8 +10,8 @@
   parent: BaseVessel
   name: UW Takeaway
   description: An aptly named medium botanical-kitchen vessel with a customer-facing gantry for ordering to-go. Also comes with dine-in.
-  locDescription: vessel-takeaway-desc # LuaM
-  price: 67000 # LuaM: 80968 > 67000, appraised at ~57627
+  locDescription: vessel-takeaway-desc # SCM
+  price: 67000 # SCM: 80968 > 67000, appraised at ~57627
   category: Medium
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/takeaway.yml
@@ -34,7 +34,7 @@
   minPlayers: 0
   stations:
     Takeaway:
-      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      stationProto: StandardFrontierExpeditionVessel # SCM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Takeaway CIV{1}'

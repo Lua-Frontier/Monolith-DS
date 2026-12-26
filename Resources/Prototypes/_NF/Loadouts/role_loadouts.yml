@@ -21,7 +21,7 @@
   id: JobContractor
   groups:
   - MercenaryHead
-  - MercenaryNeck # LuaM: ContractorNeck > MercenaryNeck
+  - MercenaryNeck # SCM: ContractorNeck > MercenaryNeck
   - MercenaryJumpsuit
   - MercenaryGloves
   - MercenaryBackpack
@@ -43,14 +43,14 @@
   - ContractorBureaucracy
   - NFSpeciesSpecific
   - MercenaryBalaclava # Mono
-  - ContractorFullFirearm # LuaM: ContractorFirearm > ContractorFullFirearm, full mercenary weapon choice
-  - ContractorFullPistol # LuaM
-  - ContractorFullMag # LuaM: ContractorMag > ContractorFullMag
+  - ContractorFullFirearm # SCM: ContractorFirearm > ContractorFullFirearm, full mercenary weapon choice
+  - ContractorFullPistol # SCM
+  - ContractorFullMag # SCM: ContractorMag > ContractorFullMag
   - CivGunCaseSpecial # Mono
   - ContractorArmorPlates # Mono
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # Pilot
 - type: roleLoadout
@@ -81,9 +81,9 @@
   - ContractorArmorPlates # Mono
   - ContractorFirearm # Mono
   - ContractorMag # Mono
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 # - CivGunCaseSpecial # Mono
 
 # Mercenary
@@ -91,7 +91,7 @@
   id: JobMercenary
   groups:
   - MercenaryHead
-  - MercenaryNeck # LuaM: ContractorNeck > MercenaryNeck
+  - MercenaryNeck # SCM: ContractorNeck > MercenaryNeck
   - MercenaryJumpsuit
   - MercenaryGloves
   - MercenaryBackpack
@@ -118,19 +118,19 @@
   - NFSpeciesSpecific
 # - CivGunCaseSpecial # Mono
   - ContractorArmorPlates # Mono
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # Frontier
 - type: roleLoadout
   id: JobCCServiceWorker # Mono
   groups:
-  - ContractorHead # LuaM
+  - ContractorHead # SCM
   - ContractorNeck
-  - ColossusServiceJumpsuit # LuaM: ValetJumpsuit
+  - ColossusServiceJumpsuit # SCM: ValetJumpsuit
   - ContractorBackpack
-  - ContractorOuterClothing # LuaM: ValetOuterClothing
+  - ContractorOuterClothing # SCM: ValetOuterClothing
   - ContractorShoes
   - ContractorFace
   - ContractorGlasses
@@ -149,9 +149,9 @@
   - ContractorFirearm # Mono
   - ContractorMag # Mono
   - ContractorArmorPlates # Mono
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobNFJanitor
@@ -176,9 +176,9 @@
   - ContractorFirearm # Mono
   - ContractorMag # Mono
   - ContractorArmorPlates # Mono
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobMailCarrier
@@ -204,9 +204,9 @@
   - ContractorFirearm # Mono
   - ContractorMag # Mono
   - ContractorArmorPlates # Mono
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobStationTrafficController
@@ -234,9 +234,9 @@
   - ContractorFirearm # Mono
   - ContractorMag # Mono
   - ContractorArmorPlates # Mono
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # Mono edit
 - type: roleLoadout
@@ -270,9 +270,9 @@
   - ContractorBureaucracy
   - NFSpeciesSpecific
   - ContractorArmorPlates # Mono
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobSecurityGuard
@@ -304,23 +304,23 @@
   - ContractorBureaucracy
   - NFSpeciesSpecific
   - FactionArmorPlates # Mono
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobDirectorOfCare
   groups:
-  - LuaMDocHead # LuaM: DocHead > LuaMDocHead
-  - LuaMDocNeck # LuaM: DocNeck > LuaMDocNeck
-  - LuaMDocJumpsuit # LuaM: DocJumpsuit > LuaMDocJumpsuit
-  - LuaMDocGloves # LuaM: DocGloves > LuaMDocGloves
-  - LuaMMdMedicBackpack # LuaM: MdMedicBackpack > LuaMMdMedicBackpack
-  - LuaMDocOuterClothing # LuaM: ContractorOuterClothing > LuaMDocOuterClothing, the T-53 hardsuit only
-  - LuaMDocShoes # LuaM: DocShoes > LuaMDocShoes, the advanced ATU boots only
-  - MercenaryFace # LuaM: ContractorFace > MercenaryFace
-  - MercenaryGlasses # LuaM: ContractorGlasses > MercenaryGlasses
-  - MercenaryBelt # LuaM: ContractorBelt > MercenaryBelt
+  - SCMDocHead # SCM: DocHead > SCMDocHead
+  - SCMDocNeck # SCM: DocNeck > SCMDocNeck
+  - SCMDocJumpsuit # SCM: DocJumpsuit > SCMDocJumpsuit
+  - SCMDocGloves # SCM: DocGloves > SCMDocGloves
+  - SCMMdMedicBackpack # SCM: MdMedicBackpack > SCMMdMedicBackpack
+  - SCMDocOuterClothing # SCM: ContractorOuterClothing > SCMDocOuterClothing, the T-53 hardsuit only
+  - SCMDocShoes # SCM: DocShoes > SCMDocShoes, the advanced ATU boots only
+  - MercenaryFace # SCM: ContractorFace > MercenaryFace
+  - MercenaryGlasses # SCM: ContractorGlasses > MercenaryGlasses
+  - MercenaryBelt # SCM: ContractorBelt > MercenaryBelt
   - DocEars
   - ContractorBoxSurvival
   - DocPDA
@@ -334,14 +334,14 @@
   - ContractorBureaucracy
   - NFSpeciesSpecific
   - ContractorArmorPlates # Mono
-  - MercenaryBalaclava # LuaM
-  - ContractorFullFirearm # LuaM
-  - ContractorFullPistol # LuaM
-  - ContractorFullMag # LuaM
-  - CivGunCaseSpecial # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - MercenaryBalaclava # SCM
+  - ContractorFullFirearm # SCM
+  - ContractorFullPistol # SCM
+  - ContractorFullMag # SCM
+  - CivGunCaseSpecial # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # Nfsd
 
@@ -370,9 +370,9 @@
   - ContractorFun
   - ContractorTrinkets
   - NfsdSpeciesSpecific
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobPublicAffairsLiaison
@@ -396,9 +396,9 @@
   - ContractorFun
   - ContractorTrinkets
   - NFSpeciesSpecific # Explicitly civilian variant
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # moved pirates to mono for rogues
 
@@ -417,6 +417,6 @@
   - PrisonerSurvival
   - PrisonerPDA
   - NFSpeciesSpecific
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM

@@ -6,11 +6,11 @@
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 14400 # 4 hours. I don't expect new players to play almost 2 full rounds before they get bored, and it's mostly a raider check.
-    - !type:TraitsRequirement # LuaM: heretics can't take this job
+    - !type:TraitsRequirement # SCM: heretics can't take this job
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   startingGear: SecurityGuardGear
   alwaysUseSpawner: true
   icon: "JobIconSecurityGuard"
@@ -20,7 +20,7 @@
   displayWeight: 20 # Second from the bottom
   canBeAntag: false
   access:
-  - ColossusSecurity # LuaM: Security, Brig > ColossusSecurity, no TSF access
+  - ColossusSecurity # SCM: Security, Brig > ColossusSecurity, no TSF access
   - Maintenance
   - Service
   - External
@@ -30,7 +30,7 @@
   guides:
   - Caelestinus
   special:
-#  - !type:AddImplantSpecial  # LuaM Commented
+#  - !type:AddImplantSpecial  # SCM Commented
 #    implants: [ MindShieldImplant ] # Mono - remove TSFMC implant
   - !type:AddComponentSpecial
     components:

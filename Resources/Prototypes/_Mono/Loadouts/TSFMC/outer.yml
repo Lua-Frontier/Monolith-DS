@@ -5,11 +5,11 @@
 
 - type: loadout
   id: TsfmcClothingOuterArmorBPVestMedium
-  price: 2000 # LuaM
+  price: 2000 # SCM
   equipment:
     outerClothing: ClothingOuterArmorBPVestMedium
 
 - type: loadout
   id: TsfmcClothingOuterHardsuitColonel
   equipment:
-    outerClothing: ClothingOuterHardsuitM86 # LuaM: ClothingOuterHardsuitNfsdSheriff > ClothingOuterHardsuitM86, the M-94 comes in the station uplink set
+    outerClothing: ClothingOuterHardsuitM86 # SCM: ClothingOuterHardsuitNfsdSheriff > ClothingOuterHardsuitM86, the M-94 comes in the station uplink set

@@ -75,9 +75,9 @@ public static class PlanetFixture
     {
         await pair.Server.WaitPost(() =>
         {
-            pair.Server.CfgMan.SetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.PlanetNetworks, true); // LuaM
-            pair.Server.CfgMan.SetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.PlanetVerda, true); // LuaM
-            pair.Server.CfgMan.SetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.ZLevelsGridNetworks, true); // LuaM: planets need the #4690 z-level mechanics
+            pair.Server.CfgMan.SetCVar(Content.Shared._SCM.CCVar.SCMCVars.PlanetNetworks, true); // SCM
+            pair.Server.CfgMan.SetCVar(Content.Shared._SCM.CCVar.SCMCVars.PlanetVerda, true); // SCM
+            pair.Server.CfgMan.SetCVar(Content.Shared._SCM.CCVar.SCMCVars.ZLevelsGridNetworks, true); // SCM: planets need the #4690 z-level mechanics
 
             // Tests wait a fixed time for terrain; the ones about the loading budget turn it back on.
             pair.Server.CfgMan.SetCVar(PlanetCVars.TerrainLoadBudget, 0f);

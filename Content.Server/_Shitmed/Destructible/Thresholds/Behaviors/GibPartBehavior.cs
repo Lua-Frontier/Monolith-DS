@@ -16,8 +16,8 @@ public sealed partial class GibPartBehavior : IThresholdBehavior
             return;
 
         // -- Конечность отрубается почти у порога гиба, и первый же урон по ней на полу удалял её без гибов
-        if (part.Body == null) // LuaM
-            return; // LuaM
+        if (part.Body == null) // SCM
+            return; // SCM
 
         system.BodySystem.GibPart(owner, part);
     }

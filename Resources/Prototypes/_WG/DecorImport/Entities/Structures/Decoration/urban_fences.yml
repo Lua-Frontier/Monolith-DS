@@ -786,7 +786,7 @@
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Decoration/barriers_darkpack.rsi
     state: roadblock
-    snapCardinals: false # LuaM: 4-directional state; a seethrough blocker parent snaps it, which the sprite bounds assert on
+    snapCardinals: false # SCM: 4-directional state; a seethrough blocker parent snaps it, which the sprite bounds assert on
     noRot: false
   - type: Destructible
     thresholds:

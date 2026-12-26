@@ -9,19 +9,19 @@
     - Cartridge
     - Cartridge145x114mm
   - type: CartridgeAmmo
-    muzzleFlash: MuzzleFlashEffectHeavy # LuaM: powder smoke flash from Hullrot
-    proto: Bullet145x114mm # LuaM: Hitscan145x114mm > a projectile that passes through people and walls
+    muzzleFlash: MuzzleFlashEffectHeavy # SCM: powder smoke flash from Hullrot
+    proto: Bullet145x114mm # SCM: Hitscan145x114mm > a projectile that passes through people and walls
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Casings/big_ammo_casing_steel.rsi
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: heavy
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#f3f6ff"
-    # LuaM-end
+    # SCM-end
   - type: Appearance
   - type: SpentAmmoVisuals
   - type: StaticPrice
@@ -40,19 +40,19 @@
     - Cartridge
     - Cartridge145x114mm
   - type: CartridgeAmmo
-    muzzleFlash: MuzzleFlashEffectHeavy # LuaM: powder smoke flash from Hullrot
-    proto: Bullet145x114mmEMP # LuaM: Hitscan145x114mmEMP > a projectile
+    muzzleFlash: MuzzleFlashEffectHeavy # SCM: powder smoke flash from Hullrot
+    proto: Bullet145x114mmEMP # SCM: Hitscan145x114mmEMP > a projectile
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Casings/big_ammo_casing_steel.rsi
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: heavy
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#ac8aff"
-    # LuaM-end
+    # SCM-end
   - type: Appearance
   - type: SpentAmmoVisuals
   - type: StaticPrice

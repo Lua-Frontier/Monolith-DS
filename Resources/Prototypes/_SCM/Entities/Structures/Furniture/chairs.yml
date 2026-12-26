@@ -1,0 +1,194 @@
+- type: entity
+  id: SCMChairPizzeria
+  parent: ChairBase
+  name: pizzeria chair
+  description: It looks spooky.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: pizza_chair
+  - type: Construction
+    graph: SCMSeat
+    node: scmchairpizzeria
+
+- type: entity
+  id: SCMChairRed
+  parent: ChairBase
+  name: red chair
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: red_chair
+  - type: Construction
+    graph: SCMSeat
+    node: scmchairred
+
+- type: entity
+  id: SCMChairWhite
+  parent: ChairBase
+  name: white chair
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: white_chair
+  - type: Construction
+    graph: SCMSeat
+    node: scmchairwhite
+
+- type: entity
+  id: SCMChairRusty
+  parent: ChairBase
+  name: rusty chair
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: rusty_chair
+
+- type: entity
+  id: SCMChairBarStool
+  parent: ChairBase
+  name: bar stool
+  description: This is a chair.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: bar-stool
+  - type: Construction
+    graph: SCMSeat
+    node: scmchairbarstool
+
+- type: entity
+  id: SCMChairBarStool2
+  parent: ChairBase
+  name: swivel bar stool
+  description: This is a chair.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: bar-stool2
+  - type: Construction
+    graph: SCMSeat
+    node: scmchairbarstool2
+
+- type: entity
+  id: SCMChairComfyBlack
+  parent: ChairBase
+  name: comfy black chair
+  description: This is a chair.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: comfy_black
+  - type: Construction
+    graph: SCMSeat
+    node: scmchaircomfyblack
+
+- type: entity
+  id: SCMChairComfyMaroon
+  parent: ChairBase
+  name: comfy maroon chair
+  description: This is a chair.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: comfy_maroon
+  - type: Construction
+    graph: SCMSeat
+    node: scmchaircomfymaroon
+
+- type: entity
+  id: SCMChairComfyWhite
+  parent: ChairBase
+  name: comfy white chair
+  description: This is a chair.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: comfy_white
+  - type: Construction
+    graph: SCMSeat
+    node: scmchaircomfywhite
+
+- type: entity
+  id: SCMChairKing
+  parent: ChairBase
+  name: king chair
+  description: This is a chair.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: king
+  - type: StaticPrice
+    price: 300
+  - type: Construction
+    graph: SCMSeat
+    node: scmchairking
+
+- type: entity
+  id: SCMChairRich
+  parent: ChairBase
+  name: rich chair
+  description: This is a chair.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: rich
+  - type: StaticPrice
+    price: 260
+  - type: Construction
+    graph: SCMSeat
+    node: scmchairrich
+
+- type: entity
+  id: SCMChairRichWhite
+  parent: ChairBase
+  name: rich white chair
+  description: This is a chair.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: rich_white
+  - type: StaticPrice
+    price: 260
+  - type: Construction
+    graph: SCMSeat
+    node: scmchairrichwhite
+
+- type: entity
+  id: SCMChairStyle
+  parent: ChairBase
+  name: style chair
+  description: This is a chair.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: style
+  - type: Construction
+    graph: SCMSeat
+    node: scmchairstyle
+
+- type: entity
+  id: SCMChairWoodenStool
+  parent: ChairBase
+  name: wooden stool
+  description: This is a chair.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: wooden-stool
+  - type: Construction
+    graph: SCMSeat
+    node: scmchairwoodenstool
+
+- type: entity
+  id: SCMChairWoodenStool2
+  parent: ChairBase
+  name: small wooden chair
+  description: This is a chair.
+  components:
+  - type: Sprite
+    sprite: _SCM/Structures/Furniture/Chairs/chairs.rsi
+    state: wooden-stool2
+  - type: Construction
+    graph: SCMSeat
+    node: scmchairwoodenstool2

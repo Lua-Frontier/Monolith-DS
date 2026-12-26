@@ -60,7 +60,7 @@
     selectedBorgType: pdvengineer
   - type: BorgSwitchableSubtype
     borgSubtype: pdvengineer_default
-  - type: Access # LuaM
+  - type: Access # SCM
     tags:
     - Pirate
     - PDVCommand
@@ -120,7 +120,7 @@
     - Traffic
     - Nfsd
     - Command
-  - type: Access # LuaM
+  - type: Access # SCM
     tags:
      - External
      - Mercenary
@@ -144,7 +144,7 @@
   - type: Damageable
     damageContainer: Silicon
     damageModifierSet: FactionBorgChassis
-  - type: Access # LuaM
+  - type: Access # SCM
     tags:
      - External
      - Mercenary
@@ -165,7 +165,7 @@
     selectedBorgType: tsfengineer
   - type: BorgSwitchableSubtype
     borgSubtype: tsfengineer_default
-  - type: Access # LuaM
+  - type: Access # SCM
     tags:
      - External
      - Mercenary
@@ -190,7 +190,7 @@
     selectedBorgType: tsfmedical
   - type: BorgSwitchableSubtype
     borgSubtype: tsfmedical_default
-  - type: Access # LuaM
+  - type: Access # SCM
     tags:
      - External
      - Mercenary

@@ -156,7 +156,7 @@ namespace Content.Shared.Hands
         }
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Raised on an item right before it is inserted into the picking-up user's hand.
     /// May have side effects; cancelling it prevents the pickup.
@@ -170,7 +170,7 @@ namespace Content.Shared.Hands
     /// </summary>
     [ByRefEvent]
     public record struct BeforeEquippingHandEvent(EntityUid Item, bool Cancelled = false);
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     Raised when putting an entity into a hand slot

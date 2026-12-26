@@ -83,7 +83,7 @@ public sealed partial class CrewMonitoringServerSystem : EntitySystem
         foreach (var (address, sensor) in component.SensorStatus)
         {
             var dif = _gameTiming.CurTime - sensor.Timestamp;
-            if (dif.TotalSeconds > component.SensorTimeout) // LuaM
+            if (dif.TotalSeconds > component.SensorTimeout) // SCM
                 component.SensorStatus.Remove(address);
         }
     }

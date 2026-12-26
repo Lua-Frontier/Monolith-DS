@@ -1,0 +1,92 @@
+# SCM - AGPLv3. Copyright (c) 2026 SCM Contributors. See AGPLv3.txt.
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusAtmos
+  name: guide-architecture-colossus-atmos # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Atmos/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/Atmos.xml > /ServerInfo/_SCM/Guidebook/Engineering/Atmos/Index.xml
+  priority: 30 # SCM: 0 > 30 (section order)
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusPower
+  name: guide-architecture-colossus-power # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Power/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/Power.xml > /ServerInfo/_SCM/Guidebook/Engineering/Power/Index.xml
+  priority: 10 # SCM: 0 > 10 (section order)
+
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusCommodities
+  name: guide-architecture-colossus-commodities # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Commodities.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/Commodities.xml > /ServerInfo/_SCM/Guidebook/Engineering/Commodities.xml
+  priority: 50 # SCM: 0 > 50 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusArtifacts
+  name: guide-entry-colossus-artifacts
+  text: "/ServerInfo/_SCM/Guidebook/Research/Artifacts.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/Artifacts.xml > /ServerInfo/_SCM/Guidebook/Research/Artifacts.xml
+  priority: 10 # SCM: 0 > 10 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusAnomalies
+  name: guide-entry-colossus-anomalies
+  text: "/ServerInfo/_SCM/Guidebook/Research/Anomalies.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/Anomalies.xml > /ServerInfo/_SCM/Guidebook/Research/Anomalies.xml
+  priority: 20 # SCM: 0 > 20 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusGasTritium
+  name: guide-entry-colossus-gas-tritium
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasTritium.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/GasTritium.xml > /ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasTritium.xml
+  priority: 60 # SCM: 0 > 60 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusGasFrezon
+  name: guide-entry-colossus-gas-frezon
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasFrezon.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/GasFrezon.xml > /ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasFrezon.xml
+  priority: 70 # SCM: 0 > 70 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusGasBZ
+  name: guide-entry-colossus-gas-bz
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasBZ.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/GasBZ.xml > /ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasBZ.xml
+  priority: 80 # SCM: 0 > 80 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusGasHealium
+  name: guide-entry-colossus-gas-healium
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasHealium.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/GasHealium.xml > /ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasHealium.xml
+  priority: 90 # SCM: 0 > 90 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusGasNitrium
+  name: guide-entry-colossus-gas-nitrium
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasNitrium.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/GasNitrium.xml > /ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasNitrium.xml
+  priority: 100 # SCM: 0 > 100 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusGasPluoxium
+  name: guide-entry-colossus-gas-pluoxium
+  text: "/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasPluoxium.xml" # SCM: /ServerInfo/_SCM/Guidebook/Industry/GasPluoxium.xml > /ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasPluoxium.xml
+  priority: 110 # SCM: 0 > 110 (section order)
+# SCM-end
+
+- type: guideEntry
+  id: ColossusReactorParts
+  name: guide-architecture-colossus-reactor-parts # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Engineering/ReactorParts.xml

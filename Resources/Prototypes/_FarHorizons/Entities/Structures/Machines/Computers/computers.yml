@@ -4,11 +4,11 @@
   name: nuclear reactor monitor
   description: A device that monitors the state of a connected nuclear reactor.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ShipyardNFROperation
-  # LuaM-end
+  # SCM-end
   - type: ApcPowerReceiver
     powerLoad: 500
   - type: PointLight

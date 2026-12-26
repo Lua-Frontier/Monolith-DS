@@ -82,7 +82,7 @@
           steps:
             - tool: Anchoring
               doAfter: 2
-        # LuaM-start: plastitanium blast door, plated like the plastitanium wall
+        # SCM-start: plastitanium blast door, plated like the plastitanium wall
         - to: plastitaniumBlastdoor
           conditions:
             - !type:EntityAnchored {}
@@ -92,7 +92,7 @@
               doAfter: 2
             - tool: Anchoring
               doAfter: 2
-        # LuaM-end
+        # SCM-end
         - to: frame2
           conditions:
             - !type:EntityAnchored {}
@@ -119,7 +119,7 @@
             - tool: Anchoring
               doAfter: 2
 
-    # LuaM-start: the plating is lost on teardown, like the plastitanium wall's
+    # SCM-start: the plating is lost on teardown, like the plastitanium wall's
     - node: plastitaniumBlastdoor
       entity: BlastDoorPlastitaniumOpen
       edges:
@@ -130,4 +130,4 @@
           steps:
             - tool: Anchoring
               doAfter: 2
-    # LuaM-end
+    # SCM-end

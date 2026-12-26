@@ -16,16 +16,16 @@
     proto: Cartridge762x54mmRFMJ
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/SpeedLoaders/7.62x54mmR/7.62x54mmR_speed_loader.rsi
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
       state: clip
       color: "#54ddff"
     - state: mag-5
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
   - type: MagazineVisuals
     magState: mag
     steps: 6

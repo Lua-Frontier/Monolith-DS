@@ -361,7 +361,7 @@ public sealed partial class AmmoLoaderWindow : FancyWindow
             MaxHeight = 18,
             PanelOverride = new StyleBoxFlat
             {
-                BackgroundColor = Color.FromHex("#121618e6"), // LuaM: #151d26e6 > #121618e6
+                BackgroundColor = Color.FromHex("#121618e6"), // SCM: #151d26e6 > #121618e6
                 BorderColor = Color.Transparent,
             },
         };
@@ -731,8 +731,8 @@ public sealed partial class AmmoLoaderWindow : FancyWindow
                 VerticalExpand = false,
                 PanelOverride = new StyleBoxFlat
                 {
-                    BackgroundColor = Color.FromHex("#07090A"), // LuaM: #0d1319 > #07090A
-                    BorderColor = Color.FromHex("#3D484D"), // LuaM: #24313d > #3D484D
+                    BackgroundColor = Color.FromHex("#07090A"), // SCM: #0d1319 > #07090A
+                    BorderColor = Color.FromHex("#3D484D"), // SCM: #24313d > #3D484D
                     BorderThickness = new Thickness(2),
                 },
             });
@@ -741,7 +741,7 @@ public sealed partial class AmmoLoaderWindow : FancyWindow
 
     private void AddTurretPlaceholders()
     {
-        const int columns = DefaultTurretColumns; // LuaM: the number of guns is no longer limited
+        const int columns = DefaultTurretColumns; // SCM: the number of guns is no longer limited
         var targetSlots = Math.Max(columns, ((_linkedTurrets.Count + columns - 1) / columns) * columns);
         for (var i = _linkedTurrets.Count; i < targetSlots; i++)
         {
@@ -754,8 +754,8 @@ public sealed partial class AmmoLoaderWindow : FancyWindow
                 VerticalExpand = false,
                 PanelOverride = new StyleBoxFlat
                 {
-                    BackgroundColor = Color.FromHex("#07090A"), // LuaM: #0d1319 > #07090A
-                    BorderColor = Color.FromHex("#3D484D"), // LuaM: #24313d > #3D484D
+                    BackgroundColor = Color.FromHex("#07090A"), // SCM: #0d1319 > #07090A
+                    BorderColor = Color.FromHex("#3D484D"), // SCM: #24313d > #3D484D
                     BorderThickness = new Thickness(2),
                 },
             });

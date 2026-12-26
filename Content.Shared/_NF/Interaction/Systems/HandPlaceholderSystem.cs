@@ -25,7 +25,7 @@ public sealed partial class HandPlaceholderSystem : EntitySystem
     [Dependency] private EntityWhitelistSystem _whitelist = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
     [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private IGameTiming _timing = default!; // LuaM
+    [Dependency] private IGameTiming _timing = default!; // SCM
 
     public readonly EntProtoId<HandPlaceholderComponent> Placeholder = "HandPlaceholder";
 
@@ -107,7 +107,7 @@ public sealed partial class HandPlaceholderSystem : EntitySystem
 
     private void OnEntityRemovedFromContainer(Entity<HandPlaceholderRemoveableComponent> ent, ref EntGotRemovedFromContainerMessage args)
     {
-        if (_timing.ApplyingState) // LuaM
+        if (_timing.ApplyingState) // SCM
             return;
 
         SwapPlaceholder(ent, args.Container);

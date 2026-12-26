@@ -1,4 +1,4 @@
-using Content.Client._LuaM.Graphics; // LuaM
+using Content.Client._SCM.Graphics; // SCM
 using Content.Shared.Effects;
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
@@ -15,7 +15,7 @@ public sealed partial class ColorFlashEffectSystem : SharedColorFlashEffectSyste
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private AnimationPlayerSystem _animation = default!;
     [Dependency] private SpriteSystem _sprite = default!;
-    [Dependency] private PostEffectsSystem _postEffects = default!; // LuaM
+    [Dependency] private PostEffectsSystem _postEffects = default!; // SCM
 
     /// <summary>
     /// It's a little on the long side but given we use multiple colours denoting what happened it makes it easier to register.
@@ -131,7 +131,7 @@ public sealed partial class ColorFlashEffectSystem : SharedColorFlashEffectSyste
             RaiseLocalEvent(ent, ref targetEv);
             ent = targetEv.Target;
 
-            if (_postEffects.TryHitFlash(ent, color)) // LuaM
+            if (_postEffects.TryHitFlash(ent, color)) // SCM
                 continue;
 
             EnsureComp<ColorFlashEffectComponent>(ent, out comp);

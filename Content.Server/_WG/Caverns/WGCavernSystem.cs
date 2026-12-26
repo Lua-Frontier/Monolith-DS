@@ -138,15 +138,15 @@ public sealed partial class WGCavernSystem : EntitySystem
         if (!_cfg.GetCVar(CavernCVars.Caverns) || !TryGetCavern(args.Surface.ID, out var cavern))
             return;
 
-        AddLayer(ref args, cavern, cityBasement: false); // LuaM
+        AddLayer(ref args, cavern, cityBasement: false); // SCM
     }
 
-    // LuaM-start: a city's underground needs the same rock, roof, shafts and Z-level visibility.
+    // SCM-start: a city's underground needs the same rock, roof, shafts and Z-level visibility.
     public void AddLayer(ref WGPlanetLowerLayersEvent args, WGCavernPrototype cavern, bool cityBasement)
     {
         var level = _planet.SpawnPlanet(cavern.Level, runMapInit: false);
         args.Lower.Add(level);
-        // LuaM-end
+        // SCM-end
 
         // Before any chunk loads, so the same world always has the same cavern.
         if (TryComp<BiomeComponent>(level, out var biome))
@@ -158,7 +158,7 @@ public sealed partial class WGCavernSystem : EntitySystem
         var layer = EnsureComp<WGCavernLayerComponent>(level);
         layer.Cavern = cavern.ID;
         layer.Ground = args.Ground;
-        layer.CityBasement = cityBasement; // LuaM
+        layer.CityBasement = cityBasement; // SCM
         Dirty(level, layer);
     }
 
@@ -180,7 +180,7 @@ public sealed partial class WGCavernSystem : EntitySystem
                 continue;
 
             // InitializeZNetwork stamped the surface's network air over every member.
-            _atmos.SetMapAtmosphere(map, false, Content.Server._WG.Planets.WGPlanetNetworkSystem.LuaMStandardAir()); // LuaM: standard air, like every layer
+            _atmos.SetMapAtmosphere(map, false, Content.Server._WG.Planets.WGPlanetNetworkSystem.SCMStandardAir()); // SCM: standard air, like every layer
 
             RemComp<LightCycleComponent>(map);
             RemComp<SunShadowComponent>(map);

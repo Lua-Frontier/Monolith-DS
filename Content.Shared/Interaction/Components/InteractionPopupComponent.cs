@@ -62,8 +62,8 @@ public sealed partial class InteractionPopupComponent : Component
     [DataField("successChance")]
     public float SuccessChance = 1.0f; // Always succeed, unless specified otherwise on the yaml prototype.
 
-    [DataField] // LuaM
-    public bool SuccessForSameSpecies; // LuaM
+    [DataField] // SCM
+    public bool SuccessForSameSpecies; // SCM
 
     /// <summary>
     /// If set, shows a message to all surrounding players but NOT the current player.
@@ -87,6 +87,6 @@ public sealed partial class InteractionPopupComponent : Component
     public bool OnActivate;
 
     // -- компонент не сетевой: если сервер подменяет его (трейты, лоадауты), предсказание надо выключать
-    [DataField] // LuaM
-    public bool Predict = true; // LuaM
+    [DataField] // SCM
+    public bool Predict = true; // SCM
 }

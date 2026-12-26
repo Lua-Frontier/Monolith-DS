@@ -6,7 +6,7 @@ namespace Content.Shared.Containers;
 /// Allows objects to fall inside the Container when thrown
 /// </summary>
 [RegisterComponent]
-[Access(typeof(ThrowInsertContainerSystem))] // LuaM: moved to Shared
+[Access(typeof(ThrowInsertContainerSystem))] // SCM: moved to Shared
 public sealed partial class ThrowInsertContainerComponent : Component
 {
     [DataField(required: true)]

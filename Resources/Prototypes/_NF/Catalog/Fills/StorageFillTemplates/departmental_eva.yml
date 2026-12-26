@@ -34,7 +34,7 @@
     contents:
     - id: OxygenTankFilled
     - id: NitrogenTankFilled
-    - id: ClothingOuterHardsuitSecurityRed # Mono # LuaM: UndeterminedVoidsuitHeadOfSecurity > ClothingOuterHardsuitSecurityRed
+    - id: ClothingOuterHardsuitSecurityRed # Mono # SCM: UndeterminedVoidsuitHeadOfSecurity > ClothingOuterHardsuitSecurityRed
     - id: ClothingMaskBreath
     - id: JetpackMiniFilled
 
@@ -320,7 +320,7 @@
     contents:
     - id: DoubleEmergencyAirTankFilled
     - id: ClothingOuterEVASuitNfsd
-    - id: ClothingMaskGasNfsd # LuaM: ClothingMaskGasSecurity > ClothingMaskGasNfsd
+    - id: ClothingMaskGasNfsd # SCM: ClothingMaskGasSecurity > ClothingMaskGasNfsd
     - id: JetpackNfsdFilled
     - id: FlashlightNfsdLite
 

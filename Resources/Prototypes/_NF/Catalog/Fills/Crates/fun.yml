@@ -35,7 +35,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: VehicleLuaMHoverbike # LuaM
+      - id: VehicleSCMHoverbike # SCM
 
 - type: entity
   id: CrateFunHoverbikeNFPirate
@@ -46,7 +46,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: VehicleHoverbikePirate # LuaM
+      - id: VehicleHoverbikePirate # SCM
 
 - type: entity
   id: CrateFunPartyNF

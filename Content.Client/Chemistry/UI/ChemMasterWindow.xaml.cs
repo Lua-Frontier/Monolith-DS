@@ -14,7 +14,7 @@ using Content.Shared.FixedPoint;
 using Robust.Client.Graphics;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
 using Robust.Client.GameObjects;
-using Robust.Shared.Timing; // LuaM
+using Robust.Shared.Timing; // SCM
 
 namespace Content.Client.Chemistry.UI
 {
@@ -28,9 +28,9 @@ namespace Content.Client.Chemistry.UI
         [Dependency] private IEntityManager _entityManager = default!;
         private readonly SpriteSystem _sprite;
         public event Action<BaseButton.ButtonEventArgs, ReagentButton>? OnReagentButtonPressed;
-        public event Action<ReagentId>? OnFavoriteButtonPressed; // LuaM
+        public event Action<ReagentId>? OnFavoriteButtonPressed; // SCM
 
-        // LuaM-start: the drain button shows only while a pourable container is in the active hand
+        // SCM-start: the drain button shows only while a pourable container is in the active hand
         public Func<bool>? CanDrainHeld;
 
         protected override void FrameUpdate(FrameEventArgs args)
@@ -38,17 +38,17 @@ namespace Content.Client.Chemistry.UI
             base.FrameUpdate(args);
             DrainHeldButton.Visible = CanDrainHeld?.Invoke() ?? false;
         }
-        // LuaM-end
+        // SCM-end
         public readonly Button[] PillTypeButtons;
 
         private const string PillsRsiPath = "/Textures/Objects/Specific/Chemistry/pills.rsi";
 
-        private ChemMasterBoundUserInterfaceState? _lastState; // LuaM: redraw the lists when the search changes
+        private ChemMasterBoundUserInterfaceState? _lastState; // SCM: redraw the lists when the search changes
 
-        // LuaM-start: favorite star
+        // SCM-start: favorite star
         private static readonly Color FavoriteColor = Color.FromHex("#FFD24A");
         private static readonly Color NotFavoriteColor = Color.FromHex("#5A5A62");
-        // LuaM-end
+        // SCM-end
 
         /// <summary>
         /// Create and initialize the chem master UI client-side. Creates the basic layout,
@@ -110,23 +110,23 @@ namespace Content.Client.Chemistry.UI
             Tabs.SetTabTitle(0, Loc.GetString("chem-master-window-input-tab"));
             Tabs.SetTabTitle(1, Loc.GetString("chem-master-window-output-tab"));
 
-            // LuaM-start: reagent search
+            // SCM-start: reagent search
             SearchBar.OnTextChanged += _ =>
             {
                 if (_lastState != null)
                     UpdatePanelInfo(_lastState);
             };
-            // LuaM-end
+            // SCM-end
         }
 
-        // LuaM: whether a row with this name passes the search
+        // SCM: whether a row with this name passes the search
         private bool MatchesSearch(string name)
         {
             var search = SearchBar.Text.Trim();
             return search.Length == 0 || name.Contains(search, StringComparison.CurrentCultureIgnoreCase);
         }
 
-        // LuaM-start: favorite star
+        // SCM-start: favorite star
         private Button MakeFavoriteButton(ReagentId reagent, bool favorite)
         {
             var button = new Button
@@ -140,7 +140,7 @@ namespace Content.Client.Chemistry.UI
             button.OnPressed += _ => OnFavoriteButtonPressed?.Invoke(reagent);
             return button;
         }
-        // LuaM-end
+        // SCM-end
 
         private ReagentButton MakeReagentButton(string text, ChemMasterReagentAmount amount, ReagentId id, bool isBuffer, string styleClass)
         {
@@ -187,7 +187,7 @@ namespace Content.Client.Chemistry.UI
         public void UpdateState(BoundUserInterfaceState state)
         {
             var castState = (ChemMasterBoundUserInterfaceState)state;
-            _lastState = castState; // LuaM
+            _lastState = castState; // SCM
 
             if (castState.UpdateLabel)
                 LabelLine = GenerateLabel(castState);
@@ -301,7 +301,7 @@ namespace Content.Client.Chemistry.UI
                 ChemMasterSortingType.Alphabetical => Loc.GetString("chem-master-window-sort-type-alphabetical"),
                 ChemMasterSortingType.Quantity => Loc.GetString("chem-master-window-sort-type-quantity"),
                 ChemMasterSortingType.Latest => Loc.GetString("chem-master-window-sort-type-latest"),
-                ChemMasterSortingType.Favorites => Loc.GetString("chem-master-window-sort-type-favorites"), // LuaM
+                ChemMasterSortingType.Favorites => Loc.GetString("chem-master-window-sort-type-favorites"), // SCM
                 _ => Loc.GetString("chem-master-window-sort-type-none")
             };
 
@@ -358,11 +358,11 @@ namespace Content.Client.Chemistry.UI
                 case ChemMasterSortingType.Latest:
                     reagentList = Enumerable.Reverse(reagentList).ToList();
                     break;
-                // LuaM-start: favorites first, the rest keeps its order
+                // SCM-start: favorites first, the rest keeps its order
                 case ChemMasterSortingType.Favorites:
                     reagentList = reagentList.OrderByDescending(x => state.FavoriteReagents.Contains(x.reagentId)).ToList();
                     break;
-                // LuaM-end
+                // SCM-end
 
                 case ChemMasterSortingType.None:
                 default:
@@ -374,11 +374,11 @@ namespace Content.Client.Chemistry.UI
             var rowCount = 0;
             foreach (var reagent in reagentList)
             {
-                if (!MatchesSearch(reagent.name)) // LuaM
+                if (!MatchesSearch(reagent.name)) // SCM
                     continue;
 
                 BufferInfo.Children.Add(BuildReagentRow(reagent.color, rowCount++, reagent.name, reagent.reagentId, reagent.quantity, true, true,
-                    state.FavoriteReagents.Contains(reagent.reagentId))); // LuaM
+                    state.FavoriteReagents.Contains(reagent.reagentId))); // SCM
             }
         }
 
@@ -417,7 +417,7 @@ namespace Content.Client.Chemistry.UI
             {
                 foreach (var (id, quantity) in info.Entities.Select(x => (x.Id, x.Quantity)))
                 {
-                    if (!MatchesSearch(id)) // LuaM
+                    if (!MatchesSearch(id)) // SCM
                         continue;
 
                     control.Children.Add(BuildReagentRow(default(Color), rowCount++, id, default(ReagentId), quantity, false, addReagentButtons));
@@ -433,7 +433,7 @@ namespace Content.Client.Chemistry.UI
                     var name = proto?.LocalizedName ?? Loc.GetString("chem-master-window-unknown-reagent-text");
                     var reagentColor = proto?.SubstanceColor ?? default(Color);
 
-                    if (!MatchesSearch(name)) // LuaM
+                    if (!MatchesSearch(name)) // SCM
                         continue;
 
                     control.Children.Add(BuildReagentRow(reagentColor, rowCount++, name, reagent.Reagent, reagent.Quantity, false, addReagentButtons));
@@ -443,7 +443,7 @@ namespace Content.Client.Chemistry.UI
         /// <summary>
         /// Take reagent/entity data and present rows, labels, and buttons appropriately. todo sprites?
         /// </summary>
-        private Control BuildReagentRow(Color reagentColor, int rowCount, string name, ReagentId reagent, FixedPoint2 quantity, bool isBuffer, bool addReagentButtons, bool? favorite = null) // LuaM: favorite, null means no star
+        private Control BuildReagentRow(Color reagentColor, int rowCount, string name, ReagentId reagent, FixedPoint2 quantity, bool isBuffer, bool addReagentButtons, bool? favorite = null) // SCM: favorite, null means no star
         {
             //Colors rows and sets fallback for reagentcolor to the same as background, this will hide colorPanel for entities hopefully
             var rowColor1 = Color.FromHex("#1B1B1E");
@@ -486,14 +486,14 @@ namespace Content.Client.Chemistry.UI
                 }
             };
 
-            // LuaM-start: favorite star in front of the name
+            // SCM-start: favorite star in front of the name
             if (favorite is { } isFavorite)
             {
                 var favoriteButton = MakeFavoriteButton(reagent, isFavorite);
                 rowContainer.AddChild(favoriteButton);
                 favoriteButton.SetPositionFirst();
             }
-            // LuaM-end
+            // SCM-end
 
             // Add the reagent buttons after the color panel
             foreach (var reagentTransferButton in reagentButtonConstructors)

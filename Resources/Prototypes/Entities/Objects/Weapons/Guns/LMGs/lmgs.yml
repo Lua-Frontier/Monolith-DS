@@ -5,7 +5,7 @@
   description: A rooty tooty point and shooty.
   abstract: true
   components:
-  - type: ParticleOnGunShot # LuaM: powder smoke particles from Hullrot
+  - type: ParticleOnGunShot # SCM: powder smoke particles from Hullrot
     effect: MuzzleSmoke
     inheritAngle: true
   - type: Sprite
@@ -81,7 +81,7 @@
     rsi:
       sprite: _RMC14/Interface/MousePointer/lmg_mouse.rsi
       state: all
-  #- type: WieldDelay # Mono # Commented by LuaM
+  #- type: WieldDelay # Mono # Commented by SCM
   #  baseDelay: 1
   #  modifiedDelay: 1
   #  preventFiring: true
@@ -119,14 +119,14 @@
   description: A rather traditionally made LMG with a pleasantly lacquered wooden pistol grip. Uses 7.62x39mm ammo. it serves as a remnant of humanity's greed and ambition during The Fracture.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/LMGs/l6_pdv.rsi # LuaM: l6.rsi > l6_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/LMGs/l6_pdv.rsi # SCM: l6.rsi > l6_pdv.rsi, the CV-32 colours
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
     - state: mag-3
       map: ["enum.GunVisualLayers.Mag"]
-  - type: Clothing # LuaM
-    sprite: _LuaM/Objects/Weapons/Guns/LMGs/l6_pdv.rsi
+  - type: Clothing # SCM
+    sprite: _SCM/Objects/Weapons/Guns/LMGs/l6_pdv.rsi
   - type: MagazineVisuals
     magState: mag
     steps: 4
@@ -135,7 +135,7 @@
   - type: Gun # Mono change - Sound for L6 saw
     soundGunshot:
       path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/l6_fire.ogg
-  - type: HoloCigarBlacklist # LuaM
+  - type: HoloCigarBlacklist # SCM
 
 - type: entity
   name: PA L6C ROW (7.62x39mm)
@@ -179,4 +179,4 @@
       autoRecharge: true
       autoRechargeRate: 25
     - type: AmmoCounter
-    - type: HoloCigarBlacklist # LuaM
+    - type: HoloCigarBlacklist # SCM

@@ -8,42 +8,42 @@
 - type: pointOfInterest
   id: HeliosFortress
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Крепость «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
-  minimumDistance: 13000 # LuaM: 22000 > 13000
-  maximumDistance: 15000 # LuaM: 27000 > 15000
-  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoRogueUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraPdv > MonoChimeraTsfPdv
+  name: 'Крепость «Гелиос»' # SCM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
+  minimumDistance: 13000 # SCM: 22000 > 13000
+  maximumDistance: 15000 # SCM: 27000 > 15000
+  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoRogueUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # SCM: MonoChimeraPdv > MonoChimeraTsfPdv
   spawnGroup: Required
-  separationGroup: FactionBases # LuaM: never closer than 7.5 km to Halcyon and Camelot
-  separationDistance: 7500 # LuaM
-  gridPath: /Maps/_LuaM/POI/pdvheliosLuaM.yml # LuaM: /Maps/_Mono/POI/pdvhelios.yml > /Maps/_LuaM/POI/pdvheliosLuaM.yml
+  separationGroup: FactionBases # SCM: never closer than 7.5 km to Halcyon and Camelot
+  separationDistance: 7500 # SCM
+  gridPath: /Maps/_SCM/POI/pdvheliosSCM.yml # SCM: /Maps/_Mono/POI/pdvhelios.yml > /Maps/_SCM/POI/pdvheliosSCM.yml
   addComponents:
-  - type: WallStyle # LuaM: walls of the faction
+  - type: WallStyle # SCM: walls of the faction
     style: PDV
-  - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
+  - type: MapRadiusIndicator # SCM: faction zone on the shuttle map
     radius: 500
-    stationFaction: Nordfall # LuaM
-    color: "#FF6500" # LuaM
-    fillAlpha: 0.15 # LuaM
-    outlineAlpha: 0.35 # LuaM
+    stationFaction: Nordfall # SCM
+    color: "#FF6500" # SCM
+    fillAlpha: 0.15 # SCM
+    outlineAlpha: 0.35 # SCM
   - type: IFF
     color: "#DE9E59"
     readOnly: true # mono
-    # flags: # Commented by LuaM: Helios is no longer hidden
+    # flags: # Commented by SCM: Helios is no longer hidden
     # - HideLabelAlways # hidden
-  - type: FriendlyIff # LuaM: the Vanguard always sees Helios
+  - type: FriendlyIff # SCM: the Vanguard always sees Helios
     group: PDV
     alwaysVisible: true
-  - type: Company # LuaM: faction outpost
+  - type: Company # SCM: faction outpost
     companyName: PDV
-  - type: NebulaWeatherExclusion # LuaM: no hazardous nebulae near the station
+  - type: NebulaWeatherExclusion # SCM: no hazardous nebulae near the station
   - type: WorldGenDistanceCarver
     distanceThresholds:
-    - maxDistance: 800 # LuaM: 5000 > 800
+    - maxDistance: 800 # SCM: 5000 > 800
       prob: 0.0
-    - maxDistance: 1500 # LuaM: 6500 > 1500
+    - maxDistance: 1500 # SCM: 6500 > 1500
       prob: 0.3
     # drones no droning
-    droneDistanceThresholds: # LuaM: only drones are kept 5 km away, the asteroid clusters nearby stay
+    droneDistanceThresholds: # SCM: only drones are kept 5 km away, the asteroid clusters nearby stay
     - maxDistance: 5000
       prob: 0.0
     - maxDistance: 6500
@@ -51,16 +51,16 @@
 
 - type: gameMap
   id: HeliosFortress
-  mapName: 'Крепость «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
-  mapPath: /Maps/_LuaM/POI/pdvheliosLuaM.yml # LuaM: /Maps/_Mono/POI/pdvhelios.yml > /Maps/_LuaM/POI/pdvheliosLuaM.yml 
+  mapName: 'Крепость «Гелиос»' # SCM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
+  mapPath: /Maps/_SCM/POI/pdvheliosSCM.yml # SCM: /Maps/_Mono/POI/pdvhelios.yml > /Maps/_SCM/POI/pdvheliosSCM.yml
   minPlayers: 0
   stations:
     HeliosFortress:
       stationProto: RecordsFrontierOutpostCargo
       gridComponents:
       - type: VesselInfo
-        description: "Крепость, годами служившая Авангарду Нордфолла. Её орудия стерегут рубежи Империи Феникс от тех, кто посмеет посягнуть на священную землю." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
-      # Commented by LuaM: Helios no longer jams sensors and hides docked ships
+        description: "Крепость, годами служившая Авангарду Нордфолла. Её орудия стерегут рубежи Империи Феникс от тех, кто посмеет посягнуть на священную землю." # SCM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
+      # Commented by SCM: Helios no longer jams sensors and hides docked ships
       # - type: JamDeathrattles
       #   exclusions:
       #   - FreelanceTrackingImplant
@@ -72,7 +72,7 @@
       #   - HideLabelAlways # hide all docked ships
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Крепость «Гелиос»' # LuaM: 'PDV Helio Fortress' > 'Крепость «Гелиос»'
+          mapNameTemplate: 'Крепость «Гелиос»' # SCM: 'PDV Helio Fortress' > 'Крепость «Гелиос»'
         - type: ExtraStationInformation
           icon: /Textures/_NF/Interface/Pirate/piratelogo.png
           stationSubtext: 'frontier-lobby-pirate-subtext'
@@ -82,9 +82,9 @@
             # PdvCivilian: [ -1, -1 ]
             PirateCaptain: [ 1, 1 ]
             PirateFirstMate: [ 1, 1 ]
-            # PDVTarkhan: [ 1, 1 ] # LuaM # Commented by LuaM: the Paladin role is disabled
+            # PDVTarkhan: [ 1, 1 ] # SCM # Commented by SCM: the Paladin role is disabled
             PDVDenasvar: [ 3, 3 ]
-            PDVInfiltrator: [ 1, 1 ] # LuaM: uncommented, [ 2, 2 ] > [ 1, 1 ]
+            PDVInfiltrator: [ 1, 1 ] # SCM: uncommented, [ 2, 2 ] > [ 1, 1 ]
             Pirate: [ -1, -1 ]
             PdvBorg: [ 2, 2 ]
           tags:
@@ -98,33 +98,33 @@
 - type: pointOfInterest
   id: HeliosFortressHyperwar
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Крепость «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
+  name: 'Крепость «Гелиос»' # SCM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
   minimumDistance: 7500
   maximumDistance: 9500
   spawnGamePreset: [ MonoRogueTSFHyperwar ]
   spawnGroup: Required
   gridPath: /Maps/_Mono/POI/pdvhelios_hw.yml
   addComponents:
-  - type: WallStyle # LuaM: walls of the faction
+  - type: WallStyle # SCM: walls of the faction
     style: PDV
-  - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
+  - type: MapRadiusIndicator # SCM: faction zone on the shuttle map
     radius: 500
-    stationFaction: Nordfall # LuaM
-    color: "#FF6500" # LuaM
-    fillAlpha: 0.15 # LuaM
-    outlineAlpha: 0.35 # LuaM
+    stationFaction: Nordfall # SCM
+    color: "#FF6500" # SCM
+    fillAlpha: 0.15 # SCM
+    outlineAlpha: 0.35 # SCM
   - type: IFF
     color: "#DE9E59"
     readOnly: true # mono
-  - type: FriendlyIff # LuaM: the Vanguard always sees Helios
+  - type: FriendlyIff # SCM: the Vanguard always sees Helios
     group: PDV
     alwaysVisible: true
-  - type: Company # LuaM: faction outpost
+  - type: Company # SCM: faction outpost
     companyName: PDV
 
 - type: gameMap
   id: HeliosFortressHyperwar
-  mapName: 'Крепость «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
+  mapName: 'Крепость «Гелиос»' # SCM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
   mapPath: /Maps/_Mono/POI/pdvhelios_hw.yml
   minPlayers: 0
   stations:
@@ -132,13 +132,13 @@
       stationProto: RecordsFrontierOutpostCargo
       gridComponents:
       - type: VesselInfo
-        description: "Крепость, годами служившая Авангарду Нордфолла. Её орудия стерегут рубежи Империи Феникс от тех, кто посмеет посягнуть на священную землю." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
+        description: "Крепость, годами служившая Авангарду Нордфолла. Её орудия стерегут рубежи Империи Феникс от тех, кто посмеет посягнуть на священную землю." # SCM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
       - type: Tag
         tags:
         - PdvStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Крепость «Гелиос»' # LuaM: 'PDV Helio Fortress' > 'Крепость «Гелиос»'
+          mapNameTemplate: 'Крепость «Гелиос»' # SCM: 'PDV Helio Fortress' > 'Крепость «Гелиос»'
         - type: StationEventEligible
         - type: NpcFactionMember
           factions:
@@ -150,7 +150,7 @@
         - type: StationJobs
           availableJobs:
             PirateCaptain: [ 1, 1 ]
-            # PDVTarkhan: [ 3, 3 ] # Commented by LuaM: the Paladin role is disabled
+            # PDVTarkhan: [ 3, 3 ] # Commented by SCM: the Paladin role is disabled
             PirateFirstMate: [ 3, 3 ]
             PDVDenasvar: [ 6, 6 ]
             # PDVInfiltrator: [ 2, 2 ]

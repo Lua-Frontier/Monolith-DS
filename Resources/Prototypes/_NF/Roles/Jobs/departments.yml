@@ -20,7 +20,7 @@
   - StationRepresentative
   - StationTrafficController
   - CCServiceWorker # nyano
-  - DeliveryCourier # LuaM
+  - DeliveryCourier # SCM
   - NFJanitor
   - MailCarrier # nyano
   - SecurityGuard
@@ -40,7 +40,7 @@
   - Pirate
   - PDVInfiltrator # Mono
   - PdvBorg # Mono
-  # - PDVTarkhan # Commented by LuaM: the Paladin role is disabled
-  # - PdvInfantry # Commented by LuaM
+  # - PDVTarkhan # Commented by SCM: the Paladin role is disabled
+  # - PdvInfantry # Commented by SCM
   - PdvCivilian
   - Prisoner #nyano

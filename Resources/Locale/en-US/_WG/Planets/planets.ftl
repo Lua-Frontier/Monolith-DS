@@ -6,7 +6,7 @@ wg-planet-air-map-name = { $planet } airspace { $level }
 wg-planet-cloud-map-name = { $planet } cloud deck
 wg-planet-lower-map-name = { $planet } lower level { $level }
 wg-shuttle-map-surface = { $name } (surface)
-# LuaM: no "(sector space)"
+# SCM: no "(sector space)"
 wg-shuttle-map-sector = { $name }
 wg-shuttle-map-transit = Between levels
 wg-shuttle-map-level = Level { $level }
@@ -40,7 +40,7 @@ wg-planet-round-hold-expired = Worlds are still forming, but the round is starti
 ## wgplanet command
 cmd-wgplanet-desc = Build, inspect and tear down Wolfgate planet networks.
 cmd-wgplanet-help = Usage: { $command } <list | build <planet> | delete <planet> | spawn <surface id> | system <starSystem id> | tp <planet>>
-cmd-wgplanet-disabled = Planet networks are off. Set luam.planet_networks or luam.planet_verda to true.
+cmd-wgplanet-disabled = Planet networks are off. Set scm.planet_networks or scm.planet_verda to true.
 cmd-wgplanet-invalid-args = Expected one of: list, build, delete, spawn, system, tp.
 cmd-wgplanet-unknown-planet = No sector planet named "{ $planet }".
 cmd-wgplanet-unknown-surface = No wgPlanetSurface prototype "{ $surface }".

@@ -3,11 +3,11 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMechsHub
-  # LuaM-end
+  # SCM-end
   - type: Mech
     equipmentWhitelist:
       tags:
@@ -18,11 +18,11 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMechsHub
-  # LuaM-end
+  # SCM-end
   - type: Mech
     equipmentWhitelist:
       tags:
@@ -33,11 +33,11 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMechsHub
-  # LuaM-end
+  # SCM-end
   - type: Mech
     equipmentWhitelist:
       tags:
@@ -48,11 +48,11 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusMechsHub
-  # LuaM-end
+  # SCM-end
   - type: Mech
     equipmentWhitelist:
       tags:
@@ -258,7 +258,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 4750 # LuaM
+        damage: 4750 # SCM
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -273,7 +273,7 @@
     brokenState: gygax-broken
     mechToPilotDamageMultiplier: 0.1 # Mono
     criticalPowerStateSpeedPenalty: 0.5 # Mono
-    maxIntegrity: 1800 # LuaM
+    maxIntegrity: 1800 # SCM
     airtight: true
     pilotWhitelist:
       components:
@@ -291,8 +291,8 @@
   - type: CanMoveInAir
   - type: MovementAlwaysTouching
   - type: MovementSpeedModifier # Mono
-    baseWalkSpeed: 2 # LuaM
-    baseSprintSpeed: 3.5 # LuaM
+    baseWalkSpeed: 2 # SCM
+    baseSprintSpeed: 3.5 # SCM
     baseWeightlessModifier: 7.5
   - type: StaticPrice
     price: 3000
@@ -313,7 +313,7 @@
     speedModifier: 3
     useSound:
       path: /Audio/Items/jaws_pry.ogg
-  - type: DamageProtectionBuff # LuaM
+  - type: DamageProtectionBuff # SCM
     modifiers:
       dermal:
         id: MechProtection
@@ -323,7 +323,7 @@
           Piercing: 35
           Heat: 10
           Structural: 32
-  - type: PlateletFactories # LuaM
+  - type: PlateletFactories # SCM
     intervalSeconds: 0.1
     damagePerInterval:
       types:
@@ -424,7 +424,7 @@
     speedModifier: 3
     useSound:
       path: /Audio/Items/jaws_pry.ogg
-  - type: DamageProtectionBuff # LuaM
+  - type: DamageProtectionBuff # SCM
     modifiers:
       dermal:
         id: MechProtection
@@ -434,7 +434,7 @@
           Piercing: 35
           Heat: 15
           Structural: 50
-  - type: PlateletFactories # LuaM
+  - type: PlateletFactories # SCM
     intervalSeconds: 0.1
     damagePerInterval:
       types:
@@ -565,7 +565,7 @@
   - type: ContainerFill
     containers:
       mech-battery-slot:
-      - PowerCageMech # LuaM
+      - PowerCageMech # SCM
 
 - type: entity
   id: MechMarauderFilled
@@ -674,12 +674,12 @@
   - type: PlateletFactories
     intervalSeconds: 0.1
     damagePerInterval:
-      types: # LuaM: 110 > 10 per second in total
-          Blunt: -0.2 # LuaM: -2 > -0.2
-          Slash: -0.2 # LuaM: -2 > -0.2
-          Piercing: -0.2 # LuaM: -2 > -0.2
-          Heat: -0.2 # LuaM: -2 > -0.2
-          Structural: -0.2 # LuaM: -3 > -0.2
+      types: # SCM: 110 > 10 per second in total
+          Blunt: -0.2 # SCM: -2 > -0.2
+          Slash: -0.2 # SCM: -2 > -0.2
+          Piercing: -0.2 # SCM: -2 > -0.2
+          Heat: -0.2 # SCM: -2 > -0.2
+          Structural: -0.2 # SCM: -3 > -0.2
 
 
 - type: entity
@@ -760,8 +760,8 @@
         Blunt: 30
         Structural: 200
   - type: MovementSpeedModifier
-    baseWalkSpeed: 1.5 # LuaM
-    baseSprintSpeed: 3.5 # LuaM
+    baseWalkSpeed: 1.5 # SCM
+    baseSprintSpeed: 3.5 # SCM
     baseWeightlessModifier: 10.5 # Mono
   - type: Damageable
     damageModifierSet: MechArmorLight

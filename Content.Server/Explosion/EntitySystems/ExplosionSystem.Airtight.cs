@@ -5,8 +5,8 @@ using Content.Server.Destructible;
 using Content.Server.Explosion.Components;
 using Content.Shared.Atmos;
 using Content.Shared.Damage;
-using Content.Shared.Damage.Components; // LuaM
-using Content.Shared._LuaM.Performance; // LuaM
+using Content.Shared.Damage.Components; // SCM
+using Content.Shared._SCM.Performance; // SCM
 using Content.Shared.Explosion;
 using Content.Shared.Explosion.EntitySystems;
 using Content.Shared.FixedPoint;
@@ -38,7 +38,7 @@ public sealed partial class ExplosionSystem
     // -1 indicates there are no free slots left and the storage must be expanded.
     private int _freeListHead = -1;
 
-    // LuaM-start
+    // SCM-start
     /* LuaCorp - Explosion cover - Adapted from Wolfgate #1191.
     This code is licensed under AGPLv3. See AGPLv3.txt */
     private float _wallShare;
@@ -62,7 +62,7 @@ public sealed partial class ExplosionSystem
             UpdateBlocker(uid, airtight);
     }
     // Конец изменённого кода
-    // LuaM-end
+    // SCM-end
 
     private void InitAirtightMap()
     {
@@ -115,7 +115,7 @@ public sealed partial class ExplosionSystem
 
         var tolerance = new FixedPoint2[_explosionTypes.Count];
         var blockedDirections = AtmosDirection.Invalid;
-        var hasBlocker = false; // LuaM
+        var hasBlocker = false; // SCM
 
         var anchoredEnumerator = _map.GetAnchoredEntities(gridId, grid, tile);
 
@@ -125,13 +125,13 @@ public sealed partial class ExplosionSystem
                 continue;
 
             blockedDirections |= airtight.AirBlockedDirection;
-            // LuaM-start
+            // SCM-start
             // A fan seals a direction but must not make a destructible door on the same tile indestructible.
             if (!_damageableQuery.HasComp(uid.Value) && !IsBlockingTurf(uid.Value))
                 continue;
 
             hasBlocker = true;
-            // LuaM-end
+            // SCM-end
             GetExplosionTolerance(uid.Value, tolerance);
         }
 
@@ -152,10 +152,10 @@ public sealed partial class ExplosionSystem
             return;
         }
 
-        // LuaM-start
+        // SCM-start
         if (!hasBlocker)
             Array.Fill(tolerance, ToleranceValues.Invulnerable);
-        // LuaM-end
+        // SCM-end
 
         ref var tileEntry = ref CollectionsMarshal.GetValueRefOrAddDefault(airtightGrid.Tiles, tile, out var existed);
         var cacheKey = new ToleranceValues { Values = tolerance };
@@ -166,7 +166,7 @@ public sealed partial class ExplosionSystem
             ref var prevEntry = ref _toleranceData[tileEntry.ToleranceCacheIndex];
             if (prevEntry.Values == cacheKey)
             {
-                tileEntry.BlockedDirections = blockedDirections; // LuaM - the strongest blocker can stay while a side opens.
+                tileEntry.BlockedDirections = blockedDirections; // SCM - the strongest blocker can stay while a side opens.
                 return;
             }
 
@@ -235,10 +235,10 @@ public sealed partial class ExplosionSystem
     /// </summary>
     private void OnAirtightDamaged(EntityUid uid, AirtightComponent airtight, DamageChangedEvent args)
     {
-        UpdateBlocker(uid, airtight); // LuaM
+        UpdateBlocker(uid, airtight); // SCM
     }
 
-    private void UpdateBlocker(EntityUid uid, AirtightComponent airtight) // LuaM
+    private void UpdateBlocker(EntityUid uid, AirtightComponent airtight) // SCM
     {
         // do we need to update our explosion blocking map?
         if (!airtight.AirBlocked)
@@ -268,7 +268,7 @@ public sealed partial class ExplosionSystem
         }
 
         if (totalDamageTarget == FixedPoint2.MaxValue || !_damageableQuery.TryGetComponent(uid, out var damageable)
-            || TryComp<GodmodeComponent>(uid, out var godmode) && godmode.LifeStage < ComponentLifeStage.Stopping) // LuaM
+            || TryComp<GodmodeComponent>(uid, out var godmode) && godmode.LifeStage < ComponentLifeStage.Stopping) // SCM
         {
             for (var i = 0; i < explosionTolerance.Length; i++)
             {
@@ -309,10 +309,10 @@ public sealed partial class ExplosionSystem
             }
 
             var toleranceValue = damagePerIntensity > 0
-                ? MathF.Max(0f, (float) ((totalDamageTarget - damageable.TotalDamage) / damagePerIntensity)) // LuaM
+                ? MathF.Max(0f, (float) ((totalDamageTarget - damageable.TotalDamage) / damagePerIntensity)) // SCM
                 : ToleranceValues.Invulnerable;
 
-            explosionTolerance[index] = FixedPoint2.Max(explosionTolerance[index], toleranceValue); // LuaM
+            explosionTolerance[index] = FixedPoint2.Max(explosionTolerance[index], toleranceValue); // SCM
         }
     }
 

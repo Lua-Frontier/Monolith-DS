@@ -47,7 +47,7 @@ public sealed partial class HTNSystem : EntitySystem
         _loadedQuery = GetEntityQuery<LoadedChunkComponent>(); // Frontier
         SubscribeLocalEvent<HTNComponent, MobStateChangedEvent>(_npc.OnMobStateChange);
         SubscribeLocalEvent<HTNComponent, MapInitEvent>(_npc.OnNPCMapInit);
-        SubscribeLocalEvent<HTNComponent, ComponentStartup>(OnHTNStartup); // LuaM
+        SubscribeLocalEvent<HTNComponent, ComponentStartup>(OnHTNStartup); // SCM
         SubscribeLocalEvent<HTNComponent, PlayerAttachedEvent>(_npc.OnPlayerNPCAttach);
         SubscribeLocalEvent<HTNComponent, PlayerDetachedEvent>(_npc.OnPlayerNPCDetach);
         SubscribeLocalEvent<HTNComponent, ComponentShutdown>(OnHTNShutdown);
@@ -221,14 +221,14 @@ public sealed partial class HTNSystem : EntitySystem
             {
                 if (comp.PlanningJob.Exception != null)
                 {
-                    // LuaM-start
+                    // SCM-start
                     Log.Error($"Received exception on planning job for {ToPrettyString(uid)}, removing its HTN: {comp.PlanningJob.Exception}");
                     _npc.SleepNPC(uid);
                     comp.PlanningJob = null;
                     comp.PlanningToken = null;
                     RemComp<HTNComponent>(uid);
                     continue;
-                    // LuaM-end
+                    // SCM-end
                 }
 
                 // If a new planning job has finished then handle it.
@@ -303,7 +303,7 @@ public sealed partial class HTNSystem : EntitySystem
                 comp.PlanningToken = null;
             }
 
-            // LuaM-start
+            // SCM-start
             try
             {
                 Update(comp, frameTime);
@@ -314,7 +314,7 @@ public sealed partial class HTNSystem : EntitySystem
                 comp.Blackboard.SetValue(NPCBlackboard.Owner, uid);
                 _npc.SleepNPC(uid, comp);
             }
-            // LuaM-end
+            // SCM-end
             count++;
             updates++;
         }
@@ -324,13 +324,13 @@ public sealed partial class HTNSystem : EntitySystem
         count = 0;
     }
 
-    // LuaM-start
+    // SCM-start
     private void OnHTNStartup(EntityUid uid, HTNComponent component, ComponentStartup args)
     {
         if (!component.Blackboard.ContainsKey(NPCBlackboard.Owner))
             component.Blackboard.SetValue(NPCBlackboard.Owner, uid);
     }
-    // LuaM-end
+    // SCM-end
 
     private void AppendDebugText(HTNTask task, StringBuilder text, List<int> planBtr, List<int> btr, ref int level)
     {
@@ -530,7 +530,7 @@ public sealed partial class HTNSystem : EntitySystem
         var branchTraversal = component.Plan?.BranchTraversalRecord;
 
         var job = new HTNPlanJob(
-            0.003, // LuaM
+            0.003, // SCM
             _prototypeManager,
             component.RootTask,
             component.Blackboard.ShallowClone(), branchTraversal, cancelToken.Token);

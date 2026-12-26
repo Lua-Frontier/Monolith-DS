@@ -12,8 +12,8 @@
   markingLimits: MobHydrakinMarkingLimits
   dollPrototype: MobHydrakinDummy
   skinColoration: Hues
-  maleFirstNames: NamesHydrakinUnisex # LuaM: names_hydrakin_unisex > NamesHydrakinUnisex
-  femaleFirstNames: NamesHydrakinUnisex # LuaM: names_hydrakin_unisex > NamesHydrakinUnisex
+  maleFirstNames: NamesHydrakinUnisex # SCM: names_hydrakin_unisex > NamesHydrakinUnisex
+  femaleFirstNames: NamesHydrakinUnisex # SCM: names_hydrakin_unisex > NamesHydrakinUnisex
   naming: First
   sexes:
   - Unsexed

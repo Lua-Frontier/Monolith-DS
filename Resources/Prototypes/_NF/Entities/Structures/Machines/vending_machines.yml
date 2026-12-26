@@ -487,10 +487,10 @@
     pack: NFPTechNfsdInventory
   - type: AccessReader
     access: [["HeadOfSecurity"]]
-  - type: CompanyAccessReader # LuaM add
+  - type: CompanyAccessReader # SCM add
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
 
 # Mono
 - type: entity

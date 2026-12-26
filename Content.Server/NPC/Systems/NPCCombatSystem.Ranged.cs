@@ -1,7 +1,7 @@
 using System.Numerics;
-using Content.Shared._LuaM.Vehicles; // LuaM
-using Content.Shared._LuaM.Vehicles.Components; // LuaM
-using Robust.Shared.Physics.Systems; // LuaM
+using Content.Shared._SCM.Vehicles; // SCM
+using Content.Shared._SCM.Vehicles.Components; // SCM
+using Robust.Shared.Physics.Systems; // SCM
 using Content.Server.Destructible; // Mono
 using Content.Server.NPC.Components;
 using Content.Shared._Goobstation.Weapons.SmartGun;
@@ -21,8 +21,8 @@ namespace Content.Server.NPC.Systems;
 public sealed partial class NPCCombatSystem
 {
     [Dependency] private SharedCombatModeSystem _combat = default!;
-    [Dependency] private GridVehicleMoverSystem _vehicleMover = default!; // LuaM
-    [Dependency] private SharedPhysicsSystem _physics = default!; // LuaM
+    [Dependency] private GridVehicleMoverSystem _vehicleMover = default!; // SCM
+    [Dependency] private SharedPhysicsSystem _physics = default!; // SCM
     [Dependency] private RotateToFaceSystem _rotate = default!;
     [Dependency] private SharedLaserPointerSystem _pointer = default!; // Goobstation
     [Dependency] private DestructibleSystem _destructible = default!;
@@ -167,7 +167,7 @@ public sealed partial class NPCCombatSystem
 
                 // For consistency with NPC steering.
                 var collisionGroup = comp.UseOpaqueForLOSChecks ? CollisionGroup.Opaque : (CollisionGroup.Impassable | CollisionGroup.InteractImpassable);
-                comp.TargetInLOS = _interaction.InRangeUnobstructed(uid, comp.Target, distance + 0.1f, collisionGroup, TargetHullFilter(comp.Target)); // LuaM
+                comp.TargetInLOS = _interaction.InRangeUnobstructed(uid, comp.Target, distance + 0.1f, collisionGroup, TargetHullFilter(comp.Target)); // SCM
             }
 
             if (!comp.TargetInLOS)
@@ -197,11 +197,11 @@ public sealed partial class NPCCombatSystem
                 continue;
             }
 
-            // LuaM-start
+            // SCM-start
             var targetSpot = HasComp<VehicleOccupantComponent>(comp.Target)
                 ? VehicleAimPoint(comp.Target, gunUid, gun.ProjectileSpeedModified, worldPos, targetPos)
                 : targetPos + targetBody.LinearVelocity * distance / ShootSpeed;
-            // LuaM-end
+            // SCM-end
 
             // If we have a max rotation speed then do that.
             var goalRotation = (targetSpot - worldPos).ToWorldAngle();
@@ -244,7 +244,7 @@ public sealed partial class NPCCombatSystem
 
             if (gun.NextFire > _timing.CurTime)
             {
-                continue; // LuaM
+                continue; // SCM
             }
 
             _gun.SetTarget(gun, comp.Target); // Frontier - This ensures that the bullet won't fly over the target if it's downed
@@ -279,7 +279,7 @@ public sealed partial class NPCCombatSystem
         }
     }
 
-    // LuaM-start
+    // SCM-start
     internal Vector2 VehicleAimPoint(EntityUid target, EntityUid gun, float speed, Vector2 origin, Vector2 position)
     {
         var offset = position - origin;
@@ -310,7 +310,7 @@ public sealed partial class NPCCombatSystem
         var hull = occupant.Vehicle;
         return uid => uid == hull;
     }
-    // LuaM-end
+    // SCM-end
 
     // Mono
     public bool InRangeGoodTarget(Entity<GunComponent?> gun, EntityUid source, EntityUid target, float distance, float shotsThreshold, CollisionGroup obstructedMask = CollisionGroup.Opaque, CollisionGroup bulletMask = CollisionGroup.Impassable | CollisionGroup.BulletImpassable)
@@ -320,13 +320,13 @@ public sealed partial class NPCCombatSystem
 
         var dmg = _gun.GetNextDamage(gun).GetTotal().Float(); // this will be wrong but damageable is evil and i have no idea how to do this better
         var destroyAccum = 0f;
-        var hull = CompOrNull<VehicleOccupantComponent>(target)?.Vehicle; // LuaM
+        var hull = CompOrNull<VehicleOccupantComponent>(target)?.Vehicle; // SCM
         var firerate = gun.Comp.FireRateModified;
         var threshold = shotsThreshold;
         // For consistency with NPC steering.                                                  // Mono
         return _interaction.InRangeUnobstructed(source, target, distance + 0.1f, obstructedMask,
             predicate: (EntityUid uid) => {
-                if (uid == hull) // LuaM
+                if (uid == hull) // SCM
                     return true;
 
                 if (_physicsQuery.TryGetComponent(uid, out var physics)

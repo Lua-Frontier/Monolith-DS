@@ -1,7 +1,7 @@
 using Content.Server.Shuttles.Events;
 using Content.Shared.Shuttles.Systems;
-using Content.Server._LuaM.Shuttles; // LuaM
-using Content.Shared.Shuttles.Components; // LuaM
+using Content.Server._SCM.Shuttles; // SCM
+using Content.Shared.Shuttles.Components; // SCM
 
 namespace Content.Server._Mono.Detection;
 
@@ -35,7 +35,7 @@ public sealed partial class ApplyIFFFlagsToDockedShipsSystem : EntitySystem
 
     public void ApplyFlags(EntityUid gridUid, ApplyIFFFlagsToDockedShipsComponent iffComp, bool applying = true)
     {
-        // LuaM-start: undocking takes back only the flags docking added, a ship hidden on its own stays hidden
+        // SCM-start: undocking takes back only the flags docking added, a ship hidden on its own stays hidden
         if (applying)
         {
             var current = TryComp<IFFComponent>(gridUid, out var iff) ? iff.Flags : IFFFlags.None;
@@ -55,6 +55,6 @@ public sealed partial class ApplyIFFFlagsToDockedShipsSystem : EntitySystem
         docking.Flags &= ~iffComp.Flags;
         if (docking.Flags == IFFFlags.None)
             RemComp<DockingIFFFlagsComponent>(gridUid);
-        // LuaM-end
+        // SCM-end
     }
 }

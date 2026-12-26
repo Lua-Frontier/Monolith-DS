@@ -16,7 +16,7 @@ namespace Content.Client.Cargo.UI
     [GenerateTypedNameReferences]
     public sealed partial class CargoConsoleMenu : FancyWindow
     {
-        private readonly Robust.Shared.Configuration.IConfigurationManager _cfg; // LuaM
+        private readonly Robust.Shared.Configuration.IConfigurationManager _cfg; // SCM
         private IEntityManager _entityManager;
         private IPrototypeManager _protoManager;
         private SpriteSystem _spriteSystem;
@@ -29,14 +29,14 @@ namespace Content.Client.Cargo.UI
         private readonly List<string> _categoryStrings = new();
         private string? _category;
 
-        public CargoConsoleMenu(EntityUid owner, IEntityManager entMan, IPrototypeManager protoManager, SpriteSystem spriteSystem, Robust.Shared.Configuration.IConfigurationManager cfg) // LuaM
+        public CargoConsoleMenu(EntityUid owner, IEntityManager entMan, IPrototypeManager protoManager, SpriteSystem spriteSystem, Robust.Shared.Configuration.IConfigurationManager cfg) // SCM
         {
             RobustXamlLoader.Load(this);
             _entityManager = entMan;
             _protoManager = protoManager;
             _spriteSystem = spriteSystem;
             _owner = owner;
-            _cfg = cfg; // LuaM
+            _cfg = cfg; // SCM
 
             Title = Loc.GetString("cargo-console-menu-title");
 
@@ -72,7 +72,7 @@ namespace Content.Client.Cargo.UI
                     if (!allowedGroups?.Contains(cargoPrototype.Group) ?? false)
                         continue;
 
-                    if (cargoPrototype.Available(_cfg)) // LuaM
+                    if (cargoPrototype.Available(_cfg)) // SCM
                         yield return cargoPrototype;
                 }
             }
@@ -199,13 +199,13 @@ namespace Content.Client.Cargo.UI
             PointsLabel.Text = BankSystemExtensions.ToSpesoString(bankBalance);
         }
 
-        // LuaM-start: cash in the console
+        // SCM-start: cash in the console
         public void UpdateCash(int cash)
         {
             CashTextLabel.Visible = cash > 0;
             CashLabel.Visible = cash > 0;
             CashLabel.Text = BankSystemExtensions.ToSpesoString(cash);
         }
-        // LuaM-end
+        // SCM-end
     }
 }

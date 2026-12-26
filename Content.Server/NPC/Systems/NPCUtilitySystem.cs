@@ -43,9 +43,9 @@ using Robust.Shared.Utility;
 using Content.Shared.Atmos.Components;
 using System.Linq;
 using Content.Shared.StatusEffect; // Frontier
-using Robust.Shared.Map; //LuaM
-using Content.Server._LuaM.Turrets; // LuaM
-using Content.Shared._LuaM.Turrets; // LuaM
+using Robust.Shared.Map; //SCM
+using Content.Server._SCM.Turrets; // SCM
+using Content.Shared._SCM.Turrets; // SCM
 
 namespace Content.Server.NPC.Systems;
 
@@ -75,7 +75,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
     [Dependency] private GunSystem _gun = default!; // Mono
     [Dependency] private NPCCombatSystem _npcCombat = default!;
     [Dependency] private TurretTargetSettingsSystem _turretTargetSettings = default!;
-    [Dependency] private TurretIffSystem _turretIff = default!; // LuaM
+    [Dependency] private TurretIffSystem _turretIff = default!; // SCM
 
     private EntityQuery<PuddleComponent> _puddleQuery;
     private EntityQuery<TransformComponent> _xformQuery;
@@ -358,7 +358,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             {
                 var radius = blackboard.GetValueOrDefault<float>(blackboard.GetVisionRadiusKey(EntityManager), EntityManager);
 
-                return _examine.InRangeUnOccluded(owner, targetUid, radius + 0.5f, _npcCombat.TargetHullFilter(targetUid)) ? 1f : 0f; // LuaM
+                return _examine.InRangeUnOccluded(owner, targetUid, radius + 0.5f, _npcCombat.TargetHullFilter(targetUid)) ? 1f : 0f; // SCM
             }
             case TargetInLOSOrCurrentCon:
             {
@@ -375,7 +375,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                     return 1f;
                 }
 
-                return _examine.InRangeUnOccluded(owner, targetUid, radius + bufferRange, _npcCombat.TargetHullFilter(targetUid)) ? 1f : 0f; // LuaM
+                return _examine.InRangeUnOccluded(owner, targetUid, radius + bufferRange, _npcCombat.TargetHullFilter(targetUid)) ? 1f : 0f; // SCM
             }
             // Mono
             case GunTargetGoodCon con:
@@ -411,10 +411,10 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             }
             case TurretTargetingCon:
             {
-                // LuaM-start
+                // SCM-start
                 if (TryComp<TurretIffComponent>(owner, out var turretIff) && _turretIff.IsFriendly((owner, turretIff), targetUid))
                     return 0f;
-                // LuaM-end
+                // SCM-end
 
                 if (!TryComp<TurretTargetSettingsComponent>(owner, out var turretTargetSettings) ||
                     _turretTargetSettings.EntityIsTargetForTurret((owner, turretTargetSettings), targetUid))
@@ -563,12 +563,12 @@ public sealed partial class NPCUtilitySystem : EntitySystem
                 {
                     var targetXform = Transform(target);
                     var targetGrid = targetXform.GridUid;
-                    var maxRange = MathF.Min(shuttlesQuery.Range, targetComp.MaxTargetRange ?? shuttlesQuery.Range); // LuaM
+                    var maxRange = MathF.Min(shuttlesQuery.Range, targetComp.MaxTargetRange ?? shuttlesQuery.Range); // SCM
                     if (targetComp.NeedGrid != NpcTargetGridMode.Either // if we care about grid..
                           // ..and our (non-)need for grid is equal to the (non-)absence of a grid
                           && (targetComp.NeedGrid == NpcTargetGridMode.OnGrid) == (targetGrid == null)
                         || targetGrid == ownGrid
-                        || (_transform.GetWorldPosition(target) - _transform.GetWorldPosition(xform)).Length() > maxRange // LuaM shuttlesQuery.Range > maxRange
+                        || (_transform.GetWorldPosition(target) - _transform.GetWorldPosition(xform)).Length() > maxRange // SCM shuttlesQuery.Range > maxRange
                         || targetComp.NeedPower && !this.IsPowered(target, EntityManager)
                         || targetGrid != null && _whitelistSystem.IsBlacklistPass(shuttlesQuery.Blacklist, targetGrid.Value))
                     {
@@ -596,25 +596,25 @@ public sealed partial class NPCUtilitySystem : EntitySystem
             RecursiveAdd(child, entities);
         }
     }
-    // LuaM-start: in range drone target check
+    // SCM-start: in range drone target check
     public bool CheckDroneTarget(MapCoordinates coords, float range)
     {
         foreach (var (target, targetComp) in _lookup.GetEntitiesInRange<ShipNpcTargetComponent>(coords, range))
         {
             var targetXform = Transform(target);
             var targetGrid = targetXform.GridUid;
-            var targetCoords = _transform.GetMapCoordinates(targetXform); // LuaM
-            var maxRange = MathF.Min(range, targetComp.MaxTargetRange ?? range); // LuaM
+            var targetCoords = _transform.GetMapCoordinates(targetXform); // SCM
+            var maxRange = MathF.Min(range, targetComp.MaxTargetRange ?? range); // SCM
 
             if (targetComp.NeedGrid != NpcTargetGridMode.Either
                 && (targetComp.NeedGrid == NpcTargetGridMode.OnGrid) == (targetGrid == null))
                 continue;
 
-            // LuaM-start:
+            // SCM-start:
             if (targetCoords.MapId != coords.MapId
                 || (targetCoords.Position - coords.Position).Length() > maxRange)
                 continue;
-            // LuaM-end
+            // SCM-end
             if (targetComp.NeedPower && !this.IsPowered(target, EntityManager))
                 continue;
 
@@ -622,7 +622,7 @@ public sealed partial class NPCUtilitySystem : EntitySystem
         }
         return false;
     }
-    // LuaM-end
+    // SCM-end
 
     private void Filter(NPCBlackboard blackboard, HashSet<EntityUid> entities, UtilityQueryFilter filter)
     {

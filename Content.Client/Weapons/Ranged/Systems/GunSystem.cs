@@ -10,7 +10,7 @@ using Content.Shared.CombatMode;
 using Content.Shared.Damage;
 using Content.Shared.Hands.Components;
 using Content.Shared._Mono.FireControl;
-using Content.Shared._LuaM.Weapons; // LuaM
+using Content.Shared._SCM.Weapons; // SCM
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
 using Content.Shared.Mech.Components;
 using Content.Shared.Projectiles;
@@ -41,7 +41,7 @@ namespace Content.Client.Weapons.Ranged.Systems;
 
 public sealed partial class GunSystem : SharedGunSystem
 {
-    [Dependency] private Content.Client._LuaM.Vehicles.VehicleVisualsSystem _vehicleVisuals = default!; // LuaM
+    [Dependency] private Content.Client._SCM.Vehicles.VehicleVisualsSystem _vehicleVisuals = default!; // SCM
     [Dependency] private IEyeManager _eyeManager = default!;
     [Dependency] private IInputManager _inputManager = default!;
     [Dependency] private IPlayerManager _player = default!;
@@ -152,7 +152,7 @@ public sealed partial class GunSystem : SharedGunSystem
             if (a.Sprite is not SpriteSpecifier.Rsi rsi)
                 continue;
 
-            if (a.Distance < 0.01f) // LuaM: a muzzle/impact piece of a point-blank shot has no length to draw
+            if (a.Distance < 0.01f) // SCM: a muzzle/impact piece of a point-blank shot has no length to draw
                 continue;
 
             var coords = GetCoordinates(a.coordinates);
@@ -196,12 +196,12 @@ public sealed partial class GunSystem : SharedGunSystem
 
     public override void Update(float frameTime)
     {
-        base.Update(frameTime); // LuaM: the shared system keeps the tick length for the offset of several projectiles per tick
+        base.Update(frameTime); // SCM: the shared system keeps the tick length for the offset of several projectiles per tick
 
         if (!Timing.IsFirstTimePredicted)
             return;
 
-        RefreshAmmoCounters(); // LuaM
+        RefreshAmmoCounters(); // SCM
 
         var entityNull = _player.LocalEntity;
 
@@ -247,7 +247,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
         NetEntity? target = null;
         if (_state.CurrentState is GameplayStateBase screen)
-            target = GetNetEntity(screen.GetDamageableClickedEntity(mousePos, includeCriticalHitboxes: true)); // LuaM
+            target = GetNetEntity(screen.GetDamageableClickedEntity(mousePos, includeCriticalHitboxes: true)); // SCM
 
         Log.Debug($"Sending shoot request tick {Timing.CurTick} / {Timing.CurTime}");
 
@@ -275,7 +275,7 @@ public sealed partial class GunSystem : SharedGunSystem
         // This also means any ammo specific stuff can be grabbed as necessary.
         var direction = TransformSystem.ToMapCoordinates(fromCoordinates).Position - TransformSystem.ToMapCoordinates(toCoordinates).Position;
         var worldAngle = direction.ToAngle().Opposite();
-        var serverEffects = IsVehicleMounted(gunUid, out _); // LuaM
+        var serverEffects = IsVehicleMounted(gunUid, out _); // SCM
 
         foreach (var (ent, shootable) in ammo)
         {
@@ -295,7 +295,7 @@ public sealed partial class GunSystem : SharedGunSystem
                     if (!cartridge.Spent)
                     {
                         SetCartridgeSpent(ent!.Value, cartridge, true);
-                        if (!serverEffects) // LuaM
+                        if (!serverEffects) // SCM
                         {
                             MuzzleFlash(gunUid, cartridge, worldAngle, user);
                             Audio.PlayPredicted(cartridge.SoundGunshot ?? gun.SoundGunshotModified, gunUid, user);
@@ -313,15 +313,15 @@ public sealed partial class GunSystem : SharedGunSystem
 
                     if (IsClientSide(ent!.Value))
                         Del(ent.Value);
-                    // LuaM-start: the server deletes a caseless round right after the shot. Until that state arrives the
+                    // SCM-start: the server deletes a caseless round right after the shot. Until that state arrives the
                     // round taken out of the magazine sat at the shooter as a live bullet sprite, so hide it like a predicted eject.
                     else if (cartridge.DeleteOnSpawn && !Containers.IsEntityInContainer(ent.Value))
                         TransformSystem.DetachEntity(ent.Value, Transform(ent.Value));
-                    // LuaM-end
+                    // SCM-end
 
                     break;
                 case AmmoComponent newAmmo:
-                    if (!serverEffects) // LuaM
+                    if (!serverEffects) // SCM
                     {
                         MuzzleFlash(gunUid, newAmmo, worldAngle, user);
                         Audio.PlayPredicted(gun.SoundGunshotModified, gunUid, user);
@@ -333,7 +333,7 @@ public sealed partial class GunSystem : SharedGunSystem
                         RemoveShootable(ent.Value);
                     break;
                 case HitscanAmmoComponent:
-                    if (!serverEffects) // LuaM
+                    if (!serverEffects) // SCM
                         Audio.PlayPredicted(gun.SoundGunshotModified, gunUid, user);
                     Recoil(user, direction, gun.CameraRecoilScalarModified);
                     break;
@@ -387,8 +387,8 @@ public sealed partial class GunSystem : SharedGunSystem
             return;
         }
 
-        // LuaM-start
-        var originEv = new LuaMGetMuzzleFlashOriginEvent();
+        // SCM-start
+        var originEv = new SCMGetMuzzleFlashOriginEvent();
         RaiseLocalEvent(gunUid, ref originEv);
         var onBarrel = false;
         if (originEv.Origin is { } origin)
@@ -412,12 +412,12 @@ public sealed partial class GunSystem : SharedGunSystem
 
         if (originEv.Origin != null && TryComp<SpriteComponent>(ent, out var flashSprite))
             _sprite.SetDrawDepth((ent, flashSprite), (int) Shared.DrawDepth.DrawDepth.Effects);
-        // LuaM-end
+        // SCM-end
 
         // Don't track muzzle flash to user if this is a fire control console weapon (ship artillery)
         // Note: FireControllableComponent is server-only, so we can't check it on client
         // The server will handle this check
-        if (user != null && originEv.Origin == null) // LuaM: вспышка экипажа уже привязана к машине
+        if (user != null && originEv.Origin == null) // SCM: вспышка экипажа уже привязана к машине
         {
             var track = EnsureComp<TrackUserComponent>(ent);
             track.User = user;
@@ -426,7 +426,7 @@ public sealed partial class GunSystem : SharedGunSystem
 
         var lifetime = 0.4f;
 
-        if (TryComp<TimedDespawnComponent>(ent, out var despawn)) // LuaM: the flash fades over its own lifetime, was gunUid
+        if (TryComp<TimedDespawnComponent>(ent, out var despawn)) // SCM: the flash fades over its own lifetime, was gunUid
         {
             lifetime = despawn.Lifetime;
         }
@@ -452,11 +452,11 @@ public sealed partial class GunSystem : SharedGunSystem
 
         _animPlayer.Play(ent, anim, "muzzle-flash");
 
-        // LuaM: lets client effects follow the shot, e.g. the powder smoke particles
+        // SCM: lets client effects follow the shot, e.g. the powder smoke particles
         var flashed = new GunMuzzleFlashedEvent(message.Angle);
         RaiseLocalEvent(gunUid, ref flashed);
 
-        // LuaM: the flash already lights itself, a second light on the gun only costs another light pass
+        // SCM: the flash already lights itself, a second light on the gun only costs another light pass
         if (HasComp<PointLightComponent>(ent))
             return;
 
@@ -465,7 +465,7 @@ public sealed partial class GunSystem : SharedGunSystem
             light = Factory.GetComponent<PointLightComponent>();
             light.NetSyncEnabled = false;
             AddComp(gunUid, light);
-            Lights.SetCastShadows(gunUid, false, light); // LuaM
+            Lights.SetCastShadows(gunUid, false, light); // SCM
         }
 
         Lights.SetEnabled(gunUid, true, light);

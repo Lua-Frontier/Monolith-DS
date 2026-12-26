@@ -16,7 +16,7 @@ public abstract partial class SharedShuttleConsoleLockSystem : EntitySystem
     [Dependency] protected SharedAppearanceSystem Appearance = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] protected IGameTiming Timing = default!;
-    [Dependency] protected SharedUserInterfaceSystem UI = default!; // LuaM
+    [Dependency] protected SharedUserInterfaceSystem UI = default!; // SCM
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -101,7 +101,7 @@ public abstract partial class SharedShuttleConsoleLockSystem : EntitySystem
 
         Dirty(gridUid, gridLock);
 
-        // LuaM-start: locking the ship closes every locked console on it, the gunnery ones as well
+        // SCM-start: locking the ship closes every locked console on it, the gunnery ones as well
         if (!locked)
             return;
 
@@ -111,7 +111,7 @@ public abstract partial class SharedShuttleConsoleLockSystem : EntitySystem
             if (xform.GridUid == gridUid)
                 UI.CloseUis(console);
         }
-        // LuaM-end
+        // SCM-end
     }
 
 

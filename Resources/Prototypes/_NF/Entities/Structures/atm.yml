@@ -21,11 +21,11 @@
   description: Used to deposit and withdraw funds from a personal bank account. 5% deposit fee.
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - Bank
-  # LuaM-end
+  # SCM-end
   - type: BankATM
     cashSlot:
       name: bank-ATM-cashSlot
@@ -67,11 +67,11 @@
   description: Used to withdraw funds from a personal bank account, unable to deposit.
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - Bank
-  # LuaM-end
+  # SCM-end
   - type: BankATM
     cashSlot:
       name: bank-ATM-cashSlot
@@ -91,7 +91,7 @@
   parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerBankATMDeposit]
   id: ComputerBankATM
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     netsync: false
@@ -108,7 +108,7 @@
   parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerBankATMDepositFree]
   id: ComputerBankATMFree
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     netsync: false
@@ -124,7 +124,7 @@
   parent: ComputerBankATMWithdraw
   id: ComputerWithdrawBankATM
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     netsync: false
@@ -143,7 +143,7 @@
   parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, BaseStructureComputerWallmount, ComputerBankATMDeposit]
   id: ComputerWallmountBankATM
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     netsync: false
@@ -159,7 +159,7 @@
   parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, BaseStructureComputerWallmount, ComputerBankATMDepositFree]
   id: ComputerWallmountBankATMFree
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     netsync: false
@@ -175,7 +175,7 @@
   parent: [BaseStructureComputerWallmount, ComputerBankATMWithdraw]
   id: ComputerWallmountWithdrawBankATM
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     netsync: false
@@ -189,13 +189,13 @@
     board: ComputerWithdrawBankATMComputerCircuitboard
 
 - type: entity
-  suffix: Vanguard # LuaM: BlackMarket > Vanguard
+  suffix: Vanguard # SCM: BlackMarket > Vanguard
   parent: [BaseStructureDisableToolUse, BaseStructureDestructible, ComputerBankATMDeposit]
   id: ComputerBlackMarketBankATM
   name: phaethon treasury ATM #mono
   description: An ATM connected to the Phaethon Dynasties treasury. There is a 5% deposit fee. #mono
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     netsync: false
@@ -217,13 +217,13 @@
       BlackMarket: 0.02 # Monolith #STOP-TAXES
 
 - type: entity
-  suffix: Wallmount, Vanguard # LuaM: BlackMarket > Vanguard
+  suffix: Wallmount, Vanguard # SCM: BlackMarket > Vanguard
   parent: [BaseStructureDisableToolUse, BaseStructureDestructible, BaseStructureComputerWallmount, ComputerBankATMDeposit]
   id: ComputerWallmountBlackMarketBankATM
   name: phaethon treasury ATM #mono
   description: An ATM connected to the Phaethon Dynasties treasury. There is a 5% deposit fee. #mono
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     netsync: false
@@ -250,11 +250,11 @@
   abstract: true
   description: Used to transfer funds to and from the station's bank account.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - Bank
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     netsync: false
     sprite: Structures/Machines/computers.rsi
@@ -317,7 +317,7 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
   - type: AccessReader
     access: [["Bailiff"]]
 
@@ -338,8 +338,8 @@
 - type: entity
   parent: BaseStationAdminBankATM
   id: StationAdminBankATMBlackMarket
-  description: Used to transfer funds to and from the Nordfall Vanguard account. # LuaM: black market > Nordfall Vanguard
-  suffix: Vanguard # LuaM: Black Market > Vanguard
+  description: Used to transfer funds to and from the Nordfall Vanguard account. # SCM: black market > Nordfall Vanguard
+  suffix: Vanguard # SCM: Black Market > Vanguard
   components:
   - type: Sprite
     layers:
@@ -362,7 +362,7 @@
   - type: AccessReader
     access: [["PDVCommand"]]
   - type: CompanyAccessReader
-    popupMessage: company-pdv-access-denied # LuaM
+    popupMessage: company-pdv-access-denied # SCM
     requiredCompanies:
     - PDV
-    - PDVHighComm # LuaM
+    - PDVHighComm # SCM

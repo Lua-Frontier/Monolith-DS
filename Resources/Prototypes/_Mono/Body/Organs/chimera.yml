@@ -8,11 +8,11 @@
   parent: BaseItem
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Mobs/Chimera/organs.rsi
     state: metabolism-chimera
@@ -32,7 +32,7 @@
   - type: Organ
     removable: false # these are all giant middle fingers to chimera if a non-chimera gets them
   - type: DestroyItemOnPickup # double make sure nobody can use these organs in a surgery
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
     - Meat
     - TrashBagWhitelist
@@ -43,12 +43,12 @@
   name: chimera stomach
   description: "A strange organ that serves as the center for the metabolism of a Chimera."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: stomach
   - type: Stomach
@@ -92,12 +92,12 @@
   name: chimera brain
   description: "The heart of a chimera growth."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusHeadImplants
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: brain
   - type: Item
@@ -110,12 +110,12 @@
   name: chimera spike gland
   description: "Takes the location of the liver in the body, and repurposes them to be used as a gland for growing bone spikes instead."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Metabolizer
     maxReagents: 2
     metabolizerTypes: [Chimera]
@@ -138,12 +138,12 @@
   parent: [ BaseChimeraOrgan , OrganHumanHeart ]
   name: chimera heart
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Metabolizer
     metabolizerTypes: [Chimera]
   - type: Sprite
@@ -161,12 +161,12 @@
   name: chimera pheropod
   description: "Distributes pheromones allowing for hivemind communication with other Chimeras. Serves as the lungs for the parasite as well."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: pheropod
   - type: Item

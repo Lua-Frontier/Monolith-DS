@@ -1,0 +1,33 @@
+# SCM - AGPLv3. See AGPLv3.txt.
+# SCM-start: separate Medical Center faction guide.
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusMedicalFaction
+  name: guide-entry-colossus-medical-faction
+  text: "/ServerInfo/_SCM/Guidebook/Factions/Medical/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Factions/Medical.xml > /ServerInfo/_SCM/Guidebook/Factions/Medical/Index.xml
+  priority: 40 # SCM: 5 > 40 (section order)
+# SCM-end
+
+- type: guideEntry
+  id: ColossusMMCFaction
+  name: guide-architecture-colossus-m-m-c-faction # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Factions/MMC/Index.xml
+  priority: 0
+
+- type: guideEntry
+  id: ColossusTSFCode
+  name: guide-entry-colossus-tsf-code
+  text: /ServerInfo/_SCM/Guidebook/Factions/TSF/Code.xml
+  priority: 30
+
+- type: guideEntry
+  id: ColossusNordfallCharter
+  name: guide-architecture-colossus-nordfall-charter # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Factions/PDV/Charter.xml
+  priority: 10
+
+- type: guideEntry
+  id: ColossusPrecursors
+  name: guide-entry-colossus-precursors
+  text: /ServerInfo/_SCM/Guidebook/Factions/Precursors/Index.xml
+  priority: 80

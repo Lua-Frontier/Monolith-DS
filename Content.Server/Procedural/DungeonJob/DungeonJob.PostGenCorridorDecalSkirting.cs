@@ -17,7 +17,7 @@ public sealed partial class DungeonJob
     {
         if (!data.Colors.TryGetValue(DungeonDataKey.Decals, out var color))
         {
-            return; // LuaM: _sawmill.Error > return, Mineshaft has no decal colour and only got invisible decals
+            return; // SCM: _sawmill.Error > return, Mineshaft has no decal colour and only got invisible decals
         }
 
         var directions = new ValueList<DirectionFlag>(4);
@@ -28,11 +28,11 @@ public sealed partial class DungeonJob
 
         foreach (var tile in dungeon.CorridorTiles)
         {
-            // LuaM-start
+            // SCM-start
             await SuspendDungeon();
             if (!ValidateResume())
                 return;
-            // LuaM-end
+            // SCM-end
 
             DebugTools.Assert(!dungeon.RoomTiles.Contains(tile));
             directions.Clear();

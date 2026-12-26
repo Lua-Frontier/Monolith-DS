@@ -17,6 +17,6 @@ namespace Content.Server.Power.Components
         /// </summary>
         [ViewVariables(VVAccess.ReadWrite)]
         [DataField("receptionRange")]
-        public int ReceptionRange { get; set; } = 5; // LuaM: 3 > 5
+        public int ReceptionRange { get; set; } = 5; // SCM: 3 > 5
     }
 }

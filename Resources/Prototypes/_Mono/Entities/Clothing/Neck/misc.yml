@@ -115,7 +115,7 @@
   - type: DeviceLinkSink
     ports:
       - Timer
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Minibomb #you may survive with a bombsuit lol
     totalIntensity: 50
@@ -142,7 +142,7 @@
     sprite: _Mono/Clothing/Neck/Misc/nuke-collar.rsi
   - type: Clothing
     sprite: _Mono/Clothing/Neck/Misc/nuke-collar.rsi
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Minibomb # uh oh
     totalIntensity: 75000
@@ -157,12 +157,12 @@
   name: wireless camera #bodycam but currently it has more use than that
   description: A wireless camera made to observe the battlefield from the safety of your base. Fits in the body camera slot.
   components:
-    - type: Clothing # LuaM
-      slots: [ BODYCAM ] # LuaM
+    - type: Clothing # SCM
+      slots: [ BODYCAM ] # SCM
     - type: Sprite
       sprite: _Mono/Clothing/Neck/Misc/pir.rsi
       layers:
-        - state: neutral # LuaM
+        - state: neutral # SCM
     - type: DeviceNetwork
       deviceNetId: Wireless
       receiveFrequencyId: SurveillanceCameraSecurity
@@ -201,7 +201,7 @@
     - type: DeviceNetwork
       receiveFrequencyId: SurveillanceCameraPDV
     - type: ChameleonClothing
-      slot: [BODYCAM] # LuaM
+      slot: [BODYCAM] # SCM
       default: ClothingNeckWearableCameraPDV
     - type: UserInterface
       interfaces:

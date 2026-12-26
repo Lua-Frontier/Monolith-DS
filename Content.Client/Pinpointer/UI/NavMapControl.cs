@@ -67,10 +67,10 @@ public partial class NavMapControl : MapGridControl
     protected float ThinDoorThickness = 0.30f;
 
     // Local variables
-    // LuaM-start: draw calls consume the span before returning.
+    // SCM-start: draw calls consume the span before returning.
     private ValueList<Vector2> _wallVertices;
     private readonly Vector2[] _floorVertices = new Vector2[8];
-    // LuaM-end
+    // SCM-end
     private float _updateTimer = 1.0f;
     private Dictionary<Color, Color> _sRGBLookUp = new();
     protected Color BackgroundColor;
@@ -310,7 +310,7 @@ public partial class NavMapControl : MapGridControl
         // Draw floor tiles
         if (TilePolygons.Any())
         {
-            Span<Vector2> verts = _floorVertices; // LuaM
+            Span<Vector2> verts = _floorVertices; // SCM
 
             foreach (var (polygonVerts, polygonColor) in TilePolygons)
             {
@@ -343,11 +343,11 @@ public partial class NavMapControl : MapGridControl
         // Draw map lines
         if (TileLines.Any())
         {
-            // LuaM-start
+            // SCM-start
             ref var lines = ref _wallVertices;
             lines.Clear();
             lines.EnsureCapacity(TileLines.Count * 2);
-            // LuaM-end
+            // SCM-end
 
             foreach (var (o, t) in TileLines)
             {
@@ -365,11 +365,11 @@ public partial class NavMapControl : MapGridControl
         // Draw map rects
         if (TileRects.Any())
         {
-            // LuaM-start
+            // SCM-start
             ref var rects = ref _wallVertices;
             rects.Clear();
             rects.EnsureCapacity(TileRects.Count * 8);
-            // LuaM-end
+            // SCM-end
 
             foreach (var (lt, rb) in TileRects)
             {
@@ -406,7 +406,7 @@ public partial class NavMapControl : MapGridControl
         {
             if (lit && value.Visible)
             {
-                var mapPos = _transformSystem.ToMapCoordinates(coord, logError: false); // LuaM: added logError: false
+                var mapPos = _transformSystem.ToMapCoordinates(coord, logError: false); // SCM: added logError: false
 
                 if (mapPos.MapId != MapId.Nullspace)
                 {
@@ -427,7 +427,7 @@ public partial class NavMapControl : MapGridControl
             if (blip.Texture == null)
                 continue;
 
-            var mapPos = _transformSystem.ToMapCoordinates(blip.Coordinates, logError: false); // LuaM: added logError: false
+            var mapPos = _transformSystem.ToMapCoordinates(blip.Coordinates, logError: false); // SCM: added logError: false
 
             if (mapPos.MapId != MapId.Nullspace)
             {

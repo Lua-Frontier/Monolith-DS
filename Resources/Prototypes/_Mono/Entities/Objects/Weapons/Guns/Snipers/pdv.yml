@@ -1,4 +1,4 @@
-# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# SCM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
 # - type: entity
 #   name: SKR-WS M96 Hristov (14.5x114mm)
 #   parent: [BaseWeaponSniper, BaseGunWieldable]
@@ -54,10 +54,10 @@
 #       collection: MetalThud
 #   - type: AltFireMelee
 #     attackType: Light
-#   - type: HoloCigarBlacklist # LuaM
-# LuaM-end
+#   - type: HoloCigarBlacklist # SCM
+# SCM-end
 
-# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# SCM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
 # - type: entity
 #   name: SKR-WS M96 Hristov (14.5x114mm)
 #   parent: WeaponSniperHristov
@@ -72,9 +72,9 @@
 #       - Cartridge145x114mm
 #     capacity: 3
 #     proto: null
-# LuaM-end
+# SCM-end
 
-# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# SCM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
 # - type: entity
 #   name: SKR-WS M96 Hristov (14.5x114mm)
 #   parent: WeaponSniperHristov
@@ -89,4 +89,4 @@
 #       - Cartridge145x114mm
 #     capacity: 3
 #     proto: Cartridge145x114mmEMP
-# LuaM-end
+# SCM-end

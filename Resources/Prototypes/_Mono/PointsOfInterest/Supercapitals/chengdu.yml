@@ -7,14 +7,14 @@
 - type: pointOfInterest
   id: Chengdu
   parent: [BaseMobilePOI, BaseRepairablePOI]
-  name: 'TSFN «Чэнду»' # LuaM: 'TSFN Chengdu' > 'TSFN «Чэнду»'
+  name: 'TSFN «Чэнду»' # SCM: 'TSFN Chengdu' > 'TSFN «Чэнду»'
   minimumDistance: 4500
   maximumDistance: 5500
   spawnGamePreset: [ MonoRogueTSFHyperwar ]
   spawnGroup: Required
   gridPath: /Maps/_Mono/Supercapitals/chengdu.yml
   addComponents:
-  - type: WallStyle # LuaM: walls of the faction
+  - type: WallStyle # SCM: walls of the faction
     style: TSF
   - type: IFF
     color: "#047abd"
@@ -23,7 +23,7 @@
 
 - type: gameMap
   id: Chengdu
-  mapName: 'TSFN «Чэнду»' # LuaM: 'TSFN Chengdu' > 'TSFN «Чэнду»'
+  mapName: 'TSFN «Чэнду»' # SCM: 'TSFN Chengdu' > 'TSFN «Чэнду»'
   mapPath: /Maps/_Mono/Supercapitals/chengdu.yml
   minPlayers: 0
   stations:
@@ -31,10 +31,10 @@
       stationProto: RecordsFrontierOutpostCargo
       gridComponents:
       - type: VesselInfo
-        description: "Тяжёлого вооружения на борту хватит, чтобы расколоть планету." # LuaM: translated
+        description: "Тяжёлого вооружения на борту хватит, чтобы расколоть планету." # SCM: translated
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'TSFN «Чэнду»' # LuaM: 'TSFN Chengdu' > 'TSFN «Чэнду»'
+          mapNameTemplate: 'TSFN «Чэнду»' # SCM: 'TSFN Chengdu' > 'TSFN «Чэнду»'
         - type: ExtraStationInformation
           icon:
             sprite: _NF/Structures/Decoration/banner.rsi

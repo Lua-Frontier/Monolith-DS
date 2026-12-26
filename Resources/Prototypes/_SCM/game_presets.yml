@@ -1,0 +1,36 @@
+- type: gamePreset
+  id: MonoChimeraTsfPdv
+  weight: 0.5
+  name: mono-chimera-tsf-pdv-title
+  description: mono-chimera-tsf-pdv-description
+  showInVote: false # SCM: true > false, chimeras are useless as antags, only Standard and Legacy go to the vote
+  rules:
+  - NFAdventure
+  - BasicStationEventScheduler
+  - BluespaceEventScheduler
+  - BluespaceSalvageEventScheduler
+  - SmugglingEventScheduler
+  - FrontierRoundstartVariation
+  - SCMChimeraSTCShuttleSpawnerSchedulerHalf
+  - SCMChimeraSTCShuttleSpawnerSchedulerTier2Half
+  - MonoMonolithicEventsScheduler
+  - SCMSectorAnomalyScheduler # SCM: sector darkness or brightness, about once per 3-4 shifts
+  - SCMNebulaShift # hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - SCMPlanetWreck # SCM: occasional unpowered shuttle over Verda
+  - SCMMonolithFragmentLargeScheduler # the huge monolith fragment, once per shift at 1:30
+  - ManualPortstrikeTsfPdv
+  - HalcyonBiodome
+  - HeliosBiodome
+  - StarSystemKyphrus
+
+- type: gamePreset
+  id: SCMDevPlanets
+  alias:
+  - devplanets
+  name: scm-dev-planets-title
+  description: scm-dev-planets-description
+  showInVote: false
+  rules:
+  - SpaceTrafficControlFriendlyEventScheduler
+  - BasicRoundstartVariation
+  - StarSystemKyphrus

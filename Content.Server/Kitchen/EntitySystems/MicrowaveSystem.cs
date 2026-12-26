@@ -110,10 +110,10 @@ namespace Content.Server.Kitchen.EntitySystems
             SubscribeLocalEvent<ActiveMicrowaveComponent, EntRemovedFromContainerMessage>(OnActiveMicrowaveRemove);
 
             SubscribeLocalEvent<ActivelyMicrowavedComponent, OnConstructionTemperatureEvent>(OnConstructionTemp);
-            // LuaM-start
+            // SCM-start
             SubscribeLocalEvent<ActivelyMicrowavedComponent, SolutionRelayEvent<ReactionAttemptEvent>>(OnReactionAttemptRelay);
             SubscribeLocalEvent<ActivelyMicrowavedComponent, ReactionAttemptEvent>(OnReactionAttempt);
-            // LuaM-end
+            // SCM-end
 
             SubscribeLocalEvent<FoodRecipeProviderComponent, GetSecretRecipesEvent>(OnGetSecretRecipes);
 
@@ -162,7 +162,7 @@ namespace Content.Server.Kitchen.EntitySystems
 
         // Stop reagents from reacting if they are currently reserved for a microwave recipe.
         // For example Egg would cook into EggCooked, causing it to not being removed once we are done microwaving.
-        // LuaM-start
+        // SCM-start
         private void OnReactionAttemptRelay(Entity<ActivelyMicrowavedComponent> ent, ref SolutionRelayEvent<ReactionAttemptEvent> args)
         {
             OnReactionAttempt(ent, ref args.Event);
@@ -170,7 +170,7 @@ namespace Content.Server.Kitchen.EntitySystems
 
         private void OnReactionAttempt(Entity<ActivelyMicrowavedComponent> ent, ref ReactionAttemptEvent args)
         {
-        // LuaM-end
+        // SCM-end
             if (!TryComp<ActiveMicrowaveComponent>(ent.Comp.Microwave, out var activeMicrowaveComp))
                 return;
 
@@ -181,9 +181,9 @@ namespace Content.Server.Kitchen.EntitySystems
 
             foreach (var reagent in recipeReagents)
             {
-                if (args.Reaction.Reactants.ContainsKey(reagent)) // LuaM
+                if (args.Reaction.Reactants.ContainsKey(reagent)) // SCM
                 {
-                    args.Cancelled = true; // LuaM
+                    args.Cancelled = true; // SCM
                     return;
                 }
             }

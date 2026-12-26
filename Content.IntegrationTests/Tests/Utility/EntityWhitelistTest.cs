@@ -1,6 +1,6 @@
 using System.Linq;
 using Content.Shared.Containers.ItemSlots;
-using Content.Server.Nyanotrasen.Kitchen.Components; // LuaM
+using Content.Server.Nyanotrasen.Kitchen.Components; // SCM
 using Content.Shared.Whitelist;
 using Robust.Shared.GameObjects;
 
@@ -56,7 +56,7 @@ namespace Content.IntegrationTests.Tests.Utility
     tags:
     - WhitelistTestValidTag";
 
-        // LuaM-start
+        // SCM-start
         [Test]
         public async Task DeepFryerRejectsCashAndWebCocoon()
         {
@@ -76,7 +76,7 @@ namespace Content.IntegrationTests.Tests.Utility
             });
             await pair.CleanReturnAsync();
         }
-        // LuaM-end
+        // SCM-end
 
         [Test]
         public async Task Test()

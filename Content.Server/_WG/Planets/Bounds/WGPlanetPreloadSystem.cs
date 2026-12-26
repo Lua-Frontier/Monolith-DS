@@ -25,7 +25,7 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
     [Dependency] private GameTicker _ticker = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private WGPlanetBoundsSystem _bounds = default!;
-    [Dependency] private WGPlanetNetworkSystem _networks = default!; // LuaM
+    [Dependency] private WGPlanetNetworkSystem _networks = default!; // SCM
 
     /// <summary>Worlds waiting for or in the middle of their preload, first come first served.</summary>
     private readonly List<Preload> _queue = new();
@@ -49,7 +49,7 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
         return false;
     }
 
-    // LuaM-start
+    // SCM-start
     private void OnNetworkBuilt(ref WGPlanetNetworkBuiltEvent args)
     {
         if (!_cfg.GetCVar(PlanetCVars.Preload) || !args.Surface.Preload || _bounds.RadiusFor(args.Surface) <= 0)
@@ -130,7 +130,7 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
         if (preload.Phase == PreloadPhase.Holds)
         {
             preload.Holds.GetAwaiter().GetResult();
-            preload.TerrainStart = Stopwatch.GetTimestamp(); // LuaM
+            preload.TerrainStart = Stopwatch.GetTimestamp(); // SCM
             preload.Phase = PreloadPhase.Terrain;
             preload.Chunks = _biome.WgChunksInBounds(bounds);
         }
@@ -146,7 +146,7 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
         preload.Finishing.GetAwaiter().GetResult();
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>Loads chunks until the tick's budget is spent, the lobby's while the round hasn't started; one always goes.</summary>
     private void Load(Preload preload, Entity<BiomeComponent, MapGridComponent> ground)
@@ -180,7 +180,7 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
     /// </summary>
     private async Task FinishAsync(Preload preload, Entity<BiomeComponent, MapGridComponent> ground, WGPlanetBoundsComponent bounds)
     {
-        var boundaryStart = Stopwatch.GetTimestamp(); // LuaM
+        var boundaryStart = Stopwatch.GetTimestamp(); // SCM
         preload.Phase = PreloadPhase.Boundary;
         var lowers = TryComp<WGPlanetLayerComponent>(ground, out var layer)
                      && TryGetEntity(layer.Network, out var network)
@@ -201,7 +201,7 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
                 walls += await LayRingAsync((lower, lowerBiome, lowerGrid), lowerBounds, preload);
         }
 
-        var wildlifeStart = Stopwatch.GetTimestamp(); // LuaM
+        var wildlifeStart = Stopwatch.GetTimestamp(); // SCM
         preload.Phase = PreloadPhase.Wildlife;
 
         if (TerminatingOrDeleted(ground))
@@ -211,26 +211,26 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
         var ev = new WGPlanetPreloadedEvent(ground, work);
         RaiseLocalEvent(ref ev);
         preload.Work = work.Count;
-        // LuaM-start: late work is part of the same preload.
+        // SCM-start: late work is part of the same preload.
         await Task.WhenAll(work);
         preload.WorkDone = work.Count;
-        // LuaM-end
+        // SCM-end
 
         if (TerminatingOrDeleted(ground))
             return;
 
-        var stashStart = Stopwatch.GetTimestamp(); // LuaM
+        var stashStart = Stopwatch.GetTimestamp(); // SCM
         var stashed = await StashAsync(preload, ground);
         if (TerminatingOrDeleted(ground))
             return;
 
-        // LuaM-start: wall time includes waiting for the next tick under the active lobby or round budget.
+        // SCM-start: wall time includes waiting for the next tick under the active lobby or round budget.
         var end = Stopwatch.GetTimestamp();
         static double Seconds(long from, long to) => Stopwatch.GetElapsedTime(from, to).TotalSeconds;
         Log.Info($"Preloaded {preload.Chunks!.Count} chunks of {ToPrettyString(ground)} in {Seconds(preload.Started, end):F1} s, with {walls} boundary walls; {stashed} chunks stashed. " +
                  $"Wall seconds: generation={Seconds(preload.Started, preload.TerrainStart):F2} terrain={Seconds(preload.TerrainStart, boundaryStart):F2} " +
                  $"boundary={Seconds(boundaryStart, wildlifeStart):F2} postload={Seconds(wildlifeStart, stashStart):F2} stash={Seconds(stashStart, end):F2}.");
-        // LuaM-end
+        // SCM-end
     }
 
     /// <summary>
@@ -331,15 +331,15 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
     /// <summary>One world's preload: its chunks nearest first, and how far it has got.</summary>
     private sealed class Preload
     {
-        public readonly EntityUid Network; // LuaM
+        public readonly EntityUid Network; // SCM
         public readonly EntityUid Ground;
         public readonly EntProtoId? Wall;
-        public Task? Holds; // LuaM
+        public Task? Holds; // SCM
         public List<Vector2i>? Chunks;
         public int Next;
         public Task? Finishing;
         public long Started;
-        public long TerrainStart; // LuaM
+        public long TerrainStart; // SCM
         public PreloadPhase Phase;
 
         /// <summary>The latest stage and fraction each hold reported, by who reported it.</summary>
@@ -355,9 +355,9 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
         /// <summary>The furthest progress shown so far, so the bar never steps back.</summary>
         public float Shown;
 
-        public Preload(EntityUid network, EntityUid ground, EntProtoId? wall) // LuaM
+        public Preload(EntityUid network, EntityUid ground, EntProtoId? wall) // SCM
         {
-            Network = network; // LuaM
+            Network = network; // SCM
             Ground = ground;
             Wall = wall;
         }

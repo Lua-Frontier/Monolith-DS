@@ -10,9 +10,9 @@
   - type: Tag
     tags:
       - ProximitySensor
-  - type: PhysicalComposition # LuaM recyclable
+  - type: PhysicalComposition # SCM recyclable
     materialComposition:
-      Steel: 100 # LuaM 200 > 100
-      Glass: 150 # LuaM 300 > 150
+      Steel: 100 # SCM 200 > 100
+      Glass: 150 # SCM 300 > 150
   - type: StaticPrice
     price: 40

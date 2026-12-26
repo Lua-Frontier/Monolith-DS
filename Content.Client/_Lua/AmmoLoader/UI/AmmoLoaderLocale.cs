@@ -32,7 +32,7 @@ public static class AmmoLoaderLocale
         if (TryGetEntityAttribute(prototypeId, WeightAttr, out var value)) return value;
         return Loc.GetString("ammo-loader-item-weight-unknown");
     }
-// Commented by LuaM
+// Commented by SCM
 /*
     // Mono start
     private static string CompactAmmoLabel(string label)//shit code, mb any idea?
@@ -62,13 +62,13 @@ public static class AmmoLoaderLocale
     public static string FormatItemStats(string prototypeId, string displayName)
     {
         var type = GetAmmoType(prototypeId);
-        var caliber = GetAmmoCaliber(prototypeId, displayName); // Mono // LuaM: removed CompactAmmoLabel
+        var caliber = GetAmmoCaliber(prototypeId, displayName); // Mono // SCM: removed CompactAmmoLabel
         var weight = GetAmmoWeight(prototypeId);
         var typeLine = Loc.GetString("ammo-loader-item-stats-type", ("value", type));
         var caliberLine = Loc.GetString("ammo-loader-item-stats-caliber", ("value", caliber));
         var weightLine = Loc.GetString("ammo-loader-item-stats-weight", ("value", weight));
-        return typeLine + '\n' + caliberLine + '\n' + weightLine; // Mono - TODO make this not need locales to work then uncomment it // Uncommented by LuaM
-//        return caliberLine; // Mono // Commented by LuaM
+        return typeLine + '\n' + caliberLine + '\n' + weightLine; // Mono - TODO make this not need locales to work then uncomment it // Uncommented by SCM
+//        return caliberLine; // Mono // Commented by SCM
     }
 
     private static bool TryGetEntityAttribute(string prototypeId, string attribute, out string value)

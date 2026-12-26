@@ -8,59 +8,59 @@
 - type: tile
   id: LatticeCornerNE
   parent: Lattice
-  name: tiles-latticecornerNE # LuaM
+  name: tiles-latticecornerNE # SCM
   sprite: /Textures/_Mono/Tiles/lattice/ne.png
   vertices: ["1, 0", "1, 1", "0, 1"]
 
 - type: tile
   id: LatticeCornerNW
   parent: Lattice
-  name: tiles-latticecornerNW # LuaM
+  name: tiles-latticecornerNW # SCM
   sprite: /Textures/_Mono/Tiles/lattice/nw.png
   vertices: ["0, 0", "1, 1", "0, 1"]
 
 - type: tile
   id: LatticeCornerSE
   parent: Lattice
-  name: tiles-latticecornerSE # LuaM
+  name: tiles-latticecornerSE # SCM
   sprite: /Textures/_Mono/Tiles/lattice/se.png
   vertices: ["0, 0", "1, 0", "1, 1"]
 
 - type: tile
   id: LatticeCornerSW
   parent: Lattice
-  name: tiles-latticecornerSW # LuaM
+  name: tiles-latticecornerSW # SCM
   sprite: /Textures/_Mono/Tiles/lattice/sw.png
   vertices: ["0, 0", "1, 0", "0, 1"]
 
 - type: tile
   id: PlatingCornerNE
   parent: PlatingSpace
-  name: tiles-platingcornerNE # LuaM
+  name: tiles-platingcornerNE # SCM
   sprite: /Textures/_Mono/Tiles/plating/ne.png
   vertices: ["1, 0", "1, 1", "0, 1"]
-  baseTurf: LatticeCornerNE # LuaM
+  baseTurf: LatticeCornerNE # SCM
 
 - type: tile
   id: PlatingCornerNW
   parent: PlatingSpace
-  name: tiles-platingcornerNW # LuaM
+  name: tiles-platingcornerNW # SCM
   sprite: /Textures/_Mono/Tiles/plating/nw.png
   vertices: ["0, 0", "1, 1", "0, 1"]
-  baseTurf: LatticeCornerNW # LuaM
+  baseTurf: LatticeCornerNW # SCM
 
 - type: tile
   id: PlatingCornerSE
   parent: PlatingSpace
-  name: tiles-platingcornerSE # LuaM
+  name: tiles-platingcornerSE # SCM
   sprite: /Textures/_Mono/Tiles/plating/se.png
   vertices: ["0, 0", "1, 0", "1, 1"]
-  baseTurf: LatticeCornerSE # LuaM
+  baseTurf: LatticeCornerSE # SCM
 
 - type: tile
   id: PlatingCornerSW
   parent: PlatingSpace
-  name: tiles-platingcornerSW # LuaM
+  name: tiles-platingcornerSW # SCM
   sprite: /Textures/_Mono/Tiles/plating/sw.png
   vertices: ["0, 0", "1, 0", "0, 1"]
-  baseTurf: LatticeCornerSW # LuaM
+  baseTurf: LatticeCornerSW # SCM

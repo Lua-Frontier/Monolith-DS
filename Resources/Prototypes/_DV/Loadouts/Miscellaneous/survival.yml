@@ -5,4 +5,4 @@
   - !type:SpeciesLoadoutEffect
     species:
     - Feroxi
-    - Shark # LuaM
+    - Shark # SCM

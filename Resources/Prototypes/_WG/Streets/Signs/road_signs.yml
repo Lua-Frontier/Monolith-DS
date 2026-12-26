@@ -2,12 +2,12 @@
 
 - type: entity
   id: RMCOverheadRoadsign
-  parent: [ LuaMOverheadSignBase, LuaMStreetMetalProp ] # LuaM
+  parent: [ SCMOverheadSignBase, SCMStreetMetalProp ] # SCM
   categories: [ WGStreets, WGStreetsSigns ]
   name: road sign
   description: A road sign.
   components:
-  # LuaM-start
+  # SCM-start
   - type: Transform
     anchored: true
   - type: Physics
@@ -20,7 +20,7 @@
           bounds: "-0.45,-0.05,1.45,1.25"
         layer: [ BulletImpassable, LaserImpassable ]
   - type: RequireProjectileTarget
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _WG/Streets/Structures/roadsigns.rsi
     state: roadsign_1
@@ -100,7 +100,7 @@
     state: roadsign_alt_4
 
 - type: entity
-  parent: LuaMOverheadSignBase # LuaM
+  parent: SCMOverheadSignBase # SCM
   id: RMCOverheadBillboardBigger1
   categories: [ WGStreets, WGStreetsSigns ]
   name: billboard
@@ -585,7 +585,7 @@
     state: billboard5_h
 
 - type: entity
-  parent: LuaMOverheadSignBase # LuaM
+  parent: SCMOverheadSignBase # SCM
   id: RMCOverheadBillboardWallmount1
   categories: [ WGStreets, WGStreetsSigns ]
   name: billboard

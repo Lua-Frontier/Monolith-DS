@@ -711,7 +711,7 @@
 - type: reaction
   id: Mead
   reactants:
-    Honey: # LuaM
+    Honey: # SCM
       amount: 1
     Enzyme:
       amount: 1

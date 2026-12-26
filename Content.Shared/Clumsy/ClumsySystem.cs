@@ -12,7 +12,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Shared.Clumsy;
 
@@ -108,7 +108,7 @@ public sealed partial class ClumsySystem : EntitySystem
         // goob station fix some bonks
         if (!_cfg.GetCVar(CCVars.GameTableBonk)
             || args.PuttingOnTable !=ent.Owner
-            || !SeededRandom.Prob(rand, ent.Comp.ClumsyDefaultCheck)) // LuaM
+            || !SeededRandom.Prob(rand, ent.Comp.ClumsyDefaultCheck)) // SCM
             return;
 
         HitHeadClumsy(ent, args.BeingClimbedOn);

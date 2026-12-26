@@ -45,6 +45,6 @@ public sealed class AnalysisConsoleBoundUserInterface(EntityUid owner, Enum uiKe
     }
 
     /// <inheritdoc />
-    // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
+    // SCM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
 }
 

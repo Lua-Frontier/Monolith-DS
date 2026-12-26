@@ -20,7 +20,7 @@ public sealed partial class AccessComponent : Component
     public bool Enabled = true;
 
     [DataField]
-    [Access(typeof(SharedAccessSystem))] // LuaM
+    [Access(typeof(SharedAccessSystem))] // SCM
     [AutoNetworkedField]
     public HashSet<ProtoId<AccessLevelPrototype>> Tags = new();
 

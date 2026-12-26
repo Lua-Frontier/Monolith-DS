@@ -100,9 +100,9 @@ public sealed partial class BeamSystem : SharedBeamSystem
 
         var distanceLength = distanceCorrection.Length();
 
-        var nearby = Robust.Shared.Player.Filter.Pvs(beamStartPos).AddPlayersByPvs(beamStartPos.Offset(distanceCorrection)); // LuaM
+        var nearby = Robust.Shared.Player.Filter.Pvs(beamStartPos).AddPlayersByPvs(beamStartPos.Offset(distanceCorrection)); // SCM
         var beamVisualizerEvent = new BeamVisualizerEvent(GetNetEntity(ent), distanceLength, userAngle, bodyState, shader);
-        RaiseNetworkEvent(beamVisualizerEvent, nearby); // LuaM
+        RaiseNetworkEvent(beamVisualizerEvent, nearby); // SCM
 
         if (controller != null)
             beam.VirtualBeamController = controller;
@@ -125,7 +125,7 @@ public sealed partial class BeamSystem : SharedBeamSystem
             var newEnt = Spawn(prototype, beamSpawnPos);
 
             var ev = new BeamVisualizerEvent(GetNetEntity(newEnt), distanceLength, userAngle, bodyState, shader);
-            RaiseNetworkEvent(ev, nearby); // LuaM
+            RaiseNetworkEvent(ev, nearby); // SCM
         }
 
         var beamFiredEvent = new BeamFiredEvent(ent);

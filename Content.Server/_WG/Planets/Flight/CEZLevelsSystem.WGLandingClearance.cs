@@ -1,10 +1,10 @@
 using System.Numerics;
 using Content.Server.Parallax;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
-using Content.Shared._LuaM.Vehicles.Components; // LuaM
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Content.Shared._WG.LandingGuide;
 using Content.Shared._WG.Planets;
-using Content.Shared.Doors.Components; // LuaM
+using Content.Shared.Doors.Components; // SCM
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -42,7 +42,7 @@ public sealed partial class CEZLevelsSystem
         foreach (var obstacle in _map.GetAnchoredEntities(ground, groundGrid, new Box2Rotated(bounds, Angle.Zero)))
         {
             if (TerminatingOrDeleted(obstacle) || Transform(obstacle).GridUid != ground
-                || HasComp<FTLSmashImmuneComponent>(obstacle) // LuaM
+                || HasComp<FTLSmashImmuneComponent>(obstacle) // SCM
                 || !TryComp<FixturesComponent>(obstacle, out var fixtures) || !WGLandingSurveySystem.IsSolid(fixtures))
                 continue;
 
@@ -109,42 +109,42 @@ public sealed partial class CEZLevelsSystem
         _wgLandingBiome.ReserveTiles(ground, new Box2(min, min + new Vector2(ground.Comp.TileSize)), reserved, mapGrid: ground.Comp);
         if (reportImpact)
             _wgFlight.GroundObstacleImpact(hull, _transform.GetWorldPosition(obstacle));
-        LuaMDropCrushed(hull, obstacle); // LuaM
+        SCMDropCrushed(hull, obstacle); // SCM
         _wgDestructible.BreakEntity(obstacle);
         if (!TerminatingOrDeleted(obstacle))
             QueueDel(obstacle);
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>How far, in half-metre steps, a crushed obstacle's drop is carried out from under a hull.</summary>
-    private const int LuaMDropSearchSteps = 64;
+    private const int SCMDropSearchSteps = 64;
 
     /// <summary>Half the side, in metres, of a crushable thing's box: a tree whose box reaches under the hull goes.</summary>
-    private const float LuaMCrushHalfExtent = 0.35f;
+    private const float SCMCrushHalfExtent = 0.35f;
 
     /// <summary>
     /// Breaks the crushable things, such as trees, a hull is about to set down on, anchored or loose, before it arrives:
     /// a loose tree left under it was picked up by the hull's grid and flown off with it. Their logs land beside it.
     /// </summary>
-    private void LuaMCrushUnder(EntityUid hull, EntityUid destination)
+    private void SCMCrushUnder(EntityUid hull, EntityUid destination)
     {
         if (!TryComp<MapGridComponent>(hull, out var hullGrid) || !TryComp<MapComponent>(destination, out var map))
             return;
 
-        var bounds = _transform.GetWorldMatrix(hull).TransformBox(hullGrid.LocalAABB).Enlarged(LuaMCrushHalfExtent);
+        var bounds = _transform.GetWorldMatrix(hull).TransformBox(hullGrid.LocalAABB).Enlarged(SCMCrushHalfExtent);
         var found = new HashSet<Entity<VehicleCrushableComponent>>();
-        _luamDebrisLookup.GetEntitiesIntersecting(map.MapId, bounds, found,
+        _scmDebrisLookup.GetEntitiesIntersecting(map.MapId, bounds, found,
             LookupFlags.Static | LookupFlags.Dynamic | LookupFlags.Sundries);
 
         foreach (var obstacle in found)
         {
             if (TerminatingOrDeleted(obstacle) || HasComp<FTLSmashImmuneComponent>(obstacle)
-                || HasComp<DoorComponent>(obstacle)) // LuaM: rammable shop doors still follow normal landing clearance.
+                || HasComp<DoorComponent>(obstacle)) // SCM: rammable shop doors still follow normal landing clearance.
                 continue;
 
             var xform = Transform(obstacle);
             var pos = _transform.GetWorldPosition(xform);
-            if (xform.GridUid == hull || !LuaMBoxOverHull(hull, hullGrid, pos))
+            if (xform.GridUid == hull || !SCMBoxOverHull(hull, hullGrid, pos))
                 continue;
 
             if (xform.GridUid is { } ground && TryComp<MapGridComponent>(ground, out var groundGrid))
@@ -153,29 +153,29 @@ public sealed partial class CEZLevelsSystem
                 continue;
             }
 
-            LuaMDropCrushed(hull, obstacle);
+            SCMDropCrushed(hull, obstacle);
             _wgDestructible.BreakEntity(obstacle);
             if (!TerminatingOrDeleted(obstacle))
                 QueueDel(obstacle);
         }
     }
 
-    private bool LuaMBoxOverHull(EntityUid hull, MapGridComponent grid, Vector2 centre)
+    private bool SCMBoxOverHull(EntityUid hull, MapGridComponent grid, Vector2 centre)
     {
-        if (LuaMOverHull(hull, grid, centre))
+        if (SCMOverHull(hull, grid, centre))
             return true;
 
         for (var x = -1; x <= 1; x += 2)
         for (var y = -1; y <= 1; y += 2)
         {
-            if (LuaMOverHull(hull, grid, centre + new Vector2(x, y) * LuaMCrushHalfExtent))
+            if (SCMOverHull(hull, grid, centre + new Vector2(x, y) * SCMCrushHalfExtent))
                 return true;
         }
 
         return false;
     }
 
-    private bool LuaMOverHull(EntityUid hull, MapGridComponent grid, Vector2 world)
+    private bool SCMOverHull(EntityUid hull, MapGridComponent grid, Vector2 world)
     {
         return _map.TryGetTileRef(hull, grid, _map.WorldToTile(hull, grid, world), out var tile) && !tile.Tile.IsEmpty;
     }
@@ -184,7 +184,7 @@ public sealed partial class CEZLevelsSystem
     /// Leaves what a crushed obstacle drops (a tree's logs) on the ground beside the hull, never on a deck: the hull's
     /// own, which may not have arrived over it yet, or another grid's.
     /// </summary>
-    private void LuaMDropCrushed(EntityUid hull, EntityUid obstacle)
+    private void SCMDropCrushed(EntityUid hull, EntityUid obstacle)
     {
         if (!TryComp<VehicleCrushableComponent>(obstacle, out var crushable) || crushable.Drop is not { } drop
             || !TryComp<MapGridComponent>(hull, out var hullGrid))
@@ -195,7 +195,7 @@ public sealed partial class CEZLevelsSystem
         away = away.LengthSquared() > 0.0001f ? Vector2.Normalize(away) * 0.5f : new Vector2(0.5f, 0f);
 
         var steps = 0;
-        while (OnDeck(at) && steps++ < LuaMDropSearchSteps)
+        while (OnDeck(at) && steps++ < SCMDropSearchSteps)
         {
             at = at.Offset(away);
         }
@@ -207,15 +207,15 @@ public sealed partial class CEZLevelsSystem
 
         bool OnDeck(MapCoordinates point)
         {
-            return LuaMOverHull(hull, hullGrid, point.Position) || LuaMOnDeck(point);
+            return SCMOverHull(hull, hullGrid, point.Position) || SCMOnDeck(point);
         }
     }
 
     /// <summary>Whether a point lies on some grid standing over the map's own ground: a hull's deck.</summary>
-    private bool LuaMOnDeck(MapCoordinates at)
+    private bool SCMOnDeck(MapCoordinates at)
     {
         var map = _map.GetMapOrInvalid(at.MapId);
         return _map.TryFindGridAt(map, at.Position, out var grid, out _) && grid != map;
     }
-    // LuaM-end
+    // SCM-end
 }

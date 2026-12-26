@@ -12,15 +12,15 @@
 
 ## Контент, специфичный для Фронтира
 
-Всё, что вы создаёте с нуля (в отличие от изменений в существующем upstream-коде), должно размещаться в подкаталогах с префиксом `_LuaM`.
+Всё, что вы создаёте с нуля (в отличие от изменений в существующем upstream-коде), должно размещаться в подкаталогах с префиксом `_SCM`.
 
 **Примеры:**
-- `Content.Server/_LuaM/Shipyard/Systems/ShipyardSystem.cs`
-- `Resources/Prototypes/_LuaM/Loadouts/role_loadouts.yml`
-- `Resources/Audio/_LuaM/Voice/Goblin/goblin-scream-03.ogg`
-- `Resources/Textures/_LuaM/Tips/clippy.rsi/left.png`
-- `Resources/Locale/en-US/_LuaM/devices/pda.ftl`
-- `Resources/ServerInfo/_LuaM/Guidebook/Medical/Doc.xml`
+- `Content.Server/_SCM/Shipyard/Systems/ShipyardSystem.cs`
+- `Resources/Prototypes/_SCM/Loadouts/role_loadouts.yml`
+- `Resources/Audio/_SCM/Voice/Goblin/goblin-scream-03.ogg`
+- `Resources/Textures/_SCM/Tips/clippy.rsi/left.png`
+- `Resources/Locale/en-US/_SCM/devices/pda.ftl`
+- `Resources/ServerInfo/_SCM/Guidebook/Medical/Doc.xml`
 
 ---
 
@@ -28,7 +28,7 @@
 
 Если вы вносите изменения в C# или YAML-файлы из upstream, **обязательно добавляйте комментарии около или вокруг изменённых строк**. Это поможет упростить разрешение конфликтов при будущих обновлениях.
 
-Если вы изменяете значения, используйте формат комментария `LuaM: Старое > Новое`.
+Если вы изменяете значения, используйте формат комментария `SCM: Старое > Новое`.
 
 **Для YAML:**
 - Если вы добавляете прототип или набор прототипов подряд - используйте блочные комментарии.
@@ -49,13 +49,13 @@
 - type: entity
   id: TorsoHarpy
   name: "harpy torso"
-  parent: [PartHarpy, BaseTorso] # LuaM: added BaseTorso
+  parent: [PartHarpy, BaseTorso] # SCM: added BaseTorso
 ```
 
 **Изменение значения:**
 ```yml
   - type: Gun
-    fireRate: 4 # LuaM: 3 > 4
+    fireRate: 4 # SCM: 3 > 4
 ```
 
 **Добавление нового прототипа:**
@@ -66,8 +66,8 @@
     - HydroponicsToolMiniHoe
     - HydroponicsToolSpade
     - HydroponicsToolClippers
-#   - Bucket # Commented by LuaM
-# LuaM-start:
+#   - Bucket # Commented by SCM
+# SCM-start:
   - type: DroppableBorgModule
     moduleId: Gardening
     items:
@@ -75,12 +75,12 @@
       whitelist:
         tags:
         - Bucket
-# LuaM-end.
+# SCM-end.
 ```
 
 **Добавление using'а в C#:**
 ```cs
-using Content.Client._NF.Emp.Overlays; // LuaM
+using Content.Client._NF.Emp.Overlays; // SCM
 ```
 
 **Обёртка над блоком нового кода:**
@@ -89,12 +89,12 @@ component.Capacity = state.Capacity;
 
 component.UIUpdateNeeded = true;
 
-//LuaM-start:
+//SCM-start:
 if (TryComp<StampComponent>(uid, out var stamp))
 {
     stamp.StampedColor = state.Color;
 }
-//LuaM-end
+//SCM-end
 ```
 
 ---
@@ -106,7 +106,7 @@ if (TryComp<StampComponent>(uid, out var stamp))
 В общих чертах:
 
 - Frontier использует специальные прототипы для POI и кораблей, содержащие информацию о спавне, цене и категориях.
-- Для кораблей используйте `VesselPrototype` в `Resources/Prototypes/_LuaM/Shipyard`, для POI - `PointOfInterestPrototype`.
+- Для кораблей используйте `VesselPrototype` в `Resources/Prototypes/_SCM/Shipyard`, для POI - `PointOfInterestPrototype`.
 
 Если вы вносите изменения в существующую карту, согласуйте это с её мейнтейнером или автором. Избегайте одновременной работы нескольких людей над одной картой - это создаёт конфликты, которые сложно разрешить.
 

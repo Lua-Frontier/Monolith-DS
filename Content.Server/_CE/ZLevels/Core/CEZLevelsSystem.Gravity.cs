@@ -6,7 +6,7 @@
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Explosion.EntitySystems;
 using Content.Server.Gravity;
-using Content.Server._LuaM.Planets; // LuaM
+using Content.Server._SCM.Planets; // SCM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared.Gravity;
@@ -19,16 +19,16 @@ namespace Content.Server._CE.ZLevels.Core;
 
 public sealed partial class CEZLevelsSystem
 {
-    // LuaM-start
-    [Dependency] private EntityLookupSystem _luamDebrisLookup = default!;
-    [Dependency] private Content.Shared.Damage.DamageableSystem _luamDebrisDamage = default!;
+    // SCM-start
+    [Dependency] private EntityLookupSystem _scmDebrisLookup = default!;
+    [Dependency] private Content.Shared.Damage.DamageableSystem _scmDebrisDamage = default!;
 
-    private void LuaMOnFallingDebrisSplit(ref PostGridSplitEvent args)
+    private void SCMOnFallingDebrisSplit(ref PostGridSplitEvent args)
     {
         if (!TryComp<CEZGridFallerComponent>(args.OldGrid, out var source))
             return;
 
-        EnsureComp<LuaMFallingGridFragmentComponent>(args.Grid);
+        EnsureComp<SCMFallingGridFragmentComponent>(args.Grid);
         if (!HasComp<CEZTransitMapComponent>(Transform(args.OldGrid).MapUid)
             || !ZPhysicsQuery.TryComp(args.OldGrid, out var position)
             || !TryComp<CEZGridFallerComponent>(args.Grid, out var fragment))
@@ -41,9 +41,9 @@ public sealed partial class CEZLevelsSystem
         SetZVelocity(args.Grid, -source.Velocity);
     }
 
-    private bool LuaMTryBreakFallingDebris(EntityUid uid, EntityUid destination)
+    private bool SCMTryBreakFallingDebris(EntityUid uid, EntityUid destination)
     {
-        if (!HasComp<LuaMFallingGridFragmentComponent>(uid)
+        if (!HasComp<SCMFallingGridFragmentComponent>(uid)
             || !TryComp<MapGridComponent>(uid, out var grid)
             || !TryComp<MapComponent>(destination, out var map)
             || !HasGroundUnderFootprint((uid, grid), destination))
@@ -77,7 +77,7 @@ public sealed partial class CEZLevelsSystem
         foreach (var tile in _map.GetAllTiles(uid, grid))
         {
             var center = _map.GridTileToWorldPos(uid, grid, tile.GridIndices);
-            foreach (var target in _luamDebrisLookup.GetEntitiesInRange(new Robust.Shared.Map.MapCoordinates(center, map.MapId), 0.55f))
+            foreach (var target in _scmDebrisLookup.GetEntitiesInRange(new Robust.Shared.Map.MapCoordinates(center, map.MapId), 0.55f))
             {
                 if (target == uid || Transform(target).GridUid == uid || HasComp<MapGridComponent>(target)
                     || !TryComp<Content.Shared.Damage.DamageableComponent>(target, out var damageable) || !hit.Add(target))
@@ -86,14 +86,14 @@ public sealed partial class CEZLevelsSystem
                 var damage = new Content.Shared.Damage.DamageSpecifier();
                 var damageType = damageable.Damage.DamageDict.ContainsKey("Structural") ? "Structural" : "Blunt";
                 damage.DamageDict[damageType] = 12;
-                _luamDebrisDamage.TryChangeDamage(target, damage, damageable: damageable, origin: uid, canSever: false);
+                _scmDebrisDamage.TryChangeDamage(target, damage, damageable: damageable, origin: uid, canSever: false);
             }
         }
 
         QueueDel(uid);
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     [Dependency] private ExplosionSystem _explosion = default!;
     [Dependency] private GravitySystem _grav = default!;
@@ -125,13 +125,13 @@ public sealed partial class CEZLevelsSystem
     private void UpdateGridGravity(float frameTime)
     {
         CollectPilotVerticalInputs();
-        using (_ceProfile.Group("CEZ spool")) // LuaM
+        using (_ceProfile.Group("CEZ spool")) // SCM
             UpdateTakeoffSpool();
 
         // Throttle checking for grid gravity so the server doesn't set itself on fire.
         if (_timing.CurTime >= _nextGravityCheckTime)
         {
-            using var scan = _ceProfile.Group("CEZ support"); // LuaM
+            using var scan = _ceProfile.Group("CEZ support"); // SCM
             _nextGravityCheckTime = _timing.CurTime + _gravityCheckTimer;
 
             _gravityQueue.Clear();
@@ -207,7 +207,7 @@ public sealed partial class CEZLevelsSystem
                 continue;
 
             if (transit.PrimaryGrid is not { } primary ||
-                !LuaMIsTransitGrid(primary, transitUid) || // LuaM
+                !SCMIsTransitGrid(primary, transitUid) || // SCM
                 !TryComp<MapGridComponent>(primary, out var primaryGrid))
             {
                 continue;
@@ -221,15 +221,15 @@ public sealed partial class CEZLevelsSystem
             _gravityQueue.Add((primary, primaryGrid));
         }
 
-        // LuaM-start
+        // SCM-start
         using (_ceProfile.Group("CEZ transit"))
         {
             foreach (var grid in _gravityQueue)
                 IntegrateFallingGrid(grid, frameTime);
         }
-        // LuaM-end
+        // SCM-end
 
-        using (_ceProfile.Group("CEZ collisions")) // LuaM
+        using (_ceProfile.Group("CEZ collisions")) // SCM
             CheckTransitCollisions();
     }
 
@@ -247,7 +247,7 @@ public sealed partial class CEZLevelsSystem
                 continue;
 
             if (transit.PrimaryGrid is not { } primary ||
-                !LuaMIsTransitGrid(primary, uid) || // LuaM
+                !SCMIsTransitGrid(primary, uid) || // SCM
                 !ZPhysicsQuery.TryComp(primary, out var zPhys))
             {
                 continue;
@@ -434,7 +434,7 @@ public sealed partial class CEZLevelsSystem
                 else if (progress >= 1f - SettleZone
                          && topUpperMap is { } upper
                          && !ConvoyBlockedByPlane(convoy[^1], upper)
-                         && !LuaMConvoyBlockedByGrids(convoy[^1], upper)) // LuaM: nor up into a hull parked above
+                         && !SCMConvoyBlockedByGrids(convoy[^1], upper)) // SCM: nor up into a hull parked above
                 {
                     if (progress >= 1f - TouchdownProgress && MathF.Abs(faller.Velocity) <= ExitTransitMaxSpeed)
                     {
@@ -475,7 +475,7 @@ public sealed partial class CEZLevelsSystem
             // WOLFGATE END
         }
 
-        // LuaM-start: the same hulls that share altitude must inherit the motion,
+        // SCM-start: the same hulls that share altitude must inherit the motion,
         // even after undocking. Keep detached hulls out of the pooled lift calculation.
         foreach (var layer in convoy)
         {
@@ -490,7 +490,7 @@ public sealed partial class CEZLevelsSystem
                 memberFaller.GravityTime = faller.GravityTime;
             }
         }
-        // LuaM-end
+        // SCM-end
 
         var altitude = lowerZ.Depth + progress - faller.Velocity * frameTime;
         if (!SetTransitAltitude(grid, altitude))
@@ -523,7 +523,7 @@ public sealed partial class CEZLevelsSystem
             // WOLFGATE(Planets) START: planetary landings can clear, land hard, break up or skid instead of only crashing.
             // if (TryComp<MapGridComponent>(landedUid, out var landedGrid) && TryComp<CEZGridFallerComponent>(landedUid, out var landedFaller))
             //     CrashGrid((landedUid, landedGrid, landedFaller));
-            if (EntityManager.IsQueuedForDeletion(landedUid) // LuaM
+            if (EntityManager.IsQueuedForDeletion(landedUid) // SCM
                 || !TryComp<MapGridComponent>(landedUid, out var landedGrid) || !TryComp<CEZGridFallerComponent>(landedUid, out var landedFaller))
                 continue;
 
@@ -795,7 +795,7 @@ public sealed partial class CEZLevelsSystem
         if (!TryComp<MapGridComponent>(mapUid, out var mapGrid))
             return false;
 
-        // LuaM: a city floor has edges, so it holds a hull only under the hull's own tiles, not its bounding box
+        // SCM: a city floor has edges, so it holds a hull only under the hull's own tiles, not its bounding box
         if (HasComp<Content.Shared._WG.PlanetCities.WGPlanetCityGridComponent>(mapUid))
             return _wgLandingSurvey.CityFloorHolds(grid, mapUid);
 

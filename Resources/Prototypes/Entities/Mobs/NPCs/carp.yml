@@ -93,7 +93,7 @@
     interfaces:
       enum.SurgeryUIKey.Key:
         type: SurgeryBui
-  - type: NightVision # LuaM edit start:
+  - type: NightVision # SCM edit start:
     relayOverlay: true
     goggleEffect: true
     viewCircleRadius: 880
@@ -101,7 +101,7 @@
     viewCircleSpacing: 1
     action: ActionToggleNightVision
     phosphorColor: "#986033"
-    lightingColor: "#ffffff52" #LuaM edit end.
+    lightingColor: "#ffffff52" #SCM edit end.
 
 - type: entity
   parent: BaseMobCarp

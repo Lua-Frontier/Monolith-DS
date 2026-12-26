@@ -43,10 +43,10 @@ public sealed partial class PassiveDamageSystem : EntitySystem
             // Set the next time they can take damage
             comp.NextDamage = curTime + TimeSpan.FromSeconds(1f);
 
-            // LuaM-start
+            // SCM-start
             if (damage.TotalDamage <= 0 && IsHealOnly(comp.Damage))
                 continue;
-            // LuaM-end
+            // SCM-end
 
             // Damage them
             foreach (var allowedState in comp.AllowedStates)
@@ -57,7 +57,7 @@ public sealed partial class PassiveDamageSystem : EntitySystem
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private static bool IsHealOnly(DamageSpecifier damage)
     {
         foreach (var value in damage.DamageDict.Values)
@@ -68,5 +68,5 @@ public sealed partial class PassiveDamageSystem : EntitySystem
 
         return true;
     }
-    // LuaM-end
+    // SCM-end
 }

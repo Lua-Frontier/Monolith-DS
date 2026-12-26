@@ -7,16 +7,16 @@
 - type: pointOfInterest
   id: Jupiter_HW
   parent: [BaseMobilePOI, BaseRepairablePOI]
-  name: 'Крейсер AN-474 «Юпитер»' # LuaM: 'PDV Jupiter Class Carrier' > 'Крейсер AN-474 «Юпитер»'
+  name: 'Крейсер AN-474 «Юпитер»' # SCM: 'PDV Jupiter Class Carrier' > 'Крейсер AN-474 «Юпитер»'
   minimumDistance: 12000
   maximumDistance: 15000
   spawnGamePreset: [ MonoRogueTSFHyperwar ]
   spawnGroup: Required
   gridPath: /Maps/_Mono/Supercapitals/jupiter_hw.yml
   addComponents:
-  - type: WallStyle # LuaM: walls of the faction
+  - type: WallStyle # SCM: walls of the faction
     style: PDV
-  - type: ShipyardOrigin # LuaM: a Vanguard ship for the imperial IFF console
+  - type: ShipyardOrigin # SCM: a Vanguard ship for the imperial IFF console
     group: BlackMarket
   - type: IFF
     color: "#d1bf58"
@@ -25,18 +25,18 @@
 
 - type: gameMap
   id: Jupiter_HW
-  mapName: 'Крейсер AN-474 «Юпитер»' # LuaM: 'PDV Jupiter' > 'Крейсер AN-474 «Юпитер»'
+  mapName: 'Крейсер AN-474 «Юпитер»' # SCM: 'PDV Jupiter' > 'Крейсер AN-474 «Юпитер»'
   mapPath: /Maps/_Mono/Supercapitals/jupiter_hw.yml
   minPlayers: 0
   stations:
     Jupiter_HW:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Флагманский крейсер Авангарда Нордфолла: мобильная база с ангарами для мехов и системой обороны. Для боя с другими кораблями огневой мощи у него немного."
       stationProto: RecordsFrontierOutpostCargo
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Крейсер AN-474 «Юпитер»' # LuaM: 'PDV Jupiter Class Carrier' > 'Крейсер AN-474 «Юпитер»'
+          mapNameTemplate: 'Крейсер AN-474 «Юпитер»' # SCM: 'PDV Jupiter Class Carrier' > 'Крейсер AN-474 «Юпитер»'
         - type: ExtraStationInformation
           icon: /Textures/_NF/Interface/Pirate/piratelogo.png
           stationSubtext: 'frontier-lobby-jupiter-subtext'

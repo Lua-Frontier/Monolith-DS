@@ -1,5 +1,5 @@
 ﻿using System.Text.Json;
-using System.Threading; // LuaM
+using System.Threading; // SCM
 using System.Threading.Tasks;
 using Content.Server.Database;
 using Content.Server.GameTicking;
@@ -25,5 +25,5 @@ public interface IAdminLogManager : ISharedAdminLogManager
     IAsyncEnumerable<JsonDocument> CurrentRoundJson(LogFilter? filter = null);
     Task<Round> CurrentRound();
     Task<int> CountLogs(int round);
-    Task<(Dictionary<Guid, string> Players, int Count)?> GetAdminLogRound(int id, CancellationToken cancel); // LuaM
+    Task<(Dictionary<Guid, string> Players, int Count)?> GetAdminLogRound(int id, CancellationToken cancel); // SCM
 }

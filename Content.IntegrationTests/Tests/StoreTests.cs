@@ -77,7 +77,7 @@ public sealed class StoreTests
             var mind = mindSystem.CreateMind(null);
             mindSystem.TransferTo(mind, human, mind: mind);
 
-            FixedPoint2 originalBalance = 200; // LuaM: 20 > 200
+            FixedPoint2 originalBalance = 200; // SCM: 20 > 200
             uplinkSystem.AddUplink(human, originalBalance, null, true);
 
             var storeComponent = entManager.GetComponent<StoreComponent>(pda);
@@ -122,7 +122,7 @@ public sealed class StoreTests
 
 
                     var buyMsg = new StoreBuyListingMessage(discountedListingItem.ID){Actor = human};
-                    server.EntMan.EventBus.RaiseLocalEvent(pda, buyMsg); // LuaM: RaiseComponentEvent > RaiseLocalEvent
+                    server.EntMan.EventBus.RaiseLocalEvent(pda, buyMsg); // SCM: RaiseComponentEvent > RaiseLocalEvent
 
                     var newBalance = storeComponent.Balance[UplinkSystem.TelecrystalCurrencyPrototype];
                     Assert.That(newBalance.Value, Is.EqualTo((originalBalance - plainDiscountedCost).Value), "Expected to have balance reduced by discounted cost");
@@ -135,7 +135,7 @@ public sealed class StoreTests
                     Assert.That(costAfterBuy.Value, Is.EqualTo(prototypeCost.Value), "Expected cost after discount refund to be equal to prototype cost.");
 
                     var refundMsg = new StoreRequestRefundMessage { Actor = human };
-                    server.EntMan.EventBus.RaiseLocalEvent(pda, refundMsg); // LuaM: RaiseComponentEvent > RaiseLocalEvent
+                    server.EntMan.EventBus.RaiseLocalEvent(pda, refundMsg); // SCM: RaiseComponentEvent > RaiseLocalEvent
 
                     // get refreshed item after refund re-generated items
                     discountedListingItem = storeComponent.FullListingsCatalog.First(x => x.ID == itemId);

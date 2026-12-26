@@ -1,4 +1,4 @@
-using Content.Server._LuaM.Body; // LuaM
+using Content.Server._SCM.Body; // SCM
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
 using Content.Shared.EntityEffects;
@@ -32,10 +32,10 @@ public sealed partial class ModifyBloodLevel : EntityEffect
                 amt *= reagentArgs.Scale;
             }
 
-            // LuaM-start
+            // SCM-start
             if (amt > 0 && args.EntityManager.HasComponent<NoExternalBloodRestoreComponent>(args.TargetEntity))
                 return;
-            // LuaM-end
+            // SCM-end
 
             sys.TryModifyBloodLevel(args.TargetEntity, amt, blood);
         }

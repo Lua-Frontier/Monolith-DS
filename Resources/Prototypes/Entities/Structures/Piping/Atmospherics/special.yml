@@ -25,7 +25,7 @@
   - type: Tag
     tags:
       - SpreaderIgnore
-  - type: Construction # LuaM construction recipe
+  - type: Construction # SCM construction recipe
     graph: AtmosDeviceFanTiny 
     node: AtmosDeviceFanTiny
   - type: Destructible # Mono - destructible tiny/directional fans
@@ -76,7 +76,7 @@
   - type: Tag
     tags:
       - SpreaderIgnore
-  - type: Construction # LuaM construction recipe
+  - type: Construction # SCM construction recipe
     graph: AtmosDeviceFanDirectional
     node: AtmosDeviceFanDirectional
   - type: Destructible # Mono - destructible tiny/directional fans

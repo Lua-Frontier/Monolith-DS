@@ -114,7 +114,7 @@ public sealed partial class RottingSystem : SharedRottingSystem
                 var stage = RotStage(uid, rotting, perishable);
                 if (stage >= rotInto.Stage)
                 {
-                    if (rotInto.Entity is { } rotEntity) // LuaM: can rot into nothing
+                    if (rotInto.Entity is { } rotEntity) // SCM: can rot into nothing
                         Spawn(rotEntity, xform.Coordinates);
                     QueueDel(uid);
                     continue;

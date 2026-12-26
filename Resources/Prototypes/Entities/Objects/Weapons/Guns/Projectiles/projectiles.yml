@@ -7,7 +7,7 @@
   - type: Sprite
     drawdepth: BelowMobs
     layers:
-    # LuaM: muzzle flash and powder smoke from Hullrot, was _Impstation/Objects/Weapons/Guns/Projectiles/muzzleflashes.rsi kinetic
+    # SCM: muzzle flash and powder smoke from Hullrot, was _Impstation/Objects/Weapons/Guns/Projectiles/muzzleflashes.rsi kinetic
     # The offset is per layer, a sprite offset would also move the flashes of the guns inheriting from this one.
     - shader: unshaded
       map: ["enum.EffectLayers.Unshaded"]
@@ -735,7 +735,7 @@
     layers:
       - state: frag
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 40
@@ -758,7 +758,7 @@
     layers:
       - state: frag
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 2
@@ -801,7 +801,7 @@
     layers:
       - state: grenade
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 150 # a ~2 tile radius
@@ -818,7 +818,7 @@
     sprite: Objects/Weapons/Guns/Projectiles/projectiles2.rsi
     layers:
       - state: grenade
-  - type: ConcussiveFlash # LuaM
+  - type: ConcussiveFlash # SCM
   - type: FlashOnTrigger
     range: 7
   - type: SpawnOnTrigger
@@ -839,7 +839,7 @@
     layers:
       - state: grenade
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 175 # about a ~6 tile radius
@@ -954,7 +954,7 @@
     layers:
       - state: ball
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: DemolitionCharge
     maxIntensity: 9
@@ -1249,7 +1249,7 @@
       types:
         Blunt: 3
     soundHit:
-      path: /Audio/Effects/snap.ogg # LuaM
+      path: /Audio/Effects/snap.ogg # SCM
   - type: StaminaDamageOnCollide
     damage: 22 # 5 hits to stun sounds reasonable
 

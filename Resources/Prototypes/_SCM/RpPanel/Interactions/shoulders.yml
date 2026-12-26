@@ -1,0 +1,54 @@
+- type: rpInteraction
+  id: PatShoulder
+  category: Shoulders
+  kind: Soft
+  sound:
+    collection: RpPat
+  messages: RpPatShoulderMessages
+  icon: _SCM/Interface/RpPanel/pat_shoulder.png
+
+- type: rpInteraction
+  id: ShoulderMassage
+  category: Shoulders
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpShoulderMassageMessages
+  selfMessages: RpShoulderMassageSelfMessages
+  icon: _SCM/Interface/RpPanel/shoulder_massage.png
+
+- type: rpInteraction
+  id: HugShoulders
+  category: Shoulders
+  kind: Soft
+  sound:
+    collection: RpPat
+  messages: RpHugShouldersMessages
+  icon: _SCM/Interface/RpPanel/pat_shoulders.png
+
+- type: rpInteraction
+  id: LeanOnShoulder
+  category: Shoulders
+  kind: Soft
+  sound:
+    collection: RpPat
+  messages: RpLeanOnShoulderMessages
+  icon: _SCM/Interface/RpPanel/pat_shoulder.png
+
+- type: rpInteraction
+  id: BrushShoulder
+  category: Shoulders
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpBrushShoulderMessages
+  icon: _SCM/Interface/RpPanel/pat_shoulders.png
+
+- type: rpInteraction
+  id: Shrug
+  category: Shoulders
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpShrugSelfMessages
+  icon: _SCM/Interface/RpPanel/pat_shoulders.png

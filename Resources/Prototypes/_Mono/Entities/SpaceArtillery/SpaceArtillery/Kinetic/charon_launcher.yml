@@ -5,11 +5,11 @@
   suffix: Capital, T4
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 30000
   - type: Sprite
@@ -23,7 +23,7 @@
     range: 500
   - type: GunSignalControl
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashCharon # LuaM
+    muzzleFlash: SCMMuzzleFlashCharon # SCM
     fireRate: 0.05
     recoil: 2500 # 100x
     minAngle: 0
@@ -44,7 +44,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.5,-0.5,0.5,0.5 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.5,-0.5,0.5,0.5 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask

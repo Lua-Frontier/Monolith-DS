@@ -12,10 +12,10 @@ public sealed partial class GermanAccentSystem : EntitySystem
 
     private static readonly Regex RegexTh = new(@"(?<=\s|^)th", RegexOptions.IgnoreCase);
     private static readonly Regex RegexThe = new(@"(?<=\s|^)the(?=\s|$)", RegexOptions.IgnoreCase);
-// LuaM-start:
+// SCM-start:
     private static readonly Regex RegexRussianTh = new(@"(?<=\s|^)т", RegexOptions.IgnoreCase);
     private static readonly Regex RegexRussianVowel = new(@"[аоуыэ]", RegexOptions.IgnoreCase);
-// LuaM-end.
+// SCM-end.
 
     public override void Initialize()
     {
@@ -52,12 +52,12 @@ public sealed partial class GermanAccentSystem : EntitySystem
             msgBuilder[match.Index] = (char) (msgBuilder[match.Index] + 6);
         }
         // Random Umlaut Time! (The joke outweighs the emotional damage this inflicts on actual Germans)
-        // LuaM-start:
+        // SCM-start:
         foreach (Match match in RegexRussianTh.Matches(msg))
         {
             msgBuilder[match.Index] = msgBuilder[match.Index] == 'Т' ? 'Ц' : 'ц';
         }
-        // LuaM-end.
+        // SCM-end.
 
         var umlautCooldown = 0;
         for (var i = 0; i < msgBuilder.Length; i++)
@@ -74,7 +74,7 @@ public sealed partial class GermanAccentSystem : EntitySystem
                         'o' => 'ö',
                         'U' => 'Ü',
                         'u' => 'ü',
-// LuaM-start:
+// SCM-start:
                         'А' => 'Я',
                         'а' => 'я',
                         'О' => 'Ё',
@@ -83,7 +83,7 @@ public sealed partial class GermanAccentSystem : EntitySystem
                         'ы' => 'и',
                         'Э' => 'Е',
                         'э' => 'е',
-// LuaM-end.
+// SCM-end.
                         _ => msgBuilder[i]
                     };
                     umlautCooldown = 4;

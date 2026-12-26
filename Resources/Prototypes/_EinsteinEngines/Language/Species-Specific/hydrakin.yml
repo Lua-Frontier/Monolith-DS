@@ -4,8 +4,8 @@
   isVisibleLanguage: true
   speech:
     color: "#6e6cfedd"
-    # fontId: MinecraftEnchantment # LuaM
-  # LuaM-start
+    # fontId: MinecraftEnchantment # SCM
+  # SCM-start
   obfuscation:
     !type:SyllableObfuscation
     minSyllables: 1
@@ -39,4 +39,4 @@
     - "'a"
     - "'i"
     - "kh'"
-  # LuaM-end
+  # SCM-end

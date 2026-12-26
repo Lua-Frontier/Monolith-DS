@@ -28,8 +28,8 @@ public sealed partial class EmpBlastComponent : Component
     [DataField, AutoNetworkedField]
     public float VisualRange = 5f;
 
-    // LuaM-start
+    // SCM-start
     [DataField, AutoNetworkedField]
     public Color PulseColor = Color.FromHex("#4CAFFF");
-    // LuaM-end
+    // SCM-end
 }

@@ -1,5 +1,5 @@
 /*
-// Commented by LuaM
+// Commented by SCM
 using System.Text;
 using Content.Server.Speech.Components;
 

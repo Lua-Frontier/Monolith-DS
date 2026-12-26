@@ -7,11 +7,11 @@
 # Discord: _starch_
 
 # Notes:
-# Commented by LuaM: replaced by the PvE Zvezda in _LuaM/PointsOfInterest/Zvezda.yml
+# Commented by SCM: replaced by the PvE Zvezda in _SCM/PointsOfInterest/Zvezda.yml
 #- type: pointOfInterest
 #  id: Zvezda
 #  parent: [BasePOI, BaseRepairablePOI]
-#  name: 'Орбитальный Комплекс «Звезда»' # LuaM: 'Zvezda Orbital Habitation' > 'Орбитальный Комплекс «Звезда»'
+#  name: 'Орбитальный Комплекс «Звезда»' # SCM: 'Zvezda Orbital Habitation' > 'Орбитальный Комплекс «Звезда»'
 #  minimumDistance: 4000
 #  maximumDistance: 10000
 #  spawnGroup: Required

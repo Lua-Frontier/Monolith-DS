@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseItem # Mono # LuaM: removed BaseFactionGearPDVT1
+  parent: BaseItem # Mono # SCM: removed BaseFactionGearPDVT1
   id: AccessBreakerUnlimited 
   suffix: Unlimited
   name: authentication disruptor

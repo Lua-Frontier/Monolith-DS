@@ -7,7 +7,7 @@ using Robust.Shared.Serialization;
 namespace Content.Shared.Hands.Components;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentPause]
-[Access(typeof(SharedHandsSystem), typeof(Content.Shared._LuaM.Throwing.PredictedThrowSystem))] // LuaM
+[Access(typeof(SharedHandsSystem), typeof(Content.Shared._SCM.Throwing.PredictedThrowSystem))] // SCM
 public sealed partial class HandsComponent : Component
 {
     /// <summary>
@@ -138,11 +138,11 @@ public sealed class HandsComponentState : ComponentState
     public readonly List<Hand> Hands;
     public readonly List<string> HandNames;
     public readonly string? ActiveHand;
-    public readonly TimeSpan NextThrowTime; // LuaM
+    public readonly TimeSpan NextThrowTime; // SCM
 
     public HandsComponentState(HandsComponent handComp)
     {
-        NextThrowTime = handComp.NextThrowTime; // LuaM
+        NextThrowTime = handComp.NextThrowTime; // SCM
         // cloning lists because of test networking.
         Hands = new(handComp.Hands.Values);
         HandNames = new(handComp.SortedHands);

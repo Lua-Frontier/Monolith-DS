@@ -11,7 +11,7 @@
 - type: pointOfInterest
   id: Grifty
   parent: [BasePOI, BaseRepairablePOI]
-  name: "Заправка Грифти" # LuaM: "Grifty's Gas n Grub" > "Заправка Грифти"
+  name: "Заправка Грифти" # SCM: "Grifty's Gas n Grub" > "Заправка Грифти"
   minimumDistance: 6250
   maximumDistance: 8600
   spawnGroup: Scrapyard
@@ -29,7 +29,7 @@
   minPlayers: 0
   stations:
     Grifty:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Заправка с закусочной для уставших пилотов. Топливо, еда и минимум вопросов."
       stationProto: DeadDropRecordsFrontierOutpost

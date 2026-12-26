@@ -10,7 +10,7 @@
 - type: pointOfInterest
   id: Zenith
   parent: BaseMobilePOI
-  name: 'АСЗ СК-395 «Зенит»' # LuaM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Зенит»'
+  name: 'АСЗ СК-395 «Зенит»' # SCM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Зенит»'
   minimumDistance: 20000
   maximumDistance: 25000
   spawnGroup: Optional
@@ -22,18 +22,18 @@
 
 - type: gameMap
   id: Zenith
-  mapName: 'АСЗ СК-395 «Зенит»' # LuaM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Зенит»'
+  mapName: 'АСЗ СК-395 «Зенит»' # SCM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Зенит»'
   mapPath: /Maps/_Mono/POI/Dungeons/zenith_poi.yml
   minPlayers: 0
   stations:
     Zenith:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Корабль автономных боевых машин сектора. Его системы всё ещё активны и не рады гостям."
       stationProto: StandardFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'АСЗ СК-395 «Зенит»' # LuaM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Зенит»'
+          mapNameTemplate: 'АСЗ СК-395 «Зенит»' # SCM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Зенит»'
         - type: StationJobs
           availableJobs: {}
         - type: StationDeadDropHintExempt

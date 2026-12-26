@@ -161,11 +161,11 @@ namespace Content.Server.NPC.Systems
                 if (_playerDistanceCheckTimer >= PlayerDistanceCheckInterval)
                 {
                     _playerDistanceCheckTimer = 0f;
-                    StartSleepPass(); // LuaM
+                    StartSleepPass(); // SCM
                 }
             }
 
-            StepSleepPass(); // LuaM
+            StepSleepPass(); // SCM
             // Add your system here.
             _htn.UpdateNPC(ref _count, _maxUpdates, frameTime);
 

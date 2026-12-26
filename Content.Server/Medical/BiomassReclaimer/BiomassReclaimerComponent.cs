@@ -84,7 +84,7 @@ namespace Content.Server.Medical.BiomassReclaimer
         [DataField, ViewVariables(VVAccess.ReadWrite)]
         public float ProduceYieldMultiplier = 0.25f;
 
-        // LuaM-start: organs
+        // SCM-start: organs
         /// <summary>
         /// Least biomass a single organ gives.
         /// </summary>
@@ -96,7 +96,7 @@ namespace Content.Server.Medical.BiomassReclaimer
         /// </summary>
         [DataField, ViewVariables(VVAccess.ReadWrite)]
         public int OrganYieldMax = 3;
-        // LuaM-end
+        // SCM-end
 
         /// <summary>
         /// The time it takes to process a mob, per mass.

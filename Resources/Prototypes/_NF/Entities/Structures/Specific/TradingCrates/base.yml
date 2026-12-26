@@ -4,11 +4,11 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - CargoHauling
-  # LuaM-end
+  # SCM-end
   - type: Transform
     noRot: true
   - type: TradeCrate
@@ -110,11 +110,11 @@
   description: Contains a small batch of supplies for the Phaethon Dynasty Vanguard, which will be shipped to them upon sale at a cargo depot. The courier will be paid handsomely. A tamper-lock will acidify the crate's contents upon its destruction.
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
-    - LuaMContraband
-  # LuaM-end
+    - SCMContraband
+  # SCM-end
   - type: Fixtures
     fixtures:
       fix1:
@@ -141,7 +141,7 @@
   - type: ItemTax # Mono
     taxAccounts:
       BlackMarket: 0.3
-      nfsd: -0.6 # LuaM: -0.075 > -0.6
+      nfsd: -0.6 # SCM: -0.075 > -0.6
   - type: RadarBlip
     radarColor: "#cc4e0e"
     scale: 1.5
@@ -153,6 +153,6 @@
       Doubloon: 10
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-fine-tsf-reward-pdv # LuaM
+    - description: extend-desc-fine-tsf-reward-pdv # SCM
       color: "#4f94ad"
       requireDetailRange: true

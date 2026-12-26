@@ -37,7 +37,7 @@ public sealed partial class ServerUpdateManager : IPostInjectInit
 
     private TimeSpan _uptimeRestart;
 
-    private bool _restartOnRoundEnd; // LuaM
+    private bool _restartOnRoundEnd; // SCM
 
     public void Initialize()
     {
@@ -49,7 +49,7 @@ public sealed partial class ServerUpdateManager : IPostInjectInit
             minutes => _uptimeRestart = TimeSpan.FromMinutes(minutes),
             true);
 
-        _cfg.OnValueChanged(CCVars.ServerRestartOnRoundEnd, value => _restartOnRoundEnd = value, true); // LuaM
+        _cfg.OnValueChanged(CCVars.ServerRestartOnRoundEnd, value => _restartOnRoundEnd = value, true); // SCM
     }
 
     public void Update()
@@ -75,7 +75,7 @@ public sealed partial class ServerUpdateManager : IPostInjectInit
     /// </summary>
     /// <returns>True if the server is going to restart.</returns>
     /// <param name="roundWasPlayed">False on server startup, which also goes through RestartRound to reach the lobby.</param>
-    public bool RoundEnded(bool roundWasPlayed = true) // LuaM
+    public bool RoundEnded(bool roundWasPlayed = true) // SCM
     {
         if (_updateOnRoundEnd || ShouldShutdownDueToUptime())
         {
@@ -83,14 +83,14 @@ public sealed partial class ServerUpdateManager : IPostInjectInit
             return true;
         }
 
-        // LuaM-start: restart the whole server process every round, the watchdog starts it again
+        // SCM-start: restart the whole server process every round, the watchdog starts it again
         if (_restartOnRoundEnd && roundWasPlayed)
         {
             _sawmill.Info("Shutting down at round end, server.restart_on_round_end is enabled");
             _server.Shutdown(Loc.GetString("server-updates-shutdown-round-end"));
             return true;
         }
-        // LuaM-end
+        // SCM-end
 
         return false;
     }

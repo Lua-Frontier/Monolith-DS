@@ -1,6 +1,6 @@
 - type: reagent
   id: FineRockDust
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-rock-dust
   group: Narcotics
   desc: reagent-desc-rock-dust
@@ -56,7 +56,7 @@
 
 - type: reagent
   id: ShroomMix
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-shroom-mix
   group: Narcotics
   desc: reagent-desc-shroom-mix

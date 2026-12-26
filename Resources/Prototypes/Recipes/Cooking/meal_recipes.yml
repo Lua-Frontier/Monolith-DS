@@ -429,7 +429,7 @@
   name: banana bread recipe
   result: FoodBreadBanana
   time: 15
-  group: Cake # LuaM: use the existing cooking reference group
+  group: Cake # SCM: use the existing cooking reference group
   solids:
     FoodDough: 1
     FoodBanana: 1
@@ -2108,8 +2108,8 @@
   result: FoodMealQueso
   time: 15
   group: Soup
-  reagents: # LuaM
-    Blackpepper: 5 # LuaM
+  reagents: # SCM
+    Blackpepper: 5 # SCM
   solids:
     FoodChiliPepper: 1
     FoodCheeseSlice: 2

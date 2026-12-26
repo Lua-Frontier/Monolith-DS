@@ -7,7 +7,7 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Shared.Weapons.Ranged.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true, fieldDeltas: true), Access(typeof(SharedGunSystem))] // LuaM: raiseAfterAutoHandleState
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true, fieldDeltas: true), Access(typeof(SharedGunSystem))] // SCM: raiseAfterAutoHandleState
 public sealed partial class BallisticAmmoProviderComponent : Component
 {
     [DataField]

@@ -13,7 +13,7 @@
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   startingGear: SeniorOfficerGear
   icon: JobIconSergeant
   supervisors: job-supervisors-sheriff
@@ -25,13 +25,13 @@
   - Armory
   - Sergeant
   - Bailiff
-  # - Medical # LuaM: the Colossus medbay
+  # - Medical # SCM: the Colossus medbay
   - Chemistry
   - TsfmcEngineering
   accessGroups:
   - GeneralNfsdAccess
   guides:
-  - ColossusTSFRoles # LuaM: complete organization help
+  - ColossusTSFRoles # SCM: complete organization help
   special:
   - !type:AddComponentSpecial
     components:

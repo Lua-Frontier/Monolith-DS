@@ -1,0 +1,21 @@
+# SCM - This file is licensed under AGPLv3
+# Copyright (c) 2026 SCM Contributors
+# See AGPLv3.txt for details.
+
+- type: starType
+  id: StarPulsar
+  name: Вела
+  shader: VelaPulsar
+  solarMass: 0.62
+  visualScale: 1.4
+  color: '#E889D5'
+  rotation: 0.4886922 # 28 degrees
+
+- type: shader
+  id: VelaPulsar
+  kind: source
+  path: "/Textures/_SCM/Shaders/vela.swsl"
+  params:
+    parallaxFactor: 0.05
+    solarRadiusFactor: 49.0
+    diskTilt: 0.5585054 # 32 degrees from edge-on

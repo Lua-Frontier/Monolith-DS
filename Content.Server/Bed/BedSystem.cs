@@ -47,34 +47,34 @@ namespace Content.Server.Bed
         {
             EnsureComp<HealOnBuckleHealingComponent>(bed);
             bed.Comp.NextHealTime = _timing.CurTime + TimeSpan.FromSeconds(bed.Comp.HealTime);
-            // LuaM start
+            // SCM start
             EntityUid? sleepAction = null;
             _actionsSystem.AddAction(args.Buckle, ref sleepAction, SleepingSystem.SleepActionId, bed);
             if (sleepAction is { } action)
                 bed.Comp.SleepActions[args.Buckle.Owner] = action;
-            // LuaM end
+            // SCM end
         }
 
         private void OnUnstrapped(Entity<HealOnBuckleComponent> bed, ref UnstrappedEvent args)
         {
-            bed.Comp.SleepActions.Remove(args.Buckle.Owner, out var sleepAction); // LuaM
-            if (!Terminating(args.Buckle.Owner)) // LuaM
+            bed.Comp.SleepActions.Remove(args.Buckle.Owner, out var sleepAction); // SCM
+            if (!Terminating(args.Buckle.Owner)) // SCM
             {
-                if (sleepAction != default) // LuaM
-                    _actionsSystem.RemoveAction(args.Buckle, sleepAction); // LuaM
+                if (sleepAction != default) // SCM
+                    _actionsSystem.RemoveAction(args.Buckle, sleepAction); // SCM
                 _sleepingSystem.TryWaking(args.Buckle.Owner);
             }
 
-            if (sleepAction != default && !TerminatingOrDeleted(sleepAction)) // LuaM
-                QueueDel(sleepAction); // LuaM
+            if (sleepAction != default && !TerminatingOrDeleted(sleepAction)) // SCM
+                QueueDel(sleepAction); // SCM
 
-            // LuaM start
+            // SCM start
             foreach (var other in args.Strap.Comp.BuckledEntities)
             {
                 if (other != args.Buckle.Owner)
                     return;
             }
-            // LuaM end
+            // SCM end
 
             RemComp<HealOnBuckleHealingComponent>(bed);
         }

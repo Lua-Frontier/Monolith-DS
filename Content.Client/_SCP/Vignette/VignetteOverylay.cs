@@ -13,7 +13,7 @@ public sealed partial class VignetteOverlay : Overlay
 
     private readonly ShaderInstance _shader;
 
-    public float Strength = 1f; // LuaM
+    public float Strength = 1f; // SCM
 
     public VignetteOverlay()
     {
@@ -24,7 +24,7 @@ public sealed partial class VignetteOverlay : Overlay
 
     public override OverlaySpace Space => OverlaySpace.WorldSpace;
 
-    // LuaM-start: the shader only blends a dark edge over the frame and never reads the screen,
+    // SCM-start: the shader only blends a dark edge over the frame and never reads the screen,
     // the full screen copy every frame (and once more for every z-level eye) was wasted.
     public override bool RequestScreenTexture => false;
 
@@ -34,11 +34,11 @@ public sealed partial class VignetteOverlay : Overlay
         // This took me too long to find for how simple it was.
         return Strength > 0f && args.Viewport.Eye is not ScalingViewport.ZEye;
     }
-    // LuaM-end
+    // SCM-end
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        _shader.SetParameter("vignette_color", Color.Black.WithAlpha(Strength)); // LuaM: WithAlpha(0.9f), шейдер раньше игнорировал альфу
+        _shader.SetParameter("vignette_color", Color.Black.WithAlpha(Strength)); // SCM: WithAlpha(0.9f), шейдер раньше игнорировал альфу
 
         args.WorldHandle.UseShader(_shader);
         args.WorldHandle.DrawRect(args.WorldBounds, Color.White);

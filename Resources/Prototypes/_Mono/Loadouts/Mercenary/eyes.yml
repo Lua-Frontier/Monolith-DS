@@ -1,35 +1,35 @@
 - type: loadout
   id: MercenaryClothingEyesBallisticGogglesRed
-  price: 400 # LuaM: 0 > 400
+  price: 400 # SCM: 0 > 400
   equipment:
     eyes: ClothingEyesBallisticGogglesRed
 
 - type: loadout
   id: MercenaryClothingEyesBallisticGogglesGreen
-  price: 400 # LuaM: 0 > 400
+  price: 400 # SCM: 0 > 400
   equipment:
     eyes: ClothingEyesBallisticGogglesGreen
 
 - type: loadout
   id: MercenaryClothingEyesBallisticGogglesOrange
-  price: 400 # LuaM: 0 > 400
+  price: 400 # SCM: 0 > 400
   equipment:
     eyes: ClothingEyesBallisticGogglesOrange
 
 - type: loadout
   id: MercenaryClothingEyesBallisticGlassesRed
-  price: 400 # LuaM: 0 > 400
+  price: 400 # SCM: 0 > 400
   equipment:
     eyes: ClothingEyesBallisticGlassesRed
 
 - type: loadout
   id: MercenaryClothingEyesBallisticGlassesGreen
-  price: 400 # LuaM: 0 > 400
+  price: 400 # SCM: 0 > 400
   equipment:
     eyes: ClothingEyesBallisticGlassesGreen
 
 - type: loadout
   id: MercenaryClothingEyesBallisticGlassesOrange
-  price: 400 # LuaM: 0 > 400
+  price: 400 # SCM: 0 > 400
   equipment:
     eyes: ClothingEyesBallisticGlassesOrange

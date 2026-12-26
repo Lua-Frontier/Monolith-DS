@@ -63,11 +63,11 @@ public sealed class WGPlanetApproachOverlay : Overlay
         var length = (approach.End - approach.Start).TotalSeconds;
         var t = length <= 0 ? 1f : (float) Math.Clamp((_timing.CurTime - approach.Start).TotalSeconds / length, 0, 1);
 
-        // LuaM-start: match the sector projection at the observer's seat, including an off-centre camera.
+        // SCM-start: match the sector projection at the observer's seat, including an off-centre camera.
         var eye = args.Viewport.Eye?.Position.Position ?? bounds.Center;
         var (radius, offset) = ApproachFrame(_planet, approach.SectorEye(eye), eye - bounds.Center,
             bounds.Size, approach.Arriving ? t : 1f - t);
-        // LuaM-end
+        // SCM-end
 
         handle.DrawRect(bounds, Sky);
 
@@ -82,7 +82,7 @@ public sealed class WGPlanetApproachOverlay : Overlay
         handle.UseShader(null);
     }
 
-    // LuaM-start
+    // SCM-start
     public static (float Radius, Vector2 Offset) ApproachFrame(Planet planet, Vector2 sectorEye,
         Vector2 cameraOffset, Vector2 viewport, float progress)
     {
@@ -92,7 +92,7 @@ public sealed class WGPlanetApproachOverlay : Overlay
         var offset = (planet.Position - sectorEye) * PlanetOverlay.WorldParallax + cameraOffset;
         return (radius, offset * (1f - progress) * (1f - progress));
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>The approach riding the hull the local player stands on.</summary>
     private bool TryGetApproach(out WGPlanetApproachComponent approach)
@@ -121,7 +121,7 @@ public sealed class WGPlanetApproachOverlay : Overlay
         _shader = null;
         _planet = null;
 
-        if (_starSystems.BuildPlanetarySystem(approach.System, _starSystems.StarOverride(approach.System)) is not { } system) // LuaM: round's star
+        if (_starSystems.BuildPlanetarySystem(approach.System, _starSystems.StarOverride(approach.System)) is not { } system) // SCM: round's star
             return false;
 
         var best = float.MaxValue;
@@ -140,7 +140,7 @@ public sealed class WGPlanetApproachOverlay : Overlay
         if (_planet == null)
             return false;
 
-        _shader = _planets.SetupWorldShader(_planet, system.Star); // LuaM
+        _shader = _planets.SetupWorldShader(_planet, system.Star); // SCM
         return _shader != null;
     }
 }

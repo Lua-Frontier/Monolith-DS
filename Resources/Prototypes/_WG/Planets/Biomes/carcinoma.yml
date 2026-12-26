@@ -7,7 +7,7 @@
   id: WGFloorFleshScab
   parent: NovaFloorMeatFresh
   sprite: /Textures/_WG/Planets/BoneField/scab_shore.png
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   variants: 4
   placementVariants: [1, 1, 1, 1]
   weather: true
@@ -18,7 +18,7 @@
   id: WGFloorFleshBoneMeaty
   parent: NovaFloorBoneMeaty
   sprite: /Textures/_WG/Planets/BoneField/calcified_flesh.png
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   variants: 4
   placementVariants: [1, 1, 1, 1]
   weather: true
@@ -27,7 +27,7 @@
   id: WGFloorFleshBoneSpine
   parent: NovaFloorBoneSpine
   sprite: /Textures/_WG/Planets/BoneField/bleached_bone.png
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   variants: 4
   placementVariants: [1, 1, 1, 1]
   weather: true
@@ -36,7 +36,7 @@
   id: WGFloorFleshBoneStraight
   parent: NovaFloorBoneStraight
   sprite: /Textures/_WG/Planets/BoneField/cartilage.png
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   variants: 4
   placementVariants: [1, 1, 1, 1]
   weather: true
@@ -46,7 +46,7 @@
   id: WGFloorFleshCrust
   parent: ChompFloorOutdoorsRocksCetus
   sprite: /Textures/_WG/Planets/BoneField/dried_crust.png
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   variants: 4
   placementVariants: [1, 1, 1, 1]
   weather: true
@@ -54,7 +54,7 @@
 # Dark wet ground of the meat marsh.
 - type: tile
   id: WGFloorFleshMarshMud
-  vehicleSpeedFactor: 0.9 # LuaM
+  vehicleSpeedFactor: 0.9 # SCM
   parent: FloorPlanetDirtCrocus
   sprite: /Textures/_WG/Planets/BoneField/marsh_mud.png
   weather: true
@@ -63,7 +63,7 @@
   id: WGFloorFleshMarshDirt
   parent: PolarisFloorOutdoorsDirt
   sprite: /Textures/_WG/Planets/BoneField/marsh_scab.png
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   variants: 4
   placementVariants: [1, 1, 1, 1]
   weather: true
@@ -121,9 +121,9 @@
   - !type:BiomeTileLayer
     tile: WGFloorFleshCrust
     threshold: -1
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorFleshCrust]
-    decals: [LuaMFloraGoonShrubDead, LuaMFloraGoonShrubDead2, LuaMFloraGoonShrubDead3, LuaMFloraGoonShrubDead4]
+    decals: [SCMFloraGoonShrubDead, SCMFloraGoonShrubDead2, SCMFloraGoonShrubDead3, SCMFloraGoonShrubDead4]
     threshold: 0.84
     noise: { seed: 91, noiseType: OpenSimplex2, frequency: 1.5 }
   - !type:BiomeEntityLayer

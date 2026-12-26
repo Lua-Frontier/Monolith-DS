@@ -1,7 +1,7 @@
 using Content.Shared.Actions;
 using Content.Shared.Mobs.Components;
-using Robust.Shared.Network; // LuaM
-using Robust.Shared.Player; // LuaM
+using Robust.Shared.Network; // SCM
+using Robust.Shared.Player; // SCM
 
 namespace Content.Shared.Mobs.Systems;
 
@@ -11,27 +11,27 @@ namespace Content.Shared.Mobs.Systems;
 public sealed partial class MobStateActionsSystem : EntitySystem
 {
     [Dependency] private SharedActionsSystem _actions = default!;
-    [Dependency] private INetManager _net = default!; // LuaM
+    [Dependency] private INetManager _net = default!; // SCM
 
-    // LuaM-start
+    // SCM-start
     [Dependency] private ActionContainerSystem _containers = default!;
     private readonly Queue<EntityUid> _prepareCrit = new();
     private const int OwnersPerTick = 2;
-    // LuaM-end
+    // SCM-end
 
     /// <inheritdoc/>
     public override void Initialize()
     {
-        // LuaM-start
+        // SCM-start
         if (_net.IsServer)
             SubscribeLocalEvent<MobStateActionsComponent, PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<MobStateActionsComponent, ComponentShutdown>(OnShutdown);
-        // LuaM-end
+        // SCM-end
         SubscribeLocalEvent<MobStateActionsComponent, MobStateChangedEvent>(OnMobStateChanged);
         SubscribeLocalEvent<MobStateComponent, ComponentInit>(OnMobStateComponentInit);
     }
 
-    // LuaM-start
+    // SCM-start
     private static bool IsStandardCritAction(string id) =>
         id is "ActionCritSuccumb" or "ActionCritFakeDeath" or "ActionCritLastWords";
 
@@ -66,11 +66,11 @@ public sealed partial class MobStateActionsSystem : EntitySystem
             }
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnMobStateChanged(EntityUid uid, MobStateActionsComponent component, MobStateChangedEvent args)
     {
-        ComposeActions(uid, component, args.NewMobState, args.OldMobState); // LuaM
+        ComposeActions(uid, component, args.NewMobState, args.OldMobState); // SCM
     }
 
     private void OnMobStateComponentInit(EntityUid uid, MobStateComponent component, ComponentInit args)
@@ -84,7 +84,7 @@ public sealed partial class MobStateActionsSystem : EntitySystem
     /// <summary>
     /// Adds or removes actions from a mob based on mobstate.
     /// </summary>
-    // LuaM-start
+    // SCM-start
     private void ComposeActions(EntityUid uid, MobStateActionsComponent component, MobState newMobState,
         MobState oldMobState = MobState.Invalid)
     {
@@ -172,5 +172,5 @@ public sealed partial class MobStateActionsSystem : EntitySystem
 
         inactive.Clear();
     }
-    // LuaM-end
+    // SCM-end
 }

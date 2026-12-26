@@ -2,7 +2,7 @@
 
 Cities on planet surfaces, in two kinds.
 
-<!-- LuaM-start -->
+<!-- SCM-start -->
 **Fixed cities** use a `wgFixedCity` prototype and a hand-made game map. Crocus
 (`WGCityCrocus`, Jianghui Industrial) appears on Verda (`WGSurfaceAsclepiu`).
 The planner reserves a random site before placing other POIs. A city without a
@@ -22,7 +22,7 @@ Underground terrain listed in `terrain` gives way to the world's own rock.
 Mapped stairwells remain open when the biome streams in. With `wg.caverns=false`,
 Verda keeps the basement's underground lighting, air and stairs while skipping
 the cavern gate, random mouths and cavern encounters.
-<!-- LuaM-end -->
+<!-- SCM-end -->
 
 **Generated cities** will be a city boundary cut into blocks by a street grid, blocks filled wall to wall with
 mapped plots, up to two floors above the street and a basement on the sewer level, and a sewer network under every

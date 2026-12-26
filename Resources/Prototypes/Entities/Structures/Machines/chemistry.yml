@@ -1,4 +1,4 @@
-# LuaM-start: thermobath disabled, replaced back with ChemistryHotplate (hotplate.yml)
+# SCM-start: thermobath disabled, replaced back with ChemistryHotplate (hotplate.yml)
 # - type: entity
 #   parent: [ BaseMachinePowered, SmallConstructibleMachine ]
 #   id: MachineThermobath
@@ -96,4 +96,4 @@
 #         enum.ThermobathVisuals.HasBeakerAndHeating:
 #           True: { visible: true }
 #           False: { visible: false }
-# LuaM-end
+# SCM-end

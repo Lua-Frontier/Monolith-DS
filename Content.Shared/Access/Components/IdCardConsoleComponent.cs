@@ -68,7 +68,7 @@ public sealed partial class IdCardConsoleComponent : Component
     //"Kitchen",
     //"Lawyer", //Monolith:  Not used
     "Mail", // Frontier
-    "Maintenance", // LuaM: uncommented, service crews
+    "Maintenance", // SCM: uncommented, service crews
     "Medical",
     "Mercenary", // Frontier
     //"Quartermaster",
@@ -78,9 +78,9 @@ public sealed partial class IdCardConsoleComponent : Component
     "Security",
     "Service",
     "StationTrafficController", // Frontier
-    "USSP", // Mono // LuaM: uncommented, hiring on USSP ships
-    "USSPHigh", // Mono // LuaM: uncommented
-    "USSPCommand", // Mono // LuaM: uncommented
+    "USSP", // Mono // SCM: uncommented, hiring on USSP ships
+    "USSPHigh", // Mono // SCM: uncommented
+    "USSPCommand", // Mono // SCM: uncommented
     //"Theatre",
     "Frontier", // Frontier //TSF Base access
     "Sergeant", // Frontier //TSF FTL access
@@ -93,10 +93,10 @@ public sealed partial class IdCardConsoleComponent : Component
     "Mieyo", // Mono
     "MieyoSecurity", // Mono
     "MieyoLiason", // Mono
-    "Viper", // LuaM
-    "ViperCommand", // LuaM
-    "ColossusSecurity", // LuaM
-    "ColossusCommand", // LuaM
+    "Viper", // SCM
+    "ViperCommand", // SCM
+    "ColossusSecurity", // SCM
+    "ColossusCommand", // SCM
     };
 
     [Serializable, NetSerializable]

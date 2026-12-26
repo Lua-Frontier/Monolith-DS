@@ -174,7 +174,7 @@ public sealed partial class CCVars
     /// </summary>
     [CVarControl(AdminFlags.Server | AdminFlags.Mapping, min: 0, max: int.MaxValue)]
     public static readonly CVarDef<int> EmergencyShuttleAutoCallTime =
-        CVarDef.Create("shuttle.auto_call_time", 470, CVar.SERVERONLY); // Frontier: 90<360, LuaM: 360 > 470 (7:50 call + 10 min countdown = 8h round)
+        CVarDef.Create("shuttle.auto_call_time", 470, CVar.SERVERONLY); // Frontier: 90<360, SCM: 360 > 470 (7:50 call + 10 min countdown = 8h round)
 
     /// <summary>
     ///     Time in minutes after the round was extended (by recalling the shuttle) to call
@@ -230,7 +230,7 @@ public sealed partial class CCVars
     /// </summary>
     [CVarControl(AdminFlags.VarEdit)]
     public static readonly CVarDef<float> ImpactDamageMultiplier =
-        CVarDef.Create("shuttle.impact.damage_multiplier", 0.00003f, CVar.SERVERONLY); // LuaM: 0.00001 > 0.00003, a spot is damaged once per collision
+        CVarDef.Create("shuttle.impact.damage_multiplier", 0.00003f, CVar.SERVERONLY); // SCM: 0.00001 > 0.00003, a spot is damaged once per collision
 
     /// <summary>
     /// Multiplier of additional structural damage to do

@@ -50,16 +50,16 @@
   - type: BallisticAmmoProvider
     proto: ShellShotgun12_gaugeBuckshot
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 12_gauge_drum
       color: "#f2655a"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine12_gaugeBeanbag
@@ -69,16 +69,16 @@
   - type: BallisticAmmoProvider
     proto: ShellShotgun12_gaugeBeanbag
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 12_gauge_drum
       color: "#679cff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine12_gaugeSlug
@@ -88,16 +88,16 @@
   - type: BallisticAmmoProvider
     proto: ShellShotgun12_gaugeSlug
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 12_gauge_drum
       color: "#63d7ff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine12_gaugeIncendiary
@@ -107,16 +107,16 @@
   - type: BallisticAmmoProvider
     proto: ShellShotgun12_gaugeIncendiary
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 12_gauge_drum
       color: "#ff5348"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine12_gaugeUranium
@@ -126,16 +126,16 @@
   - type: BallisticAmmoProvider
     proto: ShellShotgun12_gaugeUranium
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 12_gauge_drum
       color: "#8df34a"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine12_gaugePractice
@@ -145,16 +145,16 @@
   - type: BallisticAmmoProvider
     proto: ShellShotgun12_gaugePractice
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 12_gauge_drum
       color: "#61edcf"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 #Mono AP system
 #anti-flesh ammo
@@ -166,16 +166,16 @@
   - type: BallisticAmmoProvider
     proto: ShellShotgun12_gaugeOOBuckshot
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 12_gauge_drum
       color: "#fc8d34"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine12_gaugeSlugRIP
@@ -185,16 +185,16 @@
   - type: BallisticAmmoProvider
     proto: ShellShotgun12_gaugeSlugRIP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 12_gauge_drum
       color: "#ff6699"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 #armor-piercing ammo
 - type: entity
@@ -205,16 +205,16 @@
   - type: BallisticAmmoProvider
     proto: ShellShotgun12_gaugeSlugAP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 12_gauge_drum
       color: "#f3f6ff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine12_gaugeFlechette
@@ -224,13 +224,13 @@
   - type: BallisticAmmoProvider
     proto: ShellShotgun12_gaugeFlechette
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 12_gauge_drum
       color: "#55dcac"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end

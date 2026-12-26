@@ -1,0 +1,362 @@
+# 71-round drum magazines of the PPSh.
+- type: entity
+  id: BaseMagazine762x25mmDrum
+  name: drum magazine (7.62x25mm FMJ)
+  parent: [BaseItem, RecyclableItemSteelTiny]
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+      - Magazine762x25mmDrum
+  - type: BallisticAmmoProvider
+    mayTransfer: true
+    whitelist:
+      tags:
+        - Cartridge762x25mmFMJ
+    proto: Cartridge762x25mmFMJ
+    capacity: 71
+    soundInsert:
+      path: /Audio/Weapons/Guns/MagIn/bullet_insert.ogg
+  - type: Item
+    size: Normal
+  - type: ContainerContainer
+    containers:
+      ballistic-ammo: !type:Container
+  - type: Sprite
+    sprite: _SCM/Objects/Weapons/Guns/Ammunition/Magazines/7.62x25mm/7.62x25mm_drum_mag.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: MagazineVisuals
+    magState: mag
+    steps: 3
+    zeroVisible: false
+  - type: Appearance
+
+- type: entity
+  id: Magazine762x25mmDrumFMJ
+  name: drum magazine (7.62x25mm FMJ)
+  parent: BaseMagazine762x25mmDrum
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmFMJ
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#54ddff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmDrumEmpty
+  name: drum magazine (7.62x25mm any)
+  suffix: empty
+  parent: BaseMagazine762x25mmDrum
+  components:
+  - type: BallisticAmmoProvider
+    proto: null
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmDrumPractice
+  name: drum magazine (7.62x25mm practice)
+  parent: BaseMagazine762x25mmDrum
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmPractice
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#61edcf"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmDrumIncendiary
+  name: drum magazine (7.62x25mm incendiary)
+  parent: BaseMagazine762x25mmDrum
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmIncendiary
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#ff5348"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmDrumUranium
+  name: drum magazine (7.62x25mm uranium)
+  parent: BaseMagazine762x25mmDrum
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmUranium
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#8df34a"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmDrumRubber
+  name: drum magazine (7.62x25mm rubber)
+  parent: BaseMagazine762x25mmDrum
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmRubber
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#719bff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmDrumEmp
+  name: drum magazine (7.62x25mm emp)
+  parent: BaseMagazine762x25mmDrum
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmEmp
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#ac8aff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmDrumHP
+  name: drum magazine (7.62x25mm hollow-point)
+  parent: BaseMagazine762x25mmDrum
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmHP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#ffb43e"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmDrumRIP
+  name: drum magazine (7.62x25mm RIP)
+  parent: BaseMagazine762x25mmDrum
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmRIP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#ff6699"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmDrumPlasteelAP
+  name: drum magazine (7.62x25mm AP)
+  parent: BaseMagazine762x25mmDrum
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmPlasteelAP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#f3f6ff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+# 50-round drums of the Kedr. They don't fit the PPSh, and PPSh drums don't fit the Kedr.
+- type: entity
+  id: BaseMagazine762x25mmKedr
+  name: Kedr drum magazine (7.62x25mm FMJ)
+  parent: BaseMagazine762x25mmDrum
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+      - Magazine762x25mmKedr
+  - type: BallisticAmmoProvider
+    capacity: 50
+
+- type: entity
+  id: Magazine762x25mmKedrFMJ
+  name: Kedr drum magazine (7.62x25mm FMJ)
+  parent: BaseMagazine762x25mmKedr
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmFMJ
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#54ddff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmKedrEmpty
+  name: Kedr drum magazine (7.62x25mm any)
+  suffix: empty
+  parent: BaseMagazine762x25mmKedr
+  components:
+  - type: BallisticAmmoProvider
+    proto: null
+
+- type: entity
+  id: Magazine762x25mmKedrPractice
+  name: Kedr drum magazine (7.62x25mm practice)
+  parent: BaseMagazine762x25mmKedr
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmPractice
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#61edcf"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmKedrIncendiary
+  name: Kedr drum magazine (7.62x25mm incendiary)
+  parent: BaseMagazine762x25mmKedr
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmIncendiary
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#ff5348"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmKedrUranium
+  name: Kedr drum magazine (7.62x25mm uranium)
+  parent: BaseMagazine762x25mmKedr
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmUranium
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#8df34a"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmKedrRubber
+  name: Kedr drum magazine (7.62x25mm rubber)
+  parent: BaseMagazine762x25mmKedr
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmRubber
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#719bff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmKedrHP
+  name: Kedr drum magazine (7.62x25mm hollow-point)
+  parent: BaseMagazine762x25mmKedr
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmHP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#ffb43e"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmKedrRIP
+  name: Kedr drum magazine (7.62x25mm RIP)
+  parent: BaseMagazine762x25mmKedr
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmRIP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#ff6699"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: Magazine762x25mmKedrPlasteelAP
+  name: Kedr drum magazine (7.62x25mm AP)
+  parent: BaseMagazine762x25mmKedr
+  components:
+  - type: BallisticAmmoProvider
+    proto: Cartridge762x25mmPlasteelAP
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/inlays.rsi
+      state: drum
+      color: "#f3f6ff"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]

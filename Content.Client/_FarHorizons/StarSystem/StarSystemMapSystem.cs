@@ -31,16 +31,16 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
         _beltOverlay = new(EntityManager, _protoMan);
         _starLightOverlay = new(EntityManager, _mapMan, _protoMan, _overlayMan, _tileDefMan, _cfg);
 
-        Subs.CVar(_cfg, FHCCVars.RenderStarSystem, EnsureStarSystem, true); // LuaM: unsubscribes with the system
+        Subs.CVar(_cfg, FHCCVars.RenderStarSystem, EnsureStarSystem, true); // SCM: unsubscribes with the system
     }
 
-    // LuaM-start: the overlay manager outlives a reconnect; overlays left behind held the old, shut-down systems
+    // SCM-start: the overlay manager outlives a reconnect; overlays left behind held the old, shut-down systems
     public override void Shutdown()
     {
         base.Shutdown();
         EnsureStarSystem(false);
     }
-    // LuaM-end
+    // SCM-end
 
     private void EnsureStarSystem(bool enabled)
     {
@@ -80,7 +80,7 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
 
     private void OnStateChanged(Entity<StarSystemMapComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        ent.Comp.StarSystem = ent.Comp.System is { } system ? BuildPlanetarySystem(system, ent.Comp.Star) : null; // LuaM: Star
+        ent.Comp.StarSystem = ent.Comp.System is { } system ? BuildPlanetarySystem(system, ent.Comp.Star) : null; // SCM: Star
         _starOverlay.ResetShader();
         _planetOverlay.ResetShader();
         _beltOverlay.ResetShader();

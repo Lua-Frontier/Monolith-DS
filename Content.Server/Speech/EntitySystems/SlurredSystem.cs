@@ -1,24 +1,24 @@
 using System.Text;
 using Content.Server.Speech.Components;
 using Content.Shared.Drunk;
-using Content.Shared.Speech; // LuaM
+using Content.Shared.Speech; // SCM
 using Content.Shared.Speech.EntitySystems;
 using Content.Shared.StatusEffect;
-using Robust.Shared.Prototypes; // LuaM
+using Robust.Shared.Prototypes; // SCM
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 
 namespace Content.Server.Speech.EntitySystems;
 
-public sealed partial class SlurredSystem : SharedSlurredSystem // LuaM: public sealed partiral class > public sealed class
+public sealed partial class SlurredSystem : SharedSlurredSystem // SCM: public sealed partiral class > public sealed class
 {
-    [Dependency] private StatusEffectsSystem _statusEffectsSystem = default!; // LuaM: private > private readonly
-    [Dependency] private IRobustRandom _random = default!; // LuaM: private > private readonly
-    [Dependency] private IGameTiming _timing = default!; // LuaM: private > private readonly
+    [Dependency] private StatusEffectsSystem _statusEffectsSystem = default!; // SCM: private > private readonly
+    [Dependency] private IRobustRandom _random = default!; // SCM: private > private readonly
+    [Dependency] private IGameTiming _timing = default!; // SCM: private > private readonly
 
-//    [ValidatePrototypeId<StatusEffectPrototype>] // Commented by LuaM
+//    [ValidatePrototypeId<StatusEffectPrototype>] // Commented by SCM
 //    private const string SlurKey = "SlurredSpeech";
-    private static readonly ProtoId<StatusEffectPrototype> SlurKey = "SlurredSpeech"; // LuaM
+    private static readonly ProtoId<StatusEffectPrototype> SlurKey = "SlurredSpeech"; // SCM
 
     public override void Initialize()
     {
@@ -72,12 +72,12 @@ public sealed partial class SlurredSystem : SharedSlurredSystem // LuaM: public 
                     'a' => "ah",
                     'u' => "oo",
                     'c' => "k",
-// LuaM-start:
+// SCM-start:
                     'о' => "а",
                     'к' => "кх",
                     'щ' => "шч",
                     'ц' => "тс",
-// LuaM-end.
+// SCM-end.
                     _ => $"{character}",
                 };
 

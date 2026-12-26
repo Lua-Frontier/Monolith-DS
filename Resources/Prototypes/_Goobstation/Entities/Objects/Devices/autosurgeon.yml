@@ -4,12 +4,12 @@
   description: A single-use autosurgeon for replacing or upgrading your parts with cybernetic implants. Rip that station apart and make it a part of you.
   abstract: true
   components:
-  # LuaM-start: contextual cybernetics guide.
+  # SCM-start: contextual cybernetics guide.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Objects/Devices/autosurgeon.rsi
     state: icon
@@ -67,11 +67,11 @@
   id: AutosurgeonRightSpeedLeg
   name: autosurgeon (right S.P.E.E.D leg)
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: AutoSurgeon
     targetBodyPart: Torso
     newPartProto: SpeedRightLeg
@@ -81,29 +81,29 @@
   id: AutosurgeonLeftSpeedLeg
   name: autosurgeon (left S.P.E.E.D leg)
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: AutoSurgeon
     targetBodyPart: Torso
     newPartProto: SpeedLeftLeg
 
 # SYNDICATE
 
-# LuaM: the right and left autosurgeons are merged, the blades now go into the arm implant slot of both arms
+# SCM: the right and left autosurgeons are merged, the blades now go into the arm implant slot of both arms
 - type: entity
   parent: BaseAutosurgeonSyndicate
   id: AutosurgeonMantisBlades
   name: syndicate autosurgeon (mantis blades)
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusMantisBlades
-  # LuaM-end
+  # SCM-end
   - type: AutoSurgeon
     targetBodyPart: Arm
     organForEachPart: OrganArmMantisBlade
@@ -115,5 +115,5 @@
   components:
   - type: AutoSurgeon
     targetBodyPart: Torso
-    targetOrgan: Cns # LuaM: Heart > Cns
+    targetOrgan: Cns # SCM: Heart > Cns
     newPartProto: OrganCNSSandevistan

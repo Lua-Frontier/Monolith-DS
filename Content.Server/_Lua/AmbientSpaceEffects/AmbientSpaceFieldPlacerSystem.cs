@@ -4,9 +4,9 @@
 
 using System.Numerics;
 using Content.Server._Lua.SpaceHazards;
-using Content.Server._LuaM.Nebula; // LuaM
-using Content.Shared._Crescent.SpaceBiomes; // LuaM
-using Content.Shared._LuaM.Nebula; // LuaM
+using Content.Server._SCM.Nebula; // SCM
+using Content.Shared._Crescent.SpaceBiomes; // SCM
+using Content.Shared._SCM.Nebula; // SCM
 using Content.Server._NF.GameTicking.Events;
 using Content.Server.GameTicking;
 using Content.Shared._Lua.AmbientSpaceEffects;
@@ -29,16 +29,16 @@ namespace Content.Server._Lua.AmbientSpaceEffects;
 public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
 {
     private const float WeatherOffPaletteChance = 0.18f;
-    internal const float RadiationFogMinRadius = 980f; // LuaM: private > internal, NebulaShiftRuleSystem
+    internal const float RadiationFogMinRadius = 980f; // SCM: private > internal, NebulaShiftRuleSystem
     private const float RadiationFogFullWeightRadius = 1500f;
 
     // The weather wakes up when a ship gets this close to the edge of the cloud.
-    internal const float ActivationMargin = 256f; // LuaM: private > internal
+    internal const float ActivationMargin = 256f; // SCM: private > internal
 
-    internal static readonly ProtoId<NebulaWeatherPrototype> RadiationFogWeather = "NebulaRadiationFog"; // LuaM: private > internal
+    internal static readonly ProtoId<NebulaWeatherPrototype> RadiationFogWeather = "NebulaRadiationFog"; // SCM: private > internal
 
     // Indexed like AmbientSpacePalette.Colors: the weather a cloud of that color usually carries.
-    internal static readonly ProtoId<NebulaWeatherPrototype>[] WeatherByColorIndex = // LuaM: private > internal
+    internal static readonly ProtoId<NebulaWeatherPrototype>[] WeatherByColorIndex = // SCM: private > internal
     [
         "NebulaLightning",
         "NebulaCorrosion",
@@ -56,11 +56,11 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
     [Dependency] private SpaceHazardActivitySystem _activity = default!;
     [Dependency] private PvsOverrideSystem _pvs = default!;
     [Dependency] private GameTicker _ticker = default!;
-    [Dependency] private NebulaWeatherExclusionSystem _exclusion = default!; // LuaM
+    [Dependency] private NebulaWeatherExclusionSystem _exclusion = default!; // SCM
 
     private bool _enabled = true;
     private readonly List<(Vector2 Pos, float Extent)> _gridScratch = new();
-    // LuaM-start
+    // SCM-start
     private const float RingChance = 0.4f;
     private const int SpotCandidates = 16;
     private float _radiusScale = 1f;
@@ -70,7 +70,7 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
     private const float NearMin = 4500f;
     private const float NearMax = 10000f;
     private readonly List<(Vector2 Center, float Radius)> _ringScratch = new();
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
@@ -131,7 +131,7 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
             return;
 
         placer.Spawned = true;
-        _radiusScale = MathF.Max(placer.RadiusScale, 0.01f); // LuaM
+        _radiusScale = MathF.Max(placer.RadiusScale, 0.01f); // SCM
 
         if (!_prototypes.HasIndex<EntityPrototype>(placer.FieldPrototype))
         {
@@ -145,12 +145,12 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
         var maxDistSq = maxDist * maxDist;
         var dangerous = 0;
         var maxAttempts = Math.Max(count * 24, count + 256);
-//        var placed = new List<(Vector2 Pos, float Radius)>(count); // Commented by LuaM
-        var placed = new List<(Vector2 Pos, float Radius, NebulaForm Body)>(count); // LuaM
-        var candidates = new List<(EntityUid Uid, AmbientSpaceFieldComponent Field, int Seed)>(); // LuaM
-        var nearPlaced = 0; // LuaM
+//        var placed = new List<(Vector2 Pos, float Radius)>(count); // Commented by SCM
+        var placed = new List<(Vector2 Pos, float Radius, NebulaForm Body)>(count); // SCM
+        var candidates = new List<(EntityUid Uid, AmbientSpaceFieldComponent Field, int Seed)>(); // SCM
+        var nearPlaced = 0; // SCM
         CollectGrids(map.MapId, _gridScratch);
-        CollectRings(map.MapId, minDist, maxDist); // LuaM
+        CollectRings(map.MapId, minDist, maxDist); // SCM
 
         for (var attempt = 0; attempt < maxAttempts && placed.Count < count; attempt++)
         {
@@ -158,20 +158,20 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
             if (seed == 0)
                 seed = 1;
 
-//            var radius = AmbientSpacePalette.RadiusFromSeed(seed); // Commented by LuaM
-            // LuaM-start
+//            var radius = AmbientSpacePalette.RadiusFromSeed(seed); // Commented by SCM
+            // SCM-start
             // -- Сначала несколько безопасных кучевых облаков во втором кольце, чтобы центр не пустовал
             var near = nearPlaced < NearCount && attempt < NearAttempts;
             var (baseRadius, form) = near ? PickNear(seed) : PickSize(seed);
             var radius = baseRadius * placer.RadiusScale;
-            // LuaM-end
-//            var minCenterDist = minDist + radius; // Commented by LuaM
-            var minCenterDist = near ? NearMin : minDist + radius * 0.5f; // LuaM
-            var spotMax = near ? NearMax : maxDist; // LuaM
-            if (minCenterDist >= spotMax) // LuaM
+            // SCM-end
+//            var minCenterDist = minDist + radius; // Commented by SCM
+            var minCenterDist = near ? NearMin : minDist + radius * 0.5f; // SCM
+            var spotMax = near ? NearMax : maxDist; // SCM
+            if (minCenterDist >= spotMax) // SCM
                 continue;
 
-// LuaM-commented-start
+// SCM-commented-start
 //            var angle = _random.NextFloat() * MathF.Tau;
 //            var minCenterDistSq = minCenterDist * minCenterDist;
 //            var dist = MathF.Sqrt(minCenterDistSq + _random.NextFloat() * (maxDistSq - minCenterDistSq));
@@ -179,14 +179,14 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
 //
 //            if (OverlapsPlaced(placed, pos, radius, placer.Spacing))
 //                continue;
-// LuaM-commented-end
-            // LuaM-start
+// SCM-commented-end
+            // SCM-start
             if (!TryPickSpot(placer, placed, seed, radius, form, minCenterDist, spotMax, out var pos, out var shape, out var body))
                 continue;
 
             if (near)
                 nearPlaced++;
-            // LuaM-end
+            // SCM-end
 
             var ent = Spawn(placer.FieldPrototype, new EntityCoordinates(mapUid, pos));
             if (!TryComp<AmbientSpaceFieldComponent>(ent, out var field))
@@ -195,7 +195,7 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
                 continue;
             }
 
-            // LuaM-start: no weather near the protected stations; with a fixed count the dangerous ones are picked after the loop
+            // SCM-start: no weather near the protected stations; with a fixed count the dangerous ones are picked after the loop
             var canHaveWeather = form != NebulaForm.Cumulus &&
                                  !NearGrid(pos, radius, body, placer.DangerClearance) &&
                                  !_exclusion.IsExcluded(map.MapId, pos, radius);
@@ -203,23 +203,23 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
                 candidates.Add((ent, field, seed));
 
             var hasWeather = canHaveWeather && placer.DangerCount == null && _random.Prob(placer.DangerChance);
-            // LuaM-end
+            // SCM-end
             ApplyDeterministicVisuals(field, seed, radius, hasWeather);
-            // LuaM-start
+            // SCM-start
             field.Facing = shape.Facing;
             field.Stretch = shape.Stretch;
             field.Bend = shape.Bend;
             field.Form = shape.Form;
-            // LuaM-end
+            // SCM-end
             Dirty(ent, field);
             UpdateActivationRange((ent, field));
-//            placed.Add((pos, radius)); // Commented by LuaM
-            placed.Add((pos, radius, body)); // LuaM
+//            placed.Add((pos, radius)); // Commented by SCM
+            placed.Add((pos, radius, body)); // SCM
             if (field.HasWeather)
                 dangerous++;
         }
 
-        // LuaM-start
+        // SCM-start
         if (placer.DangerCount is { } dangerCount)
         {
             var center = _ringScratch.Count > 0 ? _ringScratch[0].Center : Vector2.Zero;
@@ -254,10 +254,10 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
             if (dangerous < dangerCount)
                 Log.Warning($"Only {dangerous}/{dangerCount} nebulae with weather fit on {ToPrettyString(mapUid)}");
         }
-        // LuaM-end
+        // SCM-end
 
         _gridScratch.Clear();
-        _ringScratch.Clear(); // LuaM
+        _ringScratch.Clear(); // SCM
         Log.Info($"Generated {placed.Count}/{count} nebulae on {ToPrettyString(mapUid)}, {dangerous} with weather");
     }
 
@@ -288,7 +288,7 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private bool TryPickSpot(
         AmbientSpaceFieldPlacerControllerComponent placer,
         List<(Vector2 Pos, float Radius, NebulaForm Body)> placed,
@@ -452,7 +452,7 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
             pool.RemoveAt(pick);
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private static bool OverlapsGrid(List<(Vector2 Pos, float Extent)> grids, Vector2 pos, float clearance)
     {
@@ -473,7 +473,7 @@ public sealed partial class AmbientSpaceFieldPlacerSystem : EntitySystem
         field.Radius = radius;
         field.Color = AmbientSpacePalette.ColorFromSeed(seed);
         field.Weathers.Clear();
-        radius /= _radiusScale; // LuaM
+        radius /= _radiusScale; // SCM
         if (!hasWeather || RollWeather(seed, radius) is not { } primaryWeather)
             return;
 

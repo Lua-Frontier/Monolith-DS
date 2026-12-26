@@ -48,7 +48,7 @@
     implant: MimePowersImplant
 
 # Labeled implanters (for vendors)
-#- type: entity # Commented by LuaM
+#- type: entity # Commented by SCM
 #  id: MedicalTrackingImplanterLabeled
 #  parent: MedicalTrackingImplanter
 #  suffix: medical tracking, Labeled

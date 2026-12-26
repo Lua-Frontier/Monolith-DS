@@ -343,7 +343,7 @@
       allowedTiles:
         - FloorBasalt
       entities:
-        - FloorLavaEntityExpedition # LuaM FloorLavaEntity > FloorLavaEntityExpedition
+        - FloorLavaEntityExpedition # SCM FloorLavaEntity > FloorLavaEntityExpedition
     # Rock formations
     - !type:BiomeEntityLayer
       allowedTiles:

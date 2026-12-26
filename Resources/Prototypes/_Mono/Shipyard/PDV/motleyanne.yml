@@ -2,19 +2,19 @@
 
 - type: vessel
   id: MotleyAnne
-  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
+  parent: BaseVesselVanguard # SCM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV-IED Motley Anne
   description: A support mothership designed to reinforce an engagements back-line with mech and drone ensemble or closer resupplies.
-  locName: vessel-motleyanne-name # LuaM
-  locDescription: vessel-motleyanne-desc # LuaM
-  price: 285100 # LuaM: 280000 > 283000 > 285100, blast doors, appraised at ~247699
+  locName: vessel-motleyanne-name # SCM
+  locDescription: vessel-motleyanne-desc # SCM
+  price: 285100 # SCM: 280000 > 283000 > 285100, blast doors, appraised at ~247699
   limit: 2
   hyperwarLimit: 0 # For lag and balance reasons, but mostly lag.
   purchasable: false # voucher only - t2
   category: Medium
   group: BlackMarket
   access: Pirate
-  shuttlePath: /SharedMaps/_LuaM/Shuttles/PDV/MotleyAnneLuaM.yml #LuaM /SharedMaps/_Mono/Shuttles/PDV/motleyanne.yml > /SharedMaps/_LuaM/Shuttles/PDV/MotleyAnneLuaM.yml
+  shuttlePath: /SharedMaps/_SCM/Shuttles/PDV/MotleyAnneSCM.yml #SCM /SharedMaps/_Mono/Shuttles/PDV/motleyanne.yml > /SharedMaps/_SCM/Shuttles/PDV/MotleyAnneSCM.yml
   guidebookPage: ShipyardMotleyAnne
   class:
   - Patrol
@@ -27,7 +27,7 @@
 - type: gameMap
   id: MotleyAnne
   mapName: 'PDV Motley Anne'
-  mapPath: /SharedMaps/_LuaM/Shuttles/PDV/MotleyAnneLuaM.yml #LuaM /SharedMaps/_Mono/Shuttles/PDV/motleyanne.yml > /SharedMaps/_LuaM/Shuttles/PDV/MotleyAnneLuaM.yml
+  mapPath: /SharedMaps/_SCM/Shuttles/PDV/MotleyAnneSCM.yml #SCM /SharedMaps/_Mono/Shuttles/PDV/motleyanne.yml > /SharedMaps/_SCM/Shuttles/PDV/MotleyAnneSCM.yml
   minPlayers: 0
   stations:
     MotleyAnne:

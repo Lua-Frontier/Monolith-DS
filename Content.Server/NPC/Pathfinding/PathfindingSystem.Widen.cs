@@ -1,6 +1,6 @@
 using System.Numerics;
 using Robust.Shared.Random;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.NPC.Pathfinding;
 
@@ -56,7 +56,7 @@ public sealed partial class PathfindingSystem
                 }
             }
 
-            variance += SeededRandom.NextFloat(random, -args.Variance * args.TileSkip, args.Variance * args.TileSkip); // LuaM
+            variance += SeededRandom.NextFloat(random, -args.Variance * args.TileSkip, args.Variance * args.TileSkip); // SCM
             variance = Math.Clamp(variance, args.MinWiden, args.MaxWiden);
         }
 

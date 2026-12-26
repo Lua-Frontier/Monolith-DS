@@ -2,9 +2,9 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Explosion.Components;
-using Content.Shared.Atmos; // LuaM
+using Content.Shared.Atmos; // SCM
 using Content.Shared.CCVar;
-using Content.Shared.Doors.Components; // LuaM
+using Content.Shared.Doors.Components; // SCM
 using Content.Shared.Damage;
 using Content.Shared.Database;
 using Content.Shared.Explosion;
@@ -84,7 +84,7 @@ public sealed partial class ExplosionSystem
     /// </summary>
     public override void Update(float frameTime)
     {
-        ProcessMicroExplosions(); // LuaM
+        ProcessMicroExplosions(); // SCM
 
         if (_activeExplosion == null && _explosionQueue.Count == 0)
             // nothing to do
@@ -161,7 +161,7 @@ public sealed partial class ExplosionSystem
 #endif
         }
 
-        // LuaM: Info > Debug, this ran every tick while any explosion was active
+        // SCM: Info > Debug, this ran every tick while any explosion was active
         if (Log.IsLogLevelEnabled(LogLevel.Debug))
             Log.Debug($"Processed {TilesPerTick - tilesRemaining} tiles in {Stopwatch.Elapsed.TotalMilliseconds}ms");
 
@@ -199,7 +199,7 @@ public sealed partial class ExplosionSystem
         return physics.CanCollide && physics.Hard && (physics.CollisionLayer & (int) CollisionGroup.Impassable) != 0;
     }
 
-    // LuaM-start
+    // SCM-start
     /* LuaCorp - Explosion cover - Adapted from Wolfgate #1191.
     This code is licensed under AGPLv3. See AGPLv3.txt */
     // A normal blast uses its flood. A microblast only has a centre and up to four neighbours.
@@ -247,7 +247,7 @@ public sealed partial class ExplosionSystem
         return local.Floored() == tile ? local - tile - new Vector2(0.5f) : Vector2.Zero;
     }
     // Конец изменённого кода
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     Find entities on a grid tile using the EntityLookupComponent and apply explosion effects.
@@ -265,7 +265,7 @@ public sealed partial class ExplosionSystem
         float? temperature,
         float currentIntensity,
         EntityUid? cause,
-        BlastReach reach) // LuaM
+        BlastReach reach) // SCM
     {
         var size = grid.Comp.TileSize;
         var gridBox = new Box2(tile * size, (tile + 1) * size);
@@ -281,7 +281,7 @@ public sealed partial class ExplosionSystem
         lookup.SundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
         lookup.StaticSundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
 
-        // LuaM-start
+        // SCM-start
         // Capture the original anchors. A girder spawned by the blast can hold the floor, but cannot shield a target.
         _anchored.Clear();
         _map.GetAnchoredEntities(grid, tile, _anchored);
@@ -304,7 +304,7 @@ public sealed partial class ExplosionSystem
         {
             if (!processed.Add(entity) || TerminatingOrDeleted(entity))
                 continue;
-            // LuaM-end
+            // SCM-end
 
             ProcessEntity(entity, epicenter, damage, throwForce, id, null, fireStacks, cause);
         }
@@ -315,7 +315,7 @@ public sealed partial class ExplosionSystem
             _atmosphere.HotspotExpose(grid.Owner, tile, temperature.Value, currentIntensity, cause, true);
         }
 
-        // LuaM-start
+        // SCM-start
         var waiting = 0;
         if (touching > 0)
         {
@@ -365,7 +365,7 @@ public sealed partial class ExplosionSystem
                 ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause);
             }
         }
-        // LuaM-end
+        // SCM-end
 
         // Walls and reinforced walls will break into girders. These girders will also be considered turf-blocking for
         // the purposes of destroying floors. Again, ideally the process of damaging an entity should somehow return
@@ -389,7 +389,7 @@ public sealed partial class ExplosionSystem
         //
         // All things considered, until entity spawning & destruction is sped up, this isn't all that time consuming.
         // And throwing is disabled for nukes anyways.
-        // LuaM-start
+        // SCM-start
         if (throwForce > 0)
         {
             var firstNew = list.Count;
@@ -406,7 +406,7 @@ public sealed partial class ExplosionSystem
         // Keep deferred targets out of the throw-only query above.
         for (var i = 0; i < waiting; i++)
             processed.Remove(list[i].Item1);
-        // LuaM-end
+        // SCM-end
 
         return !tileBlocked;
     }
@@ -457,7 +457,7 @@ public sealed partial class ExplosionSystem
 
         foreach (var (uid, xform) in state.Item1)
         {
-            if (!processed.Add(uid)) // LuaM - anchored lookup and multiple fixtures can repeat a target.
+            if (!processed.Add(uid)) // SCM - anchored lookup and multiple fixtures can repeat a target.
                 continue;
 
             ProcessEntity(uid, epicenter, damage, throwForce, id, xform, fireStacks, cause);
@@ -658,8 +658,8 @@ public sealed partial class ExplosionSystem
         else if (tileDef.MapAtmosphere)
             canCreateVacuum = true; // is already a vacuum.
 
-        if (tileDef.ExplosionResistance > 0) // LuaM
-            effectiveIntensity /= tileDef.ExplosionResistance; // LuaM
+        if (tileDef.ExplosionResistance > 0) // SCM
+            effectiveIntensity /= tileDef.ExplosionResistance; // SCM
 
         int tileBreakages = 0;
         while (maxTileBreak > tileBreakages && _robustRandom.Prob(type.TileBreakChance(effectiveIntensity)))
@@ -727,7 +727,7 @@ sealed class Explosion
         ///     The actual grid that this corresponds to. If null, this implies space.
         /// </summary>
         public Entity<MapGridComponent>? MapGrid;
-        public ExplosionGridTileFlood? Flood; // LuaM
+        public ExplosionGridTileFlood? Flood; // SCM
     }
 
     private readonly List<ExplosionData> _explosionData = new();
@@ -780,7 +780,7 @@ sealed class Explosion
 #endif
     private Entity<BroadphaseComponent> _currentLookup = default!;
     private Entity<MapGridComponent>? _currentGrid;
-    private ExplosionGridTileFlood? _currentFlood; // LuaM
+    private ExplosionGridTileFlood? _currentFlood; // SCM
     private float _currentIntensity;
     private float _currentThrowForce;
     private List<Vector2i>.Enumerator _currentEnumerator;
@@ -891,7 +891,7 @@ sealed class Explosion
                 TileLists = grid.TileLists,
                 Lookup = (grid.Grid, entMan.GetComponent<BroadphaseComponent>(grid.Grid)),
                 MapGrid = grid.Grid,
-                Flood = grid, // LuaM
+                Flood = grid, // SCM
             });
         }
 
@@ -940,7 +940,7 @@ sealed class Explosion
                 _currentEnumerator = tileList.GetEnumerator();
                 _currentLookup = _explosionData[_currentDataIndex].Lookup;
                 _currentGrid = _explosionData[_currentDataIndex].MapGrid;
-                _currentFlood = _explosionData[_currentDataIndex].Flood; // LuaM
+                _currentFlood = _explosionData[_currentDataIndex].Flood; // SCM
                 _currentDataIndex++;
 
                 // sanity checks, in case something changed while the explosion was being processed over several ticks.
@@ -1023,7 +1023,7 @@ sealed class Explosion
                     ExplosionType.Temperature,
                     _currentIntensity,
                     Cause,
-                    new ExplosionSystem.BlastReach(_currentFlood)); // LuaM
+                    new ExplosionSystem.BlastReach(_currentFlood)); // SCM
 
                 // If the floor is not blocked by some dense object, damage the floor tiles.
                 if (canDamageFloor)
@@ -1045,7 +1045,7 @@ sealed class Explosion
                     Cause);
             }
 
-            _currentFlood?.FinishedTiles.Add(_currentEnumerator.Current); // LuaM
+            _currentFlood?.FinishedTiles.Add(_currentEnumerator.Current); // SCM
             if (!MoveNext())
                 break;
         }
@@ -1081,7 +1081,7 @@ public sealed class QueuedExplosion
 {
     // Mono - MapCoordinates -> EntityCoordinates
     public EntityCoordinates Epicenter;
-    public ExplosionPrototype Proto = default!; // LuaM: new() > default!, RA0039; always set where it's queued
+    public ExplosionPrototype Proto = default!; // SCM: new() > default!, RA0039; always set where it's queued
     public float TotalIntensity, Slope, MaxTileIntensity, TileBreakScale;
     public int MaxTileBreak;
     public bool CanCreateVacuum;

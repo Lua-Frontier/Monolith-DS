@@ -81,7 +81,7 @@ public sealed partial class FireControlSystem
             return;
 
         _consoleMousePositions[console] = cursor;
-        LuaMWarnGroundFire(grid, actor); // LuaM
+        SCMWarnGroundFire(grid, actor); // SCM
         RememberShuttleConsoleWeapons(console, selected, server);
         FireWeapons(serverUid.Value, selected, coordinates, server);
         LogShuttleConsoleFire(console, actor, grid, xform.MapID, coordinates);
@@ -168,7 +168,7 @@ public sealed partial class FireControlSystem
         if (!_shuttleConsoleNextUi.TryGetValue(console, out var next) || next <= now)
         {
             _shuttleConsoleNextUi[console] = now + ShuttleConsoleUiSpacing;
-            _shuttleConsoleSystem.UpdateConsoleWeapons(console); // LuaM
+            _shuttleConsoleSystem.UpdateConsoleWeapons(console); // SCM
             return;
         }
 
@@ -190,7 +190,7 @@ public sealed partial class FireControlSystem
                 return false;
 
             _shuttleConsoleNextUi[console] = now + ShuttleConsoleUiSpacing;
-            _shuttleConsoleSystem.UpdateConsoleWeapons(console); // LuaM
+            _shuttleConsoleSystem.UpdateConsoleWeapons(console); // SCM
             return true;
         });
     }

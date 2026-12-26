@@ -1,0 +1,340 @@
+- type: entity
+  parent: BaseWeaponRifle
+  id: WeaponRifleAK12
+  name: AK-12 «Sumrak» (7.62x39mm)
+  description: An improved AK-pattern rifle chambered in 7.62x39mm, configured for optics, grips, lights, and suppressors.
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Weapons/Guns/Rifles/ak12.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+    - map: ["gripAttachment"]
+    - map: ["barrelAttachment"]
+    - map: ["opticAttachment"]
+  - type: Item
+    sprite: _SCM/Objects/Weapons/Guns/Rifles/ak12_inhands_32x.rsi
+  - type: Clothing
+    sprite: _SCM/Objects/Weapons/Guns/Rifles/ak12_inhands_32x.rsi
+  - type: GunWieldBonus
+    minAngle: -18
+    maxAngle: -47
+  - type: Gun
+    minAngle: 18
+    maxAngle: 54
+    angleIncrease: 3
+    angleDecay: 15
+    availableModes:
+    - FullAuto
+    - Burst
+    burstFireRate: 12
+    burstCooldown: 0.8
+    shotsPerBurst: 4
+    fireRate: 7.0
+    projectileSpeed: 50
+    soundGunshot:
+      path: /Audio/_Goobstation/Weapons/Guns/Gunshots/thock.ogg
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/batrifle_cock.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Magazine762x39mmFMJ
+        insertSound: /Audio/_Mono/Weapons/Guns/SmallArms/MagIn/amr_magin.ogg
+        ejectSound: /Audio/_Mono/Weapons/Guns/SmallArms/MagOut/cm82_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - Magazine762x39mmFMJ
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: Cartridge762x39mmFMJ
+        priority: 1
+        whitelist:
+          tags:
+          - Cartridge762x39mmFMJ
+      attachment_grip:
+        insertSound: /Audio/Items/screwdriver2.ogg
+        ejectSound: /Audio/Items/screwdriver2.ogg
+        priority: 0
+        whitelist:
+          tags:
+          - MonoGripErebusRailmount
+      attachment_barrel:
+        insertSound: /Audio/Items/screwdriver.ogg
+        ejectSound: /Audio/Items/screwdriver.ogg
+        priority: 0
+        whitelist:
+          tags:
+          - MonoSuppressorMulticalRifle
+      attachment_optic:
+        insertSound: /Audio/Items/screwdriver2.ogg
+        ejectSound: /Audio/Items/screwdriver2.ogg
+        priority: 0
+        whitelist:
+          tags:
+          - MonoOpticErebusRailmount
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+      attachment_grip: !type:ContainerSlot
+      attachment_barrel: !type:ContainerSlot
+      attachment_optic: !type:ContainerSlot
+  - type: ESAttachableGun
+    slots:
+    - name: es-gun-attachments-slot-name-barrel
+      containerId: attachment_barrel
+      whitelist:
+        tags:
+        - MonoSuppressorMulticalRifle
+    - name: es-gun-attachments-slot-name-grip
+      containerId: attachment_grip
+      whitelist:
+        tags:
+        - MonoGripErebusRailmount
+    - name: es-gun-attachments-slot-name-optic
+      containerId: attachment_optic
+      whitelist:
+        tags:
+        - MonoOpticErebusRailmount
+  - type: ActivatableUI
+    key: enum.ESAttachableGunUiKey.Key
+    verbOnly: true
+    verbText: es-gun-attachments-verb-text
+  - type: UserInterface
+    interfaces:
+      enum.ESAttachableGunUiKey.Key:
+        type: ESGunAttachmentBui
+  - type: ESItemMapper
+    mappings:
+      gripAttachment:
+      - containerId: attachment_grip
+        state: grip
+        whitelist:
+          tags:
+          - MonoGripVFG
+      - containerId: attachment_grip
+        state: lam
+        whitelist:
+          tags:
+          - MonoGripLAM
+      - containerId: attachment_grip
+        state: light
+        whitelist:
+          tags:
+          - MonoGripLight
+      barrelAttachment:
+      - containerId: attachment_barrel
+        state: suppressed
+        whitelist:
+          tags:
+          - MonoSuppressor
+      opticAttachment:
+      - containerId: attachment_optic
+        state: optic2x
+        whitelist:
+          tags:
+          - MonoOptic2x
+      - containerId: attachment_optic
+        state: optic4x
+        whitelist:
+          tags:
+          - MonoOptic4x
+      - containerId: attachment_optic
+        state: optic8x
+        whitelist:
+          tags:
+          - MonoOptic8x
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: GunRequiresWield
+
+# S14: a 7.62x54mmR DMR with the stats of the AK-410.
+- type: entity
+  parent: BaseWeaponRifle
+  id: WeaponRifleS14
+  name: S14 (7.62x54mmR)
+  description: A Viper Group marksman rifle feeding from 7.62x54mmR magazines.
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Weapons/Guns/Rifles/s14.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    size: Huge
+    sprite: _SCM/Objects/Weapons/Guns/Rifles/s14_inhands_32x.rsi
+  - type: Clothing
+    sprite: _SCM/Objects/Weapons/Guns/Rifles/s14_inhands_32x.rsi
+  - type: GunWieldBonus
+    minAngle: -27
+    maxAngle: -47
+  - type: Gun
+    minAngle: 27
+    maxAngle: 54
+    fireRate: 2.25
+    damageModifier: 2
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/light_rifle_2.ogg
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/ltrifle_cock.ogg
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Magazine762x54mmRFMJ
+        insertSound: /Audio/Weapons/Guns/MagIn/ltrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/ltrifle_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - Magazine762x54mmRFMJ
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: Cartridge762x54mmRFMJ
+        priority: 1
+        whitelist:
+          tags:
+          - Cartridge762x54mmRFMJ
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.85
+    sprintModifier: 0.85
+  # Built-in sight: the view range of the 4x optic, without its recoil and spread modifiers.
+  - type: CursorOffsetRequiresWield
+  - type: EyeCursorOffset
+    maxOffset: 3
+    pvsIncrease: 0.5
+
+# Kedr: a one-handed 7.62x25mm SMG with the accuracy of the Atreides, fed from its own 50-round drums.
+- type: entity
+  parent: BaseWeaponSubMachineGun
+  id: WeaponSubMachineGunKedr
+  name: Kedr (7.62x25mm)
+  description: A compact Viper Group submachine gun fed from 50-round drums, light enough to fire with one hand. Uses 7.62x25mm ammo.
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Weapons/Guns/SMGs/kedr.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    sprite: _SCM/Objects/Weapons/Guns/SMGs/kedr_inhands_32x.rsi
+  - type: Clothing
+    sprite: _SCM/Objects/Weapons/Guns/SMGs/kedr_inhands_32x.rsi
+  - type: Gun
+    fireRate: 8
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/smg.ogg
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: StaticPrice
+    price: 1500
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Magazine762x25mmKedrFMJ
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - Magazine762x25mmKedr
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: Cartridge762x25mmFMJ
+        priority: 1
+        whitelist:
+          tags:
+          - Cartridge762x25mmFMJ
+
+# Saiga: an automatic 12 gauge shotgun fed from 8-round magazines, with a tighter and harder hitting shot.
+- type: entity
+  parent: BaseWeaponRifle
+  id: WeaponShotgunSaiga
+  name: Saiga (12 gauge)
+  description: A Viper Group automatic shotgun fed from 8-round box magazines. Uses 12 gauge shotgun shells.
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Weapons/Guns/Shotguns/saiga.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: Item
+    size: Large
+    shape:
+    - 0,0,3,2 # 4x3
+    sprite: _SCM/Objects/Weapons/Guns/Shotguns/saiga_inhands_32x.rsi
+  - type: Clothing
+    sprite: _SCM/Objects/Weapons/Guns/Shotguns/saiga_inhands_32x.rsi
+  - type: GunRequiresWield
+  - type: Gun
+    fireRate: 3
+    damageModifier: 1.2
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/bigshotgun_fire.ogg
+    soundEmpty:
+      path: /Audio/Weapons/Guns/Empty/empty.ogg
+  - type: GunSpreadModifier
+    spread: 0.75
+  # Built-in sight: the view range of the 2x optic, without its recoil and spread modifiers.
+  - type: CursorOffsetRequiresWield
+  - type: EyeCursorOffset
+    maxOffset: 1
+    pvsIncrease: 0.3
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineSaigaBuckshot
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazineSaiga
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: ShellShotgun12_gaugeBuckshot
+        priority: 1
+        whitelist:
+          tags:
+          - ShellShotgun12_gaugeBuckshot
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance

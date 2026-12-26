@@ -4,10 +4,10 @@
   id: SpawnPointTSFCivilian
   parent: SpawnPointJobBase
   name: TSF Civilian Spawn
-  categories: [ HideSpawnMenu ] # LuaM
+  categories: [ HideSpawnMenu ] # SCM
   components:
   - type: SpawnPoint
-    # job_id: TsfCivilian # LuaM: role is disabled
+    # job_id: TsfCivilian # SCM: role is disabled
   - type: Sprite
     sprite: _NF/Structures/Decoration/banner.rsi
     state: banner-blue
@@ -39,10 +39,10 @@
   id: SpawnPointPDVInfantry
   parent: SpawnPointJobBase
   name: PDV Infantry
-  categories: [ HideSpawnMenu ] # LuaM
+  categories: [ HideSpawnMenu ] # SCM
   components:
   - type: SpawnPoint
-    # job_id: PdvInfantry # LuaM: role is disabled
+    # job_id: PdvInfantry # SCM: role is disabled
   - type: Sprite
     sprite: Structures/Decoration/banner.rsi
     state: banner-red
@@ -164,10 +164,10 @@
   id: SpawnPointTsfInfantry
   parent: SpawnPointJobBase
   name: TSF Infantry
-  categories: [ HideSpawnMenu ] # LuaM
+  categories: [ HideSpawnMenu ] # SCM
   components:
   - type: SpawnPoint
-    # job_id: TsfInfantry # LuaM: role is disabled
+    # job_id: TsfInfantry # SCM: role is disabled
   - type: Sprite
     sprite: _NF/Markers/jobs.rsi
     layers:

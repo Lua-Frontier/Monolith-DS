@@ -1,6 +1,6 @@
 - type: entity
   name: LWC Vector (9x19mm)
-  parent: BaseWeaponSubMachineGun # LuaM: removed BaseGunWieldable
+  parent: BaseWeaponSubMachineGun # SCM: removed BaseGunWieldable
   id: WeaponSubMachineGunVector9x19mm
   description: An excellent fully automatic SMG. Uses 9x19mm ammo. An Erebus railmount is present on the top of the reciever and the bottom of the handguard for optics and grips.
   components:
@@ -13,7 +13,7 @@
         map: ["enum.GunVisualLayers.Mag"]
       - map: ["gripAttachment"]
       - map: ["opticAttachment"]
-  #- type: GunWieldBonus # Commented by LuaM
+  #- type: GunWieldBonus # Commented by SCM
   #  minAngle: -5
   #  maxAngle: -5
   - type: Clothing
@@ -126,7 +126,7 @@
 
 - type: entity
   name: LWC Vector (.45 ACP)
-  parent: BaseWeaponSubMachineGun # LuaM: removed BaseGunWieldable
+  parent: BaseWeaponSubMachineGun # SCM: removed BaseGunWieldable
   id: WeaponSubMachineGunVector45_ACP
   description: An excellent fully automatic SMG. Uses .45 ACP ammo. An Erebus railmount is present on the top of the reciever and the bottom of the handguard for optics and grips.
   components:
@@ -139,7 +139,7 @@
         map: ["enum.GunVisualLayers.Mag"]
       - map: ["gripAttachment"]
       - map: ["opticAttachment"]
-  #- type: GunWieldBonus # Commented by LuaM
+  #- type: GunWieldBonus # Commented by SCM
   #  minAngle: -5
   #  maxAngle: -5
   - type: Clothing

@@ -41,7 +41,7 @@
       - CableCoil
       components:
       - ConstructionMaterials
-      - FloorTile # LuaM
+      - FloorTile # SCM
     blacklist:
       tags:
       - PrizeTicket

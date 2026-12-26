@@ -31,7 +31,7 @@
     - ClothMade
     - Bread
     - Slice
-    - BountyCottonBun # LuaM
+    - BountyCottonBun # SCM
   - type: MothFood # Frontier
 
 - type: entity

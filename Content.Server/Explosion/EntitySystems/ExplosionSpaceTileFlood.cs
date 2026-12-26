@@ -13,11 +13,11 @@ public sealed class ExplosionSpaceTileFlood : ExplosionTileFlood
     ///     about what grid (which could be more than one), and in what directions the space-based explosion is allowed
     ///     to propagate from this tile.
     /// </summary>
-    private readonly Dictionary<Vector2i, BlockedSpaceTile> _gridBlockMap; // LuaM
-    // LuaM-start
+    private readonly Dictionary<Vector2i, BlockedSpaceTile> _gridBlockMap; // SCM
+    // SCM-start
     private readonly EntityUid? _referenceGrid;
     private readonly Dictionary<Vector2i, ExplosionSystem.NeighborFlag>? _referenceEdges;
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     After every iteration, this data set will store all the grid-tiles that were reached as a result of the
@@ -29,7 +29,7 @@ public sealed class ExplosionSpaceTileFlood : ExplosionTileFlood
 
     public ExplosionSpaceTileFlood(ExplosionSystem system, MapCoordinates epicentre, EntityUid? referenceGrid, List<EntityUid> localGrids, float maxDistance)
     {
-        // LuaM-start
+        // SCM-start
         (_gridBlockMap, TileSize) = system.TransformGridEdges(epicentre, referenceGrid, localGrids, maxDistance, out var edges);
         _referenceGrid = referenceGrid;
         // A hull can change while the explosion is being processed. Keep its original edge flags.
@@ -52,7 +52,7 @@ public sealed class ExplosionSpaceTileFlood : ExplosionTileFlood
 
         return _gridBlockMap.GetValueOrDefault(tile);
     }
-    // LuaM-end
+    // SCM-end
 
     public int AddNewTiles(int iteration, HashSet<Vector2i> inputSpaceTiles)
     {
@@ -135,13 +135,13 @@ public sealed class ExplosionSpaceTileFlood : ExplosionTileFlood
         // It might be the case that the initial space-explosion tile actually overlaps on a grid. In that case we
         // need to manually add it to the `spaceToGridTiles` dictionary. This would normally be done automatically
         // during the neighbor finding steps.
-        if (GetBlocker(initialTile) is { } blocker) // LuaM
+        if (GetBlocker(initialTile) is { } blocker) // SCM
             JumpToGrid(blocker);
     }
 
     protected override void ProcessNewTile(int iteration, Vector2i tile, AtmosDirection entryDirection)
     {
-        if (GetBlocker(tile) is not { } blocker) // LuaM
+        if (GetBlocker(tile) is not { } blocker) // SCM
         {
             // this tile does not intersect any grids. Add it (if its new) and continue.
             if (ProcessedTiles.Add(tile))
@@ -183,11 +183,11 @@ public sealed class ExplosionSpaceTileFlood : ExplosionTileFlood
 
     protected override AtmosDirection GetUnblockedDirectionOrAll(Vector2i tile)
     {
-        // LuaM-start: a direction check alone needs no blocker object.
+        // SCM-start: a direction check alone needs no blocker object.
         if (_referenceEdges?.ContainsKey(tile) == true)
             return AtmosDirection.Invalid;
 
         return _gridBlockMap.TryGetValue(tile, out var blocker) ? blocker.UnblockedDirections : AtmosDirection.All;
-        // LuaM-end
+        // SCM-end
     }
 }

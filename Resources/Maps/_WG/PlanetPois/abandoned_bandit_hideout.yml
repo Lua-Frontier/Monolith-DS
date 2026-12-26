@@ -59,28 +59,28 @@ entities:
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorGlass1
+            id: SCMDecorN14DecorFloorGlass1
           decals:
             100: 6,6
         - node:
             angle: 3.141593 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorGlass3
+            id: SCMDecorN14DecorFloorGlass3
           decals:
             101: 6,6
         - node:
             angle: -1.570796 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorGlass4
+            id: SCMDecorN14DecorFloorGlass4
           decals:
             102: 2,7
         - node:
             angle: -1.570796 rad
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorN14DecorFloorGlass6
+            id: SCMDecorN14DecorFloorGlass6
           decals:
             103: 7,3
             104: 2,7

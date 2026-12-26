@@ -159,7 +159,7 @@ public sealed partial class AirAlarmSystem : EntitySystem
             [DeviceNetworkConstants.Command] = AirAlarmSetMode,
             [AirAlarmSetMode] = mode
         };
-        WriteModeStamp(uid, payload); // LuaM
+        WriteModeStamp(uid, payload); // SCM
 
         _deviceNet.QueuePacket(uid, null, payload);
     }
@@ -309,13 +309,13 @@ public sealed partial class AirAlarmSystem : EntitySystem
 
     private void OnUpdateAutoMode(EntityUid uid, AirAlarmComponent component, AirAlarmUpdateAutoModeMessage args)
     {
-        // LuaM-start
+        // SCM-start
         if (!AccessCheck(uid, args.Actor, component))
         {
             UpdateUI(uid, component);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         component.AutoMode = args.Enabled;
 
@@ -513,7 +513,7 @@ public sealed partial class AirAlarmSystem : EntitySystem
 
         UpdateUI(uid, controller);
 
-        StampLocalMode(uid, origin); // LuaM
+        StampLocalMode(uid, origin); // SCM
 
         // setting sync deals with the issue of air alarms
         // in the same network needing to have the same mode
@@ -576,7 +576,7 @@ public sealed partial class AirAlarmSystem : EntitySystem
                 if (!args.Data.TryGetValue(AirAlarmSetMode, out AirAlarmMode alarmMode))
                     break;
 
-                // LuaM-start
+                // SCM-start
                 if (!TryAcceptModeStamp(uid, args.Data))
                     return;
 
@@ -585,7 +585,7 @@ public sealed partial class AirAlarmSystem : EntitySystem
                     SyncMode(uid, alarmMode);
                     return;
                 }
-                // LuaM-end
+                // SCM-end
 
                 SetMode(uid, args.SenderAddress, alarmMode, uiOnly: false);
 

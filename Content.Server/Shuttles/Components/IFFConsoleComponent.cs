@@ -1,5 +1,5 @@
 using Content.Server.Shuttles.Systems;
-using Content.Shared._NF.Shipyard; // LuaM
+using Content.Shared._NF.Shipyard; // SCM
 using Content.Shared.Shuttles.Components;
 
 namespace Content.Server.Shuttles.Components;
@@ -14,7 +14,7 @@ public sealed partial class IFFConsoleComponent : Component
     public IFFFlags AllowedFlags = IFFFlags.HideLabel;
 
     /// <summary>
-    /// LuaM: shipyard listings of the ships this console works on. Empty means any grid.
+    /// SCM: shipyard listings of the ships this console works on. Empty means any grid.
     /// </summary>
     [DataField]
     public List<ShipyardConsoleUiKey> AllowedShipGroups = new();

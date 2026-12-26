@@ -1,6 +1,6 @@
-using Content.Server._LuaM.Announcements; // LuaM
-using Content.Shared._LuaM.Announcements; // LuaM
-using Content.Server._LuaM.Audio; // LuaM
+using Content.Server._SCM.Announcements; // SCM
+using Content.Shared._SCM.Announcements; // SCM
+using Content.Server._SCM.Audio; // SCM
 using System.Collections.Immutable;
 using System.Globalization;
 using System.Linq;
@@ -21,7 +21,7 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
-using Content.Shared.Speech; // LuaM
+using Content.Shared.Speech; // SCM
 using Content.Shared._Starlight.CollectiveMind; // Goobstation - Starlight collective mind port
 using Content.Shared.Database;
 using Content.Shared.Examine;
@@ -45,8 +45,8 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Replays;
 using Robust.Shared.Utility;
-using Content.Server._LuaM.Chat; // LuaM
-using Content.Server._LuaM.Hearing; // LuaM
+using Content.Server._SCM.Chat; // SCM
+using Content.Server._SCM.Hearing; // SCM
 
 namespace Content.Server.Chat.Systems;
 
@@ -76,11 +76,11 @@ public sealed partial class ChatSystem : SharedChatSystem
     [Dependency] private DiscordChatLink _discordLink = default!;
     [Dependency] private LanguageSystem _language = default!; // Einstein Engines - Language
     [Dependency] private CollectiveMindUpdateSystem _collectiveMind = default!; // Goobstation - Starlight collective mind port
-    [Dependency] private ScreenAnnouncementSystem _screenAnnouncements = default!; // LuaM
-    [Dependency] private AnnouncementAudioSystem _announcementAudio = default!; // LuaM
-    [Dependency] private DeafSpeechSystem _deafSpeech = default!; // LuaM
+    [Dependency] private ScreenAnnouncementSystem _screenAnnouncements = default!; // SCM
+    [Dependency] private AnnouncementAudioSystem _announcementAudio = default!; // SCM
+    [Dependency] private DeafSpeechSystem _deafSpeech = default!; // SCM
 
-    [Dependency] private Robust.Shared.Timing.IGameTiming _timing = default!; // LuaM
+    [Dependency] private Robust.Shared.Timing.IGameTiming _timing = default!; // SCM
 
     public const int VoiceRange = 10; // how far voice goes in world units
     public const int WhisperClearRange = 2; // how far whisper goes while still being understandable, in world units
@@ -234,7 +234,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         // todo free me from chat code
         if (player != null)
         {
-            // LuaM-start
+            // SCM-start
             /* LuaCorp - IC spam filter - Check player input before radio routing and shorthand emotes.
             This code is licensed under AGPLv3. See AGPLv3.txt */
             if (BlockRestrictedText(player, message))
@@ -250,7 +250,7 @@ public sealed partial class ChatSystem : SharedChatSystem
 
                 return;
             }
-            // LuaM-end
+            // SCM-end
         }
 
         if (desiredType == InGameICChatType.Speak && message.StartsWith(LocalPrefix))
@@ -270,7 +270,7 @@ public sealed partial class ChatSystem : SharedChatSystem
 
         message = SanitizeInGameICMessage(source, message, out var emoteStr, shouldCapitalize, shouldPunctuate, shouldCapitalizeTheWordI);
 
-        // LuaM-start
+        // SCM-start
         var sendShorthandEmote = player != null && emoteStr != message && emoteStr != null;
         try
         {
@@ -330,7 +330,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             if (sendShorthandEmote)
                 SendEntityEmote(source, emoteStr!, range, nameOverride, language, ignoreActionBlocker); // Einstein Engines - Language
         }
-        // LuaM-end
+        // SCM-end
     }
 
     public void TrySendInGameOOCMessage(
@@ -372,7 +372,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         switch (sendType)
         {
             case InGameOOCChatType.Dead:
-                if (BlockRestrictedText(player, message)) // LuaM
+                if (BlockRestrictedText(player, message)) // SCM
                     return;
 
                 SendDeadChat(source, player, message, hideChat);
@@ -390,7 +390,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         return sound == null ? DefaultAnnouncementSoundResolved : _audio.ResolveSound(sound);
     }
 
-    // LuaM-start: comms can add the stock cue while retaining their custom announcement sound.
+    // SCM-start: comms can add the stock cue while retaining their custom announcement sound.
     public void PlayAnnouncementSound(Filter filter, SoundSpecifier? sound = null, bool includeDefaultSound = false)
     {
         var resolved = ResolveAnnouncementSound(sound);
@@ -398,7 +398,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             _announcementAudio.Mark(_audio.PlayGlobal(DefaultAnnouncementSoundResolved, filter, true, AudioParams.Default.WithVolume(-2f)));
         _announcementAudio.Mark(_audio.PlayGlobal(resolved, filter, true, AudioParams.Default.WithVolume(-2f)));
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Dispatches an announcement to all.
@@ -413,19 +413,19 @@ public sealed partial class ChatSystem : SharedChatSystem
         bool playSound = true,
         SoundSpecifier? announcementSound = null,
         Color? colorOverride = null,
-        ScreenAnnouncementStyle style = ScreenAnnouncementStyle.System, // LuaM
-        EntityUid? speaker = null, // LuaM
-        string? portraitName = null, bool includeDefaultSound = false // LuaM
+        ScreenAnnouncementStyle style = ScreenAnnouncementStyle.System, // SCM
+        EntityUid? speaker = null, // SCM
+        string? portraitName = null, bool includeDefaultSound = false // SCM
         )
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
         var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message)));
         _chatManager.ChatMessageToAll(ChatChannel.Radio, message, wrappedMessage, default, false, true, colorOverride);
-        _screenAnnouncements.Send(sender, message, style, colorOverride, speaker: speaker, portraitName: portraitName); // LuaM
+        _screenAnnouncements.Send(sender, message, style, colorOverride, speaker: speaker, portraitName: portraitName); // SCM
         if (playSound)
         {
-            PlayAnnouncementSound(Filter.Broadcast(), announcementSound, includeDefaultSound); // LuaM
+            PlayAnnouncementSound(Filter.Broadcast(), announcementSound, includeDefaultSound); // SCM
         }
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Global station announcement from {sender}: {message}");
     }
@@ -449,16 +449,16 @@ public sealed partial class ChatSystem : SharedChatSystem
         SoundSpecifier? announcementSound = null,
         Color? colorOverride = null,
         ScreenAnnouncementStyle style = ScreenAnnouncementStyle.System,
-        EntityUid? speaker = null, string? portraitName = null, bool includeDefaultSound = false) // LuaM
+        EntityUid? speaker = null, string? portraitName = null, bool includeDefaultSound = false) // SCM
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
         var wrappedMessage = Loc.GetString("chat-manager-sender-announcement-wrap-message", ("sender", sender), ("message", FormattedMessage.EscapeText(message)));
         _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message, wrappedMessage, source ?? default, false, true, colorOverride);
-        _screenAnnouncements.Send(sender, message, style, colorOverride, filter, speaker, portraitName); // LuaM
+        _screenAnnouncements.Send(sender, message, style, colorOverride, filter, speaker, portraitName); // SCM
         if (playSound)
         {
-            PlayAnnouncementSound(filter, announcementSound, includeDefaultSound); // LuaM
+            PlayAnnouncementSound(filter, announcementSound, includeDefaultSound); // SCM
         }
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Station Announcement from {sender}: {message}");
     }
@@ -479,8 +479,8 @@ public sealed partial class ChatSystem : SharedChatSystem
         SoundSpecifier? announcementSound = null,
         Color? colorOverride = null,
         ScreenAnnouncementStyle style = ScreenAnnouncementStyle.System,
-        EntityUid? speaker = null, string? portraitName = null, bool includeDefaultSound = false, // LuaM
-        bool showOnScreen = true) // LuaM
+        EntityUid? speaker = null, string? portraitName = null, bool includeDefaultSound = false, // SCM
+        bool showOnScreen = true) // SCM
     {
         sender ??= Loc.GetString("chat-manager-sender-announcement");
 
@@ -498,12 +498,12 @@ public sealed partial class ChatSystem : SharedChatSystem
         var filter = _stationSystem.GetInStation(stationDataComp);
 
         _chatManager.ChatMessageToManyFiltered(filter, ChatChannel.Radio, message, wrappedMessage, source, false, true, colorOverride);
-        if (showOnScreen) // LuaM
-            _screenAnnouncements.Send(sender, message, style, colorOverride, filter, speaker, portraitName); // LuaM
+        if (showOnScreen) // SCM
+            _screenAnnouncements.Send(sender, message, style, colorOverride, filter, speaker, portraitName); // SCM
 
         if (playDefaultSound)
         {
-            PlayAnnouncementSound(filter, announcementSound, includeDefaultSound); // LuaM
+            PlayAnnouncementSound(filter, announcementSound, includeDefaultSound); // SCM
         }
 
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Station Announcement on {station} from {sender}: {message}");
@@ -541,19 +541,19 @@ public sealed partial class ChatSystem : SharedChatSystem
         var admins = _adminManager.ActiveAdmins
             .Select(p => p.Channel);
 
-        var escapedMessage = FormattedMessage.EscapeText(message); // LuaM
+        var escapedMessage = FormattedMessage.EscapeText(message); // SCM
 
         string messageWrap = Loc.GetString("collective-mind-chat-wrap-message",
-            ("message", escapedMessage), // LuaM message > escapedMessage
+            ("message", escapedMessage), // SCM message > escapedMessage
             ("channel", collectiveMind.LocalizedName),
             ("number", Number));
         string namedMessageWrap = Loc.GetString("collective-mind-chat-wrap-message-named",
             ("source", source),
-            ("message", escapedMessage), // LuaM message > escapedMessage
+            ("message", escapedMessage), // SCM message > escapedMessage
             ("channel", collectiveMind.LocalizedName));
         string adminMessageWrap = Loc.GetString("collective-mind-chat-wrap-message-admin",
             ("source", source),
-            ("message", escapedMessage), // LuaM message > escapedMessage
+            ("message", escapedMessage), // SCM message > escapedMessage
             ("channel", collectiveMind.LocalizedName),
             ("number", Number));
 
@@ -691,7 +691,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         if (!_actionBlocker.CanSpeak(source) && !ignoreActionBlocker)
             return;
 
-        var message = TransformSpeech(source, FormattedMessage.RemoveMarkupPermissive(originalMessage), language); // Einstein Engines - Language // LuaM
+        var message = TransformSpeech(source, FormattedMessage.RemoveMarkupPermissive(originalMessage), language); // Einstein Engines - Language // SCM
         if (message.Length == 0)
             return;
 
@@ -729,7 +729,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             // How the entity perceives the message depends on whether it can understand its language
             var perceivedMessage = canUnderstandLanguage ? message : languageObfuscatedMessage;
 
-            // LuaM-start: deaf creatures hear no speech, a concussed one makes out only part of the words
+            // SCM-start: deaf creatures hear no speech, a concussed one makes out only part of the words
             if (listener != source && _deafSpeech.IsDeaf(listener, out var whisperPartial))
             {
                 if (!whisperPartial)
@@ -737,7 +737,7 @@ public sealed partial class ChatSystem : SharedChatSystem
 
                 perceivedMessage = _deafSpeech.Garble(perceivedMessage);
             }
-            // LuaM-end
+            // SCM-end
 
             // Result is the intermediate message derived from the perceived one via obfuscation
             // Wrapped message is the result wrapped in an "x says y" string
@@ -799,7 +799,7 @@ public sealed partial class ChatSystem : SharedChatSystem
         bool hideLog = false,
         bool ignoreActionBlocker = false)
     {
-        var message = TransformSpeech(source, FormattedMessage.RemoveMarkupPermissive(originalMessage), language); // LuaM
+        var message = TransformSpeech(source, FormattedMessage.RemoveMarkupPermissive(originalMessage), language); // SCM
         if (message.Length == 0)
             return;
 
@@ -836,7 +836,7 @@ public sealed partial class ChatSystem : SharedChatSystem
                 !HasComp<GhostComponent>(listener))
                 continue;
 
-            // LuaM-start: deaf creatures hear no speech, a concussed one makes out only part of the words
+            // SCM-start: deaf creatures hear no speech, a concussed one makes out only part of the words
             if (listener != source && _deafSpeech.IsDeaf(listener, out var directPartial))
             {
                 if (!directPartial)
@@ -844,7 +844,7 @@ public sealed partial class ChatSystem : SharedChatSystem
 
                 perceivedMessage = _deafSpeech.Garble(perceivedMessage);
             }
-            // LuaM-end
+            // SCM-end
 
             var wrappedMessage = WrapWhisperMessage(source, "chat-manager-entity-whisper-wrap-message", name, perceivedMessage, language);
             _chatManager.ChatMessageToOne(ChatChannel.CollectiveMind, message, wrappedMessage, source, false, session.Channel);
@@ -897,13 +897,13 @@ public sealed partial class ChatSystem : SharedChatSystem
         var wrappedMessage = Loc.GetString("chat-manager-entity-me-wrap-message",
             ("entityName", name),
             ("entity", ent),
-            ("message", FormattedMessage.RemoveMarkupPermissive(action))); // LuaM
+            ("message", FormattedMessage.RemoveMarkupPermissive(action))); // SCM
 
         if (checkEmote)
             TryEmoteChatInput(source, action);
         SendInVoiceRange(ChatChannel.Emotes, name, action, wrappedMessage, obfuscated: "", obfuscatedWrappedMessage: "", source, range, author); // Einstein Engines - Language
 
-        // LuaM - lets the holopads relay the emotes of everyone around them
+        // SCM - lets the holopads relay the emotes of everyone around them
         var emoteSentEv = new EntityEmoteSentEvent(source, action, range);
         RaiseLocalEvent(ref emoteSentEv);
         if (!hideLog)
@@ -1046,7 +1046,7 @@ public sealed partial class ChatSystem : SharedChatSystem
                 continue;
             EntityUid listener = session.AttachedEntity.Value;
 
-            // LuaM-start: deaf creatures hear no speech, a concussed one makes out only part of the words. Emotes and LOOC reach them whole
+            // SCM-start: deaf creatures hear no speech, a concussed one makes out only part of the words. Emotes and LOOC reach them whole
             if (channel == ChatChannel.Local && listener != source && _deafSpeech.IsDeaf(listener, out var partialSpeech))
             {
                 if (!partialSpeech)
@@ -1057,7 +1057,7 @@ public sealed partial class ChatSystem : SharedChatSystem
                 _chatManager.ChatMessageToOne(channel, garbled, WrapPublicMessage(source, name, garbled, language), source, entHideChat, session.Channel, author: author);
                 continue;
             }
-            // LuaM-end
+            // SCM-end
 
             // If the channel does not support languages, or the entity can understand the message, send the original message, otherwise send the obfuscated version
             if (channel == ChatChannel.LOOC || channel == ChatChannel.Emotes || _language.CanUnderstand(listener, language.ID))
@@ -1070,18 +1070,18 @@ public sealed partial class ChatSystem : SharedChatSystem
         _replay.RecordServerMessage(new ChatMessage(channel, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));
     }
 
-    // LuaM-start
+    // SCM-start
     internal bool BlockRestrictedText(ICommonSession player, string message)
     {
         if (!SpeechSpamFilter.ContainsBlockedText(message))
             return false;
 
-        var warning = Loc.GetString("luam-chat-cannot-say");
+        var warning = Loc.GetString("scm-chat-cannot-say");
         _chatManager.ChatMessageToOne(ChatChannel.Server, warning, warning, EntityUid.Invalid, false,
             player.Channel, colorOverride: Color.Orange);
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     Returns true if the given player is 'allowed' to send the given message, false otherwise.
@@ -1229,11 +1229,11 @@ public sealed partial class ChatSystem : SharedChatSystem
             ("verb", PickSpeechVerb(speech, language)),
             ("fontType", language.SpeechOverride.FontId ?? speech.FontId),
             ("fontSize", language.SpeechOverride.FontSize ?? speech.FontSize),
-            ("message", FormattedMessage.EscapeText(message)), // LuaM message > FormattedMessage.EscapeText(message)
+            ("message", FormattedMessage.EscapeText(message)), // SCM message > FormattedMessage.EscapeText(message)
             ("language", GetLanguageDisplay(language)));
     }
 
-    // LuaM start
+    // SCM start
     public string PickSpeechVerb(SpeechVerbPrototype speech, LanguagePrototype language)
     {
         var verbId = language.SpeechOverride.SpeechVerbOverrides is { } verbsOverride
@@ -1249,7 +1249,7 @@ public sealed partial class ChatSystem : SharedChatSystem
             ? Loc.GetString("chat-manager-language-prefix", ("language", language.ChatName))
             : "";
     }
-    // LuaM end
+    // SCM end
     // Einstein Engines - Language end
 
 

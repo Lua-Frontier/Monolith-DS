@@ -13,7 +13,7 @@
   - MothroachMustardCube
   - MouseCube
   - CockroachCube
-  - SnailCube # LuaM
+  - SnailCube # SCM
 
 - type: latheRecipePack
   id: HostileCubesStatic
@@ -37,9 +37,9 @@
   - ReptilianCube
   - VulpkaninCube
   - SlimePersonCube
-#  - YowieCube #LuaM - Disabled...  Хуй вам а не выключение передозов
+#  - YowieCube #SCM - Disabled...  Хуй вам а не выключение передозов
   - VoxCube
   - ResomiCube
   - GoblinCube
   - ChitinidCube
-  - ProtogenCube #LuaM - enabled
+  - ProtogenCube #SCM - enabled

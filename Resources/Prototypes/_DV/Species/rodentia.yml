@@ -8,9 +8,9 @@
   markingLimits: MobRodentiaMarkingLimits
   dollPrototype: MobRodentiaDummy
   skinColoration: Hues
-  maleFirstNames: NamesRodentiaMale # LuaM: names_rodentia_male > NamesRodentiaMale
-  femaleFirstNames: NamesRodentiaFemale # LuaM: names_rodentia_female > NamesRodentiaFemale
-  lastNames: NamesRodentiaLast # LuaM: names_rodentia_last > NamesRodentiaLast
+  maleFirstNames: NamesRodentiaMale # SCM: names_rodentia_male > NamesRodentiaMale
+  femaleFirstNames: NamesRodentiaFemale # SCM: names_rodentia_female > NamesRodentiaFemale
+  lastNames: NamesRodentiaLast # SCM: names_rodentia_last > NamesRodentiaLast
   naming: LastFirst
 
 - type: speciesBaseSprites

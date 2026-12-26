@@ -70,11 +70,11 @@
   id: ComputerWallmountBroken
   suffix: Wallmount
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: WallMountedItems
     sprite: _NF/Structures/Machines/computer_wallmount.rsi
-    layers: # LuaM: state > layers
+    layers: # SCM: state > layers
     - map: [ "computerLayerBody" ]
       state: broken_wallmount

@@ -9,7 +9,7 @@ using Content.Server.EntityEffects.Effects;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Server.EntityEffects;
 using Content.Shared.Body.Systems;
-using Content.Shared._LuaM.Performance; // LuaM
+using Content.Shared._SCM.Performance; // SCM
 using Content.Shared.Alert;
 using Content.Shared.Atmos;
 using Content.Shared.Body.Components;
@@ -21,9 +21,9 @@ using Content.Shared.Damage;
 using Content.Shared.Database;
 using Content.Shared.EntityEffects;
 using Content.Shared.Mobs.Systems;
-using Content.Goobstation.Common.Grab; // LuaM
-using Content.Goobstation.Common.MartialArts; // LuaM
-using Content.Goobstation.Shared.GrabIntent; // LuaM
+using Content.Goobstation.Common.Grab; // SCM
+using Content.Goobstation.Common.MartialArts; // SCM
+using Content.Goobstation.Shared.GrabIntent; // SCM
 using JetBrains.Annotations;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
@@ -62,7 +62,7 @@ public sealed partial class RespiratorSystem : EntitySystem
     private void OnMapInit(Entity<RespiratorComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.UpdateInterval
-            - TickSpread.Offset(ent, ent.Comp.UpdateInterval); // LuaM: not all on the tick the round started
+            - TickSpread.Offset(ent, ent.Comp.UpdateInterval); // SCM: not all on the tick the round started
     }
 
     private void OnUnpaused(Entity<RespiratorComponent> ent, ref EntityUnpausedEvent args)
@@ -86,16 +86,16 @@ public sealed partial class RespiratorSystem : EntitySystem
             if (_mobState.IsDead(uid) || HasComp<BreathingImmunityComponent>(uid)) // Shitmed: BreathingImmunity
                 continue;
 
-            // LuaM-start: submerged swimmers can spend stamina to hold their breath.
+            // SCM-start: submerged swimmers can spend stamina to hold their breath.
             var airBlocked = IsAirBlocked(uid);
             if (!airBlocked && WgHoldBreath(uid, respirator, body))
                 continue;
-            // LuaM-end
+            // SCM-end
 
             UpdateSaturation(uid, -(float) respirator.UpdateInterval.TotalSeconds, respirator);
 
             if (!_mobState.IsIncapacitated(uid) && !HasComp<DebrainedComponent>(uid) // Shitmed Change - Cannot breathe in crit or when no brain.
-                && !airBlocked) // LuaM
+                && !airBlocked) // SCM
             {
                 switch (respirator.Status)
                 {
@@ -110,7 +110,7 @@ public sealed partial class RespiratorSystem : EntitySystem
                 }
             }
 
-            if (respirator.Saturation < respirator.SuffocationThreshold || airBlocked) // LuaM: airBlocked
+            if (respirator.Saturation < respirator.SuffocationThreshold || airBlocked) // SCM: airBlocked
             {
                 if (_gameTiming.CurTime >= respirator.LastGaspEmoteTime + respirator.GaspEmoteCooldown)
                 {
@@ -128,13 +128,13 @@ public sealed partial class RespiratorSystem : EntitySystem
         }
     }
 
-    // LuaM-start: a choke grab and a Krav Maga lung punch stop breathing
+    // SCM-start: a choke grab and a Krav Maga lung punch stop breathing
     private bool IsAirBlocked(EntityUid uid)
     {
         return HasComp<KravMagaBlockedBreathingComponent>(uid)
                || TryComp<GrabbableComponent>(uid, out var grabbable) && grabbable.GrabStage == GrabStage.Suffocate;
     }
-    // LuaM-end
+    // SCM-end
 
     public void Inhale(EntityUid uid, BodyComponent? body = null)
     {
@@ -191,7 +191,7 @@ public sealed partial class RespiratorSystem : EntitySystem
         foreach (var (organUid, lung, _) in organs)
         {
             _atmosSys.Merge(outGas, lung.Air);
-            _lungSystem.ClearAir(lung); // LuaM
+            _lungSystem.ClearAir(lung); // SCM
 
             if (_solutionContainerSystem.ResolveSolution(organUid, lung.SolutionName, ref lung.Solution))
                 _solutionContainerSystem.RemoveAllSolution(lung.Solution.Value);

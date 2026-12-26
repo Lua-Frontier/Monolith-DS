@@ -11,7 +11,7 @@ namespace Content.Shared.Body.Components;
 public sealed partial class LungComponent : Component
 {
     [DataField]
-    [Access(typeof(LungSystem))] // LuaM
+    [Access(typeof(LungSystem))] // SCM
     public GasMixture Air = new()
     {
         Volume = 6,

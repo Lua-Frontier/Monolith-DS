@@ -60,7 +60,7 @@ public sealed partial class ShipSteererComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public float AnchorMaxVelocity = 5f;
 
-    // LuaM-start
+    // SCM-start
     [ViewVariables]
     public bool AnchorBraking;
 
@@ -75,7 +75,7 @@ public sealed partial class ShipSteererComponent : Component
 
     [ViewVariables]
     public bool ForceArrive;
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// How unwilling we are to use brake to adjust our velocity. Higher means less willing.
@@ -222,9 +222,9 @@ public sealed partial class ShipSteererComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public float TargetRotation = 0f;
 
-    public float? MaxVelocity = null; // LuaM
+    public float? MaxVelocity = null; // SCM
 
-    // LuaM-start
+    // SCM-start
     [ViewVariables(VVAccess.ReadWrite)]
     public bool AvoidNebulae;
 
@@ -242,7 +242,7 @@ public sealed partial class ShipSteererComponent : Component
     public int NebulaDetourSide;
 
     public TimeSpan NextNebulaCheck;
-    // LuaM-end
+    // SCM-end
 }
 
 public enum ShipSteeringStatus : byte

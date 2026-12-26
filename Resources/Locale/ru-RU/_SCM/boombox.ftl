@@ -1,0 +1,17 @@
+﻿scm-boombox-title = Бумбокс
+scm-boombox-eject = Извлечь
+scm-boombox-search = Поиск треков...
+scm-boombox-previous = Пред.
+scm-boombox-play = Играть
+scm-boombox-stop = Стоп
+scm-boombox-next = Далее
+scm-boombox-pause = Пауза
+scm-boombox-volume = Громкость
+scm-boombox-empty = Вставьте музыкальный чип
+scm-boombox-no-tracks = Нет треков
+scm-boombox-cycle = Сменить режим воспроизведения
+scm-boombox-single = Один трек и стоп
+scm-boombox-playlist = До конца плейлиста
+scm-boombox-repeat = Повтор текущего трека
+scm-boombox-slot = Музыкальный чип
+scm-vehicle-radio-title = Радио

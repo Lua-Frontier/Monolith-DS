@@ -2,7 +2,7 @@
   id: MonoMMCUtilityStatic
   recipes:
   - MotionDetectorMMC
-  - ClothingNeckWearableCameraMMC # LuaM
+  - ClothingNeckWearableCameraMMC # SCM
   - RCDMMC
   - RPDMMC
   - RCDAmmo
@@ -30,12 +30,12 @@
 - type: latheRecipePack
   id: MonoMMCUtilityResearch
   recipes:
-  # LuaM-start
+  # SCM-start
   - NebulaIntakeFlatpackMMC
   - NebulaCompressorFlatpackMMC
   - NebulaAnalyzerFlatpackMMC
   - NebulaConsoleFlatpackMMC
-  # LuaM-end
+  # SCM-end
   - NaniteApplicatorMMC
   - ShipRepairDeviceMMC
   - ShipRepairDeviceAmmo
@@ -50,11 +50,11 @@
   - PicoManipulatorStockPart
   - SuperMatterBinStockPart
   - SuperCapacitorStockPart
-  # LuaM-start
+  # SCM-start
   - FemtoManipulatorStockPart
   - BluespaceMatterBinStockPart
   - QuadraticCapacitorStockPart
-  # LuaM-end
+  # SCM-end
 
 - type: latheRecipePack
   id: MonoMMCGearResearch
@@ -67,15 +67,15 @@
   - WeaponShotgunMayonakaMMC
   - AutosurgeonSandevistanMMC
   - AutosurgeonAdvHeartMMC
-  - AutosurgeonMantisBladesMMC # LuaM: right and left merged
+  - AutosurgeonMantisBladesMMC # SCM: right and left merged
   - ShipVoucherMieyoYukikaze
   - ShipVoucherMieyoSenkusha
-  # LuaM-start:
+  # SCM-start:
   - ShipVoucherMieyoSunaru
   - ShipVoucherMieyoKibishi
   - AutosurgeonCombatMedipenRecipe
   - AutosurgeonStimulantRecipe
   - AutosurgeonHumanityChipMk3Recipe
   - AutosurgeonPlateletFactoriesMk2Recipe
-  # LuaM-end
+  # SCM-end
 

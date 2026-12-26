@@ -46,7 +46,7 @@
   id: CrateFunPlushie
   parent: CrateGenericSteel
   name: plushie crate
-  description: A buncha soft plushies. Throw them around and then wonder how anyone ever justified this purchase to NanoTrasen. # LuaM
+  description: A buncha soft plushies. Throw them around and then wonder how anyone ever justified this purchase to NanoTrasen. # SCM
   components:
   - type: EntityTableContainerFill
     containers:
@@ -59,7 +59,7 @@
   id: CrateFunLizardPlushieBulk
   parent: CrateGenericSteel
   name: bulk lizard plushie crate
-  description: A buncha soft lizard plushies. Throw them around and then wonder how anyone ever justified this purchase to NanoTrasen. # LuaM
+  description: A buncha soft lizard plushies. Throw them around and then wonder how anyone ever justified this purchase to NanoTrasen. # SCM
   components:
   - type: EntityTableContainerFill
     containers:
@@ -221,7 +221,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: VehicleLuaMATV # LuaM
+      - id: VehicleSCMATV # SCM
 
 - type: entity
   id: CrateFunSadTromboneImplants

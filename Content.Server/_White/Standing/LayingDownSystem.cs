@@ -2,7 +2,7 @@ using Content.Shared._White;
 using Content.Shared._White.Standing;
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
-using Robust.Shared.Player; // LuaM
+using Robust.Shared.Player; // SCM
 
 namespace Content.Server.Standing;
 
@@ -27,7 +27,7 @@ public sealed partial class LayingDownSystem : SharedLayingDownSystem
         Dirty(uid, layingDown);
     }
 
-    // LuaM-start
+    // SCM-start
     public override bool ShouldAutoGetUp(EntityUid uid, LayingDownComponent layingDown)
     {
         if (!TryComp<ActorComponent>(uid, out var actor))
@@ -35,5 +35,5 @@ public sealed partial class LayingDownSystem : SharedLayingDownSystem
 
         return _cfg.GetClientCVar(actor.PlayerSession.Channel, CCVars.AutoGetUp);
     }
-    // LuaM-end
+    // SCM-end
 }

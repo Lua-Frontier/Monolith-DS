@@ -8,9 +8,9 @@
   markingLimits: MobDionaMarkingLimits
   dollPrototype: MobDionaDummy
   skinColoration: Hues
-  maleFirstNames: NamesDionaFirst # LuaM: DionaFirst > NamesDionaFirst
-  femaleFirstNames: NamesDionaFirst #LuaM: DionaFirst > NamesDionaFirst
-  lastNames: NamesDionaLast # LuaM: DionaLast > NamesDionaLast
+  maleFirstNames: NamesDionaFirst # SCM: DionaFirst > NamesDionaFirst
+  femaleFirstNames: NamesDionaFirst #SCM: DionaFirst > NamesDionaFirst
+  lastNames: NamesDionaLast # SCM: DionaLast > NamesDionaLast
   naming: TheFirstofLast
 
 - type: speciesBaseSprites

@@ -18,7 +18,7 @@ public sealed partial class PdaSettingsButton : ContainerButton
 
     private readonly StyleBoxFlat _styleBox = new()
     {
-        BackgroundColor = Color.FromHex("#1A1F22") // LuaM: #252725 > #1A1F22
+        BackgroundColor = Color.FromHex("#1A1F22") // SCM: #252725 > #1A1F22
     };
 
     public string? Text

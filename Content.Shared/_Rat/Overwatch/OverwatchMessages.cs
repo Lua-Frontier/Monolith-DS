@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Announcements; // LuaM
+using Content.Shared._SCM.Announcements; // SCM
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._Rat.Overwatch;
@@ -263,16 +263,16 @@ public sealed class OverwatchAnnouncementEvent : EntityEventArgs
     /// </summary>
     public readonly Color Color;
 
-    public readonly AnnouncementPortraitSnapshot? Portrait; // LuaM
-    public readonly string Faction; // LuaM: explicit source metadata for announcement presentation.
+    public readonly AnnouncementPortraitSnapshot? Portrait; // SCM
+    public readonly string Faction; // SCM: explicit source metadata for announcement presentation.
 
-    public OverwatchAnnouncementEvent(string message, string targetName, string overwatchTitle, Color color, string faction = "", AnnouncementPortraitSnapshot? portrait = null) // LuaM
+    public OverwatchAnnouncementEvent(string message, string targetName, string overwatchTitle, Color color, string faction = "", AnnouncementPortraitSnapshot? portrait = null) // SCM
     {
         Message = message;
         TargetName = targetName;
         OverwatchTitle = overwatchTitle;
         Color = color;
-        Faction = faction; // LuaM
-        Portrait = portrait; // LuaM
+        Faction = faction; // SCM
+        Portrait = portrait; // SCM
     }
 }

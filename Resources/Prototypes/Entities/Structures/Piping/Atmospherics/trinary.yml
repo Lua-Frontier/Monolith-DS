@@ -84,13 +84,13 @@
   parent: GasFilterBase
   id: GasFilter
   components:
-  # LuaM-start
+  # SCM-start
   - type: AtmosPipeLayers
     alternativePrototypes:
       Primary: GasFilter
       Secondary: GasFilterAlt1
       Tertiary: GasFilterAlt2
-  # LuaM-end
+  # SCM-end
   - type: Flippable
     mirrorEntity: GasFilterFlipped
 
@@ -102,13 +102,13 @@
   placement:
     mode: SnapgridCenter
   components:
-  # LuaM-start
+  # SCM-start
   - type: AtmosPipeLayers
     alternativePrototypes:
       Primary: GasFilterFlipped
       Secondary: GasFilterFlippedAlt1
       Tertiary: GasFilterFlippedAlt2
-  # LuaM-end
+  # SCM-end
   - type: SubFloorHide
     visibleLayers:
     - enum.SubfloorLayers.FirstLayer
@@ -157,13 +157,13 @@
   placement:
     mode: SnapgridCenter
   components:
-    # LuaM-start
+    # SCM-start
     - type: AtmosPipeLayers
       alternativePrototypes:
         Primary: GasMixer
         Secondary: GasMixerAlt1
         Tertiary: GasMixerAlt2
-    # LuaM-end
+    # SCM-end
     - type: StationAiWhitelist # Mono
     - type: SubFloorHide
       visibleLayers:
@@ -218,13 +218,13 @@
   placement:
     mode: SnapgridCenter
   components:
-  # LuaM-start
+  # SCM-start
   - type: AtmosPipeLayers
     alternativePrototypes:
       Primary: GasMixerFlipped
       Secondary: GasMixerFlippedAlt1
       Tertiary: GasMixerFlippedAlt2
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     drawdepth: FloorObjects #imp
     sprite: Structures/Piping/Atmospherics/gasmixer.rsi
@@ -269,13 +269,13 @@
   placement:
     mode: SnapgridCenter
   components:
-    # LuaM-start
+    # SCM-start
     - type: AtmosPipeLayers
       alternativePrototypes:
         Primary: PressureControlledValve
         Secondary: PressureControlledValveAlt1
         Tertiary: PressureControlledValveAlt2
-    # LuaM-end
+    # SCM-end
     - type: AtmosDevice
     - type: Tag
       tags:

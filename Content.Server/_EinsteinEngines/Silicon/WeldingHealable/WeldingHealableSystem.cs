@@ -10,8 +10,8 @@ using Content.Shared.Tools;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Body.Systems;
 using SharedToolSystem = Content.Shared.Tools.Systems.SharedToolSystem;
-using Content.Shared.Interaction.Events; // LuaM
-using Content.Shared._LuaM.Traits; // LuaM
+using Content.Shared.Interaction.Events; // SCM
+using Content.Shared._SCM.Traits; // SCM
 
 namespace Content.Server._EinsteinEngines.Silicon.WeldingHealable;
 
@@ -26,7 +26,7 @@ public sealed partial class WeldingHealableSystem : SharedWeldingHealableSystem
     {
         SubscribeLocalEvent<WeldingHealableComponent, InteractUsingEvent>(Repair);
         SubscribeLocalEvent<WeldingHealableComponent, SiliconRepairFinishedEvent>(OnRepairFinished);
-        SubscribeLocalEvent<WeldingHealingComponent, UseInHandEvent>(OnUseInHand); //LuaM
+        SubscribeLocalEvent<WeldingHealingComponent, UseInHandEvent>(OnUseInHand); //SCM
     }
 
     private void OnRepairFinished(EntityUid uid, WeldingHealableComponent healableComponent, SiliconRepairFinishedEvent args)
@@ -53,7 +53,7 @@ public sealed partial class WeldingHealableSystem : SharedWeldingHealableSystem
 
         if (!args.Used.HasValue
             || _toolSystem.GetWelderFuelAndCapacity(args.Used.Value).fuel < component.FuelCost //Mono: Nanite applicator
-            || !HasDamage((args.Target.Value, damageable), component, args.User)) //LuaM HasDamage check 
+            || !HasDamage((args.Target.Value, damageable), component, args.User)) //SCM HasDamage check
             return;
 
             args.Handled = _toolSystem.UseTool
@@ -66,8 +66,8 @@ public sealed partial class WeldingHealableSystem : SharedWeldingHealableSystem
                 {
                     Delay = args.Delay
                 },
-                breakOnMove: component.BreakOnMove, // LuaM 
-                breakOnDamage: component.BreakOnDamage); //LuaM dedefault value
+                breakOnMove: component.BreakOnMove, // SCM
+                breakOnDamage: component.BreakOnDamage); //SCM dedefault value
     }
     private async void Repair(EntityUid uid, WeldingHealableComponent healableComponent, InteractUsingEvent args)
     {
@@ -85,7 +85,7 @@ public sealed partial class WeldingHealableSystem : SharedWeldingHealableSystem
         float delay = args.User == args.Target
             ? component.DoAfterDelay * component.SelfHealPenalty 
             : component.DoAfterDelay ;
-        delay *= GetRepairTimeMultiplier(args.Target); // LuaM
+        delay *= GetRepairTimeMultiplier(args.Target); // SCM
 
         args.Handled = _toolSystem.UseTool
             (args.Used,
@@ -97,11 +97,11 @@ public sealed partial class WeldingHealableSystem : SharedWeldingHealableSystem
             {
                 Delay = delay,
             },
-            breakOnMove: component.BreakOnMove, // LuaM default value
-            breakOnDamage: component.BreakOnDamage); // LuaM default value
+            breakOnMove: component.BreakOnMove, // SCM default value
+            breakOnDamage: component.BreakOnDamage); // SCM default value
     }
-    // LuaM self-heal with Use in Hand
-    //LuaM-start:
+    // SCM self-heal with Use in Hand
+    //SCM-start:
     private void OnUseInHand(Entity<WeldingHealingComponent> ent, ref UseInHandEvent args) 
     {
         var component = ent.Comp;
@@ -117,7 +117,7 @@ public sealed partial class WeldingHealableSystem : SharedWeldingHealableSystem
             return;
 
         float delay = component.DoAfterDelay * component.SelfHealPenalty;
-        delay *= GetRepairTimeMultiplier(args.User); // LuaM
+        delay *= GetRepairTimeMultiplier(args.User); // SCM
 
         args.Handled = _toolSystem.UseTool(
             ent.Owner,
@@ -138,7 +138,7 @@ public sealed partial class WeldingHealableSystem : SharedWeldingHealableSystem
     {
         return CompOrNull<HealingModifierComponent>(target)?.RepairTimeMultiplier ?? 1f;
     }
-    //LuaM-end
+    //SCM-end
 
     private bool HasDamage(Entity<DamageableComponent> damageable, WeldingHealingComponent healable, EntityUid user)
     {
@@ -146,10 +146,10 @@ public sealed partial class WeldingHealableSystem : SharedWeldingHealableSystem
             return false;
 
         foreach (var type in healable.Damage.DamageDict)
-            // if (damageable.Comp.Damage.DamageDict[type.Key].Value > 0) // Commented by LuaM  
+            // if (damageable.Comp.Damage.DamageDict[type.Key].Value > 0) // Commented by SCM
 
-            if (damageable.Comp.Damage.DamageDict.TryGetValue(type.Key, out var damage) && // LuaM: Safely handle missing damage types.
-                damage.Value > 0) // LuaM  
+            if (damageable.Comp.Damage.DamageDict.TryGetValue(type.Key, out var damage) && // SCM: Safely handle missing damage types.
+                damage.Value > 0) // SCM
             {
                 return true;
             }
@@ -162,9 +162,9 @@ public sealed partial class WeldingHealableSystem : SharedWeldingHealableSystem
         foreach (var part in _bodySystem.GetBodyChildrenOfType(damageable, targetType, symmetry: targetSymmetry))
             if (TryComp<DamageableComponent>(part.Id, out var damageablePart))
                 foreach (var type in healable.Damage.DamageDict)
-                    // if (damageablePart.Damage.DamageDict[type.Key].Value > 0) // Commented by LuaM  
-                    if (damageablePart.Damage.DamageDict.TryGetValue(type.Key, out var damage) // LuaM: Safely handle missing damage types.
-                    && damage.Value > 0) // LuaM  
+                    // if (damageablePart.Damage.DamageDict[type.Key].Value > 0) // Commented by SCM
+                    if (damageablePart.Damage.DamageDict.TryGetValue(type.Key, out var damage) // SCM: Safely handle missing damage types.
+                    && damage.Value > 0) // SCM
                     {
                         return true;
                     }

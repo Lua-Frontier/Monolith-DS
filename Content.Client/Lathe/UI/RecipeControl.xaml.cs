@@ -27,7 +27,7 @@ public sealed partial class RecipeControl : Control
         };
     }
 
-    public void SetCanProduce(bool canProduce) // LuaM
+    public void SetCanProduce(bool canProduce) // SCM
     {
         Button.Disabled = !canProduce;
     }

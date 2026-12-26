@@ -1,7 +1,7 @@
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: BeginnerGuide
-  name: guide-entry-colossus-first-trip # LuaM: Beginner's Guide > guide-entry-colossus-first-trip
-  text: "/ServerInfo/_LuaM/Guidebook/Start/BeginnerGuide.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/BeginnerGuide.xml > /ServerInfo/_LuaM/Guidebook/Start/BeginnerGuide.xml
-  priority: 10 # LuaM: 2 > 10 (section order)
-# LuaM-end
+  name: guide-entry-colossus-first-trip # SCM: Beginner's Guide > guide-entry-colossus-first-trip
+  text: "/ServerInfo/_SCM/Guidebook/Start/BeginnerGuide.xml" # SCM: /ServerInfo/_SCM/Guidebook/BeginnerGuide.xml > /ServerInfo/_SCM/Guidebook/Start/BeginnerGuide.xml
+  priority: 10 # SCM: 2 > 10 (section order)
+# SCM-end

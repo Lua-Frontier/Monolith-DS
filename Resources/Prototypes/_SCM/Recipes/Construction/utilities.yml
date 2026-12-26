@@ -1,0 +1,101 @@
+# FANS
+- type: construction
+  name: directional fan
+  id: AtmosDeviceFanDirectional
+  description: A thin fan, stopping the movement of gases across it.
+  icon:
+    sprite: Structures/Piping/Atmospherics/directionalfan.rsi
+    state: icon
+  graph: AtmosDeviceFanDirectional
+  startNode: start
+  targetNode: AtmosDeviceFanDirectional
+  category: construction-category-utilities
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+
+- type: construction
+  name: tiny fan
+  id: AtmosDeviceFanTiny
+  description: A tiny fan, releasing a thin gust of air.
+  icon:
+    sprite: Structures/Piping/Atmospherics/tinyfan.rsi
+    state: icon
+  graph: AtmosDeviceFanTiny
+  startNode: start
+  targetNode: AtmosDeviceFanTiny
+  category: construction-category-utilities
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+
+# STORAGES
+- type: construction
+  name: bluespace crate
+  id: CrateBlueSpace
+  description: It's bigger on the inside.
+  icon:
+    sprite: _SCM/Structures/Storage/Crates/bscrates.rsi
+    state: icon
+  graph: CrateBlueSpace
+  startNode: start
+  targetNode: done
+  category: construction-category-storage
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+
+- type: construction
+  name: dark bluespace crate
+  id: CrateBlueSpaceDark
+  description: It's bigger on the inside.
+  icon:
+    sprite: _SCM/Structures/Storage/Crates/bscrates.rsi
+    state: icon_dark
+  graph: CrateBlueSpaceDark
+  startNode: start
+  targetNode: done
+  category: construction-category-storage
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+
+- type: construction
+  name: bluespace closet
+  id: BluespaceCloset
+  description: It's bigger on the inside.
+  icon:
+    sprite: _SCM/Structures/Storage/closet.rsi
+    state: bluespace_icon
+  graph: BluespaceCloset
+  startNode: start
+  targetNode: done
+  category: construction-category-storage
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+
+- type: construction
+  name: dark bluespace closet
+  id: BluespaceClosetDark
+  description: It's bigger on the inside.
+  icon:
+    sprite: _SCM/Structures/Storage/closet.rsi
+    state: bluespace_dark_icon
+  graph: BluespaceClosetDark
+  startNode: start
+  targetNode: done
+  category: construction-category-storage
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+
+# DRAIN
+- type: construction
+  id: SCMFloorDrain
+  graph: SCMFloorDrain
+  startNode: start
+  targetNode: drain
+  category: construction-category-utilities
+  icon:
+    sprite: Objects/Specific/Janitorial/drain.rsi
+    state: icon
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked

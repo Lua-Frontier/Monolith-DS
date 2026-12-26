@@ -13,7 +13,7 @@
   id: StationRepBackpack
   name: loadout-group-contractor-backpack
   loadouts:
-  - ClothingBackpackERTSecurity # LuaM StationRepClothingModsuitHeadOfSecurityPowerCell > ClothingBackpackERTSecurity
+  - ClothingBackpackERTSecurity # SCM StationRepClothingModsuitHeadOfSecurityPowerCell > ClothingBackpackERTSecurity
   subgroups:
   - SecurityBackpack
 

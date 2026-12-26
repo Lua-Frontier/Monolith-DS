@@ -11,7 +11,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared.Log;
 using Robust.Shared.Utility;
-using Content.Client.Stylesheets; // LuaM
+using Content.Client.Stylesheets; // SCM
 
 namespace Content.Client.Shuttles.UI;
 
@@ -146,8 +146,8 @@ public sealed partial class DockingScreen : BoxContainer
             if (!dock.Connected || dock.GridDockedWith == null || !_ourDockButtons.TryGetValue(dock.Entity, out var button))
                 continue;
 
-            SetDockedLamp(button, true); // LuaM
-            // LuaM-comented-start:
+            SetDockedLamp(button, true); // SCM
+            // SCM-comented-start:
             // if (button.ChildCount == 0)
             //     continue;
 
@@ -162,7 +162,7 @@ public sealed partial class DockingScreen : BoxContainer
             // // Use the pressed button state to update indicators
             // lockIndicator.Text = enabled ? "LOCKED" : "UNLOCKED";
             // lockIndicator.FontColorOverride = enabled ? Color.Red : Color.Green;
-            // LuaM-comented-end
+            // SCM-comented-end
         }
     }
 
@@ -284,7 +284,7 @@ public sealed partial class DockingScreen : BoxContainer
         {
             if (!_ourDockButtons.TryGetValue(dock.Entity, out var button))
                 continue;
-            // LuaM-comented-start:
+            // SCM-comented-start:
             // // Find the lock indicator label in the button's children
             // if (button.ChildCount == 0)
             //     continue;
@@ -292,12 +292,12 @@ public sealed partial class DockingScreen : BoxContainer
             // var buttonContainer = button.GetChild(0) as BoxContainer;
             // if (buttonContainer == null)
             //     continue;
-            // LuaM-comented-end
+            // SCM-comented-end
 
             // Only update if connected to another grid
             if (!dock.Connected || dock.GridDockedWith == null)
             {
-                // LuaM-comented-start:
+                // SCM-comented-start:
                 // // If there's a lock indicator but no connection anymore, remove it
                 // if (buttonContainer.ChildCount > 1)
                 // {
@@ -307,8 +307,8 @@ public sealed partial class DockingScreen : BoxContainer
                 //         buttonContainer.RemoveChild(existingIndicator);
                 //     }
                 // }
-                // LuaM-comented-end
-                SetDockedLamp(button, false); // LuaM
+                // SCM-comented-end
+                SetDockedLamp(button, false); // SCM
                 continue;
             }
 
@@ -324,9 +324,9 @@ public sealed partial class DockingScreen : BoxContainer
                 Logger.GetSawmill("shuttle").Debug($"UpdateDockLockIndicators: Entity {dockedEntity} component says FTLLock.Enabled = {lockComp.Enabled}, UI showing = {isLocked}");
             }
 
-            SetDockedLamp(button, true); // LuaM
+            SetDockedLamp(button, true); // SCM
 
-            // LuaM-comented-start:
+            // SCM-comented-start:
             // // Get or create lock indicator
             // Label? lockIndicator = null;
             // if (buttonContainer.ChildCount > 1)
@@ -350,11 +350,11 @@ public sealed partial class DockingScreen : BoxContainer
             // // Update the lock indicator
             // lockIndicator.Text = isLocked ? "LOCKED" : "UNLOCKED";
             // lockIndicator.FontColorOverride = isLocked ? Color.Red : Color.Green; 
-            // LuaM-comented-end
+            // SCM-comented-end
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private static void SetDockedLamp(Button button, bool docked)
     {
         button.ModulateSelfOverride = null;
@@ -368,11 +368,11 @@ public sealed partial class DockingScreen : BoxContainer
             foreach (var part in row.Children)
             {
                 if (part is Label label)
-                    label.FontColorOverride = docked ? Content.Client._LuaM.UserInterface.Hud.HudPalette.Cream : null;
+                    label.FontColorOverride = docked ? Content.Client._SCM.UserInterface.Hud.HudPalette.Cream : null;
             }
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private void BuildDocks(EntityUid? shuttle)
     {
@@ -441,7 +441,7 @@ public sealed partial class DockingScreen : BoxContainer
                 {
                     Logger.GetSawmill("shuttle").Debug($"Dock {dock.Name} connected to entity {dockedEntity}: Component says FTLLock.Enabled = {lockComp.Enabled}, UI button state = {isLocked}");
                 }
-                // LuaM-comented-start:
+                // SCM-comented-start:
                 // // Add a lock icon/indicator for the connected grid
                 // var lockIndicator = new Label
                 // {
@@ -453,7 +453,7 @@ public sealed partial class DockingScreen : BoxContainer
                 //     MinWidth = 70
                 // };
                 // buttonContainer.AddChild(lockIndicator);
-                // LuaM-comented-end
+                // SCM-comented-end
             }
 
             var button = new Button()
@@ -462,13 +462,13 @@ public sealed partial class DockingScreen : BoxContainer
                 Group = buttonGroup,
                 Margin = new Thickness(0f, 3f),
                 HorizontalExpand = true,
-                StyleClasses = { ConsoleStyles.Button } // LuaM square button // LuaM: ButtonSquare > console button
+                StyleClasses = { ConsoleStyles.Button } // SCM square button // SCM: ButtonSquare > console button
             };
 
             // Add the container with text and lock indicator to the button
-            button.AddChild(buttonContainer); // LuaM: moved up, the docked look colors its labels
+            button.AddChild(buttonContainer); // SCM: moved up, the docked look colors its labels
 
-            // LuaM-start: | painting button
+            // SCM-start: | painting button
             if (dock.Connected && dock.GridDockedWith != null)
             {
                 SetDockedLamp(button, true);

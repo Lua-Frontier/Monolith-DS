@@ -44,7 +44,7 @@ public record struct Xoroshiro64S
         _s0 = RotateLeft(s0, 26) ^ s1 ^ (s1 << 9);
         _s1 = RotateLeft(s1, 13);
 
-        return unchecked((int) (result >> 1)); // LuaM
+        return unchecked((int) (result >> 1)); // SCM
     }
 
     public float NextFloat()

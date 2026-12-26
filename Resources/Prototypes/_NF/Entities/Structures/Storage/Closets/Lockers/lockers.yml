@@ -180,7 +180,7 @@
   id: LockerNfsdSheriff
   parent: [NFLockerBaseSecure, LockerHeadOfSecurity]
   name: TSFMC locker
-#  suffix: Colonel # Commented by LuaM
+#  suffix: Colonel # Commented by SCM
   components:
   - type: EntityStorageVisuals
     stateBaseClosed: nfsd_sheriff

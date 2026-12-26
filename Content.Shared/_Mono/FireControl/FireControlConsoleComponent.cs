@@ -22,11 +22,11 @@ public sealed partial class FireControlConsoleComponent : Component
     [DataField]
     public float LogGridLookupRange = 1024f;
 
-// LuaM-start:
+// SCM-start:
     [ViewVariables]
     public TimeSpan? NextUiUpdate;
 
     [DataField]
     public TimeSpan UiUpdateSpacing = TimeSpan.FromSeconds(0.5);
-// LuaM-end.
+// SCM-end.
 }

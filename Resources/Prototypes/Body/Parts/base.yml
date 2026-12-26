@@ -9,11 +9,11 @@
   id: BasePartInorganic
   name: "body part"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Icon
     sprite: Mobs/Species/Human/parts.rsi
   - type: Damageable
@@ -33,7 +33,7 @@
     price: 100
   - type: Tag
     tags:
-#    - Trash # Commented by LuaM
+#    - Trash # Commented by SCM
     - TrashBagWhitelist
 
 - type: entity
@@ -41,11 +41,11 @@
   id: BaseTorsoInorganic
   name: "torso"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: "torso_m"
   - type: Icon
@@ -82,9 +82,9 @@
         id: liver
       kidneys:
         id: kidneys
-      cns: # LuaM: central nervous system implants
+      cns: # SCM: central nervous system implants
         id: cns
-      subdermal: # LuaM: subdermal armor
+      subdermal: # SCM: subdermal armor
         id: subdermal
   - type: ContainerContainer
     containers:
@@ -97,11 +97,11 @@
   name: "head"
   description: "Doesn't make sense not to live for fun, your brain gets smart but your head gets dumb."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: "head_m"
   - type: Icon
@@ -116,14 +116,14 @@
         id: brain
       eyes:
         id: eyes
-      chip: # LuaM: humanity chips
+      chip: # SCM: humanity chips
         id: chip
   - type: Input
     context: "ghost"
   - type: Tag
     tags:
       - Head
-  - type: OutOfContainerGrant # LuaM: a severed head shows on radar like a brain; an attached one sits in the body's container
+  - type: OutOfContainerGrant # SCM: a severed head shows on radar like a brain; an attached one sits in the body's container
     components:
     - type: RadarBlip
       radarColor: "#E0FFFF"
@@ -174,11 +174,11 @@
   id: BaseLeftArm
   name: "left arm"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: "l_arm"
   - type: Icon
@@ -191,7 +191,7 @@
       left hand:
         id: left hand
         type: Hand
-    organs: # LuaM: arm implants, like the mantis blade
+    organs: # SCM: arm implants, like the mantis blade
       armimplant:
         id: armimplant
 
@@ -201,11 +201,11 @@
   id: BaseRightArm
   name: "right arm"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: "r_arm"
   - type: Icon
@@ -218,7 +218,7 @@
       right hand:
         id: right hand
         type: Hand
-    organs: # LuaM: arm implants, like the mantis blade
+    organs: # SCM: arm implants, like the mantis blade
       armimplant:
         id: armimplant
     severIntegrity: 160 # Mono
@@ -229,11 +229,11 @@
   id: BaseLeftHand
   name: "left hand"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: "l_hand"
   - type: Icon
@@ -249,11 +249,11 @@
   id: BaseRightHand
   name: "right hand"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: "r_hand"
   - type: Icon
@@ -269,11 +269,11 @@
   id: BaseLeftLeg
   name: "left leg"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: "l_leg"
   - type: Icon
@@ -294,11 +294,11 @@
   id: BaseRightLeg
   name: "right leg"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: "r_leg"
   - type: Icon
@@ -319,11 +319,11 @@
   id: BaseLeftFoot
   name: "left foot"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: "l_foot"
   - type: Icon
@@ -339,11 +339,11 @@
   id: BaseRightFoot
   name: "right foot"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: "r_foot"
   - type: Icon

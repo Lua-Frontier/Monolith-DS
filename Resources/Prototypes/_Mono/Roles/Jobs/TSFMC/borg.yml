@@ -14,4 +14,4 @@
   jobEntity: PlayerBorgTSF
   applyTraits: false
   guides:
-  - ColossusTSFRoles # LuaM: complete organization help
+  - ColossusTSFRoles # SCM: complete organization help

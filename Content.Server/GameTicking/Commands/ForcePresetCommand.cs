@@ -1,5 +1,5 @@
 ﻿using System.Linq;
-using System.Net; // LuaM
+using System.Net; // SCM
 using Content.Server.Administration;
 using Content.Server.GameTicking.Presets;
 using Content.Shared.Administration;
@@ -39,26 +39,26 @@ namespace Content.Server.GameTicking.Commands
                 return;
             }
 
-            // LuaM-start
+            // SCM-start
             if (!CanSelect(shell, type))
             {
                 shell.WriteError($"Preset {type.ID} is unavailable for {Command}.");
                 return;
             }
-            // LuaM-end
+            // SCM-end
 
             ticker.SetGamePreset(type, true);
             shell.WriteLine($"Forced the game to start with preset {name}.");
             ticker.UpdateInfoText();
         }
 
-        // LuaM-start
+        // SCM-start
         internal static bool CanSelect(IConsoleShell shell, GamePresetPrototype preset)
         {
             if (preset.ShowInVote)
                 return true;
 
-            return preset.ID == "LuaMDevPlanets" &&
+            return preset.ID == "SCMDevPlanets" &&
                    (shell.IsLocal || shell.Player?.Channel.RemoteEndPoint.Address is { } address &&
                        IPAddress.IsLoopback(address));
         }
@@ -71,7 +71,7 @@ namespace Content.Server.GameTicking.Commands
                 .OrderBy(p => p.ID)
                 .Select(p => p.ID);
         }
-        // LuaM-end
+        // SCM-end
 
         public CompletionResult GetCompletion(IConsoleShell shell, string[] args)
         {

@@ -1,6 +1,6 @@
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: Command
-  name: guide-entry-colossus-crew # LuaM: guide-entry-command > guide-entry-colossus-crew
-  text: "/ServerInfo/_LuaM/Guidebook/Start/Crew.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Command.xml > /ServerInfo/_LuaM/Guidebook/Start/Crew.xml
-# LuaM-end
+  name: guide-entry-colossus-crew # SCM: guide-entry-command > guide-entry-colossus-crew
+  text: "/ServerInfo/_SCM/Guidebook/Start/Crew.xml" # SCM: /ServerInfo/_SCM/Guidebook/Command.xml > /ServerInfo/_SCM/Guidebook/Start/Crew.xml
+# SCM-end

@@ -118,7 +118,7 @@
         amount: 2
         doAfter: 1
 
-    # LuaM-start
+    # SCM-start
     - to: portAlt1
       steps:
       - material: Steel
@@ -130,7 +130,7 @@
       - material: Steel
         amount: 2
         doAfter: 1
-    # LuaM-end
+    # SCM-end
 
     - to: dualportventpump
       steps:
@@ -138,7 +138,7 @@
         amount: 2
         doAfter: 1
 
-    # LuaM-start
+    # SCM-start
     - to: dualportventpumpAlt1
       steps:
       - material: Steel
@@ -150,7 +150,7 @@
       - material: Steel
         amount: 2
         doAfter: 1
-    # LuaM-end
+    # SCM-end
 
     - to: radiator
       steps:
@@ -482,7 +482,7 @@
       - tool: Welding
         doAfter: 1
 
-  # LuaM-start
+  # SCM-start
   - node: portAlt1
     entity: GasPortAlt1
     edges:
@@ -514,7 +514,7 @@
       steps:
       - tool: Welding
         doAfter: 1
-  # LuaM-end
+  # SCM-end
 
   - node: dualportventpump
     entity: GasDualPortVentPump
@@ -534,7 +534,7 @@
       - tool: Welding
         doAfter: 1
 
-  # LuaM-start
+  # SCM-start
   - node: dualportventpumpAlt1
     entity: GasDualPortVentPumpAlt1
     edges:
@@ -570,7 +570,7 @@
         doAfter: 1
       - tool: Welding
         doAfter: 1
-  # LuaM-end
+  # SCM-end
 
   - node: radiator
     entity: HeatExchanger

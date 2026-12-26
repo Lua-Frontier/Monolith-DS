@@ -2,14 +2,14 @@
 
 - type: vessel
   id: Fujian
-  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  parent: BaseVessel # SCM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF-SKR Fujian
   description: A decently-sized escort carrier, capable of holding 4 Zephyrs or Zephyr-ECs. Carries quite a bit of armor to defend itself and its fighters.
-  locName: vessel-fujian-name # LuaM
-  locDescription: vessel-fujian-desc # LuaM
+  locName: vessel-fujian-name # SCM
+  locDescription: vessel-fujian-desc # SCM
   limit: 2
   hyperwarLimit: 0 # For lag and balance reasons, but mostly lag.
-  price: 308200 # LuaM: 500000 > 249000 > 249200 > 308200, blast doors, capital walls, appraised at ~267092
+  price: 308200 # SCM: 500000 > 249000 > 249200 > 308200, blast doors, capital walls, appraised at ~267092
   category: Large
   purchasable: false # voucher only - T2
   group: Security

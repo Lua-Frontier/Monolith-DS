@@ -167,12 +167,12 @@
   parent: BaseFactionBorgChassis
   abstract: true
   components:
-  - type: GuideHelp # LuaM: replace inherited generic robotics help for ADS chassis.
+  - type: GuideHelp # SCM: replace inherited generic robotics help for ADS chassis.
     guides:
     - ColossusPrecursors
   - type: NpcFactionMember
     factions:
-    # - Syndicate # Commented by LuaM
+    # - Syndicate # Commented by SCM
     - SiliconsExpeditionNF
   - type: Access
     tags:
@@ -216,11 +216,11 @@
   name: remnant automated defense system tender
   description: A tender to an automated drone ship, to keep its internal mechanisms intact.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusPrecursors
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     layers:
     - state: synd_engi
@@ -371,8 +371,8 @@
   parent: PlayerStationAiEmpty
   suffix: Ghost Role, Remnant
   components:
-  - type: GuideHelp # LuaM: ADS role guide for core, brain and controlled eye.
-    guides: # LuaM: contextual guidebook route
+  - type: GuideHelp # SCM: ADS role guide for core, brain and controlled eye.
+    guides: # SCM: contextual guidebook route
     - ColossusPrecursors
   - type: ContainerComp
     proto: AiHeldRedacted
@@ -394,8 +394,8 @@
   parent: StationAiBrain
   categories: [ HideSpawnMenu, DoNotMap ]
   components:
-  - type: GuideHelp # LuaM: ADS role guide for core, brain and controlled eye.
-    guides: # LuaM: contextual guidebook route
+  - type: GuideHelp # SCM: ADS role guide for core, brain and controlled eye.
+    guides: # SCM: contextual guidebook route
     - ColossusPrecursors
   - type: Sprite
   - type: SiliconLawProvider
@@ -439,8 +439,8 @@
   parent: AiHeldMono
   categories: [ HideSpawnMenu ]
   components:
-  - type: GuideHelp # LuaM: ADS role guide for core, brain and controlled eye.
-    guides: # LuaM: contextual guidebook route
+  - type: GuideHelp # SCM: ADS role guide for core, brain and controlled eye.
+    guides: # SCM: contextual guidebook route
     - ColossusPrecursors
   - type: IntrinsicRadioTransmitter
     channels:
@@ -562,7 +562,7 @@
     - state: ai
       shader: unshaded
   - type: Anchorable
-# LuaM-start:
+# SCM-start:
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
@@ -577,7 +577,7 @@
           collection: MetalBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-# LuaM-end.
+# SCM-end.
 
 - type: entity
   id: StationAiBrainTSFMC
@@ -664,7 +664,7 @@
     - state: ai
       shader: unshaded
   - type: Anchorable
-# LuaM-start:
+# SCM-start:
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
@@ -679,7 +679,7 @@
           collection: MetalBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-# LuaM-end.
+# SCM-end.
 
 - type: entity
   id: StationAiBrainPDV

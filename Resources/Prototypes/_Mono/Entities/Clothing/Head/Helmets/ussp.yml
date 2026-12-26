@@ -17,7 +17,7 @@
         Blunt: 0.85
         Slash: 0.85
         Piercing: 0.85
-# LuaM start
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -28,7 +28,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 4.0
-# LuaM end
+# SCM end
   - type: HideLayerClothing
     slots:
     - Hair

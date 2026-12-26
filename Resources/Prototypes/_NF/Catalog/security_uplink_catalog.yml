@@ -117,7 +117,7 @@
   name:  uplink-security-lecter-name
   description: uplink-security-lecter-desc
   productEntity: WeaponRifleLecter
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/Rifles/lecter_tsf.rsi, state: icon } # LuaM: lecter.rsi > lecter_tsf.rsi, more detail
+  icon: { sprite: _SCM/Objects/Weapons/Guns/Rifles/lecter_tsf.rsi, state: icon } # SCM: lecter.rsi > lecter_tsf.rsi, more detail
   cost:
     FederationMilitaryCredit: 15
   categories:
@@ -246,7 +246,7 @@
   name:  uplink-security-jetpack-name
   description: uplink-security-jetpack-desc
   productEntity: JetpackNfsdFilled
-  icon: { sprite: _LuaM/Objects/Tanks/Jetpacks/tsf.rsi, state: icon } # LuaM: _NF/Objects/Tanks/Jetpacks/nfsd.rsi > tsf.rsi
+  icon: { sprite: _SCM/Objects/Tanks/Jetpacks/tsf.rsi, state: icon } # SCM: _NF/Objects/Tanks/Jetpacks/nfsd.rsi > tsf.rsi
   cost:
     FederationMilitaryCredit: 5
   categories:
@@ -261,8 +261,8 @@
   id: UplinkSecurityMagboots
   name:  uplink-security-magboots-name
   description: uplink-security-magboots-desc
-  productEntity: ClothingShoesBootsMagNfsdFilled # LuaM: ClothingShoesBootsMagSecurityFilled > ClothingShoesBootsMagNfsdFilled
-  icon: { sprite: _LuaM/Clothing/Shoes/Boots/magboots-tsf.rsi, state: icon } # LuaM: magboots-security > magboots-tsf
+  productEntity: ClothingShoesBootsMagNfsdFilled # SCM: ClothingShoesBootsMagSecurityFilled > ClothingShoesBootsMagNfsdFilled
+  icon: { sprite: _SCM/Clothing/Shoes/Boots/magboots-tsf.rsi, state: icon } # SCM: magboots-security > magboots-tsf
   cost:
     FederationMilitaryCredit: 5
   categories:
@@ -304,7 +304,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    #- !type:BuyerJobCondition # SCM: open to every rank of the faction
     # whitelist:
     #   - Sheriff
 
@@ -392,7 +392,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # Commented by LuaM
+    #- !type:BuyerJobCondition # Commented by SCM
     #  whitelist:
     #    - Sheriff
     #    - Brigmedic
@@ -412,7 +412,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    #- !type:BuyerJobCondition # SCM: open to every rank of the faction
     # whitelist:
     #   - Sheriff
     #   - Brigmedic
@@ -431,7 +431,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # Commented by LuaM
+    #- !type:BuyerJobCondition # Commented by SCM
     #  whitelist:
     #    - Sheriff
     #    - Brigmedic
@@ -498,7 +498,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    #- !type:BuyerJobCondition # SCM: open to every rank of the faction
     # whitelist:
     #   - Bailiff
     #   - SeniorOfficer
@@ -686,8 +686,8 @@
   id: UplinkSecurityHypo
   name:  uplink-security-hypo-name
   description: uplink-security-hypo-desc
-  productEntity: HypoMiniLimitedEdition # LuaM: HypoBrigmedic > HypoMiniLimitedEdition
-  icon: { sprite: _NF/Objects/Specific/Medical/hypominilimitededition.rsi, state: hypo } # LuaM: hypobrigmedic.rsi > hypominilimitededition.rsi
+  productEntity: HypoMiniLimitedEdition # SCM: HypoBrigmedic > HypoMiniLimitedEdition
+  icon: { sprite: _NF/Objects/Specific/Medical/hypominilimitededition.rsi, state: hypo } # SCM: hypobrigmedic.rsi > hypominilimitededition.rsi
   cost:
     FederationMilitaryCredit: 5
   categories:
@@ -697,7 +697,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    #- !type:BuyerJobCondition # SCM: open to every rank of the faction
     # whitelist:
     #   - Brigmedic
     #   - Sheriff
@@ -733,7 +733,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    #- !type:BuyerJobCondition # SCM: open to every rank of the faction
     # whitelist:
     #   - Brigmedic
     #   - Bailiff
@@ -770,7 +770,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction (was: Mono: Whitelisted Mateba to only Baliff, Sergeant and Sheriff)
+    #- !type:BuyerJobCondition # SCM: open to every rank of the faction (was: Mono: Whitelisted Mateba to only Baliff, Sergeant and Sheriff)
     # whitelist:
     #   - Bailiff
     #   - SeniorOfficer
@@ -829,7 +829,7 @@
   name:  uplink-security-pulsepistol-name
   description: uplink-security-pulsepistol-desc
   productEntity: WeaponPulsePistol
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/Battery/pulse_pistol_tsf.rsi, state: base } # LuaM: pulse_pistol.rsi > pulse_pistol_tsf.rsi, more detail
+  icon: { sprite: _SCM/Objects/Weapons/Guns/Battery/pulse_pistol_tsf.rsi, state: base } # SCM: pulse_pistol.rsi > pulse_pistol_tsf.rsi, more detail
   cost:
     FederationMilitaryCredit: 85
   categories:
@@ -839,7 +839,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    #- !type:BuyerJobCondition # SCM: open to every rank of the faction
     # whitelist:
     #   - Bailiff
     #   - SeniorOfficer
@@ -850,7 +850,7 @@
   name:  uplink-security-pulsecarbine-name
   description: uplink-security-pulsecarbine-desc
   productEntity: WeaponPulseCarbine
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/Battery/pulse_carbine_tsf.rsi, state: base } # LuaM: pulse_carbine.rsi > pulse_carbine_tsf.rsi, more detail
+  icon: { sprite: _SCM/Objects/Weapons/Guns/Battery/pulse_carbine_tsf.rsi, state: base } # SCM: pulse_carbine.rsi > pulse_carbine_tsf.rsi, more detail
   cost:
     FederationMilitaryCredit: 250
   categories:
@@ -860,7 +860,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    #- !type:BuyerJobCondition # SCM: open to every rank of the faction
     # whitelist:
     #   - Sheriff
     #   - Bailiff
@@ -945,7 +945,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    #- !type:BuyerJobCondition # SCM: open to every rank of the faction
     # whitelist:
     #   - Bailiff
     #   - SeniorOfficer
@@ -1047,7 +1047,7 @@
         tags:
           - SecurityUplink
 
-#- type: listing # Commented by LuaM
+#- type: listing # Commented by SCM
 #  id: UplinkSecurityCash7500
 #  name: uplink-security-cash7500-name
 #  description: uplink-security-cash7500-desc
@@ -1368,12 +1368,12 @@
         tags:
           - SecurityUplink
 
-# LuaM-start
+# SCM-start
 - type: listing
   id: UplinkSecurityEnergySwordDouble
   name:  uplink-security-energysworddouble-name
   description: uplink-security-energysworddouble-desc
-  productEntity: EnergySwordNfsdDouble # LuaM: sell the craftable TSF variant
+  productEntity: EnergySwordNfsdDouble # SCM: sell the craftable TSF variant
   icon: { sprite: Objects/Weapons/Melee/e_sword_double.rsi, state: icon }
   cost:
     FederationMilitaryCredit: 125
@@ -1384,4 +1384,4 @@
       whitelist:
         tags:
           - SecurityUplink
-# LuaM-end
+# SCM-end

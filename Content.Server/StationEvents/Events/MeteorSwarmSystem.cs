@@ -11,7 +11,7 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.StationEvents.Events;
 
@@ -67,7 +67,7 @@ public sealed partial class MeteorSwarmSystem : GameRuleSystem<MeteorSwarmCompon
 
             var angle = component.NonDirectional
                 ? RobustRandom.NextAngle()
-                : SeededRandom.NextAngle(new Random(uid.Id)); // LuaM
+                : SeededRandom.NextAngle(new Random(uid.Id)); // SCM
 
             var offset = angle.RotateVec(new Vector2((maximumDistance - minimumDistance) * RobustRandom.NextFloat() + minimumDistance, 0));
 

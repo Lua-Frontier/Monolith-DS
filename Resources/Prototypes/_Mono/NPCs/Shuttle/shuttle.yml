@@ -117,7 +117,7 @@
   id: NearbyShuttleTargets
   query:
   - !type:NearbyNpcTargetsQuery
-    range: 3000 # LuaM: aggro range of every shuttle AI, 4000 > 3000
+    range: 3000 # SCM: aggro range of every shuttle AI, 4000 > 3000
     blacklist:
       tags:
       - ShuttleAIIgnore
@@ -378,7 +378,7 @@
         maxRotateRate: 0.01
         requireSolo: true
         alwaysFaceTarget: true
-        anchorInRange: true # LuaM
-        rotationTolerance: 0.1 # LuaM
-        avoidNebulae: true # LuaM
-        stopAtNebulae: true # LuaM
+        anchorInRange: true # SCM
+        rotationTolerance: 0.1 # SCM
+        avoidNebulae: true # SCM
+        stopAtNebulae: true # SCM

@@ -167,12 +167,12 @@
     state: moff
   - type: EmitSoundOnUse
     sound:
-      path: /Audio/Voice/Moth/moth_scream.ogg # LuaM
+      path: /Audio/Voice/Moth/moth_scream.ogg # SCM
   - type: UseDelay
     delay: 2.0
   - type: EmitSoundOnCollide
     sound:
-      path: /Audio/Voice/Moth/moth_scream.ogg # LuaM
+      path: /Audio/Voice/Moth/moth_scream.ogg # SCM
       params:
         variation: 0.65
         volume: -5

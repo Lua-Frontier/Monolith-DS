@@ -50,7 +50,7 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
 
 - type: entity
   parent: BaseComputerOverwatch
@@ -62,7 +62,7 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - PDV
-    - PDVHighComm # LuaM
+    - PDVHighComm # SCM
 
 - type: entity
   parent: BaseComputerOverwatch
@@ -153,7 +153,7 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
 
 - type: entity
   parent: BaseHandheldOverwatchConsole
@@ -165,7 +165,7 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - PDV
-    - PDVHighComm # LuaM
+    - PDVHighComm # SCM
 
 - type: entity
   parent: BaseHandheldOverwatchConsole

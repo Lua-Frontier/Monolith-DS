@@ -375,7 +375,7 @@
       name: ghost-role-information-artifact-name
       description: ghost-role-information-artifact-description
       rules: ghost-role-information-freeagent-rules
-      prototype: SentientArtifact # LuaM
+      prototype: SentientArtifact # SCM
       raffle:
         settings: default
       mindRoles:
@@ -947,7 +947,7 @@
         - id: MobAdultSlimesYellowAngry
         - id: MobAngryBee
         - id: MobBearSpace
-        - id: NFMobXenoRavager # LuaM
+        - id: NFMobXenoRavager # SCM
         - id: MobTick
         - id: MobSpiderSpace
         - id: MobPurpleSnake

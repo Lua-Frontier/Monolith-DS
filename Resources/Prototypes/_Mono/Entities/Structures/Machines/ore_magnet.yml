@@ -2,13 +2,13 @@
   parent: [BaseMachinePowered, ConstructibleMachine]
   id: MachineOreMagnet
   name: ore magnet
-  description: Uses a powerful magnet to suck ore straight into a linked material silo. # LuaM: Uses a powerful magnet to suck in ore. Has an internal storage. > Uses a powerful magnet to suck ore straight into a linked material silo.
+  description: Uses a powerful magnet to suck ore straight into a linked material silo. # SCM: Uses a powerful magnet to suck in ore. Has an internal storage. > Uses a powerful magnet to suck ore straight into a linked material silo.
   components:
-#  - type: MagnetPickup # Commented by LuaM: the ore goes into the linked silo, see SiloMagnetPickup
-#    magnetEnabled: false # Commented by LuaM
-#    magnetCanBeEnabled: false # Commented by LuaM
-#    range: 30 # Commented by LuaM
-# LuaM-start
+#  - type: MagnetPickup # Commented by SCM: the ore goes into the linked silo, see SiloMagnetPickup
+#    magnetEnabled: false # Commented by SCM
+#    magnetCanBeEnabled: false # Commented by SCM
+#    range: 30 # Commented by SCM
+# SCM-start
   - type: SiloMagnetPickup
     range: 30
     whitelist:
@@ -17,7 +17,7 @@
   - type: OreSiloClient
   - type: MaterialStorage # holds nothing, the silo only links machines that have a material storage
     storageLimit: 0
-# LuaM-end
+# SCM-end
   - type: Sprite
     sprite: Structures/Machines/salvage.rsi
     layers:
@@ -73,22 +73,22 @@
         - MachineMask
         layer:
         - MachineLayer
-#  - type: Storage # Commented by LuaM: no internal storage, the ore goes into the linked silo
-#    grid: # Commented by LuaM
-#    - 0,0,19,9 # Commented by LuaM
-#    maxItemSize: Normal # Commented by LuaM
-#    storageOpenSound: /Audio/Effects/closetopen.ogg # Commented by LuaM
-#    storageCloseSound: /Audio/Effects/closetclose.ogg # Commented by LuaM
-#    whitelist: # Commented by LuaM
-#      tags: # Commented by LuaM
-#      - Ore # Commented by LuaM
-#      - ArtifactFragment # Commented by LuaM
-#  - type: UserInterface # Commented by LuaM
-#    interfaces: # Commented by LuaM
-#      enum.StorageUiKey.Key: # Commented by LuaM
-#        type: StorageBoundUserInterface # Commented by LuaM
-#  - type: Dumpable # Commented by LuaM
-#    multiplier: 0.15 # Commented by LuaM
+#  - type: Storage # Commented by SCM: no internal storage, the ore goes into the linked silo
+#    grid: # Commented by SCM
+#    - 0,0,19,9 # Commented by SCM
+#    maxItemSize: Normal # Commented by SCM
+#    storageOpenSound: /Audio/Effects/closetopen.ogg # Commented by SCM
+#    storageCloseSound: /Audio/Effects/closetclose.ogg # Commented by SCM
+#    whitelist: # Commented by SCM
+#      tags: # Commented by SCM
+#      - Ore # Commented by SCM
+#      - ArtifactFragment # Commented by SCM
+#  - type: UserInterface # Commented by SCM
+#    interfaces: # Commented by SCM
+#      enum.StorageUiKey.Key: # Commented by SCM
+#        type: StorageBoundUserInterface # Commented by SCM
+#  - type: Dumpable # Commented by SCM
+#    multiplier: 0.15 # Commented by SCM
   - type: ItemToggle
     soundActivate: &soundActivate
       collection: sparks
@@ -115,8 +115,8 @@
     board: OreMagnetMachineCircuitboard
   - type: ContainerContainer
     containers:
-#      storagebase: !type:Container # Commented by LuaM
-#        ents: [] # Commented by LuaM
+#      storagebase: !type:Container # Commented by SCM
+#        ents: [] # Commented by SCM
       machine_board: !type:Container
       machine_parts: !type:Container
 

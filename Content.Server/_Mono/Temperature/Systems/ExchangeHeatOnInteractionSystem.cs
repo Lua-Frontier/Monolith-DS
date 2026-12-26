@@ -7,7 +7,7 @@
 using Content.Server.Atmos.Components;
 using Content.Server.Temperature.Components;
 using Content.Server.Temperature.Systems;
-using Content.Shared._LuaM.Weapons;
+using Content.Shared._SCM.Weapons;
 using Content.Shared._Obelisk.Species.Components;
 using Content.Shared.Humanoid;
 using Content.Shared.Interaction.Events;
@@ -18,7 +18,7 @@ namespace Content.Server._Mono.Temperature.Systems;
 public sealed partial class ExchangeHeatOnInteractionSystem : EntitySystem
 {
     [Dependency] private TemperatureSystem _temp = default!;
-    // LuaM-start
+    // SCM-start
     [Dependency] private InventorySystem _inventory = default!;
 
     private const float PunchEfficiency = 0.5f;
@@ -65,7 +65,7 @@ public sealed partial class ExchangeHeatOnInteractionSystem : EntitySystem
     {
         if (IsInsulated(uid))
             return;
-        // LuaM-end
+        // SCM-end
 
         var t1 = tComp.CurrentTemperature;
         var t2 = tComp2.CurrentTemperature;
@@ -78,7 +78,7 @@ public sealed partial class ExchangeHeatOnInteractionSystem : EntitySystem
         var tempDiff = t2 - t1;
 
         var tempDiffNew = tempDiff * MathF.Exp(-coeff * MathF.Pow(hc1 + hc2, 2) / (hc1 * hc2));
-        var deltaDiff = (tempDiff - tempDiffNew) * efficiency; // LuaM
+        var deltaDiff = (tempDiff - tempDiffNew) * efficiency; // SCM
         var temp1New = t1 + deltaDiff * hc2 / (hc1 + hc2);
         var temp2New = t2 - deltaDiff * hc1 / (hc1 + hc2);
 

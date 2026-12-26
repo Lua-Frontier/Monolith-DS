@@ -92,7 +92,7 @@
   - type: Gun
     fireRate: 2
     soundGunshot:
-      path: /Audio/_LuaM/Weapons/Guns/EG-P/shot.ogg
+      path: /Audio/_SCM/Weapons/Guns/EG-P/shot.ogg
       params:
         variation: 0.125
   - type: HitscanBatteryAmmoProvider
@@ -105,9 +105,9 @@
     deconstructionTarget: null
     graph: WeaponTurretLaserNanoTrasenPackingGraph
     node: WeaponTurretLaserNanoTrasenPacked
-  - type: HTN # LuaM: shoots through glass and grilles
+  - type: HTN # SCM: shoots through glass and grilles
     rootTask:
-      task: LuaMLaserTurretCompound
+      task: SCMLaserTurretCompound
     blackboard:
       RotateSpeed: !type:Single
         3.141
@@ -170,7 +170,7 @@
   - type: Gun
     fireRate: 2
     soundGunshot:
-      path: /Audio/_LuaM/Weapons/Guns/EG-P/shot.ogg
+      path: /Audio/_SCM/Weapons/Guns/EG-P/shot.ogg
       params:
         variation: 0.125
   - type: HitscanBatteryAmmoProvider
@@ -179,9 +179,9 @@
   - type: NpcFactionMember
     factions:
     - SyndicateNF
-  - type: HTN # LuaM: shoots through glass and grilles
+  - type: HTN # SCM: shoots through glass and grilles
     rootTask:
-      task: LuaMLaserTurretCompound
+      task: SCMLaserTurretCompound
     blackboard:
       RotateSpeed: !type:Single
         3.141
@@ -209,7 +209,7 @@
   suffix: CSec
   parent:
   - BaseWeaponTurretMagazineFed
-  - BaseTurretIff # LuaM
+  - BaseTurretIff # SCM
   components:
   - type: NPCImprintingOnSpawnBehaviour
     whitelist:
@@ -242,7 +242,7 @@
         whitelist:
           tags:
           - MagazineAsmgt
-        lockedFailPopup: turret-iff-locked # LuaM
+        lockedFailPopup: turret-iff-locked # SCM
   - type: Construction
     deconstructionTarget: null
     graph: WeaponTurretAsmgtNtPackingGraph

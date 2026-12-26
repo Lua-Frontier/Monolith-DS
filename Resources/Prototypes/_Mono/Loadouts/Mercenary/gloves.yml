@@ -1,35 +1,35 @@
 - type: loadout
   id: MercenaryClothingHandsGlovesTacticalCombatTan
-  price: 500 # LuaM
+  price: 500 # SCM
   equipment:
     gloves: ClothingHandsGlovesTacticalCombatTan
 
 - type: loadout
   id: MercenaryClothingHandsGlovesTacticalCombatBlack
-  price: 500 # LuaM
+  price: 500 # SCM
   equipment:
     gloves: ClothingHandsGlovesTacticalCombatBlack
 
 - type: loadout
   id: MercenaryClothingHandsGlovesTacticalCombatRangerGreen
-  price: 500 # LuaM
+  price: 500 # SCM
   equipment:
     gloves: ClothingHandsGlovesTacticalCombatRangerGreen
 
 - type: loadout
   id: MercenaryClothingHandsGlovesTacticalCombatOlive
-  price: 500 # LuaM
+  price: 500 # SCM
   equipment:
     gloves: ClothingHandsGlovesTacticalCombatOlive
 
 - type: loadout
   id: MercenaryClothingHandsGlovesTacticalCombatCoyoteBrown
-  price: 500 # LuaM
+  price: 500 # SCM
   equipment:
     gloves: ClothingHandsGlovesTacticalCombatCoyoteBrown
 
 - type: loadout
   id: MercenaryClothingHandsGlovesTacticalCombatWhite
-  price: 500 # LuaM
+  price: 500 # SCM
   equipment:
     gloves: ClothingHandsGlovesTacticalCombatWhite

@@ -17,7 +17,7 @@ public sealed partial class AdminLogManager
     // TODO ADMIN LOGS make this thread safe or remove thread safety from the main partial class
     private readonly Dictionary<int, List<SharedAdminLog>> _roundsLogCache = new(MaxRoundsCached);
     private readonly Queue<int> _roundsLogCacheQueue = new();
-    private readonly object _cacheLock = new(); // LuaM: the admin logs window searches the cache from Task.Run while the game thread appends
+    private readonly object _cacheLock = new(); // SCM: the admin logs window searches the cache from Task.Run while the game thread appends
 
     private static readonly Gauge CacheRoundCount = Metrics.CreateGauge(
         "admin_logs_cache_round_count",
@@ -30,7 +30,7 @@ public sealed partial class AdminLogManager
     // TODO ADMIN LOGS cache previous {MaxRoundsCached} rounds on startup
     public void CacheNewRound()
     {
-        lock (_cacheLock) // LuaM
+        lock (_cacheLock) // SCM
         {
             List<SharedAdminLog>? list = null;
 
@@ -63,7 +63,7 @@ public sealed partial class AdminLogManager
     private void CacheLog(SharedAdminLog log)
     {
         // TODO ADMIN LOGS remove redundant data and don't do a dictionary lookup per log
-        lock (_cacheLock) // LuaM
+        lock (_cacheLock) // SCM
         {
             var cache = _roundsLogCache[_currentRoundId];
             cache.Add(log);
@@ -73,7 +73,7 @@ public sealed partial class AdminLogManager
 
     private void CacheLogs(IEnumerable<SharedAdminLog> logs)
     {
-        lock (_cacheLock) // LuaM
+        lock (_cacheLock) // SCM
         {
             var cache = _roundsLogCache[_currentRoundId];
             cache.AddRange(logs);
@@ -88,7 +88,7 @@ public sealed partial class AdminLogManager
 
     private bool TrySearchCache(LogFilter? filter, [NotNullWhen(true)] out List<SharedAdminLog>? results)
     {
-        // LuaM-start: search a snapshot, the game thread keeps appending to the live list
+        // SCM-start: search a snapshot, the game thread keeps appending to the live list
         SharedAdminLog[] snapshot;
         lock (_cacheLock)
         {
@@ -103,7 +103,7 @@ public sealed partial class AdminLogManager
 
         // TODO ADMIN LOGS a better heuristic than linq spaghetti
         var query = snapshot.AsEnumerable();
-        // LuaM-end
+        // SCM-end
 
         query = filter.DateOrder switch
         {

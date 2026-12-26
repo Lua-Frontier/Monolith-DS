@@ -69,13 +69,13 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
             _changelog.ToggleWindow();
         };
 
-// LuaM-start
+// SCM-start
         _escapeWindow.RoadmapButton.OnPressed += _ =>
         {
             CloseEscapeWindow();
-            UIManager.GetUIController<Content.Client._LuaM.Roadmap.RoadmapUIController>().OpenWindow();
+            UIManager.GetUIController<Content.Client._SCM.Roadmap.RoadmapUIController>().OpenWindow();
         };
-// LuaM-end
+// SCM-end
 
         _escapeWindow.RulesButton.OnPressed += _ =>
         {

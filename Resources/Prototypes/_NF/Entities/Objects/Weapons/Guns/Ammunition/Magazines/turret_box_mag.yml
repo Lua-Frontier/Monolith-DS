@@ -7,7 +7,7 @@
    Universal ASMGT-compatible ammo box capable of accepting 5.56x45mm, 6.35x40mm, 7.62x39mm and 9x19mm cartridges.
   suffix: empty
   components:
-  - type: AmmoBox # LuaM: ammo boxes can not be stashed in a safety deposit box
+  - type: AmmoBox # SCM: ammo boxes can not be stashed in a safety deposit box
   - type: Tag
     tags:
       - MagazineAsmgt
@@ -46,17 +46,17 @@
   components:
   - type: BallisticAmmoProvider
     proto: Cartridge9x19mmFMJ
-  # LuaM-start
+  # SCM-start
   - type: Sprite
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: box_mag
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-  # LuaM-end
+  # SCM-end
     
 - type: entity
   parent: MagazineAsmgtUniversalEmpty
@@ -66,17 +66,17 @@
   components:
   - type: BallisticAmmoProvider
     proto: Cartridge762x39mmFMJ
-  # LuaM-start
+  # SCM-start
   - type: Sprite
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: box_mag
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   parent: MagazineAsmgtUniversalEmpty
@@ -86,17 +86,17 @@
   components:
   - type: BallisticAmmoProvider
     proto: Cartridge556x45mmFMJ
-  # LuaM-start
+  # SCM-start
   - type: Sprite
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: box_mag
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   parent: MagazineAsmgtUniversalEmpty
@@ -104,19 +104,19 @@
   name: "ASMGT-compatible ammo box (6.35x40mm)"
   suffix: Loaded
   components:
-  - type: PhysicalComposition # LuaM
+  - type: PhysicalComposition # SCM
     materialComposition:
       Steel: 2
   - type: BallisticAmmoProvider
     proto: Cartridge635x40mmCaseless
-  # LuaM-start
+  # SCM-start
   - type: Sprite
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: box_mag
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-  # LuaM-end
+  # SCM-end

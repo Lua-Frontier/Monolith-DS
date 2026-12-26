@@ -51,7 +51,7 @@ namespace Content.Client.Cargo.BUI
 
             var spriteSystem = EntMan.System<SpriteSystem>();
             var dependencies = IoCManager.Instance!;
-            _menu = new CargoConsoleMenu(Owner, EntMan, dependencies.Resolve<IPrototypeManager>(), spriteSystem, dependencies.Resolve<Robust.Shared.Configuration.IConfigurationManager>()); // LuaM
+            _menu = new CargoConsoleMenu(Owner, EntMan, dependencies.Resolve<IPrototypeManager>(), spriteSystem, dependencies.Resolve<Robust.Shared.Configuration.IConfigurationManager>()); // SCM
             var localPlayer = dependencies.Resolve<IPlayerManager>().LocalEntity;
             var description = new FormattedMessage();
 
@@ -124,7 +124,7 @@ namespace Content.Client.Cargo.BUI
             Populate(cState.Orders);
             _menu?.UpdateCargoCapacity(OrderCount, OrderCapacity);
             _menu?.UpdateBankData(AccountName, BankBalance);
-            _menu?.UpdateCash(cState.Cash); // LuaM
+            _menu?.UpdateCash(cState.Cash); // SCM
         }
 
         protected override void Dispose(bool disposing)

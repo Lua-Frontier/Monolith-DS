@@ -31,7 +31,7 @@
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
   - type: StaticPrice
-    price: 550 # LuaM: 5000 > 550
+    price: 550 # SCM: 5000 > 550
     vendPrice: 42300
 
 - type: entity
@@ -72,7 +72,7 @@
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
   - type: StaticPrice
-    price: 550 # LuaM: 5000 > 550
+    price: 550 # SCM: 5000 > 550
     vendPrice: 42300
   - type: LaserPointer
     targetedColor: "#FF0000"
@@ -161,7 +161,7 @@
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/shotgun_insert.ogg
   - type: StaticPrice
-    price: 550 # LuaM: 5000 > 550
+    price: 550 # SCM: 5000 > 550
     vendPrice: 42300
 
 - type: entity
@@ -170,7 +170,7 @@
   id: WeaponShotgunJack
   description: An incredibly heavy automated fire 23x75mm shotgun that loads from a belt and a specialized backpack.
   components:
-  - type: ParticleOnGunShot # LuaM: powder smoke particles from Hullrot, this gun is not made from the gun bases
+  - type: ParticleOnGunShot # SCM: powder smoke particles from Hullrot, this gun is not made from the gun bases
     effect: MuzzleSmoke
     inheritAngle: true
   - type: Sprite
@@ -209,7 +209,7 @@
     defaultColor: "#FF0000"
   - type: AmmoCounter
   - type: StaticPrice
-    price: 550 # LuaM: 5000 > 550
+    price: 550 # SCM: 5000 > 550
     vendPrice: 42300
   - type: ItemTax
     taxAccounts:
@@ -247,7 +247,7 @@
     sprite: _Mono/Objects/Weapons/Guns/Shotguns/Helepolis.rsi
   - type: Clothing
     sprite: _Mono/Objects/Weapons/Guns/Shotguns/Helepolis.rsi
-    slots: [ Back, suitStorage, pocket ] # LuaM: pocketable
+    slots: [ Back, suitStorage, pocket ] # SCM: pocketable
   - type: Gun
     minAngle: 3
     maxAngle: 12

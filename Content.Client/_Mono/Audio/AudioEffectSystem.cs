@@ -35,7 +35,7 @@ public sealed partial class AudioEffectSystem : EntitySystem
     // actually this problem applies for effects too
     private bool? _auxiliariesSafe = null;
 
-    private readonly Dictionary<ProtoId<AudioPresetPrototype>, (EntityUid AuxiliaryUid, EntityUid EffectUid)> CachedEffects = new(); // LuaM: per client, a static cache handed one client's entities to another in tests
+    private readonly Dictionary<ProtoId<AudioPresetPrototype>, (EntityUid AuxiliaryUid, EntityUid EffectUid)> CachedEffects = new(); // SCM: per client, a static cache handed one client's entities to another in tests
 
     /// <summary>
     ///     An auxiliary with no effect; for removing effects.
@@ -176,7 +176,7 @@ public sealed partial class AudioEffectSystem : EntitySystem
             return true;
 
         // resolve the cached auxiliary
-        if (!HasComp<AudioAuxiliaryComponent>(_cachedBlankAuxiliaryUid)) // LuaM: also when it was deleted
+        if (!HasComp<AudioAuxiliaryComponent>(_cachedBlankAuxiliaryUid)) // SCM: also when it was deleted
             _cachedBlankAuxiliaryUid = _audioSystem.CreateAuxiliary().Entity;
 
         _audioSystem.SetAuxiliary(entity, entity.Comp, _cachedBlankAuxiliaryUid);
@@ -199,7 +199,7 @@ public sealed partial class AudioEffectSystem : EntitySystem
 
         if (CachedEffects.TryGetValue(preset, out var cached))
         {
-            // LuaM-start: the cached pair can be deleted under us (map or entity cleanup), make a new one then
+            // SCM-start: the cached pair can be deleted under us (map or entity cleanup), make a new one then
             if (HasComp<AudioAuxiliaryComponent>(cached.AuxiliaryUid) && HasComp<AudioEffectComponent>(cached.EffectUid))
             {
                 auxiliaryUid = cached.AuxiliaryUid;
@@ -210,7 +210,7 @@ public sealed partial class AudioEffectSystem : EntitySystem
             CachedEffects.Remove(preset);
             TryQueueDel(cached.AuxiliaryUid);
             TryQueueDel(cached.EffectUid);
-            // LuaM-end
+            // SCM-end
         }
 
         return TryCacheEffect(preset, out auxiliaryUid, out effectUid);

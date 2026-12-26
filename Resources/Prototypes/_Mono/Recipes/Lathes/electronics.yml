@@ -48,7 +48,7 @@
   id: AdvancedRadarConsoleCircuitboard
   result: AdvancedRadarConsoleCircuitboard
 
-# LuaM: only VG and Syndicate ships have this console
+# SCM: only VG and Syndicate ships have this console
 # - type: latheRecipe
 #   parent: BaseGoldCircuitboardRecipe
 #   id: ComputerIFFCircuitboard

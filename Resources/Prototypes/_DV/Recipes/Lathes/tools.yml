@@ -1,7 +1,7 @@
 - type: latheRecipe
   parent: BaseToolRecipe
   id: FireExtinguisherBluespace
-  result: FireExtinguisherBluespaceEmpty # LuaM:FireExtinguisherBluespace > FireExtinguisherBluespaceEmpty
+  result: FireExtinguisherBluespaceEmpty # SCM:FireExtinguisherBluespace > FireExtinguisherBluespaceEmpty
   completetime: 6
   name: lathe-recipe-FireExtinguisherBluespace-name
   materials:

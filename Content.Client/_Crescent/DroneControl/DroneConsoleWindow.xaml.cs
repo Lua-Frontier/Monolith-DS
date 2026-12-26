@@ -96,7 +96,7 @@ public sealed partial class DroneConsoleWindow : FancyWindow
                 ToggleMode = true,
                 Pressed = SelectedDrones.Contains(netEnt)
             };
-            btn.AddStyleClass(Content.Client.Stylesheets.HudThemeStyles.ListRow); // LuaM
+            btn.AddStyleClass(Content.Client.Stylesheets.HudThemeStyles.ListRow); // SCM
 
             btn.OnPressed += (args) =>
             {

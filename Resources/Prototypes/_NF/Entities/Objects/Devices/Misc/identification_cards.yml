@@ -156,10 +156,10 @@
     sprite: _NF/Objects/Misc/id_cards.rsi
     layers:
     - state: silver
-    # LuaM-start
-    - sprite: _LuaM/Objects/Misc/id_cards_tsf.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Misc/id_cards_tsf.rsi
       state: id_colonel
-    # LuaM-end
+    # SCM-end
   - type: Item
     heldPrefix: silver
 

@@ -206,13 +206,13 @@ entities:
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorCobweb1
+            id: SCMDecorCobweb1
           decals:
             1080: -17,-4
         - node:
             cleanable: True
             color: '#FFFFFFFF'
-            id: LuaMDecorCobweb2
+            id: SCMDecorCobweb2
           decals:
             1081: -15,-4
         - node:
@@ -14108,7 +14108,7 @@ entities:
       parent: 1
       rot: 1.5707963267948966 rad
       pos: -2.5,-12.5
-- proto: LuaMSpawnerVehicleMedicalParking
+- proto: SCMSpawnerVehicleMedicalParking
   entities:
   - uid: 2257
     components:

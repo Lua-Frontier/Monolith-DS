@@ -31,13 +31,13 @@ public sealed partial class HitscanSpawnEntitySystem : EntitySystem
         {
             if (HasComp<ShipShieldComponent>(hitEntity))
                 continue; // if we don't do this, it'll spawn the entity in the centre of the ship if it hits a shield. which, with the prometheus, basically 1-taps a ton of ships who put their critical components in the centre like Mercury.
-            // LuaM-start
+            // SCM-start
             // An earlier event handler may already have removed this entity.
             if (TerminatingOrDeleted(hitEntity) || !TryComp(hitEntity, out TransformComponent? xform))
                 continue;
 
             Spawn(ent.Comp.SpawnedEntity, xform.Coordinates);
-            // LuaM-end
+            // SCM-end
         }
     }
 }

@@ -78,7 +78,7 @@
   category: cargoproduct-category-name-atmospherics
   group: market
 
-- type: cargoProduct # LuaM
+- type: cargoProduct # SCM
   id: AtmosphericsWaterVapor
   icon:
     sprite: _NF/Structures/Storage/canister.rsi

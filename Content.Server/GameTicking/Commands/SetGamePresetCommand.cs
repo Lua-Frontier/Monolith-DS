@@ -24,7 +24,7 @@ namespace Content.Server.GameTicking.Commands
 
             var ticker = _entity.System<GameTicker>();
 
-            if (!ticker.TryFindGamePreset(args[0], out var preset) || !ForcePresetCommand.CanSelect(shell, preset)) // LuaM
+            if (!ticker.TryFindGamePreset(args[0], out var preset) || !ForcePresetCommand.CanSelect(shell, preset)) // SCM
             {
                 shell.WriteError(Loc.GetString("set-game-preset-preset-error", ("preset", args[0])));
                 return;
@@ -40,10 +40,10 @@ namespace Content.Server.GameTicking.Commands
 
             GamePresetPrototype? decoy = null;
 
-            // LuaM-start
+            // SCM-start
             if (args.Length == 3 &&
                 (!ticker.TryFindGamePreset(args[2], out decoy) || !ForcePresetCommand.CanSelect(shell, decoy)))
-            // LuaM-end
+            // SCM-end
             {
                 shell.WriteError(Loc.GetString("set-game-preset-decoy-error", ("preset", args[2])));
                 return;
@@ -60,10 +60,10 @@ namespace Content.Server.GameTicking.Commands
         {
             return args.Length switch
             {
-                1 => CompletionResult.FromHintOptions(ForcePresetCommand.PresetIds(shell), // LuaM
+                1 => CompletionResult.FromHintOptions(ForcePresetCommand.PresetIds(shell), // SCM
                 Loc.GetString("set-game-preset-command-hint-1")),
                 2 => CompletionResult.FromHint(Loc.GetString("set-game-preset-command-hint-2")),
-                3 => CompletionResult.FromHintOptions(ForcePresetCommand.PresetIds(shell), // LuaM
+                3 => CompletionResult.FromHintOptions(ForcePresetCommand.PresetIds(shell), // SCM
                 Loc.GetString("set-game-preset-command-hint-3")),
 
                 _ => CompletionResult.Empty

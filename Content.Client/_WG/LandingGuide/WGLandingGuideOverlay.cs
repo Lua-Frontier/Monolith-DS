@@ -60,7 +60,7 @@ public sealed partial class WGLandingGuideOverlay : Overlay
             return false;
 
         return _entities.TryGetComponent<TransformComponent>(hull, out var transform)
-               && (args.Space == OverlaySpace.ScreenSpace || transform.MapID == args.MapId); // LuaM
+               && (args.Space == OverlaySpace.ScreenSpace || transform.MapID == args.MapId); // SCM
     }
 
     protected override void Draw(in OverlayDrawArgs args)
@@ -83,13 +83,13 @@ public sealed partial class WGLandingGuideOverlay : Overlay
         {
             var box = new Box2(index * size, (index + Vector2i.One) * size).Enlarged(-Inset);
             var color = TileColor(status);
-            handle.DrawRect(box, color.WithAlpha(color.A * _guide.Opacity)); // LuaM
+            handle.DrawRect(box, color.WithAlpha(color.A * _guide.Opacity)); // SCM
         }
 
         handle.SetTransform(_transform.GetWorldMatrix(hull));
         foreach (var (from, to) in _guide.Outline)
         {
-            handle.DrawLine(from, to, OutlineColor.WithAlpha(OutlineColor.A * _guide.Opacity)); // LuaM
+            handle.DrawLine(from, to, OutlineColor.WithAlpha(OutlineColor.A * _guide.Opacity)); // SCM
         }
 
         handle.SetTransform(Matrix3x2.Identity);
@@ -134,8 +134,8 @@ public sealed partial class WGLandingGuideOverlay : Overlay
         var dimensions = handle.GetDimensions(_font, text, scale);
         var position = new Vector2(centre.X - dimensions.X / 2f, top - dimensions.Y - LabelGap * scale);
 
-        handle.DrawString(_font, position + new Vector2(scale), text, scale, ShadowColor.WithAlpha(ShadowColor.A * _guide.Opacity)); // LuaM
-        handle.DrawString(_font, position, text, scale, color.WithAlpha(_guide.Opacity)); // LuaM
+        handle.DrawString(_font, position + new Vector2(scale), text, scale, ShadowColor.WithAlpha(ShadowColor.A * _guide.Opacity)); // SCM
+        handle.DrawString(_font, position, text, scale, color.WithAlpha(_guide.Opacity)); // SCM
     }
 
     /// <summary>The fill for one ground tile.</summary>
@@ -149,7 +149,7 @@ public sealed partial class WGLandingGuideOverlay : Overlay
         };
     }
 
-    // -- LuaM: копия ShuttleHullRoofOverlay.IsPilotPass Wolfgate (их Shuttles UI не переносим)
+    // -- SCM: копия ShuttleHullRoofOverlay.IsPilotPass Wolfgate (их Shuttles UI не переносим)
     private static bool WgIsPilotPass(Robust.Shared.Graphics.IEye? pass, Robust.Shared.Graphics.IEye pilot)
     {
         if (pass == pilot)

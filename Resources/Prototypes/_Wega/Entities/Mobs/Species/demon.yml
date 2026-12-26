@@ -7,7 +7,7 @@
   - type: HumanoidAppearance
     species: Demon
     hideLayersOnEquip:
-    - Hair # LuaM
+    - Hair # SCM
     - Snout
     - HeadSide
   - type: Carriable
@@ -32,15 +32,15 @@
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
     - map: [ "enum.HumanoidVisualLayers.Special" ]
-    - map: [ "underwearb" ] # LuaM
-    - map: [ "underweart" ] # LuaM
+    - map: [ "underwearb" ] # SCM
+    - map: [ "underweart" ] # SCM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
-    - map: [ "socks" ] # LuaM
+    - map: [ "socks" ] # SCM
     - map: ["jumpsuit"]
     - map: ["enum.HumanoidVisualLayers.LHand"]
     - map: ["enum.HumanoidVisualLayers.RHand"]
-    - map: [ "finger" ] # LuaM
+    - map: [ "finger" ] # SCM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "id" ]
@@ -57,11 +57,11 @@
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "enum.HumanoidVisualLayers.Wings" ]
-    - map: [ "watches" ] # LuaM
-    - map: [ "hairpin" ] # LuaM
+    - map: [ "watches" ] # SCM
+    - map: [ "hairpin" ] # SCM
     - map: [ "head" ]
-    - map: [ "necklace" ] # LuaM
-    - map: [ "bodycam" ] # LuaM
+    - map: [ "necklace" ] # SCM
+    - map: [ "bodycam" ] # SCM
     - map: [ "neck" ]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
@@ -131,13 +131,13 @@
   - type: Wagging
   - type: Inventory
     femaleDisplacements:
-      # LuaM-start
+      # SCM-start
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: demon-bra
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -160,15 +160,15 @@
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
     - map: [ "enum.HumanoidVisualLayers.Special" ]
-    - map: [ "underwearb" ] # LuaM
-    - map: [ "underweart" ] # LuaM
+    - map: [ "underwearb" ] # SCM
+    - map: [ "underweart" ] # SCM
     - map: ["enum.HumanoidVisualLayers.LFoot"]
     - map: ["enum.HumanoidVisualLayers.RFoot"]
-    - map: [ "socks" ] # LuaM
+    - map: [ "socks" ] # SCM
     - map: ["jumpsuit"]
     - map: ["enum.HumanoidVisualLayers.LHand"]
     - map: ["enum.HumanoidVisualLayers.RHand"]
-    - map: [ "finger" ] # LuaM
+    - map: [ "finger" ] # SCM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "id" ]
@@ -185,11 +185,11 @@
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
     - map: [ "enum.HumanoidVisualLayers.Wings" ]
-    - map: [ "watches" ] # LuaM
-    - map: [ "hairpin" ] # LuaM
+    - map: [ "watches" ] # SCM
+    - map: [ "hairpin" ] # SCM
     - map: [ "head" ]
-    - map: [ "necklace" ] # LuaM
-    - map: [ "bodycam" ] # LuaM
+    - map: [ "necklace" ] # SCM
+    - map: [ "bodycam" ] # SCM
     - map: [ "neck" ]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
@@ -207,7 +207,7 @@
   - type: HumanoidAppearance
     species: Demon
     hideLayersOnEquip:
-    - Hair # LuaM
+    - Hair # SCM
     - Snout
     - HeadSide
   - type: Body
@@ -215,13 +215,13 @@
     requiredLegs: 2
   - type: Inventory
     femaleDisplacements:
-      # LuaM-start
+      # SCM-start
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: demon-bra
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:

@@ -70,14 +70,14 @@ namespace Content.Server.Database
                 profiles[profile.Slot] = ConvertProfiles(profile);
             }
 
-            // LuaM start
+            // SCM start
             // -- Выбранный слот может указывать на несохранившегося персонажа: клиент тогда падает на SelectedCharacter
             var selected = prefs.SelectedCharacterSlot;
             if (!profiles.ContainsKey(selected) && profiles.Count > 0)
                 selected = profiles.Keys.Min();
-            // LuaM end
+            // SCM end
 
-            return new PlayerPreferences(profiles, selected, Color.FromHex(prefs.AdminOOCColor)); // LuaM: prefs.SelectedCharacterSlot > selected
+            return new PlayerPreferences(profiles, selected, Color.FromHex(prefs.AdminOOCColor)); // SCM: prefs.SelectedCharacterSlot > selected
         }
 
         public async Task SaveSelectedCharacterIndexAsync(NetUserId userId, int index)
@@ -1150,14 +1150,14 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
 
         public async IAsyncEnumerable<SharedAdminLog> GetAdminLogs(LogFilter? filter = null)
         {
-            // LuaM-start
+            // SCM-start
             var cancel = filter?.CancellationToken ?? default;
             await using var db = await GetDb(cancel);
             var query = GetAdminLogsQuery(db.DbContext, filter);
             query = query.Include(log => log.Players);
 
-            // LuaM-end
-            await foreach (var log in query.AsAsyncEnumerable().WithCancellation(cancel)) // LuaM
+            // SCM-end
+            await foreach (var log in query.AsAsyncEnumerable().WithCancellation(cancel)) // SCM
             {
                 var players = new Guid[log.Players.Count];
                 for (var i = 0; i < log.Players.Count; i++)
@@ -1180,7 +1180,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
             }
         }
 
-        // LuaM-start
+        // SCM-start
         public async Task<(Dictionary<Guid, string> Players, int Count)?> GetAdminLogRound(int id, CancellationToken cancel)
         {
             await using var db = await GetDb(cancel);
@@ -1194,7 +1194,7 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                 .ToDictionaryAsync(p => p.UserId, p => p.LastSeenUserName, cancel);
             return (players, count.Value);
         }
-        // LuaM-end
+        // SCM-end
 
         public async Task<int> CountAdminLogs(int round)
         {

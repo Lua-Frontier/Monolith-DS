@@ -1,8 +1,8 @@
 using Content.Server.Shuttles.Components;
 using Content.Server._NF.Shuttles.Components;
-using Content.Shared._CE.ZLevels.Core.Components; // LuaM
+using Content.Shared._CE.ZLevels.Core.Components; // SCM
 using Content.Shared._Crescent.ShipShields;
-using Content.Shared._LuaM.Performance; // LuaM
+using Content.Shared._SCM.Performance; // SCM
 using Content.Shared._Mono;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Audio;
@@ -14,8 +14,8 @@ using Content.Shared.Item.ItemToggle.Components;
 using Content.Shared.Maps;
 using Content.Shared.Physics;
 using Content.Shared.Projectiles;
-using Content.Shared.Shuttles.Components; // LuaM
-using Content.Shared.Shuttles.Systems; // LuaM
+using Content.Shared.Shuttles.Components; // SCM
+using Content.Shared.Shuttles.Systems; // SCM
 using Content.Shared.Slippery;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
@@ -26,7 +26,7 @@ using Robust.Shared.Physics.Dynamics;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Robust.Shared.Utility; // LuaM
+using Robust.Shared.Utility; // SCM
 using System.Numerics;
 
 using Content.Server._Mono.Cleanup;
@@ -38,7 +38,7 @@ namespace Content.Server.Shuttles.Systems;
 public sealed partial class ShuttleSystem
 {
     [Dependency] private SpaceCleanupSystem _sweep = default!;
-    [Dependency] private ITileDefinitionManager _impactTileDefs = default!; // LuaM
+    [Dependency] private ITileDefinitionManager _impactTileDefs = default!; // SCM
 
     private bool _enabled;
     private float _minimumImpactInertia;
@@ -60,7 +60,7 @@ public sealed partial class ShuttleSystem
     private float _sweepDelay;
     private float _sweepRadius;
 
-    // LuaM-start
+    // SCM-start
     private float _impactWallShare;
     private TimeSpan _impactRepeatDelay;
     private bool _impactTileLayers;
@@ -100,7 +100,7 @@ public sealed partial class ShuttleSystem
     private readonly HashSet<Vector2i> _impactCover = new();
     private List<Entity<MapGridComponent>> _impactNearby = new();
     private readonly HashSet<EntityUid> _impactPassable = new();
-    // LuaM-end
+    // SCM-end
 
     private const float _sparkChance = 0.2f;
     // shuttle mass to consider the neutral point for inertia scaling
@@ -128,7 +128,7 @@ public sealed partial class ShuttleSystem
 
         _dmgQuery = GetEntityQuery<DamageableComponent>();
         _projQuery = GetEntityQuery<ProjectileComponent>();
-        _fixturesQuery = GetEntityQuery<FixturesComponent>(); // LuaM
+        _fixturesQuery = GetEntityQuery<FixturesComponent>(); // SCM
 
         Subs.CVar(_cfg, CCVars.ImpactEnabled, value => _enabled = value, true);
         Subs.CVar(_cfg, CCVars.MinimumImpactInertia, value => _minimumImpactInertia = value, true);
@@ -149,7 +149,7 @@ public sealed partial class ShuttleSystem
         Subs.CVar(_cfg, MonoCVars.ImpactSweepDelay, val => _sweepDelay = val, true);
         Subs.CVar(_cfg, MonoCVars.ImpactSweepRadius, val => _sweepRadius = val, true);
 
-        // LuaM-start
+        // SCM-start
         Subs.CVar(_cfg, PerformanceCVars.ImpactWallShare,
             val => _impactWallShare = float.IsFinite(val) ? Math.Clamp(val, 0f, 1f) : 1f, true);
         Subs.CVar(_cfg, PerformanceCVars.ImpactRepeatDelay,
@@ -162,7 +162,7 @@ public sealed partial class ShuttleSystem
         Subs.CVar(_cfg, PerformanceCVars.ImpactSpeedPerHit, val => _impactSpeedPerHit = float.IsFinite(val) ? val : 0f, true);
         Subs.CVar(_cfg, PerformanceCVars.ImpactHitDelay,
             val => _impactHitDelay = TimeSpan.FromSeconds(float.IsFinite(val) ? Math.Clamp(val, 0f, 5f) : 0f), true);
-        // LuaM-end
+        // SCM-end
 
         _platingMass = _protoManager.Index(_platingId).Mass;
     }
@@ -196,11 +196,11 @@ public sealed partial class ShuttleSystem
         {
             var worldPoint = worldPoints[i];
 
-            // LuaM-start
+            // SCM-start
             // The previous point might have broken the last tile of either grid.
             if (TerminatingOrDeleted(args.OurEntity) || TerminatingOrDeleted(args.OtherEntity))
                 return;
-            // LuaM-end
+            // SCM-end
 
             var ourPoint = _transform.ToCoordinates((args.OurEntity, ourXform), new MapCoordinates(worldPoint, ourXform.MapID));
             var otherPoint = _transform.ToCoordinates((args.OtherEntity, otherXform), new MapCoordinates(worldPoint, otherXform.MapID));
@@ -228,7 +228,7 @@ public sealed partial class ShuttleSystem
                 continue;
             }
 
-            // LuaM-start
+            // SCM-start
             // One collision raises many contacts at the same spot. Damage it once, but keep braking so grids don't slice through.
             if (TryGetRecentImpact(args.OurEntity, args.OtherEntity, ourPoint.Position, otherPoint.Position, jungleDiff, out var recent))
             {
@@ -241,7 +241,7 @@ public sealed partial class ShuttleSystem
                 recent.Hits?.TryTouch(args.OurEntity, ourPoint.Position, otherPoint.Position);
                 continue;
             }
-            // LuaM-end
+            // SCM-end
 
             // Play impact sound
             var coordinates = new EntityCoordinates(ourXform.MapUid.Value, worldPoint);
@@ -255,7 +255,7 @@ public sealed partial class ShuttleSystem
                 continue;
 
 
-            if (IsImpactPrevented(args.OurEntity, args.OtherEntity)) // LuaM
+            if (IsImpactPrevented(args.OurEntity, args.OtherEntity)) // SCM
                 continue;
 
             // Convert the collision point directly to tile indices
@@ -269,7 +269,7 @@ public sealed partial class ShuttleSystem
             if (ourTiles == 0 || otherTiles == 0)
                 continue;
 
-            // LuaM: Info > Debug, fired for every contact point and duplicates the admin log below
+            // SCM: Info > Debug, fired for every contact point and duplicates the admin log below
             if (Log.IsLogLevelEnabled(LogLevel.Debug))
                 Log.Debug($"Shuttle impact of {ToPrettyString(args.OurEntity)} with {ToPrettyString(args.OtherEntity)}; our mass: {ourMass}, other: {otherMass}, velocity {jungleDiff}, impact point {worldPoint}");
 
@@ -319,7 +319,7 @@ public sealed partial class ShuttleSystem
             toOtherEnergy *= shieldFactor;
             // Mono Edit end
 
-            // LuaM-start
+            // SCM-start
             if (_impactRepeatDelay > TimeSpan.Zero)
             {
                 // Only what both grids were hit within is dealt with, but contacts jitter within a tile.
@@ -332,7 +332,7 @@ public sealed partial class ShuttleSystem
                 _recentImpacts.Add(new RecentImpact(args.OurEntity, args.OtherEntity, ourPoint.Position, otherPoint.Position,
                     ourMass, otherMass, ourTiles, otherTiles, radius, jungleDiff, topDiff, _gameTiming.CurTime + lasts, hits));
             }
-            // LuaM-end
+            // SCM-end
 
             DoGridImpact((args.OurEntity, ourGrid, ourXform, ourBody), args.OurFixture, inelasticVel, ourVelocity, ourTile, ourTiles, toUsEnergy);
             DoGridImpact((args.OtherEntity, otherGrid, otherXform, otherBody), args.OtherFixture, inelasticVel, otherVelocity, otherTile, otherTiles, toOtherEnergy);
@@ -352,14 +352,14 @@ public sealed partial class ShuttleSystem
         var (_, grid, xform, body) = ent;
 
         // radius in which to actually do things so we don't hurt person 4 tiles away on slow bump
-        var radius = GetImpactRadius(energy); // LuaM
+        var radius = GetImpactRadius(energy); // SCM
 
-        var deltaV = SlowOnImpact(ent, body, fix, inelasticVelocity, velocity, tiles); // LuaM
+        var deltaV = SlowOnImpact(ent, body, fix, inelasticVelocity, velocity, tiles); // SCM
 
         // process tile and entity damage
         ProcessImpactZone(ent, grid, tile, energy, deltaV.Normalized(), radius);
 
-        if (TerminatingOrDeleted(ent)) // LuaM
+        if (TerminatingOrDeleted(ent)) // SCM
             return;
 
         // throw every entity on grid if the impulse is not negligible
@@ -367,7 +367,7 @@ public sealed partial class ShuttleSystem
             ThrowEntitiesOnGrid(ent, xform, -deltaV);
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>What an impact did to two grids at one spot, in the order the collision named them.</summary>
     private readonly record struct RecentImpact(
         EntityUid Our,
@@ -785,7 +785,7 @@ public sealed partial class ShuttleSystem
 
         return left;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Knocks and throws all unbuckled entities on the specified grid.
@@ -808,12 +808,12 @@ public sealed partial class ShuttleSystem
         lookup.DynamicTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
         lookup.SundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
 
-        // LuaM-start
+        // SCM-start
         // The impact vector and speed limit are shared by all objects in this impact.
         var shouldThrow = direction.LengthSquared() > minsq;
         var capped = shouldThrow ? CapImpactThrow(direction) : Vector2.Zero;
         var speed = capped.Length();
-        // LuaM-end
+        // SCM-end
 
         foreach (var ent in list)
         {
@@ -825,10 +825,10 @@ public sealed partial class ShuttleSystem
             if (movedByPressureQuery.TryComp(ent, out var moved) && !moved.Enabled)
                 continue;
 
-            if (shouldThrow) // LuaM
+            if (shouldThrow) // SCM
             {
                 _stuns.TryKnockdown(ent.Owner, knockdownTime, true);
-                _throwing.TryThrow(ent, capped, ent.Comp, Transform(ent), _projQuery, speed, playSound: false); // LuaM
+                _throwing.TryThrow(ent, capped, ent.Comp, Transform(ent), _projQuery, speed, playSound: false); // SCM
             }
             else
             {
@@ -908,13 +908,13 @@ public sealed partial class ShuttleSystem
             tilesToProcess.Add(new ImpactTileData(tileRef.GridIndices, tileEnergy, distanceFactor));
         }
 
-        tilesToProcess.Sort((a, b) => b.DistanceFactor.CompareTo(a.DistanceFactor)); // LuaM: walls have to take the hit before what they cover
+        tilesToProcess.Sort((a, b) => b.DistanceFactor.CompareTo(a.DistanceFactor)); // SCM: walls have to take the hit before what they cover
 
         // Process tiles sequentially for safety
         var brokenTiles = new List<(Vector2i, Tile)>();
         var sparkTiles = new List<Vector2i>();
 
-        ProcessTileBatch(uid, grid, centerTile, tilesToProcess, dir, 0, tilesToProcess.Count, brokenTiles, sparkTiles); // LuaM: centerTile
+        ProcessTileBatch(uid, grid, centerTile, tilesToProcess, dir, 0, tilesToProcess.Count, brokenTiles, sparkTiles); // SCM: centerTile
 
         // Only proceed with visual effects if the entity still exists
         if (Exists(uid))
@@ -929,7 +929,7 @@ public sealed partial class ShuttleSystem
     private void ProcessTileBatch(
         EntityUid uid,
         MapGridComponent grid,
-        Vector2i centerTile, // LuaM
+        Vector2i centerTile, // SCM
         List<ImpactTileData> tilesToProcess,
         Vector2 throwDirection,
         int startIndex,
@@ -945,14 +945,14 @@ public sealed partial class ShuttleSystem
 
         var entitiesOnTile = new HashSet<Entity<TransformComponent>>();
         var tileCenter = new Vector2(grid.TileSize / 2f, grid.TileSize / 2f);
-        _impactCover.Clear(); // LuaM
+        _impactCover.Clear(); // SCM
 
         for (var i = startIndex; i < endIndex; i++)
         {
             var tileData = tilesToProcess[i];
 
             bool canBreakTile = true;
-            var coveredEnergy = tileData.Energy * MathF.Pow(_impactWallShare, CountImpactCover(centerTile, tileData.Tile)); // LuaM
+            var coveredEnergy = tileData.Energy * MathF.Pow(_impactWallShare, CountImpactCover(centerTile, tileData.Tile)); // SCM
 
             // Process entities on this tile
             entitiesOnTile.Clear();
@@ -966,15 +966,15 @@ public sealed partial class ShuttleSystem
                 if (MathF.Abs(toCenter.X) > 0.5f || MathF.Abs(toCenter.Y) > 0.5f)
                     continue;
 
-                // LuaM-start
+                // SCM-start
                 _physicsQuery.TryComp(localEnt, out var physics);
                 var isCover = IsImpactCover(localEnt, physics);
-                // LuaM-end
+                // SCM-end
 
                 if (_dmgQuery.TryComp(localEnt, out var damageable))
                 {
                     // Apply damage scaled by distance but capped to prevent gibbing
-                    var scaledDamage = (isCover ? tileData.Energy : coveredEnergy) * _damageMultiplier; // LuaM: the hull itself isn't covered
+                    var scaledDamage = (isCover ? tileData.Energy : coveredEnergy) * _damageMultiplier; // SCM: the hull itself isn't covered
                     damageSpec.DamageDict["Blunt"] = scaledDamage;
                     damageSpec.DamageDict["Structural"] = scaledDamage * _structuralDamage;
 
@@ -984,13 +984,13 @@ public sealed partial class ShuttleSystem
                 if (TerminatingOrDeleted(localEnt) || EntityManager.IsQueuedForDeletion(localEnt))
                     continue;
 
-                // LuaM-start
+                // SCM-start
                 if (physics == null)
                     continue;
 
                 if (isCover)
                     _impactCover.Add(tileData.Tile);
-                // LuaM-end
+                // SCM-end
 
                 // no breaking tiles under walls that haven't been destroyed
                 if ((physics.BodyType & BodyType.Static) != 0
@@ -1000,7 +1000,7 @@ public sealed partial class ShuttleSystem
                 }
                 else
                 {
-                    var direction = CapImpactThrow(throwDirection * tileData.DistanceFactor); // LuaM
+                    var direction = CapImpactThrow(throwDirection * tileData.DistanceFactor); // SCM
                     _throwing.TryThrow(localEnt, direction, physics, localEnt.Comp, _projQuery, direction.Length(), playSound: false);
                 }
             }
@@ -1014,10 +1014,10 @@ public sealed partial class ShuttleSystem
 
             // Mark tiles for breaking/effects
             var def = _turf.GetContentTileDefinition(_mapSystem.GetTileRef(uid, grid, tileData.Tile));
-            // LuaM-start
+            // SCM-start
             if (BreakImpactTile(def, coveredEnergy) is { } left)
                 brokenTiles.Add((tileData.Tile, left));
-            // LuaM-end
+            // SCM-end
         }
     }
 
