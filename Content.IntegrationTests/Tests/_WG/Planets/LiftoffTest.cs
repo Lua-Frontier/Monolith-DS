@@ -143,7 +143,7 @@ public sealed class LiftoffTest
         await pair.CleanReturnAsync();
     }
 
-    // LuaM-start
+    // SCM-start
     [Test]
     public async Task PilotedShuttleLandsFromOrbitAndTakesOffAgain()
     {
@@ -181,7 +181,7 @@ public sealed class LiftoffTest
         await Teardown(pair, layers);
         await pair.CleanReturnAsync();
     }
-    // LuaM-end
+    // SCM-end
 
     private static async Task<MapId> MapIdOf(TestPair pair, EntityUid map)
     {

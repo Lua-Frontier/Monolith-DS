@@ -9,7 +9,7 @@ namespace Content.Client._Emberfall.Weapons.Ranged.Systems;
 
 public sealed partial class TracerSystem : EntitySystem
 {
-    [Dependency] private Content.Client._LuaM.Vehicles.VehicleVisualsSystem _vehicles = default!; // LuaM
+    [Dependency] private Content.Client._SCM.Vehicles.VehicleVisualsSystem _vehicles = default!; // SCM
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -22,13 +22,13 @@ public sealed partial class TracerSystem : EntitySystem
         SubscribeLocalEvent<TracerComponent, ComponentStartup>(OnTracerStart);
     }
 
-    // LuaM-start: the overlay manager outlives a reconnect, the overlay must not keep the old system
+    // SCM-start: the overlay manager outlives a reconnect, the overlay must not keep the old system
     public override void Shutdown()
     {
         base.Shutdown();
         _overlay.RemoveOverlay<TracerOverlay>();
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnTracerStart(Entity<TracerComponent> ent, ref ComponentStartup args)
     {
@@ -45,7 +45,7 @@ public sealed partial class TracerSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        // LuaM: re-predicted ticks would add the same positions again
+        // SCM: re-predicted ticks would add the same positions again
         if (!_timing.IsFirstTimePredicted)
             return;
 
@@ -63,7 +63,7 @@ public sealed partial class TracerSystem : EntitySystem
             var currentPos = _transform.GetWorldPosition(xform);
             tracer.Data.PositionHistory.Add(currentPos);
 
-            // LuaM-start: the length is summed once, not again after every removed point
+            // SCM-start: the length is summed once, not again after every removed point
             var history = tracer.Data.PositionHistory;
             var length = GetTrailLength(history);
             var drop = 0;
@@ -75,7 +75,7 @@ public sealed partial class TracerSystem : EntitySystem
 
             if (drop > 0)
                 history.RemoveRange(0, drop);
-            // LuaM-end
+            // SCM-end
         }
     }
 
@@ -93,12 +93,12 @@ public sealed partial class TracerSystem : EntitySystem
     {
         var query = EntityQueryEnumerator<TracerComponent, TransformComponent>();
 
-        while (query.MoveNext(out var uid, out var tracer, out var xform)) // LuaM
+        while (query.MoveNext(out var uid, out var tracer, out var xform)) // SCM
         {
             if (xform.MapID != currentMap)
                 continue;
 
-            // LuaM-start
+            // SCM-start
             // Штатный трассер виден и при отключённом TrailOverlay. Начало и голова у них общие.
             var shift = _vehicles.GetTracerShift(uid, out var start);
             if (start is { } muzzle)
@@ -112,7 +112,7 @@ public sealed partial class TracerSystem : EntitySystem
                 handle.DrawLine(muzzle, head, tracer.Color);
                 continue;
             }
-            // LuaM-end
+            // SCM-end
 
             var positions = tracer.Data.PositionHistory;
 

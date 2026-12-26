@@ -128,30 +128,30 @@
   - AmmoBox762x39mmHP
   - AmmoBox762x39mmRIP
   - SpeedLoader357_magnumFMJ
-  - Magazine357_magnumSubMachineGunFMJ # LuaM
+  - Magazine357_magnumSubMachineGunFMJ # SCM
   - SpeedLoader357_magnumPlasteelAP
-  - Magazine357_magnumSubMachineGunPlasteelAP # LuaM
+  - Magazine357_magnumSubMachineGunPlasteelAP # SCM
   - SpeedLoader357_magnumRubber
-  - Magazine357_magnumSubMachineGunRubber # LuaM
+  - Magazine357_magnumSubMachineGunRubber # SCM
   - SpeedLoader357_magnumIncendiary
-  - Magazine357_magnumSubMachineGunIncendiary # LuaM
+  - Magazine357_magnumSubMachineGunIncendiary # SCM
   - SpeedLoader357_magnumPractice
-  - Magazine357_magnumSubMachineGunPractice # LuaM
+  - Magazine357_magnumSubMachineGunPractice # SCM
   - SpeedLoader357_magnumEmpty
-  - Magazine357_magnumSubMachineGunEmpty # LuaM
+  - Magazine357_magnumSubMachineGunEmpty # SCM
   - SpeedLoader357_magnumUranium
-  - Magazine357_magnumSubMachineGunUranium # LuaM
+  - Magazine357_magnumSubMachineGunUranium # SCM
   - SpeedLoader357_magnumHP
-  - Magazine357_magnumSubMachineGunHP # LuaM
-  # - SpeedLoader357_magnumRIP # LuaM: removed
+  - Magazine357_magnumSubMachineGunHP # SCM
+  # - SpeedLoader357_magnumRIP # SCM: removed
   - AmmoBox357_magnumPlasteelAP
   - AmmoBox357_magnumRubber
   - AmmoBox357_magnumIncendiary
   - AmmoBox357_magnumPractice
   - AmmoBox357_magnumUranium
-  # - AmmoBox357_magnumAP # LuaM: removed
+  # - AmmoBox357_magnumAP # SCM: removed
   - AmmoBox357_magnumHP
-  # - AmmoBox357_magnumRIP # LuaM: removed
+  # - AmmoBox357_magnumRIP # SCM: removed
   - Magazine762x39mmBox
   - Magazine68x52mmRubber
   - Magazine68x52mmPractice
@@ -320,7 +320,7 @@
   - Magazine762x39mmUranium
   - AmmoBox762x39mmUranium
   - SpeedLoader357_magnumUranium
-  - Magazine357_magnumSubMachineGunUranium # LuaM
+  - Magazine357_magnumSubMachineGunUranium # SCM
   - AmmoBox357_magnumUranium
   - Magazine46x30mmPistolUranium
   - Magazine46x30mmSubMachineGunUranium
@@ -347,7 +347,7 @@
   - SpeedLoader556x45mmEmpty
   - Magazine762x39mmEmpty
   - SpeedLoader357_magnumEmpty
-  - Magazine357_magnumSubMachineGunEmpty # LuaM
+  - Magazine357_magnumSubMachineGunEmpty # SCM
   - Magazine68x52mmEmpty
   - Magazine46x30mmPistolEmpty
   - Magazine46x30mmSubMachineGunEmpty
@@ -381,7 +381,7 @@
   - Magazine762x39mmPractice
   - AmmoBox762x39mmPractice
   - SpeedLoader357_magnumPractice
-  - Magazine357_magnumSubMachineGunPractice # LuaM
+  - Magazine357_magnumSubMachineGunPractice # SCM
   - AmmoBox357_magnumPractice
   - Magazine68x52mmPractice
   - AmmoBox68x52mmPractice
@@ -418,7 +418,7 @@
   - Magazine762x39mmIncendiary
   - AmmoBox762x39mmIncendiary
   - SpeedLoader357_magnumIncendiary
-  - Magazine357_magnumSubMachineGunIncendiary # LuaM
+  - Magazine357_magnumSubMachineGunIncendiary # SCM
   - AmmoBox357_magnumIncendiary
   - Magazine46x30mmPistolIncendiary
   - Magazine46x30mmSubMachineGunIncendiary
@@ -448,7 +448,7 @@
   - Magazine762x39mmRubber
   - AmmoBox762x39mmRubber
   - SpeedLoader357_magnumRubber
-  - Magazine357_magnumSubMachineGunRubber # LuaM
+  - Magazine357_magnumSubMachineGunRubber # SCM
   - AmmoBox357_magnumRubber
   - Magazine68x52mmRubber
   - AmmoBox68x52mmRubber
@@ -488,7 +488,7 @@
   - SpeedLoader762x39mmFMJ
   - AmmoBox762x39mmFMJ
   - SpeedLoader357_magnumFMJ
-  - Magazine357_magnumSubMachineGunFMJ # LuaM
+  - Magazine357_magnumSubMachineGunFMJ # SCM
   - AmmoBox357_magnumFMJ
   - Magazine68x52mmFMJ
   - AmmoBox68x52mmFMJ
@@ -534,7 +534,7 @@
   - AmmoBox762x39mmPlasteelAP
   - AmmoBox357_magnumPlasteelAP
   - SpeedLoader357_magnumPlasteelAP
-  - Magazine357_magnumSubMachineGunPlasteelAP # LuaM
+  - Magazine357_magnumSubMachineGunPlasteelAP # SCM
   - Magazine68x52mmPlasteelAP
   - AmmoBox68x52mmPlasteelAP
   - Magazine46x30mmPistolPlasteelAP
@@ -569,7 +569,7 @@
   - Magazine762x39mmHP
   - AmmoBox762x39mmHP
   - SpeedLoader357_magnumHP
-  - Magazine357_magnumSubMachineGunHP # LuaM
+  - Magazine357_magnumSubMachineGunHP # SCM
   - AmmoBox357_magnumHP
   - Magazine68x52mmHP
   - AmmoBox68x52mmHP
@@ -627,10 +627,10 @@
 
   - Magazine4_gaugeBuckshot
   - AmmoBox23x75mmBuckshot
-  - Magazine762x25mmKedrEmpty # LuaM
-  - Magazine762x25mmKedrFMJ # LuaM
-  - MagazineSaigaEmpty # LuaM
-  - MagazineSaigaBuckshot # LuaM
+  - Magazine762x25mmKedrEmpty # SCM
+  - Magazine762x25mmKedrFMJ # SCM
+  - MagazineSaigaEmpty # SCM
+  - MagazineSaigaBuckshot # SCM
   - Magazine12_gaugeBuckshot
   - AmmoBox12_gaugeBuckshot
   - Magazine762x51mmFMJ
@@ -645,7 +645,7 @@
   - SpeedLoader762x39mmFMJ
   - AmmoBox762x39mmFMJ
   - SpeedLoader357_magnumFMJ
-  - Magazine357_magnumSubMachineGunFMJ # LuaM
+  - Magazine357_magnumSubMachineGunFMJ # SCM
   - AmmoBox357_magnumFMJ
   - Magazine68x52mmFMJ
   - AmmoBox68x52mmFMJ
@@ -703,7 +703,7 @@
   - Magazine762x39mmPractice
   - AmmoBox762x39mmPractice
   - SpeedLoader357_magnumPractice
-  - Magazine357_magnumSubMachineGunPractice # LuaM
+  - Magazine357_magnumSubMachineGunPractice # SCM
   - AmmoBox357_magnumPractice
   - Magazine68x52mmPractice
   - AmmoBox68x52mmPractice
@@ -733,7 +733,7 @@
   - SpeedLoader556x45mmEmpty
   - Magazine762x39mmEmpty
   - SpeedLoader357_magnumEmpty
-  - Magazine357_magnumSubMachineGunEmpty # LuaM
+  - Magazine357_magnumSubMachineGunEmpty # SCM
   - Magazine68x52mmEmpty
   - Magazine46x30mmPistolEmpty
   - Magazine46x30mmSubMachineGunEmpty
@@ -749,7 +749,7 @@
   - Magazine45_ACPSubMachineGunEmpty
   - Magazine45_ACPSubMachineGunTopMountedEmpty
   - Magazine40mmEmpty
-  - Magazine8x65mmEmptyBox # LuaM
+  - Magazine8x65mmEmptyBox # SCM
 
 #Rubber recipes
 
@@ -763,7 +763,7 @@
   - Magazine762x39mmRubber
   - AmmoBox762x39mmRubber
   - SpeedLoader357_magnumRubber
-  - Magazine357_magnumSubMachineGunRubber # LuaM
+  - Magazine357_magnumSubMachineGunRubber # SCM
   - AmmoBox357_magnumRubber
   - Magazine68x52mmRubber
   - AmmoBox68x52mmRubber
@@ -797,7 +797,7 @@
   - Magazine762x39mmHP
   - AmmoBox762x39mmHP
   - SpeedLoader357_magnumHP
-  - Magazine357_magnumSubMachineGunHP # LuaM
+  - Magazine357_magnumSubMachineGunHP # SCM
   - AmmoBox357_magnumHP
   - Magazine46x30mmPistolHP
   - Magazine46x30mmSubMachineGunHP
@@ -823,11 +823,11 @@
   - AmmoBox10Phz
   - AmmoBox635x40mmCaselessPlasma
   - Magazine635x40mmCaselessPlasma
-  # LuaM-start: big boxes of the ammo variants
+  # SCM-start: big boxes of the ammo variants
   - AmmoBox635x40mmCaselessBigRubber
   - AmmoBox635x40mmCaselessBigPlasma
   - AmmoBox635x40mmCaselessBigHP
-  # LuaM-end
+  # SCM-end
 
 #advanced = Uranium + Incendiary + Plasteel AP + Synth AP + RIP
 # MARK: Dynamic
@@ -849,7 +849,7 @@
   - Magazine762x39mmUranium
   - AmmoBox762x39mmUranium
   - SpeedLoader357_magnumUranium
-  - Magazine357_magnumSubMachineGunUranium # LuaM
+  - Magazine357_magnumSubMachineGunUranium # SCM
   - AmmoBox357_magnumUranium
   - Magazine46x30mmPistolUranium
   - Magazine46x30mmSubMachineGunUranium
@@ -876,8 +876,8 @@
   - Magazine762x54mmRIncendiary
   - AmmoBox762x54mmRIncendiary
   - Magazine8x65mmSKRIncendiary
-  - Magazine8x65mmSKRBoxIncendiary # LuaM
-  - BoxMagazine8x65mmSAWIncendiary # LuaM
+  - Magazine8x65mmSKRBoxIncendiary # SCM
+  - BoxMagazine8x65mmSAWIncendiary # SCM
   - AmmoBox8x65mmSKRIncendiary
   - Magazine556x45mmIncendiary
   - SpeedLoader556x45mmIncendiary
@@ -885,7 +885,7 @@
   - Magazine762x39mmIncendiary
   - AmmoBox762x39mmIncendiary
   - SpeedLoader357_magnumIncendiary
-  - Magazine357_magnumSubMachineGunIncendiary # LuaM
+  - Magazine357_magnumSubMachineGunIncendiary # SCM
   - AmmoBox357_magnumIncendiary
   - Magazine46x30mmPistolIncendiary
   - Magazine46x30mmSubMachineGunIncendiary
@@ -906,8 +906,8 @@
 #Plasteel AP recipes
 
   - Magazine762x51mmPlasteelAP
-  - Magazine8x65mmSKRBox # LuaM: the 8x65mm SAW box
-  - BoxMagazine8x65mmSAWFMJ # LuaM
+  - Magazine8x65mmSKRBox # SCM: the 8x65mm SAW box
+  - BoxMagazine8x65mmSAWFMJ # SCM
   - AmmoBox762x51mmPlasteelAP
   - Magazine762x54mmRPlasteelAP
   - AmmoBox762x54mmRPlasteelAP
@@ -917,7 +917,7 @@
   - AmmoBox762x39mmPlasteelAP
   - AmmoBox357_magnumPlasteelAP
   - SpeedLoader357_magnumPlasteelAP
-  - Magazine357_magnumSubMachineGunPlasteelAP # LuaM
+  - Magazine357_magnumSubMachineGunPlasteelAP # SCM
   - Magazine68x52mmPlasteelAP
   - AmmoBox68x52mmPlasteelAP
   - Magazine46x30mmPistolPlasteelAP
@@ -984,8 +984,8 @@
   - MagazineSmartLMG
   - MagazineSmartMagnum
   - MagazineSmartMagnumExt
-  - AmmoBox55_SAM # LuaM
-  - AmmoBox55_SAMBig # LuaM
+  - AmmoBox55_SAM # SCM
+  - AmmoBox55_SAMBig # SCM
   - AmmoBox145x114mm
   - AmmoBox145x114mmEMP
   - AmmoBox145x114mmBig
@@ -993,8 +993,8 @@
   - Magazine35mmGrenadeStinger
   - Magazine127x99mm
   - AmmoBox127x99mm
-  - Magazine127x99mmExplosive # LuaM
-  - AmmoBox127x99mmExplosive # LuaM
+  - Magazine127x99mmExplosive # SCM
+  - AmmoBox127x99mmExplosive # SCM
   - Magazine762x39mmBox
 
 #DP
@@ -1024,19 +1024,19 @@
   - AmmoBox635x40mmCaselessBig #PDV
   - AmmoBox68x52mmCaselessBig #TSF
   - AmmoBoxShenzhenBig #TSF
-  - AmmoBox12_gaugeBigBuckshot # LuaM
-  - AmmoBox23x75mmBigBuckshot # LuaM
-  - AmmoBox127x99mmBig # LuaM
+  - AmmoBox12_gaugeBigBuckshot # SCM
+  - AmmoBox23x75mmBigBuckshot # SCM
+  - AmmoBox127x99mmBig # SCM
 
 #8x65 SKR Ammo Box
   - AmmoBox8x65mmSKR
-  - AmmoBox8x65mmSKRBig # LuaM
+  - AmmoBox8x65mmSKRBig # SCM
 
 # Smart
-  - MagazineSmart # LuaM
-  - AmmoBoxSmart # LuaM
-  - AmmoBoxSmartBig # LuaM
-  # LuaM-start: big boxes of the ammo variants
+  - MagazineSmart # SCM
+  - AmmoBoxSmart # SCM
+  - AmmoBoxSmartBig # SCM
+  # SCM-start: big boxes of the ammo variants
   - AmmoBox9x19mmBigPractice
   - AmmoBox9x19mmBigIncendiary
   - AmmoBox9x19mmBigUranium
@@ -1096,7 +1096,7 @@
   - AmmoBox68x52mmCaselessBigPlasma
   - AmmoBox8x65mmSKRBigPractice
   - AmmoBox8x65mmSKRBigIncendiary
-  # LuaM-start
+  # SCM-start
   - Magazine8x65mmSKRPlasteelAP
   - Magazine8x65mmSKRBoxPlasteelAP
   - BoxMagazine8x65mmSAWPlasteelAP
@@ -1117,7 +1117,7 @@
   - BoxMagazine8x65mmSAWHP
   - AmmoBox8x65mmSKRHP
   - AmmoBox8x65mmSKRBigHP
-  # LuaM-end
+  # SCM-end
   - AmmoBox12_gaugeBigBeanbag
   - AmmoBox12_gaugeBigSlug
   - AmmoBox12_gaugeBigFlare
@@ -1139,7 +1139,7 @@
   - AmmoBox23x75mmBigFlechette
   - AmmoBox127x99mmBigExplosive
   - AmmoBox145x114mmBigEMP
-  # LuaM-end
+  # SCM-end
   
 - type: latheRecipePack
   id: EnergyAmmo # All energy ammo (which isn't a lot.)
@@ -1155,6 +1155,6 @@
   - Magazine68x52mmCaselessPlasma
   - Magazine635x40mmCaselessPlasma
   - AmmoBox635x40mmCaselessPlasma
-  # LuaM-start: big boxes of the ammo variants
+  # SCM-start: big boxes of the ammo variants
   - AmmoBox635x40mmCaselessBigPlasma
-  # LuaM-end
+  # SCM-end

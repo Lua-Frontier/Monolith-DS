@@ -17,9 +17,9 @@ public sealed class RemoveEncryptionKeys : InteractionTest
         {
             Assert.That(comp.KeyContainer.ContainedEntities, Has.Count.EqualTo(1));
             Assert.That(comp.DefaultChannel, Is.EqualTo("Common"));
-            // LuaM start: the built-in Handheld channel always stays
+            // SCM start: the built-in Handheld channel always stays
             Assert.That(comp.Channels, Is.EquivalentTo(new[] { "Common", "Handheld" }));
-            // LuaM end
+            // SCM end
         });
 
         // Remove the key
@@ -28,9 +28,9 @@ public sealed class RemoveEncryptionKeys : InteractionTest
         {
             Assert.That(comp.KeyContainer.ContainedEntities, Has.Count.EqualTo(0));
             Assert.That(comp.DefaultChannel, Is.Null);
-            // LuaM start
+            // SCM start
             Assert.That(comp.Channels, Is.EquivalentTo(new[] { "Handheld" }));
-            // LuaM end
+            // SCM end
         });
 
         // Check that the key was ejected and not just deleted or something.
@@ -42,9 +42,9 @@ public sealed class RemoveEncryptionKeys : InteractionTest
         {
             Assert.That(comp.KeyContainer.ContainedEntities, Has.Count.EqualTo(1));
             Assert.That(comp.DefaultChannel, Is.EqualTo("CentCom"));
-            // LuaM start
+            // SCM start
             Assert.That(comp.Channels, Is.EquivalentTo(new[] { "CentCom", "Handheld" }));
-            // LuaM end
+            // SCM end
         });
     }
 

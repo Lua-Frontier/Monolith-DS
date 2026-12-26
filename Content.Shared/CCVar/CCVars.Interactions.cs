@@ -63,7 +63,7 @@ public sealed partial class CCVars
     /// Recommended that you utilise this in conjunction with <see cref="StaticStorageUI"/>
     /// </summary>
     public static readonly CVarDef<int> StorageLimit =
-        CVarDef.Create("control.storage_limit", 10, CVar.REPLICATED | CVar.SERVER); // LuaM 2 -> 10
+        CVarDef.Create("control.storage_limit", 10, CVar.REPLICATED | CVar.SERVER); // SCM 2 -> 10
 
     /// <summary>
     /// Whether or not storage can be opened recursively.

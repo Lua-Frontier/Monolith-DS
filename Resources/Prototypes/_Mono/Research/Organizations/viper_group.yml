@@ -4,22 +4,22 @@
   id: ViperGroupApparel
   name: research-technology-viper-group-apparel
   entityIcon: ClothingNeckViperGroupMantle
-  discipline: Ussp # LuaM ViperGroup > Ussp
+  discipline: Ussp # SCM ViperGroup > Ussp
   tier: 1
   cost: 5000
   recipeUnlocks:
   - ClothingNeckViperGroupMantle
   - ClothingUniformJumpsuitViperGroupUniform
   - ClothingUniformJumpsuitViperGroupTurtleneck
-  # LuaM-start: the basic EVA gear
+  # SCM-start: the basic EVA gear
   - ClothingShoesBootsMagViperRecipe
   - JetpackViperRecipe
   - ClothingMaskGasViperRecipe
-  # LuaM-end
+  # SCM-end
   technologyPrerequisites:
   - UsspMediumGuns
   - UniversalMaterialResearchT1
-  position: 6, 8 # LuaM 7, -8 > 6, 8
+  position: 6, 8 # SCM 7, -8 > 6, 8
 
 # T2
 
@@ -27,7 +27,7 @@
   id: ViperGroupHardsuitBasic
   name: research-technology-viper-group-basic
   entityIcon: ClothingOuterHardsuitViperGroupStandard
-  discipline: Ussp # LuaM ViperGroup > Ussp
+  discipline: Ussp # SCM ViperGroup > Ussp
   tier: 2
   cost: 40000
   recipeUnlocks:
@@ -36,14 +36,14 @@
   - ClothingOuterHardsuitViperGroupMedic
   technologyPrerequisites:
   - ViperGroupApparel
-# - UniversalMaterialResearchT2 # Commented by LuaM
-  position: 5, 9 # LuaM 7, -16 > 5, 9
+# - UniversalMaterialResearchT2 # Commented by SCM
+  position: 5, 9 # SCM 7, -16 > 5, 9
 
 - type: technology
   id: ViperGroupHardsuitHeavy
   name: research-technology-viper-group-heavy
   entityIcon: ClothingOuterHardsuitViperGroupJuggernaut
-  discipline: Ussp # LuaM ViperGroup > Ussp
+  discipline: Ussp # SCM ViperGroup > Ussp
   tier: 3
   cost: 25000
   recipeUnlocks:
@@ -51,34 +51,34 @@
   - ClothingOuterHardsuitViperGroupShield
   technologyPrerequisites:
   - ViperGroupHardsuitBasic
-  position: 5, 10 # LuaM 8, -17 > 5, 10
+  position: 5, 10 # SCM 8, -17 > 5, 10
 
 - type: technology
   id: ViperGroupShipyardAdvanced
   name: research-technology-viper-group-shipyard-adv
   entityIcon: ShipVoucherVGWolf
-  discipline: Ussp # LuaM ViperGroup > Ussp
+  discipline: Ussp # SCM ViperGroup > Ussp
   tier: 2
   cost: 50000
   recipeUnlocks:
   - ShipVoucherVGWolf
   technologyPrerequisites:
   - ViperGroupApparel
-  position: 7, 9 # LuaM 8, 16 > 7, 9
+  position: 7, 9 # SCM 8, 16 > 7, 9
 
 - type: technology
   id: ViperGroupShipyardElite # needs better id
   name: research-technology-viper-group-shipyard-T3
   entityIcon: ShipVoucherVGWolf
-  discipline: Ussp # LuaM ViperGroup > Ussp
+  discipline: Ussp # SCM ViperGroup > Ussp
   tier: 3
   cost: 150000
   recipeUnlocks:
   - ShipVoucherVGLeviathan
   - ShipVoucherVGKeelback
   - ShipVoucherVGLancehead
-  - ShipVoucherVGMars # LuaM
+  - ShipVoucherVGMars # SCM
   technologyPrerequisites:
   - ViperGroupShipyardAdvanced
-  # - UniversalMaterialResearchT3 # Commented by LuaM
-  position: 7, 10 # LuaM 9, -16 > 7, 10
+  # - UniversalMaterialResearchT3 # Commented by SCM
+  position: 7, 10 # SCM 9, -16 > 7, 10

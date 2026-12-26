@@ -1,4 +1,4 @@
-// LuaM: ship preview disabled since RT 291, kept for reference
+// SCM: ship preview disabled since RT 291, kept for reference
 // using static Content.Shared._Mono.Shipyard.SharedPreview;
 // using static Robust.Client.UserInterface.Controls.BaseButton;
 //
@@ -23,7 +23,7 @@
 //         _menu.UpdateMenu();
 //
 //         _menu.OnExit += Exit;
-//         _preview.GridLoaded += OnGridLoaded; // LuaM: the vessel may finish loading after the window opened
+//         _preview.GridLoaded += OnGridLoaded; // SCM: the vessel may finish loading after the window opened
 //     }
 //
 //     protected override void Dispose(bool disposing)
@@ -31,11 +31,11 @@
 //         base.Dispose(disposing);
 //         if (!disposing)
 //             return;
-//         _preview.GridLoaded -= OnGridLoaded; // LuaM
+//         _preview.GridLoaded -= OnGridLoaded; // SCM
 //         _menu?.Orphan();
 //     }
 //
-//     // LuaM
+//     // SCM
 //     private void OnGridLoaded()
 //     {
 //         _menu?.UpdateMenu();

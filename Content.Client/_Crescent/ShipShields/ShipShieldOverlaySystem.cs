@@ -11,7 +11,7 @@ public sealed partial class ShipShieldOverlaySystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        _overlayManager.AddOverlay(new ShipShieldOverlay(EntityManager, _prototypeManager)); // LuaM: use shader-based shuttle shield visual
+        _overlayManager.AddOverlay(new ShipShieldOverlay(EntityManager, _prototypeManager)); // SCM: use shader-based shuttle shield visual
     }
 
     public override void Shutdown()

@@ -10,7 +10,7 @@
       map: ["effect"]
   - type: Gun
     soundGunshot:
-      path: /Audio/Magic/staff_animation.ogg # LuaM
+      path: /Audio/Magic/staff_animation.ogg # SCM
   - type: BasicEntityAmmoProvider
     proto: ProjectilePolyboltCarp
     capacity: 5
@@ -71,7 +71,7 @@
       map: ["effect"]
   - type: Gun
     soundGunshot:
-      path: /Audio/Magic/staff_animation.ogg # LuaM
+      path: /Audio/Magic/staff_animation.ogg # SCM
   - type: BasicEntityAmmoProvider
     proto: ProjectileLocker
     capacity: 5
@@ -125,7 +125,7 @@
       map: ["effect"]
   - type: Gun
     soundGunshot:
-      path: /Audio/Magic/staff_door.ogg # LuaM
+      path: /Audio/Magic/staff_door.ogg # SCM
   - type: BasicEntityAmmoProvider
     proto: ProjectilePolyboltDoor
     capacity: 10

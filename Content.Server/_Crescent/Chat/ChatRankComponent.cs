@@ -1,4 +1,4 @@
-using Content.Shared._NF.Cloning; // LuaM
+using Content.Shared._NF.Cloning; // SCM
 
 namespace Content.Server.Crescent.Chat;
 
@@ -8,7 +8,7 @@ namespace Content.Server.Crescent.Chat;
 /// </summary>
 
 [RegisterComponent]
-public sealed partial class ChatRankComponent : Component, ITransferredByCloning // LuaM
+public sealed partial class ChatRankComponent : Component, ITransferredByCloning // SCM
 {
     [DataField]
     public LocId Rank;

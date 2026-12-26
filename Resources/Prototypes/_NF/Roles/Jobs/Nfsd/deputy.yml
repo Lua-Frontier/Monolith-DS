@@ -10,7 +10,7 @@
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   startingGear: DeputyGear
   icon: JobIconDeputy
   supervisors: job-supervisors-sergeant
@@ -21,7 +21,7 @@
   accessGroups:
   - GeneralNfsdAccess
   guides:
-  - ColossusTSFRoles # LuaM: complete organization help
+  - ColossusTSFRoles # SCM: complete organization help
   special:
   - !type:AddComponentSpecial
     components:

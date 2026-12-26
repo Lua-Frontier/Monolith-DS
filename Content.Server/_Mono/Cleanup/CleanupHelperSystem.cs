@@ -35,8 +35,8 @@ public sealed partial class CleanupHelperSystem : EntitySystem
     /// </summary>
     public bool HasNearbyPlayers(EntityCoordinates coord, float radius)
     {
-        if (radius <= 0f) // LuaM
-            return false; // LuaM
+        if (radius <= 0f) // SCM
+            return false; // SCM
 
         var minds = _lookup.GetEntitiesInRange<MindContainerComponent>(coord, radius);
 

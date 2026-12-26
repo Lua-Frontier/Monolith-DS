@@ -1,10 +1,10 @@
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: Service
-  name: guide-entry-colossus-service # LuaM: guide-entry-service > guide-entry-colossus-service
-  text: "/ServerInfo/_LuaM/Guidebook/Start/Activities.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Service.xml > /ServerInfo/_LuaM/Guidebook/Start/Activities.xml
+  name: guide-entry-colossus-service # SCM: guide-entry-service > guide-entry-colossus-service
+  text: "/ServerInfo/_SCM/Guidebook/Start/Activities.xml" # SCM: /ServerInfo/_SCM/Guidebook/Service.xml > /ServerInfo/_SCM/Guidebook/Start/Activities.xml
   filterEnabled: True
-# LuaM-end
+# SCM-end
 
 - type: guideEntry
   id: Bartender

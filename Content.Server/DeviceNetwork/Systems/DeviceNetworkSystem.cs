@@ -51,10 +51,10 @@ namespace Content.Server.DeviceNetwork.Systems
 
         public override void Update(float frameTime)
         {
-            // LuaM-start
+            // SCM-start
             if (GuardedUpdate())
                 return;
-            // LuaM-end
+            // SCM-end
 
             while (_activeQueue.TryDequeue(out var packet))
             {
@@ -350,7 +350,7 @@ namespace Content.Server.DeviceNetwork.Systems
 
             foreach (var connection in connections)
             {
-                #pragma warning disable CS0618 // LuaM
+                #pragma warning disable CS0618 // SCM
                 if (connection.Owner == packet.Sender)
                     continue;
 
@@ -359,7 +359,7 @@ namespace Content.Server.DeviceNetwork.Systems
 
                 if (!beforeEv.Cancelled)
                     RaiseLocalEvent(connection.Owner, packet, false);
-                #pragma warning restore CS0618 // LuaM
+                #pragma warning restore CS0618 // SCM
                 else
                     beforeEv.Uncancel();
             }

@@ -191,7 +191,7 @@ namespace Content.Server.Preferences.Managers
                 // Don't store data for guests.
                 var prefsData = new PlayerPrefData
                 {
-                    // LuaM: FinishLoad marks guest profiles ready after play time loads too.
+                    // SCM: FinishLoad marks guest profiles ready after play time loads too.
                     Prefs = new PlayerPreferences(
                         new[] {new KeyValuePair<int, ICharacterProfile>(0, HumanoidCharacterProfile.Random())},
                         0, Color.Transparent)
@@ -226,7 +226,7 @@ namespace Content.Server.Preferences.Managers
 
             prefsData.PrefsLoaded = true;
 
-            SendPreferences(session, prefsData.Prefs); // LuaM
+            SendPreferences(session, prefsData.Prefs); // SCM
 
             // Frontier: notify other entities that your player data is loaded.
             if (session.AttachedEntity != null)
@@ -240,7 +240,7 @@ namespace Content.Server.Preferences.Managers
 
         public bool HavePreferencesLoaded(ICommonSession session)
         {
-            return _cachedPlayerPrefs.TryGetValue(session.UserId, out var data) && data.PrefsLoaded; // LuaM
+            return _cachedPlayerPrefs.TryGetValue(session.UserId, out var data) && data.PrefsLoaded; // SCM
         }
 
 
@@ -301,7 +301,7 @@ namespace Content.Server.Preferences.Managers
             return prefs;
         }
 
-        // LuaM-start
+        // SCM-start
         public async Task RefreshPreferencesAsync(ICommonSession session, CancellationToken cancel)
         {
             // Lobby entry can precede play time loading. FinishLoad already sends the initial profile.
@@ -330,7 +330,7 @@ namespace Content.Server.Preferences.Managers
             };
             _netManager.ServerSendMessage(msg, session.Channel);
         }
-        // LuaM-end
+        // SCM-end
 
         private PlayerPreferences SanitizePreferences(ICommonSession session, PlayerPreferences prefs, IDependencyCollection collection)
         {

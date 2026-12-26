@@ -54,12 +54,12 @@
   entityIcon: ComputerTechnologyDiskTerminal
   discipline: Experimental
   tier: 1
-  cost: 25000 # LuaM: 5000 > 25000
+  cost: 25000 # SCM: 5000 > 25000
   recipeUnlocks:
   - TechDiskComputerCircuitboard
   technologyPrerequisites:
   - BasicParts
-  position: 7, 11 # LuaM: 1, -6 > 7, 11
+  position: 7, 11 # SCM: 1, -6 > 7, 11
 
 - type: technology
   id: MagnetsTech
@@ -70,12 +70,12 @@
   cost: 10000
   recipeUnlocks:
   - ClothingShoesBootsMagSci
-  - ModsuitModuleMagnetic # LuaM
-  - ModsuitModuleJump # LuaM
+  - ModsuitModuleMagnetic # SCM
+  - ModsuitModuleJump # SCM
   - NFClothingShoesBootsMoon # Frontier ClothingShoesBootsMoon<NFClothingShoesBootsMoon
   technologyPrerequisites:
-  - AdvancedParts # LuaM: BasicParts > AdvancedParts
-  position: 6, 7 # LuaM: -2, -1 > 6, 7
+  - AdvancedParts # SCM: BasicParts > AdvancedParts
+  position: 6, 7 # SCM: -2, -1 > 6, 7
 
 # Mono edit - research consolidation
 # - type: technology
@@ -107,7 +107,7 @@
   - NanoManipulatorStockPart
   technologyPrerequisites:
   - BasicParts
-  position: 8, 7 # LuaM: 0, 9 > 8, 7
+  position: 8, 7 # SCM: 0, 9 > 8, 7
 
 # Mono edit - research consolidation
 # - type: technology
@@ -146,13 +146,13 @@
   entityIcon: HoloprojectorField
   discipline: Experimental
   tier: 2
-  cost: 7500 # LuaM: 10000 > 7500
+  cost: 7500 # SCM: 10000 > 7500
   recipeUnlocks:
   # - WeaponParticleDecelerator # Frontier - Cancer gun that skip walls
   - HoloprojectorField
   technologyPrerequisites:
   - BasicParts
-  position: 4, 12 # LuaM: 2, -1 > 4, 12
+  position: 4, 12 # SCM: 2, -1 > 4, 12
 
 - type: technology
   id: AiTechnology
@@ -165,7 +165,7 @@
   - AiCoreElectronics
   technologyPrerequisites:
   - SuperParts
-  position: 8, 2 # LuaM: -4, 18 > 8, 2
+  position: 8, 2 # SCM: -4, 18 > 8, 2
 
 # Tier 3
 

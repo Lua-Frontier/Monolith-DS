@@ -123,7 +123,7 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
         }
     }
 
-    // LuaM-start: no multitool links, the loader serves every ship gun on its own grid
+    // SCM-start: no multitool links, the loader serves every ship gun on its own grid
     public IReadOnlyList<EntityUid> GetLinkedArtillery(Entity<AmmoLoaderComponent> loader)
     {
         var linkedArtillery = new List<EntityUid>();
@@ -156,7 +156,7 @@ public sealed partial class AmmoLoaderSystem : EntitySystem
                artilleryXform.GridUid == grid &&
                TryGetTurretAmmoState(artillery, out _, out _, out _, out _); // energy guns have nothing to load
     }
-    // LuaM-end
+    // SCM-end
 
     public bool TryGetTurretAmmoState(
         EntityUid artillery,

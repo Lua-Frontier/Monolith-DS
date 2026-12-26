@@ -241,7 +241,7 @@ namespace Content.Server.Power.EntitySystems
 
             receiver.Comp.Provider = provider;
             provider.Value.Comp.LinkedReceivers.Add(receiver);
-            RaiseLocalEvent(uid, new ProviderConnectedEvent(provider.Value), broadcast: false); // LuaM
+            RaiseLocalEvent(uid, new ProviderConnectedEvent(provider.Value), broadcast: false); // SCM
             RaiseLocalEvent(provider.Value, new ReceiverConnectedEvent((uid, receiver)), broadcast: false);
         }
 
@@ -306,9 +306,9 @@ namespace Content.Server.Power.EntitySystems
             /// <summary>
             /// The <see cref="ExtensionCableProviderComponent"/> that connected.
             /// </summary>
-            public Entity<ExtensionCableProviderComponent> Provider; // LuaM
+            public Entity<ExtensionCableProviderComponent> Provider; // SCM
 
-            public ProviderConnectedEvent(Entity<ExtensionCableProviderComponent> provider) // LuaM
+            public ProviderConnectedEvent(Entity<ExtensionCableProviderComponent> provider) // SCM
             {
                 Provider = provider;
             }

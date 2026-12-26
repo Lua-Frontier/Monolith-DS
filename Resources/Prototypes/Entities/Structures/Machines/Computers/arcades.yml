@@ -59,7 +59,7 @@
   name: space villain arcade
   parent: ArcadeBase
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     sprite: Structures/Machines/arcade.rsi
@@ -202,7 +202,7 @@
   name: NT block game
   parent: ArcadeBase
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     sprite: Structures/Machines/arcade.rsi

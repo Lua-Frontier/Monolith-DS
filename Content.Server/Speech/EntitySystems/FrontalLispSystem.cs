@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
 using Content.Server.Speech.Components;
-using Robust.Shared.Random; // LuaM
-using Content.Shared.Speech; // LuaM
+using Robust.Shared.Random; // SCM
+using Content.Shared.Speech; // SCM
 
 namespace Content.Server.Speech.EntitySystems;
 
@@ -12,13 +12,13 @@ public sealed partial class FrontalLispSystem : EntitySystem
     private static readonly Regex RegexLowerTh = new(@"[t]+[s]+|[s]+[c]+(?=[iey]+)|[c]+(?=[iey]+)|[p][s]+|([s]+[t]+|[t]+)(?=[i]+[o]+[u]*[n]*)|[c]+[h]+(?=[i]*[e]*)|[z]+|[s]+|[x]+(?=[e]+)");
     private static readonly Regex RegexUpperEcks = new(@"[E]+[Xx]+[Cc]*|[X]+");
     private static readonly Regex RegexLowerEcks = new(@"[e]+[x]+[c]*|[x]+");
-    // LuaM-start
+    // SCM-start
     private static readonly Regex RegexRuLowerT = new(@"\B[т](?![АЕЁИОУЫЭЮЯаеёиоуыэюя])");
     private static readonly Regex RegexRuUpperT = new(@"\B[Т](?![АЕЁИОУЫЭЮЯаеёиоуыэюя])");
-    // LuaM-end
+    // SCM-end
     // @formatter:on
 
-    [Dependency] private IRobustRandom _random = default!; // LuaM
+    [Dependency] private IRobustRandom _random = default!; // SCM
 
     public override void Initialize()
     {
@@ -37,7 +37,7 @@ public sealed partial class FrontalLispSystem : EntitySystem
         message = RegexUpperEcks.Replace(message, "Ekth");
         message = RegexLowerEcks.Replace(message, "ekth");
 
-// LuaM-start:
+// SCM-start:
         message = message.Replace('с', _random.Prob(0.90f) ? 'ш' : 'с');
         message = message.Replace('С', _random.Prob(0.90f) ? 'Ш' : 'С');
         message = message.Replace('ч', _random.Prob(0.90f) ? 'ш' : 'ч');
@@ -48,7 +48,7 @@ public sealed partial class FrontalLispSystem : EntitySystem
         message = RegexRuUpperT.Replace(message, _random.Prob(0.90f) ? "Ч" : "Т");
         message = message.Replace('з', _random.Prob(0.90f) ? 'ж' : 'з');
         message = message.Replace('З', _random.Prob(0.90f) ? 'Ж' : 'З');
-// LuaM-end.
+// SCM-end.
 
         args.Message = message;
     }

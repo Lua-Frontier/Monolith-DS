@@ -35,11 +35,11 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Content.Shared.Contraband; // Frontier
-using System.Linq; // LuaM
-using Content.Server.Explosion.Components; // LuaM
-using Content.Shared.Stacks; // LuaM
-using Content.Shared.Body.Organ; // LuaM
-using Content.Shared.Mind.Components; // LuaM
+using System.Linq; // SCM
+using Content.Server.Explosion.Components; // SCM
+using Content.Shared.Stacks; // SCM
+using Content.Shared.Body.Organ; // SCM
+using Content.Shared.Mind.Components; // SCM
 
 namespace Content.Server.Medical.BiomassReclaimer
 {
@@ -248,24 +248,24 @@ namespace Content.Server.Medical.BiomassReclaimer
                 component.SpawnedEntities = butcherableComponent.SpawnedEntities;
             }
 
-            var mass = physics.FixturesMass * (CompOrNull<StackComponent>(toProcess)?.Count ?? 1); // LuaM: a produce stack weighs as one fruit
-            var expectedYield = mass * component.YieldPerUnitMass; // LuaM: physics.FixturesMass > mass
+            var mass = physics.FixturesMass * (CompOrNull<StackComponent>(toProcess)?.Count ?? 1); // SCM: a produce stack weighs as one fruit
+            var expectedYield = mass * component.YieldPerUnitMass; // SCM: physics.FixturesMass > mass
             if (HasComp<ProduceComponent>(toProcess))
                 expectedYield *= component.ProduceYieldMultiplier;
-            else if (HasComp<OrganComponent>(toProcess)) // LuaM
-                expectedYield = _robustRandom.Next(component.OrganYieldMin, component.OrganYieldMax + 1); // LuaM
+            else if (HasComp<OrganComponent>(toProcess)) // SCM
+                expectedYield = _robustRandom.Next(component.OrganYieldMin, component.OrganYieldMax + 1); // SCM
             component.CurrentExpectedYield += expectedYield;
 
-            component.ProcessingTimer = mass * component.ProcessingTimePerUnitMass; // LuaM: physics.FixturesMass > mass
+            component.ProcessingTimer = mass * component.ProcessingTimePerUnitMass; // SCM: physics.FixturesMass > mass
 
-            // LuaM: NPCs whose gear is deleted when their body is gibbed (fauna) lose it here too,
+            // SCM: NPCs whose gear is deleted when their body is gibbed (fauna) lose it here too,
             // instead of handing out their faction hardsuits through the reclaimer.
             var deleteItems = TryComp<GibOnTriggerComponent>(toProcess, out var gibOnTrigger) && gibOnTrigger.DeleteItems;
 
-            var inventory = _inventory.GetHandOrInventoryEntities(toProcess).ToList(); // LuaM: ToList, items are deleted while iterating
+            var inventory = _inventory.GetHandOrInventoryEntities(toProcess).ToList(); // SCM: ToList, items are deleted while iterating
             foreach (var item in inventory)
             {
-                // LuaM-start
+                // SCM-start
                 if (TerminatingOrDeleted(item))
                     continue;
 
@@ -274,7 +274,7 @@ namespace Content.Server.Medical.BiomassReclaimer
                     Del(item);
                     continue;
                 }
-                // LuaM-end
+                // SCM-end
 
                 if (!HasComp<ContrabandComponent>(item)) // Frontier - delete contraband
                 {
@@ -291,14 +291,14 @@ namespace Content.Server.Medical.BiomassReclaimer
                 return false;
 
             bool isPlant = HasComp<ProduceComponent>(dragged);
-            var isOrgan = HasComp<OrganComponent>(dragged); // LuaM
-            if (!isPlant && !isOrgan && !HasComp<MobStateComponent>(dragged)) // LuaM: + !isOrgan
+            var isOrgan = HasComp<OrganComponent>(dragged); // SCM
+            if (!isPlant && !isOrgan && !HasComp<MobStateComponent>(dragged)) // SCM: + !isOrgan
                 return false;
 
-            // LuaM-start: a brain with someone in it is still a person
+            // SCM-start: a brain with someone in it is still a person
             if (isOrgan && TryComp<MindContainerComponent>(dragged, out var mindContainer) && mindContainer.HasMind)
                 return false;
-            // LuaM-end
+            // SCM-end
 
             if (!Transform(reclaimer).Anchored)
                 return false;
@@ -306,7 +306,7 @@ namespace Content.Server.Medical.BiomassReclaimer
             if (TryComp<ApcPowerReceiverComponent>(reclaimer, out var power) && !power.Powered)
                 return false;
 
-            if (!isPlant && !isOrgan && reclaimer.Comp.SafetyEnabled && !_mobState.IsDead(dragged)) // LuaM: + !isOrgan
+            if (!isPlant && !isOrgan && reclaimer.Comp.SafetyEnabled && !_mobState.IsDead(dragged)) // SCM: + !isOrgan
                 return false;
 
             // Reject souled bodies in easy mode.

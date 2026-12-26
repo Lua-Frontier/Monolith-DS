@@ -71,4 +71,4 @@
     attributes:
       proper: true
   - type: RandomMetadata
-    nameSegments: [NamesPitbull] # LuaM: names_pitbull > NamesPitbull
+    nameSegments: [NamesPitbull] # SCM: names_pitbull > NamesPitbull

@@ -26,7 +26,7 @@
     pulseTime: 1
     isEquipment: true
     toggleAction: PulseThermalVision
-# LuaM start
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -37,7 +37,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 1.0
-# LuaM end
+# SCM end
   - type: RadarConsole
     followEntity: true
     noRotate: true

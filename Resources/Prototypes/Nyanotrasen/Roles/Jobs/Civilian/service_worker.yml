@@ -1,9 +1,9 @@
 - type: job
   id: CCServiceWorker
-  # LuaM-start: faction guide for the selectable lobby role.
+  # SCM-start: faction guide for the selectable lobby role.
   guides:
   - Caelestinus
-  # LuaM-end
+  # SCM-end
   name: job-name-service-worker
   description: job-description-service-worker
   playTimeTracker: JobCCServiceWorker
@@ -23,7 +23,7 @@
   - External # Frontier
   - Service
   - Frontier # Frontier
-  - Mail # LuaM
+  - Mail # SCM
   special:
   - !type:AddImplantSpecial
     implants: [ MindShieldImplant ]
@@ -35,7 +35,7 @@
 - type: startingGear
   id: CCServiceWorkerGear
   equipment:
-#    head: ClothingHeadHatBellhop # LuaM: formal suit instead of the valet outfit
+#    head: ClothingHeadHatBellhop # SCM: formal suit instead of the valet outfit
     gloves: ClothingHandsGlovesColorWhite
     id: CCServiceWorkerPDA
   storage:

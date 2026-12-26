@@ -4,7 +4,7 @@
   description: job-description-ussp-sergeant
   playTimeTracker: JobUSSPSergeant
   requirements:
-  - !type:TraitsRequirement # LuaM: heretics and people wanted by the Federation can't take this job
+  - !type:TraitsRequirement # SCM: heretics and people wanted by the Federation can't take this job
     inverted: true
     traits:
     - Heretic
@@ -24,10 +24,10 @@
   weight: 30
   displayWeight: 30
   guides:
-  - ColossusUSSPRoles # LuaM: complete organization help
+  - ColossusUSSPRoles # SCM: complete organization help
   special:
   - !type:AddImplantSpecial
-    implants: [ UsspTrackingImplant, LuaMFreeportTrackingImplant ] # LuaM: LuaMFreeportTrackingImplant
+    implants: [ UsspTrackingImplant, SCMFreeportTrackingImplant ] # SCM: SCMFreeportTrackingImplant
   - !type:AddComponentSpecial
     components:
     - type: MailDisabled
@@ -44,7 +44,7 @@
   accessGroups:
   - GeneralAccess
   - USSPHigh
-  - ViperHigh # LuaM: VG and USSP share their access
+  - ViperHigh # SCM: VG and USSP share their access
 
 - type: startingGear
   id: USSPSergeantGear

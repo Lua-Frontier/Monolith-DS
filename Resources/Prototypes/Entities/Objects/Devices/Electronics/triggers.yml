@@ -30,10 +30,10 @@
         path: /Audio/Machines/Nuke/general_beep.ogg
         params:
           volume: -2
-  - type: PhysicalComposition # LuaM recyclable
+  - type: PhysicalComposition # SCM recyclable
     materialComposition:
-      Steel: 150 # LuaM 300 > 150
-      Plastic: 100 # LuaM 200 > 100
+      Steel: 150 # SCM 300 > 150
+      Plastic: 100 # SCM 200 > 100
 
 - type: entity
   parent: TimerTrigger
@@ -76,7 +76,7 @@
   - type: PayloadTrigger
     components:
     - type: TriggerOnVoice
-  - type: PhysicalComposition # LuaM recyclable
+  - type: PhysicalComposition # SCM recyclable
     materialComposition:
-      Steel: 150 # LuaM 300 > 150
-      Plastic: 100 # LuaM 200 > 100
+      Steel: 150 # SCM 300 > 150
+      Plastic: 100 # SCM 200 > 100

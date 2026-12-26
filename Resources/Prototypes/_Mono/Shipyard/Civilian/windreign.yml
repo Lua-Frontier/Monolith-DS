@@ -9,8 +9,8 @@
   parent: BaseVessel
   name: HES Windreign
   description: A large, purpose-built shuttle designed for atmospheric technicians. Armed with 3x AK570, some PD and a heavy ballistic mount.
-  locDescription: vessel-windreign-desc # LuaM
-  price: 142000 # LuaM: 220000 > 142000, appraised at ~122907
+  locDescription: vessel-windreign-desc # SCM
+  price: 142000 # SCM: 220000 > 142000, appraised at ~122907
   category: Large
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/windreign.yml
@@ -27,7 +27,7 @@
   minPlayers: 0
   stations:
     Windreign:
-      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      stationProto: StandardFrontierExpeditionVessel # SCM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
       gridComponents:
       - type: VesselInfo
         description: "The air smells of plasma and sulfur.."

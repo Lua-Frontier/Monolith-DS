@@ -105,19 +105,19 @@ namespace Content.Client.Gameplay
             return GetClickedEntity(coordinates, _eyeManager.CurrentEye);
         }
 
-        public EntityUid? GetDamageableClickedEntity(MapCoordinates coordinates, bool includeCriticalHitboxes = false) // LuaM
+        public EntityUid? GetDamageableClickedEntity(MapCoordinates coordinates, bool includeCriticalHitboxes = false) // SCM
         {
-            // LuaM-start
+            // SCM-start
             var candidates = GetClickableEntities(coordinates, _eyeManager.CurrentEye, includeCriticalHitboxes: includeCriticalHitboxes);
             if (includeCriticalHitboxes)
                 return SelectRangedTarget(_entityManager, candidates);
-            // LuaM-end
+            // SCM-end
 
             var first = candidates.FirstOrDefault(e => _entityManager.HasComponent<DamageableComponent>(e));
             return first.IsValid() ? first : null;
         }
 
-        // LuaM-start
+        // SCM-start
         /// <summary>
         /// Candidates arrive in sprite order followed by critical hitboxes.
         /// Keep the first damageable object as a fallback if no mob was targeted.
@@ -138,7 +138,7 @@ namespace Content.Client.Gameplay
 
             return fallback;
         }
-        // LuaM-end
+        // SCM-end
 
         public EntityUid? GetClickedEntity(MapCoordinates coordinates, IEye? eye)
         {
@@ -160,7 +160,7 @@ namespace Content.Client.Gameplay
             return GetClickableEntities(coordinates, _eyeManager.CurrentEye, excludeFaded);
         }
 
-        public IEnumerable<EntityUid> GetClickableEntities(MapCoordinates coordinates, IEye? eye, bool excludeFaded = true, bool includeCriticalHitboxes = false) // LuaM
+        public IEnumerable<EntityUid> GetClickableEntities(MapCoordinates coordinates, IEye? eye, bool excludeFaded = true, bool includeCriticalHitboxes = false) // SCM
         {
             /*
              * TODO:
@@ -177,40 +177,40 @@ namespace Content.Client.Gameplay
 
             // Check the entities against whether or not we can click them
             var foundEntities = new List<(EntityUid, int, uint, float)>(entities.Count);
-            List<(EntityUid, int, uint, float)>? hitboxes = null; // LuaM
+            List<(EntityUid, int, uint, float)>? hitboxes = null; // SCM
             var clickQuery = _entityManager.GetEntityQuery<ClickableComponent>();
             var clickables = _entityManager.System<ClickableSystem>();
 
             foreach (var entity in entities)
             {
                 if (clickQuery.TryGetComponent(entity.Uid, out var component) &&
-                    clickables.CheckClick((entity.Uid, component, entity.Component, entity.Transform), coordinates.Position, eye, excludeFaded, out var drawDepthClicked, out var renderOrder, out var bottom, includeCriticalHitboxes, out var hitboxOnly)) // LuaM
+                    clickables.CheckClick((entity.Uid, component, entity.Component, entity.Transform), coordinates.Position, eye, excludeFaded, out var drawDepthClicked, out var renderOrder, out var bottom, includeCriticalHitboxes, out var hitboxOnly)) // SCM
                 {
-                    // LuaM-start: sprite hits take priority over overlapping critical hitboxes.
+                    // SCM-start: sprite hits take priority over overlapping critical hitboxes.
                     if (hitboxOnly)
                     {
                         hitboxes ??= new();
                         hitboxes.Add((entity.Uid, drawDepthClicked, renderOrder, bottom));
                         continue;
                     }
-                    // LuaM-end
+                    // SCM-end
                     foundEntities.Add((entity.Uid, drawDepthClicked, renderOrder, bottom));
                 }
             }
 
-            if (foundEntities.Count == 0 && hitboxes == null) // LuaM
+            if (foundEntities.Count == 0 && hitboxes == null) // SCM
                 return Array.Empty<EntityUid>();
 
             // Do drawdepth & y-sorting. First index is the top-most sprite (opposite of normal render order).
             foundEntities.Sort(_comparer);
 
-            // LuaM-start
+            // SCM-start
             if (hitboxes != null)
             {
                 hitboxes.Sort(_comparer);
                 foundEntities.AddRange(hitboxes);
             }
-            // LuaM-end
+            // SCM-end
             return foundEntities.Select(a => a.Item1);
         }
 
@@ -274,7 +274,7 @@ namespace Content.Client.Gameplay
                 var transformSystem = _entitySystemManager.GetEntitySystem<SharedTransformSystem>();
                 var mapSystem = _entitySystemManager.GetEntitySystem<MapSystem>();
 
-                if (mousePosWorld.MapId == MapId.Nullspace) // LuaM
+                if (mousePosWorld.MapId == MapId.Nullspace) // SCM
                     coordinates = EntityCoordinates.Invalid;
                 else
                     coordinates = _mapManager.TryFindGridAt(mousePosWorld, out var uid, out _) ?

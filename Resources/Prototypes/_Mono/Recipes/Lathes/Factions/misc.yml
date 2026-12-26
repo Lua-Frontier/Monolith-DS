@@ -48,7 +48,7 @@
   parent: BaseToolRecipe
   id: SutureTSF
   result: MedicatedSuture
-#  categories: # Commented by LuaM
+#  categories: # Commented by SCM
 #  - FactionEquipment
   completetime: 15
   materials:
@@ -61,7 +61,7 @@
   parent: BaseToolRecipe
   id: MeshTSF
   result: RegenerativeMesh
-#  categories: # Commented by LuaM
+#  categories: # Commented by SCM
 #  - FactionEquipment
   completetime: 15
   materials:
@@ -73,7 +73,7 @@
 - type: latheRecipe
   parent: BaseToolRecipe
   id: HyposprayRogue
-  result: SyndiHypo # LuaM: Hypospray > SyndiHypo
+  result: SyndiHypo # SCM: Hypospray > SyndiHypo
   categories:
   - Tools
   - FactionEquipment
@@ -221,9 +221,9 @@
   - Explosive
   completetime: 2
   materials:
-    Plastic: 500 # LuaM: 100 > 500
-    Plasma: 200 # LuaM: 200 > 250
-    Silver: 100 # LuaM
+    Plastic: 500 # SCM: 100 > 500
+    Plasma: 200 # SCM: 200 > 250
+    Silver: 100 # SCM
 
 - type: latheRecipe
   parent: BaseToolRecipe

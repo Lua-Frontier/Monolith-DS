@@ -10,7 +10,7 @@ namespace Content.Shared.CCVar;
 public sealed partial class CCVars
 {
     public static readonly CVarDef<float>
-        CEBaseFallingDamage = CVarDef.Create("zlevels.ce_base_falling_damage", 1.6f, CVar.SERVER | CVar.REPLICATED); // LuaM: 0.75 -> 1.6, ~31 blunt per level fallen, a fall of four puts an unarmoured human in crit
+        CEBaseFallingDamage = CVarDef.Create("zlevels.ce_base_falling_damage", 1.6f, CVar.SERVER | CVar.REPLICATED); // SCM: 0.75 -> 1.6, ~31 blunt per level fallen, a fall of four puts an unarmoured human in crit
 
     public static readonly CVarDef<float>
         CEBaseFallingOtherDamage = CVarDef.Create("zlevels.ce_base_falling_other_damage", 0.4f, CVar.SERVER | CVar.REPLICATED);
@@ -21,7 +21,7 @@ public sealed partial class CCVars
     public static readonly CVarDef<float>
         CEBaseFallingOtherStunTime = CVarDef.Create("zlevels.ce_base_falling_other_stun_time", 0.06f, CVar.SERVER | CVar.REPLICATED);
 
-    // LuaM: Z physics runs on the shared simulation tick. A separate local rate would desynchronise prediction.
+    // SCM: Z physics runs on the shared simulation tick. A separate local rate would desynchronise prediction.
 
     public static readonly CVarDef<bool> ZLevelsPhysicsClientSimulation =
         CVarDef.Create("zlevels.ce_physics.client_simulation", true, CVar.ARCHIVE | CVar.CLIENT);
@@ -40,12 +40,12 @@ public sealed partial class CCVars
     /// The minimum speed required to trigger LandEvent events.
     /// </summary>
     public static readonly CVarDef<float>
-        CEZLevelsPhysicsImpactVelocity = CVarDef.Create("ce.zlevels.physics.impact_velocity", 3.5f, CVar.SERVER | CVar.REPLICATED); // LuaM
+        CEZLevelsPhysicsImpactVelocity = CVarDef.Create("ce.zlevels.physics.impact_velocity", 3.5f, CVar.SERVER | CVar.REPLICATED); // SCM
 
     /**
      * Rendering
      */
 
     public static readonly CVarDef<int>
-        CEZLevelsRenderingMaxZLevelsBelowRendering = CVarDef.Create("ce.zlevels.rendering.max_zLevels_below_rendering", 10, CVar.SERVER | CVar.REPLICATED); // LuaM
+        CEZLevelsRenderingMaxZLevelsBelowRendering = CVarDef.Create("ce.zlevels.rendering.max_zLevels_below_rendering", 10, CVar.SERVER | CVar.REPLICATED); // SCM
 }

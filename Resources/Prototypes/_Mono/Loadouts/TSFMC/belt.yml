@@ -1,36 +1,36 @@
 - type: loadout
   id: TsfmcCombatWebbing
-# name: chest rig # Commented by LuaM
+# name: chest rig # Commented by SCM
   equipment:
     belt: ClothingBeltWebbingsNormalTSFMC
 
 - type: loadout
   id: TsfmcCombatWebbingLarge
-  price: 1250 # LuaM
-# name: large chest rig # Commented by LuaM
+  price: 1250 # SCM
+# name: large chest rig # Commented by SCM
   equipment:
     belt: ClothingBeltWebbingsBigTSFMC
 
 # Brigmedic
 - type: loadout
   id: TsfmcCombatWebbingMedical
-# name: chest rig (medical) # Commented by LuaM
+# name: chest rig (medical) # Commented by SCM
   equipment:
     belt: ClothingBeltMilitaryWebbingMed
 
 # engi
 - type: loadout
   id: TsfClothingBeltUtilityEngineering
-  price: 1250 # LuaM
-# name: utility belt (filled) # Commented by LuaM
+  price: 1250 # SCM
+# name: utility belt (filled) # Commented by SCM
   equipment:
     belt: ClothingBeltUtilityEngineering
 
 # engi (pro)
 - type: loadout
   id: TsfClothingBeltUtilityEngineeringPro
-  price: 7500 # LuaM
-# name: utility belt (pro) (filled) # Commented by LuaM
+  price: 7500 # SCM
+# name: utility belt (pro) (filled) # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: ProTsfEngineer

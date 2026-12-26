@@ -31,12 +31,12 @@
   cost: 100
   category: cargoproduct-category-name-engineering
   group: market
-  requiresPlanetNetworks: true # LuaM
+  requiresPlanetNetworks: true # SCM
 
 # Available alongside the ordinary wristwatch in the shared contractor trinket group.
 - type: loadout
   id: WGPlanetTimepiece
-  hideEffects: # LuaM
+  hideEffects: # SCM
   - !type:PlanetNetworksLoadoutEffect
   price: 0
   storage:

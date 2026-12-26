@@ -3,7 +3,7 @@
   parent: [BaseItem, RecyclableItemCardboard] # Frontier: added RecyclableItemCardboard
   id: BaseAmmoBoxShenzhen
   components:
-  - type: AmmoBox # LuaM: ammo boxes can not be stashed in a safety deposit box
+  - type: AmmoBox # SCM: ammo boxes can not be stashed in a safety deposit box
   - type: BallisticAmmoProvider
     mayTransfer: true
     whitelist:
@@ -38,14 +38,14 @@
   - type: BallisticAmmoProvider
     proto: CartridgeShenzhen
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: box-13_4x92
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: box-du
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   parent: BaseAmmoBoxShenzhen
@@ -61,11 +61,11 @@
     proto: CartridgeShenzhen
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Boxes/134x92mm.rsi
-    # LuaM-start
+    # SCM-start
     layers:
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
       state: big-13_4x92
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
       state: big-du
-    # LuaM-end
+    # SCM-end

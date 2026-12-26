@@ -13,7 +13,7 @@
 
 - type: marking
   id: TajaranTailAnim
-  hidden: true # LuaM
+  hidden: true # SCM
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Tajaran]
@@ -34,7 +34,7 @@
 
 - type: marking
   id: TajaranTailAnimRings
-  hidden: true # LuaM
+  hidden: true # SCM
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Tajaran]
@@ -57,7 +57,7 @@
 
 - type: marking
   id: TajaranLeopardWag
-  hidden: true # LuaM
+  hidden: true # SCM
   bodyPart: Tail
   markingCategory: Tail
   speciesRestriction: [Tajaran]

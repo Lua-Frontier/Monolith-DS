@@ -5,11 +5,11 @@
   description: A Ship Repair Device that can reconstruct destroyed sections of ships.
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusShipRepair
-  # LuaM-end
+  # SCM-end
   - type: ShipRepairTool
   - type: Sprite
     scale: 0.8, 0.8
@@ -37,11 +37,11 @@
 
 - type: entity
   id: ShipRepairDevice
-  description: A Ship Repair Device that can reconstruct destroyed sections of ships. Holds 500 charges. # LuaM: 300 > 500
+  description: A Ship Repair Device that can reconstruct destroyed sections of ships. Holds 500 charges. # SCM: 300 > 500
   parent: ShipRepairDeviceBase
   components:
   - type: LimitedCharges
-    maxCharges: 500 # LuaM: 300 > 500
+    maxCharges: 500 # SCM: 300 > 500
     charges: 100
 
 - type: entity
@@ -92,7 +92,7 @@
     maxCharges: 800
     charges: 50
   - type: AutoRecharge
-    rechargeDuration: 1 # LuaM: 2 > 1
+    rechargeDuration: 1 # SCM: 2 > 1
   - type: Tag
     tags:
     - ShipRepairTool
@@ -104,11 +104,11 @@
   id: ShipRepairDeviceAmmo
   description: Ammo cartridge for a ship repair device.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusShipRepair
-  # LuaM-end
+  # SCM-end
   - type: LimitedChargesAmmo
     charges: 100
     whitelist:

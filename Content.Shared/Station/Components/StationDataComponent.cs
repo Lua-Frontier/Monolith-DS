@@ -1,5 +1,5 @@
 ﻿using Robust.Shared.GameStates;
-using Content.Shared._LuaM.Planets; // LuaM
+using Content.Shared._SCM.Planets; // SCM
 
 namespace Content.Shared.Station.Components;
 
@@ -7,7 +7,7 @@ namespace Content.Shared.Station.Components;
 /// Stores core information about a station, namely its config and associated grids.
 /// All station entities will have this component.
 /// </summary>
-[RegisterComponent, NetworkedComponent, Access(typeof(SharedStationSystem), typeof(Content.Shared._LuaM.Performance.DeletedRefStateSystem))] // LuaM
+[RegisterComponent, NetworkedComponent, Access(typeof(SharedStationSystem), typeof(Content.Shared._SCM.Performance.DeletedRefStateSystem))] // SCM
 public sealed partial class StationDataComponent : Component
 {
     /// <summary>
@@ -19,9 +19,9 @@ public sealed partial class StationDataComponent : Component
     /// <summary>
     /// List of all grids this station is part of.
     /// </summary>
-    [DataField] // LuaM
+    [DataField] // SCM
     public HashSet<EntityUid> Grids = new();
 
-    // LuaM: reverse index for the server. The floor masks are replicated once, on their map grids.
-    public Dictionary<EntityUid, LuaMCityStationArea>? CityFloors;
+    // SCM: reverse index for the server. The floor masks are replicated once, on their map grids.
+    public Dictionary<EntityUid, SCMCityStationArea>? CityFloors;
 }

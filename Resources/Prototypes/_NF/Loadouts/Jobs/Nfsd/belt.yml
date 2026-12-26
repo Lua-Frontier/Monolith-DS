@@ -1,18 +1,18 @@
 - type: loadout
   id: NfsdWebbing
-  #name: TSFMC webbing (filled) # Commented by LuaM
+  #name: TSFMC webbing (filled) # Commented by SCM
   equipment:
     belt: ClothingBeltNfsdWebbingFilled
 
 - type: loadout
   id: NfsdBelt
-  #name: TSFMC belt (filled) # Commented by LuaM
+  #name: TSFMC belt (filled) # Commented by SCM
   equipment:
     belt: ClothingBeltNfsdFilled
 
 # Brigmedic
 - type: loadout
   id: BrigmedicClothingBeltBrigmedicWebbing
-  #name: TSFMC webbing (filled) # Commented by LuaM
+  #name: TSFMC webbing (filled) # Commented by SCM
   equipment:
     belt: ClothingBeltNfsdWebbingFilledBrigmedic

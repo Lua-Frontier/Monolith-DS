@@ -2,7 +2,7 @@ using Content.Shared.Access.Components;
 using Content.Shared.Clothing.Components;
 using Content.Shared.Contraband;
 using Content.Shared.Inventory;
-using Content.Shared.Interaction.Components; // LuaM
+using Content.Shared.Interaction.Components; // SCM
 using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
 using Content.Shared.Tag;
@@ -62,7 +62,7 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
             _metaData.SetEntityDescription(uid, proto.Description, meta);
         }
 
-        // --  LuaM: одежду копировать до предмета, иначе перерисовка берёт новый RSI со старыми слоями
+        // --  SCM: одежду копировать до предмета, иначе перерисовка берёт новый RSI со старыми слоями
         // clothing sprite logic
         if (TryComp(uid, out ClothingComponent? clothing) &&
             proto.TryComp(out ClothingComponent? otherClothing, Factory))
@@ -115,13 +115,13 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
 
     protected virtual void UpdateSprite(EntityUid uid, EntityPrototype proto) { }
 
-    // LuaM-start
+    // SCM-start
     private static readonly string[] ChameleonExcludedIdParts =
     {
         "Chameleon", "DeathSquad", "Deathsquad", "ERT", "Centcom", "CentCom", "Admin", "Debug", "Unremoveable",
     };
 
-    private bool IsLuaMChameleonCandidate(EntityPrototype proto)
+    private bool IsSCMChameleonCandidate(EntityPrototype proto)
     {
         if (!proto.ID.StartsWith("Clothing", StringComparison.Ordinal))
             return false;
@@ -135,7 +135,7 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
         return !proto.HasComp<ChameleonClothingComponent>(Factory)
                && !proto.HasComp<UnremoveableComponent>(Factory);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     Check if this entity prototype is valid target for chameleon item.
@@ -147,11 +147,11 @@ public abstract partial class SharedChameleonClothingSystem : EntitySystem
             return false;
 
         // check if it is marked as valid chameleon target
-        proto.TryComp(out TagComponent? tag, Factory); // LuaM
-        if ((tag == null || !_tag.HasTag(tag, "WhitelistChameleon")) && !IsLuaMChameleonCandidate(proto)) // LuaM
+        proto.TryComp(out TagComponent? tag, Factory); // SCM
+        if ((tag == null || !_tag.HasTag(tag, "WhitelistChameleon")) && !IsSCMChameleonCandidate(proto)) // SCM
             return false;
 
-        if (requiredTag != null && (tag == null || !_tag.HasTag(tag, requiredTag))) // LuaM: tag == null
+        if (requiredTag != null && (tag == null || !_tag.HasTag(tag, requiredTag))) // SCM: tag == null
             return false;
 
         // check if it's valid clothing

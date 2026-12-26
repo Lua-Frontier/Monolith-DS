@@ -17,7 +17,7 @@
   - type: TimedDespawn
     lifetime: 2
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     energy: 0.5
   - type: RadarBlip
@@ -50,7 +50,7 @@
     layers:
     - state: base-projectile
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: orange
 
 - type: entity
@@ -69,7 +69,7 @@
     layers:
     - state: base-projectile
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: orange
 
 
@@ -88,7 +88,7 @@
   - type: TimedDespawn
     lifetime: 3
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     energy: 0.5
   - type: RadarBlip
@@ -109,7 +109,7 @@
   - type: TimedDespawn
     lifetime: 3
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     energy: 0.5
   - type: RadarBlip
@@ -117,7 +117,7 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 2
@@ -140,7 +140,7 @@
   - type: TimedDespawn
     lifetime: 2.2
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     energy: 0.5
   - type: RadarBlip
@@ -161,7 +161,7 @@
   - type: TimedDespawn
     lifetime: 2.2
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     energy: 0.5
   - type: RadarBlip
@@ -169,7 +169,7 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 2
@@ -205,10 +205,10 @@
   - type: TimedDespawn
     lifetime: 4.5
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 18 # totalIntensity goes first, please.
@@ -242,10 +242,10 @@
   - type: TimedDespawn
     lifetime: 7
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 18 # totalIntensity goes first, please.
@@ -287,10 +287,10 @@
   - type: TimedDespawn
     lifetime: 7
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 18 # totalIntensity goes first, please.
@@ -318,7 +318,7 @@
   - type: TimedDespawn
     lifetime: 4.2
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     energy: 0.5
   - type: ShipWeaponProjectile
@@ -342,7 +342,7 @@
     layers:
     - state: 90mmHE
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 45
@@ -351,7 +351,7 @@
     maxTileBreak: 1
     tileBreakScale: 3
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: orange
 
 - type: entity
@@ -370,7 +370,7 @@
     layers:
     - state: 90mmAP
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: orange
 
 - type: entity
@@ -389,7 +389,7 @@
     layers:
     - state: 90mmFLAK
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: orange
   - type: RadarBlip
     scale: 2.5
@@ -431,7 +431,7 @@
     layers:
     - state: 90mmMINE
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: orange
   - type: RadarBlip
     scale: 2.5
@@ -440,7 +440,7 @@
   - type: TriggerOnSpawn
     timerOnly: true
   - type: TimedDespawn
-    lifetime: 1.2 # LuaM: 1 > 1.2
+    lifetime: 1.2 # SCM: 1 > 1.2
   - type: OnUseTimerTrigger
     delay: 1
     examinable: false
@@ -502,7 +502,7 @@
       - Impassable
       - Opaque
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: HardBomb
     totalIntensity: 50
@@ -547,12 +547,12 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: TimedDespawn
-    lifetime: 2.58 # LuaM: 4 > 2.58, same range at the faster muzzle speed
+    lifetime: 2.58 # SCM: 4 > 2.58, same range at the faster muzzle speed
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     deleteAfterExplosion: false
     explosionType: Default
@@ -634,10 +634,10 @@
   - type: TimedDespawn
     lifetime: 4
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     deleteAfterExplosion: false
     explosionType: Default
@@ -683,12 +683,12 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: TimedDespawn
-    lifetime: 3.26 # LuaM: 5.15 > 3.26, same range at the faster muzzle speed
+    lifetime: 3.26 # SCM: 5.15 > 3.26, same range at the faster muzzle speed
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     deleteAfterExplosion: false
     explosionType: Default
@@ -725,18 +725,18 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: TimedDespawn
-    lifetime: 3.25 # LuaM: 5.15 > 3.25, same range at the faster muzzle speed
+    lifetime: 3.25 # SCM: 5.15 > 3.25, same range at the faster muzzle speed
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
-    # LuaM: all three x1.25 together, so the blast hits 25% harder over the same radius
-    totalIntensity: 750 # LuaM: 600 > 750
-    intensitySlope: 15 # LuaM: 12 > 15
-    maxIntensity: 20 # LuaM: 16 > 20
+    # SCM: all three x1.25 together, so the blast hits 25% harder over the same radius
+    totalIntensity: 750 # SCM: 600 > 750
+    intensitySlope: 15 # SCM: 12 > 15
+    maxIntensity: 20 # SCM: 16 > 20
     maxTileBreak: 3
     tileBreakScale: 3
   - type: GatheringProjectile
@@ -766,12 +766,12 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: TimedDespawn
-    lifetime: 2.53 # LuaM: 4 > 2.53, same range at the faster muzzle speed
+    lifetime: 2.53 # SCM: 4 > 2.53, same range at the faster muzzle speed
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: HardBombShipGun
     totalIntensity: 120
@@ -818,10 +818,10 @@
   - type: TimedDespawn
     lifetime: 15 # pack hunter
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: HardBombShipGun
     totalIntensity: 60
@@ -877,12 +877,12 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: TimedDespawn
-    lifetime: 4.32 # LuaM: 5.5 > 4.32, same range at the faster muzzle speed
+    lifetime: 4.32 # SCM: 5.5 > 4.32, same range at the faster muzzle speed
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#fc5a03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     deleteAfterExplosion: false
     explosionType: Default
@@ -917,12 +917,12 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: TimedDespawn
-    lifetime: 5.5 # LuaM: 7 > 5.5, same range at the faster muzzle speed
+    lifetime: 5.5 # SCM: 7 > 5.5, same range at the faster muzzle speed
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#035EFC"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 30
@@ -954,7 +954,7 @@
     layers:
     - state: 255mmMINE
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: orange
   - type: RadarBlip
     scale: 2.5
@@ -963,9 +963,9 @@
   - type: TriggerOnSpawn
     timerOnly: true
   - type: TimedDespawn
-    lifetime: 1 # LuaM: 0.79 > 1
+    lifetime: 1 # SCM: 0.79 > 1
   - type: OnUseTimerTrigger
-    delay: 0.79 # LuaM: 1 > 0.79, same range at the faster muzzle speed
+    delay: 0.79 # SCM: 1 > 0.79, same range at the faster muzzle speed
     examinable: false
   - type: ProjectileGrenade
     fillPrototype: NavalMine255mm
@@ -1024,7 +1024,7 @@
       - Impassable
       - Opaque
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: HardBomb
     totalIntensity: 1500
@@ -1071,10 +1071,10 @@
   - type: TimedDespawn
     lifetime: 3.1 # ~2.4 km range
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#19AFFF"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     deleteAfterExplosion: false
     explosionType: Default
@@ -1113,7 +1113,7 @@
   - type: TimedDespawn
     lifetime: 3.1 # ~2.4 km range
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#2e50d9"
   - type: LightningOnTrigger
     chance: 1
@@ -1151,10 +1151,10 @@
   - type: TimedDespawn
     lifetime: 1.7
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#19AFFF"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     deleteAfterExplosion: false
     explosionType: HardBomb
@@ -1192,10 +1192,10 @@
   - type: TimedDespawn
     lifetime: 1.7 # ~2.4 km range
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#19AFFF"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: HardBomb
     totalIntensity: 13000
@@ -1225,7 +1225,7 @@
     layers:
     - state: base-projectile
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: orange
 
 - type: entity
@@ -1264,12 +1264,12 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: TimedDespawn
-    lifetime: 4.05 # LuaM: 7.2 > 4.05, same range at the faster muzzle speed #3.2km - Its 520mm after all.
+    lifetime: 4.05 # SCM: 7.2 > 4.05, same range at the faster muzzle speed #3.2km - Its 520mm after all.
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#fc5a03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 1900
@@ -1306,10 +1306,10 @@
   - type: TimedDespawn
     lifetime: 5
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 12
@@ -1328,7 +1328,7 @@
         Structural: 200
         Blunt: 60
         Piercing: 10
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 6
@@ -1362,10 +1362,10 @@
   - type: TimedDespawn
     lifetime: 4
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 45

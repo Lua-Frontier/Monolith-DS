@@ -6,7 +6,7 @@ using Content.Shared.Database;
 using Content.Shared.Emag.Components;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Examine;
-using Content.Shared.Lathe; // LuaM
+using Content.Shared.Lathe; // SCM
 using Content.Shared.Mobs.Components;
 using Content.Shared.Stacks;
 using Content.Shared.Whitelist;
@@ -30,7 +30,7 @@ public abstract partial class SharedMaterialReclaimerSystem : EntitySystem
     [Dependency] protected SharedAudioSystem _audio = default!; // Frontier: private<protected
     [Dependency] protected SharedContainerSystem Container = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] protected SharedLatheSystem Lathe = default!; // LuaM
+    [Dependency] protected SharedLatheSystem Lathe = default!; // SCM
     //[Dependency] private EmagSystem _emag = default!; // Frontier: no point
 
     public const string ActiveReclaimerContainerId = "active-material-reclaimer-container";
@@ -93,7 +93,7 @@ public abstract partial class SharedMaterialReclaimerSystem : EntitySystem
     /// <summary>
     /// Tries to start processing an item via a <see cref="MaterialReclaimerComponent"/>.
     /// </summary>
-    public bool ReturnsRecipe(EntityUid item, MaterialReclaimerComponent component) // LuaM
+    public bool ReturnsRecipe(EntityUid item, MaterialReclaimerComponent component) // SCM
     {
         if (component.RecipeReturn <= 0f || Prototype(item)?.ID is not { } id || !Lathe.InverseRecipes.ContainsKey(id))
             return false;
@@ -103,10 +103,10 @@ public abstract partial class SharedMaterialReclaimerSystem : EntitySystem
 
     public bool TryStartProcessItem(EntityUid uid, EntityUid item, MaterialReclaimerComponent? component = null, EntityUid? user = null, bool predictSound = true) // Frontier: add predictSound
     {
-        // LuaM-start
+        // SCM-start
         if (EntityManager.IsQueuedForDeletion(item))
             return false;
-        // LuaM-end
+        // SCM-end
 
         if (!Resolve(uid, ref component))
             return false;
@@ -117,7 +117,7 @@ public abstract partial class SharedMaterialReclaimerSystem : EntitySystem
         if (HasComp<MobStateComponent>(item) && !CanGib(uid, item, component)) // whitelist? We be gibbing, boy!
             return false;
 
-        if (_whitelistSystem.IsWhitelistFail(component.Whitelist, item) && !ReturnsRecipe(item, component) || // LuaM: && !ReturnsRecipe(item, component)
+        if (_whitelistSystem.IsWhitelistFail(component.Whitelist, item) && !ReturnsRecipe(item, component) || // SCM: && !ReturnsRecipe(item, component)
             _whitelistSystem.IsBlacklistPass(component.Blacklist, item))
             return false;
 

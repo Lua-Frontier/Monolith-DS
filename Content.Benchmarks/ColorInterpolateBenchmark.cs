@@ -30,7 +30,7 @@ namespace Content.Benchmarks
         [GlobalSetup]
         public void Setup()
         {
-            var random = new RobustRandom(); // LuaM
+            var random = new RobustRandom(); // SCM
             random.SetSeed(3005);
 
             _colors = new (Color, Color)[N];

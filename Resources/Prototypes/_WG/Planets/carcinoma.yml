@@ -54,7 +54,7 @@
       immutable: true
       temperature: 310.15
       moles: [2.908408, 11.633631, 87.252232]
-  # LuaM: WGPlanetNatives (Xenobiology) is not ported
+  # SCM: WGPlanetNatives (Xenobiology) is not ported
   groundComponents:
   - type: CEZLevelRoof
   - type: CEZGroundLayer
@@ -248,6 +248,6 @@
 # Exterior flesh terrain accepts weather without exposing indoor station flesh floors.
 - type: tile
   id: WGFloorFlesh
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   parent: FloorFlesh
   weather: true

@@ -24,16 +24,16 @@
 # Lake shores: marsh grass, then mud, then wet sand at the waterline.
 - type: tile
   id: WGFloorVerdaMarshGrass
-  edgeSpritePriority: 1 # LuaM: soft borders between planet ground tiles
-  edgeSprites: # LuaM
-    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_SouthEast.png
-    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_NorthEast.png
-    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_NorthWest.png
-    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_SouthWest.png
-    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_South.png
-    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_East.png
-    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_North.png
-    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_West.png
+  edgeSpritePriority: 1 # SCM: soft borders between planet ground tiles
+  edgeSprites: # SCM
+    SouthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_SouthEast.png
+    NorthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_NorthEast.png
+    NorthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_NorthWest.png
+    SouthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_SouthWest.png
+    South: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_South.png
+    East: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_East.png
+    North: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_North.png
+    West: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_swampgrass_West.png
   parent: GoonFloorSwampgrass
   weather: true
   isSubfloor: true
@@ -43,7 +43,7 @@
 
 - type: tile
   id: WGFloorVerdaMarshMud
-  edgeSpritePriority: -1 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -1 # SCM: soft borders between planet ground tiles
   parent: PolarisFloorOutdoorsMud
   weather: true
   isSubfloor: true
@@ -63,7 +63,7 @@
 # The mud ring round a pond, kept apart from the lake shore's so only ponds' rings take their reeds.
 - type: tile
   id: WGFloorVerdaPondMud
-  edgeSpritePriority: -1 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -1 # SCM: soft borders between planet ground tiles
   parent: PolarisFloorOutdoorsMud
   weather: true
   isSubfloor: true
@@ -74,16 +74,16 @@
 # The irradiated scars: dead ground in four tones.
 - type: tile
   id: WGFloorVerdaScarDirt
-  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
-  edgeSprites: # LuaM
-    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_SouthEast.png
-    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_NorthEast.png
-    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_NorthWest.png
-    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_SouthWest.png
-    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_South.png
-    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_East.png
-    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_North.png
-    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_West.png
+  edgeSpritePriority: 0 # SCM: soft borders between planet ground tiles
+  edgeSprites: # SCM
+    SouthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_SouthEast.png
+    NorthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_NorthEast.png
+    NorthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_NorthWest.png
+    SouthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_SouthWest.png
+    South: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_South.png
+    East: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_East.png
+    North: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_North.png
+    West: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_polaris_outdoors_dirt_West.png
   parent: PolarisFloorOutdoorsDirt
   weather: true
   isSubfloor: true
@@ -93,16 +93,16 @@
 
 - type: tile
   id: WGFloorVerdaScarDirtPatch
-  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
-  edgeSprites: # LuaM
-    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_SouthEast.png
-    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_NorthEast.png
-    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_NorthWest.png
-    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_SouthWest.png
-    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_South.png
-    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_East.png
-    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_North.png
-    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_West.png
+  edgeSpritePriority: 0 # SCM: soft borders between planet ground tiles
+  edgeSprites: # SCM
+    SouthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_SouthEast.png
+    NorthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_NorthEast.png
+    NorthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_NorthWest.png
+    SouthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_SouthWest.png
+    South: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_South.png
+    East: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_East.png
+    North: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_North.png
+    West: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_citadel_spooktime_dirtpatch_West.png
   parent: CitFloorSpooktimeDirtpatch
   weather: true
   isSubfloor: true
@@ -121,16 +121,16 @@
 
 - type: tile
   id: WGFloorVerdaScarAshDirt
-  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
-  edgeSprites: # LuaM
-    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_SouthEast.png
-    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_NorthEast.png
-    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_NorthWest.png
-    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_SouthWest.png
-    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_South.png
-    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_East.png
-    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_North.png
-    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_West.png
+  edgeSpritePriority: 0 # SCM: soft borders between planet ground tiles
+  edgeSprites: # SCM
+    SouthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_SouthEast.png
+    NorthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_NorthEast.png
+    NorthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_NorthWest.png
+    SouthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_SouthWest.png
+    South: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_South.png
+    East: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_East.png
+    North: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_North.png
+    West: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_chomp_lavaland_ash_West.png
   parent: ChompFloorOutdoorsLavalandAsh
   weather: true
   isSubfloor: true
@@ -140,16 +140,16 @@
 
 - type: tile
   id: WGFloorVerdaSnowRough
-  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
-  edgeSprites: # LuaM
-    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_SouthEast.png
-    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_NorthEast.png
-    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_NorthWest.png
-    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_SouthWest.png
-    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_South.png
-    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_East.png
-    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_North.png
-    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_West.png
+  edgeSpritePriority: 0 # SCM: soft borders between planet ground tiles
+  edgeSprites: # SCM
+    SouthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_SouthEast.png
+    NorthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_NorthEast.png
+    NorthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_NorthWest.png
+    SouthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_SouthWest.png
+    South: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_South.png
+    East: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_East.png
+    North: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_North.png
+    West: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_goonstation_floor_snowrough_West.png
   parent: GoonFloorSnowrough
   weather: true
   isSubfloor: true
@@ -161,9 +161,9 @@
 - type: biomeTemplate
   id: WGVerdaPineGrove
   layers:
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [FloorPlanetGrass, WGFloorVerdaForestGrass]
-    decals: [LuaMFloraAuroraAssunzioneBushFerny]
+    decals: [SCMFloraAuroraAssunzioneBushFerny]
     threshold: 0.75
     noise: { seed: 217, noiseType: OpenSimplex2, frequency: 4 }
   - !type:BiomeEntityLayer
@@ -195,9 +195,9 @@
     noise: { seed: 71, noiseType: OpenSimplex2, frequency: 0.012, fractalType: FBm, octaves: 2, lacunarity: 2 }
   # Frogs and crabs (Planets/Life/verda_mobs.yml).
   # Marsh: tall grass and the odd bush and drowned tree.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaMarshGrass]
-    decals: [LuaMFloraGoonShrub, LuaMFloraAuroraFloraBushGrove]
+    decals: [SCMFloraGoonShrub, SCMFloraAuroraFloraBushGrove]
     threshold: 0.85
     noise: { seed: 222, noiseType: OpenSimplex2, frequency: 3 }
   - !type:BiomeEntityLayer
@@ -206,24 +206,24 @@
     threshold: 0.9
     noise: { seed: 223, noiseType: OpenSimplex2, frequency: 2 }
   # Reeds and lilies at the waterline.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaMarshMud, WGFloorVerdaShoreSand]
-    decals: [LuaMFloraAuroraFloraBushKonyangReeds]
+    decals: [SCMFloraAuroraFloraBushKonyangReeds]
     threshold: 0.5
     noise: { seed: 224, noiseType: OpenSimplex2, frequency: 3 }
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaMarshMud, WGFloorVerdaShoreSand]
-    decals: [LuaMFloraAuroraAssunzioneGrassAlt, LuaMFloraAuroraFloraBushKonyangReeds]
+    decals: [SCMFloraAuroraAssunzioneGrassAlt, SCMFloraAuroraFloraBushKonyangReeds]
     threshold: 0.68
     noise: { seed: 225, noiseType: OpenSimplex2, frequency: 3 }
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaMarshMud]
-    decals: [LuaMFloraLily1, LuaMFloraLily2]
+    decals: [SCMFloraLily1, SCMFloraLily2]
     threshold: 0.7
     noise: { seed: 226, noiseType: OpenSimplex2, frequency: 4 }
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaMarshMud]
-    decals: [LuaMFloraLily3, LuaMFloraGoonFakeobjectLotus]
+    decals: [SCMFloraLily3, SCMFloraGoonFakeobjectLotus]
     threshold: 0.8
     noise: { seed: 227, noiseType: OpenSimplex2, frequency: 4 }
   # Reeds to cut, a lotus to eat, shore sage to heal with (Planets/Life/verda.yml).
@@ -254,34 +254,34 @@
     threshold: 0.72
     noise: { seed: 11, noiseType: OpenSimplex2, frequency: 0.02 }
   # Dead shrubs and the wasteland's own plants, stones, a few bones, dead and burnt trees.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaScarDirt, WGFloorVerdaScarWiltedGrass, WGFloorVerdaScarAshDirt, WGFloorVerdaScarDirtPatch]
-    decals: [LuaMFloraGoonShrubDead, LuaMFloraGoonShrubDead3]
+    decals: [SCMFloraGoonShrubDead, SCMFloraGoonShrubDead3]
     threshold: 0.8
     noise: { seed: 230, noiseType: OpenSimplex2, frequency: 4 }
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaScarDirt, WGFloorVerdaScarWiltedGrass, WGFloorVerdaScarAshDirt, WGFloorVerdaScarDirtPatch]
-    decals: [LuaMFloraGoonShrubDead2]
+    decals: [SCMFloraGoonShrubDead2]
     threshold: 0.8
     noise: { seed: 231, noiseType: OpenSimplex2, frequency: 4 }
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaScarDirt, WGFloorVerdaScarWiltedGrass, WGFloorVerdaScarAshDirt, WGFloorVerdaScarDirtPatch]
-    decals: [LuaMFloraCoyoteFloraWasteplantWildMesquite, LuaMFloraCoyoteFloraWasteplantWildYucca]
+    decals: [SCMFloraCoyoteFloraWasteplantWildMesquite, SCMFloraCoyoteFloraWasteplantWildYucca]
     threshold: 0.8
     noise: { seed: 232, noiseType: OpenSimplex2, frequency: 4 }
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaScarDirt, WGFloorVerdaScarWiltedGrass, WGFloorVerdaScarAshDirt, WGFloorVerdaScarDirtPatch]
-    decals: [LuaMFloraCoyoteFloraWasteplantWildAgave, LuaMFloraCoyoteFloraWasteplantWildHorsenettle]
+    decals: [SCMFloraCoyoteFloraWasteplantWildAgave, SCMFloraCoyoteFloraWasteplantWildHorsenettle]
     threshold: 0.8
     noise: { seed: 233, noiseType: OpenSimplex2, frequency: 4 }
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaScarDirt, WGFloorVerdaScarWiltedGrass, WGFloorVerdaScarAshDirt, WGFloorVerdaScarDirtPatch]
-    decals: [LuaMFloraCoyoteFloraWasteplantWildDatura, LuaMFloraCoyoteFloraWasteplantWildXander]
+    decals: [SCMFloraCoyoteFloraWasteplantWildDatura, SCMFloraCoyoteFloraWasteplantWildXander]
     threshold: 0.8
     noise: { seed: 234, noiseType: OpenSimplex2, frequency: 4 }
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorVerdaScarDirt, WGFloorVerdaScarWiltedGrass, WGFloorVerdaScarAshDirt, WGFloorVerdaScarDirtPatch]
-    decals: [LuaMFloraCoyoteFloraWasteplantWildTato, LuaMFloraCoyoteFloraWasteplantWildFungus]
+    decals: [SCMFloraCoyoteFloraWasteplantWildTato, SCMFloraCoyoteFloraWasteplantWildFungus]
     threshold: 0.8
     noise: { seed: 235, noiseType: OpenSimplex2, frequency: 4 }
   - !type:BiomeEntityLayer

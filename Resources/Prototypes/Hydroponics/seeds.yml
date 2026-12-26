@@ -597,10 +597,10 @@
   packetPrototype: BloodTomatoSeeds
   productPrototypes:
     - FoodBloodTomato
-  # LuaM-start: no killer tomato mutation
+  # SCM-start: no killer tomato mutation
   # mutationPrototypes:
   #   - killerTomato
-  # LuaM-end
+  # SCM-end
   harvestRepeat: Repeat
   lifespan: 60
   maturation: 8

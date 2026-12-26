@@ -60,9 +60,9 @@
     storedRotation: -90
   - type: PointLight
     enabled: false
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
-    radius: 20 # LuaM 6 -> 20
+    radius: 20 # SCM 6 -> 20
     netsync: false
   - type: Appearance
   - type: StaticPrice
@@ -120,7 +120,7 @@
     sprite: Objects/Tools/seclite.rsi
   - type: PointLight
     enabled: false
-    radius: 25 # LuaM 8 -> 25
+    radius: 25 # SCM 8 -> 25
   - type: Clothing
     sprite: Objects/Tools/seclite.rsi
     quickEquip: false

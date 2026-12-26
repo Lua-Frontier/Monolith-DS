@@ -1,5 +1,5 @@
-using Content.Server.Chat.Systems; // LuaM
-using Content.Shared._LuaM.Announcements; // LuaM
+using Content.Server.Chat.Systems; // SCM
+using Content.Shared._SCM.Announcements; // SCM
 using System.Linq;
 using System.Numerics;
 using Content.Server.Chat.Managers;
@@ -14,7 +14,7 @@ using Content.Shared.Access.Systems;
 using Content.Shared.Chat;
 using Content.Shared.GameTicking;
 using Content.Shared.Inventory;
-using Content.Shared.Inventory.Events; // LuaM
+using Content.Shared.Inventory.Events; // SCM
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Events;
@@ -49,7 +49,7 @@ public sealed partial class OverwatchSystem : EntitySystem
     /// <summary>
     /// ID слота экипировки для камеры наблюдения.
     /// </summary>
-    private const string CameraSlotId = "bodycam"; // LuaM
+    private const string CameraSlotId = "bodycam"; // SCM
 
     [Dependency] private InventorySystem _inventorySystem = default!;
     [Dependency] private MobStateSystem _mobStateSystem = default!;
@@ -93,8 +93,8 @@ public sealed partial class OverwatchSystem : EntitySystem
         SubscribeLocalEvent<OverwatchConsoleComponent, PowerChangedEvent>(OnPowerChanged);
         SubscribeLocalEvent<RatOverwatchWatchingComponent, MoveInputEvent>(OnWatchingMoveInput);
         SubscribeLocalEvent<RatOverwatchWatchingComponent, ComponentShutdown>(OnWatchingShutdown);
-        SubscribeLocalEvent<SurveillanceCameraComponent, GotEquippedEvent>(OnCameraEquipped); // LuaM
-        SubscribeLocalEvent<SurveillanceCameraComponent, GotUnequippedEvent>(OnCameraUnequipped); // LuaM
+        SubscribeLocalEvent<SurveillanceCameraComponent, GotEquippedEvent>(OnCameraEquipped); // SCM
+        SubscribeLocalEvent<SurveillanceCameraComponent, GotUnequippedEvent>(OnCameraUnequipped); // SCM
         SubscribeLocalEvent<RatOverwatchCameraComponent, ComponentShutdown>(OnCameraShutdown);
         SubscribeLocalEvent<RatOverwatchCameraComponent, EntityTerminatingEvent>(OnWatchedEntityTerminating);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawn); // Обновление UI при спавне игрока для отображения новых членов фракции
@@ -448,13 +448,13 @@ public sealed partial class OverwatchSystem : EntitySystem
             filter.AddPlayer(recipient);
         }
 
-        // LuaM-start: do not capture for an empty audience; reuse one event for the filter.
+        // SCM-start: do not capture for an empty audience; reuse one event for the filter.
         // The engine still serializes per connection. Preserve the old per-player path's
         // replay behaviour (the chat message is recorded separately).
         var portrait = EntityManager.System<AnnouncementPortraitCaptureSystem>().Capture(args.Actor);
         RaiseNetworkEvent(new OverwatchAnnouncementEvent(args.Message, targetName, overwatchTitle, color, faction.Id, portrait), filter, recordReplay: false);
-        // LuaM-end
-        EntityManager.System<ChatSystem>().PlayAnnouncementSound(filter); // LuaM
+        // SCM-end
+        EntityManager.System<ChatSystem>().PlayAnnouncementSound(filter); // SCM
         _chatManager.ChatMessageToManyFiltered(
             filter,
             ChatChannel.Local,
@@ -487,10 +487,10 @@ public sealed partial class OverwatchSystem : EntitySystem
             return;
 
         var target = GetEntity(args.Target);
-        if (!GetFactionMembers(ent.Comp.Faction).Contains(target)) // LuaM: only targets visible to this console
+        if (!GetFactionMembers(ent.Comp.Faction).Contains(target)) // SCM: only targets visible to this console
             return;
 
-        if (!_inventorySystem.TryGetSlotEntity(target, CameraSlotId, out var cameraItem)) // LuaM
+        if (!_inventorySystem.TryGetSlotEntity(target, CameraSlotId, out var cameraItem)) // SCM
             return;
 
         if (!TryComp<SurveillanceCameraComponent>(cameraItem.Value, out var cameraComp))
@@ -499,14 +499,14 @@ public sealed partial class OverwatchSystem : EntitySystem
         if (!TryComp<ActorComponent>(actor, out var actorComp) || actorComp.PlayerSession == null)
             return;
 
-        // LuaM-start: activation can be vetoed. Keep the current feed if the switch fails.
+        // SCM-start: activation can be vetoed. Keep the current feed if the switch fails.
         if (!cameraComp.Active)
         {
             _cameraSystem.SetActive(cameraItem.Value, true, cameraComp);
             if (!cameraComp.Active)
                 return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (_watchingPairs.TryGetValue(actor, out var currentTarget))
         {
@@ -519,7 +519,7 @@ public sealed partial class OverwatchSystem : EntitySystem
             }
         }
 
-        _cameraSystem.AddActiveViewer(cameraItem.Value, actor, component: cameraComp); // LuaM
+        _cameraSystem.AddActiveViewer(cameraItem.Value, actor, component: cameraComp); // SCM
 
         var cameraCompTarget = EnsureComp<RatOverwatchCameraComponent>(target);
         cameraCompTarget.Watching.Add(actor);
@@ -528,7 +528,7 @@ public sealed partial class OverwatchSystem : EntitySystem
         var watchingCompActor = EnsureComp<RatOverwatchWatchingComponent>(actor);
         watchingCompActor.Watching = target;
         watchingCompActor.Console = ent.Owner;
-        Dirty(actor, watchingCompActor); // LuaM
+        Dirty(actor, watchingCompActor); // SCM
 
         _watchingPairs[actor] = target;
 
@@ -536,7 +536,7 @@ public sealed partial class OverwatchSystem : EntitySystem
         _viewSubscriberSystem.AddViewSubscriber(target, actorComp.PlayerSession);
     }
 
-    // LuaM-start
+    // SCM-start
     private void OnCameraEquipped(Entity<SurveillanceCameraComponent> ent, ref GotEquippedEvent args)
     {
         if (args.Slot == CameraSlotId)
@@ -558,7 +558,7 @@ public sealed partial class OverwatchSystem : EntitySystem
                 StopWatching(watcher, watching, ent.Owner);
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnStopWatching(Entity<OverwatchConsoleComponent> ent, ref OverwatchStopWatchingMessage args)
     {
@@ -574,19 +574,19 @@ public sealed partial class OverwatchSystem : EntitySystem
     /// <summary>
     /// Останавливает наблюдение игрока за целью.
     /// </summary>
-    private void StopWatching(EntityUid watcher, RatOverwatchWatchingComponent watchingComp, EntityUid? removedCamera = null) // LuaM
+    private void StopWatching(EntityUid watcher, RatOverwatchWatchingComponent watchingComp, EntityUid? removedCamera = null) // SCM
     {
         if (!watchingComp.Watching.HasValue)
             return;
 
         var target = watchingComp.Watching.Value;
 
-        // LuaM-start: the container is already empty when the camera is unequipped.
+        // SCM-start: the container is already empty when the camera is unequipped.
         if (removedCamera == null)
             _inventorySystem.TryGetSlotEntity(target, CameraSlotId, out removedCamera);
         if (removedCamera is { } camera && TryComp<SurveillanceCameraComponent>(camera, out var cameraComp))
             _cameraSystem.RemoveActiveViewer(camera, watcher, component: cameraComp);
-        // LuaM-end
+        // SCM-end
 
         if (TryComp<RatOverwatchCameraComponent>(target, out var cameraCompTarget))
         {
@@ -603,7 +603,7 @@ public sealed partial class OverwatchSystem : EntitySystem
         _watchingPairs.Remove(watcher);
         watchingComp.Watching = null;
         watchingComp.Console = null;
-        Dirty(watcher, watchingComp); // LuaM
+        Dirty(watcher, watchingComp); // SCM
     }
 
     /// <summary>
@@ -619,13 +619,13 @@ public sealed partial class OverwatchSystem : EntitySystem
         if (_inventorySystem.TryGetSlotEntity(target, CameraSlotId, out var cameraItem) &&
             TryComp<SurveillanceCameraComponent>(cameraItem.Value, out var cameraComp))
         {
-            _cameraSystem.RemoveActiveViewer(cameraItem.Value, ent.Owner, component: cameraComp); // LuaM
+            _cameraSystem.RemoveActiveViewer(cameraItem.Value, ent.Owner, component: cameraComp); // SCM
         }
 
         if (TryComp<RatOverwatchCameraComponent>(target, out var cameraCompTarget))
         {
             cameraCompTarget.Watching.Remove(ent.Owner);
-            Dirty(target, cameraCompTarget); // LuaM
+            Dirty(target, cameraCompTarget); // SCM
         }
 
         if (TryComp<ActorComponent>(ent.Owner, out var actorComp))
@@ -646,7 +646,7 @@ public sealed partial class OverwatchSystem : EntitySystem
         foreach (var watcher in ent.Comp.Watching.ToList())
         {
             if (TryComp<RatOverwatchWatchingComponent>(watcher, out var watchingComp) &&
-                watchingComp.Watching == ent.Owner) // LuaM
+                watchingComp.Watching == ent.Owner) // SCM
             {
                 StopWatching(watcher, watchingComp);
             }
@@ -675,14 +675,14 @@ public sealed partial class OverwatchSystem : EntitySystem
         if (args.Powered)
             return;
 
-        // LuaM-start: other consoles may still be powered.
+        // SCM-start: other consoles may still be powered.
         foreach (var watcher in _watchingPairs.Keys.ToArray())
         {
             if (TryComp<RatOverwatchWatchingComponent>(watcher, out var watchingComp) &&
                 watchingComp.Console == ent.Owner)
                 StopWatching(watcher, watchingComp);
         }
-        // LuaM-end
+        // SCM-end
         _uiSystem.CloseUi(ent.Owner, OverwatchUiKey.Key);
     }
 
@@ -715,7 +715,7 @@ public sealed partial class OverwatchSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        _cacheInvalidationTimer += frameTime; // LuaM
+        _cacheInvalidationTimer += frameTime; // SCM
         _updateTimer += frameTime;
         if (_updateTimer < UpdateInterval)
             return;
@@ -729,7 +729,7 @@ public sealed partial class OverwatchSystem : EntitySystem
             _memberDataCache.Clear();
         }
 
-        // LuaM-start: faction changes and jamming can revoke an existing camera feed.
+        // SCM-start: faction changes and jamming can revoke an existing camera feed.
         foreach (var (watcher, target) in _watchingPairs.ToArray())
         {
             if (!TryComp<RatOverwatchWatchingComponent>(watcher, out var watching))
@@ -743,7 +743,7 @@ public sealed partial class OverwatchSystem : EntitySystem
                 !HasWearableCamera(target, watcher))
                 StopWatching(watcher, watching);
         }
-        // LuaM-end
+        // SCM-end
 
         var query = EntityQueryEnumerator<OverwatchConsoleComponent>();
         while (query.MoveNext(out var uid, out var comp))
@@ -766,7 +766,7 @@ public sealed partial class OverwatchSystem : EntitySystem
         return factionComp.CompanyName;
     }
 
-    // LuaM-start: administrative faction announcements use the same membership/jamming rules
+    // SCM-start: administrative faction announcements use the same membership/jamming rules
     // as an actual Overwatch console, and share this filter with chat, sound and TTS.
     public Filter GetAnnouncementRecipients(ProtoId<CompanyPrototype> faction)
     {
@@ -778,7 +778,7 @@ public sealed partial class OverwatchSystem : EntitySystem
         }
         return filter;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Получает кэшированный список членов фракции.
@@ -832,7 +832,7 @@ public sealed partial class OverwatchSystem : EntitySystem
     /// <summary>
     /// Проверяет наличие носимой камеры на участнике.
     /// </summary>
-    // LuaM-start
+    // SCM-start
     private bool HasWearableCamera(EntityUid member, EntityUid? watcher = null)
     {
         if (!_inventorySystem.TryGetSlotEntity(member, CameraSlotId, out var cameraItem) ||
@@ -842,7 +842,7 @@ public sealed partial class OverwatchSystem : EntitySystem
         // The roster shows equipped cameras. A live feed also requires a current subscription.
         return watcher == null || _cameraSystem.IsActiveViewer(camera, watcher.Value);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Получает должность сущности.
@@ -887,9 +887,9 @@ public sealed partial class OverwatchSystem : EntitySystem
     {
         var key = faction switch
         {
-            "TSF" or "TSFCivilian" => "overwatch-title-tsf", // LuaM
+            "TSF" or "TSFCivilian" => "overwatch-title-tsf", // SCM
             "TSFHighComm" => "overwatch-title-tsfhighcomm",
-            "PDV" or "PDVCivilian" or "PDVHighComm" => "overwatch-title-pdv", // LuaM
+            "PDV" or "PDVCivilian" or "PDVHighComm" => "overwatch-title-pdv", // SCM
             "USSP" => "overwatch-title-ussp",
             "MD" => "overwatch-title-md",
             "Colonial" => "overwatch-title-colonial",

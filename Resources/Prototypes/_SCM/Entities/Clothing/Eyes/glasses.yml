@@ -1,0 +1,44 @@
+- type: entity
+  parent: [ClothingEyesBase, ShowSecurityIcons, ShowMedicalIcons]
+  id: ClothingEyesGlassesContractor
+  name: contractor glasses
+  description: Advanced tactical goggles with multiple visor modes. The lens layer seems so thick that even the stars look blurry through it.
+  components:
+  - type: Sprite
+    sprite:  _SCM/Clothing/Eyes/Glasses/contractor_glasses.rsi
+  - type: Clothing
+    sprite: _SCM/Clothing/Eyes/Glasses/contractor_glasses.rsi
+  - type: PhysicalComposition
+    materialComposition:
+      Steel: 35
+  - type: EyeProtection
+    protectionTime: 5
+  - type: Construction
+    graph: GlassesSecHUD
+    node: glassesSec
+  - type: Tag
+    tags:
+    - HamsterWearable
+    - WhitelistChameleon
+    - PetWearable
+  - type: ShowHealthBars
+    damageContainers:
+    - Biological
+    - Silicon
+  - type: IdentityBlocker
+    coverage: EYES
+  - type: ThermalVision
+    flashDurationMultiplier: 2
+    pulseTime: 2
+    isEquipment: true
+    toggleAction: PulseThermalVision
+  - type: NightVision
+    relayOverlay: true
+    goggleEffect: true
+    viewCircleRadius: 1000
+    viewCircleCount: 3
+    viewCircleSpacing: 280
+    action: ActionToggleNightVision
+    phosphorColor: "#c6612f"
+    lightingColor: "#ff5500"
+    amplification: 2.0

@@ -415,15 +415,15 @@
   - AiHolder
   suffix: Empty
   components:
-# LuaM-start:
+# SCM-start:
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: StructuralMetallic
-# LuaM-end.
+# SCM-end.
   - type: Anchorable
     flags:
     - Anchorable
-    - Unanchorable # LuaM
+    - Unanchorable # SCM
   - type: Rotatable
   #- type: WarpPoint # Mono - comment out
   #  blacklist:
@@ -824,7 +824,7 @@
         name: power-cell-slot-component-slot-name-default
         startingItem: PowerCellHigh
   - type: RandomMetadata
-    nameSegments: [NFNamesBorg] # Frontier: names_borg<NFNamesBorgUnlocalized # LuaM: NFNamesBorgUnlocalized > NFNamesBorg
+    nameSegments: [NFNamesBorg] # Frontier: names_borg<NFNamesBorgUnlocalized # SCM: NFNamesBorgUnlocalized > NFNamesBorg
 
 - type: entity
   id: PlayerBorgDerelictGhostRole

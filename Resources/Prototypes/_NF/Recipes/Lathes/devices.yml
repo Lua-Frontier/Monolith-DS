@@ -47,8 +47,8 @@
   completetime: 3
   materials:
     Steel: 400
-    Plastic: 250 # LuaM
-    Glass: 150 # LuaM: 100 > 150
+    Plastic: 250 # SCM
+    Glass: 150 # SCM: 100 > 150
 
 - type: latheRecipe
   id: BluespaceAirTank
@@ -58,7 +58,7 @@
     Steel: 2000
     Silver: 750
     Plasma: 1000
-    Bluespace: 400 # LuaM: 200 > 400
+    Bluespace: 400 # SCM: 200 > 400
 
 - type: latheRecipe
   id: SmallBluespaceAirTank
@@ -68,4 +68,4 @@
     Steel: 1000
     Silver: 750
     Plasma: 500
-    Bluespace: 200 # LuaM: 100 > 200
+    Bluespace: 200 # SCM: 100 > 200

@@ -1,4 +1,4 @@
-using Content.Shared.Atmos.Components; // LuaM
+using Content.Shared.Atmos.Components; // SCM
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -20,13 +20,13 @@ public sealed class RCDConstructionGhostRotationEvent : EntityEventArgs
 {
     public readonly NetEntity NetEntity;
     public readonly Direction Direction;
-    public readonly AtmosPipeLayer PipeLayer; // LuaM
+    public readonly AtmosPipeLayer PipeLayer; // SCM
 
-    public RCDConstructionGhostRotationEvent(NetEntity netEntity, Direction direction, AtmosPipeLayer pipeLayer = AtmosPipeLayer.Primary) // LuaM
+    public RCDConstructionGhostRotationEvent(NetEntity netEntity, Direction direction, AtmosPipeLayer pipeLayer = AtmosPipeLayer.Primary) // SCM
     {
         NetEntity = netEntity;
         Direction = direction;
-        PipeLayer = pipeLayer; // LuaM
+        PipeLayer = pipeLayer; // SCM
     }
 }
 

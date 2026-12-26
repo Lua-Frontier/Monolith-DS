@@ -6,13 +6,13 @@
   name: futuristic hardsuit
   description: A hardsuit covered in an unknown material that protects against most material and temporal damage
   components:
-  # LuaM-start
+  # SCM-start
   - type: Tag
     tags:
     - Hardsuit
     - WhitelistChameleon
     - SafetyDepositBlacklist
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/OuterClothing/Hardsuits/chronolegioneer.rsi
   - type: Clothing
@@ -36,8 +36,8 @@
         Radiation: 0.05
         Caustic: 0.05
   - type: ClothingSpeedModifier
-    walkModifier: 0.6 # LuaM: 0.70 > 0.6, all suits are 0.1 slower
-    sprintModifier: 0.6 # LuaM: 0.70 > 0.6, all suits are 0.1 slower
+    walkModifier: 0.6 # SCM: 0.70 > 0.6, all suits are 0.1 slower
+    sprintModifier: 0.6 # SCM: 0.70 > 0.6, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: StasisProtection
   - type: StasisBlinkProvider
@@ -87,8 +87,8 @@
         Radiation: 0.2
         Caustic: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
+    walkModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
+    sprintModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing

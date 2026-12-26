@@ -211,11 +211,11 @@ namespace Content.Client.Construction
 
             // -- SetLocalRotation на клиенте идёт через интерполяцию, и у клиентского призрака она обрывалась на полпути:
             // -- призрак (а по его углу и постройка на сервере) застывал под углом до 58 градусов. Угол задаём сразу при создании
-            ghost = SpawnAttachedTo("constructionghost", loc, rotation: dir.ToAngle()); // LuaM: Spawn > SpawnAttachedTo with rotation
+            ghost = SpawnAttachedTo("constructionghost", loc, rotation: dir.ToAngle()); // SCM: Spawn > SpawnAttachedTo with rotation
             var comp = Comp<ConstructionGhostComponent>(ghost.Value);
             comp.Prototype = prototype;
             comp.GhostId = ghost.GetHashCode();
-            // _transformSystem.SetLocalRotation(ghost.Value, dir.ToAngle()); // LuaM
+            // _transformSystem.SetLocalRotation(ghost.Value, dir.ToAngle()); // SCM
             _ghosts.Add(comp.GhostId, ghost.Value);
             var sprite = Comp<SpriteComponent>(ghost.Value);
             _sprite.SetColor((ghost.Value, sprite), new Color(48, 255, 48, 128));
@@ -228,7 +228,7 @@ namespace Content.Client.Construction
                 _sprite.LayerSetVisible((ghost.Value, sprite), i, true);
             }
 
-            _sprite.SetOffset((ghost.Value, sprite), prototype.GhostOffset); // LuaM
+            _sprite.SetOffset((ghost.Value, sprite), prototype.GhostOffset); // SCM
 
             if (prototype.CanBuildInImpassable)
                 EnsureComp<WallMountComponent>(ghost.Value).Arc = new(Math.Tau);

@@ -5,7 +5,7 @@
     HorizontalExpand="True"
     VerticalExpand="True"
     SeparationOverride="6">
-    <!-- LuaM-start: Dead Space 14 AHelp visual -->
+    <!-- SCM-start: Dead Space 14 AHelp visual -->
     <OutputPanel Name="TextOutput"
                  VerticalExpand="True"
                  StyleClasses="DS14MenuTextArea" />
@@ -16,5 +16,5 @@
     <RichTextLabel Name="RelayedToDiscordLabel"
                    Access="Public"
                    Visible="False" />
-    <!-- LuaM-end -->
+    <!-- SCM-end -->
 </BoxContainer>

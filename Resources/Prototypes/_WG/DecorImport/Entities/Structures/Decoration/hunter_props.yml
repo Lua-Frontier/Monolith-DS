@@ -139,7 +139,7 @@
   components:
   - type: Sprite
     sprite: _WG/DecorImport/Structures/Decoration/32x32_hunter_props_cm.rsi
-    # LuaM-start: our ClosetBase layers name generic/generic_door/welded states this RSI doesn't have
+    # SCM-start: our ClosetBase layers name generic/generic_door/welded states this RSI doesn't have
     layers:
     - state: closed
       map: ["enum.StorageVisualLayers.Base"]
@@ -158,4 +158,4 @@
     stateBaseClosed: closed
     stateDoorOpen: open
     stateDoorClosed: closed
-    # LuaM-end
+    # SCM-end

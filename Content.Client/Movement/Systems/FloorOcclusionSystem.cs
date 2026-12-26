@@ -12,7 +12,7 @@ public sealed partial class FloorOcclusionSystem : SharedFloorOcclusionSystem
     private static readonly ProtoId<ShaderPrototype> HorizontalCutShader = "HorizontalCut";
 
     [Dependency] private IPrototypeManager _proto = default!;
-    [Dependency] private SpriteSystem _sprite = default!; // LuaM
+    [Dependency] private SpriteSystem _sprite = default!; // SCM
 
     private EntityQuery<SpriteComponent> _spriteQuery;
 
@@ -59,7 +59,7 @@ public sealed partial class FloorOcclusionSystem : SharedFloorOcclusionSystem
 
         var shader = _proto.Index<ShaderPrototype>(HorizontalCutShader).Instance();
 
-        // LuaM start: per-id post shaders since RT 286
+        // SCM start: per-id post shaders since RT 286
         if (enabled)
         {
             _sprite.SetPostShader(sprite, new SpriteComponent.PostShaderArgs(ContentPostShaderIds.FloorOcclusion, shader)
@@ -71,6 +71,6 @@ public sealed partial class FloorOcclusionSystem : SharedFloorOcclusionSystem
         {
             _sprite.RemovePostShader(sprite, ContentPostShaderIds.FloorOcclusion);
         }
-        // LuaM end
+        // SCM end
     }
 }

@@ -1,5 +1,5 @@
-using Content.Shared._LuaM.Shuttles; // LuaM
-using Robust.Client.Player; // LuaM
+using Content.Shared._SCM.Shuttles; // SCM
+using Robust.Client.Player; // SCM
 using System.Numerics;
 using Content.Client.Computer;
 using Content.Client.UserInterface.Controls;
@@ -31,7 +31,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
     public event Action<List<NetEntity>>? UndockAllRequest;
     public event Action<List<NetEntity>, bool>? ToggleFTLLockRequest;
 
-    // LuaM-start
+    // SCM-start
     [Dependency] private IPlayerManager _cameraPlayers = default!;
     private readonly Dictionary<ShuttleCameraView, Button> _cameraButtons = new();
     public event Action<ShuttleCameraView>? CameraRequested;
@@ -65,7 +65,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
                 ToggleMode = true,
                 Group = group,
             };
-            button.AddStyleClass("LuaMConsoleStickTab");
+            button.AddStyleClass("SCMConsoleStickTab");
             button.OnPressed += _ => CameraRequested?.Invoke(view);
             CameraBar.AddChild(button);
             _cameraButtons.Add(view, button);
@@ -84,17 +84,17 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         if (!_cameraButtons[view].Pressed)
             _cameraButtons[view].Pressed = true;
     }
-    // LuaM-end
+    // SCM-end
 
     public ShuttleConsoleWindow()
     {
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
-        UseDeadSpaceMenuStyle(); // LuaM
-        Content.Client.Stylesheets.ConsoleStyles.Caps(this); // LuaM
-        InitializeCameras(); // LuaM
-        CameraBar.Visible = false; // LuaM
-        InitializeSector(); // LuaM
+        UseDeadSpaceMenuStyle(); // SCM
+        Content.Client.Stylesheets.ConsoleStyles.Caps(this); // SCM
+        InitializeCameras(); // SCM
+        CameraBar.Visible = false; // SCM
+        InitializeSector(); // SCM
         InitializeGunnery(); // Lua
 
         // Mode switching
@@ -156,9 +156,9 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         };
 
         NfInitialize(); // Frontier Initialization for the ShuttleConsoleWindow
-        InitializeMapTarget(); // LuaM
-        InitializeHoloComms(); // LuaM
-        InitializeRadarMenu(); // LuaM
+        InitializeMapTarget(); // SCM
+        InitializeHoloComms(); // SCM
+        InitializeRadarMenu(); // SCM
     }
 
     private void ClearModes(ShuttleConsoleMode mode)
@@ -213,7 +213,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
                 throw new NotImplementedException();
         }
 
-        UpdateHints(mode); // LuaM
+        UpdateHints(mode); // SCM
     }
 
     public void SwitchMode(ShuttleConsoleMode mode)
@@ -236,11 +236,11 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
     public void UpdateState(EntityUid owner, ShuttleBoundUserInterfaceState cState)
     {
         var coordinates = _entManager.GetCoordinates(cState.NavState.Coordinates);
-        // LuaM-start
+        // SCM-start
         if (!cState.CamerasAvailable && !Contents.Visible)
             SetCompact(false);
         CameraBar.Visible = cState.CamerasAvailable;
-        // LuaM-end
+        // SCM-end
         NavContainer.SetShuttle(coordinates?.EntityId);
         NavContainer.SetConsole(owner);
         MapContainer.SetShuttle(coordinates?.EntityId);
@@ -250,7 +250,7 @@ public sealed partial class ShuttleConsoleWindow : FancyWindow,
         MapContainer.UpdateState(cState.MapState);
         DockContainer.UpdateState(coordinates?.EntityId, cState.DockState);
         NavContainer.UpdateWeapons(cState.FireControlConnected, cState.FireControllables); // Lua
-        MapContainer.UpdateMapTarget(cState.NavState); // LuaM
-        MapContainer.SetFollowing(_entManager.GetEntity(cState.NavState.Following)); // LuaM
+        MapContainer.UpdateMapTarget(cState.NavState); // SCM
+        MapContainer.SetFollowing(_entManager.GetEntity(cState.NavState.Following)); // SCM
     }
 }

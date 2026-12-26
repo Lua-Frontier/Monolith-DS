@@ -10,7 +10,7 @@
     sprite: _White/Clothing/Eyes/Goggles/nightvision.rsi
   - type: Clothing
     sprite: _White/Clothing/Eyes/Goggles/nightvision.rsi
-# LuaM start
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -21,7 +21,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 4.0
-# LuaM end
+# SCM end
   - type: IdentityBlocker
     coverage: EYES
 

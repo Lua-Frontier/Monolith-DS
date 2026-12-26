@@ -1,7 +1,7 @@
 using System.Numerics;
-using Content.Client._LuaM.Body; // LuaM
-using Content.Shared.CCVar; // LuaM
-using Robust.Shared.Configuration; // LuaM
+using Content.Client._SCM.Body; // SCM
+using Content.Shared.CCVar; // SCM
+using Robust.Shared.Configuration; // SCM
 using Content.Shared.Mobs;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -15,11 +15,11 @@ public sealed partial class DamageOverlay : Overlay
 {
     private static readonly ProtoId<ShaderPrototype> GradientCircleMaskShader = "GradientCircleMask";
 
-    // LuaM-start
-    private static readonly ProtoId<ShaderPrototype> InjuryShader = "LuaMInjuryVignette";
+    // SCM-start
+    private static readonly ProtoId<ShaderPrototype> InjuryShader = "SCMInjuryVignette";
     [Dependency] private IConfigurationManager _config = default!;
     private float _focusLoss;
-    // LuaM-end
+    // SCM-end
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IEntityManager _entityManager = default!;
@@ -62,10 +62,10 @@ public sealed partial class DamageOverlay : Overlay
         IoCManager.InjectDependencies(this);
         _oxygenShader = _prototypeManager.Index<ShaderPrototype>(GradientCircleMaskShader).InstanceUnique();
         _critShader = _prototypeManager.Index<ShaderPrototype>(GradientCircleMaskShader).InstanceUnique();
-        _bruteShader = _prototypeManager.Index(InjuryShader).InstanceUnique(); // LuaM
+        _bruteShader = _prototypeManager.Index(InjuryShader).InstanceUnique(); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     // The controller reuses this overlay across bodies, including its interpolation history.
     internal void Reset()
     {
@@ -96,7 +96,7 @@ public sealed partial class DamageOverlay : Overlay
         RequestScreenTexture = injury > _focusLoss;
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     protected override void Draw(in OverlayDrawArgs args)
     {
@@ -171,7 +171,7 @@ public sealed partial class DamageOverlay : Overlay
          * innerCircleMaxRadius is what we start at for 0 level for the inner circle
          */
 
-        // LuaM-start: sustained injury only. ScreenFilmOverlay handles the hit response.
+        // SCM-start: sustained injury only. ScreenFilmOverlay handles the hit response.
         var level = _oldBruteLevel;
         if (level > 0f && _oldCritLevel <= 0f)
         {
@@ -189,7 +189,7 @@ public sealed partial class DamageOverlay : Overlay
         {
             _oldBruteLevel = BruteLevel;
         }
-        // LuaM-end
+        // SCM-end
 
         level = State != MobState.Critical ? _oldOxygenLevel : 1f;
 

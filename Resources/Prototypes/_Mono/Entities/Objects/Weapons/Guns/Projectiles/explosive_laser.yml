@@ -21,7 +21,7 @@
   name: explosive laser gun
   parent: [WeaponLaserCarbinePractice, BaseGunWieldable]
   id: explosivelasergun
-  description: Once favoured by NanoTrasen Security for being cheap and easy to use. # LuaM
+  description: Once favoured by NanoTrasen Security for being cheap and easy to use. # SCM
   components:
   - type: StaticPrice
     price: 420

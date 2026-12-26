@@ -19,4 +19,4 @@
     fireRate: 2
     damageModifier: 1.5
   - type: GunSpreadModifier
-    spread: 0.9 #LuaM: 1.2 > 0.9
+    spread: 0.9 #SCM: 1.2 > 0.9

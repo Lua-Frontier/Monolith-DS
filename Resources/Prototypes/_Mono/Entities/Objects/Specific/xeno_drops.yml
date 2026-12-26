@@ -34,7 +34,7 @@
         variation: 0.125
   - type: StaticPrice
     price: 500
-  - type: Tag # LuaM: ingredient of the chitinous hardsuit
+  - type: Tag # SCM: ingredient of the chitinous hardsuit
     tags:
     - ResinJelly
 
@@ -46,7 +46,7 @@
   components:
   - type: StaticPrice
     price: 2500
-  - type: Tag # LuaM: ingredient of the chitinous hardsuit
+  - type: Tag # SCM: ingredient of the chitinous hardsuit
     tags:
     - ChitinChunk
   - type: Sprite

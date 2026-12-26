@@ -1,6 +1,6 @@
-# Original code REMOVED by LuaM. If you need to find the original code, look for a file with this (or similar) name in the original repository - https://github.com/Monolith-Station/Monolith
+# Original code REMOVED by SCM. If you need to find the original code, look for a file with this (or similar) name in the original repository - https://github.com/Monolith-Station/Monolith
 - type: localizedDataset
   id: NamesXenoborg
   values:
     prefix: names-xenoborg-dataset-
-    count: 85 # LuaM - 60 -> 85
+    count: 85 # SCM - 60 -> 85

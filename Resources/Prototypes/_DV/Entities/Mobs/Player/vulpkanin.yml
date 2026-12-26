@@ -3,7 +3,7 @@
   name: Urist McVulp
   parent: BaseMobVulpkanin
   id: MobVulpkanin
-  suffix: Vulpkanin # LuaM
+  suffix: Vulpkanin # SCM
   components:
     - type: CombatMode
     - type: InteractionPopup

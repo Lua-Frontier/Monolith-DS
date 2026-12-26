@@ -8,9 +8,9 @@
   recipeUnlocks:
   - ShipVoucherUsspT0Recipe
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
-  - UsspMediumGuns # LuaM
-  position: 8, 8 # LuaM 3, -6 > 8, 8
+  # - UniversalMaterialResearchT1 # Commented by SCM
+  - UsspMediumGuns # SCM
+  position: 8, 8 # SCM 3, -6 > 8, 8
 
 - type: technology
   id: UsspMediumShips
@@ -22,12 +22,12 @@
   recipeUnlocks:
   - ShipVoucherUsspDragooner
   - ShipVoucherUsspTayfun
-  # LuaM-start:
+  # SCM-start:
   - ShipVoucherUsspArchonM2
-  # LuaM-end.
+  # SCM-end.
   technologyPrerequisites:
   - UsspBasicShips
-  position: 9, 8 # LuaM 3, -16 > 9, 8
+  position: 9, 8 # SCM 3, -16 > 9, 8
 
 - type: technology
   id: UsspAdvancedShips
@@ -38,10 +38,10 @@
   cost: 95000
   recipeUnlocks:
   - ShipVoucherUsspBuran
-  # LuaM-start:
+  # SCM-start:
   - ShipVoucherUsspDefiant
-  # LuaM-end.
+  # SCM-end.
   technologyPrerequisites:
   - UsspMediumShips
-  # - UniversalMaterialResearchT3 # Commented by LuaM
-  position: 10, 8 # LuaM 3, -26 > 10, 8
+  # - UniversalMaterialResearchT3 # Commented by SCM
+  position: 10, 8 # SCM 3, -26 > 10, 8

@@ -1,8 +1,8 @@
-// LuaM: surgery window rework - doll part picker + operation list with required tools, in the look of the shuttle console
+// SCM: surgery window rework - doll part picker + operation list with required tools, in the look of the shuttle console
 using System.Linq;
 using System.Numerics;
-using Content.Client._LuaM.Surgery;
-using Content.Client._LuaM.UserInterface.Hud;
+using Content.Client._SCM.Surgery;
+using Content.Client._SCM.UserInterface.Hud;
 using Content.Client.Stylesheets;
 using Content.Shared._Shitmed.Medical.Surgery;
 using Content.Shared._Shitmed.Medical.Surgery.Steps;
@@ -87,7 +87,7 @@ public sealed partial class SurgeryBui : BoundUserInterface
             var patient = _entities.GetComponent<MetaDataComponent>(Owner).EntityName;
             _window = new SurgeryOperationWindow();
             _window.OnClose += Close;
-            _window.Title = Loc.GetString("luam-surgery-ui-window-title-patient", ("patient", patient)).ToUpperInvariant();
+            _window.Title = Loc.GetString("scm-surgery-ui-window-title-patient", ("patient", patient)).ToUpperInvariant();
             _window.PatientName.Text = patient;
             _window.PatientInfo.Text = PatientInfo().ToUpperInvariant();
             _window.Doll.PartClicked += SelectPart;
@@ -144,9 +144,9 @@ public sealed partial class SurgeryBui : BoundUserInterface
     {
         if (_entities.TryGetComponent(Owner, out HumanoidAppearanceComponent? humanoid)
             && _prototypes.TryIndex(humanoid.Species, out var species))
-            return Loc.GetString("luam-surgery-ui-patient-species", ("species", Loc.GetString(species.Name)));
+            return Loc.GetString("scm-surgery-ui-patient-species", ("species", Loc.GetString(species.Name)));
 
-        return Loc.GetString("luam-surgery-ui-patient");
+        return Loc.GetString("scm-surgery-ui-patient");
     }
 
     private int PartScore(EntityUid part)
@@ -192,7 +192,7 @@ public sealed partial class SurgeryBui : BoundUserInterface
             return;
 
         var shown = _window.Doll.Hovered ?? _part;
-        _window.PartLabel.Text = (shown != null ? PartName(shown.Value) : Loc.GetString("luam-surgery-ui-doll-hint")).ToUpperInvariant();
+        _window.PartLabel.Text = (shown != null ? PartName(shown.Value) : Loc.GetString("scm-surgery-ui-doll-hint")).ToUpperInvariant();
         _window.PartLabel.FontColorOverride = shown != null ? HudPalette.Fg : HudPalette.TextDim;
     }
 
@@ -248,10 +248,10 @@ public sealed partial class SurgeryBui : BoundUserInterface
             || !_entities.TryGetNetEntity(part, out var netPart)
             || !_choices.TryGetValue(netPart.Value, out var surgeryIds))
         {
-            _window.OperationsHeader.Text = Loc.GetString("luam-surgery-ui-no-part").ToUpperInvariant();
+            _window.OperationsHeader.Text = Loc.GetString("scm-surgery-ui-no-part").ToUpperInvariant();
             _window.OperationsHeader.FontColorOverride = HudPalette.TextDim;
             _window.AvailableLabel.Visible = false;
-            list.AddChild(Notice(Loc.GetString("luam-surgery-ui-pick-part")));
+            list.AddChild(Notice(Loc.GetString("scm-surgery-ui-pick-part")));
             return;
         }
 
@@ -275,11 +275,11 @@ public sealed partial class SurgeryBui : BoundUserInterface
         });
 
         _window.AvailableLabel.Visible = true;
-        _window.AvailableLabel.Text = Loc.GetString("luam-surgery-ui-available", ("count", surgeries.Count)).ToUpperInvariant();
+        _window.AvailableLabel.Text = Loc.GetString("scm-surgery-ui-available", ("count", surgeries.Count)).ToUpperInvariant();
 
         if (surgeries.Count == 0)
         {
-            list.AddChild(Notice(Loc.GetString("luam-surgery-ui-no-operations")));
+            list.AddChild(Notice(Loc.GetString("scm-surgery-ui-no-operations")));
             return;
         }
 
@@ -391,8 +391,8 @@ public sealed partial class SurgeryBui : BoundUserInterface
             line.AddChild(new Label
             {
                 Text = (requirementDone
-                    ? Loc.GetString("luam-surgery-ui-requirement-done", ("surgery", requirementName))
-                    : Loc.GetString("luam-surgery-ui-requirement", ("surgery", requirementName))).ToUpperInvariant(),
+                    ? Loc.GetString("scm-surgery-ui-requirement-done", ("surgery", requirementName))
+                    : Loc.GetString("scm-surgery-ui-requirement", ("surgery", requirementName))).ToUpperInvariant(),
                 FontOverride = MonoFont,
                 FontColorOverride = requirementDone ? HudPalette.Good : HudPalette.Caution,
                 ClipText = true,
@@ -503,7 +503,7 @@ public sealed partial class SurgeryBui : BoundUserInterface
         {
             var perform = new Button
             {
-                Text = Loc.GetString("luam-surgery-ui-perform").ToUpperInvariant(),
+                Text = Loc.GetString("scm-surgery-ui-perform").ToUpperInvariant(),
                 ToggleMode = true,
                 Pressed = true,
                 VerticalAlignment = Control.VAlignment.Center,
@@ -559,10 +559,10 @@ public sealed partial class SurgeryBui : BoundUserInterface
     private string ToolName(EntityUid step)
     {
         if (!_entities.TryGetComponent(step, out SurgeryStepComponent? comp) || comp.Tool == null || comp.Tool.Count == 0)
-            return Loc.GetString("luam-surgery-tool-none");
+            return Loc.GetString("scm-surgery-tool-none");
 
         var names = comp.Tool.Keys.Select(key =>
-            _loc.TryGetString($"luam-surgery-tool-{key.ToLowerInvariant()}", out var name) ? name : key);
+            _loc.TryGetString($"scm-surgery-tool-{key.ToLowerInvariant()}", out var name) ? name : key);
         return string.Join(" / ", names);
     }
 

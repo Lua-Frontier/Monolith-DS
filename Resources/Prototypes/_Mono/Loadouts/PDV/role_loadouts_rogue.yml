@@ -22,10 +22,10 @@
   - RogueMag
   - RoguePistolMag
   - FactionArmorPlates
-  - PdvWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - PdvWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
   canCustomizeName: true
 
 - type: roleLoadout
@@ -52,10 +52,10 @@
   - RogueCommandMag
   - RoguePistolMag
   - FactionArmorPlates
-  - PdvWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - PdvWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
   canCustomizeName: true
 
 - type: roleLoadout
@@ -66,11 +66,11 @@
   - PDVGloves
   - PDVOuterClothingVizier
   - PDVHud
-  - PDVBackpackCommander # LuaM: PDVBackpack > PDVBackpackCommander, only the former Paladin bag
+  - PDVBackpackCommander # SCM: PDVBackpack > PDVBackpackCommander, only the former Paladin bag
   - PDVShoesVizier
   - PDVFace
   - PDVCommanderNeck
-  - PDVNeck # LuaM: body camera
+  - PDVNeck # SCM: body camera
   - ContractorBoxSurvival
   - GrandVizierPDA
   - NFSpeciesSpecific
@@ -82,11 +82,11 @@
   - RogueSidearm
   - RogueCommandMag
   - FactionArmorPlates
-  - PDVCommanderImplants # LuaM: E-SAPI dermal armor autosurgeon
-  - PdvWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - PDVCommanderImplants # SCM: E-SAPI dermal armor autosurgeon
+  - PdvWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
   canCustomizeName: true
 
 - type: roleLoadout
@@ -111,10 +111,10 @@
   - RogueFirearm
   - RogueMag
   - FactionArmorPlates
-  - PdvWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - PdvWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
   canCustomizeName: true
 
 - type: roleLoadout
@@ -141,10 +141,10 @@
   - RogueCommandMag
   - RoguePistolMag
   - FactionArmorPlates
-  - PdvWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - PdvWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
   canCustomizeName: true
 
 - type: roleLoadout
@@ -155,22 +155,22 @@
   - ContractorWallet
   - PirateTrinkets
   - ContractorCartridge
-  - MartialArtsManual # LuaM
+  - MartialArtsManual # SCM
   - ContractorEncryptionKey
   - RogueSidearm
   - RoguePistolMag
   - FactionArmorPlates
-  - PdvWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - PdvWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
   canCustomizeName: true
 
 - type: roleLoadout
   id: JobPdvCivilian # Civvie
   groups:
   - MercenaryHead
-  - MercenaryNeck # LuaM: ContractorNeck > MercenaryNeck
+  - MercenaryNeck # SCM: ContractorNeck > MercenaryNeck
   - MercenaryJumpsuit
   - MercenaryGloves
   - MercenaryBackpack
@@ -197,12 +197,12 @@
   - RogueSidearm
   - RogueCommandMag
   - RoguePistolMag
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
   canCustomizeName: true
 
-# Commented by LuaM: infantry roles and Crocus mode are disabled
+# Commented by SCM: infantry roles and Crocus mode are disabled
 #- type: roleLoadout
 #  id: JobPdvInfantry
 #  groups:

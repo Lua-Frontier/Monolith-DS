@@ -23,8 +23,8 @@
         Radiation: 0.65
         Caustic: 0.65
   - type: ClothingSpeedModifier
-    walkModifier: 0.75 # LuaM: 0.85 > 0.75, all suits are 0.1 slower
-    sprintModifier: 0.725 # LuaM: 0.825 > 0.725, all suits are 0.1 slower
+    walkModifier: 0.75 # SCM: 0.85 > 0.75, all suits are 0.1 slower
+    sprintModifier: 0.725 # SCM: 0.825 > 0.725, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -55,18 +55,18 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.5 # LuaM 0.7 > 0.5
-        Slash: 0.5 # LuaM 0.75 > 0.5
-        Piercing: 0.5 # LuaM 0.6 > 0.5
+        Blunt: 0.5 # SCM 0.7 > 0.5
+        Slash: 0.5 # SCM 0.75 > 0.5
+        Piercing: 0.5 # SCM 0.6 > 0.5
         Heat: 0.5
         Radiation: 0.6
         Caustic: 0.7
   - type: PersonalShield
     shield:
-      maxCharge: 250 # LuaM 600 > 250
+      maxCharge: 250 # SCM 600 > 250
       regenRate: 6
       spinupTime: 1
-      breakCooldown: 25 # LuaM: 60 > 25
+      breakCooldown: 25 # SCM: 60 > 25
       powerDraw: 0.5
   - type: Battery
     maxCharge: 60
@@ -75,8 +75,8 @@
     autoRecharge: true
     autoRechargeRate: 0.1
   - type: ClothingSpeedModifier
-    walkModifier: 0.8 # LuaM 1 > 0.9 # LuaM: 0.9 > 0.8, all suits are 0.1 slower
-    sprintModifier: 0.8 # Temporary till shield toggling doesnt break movement speed modifiers # LuaM 0.85 > 0.9 # LuaM: 0.9 > 0.8, all suits are 0.1 slower
+    walkModifier: 0.8 # SCM 1 > 0.9 # SCM: 0.9 > 0.8, all suits are 0.1 slower
+    sprintModifier: 0.8 # Temporary till shield toggling doesnt break movement speed modifiers # SCM 0.85 > 0.9 # SCM: 0.9 > 0.8, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -90,7 +90,7 @@
     coefficient: 0.45
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-toggle-shielding # LuaM
+    - description: extend-desc-toggle-shielding # SCM
       color: "#4f94ad"
       requireDetailRange: true
 
@@ -119,8 +119,8 @@
         Radiation: 0.1
         Caustic: 0.7
   - type: ClothingSpeedModifier
-    walkModifier: 0.9 # LuaM: 1 > 0.9, all suits are 0.1 slower
-    sprintModifier: 0.7 # LuaM: 0.8 > 0.7, all suits are 0.1 slower
+    walkModifier: 0.9 # SCM: 1 > 0.9, all suits are 0.1 slower
+    sprintModifier: 0.7 # SCM: 0.8 > 0.7, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -159,8 +159,8 @@
         Radiation: 0.5
         Caustic: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
+    walkModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
+    sprintModifier: 0.85 # SCM: 0.95 > 0.85, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -198,8 +198,8 @@
         Radiation: 0
         Caustic: 0.2
   - type: ClothingSpeedModifier
-    walkModifier: 0.7 # LuaM: 0.80 > 0.7, all suits are 0.1 slower
-    sprintModifier: 0.7 # LuaM: 0.80 > 0.7, all suits are 0.1 slower
+    walkModifier: 0.7 # SCM: 0.80 > 0.7, all suits are 0.1 slower
+    sprintModifier: 0.7 # SCM: 0.80 > 0.7, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing

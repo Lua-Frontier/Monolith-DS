@@ -33,7 +33,7 @@ public sealed partial class AmbientSpaceFieldPlacerControllerComponent : Compone
     [DataField]
     public float DangerClearance = 500f;
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// If set, exactly this many nebulae get weather, picked after all of them are placed. <see cref="DangerChance"/> is then ignored.
     /// </summary>
@@ -45,7 +45,7 @@ public sealed partial class AmbientSpaceFieldPlacerControllerComponent : Compone
 
     [DataField]
     public float GridClearance = 300f;
-    // LuaM-end
+    // SCM-end
 
     [DataField]
     public EntProtoId FieldPrototype = "AmbientSpaceFieldNebula";

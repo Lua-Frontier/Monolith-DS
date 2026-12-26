@@ -11,7 +11,7 @@ namespace Content.IntegrationTests.Tests.Lobby
     [TestOf(typeof(ServerPreferencesManager))]
     public sealed class CharacterCreationTest
     {
-        // LuaM-start
+        // SCM-start
         [Test]
         public async Task LobbyRefreshWaitsForFinishLoad()
         {
@@ -36,7 +36,7 @@ namespace Content.IntegrationTests.Tests.Lobby
             });
             await pair.CleanReturnAsync();
         }
-        // LuaM-end
+        // SCM-end
 
         [Test]
         public async Task CreateDeleteCreateTest()

@@ -49,7 +49,7 @@
     radius: 4
     energy: 2.0
     color: "#FF4020"
-    lightMask: DoubleCone # LuaM
+    lightMask: DoubleCone # SCM
   - type: RotatingLight
     speed: 120
   - type: NavMapBeacon
@@ -95,8 +95,8 @@
     disarmOnMapChange: true # no FTL divebombing
     disarmOnUnanchor: true # can't just ram with it
     announceSender: scuttle-device-razor-announcement-sender
-    timer: 60 # LuaM: 20 > 60
-    minimumTime: 60 # LuaM: 20 > 60
+    timer: 60 # SCM: 20 > 60
+    minimumTime: 60 # SCM: 20 > 60
     armDoafterLength: 1
     disarmDoafterLength: 1
   # calibrated to be able to blast capitals but not POI wall

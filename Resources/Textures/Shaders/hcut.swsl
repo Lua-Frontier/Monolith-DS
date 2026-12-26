@@ -7,7 +7,7 @@ const bool below = true;
 void fragment()
 {
     highp vec4 tex = zTexture(UV);
-    highp float modifier = (UV2.y > c ^^ !below) ? 1.0 : alphaModifier; // LuaM
+    highp float modifier = (UV2.y > c ^^ !below) ? 1.0 : alphaModifier; // SCM
 
-    COLOR = vec4(tex.rgb * modifier, tex.a * modifier); // LuaM
+    COLOR = vec4(tex.rgb * modifier, tex.a * modifier); // SCM
 }

@@ -39,7 +39,7 @@ public sealed partial class WGPlanetRegistrySystem : EntitySystem
         InitializeLobby();
     }
 
-    // LuaM-start
+    // SCM-start
     public ProtoId<StarSystemPrototype> SectorLayout(ProtoId<StarSystemPrototype> system)
     {
         if (PlanetCVars.NetworksEnabled(_cfg) && _proto.TryIndex(system, out var proto))
@@ -47,12 +47,12 @@ public sealed partial class WGPlanetRegistrySystem : EntitySystem
 
         return system;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>Registers a freshly spawned sector body and builds its network if the surface asks for it.</summary>
     public void RegisterPlanet(Entity<StarSystemMapComponent> map, EntityUid planetEntity, Planet planet)
     {
-        if (!PlanetCVars.NetworksEnabled(_cfg)) // LuaM
+        if (!PlanetCVars.NetworksEnabled(_cfg)) // SCM
             return;
 
         if (map.Comp.System is not { } systemId || !_proto.TryIndex(systemId, out var systemProto))
@@ -91,7 +91,7 @@ public sealed partial class WGPlanetRegistrySystem : EntitySystem
             return;
         }
 
-        if (!_surfaces.TryGetValue(entry.Planet, out var surface) || !PlanetCVars.SurfaceEnabled(_cfg, surface)) // LuaM
+        if (!_surfaces.TryGetValue(entry.Planet, out var surface) || !PlanetCVars.SurfaceEnabled(_cfg, surface)) // SCM
             return;
 
         var body = ApplySurface(planetEntity, surface);

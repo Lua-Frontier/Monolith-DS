@@ -3,9 +3,9 @@ using Content.Client.Actions;
 using Content.Client.Actions.UI;
 using Content.Client.Cooldown;
 using Content.Client.Stylesheets;
-using Content.Shared._LuaM.Clothing.ModsuitModules; // LuaM
-using Content.Shared._LuaM.Vehicles.Components;
-using Content.Shared.Movement.Components; // LuaM
+using Content.Shared._SCM.Clothing.ModsuitModules; // SCM
+using Content.Shared._SCM.Vehicles.Components;
+using Content.Shared.Movement.Components; // SCM
 using Content.Shared.Actions;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -51,7 +51,7 @@ public sealed class ActionButton : Control, IEntityControl
     public readonly CooldownGraphic Cooldown;
     private readonly SpriteView _smallItemSpriteView;
     private readonly SpriteView _bigItemSpriteView;
-    private readonly TextureRect _bigItemIcon; // LuaM
+    private readonly TextureRect _bigItemIcon; // SCM
 
     private Texture? _buttonBackgroundTexture;
 
@@ -114,7 +114,7 @@ public sealed class ActionButton : Control, IEntityControl
             Visible = false,
             OverrideDirection = Direction.South,
         };
-        // LuaM-start
+        // SCM-start
         _bigItemIcon = new TextureRect
         {
             HorizontalExpand = true,
@@ -123,7 +123,7 @@ public sealed class ActionButton : Control, IEntityControl
             Stretch = StretchMode.KeepAspectCentered,
             Visible = false
         };
-        // LuaM-end
+        // SCM-end
         _smallItemSpriteView = new SpriteView
         {
             Name = "Small Sprite",
@@ -157,7 +157,7 @@ public sealed class ActionButton : Control, IEntityControl
         AddChild(Button);
         AddChild(_bigActionIcon);
         AddChild(_bigItemSpriteView);
-        AddChild(_bigItemIcon); // LuaM
+        AddChild(_bigItemIcon); // SCM
         AddChild(HighlightRect);
         AddChild(Label);
         AddChild(Cooldown);
@@ -224,7 +224,7 @@ public sealed class ActionButton : Control, IEntityControl
         ActionFocusExited?.Invoke(this);
     }
 
-    // LuaM-start
+    // SCM-start
     private void UpdateModsuitTint()
     {
         var active = _action is { Toggled: true, EntityIcon: { } part, ItemIconStyle: ItemActionIconStyle.BigItem }
@@ -235,11 +235,11 @@ public sealed class ActionButton : Control, IEntityControl
 
         _bigItemSpriteView.Modulate = active ? new Color(90, 255, 110) : Color.White;
     }
-    // LuaM-end
+    // SCM-end
 
     private void UpdateItemIcon()
     {
-        // LuaM-start
+        // SCM-start
         UpdateModsuitTint();
         _bigItemIcon.Visible = false;
         _bigItemIcon.Texture = null;
@@ -256,7 +256,7 @@ public sealed class ActionButton : Control, IEntityControl
             _smallItemSpriteView.SetEntity(null);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (_action is not {EntityIcon: { } entity} ||
             !_entities.HasComponent<SpriteComponent>(entity))
@@ -355,7 +355,7 @@ public sealed class ActionButton : Control, IEntityControl
     {
         _controller ??= UserInterfaceManager.GetUIController<ActionUIController>();
         if (_action != null ||
-            _controller.IsDragging && (Parent is ActionButtonContainer { Advanced: true } || GetPositionInParent() == Parent?.ChildCount - 1)) // LuaM
+            _controller.IsDragging && (Parent is ActionButtonContainer { Advanced: true } || GetPositionInParent() == Parent?.ChildCount - 1)) // SCM
         {
             Button.Texture = _buttonBackgroundTexture;
         }
@@ -412,7 +412,7 @@ public sealed class ActionButton : Control, IEntityControl
         if (ActionId != null && _toggled != _action.Toggled)
         {
             _toggled = _action.Toggled;
-            UpdateModsuitTint(); // LuaM
+            UpdateModsuitTint(); // SCM
         }
     }
 

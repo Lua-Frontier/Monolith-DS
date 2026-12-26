@@ -1,18 +1,18 @@
 - type: roleLoadout
   id: JobMMCEmployee
   groups:
-  - MMCMercenaryHead # LuaM
-  - MercenaryNeck # LuaM
+  - MMCMercenaryHead # SCM
+  - MercenaryNeck # SCM
   - MMCEmployeeJumpsuit
-  - MMCMercenaryGloves # LuaM
+  - MMCMercenaryGloves # SCM
   - MMCEmployeeBackpack
   - MMCOuterClothing
   - MMCEmployeeShoes
-  - MMCMercenaryFace # LuaM
-  - MMCMercenaryGlasses # LuaM
+  - MMCMercenaryFace # SCM
+  - MMCMercenaryGlasses # SCM
   - MMCEmployeeBelt
   - MMCEmployeeEars
-  - MercenaryBalaclava # LuaM
+  - MercenaryBalaclava # SCM
   - ContractorEncryptionKey
   - ContractorBoxSurvival
   - MieyoEmployeePDA
@@ -28,27 +28,27 @@
   - MieyoSidearm
   - MieyoSidearmAmmo
   - MMCProducts
-  - MMCWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - MMCWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobMMCSecurity
   groups:
-  - MMCMercenaryHead # LuaM
-  - MercenaryNeck # LuaM
+  - MMCMercenaryHead # SCM
+  - MercenaryNeck # SCM
   - MMCCorpSecJumpsuit
   - MMCCorpSecGloves
   - MMCCorpSecBackpack
   - MMCCorpSecOuterClothing
   - MMCCorpSecShoes
-  - MMCMercenaryFace # LuaM
+  - MMCMercenaryFace # SCM
   - MMCCorpSecBelt
   - MMCCorpSecEars
   - MMCCorpSecBalaclava
   - MMCHud
-#  - MMCRanksCorpSec # Commented by LuaM: chat ranks are off for now
+#  - MMCRanksCorpSec # Commented by SCM: chat ranks are off for now
   - ContractorEncryptionKey
   - ContractorBoxSurvival
   - MieyoSecurityPDA
@@ -66,25 +66,25 @@
   - MieyoSidearm
   - MieyoSidearmAmmo
   - MMCProductsCorpSec
-  - MMCWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - MMCWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobMMCLiason
   groups:
-  - MMCMercenaryHead # LuaM
-  - MercenaryNeck # LuaM
+  - MMCMercenaryHead # SCM
+  - MercenaryNeck # SCM
   - MMCEmployeeJumpsuit
   - MMCCorpSecGloves
   - MMCEmployeeBackpack
   - MMCOuterClothing
   - MMCEmployeeShoes
-  - MMCMercenaryFace # LuaM
+  - MMCMercenaryFace # SCM
   - MMCEmployeeBelt
   - MMCCorpSecEars
-  - MercenaryBalaclava # LuaM
+  - MercenaryBalaclava # SCM
   - MMCHud
   - ContractorEncryptionKey
   - ContractorBoxSurvival
@@ -101,7 +101,7 @@
   - MieyoSidearm
   - MieyoSidearmAmmo
   - MMCProductsCorpSec
-  - MMCWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - MMCWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM

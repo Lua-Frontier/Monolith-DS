@@ -3,7 +3,7 @@
   maps:
   - EmptyFrontierBeacon
 
-# Commented by LuaM: infantry roles and Crocus mode are disabled
+# Commented by SCM: infantry roles and Crocus mode are disabled
 #- type: gameMapPool
 #  id: CrocusMapPool
 #  maps:

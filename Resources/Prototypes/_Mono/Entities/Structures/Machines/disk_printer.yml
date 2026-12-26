@@ -4,12 +4,12 @@
   parent: [BaseStructureDisableToolUse, BaseMachine]
   description: A machine that automatically prints tech disks every 7.5 minutes from automatically scavenged pre-Fracture data. Needs 120kW of HV power to function.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - IndustryResearch
     - ColossusCatalogueResearch
-  # LuaM-end
+  # SCM-end
   - type: PowerConsumer
     voltage: High
     drawRate: 120000
@@ -155,7 +155,7 @@
     #    - TechDiskBulldog
     - TechDiskShields
     - TechDiskFtl
-    - TechDiskDataFarm # LuaM
+    - TechDiskDataFarm # SCM
     chance: 0.95
     offset: 0.0
     rarePrototypes:
@@ -182,7 +182,7 @@
     #    - TechDiskHristov
     #    - TechDiskMla73
     - TechDiskUniversalShipAmmoAdvanced
-    - TechDiskDataFarm # LuaM
+    - TechDiskDataFarm # SCM
     chance: 0.95
     offset: 0.0
     rarePrototypes:
@@ -206,7 +206,7 @@
     prototypes:
     - TechDiskBluespaceBags
     - TechDiskTranslationPreFracture
-    - TechDiskDataFarm # LuaM
+    - TechDiskDataFarm # SCM
     chance: 0.95
     offset: 0.0
     rarePrototypes:

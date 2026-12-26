@@ -19,8 +19,8 @@ using Robust.Shared.Containers;
 using Robust.Shared.Prototypes;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using Content.Shared.Fluids; // LuaM
-using Content.Shared.Hands.EntitySystems; // LuaM
+using Content.Shared.Fluids; // SCM
+using Content.Shared.Hands.EntitySystems; // SCM
 
 namespace Content.Server.Chemistry.EntitySystems
 {
@@ -41,8 +41,8 @@ namespace Content.Server.Chemistry.EntitySystems
         [Dependency] private StorageSystem _storageSystem = default!;
         [Dependency] private LabelSystem _labelSystem = default!;
         [Dependency] private ISharedAdminLogManager _adminLogger = default!;
-        [Dependency] private SharedHandsSystem _hands = default!; // LuaM
-        [Dependency] private IPrototypeManager _prototypeManager = default!; // LuaM
+        [Dependency] private SharedHandsSystem _hands = default!; // SCM
+        [Dependency] private IPrototypeManager _prototypeManager = default!; // SCM
 
         private static readonly EntProtoId PillPrototypeId = "Pill";
 
@@ -58,8 +58,8 @@ namespace Content.Server.Chemistry.EntitySystems
 
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterSetModeMessage>(OnSetModeMessage);
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterSortingTypeCycleMessage>(OnCycleSortingTypeMessage);
-            SubscribeLocalEvent<ChemMasterComponent, ChemMasterToggleFavoriteMessage>(OnToggleFavoriteMessage); // LuaM
-            SubscribeLocalEvent<ChemMasterComponent, ChemMasterDrainHeldMessage>(OnDrainHeldMessage); // LuaM
+            SubscribeLocalEvent<ChemMasterComponent, ChemMasterToggleFavoriteMessage>(OnToggleFavoriteMessage); // SCM
+            SubscribeLocalEvent<ChemMasterComponent, ChemMasterDrainHeldMessage>(OnDrainHeldMessage); // SCM
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterSetPillTypeMessage>(OnSetPillTypeMessage);
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterReagentAmountButtonMessage>(OnReagentButtonMessage);
             SubscribeLocalEvent<ChemMasterComponent, ChemMasterCreatePillsMessage>(OnCreatePillsMessage);
@@ -77,13 +77,13 @@ namespace Content.Server.Chemistry.EntitySystems
             var (owner, chemMaster) = ent;
             if (!_solutionContainerSystem.TryGetSolution(owner, SharedChemMaster.BufferSolutionName, out _, out var bufferSolution))
                 return;
-            ForgetUsedUpFavorites(chemMaster, bufferSolution); // LuaM: before the closed UI check, the buffer can run out with it closed
+            ForgetUsedUpFavorites(chemMaster, bufferSolution); // SCM: before the closed UI check, the buffer can run out with it closed
             var inputContainer = _itemSlotsSystem.GetItemOrNull(owner, SharedChemMaster.InputSlotName);
             _appearanceSystem.SetData(owner, ChemMasterVisualState.BeakerInserted, inputContainer.HasValue); // Frontier
-            // LuaM-start
+            // SCM-start
             if (!_userInterfaceSystem.IsUiOpen(owner, ChemMasterUiKey.Key))
                 return;
-            // LuaM-end
+            // SCM-end
             var outputContainer = _itemSlotsSystem.GetItemOrNull(owner, SharedChemMaster.OutputSlotName);
 
             var bufferReagents = bufferSolution.Contents;
@@ -92,7 +92,7 @@ namespace Content.Server.Chemistry.EntitySystems
             var state = new ChemMasterBoundUserInterfaceState(
                 chemMaster.Mode, chemMaster.SortingType, BuildInputContainerInfo(inputContainer), BuildOutputContainerInfo(outputContainer),
                 bufferReagents, bufferCurrentVolume, chemMaster.PillType, chemMaster.PillDosageLimit, updateLabel, chemMaster.DrawSource,
-                new List<ReagentId>(chemMaster.FavoriteReagents)); // LuaM
+                new List<ReagentId>(chemMaster.FavoriteReagents)); // SCM
 
             _userInterfaceSystem.SetUiState(owner, ChemMasterUiKey.Key, state);
         }
@@ -111,13 +111,13 @@ namespace Content.Server.Chemistry.EntitySystems
         private void OnCycleSortingTypeMessage(Entity<ChemMasterComponent> chemMaster, ref ChemMasterSortingTypeCycleMessage message)
         {
             chemMaster.Comp.SortingType++;
-            if (chemMaster.Comp.SortingType > ChemMasterSortingType.Favorites) // LuaM: Latest > Favorites
+            if (chemMaster.Comp.SortingType > ChemMasterSortingType.Favorites) // SCM: Latest > Favorites
                 chemMaster.Comp.SortingType = ChemMasterSortingType.None;
             UpdateUiState(chemMaster);
             ClickSound(chemMaster);
         }
 
-        // LuaM-start: favorite reagents of the buffer
+        // SCM-start: favorite reagents of the buffer
         private void OnToggleFavoriteMessage(Entity<ChemMasterComponent> chemMaster, ref ChemMasterToggleFavoriteMessage message)
         {
             if (!_solutionContainerSystem.TryGetSolution(chemMaster.Owner, SharedChemMaster.BufferSolutionName, out _, out var bufferSolution)
@@ -137,9 +137,9 @@ namespace Content.Server.Chemistry.EntitySystems
         {
             chemMaster.FavoriteReagents.RemoveAll(reagent => !buffer.ContainsReagent(reagent));
         }
-        // LuaM-end
+        // SCM-end
 
-        // LuaM-start: pour the jug or beaker in hand into the buffer, same as dragging it onto the machine
+        // SCM-start: pour the jug or beaker in hand into the buffer, same as dragging it onto the machine
         private void OnDrainHeldMessage(Entity<ChemMasterComponent> chemMaster, ref ChemMasterDrainHeldMessage message)
         {
             var user = message.Actor;
@@ -169,7 +169,7 @@ namespace Content.Server.Chemistry.EntitySystems
             _audioSystem.PlayPvs(AbsorbentComponent.DefaultTransferSound, chemMaster);
             UpdateUiState(chemMaster);
         }
-        // LuaM-end
+        // SCM-end
 
         private void OnSetPillTypeMessage(Entity<ChemMasterComponent> chemMaster, ref ChemMasterSetPillTypeMessage message)
         {
@@ -277,11 +277,11 @@ namespace Content.Server.Chemistry.EntitySystems
             }
 
             // Ensure the number is valid.
-            // LuaM-start
+            // SCM-start
             if (message.Number == 0
                 || storage.Grid.GetArea() - _storageSystem.GetCumulativeItemAreas((container, storage)) < message.Number)
                 return;
-            // LuaM-end
+            // SCM-end
 
             // Ensure the amount is valid.
             if (message.Dosage == 0 || message.Dosage > chemMaster.Comp.PillDosageLimit)

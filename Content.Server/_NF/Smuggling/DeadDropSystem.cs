@@ -223,7 +223,7 @@ public sealed partial class DeadDropSystem : EntitySystem
             if (HasComp<DeadDropComponent>(ent))
                 continue;
 
-            if (MetaData(ent).EntityLifeStage >= EntityLifeStage.Terminating) // LuaM
+            if (MetaData(ent).EntityLifeStage >= EntityLifeStage.Terminating) // SCM
                 continue;
 
             potentialDeadDrops.Add((ent, potentialDeadDrop));
@@ -619,7 +619,7 @@ public sealed partial class DeadDropSystem : EntitySystem
                 {
                     Timer.Spawn(TimeSpan.FromMinutes(delayMinutes), () =>
                     {
-                        if (TerminatingOrDeleted(stationGrid.Value) || TerminatingOrDeleted(uid)) // LuaM
+                        if (TerminatingOrDeleted(stationGrid.Value) || TerminatingOrDeleted(uid)) // SCM
                             return;
 
                         _radio.SendRadioMessage(stationGrid.Value, output, messageSets.Channel, uid);

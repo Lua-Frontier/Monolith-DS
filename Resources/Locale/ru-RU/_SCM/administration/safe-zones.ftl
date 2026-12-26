@@ -1,0 +1,12 @@
+﻿ent-SCMAdminSafeZone = Безопасная зона
+admin-safe-zone-title = Безопасные зоны
+admin-safe-zone-new = Новая зона
+admin-safe-zone-entry = Зона №{ $index }    X { $x }    Y { $y }    Радиус { $radius } м
+admin-safe-zone-refresh = Обновить список
+admin-safe-zone-help = Переместите карту, чтобы выбрать центр. Зона действует до удаления или конца раунда.
+admin-safe-zone-radius = Радиус (250–1000 м)
+admin-safe-zone-create = Создать
+admin-safe-zone-update = Сохранить
+admin-safe-zone-delete = Удалить зону
+admin-safe-zone-unavailable = Карта сектора недоступна. Обновите список после загрузки сектора.
+admin-safe-zone-failed = Не удалось изменить зону. Проверьте обновлённый список.

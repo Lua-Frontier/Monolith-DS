@@ -1,0 +1,746 @@
+- type: entity
+  abstract: true
+  parent: SCMShipGunPartBase
+  id: SCMShipGunBarrelBase
+  components:
+  - type: Sprite
+    state: icon
+  - type: MultiHandedItem
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelL85
+  name: L85 barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a light ballistic mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/l85.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelL85
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelAdder
+  name: Adder barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a light ballistic mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/adder.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelAdder
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelRAC30
+  name: RAC-30 barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a light ballistic mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/rac30.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelRAC30
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelAC35
+  name: AC-35 barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a light ballistic mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/ac35.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelAC35
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelFlare
+  name: GS-002 flare tube
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a light ballistic mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/flare.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelFlare
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelAK570
+  name: AK570 barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/ak570.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelAK570
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelDravon
+  name: Dravon barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/dravon.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelDravon
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelFang
+  name: Fang barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/fang.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelFang
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelAK800
+  name: AK800 barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/ak800.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.25
+    sprintModifier: 0.25
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelAK800
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelTarnyx
+  name: Tarnyx barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/tarnyx.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.25
+    sprintModifier: 0.25
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelTarnyx
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelEquinox
+  name: Equinox barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/equinox.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.25
+    sprintModifier: 0.25
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelEquinox
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelBofors
+  name: Bofors barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/bofors.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelBofors
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelCyrexa
+  name: Cyrexa barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/cyrexa.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelCyrexa
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelKargil
+  name: Kargil barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/kargil.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelKargil
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelAK820
+  name: AK820 barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/ak820.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelAK820
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelHades
+  name: Hades barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/hades.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelHades
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelLongbow
+  name: Longbow barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/longbow.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelLongbow
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelR300
+  name: R-300 barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/r300.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelR300
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelHydra
+  name: Hydra barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/hydra.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelHydra
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelEchidna
+  name: Echidna barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/echidna.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelEchidna
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelLeviathan
+  name: Leviathan barrel
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy artillery mount."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/leviathan.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelLeviathan
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelCharonette
+  name: Charonette rails
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a mass driver cradle."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/charonette.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.25
+    sprintModifier: 0.25
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelCharonette
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelType35
+  name: Type-35 emitter
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a light energy weapon frame."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/type35.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelType35
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelCerberus
+  name: Cerberus emitter
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a light energy weapon frame."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/cerberus.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.25
+    sprintModifier: 0.25
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelCerberus
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelM220
+  name: Rubicon emitter
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a light energy weapon frame."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/m220.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelM220
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelPhalanx
+  name: Phalanx lens
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a light energy weapon frame."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/phalanx.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelPhalanx
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelMoros
+  name: Moros lens
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a light energy weapon frame."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/moros.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelMoros
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelImpulseLaser
+  name: pulse laser lens
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a light energy weapon frame."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/impulselaser.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelImpulseLaser
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelType54
+  name: Type-54C emitter
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy energy weapon frame."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/type54.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.25
+    sprintModifier: 0.25
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelType54
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelPrometheus
+  name: Prometheus lens
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy energy weapon frame."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/prometheus.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.25
+    sprintModifier: 0.25
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelPrometheus
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelApollo
+  name: Apollo lens
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy energy weapon frame."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/apollo.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.25
+    sprintModifier: 0.25
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelApollo
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelShkval
+  name: Shkval lens
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy energy weapon frame."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/shkval.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelShkval
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelScylla
+  name: Scylla emitter
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a heavy energy weapon frame."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/scylla.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelScylla
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelVespera
+  name: Vespera launch module
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a missile launcher platform."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/vespera.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelVespera
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelVanyk
+  name: Vanyk launch module
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a missile launcher platform."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/vanyk.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelVanyk
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelLightMunitionsBay
+  name: GPOB-L bay module
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a missile launcher platform."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/lightmunitionsbay.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelLightMunitionsBay
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelSerpent
+  name: Serpent torpedo tube
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a missile launcher platform."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/serpent.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.25
+    sprintModifier: 0.25
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelSerpent
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelTovek
+  name: Tovek launch module
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a missile launcher platform."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/tovek.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelTovek
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelTrident
+  name: Trident torpedo cell
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a missile launcher platform."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/trident.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.4
+    sprintModifier: 0.4
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelTrident
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelPaladin
+  name: Paladin launch tube
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a missile launcher platform."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/paladin.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelPaladin
+
+- type: entity
+  parent: SCMShipGunBarrelBase
+  id: SCMShipGunBarrelVanquisher
+  name: Vanquisher launch module
+  description: "Main part of a ship weapon. Defines which weapon gets assembled on a missile launcher platform."
+  components:
+  - type: Sprite
+    sprite: _SCM/Objects/Specific/ShipGunAssembly/Barrels/vanquisher.rsi
+  - type: Item
+    size: Ginormous
+  - type: HeldSpeedModifier
+    walkModifier: 0.2
+    sprintModifier: 0.2
+    mirrorClothingModifier: false
+  - type: Tag
+    tags:
+    - SCMShipGunBarrelVanquisher

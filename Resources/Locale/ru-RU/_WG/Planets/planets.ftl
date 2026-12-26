@@ -5,7 +5,7 @@ wg-planet-air-map-name = Воздушное пространство { $planet }
 wg-planet-cloud-map-name = Облачный слой { $planet }
 wg-planet-lower-map-name = { $planet }, нижний уровень { $level }
 wg-shuttle-map-surface = { $name } (поверхность)
-# LuaM: без «(космос сектора)»
+# SCM: без «(космос сектора)»
 wg-shuttle-map-sector = { $name }
 wg-shuttle-map-transit = Между уровнями
 wg-shuttle-map-level = Уровень { $level }
@@ -31,7 +31,7 @@ wg-planet-round-hold = Миры ещё формируются. Раунд нач
 wg-planet-round-hold-expired = Миры ещё формируются, но раунд всё равно начинается.
 cmd-wgplanet-desc = Создание, осмотр и удаление планетарных сетей Wolfgate.
 cmd-wgplanet-help = Использование: { $command } <list | build <планета> | delete <планета> | spawn <id поверхности> | system <id starSystem> | tp <планета>>
-cmd-wgplanet-disabled = Планетарные сети выключены. Установите luam.planet_networks или luam.planet_verda в true.
+cmd-wgplanet-disabled = Планетарные сети выключены. Установите scm.planet_networks или scm.planet_verda в true.
 cmd-wgplanet-invalid-args = Ожидается одно из: list, build, delete, spawn, system, tp.
 cmd-wgplanet-unknown-planet = Планеты сектора «{ $planet }» нет.
 cmd-wgplanet-unknown-surface = Прототипа wgPlanetSurface «{ $surface }» нет.

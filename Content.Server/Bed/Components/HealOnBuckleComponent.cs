@@ -27,6 +27,6 @@ namespace Content.Server.Bed.Components
 
         [DataField] public EntityUid? SleepAction;
 
-        [ViewVariables] public Dictionary<EntityUid, EntityUid> SleepActions = new(); // LuaM: one sleep action per sleeper on double beds
+        [ViewVariables] public Dictionary<EntityUid, EntityUid> SleepActions = new(); // SCM: one sleep action per sleeper on double beds
     }
 }

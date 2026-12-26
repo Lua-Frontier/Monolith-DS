@@ -1,0 +1,35 @@
+# SCM - This file is licensed under AGPLv3
+# Copyright (c) 2026 SCM Contributors
+# See AGPLv3.txt for details.
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusCombat
+  name: guide-architecture-colossus-combat # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Combat/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Combat.xml > /ServerInfo/_SCM/Guidebook/Combat/Index.xml
+  priority: 5
+  bookRoot: false # SCM: guidebook architecture v2.1
+  children: # SCM: scenario-based guidebook navigation
+  - ColossusHandheldWeapons
+  - ColossusPersonalAmmo
+  - ArmorExplanation
+  - Defusal
+  - ColossusGrabs
+  - ColossusMartialArts
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusMining
+  name: guide-architecture-colossus-mining # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Activities/Mining.xml" # SCM: /ServerInfo/_SCM/Guidebook/Economy/Mining.xml > /ServerInfo/_SCM/Guidebook/Activities/Mining.xml
+  priority: 10 # SCM: 0 > 10 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusFireControl
+  name: guide-entry-colossus-fire-control
+  text: "/ServerInfo/_SCM/Guidebook/Ships/WeaponsSystems.xml" # SCM: /ServerInfo/_SCM/Guidebook/FireControl.xml > /ServerInfo/_SCM/Guidebook/Ships/WeaponsSystems.xml
+  filterEnabled: false
+# SCM-end

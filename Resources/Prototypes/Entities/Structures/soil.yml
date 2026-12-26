@@ -60,7 +60,7 @@
         solution: soil
   - type: Appearance
   - type: PlantHolderVisuals
-  # LuaM-start: tray window ported from space-wizards
+  # SCM-start: tray window ported from space-wizards
   - type: ActivatableUI
     key: enum.PlantTrayUiKey.Key
   - type: UserInterface
@@ -68,4 +68,4 @@
       enum.PlantTrayUiKey.Key:
         type: PlantTrayBoundUserInterface
         interactionRange: 2
-  # LuaM-end
+  # SCM-end

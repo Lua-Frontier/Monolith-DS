@@ -66,9 +66,9 @@ public sealed partial class FoldableClothingSystem : EntitySystem
             // Or at the very least it should stash the old layers and restore them when unfolded.
             // TODO CLOTHING fix this.
             if (ent.Comp.FoldedHideLayers != null && TryComp<HideLayerClothingComponent>(ent.Owner, out var hideLayerComp))
-                #pragma warning disable CS0618 // LuaM
+                #pragma warning disable CS0618 // SCM
                 hideLayerComp.Slots = ent.Comp.FoldedHideLayers;
-                #pragma warning restore CS0618 // LuaM
+                #pragma warning restore CS0618 // SCM
 
         }
         else
@@ -84,9 +84,9 @@ public sealed partial class FoldableClothingSystem : EntitySystem
 
             // TODO CLOTHING fix this.
             if (ent.Comp.UnfoldedHideLayers != null && TryComp<HideLayerClothingComponent>(ent.Owner, out var hideLayerComp))
-                #pragma warning disable CS0618 // LuaM
+                #pragma warning disable CS0618 // SCM
                 hideLayerComp.Slots = ent.Comp.UnfoldedHideLayers;
-                #pragma warning restore CS0618 // LuaM
+                #pragma warning restore CS0618 // SCM
 
         }
     }

@@ -402,11 +402,11 @@ public abstract partial class InventorySystem
         bool reparent = true,
         bool checkDoafter = false,
         bool child = false, // Frontier: raise DroppedEvent on all children
-        bool keepDependents = false) // LuaM
+        bool keepDependents = false) // SCM
     {
         var itemsDropped = 0;
         return TryUnequip(actor, target, slot, out removedItem, ref itemsDropped,
-            silent, force, predicted, inventory, clothing, reparent, checkDoafter, child, keepDependents); // Frontier: add child // LuaM: keepDependents
+            silent, force, predicted, inventory, clothing, reparent, checkDoafter, child, keepDependents); // Frontier: add child // SCM: keepDependents
     }
 
     private bool TryUnequip(
@@ -423,7 +423,7 @@ public abstract partial class InventorySystem
         bool reparent = true,
         bool checkDoafter = false,
         bool child = false, // Frontier: raise DroppedEvent on all children
-        bool keepDependents = false) // LuaM
+        bool keepDependents = false) // SCM
     {
         removedItem = null;
 
@@ -491,7 +491,7 @@ public abstract partial class InventorySystem
 
         foreach (var slotDef in inventory.Slots)
         {
-            if (!keepDependents && slotDef != slotDefinition && slotDef.DependsOn == slotDefinition.Name) // LuaM: keepDependents
+            if (!keepDependents && slotDef != slotDefinition && slotDef.DependsOn == slotDefinition.Name) // SCM: keepDependents
             {
                 //this recursive call might be risky
                 TryUnequip(actor, target, slotDef.Name, out _, ref itemsDropped, true, true, predicted, inventory, reparent: reparent, child: true); // Frontier: add child
@@ -553,13 +553,13 @@ public abstract partial class InventorySystem
             return false;
         }
 
-        // LuaM-start
+        // SCM-start
         if (slot == "jumpsuit" && TryGetSlotEntity(target, "outerClothing", out _, inventory))
         {
             reason = "inventory-component-remove-outer-clothing-first";
             return false;
         }
-        // LuaM-end
+        // SCM-end
 
         var attemptEvent = new IsUnequippingAttemptEvent(actor, target, itemUid, slotDefinition);
         RaiseLocalEvent(target, attemptEvent, true);

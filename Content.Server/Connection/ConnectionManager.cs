@@ -67,7 +67,7 @@ namespace Content.Server.Connection
         [Dependency] private IAdminManager _adminManager = default!;
         [Dependency] private MiniAuthManager _authManager = default!; //Frontier
 
-        private readonly _LuaM.Captcha.LoginCaptcha _captcha = new(); // LuaM
+        private readonly _SCM.Captcha.LoginCaptcha _captcha = new(); // SCM
         private ISawmill _sawmill = default!;
         private readonly Dictionary<NetUserId, TimeSpan> _temporaryBypasses = [];
         private IPIntel.IPIntel _ipintel = default!;
@@ -83,13 +83,13 @@ namespace Content.Server.Connection
 
             _ipintel = new IPIntel.IPIntel(new IPIntelApi(_http, _cfg), _db, _cfg, _logManager, _chatManager, _gameTiming);
 
-            // LuaM-start
+            // SCM-start
             if (_netMgr is NetManager net)
             {
-                _cfg.OnValueChanged(_LuaM.Captcha.CaptchaCVars.Enabled, _captcha.SetEnabled, true);
+                _cfg.OnValueChanged(_SCM.Captcha.CaptchaCVars.Enabled, _captcha.SetEnabled, true);
                 net.FilterLogin = _captcha.Check;
             }
-            // LuaM-end
+            // SCM-end
             _netMgr.Connecting += NetMgrOnConnecting;
             _netMgr.AssignUserIdCallback = AssignUserIdCallback;
             _plyMgr.PlayerStatusChanged += PlayerStatusChanged;
@@ -180,10 +180,10 @@ namespace Content.Server.Connection
         {
             if (args.NewStatus == SessionStatus.Connected)
             {
-                // LuaM-start
+                // SCM-start
                 var channel = args.Session.Channel;
                 _captcha.Connected(channel.RemoteEndPoint.Address, channel.UserData, channel.AuthType);
-                // LuaM-end
+                // SCM-end
                 AdminAlertIfSharedConnection(args.Session);
             }
         }

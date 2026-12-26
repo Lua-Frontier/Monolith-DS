@@ -69,7 +69,7 @@
   id: WGStreetsTrashBinGreen
   suffix: Green
   components:
-  # LuaM-start
+  # SCM-start
   - type: VehicleCrushable
     minSpeed: 8
     hullDamage: 30
@@ -77,7 +77,7 @@
     drop: SheetSteel1
     sound:
       collection: MetalBreak
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: trashgreen
 

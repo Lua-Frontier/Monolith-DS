@@ -10,7 +10,7 @@ public sealed class CavernCVars
 {
     /// <summary>
     /// Whether planet networks built from now on get a cavern below their ground. On by default, so caverns come with
-    /// planets (luam.planet_networks, luam.planet_verda); set it false to build worlds without them.
+    /// planets (scm.planet_networks, scm.planet_verda); set it false to build worlds without them.
     /// </summary>
     public static readonly CVarDef<bool> Caverns =
         CVarDef.Create("wg.caverns", true, CVar.SERVERONLY);
@@ -19,5 +19,5 @@ public sealed class CavernCVars
     /// Whether cavern mouths are claimed ahead of players as they explore; off leaves only the gate and admin mouths.
     /// </summary>
     public static readonly CVarDef<bool> CavernClaims =
-        CVarDef.Create("wg.cavern_claims", false, CVar.SERVERONLY); // LuaM: no random holes, caverns are reached through the gate and buildings
+        CVarDef.Create("wg.cavern_claims", false, CVar.SERVERONLY); // SCM: no random holes, caverns are reached through the gate and buildings
 }

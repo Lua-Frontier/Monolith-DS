@@ -19,8 +19,8 @@
     deconstructionTarget: null #Frontier
   - type: Wieldable # Frontier
   # todo: add clothingcomponent with clothingVisuals states using unused texture and animations assets in kinetic_accelerator.rsi'
-  - type: PhysicalComposition # LuaM recyclable
+  - type: PhysicalComposition # SCM recyclable
     materialComposition:
-      Steel: 500 # LuaM 1000 > 500
-      Glass: 250 # LuaM 500 > 250
-      Silver: 50 # LuaM 100 > 50
+      Steel: 500 # SCM 1000 > 500
+      Glass: 250 # SCM 500 > 250
+      Silver: 50 # SCM 100 > 50

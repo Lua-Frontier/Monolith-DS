@@ -104,7 +104,7 @@
   - type: PresetIdCard
     job: Pirate
   - type: Sprite
-    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
+    sprite: _SCM/Objects/Misc/id_cards_pdv.rsi # SCM: the Vanguard colours
     layers:
     - state: base
     - state: id_rakhshan
@@ -118,7 +118,7 @@
   - type: PresetIdCard
     job: PDVDenasvar
   - type: Sprite
-    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
+    sprite: _SCM/Objects/Misc/id_cards_pdv.rsi # SCM: the Vanguard colours
     layers:
     - state: base
     - state: id_denasvar
@@ -131,7 +131,7 @@
   - type: PresetIdCard
     job: PirateFirstMate
   - type: Sprite
-    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
+    sprite: _SCM/Objects/Misc/id_cards_pdv.rsi # SCM: the Vanguard colours
     layers:
     - state: base
     - state: id_asvaran
@@ -144,10 +144,10 @@
   - type: PresetIdCard
     job: PirateCaptain
   - type: Sprite
-    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
+    sprite: _SCM/Objects/Misc/id_cards_pdv.rsi # SCM: the Vanguard colours
     layers:
     - state: vizierbase
-    - state: id_grand_vizier # LuaM
+    - state: id_grand_vizier # SCM
 
 - type: entity
   parent: PirateIDCard
@@ -157,10 +157,10 @@
   - type: PresetIdCard
     job: PDVAmbassador
   - type: Sprite
-    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
+    sprite: _SCM/Objects/Misc/id_cards_pdv.rsi # SCM: the Vanguard colours
     layers:
     - state: vizierbase
-    - state: id_ambassador # LuaM
+    - state: id_ambassador # SCM
 
 - type: entity
   parent: PirateIDCard
@@ -170,10 +170,10 @@
   - type: PresetIdCard
     job: PDVPrince
   - type: Sprite
-    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
+    sprite: _SCM/Objects/Misc/id_cards_pdv.rsi # SCM: the Vanguard colours
     layers:
     - state: vizierbase
-    - state: id_prince # LuaM
+    - state: id_prince # SCM
 
 - type: entity
   parent: PirateIDCard
@@ -181,22 +181,22 @@
   name: PDV tarkhan ID card
   components:
   - type: PresetIdCard
-    job: PDVTarkhan # LuaM
+    job: PDVTarkhan # SCM
   - type: Sprite
-    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
+    sprite: _SCM/Objects/Misc/id_cards_pdv.rsi # SCM: the Vanguard colours
     layers:
     - state: vizierbase
-    # LuaM-start
-    - sprite: _LuaM/Interface/Misc/job_icons_pdv.rsi
+    # SCM-start
+    - sprite: _SCM/Interface/Misc/job_icons_pdv.rsi
       state: PDVTarkhan
       offset: "-0.09375, 0.0625"
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   name: spasaka ID card
   parent: [ IDCardStandard, BaseFactionGearPDVT2 ]
   id: PDVSpasakaIDCard
-#  suffix: Chameleon # Commented by LuaM
+#  suffix: Chameleon # Commented by SCM
   components:
   - type: PresetIdCard
     job: PDVInfiltrator
@@ -206,14 +206,14 @@
     - Pirate
     - Mercenary
   - type: Sprite
-    sprite: _LuaM/Objects/Misc/id_cards_pdv.rsi # LuaM: the Vanguard colours
+    sprite: _SCM/Objects/Misc/id_cards_pdv.rsi # SCM: the Vanguard colours
     layers:
     - state: base
-    - state: id_spasaka # LuaM
+    - state: id_spasaka # SCM
   - type: Tag
     tags:
     - DoorBumpOpener
-# Commented by LuaM
+# Commented by SCM
 #  - type: AgentIDCard
 #  - type: ActivatableUI
 #    key: enum.AgentIDCardUiKey.Key

@@ -10,7 +10,7 @@
       - Cartridge
       - Cartridge8x65mmSKR
   - type: CartridgeAmmo
-    muzzleFlash: MuzzleFlashEffectHeavy # LuaM: powder smoke flash from Hullrot
+    muzzleFlash: MuzzleFlashEffectHeavy # SCM: powder smoke flash from Hullrot
     proto: Bullet8x65mmSKR
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Casings/rifle_ammo_casing_steel.rsi
@@ -29,16 +29,16 @@
   components:
   - type: CartridgeAmmo
     proto: Bullet8x65mmSKR
-  # LuaM-start
+  # SCM-start
   - type: Sprite
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: rifle
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#54ddff"
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   id: Cartridge8x65mmSKRPractice
@@ -51,12 +51,12 @@
     layers:
     - state: base
       map: [ "enum.AmmoVisualLayers.Base" ]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: rifle
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#61edcf"
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Cartridge8x65mmSKRIncendiary
@@ -69,9 +69,9 @@
     layers:
     - state: base
       map: [ "enum.AmmoVisualLayers.Base" ]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: rifle
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#ff5348"
-    # LuaM-end
+    # SCM-end

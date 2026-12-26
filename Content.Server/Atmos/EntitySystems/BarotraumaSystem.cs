@@ -1,5 +1,5 @@
-using Content.Shared._LuaM.Vehicles; // LuaM
-using Content.Shared._LuaM.Performance; // LuaM
+using Content.Shared._SCM.Vehicles; // SCM
+using Content.Shared._SCM.Performance; // SCM
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.Components;
@@ -16,7 +16,7 @@ namespace Content.Server.Atmos.EntitySystems
 {
     public sealed partial class BarotraumaSystem : EntitySystem
     {
-        [Dependency] private VehicleCrewProtectionSystem _crew = default!; // LuaM
+        [Dependency] private VehicleCrewProtectionSystem _crew = default!; // SCM
         [Dependency] private AtmosphereSystem _atmosphereSystem = default!;
         [Dependency] private DamageableSystem _damageableSystem = default!;
         [Dependency] private AlertsSystem _alertsSystem = default!;
@@ -24,7 +24,7 @@ namespace Content.Server.Atmos.EntitySystems
         [Dependency] private InventorySystem _inventorySystem = default!;
 
         private const float UpdateTimer = 1f;
-        private float _timer = UpdateTimer - TickSpread.ExposureDelay; // LuaM
+        private float _timer = UpdateTimer - TickSpread.ExposureDelay; // SCM
 
         public override void Initialize()
         {
@@ -168,7 +168,7 @@ namespace Content.Server.Atmos.EntitySystems
         /// </summary>
         public float GetFeltLowPressure(EntityUid uid, BarotraumaComponent barotrauma, float environmentPressure)
         {
-            if (barotrauma.HasImmunity || _crew.ProtectsFromVacuum(uid)) // LuaM
+            if (barotrauma.HasImmunity || _crew.ProtectsFromVacuum(uid)) // SCM
             {
                 return Atmospherics.OneAtmosphere;
             }

@@ -26,17 +26,17 @@
     state: icon
   - type: ResearchDisk
     points: 10000
-  # LuaM-start: disks stack up to 100 and pull in loose disks of the same kind
+  # SCM-start: disks stack up to 100 and pull in loose disks of the same kind
   - type: Stack
-    stackType: LuaMResearchDisk
+    stackType: SCMResearchDisk
     count: 1
   - type: StackMagnet
-  # LuaM-end
+  # SCM-end
   - type: GuideHelp
     guides:
     - Science
-  # - type: StaticPrice # Frontier # LuaM
-  - type: StackPrice # LuaM: StaticPrice > StackPrice, the price of one disk of the stack
+  # - type: StaticPrice # Frontier # SCM
+  - type: StackPrice # SCM: StaticPrice > StackPrice, the price of one disk of the stack
     price: 2000 # Mono
   - type: Tag #Mono: Exchangeable at commodity crate machine
     tags:
@@ -51,12 +51,12 @@
   components:
   - type: ResearchDisk
     points: 35000
-  # LuaM-start: disks stack up to 100 and pull in loose disks of the same kind
+  # SCM-start: disks stack up to 100 and pull in loose disks of the same kind
   - type: Stack
-    stackType: LuaMResearchDisk35000
-  # LuaM-end
-  # - type: StaticPrice # LuaM
-  - type: StackPrice # LuaM: StaticPrice > StackPrice, the price of one disk of the stack
+    stackType: SCMResearchDisk35000
+  # SCM-end
+  # - type: StaticPrice # SCM
+  - type: StackPrice # SCM: StaticPrice > StackPrice, the price of one disk of the stack
     price: 7000
 
 - type: entity
@@ -67,12 +67,12 @@
   components:
   - type: ResearchDisk
     points: 65000
-  # LuaM-start: disks stack up to 100 and pull in loose disks of the same kind
+  # SCM-start: disks stack up to 100 and pull in loose disks of the same kind
   - type: Stack
-    stackType: LuaMResearchDisk65000
-  # LuaM-end
-  # - type: StaticPrice # LuaM
-  - type: StackPrice # LuaM: StaticPrice > StackPrice, the price of one disk of the stack
+    stackType: SCMResearchDisk65000
+  # SCM-end
+  # - type: StaticPrice # SCM
+  - type: StackPrice # SCM: StaticPrice > StackPrice, the price of one disk of the stack
     price: 13000
 
 #Rogue silicon disks
@@ -87,12 +87,12 @@
     state: research-disk-boss
   - type: ResearchDisk
     points: 50000
-  # LuaM-start: disks stack up to 100 and pull in loose disks of the same kind
+  # SCM-start: disks stack up to 100 and pull in loose disks of the same kind
   - type: Stack
-    stackType: LuaMRogueSiliconResearchDisk50000
-  # LuaM-end
-  # - type: StaticPrice # LuaM
-  - type: StackPrice # LuaM: StaticPrice > StackPrice, the price of one disk of the stack
+    stackType: SCMRogueSiliconResearchDisk50000
+  # SCM-end
+  # - type: StaticPrice # SCM
+  - type: StackPrice # SCM: StaticPrice > StackPrice, the price of one disk of the stack
     price: 10000
 
 - type: entity
@@ -106,12 +106,12 @@
     state: research-disk-advanced
   - type: ResearchDisk
     points: 25000
-  # LuaM-start: disks stack up to 100 and pull in loose disks of the same kind
+  # SCM-start: disks stack up to 100 and pull in loose disks of the same kind
   - type: Stack
-    stackType: LuaMRogueSiliconResearchDisk25000
-  # LuaM-end
-  # - type: StaticPrice # LuaM
-  - type: StackPrice # LuaM: StaticPrice > StackPrice, the price of one disk of the stack
+    stackType: SCMRogueSiliconResearchDisk25000
+  # SCM-end
+  # - type: StaticPrice # SCM
+  - type: StackPrice # SCM: StaticPrice > StackPrice, the price of one disk of the stack
     price: 5000
 
 - type: entity
@@ -125,17 +125,17 @@
     state: research-disk
   - type: ResearchDisk
     points: 10000
-  # LuaM-start: disks stack up to 100 and pull in loose disks of the same kind
+  # SCM-start: disks stack up to 100 and pull in loose disks of the same kind
   - type: Stack
-    stackType: LuaMRogueSiliconResearchDisk10000
-  # LuaM-end
-  # - type: StaticPrice # LuaM
-  - type: StackPrice # LuaM: StaticPrice > StackPrice, the price of one disk of the stack
+    stackType: SCMRogueSiliconResearchDisk10000
+  # SCM-end
+  # - type: StaticPrice # SCM
+  - type: StackPrice # SCM: StaticPrice > StackPrice, the price of one disk of the stack
     price: 2000
   - type: Tag
     tags:
     - ResearchDisk10000
-    - PointDisk # LuaM: for science bag whitelist
+    - PointDisk # SCM: for science bag whitelist
 
 - type: entity
   parent: ResearchDisk
@@ -148,12 +148,12 @@
     state: research-disk
   - type: ResearchDisk
     points: 5000
-  # LuaM-start: disks stack up to 100 and pull in loose disks of the same kind
+  # SCM-start: disks stack up to 100 and pull in loose disks of the same kind
   - type: Stack
-    stackType: LuaMRogueSiliconResearchDisk5000
-  # LuaM-end
-  # - type: StaticPrice # LuaM
-  - type: StackPrice # LuaM: StaticPrice > StackPrice, the price of one disk of the stack
+    stackType: SCMRogueSiliconResearchDisk5000
+  # SCM-end
+  # - type: StaticPrice # SCM
+  - type: StackPrice # SCM: StaticPrice > StackPrice, the price of one disk of the stack
     price: 1000
 #Mono end
 
@@ -165,12 +165,12 @@
   components:
   - type: ResearchDisk
     points: 5000
-  # LuaM-start: disks stack up to 100 and pull in loose disks of the same kind
+  # SCM-start: disks stack up to 100 and pull in loose disks of the same kind
   - type: Stack
-    stackType: LuaMResearchDisk5000
-  # LuaM-end
-  # - type: StaticPrice # Frontier # LuaM
-  - type: StackPrice # LuaM: StaticPrice > StackPrice, the price of one disk of the stack
+    stackType: SCMResearchDisk5000
+  # SCM-end
+  # - type: StaticPrice # Frontier # SCM
+  - type: StackPrice # SCM: StaticPrice > StackPrice, the price of one disk of the stack
     price: 1000 # Mono
 
 - type: entity
@@ -181,17 +181,17 @@
   components:
   - type: ResearchDisk
     points: 10000
-  # LuaM-start: disks stack up to 100 and pull in loose disks of the same kind
+  # SCM-start: disks stack up to 100 and pull in loose disks of the same kind
   - type: Stack
-    stackType: LuaMResearchDisk10000
-  # LuaM-end
-  # - type: StaticPrice # Frontier # LuaM
-  - type: StackPrice # LuaM: StaticPrice > StackPrice, the price of one disk of the stack
+    stackType: SCMResearchDisk10000
+  # SCM-end
+  # - type: StaticPrice # Frontier # SCM
+  - type: StackPrice # SCM: StaticPrice > StackPrice, the price of one disk of the stack
     price: 2000 # Mono
   - type: Tag
     tags:
     - ResearchDisk10000
-    - PointDisk # LuaM: for science bag whitelist
+    - PointDisk # SCM: for science bag whitelist
 
 - type: entity
   parent: ResearchDisk
@@ -203,10 +203,10 @@
   components:
   - type: ResearchDisk
     unlockAllTech: true
-  # LuaM-start: disks stack up to 100 and pull in loose disks of the same kind
+  # SCM-start: disks stack up to 100 and pull in loose disks of the same kind
   - type: Stack
-    stackType: LuaMResearchDiskDebug
-  # LuaM-end
+    stackType: SCMResearchDiskDebug
+  # SCM-end
 
 # MONO: commented out to avoid linter fail
 #- type: entity

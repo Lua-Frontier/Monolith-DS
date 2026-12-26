@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Performance; // LuaM
+using Content.Shared._SCM.Performance; // SCM
 using System; // Mono
 using System.Linq;
 using Content.Server.NodeContainer.EntitySystems;
@@ -39,7 +39,7 @@ namespace Content.Server.Power.EntitySystems
 
         // Mono
         private TimeSpan _updateInterval = TimeSpan.FromSeconds(0.5);
-        private TimeSpan _updateAccumulator = TimeSpan.FromSeconds(0.5 - TickSpread.PowerDelay); // LuaM
+        private TimeSpan _updateAccumulator = TimeSpan.FromSeconds(0.5 - TickSpread.PowerDelay); // SCM
 
         public override void Initialize()
         {
@@ -488,9 +488,9 @@ namespace Content.Server.Power.EntitySystems
 
             foreach (var apc in net.Apcs)
             {
-                #pragma warning disable CS0618 // LuaM
+                #pragma warning disable CS0618 // SCM
                 var netBattery = batteryQuery.GetComponent(apc.Owner);
-                #pragma warning restore CS0618 // LuaM
+                #pragma warning restore CS0618 // SCM
                 netNode.BatterySupplies.Add(netBattery.NetworkBattery.Id);
                 netBattery.NetworkBattery.LinkedNetworkDischarging = netNode.Id;
             }
@@ -511,18 +511,18 @@ namespace Content.Server.Power.EntitySystems
 
             foreach (var charger in net.Chargers)
             {
-                #pragma warning disable CS0618 // LuaM
+                #pragma warning disable CS0618 // SCM
                 var battery = batteryQuery.GetComponent(charger.Owner);
-                #pragma warning restore CS0618 // LuaM
+                #pragma warning restore CS0618 // SCM
                 netNode.BatteryLoads.Add(battery.NetworkBattery.Id);
                 battery.NetworkBattery.LinkedNetworkCharging = netNode.Id;
             }
 
             foreach (var discharger in net.Dischargers)
             {
-                #pragma warning disable CS0618 // LuaM
+                #pragma warning disable CS0618 // SCM
                 var battery = batteryQuery.GetComponent(discharger.Owner);
-                #pragma warning restore CS0618 // LuaM
+                #pragma warning restore CS0618 // SCM
                 netNode.BatterySupplies.Add(battery.NetworkBattery.Id);
                 battery.NetworkBattery.LinkedNetworkDischarging = netNode.Id;
             }

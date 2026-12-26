@@ -71,20 +71,20 @@ public sealed partial class NaniteOverlaySystem : EntitySystem
         List<EntityUid> toRemove = new();
         foreach (var entity in _modifiedEntities)
         {
-            // LuaM-start
+            // SCM-start
             if (TerminatingOrDeleted(entity.Key))
             {
                 toRemove.Add(entity.Key);
                 continue;
             }
-            // LuaM-end
+            // SCM-end
             if ((_transform.GetWorldPosition(Transform(entity.Key)) - _transform.GetWorldPosition(Transform(player.Value))).LengthSquared() > (eye.Range * eye.Range + 1))
                 toRemove.Add(entity.Key);
         }
 
         foreach (var entry in toRemove)
         {
-            Restore(entry); // LuaM
+            Restore(entry); // SCM
         }
 
         // 1. Find entities that have Repairable, Damageable (SpriteComponent too but everything has that)
@@ -99,13 +99,13 @@ public sealed partial class NaniteOverlaySystem : EntitySystem
             }
         }
 
-        // LuaM-start
+        // SCM-start
         foreach (var tinted in _modifiedEntities.Keys.ToList())
         {
             if (!_entities.Contains(GetNetEntity(tinted)))
                 Restore(tinted);
         }
-        // LuaM-end
+        // SCM-end
 
         // 2. Ask the server for their damage threshold
         RaiseNetworkEvent(new NaniteOverlayMessage(_entities.ToArray()));
@@ -127,7 +127,7 @@ public sealed partial class NaniteOverlaySystem : EntitySystem
                 ShowOverlay(GetEntity(message.Targets[i]), response);
             else if (response == 0) // entity was repaired and is at full health
             {
-                Restore(GetEntity(message.Targets[i])); // LuaM
+                Restore(GetEntity(message.Targets[i])); // SCM
             }
         }
     }
@@ -190,17 +190,17 @@ public sealed partial class NaniteOverlaySystem : EntitySystem
 
     private void ClearOverlays()
     {
-        // LuaM-start
+        // SCM-start
         foreach (var ent in _modifiedEntities.Keys.ToList())
         {
             Restore(ent);
         }
-        // LuaM-end
+        // SCM-end
 
         _modifiedEntities.Clear();
     }
 
-    // LuaM-start
+    // SCM-start
     private void Restore(EntityUid uid)
     {
         if (!_modifiedEntities.Remove(uid, out var color) || TerminatingOrDeleted(uid))
@@ -209,5 +209,5 @@ public sealed partial class NaniteOverlaySystem : EntitySystem
         if (TryComp<SpriteComponent>(uid, out var sprite))
             _sprite.SetColor((uid, sprite), color);
     }
-    // LuaM-end
+    // SCM-end
 }

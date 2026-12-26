@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.SprayPainter; // LuaM
+using Content.Shared._SCM.SprayPainter; // SCM
 using Content.Shared.Administration.Logs;
 using Content.Shared.Database;
 using Content.Shared.DoAfter;
@@ -7,7 +7,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.SprayPainter.Components;
 using Content.Shared.SprayPainter.Prototypes;
-using Content.Shared.Verbs; // LuaM
+using Content.Shared.Verbs; // SCM
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using System.Linq;
@@ -44,15 +44,15 @@ public abstract partial class SharedSprayPainterSystem : EntitySystem
         {
             subs.Event<SprayPainterSpritePickedMessage>(OnSpritePicked);
             subs.Event<SprayPainterColorPickedMessage>(OnColorPicked);
-            // LuaM-start
+            // SCM-start
             subs.Event<SprayPainterVehicleColorMessage>(OnVehicleColor);
             subs.Event<SprayPainterSetDecalMessage>(OnSetDecal);
             subs.Event<SprayPainterSetDecalColorMessage>(OnSetDecalColor);
             subs.Event<SprayPainterSetDecalAngleMessage>(OnSetDecalAngle);
             subs.Event<SprayPainterSetDecalSnapMessage>(OnSetDecalSnap);
-            // LuaM-end
+            // SCM-end
         });
-        SubscribeLocalEvent<SprayPainterComponent, GetVerbsEvent<AlternativeVerb>>(OnPainterGetAltVerbs); // LuaM
+        SubscribeLocalEvent<SprayPainterComponent, GetVerbsEvent<AlternativeVerb>>(OnPainterGetAltVerbs); // SCM
 
         SubscribeLocalEvent<PaintableAirlockComponent, InteractUsingEvent>(OnAirlockInteract);
 
@@ -78,7 +78,7 @@ public abstract partial class SharedSprayPainterSystem : EntitySystem
         if (!TryComp<PaintableAirlockComponent>(target, out var airlock))
             return;
 
-        if (!TryUsePaint(ent, ent.Comp.AirlockChargeCost)) // LuaM
+        if (!TryUsePaint(ent, ent.Comp.AirlockChargeCost)) // SCM
             return;
 
         airlock.Department = args.Department;
@@ -121,7 +121,7 @@ public abstract partial class SharedSprayPainterSystem : EntitySystem
 
     #endregion
 
-    // LuaM-start
+    // SCM-start
     private void OnVehicleColor(Entity<SprayPainterComponent> ent, ref SprayPainterVehicleColorMessage args)
     {
         Color? tint = null;
@@ -139,7 +139,7 @@ public abstract partial class SharedSprayPainterSystem : EntitySystem
         ent.Comp.VehicleColor = tint;
         Dirty(ent);
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnAirlockInteract(Entity<PaintableAirlockComponent> ent, ref InteractUsingEvent args)
     {
@@ -149,7 +149,7 @@ public abstract partial class SharedSprayPainterSystem : EntitySystem
         if (!TryComp<SprayPainterComponent>(args.Used, out var painter))
             return;
 
-        if (!HasPaint(args.Used, painter.AirlockChargeCost, args.User)) // LuaM
+        if (!HasPaint(args.Used, painter.AirlockChargeCost, args.User)) // SCM
         {
             args.Handled = true;
             return;
@@ -184,7 +184,7 @@ public abstract partial class SharedSprayPainterSystem : EntitySystem
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
     {
-        OnDecalPrototypesReloaded(args); // LuaM
+        OnDecalPrototypesReloaded(args); // SCM
 
         if (!args.WasModified<AirlockGroupPrototype>() && !args.WasModified<AirlockDepartmentsPrototype>())
             return;

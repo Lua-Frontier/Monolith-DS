@@ -3,8 +3,8 @@
  * https://github.com/space-wizards/space-station-14/blob/master/LICENSE.TXT
  */
 
-using Content.Shared._LuaM.CCVar; // LuaM
-using Robust.Shared.Configuration; // LuaM
+using Content.Shared._SCM.CCVar; // SCM
+using Robust.Shared.Configuration; // SCM
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Station.Events;
 using Content.Server.Station.Systems;
@@ -19,11 +19,11 @@ namespace Content.Server._CE.ZLevels.Core;
 
 public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
 {
-    [Dependency] private Robust.Shared.Profiling.ProfManager _ceProfile = default!; // LuaM
+    [Dependency] private Robust.Shared.Profiling.ProfManager _ceProfile = default!; // SCM
     [Dependency] private MapSystem _map = default!;
-    [Dependency] private IConfigurationManager _luamCfg = default!; // LuaM
-    [Dependency] private Content.Server.Atmos.EntitySystems.AtmosphereSystem _luamAtmos = default!; // LuaM
-    private bool _luamGridNetworks; // LuaM
+    [Dependency] private IConfigurationManager _scmCfg = default!; // SCM
+    [Dependency] private Content.Server.Atmos.EntitySystems.AtmosphereSystem _scmAtmos = default!; // SCM
+    private bool _scmGridNetworks; // SCM
     [Dependency] private MapLoaderSystem _mapLoader = default!;
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private MetaDataSystem _meta = default!;
@@ -36,14 +36,14 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
         base.Initialize();
 
         InitView();
-        Subs.CVar(_luamCfg, Content.Shared.CCVar.CCVars.CEZLevelsRenderingMaxZLevelsBelowRendering,
-            _ => QueueAllViewerUpdates()); // LuaM
+        Subs.CVar(_scmCfg, Content.Shared.CCVar.CCVars.CEZLevelsRenderingMaxZLevelsBelowRendering,
+            _ => QueueAllViewerUpdates()); // SCM
         InitializeTransit();
         InitializeGroundFriction();
-        Subs.CVar(_luamCfg, LuaMCVars.ZLevelsGridNetworks, value => _luamGridNetworks = value, true); // LuaM
+        Subs.CVar(_scmCfg, SCMCVars.ZLevelsGridNetworks, value => _scmGridNetworks = value, true); // SCM
 
         SubscribeLocalEvent<CEStationZLevelsComponent, StationPostInitEvent>(OnStationPostInit);
-        SubscribeLocalEvent<CEZMapComponent, EntityTerminatingEvent>(OnZMapTerminating); // LuaM
+        SubscribeLocalEvent<CEZMapComponent, EntityTerminatingEvent>(OnZMapTerminating); // SCM
     }
 
     private void OnStationPostInit(Entity<CEStationZLevelsComponent> ent, ref StationPostInitEvent args)
@@ -144,25 +144,25 @@ public sealed partial class CEZLevelsSystem : CESharedZLevelsSystem
 
     public override void Update(float frameTime)
     {
-        using (_ceProfile.Group("CEZ bodies")) // LuaM
+        using (_ceProfile.Group("CEZ bodies")) // SCM
             base.Update(frameTime);
 
-        using (_ceProfile.Group("CEZ gravity")) // LuaM
+        using (_ceProfile.Group("CEZ gravity")) // SCM
             UpdateGridGravity(frameTime);
-        // LuaM-start
-        if (_luamGridNetworks)
+        // SCM-start
+        if (_scmGridNetworks)
         {
-            using (_ceProfile.Group("CEZ friction")) // LuaM
+            using (_ceProfile.Group("CEZ friction")) // SCM
                 UpdateGroundFriction();
-            using (_ceProfile.Group("CEZ walls")) // LuaM
+            using (_ceProfile.Group("CEZ walls")) // SCM
                 UpdateWallCollision();
-            using (_ceProfile.Group("CEZ gaps")) // LuaM
-                LuaMUpdateGapCollision(frameTime);
+            using (_ceProfile.Group("CEZ gaps")) // SCM
+                SCMUpdateGapCollision(frameTime);
         }
-        // LuaM-end
-        using (_ceProfile.Group("CEZ view")) // LuaM
+        // SCM-end
+        using (_ceProfile.Group("CEZ view")) // SCM
             UpdateView(frameTime);
-        using (_ceProfile.Group("CEZ cleanup")) // LuaM
+        using (_ceProfile.Group("CEZ cleanup")) // SCM
             CleanupOrphanedTransitMaps();
     }
 }

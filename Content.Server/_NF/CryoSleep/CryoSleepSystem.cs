@@ -74,8 +74,8 @@ public sealed partial class CryoSleepSystem : SharedCryoSleepSystem
     [Dependency] private SharedTransformSystem _transform = default!;
 
     private readonly Dictionary<NetUserId, StoredBody?> _storedBodies = new();
-    private readonly Dictionary<EntityUid, uint> _expiryTokens = new(); // LuaM
-    private uint _nextExpiryToken; // LuaM
+    private readonly Dictionary<EntityUid, uint> _expiryTokens = new(); // SCM
+    private uint _nextExpiryToken; // SCM
     private EntityUid? _storageMap;
 
     public override void Initialize()
@@ -472,16 +472,16 @@ public sealed partial class CryoSleepSystem : SharedCryoSleepSystem
         }
 
         // Start a timer. When it ends, the body needs to be deleted.
-        var expiryToken = ++_nextExpiryToken; // LuaM
-        _expiryTokens[bodyId] = expiryToken; // LuaM
+        var expiryToken = ++_nextExpiryToken; // SCM
+        _expiryTokens[bodyId] = expiryToken; // SCM
         Timer.Spawn(TimeSpan.FromSeconds(_configurationManager.GetCVar(NFCCVars.CryoExpirationTime)), () =>
         {
-            // LuaM-start
+            // SCM-start
             if (!_expiryTokens.TryGetValue(bodyId, out var currentToken) || currentToken != expiryToken)
                 return;
 
             _expiryTokens.Remove(bodyId);
-            // LuaM-end
+            // SCM-end
 
             if (id != null)
                 ResetCryosleepState(id.Value);
@@ -521,7 +521,7 @@ public sealed partial class CryoSleepSystem : SharedCryoSleepSystem
     private void OnRoundEnded(RoundEndedEvent args)
     {
         _storedBodies.Clear();
-        _expiryTokens.Clear(); // LuaM
+        _expiryTokens.Clear(); // SCM
     }
 
     private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent ev)

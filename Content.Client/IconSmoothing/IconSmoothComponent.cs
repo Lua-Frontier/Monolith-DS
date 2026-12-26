@@ -1,7 +1,7 @@
 using JetBrains.Annotations;
 using Robust.Client.Graphics;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility; // LuaM
+using Robust.Shared.Utility; // SCM
 
 namespace Content.Client.IconSmoothing
 {
@@ -27,7 +27,7 @@ namespace Content.Client.IconSmoothing
         [ViewVariables(VVAccess.ReadWrite), DataField("key")]
         public string? SmoothKey { get; private set; }
 
-        // LuaM-start
+        // SCM-start
         /// <summary>
         ///     We also smooth with objects that have one of these keys, and they smooth with us in turn.
         ///     Unlike a shared key, we can still tell them apart from our own kind, see <see cref="JointBase"/>.
@@ -45,11 +45,11 @@ namespace Content.Client.IconSmoothing
         public string? JointBase;
 
         /// <summary>
-        ///     The RSI the sprite had before <see cref="Content.Client._LuaM.Shuttles.WallStyleSystem"/> replaced it.
+        ///     The RSI the sprite had before <see cref="Content.Client._SCM.Shuttles.WallStyleSystem"/> replaced it.
         /// </summary>
         [ViewVariables]
         public ResPath? UnstyledRsi;
-        // LuaM-end
+        // SCM-end
 
         /// <summary>
         ///     Prepended to the RSI state.

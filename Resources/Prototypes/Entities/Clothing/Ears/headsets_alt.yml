@@ -18,7 +18,7 @@
   - type: ContainerFill
     containers:
       key_slots:
-#      - EncryptionKeyCargo # LuaM: no supply key
+#      - EncryptionKeyCargo # SCM: no supply key
 #      - EncryptionKeyCommand # Frontier
       - EncryptionKeyCommon
   - type: Sprite
@@ -155,6 +155,6 @@
           - EncryptionKeyFreelance
           - EncryptionKeyCommon # Mono
     - type: Sprite
-      sprite: _LuaM/Clothing/Ears/Headsets/vanguard.rsi # LuaM: Clothing/Ears/Headsets/freelance.rsi > _LuaM/Clothing/Ears/Headsets/vanguard.rsi
+      sprite: _SCM/Clothing/Ears/Headsets/vanguard.rsi # SCM: Clothing/Ears/Headsets/freelance.rsi > _SCM/Clothing/Ears/Headsets/vanguard.rsi
     - type: Clothing
-      sprite: _LuaM/Clothing/Ears/Headsets/vanguard.rsi # LuaM: Clothing/Ears/Headsets/freelance.rsi > _LuaM/Clothing/Ears/Headsets/vanguard.rsi
+      sprite: _SCM/Clothing/Ears/Headsets/vanguard.rsi # SCM: Clothing/Ears/Headsets/freelance.rsi > _SCM/Clothing/Ears/Headsets/vanguard.rsi

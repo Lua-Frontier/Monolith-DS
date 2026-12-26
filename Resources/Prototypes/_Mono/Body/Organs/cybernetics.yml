@@ -1,15 +1,15 @@
 - type: entity
-  parent: BaseOrganCNSImplant # LuaM: OrganHumanHeart > BaseOrganCNSImplant, no longer works as a heart
+  parent: BaseOrganCNSImplant # SCM: OrganHumanHeart > BaseOrganCNSImplant, no longer works as a heart
   id: OrganCNSTSFSandevistan
   name: TSF WJY-21X "Leuko" implant suite
   description: An experimental piece of cyberware developed under contract by Erebus HI that is wired into the central nervous system. Equipped with an experimental reverse-engineered slower-recharging design of a MMC sandevistan.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Cybernetics
   - type: Sprite
     sprite: _Mono/Objects/Misc/cybernetics.rsi
@@ -17,23 +17,23 @@
   - type: Organ
     onAdd:
     - type: SandevistanUser # This is worse than the mieyo one, because its reverse engineered or something. My secrets are propietary to my company. I mean, the only difference though is that it cools down a little bit slower.
-      movementSpeedModifier: 1.5 # LuaM: 2 > 1.5
-      safeDuration: 15 # LuaM: activeDuration 8 > safeDuration 15
-      rechargeDuration: 50 # LuaM: 80 > 50
-      projectileDodgeChance: 0.25 # LuaM
+      movementSpeedModifier: 1.5 # SCM: 2 > 1.5
+      safeDuration: 15 # SCM: activeDuration 8 > safeDuration 15
+      rechargeDuration: 50 # SCM: 80 > 50
+      projectileDodgeChance: 0.25 # SCM
 
 - type: entity
-  parent: BaseOrganCNSImplant # LuaM: OrganHumanHeart > BaseOrganCNSImplant, no longer works as a heart
+  parent: BaseOrganCNSImplant # SCM: OrganHumanHeart > BaseOrganCNSImplant, no longer works as a heart
   id: OrganCNSTSFShunt
   name: TSF KR-22 "Zenit" implant suite
   description: A highly experimental piece of cyberware developed in some hellish TSF blacksite that is wired into the central nervous system. Allows the user to do a short localized teleport to any position in their line of sight.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Cybernetics
   - type: Sprite
     sprite: _Mono/Objects/Misc/cybernetics.rsi
@@ -51,13 +51,13 @@
   name: PD-VI LS-210 IAS
   description: A cybernetic organ that replaces the lungs with a suite of filters and other devices. Not enough to keep you breathing in space, but filters out toxic gases and makes you need a little less to breathe.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
-  - type: Tag # LuaM: can not be stashed in a safety deposit box
+  # SCM-end
+  - type: Tag # SCM: can not be stashed in a safety deposit box
     tags:
     - SafetyDepositBlacklist
   - type: EmitSoundOnPickup
@@ -73,7 +73,7 @@
     slotId: lungs
   - type: Gibbable
   - type: Cybernetics
-  - type: CyberwareHumanity # LuaM
+  - type: CyberwareHumanity # SCM
     cost: 1
   - type: Sprite
     sprite: _Mono/Objects/Misc/cybernetics.rsi
@@ -99,13 +99,13 @@
   name: PD-VI VV/KE prosthetic heart
   description: A fast-pumping compact artifical heart. Can process a lot of reagents at once, and lets you take more damage before going down, but lowers your stamina and processes medicine slower.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
-  - type: Tag # LuaM: can not be stashed in a safety deposit box
+  # SCM-end
+  - type: Tag # SCM: can not be stashed in a safety deposit box
     tags:
     - SafetyDepositBlacklist
   - type: EmitSoundOnPickup
@@ -131,7 +131,7 @@
         90: 0.4
   - type: Gibbable
   - type: Cybernetics
-  - type: CyberwareHumanity # LuaM
+  - type: CyberwareHumanity # SCM
     cost: 1
   - type: Sprite
     sprite: _Mono/Objects/Misc/cybernetics.rsi
@@ -153,22 +153,22 @@
     size: Small
 
 - type: entity
-  parent: BaseOrganCNSImplant # LuaM: OrganHumanHeart > BaseOrganCNSImplant, no longer works as a heart
+  parent: BaseOrganCNSImplant # SCM: OrganHumanHeart > BaseOrganCNSImplant, no longer works as a heart
   id: OrganCNSMMCSakimoto
-  name: MMC EVT-001 "Sakimoto" neural implant # LuaM: replacement heart > neural implant
+  name: MMC EVT-001 "Sakimoto" neural implant # SCM: replacement heart > neural implant
   description: A strange piece of cybernetic hardware wired into the central nervous system. The exact manner of how is unknown, but it allows the user to channel a form of latent energy into a single hit.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Cybernetics
   - type: Sprite
     sprite: _Mono/Objects/Misc/cybernetics.rsi
     state: iatric_monitor
-  - type: CyberwareHumanity # LuaM
+  - type: CyberwareHumanity # SCM
     cost: 2
   - type: Organ
     onAdd:
@@ -178,7 +178,7 @@
 - type: entity
   parent: OrganCNSSandevistan
   id: OrganCNSMMCSandevistan
-  name: MMC EVT-002 "Lotus" neural implant # LuaM: replacement heart > neural implant
+  name: MMC EVT-002 "Lotus" neural implant # SCM: replacement heart > neural implant
   description: It's a sterile bag full of a series of autoinjectors, electroneural links, and thermomachines wired into the central nervous system, designed to allow the user to push themselves to the limit.
   components:
   - type: Cybernetics
@@ -188,7 +188,7 @@
   - type: Organ
     onAdd:
     - type: SandevistanUser
-      movementSpeedModifier: 1.5 # LuaM: 2 > 1.5
-      safeDuration: 10 # LuaM: activeDuration 8 > safeDuration 10
+      movementSpeedModifier: 1.5 # SCM: 2 > 1.5
+      safeDuration: 10 # SCM: activeDuration 8 > safeDuration 10
       rechargeDuration: 40
-      projectileDodgeChance: 0.25 # LuaM
+      projectileDodgeChance: 0.25 # SCM

@@ -47,7 +47,7 @@ namespace Content.Goobstation.Shared.MartialArts;
 /// </summary>
 public abstract partial class SharedMartialArtsSystem : EntitySystem
 {
-    // LuaM-start
+    // SCM-start
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private INetManager _net = default!;
     [Dependency] private IPrototypeManager _proto = default!;
@@ -72,7 +72,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
     [Dependency] private StatusEffectsSystem _status = default!;
     [Dependency] private GrabIntentSystem _grab = default!;
     [Dependency] private GrabThrownSystem _grabThrown = default!;
-    // LuaM-end
+    // SCM-end
 
     private const string KnockedDownKey = "KnockedDown";
 
@@ -95,7 +95,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         SubscribeLocalEvent<GrantMartialArtKnowledgeComponent, UseInHandEvent>(OnGrantUse);
         SubscribeLocalEvent<GrantMartialArtKnowledgeComponent, MapInitEvent>(OnGrantMapInit);
 
-        SubscribeLocalEvent<MartialArtsKnowledgeComponent, ToggleMartialArtsActionEvent>(OnToggleMartialArts); // LuaM
+        SubscribeLocalEvent<MartialArtsKnowledgeComponent, ToggleMartialArtsActionEvent>(OnToggleMartialArts); // SCM
         SubscribeLocalEvent<MartialArtsKnowledgeComponent, ComponentShutdown>(OnKnowledgeShutdown);
 
         SubscribeLocalEvent<MartialArtModifiersComponent, GetMeleeAttackRateEvent>(OnGetMeleeAttackRate);
@@ -236,7 +236,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
 
         var knowledge = EnsureComp<MartialArtsKnowledgeComponent>(user);
         knowledge.MartialArtsForm = form;
-        // LuaM-start
+        // SCM-start
         if (form != MartialArtsForms.SleepingCarp)
         {
             knowledge.ToggleAction = _actions.AddAction(user, "ActionToggleMartialArts");
@@ -245,7 +245,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
 
         EnableArt(user, knowledge, art, melee);
         Dirty(user, knowledge);
-        // LuaM-end
+        // SCM-end
 
         if (popup && learnMessage != null)
             _popup.PopupEntity(Loc.GetString(learnMessage.Value), user, user);
@@ -268,7 +268,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         if (_net.IsClient || TerminatingOrDeleted(ent))
             return;
 
-        // LuaM-start
+        // SCM-start
         _actions.RemoveAction(ent.Owner, ent.Comp.ToggleAction);
         if (ent.Comp.Enabled)
             DisableArt(ent);
@@ -365,7 +365,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         if (ent.Comp.MartialArtsForm == MartialArtsForms.SleepingCarp)
             RemComp<AutoDodgeComponent>(ent);
     }
-    // LuaM-end
+    // SCM-end
 
     #endregion
 
@@ -578,7 +578,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
                 args.ModifiersList.Add(GetDamageModifierSet(args.BaseDamage, mult, mod));
         }
 
-        if (_net.IsClient || !TryComp<MartialArtsKnowledgeComponent>(user, out var knowledge) || !knowledge.Enabled) // LuaM
+        if (_net.IsClient || !TryComp<MartialArtsKnowledgeComponent>(user, out var knowledge) || !knowledge.Enabled) // SCM
             return;
 
         switch (knowledge.MartialArtsForm)
@@ -638,7 +638,7 @@ public abstract partial class SharedMartialArtsSystem : EntitySystem
         if (ent.Comp.CurrentTarget is not { } currentTarget
             || TerminatingOrDeleted(currentTarget)
             || !TryComp<MartialArtsKnowledgeComponent>(ent, out var knowledge)
-            || !knowledge.Enabled // LuaM
+            || !knowledge.Enabled // SCM
             || knowledge.MartialArtsForm != proto.MartialArtsForm)
             return false;
 

@@ -116,7 +116,7 @@ public abstract partial class SharedBiomeSystem : EntitySystem
         for (var i = layers.Count - 1; i >= 0; i--)
         {
             var layer = layers[i];
-            // LuaM-start: use the same shoreline for terrain, the seabed and the scanner.
+            // SCM-start: use the same shoreline for terrain, the seabed and the scanner.
             if (layer is BiomeTileLayer { WGIslandRadius: > 0 } band)
             {
                 if (!band.WGInsideIsland(indices))
@@ -125,8 +125,8 @@ public abstract partial class SharedBiomeSystem : EntitySystem
                 tile = MakeTile(indices, GetNoise(band.Noise, seed), ProtoManager.Index(band.Tile), band.Variants);
                 return true;
             }
-            // LuaM-end
-            if (layer is not (BiomeTileLayer or BiomeMetaLayer)) // LuaM: only these can provide floor
+            // SCM-end
+            if (layer is not (BiomeTileLayer or BiomeMetaLayer)) // SCM: only these can provide floor
                 continue;
             var noiseCopy = GetNoise(layer.Noise, seed);
 
@@ -148,11 +148,11 @@ public abstract partial class SharedBiomeSystem : EntitySystem
                 continue;
             }
 
-            // LuaM-start: the threshold was already tested above.
+            // SCM-start: the threshold was already tested above.
             var tileLayer = (BiomeTileLayer) layer;
             tile = MakeTile(indices, noiseCopy, ProtoManager.Index(tileLayer.Tile), tileLayer.Variants);
             return true;
-            // LuaM-end
+            // SCM-end
         }
 
         tile = null;
@@ -171,7 +171,7 @@ public abstract partial class SharedBiomeSystem : EntitySystem
     /// <summary>
     /// Gets the underlying biome tile, ignoring any existing tile that may be there.
     /// </summary>
-    // LuaM-start
+    // SCM-start
     private Tile MakeTile(Vector2i indices, FastNoiseLite noise, ContentTileDefinition tileDef, List<byte>? variants)
     {
         byte variant = 0;
@@ -186,7 +186,7 @@ public abstract partial class SharedBiomeSystem : EntitySystem
 
         return new Tile(tileDef.TileId, variant);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Tries to get the relevant entity for this tile.

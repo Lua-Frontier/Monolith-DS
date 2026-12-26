@@ -6,11 +6,11 @@
   abstract: true
   parent: BaseStorageItem
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - SafetyDepositBox
-  # LuaM-end
+  # SCM-end
   - type: GenericVisualizer
     visuals:
       enum.StorageVisuals.Open:
@@ -22,11 +22,11 @@
       components:
       - IdCard # Fuckery, abusable
       - Currency # Balance
-      - ResearchDisk # LuaM: research point disks
+      - ResearchDisk # SCM: research point disks
       - Store # Balance
       - EncryptionKey # Balance
       - Headset # Ditto
-      - SubdermalImplant # LuaM: Implant > SubdermalImplant
+      - SubdermalImplant # SCM: Implant > SubdermalImplant
       - Storage # Prevent recursion
       - SafetyDepositBox # Prevent recursion
       - ShipyardVoucher # Mfw 6 T4 vouchers in one box
@@ -35,24 +35,24 @@
       - OverwatchConsole # Requested by staff
       - GhostRoleMobSpawner # Reinforcement radios
       - DoorRemote # Requested by staff
-      # - SolutionContainerManager # Commented by LuaM: moved to reagentBlacklist of SafetyDepositBox
+      # - SolutionContainerManager # Commented by SCM: moved to reagentBlacklist of SafetyDepositBox
       - NukeDisk # Might be abusable in some way, who knows.
       - Contraband # items exchangeable for FMC or DC. this also includes a large portion of faction gear which shouldn't be persistent for balance reasons
       - ThiefUndeterminedBackpack # no stashing an entire fucking judge/overseer modsuit or spasaka/TARKHAN/MARSOC kit
       - AccessOverrider # Access configs can bypass the ID card storage.
-      - Pda # LuaM: PDA > Pda
+      - Pda # SCM: PDA > Pda
       - Pill # Bypasses reagent storage
       - MachineBoard # lets you lockbox TSF servers and shit :face_holding_back_tears:
       - Flatpack # ditto
-      # - AmmoBox # LuaM: moved to allowedAmmo of SafetyDepositBox, which refuses every other magazine and ammo box
-      - Produce # LuaM: no plants, including produce worn as clothing
-      - Seed # LuaM: no seed packets
+      # - AmmoBox # SCM: moved to allowedAmmo of SafetyDepositBox, which refuses every other magazine and ammo box
+      - Produce # SCM: no plants, including produce worn as clothing
+      - Seed # SCM: no seed packets
       tags:
       - Unstashable
       - SafetyDepositBlacklist
-      - MailCapsule # LuaM: mail capsules can not be stashed
+      - MailCapsule # SCM: mail capsules can not be stashed
   - type: SafetyDepositBox
-    # LuaM-start
+    # SCM-start
     blacklistExceptions: # allowed even though the blacklist matches them
     - EnergySword
     - EnergySwordNfsd
@@ -100,7 +100,7 @@
       - Magazine762x25mmBox
       - MagazineBoxSmart
       - MagazineBox55_SAM
-    # LuaM-end
+    # SCM-end
   - type: Appearance
   - type: Tag
     tags:
@@ -166,11 +166,11 @@
   description: "A console for purchasing and managing safety deposit boxes."
   parent: BaseStructure
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - SafetyDepositBox
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     netsync: false
     noRot: true

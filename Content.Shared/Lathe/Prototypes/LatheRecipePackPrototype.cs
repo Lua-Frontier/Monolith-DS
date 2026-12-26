@@ -1,7 +1,7 @@
-using System.Linq; // LuaM
-using Content.Shared._WG.CCVar; // LuaM
-using Content.Shared._WG.Planets; // LuaM
-using Robust.Shared.Configuration; // LuaM
+using System.Linq; // SCM
+using Content.Shared._WG.CCVar; // SCM
+using Content.Shared._WG.Planets; // SCM
+using Robust.Shared.Configuration; // SCM
 using Content.Shared.Research.Prototypes;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
@@ -33,12 +33,12 @@ public sealed partial class LatheRecipePackPrototype : IPrototype, IInheritingPr
     [AlwaysPushInheritance]
     public HashSet<ProtoId<LatheRecipePrototype>> Recipes = new();
 
-    // LuaM-start
+    // SCM-start
     [DataField]
     public HashSet<ProtoId<LatheRecipePrototype>>? PlanetRecipes;
 
     [DataField]
-    public Dictionary<LuaMPlanetSwitch, HashSet<ProtoId<LatheRecipePrototype>>>? SurfaceRecipes;
+    public Dictionary<SCMPlanetSwitch, HashSet<ProtoId<LatheRecipePrototype>>>? SurfaceRecipes;
 
     public IEnumerable<ProtoId<LatheRecipePrototype>> GetRecipes(IConfigurationManager cfg)
     {
@@ -57,5 +57,5 @@ public sealed partial class LatheRecipePackPrototype : IPrototype, IInheritingPr
 
         return recipes;
     }
-    // LuaM-end
+    // SCM-end
 }

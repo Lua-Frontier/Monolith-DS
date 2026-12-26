@@ -14,7 +14,7 @@ public sealed partial class BlinkComponent : Component
     [DataField, AutoNetworkedField]
     public bool IsActive = true;
 
-    [DataField] // LuaM: disable dash while a toggleable weapon is active
+    [DataField] // SCM: disable dash while a toggleable weapon is active
     public bool DisableWhenToggleActivated;
 
     [DataField]

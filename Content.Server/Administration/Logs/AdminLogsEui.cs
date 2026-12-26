@@ -28,10 +28,10 @@ public sealed partial class AdminLogsEui : BaseEui
 
     private int _clientBatchSize;
     private bool _isLoading = true;
-    // LuaM-start
+    // SCM-start
     private Dictionary<Guid, string> _players = new();
     private bool _canLoadMore;
-    // LuaM-end
+    // SCM-end
     private int _roundLogs;
     private CancellationTokenSource _logSendCancellation = new();
     private LogFilter _filter;
@@ -110,7 +110,7 @@ public sealed partial class AdminLogsEui : BaseEui
                 _sawmill.Info($"Admin log request from admin with id {Player.UserId.UserId} and name {Player.Name}");
 
                 _logSendCancellation.Cancel();
-                _logSendCancellation.Dispose(); // LuaM
+                _logSendCancellation.Dispose(); // SCM
                 _logSendCancellation = new CancellationTokenSource();
                 _filter = new LogFilter
                 {
@@ -130,15 +130,15 @@ public sealed partial class AdminLogsEui : BaseEui
                 };
 
                 var roundId = _filter.Round ??= CurrentRoundId;
-                await LoadFromDb(roundId, requestLogs: true); // LuaM
+                await LoadFromDb(roundId, requestLogs: true); // SCM
                 break;
             }
             case NextLogsRequest:
             {
                 _sawmill.Info($"Admin log next batch request from admin with id {Player.UserId.UserId} and name {Player.Name}");
 
-                if (_canLoadMore) // LuaM
-                    await SendLogs(false); // LuaM
+                if (_canLoadMore) // SCM
+                    await SendLogs(false); // SCM
                 break;
             }
         }
@@ -154,7 +154,7 @@ public sealed partial class AdminLogsEui : BaseEui
         SendMessage(message);
     }
 
-    // LuaM-start
+    // SCM-start
     private async Task SendLogs(bool replace)
     {
         _canLoadMore = false;
@@ -196,7 +196,7 @@ public sealed partial class AdminLogsEui : BaseEui
                 _adminLogListPool.Return(logs);
         }
     }
-    // LuaM-end
+    // SCM-end
 
     public override void Closed()
     {
@@ -209,7 +209,7 @@ public sealed partial class AdminLogsEui : BaseEui
         _logSendCancellation.Dispose();
     }
 
-    // LuaM-start
+    // SCM-start
     private async Task LoadFromDb(int roundId, bool requestLogs = false)
     {
         var cancel = _filter.CancellationToken;
@@ -257,5 +257,5 @@ public sealed partial class AdminLogsEui : BaseEui
         else
             SendMessage(new NewLogs(new(), true, false));
     }
-    // LuaM-end
+    // SCM-end
 }

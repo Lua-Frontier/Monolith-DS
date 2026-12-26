@@ -11,13 +11,13 @@ public sealed partial class PartExchangerComponent : Component
     [DataField("exchangeDuration")]
     public float ExchangeDuration = 3;
 
-    // LuaM-start
+    // SCM-start
     [DataField]
     public float? RemoteRange;
 
     [DataField]
     public bool BypassPanel;
-    // LuaM-end
+    // SCM-end
 
     [DataField("exchangeSound")]
     public SoundSpecifier ExchangeSound = new SoundPathSpecifier("/Audio/Items/rped.ogg");

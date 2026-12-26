@@ -34,11 +34,11 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
     [Dependency] private MapSystem _map = default!;
     [Dependency] private TransformSystem _transform = default!; // Goobstation
 
-    [Dependency] private Content.Shared.Weapons.Ranged.Systems.SharedGunSystem _guns = default!; // LuaM
+    [Dependency] private Content.Shared.Weapons.Ranged.Systems.SharedGunSystem _guns = default!; // SCM
     private EntityQuery<TransformComponent> _xformQuery;
 
     private const string MeleeLungeKey = "melee-lunge";
-    private const float SelfClickRadius = 0.45f; // LuaM
+    private const float SelfClickRadius = 0.45f; // SCM
 
     public override void Initialize()
     {
@@ -46,7 +46,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         _xformQuery = GetEntityQuery<TransformComponent>();
         SubscribeNetworkEvent<MeleeLungeEvent>(OnMeleeLunge);
         UpdatesOutsidePrediction = true;
-        UpdatesAfter.Add(typeof(TransformSystem)); // LuaM
+        UpdatesAfter.Add(typeof(TransformSystem)); // SCM
     }
 
     public override void FrameUpdate(float frameTime)
@@ -152,8 +152,8 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
                     target = screen.GetDamageableClickedEntity(mousePos); // Goob edit
                 }
 
-                if (target == userOverride || target == entity) // LuaM
-                    return; // LuaM
+                if (target == userOverride || target == entity) // SCM
+                    return; // SCM
 
                 RaisePredictiveEvent(new DisarmAttackEvent(GetNetEntity(target), GetNetCoordinates(coordinates)));
                 return;
@@ -185,11 +185,11 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         // Light attack
         if (useDown == BoundKeyState.Down)
         {
-            // LuaM-start: a glove shot must not also trigger a melee attack.
+            // SCM-start: a glove shot must not also trigger a melee attack.
             if (_guns.TryGetGun(entity, out var gunUid, out _) &&
-                HasComp<Content.Shared._LuaM.Clothing.ModsuitModules.ModsuitModuleComponent>(gunUid))
+                HasComp<Content.Shared._SCM.Clothing.ModsuitModules.ModsuitModuleComponent>(gunUid))
                 return;
-            // LuaM-end
+            // SCM-end
 
             var attackerPos = TransformSystem.GetMapCoordinates(userOverride);
 
@@ -210,12 +210,12 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
             if (HasComp<HandsComponent>(userOverride) && Interaction.CombatModeCanHandInteract(userOverride, target))
                 return;
 
-            if (userOverride != entity && (target == userOverride || target == entity)) // LuaM
-                return; // LuaM
+            if (userOverride != entity && (target == userOverride || target == entity)) // SCM
+                return; // SCM
 
             // -- Клик по прозрачной части своего спрайта давал промах кулаком прямо в себя: анимация удара по себе, её видели и другие
-            if (target == null && weaponUid == userOverride && (attackerPos.Position - mousePos.Position).Length() < SelfClickRadius) // LuaM
-                return; // LuaM
+            if (target == null && weaponUid == userOverride && (attackerPos.Position - mousePos.Position).Length() < SelfClickRadius) // SCM
+                return; // SCM
 
             RaisePredictiveEvent(new LightAttackEvent(GetNetEntity(target), GetNetEntity(weaponUid), GetNetCoordinates(coordinates)));
         }
@@ -292,12 +292,12 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
         // This should really be improved. GetEntitiesInArc uses pos instead of bounding boxes.
         // Server will validate it with InRangeUnobstructed.
-        // LuaM-start
+        // SCM-start
         var entities = GetNetEntitySet(ArcRayCast(userPos, direction.ToWorldAngle(), component.Angle, distance, userXform.MapID, user));
         if (entities.Count > MaxTargets)
             entities = entities.Take(MaxTargets).ToHashSet();
         RaisePredictiveEvent(new HeavyAttackEvent(GetNetEntity(meleeUid), entities, GetNetCoordinates(coordinates)));
-        // LuaM-end
+        // SCM-end
     }
 
     private void ClientDisarm(EntityUid attacker, MapCoordinates mousePos, EntityCoordinates coordinates)
@@ -326,11 +326,11 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         if (HasComp<HandsComponent>(attacker) && Interaction.CombatModeCanHandInteract(attacker, target))
             return;
 
-        if (attacker != _player.LocalEntity && (target == attacker || target == _player.LocalEntity)) // LuaM
-            return; // LuaM
+        if (attacker != _player.LocalEntity && (target == attacker || target == _player.LocalEntity)) // SCM
+            return; // SCM
 
-        if (target == null && weaponUid == attacker && (attackerPos.Position - mousePos.Position).Length() < SelfClickRadius) // LuaM
-            return; // LuaM
+        if (target == null && weaponUid == attacker && (attackerPos.Position - mousePos.Position).Length() < SelfClickRadius) // SCM
+            return; // SCM
 
         RaisePredictiveEvent(new LightAttackEvent(GetNetEntity(target), GetNetEntity(weaponUid), GetNetCoordinates(coordinates)));
     }

@@ -344,7 +344,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
         if (!TryComp(uid, out InstrumentComponent? instrument))
             return;
 
-        if (msg.MidiEvent.Length == 0 || !instrument.Playing // LuaM
+        if (msg.MidiEvent.Length == 0 || !instrument.Playing // SCM
             || args.SenderSession.AttachedEntity != instrument.InstrumentPlayer
             || instrument.InstrumentPlayer == null
             || args.SenderSession.AttachedEntity is not { } attached)
@@ -404,7 +404,7 @@ public sealed partial class InstrumentSystem : SharedInstrumentSystem
 
         if (send || !instrument.RespectMidiLimits)
         {
-            RaiseNetworkEvent(msg, Filter.Pvs(uid, entityManager: EntityManager).RemovePlayerByAttachedEntity(attached)); // LuaM
+            RaiseNetworkEvent(msg, Filter.Pvs(uid, entityManager: EntityManager).RemovePlayerByAttachedEntity(attached)); // SCM
         }
     }
 

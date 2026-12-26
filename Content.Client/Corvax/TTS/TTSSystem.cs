@@ -1,16 +1,16 @@
-// LuaM-start
+// SCM-start
 using System.IO;
 using Content.Goobstation.Client.Audio;
-using Content.Shared._LuaM.Cyberware;
+using Content.Shared._SCM.Cyberware;
 using Robust.Shared.Audio.Components;
 using Robust.Shared.Timing;
-// LuaM-end
+// SCM-end
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.Corvax.TTS;
-using Content.Shared._LuaM.Hearing; // LuaM
+using Content.Shared._SCM.Hearing; // SCM
 using Robust.Client.Audio;
-using Robust.Client.Player; // LuaM
+using Robust.Client.Player; // SCM
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
@@ -25,9 +25,9 @@ namespace Content.Client.Corvax.TTS;
 public sealed partial class TTSSystem : EntitySystem
 {
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private IAudioManager _audioManager = default!; // LuaM
+    [Dependency] private IAudioManager _audioManager = default!; // SCM
     [Dependency] private AudioSystem _audio = default!;
-    [Dependency] private IPlayerManager _player = default!; // LuaM
+    [Dependency] private IPlayerManager _player = default!; // SCM
 
     private ISawmill _sawmill = default!;
 
@@ -43,7 +43,7 @@ public sealed partial class TTSSystem : EntitySystem
     private bool _playRadio = true;
     private int _fileIdx;
 
-    // LuaM-start
+    // SCM-start
     [Dependency] private AudioEffectSystem _effects = default!;
     [Dependency] private IGameTiming _timing = default!;
 
@@ -173,7 +173,7 @@ public sealed partial class TTSSystem : EntitySystem
                 source, stream, path, parameters.AddVolume(-12f + 10f * amount)));
         }
     }
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
@@ -188,12 +188,12 @@ public sealed partial class TTSSystem : EntitySystem
     public override void Shutdown()
     {
         base.Shutdown();
-        // LuaM-start
+        // SCM-start
         _incoming.Clear();
         _voices.Clear();
         _echoes.Clear();
         FreeStreams();
-        // LuaM-end
+        // SCM-end
         _cfg.UnsubValueChanged(CCVars.TTSVolume, OnTtsVolumeChanged);
         _cfg.UnsubValueChanged(CCVars.TTSVolumeRadio, OnTtsRadioVolumeChanged);
         _cfg.UnsubValueChanged(CCVars.RadioTTSSoundsEnabled, OnTtsPlayRadioChanged);
@@ -219,7 +219,7 @@ public sealed partial class TTSSystem : EntitySystem
         _playRadio = radio;
     }
 
-    // LuaM-start
+    // SCM-start
     private bool CanPlay(PlayTTSEvent ev)
     {
         return (ev.IsRadio ? _playRadio && _volumeRadio > 0f : _volume > 0f)
@@ -273,7 +273,7 @@ public sealed partial class TTSSystem : EntitySystem
             .WithMaxDistance(AdjustDistance(ev.IsWhisper));
         PlayVoice(stream, source, new ResolvedPathSpecifier(path), audioParams, false);
     }
-    // LuaM-end
+    // SCM-end
 
     private float AdjustVolume(bool isWhisper, bool isRadio)
     {

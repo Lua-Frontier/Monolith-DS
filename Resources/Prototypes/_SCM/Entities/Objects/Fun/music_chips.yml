@@ -1,0 +1,104 @@
+# SCM - This file is licensed under AGPLv3
+# Copyright (c) 2026 SCM Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  id: BaseBoomboxMusicChip
+  parent: BaseItem
+  abstract: true
+  name: music chip
+  components:
+  - type: Item
+    size: Tiny
+    sprite: Objects/Devices/encryption_keys.rsi # Keep the boombox in-hand sprites off the chip.
+  - type: Sprite
+    sprite: _SCM/Objects/Fun/boombox.rsi
+
+- type: entity
+  id: BoomboxMusicChipStandard
+  parent: BaseBoomboxMusicChip
+  name: standard music chip
+  description: The jukebox collection on a single chip.
+  components:
+  - type: Sprite
+    state: standard
+  - type: BoomboxChip
+    playlist: standard
+  - type: StaticPrice
+    price: 500
+    vendPrice: 5000
+
+- type: entity
+  id: BoomboxMusicChipUSSP
+  parent: BaseBoomboxMusicChip
+  name: USSP music chip
+  description: A gold star marks the olive casing.
+  components:
+  - type: Sprite
+    state: ussp
+  - type: BoomboxChip
+    playlist: ussp
+  - type: StaticPrice
+    price: 625
+    vendPrice: 5000
+
+- type: entity
+  id: BoomboxMusicChipViper
+  parent: BaseBoomboxMusicChip
+  name: Viper Group music chip
+  description: A dark blue music chip with a red Viper Group emblem and an amber indicator.
+  components:
+  - type: Sprite
+    state: viper
+  - type: BoomboxChip
+    playlist: viper
+  - type: StaticPrice
+    price: 625
+    vendPrice: 5000
+
+- type: entity
+  id: BoomboxMusicChipTSF
+  parent: BaseBoomboxMusicChip
+  name: TSF music chip
+  description: A silver music chip bearing the blue and white Federation insignia.
+  components:
+  - type: Sprite
+    state: tsf
+  - type: BoomboxChip
+    playlist: tsf
+
+- type: entity
+  id: BoomboxMusicChipVanguard
+  parent: BaseBoomboxMusicChip
+  name: Nordfall Vanguard music chip
+  description: Crimson wings frame the insignia of the Vanguard.
+  components:
+  - type: Sprite
+    state: vanguard
+  - type: BoomboxChip
+    playlist: vanguard
+
+- type: entity
+  id: BoomboxMusicChipMMC
+  parent: BaseBoomboxMusicChip
+  name: MMC music chip
+  description: A golden M is stamped on the graphite casing.
+  components:
+  - type: Sprite
+    state: mmc
+  - type: BoomboxChip
+    playlist: mmc
+
+- type: entity
+  id: BoomboxMusicChipForgotten
+  parent: BaseBoomboxMusicChip
+  name: chip of forgotten tracks
+  description: Some will regret ever playing it. Others will find the best of the best here. Strictly for connoisseurs.
+  components:
+  - type: Sprite
+    state: forgotten
+  - type: BoomboxChip
+    playlist: forgotten
+  - type: StaticPrice
+    price: 500
+    vendPrice: 5000

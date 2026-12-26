@@ -1,0 +1,256 @@
+- type: constructionGraph
+  id: SCMSeat
+  start: start
+  graph:
+    - node: start
+      actions:
+        - !type:DestroyEntity {}
+      edges:
+        - to: scmchairpizzeria
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: scmchairred
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: scmchairwhite
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: scmchairbarstool
+          steps:
+            - material: Steel
+              amount: 2
+              doAfter: 1
+        - to: scmchairbarstool2
+          steps:
+            - material: Steel
+              amount: 2
+              doAfter: 1
+        - to: scmchaircomfyblack
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: scmchaircomfymaroon
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: scmchaircomfywhite
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: scmchairking
+          steps:
+            - material: Gold
+              amount: 3
+              doAfter: 1
+            - material: Cloth
+              amount: 1
+              doAfter: 1
+        - to: scmchairrich
+          steps:
+            - material: Gold
+              amount: 3
+              doAfter: 1
+            - material: Cloth
+              amount: 1
+              doAfter: 1
+        - to: scmchairrichwhite
+          steps:
+            - material: Gold
+              amount: 3
+              doAfter: 1
+            - material: Cloth
+              amount: 1
+              doAfter: 1
+        - to: scmchairstyle
+          steps:
+            - material: Steel
+              amount: 2
+              doAfter: 1
+        - to: scmchairwoodenstool
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+        - to: scmchairwoodenstool2
+          steps:
+            - material: WoodPlank
+              amount: 2
+              doAfter: 1
+
+    - node: scmchairpizzeria
+      entity: SCMChairPizzeria
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchairred
+      entity: SCMChairRed
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchairwhite
+      entity: SCMChairWhite
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchairbarstool
+      entity: SCMChairBarStool
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchairbarstool2
+      entity: SCMChairBarStool2
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchaircomfyblack
+      entity: SCMChairComfyBlack
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchaircomfymaroon
+      entity: SCMChairComfyMaroon
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchaircomfywhite
+      entity: SCMChairComfyWhite
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchairking
+      entity: SCMChairKing
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: IngotGold1
+              amount: 3
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 1
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchairrich
+      entity: SCMChairRich
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: IngotGold1
+              amount: 3
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 1
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchairrichwhite
+      entity: SCMChairRichWhite
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: IngotGold1
+              amount: 3
+            - !type:SpawnPrototype
+              prototype: MaterialCloth1
+              amount: 1
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchairstyle
+      entity: SCMChairStyle
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: SheetSteel1
+              amount: 2
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchairwoodenstool
+      entity: SCMChairWoodenStool
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+          steps:
+            - tool: Screwing
+              doAfter: 2
+
+    - node: scmchairwoodenstool2
+      entity: SCMChairWoodenStool2
+      edges:
+        - to: start
+          completed:
+            - !type:SpawnPrototype
+              prototype: MaterialWoodPlank1
+          steps:
+            - tool: Screwing
+              doAfter: 2

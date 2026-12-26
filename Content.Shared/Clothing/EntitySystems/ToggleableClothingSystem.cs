@@ -281,7 +281,7 @@ public sealed partial class ToggleableClothingSystem : EntitySystem
         if (comp.LifeStage > ComponentLifeStage.Running)
             return;
 
-        if (TerminatingOrDeleted(comp.AttachedUid)) // LuaM
+        if (TerminatingOrDeleted(comp.AttachedUid)) // SCM
             return;
 
         if (!TryComp(comp.AttachedUid, out ToggleableClothingComponent? toggleableComp))
@@ -477,13 +477,13 @@ public sealed partial class ToggleableClothingSystem : EntitySystem
         if (comp.Container!.Count != 0)
         {
             DebugTools.Assert(comp.ClothingUids.Count != 0, "Unexpected entity present inside of a toggleable clothing container.");
-            UpdateActionIcon(toggleable); // LuaM
+            UpdateActionIcon(toggleable); // SCM
             return;
         }
 
         if (comp.ClothingUids.Count != 0 && comp.ActionEntity != null)
         {
-            UpdateActionIcon(toggleable); // LuaM
+            UpdateActionIcon(toggleable); // SCM
             return;
         }
 
@@ -515,13 +515,13 @@ public sealed partial class ToggleableClothingSystem : EntitySystem
 
         Dirty(toggleable, comp);
 
-        // if (_actionContainer.EnsureAction(toggleable, ref comp.ActionEntity, out var action, comp.Action)) // LuaM
-        //     _actionsSystem.SetEntityIcon(comp.ActionEntity.Value, toggleable, action); // LuaM
-        if (_actionContainer.EnsureAction(toggleable, ref comp.ActionEntity, out _, comp.Action)) // LuaM
-            UpdateActionIcon(toggleable); // LuaM
+        // if (_actionContainer.EnsureAction(toggleable, ref comp.ActionEntity, out var action, comp.Action)) // SCM
+        //     _actionsSystem.SetEntityIcon(comp.ActionEntity.Value, toggleable, action); // SCM
+        if (_actionContainer.EnsureAction(toggleable, ref comp.ActionEntity, out _, comp.Action)) // SCM
+            UpdateActionIcon(toggleable); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// The toggle action shows the helmet: the icon of the whole suit is hard to make out on the hotbar.
     /// Without a helmet it shows the only attached piece, and the suit itself when there are several.
@@ -548,7 +548,7 @@ public sealed partial class ToggleableClothingSystem : EntitySystem
 
         _actionsSystem.SetEntityIcon(action, icon ?? toggleable.Owner, actionData);
     }
-    // LuaM-end
+    // SCM-end
 
     // Checks status of all attached clothings toggle status
     public ToggleableClothingAttachedStatus GetAttachedToggleStatus(EntityUid toggleable, ToggleableClothingComponent? component = null)

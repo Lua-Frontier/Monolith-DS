@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Announcements; // LuaM
+using Content.Shared._SCM.Announcements; // SCM
 using Content.Server.UserInterface;
 using Content.Shared.Communications;
 using Robust.Shared.Audio;
@@ -36,7 +36,7 @@ namespace Content.Server.Communications
         [DataField]
         public Color Color = Color.Gold;
 
-        // LuaM: explicit faction presentation, independent of chat text or alert colours.
+        // SCM: explicit faction presentation, independent of chat text or alert colours.
         [DataField]
         public ScreenAnnouncementStyle ScreenStyle = ScreenAnnouncementStyle.System;
 

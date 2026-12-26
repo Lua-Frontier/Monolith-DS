@@ -5,7 +5,7 @@
   description: A rooty tooty point and shooty.
   abstract: true
   components:
-  - type: ParticleOnGunShot # LuaM: powder smoke particles from Hullrot
+  - type: ParticleOnGunShot # SCM: powder smoke particles from Hullrot
     effect: MuzzleSmoke
     inheritAngle: true
   - type: Sprite
@@ -76,7 +76,7 @@
   - type: Multishot
     missChance: 0.4
     spreadMultiplier: 3
-    spreadAddition: 45 # LuaM: 60 > 45
+    spreadAddition: 45 # SCM: 60 > 45
   # Goobstation edit end
   # Mono - Gun stock attack
   - type: MeleeRequiresWield

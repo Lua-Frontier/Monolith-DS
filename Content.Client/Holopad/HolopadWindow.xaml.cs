@@ -1,6 +1,6 @@
 using Content.Client.Popups;
 using Content.Client.UserInterface.Controls;
-using Content.Shared._LuaM.HoloComms; // LuaM
+using Content.Shared._SCM.HoloComms; // SCM
 using Content.Shared.Access.Systems;
 using Content.Shared.Holopad;
 using Content.Shared.Telephone;
@@ -43,7 +43,7 @@ public sealed partial class HolopadWindow : FancyWindow
     public event Action? SendHolopadStartBroadcastMessageAction;
     public event Action? SendHolopadActivateProjectorMessageAction;
     public event Action? SendHolopadRequestStationAiMessageAction;
-    public event Action<bool>? SendShipCommsDoNotDisturbMessageAction; // LuaM
+    public event Action<bool>? SendShipCommsDoNotDisturbMessageAction; // SCM
 
     public HolopadWindow()
     {
@@ -63,7 +63,7 @@ public sealed partial class HolopadWindow : FancyWindow
         StartBroadcastButton.OnPressed += args => { OnHolopadStartBroadcastMessage(); };
         ActivateProjectorButton.OnPressed += args => { OnHolopadActivateProjectorMessage(); };
         RequestStationAiButton.OnPressed += args => { OnHolopadRequestStationAiMessage(); };
-        DoNotDisturbButton.OnToggled += args => SendShipCommsDoNotDisturbMessageAction?.Invoke(args.Pressed); // LuaM
+        DoNotDisturbButton.OnToggled += args => SendShipCommsDoNotDisturbMessageAction?.Invoke(args.Pressed); // SCM
 
         // Frontier - disable the call AI button until AI is finished implemented
         RequestStationAiButton.Visible = false;
@@ -297,7 +297,7 @@ public sealed partial class HolopadWindow : FancyWindow
         RequestStationAiButton.Disabled = (_currentState != TelephoneState.Idle || lockButtons);
         ActivateProjectorButton.Disabled = (_currentState != TelephoneState.Idle || lockButtons);
 
-        // LuaM - the ship holopads share the do not disturb of their ship with the shuttle consoles
+        // SCM - the ship holopads share the do not disturb of their ship with the shuttle consoles
         var shipLine = _entManager.TryGetComponent<ShipCommsLineComponent>(_owner.Value, out var line) && line.Enabled;
         DoNotDisturbContainer.Visible = shipLine && _currentUiKey == HolopadUiKey.InteractionWindow;
         if (line != null)

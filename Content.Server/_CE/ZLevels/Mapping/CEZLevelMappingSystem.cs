@@ -44,7 +44,7 @@ public sealed partial class CEZLevelMappingSystem : EntitySystem
 
     private void OnMapInit(Entity<CEZMapComponent> ent, ref MapInitEvent args)
     {
-        // LuaM: on a live map EnsureComp runs MapInit before attachment. OnAddedIntoZNetwork handles it.
+        // SCM: on a live map EnsureComp runs MapInit before attachment. OnAddedIntoZNetwork handles it.
         if (ent.Comp.NetworkUid == EntityUid.Invalid || !_zLevels.TryGetMapNetwork(ent, out var network))
             return;
 

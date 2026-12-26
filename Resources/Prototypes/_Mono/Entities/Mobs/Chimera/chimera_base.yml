@@ -138,8 +138,8 @@
         scaleByQuantity: true
         damage:
           groups:
-            Burn: -1.5 # LuaM: -2 > -1.5
-            Brute: -1.25 # LuaM: -1.5 > -1.25
+            Burn: -1.5 # SCM: -2 > -1.5
+            Brute: -1.25 # SCM: -1.5 > -1.25
     - reagents: [Mesotaxinide]
       methods: [Touch] # SIGNIFICANTLY nerfed as to not be an instant kill button.
       effects:
@@ -147,11 +147,11 @@
         scaleByQuantity: true
         damage:
           groups:
-            Burn: 3 # LuaM: 6 > 3
-            Brute: 3.5 # LuaM: 7 > 3.5
+            Burn: 3 # SCM: 6 > 3
+            Brute: 3.5 # SCM: 7 > 3.5
           types:
-            Caustic: 10 # LuaM: 20 > 10
-            Cellular: 2.5 # LuaM: 5 > 2.5
+            Caustic: 10 # SCM: 20 > 10
+            Cellular: 2.5 # SCM: 5 > 2.5
   - type: SurgeryTarget
   - type: Body
     prototype: ChimeraBeast

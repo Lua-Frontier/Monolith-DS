@@ -1,16 +1,16 @@
-- type: localizedDataset # LuaM
+- type: localizedDataset # SCM
   id: AsteroidDiscoverer
   values:
     prefix: names-asteroid-discoverer-
     count: 18
 
-- type: localizedDataset # LuaM
+- type: localizedDataset # SCM
   id: AsteroidDiscovererMajor
   values:
     prefix: names-asteroid-discoverer-major-
     count: 48
 
-#- type: dataset # Commented by LuaM
+#- type: dataset # Commented by SCM
 #  id: AsteroidDiscoverer
 #  values:
 #  - /LINEAR # Real near-earth asteroid survey
@@ -33,7 +33,7 @@
 #  - /INSO-Catalina
 #  - /INSO-Skiff
 
-#- type: dataset # Commented by LuaM
+#- type: dataset # Commented by SCM
 #  id: AsteroidDiscovererMajor # For the 3 largest sizes
 #  values:
 #  # The following names are mostly taken from the first page of https://en.wikipedia.org/w/index.php?title=Category:Discoveries_by_LINEAR

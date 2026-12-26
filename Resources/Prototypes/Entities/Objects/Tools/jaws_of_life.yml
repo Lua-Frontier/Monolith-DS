@@ -28,7 +28,7 @@
     pryPowered: true
     useSound: /Audio/Items/jaws_pry.ogg
   - type: UseDelay # Goobstation - For insta prying
-    delay: 0.5 # LuaM: 1 > 0.5
+    delay: 0.5 # SCM: 1 > 0.5
   - type: MultipleTool
     statusShowBehavior: true
     entries:
@@ -56,7 +56,7 @@
 
 - type: entity
   name: advanced jaws of life # Mono
-  parent: JawsOfLife # Mono # LuaM: removed BaseFactionGearPDVT1
+  parent: JawsOfLife # Mono # SCM: removed BaseFactionGearPDVT1
   id: SyndicateJawsOfLife
   description: Useful for entering the station or its departments.
   components:

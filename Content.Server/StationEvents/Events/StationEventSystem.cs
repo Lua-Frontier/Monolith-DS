@@ -1,4 +1,4 @@
-using Content.Server._LuaM.Audio; // LuaM
+using Content.Server._SCM.Audio; // SCM
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking;
@@ -27,7 +27,7 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
     [Dependency] protected StationSystem StationSystem = default!;
     [Dependency] protected RadioSystem RadioSystem = default!; // Frontier
     [Dependency] protected MapSystem MapSystem = default!; // Frontier
-    [Dependency] protected AnnouncementAudioSystem AnnouncementAudio = default!; // LuaM
+    [Dependency] protected AnnouncementAudioSystem AnnouncementAudio = default!; // SCM
 
     protected ISawmill Sawmill = default!;
 
@@ -62,7 +62,7 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
             RadioSystem.SendRadioMessage(uid, message, stationEvent.StartRadioAnnouncementChannel, mapUid, escapeMarkup: false);
         }
 
-        AnnouncementAudio.Mark(Audio.PlayGlobal(stationEvent.StartAudio, allPlayersInGame, true)); // LuaM
+        AnnouncementAudio.Mark(Audio.PlayGlobal(stationEvent.StartAudio, allPlayersInGame, true)); // SCM
     }
 
     /// <inheritdoc/>
@@ -110,7 +110,7 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
         }
         // End Frontier
 
-        AnnouncementAudio.Mark(Audio.PlayGlobal(stationEvent.EndAudio, allPlayersInGame, true)); // LuaM
+        AnnouncementAudio.Mark(Audio.PlayGlobal(stationEvent.EndAudio, allPlayersInGame, true)); // SCM
     }
 
     /// <summary>
@@ -148,7 +148,7 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
                     var mapUid = MapSystem.GetMap(GameTicker.DefaultMap); // Hack: need a reference to a valid entity on the default map - the map itself works.
                     RadioSystem.SendRadioMessage(uid, message, stationEvent.WarningRadioAnnouncementChannel, mapUid, escapeMarkup: false);
                 }
-                AnnouncementAudio.Mark(Audio.PlayGlobal(stationEvent.WarningAudio, allPlayersInGame, true)); // LuaM
+                AnnouncementAudio.Mark(Audio.PlayGlobal(stationEvent.WarningAudio, allPlayersInGame, true)); // SCM
                 stationEvent.WarningAnnounced = true;
             }
             // End Frontier

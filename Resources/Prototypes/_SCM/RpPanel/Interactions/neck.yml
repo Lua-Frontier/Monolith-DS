@@ -1,0 +1,61 @@
+- type: rpInteraction
+  id: BiteNeck
+  category: Neck
+  kind: Soft
+  sound:
+    collection: RpPat
+  messages: RpBiteNeckMessages
+  icon: _SCM/Interface/RpPanel/bite_neck.png
+  userRequirements:
+  - !type:SpeciesRequirement
+    inverted: true
+    species:
+    - IPC
+  targetRequirements:
+  - !type:SpeciesRequirement
+    inverted: true
+    species:
+    - IPC
+
+- type: rpInteraction
+  id: StretchNeck
+  category: Neck
+  kind: Soft
+  sound:
+    collection: RpStretchNeck
+  selfMessages: RpStretchNeckSelfMessages
+  icon: _SCM/Interface/RpPanel/pat_neck.png
+  userRequirements:
+  - !type:SpeciesRequirement
+    inverted: true
+    species:
+    - IPC
+
+- type: rpInteraction
+  id: GrabsNeck
+  category: Neck
+  kind: Harmful
+  sound:
+    collection: RpPat
+  messages: RpGrabsNeckMessages
+  icon: _SCM/Interface/RpPanel/grab_neck.png
+
+- type: rpInteraction
+  id: StepOnNeck
+  category: Neck
+  kind: Harmful
+  sound:
+    collection: RpPat
+  messages: RpStepOnNeckMessages
+  icon: _SCM/Interface/RpPanel/step_on_neck.png
+  targetRequirements:
+  - !type:TargetOnFloorRequirement
+
+- type: rpInteraction
+  id: AdjustCollar
+  category: Neck
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpAdjustCollarMessages
+  icon: _SCM/Interface/RpPanel/pat_neck.png

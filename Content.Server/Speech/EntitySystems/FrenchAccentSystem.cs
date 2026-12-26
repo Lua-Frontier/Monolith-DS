@@ -13,10 +13,10 @@ public sealed partial class FrenchAccentSystem : EntitySystem
     private static readonly Regex RegexTh = new(@"th", RegexOptions.IgnoreCase);
     private static readonly Regex RegexStartH = new(@"(?<!\w)h", RegexOptions.IgnoreCase);
     private static readonly Regex RegexSpacePunctuation = new(@"(?<=\w\w)[!?;:](?!\w)", RegexOptions.IgnoreCase);
-// LuaM-start:
+// SCM-start:
     private static readonly Regex RegexRussianH = new(@"х", RegexOptions.IgnoreCase);
     private static readonly Regex RegexRussianSoftSign = new(@"ь", RegexOptions.IgnoreCase);
-// LuaM-end.
+// SCM-end.
 
     public override void Initialize()
     {
@@ -40,10 +40,10 @@ public sealed partial class FrenchAccentSystem : EntitySystem
         // spaces out ! ? : and ;.
         msg = RegexSpacePunctuation.Replace(msg, " $&");
 
-// LuaM-start:
+// SCM-start:
         msg = RegexRussianH.Replace(msg, "г");
         msg = RegexRussianSoftSign.Replace(msg, "");
-// LuaM-end.
+// SCM-end.
 
         return msg;
     }

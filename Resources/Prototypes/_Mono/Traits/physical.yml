@@ -4,7 +4,7 @@
   description: trait-prybar-prosthetics-desc
   category: Physical
   cost: 2
-  mutuallyExclusiveTraits: # LuaM: no chrome with chrome intolerance
+  mutuallyExclusiveTraits: # SCM: no chrome with chrome intolerance
   - ChromeIntolerance
   components:
   - type: PrybarProsthetics
@@ -120,7 +120,7 @@
   description: trait-bionic-legs-desc
   category: Physical
   cost: 2
-  mutuallyExclusiveTraits: # LuaM: no chrome with chrome intolerance
+  mutuallyExclusiveTraits: # SCM: no chrome with chrome intolerance
   - ChromeIntolerance
   components:
   - type: BionicLegs
@@ -201,7 +201,7 @@
   speciesBlacklist:
    - Felinid
    - Tajaran
-   - IPC # LuaM: IPCs are not slowed down by damage
+   - IPC # SCM: IPCs are not slowed down by damage
   components:
     - type: SlowOnDamage
       speedModifierThresholds:
@@ -287,7 +287,7 @@
   speciesBlacklist:
   - Felinid
   - Tajaran
-  - IPC # LuaM: IPCs are not slowed down by damage
+  - IPC # SCM: IPCs are not slowed down by damage
   blacklist:
     components:
     - BorgChassis
@@ -303,7 +303,7 @@
   description: trait-dermal-armor-desc
   category: Physical
   cost: 6
-  mutuallyExclusiveTraits: # LuaM: no chrome with chrome intolerance
+  mutuallyExclusiveTraits: # SCM: no chrome with chrome intolerance
   - ChromeIntolerance
   components:
   - type: DamageProtectionBuff
@@ -331,7 +331,7 @@
   components:
   - type: DamageProtectionBuff
     modifiers:
-      lymphocytes: # LuaM: dermal > lymphocytes, so the dermal armor implant does not replace it
+      lymphocytes: # SCM: dermal > lymphocytes, so the dermal armor implant does not replace it
         id: HardenedLymphocytesTrait
         flatReductions:
           Radiation: 1
@@ -402,7 +402,7 @@
   name: trait-nanite-repair-drones-name
   description: trait-nanite-repair-drones-desc
   category: Physical
-  cost: 6 # LuaM: 8 > 6
+  cost: 6 # SCM: 8 > 6
   speciesBlacklist:
   - Human
   - Chitinid
@@ -421,9 +421,9 @@
   - Dwarf
   - SlimePerson
   - Felinid
-  - Avali # LuaM
-  - Shark # LuaM
-  - Ariral # LuaM
+  - Avali # SCM
+  - Shark # SCM
+  - Ariral # SCM
   - Tajaran
   - Feroxi
   - Demon # Forge Change
@@ -457,8 +457,8 @@
   name: trait-heretic-name
   description: trait-heretic-desc
   category: Physical
-  cost: -10 # LuaM: 0 > -10, gives 10 trait points. PDV, TSF, medical, VG, USSP and MMC jobs can't take it.
-  mutuallyExclusiveTraits: # LuaM: either this or the TSF side of it
+  cost: -10 # SCM: 0 > -10, gives 10 trait points. PDV, TSF, medical, VG, USSP and MMC jobs can't take it.
+  mutuallyExclusiveTraits: # SCM: either this or the TSF side of it
   - FederationWanted
   blacklist:
     components:

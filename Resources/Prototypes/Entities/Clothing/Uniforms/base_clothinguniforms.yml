@@ -53,7 +53,7 @@
   - type: Clothing
     slots: [innerclothing]
     femaleMask: UniformTop
-    coversShoes: true # LuaM
+    coversShoes: true # SCM
 
 - type: entity
   abstract: true
@@ -61,12 +61,12 @@
   id: ClothingUniformBase
   components:
   - type: SuitSensor
-    randomMode: false # LuaM
-    mode: SensorCords # LuaM
+    randomMode: false # SCM
+    mode: SensorCords # SCM
   - type: ToggleableSignature
     blip:
       radarColor: Cyan
-      scale: 1 # LuaM 0.5 > 1
+      scale: 1 # SCM 0.5 > 1
       requireNoGrid: true
   - type: DeviceNetwork
     deviceNetId: Wireless
@@ -84,4 +84,4 @@
   - type: Clothing
     slots: [innerclothing]
     femaleMask: UniformTop
-    coversShoes: true # LuaM
+    coversShoes: true # SCM

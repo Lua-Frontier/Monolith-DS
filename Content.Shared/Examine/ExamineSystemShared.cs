@@ -1,11 +1,11 @@
-using Content.Shared._LuaM.Shuttles; // LuaM
+using Content.Shared._SCM.Shuttles; // SCM
 using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
 using System.Text;
 using Content.Shared.Eye.Blinding.Components;
 using Content.Shared.Ghost;
-using Content.Shared._LuaM.Cyberware; // LuaM
+using Content.Shared._SCM.Cyberware; // SCM
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -27,7 +27,7 @@ namespace Content.Shared.Examine
         [Dependency] private IEntityManager _entity = default!;
         [Dependency] protected MobStateSystem MobStateSystem = default!;
 
-        [Dependency] private ShuttleHullSystem _hull = default!; // LuaM
+        [Dependency] private ShuttleHullSystem _hull = default!; // SCM
 
         public const float MaxRaycastRange = 100;
 
@@ -108,14 +108,14 @@ namespace Content.Shared.Examine
             if (examinerComp.SkipChecks)
                 return true;
 
-            // LuaM-start: a berserk in frenzy sees creatures as shadows and can not make them out
+            // SCM-start: a berserk in frenzy sees creatures as shadows and can not make them out
             if (examined != null
                 && examined != examiner
                 && TryComp<BerserkHeartComponent>(examiner, out var berserk)
                 && berserk.Frenzy
                 && HasComp<MobStateComponent>(examined))
                 return false;
-            // LuaM-end
+            // SCM-end
 
             if (examined != null)
             {
@@ -128,7 +128,7 @@ namespace Content.Shared.Examine
             if (!examinerComp.CheckInRangeUnOccluded)
                 return true;
 
-            // LuaM-start: only examination follows the active hull camera.
+            // SCM-start: only examination follows the active hull camera.
             if (TryComp<ShuttleCameraComponent>(examiner, out var view) && view.Camera is { } camera &&
                 TryComp<EyeComponent>(examiner, out var eye) && eye.Target == camera && !Deleted(camera))
             {
@@ -146,7 +146,7 @@ namespace Content.Shared.Examine
 
                 return InRangeUnOccluded(origin, target, range, predicate);
             }
-            // LuaM-end
+            // SCM-end
 
             if (Comp<TransformComponent>(examiner).MapID != target.MapId)
                 return false;
@@ -231,11 +231,11 @@ namespace Content.Shared.Examine
             }
 
             var ray = new Ray(origin.Position, dir.Normalized());
-            // LuaM-start
+            // SCM-start
             var rayResults = new List<RayCastResults>();
             _occluder.IntersectRay(rayResults, origin.MapId, ray, length, (state, predicate),
                 static (ent, s) => s.predicate(ent.Owner, s.state));
-            // LuaM-end
+            // SCM-end
 
             if (rayResults.Count == 0) return true;
 

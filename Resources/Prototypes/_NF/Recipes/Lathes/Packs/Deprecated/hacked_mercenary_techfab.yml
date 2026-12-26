@@ -92,8 +92,8 @@
 # Mercenary techfab
 ## Armor
   - TelescopicShield
-#  - ClothingOuterArmorBulletproofNF # Commented by LuaM
-#  - ClothingOuterCoatBHTrench # Commented by LuaM
+#  - ClothingOuterArmorBulletproofNF # Commented by SCM
+#  - ClothingOuterCoatBHTrench # Commented by SCM
 ## EVA / Hardsuits
   - ClothingOuterHardsuitCap
   - ClothingOuterHardsuitMercenary

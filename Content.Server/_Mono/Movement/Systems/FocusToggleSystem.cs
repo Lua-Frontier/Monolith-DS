@@ -1,4 +1,4 @@
-// LuaM-start: Закомменчено из-за ненадобности
+// SCM-start: Закомменчено из-за ненадобности
 // using Content.Server.Movement.Components;
 // using Content.Shared._Mono.Movement.Systems;
 //
@@ -21,4 +21,4 @@
 //         RemComp<EyeCursorOffsetComponent>(uid);
 //     }
 // }
-// LuaM-end
+// SCM-end

@@ -1,0 +1,279 @@
+# SCM: scenario-based guidebook hubs. Stable existing IDs remain in their owning files.
+
+- type: guideEntry
+  id: ColossusMoney
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusMoney.xml
+  name: guide-architecture-colossus-money
+  children:
+  - Bank
+  - SafetyDepositBox
+
+- type: guideEntry
+  id: ColossusExtraction
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusExtraction.xml
+  name: guide-architecture-colossus-extraction
+  children:
+  - ColossusMining
+  - IndustryDrilling
+  - ColossusLaserDrill
+  - GasMining
+  - NebulaGasMining
+
+- type: guideEntry
+  id: NebulaGasMining
+  name: guide-entry-nebula-gas-mining
+  text: /ServerInfo/_SCM/Guidebook/Engineering/Atmos/NebulaGasMining.xml
+  priority: 11
+
+- type: guideEntry
+  id: ColossusLaserDrill
+  text: /ServerInfo/_SCM/Guidebook/Activities/ColossusLaserDrill.xml
+  name: guide-architecture-colossus-laser-drill
+
+- type: guideEntry
+  id: ColossusExpeditionEnemies
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusExpeditionEnemies.xml
+  name: guide-architecture-colossus-expedition-enemies
+  children:
+  - MobsExpeditionGuideAberrantFlesh
+  - MobsExpeditionGuideArgocytes
+  - MobsExpeditionGuideBloodCult
+  - MobsExpeditionGuideCarps
+  - MobsExpeditionGuideDinosaurs
+  - MobsExpeditionGuideExplorers
+  - MobsExpeditionGuideMercenaries
+  - MobsExpeditionGuideGangers
+  - MobsExpeditionGuideSilicons
+  - MobsExpeditionGuideSyndicate
+  - MobsExpeditionGuideXenos
+
+- type: guideEntry
+  id: ColossusExpeditionsHub
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusExpeditionsHub.xml
+  name: guide-architecture-colossus-expeditions-hub
+  children:
+  - Expeditions
+  - ColossusExpeditionEnemies
+
+- type: guideEntry
+  id: ColossusRndHub
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusRndHub.xml
+  name: guide-architecture-colossus-rnd-hub
+  children:
+  - IndustryResearch
+  - ColossusCatalogueResearch
+  - ColossusArtifacts
+  - ColossusAnomalies
+
+- type: guideEntry
+  id: ColossusMechsHub
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusMechsHub.xml
+  name: guide-architecture-colossus-mechs-hub
+  children:
+  - MechsBase
+  - S1Mechs
+  - S2Mechs
+  - S4Mechs
+
+- type: guideEntry
+  id: ColossusProduction
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusProduction.xml
+  name: guide-architecture-colossus-production
+  children:
+  - IndustryFabricators
+  - ColossusMechsHub
+
+- type: guideEntry
+  id: ColossusBuilding
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusBuilding.xml
+  name: guide-architecture-colossus-building
+  children:
+  - Construction
+  - ExpandingRepairingStation
+  - WirePanels
+  - Airlocks
+
+- type: guideEntry
+  id: ColossusTEG
+  text: /ServerInfo/_SCM/Guidebook/Engineering/Power/ColossusTEG.xml
+  name: guide-architecture-colossus-t-e-g
+
+- type: guideEntry
+  id: ColossusEdison
+  text: /ServerInfo/_SCM/Guidebook/Engineering/Power/ColossusEdison.xml
+  name: guide-architecture-colossus-edison
+
+- type: guideEntry
+  id: ColossusFireControlServers
+  text: /ServerInfo/_SCM/Guidebook/Ships/ColossusFireControlServers.xml
+  name: guide-architecture-colossus-fire-control-servers
+
+- type: guideEntry
+  id: ColossusShipWeaponAssembly
+  text: /ServerInfo/_SCM/Guidebook/Ships/ColossusShipWeaponAssembly.xml
+  name: guide-architecture-colossus-ship-weapon-assembly
+
+- type: guideEntry
+  id: ColossusElectricity
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusElectricity.xml
+  name: guide-architecture-colossus-electricity
+  children:
+  - ColossusPower
+  - ColossusCatalogueEngineering
+  - ColossusTEG
+  - ColossusEdison
+  - Ramping
+  - ShipyardNFROperation
+
+- type: guideEntry
+  id: ColossusAtmosEquipment
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusAtmosEquipment.xml
+  name: guide-architecture-colossus-atmos-equipment
+  children:
+  - Pumps
+  - MixingAndFiltering
+  - Thermomachines
+  - Pipes
+  - PressureRegulator
+
+- type: guideEntry
+  id: ColossusGasSynthesis
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusGasSynthesis.xml
+  name: guide-architecture-colossus-gas-synthesis
+  children:
+  - ColossusGasTritium
+  - ColossusGasFrezon
+  - ColossusGasBZ
+  - ColossusGasHealium
+  - ColossusGasNitrium
+  - ColossusGasPluoxium
+
+- type: guideEntry
+  id: ColossusAtmosMonitoring
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusAtmosMonitoring.xml
+  name: guide-architecture-colossus-atmos-monitoring
+  children:
+  - DeviceMonitoringAndControl
+  - AirAlarms
+  - AtmosphericAlertsComputer
+  - AtmosphericNetworkMonitor
+
+- type: guideEntry
+  id: ColossusAtmosHub
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusAtmosHub.xml
+  name: guide-architecture-colossus-atmos-hub
+  children:
+  - ColossusAtmos
+  - ColossusAtmosEquipment
+  - ColossusGasSynthesis
+  - ColossusAtmosMonitoring
+
+- type: guideEntry
+  id: ColossusGuides
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusGuides.xml
+  name: guide-architecture-colossus-guides
+  children:
+  - ColossusActivities
+  - ColossusExtraction
+  - ColossusExpeditionsHub
+  - ColossusBotany
+  - ColossusRndHub
+  - ColossusProduction
+  - Engineering
+  - ColossusCombat
+  - Medical
+  bookRoot: true
+  priority: 10
+
+- type: guideEntry
+  id: ColossusMMCRoles
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusMMCRoles.xml
+  name: guide-architecture-colossus-m-m-c-roles
+  children:
+  - ColossusMMCFaction
+  - MMC
+  - Economy
+  - ArcFurnace
+  - IndustryAutomation
+  - SCMLoreMMC
+
+- type: guideEntry
+  id: ColossusTSFRoles
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusTSFRoles.xml
+  name: guide-architecture-colossus-t-s-f-roles
+  children:
+  - TSFMC_Entry
+  - TSFMC_org
+  - TSFMC_SOP
+  - ColossusTSFCode
+
+- type: guideEntry
+  id: ColossusNordfallRoles
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusNordfallRoles.xml
+  name: guide-architecture-colossus-nordfall-roles
+  children:
+  - PDV_Entry
+  - ColossusNordfallCharter
+
+- type: guideEntry
+  id: ColossusUSSPRoles
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusUSSPRoles.xml
+  name: guide-architecture-colossus-u-s-s-p-roles
+  children:
+  - USSP_Entry
+  - USSP_SoP
+
+- type: guideEntry
+  id: ColossusMercenaries
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusMercenaries.xml
+  name: guide-architecture-colossus-mercenaries
+
+- type: guideEntry
+  id: ColossusSpecialRoles
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusSpecialRoles.xml
+  name: guide-architecture-colossus-special-roles
+  children:
+  - ColossusPrecursors
+  - CorticalBorerPracticalGuide
+  - ChimeraPracticalGuide
+  - Xenoborgs
+
+- type: guideEntry
+  id: ColossusShipArmament
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusShipArmament.xml
+  name: guide-architecture-colossus-ship-armament
+  children:
+  - WeaponsSystems
+  - ColossusCatalogueShipWeapons
+  - ColossusShipWeaponAssembly
+  - ColossusFireControlServers
+
+- type: guideEntry
+  id: ColossusReferenceEquipment
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusReferenceEquipment.xml
+  name: guide-architecture-colossus-reference-equipment
+  children:
+  - ColossusCatalogueWeapons
+  - ColossusCatalogueAmmo
+  - ColossusCatalogueArmor
+  - ColossusCatalogueUplinks
+
+- type: guideEntry
+  id: ColossusReferenceResources
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusReferenceResources.xml
+  name: guide-architecture-colossus-reference-resources
+  children: # SCM: separate primary stations, roundstart objects and events
+  - ColossusCataloguePrices
+
+- type: guideEntry
+  id: ColossusRecipes
+  text: /ServerInfo/_SCM/Guidebook/Navigation/ColossusRecipes.xml
+  name: guide-architecture-colossus-recipes
+  children:
+  - Drinks
+  - FoodRecipes
+
+- type: guideEntry
+  id: ColossusHome
+  text: /ServerInfo/_SCM/Guidebook/Contextual/ColossusHome.xml
+  name: guide-architecture-colossus-home

@@ -10,7 +10,7 @@
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   startingGear: TsfEngiGear
   icon: JobIconTSFEngi
   supervisors: job-supervisors-sergeant
@@ -23,7 +23,7 @@
   accessGroups:
   - TsfGeneralNoBrig
   guides:
-  - ColossusTSFRoles # LuaM: complete organization help
+  - ColossusTSFRoles # SCM: complete organization help
   special:
   - !type:AddComponentSpecial
     components:

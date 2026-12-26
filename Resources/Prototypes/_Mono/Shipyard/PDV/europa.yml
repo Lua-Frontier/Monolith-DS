@@ -1,14 +1,14 @@
 - type: vessel
   id: Europa
-  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
+  parent: BaseVesselVanguard # SCM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PD-VI Europa
   description: A bulky frigate for long-range patrols equipped with 2-meter-thick reinforced plastitanium armor belts and 4 Longbow 85x680mm autocannons, but lacking in point defense outside of flare launchers and 4 empty hardpoints.
-  locName: vessel-europa-name # LuaM
-  locDescription: vessel-europa-desc # LuaM
+  locName: vessel-europa-name # SCM
+  locDescription: vessel-europa-desc # SCM
   limit: 2
   hyperwarLimit: 3
   hyperwarTimelock: 3600
-  price: 282700 # LuaM: 500000 > 242000 > 282700, capital walls, appraised at ~245518
+  price: 282700 # SCM: 500000 > 242000 > 282700, capital walls, appraised at ~245518
   purchasable: false # Voucher only - T3
   category: Large
   group: BlackMarket

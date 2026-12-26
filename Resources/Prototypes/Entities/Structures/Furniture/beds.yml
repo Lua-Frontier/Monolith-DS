@@ -139,7 +139,7 @@
   - type: Construction
     graph: bedNF
     node: mattress
-  # End Frontier # LuaM
+  # End Frontier # SCM
   - type: Destructible
     thresholds:
     - trigger:
@@ -197,9 +197,9 @@
     damage:
       types:
         Cold: -0.5
-  - type: Construction # LuaM
-    graph: bedNF # LuaM
-    node: PsychBed # LuaM
+  - type: Construction # SCM
+    graph: bedNF # SCM
+    node: PsychBed # SCM
   - type: Destructible
     thresholds:
     - trigger:

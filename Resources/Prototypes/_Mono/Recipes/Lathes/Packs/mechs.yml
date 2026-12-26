@@ -117,8 +117,8 @@
   - MediumMechCoilgun
   - MediumMechTOW
   - HeavyMechRPG
-#  - HeavyMechCannon # Commented by LuaM
-#  - HeavyMechProjector # Commented by LuaM
+#  - HeavyMechCannon # Commented by SCM
+#  - HeavyMechProjector # Commented by SCM
   - EWACMechaJammer
   - EWACMechaFlares
 

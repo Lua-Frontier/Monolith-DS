@@ -12,7 +12,7 @@
   fallbacks:
   - TsfmcClothingBackpack
 
-# LuaM-start: the colonel has only the former MARSOC bag
+# SCM-start: the colonel has only the former MARSOC bag
 - type: loadoutGroup
   id: TsfmcBackpackColonel
   name: loadout-group-contractor-backpack
@@ -22,7 +22,7 @@
   - TsfmcClothingBackpackColonel
   fallbacks:
   - TsfmcClothingBackpackColonel
-# LuaM-end
+# SCM-end
 
 - type: loadoutGroup
   id: TsfmcEngiModsuit
@@ -85,7 +85,7 @@
   fallbacks:
   - TsfmcCombatBoots
 
-# LuaM-start: the colonel has magboots, like the Vanguard commander
+# SCM-start: the colonel has magboots, like the Vanguard commander
 - type: loadoutGroup
   id: TsfmcShoesColonel
   name: loadout-group-contractor-shoes
@@ -97,13 +97,13 @@
   - TsfmcJackboots
   fallbacks:
   - TsfmcMagbootsM94
-# LuaM-end
+# SCM-end
 
 - type: loadoutGroup
   id: TsfmcGloves
   name: loadout-group-contractor-gloves
-#  hidden: true # No point in showing this, it gets auto-selected. # Commented by LuaM
-  minLimit: 0 # LuaM: 1 > 0
+#  hidden: true # No point in showing this, it gets auto-selected. # Commented by SCM
+  minLimit: 0 # SCM: 1 > 0
   loadouts:
   - TsfmcCombatGloves
   fallbacks:
@@ -112,7 +112,7 @@
 - type: loadoutGroup
   id: TsfmcBrigmedicGloves
   name: loadout-group-contractor-gloves
-  minLimit: 0 # LuaM: 1 > 0
+  minLimit: 0 # SCM: 1 > 0
   maxLimit: 1
   loadouts:
   - TsfmcCombatGloves
@@ -147,15 +147,15 @@
 - type: loadoutGroup
   id: TsfmcUtilBelt
   name: loadout-group-contractor-belt
-  minLimit: 0 # LuaM: 1 > 0
+  minLimit: 0 # SCM: 1 > 0
   maxLimit: 1
   loadouts:
   - TsfClothingBeltUtilityEngineering
   - TsfClothingBeltUtilityEngineeringPro
-# LuaM-start:
+# SCM-start:
   - TsfmcCombatWebbing
   - TsfmcCombatWebbingLarge
-# LuaM-end.
+# SCM-end.
   fallbacks:
   - TsfClothingBeltUtilityEngineering
 
@@ -174,12 +174,12 @@
 - type: loadoutGroup
   id: TsfmcFace
   name: loadout-group-contractor-face
-  minLimit: 0 # LuaM: 1 > 0
+  minLimit: 0 # SCM: 1 > 0
   maxLimit: 1
   loadouts:
   - TsfmcGaiter
   - TsfmcGasmask
-  - TsfmcVeteranGasmask # LuaM
+  - TsfmcVeteranGasmask # SCM
   fallbacks:
   - TsfmcGaiter
 
@@ -191,12 +191,12 @@
   loadouts:
   - TsfmcBalaclava
   - TsfmcBalaclavaAlt
-  - MercenaryClothingBalaclavaSkiMaskMouthBlack # LuaM # Balaclava
-  - MercenaryClothingBalaclavaSkiMaskMouthGray # LuaM # Balaclava
-  - MercenaryClothingBalaclavaClassicBlack # LuaM # Balaclava
-  - MercenaryClothingBalaclavaClassicGray # LuaM # Balaclava
-  - MercenaryClothingBalaclavaClassicMouthBlack # LuaM # Balaclava
-  - MercenaryClothingBalaclavaClassicMouthGray # LuaM # Balaclava
+  - MercenaryClothingBalaclavaSkiMaskMouthBlack # SCM # Balaclava
+  - MercenaryClothingBalaclavaSkiMaskMouthGray # SCM # Balaclava
+  - MercenaryClothingBalaclavaClassicBlack # SCM # Balaclava
+  - MercenaryClothingBalaclavaClassicGray # SCM # Balaclava
+  - MercenaryClothingBalaclavaClassicMouthBlack # SCM # Balaclava
+  - MercenaryClothingBalaclavaClassicMouthGray # SCM # Balaclava
 
 - type: loadoutGroup
   id: TsfmcGlasses
@@ -220,30 +220,30 @@
   id: TsfmcNeck
   name: loadout-group-contractor-neck
   hidden: false
-  minLimit: 0 # LuaM: allow the camera without a paid neck item
+  minLimit: 0 # SCM: allow the camera without a paid neck item
   loadouts:
   - TsfmcClothingNeckIFFCyan
-  fallbacks: [ TsfmcClothingNeckIFFCyan ] # LuaM: keep the original default
+  fallbacks: [ TsfmcClothingNeckIFFCyan ] # SCM: keep the original default
 
 - type: loadoutGroup
   id: TsfmcNeckEngi
   name: loadout-group-contractor-neck
-  minLimit: 0 # LuaM: 1 > 0
+  minLimit: 0 # SCM: 1 > 0
   maxLimit: 1
   loadouts:
   - TsfmcClothingNeckIFFOrange
   - TsfmcClothingNeckIFFCyan
-  # LuaM: camera moved to TsfmcBodycam
+  # SCM: camera moved to TsfmcBodycam
 
 - type: loadoutGroup
   id: TsfmcNeckMedic
   name: loadout-group-contractor-neck
-  minLimit: 0 # LuaM: 1 > 0
+  minLimit: 0 # SCM: 1 > 0
   maxLimit: 1
   loadouts:
   - TsfmcClothingNeckIFFWhite
   - TsfmcClothingNeckIFFCyan
-  # LuaM: camera moved to TsfmcBodycam
+  # SCM: camera moved to TsfmcBodycam
 
 - type: loadoutGroup
   id: TsfmcBrigmedicGlasses
@@ -339,7 +339,7 @@
 - type: loadoutGroup
   id: FactionArmorPlates
   name: loadout-group-contractor-armorplates
-  minLimit: 0 # LuaM: 1 > 0
+  minLimit: 0 # SCM: 1 > 0
   maxLimit: 1
   loadouts:
   - FactionArmorPlatePierce

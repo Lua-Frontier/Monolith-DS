@@ -1,13 +1,13 @@
 - type: loadoutGroup
   id: TsfmcFirearmColonel
   name: loadout-group-weapon
-  minLimit: 0 # LuaM: 1 > 0
+  minLimit: 0 # SCM: 1 > 0
   loadouts:
-#  - FactionFrostLoadout # LuaM: the Frost comes in the station uplink set
+#  - FactionFrostLoadout # SCM: the Frost comes in the station uplink set
   - FactionDrozdLoadout
   - FactionRiversongLoadout
   - FactionDragonfangLoadout
-#  fallbacks: # LuaM: the Frost was the fallback; nothing is forced with minLimit 0
+#  fallbacks: # SCM: the Frost was the fallback; nothing is forced with minLimit 0
 #  - FactionFrostLoadout
 
 - type: loadoutGroup
@@ -38,7 +38,7 @@
   - SecurityGuardMk58Loadout
   - FactionInspectorLoadout
   - FactionLaserPistolLoadout
-  - FactionMercLaserPistolLoadout # LuaM
+  - FactionMercLaserPistolLoadout # SCM
   - ContractorDisablerLoadout
 
 - type: loadoutGroup

@@ -13,13 +13,13 @@
   - type: Item
     sprite: Objects/Specific/Syndicate/telecrystal.rsi
     size: Small
-  - type: Stack # LuaM: for use as currency
+  - type: Stack # SCM: for use as currency
     count: 1
     stackType: MonolithicCrystalSmall
-  - type: Currency # LuaM: MC price
+  - type: Currency # SCM: MC price
     price:
       MonolithicCrystal: 1
-  - type: StackPrice # LuaM
+  - type: StackPrice # SCM
     price: 10000
   - type: Damageable
     damageContainer: Inorganic
@@ -93,8 +93,8 @@
   - type: Tag
     tags:
     - Unstashable
-    - MonolithicCrystalMediumCrafting # LuaM: used to improve the TSF double energy sword
-  - type: Currency # LuaM: MC price
+    - MonolithicCrystalMediumCrafting # SCM: used to improve the TSF double energy sword
+  - type: Currency # SCM: MC price
     price:
       MonolithicCrystal: 2
 
@@ -145,7 +145,7 @@
   - type: Tag
     tags:
     - Unstashable
-    - MonolithicCrystalLargeCrafting # LuaM: used to awaken the TSF double energy sword
-  - type: Currency # LuaM: MC price
+    - MonolithicCrystalLargeCrafting # SCM: used to awaken the TSF double energy sword
+  - type: Currency # SCM: MC price
     price:
       MonolithicCrystal: 3

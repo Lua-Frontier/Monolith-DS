@@ -20,10 +20,10 @@
 
 - type: job
   id: Borg
-  # LuaM-start: faction guide for the selectable lobby role.
-  guides: # LuaM: role-specific pages under Roles
+  # SCM-start: faction guide for the selectable lobby role.
+  guides: # SCM: role-specific pages under Roles
   - ColossusMercenaries
-  # LuaM-end
+  # SCM-end
   name: job-name-borg
   description: job-description-borg
   playTimeTracker: JobBorg

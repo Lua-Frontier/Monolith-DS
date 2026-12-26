@@ -109,11 +109,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: contraband
     - map: ["computerLayerKeys"]
@@ -204,7 +204,7 @@
     mod: 1
   - type: Computer
     board: Null
-  # LuaM-start: cash put into the console pays before the bank account
+  # SCM-start: cash put into the console pays before the bank account
   - type: CreditReceiver
     cashSlot:
       name: bank-ATM-cashSlot
@@ -219,7 +219,7 @@
     containers:
       board: !type:Container
       cash_slot: !type:ContainerSlot
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   name: cargo market computer
@@ -258,11 +258,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: piratebounty
     - map: ["computerLayerKeys"]
@@ -297,11 +297,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: contraband # TODO: replace this
     - map: ["computerLayerKeys"]
@@ -312,7 +312,7 @@
     cashType: Doubloon
     faction: Pirates
     locStringPrefix: pirate-
-  - type: TsfContrabandFine # LuaM: contraband turned in by the Vanguard fines the TSF budget three times as hard
+  - type: TsfContrabandFine # SCM: contraband turned in by the Vanguard fines the TSF budget three times as hard
     multiplier: 3
 
 - type: entity
@@ -325,11 +325,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: piratebounty_pad
     - map: ["computerLayerKeys"]
@@ -368,11 +368,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: gas_sale_point
     - map: ["computerLayerKeys"]

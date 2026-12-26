@@ -9,11 +9,11 @@
   suffix: Medium, T2
   description: Launches magnetically contained balls of plasma at targets. Can be remotely activated, or linked up to a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 2000
   - type: Sprite
@@ -29,7 +29,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashType35 # LuaM
+    muzzleFlash: SCMMuzzleFlashType35 # SCM
     fireRate: 0.7
     recoil: 5 # 1/5x
     minAngle: 0
@@ -63,7 +63,7 @@
   - type: ShipRepairable
     repairTime: 15
     repairCost: 60
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Energy
   #   size: Medium
 
@@ -78,11 +78,11 @@
   suffix: Medium, T3
   description: Borrowing from the design of the Marauder, the Cerberus fires very similar shots, but in a tight spread of 3 blasts
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 2000
   - type: Sprite
@@ -98,7 +98,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashCerberus # LuaM
+    muzzleFlash: SCMMuzzleFlashCerberus # SCM
     fireRate: 0.3
     recoil: 8
     minAngle: 0
@@ -131,27 +131,27 @@
   - type: ShipRepairable
     repairTime: 50
     repairCost: 120
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Energy
   #   size: Heavy
 
 # Type 54 autopulser
 
 - type: entity
-  id: WeaponTurretType54Base # LuaM: WeaponTurretType54 > WeaponTurretType54Base, shared with the movable crafted version
-  abstract: true # LuaM
+  id: WeaponTurretType54Base # SCM: WeaponTurretType54 > WeaponTurretType54Base, shared with the movable crafted version
+  abstract: true # SCM
   name: Type-54C plasma autopulser
   parent:
-  - BallisticArtilleryBase # LuaM: BallisticArtilleryUnanchorable > BallisticArtilleryBase, RequiresGrid moved to WeaponTurretType54
+  - BallisticArtilleryBase # SCM: BallisticArtilleryUnanchorable > BallisticArtilleryBase, RequiresGrid moved to WeaponTurretType54
   - BallisticArtilleryTier2HP
   suffix: Medium, T2
   description: A rapidly firing energy weapon, well known for its devastating burst followed by a constant stream of plasma.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 4000
   - type: Sprite
@@ -161,13 +161,13 @@
   - type: Appearance
   - type: AmmoCounter
   - type: Battery
-    maxCharge: 36000 # LuaM: 18000 > 36000, 120 shots
-    startingCharge: 36000 # LuaM: 18000 > 36000
+    maxCharge: 36000 # SCM: 18000 > 36000, 120 shots
+    startingCharge: 36000 # SCM: 18000 > 36000
   - type: ExaminableBattery
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashType54 # LuaM
+    muzzleFlash: SCMMuzzleFlashType54 # SCM
     damageModifier: 2
     fireRate: 20
     recoil: 5 # 1/5x
@@ -202,11 +202,11 @@
   - type: ShipRepairable
     repairTime: 25
     repairCost: 100
-  # LuaM-start: 6 fire control points instead of the 9 of its weapon class
+  # SCM-start: 6 fire control points instead of the 9 of its weapon class
   - type: FireControllable
     processingPowerCost: 6
-  # LuaM-end
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # SCM-end
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Energy
   #   size: Medium
 
@@ -221,11 +221,11 @@
   - ConstructibleMachine #Could possibly create a ConstructibleTurret proto if more are added; comps currently do nothing upgrade wise
   description: Uses mechanisms to launch... something. Destroys rock easily. Limited range.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 1500
   - type: Sprite
@@ -242,8 +242,8 @@
     range: 500
   - type: FireControlRotate
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashM25 # LuaM
-    damageModifier: 2 # LuaM: 5 > 2
+    muzzleFlash: SCMMuzzleFlashM25 # SCM
+    damageModifier: 2 # SCM: 5 > 2
     fireRate: 5
     recoil: 2 # 2/25x
     projectileSpeed: 20
@@ -288,7 +288,7 @@
   - type: ShipRepairable
     repairTime: 10
     repairCost: 20
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Energy
   #   size: Light
 
@@ -298,16 +298,16 @@
   id: WeaponTurretM220
   name: M220 RUBICON EMP launcher
   parent:
-  - BallisticArtilleryCartridge # LuaM: BallisticArtilleryUnanchorableCartridge > BallisticArtilleryCartridge
+  - BallisticArtilleryCartridge # SCM: BallisticArtilleryUnanchorableCartridge > BallisticArtilleryCartridge
   - BallisticArtilleryTier2HP
   suffix: Medium, T2
   description: Launches EMP projectiles at ships, disabling systems with powerful electromagnetic pulses. Ideal for non-lethal engagements and can be remotely activated or linked to a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 3500
   - type: Sprite
@@ -324,7 +324,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashM220 # LuaM
+    muzzleFlash: SCMMuzzleFlashM220 # SCM
     fireRate: 0.2
     projectileSpeed: 180
     shootThermalSignature: 2000000 # ~1414m after firing - relatively low
@@ -354,7 +354,7 @@
   - type: ShipRepairable
     repairTime: 30
     repairCost: 60
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Energy
   #   size: Light
 
@@ -369,11 +369,11 @@
   suffix: Large, T4
   description: A more specialized energy weapon, the Scylla fires a massive burst of plasma projectiles down range, in a huge spew to erase large and small targets alike.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 50000
   - type: Sprite
@@ -389,9 +389,9 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashScylla # LuaM
+    muzzleFlash: SCMMuzzleFlashScylla # SCM
     damageModifier: 2
-    projectileSpeed: 400 # LuaM: 350 > 400
+    projectileSpeed: 400 # SCM: 350 > 400
     minAngle: 0
     maxAngle: 6
     fireRate: 1
@@ -444,20 +444,20 @@
   id: WeaponTurretDymere
   name: ADEX-9 DYMERE Turbolaser
   parent:
-  - BallisticArtilleryUnanchorable # LuaM: BallisticArtillery > BallisticArtilleryUnanchorable
+  - BallisticArtilleryUnanchorable # SCM: BallisticArtillery > BallisticArtilleryUnanchorable
   - BallisticArtilleryTier5HP
   suffix: Station, T5
   description: Aetherion Dynamics' most iconic supercapital battery. Fires enormous ionized gas projectiles that melt through the toughest ship armor. Can be remotely activated or linked to a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
-  # LuaM-start: 24 fire control points instead of the 12 of its weapon class
+  # SCM-end
+  # SCM-start: 24 fire control points instead of the 12 of its weapon class
   - type: FireControllable
     processingPowerCost: 24
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 50000
   - type: Sprite
@@ -479,15 +479,15 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.75,-0.75,0.75,0.75 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.75,-0.75,0.75,0.75 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
         layer:
         - MachineLayer
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashDymere # LuaM
-    projectileSpeed: 600 # LuaM: 295 > 600
+    muzzleFlash: SCMMuzzleFlashDymere # SCM
+    projectileSpeed: 600 # SCM: 295 > 600
     fireRate: 0.75
     recoil: 500 # 20x - station weapon
     shootThermalSignature: 12000000 # ~6km after firing
@@ -545,11 +545,11 @@
   suffix: Small, T1
   description: A light laser emplacement designed by the Pantheon Collective, used to shred threats of all types.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 3000
   - type: Sprite
@@ -593,7 +593,7 @@
   - type: ShipRepairable
     repairTime: 15
     repairCost: 40
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Energy
   #   size: Light
 
@@ -608,11 +608,11 @@
   suffix: Medium, T2
   description: A heavier laser cannon mount, after the relative failure of the Apollo and its subsequent conversion into a mining laser, the Prometheus comes to the field as the new heavy laser cannon, perfect for melting through hostile hulls.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 17500
   - type: Sprite
@@ -667,7 +667,7 @@
   - type: ShipRepairable
     repairTime: 30
     repairCost: 100
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Energy
   #   size: Medium
 
@@ -682,11 +682,11 @@
   name: L-20 Apollo Mining Laser Cannon
   description: One of the Pantheon Collective's top weapons, the Apollo is aptly named for its beams heating surfaces to beyond the temperature of nearby stars.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 15000
   - type: Sprite
@@ -729,7 +729,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.75,-0.75,0.75,0.75 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.75,-0.75,0.75,0.75 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
@@ -744,7 +744,7 @@
     powerChargeRate: 500
     powerUsePassive: 600
     powerUseActive: 0
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Energy
   #   size: Heavy
 
@@ -762,11 +762,11 @@
   suffix: ADS ONLY
   description: A devastating weapon, known for glassing whole fleets when used en masse
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 50000
   - type: Sprite
@@ -788,14 +788,14 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.75,-0.75,0.75,0.75 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.75,-0.75,0.75,0.75 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
         layer:
         - MachineLayer
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashType241 # LuaM
+    muzzleFlash: SCMMuzzleFlashType241 # SCM
     projectileSpeed: 170
     fireRate: 13
     recoil: 0
@@ -861,11 +861,11 @@
   suffix: ADS ONLY
   description: A terrifying weapon to have aimed at you, the Reaper is an ancient piece of pre-fracture tech capable of shattering the strongest of hulls within one or two blasts.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 1500000
   - type: Sprite
@@ -907,7 +907,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.5,-0.5,0.5,0.5 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.5,-0.5,0.5,0.5 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
@@ -949,11 +949,11 @@
   suffix: ADS ONLY
   description: One of the most powerful EMP weapons in sector, it is a sign of doom for its targets.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 1250000
   - type: Sprite
@@ -970,7 +970,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashHarbringer # LuaM
+    muzzleFlash: SCMMuzzleFlashHarbringer # SCM
     fireRate: 0.04 # 25s
     recoil: 50 # 2x
     minAngle: 0
@@ -997,7 +997,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.5,-0.5,0.5,0.5 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.5,-0.5,0.5,0.5 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
@@ -1039,11 +1039,11 @@
   suffix: ADS ONLY
   description: A rarer, powerful cannon mounted on larger ADS units. Firing a singular particle of antimatter wrapped in energy. Annihalating sections of shuttles at a time.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 175000
   - type: Sprite
@@ -1059,7 +1059,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashTartarus # LuaM
+    muzzleFlash: SCMMuzzleFlashTartarus # SCM
     fireRate: 0.4
     minAngle: 0
     maxAngle: 4
@@ -1089,7 +1089,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.75,-0.75,0.75,0.75 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.75,-0.75,0.75,0.75 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
@@ -1106,7 +1106,7 @@
     toolWhitelist:
       tags:
       - ADSRepairTool
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Energy
   #   size: Heavy
 
@@ -1121,11 +1121,11 @@
   suffix: ADS ONLY
   description: A potent proton cannon from before the Fracture, known for melting holes through both inorganic and organic matter with ease.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 30000
   - type: Sprite
@@ -1177,7 +1177,7 @@
     toolWhitelist:
       tags:
       - ADSRepairTool
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Energy
   #   size: Heavy
 
@@ -1192,11 +1192,11 @@
   suffix: ADS ONLY
   description: A burst firing neutron repeater, firing high-damage but slow balls of hell. A marvel of rapture weapons technology. Specializes in tunneling through anything that can't outmanuever it.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 40000
   - type: Sprite
@@ -1212,7 +1212,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashScythe # LuaM
+    muzzleFlash: SCMMuzzleFlashScythe # SCM
     recoil: 10 # 2/5x
     projectileSpeed: 180
     minAngle: 0
@@ -1254,7 +1254,7 @@
     toolWhitelist:
       tags:
       - ADSRepairTool
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Energy
   #   size: Heavy
 
@@ -1269,11 +1269,11 @@
   suffix: ADS ONLY
   description: A unique pre-fracture weapon, the Flayer fires a storm of tungsten alloy darts at near the speed of light, barraging targets to pieces.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 25000
   - type: Sprite
@@ -1321,15 +1321,15 @@
     toolWhitelist:
       tags:
       - ADSRepairTool
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Ballistic # Because it's not a energy weapon, actually.
   #   size: Medium
 
-# LuaM-start: mapped guns stay bolted to the grid, the movable crafted ones are in _LuaM/Entities/SpaceArtillery/movable.yml
+# SCM-start: mapped guns stay bolted to the grid, the movable crafted ones are in _SCM/Entities/SpaceArtillery/movable.yml
 - type: entity
   id: WeaponTurretType54
   parent: WeaponTurretType54Base
   suffix: Medium, T2, Bolted
   components:
   - type: RequiresGrid
-# LuaM-end
+# SCM-end

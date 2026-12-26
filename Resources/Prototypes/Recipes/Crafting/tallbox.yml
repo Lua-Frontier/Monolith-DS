@@ -49,7 +49,7 @@
   startNode: start
   targetNode: done
   category: construction-category-storage
-  description: A standard wall cabinet once issued by the now-defunct NanoTrasen corporation. # LuaM
+  description: A standard wall cabinet once issued by the now-defunct NanoTrasen corporation. # SCM
   icon: { sprite: Structures/Storage/wall_locker.rsi, state: generic_icon }
   objectType: Structure
   placementMode: SnapgridCenter

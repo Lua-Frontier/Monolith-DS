@@ -3,8 +3,8 @@
   parent: BaseVessel
   name: MMC Pebble
   description: A dirt cheap mining craft. Literally only the bare essentials. No gunnery, no drills or pulsers, no magnet.
-  locDescription: vessel-pebble-desc # LuaM
-  price: 42000 # LuaM: 70000 > 42000, appraised at ~35757
+  locDescription: vessel-pebble-desc # SCM
+  price: 42000 # SCM: 70000 > 42000, appraised at ~35757
   category: Small
   group: Mieyo
   access: Mieyo

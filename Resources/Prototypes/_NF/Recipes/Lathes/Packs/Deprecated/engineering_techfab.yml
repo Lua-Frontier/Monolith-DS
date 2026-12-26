@@ -55,10 +55,10 @@
     - GasDepositLocator
     - RPED # Mono
     - MetalFoamGrenade #Mono
-# LuaM-start:
+# SCM-start:
     - FireExtinguisherMini
     - JerryCan
-# LuaM-end.
+# SCM-end.
   ## Parts
     - MicroManipulatorStockPart
     - MatterBinStockPart
@@ -94,7 +94,7 @@
     - GyroscopeMachineCircuitboard
     - MiniGravityGeneratorCircuitboard
     - MiniStationAnchorCircuitboard
-    - FanElectronics # LuaM
+    - FanElectronics # SCM
   ## Clothing
     - UtilityBelt
     - ConstructionBag
@@ -150,4 +150,4 @@
     - ClothingOuterHardsuitEngineering
     - ClothingOuterHardsuitEngineeringWhite
     - ConstructionBagOfHolding
-    - FireExtinguisherBluespace # DeltaV # Uncommented by LuaM
+    - FireExtinguisherBluespace # DeltaV # Uncommented by SCM

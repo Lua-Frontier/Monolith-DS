@@ -24,25 +24,25 @@ public sealed partial class VesselPrototype : IPrototype, IInheritingPrototype
     /// </summary>
     [DataField] public string Name = string.Empty;
 
-// LuaM-start:
+// SCM-start:
     /// <summary>
     ///     Localized vessel name key.
     /// </summary>
     [DataField]
     public string LocName = string.Empty;
-// LuaM-end.
+// SCM-end.
 
     /// <summary>
     ///     The amount of this ship that can active at any given time.
     ///     -1 for unlimited.
     /// </summary>
-    [DataField("limit")] public int LimitActive = -1; // LuaM
+    [DataField("limit")] public int LimitActive = -1; // SCM
 
     /// <summary>
     ///     The amount of this ship that can active at any given time while HyperwarGamerule is active.
     ///     -1 for unlimited.
     /// </summary>
-    [DataField("hyperwarLimit")] public int HyperwarLimitActive = -1; // LuaM
+    [DataField("hyperwarLimit")] public int HyperwarLimitActive = -1; // SCM
 
     /// <summary>
     ///     Makes ship unable to be deployed until specific time from round start passes while HyperwarGamerule is active.
@@ -55,13 +55,13 @@ public sealed partial class VesselPrototype : IPrototype, IInheritingPrototype
     /// </summary>
     [DataField] public string Description = string.Empty;
 
-// LuaM-start:
+// SCM-start:
     /// <summary>
     ///     Localized vessel description key.
     /// </summary>
     [DataField]
     public string LocDescription = string.Empty;
-// LuaM-end.
+// SCM-end.
 
     /// <summary>
     ///     The price of the vessel

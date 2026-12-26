@@ -1,22 +1,22 @@
-- type: localizedDataset # LuaM
+- type: localizedDataset # SCM
   id: DroneTitle
   values:
     prefix: names-drone-title-
     count: 2
 
-- type: localizedDataset # LuaM
+- type: localizedDataset # SCM
   id: DroneHex
   values:
     prefix: names-drone-hex-
     count: 16
 
-#- type: dataset # Commented by LuaM
+#- type: dataset # Commented by SCM
 #  id: DroneTitle
 #  values:
 #  - UNIT
 #  - INSTANCE
 
-#- type: dataset # Commented by LuaM
+#- type: dataset # Commented by SCM
 #  id: DroneHex
 #  values:
 #  - 0

@@ -314,5 +314,5 @@ Resources/MapImages
 *.lnk
 
 
-# LuaM: local Codex files
+# SCM: local Codex files
 /.codex/

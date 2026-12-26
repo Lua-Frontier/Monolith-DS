@@ -1,9 +1,9 @@
-using Content.Server._LuaM.Shuttles; // LuaM
+using Content.Server._SCM.Shuttles; // SCM
 using Content.Server.Access.Systems;
 using Content.Server.Popups;
 using Content.Server.Radio.EntitySystems;
 using Content.Server._NF.Bank;
-using Content.Shared._NF.Bank; // LuaM
+using Content.Shared._NF.Bank; // SCM
 using Content.Server._NF.Shipyard.Components;
 using Content.Server._NF.ShuttleRecords;
 using Content.Shared._NF.Bank.Components;
@@ -87,7 +87,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     [Dependency] private TagSystem _tagSystem = default!;
     [Dependency] private GridModifierSystem _hullmods = default!;
     [Dependency] private ShuttleRestrictionsSystem _shuttleRestrictions = default!; // Lua
-    [Dependency] private WallStyleSystem _wallStyle = default!; // LuaM
+    [Dependency] private WallStyleSystem _wallStyle = default!; // SCM
 
     private static readonly ProtoId<TagPrototype> CrewedShuttleTag = "CrewedShuttle";
     private static readonly Regex DeedRegex = new(@"\s*\([^()]*\)");
@@ -146,7 +146,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
-        var name = GetLocalizedVesselName(vessel); // LuaM: vessel.Name > GetLocalizedVesselName(vessel)
+        var name = GetLocalizedVesselName(vessel); // SCM: vessel.Name > GetLocalizedVesselName(vessel)
 
         if (vessel.Price <= 0)
             return;
@@ -165,7 +165,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
-        // LuaM-start
+        // SCM-start
         if (voucher is not null)
         {
             if (voucher.RedemptionsLeft <= 0)
@@ -192,13 +192,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
                 return;
             }
         }
-        else if (bank.Balance + GetConsoleCash(shipyardConsoleUid) < vessel.Price) // LuaM: the cash in the console counts too
+        else if (bank.Balance + GetConsoleCash(shipyardConsoleUid) < vessel.Price) // SCM: the cash in the console counts too
         {
             ConsolePopup(player, Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.Price)));
             PlayDenySound(player, shipyardConsoleUid, component);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (!TryPurchaseShuttleToDock(shipyardConsoleUid, station, vessel.ShuttlePath, out var shuttleUidOut)) // Lua: TryPurchaseShuttle > TryPurchaseShuttleToDock
         {
@@ -238,7 +238,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         // Keep track of whether or not a voucher was used.
         // TODO: voucher purchase should be done in a separate function.
         bool voucherUsed = false;
-        var paidCash = 0; // LuaM: how much of the price the cash in the console paid
+        var paidCash = 0; // SCM: how much of the price the cash in the console paid
         if (voucher is not null)
         {
 			// Mono: Check if voucher has a purchase cooldown, and if it is still in cooldown cancel purchase
@@ -280,8 +280,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
         else
         {
-            // LuaM-start: the cash in the console pays first, the bank account covers the rest
-            // if (bank.Balance < vessel.Price) // LuaM: <= > <
+            // SCM-start: the cash in the console pays first, the bank account covers the rest
+            // if (bank.Balance < vessel.Price) // SCM: <= > <
             // {
             //     Del(shuttleUid);
             //     ConsolePopup(player, Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.Price)));
@@ -291,7 +291,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             //
             // if (!_bank.TryBankWithdraw(player, vessel.Price))
             if (!TryPayWithCashAndBank(shipyardConsoleUid, player, bank, vessel.Price, out paidCash))
-            // LuaM-end
+            // SCM-end
             {
                 Del(shuttleUid);
                 ConsolePopup(player, Loc.GetString("cargo-console-insufficient-funds", ("cost", vessel.Price)));
@@ -300,10 +300,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             }
         }
 
-        EnsureComp<ShipyardOriginComponent>(shuttleUid).Group = vessel.Group; // LuaM: faction-locked consoles
+        EnsureComp<ShipyardOriginComponent>(shuttleUid).Group = vessel.Group; // SCM: faction-locked consoles
 
         // Add company information to the shuttle from the ID card or voucher
-        var companyName = GetTargetCompany(targetId); // LuaM: moved to a method, the preview needs it too
+        var companyName = GetTargetCompany(targetId); // SCM: moved to a method, the preview needs it too
 
         // Apply company to ship if we found one
         if (!string.IsNullOrEmpty(companyName))
@@ -311,7 +311,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             var shipCompany = EnsureComp<CompanyComponent>(shuttleUid);
             shipCompany.CompanyName = companyName;
             Dirty(shuttleUid, shipCompany);
-            _wallStyle.SetCompanyStyle(shuttleUid, companyName); // LuaM: faction walls
+            _wallStyle.SetCompanyStyle(shuttleUid, companyName); // SCM: faction walls
         }
 
         EntityUid? shuttleStation = null;
@@ -418,7 +418,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             }
         }
         _records.Synchronize(shuttleStation!.Value);
-        if (HasComp<StationRecordsComponent>(station)) // LuaM
+        if (HasComp<StationRecordsComponent>(station)) // SCM
             _records.Synchronize(station);
 
         EntityManager.AddComponents(shuttleUid, vessel.AddComponents);
@@ -468,12 +468,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (voucherUsed)
             _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low, $"{ToPrettyString(player):actor} used {ToPrettyString(targetId)} to purchase shuttle {ToPrettyString(shuttleUid)} with a voucher via {ToPrettyString(shipyardConsoleUid)}");
         else
-            _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low, $"{ToPrettyString(player):actor} used {ToPrettyString(targetId)} to purchase shuttle {ToPrettyString(shuttleUid)} for {vessel.Price} credits ({paidCash} in cash) via {ToPrettyString(shipyardConsoleUid)}"); // LuaM: cash part
+            _adminLogger.Add(LogType.ShipYardUsage, LogImpact.Low, $"{ToPrettyString(player):actor} used {ToPrettyString(targetId)} to purchase shuttle {ToPrettyString(shuttleUid)} for {vessel.Price} credits ({paidCash} in cash) via {ToPrettyString(shipyardConsoleUid)}"); // SCM: cash part
 
-        // LuaM-start
+        // SCM-start
         if (paidCash > 0)
             ConsolePopup(player, Loc.GetString("shipyard-console-paid-cash", ("amount", BankSystemExtensions.ToSpesoString(paidCash))));
-        // LuaM-end
+        // SCM-end
 
         // Adding the record to the shuttle records system makes them eligible to be copied.
         // Can be set on the component of the shipyard.
@@ -552,14 +552,14 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
         }
 
-        GeneralStationRecord? transferRecord = null; // LuaM
+        GeneralStationRecord? transferRecord = null; // SCM
         if (_station.GetOwningStation(shuttleUid) is { Valid: true } shuttleStation
             && TryComp<StationRecordKeyStorageComponent>(targetId, out var keyStorage)
             && keyStorage.Key != null
             && keyStorage.Key.Value.OriginStation == shuttleStation
             && _records.TryGetRecord<GeneralStationRecord>(keyStorage.Key.Value, out var record))
         {
-            transferRecord = record; // LuaM
+            transferRecord = record; // SCM
         }
 
         var shuttleName = ToPrettyString(shuttleUid); // Grab the name before it gets 1984'd
@@ -599,13 +599,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         RemComp<ShuttleDeedComponent>(targetId);
 
-        // LuaM-start
+        // SCM-start
         if (transferRecord != null)
         {
             _records.AddRecordEntry(stationUid, transferRecord);
             _records.Synchronize(stationUid);
         }
-        // LuaM-end
+        // SCM-end
 
         if (!voucherUsed)
         {
@@ -766,7 +766,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             return;
 
         if (args.Container.ID != component.TargetIdSlot.ID
-            && !IsConsoleCashSlot(uid, args.Container.ID)) // LuaM: cash in or out updates the shown cash
+            && !IsConsoleCashSlot(uid, args.Container.ID)) // SCM: cash in or out updates the shown cash
             return;
 
         // kind of cursed. We need to update the UI when an Id is entered, but the UI needs to know the player characters bank account.
@@ -985,7 +985,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         return (available, unavailable);
     }
 
-    // LuaM-start: moved out of OnPurchaseMessage
+    // SCM-start: moved out of OnPurchaseMessage
     /// <summary>
     /// The company a shuttle bought with this ID card or voucher belongs to.
     /// </summary>
@@ -1001,7 +1001,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         return null;
     }
-    // LuaM-end
+    // SCM-end
 
     private void RefreshState(EntityUid uid, int balance, bool access, string? shipDeed, int shipSellValue, EntityUid? targetId, ShipyardConsoleUiKey uiKey, bool freeListings)
     {
@@ -1018,10 +1018,10 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
             CalculateSellRate(uid),
             _shuttleRestrictions.GetLimitedVesselCounts(), // Lua
             _shuttleRestrictions.HyperwarLimitsActive); // Lua
-        newState.Cash = GetConsoleCash(uid); // LuaM
-        newState.Company = GetTargetCompany(targetId); // LuaM: faction walls in the preview
-        newState.BlueprintCost = GetBlueprintCost(targetId); // LuaM
-        newState.InstantRepairCost = GetInstantRepairCost(targetId); // LuaM
+        newState.Cash = GetConsoleCash(uid); // SCM
+        newState.Company = GetTargetCompany(targetId); // SCM: faction walls in the preview
+        newState.BlueprintCost = GetBlueprintCost(targetId); // SCM
+        newState.InstantRepairCost = GetInstantRepairCost(targetId); // SCM
 
         _ui.SetUiState(uid, uiKey, ExtendUiStateLua(uid, newState)); // Lua: newState > ExtendUiStateLua(uid, newState)
     }
@@ -1045,7 +1045,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (xform.GridUid == null)
             return;
 
-        if (!TryComp<ShuttleDeedComponent>(xform.GridUid.Value, out var shuttleDeed) || !TryComp<ShuttleComponent>(xform.GridUid.Value, out var shuttle) || !HasComp<TransformComponent>(xform.GridUid.Value) || shuttle == null) // LuaM: - ShipyardMap == null
+        if (!TryComp<ShuttleDeedComponent>(xform.GridUid.Value, out var shuttleDeed) || !TryComp<ShuttleComponent>(xform.GridUid.Value, out var shuttle) || !HasComp<TransformComponent>(xform.GridUid.Value) || shuttle == null) // SCM: - ShipyardMap == null
             return;
 
         var output = DeedRegex.Replace($"{shuttleDeed.ShuttleOwner}", ""); // Removes content inside parentheses along with parentheses and a preceding space
@@ -1106,7 +1106,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     }
     #endregion Ship Pricing
 
-// LuaM-start:
+// SCM-start:
     /// <summary>
     /// Getting localized shuttle name
     /// </summary>
@@ -1134,7 +1134,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         
         return vessel.Description;
     }
-// LuaM-end.
+// SCM-end.
 
     public void OnRenameMessage(EntityUid uid, ShipyardConsoleComponent component, ShipyardConsoleRenameMessage args)
     {

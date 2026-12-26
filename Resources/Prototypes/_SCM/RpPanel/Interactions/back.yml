@@ -1,0 +1,45 @@
+- type: rpInteraction
+  id: FingerTap
+  category: Back
+  kind: Soft
+  range: 1.5
+  sound:
+    collection: RpPat
+  messages: RpFingerTapMessages
+  icon: _SCM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: StretchBody
+  category: Back
+  kind: Soft
+  sound:
+    collection: RpStretchBody
+  selfMessages: RpStretchBodySelfMessages
+  icon: _SCM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: PatBack
+  category: Back
+  kind: Soft
+  sound:
+    collection: RpPat
+  messages: RpPatBackMessages
+  icon: _SCM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: BackRub
+  category: Back
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpBackRubMessages
+  icon: _SCM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: ShoveBack
+  category: Back
+  kind: Harmful
+  sound:
+    collection: RpBang
+  messages: RpShoveBackMessages
+  icon: _SCM/Interface/RpPanel/slap_back_of_head.png

@@ -1,7 +1,7 @@
 - type: entity
   id: BaseMagazine68x52mmCaseless
   name: "magazine (6.8x52mm STANAG Caseless)"
-  parent: [ BaseItem, RecyclableItemSteelTiny ] # LuaM: BaseCartridge > BaseItem
+  parent: [ BaseItem, RecyclableItemSteelTiny ] # SCM: BaseCartridge > BaseItem
   abstract: true
   components:
   - type: Tag
@@ -56,7 +56,7 @@
   name: "box magazine (6.8x52mm STANAG Caseless)"
   parent: BaseMagazine68x52mmCaseless
   components:
-  - type: Tag # LuaM: can not be stashed in a safety deposit box
+  - type: Tag # SCM: can not be stashed in a safety deposit box
     tags:
       - Magazine68x52mmCaseless
       - SafetyDepositBlacklist
@@ -65,16 +65,16 @@
     capacity: 99
   - type: Sprite
     sprite: _Mono/Objects/Weapons/Guns/Ammunition/Magazine/6.35x40mm_caseless/6.35x40mm_caseless_lmg_mag.rsi
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 6_35x40mm_caseless_lmg_mag
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
   - type: MagazineVisuals
     magState: mag
     steps: 8
@@ -88,16 +88,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge68x52mmCaseless
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 5_56x45mm_mag
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine68x52mmCaselessPractice
@@ -107,16 +107,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge68x52mmCaselessPractice
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 5_56x45mm_mag
       color: "#61edcf"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine68x52mmCaselessEmpty
@@ -141,16 +141,16 @@
     proto: Cartridge68x52mmCaseless
     capacity: 20
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 6_35x40mm_caseless_rifle_mag_short
       color: "#54ddff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine68x52mmCaselessShortPractice
@@ -161,16 +161,16 @@
     proto: Cartridge68x52mmCaselessPractice
     capacity: 20
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 6_35x40mm_caseless_rifle_mag_short
       color: "#61edcf"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine68x52mmCaselessRubber
@@ -180,16 +180,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge68x52mmCaselessRubber
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 5_56x45mm_mag
       color: "#719bff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 # Mono AP syst
 #anti-flesh:
@@ -202,16 +202,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge68x52mmCaselessHP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 5_56x45mm_mag
       color: "#ffb43e"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   id: Magazine68x52mmCaselessRIP
@@ -221,16 +221,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge68x52mmCaselessRIP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 5_56x45mm_mag
       color: "#ff6699"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 #armor-piercing:
 
@@ -242,16 +242,16 @@
   - type: BallisticAmmoProvider
     proto: Cartridge68x52mmCaselessPlasteelAP
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 5_56x45mm_mag
       color: "#f3f6ff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end
 
 # plasma
 
@@ -260,20 +260,20 @@
   name: "magazine (6.8x52mm STANAG caseless plasma)"
   parent: BaseMagazine68x52mmCaseless
   components:
-  - type: Tag # LuaM: can not be stashed in a safety deposit box
+  - type: Tag # SCM: can not be stashed in a safety deposit box
     tags:
       - Magazine68x52mmCaseless
       - SafetyDepositBlacklist
   - type: BallisticAmmoProvider
     proto: Cartridge68x52mmCaselessPlasma
   - type: Sprite
-    # LuaM-start
+    # SCM-start
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 5_56x45mm_mag
       color: "#e885ff"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-    # LuaM-end
+    # SCM-end

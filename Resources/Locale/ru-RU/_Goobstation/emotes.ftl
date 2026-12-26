@@ -3,9 +3,9 @@ chat-emote-name-jump = Прыгнуть
 
 chat-emote-msg-spin = вращается!
 chat-emote-msg-jump = прыгает!
-# LuaM: flip emote removed
+# SCM: flip emote removed
 # chat-emote-name-flip = Сделать сальто
-# LuaM: flip emote removed
+# SCM: flip emote removed
 # chat-emote-msg-flip = делает сальто!
 chat-emote-name-trill = Трель
 chat-emote-name-warble = Рулада

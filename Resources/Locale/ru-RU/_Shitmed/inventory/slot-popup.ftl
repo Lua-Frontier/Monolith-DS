@@ -1,4 +1,4 @@
-﻿# LuaM
+﻿# SCM
 equip-part-missing-error =
     { $part ->
         [hand] У { $target } нет кистей!

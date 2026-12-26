@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Client.Parallax;
-using Content.Client._LuaM.Parallax; // LuaM
+using Content.Client._SCM.Parallax; // SCM
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
 using Robust.Client.Graphics;
@@ -19,7 +19,7 @@ public sealed class PlanetOverlay : Overlay
 
     public PlanetOverlay(IEntityManager entMan, IPrototypeManager protoMan)
     {
-        ZIndex = ParallaxSystem.ParallaxZIndex + 2; // LuaM: draw after stellar background lensing.
+        ZIndex = ParallaxSystem.ParallaxZIndex + 2; // SCM: draw after stellar background lensing.
         _entMan = entMan;
         _protoMan = protoMan;
     }
@@ -41,12 +41,12 @@ public sealed class PlanetOverlay : Overlay
 
             foreach (var planet in _planets)
             {
-                if (SetupWorldShader(planet, system.Star) is { } shader) // LuaM
+                if (SetupWorldShader(planet, system.Star) is { } shader) // SCM
                     _shaders.Add((planet, shader));
             }
         }
 
-        var origin = args.WorldAABB.Center - _entMan.System<ZoneParallaxSystem>().GetSkyOffset(args); // LuaM
+        var origin = args.WorldAABB.Center - _entMan.System<ZoneParallaxSystem>().GetSkyOffset(args); // SCM
 
         _shaders.Sort((a, b) =>
             (origin - b.Planet.Position).LengthSquared().CompareTo((origin - a.Planet.Position).LengthSquared()));
@@ -58,12 +58,12 @@ public sealed class PlanetOverlay : Overlay
     {
         var handle = args.WorldHandle;
         var viewportBounds = args.WorldAABB;
-        var view = _entMan.System<ZoneParallaxSystem>().GetSkyView(args); // LuaM
+        var view = _entMan.System<ZoneParallaxSystem>().GetSkyView(args); // SCM
         foreach (var (_, shader) in _shaders)
         {
-            shader.SetParameter("viewportMin", view.Min); // LuaM
+            shader.SetParameter("viewportMin", view.Min); // SCM
             shader.SetParameter("viewportSize", viewportBounds.Size);
-            shader.SetParameter("parallaxCenter", view.Center); // LuaM
+            shader.SetParameter("parallaxCenter", view.Center); // SCM
 
             handle.UseShader(shader);
             handle.DrawRect(viewportBounds, Color.White);
@@ -71,7 +71,7 @@ public sealed class PlanetOverlay : Overlay
         handle.UseShader(null);
     }
 
-    // LuaM-start: scale the sector and orbit approach only. Plots use their own radii.
+    // SCM-start: scale the sector and orbit approach only. Plots use their own radii.
     public const float WorldScale = 5f;
     public const float WorldParallax = StarOverlay.BackgroundParallax;
 
@@ -82,7 +82,7 @@ public sealed class PlanetOverlay : Overlay
         shader?.SetParameter("parallaxFactor", WorldParallax);
         return shader;
     }
-    // LuaM-end
+    // SCM-end
 
     // WOLFGATE(Planets): public (was private), so the planet approach can draw the very same body over the orbit hop.
     public ShaderInstance? SetupPlanetShader(Planet planet, Star star)

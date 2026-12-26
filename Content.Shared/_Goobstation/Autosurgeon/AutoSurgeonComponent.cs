@@ -1,6 +1,6 @@
 using Content.Shared.Body.Part;
 using Content.Shared.DoAfter;
-using Content.Shared.Tools; // LuaM
+using Content.Shared.Tools; // SCM
 using Robust.Shared.Audio;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
@@ -51,7 +51,7 @@ public sealed partial class AutoSurgeonComponent : Component
     [DataField]
     public string? NewPartProto;
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// If not null, installs this subdermal implant into the user instead of touching body parts or organs.
     /// </summary>
@@ -92,7 +92,7 @@ public sealed partial class AutoSurgeonComponent : Component
     /// </summary>
     [DataField]
     public int UpgradeTier;
-    // LuaM-end
+    // SCM-end
 
     [DataField]
     public bool OneTimeUse = true;
@@ -109,7 +109,7 @@ public sealed partial class AutoSurgeonComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public EntityUid? ActiveSound;
 
-    // LuaM-start
+    // SCM-start
     [DataField]
     public ProtoId<ToolQualityPrototype> DisassembleQuality = "Screwing";
 
@@ -122,11 +122,11 @@ public sealed partial class AutoSurgeonComponent : Component
         ["SheetSteel1"] = 5,
         ["SheetPlastic1"] = 5,
     };
-    // LuaM-end
+    // SCM-end
 }
 
 [Serializable, NetSerializable]
 public sealed partial class AutoSurgeonDoAfterEvent : SimpleDoAfterEvent;
 
 [Serializable, NetSerializable]
-public sealed partial class AutoSurgeonDisassembleDoAfterEvent : SimpleDoAfterEvent; // LuaM
+public sealed partial class AutoSurgeonDisassembleDoAfterEvent : SimpleDoAfterEvent; // SCM

@@ -58,9 +58,9 @@ namespace Content.Server.Power.Components
 
         private bool TryFindNet([NotNullWhen(true)] out TNetType? foundNet)
         {
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             if (_entMan.TryGetComponent(Owner, out NodeContainerComponent? container))
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
             {
                 var compatibleNet = container.Nodes.Values
                     .Where(node => (NodeId == null || NodeId == node.Name) && node.NodeGroupID == (NodeGroupID) Voltage)

@@ -69,7 +69,7 @@
     selectedBorgType: engineering
   - type: BorgSwitchableSubtype # Goobstation
     borgSubtype: engineer_default
-  - type: Access # LuaM
+  - type: Access # SCM
     tags:
      - External
      - Mercenary
@@ -184,7 +184,7 @@
   id: BorgChassisSyndicateSaboteur
   parent: BaseBorgChassisSyndicate
   name: syndicate saboteur cyborg
-  description: A streamlined engineering cyborg, equipped with covert modules. Its chameleon projector lets it disguise itself as a NanoTrasen cyborg. # LuaM
+  description: A streamlined engineering cyborg, equipped with covert modules. Its chameleon projector lets it disguise itself as a NanoTrasen cyborg. # SCM
   components:
   - type: Sprite
     layers:

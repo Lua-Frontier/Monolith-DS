@@ -2,7 +2,7 @@
 
 - type: latheRecipePack
   id: ToolsStatic
-  planetRecipes: [ Shovel ] # LuaM
+  planetRecipes: [ Shovel ] # SCM
   recipes:
   - Wirecutter
   - Screwdriver
@@ -14,7 +14,7 @@
   # - NetworkConfigurator # Frontier: downgrade vs. multitool
   - Signaller
   - SprayPainter
-  - SprayPainterAmmo # LuaM
+  - SprayPainterAmmo # SCM
   - FlashlightLantern
   # - HandheldGPSBasic # Frontier: little value
   - TRayScanner
@@ -59,9 +59,9 @@
   id: EngineeringBoardsStatic
   recipes:
   - SpaceHeaterMachineCircuitBoard
-  planetRecipes: [ WGWeatherForecastComputerCircuitboard ] # LuaM
-  surfaceRecipes: # LuaM
-    Neris: [ WGBilgePumpMachineCircuitboard ] # LuaM
+  planetRecipes: [ WGWeatherForecastComputerCircuitboard ] # SCM
+  surfaceRecipes: # SCM
+    Neris: [ WGBilgePumpMachineCircuitboard ] # SCM
 
 ## Dynamic
 
@@ -72,7 +72,7 @@
   - WelderExperimental
   - JawsOfLife
   - ExperimentalNaniteApplicator
-  - NaniteApplicatorSyndicate # LuaM
+  - NaniteApplicatorSyndicate # SCM
   - TrayGoggles # Delta-V
   - Fulton
   - FultonBeacon
@@ -80,12 +80,12 @@
 - type: latheRecipePack
   id: AtmosTools
   recipes:
-  # LuaM-start
+  # SCM-start
   - NebulaIntakeFlatpack
   - NebulaCompressorFlatpack
   - NebulaAnalyzerFlatpack
   - NebulaConsoleFlatpack
-  # LuaM-end
+  # SCM-end
   - HolofanProjector
 
 # Frontier: no engineering weapons to unlock
@@ -114,6 +114,6 @@
   - TelecomServerCircuitboard
   - SMESAdvancedMachineCircuitboard
   - CrystallizerMachineCircuitboard # Mono/Funky
-  - FanElectronics # LuaM
-  - CrateBluespaceElectronics # LuaM
+  - FanElectronics # SCM
+  - CrateBluespaceElectronics # SCM
   # - HolopadMachineCircuitboard # Frontier: use NF variant

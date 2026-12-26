@@ -1,4 +1,4 @@
-// LuaM-start: the old look ahead asked the server to add the offset component, commented out
+// SCM-start: the old look ahead asked the server to add the offset component, commented out
 // using Content.Client.Movement.Components;
 // using Content.Shared._Mono.Movement.Systems;
 //
@@ -21,12 +21,12 @@
 //         RemComp<EyeCursorOffsetComponent>(uid);
 //     }
 // }
-// LuaM-end
+// SCM-end
 
-// LuaM-start: look ahead runs on the client only, without a request to the server
+// SCM-start: look ahead runs on the client only, without a request to the server
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
-using Content.Shared._LuaM.Traits;
+using Content.Shared._SCM.Traits;
 using Content.Shared.Camera;
 using Content.Shared.Input;
 using Content.Shared.Movement.Components;
@@ -154,4 +154,4 @@ public sealed partial class FocusToggleSystem : EntitySystem
         return true;
     }
 }
-// LuaM-end
+// SCM-end

@@ -4,7 +4,7 @@
   id: BaseMobTajaran
   abstract: true
   components:
-  - type: Wagging # LuaM
+  - type: Wagging # SCM
   - type: Hunger
     baseDecayRate: 0.02083333332 # 25% more than default #Mono its not actually 25% but about 15.74%, 0.0225 would be 25% more than base
   - type: Thirst
@@ -14,7 +14,7 @@
     species: Tajaran
   - type: Fixtures
     fixtures:
-      # LuaM-start
+      # SCM-start
       mobPush:
         shape:
           !type:PhysShapeCircle
@@ -23,7 +23,7 @@
         hard: false
         mask:
         - MobPushTarget
-      # LuaM-end
+      # SCM-end
       fix1:
         shape:
           !type:PhysShapeCircle
@@ -50,7 +50,7 @@
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  # - type: NightVision # Gen 3 wide-quadtube # LuaM deleted
+  # - type: NightVision # Gen 3 wide-quadtube # SCM deleted
   #   relayOverlay: false
   #   goggleEffect: true
   #   viewCircleRadius: 450
@@ -59,7 +59,7 @@
   #   action: ActionToggleNightVision
   #   phosphorColor: "#00FF00"
   #   lightingColor: "#FFFFFF32"
-  # - type: NightVision # Gen 3 wide-quadtube # Commented by LuaM: comes from OrganTajaranEyes
+  # - type: NightVision # Gen 3 wide-quadtube # Commented by SCM: comes from OrganTajaranEyes
   #   relayOverlay: false
   #   goggleEffect: true
   #   viewCircleRadius: 450
@@ -90,8 +90,8 @@
       types:
         Blunt: 1
   - type: Stamina
-    # critThreshold: 85 # Commented by LuaM
-    # decay: 2.55 # 3 base decay multiplied by 0.85 = 2.55 # Commented by LuaM
+    # critThreshold: 85 # Commented by SCM
+    # decay: 2.55 # 3 base decay multiplied by 0.85 = 2.55 # Commented by SCM
   - type: TypingIndicator
     proto: felinid
   - type: PseudoItem
@@ -107,7 +107,7 @@
       Female: FemaleFelinid
       Unsexed: MaleFelinid
   - type: Felinid # real
-  - type: OwOAccent # LuaM
+  - type: OwOAccent # SCM
   - type: NoShoesSilentFootsteps
   - type: LanguageKnowledge
     speaks:
@@ -152,7 +152,7 @@
 - type: entity
   save: false
   name: Urist McHands
-  parent: BaseSpeciesDummy # LuaM
+  parent: BaseSpeciesDummy # SCM
   id: MobTajaranDummy
   categories: [ HideSpawnMenu ]
   description: A dummy tajaran meant to be used in character setup.

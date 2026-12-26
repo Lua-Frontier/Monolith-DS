@@ -23,7 +23,7 @@
   - type: WarLevelRule
     warLevel: true
 
-# LuaM start: Lua rounds announce the portstrike at hour 3 (was a StationEvent with custom music before upstream moved to WarLevelRule)
+# SCM start: Lua rounds announce the portstrike at hour 3 (was a StationEvent with custom music before upstream moved to WarLevelRule)
 - type: entity
   id: PortstrikeAnnounceRuleHour3
   parent: PortstrikeAnnounceRuleHour4
@@ -32,7 +32,7 @@
     delay:
       min: 10800
       max: 10800
-# LuaM end
+# SCM end
 
 - type: entity
   id: PortstrikeAnnounceRuleRandom35To45

@@ -24,7 +24,7 @@ public sealed partial class CEZLevelBlurOverlay : Overlay
 
     private readonly ProtoId<ShaderPrototype> _zBlurShader = "CEZBlur";
 
-    public static float StrengthPerLevel = 1f; // LuaM: set from luam.zlevel_blur
+    public static float StrengthPerLevel = 1f; // SCM: set from scm.zlevel_blur
 
     public CEZLevelBlurOverlay()
     {
@@ -37,7 +37,7 @@ public sealed partial class CEZLevelBlurOverlay : Overlay
         if (args.Viewport.Eye is not ScalingViewport.ZEye zeye)
             return false;
 
-        if (zeye.Primary || zeye.Depth >= 0) // LuaM
+        if (zeye.Primary || zeye.Depth >= 0) // SCM
             return false;
 
         if (args.MapId == MapId.Nullspace)
@@ -65,13 +65,13 @@ public sealed partial class CEZLevelBlurOverlay : Overlay
         var depth = -zeye.Depth;
         var strength = depth <= 1f
             ? depth * StrengthPerLevel
-            : 1f - MathF.Pow(1f - StrengthPerLevel, depth); // LuaM
+            : 1f - MathF.Pow(1f - StrengthPerLevel, depth); // SCM
 
         _blurShader?.SetParameter("SCREEN_TEXTURE", ScreenTexture);
         _blurShader?.SetParameter("BLUR_COLOR", ambientColor);
         _blurShader?.SetParameter("STRENGTH", strength);
         _blurShader?.SetParameter("FADE", 1f);
-        _blurShader?.SetParameter("DISTANCE_FOG", 0.22f * (1f - MathF.Exp(-0.38f * depth))); // LuaM
+        _blurShader?.SetParameter("DISTANCE_FOG", 0.22f * (1f - MathF.Exp(-0.38f * depth))); // SCM
 
         var worldHandle = args.WorldHandle;
         worldHandle.UseShader(_blurShader);

@@ -96,20 +96,20 @@ public sealed partial class CEZPhysicsComponent : Component
     [DataField]
     public bool VelocityGravity = true;
 
-    [DataField, AutoNetworkedField] // LuaM: restore the thrust hook on a server correction or prediction rollback.
+    [DataField, AutoNetworkedField] // SCM: restore the thrust hook on a server correction or prediction rollback.
     public bool VelocityRaiseEvent;
 
     #endregion
 
     #region Cache
 
-    // LuaM-start
+    // SCM-start
     [ViewVariables]
     public EntityUid? CachedMap;
 
     [ViewVariables]
     public EntityUid? CachedGrid;
-    // LuaM-end
+    // SCM-end
 
     [ViewVariables]
     public Vector2i? CachedTile;

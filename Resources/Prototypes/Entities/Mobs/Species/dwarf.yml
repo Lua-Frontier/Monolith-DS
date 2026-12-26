@@ -32,7 +32,7 @@
       amount: 5
   - type: Fixtures
     fixtures:
-      # LuaM-start
+      # SCM-start
       mobPush:
         shape:
           !type:PhysShapeCircle
@@ -41,13 +41,13 @@
         hard: false
         mask:
         - MobPushTarget
-      # LuaM-end
+      # SCM-end
       fix1:
         shape:
           !type:PhysShapeCircle
           radius: 0.35
         # they r smaller
-        density: 317 # LuaM: 120 > 317, same mass as an oni
+        density: 317 # SCM: 120 > 317, same mass as an oni
         restitution: 0.0
         mask:
         - MobMask

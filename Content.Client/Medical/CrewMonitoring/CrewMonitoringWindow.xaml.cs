@@ -80,14 +80,14 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
         NoServerLabel.Visible = false;
 
         // Order sensor data
-        var orderedSensors = sensors.OrderBy(j => j.Job).ThenBy(n => n.Name).ToList(); // LuaM
+        var orderedSensors = sensors.OrderBy(j => j.Job).ThenBy(n => n.Name).ToList(); // SCM
         var assignedSensors = new HashSet<SuitSensorStatus>();
         var departments = sensors.SelectMany(d => d.JobDepartments).Distinct().OrderBy(n => n);
 
         // Create department labels and populate lists
         foreach (var department in departments)
         {
-            var departmentSensors = orderedSensors.Where(d => d.JobDepartments.Contains(department)).ToList(); // LuaM
+            var departmentSensors = orderedSensors.Where(d => d.JobDepartments.Contains(department)).ToList(); // SCM
 
             if (departmentSensors.Count == 0)
                 continue;
@@ -120,7 +120,7 @@ public sealed partial class CrewMonitoringWindow : FancyWindow
         }
 
         // Account for any non-station users
-        var remainingSensors = orderedSensors.Where(s => !assignedSensors.Contains(s)).ToList(); // LuaM
+        var remainingSensors = orderedSensors.Where(s => !assignedSensors.Contains(s)).ToList(); // SCM
 
         if (remainingSensors.Count > 0)
         {

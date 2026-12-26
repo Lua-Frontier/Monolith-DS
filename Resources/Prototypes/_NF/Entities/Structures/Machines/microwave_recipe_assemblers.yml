@@ -155,7 +155,7 @@
   id: KitchenAssembler
   parent: KitchenMicrowave
   name: food-o-mat
-  description: Assembles and prepares meals from the old NanoTrasen menu. You don't know what it's doing in there. # LuaM
+  description: Assembles and prepares meals from the old NanoTrasen menu. You don't know what it's doing in there. # SCM
   components:
   - type: Microwave
     explosionChance: 0

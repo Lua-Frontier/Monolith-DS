@@ -1,0 +1,257 @@
+- type: entity
+  parent: [ SCMHoverVehicleBase, VehicleSCMMotorcycle ]
+  id: SCMHoverbikeBase
+  abstract: true
+  name: hoverbike
+  description: A turbine with bike handles. Drives like a bike on deck and flies free in open space.
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    sprite: _NF/Objects/Vehicles/hoverbike.rsi
+    layers:
+    - map: [ base ]
+      state: hull
+    - state: engine
+    - state: lights
+      shader: unshaded
+  - type: HoverVehicle
+    thrust: 4
+    maxSpeed: 13.8465 # SCM
+    rotationSpeedDegrees: 140
+  - type: GridVehicleMover
+    selectHeadingAtRest: false # SCM — поворот корпуса на месте
+    maxSpeed: 10.769
+    weightClass: Weak
+    maxReverseSpeed: 3
+    acceleration: 7
+    reverseAcceleration: 3
+    deceleration: 8
+    maxRotationSpeedDegrees: 160
+    pivotRotationSpeedDegrees: 160
+    rotationAccelerationDegrees: 100000
+    rotationDecelerationDegrees: 100000
+    alignmentAssistDegrees: 8
+    ramMinSpeed: 3
+    ramStructureDamage: 0.1
+    ramHullDamage: 3
+    mobRamDamage: 1.5
+    mobRamSpeedMultiplier: 0.6
+    mobCollisionHullDamage: 2
+    mobThrowMaxDistance: 2.5
+    speedAtZeroIntegrity: 0.5
+    driftMinSpeed: 9.231
+    driftGripDegrees: 130
+    driftRecoverDegrees: 260
+    driftMaxDegrees: 35
+    driftDrag: 8
+  - type: VehicleEngine
+    startSound: /Audio/Effects/Vehicle/vehiclestartup.ogg
+    stopSound: /Audio/_SCM/Vehicles/Misc/vehicle_turned_off.ogg
+    idleSound: /Audio/_SCM/Vehicles/Hover/hover_idle.ogg
+    slowSound: /Audio/_SCM/Vehicles/Hover/hover_slow.ogg
+    mediumSound: /Audio/_SCM/Vehicles/Hover/hover_med.ogg
+    fastSound: /Audio/_SCM/Vehicles/Hover/hover_fast.ogg
+    startDelay: 1
+    exitDelay: 1
+    volume: 0
+  # SCM: багажник наследуется от SCMVehicleBase.
+  - type: SolutionContainerManager
+    solutions:
+      fuel:
+        maxVol: 100
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 100
+  - type: VehicleFuel
+    consumptionPerMinute: 2
+  - type: StaticPrice
+    price: 4000
+
+- type: entity
+  parent: SCMHoverbikeBase
+  id: VehicleHoverbikeMailcarrier
+  name: mail carrier hoverbike
+  description: You better run, better run, faster than my mail.
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    sprite: _NF/Objects/Vehicles/hoverbike.rsi
+    layers:
+    - map: [ base ]
+      state: hull
+      color: "#8fd3ff"
+    - state: engine
+    - state: mailtrim
+    - state: lights
+      shader: unshaded
+  - type: ItemSlots
+    slots:
+      mailgun:
+        name: rpds
+        whitelist:
+          components:
+          - Gun
+        priority: 2
+  - type: ItemMapper
+    mapLayers:
+      mailgun:
+        whitelist:
+          components:
+          - Gun
+    sprite: _NF/Objects/Vehicles/hoverbike.rsi
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      mailgun: !type:ContainerSlot
+
+- type: entity
+  parent: SCMHoverbikeBase
+  id: VehicleHoverbikeNfsd
+  name: TSFMC hoverbike
+  description: An TSFMC issued turbine with bike handles. Very safe.
+  components:
+  - type: Sprite
+    drawdepth: Objects
+    sprite: _NF/Objects/Vehicles/hoverbike.rsi
+    layers:
+    - map: [ base ]
+      state: hull
+      color: "#3d4b54"
+    - state: engine
+    - state: nfsdstar
+    - state: lights
+      shader: unshaded
+  - type: VehicleSound
+    hornSound: /Audio/Effects/Vehicle/policesiren.ogg
+    collisionSound:
+      collection: SCMVehicleCrash
+      params:
+        volume: 4
+    collisionSoundCooldown: 1
+    mobCollisionSound:
+      path: /Audio/Effects/hit_kick.ogg
+      params:
+        volume: 4
+  - type: ItemSlots
+    slots:
+      nfsdbaton:
+        name: stunbaton
+        whitelist:
+          components:
+          - Stunbaton
+        priority: 2
+  - type: ItemMapper
+    mapLayers:
+      nfsdbaton:
+        whitelist:
+          components:
+          - Stunbaton
+    sprite: _NF/Objects/Vehicles/hoverbike.rsi
+  - type: RotatingLight
+    speed: 190
+  - type: VehicleSpotlight
+    radius: 6
+    energy: 2
+  - type: PointLight
+    enabled: false
+    radius: 6
+    energy: 2
+    color: "#FF4020"
+    lightMask: DoubleCone
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      nfsdbaton: !type:ContainerSlot
+
+- type: entity
+  parent: SCMHoverbikeBase
+  id: VehicleHoverbikePirate
+  name: pirate hoverbike
+  description: Yarr! Dis be me sovereign space shuttle. Now, whaur me rum?
+  components:
+  # SCM: багажник наследуется от SCMVehicleBase.
+  - type: Sprite
+    drawdepth: Objects
+    sprite: _NF/Objects/Vehicles/hoverbike.rsi
+    layers:
+    - map: [ base ]
+      state: hull
+      color: "#3d2712"
+    - state: engine
+    - state: pirate
+    - state: lights
+      shader: unshaded
+  - type: ItemSlots
+    slots:
+      piratemusket:
+        name: gun
+        whitelist:
+          components:
+          - Gun
+        priority: 2
+  - type: ItemMapper
+    mapLayers:
+      piratemusket:
+        whitelist:
+          components:
+          - Gun
+    sprite: _NF/Objects/Vehicles/hoverbike.rsi
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      piratemusket: !type:ContainerSlot
+
+- type: entity
+  parent: SCMHoverbikeBase
+  id: VehicleHoverbikeSyndicate
+  name: syndicate hoverbike
+  description: This thing screams style. And war crimes.
+  components:
+  # SCM: багажник наследуется от SCMVehicleBase.
+  - type: Sprite
+    drawdepth: Objects
+    sprite: _NF/Objects/Vehicles/hoverbike.rsi
+    layers:
+    - map: [ base ]
+      state: hull
+      color: "#b51e0e"
+    - state: engine
+    - state: syndicatebags
+    - state: syndicatelights
+      shader: unshaded
+  - type: ItemSlots
+    slots:
+      syndicategun:
+        name: gun
+        whitelist:
+          components:
+          - Gun
+        priority: 2
+  - type: ItemMapper
+    mapLayers:
+      syndicategun:
+        whitelist:
+          components:
+          - Gun
+    sprite: _NF/Objects/Vehicles/hoverbike.rsi
+  - type: VehicleSpotlight
+    radius: 20
+    energy: 3.5
+  - type: PointLight
+    enabled: false
+    color: green
+    radius: 20
+    energy: 3.5
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+      syndicategun: !type:ContainerSlot
+
+- type: entity
+  parent: SCMHoverbikeBase
+  id: VehicleSCMHoverbike
+  components:
+  - type: RandomSprite
+    available:
+    - base:
+        hull: Sixteen

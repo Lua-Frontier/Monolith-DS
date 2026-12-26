@@ -6,7 +6,7 @@ namespace Content.Shared.Tiles;
 /// <summary>
 /// Prevents floor tile updates when attached to a grid.
 /// </summary>
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // LuaM
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState] // SCM
 public sealed partial class ProtectedGridComponent : Component
 {
     // Frontier: define protection types.
@@ -18,7 +18,7 @@ public sealed partial class ProtectedGridComponent : Component
     public bool PreventRCDUse = false;
     [DataField]
     public bool PreventEmpEvents = false;
-    [DataField, AutoNetworkedField] // LuaM
+    [DataField, AutoNetworkedField] // SCM
     public bool PreventExplosions = false;
     [DataField]
     public bool PreventArtifactTriggers = false;

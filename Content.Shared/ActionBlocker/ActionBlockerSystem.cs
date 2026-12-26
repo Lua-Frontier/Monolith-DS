@@ -163,15 +163,15 @@ namespace Content.Shared.ActionBlocker
             return !ev.Cancelled;
         }
 
-        public bool CanPickup(EntityUid user, EntityUid item, bool showPopup = false) // LuaM
+        public bool CanPickup(EntityUid user, EntityUid item, bool showPopup = false) // SCM
         {
-            var userEv = new PickupAttemptEvent(user, item, showPopup); // LuaM
+            var userEv = new PickupAttemptEvent(user, item, showPopup); // SCM
             RaiseLocalEvent(user, userEv);
 
             if (userEv.Cancelled)
                 return false;
 
-            var itemEv = new GettingPickedUpAttemptEvent(user, item, showPopup); // LuaM
+            var itemEv = new GettingPickedUpAttemptEvent(user, item, showPopup); // SCM
             RaiseLocalEvent(item, itemEv);
 
             return !itemEv.Cancelled;

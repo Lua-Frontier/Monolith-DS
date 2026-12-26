@@ -27,12 +27,12 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 30 # LuaM: 10 > 30, explosives are 3x tougher
+        damage: 30 # SCM: 10 > 30, explosives are 3x tougher
       behaviors:
       - !type:TimerStartBehavior
     - trigger:
         !type:DamageTrigger
-        damage: 2400 # LuaM: 800 > 2400, explosives are 3x tougher
+        damage: 2400 # SCM: 800 > 2400, explosives are 3x tougher
       behaviors:
       - !type:TriggerBehavior
       - !type:DoActsBehavior
@@ -53,7 +53,7 @@
   id: ExGrenade
   components:
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 10
@@ -82,7 +82,7 @@
   components:
   - type: Sprite
     sprite: Objects/Weapons/Grenades/flashbang.rsi
-  - type: ConcussiveFlash # LuaM
+  - type: ConcussiveFlash # SCM
   - type: FlashOnTrigger
     range: 7
   - type: SoundOnTrigger
@@ -133,12 +133,12 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 30 # LuaM: 10 > 30, explosives are 3x tougher
+        damage: 30 # SCM: 10 > 30, explosives are 3x tougher
       behaviors:
       - !type:TimerStartBehavior
     - trigger:
         !type:DamageTrigger
-        damage: 135 # LuaM: 45 > 135, explosives are 3x tougher
+        damage: 135 # SCM: 45 > 135, explosives are 3x tougher
       behaviors:
       - !type:TriggerBehavior
       - !type:DoActsBehavior
@@ -146,7 +146,7 @@
   - type: OnUseTimerTrigger
     delay: 5
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Minibomb
     totalIntensity: 200
@@ -299,7 +299,7 @@
   - type: OnUseTimerTrigger
     delay: 5
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 20000 # ~15 tile radius.
@@ -309,7 +309,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 150 # LuaM: 50 > 150, explosives are 3x tougher
+        damage: 150 # SCM: 50 > 150, explosives are 3x tougher
       behaviors:
       - !type:TriggerBehavior
       - !type:DoActsBehavior
@@ -322,7 +322,7 @@
 - type: entity
   name: modular grenade
   description: A grenade casing. Requires a trigger and a payload.
-  parent: [BaseItem, RecyclableItemSteelTiny] # LuaM RecyclableItemSteelTiny
+  parent: [BaseItem, RecyclableItemSteelTiny] # SCM RecyclableItemSteelTiny
   id: ModularGrenade
   components:
   - type: WeaponCaseInsertable # Frontier
@@ -343,7 +343,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 150 # LuaM: 50 > 150, explosives are 3x tougher
+        damage: 150 # SCM: 50 > 150, explosives are 3x tougher
       behaviors:
       - !type:TriggerBehavior
       - !type:DoActsBehavior
@@ -397,7 +397,7 @@
   - type: Sprite
     sprite: Objects/Weapons/Grenades/holyhandgrenade.rsi
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default # same as macrobomb
     totalIntensity: 3500

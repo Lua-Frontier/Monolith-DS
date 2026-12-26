@@ -5,11 +5,11 @@
   abstract: true
   components:
   - type: Hunger
-  # LuaM-start: Slimepeople can regrow one missing body part at a time.
+  # SCM-start: Slimepeople can regrow one missing body part at a time.
   - type: ActionGrant
     actions:
     - ActionSlimeRegenerateLimb
-  # LuaM-end
+  # SCM-end
   - type: Thirst
   - type: Carriable # Carrying system from nyanotrasen.
   - type: Icon
@@ -127,14 +127,14 @@
         Asphyxiation: -1.0
     maxSaturation: 15
   - type: Inventory
-    # LuaM-start
+    # SCM-start
     displacements:
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: slime-bra
-    # LuaM-end
+    # SCM-end
     femaleDisplacements:
       jumpsuit:
         sizeMaps:
@@ -150,14 +150,14 @@
   - type: HumanoidAppearance
     species: SlimePerson
   - type: Inventory
-    # LuaM-start
+    # SCM-start
     displacements:
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: slime-bra
-    # LuaM-end
+    # SCM-end
     femaleDisplacements:
       jumpsuit:
         sizeMaps:

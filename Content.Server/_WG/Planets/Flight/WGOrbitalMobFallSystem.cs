@@ -31,7 +31,7 @@ public sealed partial class WGOrbitalMobFallSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     private static readonly SoundSpecifier Splat = new SoundPathSpecifier("/Audio/Effects/gib1.ogg");
 
-    // LuaM-start
+    // SCM-start
     private static readonly SoundSpecifier BodyFall = new SoundCollectionSpecifier("BodyFall");
 
     private void OnMobImpact(Entity<MobStateComponent> ent, ref CEZFallingDamageCalculateEvent args)
@@ -39,11 +39,11 @@ public sealed partial class WGOrbitalMobFallSystem : EntitySystem
         if (args.Fallen == ent.Owner && !HasComp<WGOrbitalMobFallComponent>(ent) && TryComp<CEZPhysicsComponent>(ent, out var body) && body.Velocity < 0)
             _audio.PlayPvs(BodyFall, ent);
     }
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
-        SubscribeLocalEvent<MobStateComponent, CEZFallingDamageCalculateEvent>(OnMobImpact); // LuaM
+        SubscribeLocalEvent<MobStateComponent, CEZFallingDamageCalculateEvent>(OnMobImpact); // SCM
         SubscribeLocalEvent<MobStateComponent, CEZLevelFallMapEvent>(OnFall);
         SubscribeLocalEvent<WGOrbitalMobFallComponent, CEZFallingDamageCalculateEvent>(OnCalculate);
         SubscribeLocalEvent<WGOrbitalMobFallComponent, CEZLevelHitEvent>(OnHit, after: new[] { typeof(CEZLevelDamageSystem) });
@@ -109,7 +109,7 @@ public sealed partial class WGOrbitalMobFallSystem : EntitySystem
             || !TryComp<DamageableComponent>(ent, out var damageable))
             return;
 
-        _audio.PlayPvs(Splat, ent); // LuaM: ран Onyx у нас нет
+        _audio.PlayPvs(Splat, ent); // SCM: ран Onyx у нас нет
         SeverOne(ent, BodyPartType.Arm);
         SeverOne(ent, BodyPartType.Leg);
 

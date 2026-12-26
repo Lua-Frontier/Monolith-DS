@@ -1,13 +1,13 @@
 - type: species
   id: Resomi
   name: species-name-resomi
-  roundStart: false # LuaM: true > false
+  roundStart: false # SCM: true > false
   prototype: MobResomi
   sprites: MobResomiSprites
   defaultSkinTone: "#faf7f7"
   markingLimits: MobResomiMarkingLimits
-  maleFirstNames: NamesResomiMale # LuaM: NamesResomiUnisex > 
-  femaleFirstNames: NamesResomiFemale # LuaM: NamesResomiUnisex > 
+  maleFirstNames: NamesResomiMale # SCM: NamesResomiUnisex >
+  femaleFirstNames: NamesResomiFemale # SCM: NamesResomiUnisex >
   naming: First
   dollPrototype: MobResomiDummy
   skinColoration: Hues

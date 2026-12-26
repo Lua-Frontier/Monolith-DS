@@ -1,12 +1,12 @@
 # Made by harrow/waphun
 - type: vessel
   id: Seax
-  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  parent: BaseVessel # SCM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF-ELF Seax
   description: Fast moving, low profile medical ship. Equipped with twin TOVEKs for deterrence.
-  locName: vessel-seax-name # LuaM
-  locDescription: vessel-seax-desc # LuaM
-  price: 85000 # LuaM: 120000 > 85000, appraised at ~73840
+  locName: vessel-seax-name # SCM
+  locDescription: vessel-seax-desc # SCM
+  price: 85000 # SCM: 120000 > 85000, appraised at ~73840
   category: Small
   group: Security
   access: Security

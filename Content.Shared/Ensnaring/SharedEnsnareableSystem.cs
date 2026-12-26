@@ -1,5 +1,5 @@
 using System.Linq;
-using System.Numerics; // LuaM
+using System.Numerics; // SCM
 using Content.Shared.Alert;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
@@ -17,9 +17,9 @@ using Content.Shared.Strip.Components;
 using Content.Shared.Throwing;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
-using Robust.Shared.Network; // LuaM
-using Robust.Shared.Physics.Components; // LuaM
-using Robust.Shared.Physics.Systems; // LuaM
+using Robust.Shared.Network; // SCM
+using Robust.Shared.Physics.Components; // SCM
+using Robust.Shared.Physics.Systems; // SCM
 using Robust.Shared.Serialization;
 
 namespace Content.Shared.Ensnaring;
@@ -41,8 +41,8 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
     [Dependency] private   SharedHandsSystem _hands = default!;
     [Dependency] protected SharedPopupSystem Popup = default!;
     [Dependency] private   StaminaSystem _stamina = default!;
-    [Dependency] private   INetManager _net = default!; // LuaM
-    [Dependency] private   SharedPhysicsSystem _physics = default!; // LuaM
+    [Dependency] private   INetManager _net = default!; // SCM
+    [Dependency] private   SharedPhysicsSystem _physics = default!; // SCM
 
     public override void Initialize()
     {
@@ -244,7 +244,7 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
         if (!component.CanThrowTrigger)
             return;
 
-        // LuaM-start
+        // SCM-start
         // -- При предсказанном броске клиент только останавливает болу у цели: вставка в контейнер прямо в обработке
         // -- столкновения повторялась бы при каждом перепредсказании вместе со звуком, а связывание всё равно присылает сервер
         if (_net.IsClient)
@@ -257,7 +257,7 @@ public abstract partial class SharedEnsnareableSystem : EntitySystem
 
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (TryEnsnare(args.Target, uid, component))
         {

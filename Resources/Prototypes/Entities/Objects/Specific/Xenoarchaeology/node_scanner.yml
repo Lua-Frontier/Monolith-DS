@@ -13,7 +13,7 @@
     - type: UseDelay
       delay: 1
     - type: GuideHelp
-      guides: # LuaM: contextual guidebook route
+      guides: # SCM: contextual guidebook route
       - ColossusArtifacts
     - type: ActivatableUI
       key: enum.NodeScannerUiKey.Key
@@ -22,6 +22,6 @@
       interfaces:
         enum.NodeScannerUiKey.Key:
           type: NodeScannerBoundUserInterface
-    - type: Tag # LuaM
+    - type: Tag # SCM
       tags:
       - ScienceDevice

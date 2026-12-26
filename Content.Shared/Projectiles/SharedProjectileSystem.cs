@@ -1,6 +1,6 @@
 using System.Numerics;
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
-using Content.Shared._LuaM.Throwing; // LuaM
+using Content.Shared._SCM.Throwing; // SCM
 using Content.Shared.Administration.Logs;
 using Content.Shared.Camera;
 using Content.Shared.CombatMode.Pacification;
@@ -174,7 +174,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         }
         var deleted = Deleted(target);
 
-        // LuaM-start: one PVS pass per hit instead of three, effects and damage flash share the same recipients
+        // SCM-start: one PVS pass per hit instead of three, effects and damage flash share the same recipients
         var impactFilter = Robust.Shared.Player.Filter.Pvs(coordinates, entityMan: EntityManager);
         var damageFilter = impactFilter;
         var filter = impactFilter;
@@ -184,7 +184,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         {
             filter = impactFilter.Clone().RemovePlayer(shooter);
         }
-        // LuaM-end
+        // SCM-end
 
         if (modifiedDamage is not null && (Exists(component.Shooter) || Exists(component.Weapon)))
         {
@@ -463,7 +463,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         if (!embeddable.Comp.EmbedOnThrow)
             return;
 
-        // LuaM-start
+        // SCM-start
         // -- Сервер не играет звук бросившему, если его клиент предсказал бросок и уже сыграл звук сам
         var soundUser = HasComp<PredictedThrownItemComponent>(embeddable) ? args.Component.Thrower : null;
 
@@ -480,9 +480,9 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             _audio.PlayPredicted(embeddable.Comp.Sound, embeddable, soundUser);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
-        EmbedAttach(embeddable, args.Target, null, embeddable.Comp, soundUser); // LuaM: added soundUser
+        EmbedAttach(embeddable, args.Target, null, embeddable.Comp, soundUser); // SCM: added soundUser
     }
 
     private void OnEmbedProjectileHit(Entity<EmbeddableProjectileComponent> embeddable, ref ProjectileHitEvent args)
@@ -497,7 +497,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         }
     }
 
-    private void EmbedAttach(EntityUid uid, EntityUid target, EntityUid? user, EmbeddableProjectileComponent component, EntityUid? soundUser = null) // LuaM: added soundUser
+    private void EmbedAttach(EntityUid uid, EntityUid target, EntityUid? user, EmbeddableProjectileComponent component, EntityUid? soundUser = null) // SCM: added soundUser
     {
         TryComp<PhysicsComponent>(uid, out var physics);
         _physics.SetLinearVelocity(uid, Vector2.Zero, body: physics);
@@ -513,7 +513,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
             _transform.SetLocalPosition(uid, xform.LocalPosition + rotation.RotateVec(component.Offset), xform);
         }
 
-        _audio.PlayPredicted(component.Sound, uid, soundUser); // LuaM: null > soundUser
+        _audio.PlayPredicted(component.Sound, uid, soundUser); // SCM: null > soundUser
         component.EmbeddedIntoUid = target;
         var ev = new EmbedEvent(user, target);
         RaiseLocalEvent(uid, ref ev);
@@ -573,7 +573,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
 
     private void OnEmbeddableTermination(Entity<EmbeddedContainerComponent> container, ref EntityTerminatingEvent args)
     {
-        // LuaM: nowhere to drop them when the map is going away or the target sits in nullspace, they are deleted with it
+        // SCM: nowhere to drop them when the map is going away or the target sits in nullspace, they are deleted with it
         if (Transform(container).MapUid is not { } map || TerminatingOrDeleted(map))
             return;
 
@@ -601,7 +601,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
     // Mono
     private void OnTileFriction(Entity<ProjectileComponent> ent, ref TileFrictionEvent args)
     {
-        if (ent.Comp.OnlyCollideWhenShot && (ent.Comp.Weapon == null || ent.Comp.ProjectileSpent)) // LuaM
+        if (ent.Comp.OnlyCollideWhenShot && (ent.Comp.Weapon == null || ent.Comp.ProjectileSpent)) // SCM
             return;
 
         args.Modifier = ent.Comp.LinearDampening;

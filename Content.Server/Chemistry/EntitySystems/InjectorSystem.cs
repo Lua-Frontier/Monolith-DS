@@ -281,10 +281,10 @@ public sealed partial class InjectorSystem : SharedInjectorSystem
             return false;
         }
 
-        // LuaM-start
+        // SCM-start
         if (asRefill && !SolutionContainers.CanRefill(targetSolution, solution, user))
             return false;
-        // LuaM-end
+        // SCM-end
 
         // Move units from attackSolution to targetSolution
         Solution removedSolution;

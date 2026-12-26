@@ -2,14 +2,14 @@
   parent: [ ClothingOuterHardsuitBase, BaseFactionGearPDVT2 ]
   id: ClothingOuterHardsuitPirateScaf
   name: PDV SCAF hardsuit
-  description: An old SCAF suit painted in the black and red of the CV-32. The armor feels degraded, but lighter. # LuaM: PDV tan > black and red
+  description: An old SCAF suit painted in the black and red of the CV-32. The armor feels degraded, but lighter. # SCM: PDV tan > black and red
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi # LuaM: _Mono/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi -> _LuaM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi
+    sprite: _SCM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi # SCM: _Mono/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi -> _SCM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi
   - type: Item
     size: Huge
   - type: Clothing
-    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi # LuaM: _Mono/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi -> _LuaM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi
+    sprite: _SCM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi # SCM: _Mono/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi -> _SCM/Clothing/OuterClothing/Hardsuits/scaf_pirate.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.05
     lowPressureMultiplier: 1000
@@ -27,8 +27,8 @@
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.3
   - type: ClothingSpeedModifier
-    walkModifier: 0.9 # LuaM: 0.95 > 0.9
-    sprintModifier: 0.9 # LuaM: 0.95 > 0.9
+    walkModifier: 0.9 # SCM: 0.95 > 0.9
+    sprintModifier: 0.9 # SCM: 0.95 > 0.9
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -52,9 +52,9 @@
   description: A combat hardsuit designed by the Phaethon Dynasty. A heavier but still general-purpose hardsuit. Sacrifices most of its protection for reinforced ballistic platings.
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/syndicate.rsi # LuaM: _Mono/Clothing/OuterClothing/Hardsuits/syndicate.rsi -> _LuaM/Clothing/OuterClothing/Hardsuits/syndicate.rsi
+    sprite: _SCM/Clothing/OuterClothing/Hardsuits/syndicate.rsi # SCM: _Mono/Clothing/OuterClothing/Hardsuits/syndicate.rsi -> _SCM/Clothing/OuterClothing/Hardsuits/syndicate.rsi
   - type: Clothing
-    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/syndicate.rsi # LuaM: _Mono/Clothing/OuterClothing/Hardsuits/syndicate.rsi -> _LuaM/Clothing/OuterClothing/Hardsuits/syndicate.rsi
+    sprite: _SCM/Clothing/OuterClothing/Hardsuits/syndicate.rsi # SCM: _Mono/Clothing/OuterClothing/Hardsuits/syndicate.rsi -> _SCM/Clothing/OuterClothing/Hardsuits/syndicate.rsi
   - type: ToggleableClothing
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false
@@ -69,14 +69,14 @@
         Blunt: 0.7
         Slash: 0.75
         Piercing: 0.35
-        Heat: 0.4 # LuaM: 0.75 > 0.4
+        Heat: 0.4 # SCM: 0.75 > 0.4
         Radiation: 0.7
         Caustic: 0.9
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 0.9 > 0.85
-    sprintModifier: 0.85 # LuaM: 0.9 > 0.85
+    walkModifier: 0.85 # SCM: 0.9 > 0.85
+    sprintModifier: 0.85 # SCM: 0.9 > 0.85
   - type: ExplosionResistance
-    damageCoefficient: 0.4 # LuaM: 0.7 > 0.4
+    damageCoefficient: 0.4 # SCM: 0.7 > 0.4
   - type: Tag
     tags:
     - RogueHardsuit
@@ -133,12 +133,12 @@
 - type: entity
   parent: ClothingOuterHardsuitSyndieCommander
   id: ClothingOuterHardsuitVizier
-  name: PDV CV-68 combat tacsuit # LuaM: CV-67 > CV-68
+  name: PDV CV-68 combat tacsuit # SCM: CV-67 > CV-68
   description: An adorned tacsuit designed with an imperfect nanolaminate composition. High maneuverability, sturdy armor.
   components:
-  - type: SpeedTieredFootsteps # LuaM: always heavy steps, whatever the slowdown
+  - type: SpeedTieredFootsteps # SCM: always heavy steps, whatever the slowdown
     forcedTier: Heavy
-  # LuaM-start: the same crit injector as the Paladin suit
+  # SCM-start: the same crit injector as the Paladin suit
   - type: CritInjectorClothing
     solution:
       reagents:
@@ -146,11 +146,11 @@
         Quantity: 15
       - ReagentId: PolypyryliumOligomers
         Quantity: 15
-  # LuaM-end
-  - type: ClothingSpeedModifier # LuaM: TSF and PDV suits are 10% slower, inherited 1.0 > 0.9
+  # SCM-end
+  - type: ClothingSpeedModifier # SCM: TSF and PDV suits are 10% slower, inherited 1.0 > 0.9
     walkModifier: 0.9
     sprintModifier: 0.9
-  # LuaM-start: heat and explosion resistance raised to 65%, other values match the parent suit
+  # SCM-start: heat and explosion resistance raised to 65%, other values match the parent suit
   - type: ExplosionResistance
     damageCoefficient: 0.35 # inherited 0.5 > 0.35
   - type: Armor
@@ -162,11 +162,11 @@
         Heat: 0.35 # inherited 0.4 > 0.35
         Radiation: 0.25
         Caustic: 0.4
-  # LuaM-end
+  # SCM-end
   - type: Sprite
-    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi # LuaM: _Mono/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi -> _LuaM/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi
+    sprite: _SCM/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi # SCM: _Mono/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi -> _SCM/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi
   - type: Clothing
-    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi # LuaM: _Mono/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi -> _LuaM/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi
+    sprite: _SCM/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi # SCM: _Mono/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi -> _SCM/Clothing/OuterClothing/Hardsuits/pdv_vizier.rsi
   - type: ToggleableClothing
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false
@@ -186,9 +186,9 @@
   description: Originally based off of the CV-32 hardsuit, the CV-53 tacsuit sacrifices conventional armor plating for environmental protection, and a rechargeable hard-shield.
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/syndieelite.rsi # LuaM: _Mono/Clothing/OuterClothing/Hardsuits/syndieelite.rsi -> _LuaM/Clothing/OuterClothing/Hardsuits/syndieelite.rsi
+    sprite: _SCM/Clothing/OuterClothing/Hardsuits/syndieelite.rsi # SCM: _Mono/Clothing/OuterClothing/Hardsuits/syndieelite.rsi -> _SCM/Clothing/OuterClothing/Hardsuits/syndieelite.rsi
   - type: Clothing
-    sprite: _LuaM/Clothing/OuterClothing/Hardsuits/syndieelite.rsi # LuaM: _Mono/Clothing/OuterClothing/Hardsuits/syndieelite.rsi ->  _LuaM/Clothing/OuterClothing/Hardsuits/syndieelite.rsi
+    sprite: _SCM/Clothing/OuterClothing/Hardsuits/syndieelite.rsi # SCM: _Mono/Clothing/OuterClothing/Hardsuits/syndieelite.rsi ->  _SCM/Clothing/OuterClothing/Hardsuits/syndieelite.rsi
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
@@ -222,8 +222,8 @@
   - type: Item
     size: Huge
   - type: ClothingSpeedModifier
-    walkModifier: 0.8 # LuaM: 1.0 > 0.8
-    sprintModifier: 0.8 # LuaM: 0.9 > 0.8
+    walkModifier: 0.8 # SCM: 1.0 > 0.8
+    sprintModifier: 0.8 # SCM: 0.9 > 0.8
   - type: Tag
     tags:
     - RogueHardsuit
@@ -235,7 +235,7 @@
       fillLevel: 0.1
       coreFade: 0.85
     shield:
-      maxCharge: 300 # LuaM: 200 > 300
+      maxCharge: 300 # SCM: 200 > 300
       regenRate: 5
       spinupTime: 0.5
       breakCooldown: 17
@@ -261,10 +261,10 @@
     color: "#5dd439"
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-toggle-shielding # LuaM
+    - description: extend-desc-toggle-shielding # SCM
       color: "#4f94ad"
       requireDetailRange: true
-    - description: extend-desc-shield-cv53 # LuaM
+    - description: extend-desc-shield-cv53 # SCM
       color: "#94768c"
       requireDetailRange: true
 
@@ -272,11 +272,11 @@
   parent: ClothingOuterHardsuitAshen
   id: ClothingOuterHardsuitTarkhan
   name: "PDV CV-280 'Basilisk' combat hardsuit"
-  description: A combat hardsuit designed by the Phaethon Dynasty for Tarkhans. Utilizes an imperfect nanolaminate composition like the CV-68 to save weight, and an installed hydraulic rig for more mobility, and painted in a royal Tarkhan white palette. A rare sight. # LuaM: CV-67 > CV-68
+  description: A combat hardsuit designed by the Phaethon Dynasty for Tarkhans. Utilizes an imperfect nanolaminate composition like the CV-68 to save weight, and an installed hydraulic rig for more mobility, and painted in a royal Tarkhan white palette. A rare sight. # SCM: CV-67 > CV-68
   components:
-  - type: SpeedTieredFootsteps # LuaM: heavy steps
+  - type: SpeedTieredFootsteps # SCM: heavy steps
     forcedTier: Heavy
-  - type: CritInjectorClothing # LuaM
+  - type: CritInjectorClothing # SCM
     solution:
       reagents:
       - ReagentId: Omnizine
@@ -291,22 +291,22 @@
     highPressureMultiplier: 0.05
     lowPressureMultiplier: 1000
   - type: ExplosionResistance
-    damageCoefficient: 0.2 # LuaM: 0.3 > 0.2
+    damageCoefficient: 0.2 # SCM: 0.3 > 0.2
   - type: FireProtection
     reduction: 0.8
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.35 # LuaM: 0.55 > 0.35
-        Slash: 0.35 # LuaM: 0.45 > 0.35
-        Piercing: 0.35 # LuaM: 0.375 > 0.35
+        Blunt: 0.35 # SCM: 0.55 > 0.35
+        Slash: 0.35 # SCM: 0.45 > 0.35
+        Piercing: 0.35 # SCM: 0.375 > 0.35
         Shock: 0.95
-        Heat: 0.2 # LuaM: 0.7 > 0.2
+        Heat: 0.2 # SCM: 0.7 > 0.2
         Radiation: 0.5
         Caustic: 0.6
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # LuaM: 1.05 > 0.85, the Tarkhan suit is 15% slower
-    sprintModifier: 0.85 # powered rig instead of shield # LuaM: 1.05 > 0.85, the Tarkhan suit is 15% slower
+    walkModifier: 0.85 # SCM: 1.05 > 0.85, the Tarkhan suit is 15% slower
+    sprintModifier: 0.85 # powered rig instead of shield # SCM: 1.05 > 0.85, the Tarkhan suit is 15% slower
   - type: ToggleableClothing
     requiredSlot: outerclothing
     blockUnequipWhenAttached: false

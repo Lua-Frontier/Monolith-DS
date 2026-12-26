@@ -105,7 +105,7 @@ public static class ResearchColorScheme
     /// <summary>
     /// Technology item colors based on availability state
     /// </summary>
-    // LuaM-start
+    // SCM-start
     private static readonly Dictionary<ResearchAvailability, TechItemColors> BaseTechItemColors = new()
     {
         [ResearchAvailability.Researched] = new TechItemColors(
@@ -141,7 +141,7 @@ public static class ResearchColorScheme
             infoText: Color.FromHex("#E5533D")
         )
     };
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Get optimized tech item colors for a specific availability state

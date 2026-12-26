@@ -93,7 +93,7 @@ public sealed partial class BinSystem : EntitySystem
     /// </summary>
     private void OnAltInteractHand(EntityUid uid, BinComponent component, GetVerbsEvent<AlternativeVerb> args)
     {
-        // LuaM-start
+        // SCM-start
         if (args.Using is not { } used)
             return;
 
@@ -106,7 +106,7 @@ public sealed partial class BinSystem : EntitySystem
             Text = Loc.GetString("verb-categories-insert"),
             Priority = 2,
         });
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnAfterInteractUsing(EntityUid uid, BinComponent component, AfterInteractUsingEvent args)

@@ -1,4 +1,4 @@
-<!-- LuaM: palette colors -->
+<!-- SCM: palette colors -->
 <ui:FancyWindow xmlns="https://spacestation14.io"
             xmlns:x="http://schemas.microsoft.com/winfx/2007/xaml"
             xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"

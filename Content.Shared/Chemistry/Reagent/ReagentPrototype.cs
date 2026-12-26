@@ -75,11 +75,11 @@ namespace Content.Shared.Chemistry.Reagent
         [DataField("color")]
         public Color SubstanceColor { get; private set; } = Color.White;
 
-        // LuaM-start
+        // SCM-start
         /// <summary>Relative strength of a puddle reflection, from 0 (matte) to 1 (water).</summary>
         [DataField]
         public float PuddleReflectivity { get; private set; } = 0.75f;
-        // LuaM-end
+        // SCM-end
 
         /// <summary>
         ///     The specific heat of the reagent.

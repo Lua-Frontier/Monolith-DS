@@ -9,8 +9,8 @@
   parent: BaseVessel
   name: NOV-Rosetta
   description: A science vessel built by the enigmatic "System" the Rosetta model is a heavy duty, yet luxurious xenoarcheological ship. A hulking laboratory with enough firepower to persuade the undesired (and stationary) "customer" to leave.
-  locDescription: vessel-rosetta-desc # LuaM
-  price: 90000 # LuaM: 128131 > 90000, appraised at ~77993
+  locDescription: vessel-rosetta-desc # SCM
+  price: 90000 # SCM: 128131 > 90000, appraised at ~77993
   category: Medium
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/rosetta.yml
@@ -27,7 +27,7 @@
   minPlayers: 0
   stations:
     Rosetta:
-      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      stationProto: StandardFrontierExpeditionVessel # SCM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Rosetta CIV{1}'

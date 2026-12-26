@@ -5,16 +5,16 @@
   description: Sealed, reinforced, and intimidating.
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.9 # LuaM 0.95 > 0.9
-        Slash: 0.9 # LuaM 0.95 > 0.9
-        Piercing: 0.9 # LuaM 0.95 > 0.9
-        Heat: 0.9 # LuaM 0.95 > 0.9
-  # LuaM-end
-  # LuaM: bonuses provided by modsuit modules
+        Blunt: 0.9 # SCM 0.95 > 0.9
+        Slash: 0.9 # SCM 0.95 > 0.9
+        Piercing: 0.9 # SCM 0.95 > 0.9
+        Heat: 0.9 # SCM 0.95 > 0.9
+  # SCM-end
+  # SCM: bonuses provided by modsuit modules
   - type: Sprite
     sprite: _Mono/Clothing/Head/Modsuits/ussp-varyag.rsi
   #THIS WILL BE REPLACED WITH MODULE ↓↓
@@ -24,7 +24,7 @@
     enabled: false
     radius: 5
     energy: 3
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
     netsync: false
   - type: HandheldLight
@@ -51,22 +51,22 @@
         isLooped: true
 
 - type: entity
-  parent: BaseClothingModsuitHelmet # LuaM
+  parent: BaseClothingModsuitHelmet # SCM
   id: ClothingModsuitHelmetUSSPZastavnik
   name: Shlem Zastavnik
-  description: A Zastavnik helmet with a thick visor frame. A favorite of frontline sergeants. # LuaM
+  description: A Zastavnik helmet with a thick visor frame. A favorite of frontline sergeants. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.9 # LuaM 0.95 > 0.9
-        Slash: 0.9 # LuaM 0.95 > 0.9
-        Piercing: 0.9 # LuaM 0.95 > 0.9
-        Heat: 0.9 # LuaM 0.95 > 0.9
+        Blunt: 0.9 # SCM 0.95 > 0.9
+        Slash: 0.9 # SCM 0.95 > 0.9
+        Piercing: 0.9 # SCM 0.95 > 0.9
+        Heat: 0.9 # SCM 0.95 > 0.9
         Radiation: 0.8
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Clothing/Head/Modsuits/ussp-zastavnik.rsi
   - type: ComponentToggler
@@ -93,7 +93,7 @@
     enabled: false
     radius: 5
     energy: 3
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
     netsync: false
   - type: HandheldLight
@@ -120,13 +120,13 @@
         isLooped: true
 
 - type: entity
-  parent: BaseClothingModsuitHelmet # LuaM
+  parent: BaseClothingModsuitHelmet # SCM
   id: ClothingModsuitHelmetRogue
   name: RX-01 modsuit helmet
   description: Does not currently feature an AI companion- note to self, sell helmet AI as separate purchase.
   categories: [HideSpawnMenu]
   components:
-  # LuaM-start
+  # SCM-start
   - type: Armor
     modifiers:
       coefficients:
@@ -135,9 +135,9 @@
         Piercing: 0.9
         Heat: 0.9
         Radiation: 0.95
-  # LuaM-end
+  # SCM-end
   - type: Sprite
-    sprite: _LuaM/Clothing/Head/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
+    sprite: _SCM/Clothing/Head/Modsuits/rogue.rsi # SCM: _Mono > _SCM, the CV-32 colours
   - type: ComponentToggler
     components:
     - type: BreathMask
@@ -145,7 +145,7 @@
       highPressureMultiplier: 0.3
       lowPressureMultiplier: 1000
     - type: TemperatureProtection
-      heatingCoefficient: 0.01 # LuaM
+      heatingCoefficient: 0.01 # SCM
       coolingCoefficient: 0.01
     - type: IdentityBlocker
     - type: IngestionBlocker
@@ -162,7 +162,7 @@
     enabled: false
     radius: 5
     energy: 3
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
     netsync: false
   - type: HandheldLight
@@ -190,13 +190,13 @@
 
 # Volta
 - type: entity
-  parent: BaseClothingModsuitHelmet # LuaM
+  parent: BaseClothingModsuitHelmet # SCM
   id: ClothingModsuitHelmetVolta
   name: Volta Modsuit Helmet
   description: A reinforced sapper's plate, reimburced with higher quality CCTV and military-grade flashlight, doesn't make you look any better though.
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: Armor
     modifiers:
       coefficients:
@@ -205,7 +205,7 @@
         Piercing: 0.90
         Heat: 0.90
         Radiation: 0.5
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Clothing/Head/Modsuits/tsfmc-volta.rsi
   - type: ComponentToggler
@@ -232,7 +232,7 @@
     enabled: false
     radius: 5
     energy: 3
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
     netsync: false
   - type: HandheldLight
@@ -266,7 +266,7 @@
   description: The visor is sky blue, so your enemies don't realize you haven't put them on their backs yet.
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: Armor
     modifiers:
       coefficients:
@@ -275,7 +275,7 @@
         Piercing: 0.90
         Heat: 0.90
         Radiation: 0.5
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Clothing/Head/Modsuits/mercenary.rsi
   #THIS WILL BE REPLACED WITH MODULE ↓↓
@@ -285,7 +285,7 @@
     enabled: false
     radius: 5
     energy: 3
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
     netsync: false
   - type: HandheldLight

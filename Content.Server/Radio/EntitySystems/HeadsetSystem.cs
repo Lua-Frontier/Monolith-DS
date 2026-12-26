@@ -11,12 +11,12 @@ using Content.Server.Speech;
 using Content.Server._EinsteinEngines.Language;
 using Content.Shared.Chat;
 using Content.Shared.Radio.EntitySystems;
-using Content.Shared._LuaM.Radio; // LuaM
+using Content.Shared._SCM.Radio; // SCM
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using System.Linq;
-using Content.Server._LuaM.Hearing; // LuaM
+using Content.Server._SCM.Hearing; // SCM
 
 namespace Content.Server.Radio.EntitySystems;
 
@@ -26,7 +26,7 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
     [Dependency] private RadioSystem _radio = default!;
     [Dependency] private LanguageSystem _language = default!;
     [Dependency] private HeadsetPunishmentSystem _punishment = default!;
-    [Dependency] private DeafSpeechSystem _deafSpeech = default!; // LuaM
+    [Dependency] private DeafSpeechSystem _deafSpeech = default!; // SCM
 
     public override void Initialize()
     {
@@ -45,13 +45,13 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
     private void UpdateRadioChannels(EntityUid uid, HeadsetComponent headset, EncryptionKeyHolderComponent? keyHolder = null)
     {
         // make sure to not add ActiveRadioComponent when headset is being deleted
-        if (!headset.Enabled || !headset.IsEquipped || MetaData(uid).EntityLifeStage >= EntityLifeStage.Terminating) // LuaM: !headset.IsEquipped
+        if (!headset.Enabled || !headset.IsEquipped || MetaData(uid).EntityLifeStage >= EntityLifeStage.Terminating) // SCM: !headset.IsEquipped
             return;
 
         if (!Resolve(uid, ref keyHolder))
             return;
 
-        // LuaM start: channels switched off in the headset UI are not heard
+        // SCM start: channels switched off in the headset UI are not heard
         var channels = new HashSet<string>(keyHolder.Channels);
         if (TryComp<HeadsetChannelToggleComponent>(uid, out var toggle))
             channels.ExceptWith(toggle.DisabledChannels);
@@ -60,11 +60,11 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
             RemComp<ActiveRadioComponent>(uid);
         else
             EnsureComp<ActiveRadioComponent>(uid).Channels = channels.Select(c => new ProtoId<RadioChannelPrototype>(c)).ToHashSet();
-        // LuaM end
+        // SCM end
     }
 
     /// <summary>
-    /// LuaM: re-applies the heard channels of a worn headset, e.g. after channels were switched off.
+    /// SCM: re-applies the heard channels of a worn headset, e.g. after channels were switched off.
     /// </summary>
     public void RefreshRadioChannels(EntityUid uid, HeadsetComponent? headset = null)
     {
@@ -79,11 +79,11 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
         if (args.Channel != null
             && TryComp(component.Headset, out EncryptionKeyHolderComponent? keys)
             && keys.Channels.Contains(args.Channel.ID)
-            && !(TryComp<HeadsetChannelToggleComponent>(component.Headset, out var toggle) && toggle.DisabledChannels.Contains(args.Channel.ID))) // LuaM: switched off channels don't transmit
+            && !(TryComp<HeadsetChannelToggleComponent>(component.Headset, out var toggle) && toggle.DisabledChannels.Contains(args.Channel.ID))) // SCM: switched off channels don't transmit
         {
             _punishment.Punish(uid, component.Headset, args.Message);
             _radio.SendRadioMessage(uid, args.Message, args.Channel, component.Headset, language: args.Language, // Corvax-TTS: added language: args.Language)
-                frequency: _radio.GetFrequency(component.Headset, args.Channel)); // LuaM: tunable headset frequency
+                frequency: _radio.GetFrequency(component.Headset, args.Channel)); // SCM: tunable headset frequency
             args.Channel = null; // prevent duplicate messages from other listeners.
         }
     }
@@ -143,7 +143,7 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
             var canUnderstand = _language.CanUnderstand(parent, args.Language.ID); // Corvax-TTS: Transform(uid).ParentUid > parent
             var chatMsg = canUnderstand ? args.OriginalChatMsg : args.LanguageObfuscatedChatMsg;
 
-            // LuaM-start: deaf creatures hear no radio, a concussed one makes out only part of the words
+            // SCM-start: deaf creatures hear no radio, a concussed one makes out only part of the words
             if (_deafSpeech.IsDeaf(parent, out var partialSpeech))
             {
                 if (!partialSpeech || _deafSpeech.Garble(chatMsg) is not { } garbled)
@@ -151,11 +151,11 @@ public sealed partial class HeadsetSystem : SharedHeadsetSystem
 
                 chatMsg = garbled;
             }
-            // LuaM-end
+            // SCM-end
 
             var msg = new MsgChatMessage
             {
-                Message = chatMsg // LuaM: canUnderstand ? args.OriginalChatMsg : args.LanguageObfuscatedChatMsg
+                Message = chatMsg // SCM: canUnderstand ? args.OriginalChatMsg : args.LanguageObfuscatedChatMsg
             };
             _netMan.ServerSendMessage(msg, actor.PlayerSession.Channel);
 

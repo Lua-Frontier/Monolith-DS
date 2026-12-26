@@ -1,0 +1,36 @@
+- type: vessel
+  id: Sonafer
+  parent: BaseVessel
+  name: 22T Sonafer
+  description: Sonafer is a new expedition shuttle, made by colloboration of NXL 22T corporations. Has a great RnD and Exepedition potential, along with transporting comfort for crew.
+  price: 113000
+  category: Medium
+  group: Expedition
+  shuttlePath: /SharedMaps/_SCM/Shuttles/Expedition/Sonafer.yml
+  guidebookPage: Null
+  class:
+  - Expedition
+  - Science
+  - Salvage
+  engine:
+  - Bananium
+
+- type: gameMap
+  id: Sonafer
+  mapName: '22T Sonafer'
+  mapPath: /SharedMaps/_SCM/Shuttles/Expedition/Sonafer.yml
+  minPlayers: 0
+  stations:
+    Sonafer:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'NXL Sonafer Sciencer{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            Pilot: [ 0, 0 ]
+            Mercenary: [ 0, 0 ]

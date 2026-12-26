@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Shared._LuaM.Vehicles.Components; // LuaM
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Content.Shared.Buckle.Components;
 using Content.Shared.DoAfter;
 using Content.Shared.DragDrop;
@@ -106,7 +106,7 @@ public abstract partial class SharedBuckleSystem
         }
 
         // Unbuckle others
-        if (component.BuckledEntities.TryFirstOrNull(out var buckled) && TryUnbuckleByHand(buckled.Value, args.User)) // LuaM
+        if (component.BuckledEntities.TryFirstOrNull(out var buckled) && TryUnbuckleByHand(buckled.Value, args.User)) // SCM
         {
             args.Handled = true;
             return;
@@ -123,7 +123,7 @@ public abstract partial class SharedBuckleSystem
         // Frontier: set handled to true only if you actually unbuckle something
         if (ent.Comp.BuckledTo != null)
         {
-            args.Handled = TryUnbuckleByHand(ent, args.User, ent.Comp); // LuaM
+            args.Handled = TryUnbuckleByHand(ent, args.User, ent.Comp); // SCM
         }
 
         // TODO BUCKLE add out bool for whether a pop-up was generated or not.
@@ -131,7 +131,7 @@ public abstract partial class SharedBuckleSystem
         // End Frontier: set handled to true only if you actually unbuckle something
     }
 
-    // LuaM-start
+    // SCM-start
     // Обрабатываем только действия игрока. Проверка возможности отстегнуть и попытка тянуть не должны запускать таймер.
     private bool TryUnbuckleByHand(EntityUid rider, EntityUid user, BuckleComponent? buckle = null)
     {
@@ -140,7 +140,7 @@ public abstract partial class SharedBuckleSystem
 
         return _vehicleSeats.TryHandleExtraction(user, (rider, buckle)) || TryUnbuckle(rider, user, buckle);
     }
-    // LuaM-end
+    // SCM-end
 
     private void AddStrapVerbs(EntityUid uid, StrapComponent component, GetVerbsEvent<InteractionVerb> args)
     {
@@ -153,26 +153,26 @@ public abstract partial class SharedBuckleSystem
         // Add unstrap verbs for every strapped entity.
         foreach (var entity in component.BuckledEntities)
         {
-            if (!TryComp<BuckleComponent>(entity, out var buckledComp)) // LuaM: the client can know a strapped entity before its state arrives
-                continue; // LuaM
+            if (!TryComp<BuckleComponent>(entity, out var buckledComp)) // SCM: the client can know a strapped entity before its state arrives
+                continue; // SCM
 
             if (!_interaction.InRangeUnobstructed(args.User, args.Target, range: buckledComp.Range))
                 continue;
 
             var verb = new InteractionVerb()
             {
-                Act = () => TryUnbuckleByHand(entity, args.User, buckledComp), // LuaM
+                Act = () => TryUnbuckleByHand(entity, args.User, buckledComp), // SCM
                 Category = VerbCategory.Unbuckle,
                 Text = entity == args.User
                     ? Loc.GetString("verb-self-target-pronoun")
                     : Identity.Name(entity, EntityManager)
             };
 
-            // LuaM-start
+            // SCM-start
             // Номер места различает пассажиров с одинаковой видимой личностью.
             if (TryComp<VehicleOccupantComponent>(entity, out var rider) && !HasComp<VehicleOccupantComponent>(args.User))
-                verb.Text = Loc.GetString("luam-vehicle-verb-extract", ("target", verb.Text), ("seat", rider.Seat + 1));
-            // LuaM-end
+                verb.Text = Loc.GetString("scm-vehicle-verb-extract", ("target", verb.Text), ("seat", rider.Seat + 1));
+            // SCM-end
 
             // In the event that you have more than once entity with the same name strapped to the same object,
             // these two verbs will be identical according to Verb.CompareTo, and only one with actually be added to
@@ -231,7 +231,7 @@ public abstract partial class SharedBuckleSystem
 
         InteractionVerb verb = new()
         {
-            Act = () => TryUnbuckleByHand(uid, args.User, component), // LuaM
+            Act = () => TryUnbuckleByHand(uid, args.User, component), // SCM
             Text = Loc.GetString("verb-categories-unbuckle"),
             Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/unbuckle.svg.192dpi.png"))
         };

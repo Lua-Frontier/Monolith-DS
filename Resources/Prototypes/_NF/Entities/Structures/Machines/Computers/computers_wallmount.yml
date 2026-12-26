@@ -3,7 +3,7 @@
   parent: [BaseStructureComputerWallmount, ComputerRadar]
   id: ComputerWallmountRadar
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: WallMountedItems
@@ -18,7 +18,7 @@
   parent: [BaseStructureComputerWallmount, ComputerAdvancedRadar]
   id: ComputerWallmountAdvancedRadar
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: WallMountedItems
@@ -33,7 +33,7 @@
   parent: [BaseStructureComputerWallmount, ComputerStationRecords]
   id: ComputerWallmountStationRecords
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: WallMountedItems
@@ -48,7 +48,7 @@
   parent: [BaseStructureComputerWallmount, ComputerCrewMonitoring]
   id: ComputerWallmountCrewMonitoring
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: WallMountedItems

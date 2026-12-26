@@ -23,7 +23,7 @@
   - type: MeleeSound
     soundGroups:
       Brute:
-        collection: WoodDestroyHeavy # LuaM: XenoResinBreak
+        collection: WoodDestroyHeavy # SCM: XenoResinBreak
   - type: Destructible
     thresholds:
     - trigger:
@@ -54,7 +54,7 @@
   - type: MeleeSound
     soundGroups:
       Brute:
-        collection: WoodDestroyHeavy # LuaM: XenoResinBreak
+        collection: WoodDestroyHeavy # SCM: XenoResinBreak
   - type: Destructible
     thresholds:
     - trigger:
@@ -63,7 +63,7 @@
       behaviors:
       - !type:PlaySoundBehavior
         sound:
-          collection: WoodDestroyHeavy # LuaM: XenoResinBreak
+          collection: WoodDestroyHeavy # SCM: XenoResinBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
 
@@ -97,7 +97,7 @@
       behaviors:
       - !type:PlaySoundBehavior
         sound:
-          collection: WoodDestroyHeavy # LuaM: XenoResinBreak
+          collection: WoodDestroyHeavy # SCM: XenoResinBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
 
@@ -177,7 +177,7 @@
   - type: MeleeSound
     soundGroups:
       Brute:
-        collection: WoodDestroyHeavy # LuaM: XenoResinBreak
+        collection: WoodDestroyHeavy # SCM: XenoResinBreak
   - type: Destructible
     thresholds:
     - trigger:
@@ -186,7 +186,7 @@
       behaviors:
       - !type:PlaySoundBehavior
         sound:
-          collection: WoodDestroyHeavy # LuaM: XenoResinBreak
+          collection: WoodDestroyHeavy # SCM: XenoResinBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
 
@@ -257,7 +257,7 @@
   - type: MeleeSound
     soundGroups:
       Brute:
-        collection: WoodDestroyHeavy # LuaM: XenoResinBreak
+        collection: WoodDestroyHeavy # SCM: XenoResinBreak
   - type: Destructible
     thresholds:
     - trigger:
@@ -266,7 +266,7 @@
       behaviors:
       - !type:PlaySoundBehavior
         sound:
-          collection: WoodDestroyHeavy # LuaM: XenoResinBreak
+          collection: WoodDestroyHeavy # SCM: XenoResinBreak
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
 

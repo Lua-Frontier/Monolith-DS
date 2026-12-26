@@ -4,7 +4,7 @@
   name: camera
   description: A surveillance camera. It's watching you. Kinda.
   components:
-  - type: RequireProjectileTarget # LuaM
+  - type: RequireProjectileTarget # SCM
   - type: Physics
     bodyType: Static
   - type: Fixtures
@@ -95,7 +95,7 @@
               collection: MetalBreak
               params:
                 volume: -8
-  - type: ExplosionResistance # LuaM
+  - type: ExplosionResistance # SCM
     damageCoefficient: 0.04 
   # Mono
   - type: ShipRepairable

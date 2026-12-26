@@ -1,0 +1,80 @@
+- type: soundCollection
+  id: RpSlap
+  files:
+  - /Audio/_SCM/RpPanel/slap1.ogg
+  - /Audio/_SCM/RpPanel/slap2.ogg
+  - /Audio/_SCM/RpPanel/slap3.ogg
+
+- type: soundCollection
+  id: RpBang
+  files:
+  - /Audio/_SCM/RpPanel/bang1.ogg
+  - /Audio/_SCM/RpPanel/bang2.ogg
+  - /Audio/_SCM/RpPanel/bang3.ogg
+  - /Audio/_SCM/RpPanel/bang4.ogg
+  - /Audio/_SCM/RpPanel/bang5.ogg
+  - /Audio/_SCM/RpPanel/bang6.ogg
+  - /Audio/_SCM/RpPanel/bang7.ogg
+
+- type: soundCollection
+  id: RpClick
+  files:
+  - /Audio/_SCM/RpPanel/click.ogg
+
+- type: soundCollection
+  id: RpDisappointment
+  files:
+  - /Audio/_SCM/RpPanel/disappointment.ogg
+
+- type: soundCollection
+  id: RpFriction
+  files:
+  - /Audio/_SCM/RpPanel/friction1.ogg
+  - /Audio/_SCM/RpPanel/friction2.ogg
+
+- type: soundCollection
+  id: RpHandshake
+  files:
+  - /Audio/_SCM/RpPanel/handshake.ogg
+
+- type: soundCollection
+  id: RpKiss
+  files:
+  - /Audio/_SCM/RpPanel/kiss1.ogg
+  - /Audio/_SCM/RpPanel/kiss2.ogg
+  - /Audio/_SCM/RpPanel/kiss3.ogg
+  - /Audio/_SCM/RpPanel/kiss4.ogg
+  - /Audio/_SCM/RpPanel/kiss5.ogg
+
+- type: soundCollection
+  id: RpPat
+  files:
+  - /Audio/_SCM/RpPanel/pat1.ogg
+  - /Audio/_SCM/RpPanel/pat2.ogg
+
+- type: soundCollection
+  id: RpStretchBody
+  files:
+  - /Audio/_SCM/RpPanel/stretch_body.ogg
+
+- type: soundCollection
+  id: RpStretchNeck
+  files:
+  - /Audio/_SCM/RpPanel/stretch_neck.ogg
+
+- type: soundCollection
+  id: RpVineBoom
+  files:
+  - /Audio/_SCM/RpPanel/vine_boom.ogg
+
+- type: soundCollection
+  id: RpDiagnostic
+  files:
+  - /Audio/_SCM/RpPanel/diagnostic.ogg
+
+- type: soundCollection
+  id: RpMechanic
+  files:
+  - /Audio/_SCM/RpPanel/mechanic1.ogg
+  - /Audio/_SCM/RpPanel/mechanic2.ogg
+  - /Audio/_SCM/RpPanel/mechanic3.ogg

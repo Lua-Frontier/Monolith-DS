@@ -28,12 +28,12 @@
   - type: TimedDespawn
     lifetime: 10
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     color: orange
     energy: 0.5
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 8
@@ -55,7 +55,7 @@
 # HEAT
 
 - type: entity
-  id: RocketMk248 # LuaM: no ShipWeaponProjectile, shields caught it from the inside and it blew up on the shooter
+  id: RocketMk248 # SCM: no ShipWeaponProjectile, shields caught it from the inside and it blew up on the shooter
   name: MPSSM Mk.248 HEAT rocket
   parent: BaseBulletTrigger
   categories: [ HideSpawnMenu ]
@@ -66,7 +66,7 @@
         Structural: 2500
         Blunt: 75
         Heat: 35
-        Piercing: 50 # LuaM
+        Piercing: 50 # SCM
   - type: Sprite
     sprite: _Mono/Objects/SpaceArtillery/mini_rocket.rsi
     layers:
@@ -80,7 +80,7 @@
   - type: TimedDespawn
     lifetime: 10
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 3.5
     color: orange
     energy: 0.5
@@ -93,7 +93,7 @@
     trackDelay: 0
     exposesTracking: false
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     totalIntensity: 150

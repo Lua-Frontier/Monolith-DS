@@ -86,40 +86,40 @@
     understands:
     - TauCetiBasic
     - Hydraspeak
-  # LuaM-start
+  # SCM-start
   - type: Hands
     handDisplacement:
       sizeMaps:
         32:
-          sprite: _LuaM/Mobs/Species/inhand_displacement.rsi
+          sprite: _SCM/Mobs/Species/inhand_displacement.rsi
           state: low
-  # LuaM-end
+  # SCM-end
   - type: Inventory
     speciesId: hydrakin
     templateId: hydrakin
     displacements:
-      # LuaM-start
+      # SCM-start
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: hydrakin-bra
       underwearb:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: hydrakin-bottom
       socks:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: hydrakin-socks
       watches:
         sizeMaps:
           32:
             sprite: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi
             state: watches
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -150,18 +150,18 @@
           32:
             sprite: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi
             state: outerClothing
-      # LuaM-start
+      # SCM-start
       hardsuit:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: hydrakin
       hardsuitHelmet:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: hydrakin-helmet
-      # LuaM-end
+      # SCM-end
  # Frontier: Carrying system from nyanotrasen.
   - type: Carriable
   - type: Speech
@@ -176,7 +176,7 @@
   - type: TypingIndicator
     proto: hydrakin
   - type: Hydrakin
-    coolOffCoefficient: 0.4 # LuaM
+    coolOffCoefficient: 0.4 # SCM
 
 - type: entity
   parent: BaseSpeciesDummy
@@ -188,28 +188,28 @@
   - type: Inventory
     speciesId: hydrakin
     displacements:
-      # LuaM-start
+      # SCM-start
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: hydrakin-bra
       underwearb:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: hydrakin-bottom
       socks:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: hydrakin-socks
       watches:
         sizeMaps:
           32:
             sprite: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi
             state: watches
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -240,15 +240,15 @@
           32:
             sprite: _Obelisk/Mobs/Species/Hydrakin/displacement.rsi
             state: outerClothing
-      # LuaM-start
+      # SCM-start
       hardsuit:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: hydrakin
       hardsuitHelmet:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: hydrakin-helmet
-      # LuaM-end
+      # SCM-end

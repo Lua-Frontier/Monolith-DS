@@ -5,7 +5,7 @@
   description: A rooty tooty point and shooty.
   abstract: true
   components:
-  - type: ParticleOnGunShot # LuaM: powder smoke particles from Hullrot
+  - type: ParticleOnGunShot # SCM: powder smoke particles from Hullrot
     effect: MuzzleSmoke
     inheritAngle: true
   - type: Sprite
@@ -89,9 +89,9 @@
     sound:
       collection: PistolsDrop
   - type: Multishot
-    missChance: 0.175 # LuaM: 0.4 > 0.175
-    spreadMultiplier: 0.75 # LuaM: 2 > 0.75
-    spreadAddition: 15 # LuaM: 40 > 15
+    missChance: 0.175 # SCM: 0.4 > 0.175
+    spreadMultiplier: 0.75 # SCM: 2 > 0.75
+    spreadAddition: 15 # SCM: 40 > 15
   # Goobstation edit end
   # Mono - Gun stock attack
   - type: MeleeWeapon
@@ -214,7 +214,7 @@
   id: WeaponPistolEchis
   description: A viper for use by cyborgs. Creates 9x19mm on the fly from an internal ammo fabricator, which slowly self-charges.
   components:
-  - type: ParticleOnGunShot # LuaM: powder smoke particles from Hullrot, this gun is not made from the gun bases
+  - type: ParticleOnGunShot # SCM: powder smoke particles from Hullrot, this gun is not made from the gun bases
     effect: MuzzleSmoke
     inheritAngle: true
   - type: Gun
@@ -252,7 +252,7 @@
   id: WeaponPistolMercenaryEchis
   description: A viper for use by cyborgs, redesigned for mercenary use. Creates 9x19mm on the fly from an internal ammo fabricator, which slowly self-charges.
   components:
-  - type: ParticleOnGunShot # LuaM: powder smoke particles from Hullrot, this gun is not made from the gun bases
+  - type: ParticleOnGunShot # SCM: powder smoke particles from Hullrot, this gun is not made from the gun bases
     effect: MuzzleSmoke
     inheritAngle: true
   - type: Gun

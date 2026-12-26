@@ -10,7 +10,7 @@ public sealed partial class SubFloorHideSystem : SharedSubFloorHideSystem
 {
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private IUserInterfaceManager _ui = default!;
-	[Dependency] private SpriteSystem _sprite = default!; // LuaM
+	[Dependency] private SpriteSystem _sprite = default!; // SCM
 
     private bool _showAll;
 
@@ -87,7 +87,7 @@ public sealed partial class SubFloorHideSystem : SharedSubFloorHideSystem
 
         _sprite.SetVisible((uid, args.Sprite), hasVisibleLayer || revealed);
 
-// Commented by LuaM
+// Commented by SCM
         // allows a t-ray to show wires/pipes above carpets/puddles
 /*
         if (scannerRevealed)
@@ -105,7 +105,7 @@ public sealed partial class SubFloorHideSystem : SharedSubFloorHideSystem
         }
     }
 */
-// LuaM-start:
+// SCM-start:
         if (ShowAll)
         {
             component.OriginalDrawDepth ??= args.Sprite.DrawDepth;
@@ -125,7 +125,7 @@ public sealed partial class SubFloorHideSystem : SharedSubFloorHideSystem
             component.OriginalDrawDepth = null;
         }
     }
-// LuaM-end.
+// SCM-end.
     private void UpdateAll()
     {
         var query = AllEntityQuery<SubFloorHideComponent, AppearanceComponent>();

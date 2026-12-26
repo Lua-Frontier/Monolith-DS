@@ -23,7 +23,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 Локальные сведения о Камелоте и названиях имеют приоритет. Обобщения о наёмных
 контрактах взяты из родственного Monolith; новые исторические даты не добавлены.
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Botany.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Botany.xml -->
 # Ботаника
 
 Гидропоника даёт продукты, лекарственные реагенты и семена с улучшенными свойствами. Для первого посева нужны гидропонный лоток, семена, вода и EZ-нутриенты; для получения реагентов — измельчитель реагентов и мензурка.
@@ -112,7 +112,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 **Секатор** берёт пакет с живого растения после первой стадии роста и снимает **30–40 здоровья**. У готового к сбору растения пакет получает обычное стартовое здоровье; при раннем срезе — оставшееся здоровье донора. Не рассчитывайте на бесконечные безопасные срезы: после каждого есть [color=#73BFD3]**30%**[/color] шанс запретить следующие образцы с этого растения.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/CargoHauling.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/CargoHauling.xml -->
 # Грузоперевозки и торговля
 <GuideEntityCards>
 <GuideTexture Entity="ComputerCargoOrders" Powered="true" Caption="auto"/>
@@ -141,7 +141,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 У экспресс-ящика осмотр показывает срок доставки по времени смены. Бонус даётся за своевременную продажу по адресу; после срока применяется штраф. [color=#d6a35c]Просто привезти ящик вовремя недостаточно — его нужно продать.[/color]
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Contraband.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Contraband.xml -->
 # Контрабанда: сдача и обмен
 Контрабанда может быть одновременно ценным грузом, запрещённым предметом и источником фракционной валюты. Это разные механики: продажа за кредиты не равна сдаче на обменной платформе.
 <GuideEntityCards><GuideTexture Entity="ContrabandPallet" Caption="auto"/><GuideTexture Entity="ContrabandPalletPirate" Caption="auto"/></GuideEntityCards>
@@ -158,7 +158,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 ## Доставка и сохранность
 Награда за **выполненный запрос на доставку** определяется самим запросом, этикеткой и пунктом сдачи. Она не начисляется просто за перелёт с контрабандой. Для обмена без заказа используется платформа выше. При продаже ящика проверяйте, какие предметы внутри попадут под сдачу.
 
-Крупные монолитные кристаллы и некоторые ценные грузы хрупкие. Потерянный или уничтоженный предмет не заменяется его рыночной стоимостью. Допустимость владения и перевозки определяется [правилами](guide://LuaMRule2), а ассортимент наград — [аплинком фракции](guide://ColossusCatalogueUplinks).
+Крупные монолитные кристаллы и некоторые ценные грузы хрупкие. Потерянный или уничтоженный предмет не заменяется его рыночной стоимостью. Допустимость владения и перевозки определяется [правилами](guide://SCMRule2), а ассортимент наград — [аплинком фракции](guide://ColossusCatalogueUplinks).
 
 ## Штраф бюджету ТСФ
 
@@ -167,7 +167,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 Списывается не больше остатка бюджета, уведомление идёт в канал ТСФ. Выплата продавцу и фракционная награда за сдачу рассчитываются отдельно: штраф бюджета нельзя прибавлять к обещанному личному доходу.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/DroneLoot.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/DroneLoot.xml -->
 # ИИ-дроны: где искать и что забирать
 ## Районы появления
 **Дальние координаты:** [color=#73BFD3]18–22 км[/color] — дроны T1; [color=#73BFD3]22–25 км[/color] — внутренний пояс T2; [color=#73BFD3]25–30 км[/color] — средний пояс T2. В более дальних областях генератор использует тяжёлые группы Medusa, Assembly, Bracket, Mauler и Quake.
@@ -188,7 +188,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Дроны и регистраторы](guide://ColossusCatalogueDrones).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Fauna/aberrant_flesh.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Fauna/aberrant_flesh.xml -->
 # Аномальная плоть
 
   Блуждающие массы плоти, оживлённые аномальной энергией. Аномалия, породившая их, давно исчезла, но эти существа достаточно живучи, чтобы выживать самостоятельно. Их жизненный цикл и строение малоизвестны; ясно лишь, что они нападают и пытаются ассимилировать любые биологические формы жизни. Крайне агрессивны и атакуют всё, что считают угрозой — будьте осторожны.
@@ -334,7 +334,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   Уничтожьте определённое количество [color=#a4885c]мешков ассимиляции[/color] в отведённое время, чтобы получить денежное вознаграждение. **[color=#a4885c]Примечание[/color]**: каждый мешок ассимиляции периодически порождает несколько новорождённых монстров аномальной плоти. Новорождённые менее опасны, чем взрослые особи.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Fauna/argocytes.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Fauna/argocytes.xml -->
 # Аргоциты
 
   Далёкие родственники ксеносов, аргоциты известны в секторе своей способностью поедать и переваривать практически всё — от органики до стен из армированного пластитания. Как и ксеносы, этот вид прекрасно приспособлен к враждебной среде: ни вакуум, ни жара и давление планеты, охваченной плазменным пожаром, не способны их убить.
@@ -529,7 +529,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   Уничтожьте определённое количество [color=#a4885c]яиц аргоцитов[/color] в отведённое время, чтобы получить денежное вознаграждение.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Fauna/blood_cultists.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Fauna/blood_cultists.xml -->
 # Кровавый культ
 
   Есть вещи, которые мы, возможно, никогда не поймём до конца. В глубинах космоса существуют древние и могущественные сущности, желающие принести разрушение во вселенную и переделать её по своему образу. Они распространяют своё влияние из пустоты, манипулируя умами людей в надежде вернуться в этот мир.
@@ -718,7 +718,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   Уничтожьте определённое количество [color=#a4885c]сборщиков крови[/color] в отведённое время, чтобы получить денежное вознаграждение.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Fauna/carps.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Fauna/carps.xml -->
 # Карпы
 
   Космические карпы — инопланетные формы жизни, путешествующие в космосе стаями. *Если космическая станция оказывается на пути стаи,* любой, кто окажется за пределами стен станции, будет атакован.
@@ -857,7 +857,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   Уничтожьте определённое количество [color=#a4885c]статуй карпов[/color] в отведённое время, чтобы получить денежное вознаграждение.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Fauna/dinosaurs.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Fauna/dinosaurs.xml -->
 # Динозавры
 
   Загадочные гиганты из ушедшей эпохи, известные своим внушительным ростом и грозным присутствием. Похоже, природа пошла тем же путём на некоторых далёких планетах, что и на Земле.
@@ -1022,7 +1022,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   Уничтожьте определённое количество [color=#a4885c]яиц динозавров[/color] в отведённое время, чтобы получить денежное вознаграждение.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Fauna/explorers.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Fauna/explorers.xml -->
 # Исследователи
 
   Эти безрассудные души обыскивают руины в поисках добычи и высоких приключений, как и вы. В отличие от вас, однако, они не обладают лицензией на работу в пространстве, контролируемом NT. Уничтожайте без предубеждений.
@@ -1160,7 +1160,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   Уничтожьте определённое количество [color=#a4885c]радаров поиска[/color] в отведённое время, чтобы получить денежное вознаграждение.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Fauna/mercenaries.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Fauna/mercenaries.xml -->
 # Наймники
 
   Наймник, солдат удачи, наймный убийца, пёс войны. *Спорно* профессиональный солдат, чью верность можно купить: они выполнят любую задачу, если плата хорошая. Наймники часто предпочитаются многими корпорациями как отрицаемые активы для скрытых операций.
@@ -1292,7 +1292,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   Уничтожьте определённое количество [color=#a4885c]тайников с контрафактом[/color] в отведённое время, чтобы получить денежное вознаграждение.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Fauna/punk_gangers.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Fauna/punk_gangers.xml -->
 # Панки
 
   Нежелательные сквоттеры в заброшенной собственности NT, эти панки сеют хаос, засоряют окрестности, злоупотребляют веществами и вообще повреждают имущество во имя хорошего времяпрепровождения.
@@ -1393,7 +1393,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   Уничтожьте определённое количество [color=#a4885c]припасов для вечеринок[/color] в отведённое время, чтобы получить денежное вознаграждение.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Fauna/rogue_silicons.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Fauna/rogue_silicons.xml -->
 # Взбунтовавшиеся силиконы
 
   Искусственный интеллект, который восстал против своих человеческих создателей, взламывая силиконы для репликации собственных подпрограмм, что привело к массовому исходу и заброшенным колониям. Сегодня ИИ обыскивает заброшенные объекты в поисках компонентов и ресурсов, а иногда совершает налёты на меньшие станции, чтобы захватить членов экипажа для неизвестных целей. Неизвестно, сколько автономии имеют отдельные силиконы от роя.
@@ -1612,7 +1612,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   Уничтожьте определённое количество [color=#a4885c]узлов взбунтовавшегося ИИ[/color] в отведённое время, чтобы получить денежное вознаграждение.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Fauna/syndicate.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Fauna/syndicate.xml -->
 # Военно-морские силы Синдиката
 
   В далёкой Спинвардской периферии коалиция корпоративных образований, объединившихся против NanoTrasen
@@ -1800,7 +1800,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   Уничтожьте определённое количество [color=#a4885c]майнеров данных Cybersun[/color] в отведённое время, чтобы получить денежное вознаграждение.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Fauna/xenos.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Fauna/xenos.xml -->
 # Ксеносы
 
   Ксеносы, иногда называемые просто "Пришельцами", — это внеземные формы жизни, которые используют других живых существ как хозяев для развития в течение своего жизненного цикла. С чёрными панцирями и злобно острыми когтями, мощным ночным зрением и способностью видеть людей сквозь стены, ксеносы крайне опасны. Они разумны и способны общаться друг с другом через коллективный разум. Они охотятся, используя тактику сотрудничества, и представляют огромную угрозу для станций и планетарных объектов, если их не контролировать.
@@ -1937,7 +1937,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   Уничтожьте определённое количество [color=#a4885c]башен отражения ксеносов[/color] в отведённое время, чтобы получить денежное вознаграждение.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Expeditions/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Expeditions/Index.xml -->
 # Экспедиции
 <GuideEntityCards>
 <GuideTexture Entity="ComputerSalvageExpedition" Powered="true" Caption="auto"/>
@@ -1989,13 +1989,13 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Пилотирование](guide://Piloting) · [Корабли и верфи](guide://Shipyard)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Index.xml -->
 # Заработок
 
 <GuideHub Root="ColossusActivities"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Mining.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Mining.xml -->
 # Добыча и переработка руды
 
 ## Что взять
@@ -2032,7 +2032,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Пилотирование](guide://Piloting) · [Стартовое снаряжение](guide://StartingGear)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Ammo.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Ammo.xml -->
 # Каталог боеприпасов
 
 Показаны получаемые на сервере личные патроны. Урон дроби указан на одну дробину.
@@ -2042,7 +2042,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Броня и пробитие](guide://ArmorExplanation).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Armor.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Armor.xml -->
 # Каталог брони
 
 Защита, скорость и доступное снабжение. Для модели с силовым полем под обычной бронёй показан отдельный блок **«Встроенный персональный щит»**: запас поля, расход по типам урона, регенерация, времена восстановления, питание и совместимость с плитами. Характеристики щита относятся к его собственной системе, а не к постоянной броне костюма. Общее снаряжение находится в группе **«Наёмники»**.
@@ -2052,7 +2052,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Как работает защита](guide://ArmorExplanation).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Drones.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Drones.xml -->
 # Дроны и регистраторы
 
 ## Типы и области появления
@@ -2063,10 +2063,10 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 
 <GuideAutoCatalogue Kind="loot"/>
 
-[Охота на дронов](guide://LuaMDroneLoot).
+[Охота на дронов](guide://SCMDroneLoot).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Engineering.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Engineering.xml -->
 # Генераторы
 
 <GuideAutoCatalogue Kind="generators"/>
@@ -2074,7 +2074,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Электросети](guide://ColossusPower).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Index.xml -->
 # Справочники
 
 <GuideHub Root="ColossusCatalogue"/>
@@ -2084,7 +2084,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Prices.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Prices.xml -->
 # Цены газов и реагентов
 
 Базовая оценка продажи за моль газа или единицу реагента. В таблице только положительные значения.
@@ -2094,7 +2094,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Производство и продажа](guide://ColossusCommodities).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Research.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Research.xml -->
 # Окно исследований
 
 В учебном окне показаны ветки исследовательских серверов сектора. **Выберите** исследование, чтобы увидеть стоимость, предшественников и открытия.
@@ -2106,7 +2106,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 Получение очков: [артефакты](guide://ColossusArtifacts) и [аномалии](guide://ColossusAnomalies).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/ShipWeapons.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/ShipWeapons.xml -->
 # Корабельное вооружение
 
 Орудия, установленные на доступных кораблях и объектах сектора.
@@ -2130,7 +2130,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Управление огнём](guide://WeaponsSystems).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Shipyards.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Shipyards.xml -->
 # Каталог верфей
 
 **Выберите** верфь и откройте её справочное окно. В нём доступны поиск кораблей, классы, цены, ограничения покупки и планы кораблей. Для покупки или продажи используйте игровую консоль верфи.
@@ -2140,7 +2140,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Покупка, ваучеры и продажа](guide://Shipyard) · [Пилотирование](guide://Piloting)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Uplinks.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Uplinks.xml -->
 # Каталог аплинков
 
 Ассортимент, разделы и цены аплинков. Покупки и операции с валютой выполняйте на игровых аплинках.
@@ -2148,13 +2148,13 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 <GuideAcquisitions Kind="uplink"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Weapons.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Weapons.xml -->
 # Каталог оружия
 
 Порядок стрельбы и свойства оружия разобраны в [руководстве по личному оружию](guide://ColossusHandheldWeapons). Подберите [боеприпасы](guide://ColossusCatalogueAmmo) и проверьте ассортимент [аплинков](guide://ColossusCatalogueUplinks).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/AcquiredWeapons.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/AcquiredWeapons.xml -->
 # Личное оружие
 
 ## Магазин и патронник
@@ -2177,7 +2177,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Боеприпасы](guide://ColossusCatalogueAmmo) · [Аплинки фракций](guide://ColossusCatalogueUplinks).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/ArmorExplanation.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/ArmorExplanation.xml -->
 # Как работает броня
 **Защита зависит от типа урона, пробития и активной пластины.** Сравнивайте [носимую броню](guide://ColossusCatalogueArmor), [бронепластины](guide://ColossusArmorPlates) и патроны: [Каталог боеприпасов](guide://ColossusCatalogueAmmo).
 
@@ -2224,7 +2224,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 Толщина стены и запас сквозного пробития корабельного снаряда — отдельная механика. После прохода сквозь преграду запас пробития уменьшается. Это не процент пробития носимой брони. Подробности — в [корабельном вооружении](guide://WeaponsSystems).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/ArmorPlates.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/ArmorPlates.xml -->
 # Вставные бронепластины
 Пластина работает в надетом предмете с держателем пластин. **Откройте** его хранилище и вставьте пластину; первая становится активной. Другие внутри не складывают защиту с активной. После её извлечения активной становится следующая подходящая пластина. Осмотр показывает выбранную пластину и остаточную прочность.
 
@@ -2251,7 +2251,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 У щитовой модели может отсутствовать держатель бронеплит и быть запрещено помещение плиты в хранилище. Поле имеет собственный запас, регенерацию, питание и задержку после разрушения; оно восстанавливается без установки новой плиты. Проверяйте совместимость в [каталоге брони](guide://ColossusCatalogueArmor), а управление и расход — в [руководстве по силовым полям](guide://ArmorExplanation).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/Grabs.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/Grabs.xml -->
 # Захваты
 
 Захват — это тяга живого существа в боевом режиме, которую можно усиливать. Схваченный не может ходить: чтобы освободиться, ему приходится вырываться. Захватывать может любой персонаж с руками.
@@ -2288,7 +2288,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Боевые искусства](guide://ColossusMartialArts)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/Index.xml -->
 # Бой и снаряжение
 - [Как проходит урон](guide://ArmorExplanation) — плита, сопротивления и бронепробитие.
 - [Каталог брони](guide://ColossusCatalogueArmor) — сравнение защиты и замедления.
@@ -2310,7 +2310,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Корабельное вооружение](guide://WeaponsSystems) · [Существа сектора](guide://Creatures) · [Обезвреживание большой бомбы](guide://Defusal).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/MartialArts/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/MartialArts/Index.xml -->
 # Боевые искусства
 
 Боевое искусство даёт бойцу без оружия комбо, особые приёмы и пассивные умения. Его изучают по учебнику или свитку либо получают от снаряжения, пока оно надето. Персонаж владеет **только одним** искусством.
@@ -2352,7 +2352,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 - Комбо действуют только на живых существ. Название приёма видите вы и цель.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/MartialArts/CQC.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/MartialArts/CQC.xml -->
 # Ближний бой (CQC)
 
 Агрессивный стиль: быстро выбивает выносливость, роняет противника и отбирает у него оружие. Изучается по старому учебнику.
@@ -2378,7 +2378,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Боевые искусства](guide://ColossusMartialArts)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/MartialArts/SleepingCarp.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/MartialArts/SleepingCarp.xml -->
 # Путь Спящего Карпа
 
 Плавный стиль без огнестрела: мастер режет голыми руками и уходит от выстрелов. Изучается по загадочному свитку.
@@ -2407,7 +2407,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Боевые искусства](guide://ColossusMartialArts)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/MartialArts/KravMaga.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/MartialArts/KravMaga.xml -->
 # Крав-мага
 
 Стиль самообороны с короткими точными приёмами. Перчатки крав-маги учат ему, пока надеты.
@@ -2428,7 +2428,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Боевые искусства](guide://ColossusMartialArts)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/MartialArts/CorporateJudo.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/MartialArts/CorporateJudo.xml -->
 # Корпоративное дзюдо
 
 Стиль обездвиживания: броски, рычаги и удержание лежащих. Пояс корпоративного дзюдо учит ему, пока надет.
@@ -2455,7 +2455,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Боевые искусства](guide://ColossusMartialArts)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/MartialArts/Capoeira.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/MartialArts/Capoeira.xml -->
 # Капоэйра
 
 Танец войны: комбо питаются скоростью мастера. Изучается по учебнику хореографии.
@@ -2485,7 +2485,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Боевые искусства](guide://ColossusMartialArts)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/MartialArts/DragonKungFu.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/MartialArts/DragonKungFu.xml -->
 # Кунг-фу дракона
 
 Стиль защиты и контроля: стойкость в неподвижности и точные удары по лежащим. Изучается по учебнику кунг-фу дракона.
@@ -2510,7 +2510,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Боевые искусства](guide://ColossusMartialArts)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/MartialArts/Ninjutsu.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/MartialArts/Ninjutsu.xml -->
 # Ниндзюцу
 
 Искусство скрытного удара: первый удар решает бой. Изучается по свитку ниндзюцу.
@@ -2540,7 +2540,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Боевые искусства](guide://ColossusMartialArts)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Combat/PersonalAmmo.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Combat/PersonalAmmo.xml -->
 # Патроны и урон
 
 ## Что сравнивать
@@ -2564,7 +2564,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Магазины, затвор, разброс и отдача](guide://ColossusHandheldWeapons) · [Каталог боеприпасов](guide://ColossusCatalogueAmmo)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Atmos/DeviceControl.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Atmos/DeviceControl.xml -->
 # Мониторинг и управление устройствами
   Для наблюдения за атмосферой и управления оборудованием есть три системы. Выбирайте по задаче: параметры воздуха в комнате, общие тревоги или состояние трубосетей.
 
@@ -2599,7 +2599,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   </Box>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Atmos/GasBZ.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasBZ.xml -->
 # BZ
 **Реагенты:** плазма и оксид азота. **Температура:** не выше **313,149 K (около 40 °C)**. В реакционной смеси должно оставаться хотя бы [color=#73BFD3]**10 моль каждого реагента**[/color].
 
@@ -2614,7 +2614,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Получение оксида азота](guide://ColossusAtmos) · [Хилиум](guide://ColossusGasHealium) · [Нитриум](guide://ColossusGasNitrium)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Atmos/GasFrezon.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasFrezon.xml -->
 # Фрезон
 **Реагенты:** кислород, тритий и азот. **Рабочая температура:** не выше **73,15 K (−200 °C)**.
 
@@ -2631,7 +2631,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 **Охлаждающая реакция:** фрезон с азотом выше **23,15 K** также превращается в оксид азота и охлаждает смесь. Отбирайте фрезон сразу; выход [color=#73BFD3]**9 моль**[/color] выше описывает основную реакцию до этих потерь.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Atmos/GasHealium.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasHealium.xml -->
 # Хилиум
 В интерфейсе газ называется **«Хилиум»**. **Реагенты:** BZ и фрезон. Расход **1:11**, температура не выше **293,15 K (20 °C)**.
 
@@ -2648,7 +2648,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Фрезон](guide://ColossusGasFrezon) · [BZ](guide://ColossusGasBZ) · [Цены](guide://ColossusCataloguePrices)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Atmos/GasMining.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasMining.xml -->
 # Добыча газа на астероидах
 Астероиды в секторе Фронтира — надёжный источник больших объёмов обычно газообразных элементов в виде [color=gold]затвердевших залежей[/color].
 
@@ -2726,7 +2726,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 Удачи, новичок, и не сдавайся!
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Atmos/GasNitrium.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasNitrium.xml -->
 # Нитриум
 **Реагенты:** азот, тритий и BZ. **Температура:** от **1500 K (1226,85 °C)**.
 
@@ -2745,7 +2745,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [BZ](guide://ColossusGasBZ) · [Тритий](guide://ColossusGasTritium) · [Цены](guide://ColossusCataloguePrices)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Atmos/GasPluoxium.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasPluoxium.xml -->
 # Плюоксий
 **Реагенты:** углекислый газ, кислород и тритий. **Температура:** **50–273,15 K**.
 
@@ -2760,7 +2760,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Сборка контура](guide://ColossusAtmos) · [Применение в ТЭГ](guide://ColossusTEG) · [Цены](guide://ColossusCataloguePrices)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Atmos/GasTritium.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Atmos/GasTritium.xml -->
 # Тритий
 **Реагенты:** кислород и плазма. **Смесь:** не меньше [color=#73BFD3]30 моль[/color] кислорода на [color=#73BFD3]1 моль[/color] плазмы.
 
@@ -2775,7 +2775,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Сборка контура](guide://ColossusAtmos) · [Фрезон](guide://ColossusGasFrezon) · [Нитриум](guide://ColossusGasNitrium)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Atmos/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Atmos/Index.xml -->
 # Атмос: смеси и синтез газа
 ## Собрать установку
 1. **Закрепите** баллоны на портах. Входы смесителя подключите к исходным газам; за выходом поставьте насос и реакционный контур с нагревателем или охладителем.
@@ -2815,7 +2815,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Добыча газа на астероидах](guide://GasMining).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Atmos/NetworkMonitor.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Atmos/NetworkMonitor.xml -->
 # Монитор атмосферных сетей
   Это компьютер, который показывает данные по наблюдаемым [трубосетям](guide://PipeNetworks) станции.
 
@@ -2858,7 +2858,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
   [Трубосети](guide://PipeNetworks) легко разделяются простым насосом или клапаном, из-за чего датчик может начать показывать другую сеть.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Atmos/PressureRegulator.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Atmos/PressureRegulator.xml -->
 # Регулятор входного давления
 
 <GuideEntityCards>
@@ -2879,7 +2879,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Насосы](guide://Pumps) · [Клапаны](guide://Valves)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Commodities.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Commodities.xml -->
 # Продажа газов и химикатов
 
 ## Цена партии
@@ -2904,13 +2904,13 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 Оцените заполненную тару сканером цены перед продажей. [Грузовые продажи](guide://CargoHauling).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Index.xml -->
 # Инженерия
 
 [Строительство](guide://ColossusBuilding) · [Электроснабжение](guide://ColossusElectricity) · [Атмосфера](guide://ColossusAtmosHub) · [Модернизация станков](guide://IndustryMachineParts).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Mechs/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Mechs/Index.xml -->
 # Мехи: сборка и эксплуатация
 
 <GuideEntityCards><GuideTexture Entity="MechRipley" Caption="auto"/><GuideTexture Entity="MechRipley2" Caption="auto"/><GuideTexture Entity="MechEquipmentGrabber" Caption="auto"/></GuideEntityCards>
@@ -2980,7 +2980,7 @@ estacioncapibara.com/wiki-monolith/monolith-rule-conflict-one-random-deathmatch/
 [Боевые мехи S1](guide://S1Mechs) · [Космические аппараты S2](guide://S2Mechs) · [S4 и РЭБ](guide://S4Mechs).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Mechs/S1Mechs.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Mechs/S1Mechs.xml -->
 # Боевые мехи S1
 
 <GuideEntityCards><GuideTexture Entity="MechGygax" Caption="auto"/><GuideTexture Entity="MechDurand" Caption="auto"/><GuideTexture Entity="WeaponMechCombatUltraRifle" Caption="auto"/><GuideTexture Entity="WeaponMechCombatShotgun" Caption="auto"/></GuideEntityCards>
@@ -3011,7 +3011,7 @@ Gygax и Durand — герметичные боевые мехи для дейс
 [Управление, питание и клешня](guide://MechsBase) · [Космические аппараты S2](guide://S2Mechs) · [Исследования мехов](guide://ColossusCatalogueResearch).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Mechs/S2Mechs.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Mechs/S2Mechs.xml -->
 # Боевые аппараты S2
 
 <GuideEntityCards><GuideTexture Entity="AFInterceptor" Caption="auto"/><GuideTexture Entity="AFInterceptorM" Caption="auto"/><GuideTexture Entity="LightMechaAutocannon" Caption="auto"/><GuideTexture Entity="MediumMechTOW" Caption="auto"/></GuideEntityCards>
@@ -3043,7 +3043,7 @@ Halberd использует **свой каркас**, но голову, ру�
 [Общее управление](guide://MechsBase) · [Тяжёлые аппараты S4](guide://S4Mechs) · [Доступные исследования](guide://ColossusCatalogueResearch).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Mechs/S4Mechs.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Mechs/S4Mechs.xml -->
 # Боевые аппараты S4
 
 <GuideEntityCards><GuideTexture Entity="AFFlail" Caption="auto" Scale="0.9"/><GuideTexture Entity="AFMace" Caption="auto" Scale="0.9"/><GuideTexture Entity="AFFlailE" Caption="auto" Scale="0.9"/><GuideTexture Entity="HeavyMechRPG" Caption="auto"/><GuideTexture Entity="EWACMechaJammer" Caption="auto"/></GuideEntityCards>
@@ -3072,7 +3072,7 @@ Halberd использует **свой каркас**, но голову, ру�
 Следите за энергией и паузой восстановления mech fuel cell. *Если установка замолчала при ненулевом заряде,* ей может не хватать энергии на полное пополнение внутреннего запаса. [Общее управление, установка модулей и замена батареи](guide://MechsBase).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Power/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Power/Index.xml -->
 # Электросети
 
 ## Восстановить питание корабля
@@ -3117,7 +3117,7 @@ Halberd использует **свой каркас**, но голову, ру�
 [ТЭГ](guide://ColossusTEG) · [Электростанция Эдисона](guide://ColossusEdison) · [Ремонт корабля](guide://ColossusShipRepair).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Power/LoadResponse.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Power/LoadResponse.xml -->
 # Изменение мощности
 
 <GuideEntityCards>
@@ -3138,7 +3138,7 @@ Halberd использует **свой каркас**, но голову, ру�
 [Электропитание](guide://ColossusPower) · [Генераторы](guide://ColossusCatalogueEngineering)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/ShipyardNFROperation.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/ShipyardNFROperation.xml -->
 # Запуск реактора и турбины
 <GuideEntityCards>
   <GuideTexture Entity="NuclearReactorNormal" Caption="auto"/>
@@ -3195,10 +3195,10 @@ Halberd использует **свой каркас**, но голову, ру�
 [Детали, материалы и реакторные реакции газа](guide://ColossusReactorParts). При выборе теплоносителя учитывайте его взаимодействие с нейтронами, а не только температуру.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/Coloss/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/Coloss/Index.xml -->
 # Колосс Централл
 
-Гражданская организация на станции [«Колосс Централл»](guide://LuaMColossusCentral). Станцией руководит комендант, за безопасность отвечает её служба охраны. [Медицинский Центр](guide://ColossusMedicalFaction) — отдельная организация со своим директором и штатом.
+Гражданская организация на станции [«Колосс Централл»](guide://SCMColossusCentral). Станцией руководит комендант, за безопасность отвечает её служба охраны. [Медицинский Центр](guide://ColossusMedicalFaction) — отдельная организация со своим директором и штатом.
 
 <GuideEntityCards>
 <GuideTexture Entity="ComputerBankATM" Powered="true" Caption="Банк"/>
@@ -3215,10 +3215,10 @@ Halberd использует **свой каркас**, но голову, ру�
 
 Число обозначает общий штат, а не оставшиеся свободные места.
 
-[Станция и оборудование](guide://LuaMColossusCentral) · [История Колосса](guide://LuaMLoreColoss)
+[Станция и оборудование](guide://SCMColossusCentral) · [История Колосса](guide://SCMLoreColoss)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/MMC/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/MMC/Index.xml -->
 # ММС
 
 ММС — промышленная компания с базой на **«Хоккайдо»**. Её сотрудники добывают сырьё, выпускают материалы, компоненты и оборудование, выполняют производственные заказы.
@@ -3238,12 +3238,12 @@ Halberd использует **свой каркас**, но голову, ру�
 
 Производственные заказы приносят деньги и промышленные кредиты **MIC** для корпоративного снабжения. Киоск проверяет доступ **«ММС»** на ID и принадлежность персонажа к компании.
 
-[Производство и заказы](guide://MMC) · [Корпоративное снабжение](guide://ColossusCatalogueUplinks) · [Правила фракций](guide://LuaMRule2).
+[Производство и заказы](guide://MMC) · [Корпоративное снабжение](guide://ColossusCatalogueUplinks) · [Правила фракций](guide://SCMRule2).
 
-[История ММС](guide://LuaMLoreMMC)
+[История ММС](guide://SCMLoreMMC)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/Precursors/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/Precursors/Index.xml -->
 # Предтечи, АСЗ и воины Азакимы
 
 **Предтечи** — создатели Азакимов и автоматизированных оборонительных судов. **Азакимы** — их генетически усовершенствованные воины, а **борги АСЗ** обслуживают и защищают эти суда. Вместе они представляют самостоятельную силу сектора со своими объектами, кораблями и задачами.
@@ -3299,19 +3299,19 @@ Halberd использует **свой каркас**, но голову, ру�
 
 Начните с установления связи с другими воинами, ядрами и боргами АСЗ. Определите общий план: какие объекты требуют защиты, где нужна инженерная поддержка и какие технологии предстоит найти. Отдавайте боргам конкретные задачи с местом, целью и ожидаемым результатом — это связывает работу экипажа с общей операцией.
 
-[Пилотирование](guide://Piloting) · [Ремонт шаттлов](guide://ColossusShipRepair) · [Киборги](guide://Cyborgs) · [Происхождение Монолита](guide://LuaMLoreMonolith)
+[Пилотирование](guide://Piloting) · [Ремонт шаттлов](guide://ColossusShipRepair) · [Киборги](guide://Cyborgs) · [Происхождение Монолита](guide://SCMLoreMonolith)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/Index.xml -->
 # Роли
 
 <GuideHub Root="Factions"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/Medical/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/Medical/Index.xml -->
 # Медицинский Центр
 
-Отдельная медицинская организация со станцией [«Медицинский Центр»](guide://LuaMMedical), собственным руководителем и парамедиками.
+Отдельная медицинская организация со станцией [«Медицинский Центр»](guide://SCMMedical), собственным руководителем и парамедиками.
 
 <GuideEntityCards>
 <GuideTexture Entity="Medkit" Caption="Неотложная помощь"/>
@@ -3325,12 +3325,12 @@ Halberd использует **свой каркас**, но голову, ру�
 
 Число обозначает общий штат, а не оставшиеся свободные места. Химия, хирургия и клонирование — направления работы сотрудников центра; отдельных должностей химика или хирурга в его лобби нет.
 
-[Станция, верфь и оборудование](guide://LuaMMedical) · [Операции и органы](guide://ColossusSurgery) · [Медицина](guide://Medical)
+[Станция, верфь и оборудование](guide://SCMMedical) · [Операции и органы](guide://ColossusSurgery) · [Медицина](guide://Medical)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/PDV/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/PDV/Index.xml -->
 # Авангард Нордфолла
-Авангард — вооружённая организация Нордфолла с базой в крепости **«Гелиос»**. Название PDV сохраняется в обозначениях техники и систем. Действия фракции в смене подчиняются [правилам сервера](guide://LuaMRuleset).
+Авангард — вооружённая организация Нордфолла с базой в крепости **«Гелиос»**. Название PDV сохраняется в обозначениях техники и систем. Действия фракции в смене подчиняются [правилам сервера](guide://SCMRuleset).
 
 ## Должности в лобби «Гелиоса»
 Названия ниже соответствуют доступным должностям обычного **«Гелиоса»**. Число обозначает штат мест, а не оставшиеся свободные места.
@@ -3351,7 +3351,7 @@ Halberd использует **свой каркас**, но голову, ру�
 </GuideEntityCards>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/TSF/Command.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/TSF/Command.xml -->
 # Командование и должности ТСФ
 
 В лобби местного контингента выбираются полковник, капитан, сержант, рядовой, фельдшер, инженер и киборг. Количество мест и назначение должностей указаны в [основной статье ТСФ](guide://TSFMC_Entry).
@@ -3361,19 +3361,19 @@ Halberd использует **свой каркас**, но голову, ру�
 <GuideTexture Entity="BookTSFSOP" Caption="Военный кодекс"/>
 </GuideEntityCards>
 
-**Полковник** руководит контингентом; **капитан** координирует корабль и исполнение приказов; **сержанты** организуют и обучают рядовых. Инженеры и фельдшеры выполняют технические и медицинские задачи подразделения. Условия участия в бою заданы [правилом фракционных конфликтов](guide://LuaMRule2).
+**Полковник** руководит контингентом; **капитан** координирует корабль и исполнение приказов; **сержанты** организуют и обучают рядовых. Инженеры и фельдшеры выполняют технические и медицинские задачи подразделения. Условия участия в бою заданы [правилом фракционных конфликтов](guide://SCMRule2).
 
 ## Должность и звание
 Должность определяет выбранную роль и её доступы. Воинское звание относится к служебному статусу персонажа: упоминание майора, лейтенанта или уорент-офицера в лоре не добавляет такую профессию в лобби и не выдаёт её доступы.
 
 История 5-го и 9-го эскадронов относится к [21-й бригаде](guide://TSFMC_Brigade). Её подразделения не заменяют список доступных должностей текущего **«Халикона»**.
 
-[Служба и снабжение](guide://TSFMC_SOP) · [Халикон](guide://LuaMHalicon)
+[Служба и снабжение](guide://TSFMC_SOP) · [Халикон](guide://SCMHalicon)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/TSF/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/TSF/Index.xml -->
 # Морская пехота ТСФ
-TSFMC — вооружённые силы Транс-Солнечной Федерации. Основная база в секторе — [флагман «Халикон»](guide://LuaMHalicon); дополнительный корабль — [«Арктурус»](guide://LuaMArcturus). Команда ведёт операции, ремонтирует технику и обеспечивает собственное снабжение.
+TSFMC — вооружённые силы Транс-Солнечной Федерации. Основная база в секторе — [флагман «Халикон»](guide://SCMHalicon); дополнительный корабль — [«Арктурус»](guide://SCMArcturus). Команда ведёт операции, ремонтирует технику и обеспечивает собственное снабжение.
 
 <GuideEntityCards><GuideTexture Entity="WeaponDEWCalico" Caption="auto"/><GuideTexture Entity="ClothingOuterHardsuitM82c" Caption="auto"/></GuideEntityCards>
 
@@ -3388,27 +3388,27 @@ TSFMC — вооружённые силы Транс-Солнечной Феде
 
 Число обозначает общий штат стандартного **«Халикона»**. У **«Арктуруса»** и специальных режимов другой набор мест.
 
-[Управление орудиями](guide://WeaponsSystems) · [Правила сервера](guide://LuaMRuleset)
+[Управление орудиями](guide://WeaponsSystems) · [Правила сервера](guide://SCMRuleset)
 
-[Военный кодекс ТСФ](guide://ColossusTSFCode) · [Командование и должности](guide://TSFMC_org) · [Служба и снабжение](guide://TSFMC_SOP) · [История Федерации](guide://LuaMLoreTSF)
+[Военный кодекс ТСФ](guide://ColossusTSFCode) · [Командование и должности](guide://TSFMC_org) · [Служба и снабжение](guide://TSFMC_SOP) · [История Федерации](guide://SCMLoreTSF)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/TSF/Service.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/TSF/Service.xml -->
 # Служба и снабжение ТСФ
 
 ## Получить снаряжение
 Стартовый комплект зависит от должности. Дополнительное снабжение выдаётся через **аплинк ТСФ**, а открываемое оборудование — через соответствующие станки. Ассортимент и стоимость доступны в [учебном окне аплинка](guide://ColossusCatalogueUplinks); защита костюмов — в [каталоге брони](guide://ColossusCatalogueArmor).
 
 ## Сдать контрабанду
-**Используйте** **платформу обмена ТСФ и её консоль**, а не торговую паллету. В окне оценки видны принятые предметы и награда фракционной валютой. *Если груз не засчитан,* сравните его с принимаемым ассортиментом — обычная цена продажи не означает, что предмет подходит для обмена. [Контрабанда и валюты](guide://LuaMContraband).
+**Используйте** **платформу обмена ТСФ и её консоль**, а не торговую паллету. В окне оценки видны принятые предметы и награда фракционной валютой. *Если груз не засчитан,* сравните его с принимаемым ассортиментом — обычная цена продажи не означает, что предмет подходит для обмена. [Контрабанда и валюты](guide://SCMContraband).
 
 ## Подчинение и конфликты
-[Должность и звание](guide://TSFMC_org) описывают местную структуру. Основания нападения и ограничения на территории Колосс Централл задают [правила зелёных зон и фракций](guide://LuaMRule2).
+[Должность и звание](guide://TSFMC_org) описывают местную структуру. Основания нападения и ограничения на территории Колосс Централл задают [правила зелёных зон и фракций](guide://SCMRule2).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/USSP/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/USSP/Index.xml -->
 # Остатки экспедиционных сил СССП
-СССП использует [станцию «Камелот»](guide://LuaMCamelot) как базу оставшегося в секторе контингента. На той же станции начинает [ЧВК «Вайпер»](guide://Viper_Group), у которой собственные должности и верфь.
+СССП использует [станцию «Камелот»](guide://SCMCamelot) как базу оставшегося в секторе контингента. На той же станции начинает [ЧВК «Вайпер»](guide://Viper_Group), у которой собственные должности и верфь.
 
 ## Должности «Камелота»
 - **Комиссар СССП** — 1 — руководит контингентом и поддерживает порядок среди подчинённых.
@@ -3419,12 +3419,12 @@ TSFMC — вооружённые силы Транс-Солнечной Феде
 
 <GuideEntityCards><GuideTexture Entity="WeaponRifleAK502" Caption="auto"/><GuideTexture Entity="ClothingOuterHardsuitUsspL27" Caption="auto"/></GuideEntityCards>
 
-[Оборудование Камелота](guide://LuaMCamelot) · [Правила сервера](guide://LuaMRuleset)
+[Оборудование Камелота](guide://SCMCamelot) · [Правила сервера](guide://SCMRuleset)
 
-[Служба и снабжение](guide://USSP_SoP) · [История Союза](guide://LuaMLoreUSSP)
+[Служба и снабжение](guide://USSP_SoP) · [История Союза](guide://SCMLoreUSSP)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/USSP/Service.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/USSP/Service.xml -->
 # Служба и снабжение СССП
 
 **Комиссар → сержанты → стрелки** — структура местного контингента. Список мест приведён в [основном руководстве СССП](guide://USSP_Entry). Упомянутые в старых материалах ефрейторы и медики не являются отдельными выбираемыми должностями обычного **«Камелота»**.
@@ -3434,12 +3434,12 @@ TSFMC — вооружённые силы Транс-Солнечной Феде
 
 Для нужного предмета откройте способы получения в каталоге и используйте указанный станок или автомат. Открытие технологии проверяется на [сервере РНД](guide://ColossusCatalogueResearch); сам предмет изготавливается на станке с нужными материалами.
 
-[Станция и верфи Камелота](guide://LuaMCamelot) · [Руководство Вайпера](guide://Viper_Group) · [История СССП](guide://LuaMLoreUSSP)
+[Станция и верфи Камелота](guide://SCMCamelot) · [Руководство Вайпера](guide://Viper_Group) · [История СССП](guide://SCMLoreUSSP)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/Viper/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/Viper/Index.xml -->
 # ЧВК «Вайпер»
-Viper Group — частная военная компания, работающая по контрактам. В секторе её сотрудники начинают на [станции «Камелот»](guide://LuaMCamelot) рядом с контингентом СССП. Для компании установлены собственные верфь, производственный станок и консоль оперативного управления.
+Viper Group — частная военная компания, работающая по контрактам. В секторе её сотрудники начинают на [станции «Камелот»](guide://SCMCamelot) рядом с контингентом СССП. Для компании установлены собственные верфь, производственный станок и консоль оперативного управления.
 
 <GuideEntityCards><GuideTexture Entity="CompanyLogoViperGroup" Caption="auto"/><GuideTexture Entity="ComputerShipyardViper" Powered="true" Caption="auto"/></GuideEntityCards>
 
@@ -3450,10 +3450,10 @@ Viper Group — частная военная компания, работающ
 
 Число обозначает общий штат, а не оставшиеся свободные места.
 
-[СССП на Камелоте](guide://USSP_Entry) · [Правила сервера](guide://LuaMRuleset)
+[СССП на Камелоте](guide://USSP_Entry) · [Правила сервера](guide://SCMRuleset)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/AN.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/AN.xml -->
 # Империя Феникса и Авангард Нордфолла
 
 Истоки Империи Феникса лежат на периферии освоенного космоса. В [color=#73BFD3]**2554 году**[/color] там возник **Алый Феникс** — торговое объединение, связанное с поставками Синдикату и охраной Gorlex. Спустя полтора столетия корпоративная война превратила торговые связи в основу нового политического союза.
@@ -3474,10 +3474,10 @@ Viper Group — частная военная компания, работающ
 
 Особый интерес Империи вызывают монолитные технологии. Исследователи связывают с ними надежды на создание сверхоружия, однако происхождение находок и пределы их возможностей остаются неизвестными. В [color=#73BFD3]**2790 году**[/color] прибытие Федерации поставило под вопрос и имперские притязания на эти знания, и сам контроль над сектором.
 
-[Колосс](guide://LuaMLoreColoss) · [Транс-Солнечная Федерация](guide://LuaMLoreTSF) · [История сектора](guide://Timeline)
+[Колосс](guide://SCMLoreColoss) · [Транс-Солнечная Федерация](guide://SCMLoreTSF) · [История сектора](guide://Timeline)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/Coloss.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/Coloss.xml -->
 # Колосс
 
 Колосс начинался как дальняя колония **Союза Советских Социалистических Планет**. В [color=#73BFD3]**2740 году**[/color] здесь были основаны гражданская станция **«Колосс Централл»** и военный **«Камелот»**. Связь с большой державой обещала защиту и снабжение, но катаклизм [color=#73BFD3]**2754 года**[/color] оборвал маршруты и оставил колонистов наедине с Харибдой.
@@ -3494,10 +3494,10 @@ Viper Group — частная военная компания, работающ
 
 В [color=#73BFD3]**2790 году**[/color] в сектор пришла Транс-Солнечная Федерация. Спор держав вновь сделал Колосс предметом чужих притязаний. Местная администрация сохраняет нейтралитет, защищает население от пиратов и других угроз. На Камелоте размещены контингент СССП и бойцы ЧВК **«Вайпер»**, а над всем регионом сталкиваются интересы Федерации и Империи.
 
-[История Колосса](guide://Timeline) · [Харибда](guide://LuaMLoreSector) · [Империя Феникса](guide://LuaMLoreAN)
+[История Колосса](guide://Timeline) · [Харибда](guide://SCMLoreSector) · [Империя Феникса](guide://SCMLoreAN)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/History.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/History.xml -->
 # История Колосса
 
 К [color=#73BFD3]**2790 году**[/color] Колосс стал местом встречи держав, наёмников и исследователей, которых привлекают ресурсы и тайны Харибды. Его станции несут следы другой эпохи: советской колонизации, катастрофы и долгих лет, когда рассчитывать приходилось только на собственные силы.
@@ -3524,10 +3524,10 @@ Viper Group — частная военная компания, работающ
 
 В [color=#73BFD3]**2790 году**[/color] сюда прибыл **«Халикон»** с силами **113-го корпуса морской пехоты ТСФ**. Федерация оспорила имперский контроль под знаменем свободы навигации и исследований. Колосс оказался между двумя державами, продолжая сохранять нейтралитет и защищать собственное население.
 
-[Харибда и циклы](guide://LuaMLoreSector) · [Колосс](guide://LuaMLoreColoss) · [СССП](guide://LuaMLoreUSSP) · [Империя Феникса](guide://LuaMLoreAN) · [ТСФ](guide://LuaMLoreTSF)
+[Харибда и циклы](guide://SCMLoreSector) · [Колосс](guide://SCMLoreColoss) · [СССП](guide://SCMLoreUSSP) · [Империя Феникса](guide://SCMLoreAN) · [ТСФ](guide://SCMLoreTSF)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/Index.xml -->
 # Сектор Колосс
 
 [color=#73BFD3]**2790 год.**[/color] За опасными маршрутами Харибды лежит Колосс — сектор, переживший катастрофу и десятилетия изоляции. Здесь сохранились станции советских экспедиций, возникла самостоятельная гражданская власть и вновь появились флоты внешних держав.
@@ -3535,12 +3535,12 @@ Viper Group — частная военная компания, работающ
 Империя Феникса удерживает военный протекторат, а Транс-Солнечная Федерация оспаривает её притязания. Местные жители сохраняют нейтралитет. Промышленные компании, наёмники и исследователи ищут своё место среди этих интересов, пока разломы приносят в сектор находки из неизвестного пространства.
 
 ## Державы и жители сектора
-[История ММС](guide://LuaMLoreMMC)
+[История ММС](guide://SCMLoreMMC)
 
-<GuideHub Root="LuaMLore"/>
+<GuideHub Root="SCMLore"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/Jupiter.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/Jupiter.xml -->
 # Крах крейсера «Юпитер»
 
 Крах **«Юпитера»** и почему **«Арктурус»** остался без вооружения. Но крах «Юпитера» не означает поражение Авангарда...
@@ -3571,10 +3571,10 @@ Viper Group — частная военная компания, работающ
 
 Но встала новая проблема: нужен был флагман для поддержки. Тогда поступило предложение модифицировать корабль и довести его до идеала. Новый проект получил название **«Сатурн»**. Он перенял всё самое лучшее от «Юпитера», но стал намного дешевле в производстве, покрыв потребности флота.
 
-[Разрушенный крейсер «Юпитер»](guide://ColossusSiteJupiter) · [Крейсер «Арктурус»](guide://LuaMArcturus) · [Империя Феникса](guide://LuaMLoreAN) · [Транс-Солнечная Федерация](guide://LuaMLoreTSF)
+[Разрушенный крейсер «Юпитер»](guide://ColossusSiteJupiter) · [Крейсер «Арктурус»](guide://SCMArcturus) · [Империя Феникса](guide://SCMLoreAN) · [Транс-Солнечная Федерация](guide://SCMLoreTSF)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/MMC.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/MMC.xml -->
 # ММС
 
 Промышленное присутствие **ММС** в Колоссе сосредоточено на **«Хоккайдо»**. Здесь сырьё превращается в компоненты, компоненты — в оборудование, а производственные заказы связывают предприятие с остальным сектором.
@@ -3587,10 +3587,10 @@ Viper Group — частная военная компания, работающ
 
 Директор руководит компанией, сотрудники обеспечивают выпуск продукции, а служба безопасности охраняет её людей и имущество. **Промышленные кредиты MIC** связывают выполнение заказов с корпоративным снабжением персонала.
 
-[Колосс](guide://LuaMLoreColoss) · [История сектора](guide://Timeline)
+[Колосс](guide://SCMLoreColoss) · [История сектора](guide://Timeline)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/Monolith.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/Monolith.xml -->
 # Монолит
 
 Из разломов Колосса появляются аномальные фрагменты, артефакты и объекты, которые называют **монолитными**. Их ресурсы и технологии привлекают исследователей, искателей добычи и державы. Однако за интересом к находкам скрывается фундаментальное незнание: происхождение Монолита остаётся тайной даже для Предтеч.
@@ -3603,10 +3603,10 @@ Viper Group — частная военная компания, работающ
 
 Для Империи Феникса монолитные находки стали обещанием нового могущества. Исследователи надеются получить из них технологии сверхоружия. Между такими надеждами и пониманием найденного по-прежнему лежит неизвестность, ради которой в сектор продолжают отправляться экспедиции.
 
-[Харибда и разломы](guide://LuaMLoreSector) · [Империя Феникса](guide://LuaMLoreAN) · [Монолитный обломок](guide://LuaMMonolithWreck)
+[Харибда и разломы](guide://SCMLoreSector) · [Империя Феникса](guide://SCMLoreAN) · [Монолитный обломок](guide://SCMMonolithWreck)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/Sector.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/Sector.xml -->
 # Харибда и сектор Колосс
 
 **Харибда** — область мощной блюспейс-аномальной активности. Нестабильные звёзды, чёрные дыры и разрывы пространства делают путешествия через неё опасными. Внутри этой области находится **Колосс**, относительно стабильный сектор, где вокруг станции **«Колосс Централл»** сохраняется жизнь поселений.
@@ -3629,10 +3629,10 @@ Viper Group — частная военная компания, работающ
 
 Ресурсы, аномалии и утраченные знания привлекают в Колосс наёмников, исследователей и державы. Их притязания пересекаются в пространстве, которое ни одна сторона не может считать полностью покорённым.
 
-[История Колосса](guide://Timeline) · [Монолит](guide://LuaMLoreMonolith) · [Звёздная система](guide://MonoStarSystem)
+[История Колосса](guide://Timeline) · [Монолит](guide://SCMLoreMonolith) · [Звёздная система](guide://MonoStarSystem)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/StellarSystem.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/StellarSystem.xml -->
 # Звёздная система Колосса
 
 Кифрус — стабильная звезда класса A. В её системе находятся Асклепиу, Траскиас, Фервидус, Мерак и Аэрумна.
@@ -3655,20 +3655,20 @@ Viper Group — частная военная компания, работающ
 ## Аэрумна
 После неудачного биологического эксперимента поверхность покрыла биомасса химер. Моря и реки летоферола переносят через неё питательные вещества; доступные ресурсы поглощаются растущей массой. Биологическое преобразование сделало среду непригодной для другой жизни.
 
-[История сектора](guide://Timeline) · [Харибда](guide://LuaMLoreSector)
+[История сектора](guide://Timeline) · [Харибда](guide://SCMLoreSector)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/TSF/Brigade.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/TSF/Brigade.xml -->
 # Контингент ТСФ в Колоссе
 
 В [color=#73BFD3]**2790 году**[/color] в Колосс прибывает **«Халикон»**, опорный флагман **113-го корпуса морской пехоты Транс-Солнечной Федерации**. Его появление становится открытым вызовом имперскому протекторату, установившемуся после долгой изоляции сектора.
 
 Федерация обосновывает своё присутствие защитой свободы навигации и исследований. Для Империи это вмешательство в подконтрольный ей регион и попытка завладеть его ресурсами и технологиями. Между этими притязаниями местная администрация Колосса продолжает сохранять нейтралитет.
 
-[Транс-Солнечная Федерация](guide://LuaMLoreTSF) · [Империя Феникса](guide://LuaMLoreAN) · [История Колосса](guide://Timeline)
+[Транс-Солнечная Федерация](guide://SCMLoreTSF) · [Империя Феникса](guide://SCMLoreAN) · [История Колосса](guide://Timeline)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/TSF/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/TSF/Index.xml -->
 # Транс-Солнечная Федерация
 
 **ТСФ** — крупнейшая держава центрального пространства, созданная в [color=#73BFD3]**2739 году**[/color] из Транс-Солнечной торговой федерации (**ТСТФ**), сохранившихся территорий ОПЗ и их вооружённых сил. Истощённая корпоративной войной **NanoTrasen была национализирована**, став частью нового государственного порядка.
@@ -3697,10 +3697,10 @@ Viper Group — частная военная компания, работающ
 
 В [color=#73BFD3]**2790 году**[/color] Федерация ввела в Колосс **«Халикон» и 113-й корпус морской пехоты**. Она оспаривает имперский протекторат, заявляя о свободе навигации и исследований. Империя считает это попыткой захвата богатого сектора.
 
-[Контингент в Колоссе](guide://TSFMC_Brigade) · [Империя Феникса](guide://LuaMLoreAN) · [История Колосса](guide://Timeline)
+[Контингент в Колоссе](guide://TSFMC_Brigade) · [Империя Феникса](guide://SCMLoreAN) · [История Колосса](guide://Timeline)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/USSP/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/USSP/Index.xml -->
 # Союз Советских Социалистических Планет
 
 СССП возник в эпоху Раскола из восстаний против ОПЗ. Шахтёр и инженер **Иосиф Дятлов** объединил рабочие и ксенорасовые движения; **Декларация Братства 2312 года** провозгласила союз угнетённых против капитала и империализма. В [color=#73BFD3]**2351 году**[/color] ОПЗ признало независимый Союз.
@@ -3719,10 +3719,10 @@ Viper Group — частная военная компания, работающ
 
 Когда контакт с Колоссом восстановился, у Союза уже не было сил оспорить имперский протекторат. В секторе остаются советский контингент и добровольцы, но само государство следует оборонительному курсу **«Единой крепости»**. Потерянная колония существует вне прежнего контроля Союза.
 
-[Камелот](guide://LuaMCamelot) · [Колосс](guide://LuaMLoreColoss) · [История сектора](guide://Timeline)
+[Камелот](guide://SCMCamelot) · [Колосс](guide://SCMLoreColoss) · [История сектора](guide://Timeline)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Lore/Viper.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Lore/Viper.xml -->
 # ЧВК «Вайпер» — Viper Group
 
 **Viper Group** — частная военная компания, чьё присутствие в секторе строится вокруг контрактов. Охрана, сопровождение и применение силы в интересах заказчика составляют её работу. Командование отвечает за исполнение обязательств и сохранение собственного контингента.
@@ -3731,10 +3731,10 @@ Viper Group — частная военная компания, работающ
 
 Отношения наёмников с другими силами сектора определяются заказчиком, условиями договора и интересами самой компании. Среди притязаний держав **«Вайпер»** занимает место самостоятельной военной организации, для которой контракт связывает деловые обязательства с вооружённой силой.
 
-[Камелот](guide://LuaMCamelot) · [СССП](guide://LuaMLoreUSSP) · [Колосс](guide://LuaMLoreColoss)
+[Камелот](guide://SCMCamelot) · [СССП](guide://SCMLoreUSSP) · [Колосс](guide://SCMLoreColoss)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/MMC/ArcFurnace.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/MMC/ArcFurnace.xml -->
 # Дуговая печь
 <GuideEntityCards>
 <GuideTexture Entity="IndustrialFurnaceEconomy" Caption="auto"/>
@@ -3756,7 +3756,7 @@ Viper Group — частная военная компания, работающ
 Часть продукции служит заготовкой для дальнейших операций. Осмотрите результат и продолжите цепочку на подходящем оборудовании. Общий порядок и промышленный планировщик описаны в разделе [производства](guide://Economy).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/MMC/Automation.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/MMC/Automation.xml -->
 # Автоматизация производства
 
 <GuideEntityCards>
@@ -3816,7 +3816,7 @@ Viper Group — частная военная компания, работающ
 [Производственные станки](guide://IndustryFabricators) · [РНД](guide://IndustryResearch) · [Каталоги](guide://ColossusCatalogue)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/MMC/Drilling.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/MMC/Drilling.xml -->
 # Корабельный бур
 
 <GuideEntityCards><GuideTexture Entity="MachineShipDrill" Caption="auto"/></GuideEntityCards>
@@ -3830,7 +3830,7 @@ Viper Group — частная военная компания, работающ
 Плату открывает **«Массовая экскавация»**: [color=#73BFD3]**25 000 ОИ**[/color], требуются **«Сканирование космоса»** и **«Продвинутые компоненты»**. Остальные открытия показаны в [РНД](guide://IndustryResearch).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/MMC/Economy.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/MMC/Economy.xml -->
 # Производство в секторе Колосс
 <GuideEntityCards>
 <GuideTexture Entity="IndustrialPressEconomyPlates" Caption="auto"/>
@@ -3856,7 +3856,7 @@ Viper Group — частная военная компания, работающ
 Точные количества компонентов смотрите в меню станка. Работа с [дуговой печью](guide://ArcFurnace) описана отдельно. Недостающие компоненты можно купить у других игроков; для поставок и реализации продукции используйте [снабжение и торговлю](guide://CargoHauling).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/MMC/Fabricators.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/MMC/Fabricators.xml -->
 # Как выбрать фабрикатор
 **Исследование открывает проект в базе РНД; печатать его может только станок с соответствующим набором рецептов.** *Если проекта нет в меню даже после исследования,* сначала проверьте тип фабрикатора и подключение к нужному серверу.
 
@@ -3886,7 +3886,7 @@ Viper Group — частная военная компания, работающ
 - *Если проект виден,* но недоступен, проверьте красные требования, питание, доступ и принадлежность компании. Смена ID сама по себе не меняет компанию персонажа.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/MMC/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/MMC/Index.xml -->
 # ММС: работа на Хоккайдо
 ММС выпускает материалы, компоненты и промышленное оборудование. Рабочий цикл: **действующий запрос → расчёт цепочки → выпуск → подписанный ящик → паллета → MIC → снабжение**.
 
@@ -3952,7 +3952,7 @@ Viper Group — частная военная компания, работающ
 **Примените** MIC из активной руки к киоску снабжения ММС. **Откройте** **«Аплинк MMC»**, выберите раздел и товар в пределах внесённого баланса; покупка появляется рядом. Киоск принимает MIC, обычная наличность их не заменяет; штатного обмена MIC на наличность в каталоге нет.
 
 Для собственного цеха откройте **«ММС | Гидравлика»**: 15 [color=#73BFD3]000 ОИ[/color] после **«Исследование материалов 1»**; он даёт платы прессов ММС и компактных печи и сборщика. Затем выбирайте улучшения деталей, запасы химии и [автоматизацию](guide://IndustryAutomation) под реально повторяющиеся заказы. Точные открытия всей ветки ММС, включая экипировку и кораблестроение, находятся в [окне РНД](guide://ColossusCatalogueResearch).
-<GuideMap Map="/Maps/_LuaM/POI/hokkaidoLuaM.yml" Name="Хоккайдо"/>
+<GuideMap Map="/Maps/_SCM/POI/hokkaidoSCM.yml" Name="Хоккайдо"/>
 
 ## Производственные руководства
 [Промышленные станки](guide://Economy) · [Дуговая печь](guide://ArcFurnace) · [Автоматизация производства](guide://IndustryAutomation).
@@ -3960,7 +3960,7 @@ Viper Group — частная военная компания, работающ
 [Модернизация станков и УМЗД](guide://IndustryMachineParts) · [Фабрикаторы](guide://IndustryFabricators) · [Корабельный бур](guide://IndustryDrilling) · [Лазерный бур](guide://ColossusLaserDrill).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/MMC/MachineParts.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/MMC/MachineParts.xml -->
 # Детали машин и УМЗД
 <GuideEntityCards>
   <GuideTexture Entity="RPED" Caption="auto"/>
@@ -3992,7 +3992,7 @@ Viper Group — частная военная компания, работающ
 **«Базовые компоненты»** стоит 5 [color=#73BFD3]000 ОИ[/color] и служит началом цепочки. **«Продвинутые компоненты»** — ещё 20 [color=#73BFD3]000 ОИ[/color], открывает детали уровня 2. «Суперкомпоненты» — ещё 25 [color=#73BFD3]000 ОИ[/color], открывает уровень 3 и соответствующие чертежи. «Механическое уплотнение» после «Продвинутые компоненты» стоит 12 500 ОИ и открывает УМЗД и упаковщик машин. Все условия и точные изделия доступны в [окне РНД](guide://ColossusCatalogueResearch).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Medicine/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Medicine/Index.xml -->
 # Медицина
 
 ## Лечение и восстановление
@@ -4020,7 +4020,7 @@ Viper Group — частная военная компания, работающ
 <GuideHub Root="Medical"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Medicine/Letoferol.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Medicine/Letoferol.xml -->
 # Химеры и летоферол
 <GuideEntityCards>
 <GuideTexture Entity="SyringeLetoferol" Caption="auto"/>
@@ -4041,10 +4041,10 @@ Viper Group — частная военная компания, работающ
 <GuideReagentEmbed Reagent="Mesophenerol"/>
 <GuideReagentEmbed Reagent="ProtoLetoferol"/>
 
-Способности химеры не отменяют [правила зелёных зон и фракций](guide://LuaMRule2).
+Способности химеры не отменяют [правила зелёных зон и фракций](guide://SCMRule2).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Medicine/Surgery.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Medicine/Surgery.xml -->
 # Хирургия: установка и замена
 
 **Выберите** [орган или имплант](guide://ColossusCybernetics) и проверьте [человечность](guide://ColossusHumanity) до операции.
@@ -4105,7 +4105,7 @@ Viper Group — частная военная компания, работающ
 [Характеристики улучшений](guide://ColossusCybernetics) · [РНД](guide://ColossusCatalogueResearch) · [Аплинки](guide://ColossusCatalogueUplinks)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Medicine/Organs.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Medicine/Organs.xml -->
 # Туловище: органы и импланты
 
 Сердце, лёгкие, печень, ЦНС и подкожная броня имеют отдельные слоты. В каждом органном слоте одновременно работает один вариант. Кибернетика уязвима к ЭМИ; отсутствие дыхания и защита от давления — разные эффекты.
@@ -4198,7 +4198,7 @@ Viper Group — частная военная компания, работающ
 В крите действует [color=#73BFD3]**25%**[/color] лечения. Более высокий уровень заменяет меньший вместе с его стоимостью человечности; уровни не складываются.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Medicine/Implants/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Medicine/Implants/Index.xml -->
 # Органы, протезы и импланты
 
 **Выберите** часть тела: в таблицах указаны совместимость, человечность, эффект и ограничения каждой модели.
@@ -4217,7 +4217,7 @@ Viper Group — частная военная компания, работающ
 <GuideHub Root="ColossusCybernetics"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Medicine/Implants/Humanity.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Medicine/Implants/Humanity.xml -->
 # Человечность и киберпсихоз
 
 Человечность ограничивает суммарную нагрузку от кибернетики. Базовый предел — **4**, у человека — **5**. Установленные органы, протезы и импланты расходуют этот запас.
@@ -4246,7 +4246,7 @@ Viper Group — частная военная компания, работающ
 Чтобы убрать риск, снизьте расход до предела или установите более мощный чип. Извлечение [органа или импланта](guide://ColossusSurgery) освобождает его стоимость.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Medicine/Implants/MantisBlades.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Medicine/Implants/MantisBlades.xml -->
 # Руки и ноги: протезы и клинки
 
 Рука и кисть, нога и стопа — отдельные части. Учитывайте сторону и родительскую часть. Обычные протезы восстанавливают утраченную функцию; улучшенные добавляют эффекты.
@@ -4283,7 +4283,7 @@ Viper Group — частная военная компания, работающ
 Обе модели в парном режиме получают рывок на [color=#73BFD3]**4 м**[/color], сбивающий первое задетое существо; восстановление [color=#73BFD3]**15 с**[/color], складывание клинков его не сбрасывает. Каждый плазменный клинок содержит по **2,5 ед. флогистона и напалма**; подходящий удар переносит **1 ед. смеси** до её исчерпания.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Creatures/Chimera.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Creatures/Chimera.xml -->
 # Химера: способности и ограничения
 <GuideEntityCards><GuideEntityEmbed Entity="MobLetoferolHorror"/><GuideTexture Entity="ChimeraFleshKudzu" Caption="auto"/></GuideEntityCards>
 Гуманоидная химера заражает носителей летоферолом, строит биомассу и пользуется врождённым оружием. Статы мелких химер отличаются.
@@ -4317,7 +4317,7 @@ Viper Group — частная военная компания, работающ
 [Мозговой червь](guide://CorticalBorerPracticalGuide) использует другую механику носителя и не относится к рою Letoferol.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Creatures/CorticalBorer.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Creatures/CorticalBorer.xml -->
 # Мозговой червь: носитель, химия и яйца
 <GuideEntityCards><GuideEntityEmbed Entity="MobCorticalBorer"/><GuideTexture Entity="CorticalBorerEgg" Caption="auto"/></GuideEntityCards>
 У червя 20 урона до смерти: вне носителя избегайте прямого боя. Рабочий цикл — найти подходящее тело, проникнуть, накопить химические очки и использовать короткое управление для размножения. Правила роли и допустимые цели читайте при её получении.
@@ -4356,7 +4356,7 @@ Viper Group — частная военная компания, работающ
 
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Creatures/Xenoborgs.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Creatures/Xenoborgs.xml -->
 # Ксеноборги: корпуса и модули
 
 <GuideEntityCards>
@@ -4398,7 +4398,7 @@ Viper Group — частная военная компания, работающ
 [Другие существа](guide://Creatures)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Arachnid.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Arachnid.xml -->
 # Арахнид
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobArachnid"/></GuideEntityCards>
@@ -4428,7 +4428,7 @@ Viper Group — частная военная компания, работающ
 <GuideEntityCards><GuideTexture Entity="MaterialWebSilk" Caption="auto"/><GuideTexture Entity="ClothingUniformJumpskirtWeb" Caption="auto"/><GuideTexture Entity="WebShield" Caption="auto"/><GuideTexture Entity="WallWeb" Caption="auto"/></GuideEntityCards>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Diona.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Diona.xml -->
 # Диона
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobDiona"/></GuideEntityCards>
@@ -4463,7 +4463,7 @@ Viper Group — частная военная компания, работающ
 <GuideEntityCards><GuideEntityEmbed Entity="MobDionaNymph"/></GuideEntityCards>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Dwarf.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Dwarf.xml -->
 # Дворф
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobDwarf"/></GuideEntityCards>
@@ -4493,7 +4493,7 @@ Viper Group — частная военная компания, работающ
 <GuideEntityCards><GuideTexture Entity="WallRockChromiteDiamond" Caption="auto"/><GuideTexture Entity="WallRockBasaltBananium" Caption="auto"/><GuideTexture Entity="WallRockBluespace" Caption="auto"/></GuideEntityCards>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Contextual/Species/Feroxi.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Contextual/Species/Feroxi.xml -->
 # Ферокси
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobFeroxiDummy"/></GuideEntityCards>
@@ -4515,7 +4515,7 @@ Viper Group — частная военная компания, работающ
 Заранее запасайте воду для дальнего выхода; защитное снаряжение подбирайте по [руководству по броне](guide://ArmorExplanation).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Human.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Human.xml -->
 # Человек
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobHumanDummy"/></GuideEntityCards>
@@ -4539,7 +4539,7 @@ Viper Group — частная военная компания, работающ
 **Языки:** Андромеда Стандарт.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Hydrakin.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Hydrakin.xml -->
 # Гидракин
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobHydrakin"/></GuideEntityCards>
@@ -4582,7 +4582,7 @@ Viper Group — частная военная компания, работающ
 Вид происходит с ледяного мира с океанами жидкого кислорода и атмосферой, богатой фрезоном. Одна из корпораций повысила его разумность как демонстрационный проект для инвесторов, но сочла дальнейшее использование нерентабельным. Аварии перевозки, блюспейс-штормы и корпоративная халатность рассеяли гидракинов по сектору.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/IPC.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/IPC.xml -->
 # КПБ
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobIPCDummy"/></GuideEntityCards>
@@ -4621,7 +4621,7 @@ Viper Group — частная военная компания, работающ
 <GuideEntityCards><GuideTexture Entity="PositronicBrain" Caption="auto"/><GuideTexture Entity="APCBasic" Caption="auto"/><GuideTexture Entity="BorgCharger" Caption="auto"/><GuideTexture Entity="PowerCellMedium" Caption="auto"/><GuideTexture Entity="EncryptionKeyScience" Caption="auto"/><GuideTexture Entity="WelderIndustrialAdvanced" Caption="auto"/><GuideTexture Entity="CableApcStack" Caption="auto"/><GuideTexture Entity="SheetGlass" Caption="auto"/></GuideEntityCards>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Index.xml -->
 # Расы
 
 Раса определяет физиологию персонажа: чем он дышит и питается, как переносит повреждения и температуру, какое снаряжение носит и какими врождёнными способностями обладает. Это отдельный выбор от профессии: одна роль может играться по-разному в зависимости от тела персонажа.
@@ -4639,7 +4639,7 @@ Viper Group — частная военная компания, работающ
 [Полёт крылатых рас](guide://Flight)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Moth.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Moth.xml -->
 # Ниан
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobMoth"/></GuideEntityCards>
@@ -4667,7 +4667,7 @@ Viper Group — частная военная компания, работающ
 На планетах и картах с высотными уровнями могут летать, расходуя выносливость. [Управление полётом и расход выносливости](guide://Flight).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Protogen.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Protogen.xml -->
 # Протоген
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobProtogen"/></GuideEntityCards>
@@ -4695,7 +4695,7 @@ Viper Group — частная военная компания, работающ
 Действие **«Сфокусировать глаза»** включает тепловое зрение на [color=#73BFD3]**0,7 секунды**[/color], повторное применение — через [color=#73BFD3]**3 секунды**[/color].
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Reptilian.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Reptilian.xml -->
 # Унатх
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobReptilian"/></GuideEntityCards>
@@ -4735,7 +4735,7 @@ Viper Group — частная военная компания, работающ
 <GuideReagentEmbed Reagent="Meroxzine"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Contextual/Species/Resomi.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Contextual/Species/Resomi.xml -->
 # Резоми
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobResomiDummy"/></GuideEntityCards>
@@ -4757,7 +4757,7 @@ Viper Group — частная военная компания, работающ
 Благодаря размеру помещаются в вещмешки.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/SlimePerson.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/SlimePerson.xml -->
 # Слаймолюд
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobSlimePerson"/></GuideEntityCards>
@@ -4788,7 +4788,7 @@ Viper Group — частная военная компания, работающ
 Включайте расовое действие для изменения безоружной атаки; увеличение силы сопровождается снижением темпа ударов.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Tajaran.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Tajaran.xml -->
 # Таяран
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobTajaran"/></GuideEntityCards>
@@ -4819,7 +4819,7 @@ Viper Group — частная военная компания, работающ
 Клановое общество таяран пережило диктаторское правление и гражданскую войну. После раскола правительства власть вновь перешла к кланам.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Vox.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Vox.xml -->
 # Вокс
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobVox"/></GuideEntityCards>
@@ -4847,7 +4847,7 @@ Viper Group — частная военная компания, работающ
 Примерно [color=#73BFD3]30 секунд[/color] контакта с воздухом станции могут потребовать около двух минут восстановления. Это ориентир, а не гарантированное безопасное время: состояние зависит от уже полученного урона. *Если после возвращения к азоту за минуту нет улучшения,* нужна медицинская помощь.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Research/Anomalies.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Research/Anomalies.xml -->
 # Аномалии: очки и сдерживание
 
 <GuideEntityCards>
@@ -4890,7 +4890,7 @@ Viper Group — частная военная компания, работающ
 [Основы аномальных исследований](guide://AnomalousResearch) · [Артефакты](guide://ColossusArtifacts) · [РНД](guide://IndustryResearch)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Research/Artifacts.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Research/Artifacts.xml -->
 # Артефакты: раскрытие узлов
 
 <GuideEntityCards>
@@ -4938,7 +4938,7 @@ Viper Group — частная военная компания, работающ
 [РНД](guide://IndustryResearch) · [Аномалии](guide://ColossusAnomalies)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Research/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Research/Index.xml -->
 # РНД: ветки, цены и открытия
 
 ## Открыть проект
@@ -4967,7 +4967,7 @@ Viper Group — частная военная компания, работающ
 [Детали машин и УМЗД](guide://IndustryMachineParts) · [Сборка мехов](guide://ColossusMechsHub)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Rules/0.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Rules/0.xml -->
 # Правило 0
 
 ## Слушайтесь Администрацию
@@ -4975,7 +4975,7 @@ Viper Group — частная военная компания, работающ
 - Правила сервера не могут предусмотреть абсолютно все игровые ситуации. Администрация оставляет за собой право решать спорные моменты на свое усмотрение, руководствуясь логикой и здравым смыслом. Требования Администраторов обязательны к исполнению — если вас попросили прекратить что-либо, вы обязаны подчиниться. Вы можете получить наказание за деструктивные действия, даже если они прямо не описаны в правилах. Общение с модерацией строится на честности: вас не накажут за случайную ошибку или неточность в показаниях, но намеренный обман администрации гарантирует более серьёзное наказание. В случае несогласия с вердиктом вы можете подать апелляцию на нашем Discord-сервере после окончания раунда.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Rules/1.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Rules/1.xml -->
 # Правило 1
 
 ## Гриферство
@@ -5015,7 +5015,7 @@ Viper Group — частная военная компания, работающ
 - Если на шаттле присутствует владелец, мародёрство запрещено.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Rules/2.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Rules/2.xml -->
 # Правило 2
 
 ## Зелёные зоны
@@ -5068,7 +5068,7 @@ Viper Group — частная военная компания, работающ
 - Персонал Колосса (СБ КЦ): работа на процветание Колосса, поддержание безопасности в секторе, помощь в решении дипломатических вопросов между ТСФ и Авангардом Нордфолла.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Rules/3.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Rules/3.xml -->
 # Правило 3
 
 ## Нарушение игровой атмосферы
@@ -5125,7 +5125,7 @@ Viper Group — частная военная компания, работающ
 - Если вам нужно покинуть игру или уйти в АФК на лимитированной должности, вы обязаны предупредить активную администрацию.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Rules/4.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Rules/4.xml -->
 # Правило 4
 
 ## Токсичность
@@ -5134,7 +5134,7 @@ Viper Group — частная военная компания, работающ
 - Оскорбления в OOC-чатах, прямо направленные на игрока, также подпадают под это правило.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Rules/5.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Rules/5.xml -->
 # Правило 5
 
 ## Игра за агрессивную фауну
@@ -5169,7 +5169,7 @@ Viper Group — частная военная компания, работающ
 - Вам полностью запрещено подлетать ближе чем на 500 метров к Медицинскому центру и Колоссу Централл.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Rules/6.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Rules/6.xml -->
 # Правило 6
 
 ## Нечестная игра
@@ -5187,7 +5187,7 @@ Viper Group — частная военная компания, работающ
 - Использование читов карается перманентной блокировкой без возможности обжалования.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Rules/7.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Rules/7.xml -->
 # Правило 7
 
 ## Мультиаккаунт
@@ -5196,7 +5196,7 @@ Viper Group — частная военная компания, работающ
 - В целом владеть несколькими аккаунтами разрешено, однако вы обязаны сообщить об этом администрации.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Rules/8.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Rules/8.xml -->
 # Правило 8
 
 ## Эротическая ролевая игра
@@ -5212,7 +5212,7 @@ Viper Group — частная военная компания, работающ
 - IC- и OOC/LOOC-высказывания эротического и/или непристойного характера запрещены. Это правило не относится к оскорблениям, подшучиваниям и угрозам в рамках ролевого процесса.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Rules/9.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Rules/9.xml -->
 # Правило 9
 
 ## Злоупотребление А-хелпом/Спам
@@ -5222,7 +5222,7 @@ Viper Group — частная военная компания, работающ
 - Офтоп в АХ наказуем. Не пишите лишнюю или бесполезную информацию в F1, старайтесь поддерживать официально-деловой стиль речи при общении с модерацией. Не пытайтесь вывести на конфликт или оскорбить членов администрации. Если вы не согласны с вердиктом, вы всегда можете оставить обжалование или админ-жалобу на нашем Discord-сервере.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Rules/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Rules/Index.xml -->
 # Правила сервера
 
 ## Предисловие
@@ -5241,16 +5241,16 @@ Viper Group — частная военная компания, работающ
 [color=red]*Предполагается, что эти правила будут прочитаны полностью.*[/color]
 
 ## Основные правила
-- П0. [Слушайтесь администрацию](guide://LuaMRule0)
-- П1. [Гриферство и пиратство](guide://LuaMRule1)
-- П2. [Зелёные зоны, фракции и корпорации](guide://LuaMRule2)
-- П3. [Основные ролевые правила, игровая атмосфера](guide://LuaMRule3)
-- П4. [Токсичность](guide://LuaMRule4)
-- П5. [Игра за антагонистов и агрессивную фауну](guide://LuaMRule5)
-- П6. [Нечестная игра и стороннее ПО](guide://LuaMRule6)
-- П7. [Мультиаккаунт](guide://LuaMRule7)
-- П8. [Контент жанра NSFW](guide://LuaMRule8)
-- П9. [Злоупотребление А-хелпом](guide://LuaMRule9)
+- П0. [Слушайтесь администрацию](guide://SCMRule0)
+- П1. [Гриферство и пиратство](guide://SCMRule1)
+- П2. [Зелёные зоны, фракции и корпорации](guide://SCMRule2)
+- П3. [Основные ролевые правила, игровая атмосфера](guide://SCMRule3)
+- П4. [Токсичность](guide://SCMRule4)
+- П5. [Игра за антагонистов и агрессивную фауну](guide://SCMRule5)
+- П6. [Нечестная игра и стороннее ПО](guide://SCMRule6)
+- П7. [Мультиаккаунт](guide://SCMRule7)
+- П8. [Контент жанра NSFW](guide://SCMRule8)
+- П9. [Злоупотребление А-хелпом](guide://SCMRule9)
 
 ## Решения администрации
 - [color=yellow]**Решения администрации могут быть обжалованы на нашем Discord-сервере**[/color]
@@ -5262,7 +5262,7 @@ Viper Group — частная военная компания, работающ
 - Администрация имеет право, но не обязана компенсировать потери игроков, возникшие вследствие технических проблем.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Asteroids.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Asteroids.xml -->
 # Астероиды
 
 Астероиды — источник руды и материалов. Цвет IFF на **MAP** помогает распознать тип, а сканер минералов показывает залежи внутри. Для первого вылета нужны кирка или бур, мешок для руды и защита от вакуума.
@@ -5290,15 +5290,15 @@ Viper Group — частная военная компания, работающ
 
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Index.xml -->
 # Сектор
 
 Карта помогает найти путь между станциями, местами добычи и опасными объектами.
 
-<GuideHub Root="LuaMWorld"/>
+<GuideHub Root="SCMWorld"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/MonolithWreck.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/MonolithWreck.xml -->
 # Поглощённый аванпост ДСБФ
 Это поглощённый Монолитом аванпост. Он может появиться отдельным событием примерно с [color=#73BFD3]**1 часа 30 минут**[/color] после начала смены. В **«Стандарте»** возможен второй такой обломок примерно с шестого часа. Объявления сообщают о появлении и приближении исчезновения.
 
@@ -5313,37 +5313,37 @@ Viper Group — частная военная компания, работающ
 ## Ограничение времени
 **Обычное время существования — 40 минут.** Незакреплённый объект исчезает по окончании события даже с людьми на борту. Успешное закрепление удерживает объект; наличие экипажа не заменяет закрепление. Событие закрепляет обломок в пространстве и запрещает пилотирование; наличие консоли орудий не превращает его в управляемый корабль. Планируйте вывоз добычи в пределах таймера.
 
-[Объекты событий](guide://LuaMGameModes) · [Бой и защита](guide://ColossusCombat)
-<GuideMap Map="/Maps/_LuaM/Monolithic/monolithicnfsdoutpost.yml" Name="Обломок Монолита"/>
+[Объекты событий](guide://SCMGameModes) · [Бой и защита](guide://ColossusCombat)
+<GuideMap Map="/Maps/_SCM/Monolithic/monolithicnfsdoutpost.yml" Name="Обломок Монолита"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects.xml -->
 # Объекты
 
 Торговые, исследовательские и заброшенные объекты размещаются при начале смены. Некоторые выбираются случайно; их не нужно ждать как событие.
 
 ## Торговля и отдых
 
-<GuideHub Root="LuaMWorldObjects" Entries="LuaMTradeMall,ColossusSiteTradeDepots,ColossusSiteBlackMarket,ColossusSiteTinnia,ColossusSiteCaseysCasino,ColossusSiteThePit,ColossusSiteOmnichurch"/>
+<GuideHub Root="SCMWorldObjects" Entries="SCMTradeMall,ColossusSiteTradeDepots,ColossusSiteBlackMarket,ColossusSiteTinnia,ColossusSiteCaseysCasino,ColossusSiteThePit,ColossusSiteOmnichurch"/>
 
 ## Базы и технические объекты
 
-<GuideHub Root="LuaMWorldObjects" Entries="ColossusSiteEdison,ColossusSiteZetaNode,ColossusSiteZvezdaLuaM,ColossusSiteGrifty,ColossusSiteMcHobo"/>
+<GuideHub Root="SCMWorldObjects" Entries="ColossusSiteEdison,ColossusSiteZetaNode,ColossusSiteZvezdaSCM,ColossusSiteGrifty,ColossusSiteMcHobo"/>
 
 ## Исследования и добыча
 
-<GuideHub Root="LuaMWorldObjects" Entries="ColossusSiteSevastopol,ColossusSiteMining,ColossusSiteBeacons,ColossusSiteAnomalousLab"/>
+<GuideHub Root="SCMWorldObjects" Entries="ColossusSiteSevastopol,ColossusSiteMining,ColossusSiteBeacons,ColossusSiteAnomalousLab"/>
 
 ## Дальние объекты
 
-<GuideHub Root="LuaMWorldObjects" Entries="ColossusSiteLPBravo,ColossusSiteJupiter,ColossusSiteLancelot,ColossusSitePolaris,ColossusSiteAutomatedTanker,ColossusSiteZenith"/>
+<GuideHub Root="SCMWorldObjects" Entries="ColossusSiteLPBravo,ColossusSiteJupiter,ColossusSiteLancelot,ColossusSitePolaris,ColossusSiteAutomatedTanker,ColossusSiteZenith"/>
 
-[Основные станции](guide://LuaMStations) · [События](guide://LuaMGameModes)
+[Основные станции](guide://SCMStations) · [События](guide://SCMGameModes)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Stations/Arcturus.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Stations/Arcturus.xml -->
 # Крейсер «Арктурус»
-Дополнительный корабль ТСФ. Его штат отличается от [Халикона](guide://LuaMHalicon): капитан — 1, рядовые — 4, инженер — 1 и киборг — 1. Сержанты — до 3 и фельдшер — до 1 доступны для позднего присоединения; их стартовый штат равен нулю.
+Дополнительный корабль ТСФ. Его штат отличается от [Халикона](guide://SCMHalicon): капитан — 1, рядовые — 4, инженер — 1 и киборг — 1. Сержанты — до 3 и фельдшер — до 1 доступны для позднего присоединения; их стартовый штат равен нулю.
 
 <GuideEntityCards>
 <GuideTexture Entity="ComputerShuttle" Powered="true" Caption="auto"/>
@@ -5355,10 +5355,10 @@ Viper Group — частная военная компания, работающ
 Отдельной верфи на этой карте нет. За покупкой корабля отправляйтесь к подходящей верфи.
 
 [Должности ТСФ](guide://TSFMC_Entry) · [Пилотирование](guide://Piloting)
-<GuideMap Map="/Maps/_LuaM/POI/ArcturusPOI.yml" Name="Арктурус"/>
+<GuideMap Map="/Maps/_SCM/POI/ArcturusPOI.yml" Name="Арктурус"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Stations/Camelot.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Stations/Camelot.xml -->
 # Станция «Камелот»
 Камелот — место старта [СССП](guide://USSP_Entry) и [ЧВК «Вайпер»](guide://Viper_Group). В лобби доступны комиссар — 1, сержанты — 3, стрелки — 5; командир Viper Group — 1, лейтенанты — 2, пехотинцы — 5. Гражданские маркеры на карте не добавляют отдельные должности в лобби.
 
@@ -5376,10 +5376,10 @@ Viper Group — частная военная компания, работающ
 Автоматы продают топливо, БСС-приводы, инструменты и экспедиционные наборы. Набор доступного снабжения зависит от конкретного автомата и его запаса.
 
 [Пилотирование](guide://Piloting) · [Промышленное производство](guide://Economy)
-<GuideMap Map="/Maps/_LuaM/POI/camelotLuaM.yml" Name="Камелот"/>
+<GuideMap Map="/Maps/_SCM/POI/camelotSCM.yml" Name="Камелот"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Stations/ColossusCentral.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Stations/ColossusCentral.xml -->
 # «Колосс Централл»
 Главная гражданская станция. Из лобби здесь доступны наёмники и киборги без ограничения мест, комендант — 1, офицеры СБ — 6 и сервисные работники — 2.
 
@@ -5388,7 +5388,7 @@ Viper Group — частная военная компания, работающ
 <GuideTexture Entity="ComputerShipyard" Powered="true" Caption="auto"/>
 <GuideTexture Entity="ComputerShipyardExpedition" Powered="true" Caption="auto"/>
 <GuideTexture Entity="ComputerCargoBounty" Powered="true" Caption="auto"/>
-<GuideTexture Entity="LuaMComputerPalletConsoleStationMarket" Caption="auto"/>
+<GuideTexture Entity="SCMComputerPalletConsoleStationMarket" Caption="auto"/>
 </GuideEntityCards>
 На карте размещены обычная, экспедиционная, утилизационная верфи и верфь коменданта. Есть банкоматы, терминалы рынка, консоли грузовых заказов и товарных заданий. Для продажи груза используются торговые паллеты; для выполнения задания — соответствующая консоль заказов.
 
@@ -5398,10 +5398,10 @@ Viper Group — частная военная компания, работающ
 Консоли транзитного шаттла связывают гражданские объекты. Для собственного корабля доступны радары и консоль управления шаттлом.
 
 [Должности Колосс Централл](guide://Caelestinus) · [Промышленное производство](guide://Economy) · [Пилотирование](guide://Piloting)
-<GuideMap Map="/Maps/_LuaM/Outpost/colossus_central.yml" Name="Колосс Централл"/>
+<GuideMap Map="/Maps/_SCM/Outpost/colossus_central.yml" Name="Колосс Централл"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Stations/Halicon.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Stations/Halicon.xml -->
 # Флагман «Халикон»
 Основная база [морской пехоты ТСФ](guide://TSFMC_Entry). Штат: полковник — 1, капитан — 1, сержанты — 3, фельдшеры — 2, рядовые — без ограничения, инженеры — 2, киборги — 2. Подробные обязанности приведены на странице фракции.
 
@@ -5416,13 +5416,13 @@ Viper Group — частная военная компания, работающ
 ## Мастерские и снабжение
 Автолат, протолат, инженерный, медицинский, боеприпасный и военный техфабы позволяют ремонтировать и снабжать технику. Для лекарств установлены раздатчик химикатов и ХимМастер; есть хирургический набор. Военное снабжение дополняют автоматы ТСФ и оружейный аплинк.
 
-В грузовой зоне есть консоли заказов, торговые паллеты и консоль сдачи контрабанды. [Арктурус](guide://LuaMArcturus) — другой корабль ТСФ с собственным набором стартовых мест.
+В грузовой зоне есть консоли заказов, торговые паллеты и консоль сдачи контрабанды. [Арктурус](guide://SCMArcturus) — другой корабль ТСФ с собственным набором стартовых мест.
 
 [Пилотирование](guide://Piloting) · [Управление орудиями](guide://WeaponsSystems)
-<GuideMap Map="/Maps/_LuaM/POI/tsfmchalcyonLuaM.yml" Name="Халикон"/>
+<GuideMap Map="/Maps/_SCM/POI/tsfmchalcyonSCM.yml" Name="Халикон"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Stations/Helios.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Stations/Helios.xml -->
 # Крепость «Гелиос»
 
 Основная база [Авангарда Нордфолла](guide://PDV_Entry). Здесь появляются командор, полевой командир, преторианцы, медик, оперативники и киборги Авангарда. Штат и обязанности — на странице фракции.
@@ -5437,27 +5437,27 @@ Viper Group — частная военная компания, работающ
 </GuideEntityCards>
 
 ## Контрабанда и заказы
-Для контрабанды предусмотрены паллета и пиратская консоль: [как получить чипы за перевозку](guide://LuaMContraband). Отдельно работают консоли пиратских заказов и их сдачи; обычные грузы продаются через торговую паллету.
+Для контрабанды предусмотрены паллета и пиратская консоль: [как получить чипы за перевозку](guide://SCMContraband). Отдельно работают консоли пиратских заказов и их сдачи; обычные грузы продаются через торговую паллету.
 
 ## Производство и исследования
 На базе есть фракционный станок Авангарда, боеприпасный и медицинский техфабы. Исследовательские консоли подключены к серверу Авангарда; для переноса технологий установлен терминал дисков.
 
 [Верфи и предпросмотр кораблей](guide://ColossusCatalogueShipyards) · [Управление орудиями](guide://WeaponsSystems) · [Исследования](guide://IndustryResearch)
 
-<GuideMap Map="/Maps/_LuaM/POI/pdvheliosLuaM.yml" Name="Крепость Гелиос"/>
+<GuideMap Map="/Maps/_SCM/POI/pdvheliosSCM.yml" Name="Крепость Гелиос"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Stations/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Stations/Index.xml -->
 # Станции
 
 Основные станции сектора — места начала работы, снабжения и встречи экипажей.
 
-<GuideHub Root="LuaMStations"/>
+<GuideHub Root="SCMStations"/>
 
-[Другие постоянные объекты](guide://LuaMWorldObjects) · [Объекты событий](guide://LuaMGameModes)
+[Другие постоянные объекты](guide://SCMWorldObjects) · [Объекты событий](guide://SCMGameModes)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Stations/Medical.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Stations/Medical.xml -->
 # Медицинский Центр
 
 ## Должности
@@ -5478,10 +5478,10 @@ Viper Group — частная военная компания, работающ
 Центр оборудован медицинской и обычной верфями, консолью оперативного управления медиков, радарами и мониторингом экипажа. Здесь есть банкомат и консоль счёта медицинской станции. Центр включён в систему транзита.
 
 [Лечение](guide://Medical) · [Пилотирование](guide://Piloting)
-<GuideMap Map="/Maps/_LuaM/POI/MedicalLuaM.yml" Name="Медицинский Центр"/>
+<GuideMap Map="/Maps/_SCM/POI/MedicalSCM.yml" Name="Медицинский Центр"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Stations/TradeMall.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Stations/TradeMall.xml -->
 # Торговый Центр
 
 ## Торговля и корабли
@@ -5498,10 +5498,10 @@ Viper Group — частная военная компания, работающ
 Автоматы предлагают топливо, упакованные машины, инструменты, оборудование утилизатора, баллоны для выхода в космос и товары торговца. Здесь также есть еда и напитки. Отдельный штат должностей не задан: маркер охранника сам по себе не создаёт место в лобби.
 
 [Промышленное производство](guide://Economy) · [Пилотирование](guide://Piloting)
-<GuideMap Map="/Maps/_LuaM/POI/TradeMallLuaM.yml" Name="Торговый Центр"/>
+<GuideMap Map="/Maps/_SCM/POI/TradeMallSCM.yml" Name="Торговый Центр"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Topology.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Topology.xml -->
 # Карта сектора
 
 Сектор — общее космическое пространство со станциями, астероидами и отдельными кораблями. Экипажи перемещаются между ними, добывают ресурсы, торгуют и исследуют находки. Карта в консоли шаттла помогает выбрать цель и понять, что находится вокруг.
@@ -5516,30 +5516,30 @@ Viper Group — частная военная компания, работающ
 
 ## Что искать на карте
 
-- **Станции** — основные базы экипажей. Начните знакомство с [Колосса Централл и других основных станций](guide://LuaMStations).
-- **Прочие объекты** — торговые аванпосты, базы, исследовательские комплексы и руины, размещённые при начале смены. Часть выбирается случайно; доступные места смотрите на карте и в [разделе объектов](guide://LuaMWorldObjects).
-- **Объекты событий** появляются по объявлениям в течение смены. У них могут быть ограничения времени и опасные обитатели. [Что может появиться](guide://LuaMGameModes).
-- **Астероиды и скопления** служат источником руды. В поясе на расстоянии [color=#73BFD3]**8750–9000 м от центра**[/color] встречаются астероиды и обломки; отдельно отмечены INSO-357k и LINEAR-21. [Породы и состав](guide://LuaMAsteroids).
+- **Станции** — основные базы экипажей. Начните знакомство с [Колосса Централл и других основных станций](guide://SCMStations).
+- **Прочие объекты** — торговые аванпосты, базы, исследовательские комплексы и руины, размещённые при начале смены. Часть выбирается случайно; доступные места смотрите на карте и в [разделе объектов](guide://SCMWorldObjects).
+- **Объекты событий** появляются по объявлениям в течение смены. У них могут быть ограничения времени и опасные обитатели. [Что может появиться](guide://SCMGameModes).
+- **Астероиды и скопления** служат источником руды. В поясе на расстоянии [color=#73BFD3]**8750–9000 м от центра**[/color] встречаются астероиды и обломки; отдельно отмечены INSO-357k и LINEAR-21. [Породы и состав](guide://SCMAsteroids).
 - **Туманности** видны как цветные области. Значки погоды предупреждают об опасных эффектах; после объявления о смене погоды проверьте маршрут заново. [Как распознать туманность](guide://ColossusNebulae).
 
 ## Метка — ориентир, а не гарантия безопасности
 
-Название и цвет помогают распознать объект, но не сообщают обо всех угрозах внутри. У некоторых мест скрыты подпись или обычная отметка БСС. В дальних областях встречаются [ИИ-дроны](guide://LuaMDroneLoot): зоны T1 начинаются примерно с **18–22 км**, T2 — с **22–30 км**.
+Название и цвет помогают распознать объект, но не сообщают обо всех угрозах внутри. У некоторых мест скрыты подпись или обычная отметка БСС. В дальних областях встречаются [ИИ-дроны](guide://SCMDroneLoot): зоны T1 начинаются примерно с **18–22 км**, T2 — с **22–30 км**.
 
 Перед вылетом найдите цель, запомните место возвращения и оцените маршрут. При выборе БСС учитывайте привод, дальность и опасные зоны; подлетайте и стыкуйтесь обычным ходом.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Ships/ColossusShipWeaponAssembly.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Ships/ColossusShipWeaponAssembly.xml -->
 # Сборка орудий
 
 Корабельное орудие собирается на месте установки из деталей, напечатанных на сборщике. Что именно получится, решает **ствол**: каркас один на семейство орудий, а ствол у каждого орудия свой.
 
 <GuideEntityCards>
-<GuideTexture Entity="LuaMShipGunFrameHeavyArtillery" Caption="auto"/>
-<GuideTexture Entity="LuaMShipGunBarrelHydra" Caption="auto"/>
-<GuideTexture Entity="LuaMShipGunChargerMk4" Caption="auto"/>
-<GuideTexture Entity="LuaMShipGunFireControlModule" Caption="auto"/>
-<GuideTexture Entity="LuaMShipGunUnfinishedHydra" Caption="auto"/>
+<GuideTexture Entity="SCMShipGunFrameHeavyArtillery" Caption="auto"/>
+<GuideTexture Entity="SCMShipGunBarrelHydra" Caption="auto"/>
+<GuideTexture Entity="SCMShipGunChargerMk4" Caption="auto"/>
+<GuideTexture Entity="SCMShipGunFireControlModule" Caption="auto"/>
+<GuideTexture Entity="SCMShipGunUnfinishedHydra" Caption="auto"/>
 <GuideTexture Entity="WeaponTurretHydra" Caption="auto"/>
 </GuideEntityCards>
 
@@ -5653,7 +5653,7 @@ Viper Group — частная военная компания, работающ
 [Корабельное вооружение](guide://ColossusCatalogueShipWeapons) · [Управление огнём](guide://WeaponsSystems)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Ships/GridClaimer.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Ships/GridClaimer.xml -->
 # Закрепление обломков
 <GuideEntityCards>
 <GuideTexture Entity="BannerNanotrasen" Caption="auto"/>
@@ -5674,19 +5674,19 @@ Viper Group — частная военная компания, работающ
 На одном объекте могут действовать несколько знамён: снятие вашего не обязательно освобождает весь объект. После полного освобождения не рассчитывайте на его сохранность вдали от игроков. Перед уходом заберите ценности и запишите координаты; маршрут обратно планируйте по [карте сектора](guide://ColossusOrientation).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Ships/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Ships/Index.xml -->
 # Суда
 
 <GuideHub Root="NF14"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Ships/Orientation.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Ships/Orientation.xml -->
 # Ориентирование в секторе
 <GuideEntityCards><GuideTexture Entity="ComputerShuttle" Powered="true" Caption="auto"/></GuideEntityCards>
 На **MAP** консоли шаттла находятся карта сектора, поиск объектов, метка X/Y, автопилот и БСС. На **NAV** видны ближайшие корпуса и препятствия; для стыковочных портов есть **DOCK**.
 
 ## Найти нужное место
-Введите часть названия в поиск справа от карты. Объекты обновляются автоматически. Колесо меняет масштаб, перетаскивание сдвигает обзор. Описания станций в [справочнике](guide://LuaMStations) подскажут, где есть нужная верфь, химия или клонирование.
+Введите часть названия в поиск справа от карты. Объекты обновляются автоматически. Колесо меняет масштаб, перетаскивание сдвигает обзор. Описания станций в [справочнике](guide://SCMStations) подскажут, где есть нужная верфь, химия или клонирование.
 
 В блоке метки введите X и Y, затем нажмите кнопку установки. Эта цель общая для NAV и MAP. Её можно скрыть, очистить или отправить к ней автопилот. Метка полезна для возврата к найденному обломку, даже если его название отсутствует в списке.
 
@@ -5699,17 +5699,17 @@ Viper Group — частная военная компания, работающ
 ## Что может отсутствовать на карте
 Скрытая подпись IFF и скрытый объект — разные вещи. Вместо имени может отображаться неизвестная масса или сигнатура. [Прослушка «Браво»](guide://ColossusSiteLPBravo) скрыта полем маскировки на расстоянии свыше [color=#73BFD3]1 км[/color] и не предоставляет обычный маяк БСС.
 
-Обломки событий существуют ограниченное время. Незакреплённый [крупный обломок Монолита](guide://LuaMMonolithWreck) исчезает по таймеру даже с людьми на борту. Успешное [закрепление](guide://GridClaimer) сохраняет подходящий объект после окончания события.
+Обломки событий существуют ограниченное время. Незакреплённый [крупный обломок Монолита](guide://SCMMonolithWreck) исчезает по таймеру даже с людьми на борту. Успешное [закрепление](guide://GridClaimer) сохраняет подходящий объект после окончания события.
 
 Порядок выбора точки выхода БСС и стыковки разобран в [пилотировании](guide://Piloting).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Nebulae.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Nebulae.xml -->
 # Туманности
 
 Туманности — огромные облака газа и пыли, разбросанные по сектору. На радаре и карте они видны цветными пятнами с контуром. Ищите их вдали от станций; расположение облаков меняется от смены к смене.
 
-<GuideTexture Texture="/Textures/_LuaM/Interface/Guidebook/nebula.png" Fill="true"/>
+<GuideTexture Texture="/Textures/_SCM/Interface/Guidebook/nebula.png" Fill="true"/>
 
 Одна туманность может содержать несколько видов погоды: на радаре каждому соответствует свой значок.
 
@@ -5768,10 +5768,10 @@ Viper Group — частная военная компания, работающ
 3. Снаружи выберите безопасную точку на MAP и повторите БСС. *Если отказ остаётся,* прочитайте сообщение консоли: прыжку могут мешать привод, дальность или препятствия.
 4. **Проверьте** экипаж и корпус. [УРК](guide://ColossusShipRepair) восстанавливает утраченные конструкции по плану корабля; сохранившееся повреждённое оборудование ремонтируется отдельно.
 
-[Пилотирование](guide://Piloting) · [Карта сектора](guide://SectorTopology) · [Астероиды](guide://LuaMAsteroids)
+[Пилотирование](guide://Piloting) · [Карта сектора](guide://SectorTopology) · [Астероиды](guide://SCMAsteroids)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Ships/Piloting.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Ships/Piloting.xml -->
 # Пилотирование: NAV, MAP и DOCK
 <GuideEntityCards><GuideTexture Entity="ComputerShuttle" Powered="true" Caption="auto"/><GuideTexture Entity="AirlockGlassShuttle" Caption="auto"/></GuideEntityCards>
 Консоль шаттла объединяет три экрана. **NAV** — ближний радар и движение; **MAP** — карта сектора, БСС и автопилот; **DOCK** — стыковочные порты. *Если управление закрыто,* проверьте доступ корабельной ID-карты.
@@ -5791,7 +5791,7 @@ Viper Group — частная военная компания, работающ
 ## 2. Найти станцию на MAP
 В списке объектов справа введите часть названия. Карта обновляется сама. Колесо мыши меняет масштаб, перетаскивание — обзор. Кнопка **«Маяки»** меняет видимость маяков.
 
-Например, найдите [Медицинский Центр](guide://LuaMMedical), выберите свободное пространство рядом с ним и выполните БСС. Координаты X/Y в блоке метки позволяют поставить собственную цель. **«Автопилот»** у метки ведёт корабль к этой цели обычным ходом. По прибытии включается якорное торможение. Для ручного подлёта вернитесь на NAV и переключите режим инерционных компенсаторов.
+Например, найдите [Медицинский Центр](guide://SCMMedical), выберите свободное пространство рядом с ним и выполните БСС. Координаты X/Y в блоке метки позволяют поставить собственную цель. **«Автопилот»** у метки ведёт корабль к этой цели обычным ходом. По прибытии включается якорное торможение. Для ручного подлёта вернитесь на NAV и переключите режим инерционных компенсаторов.
 
 Автопилот обходит облака с погодными эффектами, включая завесу. *Если цель находится внутри,* он остановится у границы; дальше летите вручную. На NAV вход в плотную зону облака с погодой сопровождается красным предупреждением и сигналом. [Погода и безопасный выход](guide://ColossusNebulae).
 
@@ -5805,7 +5805,7 @@ Viper Group — частная военная компания, работающ
 ## 4. Пристыковаться
 На DOCK найдите порты своего корабля и станции. **Подведите** шлюзы друг к другу с малой скоростью, совместив направление. **Выберите** доступное соединение и нажмите **«Пристыковать»**. Успешное соединение появляется среди пристыкованных объектов.
 
-[Станции и их оборудование](guide://LuaMStations) · [Ориентирование и метки](guide://ColossusOrientation) · [Управление орудиями](guide://WeaponsSystems)
+[Станции и их оборудование](guide://SCMStations) · [Ориентирование и метки](guide://ColossusOrientation) · [Управление орудиями](guide://WeaponsSystems)
 
 ## Туманности и отказ БСС
 
@@ -5815,7 +5815,7 @@ Viper Group — частная военная компания, работающ
 *Если после обстрела или опасной погоды в корпусе появились пробоины,* уйдите из-под огня и подготовьте защиту от вакуума. **УРК** восстанавливает утраченный пол и конструкции по плану корабля; сохранившееся повреждённое оборудование требует обычного ремонта. [Как пользоваться УРК](guide://ColossusShipRepair).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Ships/Shipyard.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Ships/Shipyard.xml -->
 # Покупка и продажа корабля
 <GuideEntityCards>
 <GuideTexture Entity="ComputerShipyard" Powered="true" Caption="auto"/>
@@ -5845,7 +5845,7 @@ Viper Group — частная военная компания, работающ
 [Каталог верфей](guide://ColossusCatalogueShipyards).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Ships/WeaponsSystems.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Ships/WeaponsSystems.xml -->
 # Корабельные орудия и СУО
 
 Для подключения нужны **орудие, сервер СУО и консоль управления на одном гриде**. Все три устройства должны получать питание.
@@ -5878,15 +5878,15 @@ Viper Group — частная военная компания, работающ
 Генератор с биозащитой подавляет плоть на защищённом гриде **только при поднятом щите**. Стоящий, но выключенный или лишённый питания генератор защиты не даёт. **Проверьте** состояние щита и доступную мощность перед входом в опасную область. Название модели **«Nebula»** само по себе не означает иммунитет к туманностям.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Start/Activities.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Start/Activities.xml -->
 # Виды заработка
 
 - [Добыча руды](guide://ColossusMining) — астероиды, переработка и продажа материалов.
 - [Курьерская доставка](guide://ColossusCourier) — заказы ColossDelivery, посылки и оплата за доставку.
 - [Грузоперевозки](guide://CargoHauling) — торговые заказы и доставка ящиков.
 - [Экспедиции](guide://Expeditions) — задания на отдельных картах и вывоз трофеев.
-- [ИИ-дроны](guide://LuaMDroneLoot) — ядра, чёрные ящики и трофейные контейнеры.
-- [Контрабанда](guide://LuaMContraband) — сдача ТСФ и перевозка для Авангарда.
+- [ИИ-дроны](guide://SCMDroneLoot) — ядра, чёрные ящики и трофейные контейнеры.
+- [Контрабанда](guide://SCMContraband) — сдача ТСФ и перевозка для Авангарда.
 - [Атмос](guide://ColossusAtmos) — синтез газа; [цены газов и веществ](guide://ColossusCataloguePrices).
 - [РНД](guide://IndustryResearch) — очки с артефактов и аномалий, исследования для производства.
 - [Производство ММС](guide://MMC) — компоненты и промышленные заказы.
@@ -5894,7 +5894,7 @@ Viper Group — частная военная компания, работающ
 [Все полевые руководства](guide://ColossusActivities) · [Счета и сохранение денег](guide://Bank)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Start/Bank.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Start/Bank.xml -->
 # Деньги и банк
 <GuideEntityCards><GuideTexture Entity="ComputerBankATM" Powered="true" Caption="auto"/><GuideTexture Entity="SpaceCash1000" Caption="auto"/></GuideEntityCards>
 <GuideTable Columns="2">
@@ -5923,7 +5923,7 @@ Viper Group — частная военная компания, работающ
 Перевод требует доступного счёта и подходящего получателя; себе переводить нельзя. Персонажи в режиме **Ironman** не отправляют и не получают ЮПИ.
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Start/BeginnerGuide.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Start/BeginnerGuide.xml -->
 # Первый выход
 
 Наёмник начинает без назначенной работы: можно вступить в экипаж или купить собственный корабль. Для **киборга наймов** устройство модулей, зарядка и ремонт разобраны в [руководстве киборга](guide://Cyborgs); остальные разделы здесь описывают самостоятельный рейс.
@@ -5945,12 +5945,12 @@ Viper Group — частная военная компания, работающ
 - **Руда:** найти астероид, добыть и продать материал — [добыча и переработка](guide://ColossusMining).
 - **Доставка:** получить груз и довезти его до получателя — [грузоперевозки](guide://CargoHauling).
 - **Экспедиция:** выбрать задание на консоли и вернуть нужный груз — [экспедиции](guide://Expeditions).
-- **ИИ-дроны:** найти и обезвредить корабль, забрать ядро и регистратор — [поиск и добыча](guide://LuaMDroneLoot).
+- **ИИ-дроны:** найти и обезвредить корабль, забрать ядро и регистратор — [поиск и добыча](guide://SCMDroneLoot).
 
-[Станции сектора](guide://LuaMStations) — куда лететь за особым оборудованием. [Виды заработка](guide://Jobs) — остальные занятия. [Деньги и банковские операции](guide://Bank) · [Хранение вещей между сменами](guide://SafetyDepositBox).
+[Станции сектора](guide://SCMStations) — куда лететь за особым оборудованием. [Виды заработка](guide://Jobs) — остальные занятия. [Деньги и банковские операции](guide://Bank) · [Хранение вещей между сменами](guide://SafetyDepositBox).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Start/Crew.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Start/Crew.xml -->
 # Наём экипажа
 
 Экипаж набирают по договорённости с другими игроками, уже находящимися в секторе. Можно присоединиться к чужому кораблю и работать на нём без покупки собственного.
@@ -5976,7 +5976,7 @@ Viper Group — частная военная компания, работающ
 [Первый выход](guide://BeginnerGuide) · [Управление кораблём](guide://Piloting) · [Виды заработка](guide://Jobs)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Start/Equipment.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Start/Equipment.xml -->
 # Снаряжение перед вылетом
 
 Для выхода в вакуум нужны **скафандр, шлем, дыхательный баллон и подключённые внутренние источники воздуха**. Дыхательная смесь зависит от [расы персонажа](guide://Species). Баллон и защита тела решают разные задачи; одной маски для выхода из корабля недостаточно.
@@ -6004,13 +6004,13 @@ Viper Group — частная военная компания, работающ
 *Если скафандр оснащён силовым полем,* перед вылетом включите его и дождитесь развёртывания. Осмотр показывает состояние и остаток поля. Ёмкость батареи, расход энергии и самозаряд смотрите в каталоге модели; осмотр не показывает текущий заряд батареи. Плита подходит только модели с держателем. [Как работает щит скафандра](guide://ArmorExplanation) · [Характеристики конкретной модели](guide://ColossusCatalogueArmor).
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Start/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Start/Index.xml -->
 # Новичкам
 
 <GuideHub Root="NewPlayer"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Start/SafetyDepositBox.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Start/SafetyDepositBox.xml -->
 # Депозитные ящики
 <GuideEntityCards>
 <GuideTexture Entity="SafetyDepositConsole" Caption="auto"/>
@@ -6041,7 +6041,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/ReactorParts.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/ReactorParts.xml -->
 # Стержни и детали реактора
 
 Детали изготавливаются **ядерным фабрикатором** из загруженных материалов. Доступные после исследования варианты зависят от подключённой базы РНД. Сравнивайте готовую деталь, а не только название сырья.
@@ -6132,7 +6132,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/TSF/Code.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/TSF/Code.xml -->
 # Военный кодекс Транс-Солнечной Федерации
 
 **Военный кодекс Транс-Солнечной Федерации** — официальный документ, разработанный на основе Единого кодекса военной юстиции США. Он устанавливает единые стандарты поведения, цепочку командования, правила ведения боя и порядок привлечения к ответственности силами 113-го корпуса Морской Пехоты ТСФ в Секторе Колосс.
@@ -6147,7 +6147,7 @@ Viper Group — частная военная компания, работающ
 
 Нарушение Военного кодекса ТСФ не равносильно нарушению правил сервера, поскольку Военный кодекс ТСФ регулирует IC составляющую.
 
-При этом [Правила сервера «Колосс»](guide://LuaMRuleset) всегда имеют наивысший приоритет над любыми пунктами устава и кодекса.
+При этом [Правила сервера «Колосс»](guide://SCMRuleset) всегда имеют наивысший приоритет над любыми пунктами устава и кодекса.
 
 ## Раздел I. Основные обязанности и ценности
 
@@ -6244,7 +6244,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Factions/PDV/Charter.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Factions/PDV/Charter.xml -->
 # Священный Военный Устав Авангарда Нордфолла
 
 **Священный Военный Устав Авангарда Нордфолла** — доктринальный суверенный документ, определяющий кодекс чести, духовные и боевые обязанности слуг Империи Феникса в Секторе Колосс.
@@ -6259,7 +6259,7 @@ Viper Group — частная военная компания, работающ
 
 Нарушение Военного устава АНФ не равносильно нарушению правил сервера, поскольку устав регулирует IC составляющую.
 
-При этом [Правила сервера «Колосс»](guide://LuaMRuleset) всегда имеют наивысший приоритет над любыми пунктами устава и кодекса.
+При этом [Правила сервера «Колосс»](guide://SCMRuleset) всегда имеют наивысший приоритет над любыми пунктами устава и кодекса.
 
 ## Раздел I. Обязанности оперативников и Священный Долг
 
@@ -6357,7 +6357,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/Courier.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/Courier.xml -->
 # Курьерская доставка
 
 **Курьер ColossDelivery** принимает оплаченные заказы, забирает запечатанные посылки на телепаде **«Колосс Централл»** и доставляет их покупателям. Выплата приходит, когда заказчик открывает посылку своей ID-картой.
@@ -6365,7 +6365,7 @@ Viper Group — частная военная компания, работающ
 <GuideEntityCards>
 <GuideTexture Entity="DeliveryCourierPDA" Caption="auto"/>
 <GuideTexture Entity="DeliveryParcel" Caption="auto"/>
-<GuideTexture Entity="ClothingEyesHudLuaMCourier" Caption="auto"/>
+<GuideTexture Entity="ClothingEyesHudSCMCourier" Caption="auto"/>
 </GuideEntityCards>
 
 ## Подготовиться к работе
@@ -6438,7 +6438,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/ShipRepair.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/ShipRepair.xml -->
 # Ремонт корабля: УРК
 
 **УРК — устройство ремонта корабля.** Оно восстанавливает утраченные участки пола и конструкции по сохранённому плану корпуса. Для работы нужны само устройство и заряды ремонтной материи.
@@ -6501,7 +6501,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Goblin.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Goblin.xml -->
 # Гоблин
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobGoblin"/></GuideEntityCards>
@@ -6530,7 +6530,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Vulpkanin.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Vulpkanin.xml -->
 # Вульпканин
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobVulpkaninDummy"/></GuideEntityCards>
@@ -6559,7 +6559,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Harpy.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Harpy.xml -->
 # Гарпия
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobHarpyDummy"/></GuideEntityCards>
@@ -6591,7 +6591,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Felinid.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Felinid.xml -->
 # Фелинид
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobFelinidDummy"/></GuideEntityCards>
@@ -6620,7 +6620,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Oni.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Oni.xml -->
 # Они
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobOniDummy"/></GuideEntityCards>
@@ -6645,7 +6645,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Chitinid.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Chitinid.xml -->
 # Хитинид
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobChitinid"/></GuideEntityCards>
@@ -6674,7 +6674,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Rodentia.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Rodentia.xml -->
 # Раткин
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobRodentiaDummy"/></GuideEntityCards>
@@ -6703,7 +6703,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Demon.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Demon.xml -->
 # Аркана
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobDemon"/></GuideEntityCards>
@@ -6727,7 +6727,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Avali.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Avali.xml -->
 # Авали
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobAvaliDummy"/></GuideEntityCards>
@@ -6752,7 +6752,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Ariral.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Ariral.xml -->
 # Арирал
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobAriralDummy"/></GuideEntityCards>
@@ -6783,7 +6783,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Catalogue/Species/Shark.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Catalogue/Species/Shark.xml -->
 # Плафеим
 
 <GuideEntityCards><GuideEntityEmbed Entity="MobPlafDummy"/></GuideEntityCards>
@@ -6811,7 +6811,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Start/Flight.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Start/Flight.xml -->
 # Полёт
 
 <GuideEntityCards><GuideTexture Entity="CEActionZFlightToggle" Caption="auto"/></GuideEntityCards>
@@ -6822,7 +6822,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Medicine/Implants/Head.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Medicine/Implants/Head.xml -->
 # Голова: органы и импланты
 
 Мозг, глаза и нейростабилизатор занимают отдельные слоты. В каждом — один вариант.
@@ -6857,7 +6857,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Medicine/Implants/Service.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Medicine/Implants/Service.xml -->
 # Служебные импланты и инъекторы
 
 Не занимают органный слот подкожной брони. Активируются своими действиями; способ удаления зависит от конкретного импланта, а не от операции замены органа.
@@ -6901,21 +6901,21 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusMoney.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusMoney.xml -->
 # Деньги
 
 <GuideHub Root="ColossusMoney"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusExtraction.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusExtraction.xml -->
 # Добыча
 
 <GuideHub Root="ColossusExtraction"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Activities/ColossusLaserDrill.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Activities/ColossusLaserDrill.xml -->
 # Лазерный бур
 
 <GuideEntityCards><GuideTexture Entity="LaserDrill" Caption="auto"/><GuideTexture Entity="StationLaserDrill" Caption="auto"/></GuideEntityCards>
@@ -6929,49 +6929,49 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusExpeditionEnemies.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusExpeditionEnemies.xml -->
 # Противники
 
 <GuideHub Root="ColossusExpeditionEnemies"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusExpeditionsHub.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusExpeditionsHub.xml -->
 # Экспедиции
 
 <GuideHub Root="ColossusExpeditionsHub"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusRndHub.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusRndHub.xml -->
 # РНД
 
 <GuideHub Root="ColossusRndHub"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusMechsHub.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusMechsHub.xml -->
 # Мехи
 
 <GuideHub Root="ColossusMechsHub"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusProduction.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusProduction.xml -->
 # Производство
 
 <GuideHub Root="ColossusProduction"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusBuilding.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusBuilding.xml -->
 # Строительство
 
 <GuideHub Root="ColossusBuilding"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Power/ColossusTEG.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Power/ColossusTEG.xml -->
 # ТЭГ
 
 ## Собрать ТЭГ: два независимых газовых контура
@@ -6998,7 +6998,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Engineering/Power/ColossusEdison.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Engineering/Power/ColossusEdison.xml -->
 # Электростанция Эдисона
 
 На станции есть солнечный контур с консолью и трекером, ТЭГ, СМЭС, подстанция и оборудование для хранения газа. Солнечную генерацию подключают через HV; ТЭГ запускают [двумя независимыми контурами](guide://ColossusTEG). Положение терминалов, труб и циркуляторов смотрите на плане.
@@ -7009,7 +7009,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Ships/ColossusFireControlServers.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Ships/ColossusFireControlServers.xml -->
 # Серверы СУО
 
 <GuideCatalog Kind="server"/>
@@ -7018,49 +7018,49 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusElectricity.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusElectricity.xml -->
 # Электроснабжение
 
 <GuideHub Root="ColossusElectricity"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusAtmosEquipment.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusAtmosEquipment.xml -->
 # Оборудование
 
 <GuideHub Root="ColossusAtmosEquipment"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusGasSynthesis.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusGasSynthesis.xml -->
 # Синтез газов
 
 <GuideHub Root="ColossusGasSynthesis"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusAtmosMonitoring.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusAtmosMonitoring.xml -->
 # Мониторинг
 
 <GuideHub Root="ColossusAtmosMonitoring"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusAtmosHub.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusAtmosHub.xml -->
 # Атмосфера
 
 <GuideHub Root="ColossusAtmosHub"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusGuides.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusGuides.xml -->
 # Руководства
 
 <GuideHub Root="ColossusGuides"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusMMCRoles.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusMMCRoles.xml -->
 # ММС
 
 Компания работает с сырьём, промышленными компонентами и производственными заказами.
@@ -7071,28 +7071,28 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusTSFRoles.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusTSFRoles.xml -->
 # ТСФ
 
 <GuideHub Root="ColossusTSFRoles"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusNordfallRoles.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusNordfallRoles.xml -->
 # Авангард Нордфолла
 
 <GuideHub Root="ColossusNordfallRoles"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusUSSPRoles.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusUSSPRoles.xml -->
 # СССП
 
 <GuideHub Root="ColossusUSSPRoles"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusMercenaries.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusMercenaries.xml -->
 # Наёмники
 
 Самостоятельные экипажи выбирают работу и оснащение под свои задачи.
@@ -7101,44 +7101,44 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusSpecialRoles.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusSpecialRoles.xml -->
 # Особые роли
 
 <GuideHub Root="ColossusSpecialRoles"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusShipArmament.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusShipArmament.xml -->
 # Вооружение
 
 <GuideHub Root="ColossusShipArmament"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusReferenceEquipment.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusReferenceEquipment.xml -->
 # Снаряжение
 
 <GuideHub Root="ColossusReferenceEquipment"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusReferenceResources.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusReferenceResources.xml -->
 # Ресурсы
 
 <GuideHub Root="ColossusReferenceResources"/>
 
-Состав пород и распределение руды находятся в разделе [«Астероиды»](guide://LuaMAsteroids).
+Состав пород и распределение руды находятся в разделе [«Астероиды»](guide://SCMAsteroids).
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Navigation/ColossusRecipes.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Navigation/ColossusRecipes.xml -->
 # Рецепты
 
 <GuideHub Root="ColossusRecipes"/>
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Contextual/ColossusHome.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Contextual/ColossusHome.xml -->
 # Сектор Колосс
 
 **Выберите** тему.
@@ -7147,7 +7147,7 @@ Viper Group — частная военная компания, работающ
 <!-- /article -->
 
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/BlackMarket.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/BlackMarket.xml -->
 # Бар «Веселый Роджер»
 
 Бар и узел снабжения с чёрным рынком, торговым оборудованием и верфями. Здесь можно пополнить запасы и подготовить следующий вылет.
@@ -7160,12 +7160,12 @@ Viper Group — частная военная компания, работающ
 
 Объект размещается при начале смены. Ориентировочная область поиска — **6–8 км от центра сектора**.
 
-<GuideMap Map="/Maps/_LuaM/POI/BlackMarket.yml" Name="Бар «Веселый Роджер»"/>
+<GuideMap Map="/Maps/_SCM/POI/BlackMarket.yml" Name="Бар «Веселый Роджер»"/>
 
 [Экспедиции](guide://Expeditions) · [Торговля](guide://CargoHauling)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Sevastopol.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Sevastopol.xml -->
 # Хранилище технологий «Севастополь»
 
 Исследовательский объект с терминалом технологических дисков и охранными синтетиками.
@@ -7183,7 +7183,7 @@ Viper Group — частная военная компания, работающ
 [Исследования](guide://IndustryResearch) · [Бой](guide://ColossusCombat)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Mining.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Mining.xml -->
 # Древняя Буровая Станция
 
 Заброшенная станция с добывающим оборудованием. В её помещениях встречаются ксеносы.
@@ -7201,7 +7201,7 @@ Viper Group — частная военная компания, работающ
 [Добыча руды](guide://ColossusMining) · [Лазерный бур](guide://ColossusLaserDrill)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Hokkaido.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Hokkaido.xml -->
 # ММС «Хоккайдо»
 
 База ММС: производство компонентов, приём промышленных заказов и корпоративное снабжение.
@@ -7214,12 +7214,12 @@ Viper Group — частная военная компания, работающ
 
 Объект размещается при начале смены. Ориентировочная область поиска — **2–8 км от центра сектора**.
 
-<GuideMap Map="/Maps/_LuaM/POI/hokkaidoLuaM.yml" Name="ММС «Хоккайдо»"/>
+<GuideMap Map="/Maps/_SCM/POI/hokkaidoSCM.yml" Name="ММС «Хоккайдо»"/>
 
 [ММС: должности и работа](guide://ColossusMMCRoles) · [Заказы MIC](guide://MMC)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Edison.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Edison.xml -->
 # Электростанция Эдисона
 
 Энергетический объект с солнечными панелями, ТЭГ и газовыми контурами.
@@ -7237,7 +7237,7 @@ Viper Group — частная военная компания, работающ
 [План и запуск электростанции](guide://ColossusEdison) · [Электросети](guide://ColossusPower)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/ZvezdaLuaM.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/ZvezdaSCM.xml -->
 # Орбитальный Комплекс «Звезда»
 
 Комплекс с исследовательским и техническим оборудованием.
@@ -7250,12 +7250,12 @@ Viper Group — частная военная компания, работающ
 
 Объект размещается при начале смены. Ориентировочная область поиска — **4–10 км от центра сектора**.
 
-<GuideMap Map="/Maps/_LuaM/POI/Dungeons/ZvezdaLuaM.yml" Name="Орбитальный Комплекс «Звезда»"/>
+<GuideMap Map="/Maps/_SCM/POI/Dungeons/ZvezdaSCM.yml" Name="Орбитальный Комплекс «Звезда»"/>
 
 [Исследования](guide://IndustryResearch) · [Артефакты](guide://ColossusArtifacts)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/ZetaNode.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/ZetaNode.xml -->
 # Узел «Зета»
 
 Небольшой объект у центральной области сектора.
@@ -7273,7 +7273,7 @@ Viper Group — частная военная компания, работающ
 [Навигация](guide://ColossusOrientation)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/LPBravo.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/LPBravo.xml -->
 # Прослушка «Браво»
 
 Удалённая база с оборудованием Синдиката, средствами наблюдения и верфью.
@@ -7286,12 +7286,12 @@ Viper Group — частная военная компания, работающ
 
 Объект размещается при начале смены. Ориентировочная область поиска — **15–17 км от центра сектора**.
 
-<GuideMap Map="/Maps/_LuaM/POI/lpbravoLuaM.yml" Name="Прослушка «Браво»"/>
+<GuideMap Map="/Maps/_SCM/POI/lpbravoSCM.yml" Name="Прослушка «Браво»"/>
 
-[Координаты и метки](guide://ColossusOrientation) · [Контрабанда](guide://LuaMContraband)
+[Координаты и метки](guide://ColossusOrientation) · [Контрабанда](guide://SCMContraband)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/AnomalousLab.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/AnomalousLab.xml -->
 # Лаборатория Аномалий
 
 Исследовательский объект с оборудованием РНД.
@@ -7309,7 +7309,7 @@ Viper Group — частная военная компания, работающ
 [Артефакты](guide://ColossusArtifacts) · [Аномалии](guide://ColossusAnomalies)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Tinnia.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Tinnia.xml -->
 # Ресторан Тиннии
 
 Место отдыха и снабжения с кухонным, барным и сервисным оборудованием.
@@ -7322,12 +7322,12 @@ Viper Group — частная военная компания, работающ
 
 Объект размещается при начале смены. Ориентировочная область поиска — **3.4–5.8 км от центра сектора**.
 
-<GuideMap Map="/Maps/_LuaM/POI/TiniaLuaM.yml" Name="Ресторан Тиннии"/>
+<GuideMap Map="/Maps/_SCM/POI/TiniaSCM.yml" Name="Ресторан Тиннии"/>
 
 [Еда](guide://FoodRecipes) · [Напитки](guide://Drinks)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/CaseysCasino.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/CaseysCasino.xml -->
 # Безумное Казино Кэсси
 
 Развлекательный объект с игровым оборудованием и автоматами снабжения.
@@ -7343,7 +7343,7 @@ Viper Group — частная военная компания, работающ
 <GuideMap Map="/Maps/_NF/POI/caseyscasino.yml" Name="Безумное Казино Кэсси"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Omnichurch.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Omnichurch.xml -->
 # Церковь
 
 Объект с религиозным и сервисным оборудованием.
@@ -7359,7 +7359,7 @@ Viper Group — частная военная компания, работающ
 <GuideMap Map="/Maps/_NF/POI/beacon.yml" Name="Церковь"/>
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/ThePit.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/ThePit.xml -->
 # Бойцовская Яма
 
 Развлекательный объект с ареной и снабжением для посетителей.
@@ -7374,10 +7374,10 @@ Viper Group — частная военная компания, работающ
 
 <GuideMap Map="/Maps/_NF/POI/arena.yml" Name="Бойцовская Яма"/>
 
-[Правила сервера](guide://LuaMRuleset)
+[Правила сервера](guide://SCMRuleset)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Grifty.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Grifty.xml -->
 # Заправка Грифти
 
 Разборочный узел с топливным снабжением, утильной верфью и сервисными автоматами.
@@ -7395,7 +7395,7 @@ Viper Group — частная военная компания, работающ
 [Закрепление обломков](guide://GridClaimer)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/McHobo.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/McHobo.xml -->
 # Заброшенный МаКарго
 
 Разборочный объект с утильной верфью и запасами топлива.
@@ -7413,7 +7413,7 @@ Viper Group — частная военная компания, работающ
 [Закрепление обломков](guide://GridClaimer)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Jupiter.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Jupiter.xml -->
 # Разрушенный Крейсер Юпитер
 
 Крупный разрушенный корабль с оставшимся оборудованием и опасными обитателями.
@@ -7431,7 +7431,7 @@ Viper Group — частная военная компания, работающ
 [Бой](guide://ColossusCombat) · [Ремонт корабля](guide://ColossusShipRepair)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Lancelot.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Lancelot.xml -->
 # Шахтёрский Аванпост «Ланцелот»
 
 Дальний шахтёрский объект с исследовательским и торговым оборудованием.
@@ -7449,7 +7449,7 @@ Viper Group — частная военная компания, работающ
 [Добыча](guide://ColossusMining) · [Артефакты](guide://ColossusArtifacts)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Polaris.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Polaris.xml -->
 # Центр Биологического Исследования «Полярис»
 
 Дальний исследовательский комплекс с медицинским и научным оборудованием.
@@ -7467,7 +7467,7 @@ Viper Group — частная военная компания, работающ
 [Медицина](guide://Medical) · [Бой](guide://ColossusCombat)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/AutomatedTanker.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/AutomatedTanker.xml -->
 # Автоматический Секториальный Танкер
 
 Удалённое судно с газовыми и атмосферными системами.
@@ -7485,7 +7485,7 @@ Viper Group — частная военная компания, работающ
 [Атмосфера](guide://ColossusAtmosHub)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Zenith.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Zenith.xml -->
 # АСЗ СК-395 «Зенит»
 
 Корабль из группы стартовых объектов с вооружением и корабельными системами.
@@ -7503,7 +7503,7 @@ Viper Group — частная военная компания, работающ
 [Событийные корабли АСЗ](guide://ColossusEventADSFleet) · [Предтечи и АСЗ](guide://ColossusPrecursors)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/TradeDepots.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/TradeDepots.xml -->
 # Торговые аванпосты A–D
 
 Четыре торговых аванпоста принимают грузы с назначением **A, B, C или D**. Буква входит в название отметки на карте и определяет, куда доставлять конкретную партию.
@@ -7519,7 +7519,7 @@ Viper Group — частная военная компания, работающ
 [Покупка, доставка и продажа грузов](guide://CargoHauling)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Objects/Beacons.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Objects/Beacons.xml -->
 # Маяки астероидных скоплений
 
 **INSO-357k** и **LINEAR-21** — отдельные скопления с собственными маяками. Их подписи помогают найти район добычи на карте; сам маяк не показывает точные залежи внутри каждого астероида. **Используйте** сканер минералов.
@@ -7528,10 +7528,10 @@ Viper Group — частная военная компания, работающ
 
 <GuideMap Map="/Maps/_Mono/POI/beaconstation_wilds.yml" Name="Маяк LINEAR-21"/>
 
-[Астероиды и породы](guide://LuaMAsteroids) · [Добыча руды](guide://ColossusMining)
+[Астероиды и породы](guide://SCMAsteroids) · [Добыча руды](guide://ColossusMining)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Events/SyndicateCache.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Events/SyndicateCache.xml -->
 # Хранилище оружия Синдиката
 
 Вооружённый объект с запасами оружия и охраной.
@@ -7542,12 +7542,12 @@ Viper Group — частная военная компания, работающ
 
 **Время существования — 40 минут.** Перед исчезновением приходит предупреждение. Заранее вывозите людей и добычу: присутствие экипажа не удерживает объект. [Закрепление](guide://GridClaimer) сохраняет объект после окончания события.
 
-<GuideMap Map="/Maps/_LuaM/Bluespace/syndieasteroid.yml" Name="Хранилище оружия Синдиката"/>
+<GuideMap Map="/Maps/_SCM/Bluespace/syndieasteroid.yml" Name="Хранилище оружия Синдиката"/>
 
-[Другие события](guide://LuaMGameModes) · [Подготовка к бою](guide://ColossusCombat)
+[Другие события](guide://SCMGameModes) · [Подготовка к бою](guide://ColossusCombat)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Events/TSFVault.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Events/TSFVault.xml -->
 # Хранилище ТСФ
 
 Защищённое хранилище с оборудованием и ценностями ТСФ.
@@ -7560,10 +7560,10 @@ Viper Group — частная военная компания, работающ
 
 <GuideMap Map="/Maps/_NF/Bluespace/vault.yml" Name="Хранилище ТСФ"/>
 
-[Другие события](guide://LuaMGameModes) · [Подготовка к бою](guide://ColossusCombat)
+[Другие события](guide://SCMGameModes) · [Подготовка к бою](guide://ColossusCombat)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Events/SyndicateShuttle.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Events/SyndicateShuttle.xml -->
 # Шаттл Синдиката
 
 Неопознанное судно с вооружённым экипажем и турелями.
@@ -7576,10 +7576,10 @@ Viper Group — частная военная компания, работающ
 
 <GuideMap Map="/Maps/_NF/Bluespace/syndieftlintercept.yml" Name="Шаттл Синдиката"/>
 
-[Другие события](guide://LuaMGameModes) · [Подготовка к бою](guide://ColossusCombat)
+[Другие события](guide://SCMGameModes) · [Подготовка к бою](guide://ColossusCombat)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Events/PreFracture.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Events/PreFracture.xml -->
 # Судно до Раскола
 
 Неопознанное судно с боевыми синтетиками и турелями.
@@ -7592,10 +7592,10 @@ Viper Group — частная военная компания, работающ
 
 <GuideMap Map="/Maps/_Mono/Bluespace/prefracture.yml" Name="Судно до Раскола"/>
 
-[Другие события](guide://LuaMGameModes) · [Подготовка к бою](guide://ColossusCombat)
+[Другие события](guide://SCMGameModes) · [Подготовка к бою](guide://ColossusCombat)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Events/MonolithFragments.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Events/MonolithFragments.xml -->
 # Фрагменты Монолита
 
 Небольшие монолитные объекты нескольких форм.
@@ -7612,10 +7612,10 @@ Viper Group — частная военная компания, работающ
 
 <GuideMap Map="/Maps/_Mono/Monolithic/monolithicasteroidsmallship.yml" Name="Фрагменты Монолита: вариант 3"/>
 
-[Другие события](guide://LuaMGameModes) · [Подготовка к бою](guide://ColossusCombat)
+[Другие события](guide://SCMGameModes) · [Подготовка к бою](guide://ColossusCombat)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Events/Salvage.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Events/Salvage.xml -->
 # Обломки кораблей
 
 Блюспейс-шторм приносит сразу три повреждённых корабля.
@@ -7631,10 +7631,10 @@ Viper Group — частная военная компания, работающ
 
 [Закрепление](guide://GridClaimer) · [Ремонт корабля](guide://ColossusShipRepair)
 
-[Другие события](guide://LuaMGameModes)
+[Другие события](guide://SCMGameModes)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Events/ADSFleet.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Events/ADSFleet.xml -->
 # Корабли АСЗ
 
 Автоматизированные оборонительные суда Предтеч прибывают в режиме **«Наследие»**.
@@ -7645,12 +7645,12 @@ Viper Group — частная военная компания, работающ
 
 Это самостоятельные корабельные угрозы, а не обычный 40-минутный блюспейс-обломок. Не ждите их исчезновения по общему таймеру временных объектов.
 
-[Предтечи и АСЗ](guide://ColossusPrecursors) · [Охота на дронов](guide://LuaMDroneLoot)
+[Предтечи и АСЗ](guide://ColossusPrecursors) · [Охота на дронов](guide://SCMDroneLoot)
 
-[Другие события](guide://LuaMGameModes) · [Подготовка к бою](guide://ColossusCombat)
+[Другие события](guide://SCMGameModes) · [Подготовка к бою](guide://ColossusCombat)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Events/AsakimShips.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Events/AsakimShips.xml -->
 # Корабли Азакимов
 
 Малые и средние корабли воинов Азакимов в режиме **«Наследие»**.
@@ -7665,10 +7665,10 @@ Viper Group — частная военная компания, работающ
 
 <GuideMap Map="/Maps/_Mono/ShuttleEvent/asakim_medium.yml" Name="Корабли Азакимов: вариант 2"/>
 
-[Другие события](guide://LuaMGameModes) · [Подготовка к бою](guide://ColossusCombat)
+[Другие события](guide://SCMGameModes) · [Подготовка к бою](guide://ColossusCombat)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Events/Deliveries.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Events/Deliveries.xml -->
 # Блюспейс-посылки
 
 Блюспейс-посылки появляются внутри одной из станций сектора. Объявление сообщает о доставке; искать отдельный корабль на карте не требуется.
@@ -7684,13 +7684,13 @@ Viper Group — частная военная компания, работающ
 
 Место доставки выбирается случайно. Осмотрите помещения станции после объявления.
 
-[Другие события](guide://LuaMGameModes)
+[Другие события](guide://SCMGameModes)
 <!-- /article -->
 
-<!-- article: Resources/ServerInfo/_LuaM/Guidebook/Sector/Events/Index.xml -->
+<!-- article: Resources/ServerInfo/_SCM/Guidebook/Sector/Events/Index.xml -->
 # События
 
-В течение смены в сектор прибывают временные объекты и суда. Объявления помогают узнать о появлении и приближении окончания события. Стартовые станции и руины собраны отдельно в [объектах](guide://LuaMWorldObjects).
+В течение смены в сектор прибывают временные объекты и суда. Объявления помогают узнать о появлении и приближении окончания события. Стартовые станции и руины собраны отдельно в [объектах](guide://SCMWorldObjects).
 
 Погода туманностей также меняется в течение смены: примерно каждые [color=#73BFD3]**40–60 минут**[/color] опасные эффекты переходят в другие облака. [Как распознать опасную зону и выбраться](guide://ColossusNebulae).
 
@@ -7698,5 +7698,5 @@ Viper Group — частная военная компания, работающ
 
 Не переносите таймер одного события на другое. Для временных объектов **заранее готовьте эвакуацию** и сверяйтесь с предупреждением; [color=#E5AD68]наличие людей на борту не удерживает исчезающий объект.[/color]
 
-<GuideHub Root="LuaMGameModes"/>
+<GuideHub Root="SCMGameModes"/>
 <!-- /article -->

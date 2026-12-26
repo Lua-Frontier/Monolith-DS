@@ -13,9 +13,9 @@
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   enforcedPlayTime: true #Monolith
-  whitelisted: true # LuaM
+  whitelisted: true # SCM
   startingGear: PirateCaptainNFGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true
@@ -34,7 +34,7 @@
   accessGroups:
   - GeneralAccess
   guides:
-  - ColossusNordfallRoles # LuaM: complete organization help
+  - ColossusNordfallRoles # SCM: complete organization help
   special:
   - !type:AddComponentSpecial
     components:
@@ -48,7 +48,7 @@
       rank: pdv-vizier
   - !type:AddImplantSpecial
     implants: [ FreelanceTrackingImplant ]
-  - !type:AddImplantSpecial # LuaM add
+  - !type:AddImplantSpecial # SCM add
     implants: [ RadioImplantFreelance ]
   - !type:AddLanguageSpecial # Monolith - Languages
     languagesSpoken:
@@ -68,12 +68,12 @@
     pocket2: EnergySword
   storage:
     back:
-    - BookNordfallSOP # LuaM: faction service handbook
-    - CQCManual # LuaM
+    - BookNordfallSOP # SCM: faction service handbook
+    - CQCManual # SCM
     - RadioHandheldNF # mono
     - PDVHandheldOverwatchConsole
     - RubberStampPDVVizier # mono
     - PhoneInstrumentHigh
-#    - WarDeclaratorPdv # LuaM: war is declared from the communications console
-#    - ClothingBeltSheathVizierFilled # LuaM: the sheath with the saber and the revolver comes in the station uplink set
+#    - WarDeclaratorPdv # SCM: war is declared from the communications console
+#    - ClothingBeltSheathVizierFilled # SCM: the sheath with the saber and the revolver comes in the station uplink set
     - PDVHandheldOverwatchConsole

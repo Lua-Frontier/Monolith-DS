@@ -1,0 +1,11 @@
+﻿ent-SCMComputerKitchenBounty = консоль кухонных заказов
+    .desc = Показывает заказы кухни Колосса и печатает к ним бланки.
+ent-SCMComputerTabletopKitchenBounty = { ent-SCMComputerKitchenBounty }
+    .desc = { ent-SCMComputerKitchenBounty.desc }
+    .suffix = Настольный
+ent-SCMPaperKitchenOrderManifest = бланк кухонного заказа
+    .desc = Бланк заказа кухни Колосса. Наклейте его на ящик с блюдами и продайте ящик, чтобы выполнить заказ.
+ent-SCMComputerMMCBounty = консоль заданий ММС
+    .desc = Показывает производственные задания совета директоров ММС и печатает к ним накладные.
+ent-SCMPaperMMCBountyManifest = накладная задания ММС
+    .desc = Накладная производственного задания ММС. Наклейте её на ящик с товаром и продайте ящик, чтобы выполнить задание.

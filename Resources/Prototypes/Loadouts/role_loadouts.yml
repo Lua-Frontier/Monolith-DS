@@ -10,9 +10,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobHeadOfPersonnel
@@ -27,9 +27,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # Silicons
 - type: roleLoadout # Frontier: enabled JobBorg
@@ -58,9 +58,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobBartender
@@ -74,9 +74,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobServiceWorker
@@ -88,9 +88,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobChef
@@ -105,9 +105,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobLibrarian
@@ -119,9 +119,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobLawyer
@@ -134,9 +134,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobChaplain
@@ -152,9 +152,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobJanitor
@@ -170,9 +170,9 @@
   - Trinkets
   - JanitorPlunger
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobBotanist
@@ -186,9 +186,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobClown
@@ -202,9 +202,9 @@
   - Glasses
   - SurvivalClown
   - Trinkets
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobMime
@@ -219,9 +219,9 @@
   - Glasses
   - SurvivalMime
   - Trinkets
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobMusician
@@ -235,9 +235,9 @@
   - Trinkets
   - Instruments
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # Cargo
 - type: roleLoadout
@@ -254,9 +254,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobCargoTechnician
@@ -271,9 +271,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobSalvageSpecialist
@@ -286,9 +286,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # Engineering
 - type: roleLoadout
@@ -304,9 +304,9 @@
   - SurvivalExtended
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobTechnicalAssistant
@@ -317,9 +317,9 @@
   - SurvivalExtended
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobStationEngineer
@@ -334,9 +334,9 @@
   - SurvivalExtended
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobAtmosphericTechnician
@@ -349,9 +349,9 @@
   - SurvivalExtended
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # Science
 - type: roleLoadout
@@ -369,9 +369,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobScientist
@@ -389,9 +389,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobResearchAssistant
@@ -403,9 +403,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # Security
 - type: roleLoadout
@@ -422,9 +422,9 @@
   - Trinkets
   - SecurityStar
   - GroupSpeciesBreathToolSecurity
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobWarden
@@ -439,9 +439,9 @@
   - Trinkets
   - SecurityStar
   - GroupSpeciesBreathToolSecurity
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobSecurityOfficer
@@ -457,9 +457,9 @@
   - Trinkets
   - SecurityStar
   - GroupSpeciesBreathToolSecurity
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobDetective
@@ -474,9 +474,9 @@
   - Trinkets
   - SecurityStar
   - GroupSpeciesBreathToolSecurity
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobSecurityCadet
@@ -486,9 +486,9 @@
   - SurvivalSecurity
   - Trinkets
   - GroupSpeciesBreathToolSecurity
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # Medical
 - type: roleLoadout
@@ -507,9 +507,9 @@
   - SurvivalMedical
   - Trinkets
   - GroupSpeciesBreathToolMedical
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobMedicalDoctor
@@ -527,9 +527,9 @@
   - SurvivalMedical
   - Trinkets
   - GroupSpeciesBreathToolMedical
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobMedicalIntern
@@ -541,9 +541,9 @@
   - SurvivalMedical
   - Trinkets
   - GroupSpeciesBreathToolMedical
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobChemist
@@ -558,9 +558,9 @@
   - SurvivalMedical
   - Trinkets
   - GroupSpeciesBreathToolMedical
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobParamedic
@@ -577,9 +577,9 @@
   - SurvivalMedical
   - Trinkets
   - GroupSpeciesBreathToolMedical
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # Wildcards
 - type: roleLoadout
@@ -591,9 +591,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobReporter
@@ -605,9 +605,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobPsychologist
@@ -619,9 +619,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 - type: roleLoadout
   id: JobBoxer
@@ -634,9 +634,9 @@
   - Survival
   - Trinkets
   - GroupSpeciesBreathTool
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
 
 # These loadouts are used for non-crew spawns, like off-station antags and event mobs
 # They will be used without player configuration, thus they will only ever apply what is forced by MinLimit

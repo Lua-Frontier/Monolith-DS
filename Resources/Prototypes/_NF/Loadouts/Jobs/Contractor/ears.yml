@@ -6,84 +6,84 @@
 
 - type: loadout
   id: ContractorClothingHeadsetCargoCommon
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   equipment:
     ears: ClothingHeadsetCargoCommon
 
 - type: loadout
   id: ContractorClothingHeadsetMiningCommon
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   equipment:
     ears: ClothingHeadsetMiningCommon
 
 - type: loadout
   id: ContractorClothingHeadsetCommandCommon
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   equipment:
     ears: ClothingHeadsetCommandCommon
 
 - type: loadout
   id: ContractorClothingHeadsetEngineeringCommon
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   equipment:
     ears: ClothingHeadsetEngineeringCommon
 
 - type: loadout
   id: ContractorClothingHeadsetMedicalCommon
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   equipment:
     ears: ClothingHeadsetMedicalCommon
 
 - type: loadout
   id: ContractorClothingHeadsetScienceCommon
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   equipment:
     ears: ClothingHeadsetScienceCommon
 
 - type: loadout
   id: ContractorClothingHeadsetMedicalScienceCommon
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   equipment:
     ears: ClothingHeadsetMedicalScienceCommon
 
 - type: loadout
   id: ContractorClothingHeadsetRoboticsCommon
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   equipment:
     ears: ClothingHeadsetRoboticsCommon
 
 - type: loadout
   id: ContractorClothingHeadsetServiceCommon
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   equipment:
     ears: ClothingHeadsetServiceCommon
 
 - type: loadout
   id: ContractorClothingHeadsetAltCargoCommon
-  price: 250 # Mono # LuaM: 0 > 250
+  price: 250 # Mono # SCM: 0 > 250
   equipment:
     ears: ClothingHeadsetAltCargoCommon
 
 - type: loadout
   id: ContractorClothingHeadsetAltCommandCommon
-  price: 250 # Mono # LuaM: 0 > 250
+  price: 250 # Mono # SCM: 0 > 250
   equipment:
     ears: ClothingHeadsetAltCommandCommon
 
 - type: loadout
   id: ContractorClothingHeadsetAltEngineeringCommon
-  price: 250 # Mono # LuaM: 0 > 250
+  price: 250 # Mono # SCM: 0 > 250
   equipment:
     ears: ClothingHeadsetAltEngineeringCommon
 
 - type: loadout
   id: ContractorClothingHeadsetAltMedicalCommon
-  price: 250 # Mono # LuaM: 0 > 250
+  price: 250 # Mono # SCM: 0 > 250
   equipment:
     ears: ClothingHeadsetAltMedicalCommon
 
 - type: loadout
   id: ContractorClothingHeadsetAltScienceCommon
-  price: 250 # Mono # LuaM: 0 > 250
+  price: 250 # Mono # SCM: 0 > 250
   equipment:
     ears: ClothingHeadsetAltScienceCommon

@@ -191,18 +191,18 @@
   - type: ThermalVision
     isEquipment: true
     color: "#FFFFFFFF"
-    lightRadius: 0 # LuaM: 45 > 0
-    drawOverlay: false # LuaM
+    lightRadius: 0 # SCM: 45 > 0
+    drawOverlay: false # SCM
   - type: NightVision # Gen 4 wide-quadtube
     relayOverlay: true
     goggleEffect: true
-    viewCircleRadius: 1000 # LuaM: 450 > 1000
-    viewCircleCount: 3 # LuaM: 4 > 3
+    viewCircleRadius: 1000 # SCM: 450 > 1000
+    viewCircleCount: 3 # SCM: 4 > 3
     viewCircleSpacing: 280
     action: ActionToggleNightVision
-    phosphorColor: "#337a98" # LuaM: "#41D7D9" > "#337a98"
-    lightingColor: "#0EFFFFFF" # LuaM: "#FFFFFF32" > "#0EFFFFFF"
-    amplification: 1.0 # LuaM
+    phosphorColor: "#337a98" # SCM: "#41D7D9" > "#337a98"
+    lightingColor: "#0EFFFFFF" # SCM: "#FFFFFF32" > "#0EFFFFFF"
+    amplification: 1.0 # SCM
   - type: Tag
     tags:
     - PetWearable

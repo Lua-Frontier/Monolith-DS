@@ -107,7 +107,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
             || !_proto.TryIndex(humanoid.Initial, out HumanoidProfilePrototype? startingSet))
         {
             var defaultProfile = HumanoidCharacterProfile.DefaultWithSpecies(humanoid.Species);
-            if (TryComp<TTSComponent>(uid, out var tts) && tts.VoicePrototypeId is { } voice) // LuaM
+            if (TryComp<TTSComponent>(uid, out var tts) && tts.VoicePrototypeId is { } voice) // SCM
                 defaultProfile = defaultProfile.WithVoice(voice);
 
             LoadProfile(uid, defaultProfile, humanoid);

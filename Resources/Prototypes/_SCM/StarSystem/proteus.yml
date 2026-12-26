@@ -1,0 +1,26 @@
+# SCM - This file is licensed under AGPLv3
+# Copyright (c) 2026 SCM Contributors
+# See AGPLv3.txt for details.
+
+- type: starType
+  id: StarProteus
+  name: Протеус
+  shader: ProteusStar
+  solarMass: 0.26
+  color: '#FF7A0A'
+  asteroidBelt:
+    type: ProteusAsteroidBelt
+    radiusInner: 11
+    radiusOuter: 100
+
+- type: asteroidBeltType
+  id: ProteusAsteroidBelt
+  shader: ProteusAsteroidBelt
+  palette: ProteusDust
+
+- type: planetPalette
+  id: ProteusDust
+  color1: '#5D382C'
+  color2: '#FA9E48'
+  color3: '#2D1A12'
+  color4: '#815039'

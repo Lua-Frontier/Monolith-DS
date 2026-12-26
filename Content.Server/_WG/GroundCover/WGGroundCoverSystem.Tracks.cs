@@ -8,7 +8,7 @@ public sealed partial class WGGroundCoverSystem
     /// <summary>Snow depth units a vehicle's tread presses out of the tile it rolls over.</summary>
     public const int TrackCompression = WGSnowCover.UnitsPerLevel;
 
-    // -- LuaM: колеи от техники Wolfgate (WGVehicleTreadsEvent); наша техника их пока не шлёт
+    // -- SCM: колеи от техники Wolfgate (WGVehicleTreadsEvent); наша техника их пока не шлёт
     private void InitializeTracks()
     {
     }

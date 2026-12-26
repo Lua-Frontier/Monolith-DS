@@ -80,7 +80,7 @@
   - type: SpeedModifiedOnWield
     walkModifier: 0.6
     sprintModifier: 0.5 # lower firerate than grizzly but more accurate and bit more damage
-  #- type: WieldDelay # Commented by LuaM
+  #- type: WieldDelay # Commented by SCM
   #  baseDelay: 0.8
   #  modifiedDelay: 0.8
   #  preventFiring: true
@@ -118,4 +118,4 @@
         whitelist:
           tags:
           - MonoOptic8x
-  - type: HoloCigarBlacklist # LuaM
+  - type: HoloCigarBlacklist # SCM

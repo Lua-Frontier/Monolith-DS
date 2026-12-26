@@ -1,4 +1,4 @@
-<!-- LuaM: palette colors -->
+<!-- SCM: palette colors -->
 <controls:FancyWindow
     xmlns="https://spacestation14.io"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
@@ -6,7 +6,7 @@
     SetHeight="650"
     SetWidth="620"
     MinSize="620 500"
-    Resizable="True"> <!-- Shitmed Change --> <!-- LuaM: Resizable False > True, MinSize -->
+    Resizable="True"> <!-- Shitmed Change --> <!-- SCM: Resizable False > True, MinSize -->
     <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
         <PanelContainer.PanelOverride>
             <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#3D484D" BackgroundColor="#1F2629"/>
@@ -15,7 +15,7 @@
             <PanelContainer.PanelOverride>
                 <graphics:StyleBoxFlat BorderThickness="2" BorderColor="#3D484D" BackgroundColor="#07090A"/>
             </PanelContainer.PanelOverride>
-        <!-- LuaM: two columns, the scan on the left and damaged body parts on the right -->
+        <!-- SCM: two columns, the scan on the left and damaged body parts on the right -->
         <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalExpand="True">
         <BoxContainer
             Name="RootContainer"
@@ -27,7 +27,7 @@
                 Name="NoPatientDataText"
                 Text="{Loc health-analyzer-window-no-patient-data-text}"/>
             <!-- Shitmed Change Start -->
-                <PanelContainer Name="ReturnPanel" VerticalExpand="False" HorizontalExpand="True" Margin="2 2 2 2" MinHeight="40"> <!-- LuaM: Name, hidden while no part is open -->
+                <PanelContainer Name="ReturnPanel" VerticalExpand="False" HorizontalExpand="True" Margin="2 2 2 2" MinHeight="40"> <!-- SCM: Name, hidden while no part is open -->
                     <PanelContainer.PanelOverride>
                         <graphics:StyleBoxFlat BorderThickness="4" BorderColor="#3D484D" BackgroundColor="#07090A"/>
                     </PanelContainer.PanelOverride>
@@ -256,14 +256,14 @@
                     <Label Text="{Loc 'health-analyzer-window-entity-damage-total-text'}"/>
                     <Label Name="DamageLabel"
                            FontColorOverride="#ff9100"/>
-                    <!-- LuaM: humanity, only shown when scanning yourself -->
+                    <!-- SCM: humanity, only shown when scanning yourself -->
                     <Label Name="HumanityTextLabel"
                            Text="{Loc 'health-analyzer-window-entity-humanity-text'}"
                            Visible="False"/>
                     <Label Name="HumanityLabel"
                            FontColorOverride="#ff9100"
                            Visible="False"/>
-                    <!-- LuaM: the chemical the scanned person depends on -->
+                    <!-- SCM: the chemical the scanned person depends on -->
                     <Label Name="DependencyTextLabel"
                            Text="{Loc 'health-analyzer-window-entity-dependency-text'}"
                            Visible="False"/>
@@ -279,7 +279,7 @@
                             Visible="False"
                             StyleClasses="LowDivider"/>
 
-            <PanelContainer Name="AlertsPanel" Visible="False" VerticalExpand="False" HorizontalExpand="True" Margin="4 4 4 4" SetHeight="62"> <!-- LuaM: Name and Visible, hidden without alerts -->
+            <PanelContainer Name="AlertsPanel" Visible="False" VerticalExpand="False" HorizontalExpand="True" Margin="4 4 4 4" SetHeight="62"> <!-- SCM: Name and Visible, hidden without alerts -->
                 <PanelContainer.PanelOverride>
                     <graphics:StyleBoxFlat BorderThickness="4" BorderColor="#3D484D" BackgroundColor="#07090A"/>
                 </PanelContainer.PanelOverride>
@@ -302,7 +302,7 @@
                 </PanelContainer>
             </PanelContainer>
 
-            <!-- LuaM-start: reagents in the bloodstream -->
+            <!-- SCM-start: reagents in the bloodstream -->
             <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="4 4 4 4">
                 <PanelContainer.PanelOverride>
                     <graphics:StyleBoxFlat BorderThickness="4" BorderColor="#3D484D" BackgroundColor="#07090A"/>
@@ -325,7 +325,7 @@
                     </BoxContainer>
                 </PanelContainer>
             </PanelContainer>
-            <!-- LuaM-end -->
+            <!-- SCM-end -->
 
             <PanelContainer StyleClasses="LowDivider"/>
             <!-- Shitmed Change End -->
@@ -351,7 +351,7 @@
             </PanelContainer>
 
         </BoxContainer>
-        <!-- LuaM-start: damaged body parts, no need to click each limb -->
+        <!-- SCM-start: damaged body parts, no need to click each limb -->
         <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="2 4 4 4">
             <PanelContainer.PanelOverride>
                 <graphics:StyleBoxFlat BorderThickness="4" BorderColor="#3D484D" BackgroundColor="#07090A"/>
@@ -375,7 +375,7 @@
             </PanelContainer>
         </PanelContainer>
         </BoxContainer>
-        <!-- LuaM-end -->
+        <!-- SCM-end -->
         </PanelContainer>
     </PanelContainer>
 </controls:FancyWindow>

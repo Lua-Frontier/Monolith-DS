@@ -3,7 +3,7 @@
         <OutputType>Exe</OutputType>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
       <Nullable>disable</Nullable>
-      <NoWarn>$(NoWarn);NETSDK1206</NoWarn> <!-- LuaM -->
+      <NoWarn>$(NoWarn);NETSDK1206</NoWarn> <!-- SCM -->
     </PropertyGroup>
 
     <ItemGroup>

@@ -100,7 +100,7 @@ public sealed partial class BiomePrototype : IPrototype, IInheritingPrototype
     public int? MaxY;
     // Mono / EE end
 
-    // LuaM-start:
+    // SCM-start:
     /// <summary>
     ///     Drone target condition.
     /// </summary>
@@ -112,7 +112,7 @@ public sealed partial class BiomePrototype : IPrototype, IInheritingPrototype
     /// </summary>
     [DataField("droneTargetRange")]
     public float DroneTargetRange = 1400f;
-    // LuaM-end
+    // SCM-end
 
     //TODO: Get someone to make this a method on componentregistry that does it Correctly.
     /// <summary>

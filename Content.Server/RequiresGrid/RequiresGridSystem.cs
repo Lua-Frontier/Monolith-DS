@@ -6,7 +6,7 @@ public sealed partial class RequiresGridSystem : EntitySystem
 {
     [Dependency] private DestructibleSystem _destructible = default!;
 
-    private readonly HashSet<EntityUid> _pendingDestroy = new(); // LuaM
+    private readonly HashSet<EntityUid> _pendingDestroy = new(); // SCM
 
     public override void Initialize()
     {
@@ -26,7 +26,7 @@ public sealed partial class RequiresGridSystem : EntitySystem
         if (TerminatingOrDeleted(owner))
             return;
 
-        // LuaM-start
+        // SCM-start
         _pendingDestroy.Add(owner);
     }
 
@@ -48,5 +48,5 @@ public sealed partial class RequiresGridSystem : EntitySystem
             _destructible.DestroyEntity(owner);
         }
     }
-    // LuaM-end
+    // SCM-end
 }

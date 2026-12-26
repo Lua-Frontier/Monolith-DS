@@ -357,7 +357,7 @@
         fractalType: Ridged
         octaves: 1
       entities:
-      - FloorLiquidPlasmaEntityExpedition # LuaM FloorLiquidPlasmaEntity > FloorLiquidPlasmaEntityExpedition
+      - FloorLiquidPlasmaEntityExpedition # SCM FloorLiquidPlasmaEntity > FloorLiquidPlasmaEntityExpedition
     - !type:BiomeDummyLayer
       id: Loot
     - !type:BiomeTileLayer

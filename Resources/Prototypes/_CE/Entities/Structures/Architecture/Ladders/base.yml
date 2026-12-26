@@ -12,7 +12,7 @@
   - type: PlacementReplacement
     key: walls
   - type: Sprite
-    drawdepth: BelowMobs # LuaM: keep adjacent standing characters in front of the steps.
+    drawdepth: BelowMobs # SCM: keep adjacent standing characters in front of the steps.
     state: straight
   - type: Transform
     anchored: True

@@ -20,11 +20,11 @@
     - bubbling
     - bubbled
     # End Frontier: emote consistency
-    # LuaM start
+    # SCM start
     - булькает
     - булькать
     - бульк
-    # LuaM end
+    # SCM end
 
 - type: emote
   id: Pop
@@ -47,11 +47,11 @@
     - popping
     - popped
     # End Frontier: emote consistency
-    # LuaM start
+    # SCM start
     - чпокает
     - чпокнуть
     - чпок
-    # LuaM end
+    # SCM end
 
 - type: emote
   id: ReptilianHiss

@@ -35,7 +35,7 @@
   - Mercenary # Frontier
   # - Pilot # Frontier
   - Borg # Frontier
-  # - TsfCivilian # Commented by LuaM
+  # - TsfCivilian # Commented by SCM
   - PdvCivilian
 
 - type: department
@@ -128,10 +128,10 @@
   - SeniorOfficer # Frontier
   - PublicAffairsLiaison # Frontier
   - TsfEngineer # Mono
-  # - TsfMarsoc # Mono # Commented by LuaM: the MARSOC role is disabled
-  # - TsfInfantry # Mono # Commented by LuaM
+  # - TsfMarsoc # Mono # Commented by SCM: the MARSOC role is disabled
+  # - TsfInfantry # Mono # Commented by SCM
   - TsfBorg # Mono
-  # - TsfCivilian # Commented by LuaM
+  # - TsfCivilian # Commented by SCM
 
 - type: department
   id: Science

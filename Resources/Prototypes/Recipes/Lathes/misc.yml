@@ -85,8 +85,8 @@
 - type: latheRecipe
   parent: BaseToolRecipe
   id: FireExtinguisher
-  result: FireExtinguisherEmpty # LuaM: FireExtinguisher > FireExtinguisherEmpty
-  name: lathe-recipe-FireExtinguisher-name # LuaM
+  result: FireExtinguisherEmpty # SCM: FireExtinguisher > FireExtinguisherEmpty
+  name: lathe-recipe-FireExtinguisher-name # SCM
   materials:
     Steel: 200
 

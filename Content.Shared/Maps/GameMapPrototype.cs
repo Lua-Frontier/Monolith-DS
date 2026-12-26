@@ -57,9 +57,9 @@ public sealed partial class GameMapPrototype : IPrototype
     /// </summary>
     public GameMapPrototype Persistence(ResPath mapPath)
     {
-        #pragma warning disable RA0039 // LuaM
+        #pragma warning disable RA0039 // SCM
         return new()
-        #pragma warning restore RA0039 // LuaM
+        #pragma warning restore RA0039 // SCM
         {
             ID = ID,
             MapName = MapName,

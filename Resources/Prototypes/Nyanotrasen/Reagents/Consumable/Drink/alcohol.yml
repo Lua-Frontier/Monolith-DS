@@ -20,7 +20,7 @@
 
 - type: reagent
   id: OrangeCreamice
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-orange-creamcicle
   parent: BaseAlcohol
   desc: reagent-desc-orange-creamcicle
@@ -94,7 +94,7 @@
 
 - type: reagent
   id: ClownBlood
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-clownblood
   parent: BaseAlcohol
   desc: reagent-desc-clownblood

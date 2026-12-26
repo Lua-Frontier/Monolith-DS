@@ -366,7 +366,7 @@
     tags:
     - Raw
     - Meat
-    - FoodMeatDragon # LuaM: ingredient of the dragon hardsuit
+    - FoodMeatDragon # SCM: ingredient of the dragon hardsuit
   - type: Sprite
     layers:
     - state: dragon
@@ -1830,7 +1830,7 @@
     - Cooked
     - Meat
     - Steak
-    - BountyDragonSteak # LuaM
+    - BountyDragonSteak # SCM
   - type: Sprite
     layers:
     - state: dragon-cooked
@@ -1890,9 +1890,9 @@
   - type: Item
     inhandVisuals:
       left:
-      - state: dragon-cooked-inhand-left # LuaM
+      - state: dragon-cooked-inhand-left # SCM
       right:
-      - state: dragon-cooked-inhand-right # LuaM
+      - state: dragon-cooked-inhand-right # SCM
 
 - type: entity
   name: dragon cutlet
@@ -1927,8 +1927,8 @@
   - type: Item
     inhandVisuals:
       left:
-      - state: dragon-cooked-inhand-left # LuaM
+      - state: dragon-cooked-inhand-left # SCM
       right:
-      - state: dragon-cooked-inhand-right # LuaM
+      - state: dragon-cooked-inhand-right # SCM
 
 # Lua end

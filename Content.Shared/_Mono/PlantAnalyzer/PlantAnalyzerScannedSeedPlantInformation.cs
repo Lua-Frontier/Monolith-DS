@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Botany;
+using Content.Shared._SCM.Botany;
 using Content.Shared.Atmos;
 using Robust.Shared.Serialization;
 
@@ -7,7 +7,7 @@ namespace Content.Shared._Mono.PlantAnalyzer;
 /// <summary>
 ///     The information about the last scanned plant/seed is stored here.
 /// </summary>
-// LuaM: rewritten for the analyzer window ported from space-wizards, seed data only exists on the server.
+// SCM: rewritten for the analyzer window ported from space-wizards, seed data only exists on the server.
 [Serializable, NetSerializable]
 public sealed class PlantAnalyzerScannedSeedPlantInformation : BoundUserInterfaceState
 {

@@ -1,6 +1,6 @@
 using Content.Server._WG.Planets;
 using Content.Server.Atmos.Components;
-using Content.Shared._LuaM.Water; // LuaM
+using Content.Shared._SCM.Water; // SCM
 using Content.Shared._WG.GroundCover;
 using Content.Shared.Atmos;
 using Content.Shared.Movement.Components;
@@ -334,12 +334,12 @@ public sealed partial class WGGroundCoverSystem
 
             RemComp<FloorOccluderComponent>(uid);
         }
-        // LuaM-start: CE water sinks mobs through LuaMWater and never had a floor occluder
-        else if (HasComp<LuaMWaterComponent>(uid))
+        // SCM-start: CE water sinks mobs through SCMWater and never had a floor occluder
+        else if (HasComp<SCMWaterComponent>(uid))
         {
             RemComp<FrictionContactsComponent>(uid);
         }
-        // LuaM-end
+        // SCM-end
         else
         {
             RemComp<FrictionContactsComponent>(uid);
@@ -395,18 +395,18 @@ public sealed partial class WGGroundCoverSystem
     /// </summary>
     private WGIceChunk? ScanIce(Entity<MapGridComponent> grid, Vector2i index, WGIceChunk? old)
     {
-        WGIceChunk? chunk = null; // LuaM
+        WGIceChunk? chunk = null; // SCM
         var origin = index * WGSnowCover.ChunkSize;
         for (var i = 0; i < WGSnowCover.ChunkArea; i++)
         {
             if (WaterAt(grid, WGSnowCover.TileAt(index, i)) is not { } water)
                 continue;
 
-            chunk ??= new WGIceChunk(); // LuaM
+            chunk ??= new WGIceChunk(); // SCM
             chunk.Waters[i] = water;
         }
 
-        if (chunk == null) // LuaM
+        if (chunk == null) // SCM
             return null;
 
         foreach (var water in chunk.Waters.Values)

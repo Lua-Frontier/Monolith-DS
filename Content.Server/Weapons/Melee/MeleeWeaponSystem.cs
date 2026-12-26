@@ -78,7 +78,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
         // Could also check the arc though future effort + if they're aimbotting it's not really going to make a difference.
 
         // (This runs lagcomp internally and is what clickattacks use)
-        if (!InRange(ignore, targetUid, range + 0.1f, session)) // LuaM: InRangeUnobstructed without lag compensation > InRange
+        if (!InRange(ignore, targetUid, range + 0.1f, session)) // SCM: InRangeUnobstructed without lag compensation > InRange
             return false;
 
         // TODO: Check arc though due to the aforementioned aimbot + damage split comments it's less important.
@@ -186,7 +186,7 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
     }
 
     // -- Клиент видит цель с задержкой пинга и интерполяции, поэтому удар засчитывается и по прошлой, и по текущей позиции с небольшим запасом
-    private const float MeleeRangeLeniency = 0.4f; // LuaM
+    private const float MeleeRangeLeniency = 0.4f; // SCM
 
     protected override bool InRange(EntityUid user, EntityUid target, float range, ICommonSession? session)
     {
@@ -195,12 +195,12 @@ public sealed partial class MeleeWeaponSystem : SharedMeleeWeaponSystem
 
         if (session is { } pSession)
         {
-            range += MeleeRangeLeniency; // LuaM
+            range += MeleeRangeLeniency; // SCM
             (targetCoordinates, targetLocalAngle) = _lag.GetCoordinatesAngle(target, pSession);
-            if (Interaction.InRangeUnobstructed(user, target, targetCoordinates, targetLocalAngle, range, overlapCheck: false)) // LuaM: return > if
-                return true; // LuaM
+            if (Interaction.InRangeUnobstructed(user, target, targetCoordinates, targetLocalAngle, range, overlapCheck: false)) // SCM: return > if
+                return true; // SCM
 
-            return Interaction.InRangeUnobstructed(user, target, range, overlapCheck: false); // LuaM
+            return Interaction.InRangeUnobstructed(user, target, range, overlapCheck: false); // SCM
         }
 
         return Interaction.InRangeUnobstructed(user, target, range);

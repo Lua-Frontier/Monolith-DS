@@ -18,7 +18,7 @@ public abstract class SharedStationRecordsSystem : EntitySystem
     }
     public (NetEntity, uint) Convert(StationRecordKey input)
     {
-        return (TryGetNetEntity(input.OriginStation, out var station) ? station.Value : NetEntity.Invalid, input.Id); // LuaM
+        return (TryGetNetEntity(input.OriginStation, out var station) ? station.Value : NetEntity.Invalid, input.Id); // SCM
     }
 
     public List<(NetEntity, uint)> Convert(ICollection<StationRecordKey> input)

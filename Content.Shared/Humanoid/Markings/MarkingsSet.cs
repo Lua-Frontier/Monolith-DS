@@ -152,7 +152,7 @@ public sealed partial class MarkingSet
 
         var toRemove = new List<(MarkingCategories category, string id)>();
         var speciesProto = prototypeManager.Index<SpeciesPrototype>(species);
-        var markingPoints = prototypeManager.Index<MarkingPointsPrototype>(speciesProto.MarkingPoints); // LuaM
+        var markingPoints = prototypeManager.Index<MarkingPointsPrototype>(speciesProto.MarkingPoints); // SCM
 
         foreach (var (category, list) in Markings)
         {
@@ -164,7 +164,7 @@ public sealed partial class MarkingSet
                     continue;
                 }
 
-                if (markingPoints.RequiresWhitelist(category) && prototype.SpeciesRestrictions == null) // LuaM
+                if (markingPoints.RequiresWhitelist(category) && prototype.SpeciesRestrictions == null) // SCM
                 {
                     toRemove.Add((category, marking.MarkingId));
                 }

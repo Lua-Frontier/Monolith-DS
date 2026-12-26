@@ -4,10 +4,10 @@
   parent: ClothingHandsBase
   id: ClothingModsuitGauntletsBase
   name: modsuit gauntlets
-  description: Folding modsuit gauntlets with a socket for a weapon module. # LuaM
+  description: Folding modsuit gauntlets with a socket for a weapon module. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: Insulated
   - type: ItemSlots
   - type: ContainerContainer
@@ -20,7 +20,7 @@
         swap: false
         whitelist:
           tags: [ ModsuitModuleGloves ]
-  # LuaM-end
+  # SCM-end
   - type: Appearance
   - type: Sprite
     sprite: _Goobstation/Clothing/Hands/Modsuits/standard.rsi
@@ -50,14 +50,14 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsStandard
   name: standard modsuit gauntlets
-  description: Standard modsuit gauntlets with a socket for a weapon module. # LuaM
+  description: Standard modsuit gauntlets with a socket for a weapon module. # SCM
   categories: [ HideSpawnMenu ]
 
 - type: entity
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsSecurity
   name: soldat modsuit gauntlets
-  description: Security gauntlets with a socket for a weapon module. # LuaM
+  description: Security gauntlets with a socket for a weapon module. # SCM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -90,10 +90,10 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsParamedic
   name: sanitater modsuit gauntlets
-  description: Black and white gauntlets supplied with a removable paramedic module. # LuaM
+  description: Black and white gauntlets supplied with a removable paramedic module. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ModsuitSockets
     sockets:
       mod_gloves:
@@ -102,7 +102,7 @@
         swap: false
         whitelist:
           tags: [ ModsuitModuleGloves ]
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Clothing/Hands/Modsuits/paramedic.rsi
   - type: SealableClothingVisuals
@@ -117,7 +117,7 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsHeadOfSecurity
   name: bulwark modsuit gauntlets
-  description: The head of security’s gauntlets have a socket for a weapon module. # LuaM
+  description: The head of security’s gauntlets have a socket for a weapon module. # SCM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -163,7 +163,7 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsAtmostech
   name: aeolus modsuit gauntlets
-  description: These gloves make it easy to press the buttons on an RPD. # LuaM
+  description: These gloves make it easy to press the buttons on an RPD. # SCM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -181,7 +181,7 @@
   parent: ClothingModsuitGauntletsBase
   id: ClothingModsuitGauntletsResearchDirector
   name: minerva modsuit gauntlets
-  description: The research director’s gauntlets still bear the marks of the last experiment. # LuaM
+  description: The research director’s gauntlets still bear the marks of the last experiment. # SCM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite

@@ -1,10 +1,10 @@
-using Content.Server._LuaM.Traits; // LuaM
+using Content.Server._SCM.Traits; // SCM
 using Content.Server.Body.Components;
 using Content.Server.EntityEffects.Effects;
 using Content.Server.Fluids.EntitySystems;
 using Content.Server.Forensics;
 using Content.Server.Popups;
-using Content.Shared._LuaM.Performance; // LuaM
+using Content.Shared._SCM.Performance; // SCM
 using Content.Shared.Alert;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
@@ -12,18 +12,18 @@ using Content.Shared.Chemistry.Reaction;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
-using Content.Shared._LuaM.Body; // LuaM
+using Content.Shared._SCM.Body; // SCM
 using Content.Shared.FixedPoint;
 using Content.Shared.Forensics;
 using Content.Shared.Forensics.Components;
 using Content.Shared.HealthExaminable;
-using Content.Shared.IdentityManagement; // LuaM
+using Content.Shared.IdentityManagement; // SCM
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
 using Content.Shared.Rejuvenate;
 using Content.Shared.Speech.EntitySystems;
 using Robust.Server.Audio;
-using Robust.Shared.Player; // LuaM
+using Robust.Shared.Player; // SCM
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
@@ -66,7 +66,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
     private void OnMapInit(Entity<BloodstreamComponent> ent, ref MapInitEvent args)
     {
         ent.Comp.NextUpdate = _gameTiming.CurTime + ent.Comp.UpdateInterval
-            - TickSpread.Offset(ent, ent.Comp.UpdateInterval); // LuaM: not all on the tick the round started
+            - TickSpread.Offset(ent, ent.Comp.UpdateInterval); // SCM: not all on the tick the round started
     }
 
     private void OnUnpaused(Entity<BloodstreamComponent> ent, ref EntityUnpausedEvent args)
@@ -133,7 +133,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
                 TryModifyBloodLevel(uid, bloodstream.BloodRefreshAmount, bloodstream);
             }
 
-            TryComp<BloodRecoveryModifierComponent>(uid, out var bloodRecovery); // LuaM
+            TryComp<BloodRecoveryModifierComponent>(uid, out var bloodRecovery); // SCM
 
             // Removes blood from the bloodstream based on bleed amount (bleed rate)
             // as well as stop their bleeding to a certain extent.
@@ -142,17 +142,17 @@ public sealed partial class BloodstreamSystem : EntitySystem
                 // Blood is removed from the bloodstream at a 1-1 rate with the bleed amount
                 TryModifyBloodLevel(uid, (-bloodstream.BleedAmount), bloodstream);
                 // Bleed rate is reduced by the bleed reduction amount in the bloodstream component.
-                TryModifyBleedAmount(uid, -bloodstream.BleedReductionAmount * (bloodRecovery?.BleedReductionMultiplier ?? 1f), bloodstream); // LuaM: trait multiplier
+                TryModifyBleedAmount(uid, -bloodstream.BleedReductionAmount * (bloodRecovery?.BleedReductionMultiplier ?? 1f), bloodstream); // SCM: trait multiplier
             }
 
             // deal bloodloss damage if their blood level is below a threshold.
             var bloodPercentage = GetBloodLevelPercentage(uid, bloodstream);
-            UpdateBloodlossVisuals(uid, bloodstream, bloodPercentage); // LuaM
+            UpdateBloodlossVisuals(uid, bloodstream, bloodPercentage); // SCM
             if (bloodPercentage < bloodstream.BloodlossThreshold && !_mobStateSystem.IsDead(uid))
             {
                 // bloodloss damage is based on the base value, and modified by how low your blood level is.
                 var amt = bloodstream.BloodlossDamage / (0.1f + bloodPercentage);
-                if (bloodRecovery != null) // LuaM
+                if (bloodRecovery != null) // SCM
                     amt *= bloodRecovery.BloodlossDamageMultiplier;
 
                 _damageableSystem.TryChangeDamage(uid, amt,
@@ -178,7 +178,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private void UpdateBloodlossVisuals(EntityUid uid, BloodstreamComponent bloodstream, float bloodPercentage)
     {
         if (!HasComp<ActorComponent>(uid))
@@ -210,7 +210,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
         visuals.BloodColor = color;
         Dirty(uid, visuals);
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnComponentInit(Entity<BloodstreamComponent> entity, ref ComponentInit args)
     {
@@ -243,7 +243,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
         bloodSolution.AddReagent(new ReagentId(entity.Comp.BloodReagent, GetEntityBloodData(entity.Owner)), entity.Comp.BloodMaxVolume - bloodSolution.Volume);
     }
 
-    // LuaM-start: damage that should not open wounds, like an implant burning its user from the inside
+    // SCM-start: damage that should not open wounds, like an implant burning its user from the inside
     private EntityUid? _noBleedTarget;
 
     /// <summary>
@@ -270,7 +270,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
     {
         return _noBleedTarget == uid;
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnDamageChanged(Entity<BloodstreamComponent> ent, ref DamageChangedEvent args)
     {
@@ -279,7 +279,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             return;
         }
 
-        if (_noBleedTarget == ent.Owner) // LuaM
+        if (_noBleedTarget == ent.Owner) // SCM
             return;
 
         // TODO probably cache this or something. humans get hurt a lot
@@ -326,25 +326,25 @@ public sealed partial class BloodstreamSystem : EntitySystem
     /// </summary>
     private void OnHealthBeingExamined(Entity<BloodstreamComponent> ent, ref HealthBeingExaminedEvent args)
     {
-        var target = Identity.Entity(ent.Owner, EntityManager); // LuaM
+        var target = Identity.Entity(ent.Owner, EntityManager); // SCM
         // Shows profusely bleeding at half the max bleed rate.
         if (ent.Comp.BleedAmount > ent.Comp.MaxBleedAmount / 2)
         {
             args.Message.PushNewline();
-            args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-profusely-bleeding", ("target", target))); // LuaM
+            args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-profusely-bleeding", ("target", target))); // SCM
         }
         // Shows bleeding message when bleeding, but less than profusely.
         else if (ent.Comp.BleedAmount > 0)
         {
             args.Message.PushNewline();
-            args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-bleeding", ("target", target))); // LuaM
+            args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-bleeding", ("target", target))); // SCM
         }
 
         // If the mob's blood level is below the damage threshhold, the pale message is added.
         if (GetBloodLevelPercentage(ent, ent) < ent.Comp.BloodlossThreshold)
         {
             args.Message.PushNewline();
-            args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-looks-pale", ("target", target))); // LuaM
+            args.Message.AddMarkupOrThrow(Loc.GetString("bloodstream-component-looks-pale", ("target", target))); // SCM
         }
     }
 

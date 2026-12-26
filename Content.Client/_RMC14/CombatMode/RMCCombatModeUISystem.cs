@@ -2,8 +2,8 @@ using Content.Client.CombatMode;
 using Content.Client.Hands.Systems;
 using Content.Shared._RMC14.CombatMode;
 using Robust.Client.Graphics;
-using Robust.Client.UserInterface; // LuaM
-using Robust.Client.UserInterface.CustomControls; // LuaM
+using Robust.Client.UserInterface; // SCM
+using Robust.Client.UserInterface.CustomControls; // SCM
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.PixelFormats;
 
@@ -15,14 +15,14 @@ public sealed partial class RMCCombatModeUISystem : EntitySystem
     [Dependency] private CombatModeSystem _combatMode = default!;
     [Dependency] private HandsSystem _hands = default!;
     [Dependency] private RMCCombatModeSystem _rmcCombatMode = default!;
-    [Dependency] private IUserInterfaceManager _ui = default!; // LuaM
+    [Dependency] private IUserInterfaceManager _ui = default!; // SCM
 
     private ICursor? _crosshairCursor;
-    private bool _cursorHidden; // LuaM
+    private bool _cursorHidden; // SCM
 
     public override void FrameUpdate(float frameTime)
     {
-        // LuaM-start
+        // SCM-start
         // -- курсор прячется только над игровым миром: SetCursor(null) каждый кадр сбрасывал курсоры интерфейса (прицел радара, IBeam, ресайз)
         if (_combatMode.IsInCombatMode() &&
             _hands.GetActiveHandEntity() is { } held &&
@@ -38,6 +38,6 @@ public sealed partial class RMCCombatModeUISystem : EntitySystem
             _cursorHidden = false;
             _ui.WorldCursor = null;
         }
-        // LuaM-end
+        // SCM-end
     }
 }

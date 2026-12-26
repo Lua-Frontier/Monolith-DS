@@ -1,10 +1,10 @@
 - type: entity
   id: ActionActivatePersonalShield
-  name: personal-shield-action-activate-name # LuaM-locale
-  description: personal-shield-action-activate-desc # LuaM-locale
+  name: personal-shield-action-activate-name # SCM-locale
+  description: personal-shield-action-activate-desc # SCM-locale
   components:
   - type: InstantAction
     event: !type:PersonalShieldActionEvent
     useDelay: 1
     priority: 3
-    icon: _Lua/Interface/Actions/action_hardsuit_shield.png # LuaM
+    icon: _Lua/Interface/Actions/action_hardsuit_shield.png # SCM

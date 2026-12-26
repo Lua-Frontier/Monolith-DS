@@ -7,7 +7,7 @@ uniform highp float liquidSpecularity;
 uniform bool isLiquidEmissive;
 uniform highp float liquidEmission;
 
-// LuaM-start
+// SCM-start
 // x: channel, y: light spill. Filter both banks so subpixel rivers
 // lose peak brightness as they widen, preserving their integrated coverage.
 highp vec2 getRiverMasks(highp float valley, highp float height, highp float texelSpan) {
@@ -23,7 +23,7 @@ highp vec2 getRiverMasks(highp float valley, highp float height, highp float tex
     return lowland * (smoothstep(-blur, blur, distanceToCenter + radius)
                     - smoothstep(-blur, blur, distanceToCenter - radius));
 }
-// LuaM-end
+// SCM-end
 
 highp vec3 shadeLiquid(
     highp float liquidDepth,
@@ -49,13 +49,13 @@ highp vec3 shadeLiquid(
 
     litLiquid += specColor;
 
-    // LuaM-start: retain the liquid hue on the night side without a neon rim.
+    // SCM-start: retain the liquid hue on the night side without a neon rim.
     if (isLiquidEmissive) {
         highp vec3 molten = mix(liquidColor, liquidShallowColor, 0.68 - 0.48 * liquidDepth);
         highp vec3 glow = mix(molten, vec3(1.0), 0.105) * liquidEmission;
         litLiquid = litLiquid * 0.57 + glow * (1.22 - 0.32 * liquidDepth);
     }
-    // LuaM-end
+    // SCM-end
 
     return litLiquid;
 }

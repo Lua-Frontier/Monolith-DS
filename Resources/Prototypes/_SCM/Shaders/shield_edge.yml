@@ -1,0 +1,5 @@
+# SCM - AGPLv3, Copyright (c) 2026 SCM Contributors.
+- type: shader
+  id: SCMShieldEdge
+  kind: source
+  path: "/Textures/_SCM/Shaders/shield_edge.swsl"

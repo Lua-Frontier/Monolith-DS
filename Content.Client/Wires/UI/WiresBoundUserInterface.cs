@@ -31,6 +31,6 @@ namespace Content.Client.Wires.UI
             SendMessage(new WiresActionMessage(id, action));
         }
 
-        // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
+        // SCM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
     }
 }

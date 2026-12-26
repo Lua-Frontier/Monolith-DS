@@ -28,16 +28,16 @@
   components:
   - type: CartridgeAmmo
     proto: Bullet762x39mmFMJ
-  # LuaM-start
+  # SCM-start
   - type: Sprite
     layers:
     - state: base
       map: ["enum.AmmoVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: rifle
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#54ddff"
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   id: Cartridge762x39mmPractice
@@ -50,12 +50,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: rifle
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#61edcf"
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   id: Cartridge762x39mmIncendiary
@@ -68,12 +68,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: rifle
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#ff5348"
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   id: Cartridge762x39mmUranium
@@ -86,12 +86,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: rifle
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#8df34a"
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   id: Cartridge762x39mmRubber
@@ -104,12 +104,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: rifle
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#719bff"
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   id: Cartridge762x39mmSubsonic
@@ -127,12 +127,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: rifle
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#99abbf"
-      # LuaM-end
+      # SCM-end
 
 # Mono AP syst
 #anti-flesh:
@@ -147,12 +147,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: rifle
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#ffb43e"
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   id: Cartridge762x39mmRIP
@@ -165,12 +165,12 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: rifle
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#ff6699"
-      # LuaM-end
+      # SCM-end
 
 #armor-piercing:
 
@@ -185,9 +185,9 @@
     layers:
       - state: base
         map: [ "enum.AmmoVisualLayers.Base" ]
-      # LuaM-start
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      # SCM-start
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
         state: rifle
         map: ["enum.AmmoVisualLayers.Tip"]
         color: "#f3f6ff"
-      # LuaM-end
+      # SCM-end

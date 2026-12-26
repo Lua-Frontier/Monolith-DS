@@ -7,7 +7,7 @@
 # (weatherTemperature) and the hour (dayTemperatureSwing either side, warmest at 15:00, coldest at 05:00), in kelvin.
 - type: wgPlanetWeather
   id: WGPlanetWeatherAsclepiu
-  planetType: PlanetTypeHabitable # LuaM: Verda
+  planetType: PlanetTypeHabitable # SCM: Verda
   storms:
   - main: WGRainLow
   - telegraph: WGRainLow

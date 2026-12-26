@@ -8175,7 +8175,7 @@ entities:
     - type: Transform
       pos: -9.5,26.5
       parent: 1
-# LuaM
+# SCM
 - proto: CrystalSpawner
   entities:
   - uid: 3732

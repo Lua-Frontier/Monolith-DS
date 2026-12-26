@@ -12,7 +12,7 @@ public sealed partial class DeviceListSystem : SharedDeviceListSystem
 {
     [Dependency] private NetworkConfiguratorSystem _configurator = default!;
 
-    private readonly HashSet<DeviceNetworkComponent> _filteredRecipients = new(); // LuaM
+    private readonly HashSet<DeviceNetworkComponent> _filteredRecipients = new(); // SCM
 
     public override void Initialize()
     {
@@ -94,16 +94,16 @@ public sealed partial class DeviceListSystem : SharedDeviceListSystem
             return;
         }
 
-        // LuaM-start: SendPacket copies this set before delivery. New packets go to the next queue.
+        // SCM-start: SendPacket copies this set before delivery. New packets go to the next queue.
         var filteredRecipients = _filteredRecipients;
         filteredRecipients.Clear();
-        // LuaM-end
+        // SCM-end
 
         foreach (var recipient in args.Recipients)
         {
-            #pragma warning disable CS0618 // LuaM
+            #pragma warning disable CS0618 // SCM
             if (component.Devices.Contains(recipient.Owner) == component.IsAllowList)
-            #pragma warning restore CS0618 // LuaM
+            #pragma warning restore CS0618 // SCM
                 filteredRecipients.Add(recipient);
         }
 

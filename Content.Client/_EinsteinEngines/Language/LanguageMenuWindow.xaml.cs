@@ -92,7 +92,7 @@ public sealed partial class LanguageMenuWindow : DefaultWindow
             HorizontalExpand = true
         };
 
-        var button = new Button { Text = Loc.GetString("language-menu-choose-button") }; // LuaM: "Choose" > Loc.GetString("language-menu-choose-button")
+        var button = new Button { Text = Loc.GetString("language-menu-choose-button") }; // SCM: "Choose" > Loc.GetString("language-menu-choose-button")
         button.OnPressed += _ => OnLanguageChosen(language);
         state.Button = button;
 

@@ -203,7 +203,7 @@ public sealed partial class SingleMarkingPicker : BoxContainer
         }
     }
 
-    // LuaM-start
+    // SCM-start
     public void UseCompactLayout()
     {
         ColorSelectorContainer.Orientation = BoxContainer.LayoutOrientation.Vertical;
@@ -220,7 +220,7 @@ public sealed partial class SingleMarkingPicker : BoxContainer
         if (MarkingList.Parent is ScrollContainer list)
             list.MinHeight = 300;
     }
-    // LuaM-end
+    // SCM-end
 
     private void PopulateColors()
     {

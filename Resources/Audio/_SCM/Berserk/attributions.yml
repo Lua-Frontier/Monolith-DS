@@ -1,0 +1,4 @@
+- files: ['pulse.ogg', 'drone.ogg', 'ring.ogg', 'crackle.ogg']
+  license: CC0-1.0
+  copyright: 'Original procedural synthesis for SCM, 2026'
+  source: 'https://github.com/CQuarian-dev/Monolith-DS'

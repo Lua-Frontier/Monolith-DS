@@ -278,10 +278,10 @@ public sealed partial class AnchorableSystem : EntitySystem
         else
             RaiseLocalEvent(uid, (UnanchorAttemptEvent)attempt);
 
-        // LuaM-start
+        // SCM-start
         var baseDelay = anchoring ? anchorable.Delay : anchorable.UnanchorDelay ?? anchorable.Delay;
         anchorable.CurrentDelay = baseDelay + attempt.Delay;
-        // LuaM-end
+        // SCM-end
 
         return !attempt.Cancelled;
     }

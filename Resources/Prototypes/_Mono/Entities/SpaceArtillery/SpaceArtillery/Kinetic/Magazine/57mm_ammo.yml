@@ -57,7 +57,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
       - !type:ExplodeBehavior
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 100
@@ -133,7 +133,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
       - !type:ExplodeBehavior
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 100
@@ -229,7 +229,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
       - !type:ExplodeBehavior
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 100
@@ -264,7 +264,7 @@
   id: MuzzleFlashEffectAk570
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: a heavy powder flash with smoke and light from each barrel instead of two static stubs
+  # SCM-start: a heavy powder flash with smoke and light from each barrel instead of two static stubs
   - type: TimedDespawn
     lifetime: 0.18
   - type: Sprite
@@ -289,7 +289,7 @@
     energy: 6
     castShadows: false
     netsync: false
-  # LuaM-end
+  # SCM-end
   - type: EffectVisuals
   - type: Tag
     tags:

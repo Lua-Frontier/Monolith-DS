@@ -1,34 +1,34 @@
 - type: loadout
   id: PDVClothingNeckIFFOrange
-  price: 75 # LuaM
+  price: 75 # SCM
   equipment:
     neck: ClothingNeckIFFOrange
 
 - type: loadout
   id: PDVClothingNeckCloakCommander
-  price: 100 # LuaM
+  price: 100 # SCM
   equipment:
     neck: ClothingNeckCloakRogueCommander
 
 - type: loadout
   id: PDVClothingNeckCloakVizier
-  price: 100 # LuaM
+  price: 100 # SCM
   equipment:
     neck: ClothingNeckCloakVizier
 
 - type: loadout
   id: PDVClothingNeckMantleVizier
-  price: 100 # LuaM
+  price: 100 # SCM
   equipment:
     neck: ClothingNeckMantleVizier
 
 - type: loadout
   id: PDVClothingNeckCloakPdvPurple
-  price: 100 # LuaM
+  price: 100 # SCM
   equipment:
     neck: ClothingNeckCloakPdvPurple
 
 - type: loadout
   id: PDVClothingNeckWearableCameraPDV
   equipment:
-    bodycam: ClothingNeckWearableCameraPDV # LuaM
+    bodycam: ClothingNeckWearableCameraPDV # SCM

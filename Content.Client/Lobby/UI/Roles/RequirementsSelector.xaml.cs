@@ -18,7 +18,7 @@ namespace Content.Client.Lobby.UI.Roles;
 public sealed partial class RequirementsSelector : BoxContainer
 {
     private readonly RadioOptions<int> _options;
-    private readonly PanelContainer _lockStripe; // LuaM
+    private readonly PanelContainer _lockStripe; // SCM
     private List<ProtoId<GuideEntryPrototype>>? _guides;
 
     public event Action<int>? OnSelected;
@@ -45,15 +45,15 @@ public sealed partial class RequirementsSelector : BoxContainer
             OnSelected?.Invoke(args.Id);
         };
 
-// LuaM-start
-        _lockStripe = new Content.Client._LuaM.UserInterface.Hud.HudCallout
+// SCM-start
+        _lockStripe = new Content.Client._SCM.UserInterface.Hud.HudCallout
         {
-            Status = Content.Client._LuaM.UserInterface.Hud.HudStatus.Caution,
+            Status = Content.Client._SCM.UserInterface.Hud.HudStatus.Caution,
             Lead = Loc.GetString("role-timer-locked"),
             Visible = false,
             MouseFilter = MouseFilterMode.Stop,
         };
-// LuaM-end
+// SCM-end
 
         Help.OnPressed += _ =>
         {
@@ -116,7 +116,7 @@ public sealed partial class RequirementsSelector : BoxContainer
         {
             Text = text,
             MinWidth = 90,
-            StyleClasses = { LobbyHudStyles.Priority + Math.Clamp(value, 0, 3) }, // LuaM
+            StyleClasses = { LobbyHudStyles.Priority + Math.Clamp(value, 0, 3) }, // SCM
             HorizontalExpand = true,
         };
     }

@@ -133,8 +133,8 @@ namespace Content.Client.GameTicking.Managers
 
         private void JoinGame(TickerJoinGameEvent message)
         {
-            if (LuaMJoinGameAttempt()) // LuaM
-                return; // LuaM
+            if (SCMJoinGameAttempt()) // SCM
+                return; // SCM
 
             _stateManager.RequestStateChange<GameplayState>();
         }

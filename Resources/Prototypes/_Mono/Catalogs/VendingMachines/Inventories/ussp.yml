@@ -1,10 +1,10 @@
 - type: vendingMachineInventory
   id: USSPVendInventory
   startingInventory:
-    # LuaM-start
+    # SCM-start
     BoomboxMusicChipUSSP: 4294967295
     BoomboxMusicChipViper: 4294967295
-    # LuaM-end
+    # SCM-end
     MagazineDP29: 4294967295 # Infinite
     Magazine762x39mmFMJ: 4294967295 # Infinite
     Magazine762x39mmLowCapacityFMJ: 4294967295 # Infinite
@@ -37,11 +37,11 @@
     Ointment: 4294967295 # Infinite
     Gauze: 4294967295 # Infinite
     EmergencyMedipen: 4294967295 # Infinite
-    # JugOmnizine: 10 # Limited to 10 # Сommented by LuaM
-    JugPuncturase: 3 # LuaM: Limited to 3
-    JugBicaridine: 3 # LuaM: Limited to 3
-    JugDermaline: 3 # LuaM: Limited to 3
-    JugDylovene: 3 # LuaM: Limited to 3
+    # JugOmnizine: 10 # Limited to 10 # Сommented by SCM
+    JugPuncturase: 3 # SCM: Limited to 3
+    JugBicaridine: 3 # SCM: Limited to 3
+    JugDermaline: 3 # SCM: Limited to 3
+    JugDylovene: 3 # SCM: Limited to 3
     ClothingOuterHardsuitUsspL27: 4294967295 # Infinite
     ClothingOuterHardsuitUsspL10: 4294967295 # Infinite
     ClothingOuterHardsuitUsspM10: 4294967295 # Infinite

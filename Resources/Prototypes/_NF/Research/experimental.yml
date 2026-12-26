@@ -33,7 +33,7 @@
   - NFBlueprintSuperMatterBinStockPart
   technologyPrerequisites:
   - AdvancedParts
-  position: 8, 4 # LuaM: 0, 16 > 8, 4
+  position: 8, 4 # SCM: 0, 16 > 8, 4
 
 - type: technology
   id: MagnetsTechAdvanced
@@ -44,13 +44,13 @@
   cost: 15000
   recipeUnlocks:
   - ClothingShoesBootsMagAdv
-  - ModsuitModuleMagneticAdvanced # LuaM
-  - ModsuitModuleVoidImproved # LuaM
+  - ModsuitModuleMagneticAdvanced # SCM
+  - ModsuitModuleVoidImproved # SCM
   - NFBlueprintClothingShoesBootsMagAdv
   technologyPrerequisites:
-  - MagnetsTech # LuaM: MagnetsTechCombat > MagnetsTech
-  # - SuperParts # Commented by LuaM
-  position: 5, 6 # LuaM: -4, -1 > 5, 6
+  - MagnetsTech # SCM: MagnetsTechCombat > MagnetsTech
+  # - SuperParts # Commented by SCM
+  position: 5, 6 # SCM: -4, -1 > 5, 6
 
 # Mono edit - research consolidation
 # - type: technology

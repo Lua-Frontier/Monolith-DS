@@ -57,7 +57,7 @@
     whitelist:
       tags:
       - SecurityUplink
-  #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+  #- !type:BuyerJobCondition # SCM: open to every rank of the faction
   #   whitelist:
   #     - Sheriff
 
@@ -82,7 +82,7 @@
   description: uplink-security-smilodon-desc
   productEntity: ClothingBackpackDuffelSmilodonBundle
   cost:
-    FederationMilitaryCredit: 125 # LuaM: 250 > 125
+    FederationMilitaryCredit: 125 # SCM: 250 > 125
   categories:
     - UplinkSecurityWeapons
   conditions:
@@ -106,7 +106,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    #- !type:BuyerJobCondition # SCM: open to every rank of the faction
     # whitelist:
     #   - Brigmedic
     #   - Bailiff
@@ -128,7 +128,7 @@
       tags:
       - SecurityUplink
 
-#- type: listing # Commented by LuaM
+#- type: listing # Commented by SCM
 #  id: UplinkSecurityCash75000
 #  name: uplink-security-cash75000-name
 #  description: uplink-security-cash75000-desc
@@ -265,7 +265,7 @@
   - !type:StoreWhitelistCondition
     whitelist:
       tags:
-      - SecurityUplink # LuaM: FactionStaticUplinkTsf > SecurityUplink
+      - SecurityUplink # SCM: FactionStaticUplinkTsf > SecurityUplink
 
 # Misc
 
@@ -319,7 +319,7 @@
   name:  uplink-security-pulserifle-name
   description: uplink-security-pulserifle-desc
   productEntity: WeaponPulseRifle
-  icon: { sprite: _LuaM/Objects/Weapons/Guns/Battery/pulse_rifle_tsf.rsi, state: base } # LuaM: pulse_rifle.rsi > pulse_rifle_tsf.rsi, more detail
+  icon: { sprite: _SCM/Objects/Weapons/Guns/Battery/pulse_rifle_tsf.rsi, state: base } # SCM: pulse_rifle.rsi > pulse_rifle_tsf.rsi, more detail
   cost:
     FederationMilitaryCredit: 100
   categories:
@@ -329,7 +329,7 @@
       whitelist:
         tags:
           - SecurityUplink
-    #- !type:BuyerJobCondition # LuaM: open to every rank of the faction
+    #- !type:BuyerJobCondition # SCM: open to every rank of the faction
     # whitelist:
     #   - Sheriff
     #   - Bailiff

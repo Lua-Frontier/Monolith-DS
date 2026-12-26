@@ -11,8 +11,8 @@
      wideAnimationRotation: -60
      damage:
        types: # It's still incredibly strong, but -reasonable-
-         Slash: 31 # LuaM: 25 > 31, Shock 6 moved to Slash # Mono increased slash damage from 20 to 25 in an attempt to not let it be outclassed by normal weapons, the shock is still doing the heavy lifting here
-         # Shock: 6 # Commented by LuaM: moved to Slash
+         Slash: 31 # SCM: 25 > 31, Shock 6 moved to Slash # Mono increased slash damage from 20 to 25 in an attempt to not let it be outclassed by normal weapons, the shock is still doing the heavy lifting here
+         # Shock: 6 # Commented by SCM: moved to Slash
          Structural: 25 # Ion doesn't exist, according to Proto manager.
    - type: Item
      sprite: _Mono/Objects/Weapons/Melee/hfblade.rsi
@@ -41,34 +41,34 @@
   description: A high-frequency blade tuned with ill-advised modifications designed to sunder armor.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Melee/murasama_pdv.rsi # LuaM: murasama.rsi > murasama_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Melee/murasama_pdv.rsi # SCM: murasama.rsi > murasama_pdv.rsi, the CV-32 colours
   - type: MeleeWeapon
     attackRate: 1.25
     wideAnimationRotation: -60
     damage:
       types:
-        Slash: 43 # LuaM: 25 > 43, Shock 6 and Heat 12 moved to Slash # Mono increased slash damage from 20 to 25 in an attempt to not let it be outclassed by normal weapons, the shock and heat are still doing the heavy lifting here
-        # Heat: 12 # Commented by LuaM: moved to Slash
-        # Shock: 6 # Commented by LuaM: moved to Slash
+        Slash: 43 # SCM: 25 > 43, Shock 6 and Heat 12 moved to Slash # Mono increased slash damage from 20 to 25 in an attempt to not let it be outclassed by normal weapons, the shock and heat are still doing the heavy lifting here
+        # Heat: 12 # Commented by SCM: moved to Slash
+        # Shock: 6 # Commented by SCM: moved to Slash
         Structural: 40
   - type: Wieldable
   - type: IncreaseDamageOnWield
     damage:
       types:
-        Slash: 22 # LuaM: 10 > 22, Shock 4 and Heat 8 moved to Slash
-        # Heat: 8 # Commented by LuaM: moved to Slash
-        # Shock: 4 # Commented by LuaM: moved to Slash
+        Slash: 22 # SCM: 10 > 22, Shock 4 and Heat 8 moved to Slash
+        # Heat: 8 # Commented by SCM: moved to Slash
+        # Shock: 4 # Commented by SCM: moved to Slash
         Structural: 85
   - type: Item
-    sprite: _LuaM/Objects/Weapons/Melee/murasama_pdv.rsi # LuaM: murasama.rsi > murasama_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Melee/murasama_pdv.rsi # SCM: murasama.rsi > murasama_pdv.rsi, the CV-32 colours
   - type: Clothing
-    sprite: _LuaM/Objects/Weapons/Melee/murasama_pdv.rsi # LuaM: murasama.rsi > murasama_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Melee/murasama_pdv.rsi # SCM: murasama.rsi > murasama_pdv.rsi, the CV-32 colours
     slots:
     - Back
     - Belt
     - suitStorage
   - type: Reflect
-    reflectProb: 0.35 # LuaM: 0.3 > 0.35
+    reflectProb: 0.35 # SCM: 0.3 > 0.35
   - type: DisarmMalus
     malus: 0.9
   - type: StaticPrice
@@ -90,8 +90,8 @@
     wideAnimationRotation: -60
     damage:
       types: # admeme..
-        Slash: 50 # LuaM: 35 > 50, Shock 15 moved to Slash
-        # Shock: 15 # Commented by LuaM: moved to Slash
+        Slash: 50 # SCM: 35 > 50, Shock 15 moved to Slash
+        # Shock: 15 # Commented by SCM: moved to Slash
         Structural: 55
   - type: Item
     sprite: _Mono/Objects/Weapons/Melee/murasama.rsi
@@ -124,8 +124,8 @@
     wideAnimationRotation: -60
     damage:
       types:
-        Slash: 40 # LuaM: 25 > 40, Shock 15 moved to Slash
-        # Shock: 15 # Commented by LuaM: moved to Slash
+        Slash: 40 # SCM: 25 > 40, Shock 15 moved to Slash
+        # Shock: 15 # Commented by SCM: moved to Slash
         Structural: 40
     clickPartDamageMultiplier: 2.25 # LOL
   - type: Item
@@ -175,7 +175,7 @@
   - type: ComponentToggler
     components:
     - type: Reflect
-      reflectProb: 0.4 # LuaM 0.3 > 0.4
+      reflectProb: 0.4 # SCM 0.3 > 0.4
   - type: ItemToggleSize
     activatedSize: Large
   - type: ItemToggleMeleeWeapon
@@ -194,14 +194,14 @@
         variation: 0.125
     activatedDamage:
       types:
-        Slash: 40 # LuaM 15 > 40
+        Slash: 40 # SCM 15 > 40
         Caustic: 15
-      #  Heat: 15 # Commented by LuaM
-        Structural: 150 # LuaM 80 > 150
+      #  Heat: 15 # Commented by SCM
+        Structural: 150 # SCM 80 > 150
   - type: MeleeWeapon
-    range: 1.8 # LuaM: melee range +20% for swords, sabres and mantis blades
+    range: 1.8 # SCM: melee range +20% for swords, sabres and mantis blades
     heavyStaminaCost: 1
-    wideAnimationRotation: -60 # LuaM: -135 > -60
+    wideAnimationRotation: -60 # SCM: -135 > -60
     attackRate: 1.25
     damage:
       types:
@@ -214,9 +214,9 @@
     malus: 0.6
   - type: Execution
     doAfterDuration: 4.0
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
-    - SafetyDepositBlacklist # LuaM: can't be kept in safety deposit boxes
+    - SafetyDepositBlacklist # SCM: can't be kept in safety deposit boxes
 
 # Ullman Blade
 
@@ -243,7 +243,7 @@
     sprite: _Mono/Objects/Weapons/Melee/ullmansword.rsi
     size: Large
   - type: MeleeWeapon
-    range: 1.8 # LuaM: melee range +20% for swords, sabres and mantis blades
+    range: 1.8 # SCM: melee range +20% for swords, sabres and mantis blades
     heavyStaminaCost: 1
     wideAnimationRotation: -135
     attackRate: 1.25
@@ -269,8 +269,8 @@
         variation: 0.125
     activatedDamage:
         types:
-            Slash: 80 # LuaM: 30 > 80, Heat 50 moved to Slash
-            # Heat: 50 # Commented by LuaM: moved to Slash
+            Slash: 80 # SCM: 30 > 80, Heat 50 moved to Slash
+            # Heat: 50 # Commented by SCM: moved to Slash
             Structural: 300
   - type: ItemToggle
     predictable: false
@@ -324,23 +324,23 @@
   description: A uniquely curved sword, a sharp weapon styled after weapons of old, made of pale plastitanium. Primed to strike and sever.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Melee/viz-sabre_pdv.rsi # LuaM: viz-sabre.rsi > viz-sabre_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Melee/viz-sabre_pdv.rsi # SCM: viz-sabre.rsi > viz-sabre_pdv.rsi, the CV-32 colours
   - type: MeleeWeapon
     attackRate: 1.25
-    wideAnimationRotation: -135 # LuaM: -60 > -135
+    wideAnimationRotation: -135 # SCM: -60 > -135
     damage:
       types: # It's still incredibly strong, but -reasonable-
-        Slash: 50 # LuaM: 42 > 50
-        Structural: 125 # LuaM: 75 > 125
+        Slash: 50 # SCM: 42 > 50
+        Structural: 125 # SCM: 75 > 125
   - type: Item
-    sprite: _LuaM/Objects/Weapons/Melee/viz-sabre_pdv.rsi # LuaM: viz-sabre.rsi > viz-sabre_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Melee/viz-sabre_pdv.rsi # SCM: viz-sabre.rsi > viz-sabre_pdv.rsi, the CV-32 colours
   - type: Clothing
     slots:
     - Back
     - Belt
     - suitStorage
   - type: Reflect
-    reflectProb: 0.4 # LuaM 0.8 > 0.5 > 0.75 > 0.4
+    reflectProb: 0.4 # SCM 0.8 > 0.5 > 0.75 > 0.4
     reflects:
     - Energy
     - NonEnergy
@@ -348,25 +348,25 @@
     malus: 0.9
   - type: StaticPrice
     price: 5000 # YOU CALL THAT A BLADE.... I'LL SHOW YOU A BLADE...
-  # LuaM-start: the charged strike on Z is disabled for now
+  # SCM-start: the charged strike on Z is disabled for now
   # - type: WeaponMeleeCharge
-  #   activeTime: 5 #LuaM: 3 > 5
-  #   cooldown: 20 #LuaM 30 > 15 > 20
+  #   activeTime: 5 #SCM: 3 > 5
+  #   cooldown: 20 #SCM 30 > 15 > 20
   #   cooldownDamagePenalty:
   #     types:
   #       Slash: -27
   # - type: ItemToggleMeleeWeapon
   #   activatedDamage:
   #       types:
-  #           Slash: 125 # LuaM: 100 > 125
-  #           Structural: 500 # LuaM: 300 > 500
+  #           Slash: 125 # SCM: 100 > 125
+  #           Structural: 500 # SCM: 300 > 500
   # - type: ItemToggle
   #   predictable: false
   #   soundActivate:
   #     path: /Audio/Weapons/bladeslice.ogg
   #   soundDeactivate:
   #     path: /Audio/Weapons/bladeslice.ogg
-  # LuaM-end
+  # SCM-end
   - type: Tag
     tags:
     - Shamshir

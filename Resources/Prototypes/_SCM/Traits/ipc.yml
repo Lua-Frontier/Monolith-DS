@@ -1,0 +1,177 @@
+# Negative IPC traits.
+
+- type: trait
+  id: IpcCorrosionVulnerability
+  name: trait-scm-ipc-corrosion-name
+  description: trait-scm-ipc-corrosion-desc
+  category: Physical
+  cost: -2
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: DamageProtectionBuff
+    modifiers:
+      corrosion:
+        id: IpcCorrosionVulnerability
+        coefficients:
+          Caustic: 1.5
+  - type: ReagentTouchDamage # 5 shock for every 5u of water
+    reagent: Water
+    damagePerUnit:
+      types:
+        Shock: 1
+
+- type: trait
+  id: IpcUnstableWiring
+  name: trait-scm-ipc-unstable-wiring-name
+  description: trait-scm-ipc-unstable-wiring-desc
+  category: Physical
+  cost: -4
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: UnstableWiring
+    damage:
+      types:
+        Shock: 15
+
+- type: trait
+  id: IpcPowerHungry
+  name: trait-scm-ipc-power-hungry-name
+  description: trait-scm-ipc-power-hungry-desc
+  category: Physical
+  cost: -3
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: SiliconDrainOverride # more than a microreactor cell recharges (12 per second)
+    drainPerSecond: 15
+
+- type: trait
+  id: IpcFragileChassis
+  name: trait-scm-ipc-fragile-chassis-name
+  description: trait-scm-ipc-fragile-chassis-desc
+  category: Physical
+  cost: -6
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: MobThresholdsDecrease
+    amount: 75
+
+- type: trait
+  id: IpcComplexDesign
+  name: trait-scm-ipc-complex-design-name
+  description: trait-scm-ipc-complex-design-desc
+  category: Physical
+  cost: -6
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: HealingModifier
+    multiplier: 0.5
+    repairTimeMultiplier: 2
+
+- type: trait
+  id: IpcAncientServos
+  name: trait-scm-ipc-ancient-servos-name
+  description: trait-scm-ipc-ancient-servos-desc
+  category: Physical
+  cost: -3
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: TraitSpeedModifier
+    walkModifier: 0.9
+    sprintModifier: 0.9
+
+- type: trait
+  id: IpcFaultyHearingSensors
+  name: trait-scm-ipc-faulty-hearing-sensors-name
+  description: trait-scm-ipc-faulty-hearing-sensors-desc
+  category: Physical
+  cost: -2
+  traitGear: ClothingNeckHearingSensor
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: DeafTrait
+    aidKind: HearingSensor
+
+- type: trait
+  id: IpcModifiedOpticalSensors
+  name: trait-scm-ipc-modified-optical-sensors-name
+  description: trait-scm-ipc-modified-optical-sensors-desc
+  category: Physical
+  cost: 3
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: SharpEye
+
+- type: trait
+  id: IpcFlimsyBolts
+  name: trait-scm-ipc-flimsy-bolts-name
+  description: trait-scm-ipc-flimsy-bolts-desc
+  category: Physical
+  cost: -4
+  mutuallyExclusiveTraits:
+  - SCMReinforcedEndoskeleton
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: SeverIntegrityModifier
+    multiplier: 0.5
+
+- type: trait
+  id: IpcPoorThermalInsulation
+  name: trait-scm-ipc-poor-thermal-insulation-name
+  description: trait-scm-ipc-poor-thermal-insulation-desc
+  category: Physical
+  cost: -2
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: SiliconColdDrain
+
+- type: trait
+  id: IpcFragileStructure
+  name: trait-scm-ipc-fragile-structure-name
+  description: trait-scm-ipc-fragile-structure-desc
+  category: Physical
+  cost: -2
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: Barotrauma
+    damage:
+      types:
+        Blunt: 0.5
+
+- type: trait
+  id: IpcAutoReboot
+  name: trait-scm-ipc-auto-reboot-name
+  description: trait-scm-ipc-auto-reboot-desc
+  category: Physical
+  cost: 6
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: AutoReboot
+
+- type: trait
+  id: IpcConductiveShell
+  name: trait-scm-ipc-conductive-shell-name
+  description: trait-scm-ipc-conductive-shell-desc
+  category: Physical
+  cost: 3
+  speciesWhitelist:
+  - IPC
+  components:
+  - type: ConductiveShell
+    damage:
+      types:
+        Shock: 7
+    reviveHeal: # same as a defibrillator
+      types:
+        Asphyxiation: -40

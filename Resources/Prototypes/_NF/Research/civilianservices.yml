@@ -17,11 +17,11 @@
   - ServiceSelectiveDropper # Mono
   - KitchenAssemblerMachineCircuitboard # Mono
   - ElectricRangeMachineCircuitboard # Mono
-  - SinkElectronics # LuaM
-  - SinkWideElectronics # LuaM
+  - SinkElectronics # SCM
+  - SinkWideElectronics # SCM
   technologyPrerequisites:
   - BasicParts
-  position: 3, 12 # LuaM: -3, -2 > 3, 12
+  position: 3, 12 # SCM: -3, -2 > 3, 12
 
 - type: technology
   id: MiscellaneousItemsOrganization
@@ -49,10 +49,10 @@
   - NFPouchMime
   - NFPouchCaptain
   - NFPouchCargo
-  - MedicalPouch # LuaM add
+  - MedicalPouch # SCM add
   technologyPrerequisites:
   - BasicParts
-  position: 12, 11 # LuaM: 3, -3 > 12, 11
+  position: 12, 11 # SCM: 3, -3 > 12, 11
 
 # Tier 2
 
@@ -81,7 +81,7 @@
   cost: 13500
   recipeUnlocks:
   - MedicalAssemblerMachineCircuitboard
-  - HotplateMachineCircuitboard # LuaM: thermobath disabled, hotplate restored
+  - HotplateMachineCircuitboard # SCM: thermobath disabled, hotplate restored
   - ChemMasterMachineCircuitboard
   - ChemDispenserMachineCircuitboard
   - FatExtractorMachineCircuitboard
@@ -90,26 +90,26 @@
   - BiomassReclaimerMachineCircuitboard
   technologyPrerequisites:
   - AdvancedParts
-  position: 8, 12 # LuaM: -2, 10 > 8, 12
+  position: 8, 12 # SCM: -2, 10 > 8, 12
 
 - type: technology
   id: AdvancedPersonalPropulsion
   name: research-technology-advanced-personal-propulsion
   entityIcon: JetpackVoid
-  discipline: Industrial # CivilianServices # LuaM: CivilianServices > Industrial
+  discipline: Industrial # CivilianServices # SCM: CivilianServices > Industrial
   tier: 2 # 3->2 - Mono
   cost: 15000
   recipeUnlocks:
   - JetpackVoid
-  - ModsuitModuleJetpackVoid # LuaM
-  # LuaM-start
+  - ModsuitModuleJetpackVoid # SCM
+  # SCM-start
   - WGJetpackAtmospheric
   - ModsuitModuleJetpackAtmospheric
-  # LuaM-end
+  # SCM-end
   technologyPrerequisites:
-  # - Shuttlecraft # Commented by LuaM
-  - AdvancedAtmospherics # LuaM
-  position: 10, 8 # LuaM: -4, 7 > 10, 8
+  # - Shuttlecraft # Commented by SCM
+  - AdvancedAtmospherics # SCM
+  position: 10, 8 # SCM: -4, 7 > 10, 8
 
 # Mono edit - research consolidation
 # - type: technology
@@ -131,7 +131,7 @@
 # - type: technology
 #   id: MobileSanitation
 #   name: research-technology-mobile-sanitation
-#   entityIcon: VehicleLuaMJanicart # LuaM
+#   entityIcon: VehicleSCMJanicart # SCM
 #   discipline: CivilianServices
 #   tier: 2
 #   cost: 5000

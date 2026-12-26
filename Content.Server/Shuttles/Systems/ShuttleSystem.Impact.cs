@@ -191,7 +191,7 @@ public sealed partial class ShuttleSystem
             if (ourTiles == 0 || otherTiles == 0)
                 continue;
 
-            // LuaM: Info > Debug, fired for every contact point and duplicates the admin log below
+            // SCM: Info > Debug, fired for every contact point and duplicates the admin log below
             if (Log.IsLogLevelEnabled(LogLevel.Debug))
                 Log.Debug($"Shuttle impact of {ToPrettyString(args.OurEntity)} with {ToPrettyString(args.OtherEntity)}; our mass: {ourMass}, other: {otherMass}, velocity {jungleDiff}, impact point {worldPoint}");
 
@@ -296,12 +296,12 @@ public sealed partial class ShuttleSystem
         lookup.DynamicTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
         lookup.SundriesTree.QueryAabb(ref state, GridQueryCallback, gridBox, true);
 
-        // LuaM-start
+        // SCM-start
         // The impact vector and speed limit are shared by all objects in this impact.
         var shouldThrow = direction.LengthSquared() > minsq;
         var capped = shouldThrow ? CapImpactThrow(direction) : Vector2.Zero;
         var speed = capped.Length();
-        // LuaM-end
+        // SCM-end
 
         foreach (var ent in list)
         {
@@ -313,10 +313,10 @@ public sealed partial class ShuttleSystem
             if (movedByPressureQuery.TryComp(ent, out var moved) && !moved.Enabled)
                 continue;
 
-            if (shouldThrow) // LuaM
+            if (shouldThrow) // SCM
             {
                 _stuns.TryKnockdown(ent.Owner, knockdownTime, true);
-                _throwing.TryThrow(ent, capped, ent.Comp, Transform(ent), _projQuery, speed, playSound: false); // LuaM
+                _throwing.TryThrow(ent, capped, ent.Comp, Transform(ent), _projQuery, speed, playSound: false); // SCM
             }
             else
             {
@@ -473,7 +473,7 @@ public sealed partial class ShuttleSystem
                 }
                 else
                 {
-                    var direction = CapImpactThrow(throwDirection * tileData.DistanceFactor); // LuaM
+                    var direction = CapImpactThrow(throwDirection * tileData.DistanceFactor); // SCM
                     _throwing.TryThrow(localEnt, direction, physics, localEnt.Comp, _projQuery, direction.Length(), playSound: false);
                 }
             }

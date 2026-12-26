@@ -5,50 +5,50 @@
 
 - type: tile
   id: WGFloorAerumnaShroud
-  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
-  edgeSprites: # LuaM
-    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_SouthEast.png
-    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_NorthEast.png
-    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_NorthWest.png
-    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_SouthWest.png
-    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_South.png
-    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_East.png
-    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_North.png
-    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_West.png
+  edgeSpritePriority: 0 # SCM: soft borders between planet ground tiles
+  edgeSprites: # SCM
+    SouthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_SouthEast.png
+    NorthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_NorthEast.png
+    NorthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_NorthWest.png
+    SouthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_SouthWest.png
+    South: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_South.png
+    East: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_East.png
+    North: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_North.png
+    West: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_shrouded_West.png
   parent: NebulaFloorShrouded
   weather: true
 
 - type: tile
   id: WGFloorAerumnaClay
-  edgeSpritePriority: 0 # LuaM: soft borders between planet ground tiles
-  edgeSprites: # LuaM
-    SouthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_SouthEast.png
-    NorthEast: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_NorthEast.png
-    NorthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_NorthWest.png
-    SouthWest: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_SouthWest.png
-    South: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_South.png
-    East: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_East.png
-    North: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_North.png
-    West: /Textures/_LuaM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_West.png
+  edgeSpritePriority: 0 # SCM: soft borders between planet ground tiles
+  edgeSprites: # SCM
+    SouthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_SouthEast.png
+    NorthEast: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_NorthEast.png
+    NorthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_NorthWest.png
+    SouthWest: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_SouthWest.png
+    South: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_South.png
+    East: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_East.png
+    North: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_North.png
+    West: /Textures/_SCM/Tiles/Edges/_WG_DecorImport_Tiles_nebula_floor_clay_West.png
   parent: NebulaFloorClay
   weather: true
 
 - type: tile
   id: WGFloorAerumnaClayRock
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   parent: ChompFloorOutdoorsLavalandAshrock
   weather: true
 
 # Grey ground between the dark chromite and the pale clay, round every clay flat, crystal bed and the hive.
 - type: tile
   id: WGFloorAerumnaDusk
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   parent: FloorCave
   weather: true
 
 - type: tile
   id: WGFloorAerumnaCrystalBed
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   parent: AuroraFloorExoplanetCrystal
   weather: true
 
@@ -67,25 +67,25 @@
     threshold: -1
   # Glowing slugs and shadow cats; only here, never in the open.
   # Small shrooms carpet the floor.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorAerumnaShroud]
     decals:
-    - LuaMFloraGoonMushrooms
-    - LuaMFloraGoonMushroomsType1
-    - LuaMFloraGoonMushroomsType2
-    - LuaMFloraGoonMushroomsType3
-    - LuaMFloraGoonMushroomsType4
-    - LuaMFloraGoonMushroomsType5
-    - LuaMFloraGoonMushroomsType6
-    - LuaMFloraNovaFloraMushroom
-    - LuaMFloraNovaFloraMushroomBlue
-    - LuaMFloraNovaFloraMushroomGreen
+    - SCMFloraGoonMushrooms
+    - SCMFloraGoonMushroomsType1
+    - SCMFloraGoonMushroomsType2
+    - SCMFloraGoonMushroomsType3
+    - SCMFloraGoonMushroomsType4
+    - SCMFloraGoonMushroomsType5
+    - SCMFloraGoonMushroomsType6
+    - SCMFloraNovaFloraMushroom
+    - SCMFloraNovaFloraMushroomBlue
+    - SCMFloraNovaFloraMushroomGreen
     threshold: 0.45
     noise: { seed: 73, noiseType: OpenSimplex2, frequency: 4 }
   # Taller caps between them.
-  - !type:BiomeDecalLayer # LuaM: collisionless flora as decals
+  - !type:BiomeDecalLayer # SCM: collisionless flora as decals
     allowedTiles: [WGFloorAerumnaShroud]
-    decals: [LuaMFloraNovaTallShroomColoredBlue, LuaMFloraNovaTallShroomColoredGreen, LuaMFloraNovaCapShroomColoredBlue, LuaMFloraNovaCapShroomColoredGreen]
+    decals: [SCMFloraNovaTallShroomColoredBlue, SCMFloraNovaTallShroomColoredGreen, SCMFloraNovaCapShroomColoredBlue, SCMFloraNovaCapShroomColoredGreen]
     threshold: 0.7
     noise: { seed: 74, noiseType: OpenSimplex2, frequency: 3 }
   # Bioluminescent plants, glowshrooms and lightshrooms light the dark.
@@ -177,7 +177,7 @@
 # lays stands on the hive ground only; the weeds never spread (WGXenoWeedsWild) and the eggs lie dormant until walked up to.
 - type: tile
   id: WGFloorAerumnaHive
-  edgeSpritePriority: -2 # LuaM: soft borders between planet ground tiles
+  edgeSpritePriority: -2 # SCM: soft borders between planet ground tiles
   parent: ChompFloorOutdoorsRocksCetus
   weather: true
 

@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using System.Numerics; // LuaM: compact machine icons
+using System.Numerics; // SCM: compact machine icons
 using Content.Client.Guidebook.Richtext;
 using Content.Client.Message;
 using Content.Client.UserInterface.ControlExtensions;
@@ -88,7 +88,7 @@ public sealed partial class GuideMicrowaveEmbed : PanelContainer, IDocumentTag, 
 
         RepresentedPrototype = entity; // Lua
 
-        IconContainer.AddChild(new GuideEntityEmbed(recipe.Result, false, false, compact: true)); // LuaM
+        IconContainer.AddChild(new GuideEntityEmbed(recipe.Result, false, false, compact: true)); // SCM
         ResultName.SetMarkup(Loc.GetString("guidebook-microwave-recipe-name-display", ("amount", recipe.ResultCount), ("name", entity.Name))); // Mono
         ResultDescription.SetMarkup(entity.Description);
     }
@@ -99,7 +99,7 @@ public sealed partial class GuideMicrowaveEmbed : PanelContainer, IDocumentTag, 
         {
             var ingredient = _prototype.Index<EntityPrototype>(product);
 
-            var icon = new GuideEntityEmbed(product, false, false, compact: true); // LuaM: inventory-sized icon
+            var icon = new GuideEntityEmbed(product, false, false, compact: true); // SCM: inventory-sized icon
 
             // solid name
 
@@ -122,7 +122,7 @@ public sealed partial class GuideMicrowaveEmbed : PanelContainer, IDocumentTag, 
             var solidQuantityLabel = new RichTextLabel();
             solidQuantityLabel.SetMessage(solidQuantityMsg);
 
-            AddIngredientRow(icon, solidNameLabel, solidQuantityLabel); // LuaM
+            AddIngredientRow(icon, solidNameLabel, solidQuantityLabel); // SCM
         }
     }
 
@@ -166,11 +166,11 @@ public sealed partial class GuideMicrowaveEmbed : PanelContainer, IDocumentTag, 
             var liquidQuantityLabel = new RichTextLabel();
             liquidQuantityLabel.SetMessage(liquidQuantityMsg);
 
-            AddIngredientRow(liquidColorLabel, liquidNameLabel, liquidQuantityLabel); // LuaM
+            AddIngredientRow(liquidColorLabel, liquidNameLabel, liquidQuantityLabel); // SCM
         }
     }
 
-    // LuaM-start: the name gets only the remaining row width and can wrap.
+    // SCM-start: the name gets only the remaining row width and can wrap.
     private void AddIngredientRow(Control icon, Control name, Control quantity)
     {
         icon.SetWidth = 32;
@@ -185,7 +185,7 @@ public sealed partial class GuideMicrowaveEmbed : PanelContainer, IDocumentTag, 
         row.AddChild(quantity);
         IngredientsList.AddChild(row);
     }
-    // LuaM-end
+    // SCM-end
 
     private void GenerateIngredients(FoodRecipePrototype recipe)
     {
@@ -236,7 +236,7 @@ public sealed partial class GuideMicrowaveEmbed : PanelContainer, IDocumentTag, 
     // Frontier: convenience function to add a machine to the recipe
     private void AppendMachineTexture(string path, string state)
     {
-        var machineTexture = new TextureRect // LuaM: machine previews use compact fixed slots too.
+        var machineTexture = new TextureRect // SCM: machine previews use compact fixed slots too.
         {
             SetSize = new Vector2(24, 24),
             Stretch = TextureRect.StretchMode.KeepAspectCentered,

@@ -2,7 +2,7 @@
   id: across_the_void
   name: Guillaume David - Across The Void
   path:
-    path: /Audio/Lobby/across_the_void.ogg # LuaM
+    path: /Audio/Lobby/across_the_void.ogg # SCM
 
 - type: jukebox
   id: dawsons_christian

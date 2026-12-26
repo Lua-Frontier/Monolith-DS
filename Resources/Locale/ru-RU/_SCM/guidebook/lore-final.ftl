@@ -1,0 +1,10 @@
+guide-entry-scmlore = Лор сектора
+guide-entry-scmloresector = Колосс и циклы Харибды
+guide-entry-scmloremonolith = Монолит
+guide-entry-scmloretsf = Транс-Солнечная Федерация
+guide-entry-scmlorean = Авангард Нордфолла
+guide-entry-scmlorecoloss = Колосс
+guide-entry-scmloremmc = ММС
+guide-entry-scmloreussp = СССП
+guide-entry-scmloreviper = ЧВК «Вайпер»
+guide-entry-scmlorejupiter = Крах крейсера «Юпитер»

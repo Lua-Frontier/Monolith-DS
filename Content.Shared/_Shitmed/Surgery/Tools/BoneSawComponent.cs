@@ -5,8 +5,8 @@ namespace Content.Shared._Shitmed.Medical.Surgery.Tools;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class BoneSawComponent : Component, ISurgeryToolComponent
 {
-    public string ToolName => "a bone saw"; // LuaM: itemswitch-component-state-bonesaw > itemswitch-component-state-bonesetter
-    [DataField] // LuaM
+    public string ToolName => "a bone saw"; // SCM: itemswitch-component-state-bonesaw > itemswitch-component-state-bonesetter
+    [DataField] // SCM
     public bool? Used { get; set; } = null;
     
     /// <summary>

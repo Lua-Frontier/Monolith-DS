@@ -37,7 +37,7 @@ public sealed partial class OverwatchConsoleSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        // LuaM: the common announcement HUD owns the network subscription and rendering.
+        // SCM: the common announcement HUD owns the network subscription and rendering.
 
         SubscribeLocalEvent<RatOverwatchRelayedSoundComponent, ComponentRemove>(OnRelayedRemove);
         SubscribeLocalEvent<RatOverwatchRelayedSoundComponent, EntityTerminatingEvent>(OnRelayedRemove);
@@ -45,7 +45,7 @@ public sealed partial class OverwatchConsoleSystem : EntitySystem
 
     }
 
-    // LuaM: screen announcements are routed through the common client HUD queue.
+    // SCM: screen announcements are routed through the common client HUD queue.
     private void OnLocalWatchingRemoved(Entity<RatOverwatchWatchingComponent> ent, ref ComponentRemove args)
     {
         if (_player.LocalEntity != ent.Owner)

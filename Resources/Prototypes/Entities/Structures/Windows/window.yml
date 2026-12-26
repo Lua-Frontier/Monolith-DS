@@ -89,8 +89,8 @@
     scalingPower: 0.0005
   - type: IconSmooth
     key: basewindows # Mono
-    additionalKeys: [ walls ] # LuaM: joins the walls with a frame post where it meets them
-    jointBase: joint # LuaM
+    additionalKeys: [ walls ] # SCM: joins the walls with a frame post where it meets them
+    jointBase: joint # SCM
     base: window
   - type: InteractionPopup
     interactSuccessString: comp-window-knock
@@ -134,8 +134,8 @@
   - type: StaticPrice
     price: 35 # Frontier: 70<35
   - type: ToggleableOccluder # Goob
-    toggleSound: # LuaM
-      path: /Audio/_LuaM/Effects/tintedwindowswitch.ogg
+    toggleSound: # SCM
+      path: /Audio/_SCM/Effects/tintedwindowswitch.ogg
       params:
         volume: -4
         variation: 0.05
@@ -191,11 +191,11 @@
   - type: Icon
     sprite: Structures/Windows/directional.rsi
     state: window
-  # LuaM-start: lets the wall style of the shuttle change the sprite, joins nothing
+  # SCM-start: lets the wall style of the shuttle change the sprite, joins nothing
   - type: IconSmooth
     key: directionalwindows
     mode: NoSprite
-  # LuaM-end
+  # SCM-end
   - type: InteractionPopup
     interactSuccessString: comp-window-knock
     messagePerceivedByOthers: comp-window-knock

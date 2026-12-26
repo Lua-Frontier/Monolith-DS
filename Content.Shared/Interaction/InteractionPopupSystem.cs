@@ -1,5 +1,5 @@
 using Content.Shared.Bed.Sleep;
-using Content.Shared.Humanoid; // LuaM
+using Content.Shared.Humanoid; // SCM
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction.Components;
 using Content.Shared.Interaction.Events;
@@ -85,7 +85,7 @@ public sealed partial class InteractionPopupSystem : EntitySystem
         var msg = ""; // Stores the text to be shown in the popup message
         SoundSpecifier? sfx = null; // Stores the filepath of the sound to be played
 
-        var predict = component.Predict // LuaM
+        var predict = component.Predict // SCM
                       && component.SuccessChance is 0 or 1
                       && component.InteractSuccessSpawn == null
                       && component.InteractFailureSpawn == null;
@@ -93,14 +93,14 @@ public sealed partial class InteractionPopupSystem : EntitySystem
         if (_netMan.IsClient && !predict)
             return;
 
-        // LuaM start
+        // SCM start
         var successChance = component.SuccessChance;
         if (component.SuccessForSameSpecies
             && TryComp<HumanoidAppearanceComponent>(user, out var userHumanoid)
             && TryComp<HumanoidAppearanceComponent>(uid, out var targetHumanoid)
             && userHumanoid.Species == targetHumanoid.Species)
             successChance = 1f;
-        // LuaM end
+        // SCM end
 
         if (_random.Prob(successChance))
         {

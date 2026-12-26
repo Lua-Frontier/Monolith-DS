@@ -6,7 +6,7 @@ using Content.Shared._Mono.FireControl;
 using Content.Shared.Power;
 using Content.Shared.Weapons.Ranged.Components;
 using Robust.Shared.Map;
-using Robust.Shared.Map.Components; // LuaM
+using Robust.Shared.Map.Components; // SCM
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
 using System.Linq;
@@ -34,7 +34,7 @@ public sealed partial class FireControlSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private RotateToFaceSystem _rotateToFace = default!;
-    [Dependency] private Content.Server._CE.ZLevels.Core.CEZLevelsSystem _luamZLevels = default!; // LuaM
+    [Dependency] private Content.Server._CE.ZLevels.Core.CEZLevelsSystem _scmZLevels = default!; // SCM
     /// <summary>
     /// Dictionary of entities that have visualization enabled
     /// </summary>
@@ -43,7 +43,7 @@ public sealed partial class FireControlSystem : EntitySystem
     private EntityQuery<SpaceArtilleryComponent> _artilleryQuery;
     private EntityQuery<FireControlRotateComponent> _fireRotateQuery;
     private EntityQuery<GunComponent> _gunQuery;
-    private EntityQuery<MapGridComponent> _gridQuery; // LuaM
+    private EntityQuery<MapGridComponent> _gridQuery; // SCM
 
     public override void Initialize()
     {
@@ -66,7 +66,7 @@ public sealed partial class FireControlSystem : EntitySystem
         _artilleryQuery = GetEntityQuery<SpaceArtilleryComponent>();
         _fireRotateQuery = GetEntityQuery<FireControlRotateComponent>();
         _gunQuery = GetEntityQuery<GunComponent>();
-        _gridQuery = GetEntityQuery<MapGridComponent>(); // LuaM
+        _gridQuery = GetEntityQuery<MapGridComponent>(); // SCM
     }
 
     private void OnPowerChanged(EntityUid uid, FireControlServerComponent component, PowerChangedEvent args)
@@ -279,7 +279,7 @@ public sealed partial class FireControlSystem : EntitySystem
         var hardpointValid = true;
         if (TryComp<HardpointAnchorableOnlyComponent>(controllable, out var hardpointAnchorable))
         {
-            // LuaM: anchoredTo == null > the hardpoint must also still exist, a gun kept firing after its hardpoint was destroyed
+            // SCM: anchoredTo == null > the hardpoint must also still exist, a gun kept firing after its hardpoint was destroyed
             if (hardpointAnchorable.anchoredTo is not { } hardpoint || TerminatingOrDeleted(hardpoint))
                 return false;
         }
@@ -315,8 +315,8 @@ public sealed partial class FireControlSystem : EntitySystem
         if (!Resolve(controllable, ref component))
             return 0;
 
-        if (component.ProcessingPowerCost is { } cost) // LuaM
-            return cost; // LuaM
+        if (component.ProcessingPowerCost is { } cost) // SCM
+            return cost; // SCM
 
         if (!TryComp<ShipGunClassComponent>(controllable, out var classComponent))
             return 0;
@@ -400,7 +400,7 @@ public sealed partial class FireControlSystem : EntitySystem
             || HasComp<FTLComponent>(grid)
             || HasComp<Content.Server._WG.Planets.Hop.WGPlanetHopComponent>(grid) // WOLFGATE(Planets): no firing mid-hop
             || HasComp<SpaceArtilleryDisabledGridComponent>(grid)
-            || _luamZLevels.LuaMNearPlanetGround(grid) // LuaM: no ship guns on or just over a planet's ground
+            || _scmZLevels.SCMNearPlanetGround(grid) // SCM: no ship guns on or just over a planet's ground
         )
             return false;
 
@@ -412,19 +412,19 @@ public sealed partial class FireControlSystem : EntitySystem
         return true;
     }
 
-    // LuaM-start: the gunner hears why the guns are quiet, once in a while rather than on every held click
-    private readonly Dictionary<EntityUid, TimeSpan> _luamNextGroundWarning = new();
+    // SCM-start: the gunner hears why the guns are quiet, once in a while rather than on every held click
+    private readonly Dictionary<EntityUid, TimeSpan> _scmNextGroundWarning = new();
 
-    public void LuaMWarnGroundFire(EntityUid grid, EntityUid? actor)
+    public void SCMWarnGroundFire(EntityUid grid, EntityUid? actor)
     {
-        if (actor is not { } user || !_luamZLevels.LuaMNearPlanetGround(grid)
-            || _timing.CurTime < _luamNextGroundWarning.GetValueOrDefault(user))
+        if (actor is not { } user || !_scmZLevels.SCMNearPlanetGround(grid)
+            || _timing.CurTime < _scmNextGroundWarning.GetValueOrDefault(user))
             return;
 
-        _luamNextGroundWarning[user] = _timing.CurTime + TimeSpan.FromSeconds(2);
-        _popup.PopupEntity(Loc.GetString("luam-ship-guns-ground"), user, user);
+        _scmNextGroundWarning[user] = _timing.CurTime + TimeSpan.FromSeconds(2);
+        _popup.PopupEntity(Loc.GetString("scm-ship-guns-ground"), user, user);
     }
-    // LuaM-end
+    // SCM-end
 
     public void FireWeapons(EntityUid server, List<NetEntity> weapons, NetCoordinates coordinates, FireControlServerComponent? component = null)
     {
@@ -556,7 +556,7 @@ public sealed partial class FireControlSystem : EntitySystem
     /// <summary>
     /// Checks if a weapon is ready to fire.
     /// </summary>
-    public bool CanFire(EntityUid weapon, FireControllableComponent comp, bool noServer = false) // LuaM: public for ShipTargetingSystem
+    public bool CanFire(EntityUid weapon, FireControllableComponent comp, bool noServer = false) // SCM: public for ShipTargetingSystem
     {
         // Check if weapon is powered
         if (!_power.IsPowered(weapon))
@@ -600,14 +600,14 @@ public sealed partial class FireControlSystem : EntitySystem
         var targetDistance = Vector2.Distance(weaponPos, targetPos);
         var rayDistance = Math.Min(targetDistance, maxDistance);
 
-        // LuaM-start: only our own grid can block the shot, so the ray doesn't need to cross space and enemy ships
+        // SCM-start: only our own grid can block the shot, so the ray doesn't need to cross space and enemy ships
         if (weaponGridUid != null && _gridQuery.TryComp(weaponGridUid, out var weaponGrid))
         {
             var gridBox = _xform.GetWorldMatrix(weaponGridUid.Value).TransformBox(weaponGrid.LocalAABB);
             if (gridBox.Contains(weaponPos))
                 rayDistance = MathF.Min(rayDistance, RayExitDistance(gridBox, weaponPos, direction) + 1f);
         }
-        // LuaM-end
+        // SCM-end
 
         // Initialize ray collision
         var ray = new CollisionRay(weaponPos, direction, collisionMask: (int)(CollisionGroup.Opaque | CollisionGroup.Impassable));
@@ -643,13 +643,13 @@ public sealed partial class FireControlSystem : EntitySystem
             IgnoreEntityNotOnSameGrid,
             rayDistance,
             returnOnFirstHit: true // We only need to know if there's ANY obstacle
-        ); // LuaM: no ToList copy
+        ); // SCM: no ToList copy
 
         // Has line of sight if there are no obstacles in the path
-        return !raycastResults.Any(); // LuaM
+        return !raycastResults.Any(); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Distance along a ray that starts inside the box to the point where it leaves the box.
     /// </summary>
@@ -669,7 +669,7 @@ public sealed partial class FireControlSystem : EntitySystem
 
         return MathF.Max(exit, 0f);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Checks if a weapon can fire in a specific direction without obstacles

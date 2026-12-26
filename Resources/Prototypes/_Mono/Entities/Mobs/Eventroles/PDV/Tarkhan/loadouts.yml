@@ -1,20 +1,20 @@
 - type: startingGear
   id: PDVTarkhanGearEvent
   equipment:
-    jumpsuit: ClothingUniformJumpsuitTarkhan # LuaM: ClothingUniformJumpsuitNfsdTacCream > ClothingUniformJumpsuitTarkhan
-    back: ClothingBackpackHolding # LuaM: ClothingBackpackPDVTarkhan > ClothingBackpackHolding
-    ears: ClothingHeadsetAltTarkhan # LuaM: ClothingHeadsetAltVanguardCommand > ClothingHeadsetAltTarkhan
-    gloves: ClothingHandsGlovesTarkhan # LuaM: ClothingHandsGlovesTacticalCombatBlack > ClothingHandsGlovesTarkhan
+    jumpsuit: ClothingUniformJumpsuitTarkhan # SCM: ClothingUniformJumpsuitNfsdTacCream > ClothingUniformJumpsuitTarkhan
+    back: ClothingBackpackHolding # SCM: ClothingBackpackPDVTarkhan > ClothingBackpackHolding
+    ears: ClothingHeadsetAltTarkhan # SCM: ClothingHeadsetAltVanguardCommand > ClothingHeadsetAltTarkhan
+    gloves: ClothingHandsGlovesTarkhan # SCM: ClothingHandsGlovesTacticalCombatBlack > ClothingHandsGlovesTarkhan
     outerClothing: ClothingOuterHardsuitTarkhan
-    suitstorage: JetpackTarkhanFilled # LuaM
-    shoes: ClothingShoesBootsMagTarkhan # LuaM: ClothingShoesBootsMagAshen > ClothingShoesBootsMagPDVAdvanced > ClothingShoesBootsMagTarkhan
-    mask: ClothingMaskGasTarkhan # LuaM
+    suitstorage: JetpackTarkhanFilled # SCM
+    shoes: ClothingShoesBootsMagTarkhan # SCM: ClothingShoesBootsMagAshen > ClothingShoesBootsMagPDVAdvanced > ClothingShoesBootsMagTarkhan
+    mask: ClothingMaskGasTarkhan # SCM
     id: PDVTarkhanPDA
     pocket1: CrowbarPocket
     pocket2: RadioHandheldNF
     belt: ClothingBeltWebbingsPDVTarkhan
     neck: ClothingNeckIFFOrange
-  # LuaM-start
+  # SCM-start
   storage:
     back:
     - PDVHandheldOverwatchConsole
@@ -25,6 +25,6 @@
     - CQCManual
     - PowerCellAntiqueProto
     - PowerCellAntiqueProto
-  # LuaM-end
+  # SCM-end
   inhand:
   - UndeterminedPDVTarkhanKit

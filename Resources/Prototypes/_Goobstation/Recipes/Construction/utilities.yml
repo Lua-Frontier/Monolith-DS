@@ -6,14 +6,14 @@
   startNode: start
   targetNode: inline_filter
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: _Goobstation/Structures/Piping/inlinegasfilter.rsi
     state: gasFilter
   conditions:
   - !type:NoUnstackableInTile
-  # LuaM-start
+  # SCM-start
   layers:
   - sprite: Structures/Piping/Atmospherics/pipe.rsi
     state: pipeTrinaryConnectors
@@ -23,7 +23,7 @@
   - GasFilterInline
   - GasFilterInlineAlt1
   - GasFilterInlineAlt2
-  # LuaM-end
+  # SCM-end
 
 - type: construction
   id: HeatExchangerInline

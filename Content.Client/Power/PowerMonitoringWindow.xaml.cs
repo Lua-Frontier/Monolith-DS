@@ -290,7 +290,7 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
 
     private int AlphabeticalSort(PowerMonitoringConsoleEntry x, PowerMonitoringConsoleEntry y)
     {
-        // LuaM start
+        // SCM start
         var xName = x.MetaData?.EntityName;
         var yName = y.MetaData?.EntityName;
 
@@ -304,7 +304,7 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
 
         var result = string.Compare(xName, yName, StringComparison.CurrentCulture);
         return result != 0 ? result : x.NetEntity.CompareTo(y.NetEntity);
-        // LuaM end
+        // SCM end
     }
 }
 

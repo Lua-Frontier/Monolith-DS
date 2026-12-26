@@ -4,8 +4,8 @@
   id: EnergySwordWelder
   description: Roughly converted from a welding tool, this energy sword hums an unstable flame. It looks like it's about to fall apart.
   components:
-  - type: MeleeWeapon # LuaM
-    range: 1.8 # LuaM: melee range +20% for swords, sabres and mantis blades
+  - type: MeleeWeapon # SCM
+    range: 1.8 # SCM: melee range +20% for swords, sabres and mantis blades
   - type: Sprite
     sprite: _Goobstation/Objects/Weapons/Melee/e_sword_welder.rsi
     layers:
@@ -32,8 +32,8 @@
         variation: 0.125
     activatedDamage:
         types:
-            Slash: 30 # LuaM: 8 > 30, Heat 22 moved to Slash
-            # Heat: 22 # Commented by LuaM: moved to Slash
+            Slash: 30 # SCM: 8 > 30, Heat 22 moved to Slash
+            # Heat: 22 # Commented by SCM: moved to Slash
   - type: ItemToggle
     soundActivate:
       path: /Audio/_Goobstation/Weapons/EswordWelder/on.ogg

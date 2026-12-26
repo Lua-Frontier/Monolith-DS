@@ -5,7 +5,7 @@ using Content.Shared.NodeContainer;
 using Content.Shared.Procedural;
 using Content.Shared.Procedural.PostGeneration;
 using Robust.Shared.Random;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -59,7 +59,7 @@ public sealed partial class DungeonJob
             return; // Frontier: empty check
 
         var startNodes = new List<Vector2i>(cableTiles);
-        SeededRandom.Shuffle(random, startNodes); // LuaM
+        SeededRandom.Shuffle(random, startNodes); // SCM
         var start = startNodes[0];
         var remaining = new HashSet<Vector2i>(startNodes);
         var frontier = new PriorityQueue<Vector2i, float>();
@@ -76,7 +76,7 @@ public sealed partial class DungeonJob
             {
                 var newStart = remaining.First();
                 frontier.Enqueue(newStart, 0f);
-                costSoFar[newStart] = 0f; // LuaM
+                costSoFar[newStart] = 0f; // SCM
                 lastDirection[newStart] = Direction.Invalid;
             }
 

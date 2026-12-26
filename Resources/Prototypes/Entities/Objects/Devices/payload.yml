@@ -39,22 +39,22 @@
     - trigger:
         !type:DamageTypeTrigger
         damageType: Heat
-        damage: 75 # LuaM: 25 > 75, explosives are 3x tougher
+        damage: 75 # SCM: 25 > 75, explosives are 3x tougher
       behaviors:
       - !type:ExplodeBehavior
     - trigger:
         !type:DamageTrigger
-        damage: 150 # LuaM: 50 > 150, explosives are 3x tougher
+        damage: 150 # SCM: 50 > 150, explosives are 3x tougher
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  - type: PhysicalComposition # LuaM recyclable
+  - type: PhysicalComposition # SCM recyclable
     materialComposition:
-      Steel: 50 # LuaM 100 > 50
-      Plastic: 50 # LuaM 100 > 50
-      Glass: 25 # LuaM 50 > 25
-      Plasma: 25 # LuaM 50 > 25
-      Silver: 25 # LuaM 50 > 25
+      Steel: 50 # SCM 100 > 50
+      Plastic: 50 # SCM 100 > 50
+      Glass: 25 # SCM 50 > 25
+      Plasma: 25 # SCM 50 > 25
+      Silver: 25 # SCM 50 > 25
 
 - type: entity
   name: chemical payload
@@ -91,10 +91,10 @@
       BeakerSlotB: !type:ContainerSlot
   - type: StaticPrice
     price: 60
-  - type: PhysicalComposition # LuaM recyclable
+  - type: PhysicalComposition # SCM recyclable
     materialComposition:
-      Steel: 100 # LuaM 200 > 100
-      Plastic: 150 # LuaM 300 > 150
+      Steel: 100 # SCM 200 > 100
+      Plastic: 150 # SCM 300 > 150
       
   
 
@@ -113,8 +113,8 @@
     - type: EmitSoundOnTrigger
       sound:
         path: "/Audio/Effects/flash_bang.ogg"
-    - type: PhysicalComposition # LuaM recyclable
+    - type: PhysicalComposition # SCM recyclable
       materialComposition:
-        Steel: 25 # LuaM 50 > 25
-        Plastic: 50 # LuaM 100 > 50
-        Glass: 25 # LuaM 50 > 25
+        Steel: 25 # SCM 50 > 25
+        Plastic: 50 # SCM 100 > 50
+        Glass: 25 # SCM 50 > 25

@@ -24,14 +24,14 @@
         reagents:
         - ReagentId: Water
           Quantity: 9999999
-  # LuaM-start
+  # SCM-start
   # - type: SolutionRegeneration
   #   solution: tank
   #   generated:
   #     reagents:
   #     - ReagentId: Water
   #       Quantity: 100
-  # LuaM-end
+  # SCM-end
   - type: DrainableSolution
     solution: pool
   - type: SpeedModifierContacts
@@ -68,8 +68,8 @@
       collection: FootstepWater
       params:
         volume: 8
-    priority: -1 # LuaM: catwalks, carpets and tables over the water are heard instead
-    barefoot: true # LuaM: splashes under bare feet too
+    priority: -1 # SCM: catwalks, carpets and tables over the water are heard instead
+    barefoot: true # SCM: splashes under bare feet too
   - type: StepTrigger
     requiredTriggeredSpeed: 0
     intersectRatio: 0.1
@@ -119,14 +119,14 @@
         reagents:
         - ReagentId: Water
           Quantity: 9999999
-  # LuaM-start
+  # SCM-start
   # - type: SolutionRegeneration
   #   solution: tank
   #   generated:
   #     reagents:
   #     - ReagentId: Water
   #       Quantity: 100
-  # LuaM-end
+  # SCM-end
   - type: DrainableSolution
     solution: pool
   - type: SpeedModifierContacts
@@ -146,7 +146,7 @@
         - ItemMask
         density: 1000
         hard: false
-      # LuaM-start: | fishing
+      # SCM-start: | fishing
       fishing:
         shape:
           !type:PhysShapeCircle
@@ -157,14 +157,14 @@
         - HighImpassable
         density: 1000
         hard: false
-      # LuaM-end
+      # SCM-end
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepWater
       params:
         volume: 8
-    priority: -1 # LuaM: catwalks, carpets and tables over the water are heard instead
-    barefoot: true # LuaM: splashes under bare feet too
+    priority: -1 # SCM: catwalks, carpets and tables over the water are heard instead
+    barefoot: true # SCM: splashes under bare feet too
   - type: StepTrigger
     requiredTriggeredSpeed: 0
     intersectRatio: 0.1
@@ -174,12 +174,12 @@
   - type: TileEntityEffect
     effects:
     - !type:ExtinguishReaction
-  # LuaM-start: | fishing
+  # SCM-start: | fishing
   - type: FishingSpot
     fishList: !type:NestedSelector
       tableId: WaterFishingLootTable
     fishDefaultTimer: 25.0
     fishTimerVariety: 15.0
-  # LuaM-end
+  # SCM-end
   # WOLFGATE(GroundCover): lakes and ponds freeze over in cold air
   - type: WGFreezableWater

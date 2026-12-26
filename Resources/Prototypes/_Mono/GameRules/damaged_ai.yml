@@ -12,7 +12,7 @@
     children:
     - id: UnknownShuttleZenithE
     - id: UnknownShuttleRazorN
-    # - id: UnknownShuttleWyvern # Commented by LuaM: the Wyvern no longer arrives in Legacy
+    # - id: UnknownShuttleWyvern # Commented by SCM: the Wyvern no longer arrives in Legacy
     - id: UnknownShuttleZenith
     - id: UnknownShuttleWyrm
     - id: UnknownShuttleNebula
@@ -30,7 +30,7 @@
   - type: GameRule
     minPlayers: 32
   - type: LoadMapRule
-    gridPath: /Maps/_LuaM/ShuttleEvent/ZenithLuaM.yml # LuaM: /Maps/_Mono/ShuttleEvent/zenith.yml > /Maps/_LuaM/ShuttleEvent/ZenithLuaM.yml
+    gridPath: /Maps/_SCM/ShuttleEvent/ZenithSCM.yml # SCM: /Maps/_Mono/ShuttleEvent/zenith.yml > /Maps/_SCM/ShuttleEvent/ZenithSCM.yml
 
 - type: entity
   parent: BaseRandomShuttleRule
@@ -45,7 +45,7 @@
   - type: GameRule
     minPlayers: 32
   - type: LoadMapRule
-    gridPath: /Maps/_LuaM/ShuttleEvent/Zenith_ELuaM.yml # LuaM: /Maps/_Mono/ShuttleEvent/zenith_e.yml > /Maps/_LuaM/ShuttleEvent/Zenith_ELuaM.yml
+    gridPath: /Maps/_SCM/ShuttleEvent/Zenith_ESCM.yml # SCM: /Maps/_Mono/ShuttleEvent/zenith_e.yml > /Maps/_SCM/ShuttleEvent/Zenith_ESCM.yml
 
 - type: entity
   parent: BaseRandomShuttleRule
@@ -60,7 +60,7 @@
   - type: GameRule
     minPlayers: 32
   - type: LoadMapRule
-    gridPath: /Maps/_LuaM/ShuttleEvent/NebulaLuaM.yml # LuaM: /Maps/_Mono/ShuttleEvent/nebula.yml > /Maps/_LuaM/ShuttleEvent/NebulaLuaM.yml
+    gridPath: /Maps/_SCM/ShuttleEvent/NebulaSCM.yml # SCM: /Maps/_Mono/ShuttleEvent/nebula.yml > /Maps/_SCM/ShuttleEvent/NebulaSCM.yml
 
 - type: entity
   parent: BaseRandomShuttleRule
@@ -75,22 +75,22 @@
   - type: GameRule
     minPlayers: 15
   - type: LoadMapRule
-    gridPath: /Maps/_LuaM/ShuttleEvent/WyrmLuaM.yml # LuaM: /Maps/_Mono/ShuttleEvent/wyrm.yml > /Maps/_LuaM/ShuttleEvent/WyrmLuaM.yml
+    gridPath: /Maps/_SCM/ShuttleEvent/WyrmSCM.yml # SCM: /Maps/_Mono/ShuttleEvent/wyrm.yml > /Maps/_SCM/ShuttleEvent/WyrmSCM.yml
 
 - type: entity
   parent: BaseRandomShuttleRule
   id: UnknownShuttleRazorN
   components:
   - type: StationEvent
-    startAnnouncement: station-event-ai-razor-detected # LuaM: station-event-ai-shuttle-detected > station-event-ai-razor-detected
+    startAnnouncement: station-event-ai-razor-detected # SCM: station-event-ai-shuttle-detected > station-event-ai-razor-detected
     startAudio:
-      path: /Audio/Misc/delta_alt.ogg # LuaM: /Audio/Misc/notice1.ogg > /Audio/Misc/delta_alt.ogg
+      path: /Audio/Misc/delta_alt.ogg # SCM: /Audio/Misc/notice1.ogg > /Audio/Misc/delta_alt.ogg
     weight: 2 # rare but not too rare since it's in the T2 spawner
-    maxOccurrences: 1 # LuaM: 2 > 1
+    maxOccurrences: 1 # SCM: 2 > 1
   - type: GameRule
-    minPlayers: 40 # LuaM: 15 > 40
+    minPlayers: 40 # SCM: 15 > 40
   - type: LoadMapRule
-    gridPath: /Maps/_LuaM/ShuttleEvent/razorn.yml # LuaM: /Maps/_Mono/ShuttleEvent/razorn.yml > /Maps/_LuaM/ShuttleEvent/razorn.yml
+    gridPath: /Maps/_SCM/ShuttleEvent/razorn.yml # SCM: /Maps/_Mono/ShuttleEvent/razorn.yml > /Maps/_SCM/ShuttleEvent/razorn.yml
 
 - type: entity
   parent: BaseRandomShuttleRule
@@ -103,6 +103,6 @@
     weight: 1.5
     maxOccurrences: 1
   - type: GameRule
-    minPlayers: 40 # LuaM: 60 > 40
+    minPlayers: 40 # SCM: 60 > 40
   - type: LoadMapRule
-    gridPath: /Maps/_LuaM/ShuttleEvent/WyvernLuaM.yml # LuaM: /Maps/_Mono/ShuttleEvent/Wyvern.yml > /Maps/_LuaM/ShuttleEvent/WyvernLuaM.yml
+    gridPath: /Maps/_SCM/ShuttleEvent/WyvernSCM.yml # SCM: /Maps/_Mono/ShuttleEvent/Wyvern.yml > /Maps/_SCM/ShuttleEvent/WyvernSCM.yml

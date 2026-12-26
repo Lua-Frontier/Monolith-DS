@@ -1,7 +1,7 @@
 using Content.Shared.Construction;
-using Content.Shared.FixedPoint; // LuaM
+using Content.Shared.FixedPoint; // SCM
 using Content.Shared.Interaction;
-using Content.Shared.Stacks; // LuaM
+using Content.Shared.Stacks; // SCM
 using Content.Shared.Storage;
 using Content.Shared.Tools.Components;
 using Robust.Shared.Network;
@@ -14,7 +14,7 @@ public sealed partial class ToolRefinablSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private SharedToolSystem _toolSystem = default!;
-    [Dependency] private SharedStackSystem _stack = default!; // LuaM
+    [Dependency] private SharedStackSystem _stack = default!; // SCM
 
     public override void Initialize()
     {
@@ -28,7 +28,7 @@ public sealed partial class ToolRefinablSystem : EntitySystem
         if (args.Handled)
             return;
 
-        var count = GetRefineCount(uid, component, args.Used); // LuaM
+        var count = GetRefineCount(uid, component, args.Used); // SCM
 
         args.Handled = _toolSystem.UseTool(
             args.Used,
@@ -36,11 +36,11 @@ public sealed partial class ToolRefinablSystem : EntitySystem
             uid,
             component.RefineTime,
             component.QualityNeeded,
-            new WelderRefineDoAfterEvent(count), // LuaM: count
-            fuel: component.RefineFuel * count); // LuaM: * count
+            new WelderRefineDoAfterEvent(count), // SCM: count
+            fuel: component.RefineFuel * count); // SCM: * count
     }
 
-    // LuaM-start: a stack is refined whole, as far as the welder's fuel goes
+    // SCM-start: a stack is refined whole, as far as the welder's fuel goes
     /// <summary>
     /// How many units of a stack one welding refines: all of them, or as many as the fuel in the welder pays for.
     /// The fuel the welder burns just by being lit during the weld is kept aside, otherwise the weld would run dry
@@ -60,7 +60,7 @@ public sealed partial class ToolRefinablSystem : EntitySystem
         var affordable = (int) ((fuel.Float() - burned) / component.RefineFuel + 0.001f);
         return Math.Clamp(affordable, 1, stack.Count);
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnDoAfter(EntityUid uid, ToolRefinableComponent component, WelderRefineDoAfterEvent args)
     {
@@ -72,7 +72,7 @@ public sealed partial class ToolRefinablSystem : EntitySystem
 
         var xform = Transform(uid);
 
-        // LuaM-start: refine the counted units of a stack, the results come out as stacks too
+        // SCM-start: refine the counted units of a stack, the results come out as stacks too
         var count = args.Count;
         TryComp<StackComponent>(uid, out var stack);
         if (stack != null)
@@ -110,7 +110,7 @@ public sealed partial class ToolRefinablSystem : EntitySystem
             _stack.SetCount(uid, stack.Count - count, stack);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         Del(uid);
     }

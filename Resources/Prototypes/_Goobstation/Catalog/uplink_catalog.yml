@@ -7,7 +7,7 @@
   icon: { sprite: /Textures/Objects/Specific/Mech/mecha.rsi, state: darkgygax }
   productEntity: CrateCybersunDarkGygaxBundle
   cost:
-    Telecrystal: 425 # 400->200 - Mono, 200 > 425 - LuaM
+    Telecrystal: 425 # 400->200 - Mono, 200 > 425 - SCM
   categories:
   - UplinkAllies
   conditions:
@@ -23,7 +23,7 @@
   icon: { sprite: /Textures/Objects/Specific/Mech/mecha.rsi, state: mauler }
   productEntity: CrateCybersunMaulerBundle
   cost:
-    Telecrystal: 525 # 650->325 - Mono, 325 > 525 - LuaM
+    Telecrystal: 525 # 650->325 - Mono, 325 > 525 - SCM
   categories:
   - UplinkAllies
   conditions:
@@ -43,18 +43,18 @@
   categories:
   - UplinkWearables
 
-# Commented by LuaM: holo cigar removed from uplinks
+# Commented by SCM: holo cigar removed from uplinks
 #- type: listing
 #  id: UplinkHoloCigar
 #  name: uplink-holo-cigar-name
 #  description: uplink-holo-cigar-desc
 #  productEntity: HoloCigar
 #  cost:
-#    Telecrystal: 350 # LuaM 35 -> 350
+#    Telecrystal: 350 # SCM 35 -> 350
 #  categories:
 #  - UplinkWearables
 #  restockTime: 12600
-##  conditions: # Commented by LuaM
+##  conditions: # Commented by SCM
 ##  - !type:BuyerSpeciesCondition
 ##    whitelist:
 ##    - Human

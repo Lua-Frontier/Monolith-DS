@@ -17,7 +17,7 @@ public sealed partial class FireControlSystem
     /// List of active guided missiles that need cursor position updates
     /// </summary>
     private readonly HashSet<EntityUid> _activeMissiles = new();
-    private readonly HashSet<EntityUid> _activeConsoles = new(); // LuaM
+    private readonly HashSet<EntityUid> _activeConsoles = new(); // SCM
 
     /// <summary>
     /// Map of console entities to their current mouse positions
@@ -175,10 +175,10 @@ public sealed partial class FireControlSystem
     {
         base.Update(frameTime);
 
-        UpdatePendingConsoleUi(); // LuaM
+        UpdatePendingConsoleUi(); // SCM
         UpdatePendingShuttleConsoles(); // Lua
 
-// LuaM-start:
+// SCM-start:
         if (_activeMissiles.Count == 0 && _consoleMousePositions.Count == 0)
             return;
 
@@ -187,7 +187,7 @@ public sealed partial class FireControlSystem
             _consoleMousePositions.Clear();
             return;
         }
-// LuaM-end.
+// SCM-end.
 
         // Update target positions for active missiles based on the current cursor position
         foreach (var missileUid in _activeMissiles.ToArray())
@@ -224,8 +224,8 @@ public sealed partial class FireControlSystem
     private void CleanupConsolePositions()
     {
         // Get all consoles that are actually controlling missiles
-        var activeConsoles = _activeConsoles; // LuaM: new HashSet > reused buffer
-        activeConsoles.Clear(); // LuaM
+        var activeConsoles = _activeConsoles; // SCM: new HashSet > reused buffer
+        activeConsoles.Clear(); // SCM
         foreach (var missileUid in _activeMissiles)
         {
             if (TryComp<TargetGuidedComponent>(missileUid, out var guidedComp) &&

@@ -72,7 +72,7 @@
   description: A fashionable TSFMC cloak for the Captain and XO of the marine detachment.
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/Neck/Cloaks/tsfcaptaincloak.rsi # LuaM: _Mono > _LuaM, new sprite
+    sprite: _SCM/Clothing/Neck/Cloaks/tsfcaptaincloak.rsi # SCM: _Mono > _SCM, new sprite
 
 - type: entity
   parent: ClothingNeckBase
@@ -81,7 +81,7 @@
   description: A more subtle TSFMC cloak for an officer to blend in while still appearing commanding.
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/Neck/Cloaks/tsfofficerscloak.rsi # LuaM
+    sprite: _SCM/Clothing/Neck/Cloaks/tsfofficerscloak.rsi # SCM
 
 - type: entity
   parent: ClothingNeckBase

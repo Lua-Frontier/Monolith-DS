@@ -442,8 +442,8 @@ namespace Content.Server.Decals
                     Dirty(uid.Value, decals);
             }
 
-            if (PvsEnabled) // LuaM
-                GatherDirtyChunks(); // LuaM
+            if (PvsEnabled) // SCM
+                GatherDirtyChunks(); // SCM
 
             /* // Mono edit: early return is redundant, if PVS is disabled, it will clear at end anyways.
             if (!PvsEnabled)

@@ -59,7 +59,7 @@
   id: StickyGrenade
   components:
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: DemolitionCharge
     totalIntensity: 25

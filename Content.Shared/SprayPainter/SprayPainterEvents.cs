@@ -1,4 +1,4 @@
-using System.Linq; // LuaM
+using System.Linq; // SCM
 using Content.Shared.DoAfter;
 using Robust.Shared.Serialization;
 
@@ -10,7 +10,7 @@ public enum SprayPainterUiKey
     Key,
 }
 
-// LuaM-start
+// SCM-start
 [Serializable, NetSerializable]
 public sealed class SprayPainterVehicleColorMessage(string? hex) : BoundUserInterfaceMessage
 {
@@ -26,7 +26,7 @@ public sealed class SprayPainterVehicleColorMessage(string? hex) : BoundUserInte
             && Color.TryFromHex("#" + hex, out color);
     }
 }
-// LuaM-end
+// SCM-end
 
 [Serializable, NetSerializable]
 public sealed class SprayPainterSpritePickedMessage : BoundUserInterfaceMessage

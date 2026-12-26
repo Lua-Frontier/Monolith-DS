@@ -4,7 +4,7 @@ using Content.Shared._Mono.Radar;
 
 namespace Content.Shared.Movement.Components;
 
-[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause] // LuaM
+[RegisterComponent, NetworkedComponent, AutoGenerateComponentState, AutoGenerateComponentPause] // SCM
 public sealed partial class JetpackComponent : Component
 {
     [DataField, AutoNetworkedField]
@@ -16,22 +16,22 @@ public sealed partial class JetpackComponent : Component
     [ViewVariables(VVAccess.ReadWrite), DataField("verticalUsageMult")]
     public float UpwardsMultiplier = 5f; // 5x as expensive to go upwards; beware!!
 
-    // LuaM-start: the paid interval survives a brief suspension of thrust on a deck.
+    // SCM-start: the paid interval survives a brief suspension of thrust on a deck.
     [AutoPausedField]
     public TimeSpan NextGasUse;
-    // LuaM-end
+    // SCM-end
 
     [DataField] public EntProtoId ToggleAction = "ActionToggleJetpack";
 
     [DataField, AutoNetworkedField] public EntityUid? ToggleActionEntity;
 
-    [ViewVariables(VVAccess.ReadWrite), DataField("acceleration"), AutoNetworkedField] // LuaM
+    [ViewVariables(VVAccess.ReadWrite), DataField("acceleration"), AutoNetworkedField] // SCM
     public float Acceleration = 1f;
 
     [ViewVariables(VVAccess.ReadWrite), DataField("friction")]
     public float Friction = 0.25f; // same as off-grid friction
 
-    [ViewVariables(VVAccess.ReadWrite), DataField("weightlessModifier"), AutoNetworkedField] // LuaM
+    [ViewVariables(VVAccess.ReadWrite), DataField("weightlessModifier"), AutoNetworkedField] // SCM
     public float WeightlessModifier = 1.2f;
 
     /// <summary>
@@ -43,7 +43,7 @@ public sealed partial class JetpackComponent : Component
     /// <summary>
     /// CEZ: Maximum heave velocity.
     /// </summary>
-    [DataField, AutoNetworkedField] // LuaM: MODsuit adds the jetpack at runtime.
+    [DataField, AutoNetworkedField] // SCM: MODsuit adds the jetpack at runtime.
     public float FlightMaxSpeed = 1f;
 
     /// <summary>
@@ -58,5 +58,5 @@ public sealed partial class JetpackComponent : Component
     [DataField]
     public float FlightSettleGain = 2f;
 
-    public bool IsZMoving; // LuaM: true > false, only z-flight sets it, so in open space the climb cost never went away
+    public bool IsZMoving; // SCM: true > false, only z-flight sets it, so in open space the climb cost never went away
 }

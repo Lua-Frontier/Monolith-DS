@@ -6,12 +6,12 @@
   id: LeavesCannabis
   description: "Recently legalized in most galaxies."
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceLeavesCannabis
+    stackType: SCMProduceLeavesCannabis
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/cannabis.rsi
   - type: Produce
@@ -78,12 +78,12 @@
   id: LeavesCannabisRainbow
   description: "Is it supposed to be glowing like that...?"
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceLeavesCannabisRainbow
+    stackType: SCMProduceLeavesCannabisRainbow
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/rainbow_cannabis.rsi
   - type: Produce
@@ -179,12 +179,12 @@
   id: LeavesTea
   description: "Can be dried out to make tea."
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceLeavesTea
+    stackType: SCMProduceLeavesTea
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/tea_plant.rsi
   - type: Produce
@@ -218,12 +218,12 @@
   id: LeavesTobacco
   description: "Dry them out to make some smokes."
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceLeavesTobacco
+    stackType: SCMProduceLeavesTobacco
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: Objects/Specific/Hydroponics/tobacco.rsi
   - type: Produce

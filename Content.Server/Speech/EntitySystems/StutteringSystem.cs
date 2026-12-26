@@ -1,20 +1,20 @@
 using System.Text;
 using System.Text.RegularExpressions;
 using Content.Server.Speech.Components;
-using Content.Shared.Speech; // LuaM
+using Content.Shared.Speech; // SCM
 using Content.Shared.Speech.EntitySystems;
 using Content.Shared.StatusEffect;
 using Robust.Shared.Random;
 
 namespace Content.Server.Speech.EntitySystems 
 {
-    public sealed partial class StutteringSystem : SharedStutteringSystem // LuaM: public sealed partiral class > public sealed class
+    public sealed partial class StutteringSystem : SharedStutteringSystem // SCM: public sealed partiral class > public sealed class
     {
-        [Dependency] private StatusEffectsSystem _statusEffectsSystem = default!; // LuaM: private > private readonly
-        [Dependency] private IRobustRandom _random = default!; // LuaM: private > private readonly
+        [Dependency] private StatusEffectsSystem _statusEffectsSystem = default!; // SCM: private > private readonly
+        [Dependency] private IRobustRandom _random = default!; // SCM: private > private readonly
 
         // Regex of characters to stutter.
-        private static readonly Regex Stutter = new(@"[b-df-hj-np-tv-zбвгджзйклмнпрстфхцчшщ]", // LuaM: added Russian consonants
+        private static readonly Regex Stutter = new(@"[b-df-hj-np-tv-zбвгджзйклмнпрстфхцчшщ]", // SCM: added Russian consonants
             RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
         public override void Initialize()
@@ -27,14 +27,14 @@ namespace Content.Server.Speech.EntitySystems
             if (!Resolve(uid, ref status, false))
                 return;
 
-//            _statusEffectsSystem.TryAddStatusEffect<StutteringAccentComponent>(uid, StutterKey, time, refresh, status); // Commented by LuaM
-// LuaM-start:
-            if (Terminating(uid)) // LuaM
+//            _statusEffectsSystem.TryAddStatusEffect<StutteringAccentComponent>(uid, StutterKey, time, refresh, status); // Commented by SCM
+// SCM-start:
+            if (Terminating(uid)) // SCM
                 return;
 
-            _statusEffectsSystem.TryAddStatusEffect<StutteringAccentComponent>(uid, StutterKey, time, refresh, status); // LuaM: "Stuttering" key did not exist
+            _statusEffectsSystem.TryAddStatusEffect<StutteringAccentComponent>(uid, StutterKey, time, refresh, status); // SCM: "Stuttering" key did not exist
         }
-// LuaM-end.
+// SCM-end.
 
         private void OnAccent(EntityUid uid, StutteringAccentComponent component, AccentGetEvent args)
         {
@@ -52,8 +52,8 @@ namespace Content.Server.Speech.EntitySystems
             for (var i = 0; i < length; i++)
             {
                 newLetter = message[i].ToString();
-                var wordStart = i == 0 || !char.IsLetter(message[i - 1]); // LuaM
-                if (wordStart && Stutter.IsMatch(newLetter) && _random.Prob(component.MatchRandomProb)) // LuaM: wordStart
+                var wordStart = i == 0 || !char.IsLetter(message[i - 1]); // SCM
+                if (wordStart && Stutter.IsMatch(newLetter) && _random.Prob(component.MatchRandomProb)) // SCM: wordStart
                 {
                     if (_random.Prob(component.FourRandomProb))
                     {

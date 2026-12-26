@@ -7,12 +7,12 @@
   suffix: AI
   parent: [BaseStructure, BaseFactionGearOtherFactionT2]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
-    - LuaMDroneLoot
+    - SCMDroneLoot
     - ColossusCatalogueDrones
-  # LuaM-end
+  # SCM-end
   - type: Destructible
     thresholds:
     - trigger:
@@ -256,7 +256,7 @@
   suffix: AI, Drone-Quake
   components:
   - type: HTN
-    sleepPlayerCheckRangeOverride: 4000 # LuaM: 8000 > 4000, like the Assembly core
+    sleepPlayerCheckRangeOverride: 4000 # SCM: 8000 > 4000, like the Assembly core
     rootTask:
       task: DroneCompoundQuake
       

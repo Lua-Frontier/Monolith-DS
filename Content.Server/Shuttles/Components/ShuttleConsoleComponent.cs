@@ -67,7 +67,7 @@ namespace Content.Server.Shuttles.Components
         public SoundSpecifier? AutopilotDoneSound = new SoundPathSpecifier("/Audio/Effects/Shuttle/radar_ping.ogg");
         // </Mono>
 
-        // LuaM-start: 
+        // SCM-start:
         [ViewVariables(VVAccess.ReadWrite)]
         public float? AutopilotMaxSpeed;
 
@@ -76,7 +76,7 @@ namespace Content.Server.Shuttles.Components
         /// </summary>
         [ViewVariables]
         public bool AutopilotStopping;
-        // LuaM-end
+        // SCM-end
 
         // Network Port Button Source Ports
         [DataField]

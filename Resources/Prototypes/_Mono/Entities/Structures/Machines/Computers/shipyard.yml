@@ -14,11 +14,11 @@
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_ussp
     - map: ["computerLayerKeys"]
@@ -45,17 +45,17 @@
     sprite: _Mono/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_SHM
     - map: ["computerLayerKeys"]
       state: gunnery_keys
-  - type: ShipyardConsole # LuaM: был внутри слоёв спрайта
-    shipyardChannel: Traffic # LuaM: SHM > Traffic, канала SHM нет
+  - type: ShipyardConsole # SCM: был внутри слоёв спрайта
+    shipyardChannel: Traffic # SCM: SHM > Traffic, канала SHM нет
     secretShipyardChannel: Nfsd
     canTransferDeed: false
 
@@ -75,17 +75,17 @@
     sprite: _Mono/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_DrakeIndustries
     - map: ["computerLayerKeys"]
       state: gunnery_keys
-  - type: ShipyardConsole # LuaM: был внутри слоёв спрайта
-    shipyardChannel: Traffic # LuaM: SHM > Traffic, канала SHM нет
+  - type: ShipyardConsole # SCM: был внутри слоёв спрайта
+    shipyardChannel: Traffic # SCM: SHM > Traffic, канала SHM нет
     secretShipyardChannel: Nfsd
     canTransferDeed: false
 
@@ -105,11 +105,11 @@
     sprite: _Mono/Structures/Machines/computers.rsi
     layers: #Reusing as the DI computer sprites aren't in use to my knowledge.
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_DrakeIndustries
     - map: ["computerLayerKeys"]
@@ -135,16 +135,16 @@
     sprite: _Mono/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_MMC
     - map: ["computerLayerKeys"]
       state: gunnery_keys
-  - type: ShipyardConsole # LuaM: был внутри слоёв спрайта
+  - type: ShipyardConsole # SCM: был внутри слоёв спрайта
     shipyardChannel: Mieyo
     canTransferDeed: false
 
@@ -171,16 +171,16 @@
     - Tiger
     - Zhuangzi
     - Shuilian
-    #LuaM remove - Skalpel
+    #SCM remove - Skalpel
   - type: Sprite
     sprite: _NF/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: shipyard_scrapyard
     - map: ["computerLayerKeys"]
@@ -188,5 +188,5 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
     inverted: true

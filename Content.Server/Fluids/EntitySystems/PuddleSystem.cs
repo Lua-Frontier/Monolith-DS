@@ -41,7 +41,7 @@ namespace Content.Server.Fluids.EntitySystems;
 /// </summary>
 public sealed partial class PuddleSystem : SharedPuddleSystem
 {
-    [Dependency] private Content.Server._WG.Liquids.WGSeaSpillSystem _ocean = default!; // LuaM
+    [Dependency] private Content.Server._WG.Liquids.WGSeaSpillSystem _ocean = default!; // SCM
     [Dependency] private IAdminLogManager _adminLogger = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedMapSystem _map = default!;
@@ -306,14 +306,14 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
         var volume = FixedPoint2.Zero;
         Color color = Color.White;
-        byte reflectivity = 0; // LuaM
+        byte reflectivity = 0; // SCM
 
         if (_solutionContainerSystem.ResolveSolution(uid, puddleComponent.SolutionName, ref puddleComponent.Solution,
                 out var solution))
         {
             volume = solution.Volume / puddleComponent.OverflowVolume;
 
-            // LuaM-start
+            // SCM-start
             // Use the real composition before highlighting blood in the display color.
             if (solution.Volume > FixedPoint2.Zero)
             {
@@ -326,7 +326,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
                 reflectivity = (byte) MathF.Round(255f * Math.Clamp(reflected / solution.Volume.Float(), 0f, 1f));
             }
-            // LuaM-end
+            // SCM-end
 
             // Make blood stand out more
             // Kinda EH
@@ -349,7 +349,7 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
 
         _appearance.SetData(uid, PuddleVisuals.CurrentVolume, volume.Float(), appearance);
         _appearance.SetData(uid, PuddleVisuals.SolutionColor, color, appearance);
-        _appearance.SetData(uid, PuddleVisuals.Reflectivity, reflectivity, appearance); // LuaM
+        _appearance.SetData(uid, PuddleVisuals.Reflectivity, reflectivity, appearance); // SCM
     }
     private void UpdateFlammability(Entity<PuddleComponent?> entity, Solution? solution)
     {
@@ -696,14 +696,14 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
             return false;
         }
 
-        // LuaM-start: transfer a spill once, without leaving a removable puddle on open water.
+        // SCM-start: transfer a spill once, without leaving a removable puddle on open water.
         if (_turf.GetContentTileDefinition(tileRef) is { WGLiquidDepth: > 0 } or { WGBedDepth: > 0 }
             && (!tileReact || _ocean.Absorb(tileRef, solution)))
         {
             puddleUid = EntityUid.Invalid;
             return false;
         }
-        // LuaM-end
+        // SCM-end
 
         // Get normalized co-ordinate for spill location and spill it in the centre
         // TODO: Does SnapGrid or something else already do this?

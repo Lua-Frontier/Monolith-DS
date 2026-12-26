@@ -12,8 +12,8 @@
   - ClothingBackpackJack
   technologyPrerequisites:
   - MercArmementSimple
-#  - AdvancedParts # Commented by LuaM
-  position: 12, 8 # LuaM: 3, 1 > 12, 8
+#  - AdvancedParts # Commented by SCM
+  position: 12, 8 # SCM: 3, 1 > 12, 8
 
 - type: technology
   id: MercArmementSimple
@@ -36,8 +36,8 @@
   - WeaponSniperRepeater
   technologyPrerequisites:
   - BasicParts
-  - WeaponizedLaserManipulation # LuaM
-  position: 12, 10 # LuaM: 2, 1 > 12, 10
+  - WeaponizedLaserManipulation # SCM
+  position: 12, 10 # SCM: 2, 1 > 12, 10
 
 - type: technology
   id: AdvancedMeleeCombatOptions
@@ -51,6 +51,6 @@
   - HardlightShield
   - WeaponShockMaul
   technologyPrerequisites:
-  - MercArmementAdvanced # LuaM: AdvancedRiotControl > MercArmementAdvanced
-  - PortableMicrofusionWeaponry # LuaM: SuperParts > PortableMicrofusionWeaponry
-  position: 14, 7 # LuaM: 4, 2 >  14, 7
+  - MercArmementAdvanced # SCM: AdvancedRiotControl > MercArmementAdvanced
+  - PortableMicrofusionWeaponry # SCM: SuperParts > PortableMicrofusionWeaponry
+  position: 14, 7 # SCM: 4, 2 >  14, 7

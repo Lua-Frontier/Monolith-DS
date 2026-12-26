@@ -10,7 +10,7 @@
     size: Ginormous
   - type: MechEquipment
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusMechsHub
 
 - type: entity
@@ -26,7 +26,7 @@
       components: # Frontier
         - Anomaly # Frontier
         - Mech # Frontier
-        - MagnetPickup # LuaM
+        - MagnetPickup # SCM
     maxContents: 8
   - type: UIFragment
     ui: !type:MechGrabberUi
@@ -47,7 +47,7 @@
       components: # Frontier
         - Anomaly # Frontier
         - Mech # Frontier
-        - MagnetPickup # LuaM
+        - MagnetPickup # SCM
     maxContents: 4
     grabDelay: 3
     grabEnergyDelta: -20

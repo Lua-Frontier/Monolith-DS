@@ -10,20 +10,20 @@
     key: floorTile
   - type: Transform
     anchored: true
-#  - type: FloorOccluder # LuaM
-  # LuaM-start
-  - type: FTLSmashImmune # LuaM
-  - type: LuaMWater
+#  - type: FloorOccluder # SCM
+  # SCM-start
+  - type: FTLSmashImmune # SCM
+  - type: SCMWater
     depth: 7
     vehicleSpeedFactors:
       Weak: 0.25
       Light: 0.25
       Medium: 0.25
       Heavy: 0.25
-  # LuaM-end
+  # SCM-end
   - type: Clickable
   - type: SyncSprite
-  # LuaM-start: CE water takes its shores from CE tiles, which our worlds don't have; it smooths its own corners instead
+  # SCM-start: CE water takes its shores from CE tiles, which our worlds don't have; it smooths its own corners instead
   - type: Sprite
     sprite: _WG/Resprites/Wizden/Tiles/TileEntities/liquid-water.rsi
     drawdepth: Puddles
@@ -38,7 +38,7 @@
     state: full
 #  - type: CEIconSmooth
 #    key: floorTile
-  # LuaM-end
+  # SCM-end
   - type: Physics
     bodyType: Static
   - type: Fixtures
@@ -53,7 +53,7 @@
         - ItemMask
         density: 1000
         hard: false
-      # LuaM-start: | fishing
+      # SCM-start: | fishing
       fishing:
         shape:
           !type:PhysShapeCircle
@@ -64,7 +64,7 @@
         - HighImpassable
         density: 1000
         hard: false
-      # LuaM-end
+      # SCM-end
   - type: SolutionContainerManager
     solutions:
       pool:
@@ -72,14 +72,14 @@
         reagents:
         - ReagentId: Water
           Quantity: 9999999
-  # LuaM-start: WOLFGATE(Performance)
+  # SCM-start: WOLFGATE(Performance)
   # - type: SolutionRegeneration
   #   solution: pool
   #   generated:
   #     reagents:
   #     - ReagentId: Water
   #       Quantity: 100
-  # LuaM-end
+  # SCM-end
   - type: DrainableSolution
     solution: pool
   - type: StepTrigger
@@ -99,29 +99,29 @@
       collection: FootstepWater
       params:
         volume: 8
-    priority: -1 # LuaM: catwalks, carpets and tables over the water are heard instead
-    barefoot: true # LuaM: splashes under bare feet too
+    priority: -1 # SCM: catwalks, carpets and tables over the water are heard instead
+    barefoot: true # SCM: splashes under bare feet too
   - type: CESafeFalling
-  - type: WGFreezableWater # LuaM: lakes freeze in cold air, as the Mono water did
+  - type: WGFreezableWater # SCM: lakes freeze in cold air, as the Mono water did
   - type: AmbientSound
     volume: 5
     range: 4
     sound:
       path: /Audio/_CE/Ambience/water.ogg
-  # LuaM-start: | fishing
+  # SCM-start: | fishing
   - type: FishingSpot
     fishList: !type:NestedSelector
       tableId: WaterFishingLootTable
     fishDefaultTimer: 25.0
     fishTimerVariety: 15.0
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   parent: CEWater
   id: CEWaterMoving
   suffix: Moving
 #  components:
-#  - type: Sprite # LuaM: same smoothed water as CEWater
+#  - type: Sprite # SCM: same smoothed water as CEWater
 #    state: moving
 #    snapCardinals: false
 

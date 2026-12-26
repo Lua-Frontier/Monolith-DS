@@ -481,8 +481,8 @@
 # Banners
 - type: construction
   id: BannerNanotrasen
-  name: NanoTrasen banner # LuaM
-  description: A banner bearing the logo of the now-defunct NanoTrasen corporation. # LuaM
+  name: NanoTrasen banner # SCM
+  description: A banner bearing the logo of the now-defunct NanoTrasen corporation. # SCM
   graph: BannersGraph
   startNode: start
   targetNode: BannerNanotrasenNode
@@ -669,7 +669,7 @@
 - type: construction
   id: BannerSyndicate
   name: syndicate banner
-  description: The Syndicate once used this banner to stir up hatred for NanoTrasen. # LuaM
+  description: The Syndicate once used this banner to stir up hatred for NanoTrasen. # SCM
   graph: BannersGraph
   startNode: start
   targetNode: BannerSyndicateNode
@@ -856,7 +856,7 @@
 
 - type: construction
   id: AltarNanotrasen
-  name: NanoTrasen altar # LuaM
+  name: NanoTrasen altar # SCM
   description: Altar of the Gods.
   graph: AltarsGraph
   startNode: start

@@ -15,7 +15,7 @@ public sealed partial class StoreRefundComponent : Component
     /// <summary>
     ///     The store this entity was bought from
     /// </summary>
-    [ViewVariables] // LuaM
+    [ViewVariables] // SCM
     public EntityUid? StoreEntity;
 
     /// <summary>

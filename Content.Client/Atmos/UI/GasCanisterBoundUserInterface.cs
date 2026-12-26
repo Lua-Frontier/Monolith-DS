@@ -77,6 +77,6 @@ namespace Content.Client.Atmos.UI
             _window.SetReleaseValve(component.ReleaseValve);
         }
 
-        // LuaM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
+        // SCM: no Orphan() after base.Dispose, which already disposed the CreateWindow window
     }
 }

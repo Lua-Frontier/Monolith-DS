@@ -1,0 +1,31 @@
+<ui:FancyWindow xmlns="https://spacestation14.io"
+                xmlns:ui="clr-namespace:Content.Client.UserInterface.Controls"
+                xmlns:box="clr-namespace:Content.Client._SCM.Boombox"
+                Title="{Loc 'scm-boombox-title'}" SetSize="460 495" MinSize="415 335">
+    <BoxContainer Orientation="Vertical" Margin="6 0 6 6" SeparationOverride="5">
+        <BoxContainer>
+            <Label Name="ChipName" HorizontalExpand="True" ClipText="True" />
+            <Button Name="Eject" Text="{Loc 'scm-boombox-eject'}" />
+        </BoxContainer>
+        <LineEdit Name="Search" PlaceHolder="{Loc 'scm-boombox-search'}" />
+        <ItemList Name="Tracks" SelectMode="Button" VerticalExpand="True" />
+        <Label Name="NowPlaying" ClipText="True" />
+        <BoxContainer SeparationOverride="8">
+            <Slider Name="PlaybackSlider" HorizontalExpand="True" />
+            <Label Name="Clock" Text="00:00 / 00:00" />
+        </BoxContainer>
+        <BoxContainer SeparationOverride="4">
+            <Button Name="Previous" Text="{Loc 'scm-boombox-previous'}" HorizontalExpand="True" />
+            <Button Name="Play" Text="{Loc 'scm-boombox-play'}" HorizontalExpand="True" />
+            <Button Name="Stop" Text="{Loc 'scm-boombox-stop'}" HorizontalExpand="True" />
+            <Button Name="Next" Text="{Loc 'scm-boombox-next'}" HorizontalExpand="True" />
+            <box:BoomboxRepeatButton Name="Repeat" MinSize="46 34" TextAlign="Center" />
+        </BoxContainer>
+        <Label Name="ModeLabel" />
+        <BoxContainer SeparationOverride="8">
+            <Label Text="{Loc 'scm-boombox-volume'}" />
+            <Slider Name="Volume" HorizontalExpand="True" MaxValue="100" />
+            <Label Name="Percent" MinWidth="46" HorizontalAlignment="Right" />
+        </BoxContainer>
+    </BoxContainer>
+</ui:FancyWindow>

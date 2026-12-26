@@ -35,11 +35,11 @@ namespace Content.Server.GameTicking
         /// </summary>
         public IReadOnlyDictionary<NetUserId, PlayerGameStatus> PlayerGameStatuses => _playerGameStatuses;
 
-        private TimeSpan _nextInfoRefresh; // LuaM
+        private TimeSpan _nextInfoRefresh; // SCM
 
         public void UpdateInfoText()
         {
-            _nextInfoRefresh = _gameTiming.CurTime + TimeSpan.FromSeconds(30); // LuaM
+            _nextInfoRefresh = _gameTiming.CurTime + TimeSpan.FromSeconds(30); // SCM
             RaiseNetworkEvent(GetInfoMsg(), Filter.Empty().AddPlayers(_playerManager.NetworkedSessions));
         }
 
@@ -51,7 +51,7 @@ namespace Content.Server.GameTicking
                 return string.Empty;
             }
 
-            var playerCount = $"{GetReportedPlayerCount()}"; // LuaM
+            var playerCount = $"{GetReportedPlayerCount()}"; // SCM
             var readyCount = _playerGameStatuses.Values.Count(x => x == PlayerGameStatus.ReadyToPlay);
 
             var stationNames = new StringBuilder();

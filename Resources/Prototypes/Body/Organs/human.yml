@@ -3,11 +3,11 @@
   parent: BaseItem
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   # Goobstation edit start
   - type: EmitSoundOnPickup
     sound:
@@ -43,7 +43,7 @@
   - type: Tag
     tags:
     - Meat
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
 
 - type: entity
   id: BaseHumanOrgan
@@ -52,7 +52,7 @@
   components:
   - type: Gibbable
   - type: StaticPrice
-    price: 1500 # LuaM: 4500 > 1500
+    price: 1500 # SCM: 4500 > 1500
 
 - type: entity
   id: OrganHumanBrain
@@ -60,12 +60,12 @@
   name: brain
   description: "The source of incredible, unending intelligence. Honk."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusHeadImplants
-  # LuaM-end
+  # SCM-end
   - type: MindContainer
     showExamineInfo: true
   - type: Speech
@@ -88,7 +88,7 @@
   - type: Tag
     tags:
     - Meat
-    - TrashBagWhitelist # LuaM
+    - TrashBagWhitelist # SCM
   - type: SolutionContainerManager
     solutions:
       organ:
@@ -110,7 +110,7 @@
   - type: Item
     size: Small
     heldPrefix: brain
-#  - type: RadarBlip # LuaM
+#  - type: RadarBlip # SCM
 #    radarColor: "#E0FFFF"
 #    scale: 6
 #    shape: Star
@@ -121,7 +121,7 @@
 #      respectZoom: true
 #      rotate: true
 #      bounds: "-0.5,-0.5,0.5,0.5"
-  - type: OutOfContainerGrant # LuaM
+  - type: OutOfContainerGrant # SCM
     components:
     - type: RadarBlip
       radarColor: "#E0FFFF"
@@ -143,12 +143,12 @@
   name: eyes
   description: "I see you!"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusHeadImplants
-  # LuaM-end
+  # SCM-end
   - type: Organ # Shitmed Change
     slotId: eyes # Shitmed Change
   - type: Eyes # Shitmed Change
@@ -166,12 +166,12 @@
   name: tongue
   description: "A fleshy muscle mostly used for lying."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusHeadImplants
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: tongue
 
@@ -192,12 +192,12 @@
   name: ears
   description: "There are three parts to the ear. Inner, middle and outer. Only one of these parts should normally be visible."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusHeadImplants
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: ears
   - type: Ears # Shitmed Change
@@ -208,12 +208,12 @@
   name: lungs
   description: "Filters oxygen from an atmosphere, which is then sent into the bloodstream to be used as an electron carrier."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Organ # Shitmed Change
     slotId: lungs # Shitmed Change
   - type: Sprite
@@ -253,12 +253,12 @@
   name: heart
   description: "I feel bad for the heartless bastard who lost this."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Heart # Shitmed Change
   - type: Organ # Shitmed Change
     slotId: heart # Shitmed Change
@@ -285,12 +285,12 @@
   name: stomach
   description: "Gross. This is hard to stomach."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Organ # Shitmed Change
     slotId: stomach # Shitmed Change
   - type: Sprite
@@ -325,12 +325,12 @@
   name: liver
   description: "Pairing suggestion: chianti and fava beans."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Liver # Shitmed Change
   - type: Organ # Shitmed Change
     slotId: liver # Shitmed Change
@@ -352,12 +352,12 @@
   name: kidneys
   description: "Filters toxins from the bloodstream."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusCyberneticOrgans
-  # LuaM-end
+  # SCM-end
   - type: Organ # Shitmed
     slotId: kidneys
   - type: Sprite

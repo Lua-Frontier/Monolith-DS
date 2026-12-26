@@ -21,7 +21,7 @@
   - type: Loadout
     prototypes: [ MobClippyGear ]
   - type: RandomMetadata
-    nameSegments: null # LuaM: [names_cat_clippy] > null
+    nameSegments: null # SCM: [names_cat_clippy] > null
   - type: AutoImplant
     implants:
     - MindShieldImplant
@@ -74,7 +74,7 @@
   - type: ReplacementAccent
     accent: pirateCat
   - type: RandomMetadata
-    nameSegments: [ NamesCatClarpy ] # LuaM: [names_cat_clarpy] > [ NamesCatClarpy ]
+    nameSegments: [ NamesCatClarpy ] # SCM: [names_cat_clarpy] > [ NamesCatClarpy ]
   - type: AutoImplant
     implants:
     - FreelanceTrackingImplant
@@ -122,7 +122,7 @@
   - type: ReplacementAccent
     accent: nfsdCat
   - type: RandomMetadata
-    nameSegments: null # LuaM: [names_cat_cappy] > null
+    nameSegments: null # SCM: [names_cat_cappy] > null
   - type: AutoImplant
     implants:
     - MindShieldImplant
@@ -191,7 +191,7 @@
     rules: ghost-role-information-freeagent-rules
     mindRoles: [ MindRoleGhostRoleFreeAgent ]
   - type: RandomMetadata
-    nameSegments: null # LuaM: [names_cat_elcapo] > null
+    nameSegments: null # SCM: [names_cat_elcapo] > null
   - type: AutoImplant
     implants:
     - TrackingImplant
@@ -221,7 +221,7 @@
     rules: ghost-role-information-nonantagonist-rules
     mindRoles: [ MindRoleGhostRoleNeutral ]
   - type: RandomMetadata
-    nameSegments: null # LuaM: [names_cat_clugg] > null
+    nameSegments: null # SCM: [names_cat_clugg] > null
   - type: NpcFactionMember
     factions:
       - Cat # Everybody loves Clugg. Maybe not pitbulls.
@@ -254,7 +254,7 @@
   - type: ReplacementAccent
     accent: mistakeCat
   - type: RandomMetadata
-    nameSegments: [ NamesCatMistake ] # LuaM: [names_cat_mistake] > [ NamesCatMistake ]
+    nameSegments: [ NamesCatMistake ] # SCM: [names_cat_mistake] > [ NamesCatMistake ]
   - type: Vocal
     sounds:
       Male: CatMistake
@@ -322,7 +322,7 @@
     mindRoles: [ MindRoleGhostRoleFreeAgent ]
     prototype: CatBloodCult
   - type: RandomMetadata
-    nameSegments: [ NamesCatCult ] # LuaM: [ names_cat_cult ] > [ NamesCatCult ]
+    nameSegments: [ NamesCatCult ] # SCM: [ names_cat_cult ] > [ NamesCatCult ]
   - type: AutoImplant
     implants:
     - RedLightImplant

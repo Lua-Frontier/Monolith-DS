@@ -1,0 +1,36 @@
+- type: vessel
+  id: Vakhta
+  parent: BaseVessel
+  name: 22T Vakhta
+  description: 22T Vakhta - is a small, entry-level drill shuttle with a small, single and easy purpose - to drill and get some easy resources.
+  price: 48000
+  category: Small
+  group: USSP
+  access: USSP
+  shuttlePath: /SharedMaps/_SCM/Shuttles/USSP/Vakhta.yml
+  guidebookPage: null
+  class:
+  - Civilian
+  - Salvage
+  engine:
+  - APU
+
+- type: gameMap
+  id: Vakhta
+  mapName: 'Vakhta'
+  mapPath: /SharedMaps/_SCM/Shuttles/USSP/Vakhta.yml
+  minPlayers: 0
+  stations:
+    Vakhta:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: '22T Vakhta USSP{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            USSPSergeant: [ 0, 0 ]
+            USSPRifleman: [ 0, 0 ]
+

@@ -1,5 +1,5 @@
 using Content.Client.Rotation;
-using Content.Shared._LuaM.Vehicles.Components; // LuaM
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Movement.Systems;
@@ -57,11 +57,11 @@ internal sealed partial class BuckleSystem : SharedBuckleSystem
         //if (HasComp<VehicleComponent>(component.LastEntityBuckledTo)) // Umbra
         //    return; // Umbra
 
-        if (HasComp<VehicleRiderVisualsComponent>(uid)) // LuaM
-            return; // LuaM
+        if (HasComp<VehicleRiderVisualsComponent>(uid)) // SCM
+            return; // SCM
 
-        if (component.Position == StrapPosition.Down) // LuaM
-            return; // LuaM
+        if (component.Position == StrapPosition.Down) // SCM
+            return; // SCM
 
         if (!TryComp<SpriteComponent>(uid, out var strapSprite))
             return;
@@ -103,11 +103,11 @@ internal sealed partial class BuckleSystem : SharedBuckleSystem
         if (!TryComp<SpriteComponent>(ent.Owner, out var buckledSprite))
             return;
 
-        if (HasComp<VehicleRiderVisualsComponent>(args.Strap)) // LuaM
-            return; // LuaM
+        if (HasComp<VehicleRiderVisualsComponent>(args.Strap)) // SCM
+            return; // SCM
 
-        if (args.Strap.Comp.Position == StrapPosition.Down) // LuaM
-            return; // LuaM
+        if (args.Strap.Comp.Position == StrapPosition.Down) // SCM
+            return; // SCM
 
         var angle = _xformSystem.GetWorldRotation(args.Strap) + _eye.CurrentEye.Rotation; // Get true screen position, or close enough
 

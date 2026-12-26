@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Vehicles.Components; // LuaM
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Content.Server.Atmos.Piping.Components;
 using Content.Server.Atmos.Piping.EntitySystems;
 using Content.Shared.DoAfter;
@@ -22,15 +22,15 @@ public sealed partial class SprayPainterSystem : SharedSprayPainterSystem
 
         SubscribeLocalEvent<SprayPainterComponent, SprayPainterPipeDoAfterEvent>(OnPipeDoAfter);
 
-        // LuaM-start
+        // SCM-start
         SubscribeLocalEvent<VehiclePaintComponent, InteractUsingEvent>(OnVehicleInteract);
         SubscribeLocalEvent<SprayPainterComponent, PaintVehicleDoAfterEvent>(OnVehiclePainted);
-        // LuaM-end
+        // SCM-end
         SubscribeLocalEvent<AtmosPipeColorComponent, InteractUsingEvent>(OnPipeInteract);
-        SubscribeLocalEvent<SprayPainterComponent, AfterInteractEvent>(OnFloorAfterInteract); // LuaM
+        SubscribeLocalEvent<SprayPainterComponent, AfterInteractEvent>(OnFloorAfterInteract); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     private void OnVehicleInteract(Entity<VehiclePaintComponent> ent, ref InteractUsingEvent args)
     {
         if (args.Handled || !TryComp<SprayPainterComponent>(args.Used, out var painter))
@@ -73,7 +73,7 @@ public sealed partial class SprayPainterSystem : SharedSprayPainterSystem
         Dirty(target, paint);
         Audio.PlayPvs(ent.Comp.SpraySound, ent);
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnPipeDoAfter(Entity<SprayPainterComponent> ent, ref SprayPainterPipeDoAfterEvent args)
     {
@@ -86,7 +86,7 @@ public sealed partial class SprayPainterSystem : SharedSprayPainterSystem
         if (!TryComp<AtmosPipeColorComponent>(target, out var color))
             return;
 
-        if (!TryUsePaint(ent, ent.Comp.PipeChargeCost)) // LuaM
+        if (!TryUsePaint(ent, ent.Comp.PipeChargeCost)) // SCM
             return;
 
         Audio.PlayPvs(ent.Comp.SpraySound, ent);
@@ -107,13 +107,13 @@ public sealed partial class SprayPainterSystem : SharedSprayPainterSystem
         if (!painter.ColorPalette.TryGetValue(colorName, out var color))
             return;
 
-        // LuaM-start
+        // SCM-start
         if (!HasPaint(args.Used, painter.PipeChargeCost, args.User, predicted: false))
         {
             args.Handled = true;
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         var doAfterEventArgs = new DoAfterArgs(EntityManager, args.User, painter.PipeSprayTime, new SprayPainterPipeDoAfterEvent(color), args.Used, target: ent, used: args.Used)
         {

@@ -48,7 +48,7 @@ public sealed class HandheldGpsStatusControl : Control
 
     private void UpdateGpsDetails()
     {
-        var posText = Loc.GetString("luam-handheld-gps-error"); // LuaM: "Error" > luam-handheld-gps-error
+        var posText = Loc.GetString("scm-handheld-gps-error"); // SCM: "Error" > scm-handheld-gps-error
         if (_entMan.TryGetComponent(_parent, out TransformComponent? transComp))
         {
             var pos = _transform.GetMapCoordinates(_parent.Owner, xform: transComp);

@@ -1,19 +1,19 @@
 # Corporate War Era - Syndicate
 
 - type: entity
-  id: WeaponTurretSerpentMissileBase # LuaM: WeaponTurretSerpentMissile > WeaponTurretSerpentMissileBase, shared with the movable crafted version
-  abstract: true # LuaM
+  id: WeaponTurretSerpentMissileBase # SCM: WeaponTurretSerpentMissile > WeaponTurretSerpentMissileBase, shared with the movable crafted version
+  abstract: true # SCM
   name: Serpent torpedo launcher
   parent:
-  - BallisticArtilleryBase # LuaM: BallisticArtilleryUnanchorable > BallisticArtilleryBase, RequiresGrid moved to WeaponTurretSerpentMissile
+  - BallisticArtilleryBase # SCM: BallisticArtilleryUnanchorable > BallisticArtilleryBase, RequiresGrid moved to WeaponTurretSerpentMissile
   - BallisticArtilleryTier3HP
   description: A light torpedo launcher developed by the Syndicate during the corporate war, uses similar systems to the anaconda for self loading munitons.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 5000
   - type: Sprite
@@ -30,7 +30,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashSerpent # LuaM
+    muzzleFlash: SCMMuzzleFlashSerpent # SCM
     fireRate: 0.5
     recoil: 10
     shootThermalSignature: 32000000 # ~5.6km
@@ -59,7 +59,7 @@
   - type: ShipRepairable
     repairTime: 30
     repairCost: 120
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Missile
   #   size: Medium
 
@@ -74,11 +74,11 @@
   - BallisticArtilleryTier3HP
   description: An odd weapon of the pre-fracture era, it projects a mass of electrons that seek out the positive charge of nearby targets, overloading systems and shattering sections of hull.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 5000
   - type: Sprite
@@ -95,7 +95,7 @@
   - type: WirelessNetworkConnection
     range: 500
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashEntropy # LuaM
+    muzzleFlash: SCMMuzzleFlashEntropy # SCM
     fireRate: 0.1
     shootThermalSignature: 32000000 # ~5.6km
     soundGunshot:
@@ -113,7 +113,7 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.5,-0.5,0.5,0.5 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.5,-0.5,0.5,0.5 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
@@ -133,15 +133,15 @@
   - type: ShipRepairable
     repairTime: 30
     repairCost: 120
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Missile
   #   size: Heavy
 
-# LuaM-start: mapped guns stay bolted to the grid, the movable crafted ones are in _LuaM/Entities/SpaceArtillery/movable.yml
+# SCM-start: mapped guns stay bolted to the grid, the movable crafted ones are in _SCM/Entities/SpaceArtillery/movable.yml
 - type: entity
   id: WeaponTurretSerpentMissile
   parent: WeaponTurretSerpentMissileBase
   suffix: Bolted
   components:
   - type: RequiresGrid
-# LuaM-end
+# SCM-end

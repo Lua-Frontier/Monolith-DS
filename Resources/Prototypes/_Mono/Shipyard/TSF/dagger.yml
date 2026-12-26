@@ -1,13 +1,13 @@
 - type: vessel
   id: Dagger
-  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  parent: BaseVessel # SCM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: TSF-SKR Dagger
   description: Straight from the shipyards of Sol, this ship is equipped with a single M381 mass driver as its main armament for long-range fire support. Don't let them get close.
-  locName: vessel-dagger-name # LuaM
-  locDescription: vessel-dagger-desc # LuaM
+  locName: vessel-dagger-name # SCM
+  locDescription: vessel-dagger-desc # SCM
   limit: 3
   hyperwarLimit: 6
-  price: 113000 # LuaM: 150000 > 113000, appraised at ~98135
+  price: 113000 # SCM: 150000 > 113000, appraised at ~98135
   purchasable: false # voucher only - T1
   category: Medium
   group: Security

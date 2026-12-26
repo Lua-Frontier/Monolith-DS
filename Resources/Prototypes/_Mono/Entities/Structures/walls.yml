@@ -68,7 +68,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 3500 # LuaM: 2750 > 3500, value from before the upstream merge
+        damage: 3500 # SCM: 2750 > 3500, value from before the upstream merge
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
@@ -77,7 +77,7 @@
           collection: MetalSlam
     - trigger:
         !type:DamageTrigger
-        damage: 3000 # LuaM: 3250 > 3000, value from before the upstream merge
+        damage: 3000 # SCM: 3250 > 3000, value from before the upstream merge
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -118,7 +118,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 4000 # LuaM: 3000 > 4000, value from before the upstream merge
+        damage: 4000 # SCM: 3000 > 4000, value from before the upstream merge
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
@@ -127,7 +127,7 @@
           collection: MetalSlam
     - trigger:
         !type:DamageTrigger
-        damage: 3500 # LuaM: 3300 > 3500, value from before the upstream merge
+        damage: 3500 # SCM: 3300 > 3500, value from before the upstream merge
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -168,7 +168,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 13800 # LuaM: 4500 > 13800
+        damage: 13800 # SCM: 4500 > 13800
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
@@ -177,7 +177,7 @@
           collection: MetalSlam
     - trigger:
         !type:DamageTrigger
-        damage: 13300 # LuaM: 4000 > 13300
+        damage: 13300 # SCM: 4000 > 13300
       behaviors:
       - !type:PlaySoundBehavior
         sound:
@@ -276,7 +276,7 @@
         acts: ["Destruction"]
 
 - type: entity
-  parent: WallReinforcedDiagonal # LuaM: WallShuttleDiagonal > WallReinforcedDiagonal
+  parent: WallReinforcedDiagonal # SCM: WallShuttleDiagonal > WallReinforcedDiagonal
   id: WallReinforcedDiagonalOutpost
   name: reinforced wall
   suffix: diagonal, OUTPOST ONLY
@@ -398,13 +398,13 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 30100 # LuaM 15100 > 30100
+        damage: 30100 # SCM 15100 > 30100
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
-        damage: 30000 # LuaM 15000 > 30000
+        damage: 30000 # SCM 15000 > 30000
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -431,13 +431,13 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 30100 # LuaM 10100 > 30100
+        damage: 30100 # SCM 10100 > 30100
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
-        damage: 30000 # LuaM 10000 > 30000
+        damage: 30000 # SCM 10000 > 30000
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:
@@ -473,7 +473,7 @@
     sprite: _Mono/Structures/Walls/rplas.rsi
   - type: Icon
     sprite: _Mono/Structures/Walls/rplas.rsi
-  - type: StaticPrice # LuaM: 75 from BaseWallTierFour > 220
+  - type: StaticPrice # SCM: 75 from BaseWallTierFour > 220
     price: 220
 
 - type: entity
@@ -490,19 +490,19 @@
     drawdepth: Walls
     sprite: _Mono/Structures/Walls/rplas_diagonal.rsi
     state: state0
-  - type: StaticPrice # LuaM: 95 from WallPlastitaniumDiagonal > 190
+  - type: StaticPrice # SCM: 95 from WallPlastitaniumDiagonal > 190
     price: 190
   - type: Destructible
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 13800 # LuaM 2100 > 13800
+        damage: 13800 # SCM 2100 > 13800
       behaviors:
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
     - trigger:
         !type:DamageTrigger
-        damage: 13300 # LuaM: 2000 > 13300
+        damage: 13300 # SCM: 2000 > 13300
       behaviors:
       - !type:SpawnEntitiesBehavior
         spawn:

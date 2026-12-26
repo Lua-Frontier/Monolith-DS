@@ -548,7 +548,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 10.2812605,9.496843
-- proto: LuaMVehicleBuggy
+- proto: SCMVehicleBuggy
   entities:
   - uid: 71
     components:

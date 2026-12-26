@@ -77,10 +77,10 @@
   - type: Sprite
     sprite: Structures/Machines/computers.rsi
     drawdepth: Objects
-    layers: # LuaM: state > layers
+    layers: # SCM: state > layers
     - map: [ "computerLayerBody" ]
       state: broken
-  # LuaM-start
+  # SCM-start
   - type: EdgeConnection
     connectionKey: computer-console
     allowedDirections: East, West
@@ -90,10 +90,10 @@
       enum.EdgeConnectionVisuals.ConnectionMask:
         computerLayerBody:
           None: { state: broken, sprite: Structures/Machines/computers.rsi }
-          West: { state: computer_r-broken, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
-          East: { state: computer_l-broken, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
-          East, West: { state: computer_l_r-broken, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
-  # LuaM-end
+          West: { state: computer_r-broken, sprite: _SCM/Structures/Machines/computer_edges.rsi }
+          East: { state: computer_l-broken, sprite: _SCM/Structures/Machines/computer_edges.rsi }
+          East, West: { state: computer_l_r-broken, sprite: _SCM/Structures/Machines/computer_edges.rsi }
+  # SCM-end
   - type: Destructible
     thresholds:
     - trigger:

@@ -7,7 +7,7 @@ using Robust.Shared.Utility;
 using Content.Shared._NF.Bank.Components;
 using Robust.Shared.Map;
 using Content.Server._NF.StationEvents.Events;
-using Robust.Shared.Serialization.Markdown.Mapping; // LuaM
+using Robust.Shared.Serialization.Markdown.Mapping; // SCM
 
 namespace Content.Server._NF.StationEvents.Components;
 
@@ -55,7 +55,7 @@ public sealed partial class BluespaceErrorRuleComponent : Component
     /// Prevents it being deleted from under you.
     /// </summary>
     [DataField]
-    public bool ExtendIfPopulated = false; // LuaM: true > false, event grids disappear on time even with people on them, the people stay
+    public bool ExtendIfPopulated = false; // SCM: true > false, event grids disappear on time even with people on them, the people stay
 
     [DataField]
     /// <summary>
@@ -63,7 +63,7 @@ public sealed partial class BluespaceErrorRuleComponent : Component
     /// </summary>
     public double StartingValue = 0;
 
-    // LuaM-start: the grids spawn one per tick, see BluespaceErrorRule.ActiveTick
+    // SCM-start: the grids spawn one per tick, see BluespaceErrorRule.ActiveTick
     [ViewVariables]
     public readonly Queue<PendingBluespaceSpawn> PendingSpawns = new();
 
@@ -72,19 +72,19 @@ public sealed partial class BluespaceErrorRuleComponent : Component
 
     [ViewVariables]
     public EntityCoordinates SpawnCoords;
-    // LuaM-end
+    // SCM-end
 }
 
-// LuaM-start
+// SCM-start
 public sealed class PendingBluespaceSpawn(IBluespaceSpawnGroup group, int index)
 {
     public readonly IBluespaceSpawnGroup Group = group;
     public readonly int Index = index;
     public ResPath? Path;
     public volatile bool Parsing;
-    public long ParseMicroseconds; // LuaM
+    public long ParseMicroseconds; // SCM
     public MappingDataNode? Parsed;
-    public Robust.Shared.EntitySerialization.Systems.MapLoaderSystem.PreparedGrid? Prepared; // LuaM
+    public Robust.Shared.EntitySerialization.Systems.MapLoaderSystem.PreparedGrid? Prepared; // SCM
     public EntityUid? Spawned;
 
     /// <summary>
@@ -94,7 +94,7 @@ public sealed class PendingBluespaceSpawn(IBluespaceSpawnGroup group, int index)
     public EntityCoordinates SpawnCoords;
     public bool MapInitQueued;
 }
-// LuaM-end
+// SCM-end
 
 public interface IBluespaceSpawnGroup
 {

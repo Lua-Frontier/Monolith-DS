@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Weapons; // LuaM
+using Content.Shared._SCM.Weapons; // SCM
 using Content.Server.Movement.Components;
 using Content.Server.Movement.Systems;
 using Content.Shared.Camera;
@@ -12,7 +12,7 @@ namespace Content.Server.Wieldable;
 public sealed partial class WieldableSystem : SharedWieldableSystem
 {
     [Dependency] private ContentEyeSystem _eye = default!;
-    [Dependency] private GunAimToggleSystem _aimToggle = default!; // LuaM
+    [Dependency] private GunAimToggleSystem _aimToggle = default!; // SCM
 
     public override void Initialize()
     {
@@ -42,7 +42,7 @@ public sealed partial class WieldableSystem : SharedWieldableSystem
         if (!wieldableComp.Wielded)
             return;
 
-        if (_aimToggle.IsSightLowered(entity)) // LuaM
+        if (_aimToggle.IsSightLowered(entity)) // SCM
             return;
 
         args.Args.Scale += eyeCursorOffset.PvsIncrease;

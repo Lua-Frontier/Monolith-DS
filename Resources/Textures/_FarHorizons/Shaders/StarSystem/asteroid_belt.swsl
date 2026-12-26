@@ -2,17 +2,17 @@ light_mode unshaded;
 
 #include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
 
-// LuaM-start: distant debris disks share the star's parallax and FOV mask.
+// SCM-start: distant debris disks share the star's parallax and FOV mask.
 const highp float g_MinVariance = 0.0;
 #include "/Shaders/Internal/shadow_cast_shared.swsl"
 uniform sampler2D fovDepth;
 uniform bool useFov;
 uniform highp vec2 parallaxCenter;
-uniform highp vec2 fovOrigin; // LuaM
+uniform highp vec2 fovOrigin; // SCM
 uniform highp float parallaxFactor;
 uniform highp float axialScale;
 uniform highp float rotationAngle;
-// LuaM-end
+// SCM-end
 
 // render data
 uniform highp vec2 viewportMin;
@@ -55,8 +55,8 @@ uniform highp float bandFrequency;
 uniform highp float bandNoiseScale;
 uniform highp float edgeFeatherPower;
 
-// LuaM: optional glowing gas under the debris of a protostar.
-#include "/Textures/_LuaM/Shaders/protostar_disk.swsl"
+// SCM: optional glowing gas under the debris of a protostar.
+#include "/Textures/_SCM/Shaders/protostar_disk.swsl"
 
 highp vec2 hash2(highp vec2 p) {
     p = vec2(dot(p, vec2(127.1, 311.7)), dot(p, vec2(269.5, 183.3)));
@@ -86,7 +86,7 @@ highp vec3 samplePalette(highp float t) {
 void fragment() {
     highp vec2 pixelWorldPos = viewportMin + (UV * viewportSize);
 
-    // LuaM-start: project a distant, inclined disk without spawning physical asteroids.
+    // SCM-start: project a distant, inclined disk without spawning physical asteroids.
     if (useFov) {
         highp vec2 eyeToPixel = pixelWorldPos - fovOrigin;
         if (doesOcclude(eyeToPixel, fovDepth, 0.25, 0.0)) {
@@ -99,10 +99,10 @@ void fragment() {
     highp float s = sin(rotationAngle);
     highp vec2 rawOffset = vec2(offset.x * c + offset.y * s,
         (-offset.x * s + offset.y * c) / max(axialScale, 0.05));
-    // LuaM-end
+    // SCM-end
     highp float dist = length(rawOffset);
 
-    // LuaM-start: gas extends beyond the sharp asteroid annulus and into its central gap.
+    // SCM-start: gas extends beyond the sharp asteroid annulus and into its central gap.
     highp vec4 gas = vec4(0.0);
     highp float coreVisibility = 1.0;
     if (protostarGlowStrength > 0.0) {
@@ -120,13 +120,13 @@ void fragment() {
     highp float t = clamp((dist - asteroidBeltRadialSize.x) / beltWidth, 0.0, 1.0);
     highp float featherPower = (edgeFeatherPower <= 0.0) ? 0.6 : edgeFeatherPower;
     highp float wideEdgeFeather = pow(max(0.0, sin(t * 3.14159265)), featherPower);
-    // LuaM-end
+    // SCM-end
 
     highp float safeBandFreq = (bandFrequency <= 0.0) ? 12.0 : bandFrequency;
     highp float safeBandNoise = (bandNoiseScale <= 0.0) ? 2.5 : bandNoiseScale;
 
     highp float angle = atan(rawOffset.y, rawOffset.x);
-    // LuaM-start: the protostar's dust follows the gas across the angle seam.
+    // SCM-start: the protostar's dust follows the gas across the angle seam.
     highp float rotAngle = angle + (TIME * beltRotationSpeed);
     highp vec2 beltFlow = vec2(cos(rotAngle), sin(rotAngle));
     highp float bandDistortion;
@@ -135,22 +135,22 @@ void fragment() {
     } else {
         bandDistortion = fbm(vec2(t * safeBandNoise, angle * 3.0)) * 0.25;
     }
-    // LuaM-end
+    // SCM-end
 
     highp float bandSine = sin((t + bandDistortion) * safeBandFreq * 3.14159265);
     highp float bandMask = smoothstep(-0.3, 0.5, bandSine); 
 
     // mist
-    highp vec2 rotatedOffset = beltFlow * dist; // LuaM
+    highp vec2 rotatedOffset = beltFlow * dist; // SCM
 
     highp float safeMistScale = (mistScale <= 0.0) ? 0.01 : mistScale;
-    // LuaM-start: stretch the diffuse dust along the same inclined orbits.
+    // SCM-start: stretch the diffuse dust along the same inclined orbits.
     highp vec2 mistUV = rotatedOffset * safeMistScale;
     if (protostarGlowStrength > 0.0) {
         mistUV = beltFlow * 2.7 + vec2(dist * safeMistScale * 2.1, t * 5.6);
     }
     highp float mistNoise = fbm(mistUV);
-    // LuaM-end
+    // SCM-end
 
     highp float lowThreshold = mix(0.4, -0.2, mistCoverage); 
     highp float highThreshold = mix(0.8, 0.3, mistCoverage);
@@ -160,11 +160,11 @@ void fragment() {
     highp float mistDensityVal = expandedMist * bandMask * wideEdgeFeather;
     highp float safeMistDensity = (mistDensity <= 0.0) ? 1.0 : mistDensity;
     highp float mistAlpha = clamp(mistDensityVal * safeMistDensity, 0.0, 1.0);
-    // LuaM-start: leave the stream roots clear of the innermost dust band.
+    // SCM-start: leave the stream roots clear of the innermost dust band.
     if (protostarGlowStrength > 0.0) {
         mistAlpha *= smoothstep(0.21, 0.36, dist / max(asteroidBeltRadialSize.y, 0.001));
     }
-    // LuaM-end
+    // SCM-end
 
     // specks
     highp float safeSpecksMult = (specksSpeedMultiplier <= 0.0) ? 1.25 : specksSpeedMultiplier;
@@ -178,7 +178,7 @@ void fragment() {
     highp float specksMask = smoothstep(safeSpecksThresh, safeSpecksThresh + 0.1, rawSpeckNoise);
     
     highp float specksAlpha = specksMask * bandMask * wideEdgeFeather;
-    specksAlpha *= protostarGlowStrength > 0.0 ? proteusDustLane(dist) : 1.0; // LuaM
+    specksAlpha *= protostarGlowStrength > 0.0 ? proteusDustLane(dist) : 1.0; // SCM
 
     // boulders
     highp float safeBoulderMult = (boulderSpeedMultiplier <= 0.0) ? 1.4 : boulderSpeedMultiplier;
@@ -197,7 +197,7 @@ void fragment() {
     highp float boulderAlpha = 0.0;
     highp vec3 boulderColor = vec3(0.0);
 
-    // LuaM-start: light solid protostar rocks separately from translucent dust.
+    // SCM-start: light solid protostar rocks separately from translucent dust.
     highp vec4 rock = vec4(0.0);
     if (protostarGlowStrength > 0.0) {
         if (cellSeed < safeBoulderDensity) {
@@ -205,7 +205,7 @@ void fragment() {
                 safeGridScale, safeBoulderDensity, safeBandFreq);
         }
     } else if (cellSeed < safeBoulderDensity && bandMask > 0.1 && wideEdgeFeather > 0.1) {
-        // LuaM-end
+        // SCM-end
         highp float maxR = (boulderMaxRadius <= 0.0) ? 2.0 : boulderMaxRadius;
         highp float sizeFactor = mix(0.4, 1.0, abs(cellHash.y) * 2.0);
         highp float targetRadius = maxR * sizeFactor;
@@ -218,7 +218,7 @@ void fragment() {
         if (sdfDist < 0.0) {
             boulderAlpha = smoothstep(0.0, -0.4, sdfDist) * wideEdgeFeather;
 
-            highp vec2 starDir = -rawOffset / max(length(rawOffset), 0.001); // LuaM: light in disk coordinates
+            highp vec2 starDir = -rawOffset / max(length(rawOffset), 0.001); // SCM: light in disk coordinates
 
             highp float z = sqrt(max(0.0, targetRadius * targetRadius - dot(localPos, localPos)));
             highp vec3 normal = normalize(vec3(-localPos, z * 1.5));
@@ -238,11 +238,11 @@ void fragment() {
     // composite
     highp float finalAlpha = clamp(max(mistAlpha, max(specksAlpha, boulderAlpha)), 0.0, 1.0);
 
-    if (finalAlpha < 0.01 && gas.a < 0.01 && rock.a <= 0.0) { // LuaM
+    if (finalAlpha < 0.01 && gas.a < 0.01 && rock.a <= 0.0) { // SCM
         discard;
     }
 
-    // LuaM: reserve the bright palette colour for specks on the protostar disk.
+    // SCM: reserve the bright palette colour for specks on the protostar disk.
     highp vec3 mistColor = protostarGlowStrength > 0.0
         ? mix(color1, color4, expandedMist)
         : samplePalette(mistDensityVal);
@@ -251,7 +251,7 @@ void fragment() {
 
     highp vec3 finalColor = mix(mistWithSpecks, boulderColor, boulderAlpha);
 
-    // LuaM-start: hide gas and rocks beneath the star's actual silhouette.
+    // SCM-start: hide gas and rocks beneath the star's actual silhouette.
     highp vec4 result = vec4(finalColor, finalAlpha);
     if (protostarGlowStrength > 0.0) {
         result = protostarOver(gas, vec4(proteusLinear(finalColor), finalAlpha));
@@ -260,5 +260,5 @@ void fragment() {
         }
     }
     COLOR = vec4(result.rgb, result.a * coreVisibility);
-    // LuaM-end
+    // SCM-end
 }

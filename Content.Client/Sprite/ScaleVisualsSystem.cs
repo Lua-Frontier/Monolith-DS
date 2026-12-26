@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Client.Humanoid; // LuaM
+using Content.Client.Humanoid; // SCM
 using Content.Shared.Sprite;
 using Robust.Client.GameObjects;
 
@@ -8,7 +8,7 @@ namespace Content.Client.Sprite;
 public sealed partial class ScaleVisualsSystem : SharedScaleVisualsSystem
 {
     [Dependency] private SpriteSystem _sprite = default!;
-    [Dependency] private HumanoidAppearanceSystem _humanoid = default!; // LuaM
+    [Dependency] private HumanoidAppearanceSystem _humanoid = default!; // SCM
 
     public override void Initialize()
     {
@@ -26,7 +26,7 @@ public sealed partial class ScaleVisualsSystem : SharedScaleVisualsSystem
         ent.Comp.OriginalScale ??= args.Sprite.Scale;
 
         var vecScale = (Vector2)scale;
-        _sprite.SetScale((ent.Owner, args.Sprite), vecScale * _humanoid.GetBaseScale(ent)); // LuaM: keep prototype scale (dwarfs)
+        _sprite.SetScale((ent.Owner, args.Sprite), vecScale * _humanoid.GetBaseScale(ent)); // SCM: keep prototype scale (dwarfs)
     }
 
     // revert to the original scale

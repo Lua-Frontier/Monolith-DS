@@ -1,0 +1,15 @@
+- type: entity
+  id: SCMAdminSafeZone
+  name: safe zone
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    gridTraversal: false
+  - type: CleanupImmune
+  - type: MapRadiusIndicator
+    stationFaction: Colossus
+    radius: 250
+    color: "#37946e"
+    outlineColor: "#64C692"
+    fillAlpha: 0
+    outlineAlpha: 0.9

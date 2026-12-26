@@ -1,0 +1,93 @@
+# A huge monolith fragment: an NFSD outpost swallowed by the Monolith, with hostile void marines and monolithic turrets.
+# It comes once per shift at 1:30. Standard has no outside threat, so there it comes twice: at 1:30 and at 6:00.
+
+- type: entity
+  id: SCMMonolithFragmentLargeAppearance
+  parent: BaseStationEventShortDelay
+  name: huge monolith fragment
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StationEvent
+    announceSender: scm-monolithic-event-large-fragment-sender
+    startAnnouncement: scm-monolithic-event-large-fragment-start-announcement
+    startAnnouncementColor: "#c06bff"
+    startAudio:
+      path: /Audio/Announcements/intercept.ogg
+    warningAnnouncement: scm-monolithic-event-large-fragment-warning-announcement
+    warningAnnouncementColor: "#c06bff"
+    warningAudio:
+      path: /Audio/Announcements/attention.ogg
+    endAnnouncement: scm-monolithic-event-large-fragment-end-announcement
+    endAnnouncementColor: "#c06bff"
+    weight: 5
+    duration: 2400 # 40 minutes, like all event grids, even with people on it
+    maxDuration: 2400
+    maxOccurrences: 1 # once per shift, SCMMonolithFragmentLargeScheduler starts it at 1:30
+  - type: BluespaceErrorRule
+    groups:
+      grid: !type:GridSpawnGroup
+        nameLoc:
+        - scm-monolithic-event-name-large-fragment
+        minCount: 1
+        maxCount: 1
+        minimumDistance: 2000
+        maximumDistance: 4000
+        addComponents:
+        - type: Gravity
+          enabled: true
+          inherent: true
+        - type: IFF
+          color: "#a20fe1"
+        - type: Shuttle
+        - type: LinkedLifecycleGridParent
+        - type: ProtectedGrid
+          preventArtifactTriggers: true
+        - type: PreventPilot
+        - type: ForceAnchor
+        - type: ClaimableGrid
+        paths:
+        - /Maps/_SCM/Monolithic/monolithicnfsdoutpost.yml
+
+- type: entity
+  id: SCMMonolithFragmentLargeAppearanceStandard
+  parent: SCMMonolithFragmentLargeAppearance
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: StationEvent
+    maxOccurrences: 2 # twice per shift in Standard, SCMStandardMonolithFragmentLargeScheduler starts it at 1:30 and 6:00
+
+- type: entityTable
+  id: SCMMonolithFragmentLargeTable
+  table: !type:AllSelector
+    children:
+    - id: SCMMonolithFragmentLargeAppearance
+
+- type: entity
+  id: SCMMonolithFragmentLargeScheduler
+  parent: BaseGameRule
+  components:
+  - type: BasicStationEventScheduler
+    scheduledGameRules: !type:NestedSelector
+      tableId: SCMMonolithFragmentLargeTable
+    minimumTimeUntilFirstEvent: 5400 # 1 hour 30 minutes
+    minMaxEventTiming: # doesn't matter, the event runs only once
+      min: 16200 # 4 hours 30 minutes
+      max: 16200
+
+- type: entityTable
+  id: SCMStandardMonolithFragmentLargeTable
+  table: !type:AllSelector
+    children:
+    - id: SCMMonolithFragmentLargeAppearanceStandard
+
+- type: entity
+  id: SCMStandardMonolithFragmentLargeScheduler
+  parent: BaseGameRule
+  components:
+  - type: BasicStationEventScheduler
+    scheduledGameRules: !type:NestedSelector
+      tableId: SCMStandardMonolithFragmentLargeTable
+    minimumTimeUntilFirstEvent: 5400 # 1 hour 30 minutes
+    minMaxEventTiming: # the second one comes 4 hours 30 minutes later, at 6:00
+      min: 16200
+      max: 16200

@@ -9,10 +9,10 @@
     layers:
     - state: fire_extinguisher_closed
       map: [ "enum.ToggleableVisuals.Layer" ]
-    # LuaM-start
+    # SCM-start
     - state: extinguisher-unlit
       shader: unshaded
-    # LuaM-end
+    # SCM-end
   - type: Item
     sprite: _DV/Objects/Misc/fire_extinguisher_bluespace.rsi
     size: Normal
@@ -26,7 +26,7 @@
   - type: PhysicalComposition
     materialComposition:
       Steel: 80
-      # LuaM: Bluespace: 20 removed, bluespace is not reclaimed
+      # SCM: Bluespace: 20 removed, bluespace is not reclaimed
   - type: SolutionRegeneration
     solution: spray
     generated:

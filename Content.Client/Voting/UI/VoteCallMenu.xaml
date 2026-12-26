@@ -4,7 +4,7 @@
                  MouseFilter="Stop" MinSize="350 200">
     <PanelContainer StyleClasses="AngleRect" />
     <BoxContainer Orientation="Vertical">
-        <!-- LuaM-start -->
+        <!-- SCM-start -->
         <Control>
             <PanelContainer StyleClasses="WindowHeadingBackground" />
             <BoxContainer Margin="4 2 8 0" Orientation="Horizontal">
@@ -15,7 +15,7 @@
             </BoxContainer>
         </Control>
         <PanelContainer StyleClasses="LowDivider" />
-        <!-- LuaM-end -->
+        <!-- SCM-end -->
 
         <BoxContainer Orientation="Vertical" Margin="8 2 8 0" VerticalExpand="True" VerticalAlignment="Top">
             <BoxContainer Orientation="Vertical">

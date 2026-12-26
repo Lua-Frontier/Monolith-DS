@@ -41,20 +41,20 @@ public sealed partial class CloseRecentWindowUIController : UIController
         for (int i=recentlyInteractedWindows.Count-1; i>=0; i--)
         {
             var window = recentlyInteractedWindows[i];
-            // LuaM-start
+            // SCM-start
             if (window.IsOpen && !IsShown(window))
                 continue;
-            // LuaM-end
+            // SCM-end
             recentlyInteractedWindows.RemoveAt(i); // Should always be removed as either the reference is stale or we're closing it
             if (window.IsOpen)
             {
-                // LuaM-start
+                // SCM-start
                 if (window is Content.Client.UserInterface.Systems.Storage.Controls.StorageWindow storage)
                 {
                     storage.CloseToParent();
                     return;
                 }
-                // LuaM-end
+                // SCM-end
                 window.Close();
                 return;
             }
@@ -112,7 +112,7 @@ public sealed partial class CloseRecentWindowUIController : UIController
         recentlyInteractedWindows.Add(window);
     }
 
-    // LuaM-start
+    // SCM-start
     private static bool IsShown(Control control)
     {
         for (var current = control; current != null; current = current.Parent)
@@ -123,7 +123,7 @@ public sealed partial class CloseRecentWindowUIController : UIController
 
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     private BaseWindow? GetWindowForControl(Control? control)
     {
@@ -155,7 +155,7 @@ public sealed partial class CloseRecentWindowUIController : UIController
         for (var i = recentlyInteractedWindows.Count - 1; i >= 0; i--)
         {
             var window = recentlyInteractedWindows[i];
-            if (window.IsOpen && IsShown(window)) // LuaM: && IsShown
+            if (window.IsOpen && IsShown(window)) // SCM: && IsShown
                 return true;
 
             // continue going down the list, hoping to find a still-open window

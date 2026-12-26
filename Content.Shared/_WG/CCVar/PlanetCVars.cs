@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.CCVar;
+using Content.Shared._SCM.CCVar;
 using Content.Shared._WG.Planets;
 using Robust.Shared.Configuration;
 
@@ -10,29 +10,29 @@ namespace Content.Shared._WG.CCVar;
 [CVarDefs]
 public sealed class PlanetCVars
 {
-    // LuaM-start: any world switched on (luam.planet_networks, luam.planet_verda, luam.planet_neris) and the grid-network systems they stand on
+    // SCM-start: any world switched on (scm.planet_networks, scm.planet_verda, scm.planet_neris) and the grid-network systems they stand on
     public static bool NetworksEnabled(IConfigurationManager cfg) =>
-        (cfg.GetCVar(LuaMCVars.PlanetNetworks) || cfg.GetCVar(LuaMCVars.PlanetVerda) || cfg.GetCVar(LuaMCVars.PlanetNeris))
-        && cfg.GetCVar(LuaMCVars.ZLevelsGridNetworks);
+        (cfg.GetCVar(SCMCVars.PlanetNetworks) || cfg.GetCVar(SCMCVars.PlanetVerda) || cfg.GetCVar(SCMCVars.PlanetNeris))
+        && cfg.GetCVar(SCMCVars.ZLevelsGridNetworks);
 
     // -- Строится ли мир этой поверхности; выключенный остаётся в секторе декорацией
     public static bool SurfaceEnabled(IConfigurationManager cfg, WGPlanetSurfacePrototype surface) =>
-        SurfaceEnabled(cfg, surface.LuaMSwitch);
+        SurfaceEnabled(cfg, surface.SCMSwitch);
 
-    public static bool SurfaceEnabled(IConfigurationManager cfg, LuaMPlanetSwitch planet)
+    public static bool SurfaceEnabled(IConfigurationManager cfg, SCMPlanetSwitch planet)
     {
         if (!NetworksEnabled(cfg))
             return false;
 
         return planet switch
         {
-            LuaMPlanetSwitch.Networks => cfg.GetCVar(LuaMCVars.PlanetNetworks),
-            LuaMPlanetSwitch.Verda => cfg.GetCVar(LuaMCVars.PlanetVerda),
-            LuaMPlanetSwitch.Neris => cfg.GetCVar(LuaMCVars.PlanetNeris),
+            SCMPlanetSwitch.Networks => cfg.GetCVar(SCMCVars.PlanetNetworks),
+            SCMPlanetSwitch.Verda => cfg.GetCVar(SCMCVars.PlanetVerda),
+            SCMPlanetSwitch.Neris => cfg.GetCVar(SCMCVars.PlanetNeris),
             _ => false,
         };
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Whether planets run their weather and storms. Off keeps every world clear; the day cycle runs either way.

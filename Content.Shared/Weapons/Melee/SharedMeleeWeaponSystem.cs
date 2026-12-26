@@ -1,5 +1,5 @@
-using Content.Shared._LuaM.Weapons; // LuaM
-using Content.Goobstation.Common.MartialArts; // LuaM
+using Content.Shared._SCM.Weapons; // SCM
+using Content.Goobstation.Common.MartialArts; // SCM
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -268,8 +268,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         var ev = new GetMeleeAttackRateEvent(uid, component.AttackRate, 1, user);
         RaiseLocalEvent(uid, ref ev);
-        if (user != uid) // LuaM: martial arts modifiers are on the user
-            RaiseLocalEvent(user, ref ev); // LuaM
+        if (user != uid) // SCM: martial arts modifiers are on the user
+            RaiseLocalEvent(user, ref ev); // SCM
 
         return ev.Rate * ev.Multipliers;
     }
@@ -383,7 +383,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         return AttemptAttack(user,
             weaponUid,
             weapon,
-            new HeavyAttackEvent(GetNetEntity(weaponUid), GetNetEntitySet(targets.ToHashSet()), GetNetCoordinates(coordinates)), // LuaM
+            new HeavyAttackEvent(GetNetEntity(weaponUid), GetNetEntitySet(targets.ToHashSet()), GetNetCoordinates(coordinates)), // SCM
             null);
     }
 
@@ -411,7 +411,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (!CombatMode.IsInCombatMode(user))
             return false;
 
-        if (!GetCoordinates(attack.Coordinates).IsValid(EntityManager)) // LuaM
+        if (!GetCoordinates(attack.Coordinates).IsValid(EntityManager)) // SCM
             return false;
 
         var attacker = attackerOverride ?? user; // Mono
@@ -432,8 +432,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                 if (weaponUid == target)
                     return false;
 
-                if (attacker != user && (target == attacker || target == user)) // LuaM
-                    return false; // LuaM
+                if (attacker != user && (target == attacker || target == user)) // SCM
+                    return false; // SCM
 
                 break;
             case DisarmAttackEvent disarm:
@@ -443,17 +443,17 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                     return false;
                 }
 
-                if (target == attacker || target == user) // LuaM
+                if (target == attacker || target == user) // SCM
                 {
-                    // LuaM-start: martial arts have combos done on yourself
+                    // SCM-start: martial arts have combos done on yourself
                     if (target == user && attacker == user)
                     {
                         var selfComboEv = new ComboAttackPerformedEvent(user, user, weaponUid, ComboAttackType.Disarm);
                         RaiseLocalEvent(user, ref selfComboEv);
                     }
-                    // LuaM-end
+                    // SCM-end
 
-                    return false; // LuaM
+                    return false; // SCM
                 }
 
                 if (!Blocker.CanAttack(attacker, target, (weaponUid, weapon), true))
@@ -482,8 +482,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             swings++;
         }
 
-        if (weapon.SwingBeverage) // LuaM
-            weapon.SwingFlipped = !weapon.SwingFlipped; // LuaM
+        if (weapon.SwingBeverage) // SCM
+            weapon.SwingFlipped = !weapon.SwingFlipped; // SCM
 
         Dirty(weaponUid, weapon);
 
@@ -510,12 +510,12 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             {
                 case LightAttackEvent light:
                     DoLightAttack(attacker, light, weaponUid, weapon, session, user);
-                    animation = GetLightAnimation(user, attacker, weaponUid, weapon); // LuaM: weapon.Animation > GetLightAnimation
+                    animation = GetLightAnimation(user, attacker, weaponUid, weapon); // SCM: weapon.Animation > GetLightAnimation
                     break;
                 case DisarmAttackEvent disarm:
                     DoDisarm(user, disarm, weaponUid, weapon, session); // Goob edit
 
-                    animation = GetLightAnimation(user, attacker, weaponUid, weapon); // LuaM: weapon.Animation > GetLightAnimation
+                    animation = GetLightAnimation(user, attacker, weaponUid, weapon); // SCM: weapon.Animation > GetLightAnimation
                     break;
                 case HeavyAttackEvent heavy:
                     if (!DoHeavyAttack(attacker, heavy, weaponUid, weapon, session, user))
@@ -573,7 +573,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                     $"{ToPrettyString(playerUid):actor} melee attacked (light) using {ToPrettyString(meleeUid):tool} and missed");
             }
             var missEvent = new MeleeHitEvent(new List<EntityUid>(), user, meleeUid, damage, null);
-            RaiseLocalEvent(meleeUid, missEvent, true); // LuaM: broadcast for martial arts
+            RaiseLocalEvent(meleeUid, missEvent, true); // SCM: broadcast for martial arts
             _meleeSound.PlaySwingSound(playerUid, meleeUid, component);
             return;
         }
@@ -582,7 +582,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         // Raise event before doing damage so we can cancel damage if the event is handled
         var hitEvent = new MeleeHitEvent(new List<EntityUid> { target.Value }, user, meleeUid, damage, null);
-        RaiseLocalEvent(meleeUid, hitEvent, true); // LuaM: broadcast for martial arts
+        RaiseLocalEvent(meleeUid, hitEvent, true); // SCM: broadcast for martial arts
 
         if (hitEvent.Handled)
             return;
@@ -606,13 +606,13 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         RaiseLocalEvent(target.Value, attackedEvent);
 
         var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
-        modifiedDamage = DamageSpecifier.ApplyModifierSets(modifiedDamage, attackedEvent.ModifiersList); // LuaM
+        modifiedDamage = DamageSpecifier.ApplyModifierSets(modifiedDamage, attackedEvent.ModifiersList); // SCM
         var damageResult = Damageable.TryChangeDamage(target, modifiedDamage, origin: user, armorPenetration: component.ArmorPenetration, partMultiplier: component.ClickPartDamageMultiplier); // Shitmed Change
 
-        // LuaM-start: martial arts combos
+        // SCM-start: martial arts combos
         var comboEv = new ComboAttackPerformedEvent(user, target.Value, meleeUid, ComboAttackType.Harm);
         RaiseLocalEvent(user, ref comboEv);
-        // LuaM-end
+        // SCM-end
 
         if (damageResult is {Empty: false})
         {
@@ -641,19 +641,19 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         if (damageResult?.GetTotal() > FixedPoint2.Zero)
         {
-            if (!TerminatingOrDeleted(target.Value)) // LuaM: target can be gibbed by the hit
+            if (!TerminatingOrDeleted(target.Value)) // SCM: target can be gibbed by the hit
                 DoDamageEffect(targets, playerUid, targetXform);
 
-            // LuaM-start: tell the attacker the hit landed
+            // SCM-start: tell the attacker the hit landed
             var userHitEv = new MeleeUserHitEvent(meleeUid, targets);
             RaiseLocalEvent(user, ref userHitEv);
-            // LuaM-end
+            // SCM-end
         }
     }
 
     protected abstract void DoDamageEffect(List<EntityUid> targets, EntityUid? user,  TransformComponent targetXform);
 
-    private static EntProtoId GetLightAnimation(EntityUid user, EntityUid attacker, EntityUid weaponUid, MeleeWeaponComponent weapon) // LuaM
+    private static EntProtoId GetLightAnimation(EntityUid user, EntityUid attacker, EntityUid weaponUid, MeleeWeaponComponent weapon) // SCM
     {
         if (weapon.Animation == MeleeWeaponComponent.ItemLightAnimation && (weaponUid == user || weaponUid == attacker))
             return MeleeWeaponComponent.UnarmedLightAnimation;
@@ -677,13 +677,13 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
         if (!TryComp(user, out TransformComponent? userXform))
             return false;
 
-        // LuaM-start: client coordinates can point at an entity that is already deleted on the server
+        // SCM-start: client coordinates can point at an entity that is already deleted on the server
         var targetCoords = GetCoordinates(ev.Coordinates);
         if (!Exists(targetCoords.EntityId))
             return false;
 
         var targetMap = TransformSystem.ToMapCoordinates(targetCoords);
-        // LuaM-end
+        // SCM-end
 
         if (targetMap.MapId != userXform.MapID)
             return false;
@@ -694,7 +694,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         var damage = GetDamage(meleeUid, user, component);
         var entities = GetEntityList(ev.Entities);
-        entities.RemoveAll(target => !Exists(target)); // LuaM
+        entities.RemoveAll(target => !Exists(target)); // SCM
 
         if (entities.Count == 0)
         {
@@ -711,7 +711,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
                     $"{ToPrettyString(playerUid):actor} melee attacked (heavy) using {ToPrettyString(meleeUid):tool} and missed");
             }
             var missEvent = new MeleeHitEvent(new List<EntityUid>(), user, meleeUid, damage, direction);
-            RaiseLocalEvent(meleeUid, missEvent, true); // LuaM: broadcast for martial arts
+            RaiseLocalEvent(meleeUid, missEvent, true); // SCM: broadcast for martial arts
 
             // immediate audio feedback
             _meleeSound.PlaySwingSound(playerUid, meleeUid, component);
@@ -760,7 +760,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         // Raise event before doing damage so we can cancel damage if the event is handled
         var hitEvent = new MeleeHitEvent(targets, user, meleeUid, damage, direction);
-        RaiseLocalEvent(meleeUid, hitEvent, true); // LuaM: broadcast for martial arts
+        RaiseLocalEvent(meleeUid, hitEvent, true); // SCM: broadcast for martial arts
 
         if (hitEvent.Handled)
             return true;
@@ -797,14 +797,14 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             var attackedEvent = new AttackedEvent(meleeUid, user, GetCoordinates(ev.Coordinates));
             RaiseLocalEvent(entity, attackedEvent);
             var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
-            modifiedDamage = DamageSpecifier.ApplyModifierSets(modifiedDamage, attackedEvent.ModifiersList); // LuaM
+            modifiedDamage = DamageSpecifier.ApplyModifierSets(modifiedDamage, attackedEvent.ModifiersList); // SCM
 
-            // LuaM-start: martial arts combos
+            // SCM-start: martial arts combos
             var comboEv = new ComboAttackPerformedEvent(user, entity, meleeUid, ComboAttackType.HarmLight);
             RaiseLocalEvent(user, ref comboEv);
-            // LuaM-end
+            // SCM-end
 
-            var damageResult = Damageable.TryChangeDamage(entity, modifiedDamage, origin: user, armorPenetration: component.HeavyArmorPenetration ?? component.ArmorPenetration, partMultiplier: component.HeavyPartDamageMultiplier); // Shitmed Change, LuaM: HeavyArmorPenetration
+            var damageResult = Damageable.TryChangeDamage(entity, modifiedDamage, origin: user, armorPenetration: component.HeavyArmorPenetration ?? component.ArmorPenetration, partMultiplier: component.HeavyPartDamageMultiplier); // Shitmed Change, SCM: HeavyArmorPenetration
 
             if (damageResult != null && damageResult.GetTotal() > FixedPoint2.Zero)
             {
@@ -831,8 +831,8 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             }
         }
 
-        var hitCount = targets.Count; // LuaM
-        targets.RemoveAll(target => TerminatingOrDeleted(target)); // LuaM: targets can be gibbed by the hit
+        var hitCount = targets.Count; // SCM
+        targets.RemoveAll(target => TerminatingOrDeleted(target)); // SCM: targets can be gibbed by the hit
 
         if (entities.Count != 0)
         {
@@ -840,20 +840,20 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             _meleeSound.PlayHitSound(target, playerUid, GetHighestDamageSound(appliedDamage, _protoManager), hitEvent.HitSoundOverride, component);
         }
 
-        if (appliedDamage.GetTotal() > FixedPoint2.Zero && targets.Count > 0) // LuaM
+        if (appliedDamage.GetTotal() > FixedPoint2.Zero && targets.Count > 0) // SCM
         {
             DoDamageEffect(targets, playerUid, Transform(targets[0]));
 
-            // LuaM-start: tell the attacker the hit landed
+            // SCM-start: tell the attacker the hit landed
             var userHitEv = new MeleeUserHitEvent(meleeUid, targets);
             RaiseLocalEvent(user, ref userHitEv);
-            // LuaM-end
+            // SCM-end
         }
 
         // goob edit - stunmeta
         if (TryComp<StaminaComponent>(user, out var stamina))
             // make it not immediate to prevent annoying stamcrits // Mono - scale with targets count
-            _stamina.TakeStaminaDamage(user, component.HeavyStaminaCost * (hitCount - 1), stamina, visual: false, immediate: false); // LuaM: hitCount
+            _stamina.TakeStaminaDamage(user, component.HeavyStaminaCost * (hitCount - 1), stamina, visual: false, immediate: false); // SCM: hitCount
 
         return true;
     }
@@ -937,7 +937,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     {
         var target = GetEntity(ev.Target);
 
-        // LuaM-start
+        // SCM-start
         if (user == target)
             return false;
 
@@ -952,7 +952,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             var comboEv = new ComboAttackPerformedEvent(user, target.Value, meleeUid, ComboAttackType.Disarm);
             RaiseLocalEvent(user, ref comboEv);
         }
-        // LuaM-end
+        // SCM-end
 
         return true;
     }

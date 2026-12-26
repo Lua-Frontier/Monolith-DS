@@ -39,7 +39,7 @@
     - state: overlay_null
       map: [ "overlay" ]
   - type: Paper
-    contentSize: 40000 # LuaM: 12000 > 40000
+    contentSize: 40000 # SCM: 12000 > 40000
   - type: ActivatableUI
     key: enum.PaperUiKey.Key
     requiresComplex: false
@@ -352,7 +352,7 @@
   id: BookSpaceLaw
   parent: BaseGuidebook
   name: space law
-  description: The rules NanoTrasen used to keep order on its stations before the corporation folded. # LuaM
+  description: The rules NanoTrasen used to keep order on its stations before the corporation folded. # SCM
   components:
   - type: Sprite
     layers:

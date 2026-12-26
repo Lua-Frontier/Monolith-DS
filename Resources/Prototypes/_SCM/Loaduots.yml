@@ -1,0 +1,319 @@
+# SCM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# - type: loadout
+#   id: ContractorSpecialWeapon101
+#   name: Hunter-101 gun case
+#   effects:
+#   - !type:GroupLoadoutEffect
+#     proto: MonoCivPro
+#   price: 250000
+#   inhand:
+#   - WeaponCaseHunter101Registered
+# SCM-end
+
+- type: loadout
+  id: ContractorSpecialGunIroh
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: MonoCivSkilled
+  price: 100000 # same as the old mercenary Iroh, it's premium
+  inhand:
+  - WeaponCaseLongIrohRegistered
+
+# Special weapon for Viper Group veterans: 10 hours in the Viper Group.
+- type: loadoutEffectGroup
+  id: SCMViperGroupVet
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: ViperGroup
+      time: 36000 # 10 hrs
+
+- type: loadout
+  id: ContractorSpecialGunAK12
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SCMViperGroupVet
+  price: 100000
+  inhand:
+  - WeaponCaseLongAK12Registered
+
+- type: loadoutEffectGroup
+  id: SCMViperGroupVet15h
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:DepartmentTimeRequirement
+      department: ViperGroup
+      time: 54000 # 15 hrs
+
+- type: loadout
+  id: ContractorSpecialGunSaiga
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SCMViperGroupVet15h
+  price: 100000
+  inhand:
+  - WeaponCaseLongSaigaRegistered
+
+- type: loadout
+  id: ContractorSpecialGunKedr
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: SCMViperGroupVet15h
+  price: 100000
+  inhand:
+  - WeaponCaseLongKedrRegistered
+
+- type: loadout
+  id: ContractorAkmLoadout
+  price: 15000 # same as the Prometheus, a full-auto rifle as well
+  storage:
+    back:
+    - WeaponRifleAk
+
+- type: loadout
+  id: MercenaryPlasteelSwordLoadout
+  price: 5000
+  storage:
+    back:
+    - PlasteelArmingSword
+
+- type: loadout
+  id: MercenaryBreachingHammerLoadout
+  price: 7500
+  storage:
+    back:
+    - SecBreachingHammer
+
+# VG weapons: MercenaryFirearm (shared with other jobs, so it is copied here) plus the mercenary self-defense guns
+- type: loadoutGroup
+  id: VGFirearm
+  name: loadout-group-weapon
+  minLimit: 0
+  loadouts:
+  - MercenaryGestioLoadout
+  - MercenaryNovaliteLoadout
+  - MercenaryAk220Loadout
+  - MercenaryKnallstockLoadout
+  - MercenaryKeyboardLoadout
+  - MercenaryPrometheusLoadout
+  - MercenaryLeeEnfieldLoadout
+  - MercenaryVulcanCLoadout
+  - MercenaryMosinLoadout
+  - MercenarySvsLoadout
+  - MercenaryKammererLoadout
+  - MercenaryDisablerSMGLoadout
+  - MercenaryLaserCarbineLoadout
+  - MercenaryMercLaserCarbineLoadout
+  - MercenaryEnergyGunLoadout
+  - MercenaryLeverActionloadout
+  # From the mercenary self-defense list, the disabler is already in their pistol group
+  - ContractorMk32Loadout
+  - ContractorSurvivalKnifeLoadout
+  - ContractorSvalinnLoadout
+  - ContractorDoubleBarreledLoadout
+  - ContractorAkmLoadout
+  - MercenaryPlasteelSwordLoadout
+  - MercenaryBreachingHammerLoadout
+
+# Contractor weapons: the full choice of the old mercenary role plus the contractor self-defense guns.
+# The pistol and ammo lists come in as subgroups, so they stay in sync with the mercenary role.
+# MercenaryFirearm is copied without the Iroh, the contractor gets it only as a special weapon.
+- type: loadoutGroup
+  id: ContractorFullFirearm
+  name: loadout-group-weapon
+  minLimit: 0
+  loadouts:
+  - MercenaryGestioLoadout
+  - MercenaryNovaliteLoadout
+  - MercenaryAk220Loadout
+  - MercenaryKnallstockLoadout
+  - MercenaryKeyboardLoadout
+  - MercenaryPrometheusLoadout
+  - MercenaryLeeEnfieldLoadout
+  - MercenaryVulcanCLoadout
+  - MercenaryMosinLoadout
+  - MercenarySvsLoadout
+  - MercenaryKammererLoadout
+  - MercenaryDisablerSMGLoadout
+  - MercenaryLaserCarbineLoadout
+  - MercenaryMercLaserCarbineLoadout
+  - MercenaryEnergyGunLoadout
+  - MercenaryLeverActionloadout
+  - ContractorDoubleBarreledLoadout
+  - ContractorAkmLoadout
+  - MercenaryPlasteelSwordLoadout
+  - MercenaryBreachingHammerLoadout
+
+- type: loadoutGroup
+  id: ContractorFullPistol
+  name: loadout-group-pistol
+  minLimit: 0
+  loadouts:
+  - ContractorMk32Loadout
+  - ContractorSvalinnLoadout
+  - ContractorSurvivalKnifeLoadout
+  subgroups:
+  - MercenaryPistol
+
+- type: loadoutGroup
+  id: ContractorFullMag
+  name: loadout-group-magazine
+  minLimit: 0
+  loadouts:
+  - ContractorBeanbagAmmoLoadout # the 9x19mm box is already in the mercenary list
+  subgroups:
+  - MercenaryMag
+
+# USSP shoes and masks: the TSFMC lists (shared with the TSFMC jobs) plus the mercenary ones
+- type: loadoutGroup
+  id: USSPShoes
+  name: loadout-group-contractor-shoes
+  minLimit: 1
+  maxLimit: 1
+  loadouts: []
+  subgroups:
+  - TsfmcShoes
+  - MercenaryShoes
+  - PilotShoes
+  - ContractorShoes
+  - SCMMercenaryShoes # SCM
+  fallbacks:
+  - TsfmcCombatBoots
+
+- type: loadoutGroup
+  id: USSPFace
+  name: loadout-group-contractor-face
+  minLimit: 0
+  maxLimit: 1
+  loadouts: []
+  subgroups:
+  - TsfmcFace
+  - MercenaryFace
+  - PilotFace
+  - ContractorFace
+  fallbacks:
+  - TsfmcGaiter
+
+# Paramedic and director of care: their own medical choices plus everything the contractor can take.
+# Subgroups are not nested, so the mercenary leaf groups are listed one by one.
+- type: loadoutGroup
+  id: SCMMdMedicJumpsuit
+  name: loadout-group-contractor-jumpsuit
+  loadouts:
+  - MedicalDoctorJumpsuit
+  - MedicalDoctorJumpskirt
+  - MedicalBlueScrubs
+  - MedicalGreenScrubs
+  - MedicalPurpleScrubs
+  subgroups:
+  - MercenaryJumpsuit
+  - MonoMercenaryJumpsuit
+  - SCMMercenaryJumpsuit
+  - PilotJumpsuit
+  - ContractorJumpsuit
+  fallbacks:
+  - MedicalDoctorJumpsuit
+
+- type: loadoutGroup
+  id: SCMMdMedicGloves
+  name: loadout-group-contractor-gloves
+  minLimit: 0
+  loadouts: []
+  subgroups:
+  - MdMedicGloves
+  - MercenaryGloves
+  - MonoMercenaryGloves
+  - PilotGloves
+  - ContractorGloves
+
+- type: loadoutGroup
+  id: SCMMdMedicBackpack
+  name: loadout-group-contractor-backpack
+  loadouts: []
+  subgroups:
+  - MdMedicBackpack
+  - DocBackpack
+  - MercenaryBackpack
+  - MonoMercenaryBackpack
+  - PilotBackpack
+  - ContractorBackpack
+  fallbacks:
+  - DocClothingBackpackMedical
+
+- type: loadoutGroup
+  id: SCMDocHead
+  name: loadout-group-contractor-head
+  minLimit: 0
+  loadouts: []
+  subgroups:
+  - DocHead
+  - MercenaryHead
+  - PilotHead
+  - ContractorHead
+  - MonoMercenaryHead
+  - SCMMercenaryHead
+
+- type: loadoutGroup
+  id: SCMDocNeck
+  name: loadout-group-contractor-neck
+  minLimit: 0
+  loadouts: []
+  subgroups:
+  - DocNeck
+  - MercenaryNeck
+  - ContractorNeck
+
+- type: loadoutGroup
+  id: SCMDocJumpsuit
+  name: loadout-group-contractor-jumpsuit
+  loadouts: []
+  subgroups:
+  - DocJumpsuit
+  - MercenaryJumpsuit
+  - MonoMercenaryJumpsuit
+  - SCMMercenaryJumpsuit
+  - PilotJumpsuit
+  - ContractorJumpsuit
+  fallbacks:
+  - ChiefMedicalOfficerJumpsuit
+  - ChiefMedicalOfficerJumpskirt
+
+- type: loadoutGroup
+  id: SCMDocGloves
+  name: loadout-group-contractor-gloves
+  minLimit: 0
+  loadouts: []
+  subgroups:
+  - DocGloves
+  - MercenaryGloves
+  - MonoMercenaryGloves
+  - PilotGloves
+  - ContractorGloves
+
+# The Director of Care starts in the T-53 hardsuit and the advanced ATU boots, nothing else to pick.
+- type: loadoutGroup
+  id: SCMDocShoes
+  name: loadout-group-contractor-shoes
+  loadouts:
+  - SCMDocClothingShoesBootsMagVoidTraumaLeader
+
+- type: loadoutGroup
+  id: SCMDocOuterClothing
+  name: loadout-group-contractor-outerclothing
+  loadouts:
+  - SCMDocClothingOuterHardsuitTraumaLeader
+
+- type: loadout
+  id: SCMDocClothingShoesBootsMagVoidTraumaLeader
+  hideEffects:
+  - !type:GroupLoadoutEffect
+    proto: ShoesCapableNF
+  equipment:
+    shoes: ClothingShoesBootsMagVoidTraumaLeader
+
+- type: loadout
+  id: SCMDocClothingOuterHardsuitTraumaLeader
+  equipment:
+    outerClothing: ClothingOuterHardsuitTraumaLeader

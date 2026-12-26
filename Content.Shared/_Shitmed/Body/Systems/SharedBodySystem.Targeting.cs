@@ -1,8 +1,8 @@
-using Content.Shared._LuaM.Traits; // LuaM
+using Content.Shared._SCM.Traits; // SCM
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
 using Content.Shared._Shitmed.Body.Events;
-using Content.Shared._Shitmed.Cybernetics; // LuaM
+using Content.Shared._Shitmed.Cybernetics; // SCM
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.FixedPoint;
@@ -33,14 +33,14 @@ public partial class SharedBodySystem
 
     [Dependency] private SharedPopupSystem _popup = default!;
     private readonly string[] _severingDamageTypes = { "Slash", "Piercing", "Blunt" };
-    // LuaM-start
+    // SCM-start
     // Each check is synchronous. Keep FIFO order and the original 5 ms budget,
     // but also bound the healing updates that will need replication after this system runs.
     private const int MaxHealingUpdatesPerTick = 512;
     private static readonly TimeSpan HealingBudget = TimeSpan.FromMilliseconds(5);
     private readonly Queue<Entity<BodyPartComponent>> _pendingHealing = new();
     private readonly Stopwatch _healingTimer = new();
-    // LuaM-end
+    // SCM-end
 
     private EntityQuery<TargetingComponent> _queryTargeting;
     private void InitializeIntegrityQueue()
@@ -52,7 +52,7 @@ public partial class SharedBodySystem
         SubscribeLocalEvent<BodyPartComponent, DamageChangedEvent>(OnDamageChanged);
     }
 
-    // LuaM-start
+    // SCM-start
     private void ProcessPendingHealing()
     {
         if (_pendingHealing.Count == 0)
@@ -89,12 +89,12 @@ public partial class SharedBodySystem
 
         return false;
     }
-    // LuaM-end
+    // SCM-end
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
-        ProcessPendingHealing(); // LuaM
+        ProcessPendingHealing(); // SCM
 
         if (!_timing.IsFirstTimePredicted)
             return;
@@ -107,7 +107,7 @@ public partial class SharedBodySystem
             if (part.HealingTimer >= part.HealingTime)
             {
                 part.HealingTimer = 0;
-                _pendingHealing.Enqueue((ent, part)); // LuaM
+                _pendingHealing.Enqueue((ent, part)); // SCM
             }
         }
     }
@@ -187,7 +187,7 @@ public partial class SharedBodySystem
         args.Damage *= GetPartDamageModifier(partEnt.Comp.PartType);
     }
 
-    // LuaM-start
+    // SCM-start
     private static readonly TargetBodyPart[] DamageTargets = SharedTargetingSystem.GetValidParts();
 
     // Preserve the first match in body traversal order, including for duplicate limbs.
@@ -246,9 +246,9 @@ public partial class SharedBodySystem
 
         return landed;
     }
-    // LuaM-end
+    // SCM-end
 
-    // LuaM: the owner of the limb can make it harder to tear off
+    // SCM: the owner of the limb can make it harder to tear off
     private float GetSeverIntegrity(Entity<BodyPartComponent> part)
     {
         return TryComp<SeverIntegrityModifierComponent>(part.Comp.Body, out var modifier)
@@ -264,25 +264,25 @@ public partial class SharedBodySystem
         var severed = false;
         var partIdSlot = GetParentPartAndSlotOrNull(partEnt)?.Slot;
         var delta = args.DamageDelta;
-        // LuaM-start: a limb weaker than its disable threshold can be torn off while it still works
+        // SCM-start: a limb weaker than its disable threshold can be torn off while it still works
         var severIntegrity = GetSeverIntegrity(partEnt);
         var mustBeDisabled = severIntegrity >= partEnt.Comp.IntegrityThresholds[TargetIntegrity.CriticallyWounded];
-        // LuaM-end
+        // SCM-end
 
         if (args.CanSever
-            && !_timing.ApplyingState // LuaM: A damage snapshot cannot tell us whether the server severed the limb.
+            && !_timing.ApplyingState // SCM: A damage snapshot cannot tell us whether the server severed the limb.
             && partEnt.Comp.CanSever
             && partIdSlot is not null
             && delta != null
             && !HasComp<BodyPartReattachedComponent>(partEnt)
-            && (!partEnt.Comp.Enabled || !mustBeDisabled) // LuaM: !Enabled > (!Enabled || !mustBeDisabled)
-            && damageable.TotalDamage >= severIntegrity // LuaM: SeverIntegrity > GetSeverIntegrity
+            && (!partEnt.Comp.Enabled || !mustBeDisabled) // SCM: !Enabled > (!Enabled || !mustBeDisabled)
+            && damageable.TotalDamage >= severIntegrity // SCM: SeverIntegrity > GetSeverIntegrity
             && _severingDamageTypes.Any(damageType => delta.DamageDict.TryGetValue(damageType, out var value) && value > 0))
             severed = true;
 
         CheckBodyPart(partEnt, GetTargetBodyPart(partEnt), severed, damageable);
 
-        // LuaM: Damageable tracks damage. Enable changes and detachment dirty the part themselves.
+        // SCM: Damageable tracks damage. Enable changes and detachment dirty the part themselves.
         if (severed)
             DropPart(partEnt);
     }
@@ -352,7 +352,7 @@ public partial class SharedBodySystem
 
         // LIVE the body part
         if (!partEnt.Comp.Enabled && integrity <= partEnt.Comp.IntegrityThresholds[partEnt.Comp.EnableIntegrity] && !severed
-            && !(TryComp<CyberneticsComponent>(partEnt, out var cybernetics) && cybernetics.Disabled)) // LuaM
+            && !(TryComp<CyberneticsComponent>(partEnt, out var cybernetics) && cybernetics.Disabled)) // SCM
         {
             var ev = new BodyPartEnableChangedEvent(true);
             RaiseLocalEvent(partEnt, ref ev);
@@ -361,7 +361,7 @@ public partial class SharedBodySystem
         if (_queryTargeting.TryComp(partEnt.Comp.Body, out var targeting)
             && HasComp<MobStateComponent>(partEnt.Comp.Body))
         {
-            // LuaM-start
+            // SCM-start
             var status = targeting.BodyStatus;
             if (targetPart is { } part && status.TryGetValue(part, out var previous) && previous != TargetIntegrity.Dead)
             {
@@ -381,7 +381,7 @@ public partial class SharedBodySystem
                 if (changed)
                     Dirty(partEnt.Comp.Body.Value, targeting);
             }
-            // LuaM-end
+            // SCM-end
 
             // Revival events are handled by the server, so we end up being locked to a network event.
             // I hope you like the _net.IsServer, Remuchi :)

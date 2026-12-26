@@ -1,0 +1,38 @@
+- type: pointOfInterest
+  id: ZvezdaSCM
+  parent: [BasePOI, BaseRepairablePOI]
+  name: 'Орбитальный Комплекс «Звезда»'
+  minimumDistance: 4000
+  maximumDistance: 10000
+  spawnGroup: Required
+  gridPath: /Maps/_SCM/POI/Dungeons/ZvezdaSCM.yml
+  addComponents:
+  - type: IFF
+    color: "#17bf65"
+    readOnly: true
+  - type: WorldGenDistanceCarver
+    distanceThresholds:
+    - maxDistance: 800
+      prob: 0.0
+    - maxDistance: 1500
+      prob: 0.3
+
+- type: gameMap
+  id: ZvezdaSCM
+  mapName: 'Орбитальный Комплекс «Звезда»'
+  mapPath: /Maps/_SCM/POI/Dungeons/ZvezdaSCM.yml
+  minPlayers: 0
+  stations:
+    ZvezdaSCM:
+      stationProto: StandardFrontierOutpost
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Орбитальный Комплекс «Звезда»'
+        - type: StationJobs
+          availableJobs: {}
+        - type: StationDeadDropHintExempt
+      gridComponents:
+      - type: VesselInfo
+        description: "Полузаброшенная разрушающаяся станция. Иногда слышно, как гнётся корпус."
+      - type: VesselMusic
+        ambientMusicPrototype: CamelotMusic

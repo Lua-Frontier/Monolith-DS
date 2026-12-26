@@ -6,11 +6,11 @@ using Content.Shared.Chemistry;
 using Content.Shared.Chemistry.Components.SolutionManager;
 using Content.Shared.Placeable;
 using Content.Shared.Power;
-// LuaM-start
+// SCM-start
 using Content.Shared.Examine;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
-// LuaM-end
+// SCM-end
 
 namespace Content.Server.Chemistry.EntitySystems;
 
@@ -19,7 +19,7 @@ public sealed partial class SolutionHeaterSystem : EntitySystem
     [Dependency] private PowerReceiverSystem _powerReceiver = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
-    [Dependency] private SharedPopupSystem _popup = default!; // LuaM
+    [Dependency] private SharedPopupSystem _popup = default!; // SCM
 
     /// <inheritdoc/>
     public override void Initialize()
@@ -31,14 +31,14 @@ public sealed partial class SolutionHeaterSystem : EntitySystem
         SubscribeLocalEvent<SolutionHeaterComponent, UpgradeExamineEvent>(OnUpgradeExamine);
         SubscribeLocalEvent<SolutionHeaterComponent, ItemPlacedEvent>(OnItemPlaced);
         SubscribeLocalEvent<SolutionHeaterComponent, ItemRemovedEvent>(OnItemRemoved);
-        // LuaM-start
+        // SCM-start
         SubscribeLocalEvent<SolutionHeaterComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<SolutionHeaterComponent, GetVerbsEvent<AlternativeVerb>>(OnGetAltVerbs);
         SubscribeLocalEvent<SolutionHeaterComponent, ExaminedEvent>(OnExamined);
-        // LuaM-end
+        // SCM-end
     }
 
-    // LuaM-start
+    // SCM-start
     private void OnStartup(Entity<SolutionHeaterComponent> entity, ref ComponentStartup args)
     {
         _appearance.SetData(entity, SolutionHeaterVisuals.IsCooling, entity.Comp.Cooling);
@@ -84,7 +84,7 @@ public sealed partial class SolutionHeaterSystem : EntitySystem
                 : "solution-heater-popup-heating"), entity, user.Value);
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private void TurnOn(EntityUid uid)
     {
@@ -147,23 +147,23 @@ public sealed partial class SolutionHeaterSystem : EntitySystem
             TurnOff(entity);
     }
 
-    // LuaM-start
+    // SCM-start
     private const float HeatStep = 0.5f;
     private float _heatTime;
-    // LuaM-end
+    // SCM-end
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
 
-        // LuaM-start
+        // SCM-start
         _heatTime += frameTime;
         if (_heatTime < HeatStep)
             return;
 
         frameTime = _heatTime;
         _heatTime = 0f;
-        // LuaM-end
+        // SCM-end
 
         var query = EntityQueryEnumerator<ActiveSolutionHeaterComponent, SolutionHeaterComponent, ItemPlacerComponent>();
         while (query.MoveNext(out _, out _, out var heater, out var placer))
@@ -176,7 +176,7 @@ public sealed partial class SolutionHeaterSystem : EntitySystem
                 var energy = heater.HeatPerSecond * frameTime;
                 foreach (var (_, soln) in _solutionContainer.EnumerateSolutions((heatingEntity, container)))
                 {
-                    // LuaM-start
+                    // SCM-start
                     if (heater.Cooling)
                     {
                         if (soln.Comp.Solution.Temperature <= heater.MinTemperature)
@@ -187,7 +187,7 @@ public sealed partial class SolutionHeaterSystem : EntitySystem
                             _solutionContainer.SetTemperature(soln, heater.MinTemperature);
                         continue;
                     }
-                    // LuaM-end
+                    // SCM-end
 
                     _solutionContainer.AddThermalEnergy(soln, energy);
                 }

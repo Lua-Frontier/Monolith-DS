@@ -4,11 +4,11 @@
   name: futuristic teleporter
   description: Actually, not that futuristic as everything else
   components:
-  # LuaM-start
+  # SCM-start
   - type: Tag
     tags:
     - SafetyDepositBlacklist
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Objects/Devices/teleporter.rsi
     layers:

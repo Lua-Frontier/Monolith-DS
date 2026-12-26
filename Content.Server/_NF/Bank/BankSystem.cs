@@ -476,7 +476,7 @@ public sealed partial class BankSystem : SharedBankSystem
     /// <summary>
     /// Ensures the bank account listed in the lobby is accurate by ensuring the preferences cache is up-to-date.
     /// </summary>
-    // LuaM-start
+    // SCM-start
     private async void OnPlayerLobbyJoin(PlayerJoinedLobbyEvent args)
     {
         try
@@ -488,5 +488,5 @@ public sealed partial class BankSystem : SharedBankSystem
             _log.Error($"Failed to refresh lobby preferences for {args.PlayerSession.UserId}: {e}");
         }
     }
-    // LuaM-end
+    // SCM-end
 }

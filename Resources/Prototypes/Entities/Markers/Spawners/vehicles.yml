@@ -24,7 +24,7 @@
         state: keys
   - type: ConditionalSpawner
     prototypes:
-      - VehicleLuaMJanicart # LuaM
+      - VehicleSCMJanicart # SCM
 
 - type: entity
   name: ATV Spawner
@@ -38,7 +38,7 @@
         state: keys
   - type: ConditionalSpawner
     prototypes:
-      - VehicleLuaMATV # LuaM
+      - VehicleSCMATV # SCM
 
 - type: entity
   name: Motobike Spawner
@@ -52,7 +52,7 @@
         state: keys
   - type: ConditionalSpawner
     prototypes:
-      - VehicleLuaMMotorcycle
+      - VehicleSCMMotorcycle
       
 - type: entity
   name: Wheelchair Spawner

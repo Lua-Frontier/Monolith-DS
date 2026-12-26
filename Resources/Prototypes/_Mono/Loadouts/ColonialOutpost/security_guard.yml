@@ -27,7 +27,7 @@
 
 - type: loadout
   id: MonoSecurityGuardWebbing
-  #name: security carrier (filled) # Commented by LuaM
+  #name: security carrier (filled) # Commented by SCM
   equipment:
     belt: ClothingBeltSecurityWebbingFilled
 
@@ -43,43 +43,43 @@
 
 - type: loadout
   id: MonoSecurityGuardAssaultBelt
-  #name: assault belt # Commented by LuaM
+  #name: assault belt # Commented by SCM
   equipment:
     belt: ClothingBeltAssault
 
 - type: loadoutGroup
   id: MonoSecurityGuardGaiter
   name: loadout-group-contractor-face
-  minLimit: 0 # LuaM
+  minLimit: 0 # SCM
   loadouts:
   - MonoSecurityGuardNeckGaiter
   - MonoSecurityGuardNeckGaiterRed
-  - MonoSecurityGuardGasMask # LuaM
+  - MonoSecurityGuardGasMask # SCM
   fallbacks:
   - MonoSecurityGuardNeckGaiter
 
 - type: loadout
   id: MonoSecurityGuardNeckGaiter
-  price: 100 # LuaM
+  price: 100 # SCM
   storage:
     back:
     - ClothingMaskNeckGaiter
 
 - type: loadout
   id: MonoSecurityGuardNeckGaiterRed
-  price: 100 # LuaM
+  price: 100 # SCM
   storage:
     back:
     - ClothingMaskNeckGaiterRed
 
-# LuaM-start: the Colossus security gas mask
+# SCM-start: the Colossus security gas mask
 - type: loadout
   id: MonoSecurityGuardGasMask
   price: 450
   storage:
     back:
     - ClothingMaskGasColossus
-# LuaM-end
+# SCM-end
 
 - type: loadoutGroup
   id: MonoSecurityGuardHud
@@ -138,7 +138,7 @@
   - MonoSecurityGuardBackpack
   - MonoSecurityGuardSatchel
   - MonoSecurityGuardDuffel
-  # - MercenaryClothingModsuitSecurityPowerCell # Commented by LuaM
+  # - MercenaryClothingModsuitSecurityPowerCell # Commented by SCM
   fallbacks:
   - MonoSecurityGuardBackpack
 

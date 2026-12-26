@@ -2,31 +2,31 @@
   id: AsakimGear
   equipment:
     jumpsuit: ClothingUniformJumpsuitNinja
-    back: ClothingBackpackSatchelHolding # LuaM: ClothingBackpackERTLeader > ClothingBackpackSatchelHolding
+    back: ClothingBackpackSatchelHolding # SCM: ClothingBackpackERTLeader > ClothingBackpackSatchelHolding
     gloves: ClothingHandsGlovesCombat
     outerClothing: ClothingOuterHardsuitAsakimUnremoveable
     shoes: ClothingShoesBootsMagAsakim
-    pocket1: MedicalPouchFilledERT # LuaM: CrowbarPocket > MedicalPouchFilledERT
-    pocket2: Hypospray # LuaM: DoubleEmergencyOxygenTankFilled > Hypospray
+    pocket1: MedicalPouchFilledERT # SCM: CrowbarPocket > MedicalPouchFilledERT
+    pocket2: Hypospray # SCM: DoubleEmergencyOxygenTankFilled > Hypospray
     belt: ClothingBeltWebbingsBigBlack
-    id: ADSAsakimIDCard # LuaM add
-    suitstorage: OxygenTankFilled # LuaM: suitStorage > suitstorage, slot names are case-sensitive
-    ears: ClothingHeadsetChameleon # LuaM add
+    id: ADSAsakimIDCard # SCM add
+    suitstorage: OxygenTankFilled # SCM: suitStorage > suitstorage, slot names are case-sensitive
+    ears: ClothingHeadsetChameleon # SCM add
   inhand:
   - WeaponRifleAsakimAutopulser
   - WeaponPhaseBlade
   storage:
     back:
-  #  - DoubleEmergencyOxygenTankFilled # Commented by LuaM
-  #  - MedkitCombatFilled # Commented by LuaM
-  #  - MedkitCombatFilled # Commented by LuaM
-  #  - SyringeCaseAltFilled # Commented by LuaM
-    - JetpackADMFilled # LuaM: JetpackMiniFilled > JetpackADMFilled
+  #  - DoubleEmergencyOxygenTankFilled # Commented by SCM
+  #  - MedkitCombatFilled # Commented by SCM
+  #  - MedkitCombatFilled # Commented by SCM
+  #  - SyringeCaseAltFilled # Commented by SCM
+    - JetpackADMFilled # SCM: JetpackMiniFilled > JetpackADMFilled
     - AutosurgeonImplantFreedomFlatpack
     - CognizineChemistryBottle
-  #  - Syringe # Commented by LuaM
+  #  - Syringe # Commented by SCM
     - RadioHandheldNF
-  # LuaM start
+  # SCM start
     - MonoMRE
     - MonoMRE
     - MonoMRE
@@ -40,15 +40,15 @@
     - MedkitCombatFilled
     - MedkitCombatFilled
     - MedkitCombatFilled
-  # LuaM end
+  # SCM end
     belt:
-   # - CombatMedipen # Commented by LuaM
-   # - CombatMedipen # Commented by LuaM
-   # - CombatMedipen # Commented by LuaM
-   # - CombatMedipen # Commented by LuaM
+   # - CombatMedipen # Commented by SCM
+   # - CombatMedipen # Commented by SCM
+   # - CombatMedipen # Commented by SCM
+   # - CombatMedipen # Commented by SCM
     - HandHeldMassScannerBorg
     - PowerDrill
     - JawsOfLife
     - WelderExperimental
-    - RCDRecharging # LuaM add
-    - NaniteApplicatorSyndicate # LuaM add
+    - RCDRecharging # SCM add
+    - NaniteApplicatorSyndicate # SCM add

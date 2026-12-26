@@ -9,11 +9,11 @@ public sealed partial class ResomiAccentSystem : EntitySystem
 
     [Dependency] private IRobustRandom _random = default!;
 
-// LuaM-start
+// SCM-start
     private static readonly Regex RegexLowerRussianSilly = new Regex("глупый");
     private static readonly Regex RegexFirstCapRussianSilly = new Regex("Глупый");
     private static readonly Regex RegexUpperRussianSilly = new Regex("ГЛУПЫЙ");
-// LuaM-end
+// SCM-end
 
     public override void Initialize()
     {
@@ -29,11 +29,11 @@ public sealed partial class ResomiAccentSystem : EntitySystem
         {
 
             // bawk
-// LuaM-start
+// SCM-start
             message = RegexLowerRussianSilly.Replace(message, "глупый... бяк");
             message = RegexFirstCapRussianSilly.Replace(message, "Глупый... Бяк");
             message = RegexUpperRussianSilly.Replace(message, "ГЛУПЫЙ... БЯК");
-// LuaM-end
+// SCM-end
         }
 
         args.Message = message;

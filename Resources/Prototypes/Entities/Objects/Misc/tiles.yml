@@ -15,7 +15,7 @@
         Blunt: 5
   - type: Stack
     count: 1
-  - type: StackMagnet # LuaM: loose tiles pull in tiles of the same kind
+  - type: StackMagnet # SCM: loose tiles pull in tiles of the same kind
   - type: Damageable
     damageContainer: Inorganic
   - type: Destructible
@@ -46,7 +46,7 @@
     - ExpandingRepairingStation
   - type: Tag
     tags:
-    - ConstructionLoot # LuaM
+    - ConstructionLoot # SCM
 
 - type: entity
   name: steel dark checker tile

@@ -295,7 +295,7 @@
     - AmmoBox12_gaugeBuckshot
     - AmmoBox12_gaugeSlug
 
-# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# SCM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
 # - type: entity
 #   parent: TechDiskBase
 #   id: TechDiskHristov
@@ -314,7 +314,7 @@
 #     recipes:
 #     - WeaponSniperHristovRogue
 #     - AmmoBox145x114mmBig
-# LuaM-end
+# SCM-end
 
 - type: entity
   parent: TechDiskBase

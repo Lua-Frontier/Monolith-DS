@@ -1,5 +1,5 @@
 using Content.Shared.DeviceLinking;
-using Robust.Shared.Audio; // LuaM
+using Robust.Shared.Audio; // SCM
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._Goobstation.Light.Components;
@@ -32,5 +32,5 @@ public sealed partial class ToggleableOccluderComponent : Component
     ///     Played when the occluder actually changes state.
     /// </summary>
     [DataField]
-    public SoundSpecifier? ToggleSound; // LuaM
+    public SoundSpecifier? ToggleSound; // SCM
 }

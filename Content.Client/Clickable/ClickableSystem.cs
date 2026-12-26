@@ -1,11 +1,11 @@
 using System.Numerics;
 using Content.Client.Sprite;
 using Content.Shared.Sprite;
-// LuaM-start
+// SCM-start
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Systems;
-// LuaM-end
+// SCM-end
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Utility;
@@ -22,11 +22,11 @@ public sealed partial class ClickableSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transforms = default!;
     [Dependency] private SpriteSystem _sprites = default!;
 
-    // LuaM-start
+    // SCM-start
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private FixtureSystem _fixtures = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
-    // LuaM-end
+    // SCM-end
 
     private EntityQuery<ClickableComponent> _clickableQuery;
     private EntityQuery<TransformComponent> _xformQuery;
@@ -52,11 +52,11 @@ public sealed partial class ClickableSystem : EntitySystem
     /// </param>
     /// <returns>True if the click worked, false otherwise.</returns>
     public bool CheckClick(Entity<ClickableComponent?, SpriteComponent, TransformComponent?, FadingSpriteComponent?> entity, Vector2 worldPos, IEye eye, bool excludeFaded, out int drawDepth, out uint renderOrder, out float bottom)
-        => CheckClick(entity, worldPos, eye, excludeFaded, out drawDepth, out renderOrder, out bottom, false, out _); // LuaM
+        => CheckClick(entity, worldPos, eye, excludeFaded, out drawDepth, out renderOrder, out bottom, false, out _); // SCM
 
-    public bool CheckClick(Entity<ClickableComponent?, SpriteComponent, TransformComponent?, FadingSpriteComponent?> entity, Vector2 worldPos, IEye eye, bool excludeFaded, out int drawDepth, out uint renderOrder, out float bottom, bool includeCriticalHitboxes, out bool hitboxOnly) // LuaM
+    public bool CheckClick(Entity<ClickableComponent?, SpriteComponent, TransformComponent?, FadingSpriteComponent?> entity, Vector2 worldPos, IEye eye, bool excludeFaded, out int drawDepth, out uint renderOrder, out float bottom, bool includeCriticalHitboxes, out bool hitboxOnly) // SCM
     {
-        hitboxOnly = false; // LuaM
+        hitboxOnly = false; // SCM
         if (!_clickableQuery.Resolve(entity.Owner, ref entity.Comp1, false))
         {
             drawDepth = default;
@@ -157,7 +157,7 @@ public sealed partial class ClickableSystem : EntitySystem
                 return true;
         }
 
-        // LuaM-start: only fall back to physical shapes after all visible layers missed.
+        // SCM-start: only fall back to physical shapes after all visible layers missed.
         if (includeCriticalHitboxes && _mobState.IsCritical(entity.Owner) &&
             TryComp<FixturesComponent>(entity.Owner, out var body))
         {
@@ -171,7 +171,7 @@ public sealed partial class ClickableSystem : EntitySystem
                 return true;
             }
         }
-        // LuaM-end
+        // SCM-end
 
         drawDepth = default;
         renderOrder = default;

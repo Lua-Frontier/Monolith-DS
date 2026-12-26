@@ -9,13 +9,13 @@
     state: standard
   - type: ThiefUndeterminedBackpack
     possibleSets:
-#    - KitSelectorPDVInfiltratorSabateour # Commented by LuaM
-#    - KitSelectorPDVInfiltratorChameleon # Commented by LuaM
-     # LuaM-start:
+#    - KitSelectorPDVInfiltratorSabateour # Commented by SCM
+#    - KitSelectorPDVInfiltratorChameleon # Commented by SCM
+     # SCM-start:
      - KitSelectorANMedicDoctor
      - KitSelectorANMedicSurgeon
      - KitSelectorANMedicChemistry
-     # LuaM-end.
+     # SCM-end.
     maxSelectedSets: 1
   - type: ActivatableUI
     key: enum.ThiefBackpackUIKey.Key
@@ -58,7 +58,7 @@
   - type: ThiefUndeterminedBackpack
     possibleSets:
     - KitSelectorTSFMarsocFenghuang
-    # - KitSelectorTSFMarsocShenzhen # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+    # - KitSelectorTSFMarsocShenzhen # SCM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
     - KitSelectorTSFMarsocPulseCarbine
     - KitSelectorTSFMarsocHailstorm
     maxSelectedSets: 1

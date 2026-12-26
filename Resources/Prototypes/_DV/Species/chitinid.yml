@@ -8,8 +8,8 @@
   markingLimits: MobChitinidMarkingLimits
   dollPrototype: MobChitinidDummy
   skinColoration: Hues
-  maleFirstNames: NamesChitinidFirstMale # LuaM: NamesChitinidFirstMale > NamesChitinidFirstMale
-  femaleFirstNames: NamesChitinidFirstFemale # LuaM: NamesChitinidFirstFemale > NamesChitinidFirstFemale
+  maleFirstNames: NamesChitinidFirstMale # SCM: NamesChitinidFirstMale > NamesChitinidFirstMale
+  femaleFirstNames: NamesChitinidFirstFemale # SCM: NamesChitinidFirstFemale > NamesChitinidFirstFemale
   naming: First
 
 - type: speciesBaseSprites

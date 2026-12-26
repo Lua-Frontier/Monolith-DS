@@ -12,7 +12,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[2]
 DOC = Path(__file__).parent
 MANUSCRIPT = DOC / 'GUIDEBOOK.md'
-PREFIX = 'Resources/ServerInfo/_LuaM/Guidebook/'
+PREFIX = 'Resources/ServerInfo/_SCM/Guidebook/'
 
 def xml(body):
     body = re.sub(r'<!--.*?-->', '', body, flags=re.S)
@@ -72,7 +72,7 @@ def check(articles):
         identifiers.update(re.findall(r'(?m)^  id: ["\']?([^\s"\'#]+)', path.read_text(encoding='utf-8-sig')))
     entries = guide_entries()
     errors = []
-    own_prefix = '/ServerInfo/_LuaM/Guidebook/'
+    own_prefix = '/ServerInfo/_SCM/Guidebook/'
     visible_files = set()
     visible_entries = set()
 
@@ -104,8 +104,8 @@ def check(articles):
         walk(identifier, folder, [])
     roots = sorted((i for i, e in entries.items() if e.get('bookRoot') == 'true'),
                    key=lambda i: int(entries[i].get('priority', 0)))
-    expected_roots = ['NewPlayer', 'ColossusGuides', 'Factions', 'NF14', 'LuaMWorld',
-                      'ColossusCatalogue', 'LuaMLore', 'LuaMRuleset']
+    expected_roots = ['NewPlayer', 'ColossusGuides', 'Factions', 'NF14', 'SCMWorld',
+                      'ColossusCatalogue', 'SCMLore', 'SCMRuleset']
     if roots != expected_roots:
         errors.append(f'Unexpected book roots/order: {roots}; expected {expected_roots}')
     for identifier, entry in entries.items():

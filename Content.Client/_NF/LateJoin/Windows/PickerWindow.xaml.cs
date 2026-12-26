@@ -39,7 +39,7 @@ public sealed partial class PickerWindow : FancyWindow
         _gameTicker = _entitySystem.GetEntitySystem<ClientGameTicker>();
         _sawmill = Logger.GetSawmill("latejoin");
 
-/* Commented by LuaM
+/* Commented by SCM
         CrewTabButton.OnPressed += _ =>
         {
             SetCurrentTab(PickerType.Crew);
@@ -63,7 +63,7 @@ public sealed partial class PickerWindow : FancyWindow
         // This is the place to change the default tab.
         if (_currentTab == null)
         {
-            SetCurrentTab(PickerType.Station); // LuaM: StationOrCrewLarge > Station
+            SetCurrentTab(PickerType.Station); // SCM: StationOrCrewLarge > Station
         }
     }
 
@@ -87,7 +87,7 @@ public sealed partial class PickerWindow : FancyWindow
 
         var stationJobs = availableJobs.Where(kvp => kvp.Value.IsLateJoinStation)
             .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
-/* Commented by LuaM
+/* Commented by SCM
         var crewJobs = availableJobs.Where(kvp => !kvp.Value.IsLateJoinStation)
             .ToDictionary(kvp => kvp.Key, kvp => kvp.Value);
 
@@ -96,7 +96,7 @@ public sealed partial class PickerWindow : FancyWindow
         StationTabButton.Disabled = !StationJobInformationExtensions.IsAnyStationAvailable(availableJobs) ||
                                     _currentTab?.Type == PickerType.Station;
 
-/* Commented by LuaM
+/* Commented by SCM
         CrewTabLabel.Text = _loc.GetString("frontier-lobby-crew-title") + crewJobs.GetJobSumCountString();
         CrewTabButton.Disabled = !StationJobInformationExtensions.IsAnyCrewJobAvailable(availableJobs) ||
                                  _currentTab?.Type == PickerType.Crew;

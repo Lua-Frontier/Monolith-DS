@@ -320,7 +320,7 @@
   - type: RotInto
     entity: FoodHivelordRemainsInert
     stage: 1
-  - type: Tag # LuaM: ingredient of the goliath hardsuit
+  - type: Tag # SCM: ingredient of the goliath hardsuit
     tags:
     - HivelordRemains
   - type: StaticPrice
@@ -336,7 +336,7 @@
     sprite: Objects/Consumable/Food/rorocore.rsi
     state: boiled
     color: "#664444"
-  - type: Tag # LuaM: ingredient of the goliath hardsuit
+  - type: Tag # SCM: ingredient of the goliath hardsuit
     tags:
     - HivelordRemains
   - type: SpaceGarbage

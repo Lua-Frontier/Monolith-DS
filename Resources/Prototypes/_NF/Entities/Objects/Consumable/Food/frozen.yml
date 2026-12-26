@@ -226,7 +226,7 @@
     flavors:
     - rice
     - icecream
-    - medicine # LuaM: antiseptic > medicine, there is no such flavor
+    - medicine # SCM: antiseptic > medicine, there is no such flavor
 
 # Lua start
 
@@ -236,7 +236,7 @@
   id: FoodFrozenPopsicleLicorice
   description: Vanilla ice cream on a stick covered in a chewy licorice shell.
   components:
-  - type: Tag # LuaM: food bounty tag
+  - type: Tag # SCM: food bounty tag
     tags:
     - BountyLicoriceCreamsicle
   - type: Sprite
@@ -265,7 +265,7 @@
   id: FoodFrozenMochiSpice
   description: A delicious blorb of chewey sticky rice encapsulating a core of ice cream. It's spicy! Is that cinnamon?
   components:
-  - type: Tag # LuaM: food bounty tag
+  - type: Tag # SCM: food bounty tag
     tags:
     - BountyCinnamonMochi
   - type: Sprite

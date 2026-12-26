@@ -41,7 +41,7 @@
           length: 1.0
     - type: Clothing
       sprite: _DV/Objects/Tanks/Jetpacks/blue.rsi # DeltaV - Modified sprites to allow SUITSTORAGE use.
-      quickEquip: true # LuaM: false > true
+      quickEquip: true # SCM: false > true
       slots:
         - Back
         - SuitStorage # DeltaV - Allow all jetpacks to fit in the suit storage slot
@@ -278,13 +278,13 @@
       - Back
       - suitStorage
       - Belt
-  # LuaM start
+  # SCM start
   - type: GasTank
     outputPressure: 21.3
     air:
       # 13 minutes of thrust
       volume: 50
-  # LuaM end
+  # SCM end
 
 # Filled void
 - type: entity
@@ -294,11 +294,11 @@
   suffix: Filled
   components:
   - type: GasTank
-    outputPressure: 21.3 # LuaM: 42.6 > 21.3
+    outputPressure: 21.3 # SCM: 42.6 > 21.3
     air:
       # 13 minutes of thrust
-      volume: 50 # LuaM: 5 > 50
+      volume: 50 # SCM: 5 > 50
       temperature: 293.15
       moles:
-        Oxygen: 4.36 # oxygen # LuaM: 1.025689525 > 4.36
-        Nitrogen: 16.42 # nitrogen # LuaM: 1.025689525 > 16.42
+        Oxygen: 4.36 # oxygen # SCM: 1.025689525 > 4.36
+        Nitrogen: 16.42 # nitrogen # SCM: 1.025689525 > 16.42

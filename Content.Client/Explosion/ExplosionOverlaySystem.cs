@@ -6,7 +6,7 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Graphics.RSI;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Utility; // LuaM
+using Robust.Shared.Utility; // SCM
 
 namespace Content.Client.Explosion;
 
@@ -23,7 +23,7 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
     [Dependency] private SharedMapSystem _mapMan = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
 
-    // LuaM-start
+    // SCM-start
     private const float LightFadeDuration = 0.16f;
     private const int MaxFadingLights = 32;
     private readonly List<(EntityUid Light, float Energy, float Elapsed)> _fadingLights = new();
@@ -48,7 +48,7 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
             _fadingLights[i] = (uid, energy, elapsed);
         }
     }
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
@@ -82,7 +82,7 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
 
     private void OnCompRemove(EntityUid uid, ExplosionVisualsComponent component, ComponentRemove args)
     {
-        // LuaM-start
+        // SCM-start
         if (!TryComp(uid, out ExplosionVisualsTexturesComponent? textures)
             || TerminatingOrDeleted(textures.LightEntity))
             return;
@@ -91,7 +91,7 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
             _fadingLights.Add((textures.LightEntity, light.Energy, 0f));
         else
             QueueDel(textures.LightEntity);
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnExplosionInit(EntityUid uid, ExplosionVisualsComponent component, ComponentInit args)
@@ -133,14 +133,14 @@ public sealed partial class ExplosionOverlaySystem : EntitySystem
     public override void Shutdown()
     {
         base.Shutdown();
-        // LuaM-start
+        // SCM-start
         foreach (var (light, _, _) in _fadingLights)
         {
             if (!TerminatingOrDeleted(light))
                 QueueDel(light);
         }
         _fadingLights.Clear();
-        // LuaM-end
+        // SCM-end
         _overlayMan.RemoveOverlay<ExplosionOverlay>();
     }
 }

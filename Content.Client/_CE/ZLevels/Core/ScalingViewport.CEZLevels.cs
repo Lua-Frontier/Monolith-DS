@@ -25,8 +25,8 @@ public sealed partial class ScalingViewport
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private ITileDefinitionManager _tile = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
-    [Dependency] private IOverlayManager _luamOverlays = default!; // LuaM
-    [Dependency] private Robust.Client.Placement.IPlacementManager _luamPlacement = default!; // LuaM
+    [Dependency] private IOverlayManager _scmOverlays = default!; // SCM
+    [Dependency] private Robust.Client.Placement.IPlacementManager _scmPlacement = default!; // SCM
 
     private CEClientZLevelsSystem? _zLevels;
 
@@ -35,7 +35,7 @@ public sealed partial class ScalingViewport
 
     private IEye? _fallbackEye;
 
-    // LuaM-start
+    // SCM-start
     public bool TryFindEmptyTiles(EntityUid mapUid) =>
         HasViewOpening(_mapManager, _tile, mapUid, WgLevelView(mapUid, 0f, 0f));
 
@@ -58,49 +58,49 @@ public sealed partial class ScalingViewport
 
         return false;
     }
-    // LuaM-end
+    // SCM-end
 
     private readonly List<(EntityUid MapUid, float Depth, bool AllowFov, bool Transit)> _zPasses = new();
     private IClydeViewport? _transitViewport;
-    private static readonly ProtoId<ShaderPrototype> BlurBlitShader = "CEZBlurBlit"; // LuaM
-    private static readonly ProtoId<ShaderPrototype> CloudsShader = "CEZClouds"; // LuaM
+    private static readonly ProtoId<ShaderPrototype> BlurBlitShader = "CEZBlurBlit"; // SCM
+    private static readonly ProtoId<ShaderPrototype> CloudsShader = "CEZClouds"; // SCM
     private ShaderInstance? _transitBlitShader;
     private ShaderInstance? _cloudShader;
 
-    // LuaM-start: the engine's placement grid resolves the hovered grid against the eye's map and throws every frame
+    // SCM-start: the engine's placement grid resolves the hovered grid against the eye's map and throws every frame
     // for the passes of other levels (Robust.Client, which we can't change), so it draws only with the player's own level
-    private Overlay? _luamPlacementOverlay;
+    private Overlay? _scmPlacementOverlay;
 
-    private Overlay? LuaMDetachPlacementOverlay()
+    private Overlay? SCMDetachPlacementOverlay()
     {
-        if (!_luamPlacement.IsActive)
+        if (!_scmPlacement.IsActive)
             return null;
 
-        if (_luamPlacementOverlay == null)
+        if (_scmPlacementOverlay == null)
         {
-            foreach (var overlay in _luamOverlays.AllOverlays)
+            foreach (var overlay in _scmOverlays.AllOverlays)
             {
                 if (overlay.GetType().FullName != "Robust.Client.Placement.PlacementManager+PlacementOverlay")
                     continue;
 
-                _luamPlacementOverlay = overlay;
+                _scmPlacementOverlay = overlay;
                 break;
             }
         }
 
-        if (_luamPlacementOverlay == null)
+        if (_scmPlacementOverlay == null)
             return null;
 
-        _luamOverlays.RemoveOverlay(_luamPlacementOverlay);
-        return _luamPlacementOverlay;
+        _scmOverlays.RemoveOverlay(_scmPlacementOverlay);
+        return _scmPlacementOverlay;
     }
 
-    private void LuaMAttachPlacementOverlay(Overlay? overlay)
+    private void SCMAttachPlacementOverlay(Overlay? overlay)
     {
-        if (overlay != null && !_luamOverlays.HasOverlay(overlay.GetType()))
-            _luamOverlays.AddOverlay(overlay);
+        if (overlay != null && !_scmOverlays.HasOverlay(overlay.GetType()))
+            _scmOverlays.AddOverlay(overlay);
     }
-    // LuaM-end
+    // SCM-end
 
     private void RenderZLevels(IRenderHandle renderHandle, IClydeViewport viewport)
     {
@@ -181,19 +181,19 @@ public sealed partial class ScalingViewport
         }
         // Otherwise walk downward while there are empty tiles to see through. A cloud or
         // ground layer ends the walk: nothing beneath it is visible.
-        else if (HasViewOpening(_mapManager, _tile, playerMap, WgLevelView(playerMap, ownDepth, ownDepth))) // LuaM
+        else if (HasViewOpening(_mapManager, _tile, playerMap, WgLevelView(playerMap, ownDepth, ownDepth))) // SCM
         {
             var current = belowChainStart;
             var depthCursor = belowChainStartDepth;
-            for (var i = 0; i < _zLevels.MaxZLevelsBelowRendering && current != null; i++) // LuaM
+            for (var i = 0; i < _zLevels.MaxZLevelsBelowRendering && current != null; i++) // SCM
             {
                 // WOLFGATE(Planets) START: an empty air layer under orbit is skipped, each pass being a whole render
-                // LuaM-start: use the same projected bounds for content and occlusion.
+                // SCM-start: use the same projected bounds for content and occlusion.
                 var view = WgLevelView(current.Value, depthCursor, ownDepth);
                 var empty = WgNothingInView(_entityManager, current.Value, view);
                 if (!empty)
                     _zPasses.Add((current.Value, depthCursor, false, false));
-                // LuaM-end
+                // SCM-end
                 // WOLFGATE END
 
                 if (_entityManager.HasComponent<CEZCloudLayerComponent>(current.Value))
@@ -210,7 +210,7 @@ public sealed partial class ScalingViewport
                     break;
                 }
 
-                if (!empty && !HasViewOpening(_mapManager, _tile, current.Value, view)) // LuaM
+                if (!empty && !HasViewOpening(_mapManager, _tile, current.Value, view)) // SCM
                     break;
 
                 current = _zLevels.TryMapOffset(current.Value, -1, out var next) ? next.Owner : null;
@@ -329,7 +329,7 @@ public sealed partial class ScalingViewport
         }
 
         var first = true;
-        var luamPlacement = LuaMDetachPlacementOverlay(); // LuaM
+        var scmPlacement = SCMDetachPlacementOverlay(); // SCM
 
         foreach (var (mapUid, depth, allowFov, isTransit) in _zPasses)
         {
@@ -340,14 +340,14 @@ public sealed partial class ScalingViewport
             if (depth <= 0.001f && !isTransit)
                 _entityManager.TryGetComponent(mapUid, out cloudDeck);
 
-            // LuaM-start: the player's own pass has no relative offset, even halfway up a stair.
+            // SCM-start: the player's own pass has no relative offset, even halfway up a stair.
             // Keep the actual eye so screen effects run once at fractional heights too.
-            var luamPrimary = mapUid == playerMap && !isTransit;
-            if (luamPrimary)
+            var scmPrimary = mapUid == playerMap && !isTransit;
+            if (scmPrimary)
             {
                 viewport.Eye = _fallbackEye;
             }
-            // LuaM-end
+            // SCM-end
             else
             {
                 if (!_mapQuery.Value.TryComp(mapUid, out var mapComp))
@@ -419,19 +419,19 @@ public sealed partial class ScalingViewport
 
             viewport.ClearColor = first ? Color.Black : null;
             first = false;
-            // LuaM-start
-            if (luamPrimary)
-                LuaMAttachPlacementOverlay(luamPlacement);
+            // SCM-start
+            if (scmPrimary)
+                SCMAttachPlacementOverlay(scmPlacement);
             viewport.Render();
-            if (luamPrimary)
-                LuaMDetachPlacementOverlay();
-            // LuaM-end
+            if (scmPrimary)
+                SCMDetachPlacementOverlay();
+            // SCM-end
 
             if (wispColor != null)
                 DrawCloudWisps(renderHandle, viewport, wispColor.Value);
         }
 
-        LuaMAttachPlacementOverlay(luamPlacement ?? _luamPlacementOverlay); // LuaM
+        SCMAttachPlacementOverlay(scmPlacement ?? _scmPlacementOverlay); // SCM
 
         if (aboveMap != null &&
             _entityManager.TryGetComponent(aboveMap.Value, out CEZCloudLayerComponent? cloudAbove))
@@ -459,7 +459,7 @@ public sealed partial class ScalingViewport
             _transitViewport.RenderScale = viewport.RenderScale;
         }
 
-        _transitBlitShader ??= _prototypeManager.Index(BlurBlitShader).InstanceUnique(); // LuaM
+        _transitBlitShader ??= _prototypeManager.Index(BlurBlitShader).InstanceUnique(); // SCM
 
         zEye.DrawParallax = false;
 
@@ -541,7 +541,7 @@ public sealed partial class ScalingViewport
             _transitViewport.RenderScale = viewport.RenderScale;
         }
 
-        _transitBlitShader ??= _prototypeManager.Index(BlurBlitShader).InstanceUnique(); // LuaM
+        _transitBlitShader ??= _prototypeManager.Index(BlurBlitShader).InstanceUnique(); // SCM
 
         _transitViewport.Eye = eye;
         _transitViewport.ClearColor = new Color(0f, 0f, 0f, 0f);
@@ -608,7 +608,7 @@ public sealed partial class ScalingViewport
     /// </summary>
     private void DrawCloudDeck(IRenderHandle renderHandle, IClydeViewport viewport, Color color, float coverage)
     {
-        _cloudShader ??= _prototypeManager.Index(CloudsShader).InstanceUnique(); // LuaM
+        _cloudShader ??= _prototypeManager.Index(CloudsShader).InstanceUnique(); // SCM
 
         var screenHandle = renderHandle.DrawingHandleScreen;
         screenHandle.RenderInRenderTarget(viewport.RenderTarget, () =>
@@ -625,7 +625,7 @@ public sealed partial class ScalingViewport
 
     private void DrawCloudWisps(IRenderHandle renderHandle, IClydeViewport viewport, Color color)
     {
-        _cloudShader ??= _prototypeManager.Index(CloudsShader).InstanceUnique(); // LuaM
+        _cloudShader ??= _prototypeManager.Index(CloudsShader).InstanceUnique(); // SCM
 
         var screenHandle = renderHandle.DrawingHandleScreen;
         screenHandle.RenderInRenderTarget(viewport.RenderTarget, () =>

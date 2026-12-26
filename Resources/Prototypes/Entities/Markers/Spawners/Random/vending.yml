@@ -42,7 +42,7 @@
       weight: 40
     - id: VendingMachineWinter
       weight: 40
-    # - id: VendingMachinePride # LuaM
+    # - id: VendingMachinePride # SCM
     #   weight: 10
     - id: VendingMachineTheater
       weight: 10

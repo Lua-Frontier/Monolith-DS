@@ -1,0 +1,20 @@
+# Ported from Wolfgate (Resources/Textures/_WF/FtlEffects/Shaders), AGPL-3.0-or-later
+- type: shader
+  id: SCMFtlDeparture
+  kind: source
+  path: "/Textures/_SCM/Shaders/ftl_departure.swsl"
+
+- type: shader
+  id: SCMFtlMotion
+  kind: source
+  path: "/Textures/_SCM/Shaders/ftl_motion.swsl"
+
+- type: shader
+  id: SCMFtlBackground
+  kind: source
+  path: "/Textures/_SCM/Shaders/ftl_background.swsl"
+
+- type: shader
+  id: SCMFtlCopy
+  kind: source
+  path: "/Textures/_SCM/Shaders/ftl_copy.swsl"

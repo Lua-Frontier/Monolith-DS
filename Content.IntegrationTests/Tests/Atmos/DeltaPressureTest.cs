@@ -158,7 +158,7 @@ public sealed class DeltaPressureTest
 
         Entity<MapGridComponent> grid = default;
         Entity<DeltaPressureComponent> dpEnt = default;
-        GasMixture air = null!; // LuaM
+        GasMixture air = null!; // SCM
         AtmosDirection direction = default;
 
         // Load our test map in and assert that it exists.
@@ -184,14 +184,14 @@ public sealed class DeltaPressureTest
 
                 direction = (AtmosDirection)(1 << i);
                 var offsetIndices = indices.Offset(direction);
-                air = atmosphereSystem.GetTileMixture(grid.Owner, null, offsetIndices)!; // LuaM
+                air = atmosphereSystem.GetTileMixture(grid.Owner, null, offsetIndices)!; // SCM
 
                 Assert.That(air, Is.Not.Null, $"Tile at {offsetIndices} should have air!");
 
                 var toPressurize = dpEnt.Comp!.MinPressureDelta - 10;
                 var moles = (toPressurize * air.Volume) / (Atmospherics.R * Atmospherics.T20C);
 
-                air.AdjustMoles(Gas.Nitrogen, moles); // LuaM
+                air.AdjustMoles(Gas.Nitrogen, moles); // SCM
             });
 
             await server.WaitRunTicks(30);
@@ -200,7 +200,7 @@ public sealed class DeltaPressureTest
             await server.WaitAssertion(() =>
             {
                 Assert.That(!entMan.Deleted(dpEnt), $"{dpEnt} should still exist after experiencing non-threshold pressure from {direction} side!");
-                air.Clear(); // LuaM
+                air.Clear(); // SCM
             });
 
             await server.WaitRunTicks(30);
@@ -227,7 +227,7 @@ public sealed class DeltaPressureTest
 
         Entity<MapGridComponent> grid = default;
         Entity<DeltaPressureComponent> dpEnt = default;
-        GasMixture air = null!; // LuaM
+        GasMixture air = null!; // SCM
         AtmosDirection direction = default;
 
         // Load our test map in and assert that it exists.
@@ -255,14 +255,14 @@ public sealed class DeltaPressureTest
 
                 direction = (AtmosDirection)(1 << i);
                 var offsetIndices = indices.Offset(direction);
-                air = atmosphereSystem.GetTileMixture(grid.Owner, null, offsetIndices)!; // LuaM
+                air = atmosphereSystem.GetTileMixture(grid.Owner, null, offsetIndices)!; // SCM
 
                 Assert.That(air, Is.Not.Null, $"Tile at {offsetIndices} should have air!");
 
                 var toPressurize = dpEnt.Comp!.MinPressureDelta + 10;
                 var moles = (toPressurize * air.Volume) / (Atmospherics.R * Atmospherics.T20C);
 
-                air.AdjustMoles(Gas.Nitrogen, moles); // LuaM
+                air.AdjustMoles(Gas.Nitrogen, moles); // SCM
             });
 
             await server.WaitRunTicks(30);
@@ -271,7 +271,7 @@ public sealed class DeltaPressureTest
             await server.WaitAssertion(() =>
             {
                 Assert.That(entMan.Deleted(dpEnt), $"{dpEnt} still exists after experiencing threshold pressure from {direction} side!");
-                air.Clear(); // LuaM
+                air.Clear(); // SCM
             });
 
             await server.WaitRunTicks(30);
@@ -298,7 +298,7 @@ public sealed class DeltaPressureTest
 
         Entity<MapGridComponent> grid = default;
         Entity<DeltaPressureComponent> dpEnt = default;
-        GasMixture air = null!; // LuaM
+        GasMixture air = null!; // SCM
         AtmosDirection direction = default;
 
         await server.WaitPost(() =>
@@ -322,12 +322,12 @@ public sealed class DeltaPressureTest
 
                 direction = (AtmosDirection)(1 << i);
                 var offsetIndices = indices.Offset(direction);
-                air = atmosphereSystem.GetTileMixture(grid.Owner, null, offsetIndices)!; // LuaM
+                air = atmosphereSystem.GetTileMixture(grid.Owner, null, offsetIndices)!; // SCM
                 Assert.That(air, Is.Not.Null, $"Tile at {offsetIndices} should have air!");
 
                 var toPressurize = dpEnt.Comp!.MinPressure - 10; // just below absolute threshold
                 var moles = (toPressurize * air.Volume) / (Atmospherics.R * Atmospherics.T20C);
-                air.AdjustMoles(Gas.Nitrogen, moles); // LuaM
+                air.AdjustMoles(Gas.Nitrogen, moles); // SCM
             });
 
             await server.WaitRunTicks(30);
@@ -335,7 +335,7 @@ public sealed class DeltaPressureTest
             await server.WaitAssertion(() =>
             {
                 Assert.That(!entMan.Deleted(dpEnt), $"{dpEnt} should still exist after experiencing non-threshold absolute pressure from {direction} side!");
-                air.Clear(); // LuaM
+                air.Clear(); // SCM
             });
 
             await server.WaitRunTicks(30);
@@ -362,7 +362,7 @@ public sealed class DeltaPressureTest
 
         Entity<MapGridComponent> grid = default;
         Entity<DeltaPressureComponent> dpEnt = default;
-        GasMixture air = null!; // LuaM
+        GasMixture air = null!; // SCM
         AtmosDirection direction = default;
 
         await server.WaitPost(() =>
@@ -388,13 +388,13 @@ public sealed class DeltaPressureTest
 
                 direction = (AtmosDirection)(1 << i);
                 var offsetIndices = indices.Offset(direction);
-                air = atmosphereSystem.GetTileMixture(grid.Owner, null, offsetIndices)!; // LuaM
+                air = atmosphereSystem.GetTileMixture(grid.Owner, null, offsetIndices)!; // SCM
                 Assert.That(air, Is.Not.Null, $"Tile at {offsetIndices} should have air!");
 
                 // Above absolute threshold but below delta threshold to ensure absolute alone causes damage
                 var toPressurize = dpEnt.Comp!.MinPressure + 10;
                 var moles = (toPressurize * air.Volume) / (Atmospherics.R * Atmospherics.T20C);
-                air.AdjustMoles(Gas.Nitrogen, moles); // LuaM
+                air.AdjustMoles(Gas.Nitrogen, moles); // SCM
             });
 
             await server.WaitRunTicks(30);
@@ -402,7 +402,7 @@ public sealed class DeltaPressureTest
             await server.WaitAssertion(() =>
             {
                 Assert.That(entMan.Deleted(dpEnt), $"{dpEnt} still exists after experiencing threshold absolute pressure from {direction} side!");
-                air.Clear(); // LuaM
+                air.Clear(); // SCM
             });
 
             await server.WaitRunTicks(30);

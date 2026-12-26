@@ -1,4 +1,4 @@
-using Content.Shared.Silicons.Borgs.Components; // LuaM
+using Content.Shared.Silicons.Borgs.Components; // SCM
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared.ActionBlocker;
@@ -153,7 +153,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         // Goobstation - Multishot - Ensures that guns shooting at same time.
         var gunUid = GetEntity(msg.Gun);
 
-        if (HasComp<MultishotComponent>(gunUid) && !HasComp<BorgChassisComponent>(args.SenderSession.AttachedEntity)) // LuaM
+        if (HasComp<MultishotComponent>(gunUid) && !HasComp<BorgChassisComponent>(args.SenderSession.AttachedEntity)) // SCM
             return;
         // Goobstation - End
         var user = args.SenderSession.AttachedEntity;
@@ -267,19 +267,19 @@ public abstract partial class SharedGunSystem : EntitySystem
             return true;
         }
 
-        // LuaM-start
-        var luamGun = new Content.Shared._LuaM.Weapons.LuaMGetGunEvent();
-        RaiseLocalEvent(entity, ref luamGun);
-        if (luamGun.Gun is { } overrideGun && TryComp(overrideGun, out GunComponent? overrideComp))
+        // SCM-start
+        var scmGun = new Content.Shared._SCM.Weapons.SCMGetGunEvent();
+        RaiseLocalEvent(entity, ref scmGun);
+        if (scmGun.Gun is { } overrideGun && TryComp(overrideGun, out GunComponent? overrideComp))
         {
             gunEntity = overrideGun;
             gunComp = overrideComp;
             return true;
         }
 
-        if (luamGun.BlockFallback)
+        if (scmGun.BlockFallback)
             return false;
-        // LuaM-end
+        // SCM-end
 
         if (TryComp(entity, out HandsComponent? hands) &&
             hands.ActiveHandEntity is { } held &&
@@ -299,15 +299,15 @@ public abstract partial class SharedGunSystem : EntitySystem
             return true;
         }
 
-        // LuaM-start: use the installed module at the same priority as a glove gun.
-        if (TryComp<Content.Shared._LuaM.Clothing.ModsuitModules.ModsuitSocketsComponent>(gloves, out var mount) &&
+        // SCM-start: use the installed module at the same priority as a glove gun.
+        if (TryComp<Content.Shared._SCM.Clothing.ModsuitModules.ModsuitSocketsComponent>(gloves, out var mount) &&
             mount.ActiveGun is { } module && TryComp<GunComponent>(module, out var moduleGun))
         {
             gunEntity = module;
             gunComp = moduleGun;
             return true;
         }
-        // LuaM-end
+        // SCM-end
 
         // Last resort is check if the entity itself is a gun.
         if (TryComp(entity, out gun))
@@ -320,16 +320,16 @@ public abstract partial class SharedGunSystem : EntitySystem
         return false;
     }
 
-    // LuaM-start
+    // SCM-start
     // -- Башня крутится на сервере, клиент часто ошибается в предсказании выстрела с едущей машины: звук и вспышку пушки на технике даёт сервер всем, вместе со стрелком
     protected bool IsVehicleMounted(EntityUid gun, out EntityUid vehicle)
     {
         vehicle = gun;
-        if (!HasComp<Content.Shared._LuaM.Vehicles.Components.HardpointItemComponent>(gun))
+        if (!HasComp<Content.Shared._SCM.Vehicles.Components.HardpointItemComponent>(gun))
             return false;
 
         var parent = Transform(gun).ParentUid;
-        while (parent.IsValid() && HasComp<Content.Shared._LuaM.Vehicles.Components.HardpointSlotsComponent>(parent))
+        while (parent.IsValid() && HasComp<Content.Shared._SCM.Vehicles.Components.HardpointSlotsComponent>(parent))
         {
             vehicle = parent;
             parent = Transform(parent).ParentUid;
@@ -337,9 +337,9 @@ public abstract partial class SharedGunSystem : EntitySystem
 
         return vehicle != gun;
     }
-    // LuaM-end
+    // SCM-end
 
-    // LuaM-start
+    // SCM-start
     protected void SetBurstState(EntityUid uid, GunComponent gun, bool activated, int shots)
     {
         if (gun.BurstActivated != activated)
@@ -354,9 +354,9 @@ public abstract partial class SharedGunSystem : EntitySystem
             DirtyField(uid, gun, nameof(GunComponent.BurstShotsCount));
         }
     }
-    // LuaM-end
+    // SCM-end
 
-    // LuaM-start
+    // SCM-start
     // Потеря доступа к оружию прерывает и уже начатую очередь. Время следующего выстрела сохраняется.
     public void InterruptShooting(EntityUid uid, GunComponent gun)
     {
@@ -369,7 +369,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         DirtyField(uid, gun, nameof(GunComponent.ShotCounter));
         SetBurstState(uid, gun, false, 0);
     }
-    // LuaM-end
+    // SCM-end
 
     private void StopShooting(EntityUid uid, GunComponent gun)
     {
@@ -449,7 +449,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         if (toCoordinates == null)
             return;
 
-        // LuaM-start: coordinates and a burst lock can independently outlive a floor change.
+        // SCM-start: coordinates and a burst lock can independently outlive a floor change.
         // Validate both before advancing the cooldown or taking ammunition.
         var shotMap = Transform(user).MapID;
         if (shotMap == MapId.Nullspace || TransformSystem.GetMapId(toCoordinates.Value) != shotMap ||
@@ -458,7 +458,7 @@ public abstract partial class SharedGunSystem : EntitySystem
             InterruptShooting(gunUid, gun);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         var curTime = Timing.CurTime;
 
@@ -526,7 +526,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         else
         {
             shots = Math.Min(shots, gun.ShotsPerBurstModified - gun.ShotCounter);
-            shots = Math.Min(shots, gun.ShotsPerBurstModified - gun.BurstShotsCount); // LuaM
+            shots = Math.Min(shots, gun.ShotsPerBurstModified - gun.BurstShotsCount); // SCM
         }
 
         var attemptEv = new AttemptShootEvent(user, null);
@@ -540,21 +540,21 @@ public abstract partial class SharedGunSystem : EntitySystem
             }
             if (!gun.LockOnTargetBurst || gun.ShootCoordinates == null) // Goobstation
                 gun.Target = null;
-            SetBurstState(gunUid, gun, false, 0); // LuaM: gun.BurstActivated = false; gun.BurstShotsCount = 0 > SetBurstState
+            SetBurstState(gunUid, gun, false, 0); // SCM: gun.BurstActivated = false; gun.BurstShotsCount = 0 > SetBurstState
             gun.ShotCounter = 0;
-            DirtyField(gunUid, gun, nameof(GunComponent.ShotCounter)); // LuaM
-            gun.NextFire = attemptEv.KeepCooldown ? lastFire : TimeSpan.FromSeconds(Math.Max(lastFire.TotalSeconds + SafetyNextFire, gun.NextFire.TotalSeconds)); // LuaM
+            DirtyField(gunUid, gun, nameof(GunComponent.ShotCounter)); // SCM
+            gun.NextFire = attemptEv.KeepCooldown ? lastFire : TimeSpan.FromSeconds(Math.Max(lastFire.TotalSeconds + SafetyNextFire, gun.NextFire.TotalSeconds)); // SCM
             return;
         }
 
         var fromCoordinates = Transform(user).Coordinates;
-        // LuaM-start
-        var luamOrigin = new Content.Shared._LuaM.Weapons.LuaMGetShootOriginEvent(gunUid, toCoordinates.Value);
-        RaiseLocalEvent(user, ref luamOrigin);
-        if (luamOrigin.Origin is { } luamFrom)
-            fromCoordinates = luamFrom;
-        toCoordinates = luamOrigin.Target;
-        // LuaM-end
+        // SCM-start
+        var scmOrigin = new Content.Shared._SCM.Weapons.SCMGetShootOriginEvent(gunUid, toCoordinates.Value);
+        RaiseLocalEvent(user, ref scmOrigin);
+        if (scmOrigin.Origin is { } scmFrom)
+            fromCoordinates = scmFrom;
+        toCoordinates = scmOrigin.Target;
+        // SCM-end
         // Remove ammo
         var ev = new TakeAmmoEvent(shots, new List<(EntityUid? Entity, IShootable Shootable)>(), fromCoordinates, user, true); // Frontier: add intent to fire
 
@@ -579,7 +579,7 @@ public abstract partial class SharedGunSystem : EntitySystem
 
             if (!gun.LockOnTargetBurst || gun.ShootCoordinates == null) // Goobstation
                 gun.Target = null;
-            SetBurstState(gunUid, gun, false, 0); // LuaM: gun.BurstActivated = false; gun.BurstShotsCount = 0 > SetBurstState
+            SetBurstState(gunUid, gun, false, 0); // SCM: gun.BurstActivated = false; gun.BurstShotsCount = 0 > SetBurstState
             gun.ShotCounter = 0;
             gun.NextFire += TimeSpan.FromSeconds(gun.BurstCooldown);
 
@@ -603,7 +603,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         }
 
         // Handle burstfire
-        // LuaM-start: the burst state is networked through SetBurstState
+        // SCM-start: the burst state is networked through SetBurstState
         if (gun.SelectedMode == SelectiveFire.Burst || gun.BurstActivated)
         {
             var burstShots = gun.BurstShotsCount + shots;
@@ -620,7 +620,7 @@ public abstract partial class SharedGunSystem : EntitySystem
                 SetBurstState(gunUid, gun, true, burstShots);
             }
         }
-        // LuaM-end
+        // SCM-end
 
         // Shoot confirmed - sounds also played here in case it's invalid (e.g. cartridge already spent).
         Shoot(gunUid, gun, ev.Ammo, fromCoordinates, toCoordinates.Value, out var userImpulse, user, throwItems: attemptEv.ThrowItems);
@@ -661,10 +661,10 @@ public abstract partial class SharedGunSystem : EntitySystem
         var physics = _physQuery.CompOrNull(uid) ?? EnsureComp<PhysicsComponent>(uid);
         Physics.SetBodyStatus(uid, physics, BodyStatus.InAir);
 
-        // LuaM-start
+        // SCM-start
         var projectile = _projQuery.CompOrNull(uid) ?? EnsureComp<ProjectileComponent>(uid);
         var targetVelocity = gunVelocity + direction.Normalized() * (speed * projectile.SpeedMultiplier);
-        // LuaM-end
+        // SCM-end
         Physics.SetLinearVelocity(uid, targetVelocity, body: physics);
         // Mono
         if (offset != 0f)
@@ -765,14 +765,14 @@ public abstract partial class SharedGunSystem : EntitySystem
         if (cartridge.DeleteOnSpawn) // Mono - No need to update appearance if cartridge is getting deleted anyways
             return;
 
-        if (cartridge.AutoTimedDespawn != 0 && !IsInGunOrMagazine(uid)) // LuaM: casings left in guns/magazines don't despawn
+        if (cartridge.AutoTimedDespawn != 0 && !IsInGunOrMagazine(uid)) // SCM: casings left in guns/magazines don't despawn
             EnsureComp<TimedDespawnComponent>(uid).Lifetime = cartridge.AutoTimedDespawn;
         // End mono
 
         Appearance.SetData(uid, AmmoVisuals.Spent, spent);
     }
 
-    // LuaM
+    // SCM
     /// <summary>
     /// Whether the cartridge sits in a gun's chamber or cylinder, or in a magazine, speedloader or ammo box.
     /// Spent casings there must not despawn: the gun would keep pointing at a deleted entity and jam for good.
@@ -802,7 +802,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         return TryComp<BallisticAmmoProviderComponent>(owner, out var ballistic) && !ballistic.AutoCycle
             || TryComp<ChamberMagazineAmmoProviderComponent>(owner, out var chamber) && !chamber.AutoCycle;
     }
-    // End LuaM
+    // End SCM
 
     /// <summary>
     /// Drops a single cartridge / shell
@@ -812,7 +812,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         Angle? angle = null,
         bool playSound = true)
     {
-        // LuaM-start: a spent caseless round kept in the gun until cycling leaves no casing behind
+        // SCM-start: a spent caseless round kept in the gun until cycling leaves no casing behind
         if (TryComp<CartridgeAmmoComponent>(entity, out var caseless) && caseless.Spent && caseless.DeleteOnSpawn)
         {
             if (_netManager.IsServer)
@@ -820,7 +820,7 @@ public abstract partial class SharedGunSystem : EntitySystem
 
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         // TODO: Sound limit version.
         var offsetPos = Random.NextVector2(EjectOffset);
@@ -907,7 +907,7 @@ public abstract partial class SharedGunSystem : EntitySystem
         if (Containers.TryGetContainingContainer(ent.Owner, out var container))
             impulseCoord = TransformSystem.WithEntityId(impulseCoord, container.Owner);
         else if (selfXform.Anchored && selfXform.ParentUid != selfXform.MapUid)
-            return; // LuaM: impulseCoord = TransformSystem.WithEntityId(impulseCoord, selfXform.ParentUid) > return, anchored guns (ship weapons) don't push their ship
+            return; // SCM: impulseCoord = TransformSystem.WithEntityId(impulseCoord, selfXform.ParentUid) > return, anchored guns (ship weapons) don't push their ship
 
         var toEnt = impulseCoord.EntityId;
         if (!_physQuery.TryComp(toEnt, out var toBody))
@@ -1057,7 +1057,7 @@ public record struct BoltStateChangedEvent(EntityUid User, bool Closed); //Mono
 [ByRefEvent]
 public record struct AttemptShootEvent(EntityUid User, string? Message, bool Cancelled = false, bool ThrowItems = false)
 {
-    public bool KeepCooldown; // LuaM: a cancelled shot that was never fired keeps the reload, e.g. a turret still turning
+    public bool KeepCooldown; // SCM: a cancelled shot that was never fired keeps the reload, e.g. a turret still turning
 }
 
 /// <summary>

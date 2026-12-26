@@ -104,7 +104,7 @@ public struct FireControllableEntry
     /// </summary>
     public bool IgnoresLos;
 
-    // LuaM
+    // SCM
     /// <summary>
     /// When the weapon fired last, if it is still waiting to fire again.
     /// </summary>
@@ -119,7 +119,7 @@ public struct FireControllableEntry
     /// Weapon category, the client may not have the weapon entity in view.
     /// </summary>
     public Content.Shared._Mono.ShipGuns.ShipGunType? GunType;
-    // End LuaM
+    // End SCM
 
     public FireControllableEntry(NetEntity entity, NetCoordinates coordinates, string name, int? ammoCount = null, bool hasManualReload = false, bool ignoresLos = false)
     {

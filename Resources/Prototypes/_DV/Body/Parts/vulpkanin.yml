@@ -4,9 +4,9 @@
   id: PartVulpkaninBase
   components:
   - type: Sprite
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
   - type: Icon
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
   - type: BodyPart
     species: Vulpkanin
   - type: Extractable

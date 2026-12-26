@@ -4,8 +4,8 @@
     SurvivalKnife: 1
     WeaponBrassKnuckles: 1
     WeaponLaserPistolNF: 1
-    WeaponMercLaserPistol: 1 # LuaM
-    WeaponMercLaserCarbine: 1 # LuaM
+    WeaponMercLaserPistol: 1 # SCM
+    WeaponMercLaserCarbine: 1 # SCM
     WeaponRifleGestio: 1
     WeaponRifleNovaliteC1: 1
     WeaponShotgunDoubleBarreled: 1
@@ -37,8 +37,8 @@
     SurvivalKnife: 4294967295
     WeaponBrassKnuckles: 4294967295
     WeaponLaserPistolNF: 4294967295
-    WeaponMercLaserPistol: 4294967295 # LuaM
-    WeaponMercLaserCarbine: 4294967295 # LuaM
+    WeaponMercLaserPistol: 4294967295 # SCM
+    WeaponMercLaserCarbine: 4294967295 # SCM
     WeaponRifleGestio: 4294967295
     WeaponRifleNovaliteC1: 4294967295
     WeaponShotgunDoubleBarreled: 4294967295
@@ -103,8 +103,8 @@
     WeaponDisablerSMGPMC: 4294967295
 # Sidearms
     WeaponLaserPistolNF: 4294967295
-    WeaponMercLaserPistol: 4294967295 # LuaM
-    WeaponMercLaserCarbine: 4294967295 # LuaM
+    WeaponMercLaserPistol: 4294967295 # SCM
+    WeaponMercLaserCarbine: 4294967295 # SCM
     WeaponShotgunSawn: 4294967295
     WeaponRevolverArgenti: 4294967295
     WeaponPistolViperPMC: 4294967295

@@ -10,7 +10,7 @@ using Content.Server._NF.Salvage; // Frontier
 
 using EntityPosition = (Robust.Shared.GameObjects.EntityUid Entity, Robust.Shared.Map.EntityCoordinates Coordinates);
 using Content.Server.StationEvents.Events; // Frontier
-using Content.Shared._LuaM.Performance; // LuaM
+using Content.Shared._SCM.Performance; // SCM
 
 namespace Content.Server.Worldgen.Systems;
 
@@ -21,7 +21,7 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
 {
     [Dependency] private TransformSystem _xformSys = default!;
     [Dependency] private LinkedLifecycleGridSystem _linkedLifecycleGrid = default!;
-    [Dependency] private Robust.Shared.Profiling.ProfManager _prof = default!; // LuaM
+    [Dependency] private Robust.Shared.Profiling.ProfManager _prof = default!; // SCM
     private EntityQuery<LoadedChunkComponent> _loadedQuery;
     private EntityQuery<WorldControllerComponent> _controllerQuery;
     private EntityQuery<ChunkLoaderComponent> _chunkLoaderQuery;
@@ -41,16 +41,16 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
     public override void Update(float frameTime)
     {
         var e = EntityQueryEnumerator<LocalityLoaderComponent, TransformComponent>();
-        // LuaM-start
+        // SCM-start
         var period = TickSpread.Period(_timing, 0.5f);
         var tick = _timing.CurTick;
         var misses = 0;
-        // LuaM-end
+        // SCM-end
 
         while (e.MoveNext(out var uid, out var loadable, out var xform))
         {
-            if (!TickSpread.Due(uid, tick, period)) // LuaM
-                continue; // LuaM
+            if (!TickSpread.Due(uid, tick, period)) // SCM
+                continue; // SCM
 
             if (!_controllerQuery.TryComp(xform.MapUid, out var controller)) // Mono
             {
@@ -60,13 +60,13 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
             }
 
             var worldPos = _xformSys.GetWorldPosition(xform);
-            var coords = WorldGen.WorldToChunkCoords(worldPos).Floored(); // LuaM
+            var coords = WorldGen.WorldToChunkCoords(worldPos).Floored(); // SCM
             var done = false;
             for (var i = -1; i < 2 && !done; i++)
             {
                 for (var j = -1; j < 2 && !done; j++)
                 {
-                    // LuaM-start
+                    // SCM-start
                     if (!WorldControllerSystem.TryGetChunk(controller, coords + (i, j), out var chunk))
                     {
                         misses++;
@@ -74,7 +74,7 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
                     }
                     if (!_loadedQuery.TryGetComponent(chunk, out var loaded) || loaded.Loaders is null)
                         continue;
-                    // LuaM-end
+                    // SCM-end
 
                     foreach (var loader in loaded.Loaders)
                     {
@@ -99,8 +99,8 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
             }
         }
 
-        if (misses > 0) // LuaM
-            _prof.WriteValue("Locality missing chunk probes", misses); // LuaM
+        if (misses > 0) // SCM
+            _prof.WriteValue("Locality missing chunk probes", misses); // SCM
     }
 
     // Frontier
@@ -108,12 +108,12 @@ public sealed partial class LocalityLoaderSystem : BaseWorldSystem
     {
         if (entity.IsValid())
         {
-            // LuaM-start
+            // SCM-start
             DespawnRestrictions(entity);
 
             if (MayHoldPlayers(entity))
                 _linkedLifecycleGrid.UnparentPlayersFromGrid(grid: entity, deleteGrid: false, ignoreLifeStage: true);
-            // LuaM-end
+            // SCM-end
         }
     }
     // Frontier

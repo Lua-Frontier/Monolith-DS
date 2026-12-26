@@ -81,8 +81,8 @@
         reagents:
         - ReagentId: Water
           Quantity: 500
-  - type: Construction # LuaM
-    graph: LuaMSink
+  - type: Construction # SCM
+    graph: SCMSink
     node: sink
 
 - type: entity
@@ -101,8 +101,8 @@
       maxFillLevels: 1
       fillBaseName: sink_wide-fill-
       solutionName: drainBuffer
-    - type: Construction # LuaM
-      graph: LuaMSinkWide
+    - type: Construction # SCM
+      graph: SCMSinkWide
       node: sinkWide
 
 #Stemless Sink

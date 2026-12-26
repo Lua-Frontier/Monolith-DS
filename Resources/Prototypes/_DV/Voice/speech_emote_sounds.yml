@@ -13,7 +13,7 @@
     Cough:
       collection: MaleCoughs
     Sigh:
-      collection: HarpySigh # LuaM: MaleSigh > HarpySigh
+      collection: HarpySigh # SCM: MaleSigh > HarpySigh
     Crying:
       collection: HarpyCry
     Whistle:
@@ -84,14 +84,14 @@
       collection: Belch # Frontier
     Squish: # Frontier
       collection: HarpySquishes # Frontier
-    # LuaM start
+    # SCM start
     Yawn:
       collection: HarpyYawns
     Snore:
       collection: Snores
     HarpyToy:
       collection: ToySqueak
-    # LuaM end
+    # SCM end
 
 - type: emoteSounds
   id: MaleVulpkanin
@@ -99,11 +99,11 @@
     variation: 0.125
   sounds:
     Scream:
-      collection: VulpkaninMaleScreams # LuaM: MaleScreams > VulpkaninMaleScreams
+      collection: VulpkaninMaleScreams # SCM: MaleScreams > VulpkaninMaleScreams
     Laugh:
-      collection: VulpkaninLaugh # LuaM: MaleLaugh > VulpkaninLaugh
+      collection: VulpkaninLaugh # SCM: MaleLaugh > VulpkaninLaugh
     Sneeze:
-      collection: VulpkaninSneezes # LuaM: MaleSneezes > VulpkaninSneezes
+      collection: VulpkaninSneezes # SCM: MaleSneezes > VulpkaninSneezes
     Cough:
       collection: MaleCoughs
     Yawn:
@@ -115,7 +115,7 @@
     Sigh:
       collection: MaleSigh
     Crying:
-      collection: VulpkaninCry # LuaM: MaleCry > VulpkaninCry
+      collection: VulpkaninCry # SCM: MaleCry > VulpkaninCry
     Whistle:
       collection: Whistles
     Weh:
@@ -144,8 +144,8 @@
       collection: VulpkaninYips
     Whine:
       collection: VulpkaninWhines  # Starlight / Monolith - yip & whine ]
-    fox_trill: # LuaM
-      collection: VulpkaninTrill # LuaM
+    fox_trill: # SCM
+      collection: VulpkaninTrill # SCM
 
 - type: emoteSounds
   id: FemaleVulpkanin
@@ -153,11 +153,11 @@
     variation: 0.125
   sounds:
     Scream:
-      collection: VulpkaninFemaleScreams # LuaM: FemaleScreams > VulpkaninFemaleScreams
+      collection: VulpkaninFemaleScreams # SCM: FemaleScreams > VulpkaninFemaleScreams
     Laugh:
-      collection: VulpkaninLaugh # LuaM: FemaleLaugh > VulpkaninLaugh
+      collection: VulpkaninLaugh # SCM: FemaleLaugh > VulpkaninLaugh
     Sneeze:
-      collection: VulpkaninSneezes # LuaM: FemaleSneezes > VulpkaninSneezes
+      collection: VulpkaninSneezes # SCM: FemaleSneezes > VulpkaninSneezes
     Cough:
       collection: FemaleCoughs
     Yawn:
@@ -169,7 +169,7 @@
     Sigh:
       collection: FemaleSigh
     Crying:
-      collection: VulpkaninCry # LuaM: FemaleCry > VulpkaninCry
+      collection: VulpkaninCry # SCM: FemaleCry > VulpkaninCry
     Whistle:
       collection: Whistles
     Weh:
@@ -198,8 +198,8 @@
       collection: VulpkaninYips
     Whine:
       collection: VulpkaninWhines  # Starlight / Monolith - yip & whine ]
-    fox_trill: # LuaM
-      collection: VulpkaninTrill # LuaM
+    fox_trill: # SCM
+      collection: VulpkaninTrill # SCM
 
 - type: emoteSounds
   id: MobDog
@@ -303,11 +303,11 @@
     variation: 0.125
   sounds:
     Buzz:
-      path: /Audio/Voice/Moth/moth_scream.ogg # LuaM
+      path: /Audio/Voice/Moth/moth_scream.ogg # SCM
     Scream:
       path: /Audio/Voice/Arachnid/arachnid_scream.ogg
     Laugh:
-      path: /Audio/Voice/Moth/moth_laugh.ogg # LuaM
+      path: /Audio/Voice/Moth/moth_laugh.ogg # SCM
     Chitter:
       path: /Audio/Voice/Arachnid/arachnid_chitter.ogg
     Click:

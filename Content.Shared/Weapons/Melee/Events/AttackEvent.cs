@@ -43,7 +43,7 @@ namespace Content.Shared.Weapons.Melee.Events
         /// <summary>
         ///     Modifier sets applied to the damage of this attack, e.g. martial arts defence.
         /// </summary>
-        public List<DamageModifierSet> ModifiersList = new(); // LuaM
+        public List<DamageModifierSet> ModifiersList = new(); // SCM
 
         public AttackedEvent(EntityUid used, EntityUid user, EntityCoordinates clickLocation)
         {

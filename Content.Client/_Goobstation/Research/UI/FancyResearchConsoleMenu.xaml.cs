@@ -1,10 +1,10 @@
-using System.Linq; // LuaM
+using System.Linq; // SCM
 using System.Numerics;
 using Content.Client.Parallax; // Frontier: Parallax control for the background
 using Content.Client.Research;
 using Content.Client.UserInterface.Controls;
 using Content.Shared._Goobstation.Research;
-using Content.Shared._LuaM.Research; // LuaM
+using Content.Shared._SCM.Research; // SCM
 using Content.Shared.Access.Systems;
 using Content.Shared.Research.Components;
 using Content.Shared.Research.Prototypes;
@@ -25,8 +25,8 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
 {
     public Action<string>? OnTechnologyCardPressed;
     public Action? OnServerButtonPressed;
-    public Action<ProtoId<TechDisciplinePrototype>?>? OnUnlockAllPressed; // LuaM: null discipline means every discipline
-    public Action<ProtoId<TechnologyPrototype>>? OnUnlockWithPrerequisitesPressed; // LuaM
+    public Action<ProtoId<TechDisciplinePrototype>?>? OnUnlockAllPressed; // SCM: null discipline means every discipline
+    public Action<ProtoId<TechnologyPrototype>>? OnUnlockWithPrerequisitesPressed; // SCM
 
     [Dependency] private IEntityManager _entity = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
@@ -40,13 +40,13 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
     /// Console entity
     /// </summary>
     public EntityUid Entity;
-    // LuaM-start: read-only research browsing and safe window closure.
+    // SCM-start: read-only research browsing and safe window closure.
 
-    // LuaM: isolated guidebook previews can browse cards before a player has spawned.
+    // SCM: isolated guidebook previews can browse cards before a player has spawned.
     // They always remain read-only, regardless of the local player's access.
     public bool GuidebookReadOnly;
     public HashSet<string>? GuidebookDisciplines;
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Currently selected tech
@@ -62,14 +62,14 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
     /// <summary>
     /// Cached research points
     /// </summary>
-    public int Points = -1; // LuaM: 0 > -1, so a zero balance still draws the panel
+    public int Points = -1; // SCM: 0 > -1, so a zero balance still draws the panel
 
     /// <summary>
     /// Is tech currently being dragged
     /// </summary>
-//    private bool _draggin; // Commented by LuaM
+//    private bool _draggin; // Commented by SCM
 
-// LuaM-start:
+// SCM-start:
     /// <summary>
     /// If the branch is null, the user is on the branch selection screen.
     /// </summary>
@@ -79,7 +79,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
     /// Info panel of the selected technology, if any.
     /// </summary>
     private FancyTechnologyInfoPanel? _infoPanel;
-// LuaM-end.
+// SCM-end.
 
     /// <summary>
     /// Global position that all tech relates to.
@@ -90,17 +90,17 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
     /// <summary>
 	/// Captures the initial position to use with recenter button
     /// </summary>
-//    private Vector2 _initialViewPosition; // Commented by LuaM
+//    private Vector2 _initialViewPosition; // Commented by SCM
 
     /// <summary>
     /// Tracks if first initialization has happened
     /// </summary>
-//    private bool _firstInitialization = true; // Commented by LuaM
+//    private bool _firstInitialization = true; // Commented by SCM
 
     /// <summary>
     /// Frontier: the distance between elements on the grid.
     /// </summary>
-    private const int GridSize = 64; // LuaM: 90 > 64
+    private const int GridSize = 64; // SCM: 90 > 64
 
     /// <summary>
     /// Frontier: technology cards size.
@@ -124,8 +124,8 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
         _accessReader = _entity.System<AccessReaderSystem>();
 
         // Frontier: Initialize parallax background
-//        _parallaxControl = new ParallaxControl // Commented by LuaM
-        var disciplineParallax = new ParallaxControl // LuaM
+//        _parallaxControl = new ParallaxControl // Commented by SCM
+        var disciplineParallax = new ParallaxControl // SCM
         {
             ParallaxPrototype = "Default",
             SpeedX = 6.0f,
@@ -135,13 +135,13 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
             HorizontalExpand = true,
             VerticalExpand = true,
         };
-// LuaM-start:
+// SCM-start:
         DisciplineSelectionScreen.AddChild(disciplineParallax);
         disciplineParallax.SetPositionInParent(0);
-// LuaM-end.
+// SCM-end.
 
         // Add the parallax control to the ResearchesContainer at the beginning (bottom layer)
-// LuaM-start:
+// SCM-start:
         _parallaxControl = new ParallaxControl
         {
             ParallaxPrototype = "Default",
@@ -152,7 +152,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
             ScaleX = 2.0f,
             ScaleY = 2.0f,
         };
-// LuaM-end.
+// SCM-end.
         ResearchesContainer.AddChild(_parallaxControl);
 
         // Set the proper rendering order by adjusting positions in the parent's child list
@@ -165,7 +165,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
 
         ServerButton.OnPressed += _ => OnServerButtonPressed?.Invoke();
         // The recenter button should be at the top of the z-order (drawn last)
-// Commented by LuaM
+// Commented by SCM
 /*
         RecenterButton.SetPositionInParent(2);
 
@@ -173,9 +173,9 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
         DragContainer.OnKeyBindUp += OnKeybindUp;
         RecenterButton.OnPressed += _ => Recenter();
 */
-        BackToDisciplinesButton.OnPressed += _ => ShowDisciplineSelection(); // LuaM
-        UnlockAllButton.OnPressed += _ => OnUnlockAllPressed?.Invoke(null); // LuaM
-        UnlockDisciplineButton.OnPressed += _ => OnUnlockAllPressed?.Invoke(_selectedDiscipline); // LuaM
+        BackToDisciplinesButton.OnPressed += _ => ShowDisciplineSelection(); // SCM
+        UnlockAllButton.OnPressed += _ => OnUnlockAllPressed?.Invoke(null); // SCM
+        UnlockDisciplineButton.OnPressed += _ => OnUnlockAllPressed?.Invoke(_selectedDiscipline); // SCM
 
         // Empty initialization
         UpdatePanels(List);
@@ -186,11 +186,11 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
 
     public void UpdatePanels(Dictionary<string, ResearchAvailability> dict)
     {
-//        DragContainer.RemoveAllChildren(); // Commented by LuaM
+//        DragContainer.RemoveAllChildren(); // Commented by SCM
         List = dict;
-        BuildDisciplineGrid(); // LuaM
+        BuildDisciplineGrid(); // SCM
 
-// Commented by LuaM
+// Commented by SCM
 /*
         foreach (var tech in List)
         {
@@ -208,12 +208,12 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
                 SelectTech(proto, tech.Value);
         }
 */
-// LuaM-start:
+// SCM-start:
         if (_selectedDiscipline != null)
             PopulateResearchField();
 
         UpdateUnlockAllButtons();
-// LuaM-end.
+// SCM-end.
     }
 
     public void UpdateInformationPanel(int points)
@@ -225,7 +225,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
             ("points", points)));
         ResearchAmountLabel.SetMessage(amountMsg);
 
-        UpdateUnlockAllButtons(); // LuaM: affordability depends on the points
+        UpdateUnlockAllButtons(); // SCM: affordability depends on the points
 
         if (!_entity.TryGetComponent(Entity, out TechnologyDatabaseComponent? database))
             return;
@@ -233,12 +233,12 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
         TierDisplayContainer.RemoveAllChildren();
         foreach (var disciplineId in database.SupportedDisciplines)
         {
-            // LuaM-start: read-only research browsing and safe window closure.
+            // SCM-start: read-only research browsing and safe window closure.
             if (GuidebookReadOnly && GuidebookDisciplines != null && !GuidebookDisciplines.Contains(disciplineId.Id)) continue;
-            // LuaM: empty branches have no field to show, including disabled faction branches.
+            // SCM: empty branches have no field to show, including disabled faction branches.
             if (!_prototype.EnumeratePrototypes<TechnologyPrototype>().Any(t => !t.Hidden && t.HasDiscipline(disciplineId)))
                 continue;
-            // LuaM-end
+            // SCM-end
             var discipline = _prototype.Index<TechDisciplinePrototype>(disciplineId);
             var tier = _research.GetTierCompletionPercentage(database, discipline, _prototype);
 
@@ -268,7 +268,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
         }
     }
 
-// Commented by LuaM
+// Commented by SCM
 /*
     #region Drag handle
     protected override void MouseMove(GUIMouseMoveEventArgs args)
@@ -293,7 +293,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
     }
 */
 
-// LuaM-start:
+// SCM-start:
     private void BuildDisciplineGrid()
     {
         DisciplineGrid.RemoveAllChildren();
@@ -303,10 +303,10 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
 
         foreach (var disciplineId in database.SupportedDisciplines)
         {
-            // LuaM-start: read-only research browsing and safe window closure.
+            // SCM-start: read-only research browsing and safe window closure.
             if (GuidebookReadOnly && (GuidebookDisciplines != null && !GuidebookDisciplines.Contains(disciplineId.Id)
                 || !_prototype.EnumeratePrototypes<TechnologyPrototype>().Any(t => !t.Hidden && t.HasDiscipline(disciplineId)))) continue;
-            // LuaM-end
+            // SCM-end
             var discipline = _prototype.Index<TechDisciplinePrototype>(disciplineId);
             var tier = _research.GetTierCompletionPercentage(database, discipline, _prototype);
 
@@ -367,9 +367,9 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
             DisciplineGrid.AddChild(button);
         }
     }
-// LuaM-end.
+// SCM-end.
 
-// Commented by LuaM
+// Commented by SCM
     /// <summary>
     /// Raised when LMB is pressed at <see cref="DragContainer"/>
     /// </summary>
@@ -381,7 +381,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
     }
 */
 
-// LuaM-start:
+// SCM-start:
     private void OnDisciplineSelected(ProtoId<TechDisciplinePrototype> disciplineId)
     {
         _selectedDiscipline = disciplineId;
@@ -390,7 +390,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
         UnlockAllButton.Visible = false; // the field has its own "research the whole branch" button
         PopulateResearchField();
         UpdateUnlockAllButtons();
-        if (DragContainer.VisibleInTree) DragContainer.GrabKeyboardFocus(); // LuaM
+        if (DragContainer.VisibleInTree) DragContainer.GrabKeyboardFocus(); // SCM
     }
 
     /// <summary>
@@ -458,7 +458,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
 
     private bool CanUnlock(List<TechnologyPrototype> plan, int cost)
     {
-        return !GuidebookReadOnly && plan.Count > 0 // LuaM: read-only research browsing and safe window closure.
+        return !GuidebookReadOnly && plan.Count > 0 // SCM: read-only research browsing and safe window closure.
                && cost <= Points
                && _player.LocalEntity is { } user
                && _accessReader.IsAllowed(user, Entity);
@@ -482,9 +482,9 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
             ("cost", cost),
             ("points", Points));
     }
-// LuaM-end.
+// SCM-end.
 
-// Commented by LuaM
+// Commented by SCM
     /// <summary>
     /// Raised when LMB is unpressed at <see cref="DragContainer"/>
     /// </summary>
@@ -496,7 +496,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
     }
 */
 
-// LuaM-start:
+// SCM-start:
     private void ShowDisciplineSelection()
     {
         _selectedDiscipline = null;
@@ -506,7 +506,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
         UnlockAllButton.Visible = true;
         DragContainer.RemoveAllChildren();
         InfoContainer.RemoveAllChildren();
-        _infoPanel = null; // LuaM
+        _infoPanel = null; // SCM
         InfoContainer.AddChild(new Control
         {
             Margin = new Thickness(5),
@@ -514,22 +514,22 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
             VerticalExpand = true,
             HorizontalExpand = true
         });
-// LuaM-end.
+// SCM-end.
     }
 
-// Commented by LuaM
+// Commented by SCM
 /*
     protected override DragMode GetDragModeFor(Vector2 relativeMousePos)
         => _draggin ? DragMode.None : base.GetDragModeFor(relativeMousePos);
     #endregion
 */
 
-// LuaM-start:
+// SCM-start:
     private void PopulateResearchField()
     {
         DragContainer.RemoveAllChildren();
         InfoContainer.RemoveAllChildren();
-        _infoPanel = null; // LuaM
+        _infoPanel = null; // SCM
         InfoContainer.AddChild(new Control
         {
             Margin = new Thickness(5),
@@ -561,7 +561,7 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
                 SelectTech(proto, tech.Value);
         }
     }
-// LuaM-end.
+// SCM-end.
     /// <summary>
     /// Selects a tech prototype and opens info panel
     /// </summary>
@@ -570,29 +570,29 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
     public void SelectTech(TechnologyPrototype proto, ResearchAvailability availability)
     {
         InfoContainer.RemoveAllChildren();
-        _infoPanel = null; // LuaM
+        _infoPanel = null; // SCM
         if (!_player.LocalEntity.HasValue && !GuidebookReadOnly)
             return;
 
         CurrentTech = proto.ID;
-        var control = new FancyTechnologyInfoPanel(proto, !GuidebookReadOnly && _player.LocalEntity is { } user && _accessReader.IsAllowed(user, Entity), availability, _sprite); // LuaM: read-only research browsing and safe window closure.
+        var control = new FancyTechnologyInfoPanel(proto, !GuidebookReadOnly && _player.LocalEntity is { } user && _accessReader.IsAllowed(user, Entity), availability, _sprite); // SCM: read-only research browsing and safe window closure.
         control.BuyAction += args => OnTechnologyCardPressed?.Invoke(args.ID);
-        control.PrerequisiteSelected += GoToTechnology; // LuaM
-        control.UnlockWithPrerequisitesAction += args => OnUnlockWithPrerequisitesPressed?.Invoke(args.ID); // LuaM
+        control.PrerequisiteSelected += GoToTechnology; // SCM
+        control.UnlockWithPrerequisitesAction += args => OnUnlockWithPrerequisitesPressed?.Invoke(args.ID); // SCM
         InfoContainer.AddChild(control);
-        _infoPanel = control; // LuaM
-        UpdateUnlockAllButtons(); // LuaM
+        _infoPanel = control; // SCM
+        UpdateUnlockAllButtons(); // SCM
 
-        // LuaM: highlight the selected technology on the field
+        // SCM: highlight the selected technology on the field
         foreach (var child in DragContainer.Children)
         {
             if (child is FancyResearchConsoleItem item)
                 item.IsSelected = item.Prototype.ID == proto.ID;
         }
-        // End LuaM
+        // End SCM
     }
 
-    // LuaM
+    // SCM
     /// <summary>
     /// Opens a technology, switching to its discipline if it is from another one.
     /// </summary>
@@ -616,9 +616,9 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
         CurrentTech = proto.ID;
         OnDisciplineSelected(proto.Discipline);
     }
-    // End LuaM
+    // End SCM
 
-// Commented by LuaM
+// Commented by SCM
 /*
     /// <summary>
     /// Resets the view exactly to the initial position when the UI was first opened
@@ -641,18 +641,18 @@ public sealed partial class FancyResearchConsoleMenu : FancyWindow
 
     public override void Close()
     {
-        // LuaM-start: read-only research browsing and safe window closure.
-        // LuaM: OnClose listeners may dispose this teaching window synchronously.
+        // SCM-start: read-only research browsing and safe window closure.
+        // SCM: OnClose listeners may dispose this teaching window synchronously.
         // Finish touching children before BaseWindow invokes those listeners.
-        // LuaM-end
+        // SCM-end
         DragContainer.RemoveAllChildren();
         InfoContainer.RemoveAllChildren();
-        _infoPanel = null; // LuaM
-//	      _firstInitialization = true; // Commented by LuaM
+        _infoPanel = null; // SCM
+//	      _firstInitialization = true; // Commented by SCM
         _selectedDiscipline = null;
         DisciplineSelectionScreen.Visible = true;
         ResearchFieldScreen.Visible = false;
-        UnlockAllButton.Visible = true; // LuaM
+        UnlockAllButton.Visible = true; // SCM
         base.Close();
     }
 

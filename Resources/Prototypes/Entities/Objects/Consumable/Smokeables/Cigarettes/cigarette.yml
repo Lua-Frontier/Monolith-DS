@@ -25,7 +25,7 @@
   - type: Construction
     graph: smokeableCigarette
     node: cigarette
-  - type: Extractable # LuaM: ground in a reagent grinder
+  - type: Extractable # SCM: ground in a reagent grinder
     grindableSolutionName: smokable
 
 - type: entity
@@ -53,7 +53,7 @@
   - type: Construction
     graph: smokeableCigarette
     node: cigarette
-  - type: Extractable # LuaM: ground in a reagent grinder
+  - type: Extractable # SCM: ground in a reagent grinder
     grindableSolutionName: smokable
 
 - type: entity

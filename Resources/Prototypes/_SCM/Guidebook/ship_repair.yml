@@ -1,0 +1,6 @@
+# SCM - AGPLv3. See AGPLv3.txt.
+- type: guideEntry
+  id: ColossusShipRepair
+  name: guide-architecture-colossus-ship-repair # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Engineering/ShipRepair.xml
+  priority: 15

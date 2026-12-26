@@ -1,6 +1,6 @@
 - type: reagent
   id: Coffee
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-coffee
   parent: BaseDrink
   desc: reagent-desc-coffee
@@ -29,7 +29,7 @@
 
 - type: reagent
   id: HotCocoa
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-hot-cocoa
   parent: BaseDrink
   desc: reagent-desc-hot-cocoa
@@ -48,7 +48,7 @@
 
 - type: reagent
   id: Cream
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-cream
   group: Drinks
   desc: reagent-desc-cream
@@ -63,7 +63,7 @@
 
 - type: reagent
   id: CoconutWater
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-coconut-water
   parent: BaseDrink
   desc: reagent-desc-coconut-water
@@ -78,7 +78,7 @@
 
 - type: reagent
   id: CreamOfCoconut
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-cream-of-coconut
   parent: BaseDrink
   desc: reagent-desc-cream-of-coconut
@@ -93,7 +93,7 @@
 
 - type: reagent
   id: CafeLatte
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-cafe-latte
   parent: BaseDrink
   desc: reagent-desc-cafe-latte
@@ -133,7 +133,7 @@
 
 - type: reagent
   id: Grenadine
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-grenadine
   parent: BaseDrink
   desc: reagent-desc-grenadine
@@ -153,7 +153,7 @@
 
 - type: reagent
   id: IcedCoffee
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-iced-coffee
   parent: BaseDrink
   desc: reagent-desc-iced-coffee
@@ -261,7 +261,7 @@
 
 - type: reagent
   id: Milk
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-milk
   group: Drinks
   desc: reagent-desc-milk
@@ -288,7 +288,7 @@
 
 - type: reagent
   id: MilkOat
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-milk-oat
   group: Drinks
   desc: reagent-desc-milk-oat
@@ -304,7 +304,7 @@
 
 - type: reagent
   id: MilkSoy
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   parent: MilkOat
   name: reagent-name-milk-soy
   desc: reagent-desc-milk-soy
@@ -314,7 +314,7 @@
 
 - type: reagent
   id: MilkSpoiled
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-milk-spoiled
   group: Drinks
   desc: reagent-desc-milk-spoiled
@@ -329,7 +329,7 @@
 
 - type: reagent
   id: Nothing
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-nothing
   desc: reagent-desc-nothing
   group: Drinks
@@ -378,7 +378,7 @@
 
 - type: reagent
   id: SodaWater
-  puddleReflectivity: 1 # LuaM
+  puddleReflectivity: 1 # SCM
   name: reagent-name-soda-water
   parent: BaseDrink
   desc: reagent-desc-soda-water
@@ -389,7 +389,7 @@
 
 - type: reagent
   id: SoyLatte
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-soy-latte
   parent: BaseDrink
   desc: reagent-desc-soy-latte
@@ -442,7 +442,7 @@
 
 - type: reagent
   id: TonicWater
-  puddleReflectivity: 1 # LuaM
+  puddleReflectivity: 1 # SCM
   name: reagent-name-tonic-water
   parent: BaseDrink
   desc: reagent-desc-tonic-water
@@ -459,7 +459,7 @@
 
 - type: reagent
   id: Water
-  puddleReflectivity: 1 # LuaM
+  puddleReflectivity: 1 # SCM
   name: reagent-name-water
   parent: BaseDrink
   desc: reagent-desc-water
@@ -515,7 +515,7 @@
 
 - type: reagent
   id: Ice
-  puddleReflectivity: 1 # LuaM
+  puddleReflectivity: 1 # SCM
   name: reagent-name-ice
   desc: reagent-desc-ice
   slipData:
@@ -539,7 +539,7 @@
 
 - type: reagent
   id: DryRamen
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-dry-ramen
   parent: BaseDrink
   desc: reagent-desc-dry-ramen
@@ -554,7 +554,7 @@
 
 - type: reagent
   id: HotRamen
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-hot-ramen
   parent: BaseDrink
   desc: reagent-desc-hot-ramen
@@ -589,7 +589,7 @@
 
 - type: reagent
   id: Pilk
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-pilk
   parent: BaseDrink
   desc: reagent-desc-pilk
@@ -646,7 +646,7 @@
 
 - type: reagent
   id: Mopwata
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-mopwata
   parent: BaseDrink
   desc: reagent-desc-mopwata

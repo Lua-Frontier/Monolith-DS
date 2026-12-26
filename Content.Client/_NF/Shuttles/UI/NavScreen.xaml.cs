@@ -46,7 +46,7 @@ namespace Content.Client.Shuttles.UI
             TargetX.OnTextChanged += _ => _targetCoordsModified = true;
             TargetY.OnTextChanged += _ => _targetCoordsModified = true;
             TargetSet.OnPressed += _ => SetTargetCoords();
-            TargetHide.OnPressed += _ => SetHideTarget(!TargetHide.Pressed); // LuaM: the button reads «Показ», pressed means shown
+            TargetHide.OnPressed += _ => SetHideTarget(!TargetHide.Pressed); // SCM: the button reads «Показ», pressed means shown
             // End Frontier
 
             // Network Port Buttons
@@ -105,11 +105,11 @@ namespace Content.Client.Shuttles.UI
                     AnchorOn.Disabled = false;
                 }
 
-                SyncModeSwitch(); // LuaM
+                SyncModeSwitch(); // SCM
             }
 
             // Frontier target
-            TargetHide.Pressed = !state.HideTarget; // LuaM: pressed means shown, stays in sync with the map marker
+            TargetHide.Pressed = !state.HideTarget; // SCM: pressed means shown, stays in sync with the map marker
             if (!_targetCoordsModified)
             {
                 if (state.Target != null)

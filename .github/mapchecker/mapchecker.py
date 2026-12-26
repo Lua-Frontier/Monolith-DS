@@ -166,7 +166,7 @@ if __name__ == "__main__":
             logger.warning(f"Map prototype '{map_proto}' is empty. Continuing without it.")
             continue
 
-        # LuaM-start
+        # SCM-start
         map_descriptors = list()
         group_descriptors: Dict[str, tuple] = dict()
         for item in file_data:
@@ -184,7 +184,7 @@ if __name__ == "__main__":
                 shipyard_group, shipyard_override = next(iter(group_descriptors.values()))
             else:
                 shipyard_group, shipyard_override = None, None
-            # LuaM-end
+            # SCM-end
 
             if map_file_location is None:
                 # Silently skip. If the map doesn't have a mapPath, it won't appear in game anyways.

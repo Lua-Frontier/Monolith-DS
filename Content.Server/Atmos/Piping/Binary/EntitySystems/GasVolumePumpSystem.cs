@@ -1,5 +1,5 @@
-using Content.Shared.Atmos; // LuaM
-using Content.Shared.Atmos.Piping.Unary.Components; // LuaM
+using Content.Shared.Atmos; // SCM
+using Content.Shared.Atmos.Piping.Unary.Components; // SCM
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Monitor.Systems;
@@ -91,7 +91,7 @@ namespace Content.Server.Atmos.Piping.Binary.EntitySystems
                 return;
             }
 
-            // LuaM-start - space-wizards/space-station-14#35211
+            // SCM-start - space-wizards/space-station-14#35211
             var source = inlet.Air;
             var target = outlet.Air;
             var inputStartingPressure = source.Pressure;
@@ -125,10 +125,10 @@ namespace Content.Server.Atmos.Piping.Binary.EntitySystems
             if (previouslyBlocked != pump.Blocked)
                 UpdateAppearance(uid, pump);
             _ambientSoundSystem.SetAmbience(uid, pump.LastMolesTransferred > 0f);
-            // LuaM-end
+            // SCM-end
         }
 
-        // LuaM-start
+        // SCM-start
         // Equalization otherwise leaves a fraction of the gas in the canister forever.
         private float DrainCanisterResidue(PipeNode inlet, GasMixture target, GasVolumePumpComponent pump, GasMixture? tile)
         {
@@ -158,7 +158,7 @@ namespace Content.Server.Atmos.Piping.Binary.EntitySystems
             return moved + _atmosphereSystem.TransferLimited(source, target, sample,
                 target.TotalMoles, pump.HigherThreshold, tile, pump.LeakRatio, includeTraces: true);
         }
-        // LuaM-end
+        // SCM-end
 
         private void OnVolumePumpLeaveAtmosphere(EntityUid uid, GasVolumePumpComponent pump, ref AtmosDeviceDisabledEvent args)
         {

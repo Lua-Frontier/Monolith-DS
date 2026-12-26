@@ -173,8 +173,8 @@ public abstract partial class SharedMaterialStorageSystem : EntitySystem
         if (!IsMaterialWhitelisted((uid, component), materialId))
             return false;
 
-        if (volume >= 0) // LuaM
-            return component.Storage.GetValueOrDefault(materialId) + volume >= 0; // LuaM
+        if (volume >= 0) // SCM
+            return component.Storage.GetValueOrDefault(materialId) + volume >= 0; // SCM
 
         var amount = GetMaterialAmount(uid, materialId, component, localOnly);
         return amount + volume >= 0;

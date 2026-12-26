@@ -6,17 +6,17 @@
   entityIcon: hydroponicsTray
   discipline: CivilianServices
   tier: 1
-  cost: 10000 # LuaM: 5000 > 10000
+  cost: 10000 # SCM: 5000 > 10000
   recipeUnlocks:
-#  - BorgModuleGardening # Commented by LuaM
-#  - BorgModuleHarvesting # Commented by LuaM
-#  - PlantBagOfHolding # Commented by LuaM
+#  - BorgModuleGardening # Commented by SCM
+#  - BorgModuleHarvesting # Commented by SCM
+#  - PlantBagOfHolding # Commented by SCM
   - SeedExtractorMachineCircuitboard
   - HydroponicsTrayMachineCircuitboard
   - ReagentGrinderIndustrialMachineCircuitboard
-#  - PlantAnalyzer # Frontier # Commented by LuaM
-#  - NFBlueprintPlantAnalyzer # Frontier # Commented by LuaM
-#  - NFBlueprintPlantBagOfHolding # Frontier # Commented by LuaM
+#  - PlantAnalyzer # Frontier # Commented by SCM
+#  - NFBlueprintPlantAnalyzer # Frontier # Commented by SCM
+#  - NFBlueprintPlantBagOfHolding # Frontier # Commented by SCM
   # Mono edit start
   - FauxTileAstroGrass
   - FauxTileMowedAstroGrass
@@ -25,16 +25,16 @@
   - FauxTileAstroSnow
   - FauxTileAstroAsteroidSand
   technologyPrerequisites:
-  - FoodService # LuaM: BasicParts > FoodService
-  position: 4, 11 # LuaM: 3, -1 > 4, 11
+  - FoodService # SCM: BasicParts > FoodService
+  position: 4, 11 # SCM: 3, -1 > 4, 11
 
 - type: technology
   id: CritterMechs
   name: research-technology-critter-mechs
   entityIcon: MechHamtrBattery
-  discipline: MechaEngineering # LuaM: CivilianServices > MechaEngineering
+  discipline: MechaEngineering # SCM: CivilianServices > MechaEngineering
   tier: 1
-  cost: 15000 # LuaM: 5000 > 15000
+  cost: 15000 # SCM: 5000 > 15000
   recipeUnlocks:
   - HamtrHarness
   - HamtrLArm
@@ -47,7 +47,7 @@
   - VimHarness
   technologyPrerequisites:
   - MechBasic
-  position: 6, 11 # LuaM: 3, 10 > 6, 11
+  position: 6, 11 # SCM: 3, 10 > 6, 11
 
 - type: technology
   id: AudioVisualCommunication
@@ -74,7 +74,7 @@
   # Mono edit end
   technologyPrerequisites:
   - BasicParts
-  position: 6, 12 # LuaM: 2, -2 > 6, 13
+  position: 6, 12 # SCM: 2, -2 > 6, 13
 
 # Mono edit - research consolidation
 # - type: technology
@@ -159,7 +159,7 @@
   - SyringeCryostasis
   technologyPrerequisites:
   - IndustrialMedicine
-  position: 8, 10 # LuaM: -4, 11 > 8, 10
+  position: 8, 10 # SCM: -4, 11 > 8, 10
 
 # Shitmed Change Start
 - type: technology
@@ -180,8 +180,8 @@
   - DefibrillatorCompact # Mono
   technologyPrerequisites:
   - SuperParts
-  - BiochemicalStasis # LuaM: IndustrialMedicine > BiochemicalStasis
-  position: 7, 9 # LuaM: -2, 11 > 7, 9
+  - BiochemicalStasis # SCM: IndustrialMedicine > BiochemicalStasis
+  position: 7, 9 # SCM: -2, 11 > 7, 9
 
 - type: technology
   id: CyberneticEnhancements
@@ -191,7 +191,7 @@
   tier: 2
   cost: 20000
   recipeUnlocks:
-#  - JawsOfLifeLeftArm # Commented by LuaM
+#  - JawsOfLifeLeftArm # Commented by SCM
 #  - JawsOfLifeRightArm
 #  - SpeedLeftLeg
 #  - SpeedRightLeg
@@ -200,10 +200,10 @@
   - BasicCyberneticEyes
   - SecurityCyberneticEyes
   - MedicalCyberneticEyes
-  - DiagnosticCyberneticEyes # LuaM
+  - DiagnosticCyberneticEyes # SCM
   technologyPrerequisites:
   - AdvancedTreatment
-  position: 6, 8 # LuaM: -2, 12 > 6, 8
+  position: 6, 8 # SCM: -2, 12 > 6, 8
 # Shitmed Change End
 
 # Mono edit
@@ -225,15 +225,15 @@
   - JanicartFlatpack
   technologyPrerequisites:
   - BasicParts
-  position: 2, 10 # LuaM: 2, -3 > 2, 11
+  position: 2, 10 # SCM: 2, -3 > 2, 11
 
 - type: technology
   id: HONKMech
   name: research-technology-honk-mech
   entityIcon: MechHonkerFilled
-  discipline: MechaEngineering # LuaM: CivilianServices > MechaEngineering
+  discipline: MechaEngineering # SCM: CivilianServices > MechaEngineering
   tier: 2
-  cost: 25000 # LuaM: 15000 > 25000
+  cost: 25000 # SCM: 15000 > 25000
   recipeUnlocks:
   - HonkerHarness
   - HonkerLArm
@@ -248,7 +248,7 @@
   - MechEquipmentHonkerMousetrapMortar
   technologyPrerequisites:
   - CritterMechs
-  position: 6, 9 # LuaM: 4, 10> 6, 9
+  position: 6, 9 # SCM: 4, 10> 6, 9
 
 # Mono edit - research consolidation
 # - type: technology
@@ -309,6 +309,6 @@
   - NFBlueprintJugBluespace # Frontier
   - NFBlueprintVialBluespace # Frontier
   technologyPrerequisites:
-#  - SuperParts # Commented by LuaM
+#  - SuperParts # Commented by SCM
   - BiochemicalStasis
-  position: 8, 8 # LuaM: -4, 12 > 8, 8
+  position: 8, 8 # SCM: -4, 12 > 8, 8

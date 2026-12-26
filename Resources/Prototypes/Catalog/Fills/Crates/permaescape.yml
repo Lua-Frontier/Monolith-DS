@@ -338,7 +338,7 @@
         orGroup: coms
       - id: ClothingHeadsetMedical
         orGroup: coms
-#      - id: EncryptionKeyCargo # LuaM: no supply key
+#      - id: EncryptionKeyCargo # SCM: no supply key
 #        prob: 0.05
       - id: EncryptionKeyScience
         prob: 0.05

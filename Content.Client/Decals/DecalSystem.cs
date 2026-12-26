@@ -3,7 +3,7 @@ using Content.Shared.Decals;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Shared.GameStates;
-using Robust.Shared.Timing; // LuaM
+using Robust.Shared.Timing; // SCM
 using Robust.Shared.Utility;
 using static Content.Shared.Decals.DecalGridComponent;
 
@@ -13,17 +13,17 @@ namespace Content.Client.Decals
     {
         [Dependency] private IOverlayManager _overlayManager = default!;
         [Dependency] private SpriteSystem _sprites = default!;
-        [Dependency] private IGameTiming _timing = default!; // LuaM
+        [Dependency] private IGameTiming _timing = default!; // SCM
 
         private DecalOverlay? _overlay;
 
         private HashSet<uint> _removedUids = new();
         private readonly List<Vector2i> _removedChunks = new();
 
-        // LuaM-start: decal chunks travel apart from PVS and can arrive before the grid itself, keep them until it does
+        // SCM-start: decal chunks travel apart from PVS and can arrive before the grid itself, keep them until it does
         private static readonly TimeSpan PendingChunkLifetime = TimeSpan.FromSeconds(30);
         private readonly Dictionary<NetEntity, (Dictionary<Vector2i, DecalChunk> Chunks, TimeSpan Expires)> _pendingChunks = new();
-        // LuaM-end
+        // SCM-end
 
         public override void Initialize()
         {
@@ -118,13 +118,13 @@ namespace Content.Client.Decals
 
                 var gridId = GetEntity(netGrid);
 
-                // LuaM-start
+                // SCM-start
                 if (!gridId.IsValid())
                 {
                     QueuePendingChunks(netGrid, updatedGridChunks);
                     continue;
                 }
-                // LuaM-end
+                // SCM-end
 
                 if (!TryComp(gridId, out DecalGridComponent? gridComp))
                 {
@@ -143,7 +143,7 @@ namespace Content.Client.Decals
 
                 var gridId = GetEntity(netGrid);
 
-                // LuaM-start
+                // SCM-start
                 if (!gridId.IsValid())
                 {
                     if (_pendingChunks.TryGetValue(netGrid, out var pending))
@@ -156,7 +156,7 @@ namespace Content.Client.Decals
 
                     continue;
                 }
-                // LuaM-end
+                // SCM-end
 
                 if (!TryComp(gridId, out DecalGridComponent? gridComp))
                 {
@@ -168,7 +168,7 @@ namespace Content.Client.Decals
             }
         }
 
-        // LuaM-start
+        // SCM-start
         private void QueuePendingChunks(NetEntity netGrid, Dictionary<Vector2i, DecalChunk> chunks)
         {
             var expires = _timing.RealTime + PendingChunkLifetime;
@@ -210,7 +210,7 @@ namespace Content.Client.Decals
                 }
             }
         }
-        // LuaM-end
+        // SCM-end
 
         private void UpdateChunks(EntityUid gridId, DecalGridComponent gridComp, Dictionary<Vector2i, DecalChunk> updatedGridChunks)
         {

@@ -9,7 +9,7 @@ using Robust.Client.Player;
 using Robust.Client.State;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-// LuaM-start
+// SCM-start
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
 using Robust.Client.GameObjects;
@@ -18,7 +18,7 @@ using Robust.Client.Utility;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
-// LuaM-end
+// SCM-end
 
 namespace Content.Client.RCD;
 
@@ -31,8 +31,8 @@ public sealed partial class AlignRCDConstruction : PlacementMode
     private readonly SharedTransformSystem _transformSystem;
     [Dependency] private IPlayerManager _playerManager = default!;
     [Dependency] private IStateManager _stateManager = default!;
-    [Dependency] private IPrototypeManager _protoManager = default!; // LuaM
-    [Dependency] private IEyeManager _eyeManager = default!; // LuaM
+    [Dependency] private IPrototypeManager _protoManager = default!; // SCM
+    [Dependency] private IEyeManager _eyeManager = default!; // SCM
 
     private const float SearchBoxSize = 2f;
     private const float PlaceColorBaseAlpha = 0.5f;
@@ -77,11 +77,11 @@ public sealed partial class AlignRCDConstruction : PlacementMode
             MouseCoords = new EntityCoordinates(MouseCoords.EntityId, new Vector2(CurrentTile.X + tileSize / 2 + pManager.PlacementOffset.X,
                 CurrentTile.Y + tileSize / 2 + pManager.PlacementOffset.Y));
 
-            UpdatePipeLayer(gridId.Value); // LuaM
+            UpdatePipeLayer(gridId.Value); // SCM
         }
     }
 
-    // LuaM-start: the RPD picks the pipe layer from the cursor position inside the tile, like hand construction
+    // SCM-start: the RPD picks the pipe layer from the cursor position inside the tile, like hand construction
     private const float MouseDeadzoneRadius = 0.25f;
     private const float GuideRadius = 0.1f;
     private const float GuideOffset = 0.21875f;
@@ -166,7 +166,7 @@ public sealed partial class AlignRCDConstruction : PlacementMode
 
         base.Render(args);
     }
-    // LuaM-end
+    // SCM-end
 
     public override bool IsValidPosition(EntityCoordinates position)
     {

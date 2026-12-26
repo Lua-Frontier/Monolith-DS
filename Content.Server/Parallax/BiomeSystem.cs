@@ -134,7 +134,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             return;
         }
 
-        if (!xform.Anchored) // LuaM
+        if (!xform.Anchored) // SCM
             return;
 
         foreach (var (chunkOrigin, entities) in biome.LoadedEntities)
@@ -190,7 +190,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
             return;
         _updateTimer = 0f;
 
-        // LuaM-start: always clean up, an exception left _activeChunks filled and broke every next update
+        // SCM-start: always clean up, an exception left _activeChunks filled and broke every next update
         try
         {
             UpdateBiomes(frameTime);
@@ -203,7 +203,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
     private void UpdateBiomes(float frameTime)
     {
-        // LuaM-end
+        // SCM-end
         var biomes = AllEntityQuery<BiomeComponent>();
 
         while (biomes.MoveNext(out var biome))
@@ -219,7 +219,7 @@ public sealed partial class BiomeSystem : SharedBiomeSystem
 
         // Early exit if no players around chunk
         if (_handledEntities.Count == 0)
-            return; // LuaM: cleanup moved to finally in Update
+            return; // SCM: cleanup moved to finally in Update
 
         var loadBiomes = AllEntityQuery<BiomeComponent, MapGridComponent>();
 

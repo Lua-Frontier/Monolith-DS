@@ -15,7 +15,7 @@
     layers:
     - state: crypt_rusted
     - state: sec_label
-#  - type: PirateBountyItem # Commented by LuaM
+#  - type: PirateBountyItem # Commented by SCM
 #    id: EncryptionKeyFaction
 
 - type: entity
@@ -35,7 +35,7 @@
     layers:
     - state: crypt_blue
     - state: sec_label
-#  - type: PirateBountyItem # Commented by LuaM
+#  - type: PirateBountyItem # Commented by SCM
 #    id: EncryptionKeyFaction
 
 - type: entity

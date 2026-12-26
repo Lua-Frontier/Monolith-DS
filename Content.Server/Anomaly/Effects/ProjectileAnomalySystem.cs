@@ -47,10 +47,10 @@ public sealed partial class ProjectileAnomalySystem : EntitySystem
         var xform = xformQuery.GetComponent(uid);
 
         var inRange = _lookup.GetEntitiesInRange(uid, component.ProjectileRange * severity, LookupFlags.Dynamic).ToList();
-        // LuaM-start
+        // SCM-start
         if (inRange.Count == 0)
             return;
-        // LuaM-end
+        // SCM-end
 
         _random.Shuffle(inRange);
         var priority = new List<EntityUid>();

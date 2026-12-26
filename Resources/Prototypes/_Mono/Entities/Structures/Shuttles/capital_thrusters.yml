@@ -42,7 +42,7 @@
     damage:
       types:
         Heat: 120
-  - type: IconSmooth # LuaM: faction style
+  - type: IconSmooth # SCM: faction style
     mode: NoSprite
   - type: Sprite
     sprite: _Mono/Structures/Shuttles/thruster_large.rsi

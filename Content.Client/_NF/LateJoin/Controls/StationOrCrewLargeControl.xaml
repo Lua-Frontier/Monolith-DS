@@ -1,4 +1,4 @@
-﻿<!-- LuaM: palette colors -->
+﻿<!-- SCM: palette colors -->
 <controls:StationOrCrewLargeControl xmlns="https://spacestation14.io"
                            xmlns:customControls="clr-namespace:Content.Client.Administration.UI.CustomControls"
                            xmlns:maths="clr-namespace:Robust.Shared.Maths;assembly=Robust.Shared.Maths"

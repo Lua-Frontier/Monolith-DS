@@ -3,9 +3,9 @@
   id: PrintableExplosives
   name: research-technology-printable-explosives
   entityIcon: C4
-  discipline: Arsenal # LuaM: FactionUniversal > Arsenal
+  discipline: Arsenal # SCM: FactionUniversal > Arsenal
   tier: 2
-  cost: 40000 # LuaM: 7500 > 40000
+  cost: 40000 # SCM: 7500 > 40000
   recipeUnlocks:
   - PrintableC4
   - PrintableEmpGrenade
@@ -15,5 +15,5 @@
   - PrintableBombCollarSealer
   technologyPrerequisites:
   - UniversalPlastitaniumCore
-  - ExplosiveTechnology # LuaM
-  position: 9, 10 # LuaM: 7,7 > 9, 10
+  - ExplosiveTechnology # SCM
+  position: 9, 10 # SCM: 7,7 > 9, 10

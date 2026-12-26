@@ -4,7 +4,7 @@ using Content.Shared.Procedural.PostGeneration;
 using Content.Shared.Storage;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Random;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Server.Procedural.DungeonJob;
 
@@ -20,7 +20,7 @@ public sealed partial class DungeonJob
 
         while (count > 0)
         {
-            var tile = SeededRandom.Pick(random, dungeon.CorridorTiles); // LuaM
+            var tile = SeededRandom.Pick(random, dungeon.CorridorTiles); // SCM
 
             var enumerator = _maps.GetAnchoredEntities(_gridUid, _grid, tile);
             var blocked = false;

@@ -7,7 +7,7 @@
 
         <BoxContainer Orientation="Vertical" Name="BoxContainer" Margin="4" VerticalExpand="True">
 
-            <!-- LuaM start -->
+            <!-- SCM start -->
             <Control HorizontalExpand="True" VerticalExpand="True">
             <TabContainer Name="TabContainer" HorizontalExpand="True" VerticalExpand="True">
                 <tabs:StatusTabControl Name="StatusTabControl"/>
@@ -21,7 +21,7 @@
                            VerticalAlignment="Top"
                            Margin="0 4 4 0"/>
             </Control>
-            <!-- LuaM end -->
+            <!-- SCM end -->
 
             <Label Name="NoContentLabel"
                    Text="{Loc 'user-action-control-nothing'}"

@@ -123,7 +123,7 @@
     - type: Lock
       locked: true # Frontier: false<true
     - type: GuideHelp
-      guides: # LuaM: contextual guidebook route
+      guides: # SCM: contextual guidebook route
       - ColossusAtmosEquipment
     - type: Climbable # mono
     - type: FootstepModifier # mono

@@ -31,7 +31,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT1
-  price: 750 # LuaM: 550 > 750
+  price: 750 # SCM: 550 > 750
   inhand:
     - RadioHandheldNF
 
@@ -49,7 +49,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT1
-  price: 500 # LuaM: 350 > 500
+  price: 500 # SCM: 350 > 500
   inhand:
     - HandheldHealthAnalyzerUnpowered
 
@@ -58,7 +58,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT1
-  price: 500 # LuaM: 350 > 500
+  price: 500 # SCM: 350 > 500
   inhand:
     - AnomalyScanner
 
@@ -67,7 +67,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT1
-  price: 250 # LuaM: 350 > 250
+  price: 250 # SCM: 350 > 250
   inhand:
     - Bucket
 
@@ -95,7 +95,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 5000 # LuaM: 2000 > 5000
+  price: 5000 # SCM: 2000 > 5000
   inhand:
     - PinpointerUniversal
 
@@ -104,7 +104,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 35000 # LuaM: 15000 > 35000
+  price: 35000 # SCM: 15000 > 35000
   inhand:
     - ShipRepairDevice
 
@@ -113,7 +113,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 10000 # LuaM: 2000 > 10000
+  price: 10000 # SCM: 2000 > 10000
   inhand:
     - HandheldCrewMonitor
 
@@ -122,28 +122,28 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 12500 # LuaM: 5000 > 12500
+  price: 12500 # SCM: 5000 > 12500
   inhand:
     - HypoMini
 
 - type: loadout
   id: ContractorBible
-  #name: bible and faith implanter # Commented by LuaM
-  #description: For the budding chaplain. Perform miracles, proselytize, and grow your flock. # Commented by LuaM
-  #previewEntity: Bible # Commented by LuaM
+  #name: bible and faith implanter # Commented by SCM
+  #description: For the budding chaplain. Perform miracles, proselytize, and grow your flock. # Commented by SCM
+  #previewEntity: Bible # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 1000 # LuaM: 5000 > 1000
+  price: 1000 # SCM: 5000 > 1000
   inhand:
     - Bible
-  #storage: # Commented by LuaM
+  #storage: # Commented by SCM
   #  back:
   #    - BibleUserImplanter
 
 - type: loadout
   id: ContractorMimePowersImplanter
-  #name: mime vow implanter # Commented by LuaM
+  #name: mime vow implanter # Commented by SCM
   description: For the budding mime. Take your vow today.
   effects:
   - !type:GroupLoadoutEffect
@@ -155,24 +155,24 @@
 
 - type: loadout
   id: ContractorMonkeyCubeWrapped
-  #name: monkey cube # Commented by LuaM
-  #description: Unwrap this to get a monkey cube. # Commented by LuaM
+  #name: monkey cube # Commented by SCM
+  #description: Unwrap this to get a monkey cube. # Commented by SCM
   previewEntity: MonkeyCubeWrapped
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 1000 # LuaM: 500 > 1000
+  price: 1000 # SCM: 500 > 1000
   inhand:
     - MonkeyCubeWrapped
 
 - type: loadout
   id: ContractorKoboldCubeWrapped
-  #name: kobold cube # Commented by LuaM
-  #description: Unwrap this to get a kobold cube. # Commented by LuaM
+  #name: kobold cube # Commented by SCM
+  #description: Unwrap this to get a kobold cube. # Commented by SCM
   previewEntity: KoboldCubeWrapped
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 1000 # LuaM: 500 > 1000
+  price: 1000 # SCM: 500 > 1000
   inhand:
     - KoboldCubeWrapped

@@ -25,7 +25,7 @@ public sealed partial class TargetOutlineSystem : EntitySystem
     [Dependency] private SharedInteractionSystem _interactionSystem = default!;
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
-    [Dependency] private SpriteSystem _sprite = default!; // LuaM
+    [Dependency] private SpriteSystem _sprite = default!; // SCM
 
     private bool _enabled = false;
 
@@ -160,7 +160,7 @@ public sealed partial class TargetOutlineSystem : EntitySystem
                 // was this previously valid?
                 if (_highlightedSprites.Remove(sprite))
                 {
-                    _sprite.RemovePostShader(sprite, ContentPostShaderIds.TargetOutline); // LuaM
+                    _sprite.RemovePostShader(sprite, ContentPostShaderIds.TargetOutline); // SCM
                     sprite.RenderOrder = 0;
                 }
 
@@ -178,7 +178,7 @@ public sealed partial class TargetOutlineSystem : EntitySystem
             }
 
             // highlight depending on whether its in or out of range
-            // LuaM: per-id post shaders since RT 286, the outline no longer has to wait for other shaders to go away
+            // SCM: per-id post shaders since RT 286, the outline no longer has to wait for other shaders to go away
             _sprite.SetPostShader(sprite, new SpriteComponent.PostShaderArgs(ContentPostShaderIds.TargetOutline, valid ? _shaderTargetValid! : _shaderTargetInvalid!)
             {
                 After = ContentPostShaderIds.AfterBaseEffects,
@@ -192,7 +192,7 @@ public sealed partial class TargetOutlineSystem : EntitySystem
     {
         foreach (var sprite in _highlightedSprites)
         {
-            _sprite.RemovePostShader(sprite, ContentPostShaderIds.TargetOutline); // LuaM
+            _sprite.RemovePostShader(sprite, ContentPostShaderIds.TargetOutline); // SCM
             sprite.RenderOrder = 0;
         }
 

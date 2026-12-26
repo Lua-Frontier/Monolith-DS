@@ -15,12 +15,12 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
 {
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private SpriteSystem _sprite = default!; // LuaM
+    [Dependency] private SpriteSystem _sprite = default!; // SCM
 
-    // LuaM - the shader of a hologram is kept instead of making a new one on every rebuild
+    // SCM - the shader of a hologram is kept instead of making a new one on every rebuild
     private readonly Dictionary<EntityUid, ShaderInstance> _shaders = new();
 
-    // LuaM
+    // SCM
     // -- слои показываемого копируются 4 раза в секунду, полосы шейдера по-прежнему бегут каждый кадр
     private static readonly TimeSpan RebuildInterval = TimeSpan.FromSeconds(0.25);
     private readonly Dictionary<EntityUid, (TimeSpan Next, EntityUid? Target)> _rebuilds = new();
@@ -30,7 +30,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         base.Initialize();
 
         SubscribeLocalEvent<HolopadHologramComponent, ComponentStartup>(OnComponentStartup);
-        SubscribeLocalEvent<HolopadHologramComponent, ComponentShutdown>(OnComponentShutdown); // LuaM
+        SubscribeLocalEvent<HolopadHologramComponent, ComponentShutdown>(OnComponentShutdown); // SCM
         SubscribeLocalEvent<HolopadHologramComponent, BeforePostShaderRenderEvent>(OnShaderRender);
         SubscribeAllEvent<TypingChangedEvent>(OnTypingChanged);
     }
@@ -40,7 +40,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         UpdateHologramSprite(entity, entity.Comp.LinkedEntity);
     }
 
-    // LuaM
+    // SCM
     private void OnComponentShutdown(Entity<HolopadHologramComponent> entity, ref ComponentShutdown ev)
     {
         if (_shaders.Remove(entity, out var shader))
@@ -51,10 +51,10 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
 
     private void OnShaderRender(Entity<HolopadHologramComponent> entity, ref BeforePostShaderRenderEvent ev)
     {
-        if (ev.Id != ContentPostShaderIds.Holopad) // LuaM: per-id post shaders since RT 286
+        if (ev.Id != ContentPostShaderIds.Holopad) // SCM: per-id post shaders since RT 286
             return;
 
-        // LuaM-start
+        // SCM-start
         var now = _timing.RealTime;
         if (_rebuilds.TryGetValue(entity, out var rebuild) && now < rebuild.Next && rebuild.Target == entity.Comp.LinkedEntity)
         {
@@ -63,7 +63,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         }
 
         _rebuilds[entity] = (now + RebuildInterval, entity.Comp.LinkedEntity);
-        // LuaM-end
+        // SCM-end
 
         UpdateHologramSprite(entity, entity.Comp.LinkedEntity);
     }
@@ -137,29 +137,29 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         // Remove shading from all layers (except displacement maps)
         for (int i = 0; i < hologramSprite.AllLayers.Count(); i++)
         {
-            if (!_sprite.TryGetLayer((hologram, hologramSprite), i, out var layer, false)) // LuaM
+            if (!_sprite.TryGetLayer((hologram, hologramSprite), i, out var layer, false)) // SCM
                 continue;
 
-            // LuaM - the bent clothes keep their bend without the stencil test, in the comms window it cut them off and the one shown looked naked
+            // SCM - the bent clothes keep their bend without the stencil test, in the comms window it cut them off and the one shown looked naked
             hologramSprite.LayerSetShader(i, layer.ShaderPrototype == "DisplacedStencilDraw" ? "HologramDisplacedDraw" : "unshaded");
         }
 
-        // LuaM - drawn only through a UI with its own shader, copying the sprite of the target makes it visible again
+        // SCM - drawn only through a UI with its own shader, copying the sprite of the target makes it visible again
         if (holopadhologram.HideInWorld)
         {
-            _sprite.ClearPostShaders((hologram, hologramSprite)); // LuaM: per-id post shaders since RT 286
+            _sprite.ClearPostShaders((hologram, hologramSprite)); // SCM: per-id post shaders since RT 286
             _sprite.SetVisible((hologram, hologramSprite), false);
             return;
         }
 
-        // LuaM - copying the sprite also copies whether the target is drawn, the hologram must stay up even when it is not
+        // SCM - copying the sprite also copies whether the target is drawn, the hologram must stay up even when it is not
         _sprite.SetVisible((hologram, hologramSprite), true);
 
         UpdateHologramShader(hologram, hologramSprite, holopadhologram);
     }
 
     /// <summary>
-    /// LuaM - rebuilds the sprite of a hologram that is only drawn through a UI.
+    /// SCM - rebuilds the sprite of a hologram that is only drawn through a UI.
     /// In the world this happens before every draw.
     /// </summary>
     public void RefreshHologram(Entity<HolopadHologramComponent> hologram)
@@ -172,7 +172,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         // Find the texture height of the largest layer
         float texHeight = sprite.AllLayers.Max(x => x.PixelSize.Y);
 
-        // LuaM - one shader per hologram > a new one every frame
+        // SCM - one shader per hologram > a new one every frame
         if (!_shaders.TryGetValue(uid, out var instance))
         {
             instance = _prototypeManager.Index<ShaderPrototype>(holopadHologram.ShaderName).InstanceUnique();
@@ -186,7 +186,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         instance.SetParameter("texHeight", texHeight);
         instance.SetParameter("t", (float)_timing.CurTime.TotalSeconds * holopadHologram.ScrollRate);
 
-        // LuaM start: per-id post shaders since RT 286, the hologram keeps only its own shader like the legacy single PostShader did
+        // SCM start: per-id post shaders since RT 286, the hologram keeps only its own shader like the legacy single PostShader did
         if (_sprite.TryGetPostShader((uid, sprite), ContentPostShaderIds.Holopad, out var entry)
             && entry.Shader == instance
             && _sprite.GetPostShaders((uid, sprite)).Count == 1)
@@ -200,6 +200,6 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
             RaiseShaderEvent = true,
             Before = ContentPostShaderIds.BeforeOutlines,
         });
-        // LuaM end
+        // SCM end
     }
 }

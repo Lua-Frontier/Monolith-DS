@@ -14,7 +14,7 @@
   - type: RangedDamageSound
     soundGroups:
       Brute:
-        collection: WoodDestroy # LuaM: WGBulletImpactWood
+        collection: WoodDestroy # SCM: WGBulletImpactWood
   - type: Construction
     graph: DoorGraph
     node: woodDoor

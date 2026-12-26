@@ -21,8 +21,8 @@ public sealed partial class AdminMenuWindow : DefaultWindow
         MasterTabContainer.SetTabTitle((int) TabIndex.PanicBunker, Loc.GetString("admin-menu-panic-bunker-tab"));
         MasterTabContainer.SetTabTitle((int) TabIndex.Players, Loc.GetString("admin-menu-players-tab"));
         MasterTabContainer.SetTabTitle((int) TabIndex.Objects, Loc.GetString("admin-menu-objects-tab"));
-        MasterTabContainer.SetTabTitle((int) TabIndex.SectorBank, Loc.GetString("luam-admin-menu-bank-tab")); // LuaM
-        MasterTabContainer.SetTabTitle((int) TabIndex.StationJobs, Loc.GetString("luam-admin-menu-jobs-tab")); // LuaM
+        MasterTabContainer.SetTabTitle((int) TabIndex.SectorBank, Loc.GetString("scm-admin-menu-bank-tab")); // SCM
+        MasterTabContainer.SetTabTitle((int) TabIndex.StationJobs, Loc.GetString("scm-admin-menu-jobs-tab")); // SCM
         MasterTabContainer.OnTabChanged += OnTabChanged;
     }
 
@@ -44,7 +44,7 @@ public sealed partial class AdminMenuWindow : DefaultWindow
         PanicBunker,
         Players,
         Objects,
-        SectorBank, // LuaM
-        StationJobs, // LuaM
+        SectorBank, // SCM
+        StationJobs, // SCM
     }
 }

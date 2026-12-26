@@ -1,6 +1,6 @@
 using Content.Server.Cargo.Systems;
-using Content.Shared.GameTicking; // LuaM
-using Stopwatch = System.Diagnostics.Stopwatch; // LuaM
+using Content.Shared.GameTicking; // SCM
+using Stopwatch = System.Diagnostics.Stopwatch; // SCM
 using Content.Server.Power.Components;
 using Content.Shared._Mono.CCVar;
 using Content.Shared.Power.Components;
@@ -29,12 +29,12 @@ public sealed partial class GridCleanupSystem : BaseCleanupSystem<MapGridCompone
     private TimeSpan _duration;
 
     private HashSet<Entity<ApcComponent>> _apcList = new();
-    // LuaM-start
+    // SCM-start
     private const int ForcedChecksPerTick = 32;
     private static readonly TimeSpan ForcedCheckBudget = TimeSpan.FromMilliseconds(2);
     private readonly Queue<EntityUid> _forcedCleanup = new();
     private readonly GridCleanupGridComponent _defaultState = new();
-    // LuaM-end
+    // SCM-end
 
     private EntityQuery<BatteryComponent> _batteryQuery;
     private EntityQuery<CleanupImmuneComponent> _immuneQuery;
@@ -42,7 +42,7 @@ public sealed partial class GridCleanupSystem : BaseCleanupSystem<MapGridCompone
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _forcedCleanup.Clear()); // LuaM
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _forcedCleanup.Clear()); // SCM
 
         _batteryQuery = GetEntityQuery<BatteryComponent>();
         _immuneQuery = GetEntityQuery<CleanupImmuneComponent>();
@@ -55,7 +55,7 @@ public sealed partial class GridCleanupSystem : BaseCleanupSystem<MapGridCompone
 
     protected override bool ShouldEntityCleanup(EntityUid uid)
     {
-        // LuaM-start: the checks moved to IsCleanupCandidate and IsAbandoned, the cleanupgrids command uses them too
+        // SCM-start: the checks moved to IsCleanupCandidate and IsAbandoned, the cleanupgrids command uses them too
         if (!IsCleanupCandidate(uid, out var xform, out var scale))
             return false;
 
@@ -72,12 +72,12 @@ public sealed partial class GridCleanupSystem : BaseCleanupSystem<MapGridCompone
             state.CleanupAccumulator += _cleanupInterval * state.CleanupAcceleration / scale;
             return false;
         }
-        // LuaM-end
+        // SCM-end
 
         return true;
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Whether the grid can be cleaned up at all: not a planet, not on a planet, not immune and has fixtures.
     /// </summary>
@@ -183,7 +183,7 @@ public sealed partial class GridCleanupSystem : BaseCleanupSystem<MapGridCompone
                 return;
         }
     }
-    // LuaM-end
+    // SCM-end
 
     bool HasPoweredAPC(Entity<TransformComponent> grid)
     {

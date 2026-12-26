@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Explosion; // LuaM
+using Content.Shared._SCM.Explosion; // SCM
 using System.Numerics;
 using Content.Shared.Explosion.Components;
 using JetBrains.Annotations;
@@ -47,7 +47,7 @@ public sealed partial class ExplosionOverlay : Overlay
             if (visuals.Epicenter.MapId != args.MapId)
                 continue;
 
-            // LuaM: this explosion uses the RMC visuals instead of the fire tiles
+            // SCM: this explosion uses the RMC visuals instead of the fire tiles
             if (_entMan.HasComponent<ExplosionHideFireComponent>(uid))
                 continue;
 

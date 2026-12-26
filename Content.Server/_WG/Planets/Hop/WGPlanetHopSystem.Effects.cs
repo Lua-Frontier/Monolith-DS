@@ -2,7 +2,7 @@ using System.Numerics;
 using Content.Server._NF.Shuttles.Components;
 using Content.Server.Shuttles.Components;
 using Content.Shared._FarHorizons.StarSystem;
-using Content.Shared._LuaM.Shuttles.FtlEffects; // LuaM: Content.Shared._WG.FtlEffects
+using Content.Shared._SCM.Shuttles.FtlEffects; // SCM: Content.Shared._WG.FtlEffects
 using Content.Shared._WG.Planets;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Buckle.Components;
@@ -67,7 +67,7 @@ public sealed partial class WGPlanetHopSystem
         hop.StartupStream = audio?.Entity;
 
         _departure.Publish(hull.Owner, hop.Started, hop.PhaseEnd, false, false);
-        // -- LuaM: у наших щитов нет блокировки на время прыжка (WG ShipShields.Ftl), поле остаётся
+        // -- SCM: у наших щитов нет блокировки на время прыжка (WG ShipShields.Ftl), поле остаётся
     }
 
     /// <summary>Keeps the ripple on whoever is docked now and takes it off a ship that cast off during the warm-up.</summary>
@@ -94,7 +94,7 @@ public sealed partial class WGPlanetHopSystem
     }
 
     /// <summary>Records the hop's travel leg on the hull, for the approach overlay; skipped for bodies outside a star system.</summary>
-    private void MarkApproach(EntityUid grid, WGPlanetHopComponent hop, Vector2 localCenter) // LuaM
+    private void MarkApproach(EntityUid grid, WGPlanetHopComponent hop, Vector2 localCenter) // SCM
     {
         if (hop.Body is not { } body
             || !TryComp<StarSystemMapComponent>(Transform(body).MapUid, out var starMap)
@@ -106,14 +106,14 @@ public sealed partial class WGPlanetHopSystem
         var comp = EnsureComp<WGPlanetApproachComponent>(grid);
         comp.System = system;
         comp.PlanetPosition = _transform.GetWorldPosition(body);
-        // LuaM-start: the hull can move during warm-up. On return, use the reserved sector spot.
+        // SCM-start: the hull can move during warm-up. On return, use the reserved sector spot.
         var position = hop.Arriving ? _transform.GetWorldPosition(grid) : hop.Target;
         comp.SectorRotation = hop.Arriving ? _transform.GetWorldRotation(grid) : hop.Angle;
         comp.ShipPosition = position + comp.SectorRotation.RotateVec(localCenter);
         comp.Arriving = hop.Arriving;
         comp.Start = _timing.CurTime;
         comp.End = hop.PhaseEnd;
-        // LuaM-end
+        // SCM-end
         Dirty(grid, comp);
     }
 
@@ -127,7 +127,7 @@ public sealed partial class WGPlanetHopSystem
         comp.System = from.System;
         comp.PlanetPosition = from.PlanetPosition;
         comp.ShipPosition = from.ShipPosition;
-        comp.SectorRotation = from.SectorRotation; // LuaM
+        comp.SectorRotation = from.SectorRotation; // SCM
         comp.Arriving = from.Arriving;
         comp.Start = from.Start;
         comp.End = from.End;

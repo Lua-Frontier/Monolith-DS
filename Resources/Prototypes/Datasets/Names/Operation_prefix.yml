@@ -1,4 +1,4 @@
-# LuaM: restored as localizedDataset for the nukeops operation name, the Russian names live in datasets/names/operation_prefix.ftl
+# SCM: restored as localizedDataset for the nukeops operation name, the Russian names live in datasets/names/operation_prefix.ftl
 - type: localizedDataset
   id: operationPrefix
   values:

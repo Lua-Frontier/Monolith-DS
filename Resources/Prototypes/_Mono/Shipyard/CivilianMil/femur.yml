@@ -9,8 +9,8 @@
   parent: BaseVessel
   name: DIS Femur
   description: A power hungry menace, the DIS Femur is a medium-class FTL capable vessel. Shaped for and equipped with all the necessary tools for aggressive boarding operations. While Drake Industries is generally known for their non aggression policy within the sector, they recently started pumping out this mean hull, no public statements were given by the board of directives.
-  locDescription: vessel-femur-desc # LuaM
-  price: 76000 # LuaM: 100816 > 76000, appraised at ~65451
+  locDescription: vessel-femur-desc # SCM
+  price: 76000 # SCM: 100816 > 76000, appraised at ~65451
   category: Medium
   group: Shipyard
   access: Mercenary
@@ -29,7 +29,7 @@
   minPlayers: 0
   stations:
     Femur:
-      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      stationProto: StandardFrontierExpeditionVessel # SCM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Femur MIL{1}'

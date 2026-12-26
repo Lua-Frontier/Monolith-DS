@@ -87,7 +87,7 @@ namespace Content.Server.Atmos
         /// This can be immutable if the tile is spaced.
         /// </summary>
         [ViewVariables]
-        [Access(typeof(AtmosphereSystem))] // LuaM
+        [Access(typeof(AtmosphereSystem))] // SCM
         public GasMixture? Air { get; set; }
 
         /// <summary>

@@ -135,7 +135,7 @@ public sealed partial class WGOrbitEntrySystem
         if (!TryComp<WGOrbitLayerComponent>(orbitMap, out var orbit)
             || !TryGetEntity(orbit.Network, out var network)
             || !TryComp<WGPlanetNetworkComponent>(network, out var comp)
-            || comp.GenerationState == WGPlanetGenerationState.Ready) // LuaM: failed networks are closed until deletion.
+            || comp.GenerationState == WGPlanetGenerationState.Ready) // SCM: failed networks are closed until deletion.
             return false;
 
         planet = comp.Planet is { } body && !TerminatingOrDeleted(body) ? Name(body) : Name(comp.GroundMap);

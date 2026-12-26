@@ -1,7 +1,7 @@
 using System.Numerics;
-using Content.Client._LuaM.Planets; // LuaM
-using Content.Shared._WG.Caverns; // LuaM
-using Content.Shared._WG.Planets; // LuaM
+using Content.Client._SCM.Planets; // SCM
+using Content.Shared._WG.Caverns; // SCM
+using Content.Shared._WG.Planets; // SCM
 using Content.Client._WG.Roofs; // WOLFGATE(Roofs)
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
@@ -22,7 +22,7 @@ public sealed partial class RoofOverlay : Overlay
     private SharedMapSystem _mapManager => _entManagerForMaps.System<SharedMapSystem>();
     [Dependency] private ITileDefinitionManager _tileDefs = default!; // WOLFGATE(Planets): the open-grating check below reads tile definitions.
     [Dependency] private IOverlayManager _overlay = default!;
-    private readonly LuaMDaylightSystem _daylight; // LuaM
+    private readonly SCMDaylightSystem _daylight; // SCM
 
     private readonly EntityLookupSystem _lookup;
     private readonly SharedMapSystem _mapSystem;
@@ -43,7 +43,7 @@ public sealed partial class RoofOverlay : Overlay
         _lookup = _entManager.System<EntityLookupSystem>();
         _mapSystem = _entManager.System<SharedMapSystem>();
         _roof = _entManager.System<SharedRoofSystem>();
-        _daylight = _entManager.System<LuaMDaylightSystem>(); // LuaM
+        _daylight = _entManager.System<SCMDaylightSystem>(); // SCM
         _xformSystem = _entManager.System<SharedTransformSystem>();
 
         ZIndex = ContentZIndex;
@@ -51,7 +51,7 @@ public sealed partial class RoofOverlay : Overlay
 
     protected override void Draw(in OverlayDrawArgs args)
     {
-        if (args.Viewport.Eye == null || !_entManager.TryGetComponent(args.MapUid, out MapLightComponent? mapLight)) // LuaM
+        if (args.Viewport.Eye == null || !_entManager.TryGetComponent(args.MapUid, out MapLightComponent? mapLight)) // SCM
             return;
 
         // WOLFGATE(Roofs) START: a ghost sees no roof shade over buildings and ships, only underground.
@@ -61,7 +61,7 @@ public sealed partial class RoofOverlay : Overlay
 
         var viewport = args.Viewport;
         var eye = args.Viewport.Eye;
-        var luamMap = args.MapUid; // LuaM
+        var scmMap = args.MapUid; // SCM
 
         var worldHandle = args.WorldHandle;
         var lightoverlay = _overlay.GetOverlay<BeforeLightTargetOverlay>();
@@ -129,32 +129,32 @@ public sealed partial class RoofOverlay : Overlay
 
                     worldHandle.SetTransform(matty);
 
-                    var planet = _entManager.HasComponent<WGPlanetLayerComponent>(luamMap)
-                        || _entManager.HasComponent<WGCavernLayerComponent>(luamMap); // LuaM
-                    var tileEnumerator = _mapSystem.GetTilesIntersecting(grid.Owner, grid, bounds, ignoreEmpty: !planet); // LuaM
+                    var planet = _entManager.HasComponent<WGPlanetLayerComponent>(scmMap)
+                        || _entManager.HasComponent<WGCavernLayerComponent>(scmMap); // SCM
+                    var tileEnumerator = _mapSystem.GetTilesIntersecting(grid.Owner, grid, bounds, ignoreEmpty: !planet); // SCM
                     var roofEnt = (grid.Owner, grid.Comp, roof);
-                    // LuaM-start
-                    var daylight = grid.Owner == luamMap && _entManager.HasComponent<WGPlanetLayerComponent>(luamMap)
-                        && !wgRoofs.Underground(luamMap);
+                    // SCM-start
+                    var daylight = grid.Owner == scmMap && _entManager.HasComponent<WGPlanetLayerComponent>(scmMap)
+                        && !wgRoofs.Underground(scmMap);
                     var ambient = mapLight.AmbientLightColor;
-                    // LuaM-end
+                    // SCM-end
 
                     // Due to stencilling we essentially draw on unrooved tiles
                     while (tileEnumerator.MoveNext(out var tileRef))
                     {
-                        // LuaM-start
+                        // SCM-start
                         // -- Пустая клетка под потолком (лестничный проём) тоже в тени, иначе её дневной свет растекается по комнате
                         var color = tileRef.Tile.IsEmpty
                             ? WGRoofSystem.IsRoofed(roof, tileRef.GridIndices) ? roof.Color : null
                             : _roof.GetColor(roofEnt, tileRef.GridIndices);
-                        // LuaM-end
+                        // SCM-end
 
                         if (color == null)
                         {
                             continue;
                         }
 
-                        // LuaM-start
+                        // SCM-start
                         if (daylight)
                         {
                             var share = _daylight.Exposure(roofEnt, tileRef.GridIndices);
@@ -162,7 +162,7 @@ public sealed partial class RoofOverlay : Overlay
                                 MathF.Max(color.Value.G, ambient.G * share),
                                 MathF.Max(color.Value.B, ambient.B * share), color.Value.A);
                         }
-                        // LuaM-end
+                        // SCM-end
 
                         var local = _lookup.GetLocalBounds(tileRef, grid.Comp.TileSize);
                         worldHandle.DrawRect(local, color.Value);
