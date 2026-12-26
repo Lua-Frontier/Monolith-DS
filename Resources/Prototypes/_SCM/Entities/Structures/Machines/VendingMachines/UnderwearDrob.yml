@@ -3,8 +3,8 @@
 - type: entity
   parent: VendingMachine
   id: UnderwearDrobe22T
-  name: UnderwearDrobe
-  description: Selling you that one pair of socks that you forgot
+  name: UnderwearDrobeName
+  description: UnderwearDrobeDesc
   components:
   - type: VendingMachine
     pack: UnderwearDrobeInventoryAux
