@@ -5,5 +5,25 @@
 
 - type: loadout
   id: MdMedicSeniorPhysicianPDA
+  # SCM-start
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 500
+  # SCM-end
   equipment:
     id: ERSeniorPhysicianPDA
+
+# SCM-start
+- type: loadout
+  id: SCMMdMedicGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: MdMedic
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMMdMedicGoldPDA
+# SCM-end

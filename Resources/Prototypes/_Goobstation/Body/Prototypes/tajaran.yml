@@ -10,6 +10,7 @@
       organs:
         brain: OrganHumanBrain
         eyes: OrganTajaranEyes # SCM: OrganHumanEyes > OrganTajaranEyes
+        tongue: OrganHumanTongue # SCM
     torso:
       part: TorsoTajaran
       connections:

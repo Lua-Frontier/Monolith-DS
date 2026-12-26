@@ -18,6 +18,7 @@
       organs:
         brain: OrganHydrakinBrain
         eyes: OrganHumanEyes
+        tongue: OrganHumanTongue # SCM
     torso:
       part: TorsoHydrakin
       connections:

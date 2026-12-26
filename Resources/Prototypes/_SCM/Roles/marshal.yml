@@ -98,9 +98,11 @@
 - type: loadoutGroup
   id: SCMMarshalPDA
   name: loadout-group-contractor-id
-  hidden: true
+  # SCM-start
   loadouts:
   - SCMMarshalPDA
+  - SCMMarshalGoldPDA
+  # SCM-end
   fallbacks:
   - SCMMarshalPDA
 
@@ -140,3 +142,48 @@
   id: SCMMarshalPDA
   equipment:
     id: SCMMarshalPDA
+
+# SCM-start
+- type: entity
+  parent: SCMMarshalPDA
+  id: SCMMarshalGoldPDA
+  name: gilded marshal PDA
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-marshal-gold
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-marshal-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-marshal-gold
+  - type: PdaBorderColor
+    borderColor: "#39404A"
+    accentHColor: "#697E55"
+    accentVColor: "#D5AA59"
+
+- type: loadout
+  id: SCMMarshalGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobSCMMarshal
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMMarshalGoldPDA
+# SCM-end

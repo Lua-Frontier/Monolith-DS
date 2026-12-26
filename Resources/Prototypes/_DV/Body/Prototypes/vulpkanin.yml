@@ -10,6 +10,7 @@
       organs:
         brain: OrganHumanBrain
         eyes: OrganVulpkaninEyes # SCM: OrganHumanEyes > OrganVulpkaninEyes
+        tongue: OrganHumanTongue # SCM
     torso:
       part: TorsoVulpkanin
       organs:

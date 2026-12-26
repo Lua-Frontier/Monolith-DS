@@ -2,4 +2,17 @@
   id: SecurityGuardSecurityGuardPDA
   equipment:
     id: SecurityGuardPDA
-    
+
+# SCM-start
+- type: loadout
+  id: SCMSecurityGuardGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobSecurityGuard
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMSecurityGuardGoldPDA
+# SCM-end

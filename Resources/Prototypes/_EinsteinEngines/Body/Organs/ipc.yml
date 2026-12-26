@@ -59,7 +59,11 @@
   # SCM-end
   - type: Sprite
     state: tongue
+  # SCM-start
   - type: Organ
+    slotId: tongue
+  - type: SCMTongue
+  # SCM-end
 
 - type: entity
   id: OrganIPCEars
