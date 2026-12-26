@@ -1,0 +1,29 @@
+- type: cargoProduct
+  id: SCMNewYearTreeCrate
+  icon:
+    sprite: _SCM/NewYear/trees.rsi
+    state: medium
+  product: SCMNewYearTreeCrate
+  cost: 15000
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: SCMNewYearTreeLarge
+  icon:
+    sprite: _SCM/NewYear/trees.rsi
+    state: large
+  product: SCMNewYearTreeLarge
+  cost: 30000
+  category: cargoproduct-category-name-service
+  group: market
+
+- type: cargoProduct
+  id: SCMNewYearPartyCrate
+  icon:
+    sprite: _SCM/NewYear/crate.rsi
+    state: icon
+  product: SCMNewYearPartyCrate
+  cost: 10000
+  category: cargoproduct-category-name-service
+  group: market

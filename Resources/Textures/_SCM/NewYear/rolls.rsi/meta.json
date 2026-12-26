@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original pixel art for Monolith-DS by OpenAI Codex",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "garland-red"
+    },
+    {
+      "name": "garland-orange"
+    },
+    {
+      "name": "garland-yellow"
+    },
+    {
+      "name": "garland-green"
+    },
+    {
+      "name": "garland-cyan"
+    },
+    {
+      "name": "garland-blue"
+    },
+    {
+      "name": "garland-purple"
+    },
+    {
+      "name": "garland-pink"
+    },
+    {
+      "name": "garland-rainbow"
+    },
+    {
+      "name": "garland"
+    },
+    {
+      "name": "tinsel-red"
+    },
+    {
+      "name": "tinsel-orange"
+    },
+    {
+      "name": "tinsel-yellow"
+    },
+    {
+      "name": "tinsel-green"
+    },
+    {
+      "name": "tinsel-cyan"
+    },
+    {
+      "name": "tinsel-blue"
+    },
+    {
+      "name": "tinsel-purple"
+    },
+    {
+      "name": "tinsel-pink"
+    },
+    {
+      "name": "tinsel-rainbow"
+    },
+    {
+      "name": "tinsel-gold"
+    },
+    {
+      "name": "tinsel-silver"
+    },
+    {
+      "name": "tinsel"
+    },
+    {
+      "name": "garland-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "garland-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "tinsel-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "tinsel-inhand-right",
+      "directions": 4
+    }
+  ]
+}

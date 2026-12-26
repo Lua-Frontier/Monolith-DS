@@ -1,0 +1,998 @@
+# SCM-start
+- type: entity
+  id: SCMNewYearTreeSmall
+  parent: BaseTreeConifer
+  name: small New Year tree
+  description: Smells of pine needles and tangerines.
+  components:
+  - type: Anchorable
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: true
+  - type: GravityAffected
+  - type: InteractionOutline
+  - type: StaticPrice
+    price: 50
+    vendPrice: 3000
+  - type: Item
+    size: Large
+    sprite: _SCM/NewYear/trees_inhand.rsi
+    heldPrefix: small
+  - type: Sprite
+    sprite: _SCM/NewYear/trees.rsi
+    layers:
+    - state: small
+    - sprite: _SCM/NewYear/tree_lights.rsi
+      state: small
+      shader: unshaded
+
+- type: entity
+  id: SCMNewYearTreeMedium
+  parent: BaseTreeConifer
+  name: medium New Year tree
+  description: Smells of pine needles and tangerines.
+  components:
+  - type: Anchorable
+  - type: Physics
+    bodyType: Dynamic
+    fixedRotation: true
+  - type: GravityAffected
+  - type: InteractionOutline
+  - type: Item
+    size: Ginormous
+    sprite: _SCM/NewYear/trees_inhand.rsi
+    heldPrefix: medium
+  - type: MultiHandedItem
+  - type: HeldSpeedModifier
+    walkModifier: 0.7
+    sprintModifier: 0.7
+  - type: Sprite
+    sprite: _SCM/NewYear/trees.rsi
+    layers:
+    - state: medium
+    - sprite: _SCM/NewYear/tree_lights.rsi
+      state: medium
+      shader: unshaded
+
+- type: entity
+  id: SCMNewYearTreeLarge
+  parent: BaseTreeConifer
+  name: large New Year tree
+  description: Smells of pine needles and tangerines.
+  components:
+  - type: Transform
+    anchored: true
+  - type: Anchorable
+  - type: Physics
+    fixedRotation: true
+  - type: GravityAffected
+  - type: InteractionOutline
+  - type: Pullable
+    fixedRotation: true
+  - type: Sprite
+    sprite: _SCM/NewYear/trees.rsi
+    layers:
+    - state: large
+    - sprite: _SCM/NewYear/tree_lights.rsi
+      state: large
+      shader: unshaded
+
+- type: entity
+  id: SCMNewYearTreeSnowBase
+  parent: BaseStructureDisableToolUse
+  abstract: true
+  description: A dusting of snow rests on the tips of the branches.
+  components:
+  - type: Godmode
+  - type: Clickable
+  - type: SpriteFade
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,-0.35,0.1,0.35"
+        density: 3500
+        layer:
+        - WallLayer
+  - type: Sprite
+    sprite: _SCM/NewYear/trees.rsi
+    noRot: true
+    drawdepth: Overdoors
+    offset: 0,1.15
+
+- type: entity
+  id: SCMNewYearTreeSmallSnow
+  parent: SCMNewYearTreeSnowBase
+  name: small snow-covered New Year tree
+  components:
+  - type: Sprite
+    layers:
+    - state: small-snow
+    - sprite: _SCM/NewYear/tree_lights.rsi
+      state: small
+      shader: unshaded
+
+- type: entity
+  id: SCMNewYearTreeMediumSnow
+  parent: SCMNewYearTreeSnowBase
+  name: medium snow-covered New Year tree
+  components:
+  - type: Sprite
+    layers:
+    - state: medium-snow
+    - sprite: _SCM/NewYear/tree_lights.rsi
+      state: medium
+      shader: unshaded
+
+- type: entity
+  id: SCMNewYearTreeLargeSnow
+  parent: SCMNewYearTreeSnowBase
+  name: large snow-covered New Year tree
+  components:
+  - type: Sprite
+    layers:
+    - state: large-snow
+    - sprite: _SCM/NewYear/tree_lights.rsi
+      state: large
+      shader: unshaded
+
+# SCM-end
+
+# SCM-start
+- type: entity
+  id: SCMNewYearTreeGiftBase
+  abstract: true
+  components:
+  - type: LimitedItemGiver
+    spawnEntries:
+    - id: SCMNewYearGiftSweets
+      orGroup: present
+    - id: SCMNewYearGiftFrost
+      orGroup: present
+    - id: SCMNewYearGiftHolly
+      orGroup: present
+    - id: SCMNewYearGiftToys
+      orGroup: present
+    receivedPopup: christmas-tree-got-gift
+    deniedPopup: christmas-tree-no-gift
+
+- type: entity
+  id: SCMNewYearTreeMediumSnowGifts
+  parent: [SCMNewYearTreeMediumSnow, SCMNewYearTreeGiftBase]
+  name: medium snow-covered New Year tree with presents
+  description: Reach under the branches with an empty hand. One present per person from this tree.
+  components:
+  - type: Sprite
+    layers:
+    - state: medium-snow
+    - state: medium-gifts
+    - sprite: _SCM/NewYear/tree_lights.rsi
+      state: medium
+      shader: unshaded
+
+- type: entity
+  id: SCMNewYearTreeLargeSnowGifts
+  parent: [SCMNewYearTreeLargeSnow, SCMNewYearTreeGiftBase]
+  name: large snow-covered New Year tree with presents
+  description: Reach under the branches with an empty hand. One present per person from this tree.
+  components:
+  - type: Sprite
+    layers:
+    - state: large-snow
+    - state: large-gifts
+    - sprite: _SCM/NewYear/tree_lights.rsi
+      state: large
+      shader: unshaded
+
+# SCM-end
+
+# SCM-start
+- type: entity
+  abstract: true
+  id: SCMNewYearStrandBase
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    drawdepth: Overdoors
+
+- type: entity
+  id: SCMNewYearGarlandRed
+  parent: SCMNewYearStrandBase
+  name: red festive lights
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearGarland
+    node: red
+  - type: Sprite
+    sprite: _SCM/NewYear/lights.rsi
+    layers:
+    - state: red0
+      shader: unshaded
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearGarland
+    base: red
+  - type: PointLight
+    color: "#ff374c"
+    radius: 1.6
+    energy: 0.75
+
+- type: entity
+  id: SCMNewYearGarlandOrange
+  parent: SCMNewYearStrandBase
+  name: orange festive lights
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearGarland
+    node: orange
+  - type: Sprite
+    sprite: _SCM/NewYear/lights.rsi
+    layers:
+    - state: orange0
+      shader: unshaded
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearGarland
+    base: orange
+  - type: PointLight
+    color: "#ff9031"
+    radius: 1.6
+    energy: 0.75
+
+- type: entity
+  id: SCMNewYearGarlandYellow
+  parent: SCMNewYearStrandBase
+  name: yellow festive lights
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearGarland
+    node: yellow
+  - type: Sprite
+    sprite: _SCM/NewYear/lights.rsi
+    layers:
+    - state: yellow0
+      shader: unshaded
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearGarland
+    base: yellow
+  - type: PointLight
+    color: "#ffe239"
+    radius: 1.6
+    energy: 0.75
+
+- type: entity
+  id: SCMNewYearGarlandGreen
+  parent: SCMNewYearStrandBase
+  name: green festive lights
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearGarland
+    node: green
+  - type: Sprite
+    sprite: _SCM/NewYear/lights.rsi
+    layers:
+    - state: green0
+      shader: unshaded
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearGarland
+    base: green
+  - type: PointLight
+    color: "#41ef7a"
+    radius: 1.6
+    energy: 0.75
+
+- type: entity
+  id: SCMNewYearGarlandCyan
+  parent: SCMNewYearStrandBase
+  name: cyan festive lights
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearGarland
+    node: cyan
+  - type: Sprite
+    sprite: _SCM/NewYear/lights.rsi
+    layers:
+    - state: cyan0
+      shader: unshaded
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearGarland
+    base: cyan
+  - type: PointLight
+    color: "#36edff"
+    radius: 1.6
+    energy: 0.75
+
+- type: entity
+  id: SCMNewYearGarlandBlue
+  parent: SCMNewYearStrandBase
+  name: blue festive lights
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearGarland
+    node: blue
+  - type: Sprite
+    sprite: _SCM/NewYear/lights.rsi
+    layers:
+    - state: blue0
+      shader: unshaded
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearGarland
+    base: blue
+  - type: PointLight
+    color: "#5183ff"
+    radius: 1.6
+    energy: 0.75
+
+- type: entity
+  id: SCMNewYearGarlandPurple
+  parent: SCMNewYearStrandBase
+  name: purple festive lights
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearGarland
+    node: purple
+  - type: Sprite
+    sprite: _SCM/NewYear/lights.rsi
+    layers:
+    - state: purple0
+      shader: unshaded
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearGarland
+    base: purple
+  - type: PointLight
+    color: "#b86aff"
+    radius: 1.6
+    energy: 0.75
+
+- type: entity
+  id: SCMNewYearGarlandPink
+  parent: SCMNewYearStrandBase
+  name: pink festive lights
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearGarland
+    node: pink
+  - type: Sprite
+    sprite: _SCM/NewYear/lights.rsi
+    layers:
+    - state: pink0
+      shader: unshaded
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearGarland
+    base: pink
+  - type: PointLight
+    color: "#ff7ccc"
+    radius: 1.6
+    energy: 0.75
+
+- type: entity
+  id: SCMNewYearGarlandRainbow
+  parent: SCMNewYearStrandBase
+  name: rainbow festive lights
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearGarland
+    node: rainbow
+  - type: Sprite
+    sprite: _SCM/NewYear/lights.rsi
+    layers:
+    - state: rainbow0
+      shader: unshaded
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearGarland
+    base: rainbow
+  - type: PointLight
+    color: "#ffe1cc"
+    radius: 1.6
+    energy: 0.75
+
+- type: entity
+  id: SCMNewYearTinselRed
+  parent: SCMNewYearStrandBase
+  name: red festive tinsel
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearTinsel
+    node: red
+  - type: Sprite
+    sprite: _SCM/NewYear/tinsel.rsi
+    layers:
+    - state: strand0
+      color: "#ff374c"
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearTinsel
+    base: strand
+
+- type: entity
+  id: SCMNewYearTinselOrange
+  parent: SCMNewYearStrandBase
+  name: orange festive tinsel
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearTinsel
+    node: orange
+  - type: Sprite
+    sprite: _SCM/NewYear/tinsel.rsi
+    layers:
+    - state: strand0
+      color: "#ff9031"
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearTinsel
+    base: strand
+
+- type: entity
+  id: SCMNewYearTinselYellow
+  parent: SCMNewYearStrandBase
+  name: yellow festive tinsel
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearTinsel
+    node: yellow
+  - type: Sprite
+    sprite: _SCM/NewYear/tinsel.rsi
+    layers:
+    - state: strand0
+      color: "#ffe239"
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearTinsel
+    base: strand
+
+- type: entity
+  id: SCMNewYearTinselGreen
+  parent: SCMNewYearStrandBase
+  name: green festive tinsel
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearTinsel
+    node: green
+  - type: Sprite
+    sprite: _SCM/NewYear/tinsel.rsi
+    layers:
+    - state: strand0
+      color: "#41ef7a"
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearTinsel
+    base: strand
+
+- type: entity
+  id: SCMNewYearTinselCyan
+  parent: SCMNewYearStrandBase
+  name: cyan festive tinsel
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearTinsel
+    node: cyan
+  - type: Sprite
+    sprite: _SCM/NewYear/tinsel.rsi
+    layers:
+    - state: strand0
+      color: "#36edff"
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearTinsel
+    base: strand
+
+- type: entity
+  id: SCMNewYearTinselBlue
+  parent: SCMNewYearStrandBase
+  name: blue festive tinsel
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearTinsel
+    node: blue
+  - type: Sprite
+    sprite: _SCM/NewYear/tinsel.rsi
+    layers:
+    - state: strand0
+      color: "#5183ff"
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearTinsel
+    base: strand
+
+- type: entity
+  id: SCMNewYearTinselPurple
+  parent: SCMNewYearStrandBase
+  name: purple festive tinsel
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearTinsel
+    node: purple
+  - type: Sprite
+    sprite: _SCM/NewYear/tinsel.rsi
+    layers:
+    - state: strand0
+      color: "#b86aff"
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearTinsel
+    base: strand
+
+- type: entity
+  id: SCMNewYearTinselPink
+  parent: SCMNewYearStrandBase
+  name: pink festive tinsel
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearTinsel
+    node: pink
+  - type: Sprite
+    sprite: _SCM/NewYear/tinsel.rsi
+    layers:
+    - state: strand0
+      color: "#ff7ccc"
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearTinsel
+    base: strand
+
+- type: entity
+  id: SCMNewYearTinselRainbow
+  parent: SCMNewYearStrandBase
+  name: rainbow festive tinsel
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearTinsel
+    node: rainbow
+  - type: Sprite
+    sprite: _SCM/NewYear/tinsel.rsi
+    layers:
+    - state: rainbow0
+      color: "#ffffff"
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearTinsel
+    base: rainbow
+
+- type: entity
+  id: SCMNewYearTinselGold
+  parent: SCMNewYearStrandBase
+  name: gold festive tinsel
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearTinsel
+    node: gold
+  - type: Sprite
+    sprite: _SCM/NewYear/tinsel.rsi
+    layers:
+    - state: strand0
+      color: "#ffcc52"
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearTinsel
+    base: strand
+
+- type: entity
+  id: SCMNewYearTinselSilver
+  parent: SCMNewYearStrandBase
+  name: silver festive tinsel
+  description: Build on adjacent tiles to connect sections. Dismantle with a wrench to recover the material.
+  components:
+  - type: Construction
+    graph: SCMNewYearTinsel
+    node: silver
+  - type: Sprite
+    sprite: _SCM/NewYear/tinsel.rsi
+    layers:
+    - state: strand0
+      color: "#deeeff"
+  - type: IconSmooth
+    mode: CardinalFlags
+    key: SCMNewYearTinsel
+    base: strand
+
+# SCM-end
+
+- type: entity
+  id: SCMNewYearCookieTree
+  parent: FoodBakedBase
+  name: iced fir cookie
+  description: A festive biscuit decorated with icing.
+  components:
+  - type: Tag # SCM
+    tags: [SCMNewYearCookieTree] # SCM
+  - type: Sprite
+    sprite: _SCM/NewYear/holiday.rsi
+    state: cookie-tree
+  - type: FlavorProfile
+    flavors: [bread, honey]
+
+- type: entity
+  id: SCMNewYearCookieMan
+  parent: FoodBakedBase
+  name: gingerbread man
+  description: A festive biscuit decorated with icing.
+  components:
+  - type: Tag # SCM
+    tags: [SCMNewYearCookieMan] # SCM
+  - type: Sprite
+    sprite: _SCM/NewYear/holiday.rsi
+    state: cookie-man
+  - type: FlavorProfile
+    flavors: [bread, spicy]
+
+- type: entity
+  id: SCMNewYearCookieStar
+  parent: FoodBakedBase
+  name: orange star cookie
+  description: A festive biscuit decorated with icing.
+  components:
+  - type: Tag # SCM
+    tags: [SCMNewYearCookieStar] # SCM
+  - type: Sprite
+    sprite: _SCM/NewYear/holiday.rsi
+    state: cookie-star
+  - type: FlavorProfile
+    flavors: [bread, orange]
+
+- type: entity
+  id: SCMNewYearCookieSnow
+  parent: FoodBakedBase
+  name: snowflake cookie
+  description: A festive biscuit decorated with icing.
+  components:
+  - type: Tag # SCM
+    tags: [SCMNewYearCookieSnow] # SCM
+  - type: Sprite
+    sprite: _SCM/NewYear/holiday.rsi
+    state: cookie-snow
+  - type: FlavorProfile
+    flavors: [bread, sweet]
+
+- type: entity
+  id: SCMNewYearCookieHeart
+  parent: FoodBakedBase
+  name: honey gingerbread heart
+  description: A festive biscuit decorated with icing.
+  components:
+  - type: Tag # SCM
+    tags: [SCMNewYearCookieHeart] # SCM
+  - type: Sprite
+    sprite: _SCM/NewYear/holiday.rsi
+    state: cookie-heart
+  - type: FlavorProfile
+    flavors: [bread, honey]
+
+- type: entity
+  id: SCMNewYearOlivier
+  parent: FoodBowlBase
+  name: Olivier salad
+  description: Diced potatoes, carrots, sausage, egg and peas dressed with mayonnaise.
+  components:
+  - type: Sprite
+    layers:
+    - state: bowl
+    - sprite: _SCM/NewYear/holiday.rsi
+      state: olivier
+  - type: FlavorProfile
+    flavors: [egg, carrot, salty]
+
+- type: entity
+  id: SCMNewYearHatFrost
+  parent: ClothingHeadBase
+  name: Frost pompom hat
+  description: Part of the Frost winter set.
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/frost-hat.rsi
+  - type: Clothing
+    sprite: _SCM/NewYear/frost-hat.rsi
+
+- type: entity
+  id: SCMNewYearSocksFrost
+  parent: ClothingUnderwearSocksBase
+  name: Frost striped socks
+  description: Part of the Frost winter set.
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/frost-socks.rsi
+  - type: Clothing
+    sprite: _SCM/NewYear/frost-socks.rsi
+
+- type: entity
+  id: SCMNewYearDressFrost
+  parent: ClothingUniformSkirtBase
+  name: Frost holiday dress
+  description: A warm turtleneck dress with festive trim.
+  components:
+  - type: Sprite
+    sprite: Clothing/Uniforms/Jumpskirt/turtledress.rsi
+    layers:
+    - state: icon
+    - state: icon-color
+      color: "#47baff"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#47baff"
+      right:
+      - state: inhand-right
+        color: "#47baff"
+  - type: Clothing
+    sprite: Clothing/Uniforms/Jumpskirt/turtledress.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: color-equipped-INNERCLOTHING
+        color: "#47baff"
+      - state: equipped-INNERCLOTHING
+
+- type: entity
+  id: SCMNewYearHatHolly
+  parent: ClothingHeadBase
+  name: Holly pompom hat
+  description: Part of the Holly winter set.
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/holly-hat.rsi
+  - type: Clothing
+    sprite: _SCM/NewYear/holly-hat.rsi
+
+- type: entity
+  id: SCMNewYearSocksHolly
+  parent: ClothingUnderwearSocksBase
+  name: Holly striped socks
+  description: Part of the Holly winter set.
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/holly-socks.rsi
+  - type: Clothing
+    sprite: _SCM/NewYear/holly-socks.rsi
+
+- type: entity
+  id: SCMNewYearDressHolly
+  parent: ClothingUniformSkirtBase
+  name: Holly holiday dress
+  description: A warm turtleneck dress with festive trim.
+  components:
+  - type: Sprite
+    sprite: Clothing/Uniforms/Jumpskirt/turtledress.rsi
+    layers:
+    - state: icon
+    - state: icon-color
+      color: "#21ba79"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#21ba79"
+      right:
+      - state: inhand-right
+        color: "#21ba79"
+  - type: Clothing
+    sprite: Clothing/Uniforms/Jumpskirt/turtledress.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: color-equipped-INNERCLOTHING
+        color: "#21ba79"
+      - state: equipped-INNERCLOTHING
+
+- type: entity
+  id: SCMNewYearGiftSweets
+  parent: [PresentBase, BaseItem]
+  name: sweets holiday gift
+  description: Unwrap in hand to discover the contents.
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/boxes.rsi
+    layers:
+    - state: sweets
+  - type: SpawnItemsOnUse
+    sound:
+      path: /Audio/Effects/pop.ogg
+    items:
+    - id: PresentTrash
+    - id: SCMNewYearCookieTree
+    - id: SCMNewYearCookieMan
+    - id: SCMNewYearCookieStar
+    - id: SCMNewYearCookieHeart
+    - id: SCMNewYearCookieSnow
+
+- type: entity
+  id: SCMNewYearGiftFrost
+  parent: [PresentBase, BaseItem]
+  name: frost holiday gift
+  description: Unwrap in hand to discover the contents.
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/boxes.rsi
+    layers:
+    - state: frost
+  - type: SpawnItemsOnUse
+    sound:
+      path: /Audio/Effects/pop.ogg
+    items:
+    - id: PresentTrash
+    - id: SCMNewYearDressFrost
+    - id: SCMNewYearHatFrost
+    - id: SCMNewYearSocksFrost
+
+- type: entity
+  id: SCMNewYearGiftHolly
+  parent: [PresentBase, BaseItem]
+  name: holly holiday gift
+  description: Unwrap in hand to discover the contents.
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/boxes.rsi
+    layers:
+    - state: holly
+  - type: SpawnItemsOnUse
+    sound:
+      path: /Audio/Effects/pop.ogg
+    items:
+    - id: PresentTrash
+    - id: SCMNewYearDressHolly
+    - id: SCMNewYearHatHolly
+    - id: SCMNewYearSocksHolly
+
+- type: entity
+  id: SCMNewYearGiftToys
+  parent: [PresentBase, BaseItem]
+  name: toys holiday gift
+  description: Unwrap in hand to discover the contents.
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/boxes.rsi
+    layers:
+    - state: toys
+  - type: SpawnItemsOnUse
+    sound:
+      path: /Audio/Effects/pop.ogg
+    items:
+    - id: PresentTrash
+    - id: PlushieBee
+      orGroup: Plush
+    - id: PlushieLizard
+      orGroup: Plush
+    - id: PlushiePenguin
+      orGroup: Plush
+
+- type: entity
+  id: SCMNewYearFireworks
+  parent: BaseItem
+  name: midnight fireworks box
+  description: Use in hand to launch a single fireworks display.
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/boxes.rsi
+    state: fireworks
+  - type: Item
+    size: Normal
+  - type: SpawnItemsOnUse
+    items:
+    - id: SCMNewYearSalvo
+    sound:
+      path: /Audio/Effects/balloon-pop.ogg
+
+- type: entity
+  id: SCMNewYearSalvo
+  name: midnight fireworks
+  description: A cascade of colorful sparks.
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/salvo.rsi
+    drawdepth: Effects
+    noRot: true
+    offset: 0,1.5
+    layers:
+    - state: launch
+      shader: unshaded
+  - type: TimedDespawn
+    lifetime: 4.8
+
+# SCM-start
+- type: Tag
+  id: SCMNewYearCookieTree
+
+- type: Tag
+  id: SCMNewYearCookieMan
+
+- type: Tag
+  id: SCMNewYearCookieStar
+
+- type: Tag
+  id: SCMNewYearCookieSnow
+
+- type: Tag
+  id: SCMNewYearCookieHeart
+
+# SCM-end
+
+# SCM-start
+- type: stack
+  id: SCMNewYearGarland
+  name: stack-scm-garland
+  icon: { sprite: /Textures/_SCM/NewYear/rolls.rsi, state: garland }
+  spawn: SCMNewYearGarlandRoll
+  maxCount: 100
+
+- type: entity
+  id: SCMNewYearGarlandRoll
+  parent: BaseItem
+  name: garland spool
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/rolls.rsi
+    state: garland
+  - type: Item
+    sprite: _SCM/NewYear/rolls.rsi
+    heldPrefix: garland
+  - type: Stack
+    stackType: SCMNewYearGarland
+    count: 1
+
+- type: entity
+  id: SCMNewYearGarlandRoll20
+  parent: SCMNewYearGarlandRoll
+  suffix: 20
+  components:
+  - type: Stack
+    count: 20
+
+- type: stack
+  id: SCMNewYearTinsel
+  name: stack-scm-tinsel
+  icon: { sprite: /Textures/_SCM/NewYear/rolls.rsi, state: tinsel }
+  spawn: SCMNewYearTinselRoll
+  maxCount: 100
+
+- type: entity
+  id: SCMNewYearTinselRoll
+  parent: BaseItem
+  name: tinsel spool
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/rolls.rsi
+    state: tinsel
+  - type: Item
+    sprite: _SCM/NewYear/rolls.rsi
+    heldPrefix: tinsel
+  - type: Stack
+    stackType: SCMNewYearTinsel
+    count: 1
+
+- type: entity
+  id: SCMNewYearTinselRoll20
+  parent: SCMNewYearTinselRoll
+  suffix: 20
+  components:
+  - type: Stack
+    count: 20
+# SCM-end

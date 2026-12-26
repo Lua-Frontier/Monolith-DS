@@ -98924,7 +98924,7 @@ entities:
       rot: 3.141592653589793 rad
       pos: -39.30851,87.37485
       parent: 2
-- proto: FloraTreeChristmas02
+- proto: SCMNewYearTreeLargeSnowGifts # SCM
   entities:
   - uid: 34814
     components:

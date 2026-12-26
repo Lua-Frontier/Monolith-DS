@@ -1,0 +1,142 @@
+- type: job
+  id: SCMMarshal
+  name: job-name-scm-marshal
+  description: job-description-scm-marshal
+  playTimeTracker: JobSCMMarshal
+  requirements:
+    - !type:RoleTimeRequirement
+      role: JobSecurityGuard
+      time: 180000 # 50 hours
+    - !type:TraitsRequirement
+      inverted: true
+      traits:
+      - Heretic
+      - FederationWanted
+  startingGear: SecurityGuardGear
+  alwaysUseSpawner: true
+  icon: JobIconSCMMarshal
+  supervisors: job-supervisors-sr
+  assignedCompany: Colonial
+  weight: 170
+  displayWeight: 58
+  canBeAntag: false
+  accessGroups:
+  - ColossusCommandAccess
+  guides:
+  - Caelestinus
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: ChatRank
+      rank: scm-marshal
+  - !type:GiveItemOnHolidaySpecial
+    holiday: FrontierBirthday
+    prototype: FrontierBirthdayGift
+
+- type: playTimeTracker
+  id: JobSCMMarshal
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconSCMMarshal
+  icon:
+    sprite: /Textures/_SCM/Interface/Misc/job_icons.rsi
+    state: marshal
+  jobName: job-name-scm-marshal
+
+- type: entity
+  parent: SpawnPointSecurityGuard
+  id: SCMSpawnPointMarshal
+  components:
+  - type: SpawnPoint
+    job_id: SCMMarshal
+
+- type: entity
+  parent: IDCardStandard
+  id: SCMMarshalIDCard
+  name: marshal ID card
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _SCM/Objects/Misc/deputy_cards.rsi
+      state: marshal
+  - type: PresetIdCard
+    job: SCMMarshal
+
+- type: roleLoadout
+  id: JobSCMMarshal
+  groups:
+  - MonoSecurityGuardOuterClothing
+  - MonoSecurityGuardBelt
+  - MonoSecurityGuardGaiter
+  - MonoSecurityGuardHud
+  - MonoSecurityGuardShoes
+  - MonoSecurityGuardJumpsuit
+  - MonoSecurityGuardBack
+  - SecurityGuardFirearm
+  - SecurityGuardPistol
+  - SecurityGuardAmmo
+  - SecurityGuardGloves
+  - SecurityGuardHead
+  - SecurityGuardEars
+  - NfsdBoxSurvival
+  - SCMMarshalPDA
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorEncryptionKey
+  - ContractorFun
+  - ContractorTrinkets
+  - ContractorBureaucracy
+  - NFSpeciesSpecific
+  - FactionArmorPlates
+  - TopUnderwear
+  - PantsUnderwear
+  - SocksUnderwear
+
+- type: loadoutGroup
+  id: SCMMarshalPDA
+  name: loadout-group-contractor-id
+  hidden: true
+  loadouts:
+  - SCMMarshalPDA
+  fallbacks:
+  - SCMMarshalPDA
+
+- type: entity
+  parent: SecurityGuardPDA
+  id: SCMMarshalPDA
+  components:
+  - type: Pda
+    id: SCMMarshalIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-marshal
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-marshal
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-marshal
+  - type: PdaBorderColor
+    borderColor: "#39404A"
+    accentHColor: "#697E55"
+    accentVColor: "#EBF3FA"
+
+- type: loadout
+  id: SCMMarshalPDA
+  equipment:
+    id: SCMMarshalPDA

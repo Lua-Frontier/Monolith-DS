@@ -1,4 +1,6 @@
 // SCM: surgery window rework - doll part picker + operation list with required tools, in the look of the shuttle console
+using Content.Shared._SCM.Surgery; // SCM
+using Content.Shared.Corvax.TTS; // SCM
 using System.Linq;
 using System.Numerics;
 using Content.Client._SCM.Surgery;
@@ -430,6 +432,31 @@ public sealed partial class SurgeryBui : BoundUserInterface
             else if (i < next.Value.Step)
                 status = StepStatus.Complete;
 
+            // SCM-start
+            if (status == StepStatus.Next && _entities.TryGetComponent<SCMVocalCordsComponent>(part, out var cords)
+                && cords.Operation == SCMVocalOperation.TuneCords && cords.Step == 2
+                && _entities.TryGetComponent<SCMVocalSurgeryComponent>(surgery.Owner, out var operation)
+                && operation.Operation == SCMVocalOperation.TuneCords)
+            {
+                var selector = new OptionButton { HorizontalExpand = true };
+                selector.AddItem(Loc.GetString("scm-surgery-select-voice"));
+                var voices = _prototypes.EnumeratePrototypes<TTSVoicePrototype>()
+                    .Where(v => v.RoundStart).OrderBy(v => Loc.GetString(v.Name)).ToList();
+                for (var j = 0; j < voices.Count; j++)
+                {
+                    selector.AddItem(Loc.GetString(voices[j].Name));
+                    if (voices[j].ID == cords.Voice)
+                        selector.SelectId(j + 1);
+                }
+
+                selector.OnItemSelected += item =>
+                {
+                    if (item.Id > 0)
+                        SendMessage(new SCMChooseVoiceMessage(netPart, voices[item.Id - 1].ID));
+                };
+                container.AddChild(selector);
+            }
+            // SCM-end
             container.AddChild(StepRow(step, stepId, i + 1, total, status, part, netPart, surgeryId));
         }
     }
@@ -515,6 +542,11 @@ public sealed partial class SurgeryBui : BoundUserInterface
                 && !_system.CanPerformStep(player, Owner, part, step, false, out var popup, out _, out _))
                 perform.ToolTip = popup;
 
+            // SCM-start
+            if (stepId.Id == "SCMFixCords" &&
+                (!_entities.TryGetComponent<SCMVocalCordsComponent>(part, out var cords) || cords.Voice == null))
+                perform.Disabled = true;
+            // SCM-end
             perform.OnPressed += _ =>
             {
                 perform.Pressed = true;

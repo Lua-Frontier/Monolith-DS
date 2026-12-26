@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "SCM commandant, medical director and deputy PDA designs based on the aPDA layout by ZweiHawke @ zweihawke.net.",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "pda-medical-director"
+    },
+    {
+      "name": "pda-commandant"
+    },
+    {
+      "name": "pda-marshal"
+    },
+    {
+      "name": "pda-lead-paramedic"
+    },
+    {
+      "name": "pda-lead-paramedic-senior"
+    }
+  ]
+}

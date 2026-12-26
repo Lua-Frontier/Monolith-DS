@@ -103,6 +103,7 @@
   weight: 0
   roles: # Mono
   - DirectorOfCare # Mono
+  - SCMLeadParamedic # SCM
   - MdMedic # Mono
 
 - type: department

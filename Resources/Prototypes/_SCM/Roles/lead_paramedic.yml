@@ -1,0 +1,191 @@
+- type: job
+  id: SCMLeadParamedic
+  name: job-name-scm-lead-paramedic
+  description: job-description-scm-lead-paramedic
+  playTimeTracker: JobSCMLeadParamedic
+  requirements:
+    - !type:RoleTimeRequirement
+      role: MdMedic
+      time: 180000 # 50 hours
+    - !type:TraitsRequirement
+      inverted: true
+      traits:
+      - Heretic
+      - FederationWanted
+  startingGear: MdMedicGear
+  alwaysUseSpawner: true
+  icon: JobIconSCMLeadParamedic
+  supervisors: job-supervisors-doc
+  assignedCompany: MD
+  weight: 170
+  displayWeight: 58
+  canBeAntag: false
+  accessGroups:
+  - Medical
+  guides:
+  - ColossusMedicalFaction
+  special:
+  - !type:AddComponentSpecial
+    components:
+      - type: NpcFactionMember
+        factions:
+        - MD
+      - type: SurgerySpeedModifier
+        SpeedModifier: 1.75
+      - type: ChatRank
+        rank: scm-lead-paramedic
+  - !type:GiveItemOnHolidaySpecial
+    holiday: FrontierBirthday
+    prototype: FrontierBirthdayGift
+
+- type: playTimeTracker
+  id: JobSCMLeadParamedic
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconSCMLeadParamedic
+  icon:
+    sprite: /Textures/_SCM/Interface/Misc/job_icons.rsi
+    state: lead_paramedic
+  jobName: job-name-scm-lead-paramedic
+
+- type: entity
+  parent: SpawnPointMdMedic
+  id: SCMSpawnPointLeadParamedic
+  components:
+  - type: SpawnPoint
+    job_id: SCMLeadParamedic
+
+- type: entity
+  parent: IDCardStandard
+  id: SCMLeadParamedicIDCard
+  name: lead paramedic ID card
+  components:
+  - type: Sprite
+    layers:
+    - sprite: _SCM/Objects/Misc/deputy_cards.rsi
+      state: lead_paramedic
+  - type: PresetIdCard
+    job: SCMLeadParamedic
+
+- type: roleLoadout
+  id: JobSCMLeadParamedic
+  groups:
+  - MercenaryHead
+  - MercenaryNeck
+  - SCMMdMedicJumpsuit
+  - SCMMdMedicGloves
+  - SCMMdMedicBackpack
+  - MercenaryOuterClothing
+  - MercenaryShoes
+  - MercenaryFace
+  - MercenaryGlasses
+  - MercenaryBelt
+  - MdMedicEars
+  - ContractorBoxSurvival
+  - SCMLeadParamedicPDA
+  - ContractorFullFirearm
+  - ContractorFullPistol
+  - ContractorFullMag
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorEncryptionKey
+  - ContractorFun
+  - ContractorTrinkets
+  - ContractorBureaucracy
+  - NFSpeciesSpecific
+  - ContractorArmorPlates
+  - MercenaryBalaclava
+  - CivGunCaseSpecial
+  - TopUnderwear
+  - PantsUnderwear
+  - SocksUnderwear
+
+- type: loadoutGroup
+  id: SCMLeadParamedicPDA
+  name: loadout-group-contractor-id
+  loadouts:
+  - SCMLeadParamedicPDA
+  - SCMLeadParamedicSeniorPDA
+  fallbacks:
+  - SCMLeadParamedicPDA
+
+- type: entity
+  parent: MedicalPDA
+  id: SCMLeadParamedicPDA
+  components:
+  - type: Pda
+    id: SCMLeadParamedicIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-lead-paramedic
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-lead-paramedic
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-lead-paramedic
+  - type: PdaBorderColor
+    borderColor: "#DBF0EE"
+    accentHColor: "#009CA6"
+    accentVColor: "#EFAE32"
+
+- type: loadout
+  id: SCMLeadParamedicPDA
+  equipment:
+    id: SCMLeadParamedicPDA
+
+- type: entity
+  parent: SeniorPhysicianPDA
+  id: SCMLeadParamedicSeniorPDA
+  components:
+  - type: Pda
+    id: SCMLeadParamedicIDCard
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-lead-paramedic-senior
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-lead-paramedic-senior
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-lead-paramedic-senior
+  - type: PdaBorderColor
+    borderColor: "#03999E"
+    accentHColor: "#FFD267"
+    accentVColor: "#F5FBFB"
+
+- type: loadout
+  id: SCMLeadParamedicSeniorPDA
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 500
+  equipment:
+    id: SCMLeadParamedicSeniorPDA

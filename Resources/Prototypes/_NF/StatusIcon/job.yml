@@ -84,7 +84,12 @@
 - type: jobIcon
   parent: JobIconHeadOfPersonnel
   id: JobIconStationRepresentative
-  jobName: job-name-station-representative
+  # SCM-start
+  icon:
+    sprite: /Textures/_SCM/Interface/Misc/job_icons.rsi
+    state: commandant
+  jobName: job-name-sr
+  # SCM-end
 #  allowSelection: false # Frontier: no impersonating command staff, literally 1984 - Mono Revert
 
 - type: jobIcon
@@ -177,7 +182,7 @@
   parent: JobIcon
   id: JobIconDoc
   icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
-    state: nfmsdoc
+    sprite: /Textures/_SCM/Interface/Misc/job_icons.rsi # SCM
+    state: medical_director # SCM
   jobName: job-name-doc
 #  allowSelection: false # Frontier: no impersonating command staff, literally 1984 - Mono Revert
