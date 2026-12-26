@@ -582,7 +582,7 @@ public sealed partial class FireControlSystem : EntitySystem
     /// <param name="mapId">The map ID</param>
     /// <param name="maxDistance">Maximum raycast distance in meters</param>
     /// <returns>True if the weapon has line of sight to the target</returns>
-    private bool HasLineOfSight(EntityUid weapon, Vector2 weaponPos, Vector2 targetPos, MapId mapId, float maxDistance = 500f)
+    public bool HasLineOfSight(EntityUid weapon, Vector2 weaponPos, Vector2 targetPos, MapId mapId, float maxDistance = 500f) // SCM: public for tests
     {
         // Calculate direction to target
         var direction = (targetPos - weaponPos);
@@ -611,6 +611,11 @@ public sealed partial class FireControlSystem : EntitySystem
 
         // Initialize ray collision
         var ray = new CollisionRay(weaponPos, direction, collisionMask: (int)(CollisionGroup.Opaque | CollisionGroup.Impassable));
+
+        // SCM-start: search only our own grid
+        if (weaponGridUid is { } ownGrid && _broadphaseQuery.TryComp(ownGrid, out var broadphase))
+            return !OwnGridBlocks(weapon, ownGrid, broadphase, ray, rayDistance);
+        // SCM-end
 
         // Create a predicate that ignores entities not on the same grid
         bool IgnoreEntityNotOnSameGrid(EntityUid entity, EntityUid sourceWeapon)
