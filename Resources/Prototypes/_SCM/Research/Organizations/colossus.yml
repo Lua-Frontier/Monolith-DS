@@ -171,3 +171,24 @@
   technologyPrerequisites:
   - ColossusDefensiveSystems
   position: 7, 8
+
+# SCM-start
+- type: technology
+  id: ColossusCombatImplants
+  name: research-technology-colossus-combat-implants
+  entityIcon: AutosurgeonCombatMedipenFlatpack
+  discipline: Colossus
+  tier: 2
+  cost: 50000
+  recipeUnlocks:
+  - AutosurgeonCombatMedipenRecipe
+  - AutosurgeonStimulantRecipe
+  - AutosurgeonDermalArmorRecipe
+  - AutosurgeonDermalArmorReflectiveRecipe
+  - AutosurgeonPlateletFactoriesRecipe
+  - AutosurgeonPlateletFactoriesMk2Recipe
+  - AutosurgeonPlateletFactoriesMk3Recipe
+  technologyPrerequisites:
+  - ColossusBasicArmor
+  position: 8, 7
+# SCM-end

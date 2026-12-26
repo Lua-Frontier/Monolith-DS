@@ -72,6 +72,14 @@ public sealed partial class VehicleSeatsComponent : Component
     [DataField, AutoNetworkedField]
     public bool CursorSteering;
 
+    [DataField] public bool FlightControls; // SCM
+    // SCM-start
+    [DataField] public EntProtoId? Torpedo;
+    [DataField] public int SalvoSize = 1;
+    [DataField] public float LaunchSpeed = 50f;
+    public TimeSpan NextTorpedo;
+    // SCM-end
+
     [DataField]
     public SoundSpecifier? LockSound = new SoundPathSpecifier("/Audio/Machines/door_lock_on.ogg");
 

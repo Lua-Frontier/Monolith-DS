@@ -51,6 +51,7 @@
     - UplinkColossusWeapons
     - UplinkColossusAmmo
     - UplinkColossusEquipment
+    - UplinkColossusImplants # SCM
     - UplinkColossusVouchers
     balance:
       MonolithicCrystal: 0
@@ -71,6 +72,7 @@
     - UplinkColossusWeapons
     - UplinkColossusAmmo
     - UplinkColossusEquipment
+    - UplinkColossusImplants # SCM
     - UplinkColossusVouchers
     currencyWhitelist:
     - MonolithicCrystal

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "license": "CC-BY-NC-SA-3.0",
+  "copyright": "Goonstation, via Paradise SS13 (icons/goonstation/48x48/pods.dmi, pod_dece), converted to RSI for Monolith-DS. Condor sprite supplied by the user as pod_dece.png",
+  "size": {
+    "x": 64,
+    "y": 64
+  },
+  "states": [
+    {
+      "name": "pod_dece",
+      "directions": 4
+    },
+    {
+      "name": "condor",
+      "directions": 4
+    }
+  ]
+}

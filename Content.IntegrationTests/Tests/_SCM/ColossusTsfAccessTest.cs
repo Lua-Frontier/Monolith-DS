@@ -23,6 +23,7 @@ public sealed class ColossusTsfAccessTest
     private static readonly string[] ColossusDoors =
     {
         "AirlockColossusSecurityLocked",
+        "LockableButtonSecurity", // SCM
         "AirlockColossusCommandLocked",
         "AirlockColossusFrontierCommandLocked",
         "AirlockFrontierLocked",
@@ -144,6 +145,7 @@ public sealed class ColossusTsfAccessTest
             {
                 var guard = User("SecurityGuard");
                 Assert.That(reader.IsAllowed(guard, doors["AirlockColossusSecurityLocked"]), "the guard can't open the station security door");
+                Assert.That(reader.IsAllowed(guard, doors["LockableButtonSecurity"]), "the guard cannot use the security button"); // SCM
                 foreach (var id in TsfDoors)
                     Assert.That(reader.IsAllowed(guard, doors[id]), Is.False, $"the guard opens the TSF door {id}");
 

@@ -2,6 +2,7 @@
 using Content.Shared._SCM.Vehicles;
 using Content.Shared._SCM.Vehicles.Components;
 using Content.Shared.Actions;
+using Content.Shared.PowerCell;
 // SCM-end
 using Content.Shared.Damage;
 using Content.Shared.Examine;
@@ -24,6 +25,7 @@ namespace Content.Shared._Mono.PersonalShield;
 
 public sealed partial class SharedPersonalShieldSystem : EntitySystem
 {
+    [Dependency] private SharedPowerCellSystem _cells = default!; // SCM
     [Dependency] private SharedActionsSystem _actions = default!; // SCM
     [Dependency] private SharedBatterySystem _battery = default!;
     [Dependency] private INetManager _net = default!;
@@ -49,7 +51,7 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
         SubscribeLocalEvent<PersonalShieldComponent, ItemToggleActivateAttemptEvent>(OnActivateAttempt);
         SubscribeLocalEvent<PersonalShieldComponent, GotUnequippedEvent>(OnUnequipped);
         SubscribeLocalEvent<PersonalShieldComponent, ExaminedEvent>(OnExamined);
-        // LuaM-start
+        // SCM-start
         SubscribeLocalEvent<PersonalShieldComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
         SubscribeLocalEvent<ProjectileComponent, ProjectileHitEvent>(OnProjectileHit);
 
@@ -98,7 +100,7 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
             },
         });
     }
-        // LuaM-end
+        // SCM-end
 
     private void OnAction(Entity<PersonalShieldComponent> ent, ref PersonalShieldActionEvent ev)
     {
@@ -128,7 +130,8 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
 
     private bool HasVehiclePower(EntityUid uid) =>
         TryComp<VehicleSeatsComponent>(uid, out var seats) && seats.Driver != null &&
-        TryComp<VehicleEngineComponent>(uid, out var engine) && engine.EngineOn;
+        TryComp<VehicleEngineComponent>(uid, out var engine) && engine.EngineOn &&
+        (!seats.FlightControls || _cells.HasActivatableCharge(uid));
 
     private void OnSeatChanged(Entity<PersonalShieldComponent> ent, ref VehicleSeatsChangedEvent args)
     {
@@ -268,7 +271,8 @@ public sealed partial class SharedPersonalShieldSystem : EntitySystem
             if (!HasVehiclePower(ent))
             {
                 args.Cancelled = true;
-                args.Popup = Loc.GetString("scm-vehicle-shield-engine-off");
+                args.Popup = Loc.GetString(TryComp<VehicleSeatsComponent>(ent, out var seats) && seats.FlightControls && !_cells.HasActivatableCharge(ent)
+                    ? "scm-mech-shield-no-power" : "scm-vehicle-shield-engine-off");
                 return;
             }
 

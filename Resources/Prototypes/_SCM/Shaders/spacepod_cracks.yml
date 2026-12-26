@@ -1,0 +1,27 @@
+- type: shader
+  id: SCMSpacepodCracksLight
+  kind: source
+  path: "/Textures/_SCM/Shaders/spacepod_cracks.swsl"
+  params:
+    severity: 0.25
+
+- type: shader
+  id: SCMSpacepodCracksMedium
+  kind: source
+  path: "/Textures/_SCM/Shaders/spacepod_cracks.swsl"
+  params:
+    severity: 0.5
+
+- type: shader
+  id: SCMSpacepodCracksHeavy
+  kind: source
+  path: "/Textures/_SCM/Shaders/spacepod_cracks.swsl"
+  params:
+    severity: 0.75
+
+- type: shader
+  id: SCMSpacepodCracks
+  kind: source
+  path: "/Textures/_SCM/Shaders/spacepod_cracks.swsl"
+  params:
+    severity: 1.0

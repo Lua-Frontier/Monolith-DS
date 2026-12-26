@@ -1,0 +1,279 @@
+- type: entity
+  parent: [ SCMFlightVehicleBase, PowerCellSlotHighItem ]
+  id: SecuritySpacepod
+  name: security spacepod
+  description: An armored security spacepod with reinforced plating.
+  components:
+  - type: Sprite
+    drawdepth: OverMobs
+    scale: 1.6, 1.6
+    sprite: _SCM/Objects/Vehicles/security_spacepod.rsi
+    layers:
+    - map: [ base ]
+      state: pod_dece
+    - map: [ "pod_cracks" ]
+      state: pod_dece
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.VehicleVisuals.DamageStage:
+        pod_cracks:
+          "0": { visible: false }
+          "1": { visible: true, shader: SCMSpacepodCracksLight }
+          "2": { visible: true, shader: SCMSpacepodCracksMedium }
+          "3": { visible: true, shader: SCMSpacepodCracksHeavy }
+          "4": { visible: true, shader: SCMSpacepodCracks }
+  - type: Fixtures
+    fixtures:
+      hull:
+        shape: !type:PhysShapeCircle
+          radius: 0.45
+        density: 1000
+        mask: [ LargeMobMask ]
+        layer: [ LargeMobLayer ]
+  - type: Strap
+    whitelist:
+      components: [ HumanoidAppearance, BorgChassis ]
+  - type: StrapSlots
+    offsets: [ "0, 0" ]
+  - type: VehicleSeats
+    blockAllHands: true
+    torpedo: ShipMissileASM220ECM # SCM
+    driverActions:
+    - ActionSCMVehicleSpotlight
+    - ActionSCMVehicleRadar
+    - ActionSCMSpacepodTorpedo # SCM
+    - ActionSCMMechShield
+  - type: VehicleCrewProtection
+    explosionDamageCoefficient: 0.1
+    protectsFromVacuum: true
+  - type: VehicleIntegrity
+    maxIntegrity: 600
+    ejectionDistance: 4
+  - type: GridVehicleMover
+    maxSpeed: 3.5
+    acceleration: 9
+    deceleration: 6
+    maxRotationSpeedDegrees: 540
+    rotationAccelerationDegrees: 1800
+    rotationDecelerationDegrees: 2400
+  - type: HoverVehicle
+    maxSpeed: 90
+    thrust: 30
+    precisionSpeedFactor: 0.57142857
+    coastDeceleration: 6
+    brakeDuration: 1.15
+    rotationSpeedDegrees: 540
+    inertialSteering: true
+  # SCM-start
+  - type: SolutionContainerManager
+    solutions:
+      fuel:
+        maxVol: 500
+        reagents:
+        - ReagentId: WeldingFuel
+          Quantity: 500
+  - type: VehicleFuel
+    consumptionPerMinute: 8
+  # SCM-end
+  - type: VehicleEngine
+    # SCM-start
+    startSound: null
+    stopSound: null
+    idleSound: null
+    slowSound: null
+    mediumSound: null
+    fastSound: null
+    skidStartSound: null
+    skidSound: null
+    # SCM-end
+    startDelay: 0.5
+  - type: PowerCellDraw
+    enabled: false
+    useRate: 1
+  # SCM-start
+  - type: Gun
+    fireRate: 5
+    selectedMode: FullAuto
+    availableModes: [ FullAuto ]
+    minAngle: 0
+    maxAngle: 0
+    projectileSpeed: 180
+    soundGunshot:
+      path: /Audio/Weapons/Guns/Gunshots/laser_cannon2.ogg
+      params:
+        volume: -8
+  - type: BasicEntityAmmoProvider
+    proto: SCMSpacepodPlasma
+    capacity: 20
+    count: 20
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 0.5
+    rechargeSound: null
+  # SCM-end
+  - type: RadarConsole
+    followEntity: true
+    noRotate: true
+  - type: UserInterface
+    interfaces:
+      enum.RadarConsoleUiKey.Key:
+        type: RadarConsoleBoundUserInterface
+  - type: RadarBlip
+    requireNoGrid: true
+    config:
+      fighter: true # SCM
+      color: "#FFFFFF"
+      shape: Triangle
+      bounds: "-4.5,-4.5,4.5,4.5"
+  - type: PersonalShield
+    vehicleMounted: true
+    visuals:
+      fillLevel: 0.2
+      hexDensity: 6
+      pixelGrid: 192
+      color: "#E0FFFF"
+      scale: 4.96
+    shield:
+      maxCharge: 600
+      regenRate: 5
+      spinupTime: 2.5
+      breakCooldown: 20
+      powerDraw: 0
+      blockModifier:
+        coefficients:
+          Piercing: 0.5
+          Heat: 1.5
+          Radiation: 2.5
+          Shock: 2.5
+  - type: ItemToggle
+    onUse: false
+    onAltUse: false
+    onActivate: false
+    soundActivate:
+      path: /Audio/Weapons/ebladeon.ogg
+    soundDeactivate:
+      path: /Audio/Weapons/ebladeoff.ogg
+    soundFailToActivate:
+      path: /Audio/Machines/button.ogg
+  - type: Damageable
+    damageModifierSet: MechArmorHeavy
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 900
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+
+# SCM-start
+- type: entity
+  parent: SecuritySpacepod
+  id: F63Condor
+  name: F-63 Condor
+  description: An armored fighter with a Metronome burst cannon and a Paladin missile launcher.
+  components:
+  - type: VehicleSeats
+    torpedo: ShipMissileASM250HEAT
+    salvoSize: 4
+    launchSpeed: 120
+    driverActions:
+    - ActionSCMVehicleSpotlight
+    - ActionSCMVehicleRadar
+    - ActionSCMCondorPaladin
+    - ActionSCMMechShield
+  - type: Gun
+    projectileSpeed: 200
+    fireRate: 15
+    burstFireRate: 15
+    shotsPerBurst: 3
+    burstCooldown: 0.75
+    selectedMode: Burst
+    availableModes: [ Burst ]
+    minAngle: 1
+    maxAngle: 2
+    angleIncrease: 1
+    angleDecay: 20
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/Gunshots/120mm_mortar.ogg
+      params:
+        volume: -8
+  - type: BasicEntityAmmoProvider
+    proto: SCMCondorShell
+  - type: Sprite
+    layers:
+    - map: [ base ]
+      state: condor
+    - map: [ "pod_cracks" ]
+      state: condor
+      visible: false
+
+- type: entity
+  parent: 120mmBulletHE
+  id: SCMCondorShell
+  name: light Metronome shell
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 120
+        Blunt: 100
+        Structural: 375
+  - type: Explosive
+    explosionType: Default
+    maxIntensity: 30
+    intensitySlope: 20
+    totalIntensity: 30
+    maxTileBreak: 1
+
+- type: entity
+  parent: ActionSCMSpacepodTorpedo
+  id: ActionSCMCondorPaladin
+  name: Launch Paladin salvo
+  description: Launch four homing ASM-250 HEAT missiles. Reloads in 10 seconds.
+  components:
+  - type: InstantAction
+    icon: { sprite: _Mono/Objects/Weapons/Guns/Ammunition/Explosives/generic_cartridges.rsi, state: tovek }
+# SCM-end
+
+- type: entity
+  parent: ActionActivatePersonalShield
+  id: ActionSCMMechShield
+  name: Toggle energy shield
+  description: Toggle the vehicle's energy shield. Requires a charged battery.
+
+# SCM-start
+- type: entity
+  parent: ShipMediumPlasmaProjectile
+  id: SCMSpacepodPlasma
+  name: light plasma bolt
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Radiation: 3
+        Structural: 400
+        Heat: 7
+  - type: Explosive
+    explosionType: Default
+    totalIntensity: 12
+    intensitySlope: 5
+    maxIntensity: 5
+    tileBreakScale: 1
+
+- type: entity
+  id: ActionSCMSpacepodTorpedo
+  name: Launch ASM-220 ECM
+  description: Launch an EMP torpedo straight ahead. Reloads in 10 seconds.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    icon: { sprite: _Mono/Objects/Weapons/Guns/Ammunition/Explosives/asm220.rsi, state: ecm }
+    useDelay: 10
+    event: !type:VehicleTorpedoActionEvent
+# SCM-end

@@ -8,6 +8,7 @@ using Content.Shared._Crescent.ShipShields;
 using Content.Shared._Mono.Company;
 using Content.Shared._Mono.Detection;
 using Content.Shared._Mono.Radar;
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Content.Shared.Shuttles.BUIStates;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Shuttles.Systems;
@@ -839,6 +840,11 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         // Get blips
         var rawBlips = _blips.GetCurrentBlips();
+        // SCM-start
+        EntityUid? ownPod = EntManager.TryGetComponent<VehicleSeatsComponent>(_consoleEntity, out var seats) && seats.FlightControls
+            ? _consoleEntity : null;
+        var ownNet = EntManager.GetNetEntity(ownPod);
+        // SCM-end
 
         // Prepare view bounds for culling
         var monoViewBounds = new Box2(-3f, -3f, PixelSize.X + 3f, PixelSize.Y + 3f);
@@ -846,6 +852,10 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
         // Draw blips using the same grid-relative transformation approach as docks
         foreach (var blip in rawBlips)
         {
+            // SCM-start
+            if (ownNet == blip.NetUid)
+                continue;
+            // SCM-end
 // SCM-start: culled before anything is computed, the map position comes from the blip system
             if (blip.GridUid is { } grid)
             {
@@ -924,6 +934,21 @@ public partial class ShuttleNavControl : BaseShuttleControl // Mono
 
         DrawGunneryLines(handle, worldToView, xform.MapID); // Lua: shuttle console gunnery
 
+        // SCM-start
+        if (ownPod is { } pod)
+        {
+            var (origin, heading) = _transform.GetWorldPositionRotation(pod);
+            var center = Vector2.Transform(origin, worldToView);
+            var forward = (worldRot - heading).RotateVec(Vector2.UnitY) * UIScale;
+            var side = new Vector2(-forward.Y, forward.X);
+            var tip = center + forward * 9f;
+            var tail = center - forward * 6f;
+            handle.DrawLine(tip, tail + side * 6f, Color.White);
+            handle.DrawLine(tip, tail - side * 6f, Color.White);
+            handle.DrawLine(tail + side * 6f, tail - side * 6f, Color.White);
+            handle.DrawLine(tip, center + forward * 18f, Color.White);
+        }
+        // SCM-end
         DrawScopeContacts(handle); // SCM: labels and hover cards go on top
     }
 

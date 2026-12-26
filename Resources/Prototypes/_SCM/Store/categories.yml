@@ -17,3 +17,9 @@
 - type: storeCategory
   id: UplinkColossusVouchers
   name: store-category-colossus-vouchers
+
+# SCM-start
+- type: storeCategory
+  id: UplinkColossusImplants
+  name: store-category-implants
+# SCM-end

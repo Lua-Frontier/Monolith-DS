@@ -53,8 +53,10 @@ public sealed partial class HoverVehicleSystem : EntitySystem
                 continue;
             }
 
-            var (throttle, steering, brake) = _mover.GetInput(uid, seats);
-            var thrusting = throttle != 0f || (brake && body.LinearVelocity.LengthSquared() > 0.0001f);
+            var (throttle, steering, brake) = _mover.GetInput(uid, seats, out var lateral);
+            var precision = seats.FlightControls && brake && (throttle != 0f || lateral != 0f);
+            brake &= !precision;
+            var thrusting = lateral != 0f || throttle != 0f || (brake && body.LinearVelocity.LengthSquared() > 0.0001f);
             if (mover.HoverThrusting != thrusting || mover.Handbrake != brake)
             {
                 mover.HoverThrusting = thrusting;
@@ -78,7 +80,7 @@ public sealed partial class HoverVehicleSystem : EntitySystem
                 continue;
 
             var velocity = body.LinearVelocity;
-            if (throttle == 0f && turnRate == 0f && !brake && mover.DriftDegrees == 0f &&
+            if (lateral == 0f && throttle == 0f && turnRate == 0f && !brake && mover.DriftDegrees == 0f &&
                 velocity == Vector2.Zero)
                 continue;
 
@@ -92,6 +94,15 @@ public sealed partial class HoverVehicleSystem : EntitySystem
             }
 
             var (topSpeed, coast) = GetLimits(uid, hover, mover);
+            if (seats.FlightControls)
+            {
+                var thrust = rotation.RotateVec(new Vector2(-lateral, -throttle));
+                var target = FighterVelocity(hover, mover, velocity, thrust, topSpeed, precision, brake, frameTime);
+                if (target != velocity)
+                    _physics.SetLinearVelocity(uid, target, body: body);
+                continue;
+            }
+
             var speed = velocity.Length();
             var oldDrift = mover.DriftDegrees;
             GridVehicleMoverSystem.UpdateDrift(mover, brake, turn, frameTime, hover, speed);
@@ -120,6 +131,27 @@ public sealed partial class HoverVehicleSystem : EntitySystem
             return (mover.MaxSpeed, MathF.Min(mover.Deceleration, hover.CoastDeceleration));
 
         return (hover.MaxSpeed, hover.CoastDeceleration);
+    }
+
+    // Limit acceleration instead of rotating the velocity vector with the nose.
+    private static Vector2 FighterVelocity(HoverVehicleComponent hover, GridVehicleMoverComponent mover,
+        Vector2 velocity, Vector2 thrust, float topSpeed, bool precision, bool brake, float dt)
+    {
+        var deck = topSpeed == mover.MaxSpeed;
+        var limit = topSpeed * mover.SpeedLimit * (precision ? hover.PrecisionSpeedFactor : 1f);
+        var target = thrust == Vector2.Zero ? Vector2.Zero : Vector2.Normalize(thrust) * limit;
+        var rate = deck ? mover.Acceleration : hover.Thrust;
+        if (velocity.LengthSquared() > topSpeed * topSpeed)
+            rate = hover.BrakeDeceleration(hover.MaxSpeed);
+        else if (brake)
+            rate = hover.BrakeDeceleration(topSpeed);
+        else if (target == Vector2.Zero)
+            rate = deck ? mover.Deceleration : hover.CoastDeceleration;
+        else if (Vector2.Dot(velocity, target) < 0f)
+            rate *= 1.5f;
+
+        var delta = target - velocity;
+        return delta.LengthSquared() <= rate * rate * dt * dt ? target : velocity + Vector2.Normalize(delta) * rate * dt;
     }
 
     private static Vector2 Fly(HoverVehicleComponent hover, Vector2 velocity, float speed, Vector2 course,

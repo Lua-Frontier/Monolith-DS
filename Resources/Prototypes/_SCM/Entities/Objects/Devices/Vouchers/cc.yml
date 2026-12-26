@@ -20,3 +20,26 @@
     companyName: Colonial
     vessels:
     - Rosa
+
+# SCM-start
+- type: entity
+  parent: BaseShipLPCOneUse
+  id: ShipVoucherVenator
+  name: patrol cruiser voucher
+  description: Redeem at the commandant's shipyard for one Venator.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+    - state: screen
+      color: "#21694c"
+    - state: screen7
+      color: "#54d89a"
+      shader: unshaded
+  - type: ShipyardVoucher
+    destroyOnEmpty: false
+    consoleType: Sr
+    companyName: Colonial
+    vessels:
+    - Venator
+# SCM-end

@@ -285,6 +285,7 @@
     baseSprintSpeed: 1 # SCM 1.33 > 1
     baseWeightlessModifier: 30 # SCM 60 > 30
   - type: RadarBlip
+    fighter: true # SCM
     radarColor: "#E3E3E3"
     scale: 3
     requireNoGrid: true
@@ -595,6 +596,7 @@
     baseSprintSpeed: 1
     baseWeightlessModifier: 50
   - type: RadarBlip
+    fighter: true # SCM
     radarColor: "#E3E3E3"
     scale: 3
     requireNoGrid: true

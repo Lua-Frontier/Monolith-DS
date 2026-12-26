@@ -105,12 +105,12 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
         // SCM-start
         Angle? heading = msg.Heading is { } angle && float.IsFinite(angle) && Math.Abs(angle) <= MathF.Tau &&
-                         _combat.IsInCombatMode(driver) ? new Angle(angle) : null;
+                         (seats.FlightControls || _combat.IsInCombatMode(driver)) ? new Angle(angle) : null;
         if (heading == null && input.Heading == null)
             return;
 
         input.Heading = heading;
-        input.Expires = _timing.CurTime + TimeSpan.FromSeconds(0.5);
+        input.Expires = _timing.CurTime + TimeSpan.FromSeconds(seats.FlightControls ? 1 : 0.5);
         Dirty(driver, input);
     }
 
@@ -118,7 +118,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     {
         if (seats.CursorSteering && seats.Driver is { } driver &&
             TryComp<VehicleCursorInputComponent>(driver, out var input) && _timing.CurTime < input.Expires &&
-            _combat.IsInCombatMode(driver))
+            (seats.FlightControls || _combat.IsInCombatMode(driver)))
             return input.Heading;
 
         return null;
@@ -353,7 +353,13 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
     }
 
     public (float Throttle, float Steering, bool Handbrake) GetInput(EntityUid uid, VehicleSeatsComponent seats)
+        => GetInput(uid, seats, out _); // SCM
+
+    // SCM-start
+    internal (float Throttle, float Steering, bool Handbrake) GetInput(EntityUid uid, VehicleSeatsComponent seats, out float lateral)
     {
+        lateral = 0f;
+        // SCM-end
         if (seats.Driver is not { } driver ||
             !TryComp<InputMoverComponent>(driver, out var input))
         {
@@ -361,7 +367,7 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         }
 
         var buttons = input.HeldMoveButtons;
-        var cursor = (buttons & (MoveButtons.Left | MoveButtons.Right)) == 0 ? GetCursorHeading(seats) : null; // SCM
+        var cursor = (seats.FlightControls || (buttons & (MoveButtons.Left | MoveButtons.Right)) == 0) ? GetCursorHeading(seats) : null; // SCM
         if ((cursor == null && (buttons & (MoveButtons.AnyDirection | MoveButtons.Walk)) == 0) ||
             !_actionBlocker.CanConsciouslyPerformAction(driver))
         {
@@ -385,6 +391,13 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
         if ((buttons & MoveButtons.Right) != 0)
             steering -= 1f;
 
+        // SCM-start
+        if (seats.FlightControls)
+        {
+            lateral = -steering;
+            steering = 0f;
+        }
+        // SCM-end
         if (cursor is { } heading && TryComp<GridVehicleMoverComponent>(uid, out var mover)) // SCM
         {
             // SCM-start
@@ -394,14 +407,14 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
                 from += Angle.FromDegrees(selected.OffsetDegrees);
 
             var delta = (float) Angle.ShortestDistance(from, heading).Degrees;
-            if (MathF.Abs(delta) > 1f && (mover.Floating || mover.PivotRotationSpeedDegrees > 0 || selecting ||
+            if (MathF.Abs(delta) > (seats.FlightControls ? 0.1f : 1f) && (mover.Floating || mover.PivotRotationSpeedDegrees > 0 || selecting ||
                                           MathF.Abs(mover.CurrentSpeed) > MinSpeed || throttle != 0))
             {
                 // Замедляем поворот до цели с учётом инерции руля. На заднем ходу наводим нос.
                 var speed = MathF.Max(1f, mover.MaxRotationSpeedDegrees);
                 var decel = MathF.Max(1f, mover.RotationAccelerationDegrees);
                 var limit = MathF.Sqrt(2f * decel * MathF.Abs(delta));
-                steering = MathF.CopySign(MathF.Min(MathF.Min(limit, MathF.Abs(delta) * 6f) / speed, 1f), delta);
+                steering = MathF.CopySign(MathF.Min(MathF.Min(limit, MathF.Abs(delta) * (seats.FlightControls ? 10f : 6f)) / speed, 1f), delta);
                 if (!mover.Floating && (mover.CurrentSpeed < -MinSpeed || selecting && throttle < 0))
                     steering = -steering;
             }
@@ -764,7 +777,8 @@ public sealed partial class GridVehicleMoverSystem : EntitySystem
 
     public bool IsFloating(EntityUid uid, TransformComponent xform)
     {
-        return xform.GridUid is not { } grid || xform.ParentUid != grid || !_gravity.EntityGridOrMapHaveGravity(uid);
+        return (TryComp<VehicleSeatsComponent>(uid, out var seats) && seats.FlightControls) || // SCM
+               xform.GridUid is not { } grid || xform.ParentUid != grid || !_gravity.EntityGridOrMapHaveGravity(uid);
     }
 
     private void UpdateFloating(Entity<GridVehicleMoverComponent, TransformComponent> ent)

@@ -35,3 +35,12 @@
   - PortableFlasher
   - MagazineAsmgtUniversal9x19mmRubber
   - ASMGTUniversallyHostile
+  # SCM-start
+  - AutosurgeonCombatMedipenRecipe
+  - AutosurgeonStimulantRecipe
+  - AutosurgeonDermalArmorRecipe
+  - AutosurgeonDermalArmorReflectiveRecipe
+  - AutosurgeonPlateletFactoriesRecipe
+  - AutosurgeonPlateletFactoriesMk2Recipe
+  - AutosurgeonPlateletFactoriesMk3Recipe
+  # SCM-end

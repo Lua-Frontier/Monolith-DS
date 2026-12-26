@@ -6,6 +6,9 @@
 
 using Content.Shared._SCM.Vehicles.Components;
 using Content.Shared.Actions;
+using Content.Shared.Buckle; // SCM
+using Content.Shared.Throwing; // SCM
+using Robust.Shared.Network; // SCM
 using Content.Shared.Damage;
 using Content.Shared.Examine;
 using Robust.Shared.Audio.Systems;
@@ -15,6 +18,13 @@ namespace Content.Shared._SCM.Vehicles;
 
 public sealed partial class VehicleFeaturesSystem : EntitySystem
 {
+    // SCM-start
+    [Dependency] private SharedBuckleSystem _buckle = default!;
+    [Dependency] private ThrowingSystem _throwing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private INetManager _net = default!;
+    [Dependency] private DamageableSystem _damage = default!;
+    // SCM-end
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
@@ -35,7 +45,10 @@ public sealed partial class VehicleFeaturesSystem : EntitySystem
         SubscribeLocalEvent<VehicleSpotlightComponent, VehicleSeatsChangedEvent>(OnSpotlightSeatsChanged);
         SubscribeLocalEvent<VehicleSpotlightComponent, MapInitEvent>(OnSpotlightMapInit);
         SubscribeLocalEvent<VehicleSpotlightComponent, HardpointsChangedEvent>(OnSpotlightHardpointsChanged);
-        SubscribeLocalEvent<VehicleIntegrityComponent, DamageChangedEvent>(OnDamageChanged);
+        // SCM-start: eject before destruction clears the strap.
+        SubscribeLocalEvent<VehicleIntegrityComponent, DamageChangedEvent>(OnDamageChanged,
+            before: [typeof(Content.Shared.Destructible.SharedDestructibleSystem)]);
+        // SCM-end
         SubscribeLocalEvent<VehicleIntegrityComponent, VehicleCanMoveEvent>(OnIntegrityCanMove);
         SubscribeLocalEvent<VehicleIntegrityComponent, ExaminedEvent>(OnIntegrityExamined);
     }
@@ -110,7 +123,16 @@ public sealed partial class VehicleFeaturesSystem : EntitySystem
     {
         var damage = args.Damageable.TotalDamage.Float();
         var wrecked = damage >= ent.Comp.MaxIntegrity;
-        _appearance.SetData(ent, VehicleVisuals.Damaged, damage >= ent.Comp.MaxIntegrity * 0.5f);
+        // SCM-start
+        if (TryComp<VehicleSeatsComponent>(ent, out var seats) && seats.FlightControls)
+        {
+            _appearance.SetData(ent, VehicleVisuals.DamageStage, Math.Clamp((int)(damage * 4 / ent.Comp.MaxIntegrity), 0, 4));
+            if (_net.IsServer && !wrecked && args.DamageIncreased && args.DamageDelta != null && seats.Driver is { } driver)
+                _damage.TryChangeDamage(driver, args.DamageDelta * 0.1f, origin: ent.Owner);
+        }
+        else
+            _appearance.SetData(ent, VehicleVisuals.Damaged, damage >= ent.Comp.MaxIntegrity * 0.5f);
+        // SCM-end
 
         if (wrecked == ent.Comp.Wrecked)
             return;
@@ -123,6 +145,12 @@ public sealed partial class VehicleFeaturesSystem : EntitySystem
         {
             _mover.Stop(ent);
             _engine.Stall(ent);
+            if (_net.IsServer && ent.Comp.EjectionDistance > 0 && seats?.Driver is { } pilot)
+            {
+                _buckle.Unbuckle(pilot, null);
+                _throwing.TryThrow(pilot, _transform.GetWorldRotation(ent.Owner).ToWorldVec() * ent.Comp.EjectionDistance,
+                    8f, doSpin: false);
+            }
         }
         else
             _engine.TryStart(ent);

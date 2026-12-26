@@ -117,5 +117,7 @@ public partial record struct BlipConfig
     [DataField]
     public bool Rotate = false;
 
+    [DataField] public bool Fighter; // SCM
+
     public BlipConfig() { }
 }

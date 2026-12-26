@@ -1,3 +1,9 @@
-ent-ShieldGeneratorSmallCicads = генератор щита CIC-150 «Nebula»
+﻿ent-ShieldGeneratorSmallCicads = генератор щита CIC-150 «Nebula»
     .desc = Nebula. Продвинутый щит с долгой перезарядкой и очень высокой прочностью.
     .suffix = Цикады
+
+ent-ShieldGeneratorSmallGreen = Щитогенератор СБ-КЦ «Бастион»
+    .desc =
+        Генератор энергетического щита, разработанный специально для оперативных секториальных подразделений Службы безопасности.
+
+        [italic]«Первая линия обороны там, где стоите вы».[/italic]

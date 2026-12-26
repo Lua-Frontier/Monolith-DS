@@ -1,0 +1,32 @@
+- type: vessel
+  id: Venator
+  parent: BaseVessel
+  name: vessel-venator-name
+  description: vessel-venator-desc
+  price: 650000
+  purchasable: false
+  category: Large
+  group: Sr
+  access: ColossusSecurity
+  mapchecker_group_override: Security
+  shuttlePath: /SharedMaps/_SCM/Shuttles/CC/Venator.yml
+  guidebookPage: Null
+  class:
+  - Destroyer
+  engine:
+  - Plasma
+
+- type: gameMap
+  id: Venator
+  mapName: 'Venator'
+  mapPath: /SharedMaps/_SCM/Shuttles/CC/Venator.yml
+  minPlayers: 0
+  stations:
+    Venator:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Venator CC{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'

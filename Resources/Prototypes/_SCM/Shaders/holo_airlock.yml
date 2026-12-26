@@ -1,0 +1,13 @@
+- type: shader
+  id: SCMHoloAirlockGreen
+  kind: source
+  path: "/Textures/_SCM/Shaders/holo_airlock.swsl"
+  params:
+    redMix: 0.0
+
+- type: shader
+  id: SCMHoloAirlockRed
+  kind: source
+  path: "/Textures/_SCM/Shaders/holo_airlock.swsl"
+  params:
+    redMix: 1.0

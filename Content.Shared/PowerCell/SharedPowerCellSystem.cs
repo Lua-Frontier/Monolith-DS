@@ -1,5 +1,6 @@
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Emp;
+using Content.Shared.Weapons.Ranged.Events; // SCM
 using Content.Shared.PowerCell.Components;
 using Content.Shared.Rejuvenate;
 using Robust.Shared.Containers;
@@ -18,6 +19,7 @@ public abstract partial class SharedPowerCellSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<PowerCellDrawComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<PowerCellDrawComponent, ShotAttemptedEvent>(OnShotAttempted); // SCM
 
         SubscribeLocalEvent<PowerCellSlotComponent, RejuvenateEvent>(OnRejuvenate);
         SubscribeLocalEvent<PowerCellSlotComponent, EntInsertedIntoContainerMessage>(OnCellInserted);
@@ -29,6 +31,13 @@ public abstract partial class SharedPowerCellSystem : EntitySystem
     }
 
     // SCM-start
+    private void OnShotAttempted(Entity<PowerCellDrawComponent> ent, ref ShotAttemptedEvent args)
+    {
+        if (ent.Comp.UseOnGunshot && !args.Cancelled && args.Used.Owner == ent.Owner &&
+            !HasActivatableCharge(ent.Owner, ent.Comp, user: args.User))
+            args.Cancel();
+    }
+
     private void OnCellGettingInserted(EntityUid uid, PowerCellComponent cell, ContainerGettingInsertedAttemptEvent args)
     {
         if (!cell.MechOnly)

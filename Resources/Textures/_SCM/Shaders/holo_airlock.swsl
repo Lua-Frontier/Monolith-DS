@@ -1,0 +1,11 @@
+light_mode unshaded;
+
+uniform highp float redMix;
+
+void fragment()
+{
+    highp vec4 field = zTexture(UV);
+    highp vec3 green = vec3(field.r, field.b, field.g * 0.35);
+    highp vec3 red = vec3(field.b * 1.6, field.r, field.g * 0.08);
+    COLOR = vec4(mix(green, red, redMix), field.a);
+}

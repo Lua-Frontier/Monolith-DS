@@ -31,6 +31,14 @@
   cost: { MonolithicCrystal: 3 }
   categories: [ UplinkColossusWeapons ]
 
+# SCM-start
+- type: listing
+  id: UplinkColossusKarma1
+  productEntity: WeaponAMRKarma1
+  cost: { MonolithicCrystal: 16 }
+  categories: [ UplinkColossusWeapons ]
+# SCM-end
+
 - type: listing
   id: UplinkColossusEnergyRevolver
   productEntity: WeaponEnergyRevolver
@@ -92,6 +100,58 @@
   cost: { MonolithicCrystal: 4 }
   categories: [ UplinkColossusVouchers ]
 
+# SCM-start
+- type: listing
+  id: UplinkColossusVenatorVoucher
+  productEntity: ShipVoucherVenator
+  cost: { MonolithicCrystal: 8 }
+  categories: [ UplinkColossusVouchers ]
+# SCM-end
+
+# SCM-start
+- type: listing
+  id: UplinkColossusCombatMedipenAutosurgeon
+  productEntity: AutosurgeonCombatMedipenFlatpack
+  cost: { MonolithicCrystal: 2 }
+  categories: [ UplinkColossusImplants ]
+
+- type: listing
+  id: UplinkColossusStimulantAutosurgeon
+  productEntity: AutosurgeonStimulantFlatpack
+  cost: { MonolithicCrystal: 2 }
+  categories: [ UplinkColossusImplants ]
+
+- type: listing
+  id: UplinkColossusDermalArmorAutosurgeon
+  productEntity: AutosurgeonDermalArmorFlatpack
+  cost: { MonolithicCrystal: 2 }
+  categories: [ UplinkColossusImplants ]
+
+- type: listing
+  id: UplinkColossusDermalArmorReflectiveAutosurgeon
+  productEntity: AutosurgeonDermalArmorReflectiveFlatpack
+  cost: { MonolithicCrystal: 4 }
+  categories: [ UplinkColossusImplants ]
+
+- type: listing
+  id: UplinkColossusPlateletFactoriesAutosurgeon
+  productEntity: AutosurgeonPlateletFactoriesFlatpack
+  cost: { MonolithicCrystal: 2 }
+  categories: [ UplinkColossusImplants ]
+
+- type: listing
+  id: UplinkColossusPlateletFactoriesMieyoAutosurgeon
+  productEntity: AutosurgeonPlateletFactoriesMieyoFlatpack
+  cost: { MonolithicCrystal: 3 }
+  categories: [ UplinkColossusImplants ]
+
+- type: listing
+  id: UplinkColossusPlateletFactoriesPDVAutosurgeon
+  productEntity: AutosurgeonPlateletFactoriesPDVFlatpack
+  cost: { MonolithicCrystal: 4 }
+  categories: [ UplinkColossusImplants ]
+# SCM-end
+
 # Ammo
 - type: listing
   id: UplinkColossusACRMagazine
@@ -112,7 +172,23 @@
   categories: [ UplinkColossusAmmo ]
 
 
+# SCM-start
+- type: listing
+  id: UplinkColossusKarma1Magazine
+  productEntity: MagazineKarma1
+  cost: { MonolithicCrystal: 2 }
+  categories: [ UplinkColossusAmmo ]
+# SCM-end
+
 # Misc
+# SCM-start
+- type: listing
+  id: UplinkColossusKarma1PowerCell
+  productEntity: PowerCellKarma1
+  cost: { MonolithicCrystal: 4 }
+  categories: [ UplinkColossusEquipment ]
+# SCM-end
+
 - type: listing
   id: UplinkColossusMagboots
   productEntity: ClothingShoesBootsMagColossusFilled

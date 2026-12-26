@@ -84,3 +84,27 @@
   - type: ShipRepairable
     repairTime: 20
     repairCost: 125
+
+# SCM-start
+- type: entity
+  id: ShieldGeneratorSmallGreen
+  parent: ShieldGeneratorSmall
+  name: MS-100 "Sentinel" reinforced shield generator
+  description: Projects a green shield with twice the damage capacity of the standard MS-100.
+  components:
+  - type: ShipShieldEmitter
+    damageLimit: 130000
+    shieldColor: "#33FF66"
+  - type: Sprite
+    layers:
+    - state: control
+    - state: control_on
+      shader: unshaded
+      map: ["enum.PowerDeviceVisualLayers.Powered"]
+      visible: false
+      color: "#33FF66"
+  - type: PointLight
+    color: "#33FF66"
+  - type: Machine
+    board: MachineShieldMS100GreenCircuitboard
+# SCM-end

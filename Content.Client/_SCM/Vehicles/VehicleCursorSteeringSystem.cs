@@ -46,7 +46,7 @@ public sealed partial class VehicleCursorSteeringSystem : EntitySystem
 
         var vehicle = rider.Vehicle;
         Angle? heading = null;
-        if (_combat.IsInCombatMode(user) && _input.MouseScreenPosition.IsValid)
+        if ((seats.FlightControls || _combat.IsInCombatMode(user)) && _input.MouseScreenPosition.IsValid) // SCM
         {
             var target = _eye.PixelToMap(_input.MouseScreenPosition);
             var position = _transform.GetMapCoordinates(vehicle);

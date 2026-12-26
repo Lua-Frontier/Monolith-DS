@@ -1,4 +1,11 @@
 using System.Linq;
+// SCM-start
+using Content.Shared._SCM.Doors.Components;
+using Content.Shared._SCM.Vehicles.Components;
+using Content.Shared.Buckle.Components;
+using Content.Shared.Mech.Components;
+using Content.Shared.Vehicle.Components;
+// SCM-end
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
 using Content.Shared.Administration.Logs;
@@ -57,11 +64,42 @@ public abstract partial class SharedDoorSystem : EntitySystem
 
     private readonly HashSet<Entity<PhysicsComponent>> _doorIntersecting = new();
 
+    // SCM-start
+    public bool CanVehiclePassHoloAirlock(EntityUid uid)
+        => TryComp<HoloAirlockComponent>(uid, out var holo) && holo.VehiclesOnly && !IsBolted(uid);
+
+    private bool IsVehicleBody(EntityUid uid)
+        => HasComp<GridVehicleMoverComponent>(uid) || HasComp<VehicleComponent>(uid) || HasComp<MechComponent>(uid);
+
+    private void OnHoloCollision(Entity<HoloAirlockComponent> ent, ref PreventCollideEvent args)
+    {
+        if (args.Cancelled || !ent.Comp.VehiclesOnly || IsBolted(ent.Owner))
+            return;
+
+        if (IsVehicleBody(args.OtherEntity) ||
+            TryComp<BuckleComponent>(args.OtherEntity, out var buckle) &&
+            buckle.BuckledTo is { } vehicle && IsVehicleBody(vehicle))
+            args.Cancelled = true;
+    }
+
+    private void OnBoltStateReceived(Entity<DoorBoltComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        if (TryComp<HoloAirlockComponent>(ent.Owner, out var holo) && holo.VehiclesOnly)
+            PhysicsSystem.RegenerateContacts(ent.Owner);
+    }
+    // SCM-end
+
     public override void Initialize()
     {
         base.Initialize();
 
         InitializeBolts();
+
+        // SCM-start
+        SubscribeLocalEvent<HoloAirlockComponent, PreventCollideEvent>(OnHoloCollision);
+
+        SubscribeLocalEvent<DoorBoltComponent, AfterAutoHandleStateEvent>(OnBoltStateReceived);
+        // SCM-end
 
         SubscribeLocalEvent<DoorComponent, ComponentInit>(OnComponentInit);
         SubscribeLocalEvent<DoorComponent, ComponentRemove>(OnRemove);

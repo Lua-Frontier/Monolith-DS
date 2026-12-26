@@ -53,6 +53,11 @@ public sealed partial class RadarBlipComponent : Component
         get => (Config.Bounds.Width + Config.Bounds.Height) / 6f;
     }
 
+    // SCM-start
+    [DataField("fighter")]
+    public bool Fighter { set => Config.Fighter = value; get => Config.Fighter; }
+    // SCM-end
+
     [DataField("shape")]
     public RadarBlipShape _shape { set => Config.Shape = value; get => Config.Shape; }
 

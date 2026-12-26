@@ -171,4 +171,5 @@ public enum VehicleVisuals : byte
 {
     Damaged,
     Layer,
+    DamageStage, // SCM
 }

@@ -1,4 +1,4 @@
-research-discipline-colossus = КЦ | Снаряжение
+﻿research-discipline-colossus = КЦ | Снаряжение
 
 research-technology-colossus-basic-armor = КЦ | Базовое снаряжение
 research-technology-colossus-heavy-armor = КЦ | Тяжёлая броня
@@ -12,3 +12,4 @@ research-technology-colossus-defensive-systems = КЦ | Продействие �
 research-technology-colossus-magboots = КЦ | Продвинутые магнитные сапоги
 research-technology-colossus-jetpacks = КЦ | Тяжёлые джетпаки
 research-technology-colossus-tools = КЦ | Инструменты
+research-technology-colossus-combat-implants = КЦ | Боевые импланты

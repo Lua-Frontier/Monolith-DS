@@ -1,0 +1,183 @@
+- type: entity
+  id: WeaponAMRKarma1
+  parent: [BaseWeaponRifle, BaseFactionGearTSFT3]
+  name: TUMAK-1
+  description: Korolev's advanced tactical magnetic artillery. An experimental railgun developed for explorers of Fortuna-3 in a distant, forgotten sector of space. # SCM
+  components:
+  - type: Icon
+    sprite: _SCM/Objects/Weapons/Guns/Snipers/karma1.rsi
+    state: icon
+  - type: Sprite
+    sprite: _SCM/Objects/Weapons/Guns/Snipers/karma1.rsi
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - state: mag-0
+      map: ["enum.GunVisualLayers.Mag"]
+  - type: GunWieldBonus
+    minAngle: -5
+    maxAngle: -95
+  - type: Gun
+    minAngle: 5
+    maxAngle: 95
+    angleIncrease: 27
+    angleDecay: 10
+    fireRate: 0.2
+    resetOnHandSelected: false
+    selectedMode: SemiAuto
+    availableModes: SemiAuto
+    soundGunshot:
+      path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/chemrail_shenzhen.ogg
+  - type: ChamberMagazineAmmoProvider
+    soundRack:
+      path: /Audio/Weapons/Guns/Cock/batrifle_cock.ogg
+  # SCM-start
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+    fitsInCharger: false
+  - type: PowerCellDraw
+    enabled: false
+    drawRate: 0
+    useRate: 360
+    useOnGunshot: true
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+      cell_slot: !type:ContainerSlot
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellKarma1
+        whitelist:
+          tags: [ PowerCellKarma1 ]
+      # SCM-end
+      gun_magazine:
+        name: Magazine
+        startingItem: MagazineKarma1
+        insertSound: /Audio/Weapons/Guns/MagIn/sfrifle_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/hpistol_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - MagazineKarma1
+        whitelistFailPopup: gun-magazine-whitelist-fail
+      gun_chamber:
+        name: Chamber
+        startingItem: null
+        priority: 1
+        whitelist:
+          tags:
+          - CartridgeKarma1
+  - type: MagazineVisuals
+    magState: mag
+    steps: 1
+    zeroVisible: true
+  - type: Appearance
+  - type: Clothing
+    sprite: _SCM/Objects/Weapons/Guns/Snipers/karma1_inhands_32x.rsi
+  - type: Item
+    size: Ginormous
+    sprite: _SCM/Objects/Weapons/Guns/Snipers/karma1_inhands_32x.rsi
+  - type: StaticPrice
+    price: 2400
+  - type: SpeedModifiedOnWield
+    walkModifier: 0.3
+    sprintModifier: 0.3
+  - type: CursorOffsetRequiresWield
+  - type: EyeCursorOffset
+    maxOffset: 7
+    pvsIncrease: 0.7
+  - type: GunRequiresWield
+  - type: LaserPointer
+    targetedColor: "#03c2fc"
+    defaultColor: "#fc0324"
+  - type: MeleeRequiresWield
+  - type: MeleeWeapon
+    attackRate: 0.6
+    damage:
+      types:
+        Blunt: 24
+    angle: 0
+    wideAnimationRotation: 45
+    animation: WeaponArcThrust
+    soundHit:
+      collection: MetalThud
+  - type: AltFireMelee
+    attackType: Light
+  - type: WieldDelay
+    baseDelay: 1.2
+    modifiedDelay: 1.2
+    preventFiring: true
+  - type: UseDelay
+    delay: 1
+  - type: HoloCigarBlacklist
+
+# SCM-start
+- type: entity
+  id: PowerCellKarma1
+  parent: PowerCellMedium
+  name: TUMAK-1 power cell
+  description: A rechargeable cell for six TUMAK-1 shots. Remove it from the rifle to recharge it.
+  components:
+  - type: Battery
+    maxCharge: 2160 # SCM
+    startingCharge: 2160 # SCM
+  - type: Tag
+    tags: [ PowerCell, PowerCellKarma1 ]
+  - type: Sprite
+    layers:
+    - state: medium
+      color: "#ff9c46"
+      map: ["enum.PowerCellVisualLayers.Base"]
+    - state: o2
+      shader: unshaded
+      map: ["enum.PowerCellVisualLayers.Unshaded"]
+# SCM-end
+
+- type: entity
+  id: MagazineKarma1
+  parent: MagazineShenzhen
+  name: TUMAK-1 magazine
+  description: A two-round magazine for the TUMAK-1 electromagnetic rifle.
+  components:
+  - type: Tag
+    tags: [ MagazineKarma1 ]
+  - type: BallisticAmmoProvider
+    proto: CartridgeKarma1
+    capacity: 2
+    whitelist:
+      tags: [ CartridgeKarma1 ]
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.GunVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+      state: shenzhen_5rnd_mag
+      color: "#ff7627"
+    - state: mag-1
+      map: ["enum.GunVisualLayers.Mag"]
+
+- type: entity
+  id: CartridgeKarma1
+  parent: CartridgeShenzhen
+  name: TUMAK-1 cartridge
+  description: A high-energy penetrator for the TUMAK-1. The orange tip identifies the cartridge.
+  components:
+  - type: Tag
+    tags: [ Cartridge, CartridgeKarma1 ]
+  - type: HitscanBasicDamage
+    damage:
+      types:
+        Piercing: 100 # SCM
+        Structural: 500
+    armorPenetration: 0.6 # SCM
+  - type: Sprite
+    layers:
+    - state: base
+      map: ["enum.AmmoVisualLayers.Base"]
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+      state: heavy
+      map: ["enum.AmmoVisualLayers.Tip"]
+      color: "#ff7627"

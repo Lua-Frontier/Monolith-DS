@@ -266,3 +266,14 @@
 - type: Tag
   id: WebCocoon
 # SCM-end
+
+# SCM-start
+- type: Tag
+  id: MagazineKarma1
+
+- type: Tag
+  id: CartridgeKarma1
+
+- type: Tag
+  id: PowerCellKarma1
+# SCM-end

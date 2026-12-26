@@ -9,7 +9,7 @@ namespace Content.Shared.Doors.Components;
 /// </summary>
 [RegisterComponent, NetworkedComponent]
 [Access(typeof(SharedDoorSystem))]
-[AutoGenerateComponentState]
+[AutoGenerateComponentState(true)] // SCM
 public sealed partial class DoorBoltComponent : Component
 {
     /// <summary>

@@ -137,7 +137,7 @@ public sealed partial class GridVehicleMoverSystem
                 continue;
 
             var otherXform = Transform(other);
-            if (otherXform.ParentUid == uid ||
+            if (otherXform.ParentUid == uid || _door.CanVehiclePassHoloAirlock(other) || // SCM
                 !_fixturesQuery.TryComp(other, out var otherFixtures) || !IsHardAgainst(fixtures, otherFixtures))
                 continue;
 

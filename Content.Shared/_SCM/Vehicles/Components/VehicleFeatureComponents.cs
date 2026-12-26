@@ -220,6 +220,8 @@ public sealed partial class VehicleIntegrityComponent : Component
     [DataField]
     public float MaxIntegrity = 1000f;
 
+    [DataField] public float EjectionDistance; // SCM
+
     [DataField, AutoNetworkedField]
     public bool Wrecked;
 }

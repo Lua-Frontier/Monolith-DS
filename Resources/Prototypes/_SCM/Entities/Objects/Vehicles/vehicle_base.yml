@@ -164,11 +164,13 @@
   - type: CEZPhysics
     gravityMultiplier: 0
 
-# Р—Р°РіР»СѓС€РєР° РґР»СЏ Р»С‘С‚РЅРѕР№ С‚РµС…РЅРёРєРё. РЎРєР°РЅРµСЂ РјР°СЃСЃ Рё СѓРїСЂР°РІР»РµРЅРёРµ РІС‹СЃРѕС‚РѕР№ РїРѕРєР° РЅРµ СЂРµР°Р»РёР·РѕРІР°РЅС‹.
 - type: entity
   parent: SCMHoverVehicleBase
   id: SCMFlightVehicleBase
   abstract: true
+  components:
+  - type: VehicleSeats
+    flightControls: true
 # SCM-end
 
 - type: entity

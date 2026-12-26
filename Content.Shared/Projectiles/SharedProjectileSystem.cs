@@ -386,6 +386,13 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         {
             args.Cancelled = true;
         }
+        // SCM-start: missiles from the same fighter overlap at launch.
+        if (component.Weapon is { } weapon &&
+            TryComp<ProjectileComponent>(args.OtherEntity, out var other) && other.Weapon == weapon &&
+            TryComp<Content.Shared._SCM.Vehicles.Components.VehicleSeatsComponent>(weapon, out var seats) &&
+            seats.SalvoSize > 1)
+            args.Cancelled = true;
+        // SCM-end
         //check for BarricadeBlock component (percentage of chance to hit/pass over)
         if (TryComp(args.OtherEntity, out BarricadeBlockComponent? BarricadeBlock))
         {

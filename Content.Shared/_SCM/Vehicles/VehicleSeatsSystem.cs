@@ -159,7 +159,8 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
     private void OnStrapAttempt(Entity<VehicleSeatsComponent> ent, ref StrapAttemptEvent args)
     {
         // SCM-start
-        if (_net.IsClient || !TryComp<StrapSlotsComponent>(ent, out var slots) ||
+        if ((ent.Comp.FlightControls && TryComp<VehicleIntegrityComponent>(ent, out var integrity) && integrity.Wrecked) ||
+            _net.IsClient || !TryComp<StrapSlotsComponent>(ent, out var slots) ||
             args.Strap.Comp.BuckledEntities.Count >= slots.Offsets.Count ||
             slots.Requested.TryGetValue(args.Buckle.Owner, out var seat) && !IsSeatFree(ent, seat))
         {
@@ -824,7 +825,13 @@ public sealed partial class VehicleSeatsSystem : EntitySystem
                 {
                     if (mover.SelectHeadingAtRest)
                         EnsureComp<VehicleStartHeadingComponent>(occupant);
-                    _actions.SetToggled(GrantSeatAction(ent, occupant, ent.Comp.SteeringAction), ent.Comp.CursorSteering);
+                    if (ent.Comp.FlightControls)
+                    {
+                        ent.Comp.CursorSteering = true;
+                        EnsureComp<VehicleCursorInputComponent>(occupant);
+                    }
+                    else
+                        _actions.SetToggled(GrantSeatAction(ent, occupant, ent.Comp.SteeringAction), ent.Comp.CursorSteering);
                 }
                 // SCM-end
                 break;

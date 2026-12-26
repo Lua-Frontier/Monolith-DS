@@ -1,0 +1,189 @@
+# LuaWorld - This file is licensed under AGPLv3
+# Copyright (c) 2025 LuaWorld Contributors
+# See AGPLv3.txt for details.
+
+- type: entity
+  id: HoloAirlockBase
+  name: holodoor
+  description: A barrier of hard light that blocks air, but nothing else.
+  suffix: Holodoor, Lua
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: InteractionOutline
+  - type: Clickable
+  - type: Physics
+    bodyType: Static
+    canCollide: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 100
+        mask:
+          - FullTileMask
+        layer:
+          - AirlockLayer
+  - type: ApcPowerReceiver
+    powerLoad: 20
+  - type: ExtensionCableReceiver
+  - type: Appearance
+  - type: Sprite
+    sprite: _SCM/Structures/Doors/shuttle_holo_lua.rsi
+    drawdepth: Doors
+    snapCardinals: false
+    layers:
+    - state: holodoor
+      shader: unshaded
+      map: ["enum.DoorVisualLayers.Base"]
+    - state: border
+      map: ["enum.DoorVisualLayers.BaseEmergencyAccess"]
+      visible: true
+    - state: lamps_open
+      shader: unshaded
+      map: ["enum.DoorVisualLayers.BaseUnlit"]
+      visible: false
+    - state: lamps_bolted
+      shader: unshaded
+      map: ["enum.DoorVisualLayers.BaseBolted"]
+      visible: false
+  - type: GenericVisualizer
+    visuals:
+      enum.PowerDeviceVisuals.Powered:
+        enum.DoorVisualLayers.Base:
+          False: { visible: false }
+          True: { visible: true }
+      enum.DoorVisuals.BoltLights:
+        enum.DoorVisualLayers.BaseBolted:
+          False: { visible: false }
+          True: { visible: true }
+      enum.DoorVisuals.ClosedLights:
+        enum.DoorVisualLayers.BaseUnlit:
+          False: { visible: false }
+          True: { visible: true }
+  - type: DeviceLinkSink
+    ports:
+      - DoorBolt
+      - Open
+      - Close
+      - Toggle
+  - type: DeviceLinkSource
+    ports:
+      - DoorStatus
+    lastSignals:
+      DoorStatus: false
+  - type: DoorSignalControl
+  - type: DoorBolt
+  - type: HoloAirlock
+  - type: Airtight
+    noAirWhenFullyAirBlocked: false
+    airBlocked: false
+  - type: Wires
+    boardName: wires-board-name-airlock
+    layoutId: Airlock # SCM
+  - type: WiresPanel
+  - type: WiresPanelSecurity
+  - type: UserInterface
+    interfaces:
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: AccessReader
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+  - type: ContainerFill
+    containers:
+      board: [ DoorElectronics ]
+  - type: LitOnPowered
+  - type: PointLight
+    enabled: false
+    castShadows: false
+    radius: 1.5
+    color: "#006380"
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 900
+        behaviors:
+          - !type:DoActsBehavior
+            acts: [ "Destruction" ]
+
+- type: entity
+  id: HoloAirlock
+  parent: HoloAirlockBase
+  # SCM-start
+  suffix: Vehicle Holodoor, Lua
+  name: vehicle holodoor
+  description: A powered barrier that only lets vehicles through. # SCM
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: HoloAirlock
+    vehiclesOnly: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape: !type:PhysShapeAabb
+          bounds: "-0.49,-0.49,0.49,0.49"
+        density: 100
+        mask: [FullTileMask]
+        layer: [WallLayer]
+  # SCM-end
+
+# SCM-start
+
+- type: entity
+  id: HoloAirlockGreen
+  parent: HoloAirlock
+  suffix: Vehicle Holodoor, Green, Lua
+  components:
+  - type: Sprite
+    layers:
+    - state: holodoor
+      shader: SCMHoloAirlockGreen
+      map: ["enum.DoorVisualLayers.Base"]
+    - state: border
+      map: ["enum.DoorVisualLayers.BaseEmergencyAccess"]
+      visible: true
+    - state: lamps_open
+      shader: unshaded
+      map: ["enum.DoorVisualLayers.BaseUnlit"]
+      visible: false
+    - state: lamps_bolted
+      shader: unshaded
+      map: ["enum.DoorVisualLayers.BaseBolted"]
+      visible: false
+  - type: PointLight
+    color: "#008044"
+
+- type: entity
+  id: HoloAirlockRed
+  parent: HoloAirlock
+  suffix: Vehicle Holodoor, Red, Lua
+  components:
+  - type: Sprite
+    layers:
+    - state: holodoor
+      shader: SCMHoloAirlockRed
+      map: ["enum.DoorVisualLayers.Base"]
+    - state: border
+      map: ["enum.DoorVisualLayers.BaseEmergencyAccess"]
+      visible: true
+    - state: lamps_open
+      shader: unshaded
+      map: ["enum.DoorVisualLayers.BaseUnlit"]
+      visible: false
+    - state: lamps_bolted
+      shader: unshaded
+      map: ["enum.DoorVisualLayers.BaseBolted"]
+      visible: false
+  - type: PointLight
+    color: "#B51F25"
+# SCM-end

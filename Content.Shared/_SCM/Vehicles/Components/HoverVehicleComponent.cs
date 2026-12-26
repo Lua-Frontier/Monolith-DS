@@ -28,6 +28,7 @@ public sealed partial class HoverVehicleComponent : Component
     public float RotationSpeedDegrees = 120f;
 
     // SCM-start
+    [DataField] public float PrecisionSpeedFactor = 1f;
     [DataField] public bool InertialSteering;
     [DataField] public float CoastDeceleration;
     [DataField] public float LiftHeight;

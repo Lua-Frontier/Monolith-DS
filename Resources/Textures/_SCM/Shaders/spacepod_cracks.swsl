@@ -1,0 +1,27 @@
+// Draw the seams between nearby fracture cells only on opaque hull pixels.
+uniform highp float severity;
+
+void fragment() {
+    highp vec2 pixel = floor(UV / TEXTURE_PIXEL_SIZE);
+    highp vec2 p = (pixel + 0.8 * sin(pixel.yx * 1.7)) / 13.0;
+    highp vec2 cell = floor(p);
+    highp float nearest = 8.0;
+    highp float second = 8.0;
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            highp vec2 seed = cell + vec2(float(x), float(y));
+            highp vec2 point = fract(sin(vec2(dot(seed, vec2(127.1, 311.7)),
+                                              dot(seed, vec2(269.5, 183.3)))) * 43758.5453);
+            highp float d = length(seed + 0.15 + point * 0.7 - p);
+            second = min(second, max(nearest, d));
+            nearest = min(nearest, d);
+        }
+    }
+
+    highp float width = mix(0.025, 0.105, severity);
+    highp float crack = 1.0 - smoothstep(width * 0.35, width, second - nearest);
+    // Start near junctions and extend along the same seams as damage accumulates.
+    highp float reach = 0.66 - severity * 0.52;
+    crack *= smoothstep(reach - 0.08, reach, nearest);
+    COLOR = vec4(0.025, 0.018, 0.016, zTexture(UV).a * crack);
+}

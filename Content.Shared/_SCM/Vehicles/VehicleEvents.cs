@@ -13,6 +13,8 @@ using Robust.Shared.Serialization;
 
 namespace Content.Shared._SCM.Vehicles;
 
+public sealed partial class VehicleTorpedoActionEvent : InstantActionEvent; // SCM
+
 public sealed partial class VehicleHornActionEvent : InstantActionEvent;
 
 public sealed partial class VehicleOverchargeActionEvent : InstantActionEvent;

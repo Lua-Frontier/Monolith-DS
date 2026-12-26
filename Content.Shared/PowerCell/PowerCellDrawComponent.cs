@@ -50,6 +50,8 @@ public sealed partial class PowerCellDrawComponent : Component
     [ViewVariables(VVAccess.ReadWrite), DataField("useRate")]
     public float UseRate;
 
+    [DataField] public bool UseOnGunshot; // SCM
+
     /// <summary>
     /// When the next automatic power draw will occur
     /// </summary>

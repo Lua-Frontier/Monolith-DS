@@ -333,7 +333,7 @@
   parent: LockableButton
   components:
   - type: AccessReader
-    access: [["Security"]]
+    access: [["ColossusSecurity"]] # SCM
 
 - type: entity
   id: LockableButtonDetective

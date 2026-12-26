@@ -11,6 +11,7 @@ using Content.Shared.Power.Components;
 using Content.Shared.PowerCell;
 using Content.Shared.PowerCell.Components;
 using Content.Shared.Rounding;
+using Content.Shared.Weapons.Ranged.Systems; // SCM
 using Content.Shared.UserInterface;
 using Robust.Shared.Containers;
 using Content.Server.UserInterface;
@@ -39,6 +40,7 @@ public sealed partial class PowerCellSystem : SharedPowerCellSystem
         SubscribeLocalEvent<PowerCellComponent, ChargeChangedEvent>(OnChargeChanged);
         SubscribeLocalEvent<PowerCellComponent, ExaminedEvent>(OnCellExamined);
 
+        SubscribeLocalEvent<PowerCellDrawComponent, GunShotEvent>(OnGunShot); // SCM
         SubscribeLocalEvent<PowerCellDrawComponent, ChargeChangedEvent>(OnDrawChargeChanged);
         SubscribeLocalEvent<PowerCellDrawComponent, PowerCellChangedEvent>(OnDrawCellChanged);
 
@@ -46,6 +48,14 @@ public sealed partial class PowerCellSystem : SharedPowerCellSystem
         // funny
         SubscribeLocalEvent<PowerCellSlotComponent, BeingMicrowavedEvent>(OnSlotMicrowaved);
     }
+
+    // SCM-start
+    private void OnGunShot(Entity<PowerCellDrawComponent> ent, ref GunShotEvent args)
+    {
+        if (ent.Comp.UseOnGunshot)
+            TryUseActivatableCharge(ent.Owner, ent.Comp);
+    }
+    // SCM-end
 
     private void OnSlotMicrowaved(EntityUid uid, PowerCellSlotComponent component, BeingMicrowavedEvent args)
     {

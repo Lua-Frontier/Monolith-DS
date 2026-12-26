@@ -16,3 +16,13 @@
         Steel: 10
         Plasma: 30
         Plasteel: 10
+
+# SCM-start
+- type: entity
+  id: MachineShieldMS100GreenCircuitboard
+  parent: MachineShieldMS100Circuitboard
+  name: MS-100 reinforced shield generator board
+  components:
+    - type: MachineBoard
+      prototype: ShieldGeneratorSmallGreen
+# SCM-end
