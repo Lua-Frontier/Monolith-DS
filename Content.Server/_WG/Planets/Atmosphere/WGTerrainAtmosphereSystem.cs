@@ -1,4 +1,4 @@
-using System.Linq; // LuaM
+using System.Linq; // SCM
 using Content.Server._WG.Planets.Flight;
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared._WG.CCVar;
@@ -72,7 +72,7 @@ public sealed partial class WGTerrainAtmosphereSystem : EntitySystem
         foreach (var proto in _proto.EnumeratePrototypes<EntityPrototype>())
         {
             if (proto.TryComp<FloorTileComponent>(out var floor, _factory) && floor.OutputTiles != null)
-                _placeable.UnionWith(floor.OutputTiles.Select(tile => tile.Id)); // LuaM: ProtoId list
+                _placeable.UnionWith(floor.OutputTiles.Select(tile => tile.Id)); // SCM: ProtoId list
         }
 
         return _placeable;
@@ -91,17 +91,17 @@ public sealed partial class WGTerrainAtmosphereSystem : EntitySystem
         }
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Gives a layer a city floor was merged into, with no biome of its own, the ground's atmosphere: every tile on it is
     /// built, so all of them are simulated and none share the map's air.
     /// </summary>
-    public void LuaMAddToFloorLayer(EntityUid map)
+    public void SCMAddToFloorLayer(EntityUid map)
     {
         if (_cfg.GetCVar(PlanetCVars.TerrainAtmosphere) && TryComp<MapGridComponent>(map, out var grid))
             _atmos.WgAddTerrainAtmosphere((map, grid), new HashSet<int>());
     }
-    // LuaM-end
+    // SCM-end
 
     private void AddTo(EntityUid map, bool surface)
     {

@@ -213,7 +213,7 @@ namespace Content.Server.Cloning
                 {
                     scanBodyInfo = MetaData(scanBody.Value).EntityName;
 
-                    // LuaM: GoobStation allows cloning living occupants.
+                    // SCM: GoobStation allows cloning living occupants.
                     if (!_mindSystem.TryGetMind(scanBody.Value, out _, out var mind) ||
                         mind.UserId == null ||
                         !_playerManager.TryGetSessionById(mind.UserId.Value, out _))

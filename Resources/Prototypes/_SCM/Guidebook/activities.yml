@@ -1,0 +1,23 @@
+# SCM - AGPLv3. See AGPLv3.txt.
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusActivities
+  name: guide-architecture-colossus-activities # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Activities/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/World/Activities.xml > /ServerInfo/_SCM/Guidebook/Activities/Index.xml
+  priority: 4
+  bookRoot: false # SCM: guidebook architecture v2.1
+  children: # SCM: scenario-based guidebook navigation
+  - CargoHauling
+  - ColossusCourier
+  - SCMContraband
+  - SCMDroneLoot
+  - ColossusCommodities
+# SCM-end
+
+# SCM-start: maintained guidebook navigation.
+- type: guideEntry
+  id: ColossusCourier
+  name: guide-architecture-colossus-courier # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Activities/Courier.xml
+  priority: 35
+# SCM-end

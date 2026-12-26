@@ -25,7 +25,7 @@
           Quantity: 10
   - type: Tag
     tags:
-    - SafetyDepositBlacklist # LuaM
+    - SafetyDepositBlacklist # SCM
 
 - type: entity
   name: centcomm advanced stimulant

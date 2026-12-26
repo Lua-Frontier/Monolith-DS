@@ -1,0 +1,51 @@
+# Stack types of research point disks: each kind of disk stacks up to 100.
+
+- type: stack
+  id: SCMResearchDisk
+  spawn: ResearchDisk
+  maxCount: 100
+
+- type: stack
+  id: SCMResearchDisk35000
+  spawn: ResearchDisk35000
+  maxCount: 100
+
+- type: stack
+  id: SCMResearchDisk65000
+  spawn: ResearchDisk65000
+  maxCount: 100
+
+- type: stack
+  id: SCMRogueSiliconResearchDisk50000
+  spawn: RogueSiliconResearchDisk50000
+  maxCount: 100
+
+- type: stack
+  id: SCMRogueSiliconResearchDisk25000
+  spawn: RogueSiliconResearchDisk25000
+  maxCount: 100
+
+- type: stack
+  id: SCMRogueSiliconResearchDisk10000
+  spawn: RogueSiliconResearchDisk10000
+  maxCount: 100
+
+- type: stack
+  id: SCMRogueSiliconResearchDisk5000
+  spawn: RogueSiliconResearchDisk5000
+  maxCount: 100
+
+- type: stack
+  id: SCMResearchDisk5000
+  spawn: ResearchDisk5000
+  maxCount: 100
+
+- type: stack
+  id: SCMResearchDisk10000
+  spawn: ResearchDisk10000
+  maxCount: 100
+
+- type: stack
+  id: SCMResearchDiskDebug
+  spawn: ResearchDiskDebug
+  maxCount: 100

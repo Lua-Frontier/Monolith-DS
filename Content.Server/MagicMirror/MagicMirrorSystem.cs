@@ -51,7 +51,7 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
         SubscribeLocalEvent<MagicMirrorComponent, MagicMirrorAddSlotDoAfterEvent>(OnAddSlotDoAfter);
     }
 
-    // LuaM-start
+    // SCM-start
     private bool TryStartChange(MagicMirrorComponent component, DoAfterArgs args)
     {
         if (_doAfterSystem.IsRunning(component.DoAfter))
@@ -66,7 +66,7 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             component.DoAfter = id;
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnMagicMirrorSelect(EntityUid uid, MagicMirrorComponent component, MagicMirrorSelectMessage message)
     {
@@ -97,7 +97,7 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             Marking = message.Marking,
         };
 
-        // LuaM-start
+        // SCM-start
         if (!TryStartChange(component, new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: target, used: uid)
         {
             DistanceThreshold = SharedInteractionSystem.InteractionRange,
@@ -106,7 +106,7 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             NeedHand = true,
         }))
             return;
-        // LuaM-end
+        // SCM-end
 
         if (component.Target == message.Actor)
         {
@@ -176,7 +176,7 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             Colors = message.Colors,
         };
 
-        // LuaM-start
+        // SCM-start
         if (!TryStartChange(component, new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: target, used: uid)
         {
             BreakOnDamage = true,
@@ -184,7 +184,7 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             NeedHand = true
         }))
             return;
-        // LuaM-end
+        // SCM-end
 
         if (component.Target == message.Actor)
         {
@@ -252,7 +252,7 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             Slot = message.Slot,
         };
 
-        // LuaM-start
+        // SCM-start
         if (!TryStartChange(component, new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: target, used: uid)
         {
             DistanceThreshold = SharedInteractionSystem.InteractionRange,
@@ -260,7 +260,7 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             NeedHand = true
         }))
             return;
-        // LuaM-end
+        // SCM-end
 
         if (component.Target == message.Actor)
         {
@@ -328,7 +328,7 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             Category = message.Category,
         };
 
-        // LuaM-start
+        // SCM-start
         if (!TryStartChange(component, new DoAfterArgs(EntityManager, message.Actor, doafterTime, doAfter, uid, target: component.Target.Value, used: uid)
         {
             BreakOnDamage = true,
@@ -336,7 +336,7 @@ public sealed partial class MagicMirrorSystem : SharedMagicMirrorSystem
             NeedHand = true,
         }))
             return;
-        // LuaM-end
+        // SCM-end
 
         if (component.Target == message.Actor)
         {

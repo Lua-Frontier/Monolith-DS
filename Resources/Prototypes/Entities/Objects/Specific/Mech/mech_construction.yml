@@ -23,7 +23,7 @@
         friction: 0.2
   - type: Pullable
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusMechsHub
   - type: DragDropTargetable # Goobstation - so you can drag-drop onto harnesses
 

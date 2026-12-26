@@ -120,9 +120,9 @@
     fuelCost: 5
     damage:
       types:
-        Blunt: -12.5 # LuaM -25 > -12.5
-        Piercing: -12.5 # LuaM -25 > -12.5
-        Slash: -12.5 # LuaM -25 > -12.5
+        Blunt: -12.5 # SCM -25 > -12.5
+        Piercing: -12.5 # SCM -25 > -12.5
+        Slash: -12.5 # SCM -25 > -12.5
   - type: Cautery # Shitmed
     speed: 0.7
   - type: SurgeryTool # Shitmed

@@ -14,9 +14,9 @@
   - MobHumanoidHostileBase
   id: MobPDVBase
   components:
-  - type: HTN # LuaM: SimpleRangedHostileCompound > LuaMInnateRangedHostileCompound, no weapon pickup, a held gun replaced their own one
+  - type: HTN # SCM: SimpleRangedHostileCompound > SCMInnateRangedHostileCompound, no weapon pickup, a held gun replaced their own one
     rootTask:
-      task: LuaMInnateRangedHostileCompound
+      task: SCMInnateRangedHostileCompound
   - type: Body
     prototype: HumanSyntheticOrgans # New set of synthetic organs grants faster removal of toxins from bloodstream
     requiredLegs: 2
@@ -46,7 +46,7 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 4.5
     baseSprintSpeed : 4.5
-  # LuaM-start: magboots always on without slowdown, 250u of blood that can't be restored from outside, 150 to crit and regeneration
+  # SCM-start: magboots always on without slowdown, 250u of blood that can't be restored from outside, 150 to crit and regeneration
   - type: Magboots
   - type: NoSlip
   - type: Bloodstream
@@ -64,7 +64,7 @@
       groups:
         Brute: -1
         Burn: -1
-  # LuaM-end
+  # SCM-end
 
 # PDV Mobs
 - type: entity
@@ -83,14 +83,14 @@
         path: /Audio/_NF/Effects/silence.ogg
     - type: BasicEntityAmmoProvider
       proto: Bullet9x19mmFMJ
-      capacity: 5 # LuaM: 1 > 5, an empty gun made the AI drop to melee after every shot
-      count: 5 # LuaM: 1 > 5
+      capacity: 5 # SCM: 1 > 5, an empty gun made the AI drop to melee after every shot
+      count: 5 # SCM: 1 > 5
     - type: Gun
       minAngle: 5
       maxAngle: 20
       damageModifier: 0.8
       showExamineText: false
-      fireRate: 4 # LuaM: 8 > 4, same as the recharge (0.25), so the gun never runs dry
+      fireRate: 4 # SCM: 8 > 4, same as the recharge (0.25), so the gun never runs dry
       selectedMode: FullAuto
       availableModes:
       - FullAuto
@@ -115,8 +115,8 @@
     - type: Loadout
       prototypes:
         - PDVMobGearC
-    - type: NpcPersonalShieldUser # LuaM: turns on the energy shield of its hardsuit
-    # LuaM-start: shoots explosive 12.7x99mm like the CS-12 Burner
+    - type: NpcPersonalShieldUser # SCM: turns on the energy shield of its hardsuit
+    # SCM-start: shoots explosive 12.7x99mm like the CS-12 Burner
     - type: RechargeBasicEntityAmmo
       rechargeCooldown: 0.67 # same as the fire rate (1.5), so the gun never runs dry
       rechargeSound:
@@ -135,7 +135,7 @@
       availableModes:
       - SemiAuto
       soundGunshot: /Audio/Weapons/Guns/Gunshots/sniper.ogg
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   parent: MobPDVBaseA
@@ -166,7 +166,7 @@
         state: equipped-INNERCLOTHING
       - sprite: Clothing/Shoes/Boots/combatboots.rsi
         state: equipped-FEET
-      - sprite: _LuaM/Objects/Weapons/Guns/SMGs/c20r_pdv.rsi # LuaM: c20r.rsi > c20r_pdv.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/SMGs/c20r_pdv.rsi # SCM: c20r.rsi > c20r_pdv.rsi
         state: wielded-inhand-right
   - type: RandomSpawner
     prototypes:
@@ -187,7 +187,7 @@
     neck: ClothingNeckIFFOrange
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterArmorBPVestMedium
-    back: ClothingBackpackPDVLootA # LuaM: ClothingBackpackPDV > ClothingBackpackPDVLootA, loot box
+    back: ClothingBackpackPDVLootA # SCM: ClothingBackpackPDV > ClothingBackpackPDVLootA, loot box
     pocket2: DoubleEmergencyAirTankFilled
 
 - type: startingGear
@@ -200,7 +200,7 @@
     neck: ClothingNeckIFFOrange
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitAshen
-    back: ClothingBackpackPDVLootB # LuaM: ClothingBackpackPDV > ClothingBackpackPDVLootB, loot box
+    back: ClothingBackpackPDVLootB # SCM: ClothingBackpackPDV > ClothingBackpackPDVLootB, loot box
     pocket2: DoubleEmergencyAirTankFilled
 
 - type: startingGear
@@ -213,7 +213,7 @@
     neck: ClothingNeckIFFOrange
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitAshenElite
-    back: ClothingBackpackPDVShieldedLoot # LuaM: ClothingBackpackPDV > ClothingBackpackPDVShieldedLoot, loot box
+    back: ClothingBackpackPDVShieldedLoot # SCM: ClothingBackpackPDV > ClothingBackpackPDVShieldedLoot, loot box
     pocket2: DoubleEmergencyAirTankFilled
 
 - type: startingGear
@@ -226,7 +226,7 @@
     neck: ClothingNeckIFFOrange
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitPDVMedic
-    back: ClothingBackpackPDVLootD # LuaM: ClothingBackpackPDV > ClothingBackpackPDVLootD, loot box
+    back: ClothingBackpackPDVLootD # SCM: ClothingBackpackPDV > ClothingBackpackPDVLootD, loot box
     pocket2: DoubleEmergencyAirTankFilled
 
 # Wayward Gear Loadouts
@@ -241,7 +241,7 @@
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterArmorBPVestMedium
-    back: ClothingBackpackPDVLootA # LuaM: ClothingBackpackPDV > ClothingBackpackPDVLootA, loot box
+    back: ClothingBackpackPDVLootA # SCM: ClothingBackpackPDV > ClothingBackpackPDVLootA, loot box
     pocket2: DoubleEmergencyAirTankFilled
 
 - type: startingGear
@@ -254,7 +254,7 @@
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitAshen
-    back: ClothingBackpackPDVLootB # LuaM: ClothingBackpackPDV > ClothingBackpackPDVLootB, loot box
+    back: ClothingBackpackPDVLootB # SCM: ClothingBackpackPDV > ClothingBackpackPDVLootB, loot box
     pocket2: DoubleEmergencyAirTankFilled
 
 - type: startingGear
@@ -267,7 +267,7 @@
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitAshenElite
-    back: ClothingBackpackPDVShieldedLoot # LuaM: ClothingBackpackPDV > ClothingBackpackPDVShieldedLoot, loot box
+    back: ClothingBackpackPDVShieldedLoot # SCM: ClothingBackpackPDV > ClothingBackpackPDVShieldedLoot, loot box
     pocket2: DoubleEmergencyAirTankFilled
 
 - type: startingGear
@@ -280,5 +280,5 @@
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitPDVMedic
-    back: ClothingBackpackPDVLootD # LuaM: ClothingBackpackPDV > ClothingBackpackPDVLootD, loot box
+    back: ClothingBackpackPDVLootD # SCM: ClothingBackpackPDV > ClothingBackpackPDVLootD, loot box
     pocket2: DoubleEmergencyAirTankFilled

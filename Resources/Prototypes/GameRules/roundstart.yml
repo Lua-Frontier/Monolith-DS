@@ -124,7 +124,7 @@
       - type: RandomMetadata
         nameSegments:
         - nukeops-role-commander
-#        - SyndicateNamesElite # Commented by LuaM
+#        - SyndicateNamesElite # Commented by SCM
       - type: NpcFactionMember
         factions:
         - Syndicate
@@ -297,8 +297,8 @@
         - Wizard
       - type: RandomMetadata
         nameSegments:
-        - NamesWizardFirst # LuaM: names_wizard_first > NamesWizardFirst
-        - NamesWizardLast # LuaM: names_wizard_last > NamesWizardLast
+        - NamesWizardFirst # SCM: names_wizard_first > NamesWizardFirst
+        - NamesWizardLast # SCM: names_wizard_last > NamesWizardLast
       mindRoles:
       - MindRoleWizard
 

@@ -246,9 +246,9 @@ public sealed partial class AdminSystem : EntitySystem
 
         var antag = false;
 
-#pragma warning disable RA0039 // LuaM
+#pragma warning disable RA0039 // SCM
         RoleTypePrototype roleType = new();
-#pragma warning restore RA0039 // LuaM
+#pragma warning restore RA0039 // SCM
         var startingRole = string.Empty;
         LocId? subtype = null;
         if (_minds.TryGetMind(session, out var mindId, out var mindComp) && mindComp is not null)

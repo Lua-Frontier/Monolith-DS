@@ -432,7 +432,7 @@
     accent-goblin-words-429: accent-goblin-words-replace-429
 
 - type: accent
-  id: streetpunk # LuaM: russian slang
+  id: streetpunk # SCM: russian slang
   wordReplacements:
     accent-streetpunk-replaced-1: accent-streetpunk-replacement-1
     accent-streetpunk-replaced-2: accent-streetpunk-replacement-2

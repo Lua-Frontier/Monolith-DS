@@ -5,7 +5,7 @@
 
 - type: loadout
   id: PDVClothingOuterArmorBPVestMedium
-  price: 2000 # LuaM
+  price: 2000 # SCM
   equipment:
     outerClothing: ClothingOuterArmorBPVestMedium
 
@@ -18,4 +18,4 @@
 - type: loadout
   id: PDVClothingOuterArmorCV67
   equipment:
-    outerClothing: ClothingOuterHardsuitAshen # LuaM: ClothingOuterHardsuitVizier > ClothingOuterHardsuitAshen, the CV-68 comes in the station uplink set
+    outerClothing: ClothingOuterHardsuitAshen # SCM: ClothingOuterHardsuitVizier > ClothingOuterHardsuitAshen, the CV-68 comes in the station uplink set

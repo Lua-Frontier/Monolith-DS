@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Announcements; // LuaM
+using Content.Shared._SCM.Announcements; // SCM
 using System.Linq; // Corvax-TTS
 using Content.Shared.Administration;
 using Content.Shared.CCVar; // Corvax-TTS
@@ -30,7 +30,7 @@ namespace Content.Client.Administration.UI
             IoCManager.InjectDependencies(this);
 
             Announcement.Placeholder = new Rope.Leaf(_localization.GetString("admin-announce-announcement-placeholder"));
-            // LuaM: stable numeric channel IDs, displayed in the requested ordinary/server/faction/antag order.
+            // SCM: stable numeric channel IDs, displayed in the requested ordinary/server/faction/antag order.
             AnnounceMethod.AddItem(Loc.GetString("admin-screen-channel-ordinary"), (int) AdminAnnounceType.Station);
             AnnounceMethod.SetItemMetadata(0, AdminAnnounceType.Station);
             AnnounceMethod.AddItem(_localization.GetString("admin-announce-type-server"), (int) AdminAnnounceType.Server);
@@ -40,7 +40,7 @@ namespace Content.Client.Administration.UI
             AnnounceMethod.AddItem(_localization.GetString("admin-announce-type-antag"), (int) AdminAnnounceType.Antag);
             AnnounceMethod.SetItemMetadata(3, AdminAnnounceType.Antag);
             AnnounceMethod.OnItemSelected += AnnounceMethodOnOnItemSelected;
-            // LuaM-start: explicit style metadata, without inferring factions from RP sender text.
+            // SCM-start: explicit style metadata, without inferring factions from RP sender text.
             foreach (var style in Enum.GetValues<ScreenAnnouncementStyle>())
             {
                 var id = (int) style;
@@ -61,9 +61,9 @@ namespace Content.Client.Administration.UI
                 PortraitEntity.Editable = args.Id == (int) AdminAnnouncePortraitMode.Entity;
                 PortraitName.Editable = args.Id != (int) AdminAnnouncePortraitMode.None;
             };
-            // LuaM-end
+            // SCM-end
             VoiceSelector.OnItemSelected += args => VoiceSelector.SelectId(args.Id);
-            // LuaM: paste and typing both update submit state.
+            // SCM: paste and typing both update submit state.
             Announcement.OnTextChanged += _ => AnnounceButton.Disabled = string.IsNullOrWhiteSpace(Rope.Collapse(Announcement.TextRope));
 
             var ttsEnabled = _cfg.GetCVar(CCVars.TTSEnabled);
@@ -90,7 +90,7 @@ namespace Content.Client.Administration.UI
         private void AnnounceMethodOnOnItemSelected(OptionButton.ItemSelectedEventArgs args)
         {
             AnnounceMethod.SelectId(args.Id);
-            // LuaM: server notices remain vanilla chat-only. Keep draft fields while disabling
+            // SCM: server notices remain vanilla chat-only. Keep draft fields while disabling
             // controls that do not apply to this channel.
             var server = (AdminAnnounceType?) args.Button.SelectedMetadata == AdminAnnounceType.Server;
             var faction = (AdminAnnounceType?) args.Button.SelectedMetadata == AdminAnnounceType.Overwatch;

@@ -1,4 +1,0 @@
-- type: shader
-  id: LuaMWaterSubmersion
-  kind: source
-  path: "/Textures/_LuaM/Shaders/water_submersion.swsl"

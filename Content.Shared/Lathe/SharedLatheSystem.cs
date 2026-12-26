@@ -32,7 +32,7 @@ public abstract partial class SharedLatheSystem : EntitySystem
     [Dependency] private SharedSolutionContainerSystem _solution = default!;
     [Dependency] protected EntityQuery<StackComponent> _stackQuery = default!;
 
-    [Dependency] protected Robust.Shared.Configuration.IConfigurationManager RecipeConfig = default!; // LuaM
+    [Dependency] protected Robust.Shared.Configuration.IConfigurationManager RecipeConfig = default!; // SCM
 
     public readonly Dictionary<string, List<LatheRecipePrototype>> InverseRecipes = new();
 
@@ -56,7 +56,7 @@ public abstract partial class SharedLatheSystem : EntitySystem
         foreach (var id in packs)
         {
             var pack = _proto.Index(id);
-            recipes.UnionWith(pack.GetRecipes(RecipeConfig)); // LuaM
+            recipes.UnionWith(pack.GetRecipes(RecipeConfig)); // SCM
         }
     }
 
@@ -92,7 +92,7 @@ public abstract partial class SharedLatheSystem : EntitySystem
             foreach (var (material, needed) in recipe.Materials)
             {
                 var adjustedAmount = AdjustMaterial(needed, recipe.MaterialDiscountScale, ent.Comp.FinalMaterialUseMultiplier);
-                currentMaterial[material] = currentMaterial.GetValueOrDefault(material) - adjustedAmount * (batch.ItemsRequested - batch.ItemsPrinted); // LuaM
+                currentMaterial[material] = currentMaterial.GetValueOrDefault(material) - adjustedAmount * (batch.ItemsRequested - batch.ItemsPrinted); // SCM
             }
         }
         return currentMaterial;

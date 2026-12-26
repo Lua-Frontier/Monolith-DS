@@ -1,9 +1,0 @@
-- type: entity
-  id: LuaMShuttleCamera
-  name: hull camera
-  save: false
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Eye
-  - type: Transform
-    gridTraversal: false

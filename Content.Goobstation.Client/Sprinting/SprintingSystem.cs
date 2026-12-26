@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using Content.Goobstation.Shared.Sprinting;
-using Content.Shared.Movement.Components; // LuaM
-using Content.Shared.Movement.Systems; // LuaM
+using Content.Shared.Movement.Components; // SCM
+using Content.Shared.Movement.Systems; // SCM
 using Robust.Client.Animations;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -63,7 +63,7 @@ public sealed partial class SprintingSystem : SharedSprintingSystem
                 || _timing.CurTime - component.LastStep < component.TimeBetweenSteps)
                 continue;
 
-            if (TryComp<InputMoverComponent>(uid, out var mover) // LuaM
+            if (TryComp<InputMoverComponent>(uid, out var mover) // SCM
                 && (mover.HeldMoveButtons & MoveButtons.AnyDirection) == MoveButtons.None)
                 continue;
 

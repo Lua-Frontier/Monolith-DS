@@ -40,7 +40,7 @@
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
   - type: IconSmooth
-    key: shuttlewindows # LuaM: basewindows > shuttlewindows, the key of the diagonal shuttle windows
+    key: shuttlewindows # SCM: basewindows > shuttlewindows, the key of the diagonal shuttle windows
     base: swindow
   - type: Construction
     graph: Window

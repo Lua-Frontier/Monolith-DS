@@ -1,0 +1,104 @@
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMStations
+  name: guide-architecture-lua-m-stations # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Stations/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Stations/Stations.xml > /ServerInfo/_SCM/Guidebook/Sector/Stations/Index.xml
+  priority: 10 # SCM: 1 > 10 (section order)
+  children: # SCM: separate primary stations, roundstart objects and events
+  - SCMColossusCentral
+  - SCMMedical
+  - SCMCamelot
+  - SCMHalicon
+  - SCMHelios
+  - ColossusSiteHokkaido
+  - SCMArcturus
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMColossusCentral
+  name: guide-entry-scm-colossus-central
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Stations/ColossusCentral.xml" # SCM: /ServerInfo/_SCM/Guidebook/Stations/ColossusCentral.xml > /ServerInfo/_SCM/Guidebook/Sector/Stations/ColossusCentral.xml
+  priority: 10 # SCM: 0 > 10 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMMedical
+  name: guide-entry-scm-medical
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Stations/Medical.xml" # SCM: /ServerInfo/_SCM/Guidebook/Stations/Medical.xml > /ServerInfo/_SCM/Guidebook/Sector/Stations/Medical.xml
+  priority: 20 # SCM: 0 > 20 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMCamelot
+  name: guide-entry-scm-camelot
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Stations/Camelot.xml" # SCM: /ServerInfo/_SCM/Guidebook/Stations/Camelot.xml > /ServerInfo/_SCM/Guidebook/Sector/Stations/Camelot.xml
+  priority: 30 # SCM: 0 > 30 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMHalicon
+  name: guide-entry-scm-halicon
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Stations/Halicon.xml" # SCM: /ServerInfo/_SCM/Guidebook/Stations/Halicon.xml > /ServerInfo/_SCM/Guidebook/Sector/Stations/Halicon.xml
+  priority: 40 # SCM: 0 > 40 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMArcturus
+  name: guide-entry-scm-arcturus
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Stations/Arcturus.xml" # SCM: /ServerInfo/_SCM/Guidebook/Stations/Arcturus.xml > /ServerInfo/_SCM/Guidebook/Sector/Stations/Arcturus.xml
+  priority: 70 # SCM: 60 > 70 (station order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMTradeMall
+  name: guide-entry-scm-trade-mall
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Stations/TradeMall.xml" # SCM: /ServerInfo/_SCM/Guidebook/Stations/TradeMall.xml > /ServerInfo/_SCM/Guidebook/Sector/Stations/TradeMall.xml
+  priority: 70 # SCM: 0 > 70 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMMonolithWreck
+  name: guide-sector-lua-m-monolith-wreck # SCM: sector navigation
+  text: "/ServerInfo/_SCM/Guidebook/Sector/MonolithWreck.xml" # SCM: /ServerInfo/_SCM/Guidebook/Stations/MonolithWreck.xml > /ServerInfo/_SCM/Guidebook/Sector/MonolithWreck.xml
+  priority: 10 # SCM: 0 > 10 (section order)
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMGameModes
+  name: guide-sector-lua-m-game-modes # SCM: sector navigation
+  text: /ServerInfo/_SCM/Guidebook/Sector/Events/Index.xml # SCM: sector navigation
+  priority: 50 # SCM: 0 > 50 (section order)
+  children: # SCM: separate primary stations, roundstart objects and events
+  - ColossusEventSyndicateCache
+  - ColossusEventTSFVault
+  - ColossusEventSyndicateShuttle
+  - ColossusEventPreFracture
+  - ColossusEventMonolithFragments
+  - SCMMonolithWreck
+  - ColossusEventSalvage
+  - ColossusEventADSFleet
+  - ColossusEventAsakimShips
+  - ColossusEventDeliveries
+# SCM-end
+
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: SCMHelios
+  name: guide-architecture-lua-m-helios # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Sector/Stations/Helios.xml" # SCM: /ServerInfo/_SCM/Guidebook/Stations/Helios.xml > /ServerInfo/_SCM/Guidebook/Sector/Stations/Helios.xml
+  priority: 50 # SCM: 0 > 50 (section order)
+# SCM-end
+
+- type: guideEntry
+  id: ColossusOrientation
+  name: guide-architecture-colossus-orientation # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Ships/Orientation.xml
+  priority: 30 # SCM: 0 > 30 (section order)

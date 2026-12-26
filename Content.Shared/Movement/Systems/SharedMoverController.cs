@@ -11,7 +11,7 @@ using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Events;
 using Content.Shared.Shuttles.Components;
 using Content.Shared.Tag;
-using Content.Shared.Throwing; // LuaM
+using Content.Shared.Throwing; // SCM
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
@@ -27,8 +27,8 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using PullableComponent = Content.Shared.Movement.Pulling.Components.PullableComponent;
 using Content.Shared.StepTrigger.Components; // Delta V-NoShoesSilentFootstepsComponent
-using Content.Shared._LuaM.Performance; // LuaM
-using Content.Shared._LuaM.Clothing; // LuaM
+using Content.Shared._SCM.Performance; // SCM
+using Content.Shared._SCM.Clothing; // SCM
 
 namespace Content.Shared.Movement.Systems;
 
@@ -52,12 +52,12 @@ public abstract partial class SharedMoverController : VirtualController
     [Dependency] private   SharedTransformSystem _transform = default!;
     [Dependency] private   TagSystem _tags = default!;
     [Dependency] private   IEntityManager _entities = default!; // Delta V-NoShoesSilentFootstepsComponent
-    [Dependency] private   SpeedTieredFootstepsSystem _speedTieredFootsteps = default!; // LuaM
+    [Dependency] private   SpeedTieredFootstepsSystem _speedTieredFootsteps = default!; // SCM
 
-    private readonly List<FootstepModifierComponent> _footstepSurfaces = new(); // LuaM: the entities changing the footsteps on the stepped tile
+    private readonly List<FootstepModifierComponent> _footstepSurfaces = new(); // SCM: the entities changing the footsteps on the stepped tile
 
     protected EntityQuery<CanMoveInAirComponent> CanMoveInAirQuery;
-    protected EntityQuery<ThrownItemComponent> ThrownItemQuery; // LuaM
+    protected EntityQuery<ThrownItemComponent> ThrownItemQuery; // SCM
     protected EntityQuery<FootstepModifierComponent> FootstepModifierQuery;
     protected EntityQuery<FTLComponent> FTLQuery;
     protected EntityQuery<InputMoverComponent> MoverQuery;
@@ -103,7 +103,7 @@ public abstract partial class SharedMoverController : VirtualController
         XformQuery = GetEntityQuery<TransformComponent>();
         NoRotateQuery = GetEntityQuery<NoRotateOnMoveComponent>();
         CanMoveInAirQuery = GetEntityQuery<CanMoveInAirComponent>();
-        ThrownItemQuery = GetEntityQuery<ThrownItemComponent>(); // LuaM
+        ThrownItemQuery = GetEntityQuery<ThrownItemComponent>(); // SCM
         FootstepModifierQuery = GetEntityQuery<FootstepModifierComponent>();
         MapGridQuery = GetEntityQuery<MapGridComponent>();
         MapQuery = GetEntityQuery<MapComponent>();
@@ -224,8 +224,8 @@ public abstract partial class SharedMoverController : VirtualController
         var weightless = _gravity.IsWeightless(uid);
         var inAirHelpless = false;
 
-        // LuaM: thrown mobs (jumps, dashes) can't steer in the air, otherwise ground friction eats the throw
-        if (physicsComponent.BodyStatus != BodyStatus.OnGround && (!CanMoveInAirQuery.HasComponent(uid) || ThrownItemQuery.HasComponent(uid))) // LuaM: added ThrownItemQuery check
+        // SCM: thrown mobs (jumps, dashes) can't steer in the air, otherwise ground friction eats the throw
+        if (physicsComponent.BodyStatus != BodyStatus.OnGround && (!CanMoveInAirQuery.HasComponent(uid) || ThrownItemQuery.HasComponent(uid))) // SCM: added ThrownItemQuery check
         {
             if (!weightless)
             {
@@ -264,7 +264,7 @@ public abstract partial class SharedMoverController : VirtualController
 
             // If we're not on a grid, and not able to move in space check if we're close enough to a grid to touch.
             if (!touching && MobMoverQuery.TryComp(uid, out var mobMover))
-                touching |= IsAroundColliderCached(_lookup, (uid, physicsComponent, mobMover, xform)); // LuaM
+                touching |= IsAroundColliderCached(_lookup, (uid, physicsComponent, mobMover, xform)); // SCM
 
             // If we're touching then use the weightless values
             if (touching)
@@ -483,10 +483,10 @@ public abstract partial class SharedMoverController : VirtualController
         var (uid, collider, mover, transform) = entity;
         var enlargedAABB = _lookup.GetWorldAABB(entity.Owner, transform).Enlarged(mover.GrabRange);
 
-        // LuaM-start
+        // SCM-start
         _aroundColliderSet.ClearAndTrim();
         lookupSystem.GetEntitiesIntersecting(transform.MapID, enlargedAABB, _aroundColliderSet, LookupFlags.Static);
-        // LuaM-end
+        // SCM-end
         foreach (var otherEntity in _aroundColliderSet)
         {
             if (otherEntity == uid)
@@ -601,7 +601,7 @@ public abstract partial class SharedMoverController : VirtualController
         // If the coordinates have a FootstepModifier component
         // i.e. component that emit sound on footsteps emit that sound
         var anchored = _mapSystem.GetAnchoredEntities(xform.GridUid.Value, grid, position);
-        _footstepSurfaces.Clear(); // LuaM
+        _footstepSurfaces.Clear(); // SCM
 
         while (anchored.MoveNext(out var maybeFootstep))
         {
@@ -613,13 +613,13 @@ public abstract partial class SharedMoverController : VirtualController
                 return true;
             }
 
-            // LuaM-start: the surfaces are picked by priority below, so a catwalk over water is always a catwalk
+            // SCM-start: the surfaces are picked by priority below, so a catwalk over water is always a catwalk
             if (FootstepModifierQuery.TryComp(maybeFootstep, out var surfaceModifier))
                 _footstepSurfaces.Add(surfaceModifier);
-            // LuaM-end
+            // SCM-end
         }
 
-        // LuaM-start
+        // SCM-start
         if (_footstepSurfaces.Count > 1)
             _footstepSurfaces.Sort((a, b) => b.Priority.CompareTo(a.Priority));
 
@@ -639,19 +639,19 @@ public abstract partial class SharedMoverController : VirtualController
                 return sound != null;
             }
         }
-        // LuaM-end
+        // SCM-end
 
         // Frontier
         if (_inventory.TryGetSlotEntity(uid, "outerClothing", out var outerClothing) &&
             TryComp<FootstepModifierComponent>(outerClothing, out var outerModifier))
         {
-            // LuaM-start: suits step on grass, snow, dirt, wood and carpet without the metal clank
+            // SCM-start: suits step on grass, snow, dirt, wood and carpet without the metal clank
             if (tileDef == null && _mapSystem.TryGetTileRef(xform.GridUid.Value, grid, position, out var suitTileRef))
                 tileDef = (ContentTileDefinition) _tileDefinitionManager[suitTileRef.Tile.TypeId];
 
             if (tileDef != null && _speedTieredFootsteps.TryGetSurfaceSound(outerClothing.Value, tileDef, out sound))
                 return true;
-            // LuaM-end
+            // SCM-end
 
             sound = outerModifier.FootstepSoundCollection;
             return sound != null;

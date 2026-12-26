@@ -38,7 +38,7 @@ public sealed partial class LoadoutGroupPrototype : IPrototype
     [DataField(required: true)]
     public List<ProtoId<LoadoutPrototype>> Loadouts = new();
 
-    [DataField] public List<ProtoId<LoadoutGroupPrototype>>? MigrateFrom; // LuaM
+    [DataField] public List<ProtoId<LoadoutGroupPrototype>>? MigrateFrom; // SCM
 
     // Frontier: loadout redundancy
     /// <summary>
@@ -57,7 +57,7 @@ public sealed partial class LoadoutGroupPrototype : IPrototype
     public List<ProtoId<LoadoutPrototype>> Fallbacks = new();
     // End Frontier
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Pins one item for this role in the shared group. Only mandatory groups also
     /// use it for new selections and when the player cannot afford their choice.
@@ -74,5 +74,5 @@ public sealed partial class LoadoutGroupPrototype : IPrototype
 
         return Fallbacks;
     }
-    // LuaM-end
+    // SCM-end
 }

@@ -71,7 +71,7 @@ public sealed partial class CritMobActionsSystem : EntitySystem
                     || !_mobState.IsCritical(uid))
                     return;
 
-                if (_chat.BlockRestrictedText(actor.PlayerSession, lastWords)) // LuaM
+                if (_chat.BlockRestrictedText(actor.PlayerSession, lastWords)) // SCM
                     return;
 
                 if (lastWords.Length > MaxLastWordsLength)

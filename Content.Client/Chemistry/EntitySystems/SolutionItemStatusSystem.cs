@@ -2,7 +2,7 @@
 using Content.Client.Chemistry.UI;
 using Content.Client.Items;
 using Content.Shared.Chemistry.EntitySystems;
-using Content.Shared.Nutrition.Components; // LuaM
+using Content.Shared.Nutrition.Components; // SCM
 
 namespace Content.Client.Chemistry.EntitySystems;
 
@@ -19,10 +19,10 @@ public sealed partial class SolutionItemStatusSystem : EntitySystem
         base.Initialize();
         Subs.ItemStatus<SolutionItemStatusComponent>(
             entity => new SolutionStatusControl(entity, EntityManager, _solutionContainerSystem));
-        SubscribeLocalEvent<DrinkComponent, ComponentStartup>(OnDrinkStartup); // LuaM
+        SubscribeLocalEvent<DrinkComponent, ComponentStartup>(OnDrinkStartup); // SCM
     }
 
-    // LuaM start
+    // SCM start
     // -- Бутылки, банки и прочие напитки показывают объём в статусе предмета, как мензурки
     private void OnDrinkStartup(Entity<DrinkComponent> ent, ref ComponentStartup args)
     {
@@ -32,5 +32,5 @@ public sealed partial class SolutionItemStatusSystem : EntitySystem
         var status = AddComp<SolutionItemStatusComponent>(ent);
         status.Solution = ent.Comp.Solution;
     }
-    // LuaM end
+    // SCM end
 }

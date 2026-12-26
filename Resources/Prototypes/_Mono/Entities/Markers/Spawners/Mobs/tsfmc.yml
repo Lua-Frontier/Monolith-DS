@@ -14,9 +14,9 @@
   - MobHumanoidHostileBase
   id: MobTSFMCBase
   components:
-  - type: HTN # LuaM: SimpleRangedHostileCompound > LuaMInnateRangedHostileCompound, no weapon pickup, a held gun replaced their own one
+  - type: HTN # SCM: SimpleRangedHostileCompound > SCMInnateRangedHostileCompound, no weapon pickup, a held gun replaced their own one
     rootTask:
-      task: LuaMInnateRangedHostileCompound
+      task: SCMInnateRangedHostileCompound
   - type: Body
     prototype: HumanSyntheticOrgans # New set of synthetic organs grants faster removal of toxins from bloodstream
     requiredLegs: 2
@@ -46,7 +46,7 @@
   - type: MovementSpeedModifier
     baseWalkSpeed : 4.5
     baseSprintSpeed : 4.5
-  # LuaM-start: magboots always on without slowdown, 250u of blood that can't be restored from outside, 150 to crit and regeneration
+  # SCM-start: magboots always on without slowdown, 250u of blood that can't be restored from outside, 150 to crit and regeneration
   - type: Magboots
   - type: NoSlip
   - type: Bloodstream
@@ -64,7 +64,7 @@
       groups:
         Brute: -1
         Burn: -1
-  # LuaM-end
+  # SCM-end
 
 # TSFMC Mobs
 
@@ -84,14 +84,14 @@
         path: /Audio/_NF/Effects/silence.ogg
     - type: BasicEntityAmmoProvider
       proto: Bullet68x52mmCaseless
-      capacity: 5 # LuaM: 1 > 5, an empty gun made the AI drop to melee after every shot
-      count: 5 # LuaM: 1 > 5
+      capacity: 5 # SCM: 1 > 5, an empty gun made the AI drop to melee after every shot
+      count: 5 # SCM: 1 > 5
     - type: Gun
       minAngle: 5
       maxAngle: 20
       damageModifier: 0.8
       showExamineText: false
-      fireRate: 4 # LuaM: 8 > 4, same as the recharge (0.25), so the gun never runs dry
+      fireRate: 4 # SCM: 8 > 4, same as the recharge (0.25), so the gun never runs dry
       selectedMode: FullAuto
       availableModes:
       - FullAuto
@@ -151,16 +151,16 @@
   id: MobTSFMCBaseD
   categories: [ HideSpawnMenu ]
   components:
-    - type: NpcPersonalShieldUser # LuaM: turns on the energy shield of its hardsuit
+    - type: NpcPersonalShieldUser # SCM: turns on the energy shield of its hardsuit
     - type: Loadout
       prototypes:
         - TSFMCMobGearD
-    # LuaM-start: shoots 6.8x52mm plasma rounds
+    # SCM-start: shoots 6.8x52mm plasma rounds
     - type: BasicEntityAmmoProvider
       proto: Bullet68x52mmCaselessPlasma
       capacity: 5
       count: 5
-    # LuaM-end
+    # SCM-end
 
 # TSF regular Gear Loadouts
 
@@ -174,7 +174,7 @@
     neck: ClothingNeckIFFCyan
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitM82b
-    back: ClothingBackpackTSFLootA # LuaM: ClothingBackpackTsfmc > ClothingBackpackTSFLootA, loot box
+    back: ClothingBackpackTSFLootA # SCM: ClothingBackpackTsfmc > ClothingBackpackTSFLootA, loot box
     pocket2: DoubleEmergencyAirTankFilled
 #    id: CadetPDA
 
@@ -188,7 +188,7 @@
     neck: ClothingNeckIFFCyan
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitM82c
-    back: ClothingBackpackTSFLootB # LuaM: ClothingBackpackTsfmc > ClothingBackpackTSFLootB, loot box
+    back: ClothingBackpackTSFLootB # SCM: ClothingBackpackTsfmc > ClothingBackpackTSFLootB, loot box
     pocket2: DoubleEmergencyAirTankFilled
 #    id: CadetPDA
 
@@ -202,7 +202,7 @@
     neck: ClothingNeckIFFCyan
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitM86
-    back: ClothingBackpackTSFLootC # LuaM: ClothingBackpackTsfmc > ClothingBackpackTSFLootC, loot box
+    back: ClothingBackpackTSFLootC # SCM: ClothingBackpackTsfmc > ClothingBackpackTSFLootC, loot box
     pocket2: DoubleEmergencyAirTankFilled
 #    id: CadetPDA
 
@@ -216,7 +216,7 @@
     neck: ClothingNeckIFFCyan
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitNfsdExperimental
-    back: ClothingBackpackTSFShieldedLoot # LuaM: ClothingBackpackTsfmc > ClothingBackpackTSFShieldedLoot, loot box
+    back: ClothingBackpackTSFShieldedLoot # SCM: ClothingBackpackTsfmc > ClothingBackpackTSFShieldedLoot, loot box
     pocket2: DoubleEmergencyAirTankFilled
 #    id: CadetPDA
 
@@ -232,7 +232,7 @@
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterArmorBPVestMedium
-    back: ClothingBackpackTSFLootA # LuaM: ClothingBackpackTsfmc > ClothingBackpackTSFLootA, loot box
+    back: ClothingBackpackTSFLootA # SCM: ClothingBackpackTsfmc > ClothingBackpackTSFLootA, loot box
     pocket2: DoubleEmergencyAirTankFilled
 #    id: CadetPDA
 
@@ -246,7 +246,7 @@
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitM82c
-    back: ClothingBackpackTSFLootB # LuaM: ClothingBackpackTsfmc > ClothingBackpackTSFLootB, loot box
+    back: ClothingBackpackTSFLootB # SCM: ClothingBackpackTsfmc > ClothingBackpackTSFLootB, loot box
     pocket2: DoubleEmergencyAirTankFilled
 #    id: CadetPDA
 
@@ -260,7 +260,7 @@
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitM86
-    back: ClothingBackpackTSFLootC # LuaM: ClothingBackpackTsfmc > ClothingBackpackTSFLootC, loot box
+    back: ClothingBackpackTSFLootC # SCM: ClothingBackpackTsfmc > ClothingBackpackTSFLootC, loot box
     pocket2: DoubleEmergencyAirTankFilled
 #    id: CadetPDA
 
@@ -274,6 +274,6 @@
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitNfsdExperimental
-    back: ClothingBackpackTSFShieldedLoot # LuaM: ClothingBackpackTsfmc > ClothingBackpackTSFShieldedLoot, loot box
+    back: ClothingBackpackTSFShieldedLoot # SCM: ClothingBackpackTsfmc > ClothingBackpackTSFShieldedLoot, loot box
     pocket2: DoubleEmergencyAirTankFilled
 #    id: CadetPDA

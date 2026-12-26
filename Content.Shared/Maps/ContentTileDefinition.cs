@@ -52,7 +52,7 @@ namespace Content.Shared.Maps
         /// Monolith - Goobstation
         /// Tile deconstruct do-after time multiplier
         [DataField]
-        public float DeconstructTimeMultiplier { get; private set; } = 1f; // LuaM added default value (1f)
+        public float DeconstructTimeMultiplier { get; private set; } = 1f; // SCM added default value (1f)
 
         // Delta V
         // [DataField("canShovel")] public bool CanShovel { get; private set; }
@@ -79,7 +79,7 @@ namespace Content.Shared.Maps
         /// </summary>
         [DataField("friction")] public float Friction { get; set; } = 1f;
 
-        [DataField] public float VehicleSpeedFactor { get; private set; } = 1f; // LuaM
+        [DataField] public float VehicleSpeedFactor { get; private set; } = 1f; // SCM
 
         [DataField("variants")] public byte Variants { get; set; } = 1;
 
@@ -151,12 +151,12 @@ namespace Content.Shared.Maps
         /// </summary>
         [DataField("indestructible")] public bool Indestructible = false;
 
-        // LuaM-start
+        // SCM-start
         /// <summary>
         /// How much harder an explosion has to be to break this tile: its intensity is divided by this value.
         /// </summary>
         [DataField] public float ExplosionResistance = 1f;
-        // LuaM-end
+        // SCM-end
 
         public void AssignTileId(ushort id)
         {

@@ -53,7 +53,7 @@ public sealed partial class GrabIntentSystem
 
         // Martial artists grab the downed ones firmly right away
         if (newStage == GrabStage.Soft
-            && TryComp<MartialArtsKnowledgeComponent>(pullerUid, out var knowledge) && knowledge.Enabled // LuaM
+            && TryComp<MartialArtsKnowledgeComponent>(pullerUid, out var knowledge) && knowledge.Enabled // SCM
             && _standing.IsDown(pullableUid))
             newStage = GrabStage.Hard;
 
@@ -179,7 +179,7 @@ public sealed partial class GrabIntentSystem
 
     #region Virtual items
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// A hands-free pull needs a virtual item from Hard onward so the target can be thrown.
     /// Regular pulls already occupy one hand and only need another for a choke.
@@ -190,7 +190,7 @@ public sealed partial class GrabIntentSystem
     {
         var requiredStage = puller.Comp1.NeedsHands ? GrabStage.Suffocate : GrabStage.Hard;
         var needed = stage >= requiredStage ? 1 : 0;
-        // LuaM-end
+        // SCM-end
         var items = GetGrabVirtualItems(puller, pullable);
         var delta = needed - items.Count;
 

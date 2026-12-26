@@ -25,7 +25,7 @@ public abstract partial class SharedClockSystem : EntitySystem
     public string GetClockTimeText(Entity<ClockComponent> ent)
     {
         var time = GetClockTime(ent);
-        return time.ToString(ent.Comp.ShowSeconds ? @"hh\:mm\:ss" : @"hh\:mm"); // LuaM
+        return time.ToString(ent.Comp.ShowSeconds ? @"hh\:mm\:ss" : @"hh\:mm"); // SCM
     }
 
     private TimeSpan GetGlobalTime()

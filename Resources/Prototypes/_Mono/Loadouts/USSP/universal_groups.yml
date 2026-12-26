@@ -6,13 +6,13 @@
   - USSPBackpack
   - USSPDuffel
   - USSPSatchel
-# LuaM-start: the mercenary list as well
+# SCM-start: the mercenary list as well
   subgroups:
   - MercenaryBackpack
   - MonoMercenaryBackpack
   - PilotBackpack
   - ContractorBackpack
-# LuaM-end
+# SCM-end
   fallbacks:
   - USSPBackpack
 
@@ -25,7 +25,7 @@
   - USSPCombatWebbing
   - USSPCombatWebbingLarge
   - USSPCombatWebbingMedical
-# LuaM-start: the mercenary list as well, the webbings below come from it
+# SCM-start: the mercenary list as well, the webbings below come from it
 #  - MercenaryClothingBeltWebbingsNormalBlack
 #  - MercenaryClothingBeltWebbingsBigBlack
 #  - MercenaryClothingBeltWebbingsNormalRangerGreen
@@ -36,7 +36,7 @@
   - MercenaryBelt
   - MonoMercenaryChestrig
   - ContractorBelt
-# LuaM-end
+# SCM-end
   fallbacks:
   - USSPCombatWebbing
 
@@ -45,18 +45,18 @@
   name: loadout-group-contractor-belt
   minLimit: 1
   maxLimit: 1
-  loadouts: [] # LuaM: both come from the mercenary list now
-#  - ContractorClothingBeltHolster # Commented by LuaM
-#  - MercenaryClothingBeltSecurityEmpty # Commented by LuaM
+  loadouts: [] # SCM: both come from the mercenary list now
+#  - ContractorClothingBeltHolster # Commented by SCM
+#  - MercenaryClothingBeltSecurityEmpty # Commented by SCM
   subgroups:
   - USSPBelt
-# LuaM-start: the mercenary list as well
+# SCM-start: the mercenary list as well
   - MercenaryBelt
   - MonoMercenaryChestrig
   - ContractorBelt
   fallbacks:
   - ContractorClothingBeltHolster # it was the first item, so the default
-# LuaM-end
+# SCM-end
 
 - type: loadoutGroup
   id: USSPOuterClothingOfficer
@@ -67,13 +67,13 @@
   subgroups:
   - TsfmcOuterClothing
   - USSPOuterClothing
-# LuaM-start: the mercenary list as well
+# SCM-start: the mercenary list as well
   - MercenaryOuterClothing
   - MonoMercenaryOuterClothing
   - PilotOuterClothing
   - ContractorOuterClothing
-# LuaM-end
-  - LuaMMercenaryOuterClothing # LuaM
+# SCM-end
+  - SCMMercenaryOuterClothing # SCM
 
 - type: loadoutGroup
   id: USSPOuterClothing
@@ -82,29 +82,29 @@
   - USSPClothingL10
   subgroups:
   - TsfmcOuterClothing
-# LuaM-start: the mercenary list as well
+# SCM-start: the mercenary list as well
   - MercenaryOuterClothing
   - MonoMercenaryOuterClothing
   - PilotOuterClothing
   - ContractorOuterClothing
-# LuaM-end
-  - LuaMMercenaryOuterClothing # LuaM
+# SCM-end
+  - SCMMercenaryOuterClothing # SCM
 
 - type: loadoutGroup
   id: USSPJumpsuit
   name: loadout-group-contractor-jumpsuit
-  hidden: false # No point in showing this, it gets auto-selected. # LuaM: true > false, the mercenary jumpsuits can be picked
+  hidden: false # No point in showing this, it gets auto-selected. # SCM: true > false, the mercenary jumpsuits can be picked
   minLimit: 1
   loadouts:
   - USSPClothingJumpsuit
-# LuaM-start: the mercenary list as well
+# SCM-start: the mercenary list as well
   subgroups:
   - MercenaryJumpsuit
   - MonoMercenaryJumpsuit
   - PilotJumpsuit
   - ContractorJumpsuit
-# LuaM-end
-  - LuaMMercenaryJumpsuit # LuaM
+# SCM-end
+  - SCMMercenaryJumpsuit # SCM
   fallbacks:
   - USSPClothingJumpsuit
 
@@ -115,14 +115,14 @@
   loadouts:
   - USSPClothingServiceDress
   - USSPClothingJumpsuit
-# LuaM-start: the mercenary list as well
+# SCM-start: the mercenary list as well
   subgroups:
   - MercenaryJumpsuit
   - MonoMercenaryJumpsuit
   - PilotJumpsuit
   - ContractorJumpsuit
-# LuaM-end
-  - LuaMMercenaryJumpsuit # LuaM
+# SCM-end
+  - SCMMercenaryJumpsuit # SCM
   fallbacks:
   - USSPClothingJumpsuit
 
@@ -132,7 +132,7 @@
   minLimit: 1
   loadouts:
   - USSPMedHud
-# LuaM-start: the mercenary list as well, the glasses below come from it
+# SCM-start: the mercenary list as well, the glasses below come from it
 #  - MercenaryClothingEyesBallisticGogglesGreen
 #  - MercenaryClothingEyesBallisticGogglesRed
 #  - MercenaryClothingEyesGlassesSunglasses
@@ -141,7 +141,7 @@
   - MonoMercenaryBallisticGoggles
   - PilotGlasses
   - ContractorGlasses
-# LuaM-end
+# SCM-end
 
 - type: loadoutGroup
   id: USSPHead
@@ -150,15 +150,15 @@
   - USSPHelmet
   - USSPHeavyHelmet
   - USSPBeret
-#  - ContractorClothingHeadHatUshanka # Commented by LuaM: comes from the mercenary list
-# LuaM-start: the mercenary list as well
+#  - ContractorClothingHeadHatUshanka # Commented by SCM: comes from the mercenary list
+# SCM-start: the mercenary list as well
   subgroups:
   - MercenaryHead
   - PilotHead
   - ContractorHead
   - MonoMercenaryHead
-# LuaM-end
-  - LuaMMercenaryHead # LuaM
+# SCM-end
+  - SCMMercenaryHead # SCM
 
 - type: loadoutGroup
   id: USSPEars
@@ -185,15 +185,15 @@
   name: loadout-group-contractor-head
   loadouts:
   - USSPCommissarCap
-#  - ContractorClothingHeadHatUshanka # Commented by LuaM: comes from the mercenary list
-# LuaM-start: the mercenary list as well
+#  - ContractorClothingHeadHatUshanka # Commented by SCM: comes from the mercenary list
+# SCM-start: the mercenary list as well
   subgroups:
   - MercenaryHead
   - PilotHead
   - ContractorHead
   - MonoMercenaryHead
-# LuaM-end
-  - LuaMMercenaryHead # LuaM
+# SCM-end
+  - SCMMercenaryHead # SCM
 
 - type: loadoutGroup
   id: USSPHeadOfficer
@@ -202,22 +202,22 @@
   - USSPOfficerCap
   subgroups:
   - USSPHead
-# LuaM-start: the mercenary list as well
+# SCM-start: the mercenary list as well
   - MercenaryHead
   - PilotHead
   - ContractorHead
   - MonoMercenaryHead
-# LuaM-end
-  - LuaMMercenaryHead # LuaM
+# SCM-end
+  - SCMMercenaryHead # SCM
 
 - type: loadoutGroup
   id: USSPGloves
   name: loadout-group-contractor-gloves
-  loadouts: [] # LuaM: all three come from the mercenary list now
-#  - MercenaryClothingHandsGlovesTacticalCombatBlack # Commented by LuaM
-#  - MercenaryClothingHandsGlovesTacticalCombatRangerGreen # Commented by LuaM
-#  - MercenaryClothingHandsGlovesTacticalCombatTan # Commented by LuaM
-# LuaM-start: the mercenary list as well
+  loadouts: [] # SCM: all three come from the mercenary list now
+#  - MercenaryClothingHandsGlovesTacticalCombatBlack # Commented by SCM
+#  - MercenaryClothingHandsGlovesTacticalCombatRangerGreen # Commented by SCM
+#  - MercenaryClothingHandsGlovesTacticalCombatTan # Commented by SCM
+# SCM-start: the mercenary list as well
   subgroups:
   - MercenaryGloves
   - MonoMercenaryGloves
@@ -225,21 +225,21 @@
   - ContractorGloves
   fallbacks:
   - MercenaryClothingHandsGlovesTacticalCombatBlack # it was the first item, so the default
-# LuaM-end
+# SCM-end
 
 - type: loadoutGroup
   id: USSPCommissarGloves
   name: loadout-group-contractor-gloves
-  hidden: false # No point in showing this, it gets auto-selected. # LuaM: true > false, the mercenary gloves can be picked
-  loadouts: [] # LuaM: the white gloves come from the mercenary list now
-#  - MercenaryClothingHandsGlovesTacticalCombatWhite # Commented by LuaM
-# LuaM-start: the mercenary list as well
+  hidden: false # No point in showing this, it gets auto-selected. # SCM: true > false, the mercenary gloves can be picked
+  loadouts: [] # SCM: the white gloves come from the mercenary list now
+#  - MercenaryClothingHandsGlovesTacticalCombatWhite # Commented by SCM
+# SCM-start: the mercenary list as well
   subgroups:
   - MercenaryGloves
   - MonoMercenaryGloves
   - PilotGloves
   - ContractorGloves
-# LuaM-end
+# SCM-end
   fallbacks:
   - MercenaryClothingHandsGlovesTacticalCombatWhite
 
@@ -248,28 +248,28 @@
   name: loadout-group-contractor-balaclava
   minLimit: 0
   maxLimit: 1
-  loadouts: [] # LuaM: all three come from the mercenary list now
-#  - MercenaryClothingBalaclavaSkiMaskBlack # Commented by LuaM
-#  - MercenaryClothingBalaclavaSkiMaskRangerGreen # Commented by LuaM
-#  - MercenaryClothingBalaclavaSkiMaskTan # Commented by LuaM
-  subgroups: # LuaM
-  - MercenaryBalaclava # LuaM
+  loadouts: [] # SCM: all three come from the mercenary list now
+#  - MercenaryClothingBalaclavaSkiMaskBlack # Commented by SCM
+#  - MercenaryClothingBalaclavaSkiMaskRangerGreen # Commented by SCM
+#  - MercenaryClothingBalaclavaSkiMaskTan # Commented by SCM
+  subgroups: # SCM
+  - MercenaryBalaclava # SCM
 
 - type: loadoutGroup
   id: USSPNeck
   name: loadout-group-contractor-neck
   minLimit: 0
   maxLimit: 1
-  loadouts: [] # LuaM: all of them come from the mercenary list now
-#  - ContractorCDDogtags # Commented by LuaM
-#  - ContractorClothingNeckStethoscope # Commented by LuaM
-#  - ContractorClothingNeckIFFRed # Commented by LuaM
-#  - ContractorClothingNeckPonchoBlack # Commented by LuaM
-#  - ContractorClothingNeckPonchoSmallBlack # Commented by LuaM
-#  - ContractorClothingNeckPonchoSmallWhite # Commented by LuaM
-  subgroups: # LuaM
-  - MercenaryNeck # LuaM
-  - ContractorNeck # LuaM
+  loadouts: [] # SCM: all of them come from the mercenary list now
+#  - ContractorCDDogtags # Commented by SCM
+#  - ContractorClothingNeckStethoscope # Commented by SCM
+#  - ContractorClothingNeckIFFRed # Commented by SCM
+#  - ContractorClothingNeckPonchoBlack # Commented by SCM
+#  - ContractorClothingNeckPonchoSmallBlack # Commented by SCM
+#  - ContractorClothingNeckPonchoSmallWhite # Commented by SCM
+  subgroups: # SCM
+  - MercenaryNeck # SCM
+  - ContractorNeck # SCM
 
 - type: loadoutGroup
   id: USSPBureaucracy

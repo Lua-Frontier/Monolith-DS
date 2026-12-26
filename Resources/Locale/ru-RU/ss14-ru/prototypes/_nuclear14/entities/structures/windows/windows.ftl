@@ -32,7 +32,7 @@ ent-N14WindowHouseBrokenVertical = { ent-N14WindowBase }
     .desc = { ent-N14WindowBase.desc }
 ent-N14WindowHouseWoodBroken = { ent-N14WindowBase }
     .desc = { ent-N14WindowBase.desc }
-# LuaM-start
+# SCM-start
 ent-N14WindowStoreLeft = витрина магазина
     .desc = Большое стекло, за которым выставляют товары.
     .suffix = Левая секция
@@ -51,4 +51,4 @@ ent-N14WindowStoreMiddleVertical = витрина магазина
 ent-N14WindowStoreTop = витрина магазина
     .desc = { ent-N14WindowStoreLeft.desc }
     .suffix = Верхняя секция
-# LuaM-end
+# SCM-end

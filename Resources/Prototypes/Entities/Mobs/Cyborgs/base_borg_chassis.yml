@@ -139,7 +139,7 @@
     activated: false # gets activated when a mind is added
     onUse: false # no item-borg toggling sorry
   #- type: ItemTogglePointLight # Mono - Light removal PR: Borg Adjustments
-# LuaM-start:
+# SCM-start:
   - type: NightVision # Gen 3 wide-quadtube
     relayOverlay: false
     goggleEffect: true
@@ -175,11 +175,11 @@
       isLooped: true
   - type: PointLight
     enabled: false
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
     radius: 20
     netsync: false
-# LuaM-end.
+# SCM-end.
   - type: AccessToggle
   # TODO: refactor movement to just be based on toggle like speedboots but for the boots themselves
   # TODO: or just have sentient speedboots be fast idk
@@ -211,7 +211,7 @@
     sounds:
       Unsexed: UnisexSilicon
   - type: UnblockableSpeech
-  - type: DamagedSiliconSpeech # LuaM
+  - type: DamagedSiliconSpeech # SCM
   - type: FootstepModifier
     footstepSoundCollection:
       collection: FootstepBorg
@@ -392,7 +392,7 @@
   - type: RandomMetadata
     nameSegments:
       # - names_borg # Frontier
-      - NFNamesBorg # Frontier # LuaM: NFNamesBorgUnlocalized > NFNamesBorg, the dataset is commented out
+      - NFNamesBorg # Frontier # SCM: NFNamesBorgUnlocalized > NFNamesBorg, the dataset is commented out
   - type: NpcFactionMember
     factions:
     - NanoTrasen

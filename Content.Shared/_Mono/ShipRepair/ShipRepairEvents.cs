@@ -1,4 +1,4 @@
-using System.Linq; // LuaM
+using System.Linq; // SCM
 using Content.Shared._Mono.ShipRepair.Components;
 using Content.Shared.DoAfter;
 using Robust.Shared.Serialization;
@@ -33,7 +33,7 @@ public sealed partial class ShipRepairDoAfterEvent : SimpleDoAfterEvent
         if (other is not ShipRepairDoAfterEvent cast)
             return false;
 
-        // LuaM: RepairId is a list now, compare the contents and not the references
+        // SCM: RepairId is a list now, compare the contents and not the references
         return TargetGridIndices == cast.TargetGridIndices
                && (RepairId == null
                    ? cast.RepairId == null

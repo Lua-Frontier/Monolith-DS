@@ -21,4 +21,4 @@
   suffix: POI, PDV Jupiter
   components:
   - type: FaxMachine
-    name: "Разрушенный Крейсер Юпитер" # LuaM: "PDV Jupiter-Class Carrier" > "Разрушенный Крейсер Юпитер"
+    name: "Разрушенный Крейсер Юпитер" # SCM: "PDV Jupiter-Class Carrier" > "Разрушенный Крейсер Юпитер"

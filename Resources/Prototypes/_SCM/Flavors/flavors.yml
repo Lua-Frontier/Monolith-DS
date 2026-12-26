@@ -1,0 +1,4 @@
+- type: flavor
+  id: scmfatty
+  flavorType: Base
+  description: flavor-base-scm-fatty

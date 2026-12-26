@@ -561,8 +561,8 @@ public abstract partial class SharedDisposalUnitSystem : EntitySystem
         if (state == DisposalsPressureState.Ready)
         {
             component.NextPressurized = TimeSpan.Zero;
-            if (TryComp<DeviceLinkSourceComponent>(uid, out var source)) // LuaM
-                _device.InvokePort(uid, ReadyPort, sourceComponent: source); // Goobstation // LuaM: added sourceComponent: source
+            if (TryComp<DeviceLinkSourceComponent>(uid, out var source)) // SCM
+                _device.InvokePort(uid, ReadyPort, sourceComponent: source); // Goobstation // SCM: added sourceComponent: source
 
             // Manually engaged
             if (component.Engaged)

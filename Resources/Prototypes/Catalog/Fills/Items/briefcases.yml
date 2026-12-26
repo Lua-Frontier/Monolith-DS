@@ -8,7 +8,7 @@
       - id: Paper
         amount: 3
 
-# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# SCM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
 # - type: entity
 #   id: BriefcaseSyndieSniperBundleFilled
 #   parent: BriefcaseSyndie
@@ -28,7 +28,7 @@
 #       - id: ClothingHandsGlovesLatex
 #       - id: ClothingUniformJumpsuitLawyerBlack
 #       - id: BarberScissors
-# LuaM-end
+# SCM-end
 
 - type: entity
   id: BriefcaseSyndieLobbyingBundleFilled

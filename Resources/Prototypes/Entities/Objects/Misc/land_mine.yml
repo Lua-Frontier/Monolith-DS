@@ -38,7 +38,7 @@
     thresholds:
     - trigger:
         !type:DamageTrigger
-        damage: 150 # LuaM: 50 > 150, explosives are 3x tougher
+        damage: 150 # SCM: 50 > 150, explosives are 3x tougher
       behaviors:
       - !type:TriggerBehavior
       - !type:DoActsBehavior
@@ -57,11 +57,11 @@
   parent: BaseLandMine
   id: LandMineKick
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - Defusal
-  # LuaM-end
+  # SCM-end
   - type: GhostKickUserOnTrigger
   - type: DeleteOnTrigger
 
@@ -71,11 +71,11 @@
   parent: BaseLandMine
   id: LandMineModular
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - Defusal
-  # LuaM-end
+  # SCM-end
   - type: PayloadCase
   - type: Construction
     graph: ModularMineGraph
@@ -86,13 +86,13 @@
   parent: BaseLandMine
   id: LandMineExplosive
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - Defusal
-  # LuaM-end
+  # SCM-end
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 10

@@ -251,18 +251,18 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         var dummy = LoadProfileEntity(humanoid, null, true);
         PreviewPanel.SetSprite(dummy);
         PreviewPanel.SetSummaryText(humanoid.Summary);
-        PreviewPanel.SetProfileInfo(humanoid); // LuaM
+        PreviewPanel.SetProfileInfo(humanoid); // SCM
         PreviewPanel.SetBankBalanceText(humanoid.BankBalanceText); // Frontier
 
         // Company Display
         var companyId = humanoid.Company;
         if (_prototypeManager.TryIndex<CompanyPrototype>(companyId, out var company))
         {
-            PreviewPanel.SetCompanyText($"[color=white]{Loc.GetString("lobby-company-label")}[/color] [color={company.Color.ToHex()}]{(company.ID == CompanyPrototype.NoCompany.Id ? Loc.GetString("humanoid-profile-editor-company-none") : company.Name)}[/color]"); // LuaM: Company: > {Loc.GetString("lobby-company-label")}
+            PreviewPanel.SetCompanyText($"[color=white]{Loc.GetString("lobby-company-label")}[/color] [color={company.Color.ToHex()}]{(company.ID == CompanyPrototype.NoCompany.Id ? Loc.GetString("humanoid-profile-editor-company-none") : company.Name)}[/color]"); // SCM: Company: > {Loc.GetString("lobby-company-label")}
         }
         else
         {
-            PreviewPanel.SetCompanyText($"[color=white]{Loc.GetString("lobby-company-label")}[/color] [color=yellow]{companyId}[/color]"); // LuaM: Company: > {Loc.GetString("lobby-company-label")}
+            PreviewPanel.SetCompanyText($"[color=white]{Loc.GetString("lobby-company-label")}[/color] [color=yellow]{companyId}[/color]"); // SCM: Company: > {Loc.GetString("lobby-company-label")}
         }
 
         // MonoCoins Display - Request balance from server and update display

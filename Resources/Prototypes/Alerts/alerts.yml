@@ -1,4 +1,4 @@
-# LuaM: alert sprites /Textures/_Crescent/Interface/Alerts > /Textures/Interface/Alerts, the old ones are clearer (reverts upstream "Hullrot Alert Sprites" #4450)
+# SCM: alert sprites /Textures/_Crescent/Interface/Alerts > /Textures/Interface/Alerts, the old ones are clearer (reverts upstream "Hullrot Alert Sprites" #4450)
 - type: alertOrder
   # Defines ordering in alert tab, higher up = higher in tab.
   # List below can contain alert type or category, if both are present the id will take precedence.
@@ -23,10 +23,10 @@
     - category: Pressure
     - alertType: Bleed
     - category: Temperature
-    # LuaM-start
+    # SCM-start
     - alertType: ProtectiveShieldDurability
     - alertType: ProtectivePlateDurability
-    # LuaM-end
+    # SCM-end
     - category: Hunger
     - category: Thirst
     - alertType: Magboots
@@ -392,7 +392,7 @@
 
 - type: alert
   id: Pulled
-  icons: # LuaM: severity is the grab stage
+  icons: # SCM: severity is the grab stage
   - /Textures/Interface/Alerts/Pull/pulled.png
   - sprite: /Textures/_White/Interface/Alerts/pull.rsi
     state: grabbed-soft
@@ -400,15 +400,15 @@
     state: grabbed-hard
   - sprite: /Textures/_White/Interface/Alerts/pull.rsi
     state: grabbed-choke
-  minSeverity: 0 # LuaM
-  maxSeverity: 3 # LuaM
+  minSeverity: 0 # SCM
+  maxSeverity: 3 # SCM
   clickEvent: !type:StopBeingPulledAlertEvent
   name: alerts-pulled-name
   description: alerts-pulled-desc
 
 - type: alert
   id: Pulling
-  icons: # LuaM: severity is the grab stage
+  icons: # SCM: severity is the grab stage
   - /Textures/Interface/Alerts/Pull/pulling.png
   - sprite: /Textures/_White/Interface/Alerts/pull.rsi
     state: grab-soft
@@ -416,8 +416,8 @@
     state: grab-hard
   - sprite: /Textures/_White/Interface/Alerts/pull.rsi
     state: grab-choke
-  minSeverity: 0 # LuaM
-  maxSeverity: 3 # LuaM
+  minSeverity: 0 # SCM
+  maxSeverity: 3 # SCM
   clickEvent: !type:StopPullingAlertEvent
   name: alerts-pulling-name
   description: alerts-pulling-desc

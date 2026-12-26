@@ -2,10 +2,10 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateUSSPVaryag
   name: Panzerkorps Varyag
-  description: A Varyag chestpiece with a removable plate carrier. # LuaM
+  description: A Varyag chestpiece with a removable plate carrier. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ClothingSpeedModifier
     walkModifier: 0.8
     sprintModifier: 0.75
@@ -24,8 +24,8 @@
         Caustic: 0.5
   - type: FireProtection
     reduction: 0.7
-  # LuaM-end
-  # LuaM: bonuses provided by modsuit modules
+  # SCM-end
+  # SCM: bonuses provided by modsuit modules
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Modsuits/ussp-varyag.rsi
 
@@ -33,10 +33,10 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateUSSPZastavnik
   name: Brust Zastavnika
-  description: A bulky Zastavnik chestpiece with a removable plate carrier. # LuaM
+  description: A bulky Zastavnik chestpiece with a removable plate carrier. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ClothingSpeedModifier
     walkModifier: 0.65
     sprintModifier: 0.65
@@ -55,7 +55,7 @@
         Radiation: 0.35
   - type: FireProtection
     reduction: 0.5
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Modsuits/ussp-zastavnik.rsi
 
@@ -66,7 +66,7 @@
   description: The chestpiece has some warning label on the inside about radiation leaks- and a note next to it 'Remove this label in the final product - Felix
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ClothingSpeedModifier
     walkModifier: 1
     sprintModifier: 1
@@ -79,16 +79,16 @@
   - type: Armor
     modifiers:
       coefficients:
-        Blunt: 0.6 # LuaM: 0.45 > 0.6
-        Slash: 0.6 # LuaM: 0.45 > 0.6
-        Piercing: 0.4 # LuaM: 0.525 > 0.4
+        Blunt: 0.6 # SCM: 0.45 > 0.6
+        Slash: 0.6 # SCM: 0.45 > 0.6
+        Piercing: 0.4 # SCM: 0.525 > 0.4
         Heat: 0.5
-        Radiation: 0.1 # LuaM: 0.2 > 0.1
-        Caustic: 0.1 # LuaM: 0.3 > 0.1
-        Shock: 0.5 # LuaM
-  # LuaM-end
+        Radiation: 0.1 # SCM: 0.2 > 0.1
+        Caustic: 0.1 # SCM: 0.3 > 0.1
+        Shock: 0.5 # SCM
+  # SCM-end
   - type: Sprite
-    sprite: _LuaM/Clothing/OuterClothing/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
+    sprite: _SCM/Clothing/OuterClothing/Modsuits/rogue.rsi # SCM: _Mono > _SCM, the CV-32 colours
 
 
 
@@ -98,10 +98,10 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateVolta
   name: Volta Modsuit Chestplate
-  description: A military variant of the Sapper chestpiece with a mount for a plate carrier. # LuaM
+  description: A military variant of the Sapper chestpiece with a mount for a plate carrier. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ClothingSpeedModifier
     walkModifier: 0.85
     sprintModifier: 0.85
@@ -120,7 +120,7 @@
     coefficient: 0.9
   - type: FireProtection
     reduction: 0.0
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Modsuits/tsfmc-volta.rsi
   - type: SealableClothingVisuals
@@ -139,10 +139,10 @@
   parent: ClothingModsuitChestplateBase
   id: ClothingModsuitChestplateMercenary
   name: mercenary modsuit chestplate
-  description: A chestpiece with a single mount for either a plate carrier or a shield module. # LuaM
+  description: A chestpiece with a single mount for either a plate carrier or a shield module. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ExplosionResistance
     damageCoefficient: 0.7 # Mono
   - type: Armor
@@ -156,7 +156,7 @@
         Radiation: 0.75 # Mono
   - type: StaminaDamageResistance
     coefficient: 0.7 # Mono
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Clothing/OuterClothing/Modsuits/mercenary.rsi
     layers:

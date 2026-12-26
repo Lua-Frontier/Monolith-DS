@@ -4,12 +4,12 @@ using Content.Client.UserInterface.Systems.Inventory.Controls;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Input;
-// LuaM-start
+// SCM-start
 using Content.Shared.Atmos.Components;
 using Content.Shared.Item;
 using Content.Client.UserInterface.Systems.Hands.Controls;
 using Robust.Client.Graphics;
-// LuaM-end
+// SCM-end
 
 namespace Content.Client.UserInterface.Controls
 {
@@ -17,7 +17,7 @@ namespace Content.Client.UserInterface.Controls
     {
         public static int DefaultButtonSize = 64;
 
-        private readonly IEntityManager _entities = IoCManager.Resolve<IEntityManager>(); // LuaM
+        private readonly IEntityManager _entities = IoCManager.Resolve<IEntityManager>(); // SCM
 
         public TextureRect ButtonRect { get; }
         public TextureRect BlockedRect { get; }
@@ -186,7 +186,7 @@ namespace Content.Client.UserInterface.Controls
                 ClearHover();
             };
 
-            AddChild(new TankPressureBar(this)); // LuaM
+            AddChild(new TankPressureBar(this)); // SCM
 
             AddChild(CooldownDisplay = new CooldownGraphic
             {
@@ -204,7 +204,7 @@ namespace Content.Client.UserInterface.Controls
             BlockedTexturePath = "blocked";
         }
 
-        // LuaM-start
+        // SCM-start
         private float GetInventoryScale(EntityUid? uid)
             => _entities.TryGetComponent(uid, out ItemComponent? item) ? item.InventoryScale : 1f;
 
@@ -262,7 +262,7 @@ namespace Content.Client.UserInterface.Controls
                 handle.DrawRect(new UIBox2(left, top + 3 * UIScale, end, top + 5 * UIScale), colors.Shine);
             }
         }
-        // LuaM-end
+        // SCM-end
 
         public void ClearHover()
         {
@@ -272,7 +272,7 @@ namespace Content.Client.UserInterface.Controls
             var tempQualifier = HoverSpriteView.Entity;
             if (tempQualifier != null)
             {
-                _entities.QueueDeleteEntity(tempQualifier); // LuaM
+                _entities.QueueDeleteEntity(tempQualifier); // SCM
             }
 
             HoverSpriteView.SetEntity(null);
@@ -281,7 +281,7 @@ namespace Content.Client.UserInterface.Controls
         public void SetEntity(EntityUid? ent)
         {
             SpriteView.SetEntity(ent);
-            SpriteView.Scale = ButtonRect.TextureScale * GetInventoryScale(ent); // LuaM
+            SpriteView.Scale = ButtonRect.TextureScale * GetInventoryScale(ent); // SCM
             UpdateButtonTexture();
         }
 

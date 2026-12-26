@@ -1,0 +1,101 @@
+- type: shader
+  id: SCMPuddleReflection
+  kind: source
+  path: "/Textures/_SCM/Shaders/puddle_reflection.swsl"
+
+- type: shader
+  id: SCMGlowPrefilter
+  kind: source
+  path: "/Textures/_SCM/Shaders/glow_prefilter.swsl"
+  params:
+    threshold: 0.6
+
+- type: shader
+  id: SCMGlowDownsample
+  kind: source
+  path: "/Textures/_SCM/Shaders/glow_downsample.swsl"
+
+- type: shader
+  id: SCMGlowUpsample
+  kind: source
+  path: "/Textures/_SCM/Shaders/glow_upsample.swsl"
+
+- type: shader
+  id: SCMGlowStreak
+  kind: source
+  path: "/Textures/_SCM/Shaders/glow_streak.swsl"
+
+- type: shader
+  id: SCMGlowComposite
+  kind: source
+  path: "/Textures/_SCM/Shaders/glow_composite.swsl"
+
+- type: shader
+  id: SCMHeatHazeSource
+  kind: source
+  path: "/Textures/_SCM/Shaders/heat_haze_source.swsl"
+
+- type: shader
+  id: SCMHeatHaze
+  kind: source
+  path: "/Textures/_SCM/Shaders/heat_haze.swsl"
+
+- type: shader
+  id: SCMShockwave
+  kind: source
+  path: "/Textures/_SCM/Shaders/shockwave.swsl"
+
+- type: shader
+  id: SCMScreenFilm
+  kind: source
+  path: "/Textures/_SCM/Shaders/screen_film.swsl"
+
+- type: shader
+  id: SCMDustMotes
+  kind: source
+  path: "/Textures/_SCM/Shaders/dust_motes.swsl"
+
+- type: shader
+  id: SCMTrail
+  kind: source
+  path: "/Textures/_SCM/Shaders/trail.swsl"
+
+- type: shader
+  id: SCMContactShadow
+  kind: source
+  path: "/Textures/_SCM/Shaders/contact_shadow.swsl"
+
+- type: shader
+  id: SCMItemGlowSource
+  kind: source
+  path: "/Textures/_SCM/Shaders/item_glow_source.swsl"
+
+- type: shader
+  id: SCMItemGlow
+  kind: source
+  path: "/Textures/_SCM/Shaders/item_glow.swsl"
+
+- type: shader
+  id: SCMShadowSilhouette
+  kind: source
+  path: "/Textures/_SCM/Shaders/shadow_silhouette.swsl"
+
+- type: shader
+  id: SCMAdditive
+  kind: source
+  path: "/Textures/_SCM/Shaders/additive.swsl"
+
+- type: shader
+  id: SCMHitFlash
+  kind: source
+  path: "/Textures/_SCM/Shaders/hit_flash.swsl"
+
+- type: shader
+  id: SCMFire
+  kind: source
+  path: "/Textures/_SCM/Shaders/fire.swsl"
+
+- type: shader
+  id: SCMPuddleFire
+  kind: source
+  path: "/Textures/_SCM/Shaders/puddle_fire.swsl"

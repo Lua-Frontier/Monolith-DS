@@ -26,12 +26,12 @@
   - type: TimedDespawn
     lifetime: 50
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 5
     color: orange
     energy: 2
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 250
@@ -93,7 +93,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
       - !type:ExplodeBehavior
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 50
@@ -132,12 +132,12 @@
   - type: TimedDespawn
     lifetime: 50
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 5
     color: orange
     energy: 2
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 250
@@ -199,7 +199,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
       - !type:ExplodeBehavior
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 50
@@ -238,7 +238,7 @@
   - type: TimedDespawn
     lifetime: 30
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 5
     color: orange
     energy: 2
@@ -251,7 +251,7 @@
     launchSpeed: 60
     maxSpeed: 275
     trackDelay: 1.4
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 30
@@ -303,7 +303,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
       - !type:ExplodeBehavior
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 100
@@ -342,12 +342,12 @@
   - type: TimedDespawn
     lifetime: 30
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     radius: 5
     color: orange
     energy: 2
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 50
@@ -416,7 +416,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
       - !type:ExplodeBehavior
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 100

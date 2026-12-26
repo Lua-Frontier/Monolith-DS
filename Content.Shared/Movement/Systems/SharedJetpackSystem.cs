@@ -1,6 +1,6 @@
-using Content.Shared._LuaM.Movement; // LuaM
+using Content.Shared._SCM.Movement; // SCM
 using Content.Shared.Actions;
-using Content.Shared._CE.ZLevels.Flight; // LuaM
+using Content.Shared._CE.ZLevels.Flight; // SCM
 using Content.Shared._CE.ZLevels.Core.Components; // Mono/CE: planet (z-level map) detection
 using Content.Shared._WG.Planets; // WOLFGATE(Planets)
 using Content.Shared._WG.Planets.Jetpack; // WOLFGATE(Planets)
@@ -27,12 +27,12 @@ namespace Content.Shared.Movement.Systems;
 public abstract partial class SharedJetpackSystem : EntitySystem
 {
     [Dependency] private MovementSpeedModifierSystem _movementSpeedModifier = default!;
-    [Dependency] private CEZJetpackFlightSystem _luamZFlight = default!; // LuaM
+    [Dependency] private CEZJetpackFlightSystem _scmZFlight = default!; // SCM
     [Dependency] protected SharedAppearanceSystem Appearance = default!;
     [Dependency] protected SharedContainerSystem Container = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
-    [Dependency] private SharedActionsSystem _actions = default!; // LuaM
+    [Dependency] private SharedActionsSystem _actions = default!; // SCM
     [Dependency] private ActionContainerSystem _actionContainer = default!;
     [Dependency] private IConfigurationManager _config = default!; // EE
     [Dependency] private SharedGravitySystem _gravity = default!; // Mono
@@ -41,7 +41,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        UpdatesBefore.Add(typeof(SharedPhysicsSystem)); // LuaM: select the movement mode before the mover runs.
+        UpdatesBefore.Add(typeof(SharedPhysicsSystem)); // SCM: select the movement mode before the mover runs.
         SubscribeLocalEvent<JetpackComponent, GetItemActionsEvent>(OnJetpackGetAction);
         SubscribeLocalEvent<JetpackComponent, DroppedEvent>(OnJetpackDropped);
         SubscribeLocalEvent<JetpackComponent, ToggleJetpackEvent>(OnJetpackToggle);
@@ -86,7 +86,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         }
 
         Dirty(user, jetpackUser); // Server networks the held state to the client for prediction.
-        _luamZFlight.WakeForInput(user); // LuaM: after idling on a floor there may be no XY move to wake us.
+        _scmZFlight.WakeForInput(user); // SCM: after idling on a floor there may be no XY move to wake us.
     }
 
     private sealed class JetpackVerticalCmdHandler : InputCmdHandler
@@ -156,10 +156,10 @@ public abstract partial class SharedJetpackSystem : EntitySystem
 
     private void OnJetpackUserEntParentChanged(EntityUid uid, JetpackUserComponent component, ref EntParentChangedMessage args)
     {
-        // LuaM-start
+        // SCM-start
         if (TryComp<JetpackComponent>(component.Jetpack, out var pack) && !UserNotParented(uid, pack))
             SetEnabled(component.Jetpack, pack, false, uid);
-        // LuaM-end
+        // SCM-end
     }
 
     private void SetupUser(EntityUid user, EntityUid jetpackUid, JetpackComponent component)
@@ -178,7 +178,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         _gravity.RefreshWeightless(user); // Mono/CE: recompute the weightless cache now the IsWeightless hook applies.
     }
 
-    private void RemoveUser(EntityUid uid) // LuaM
+    private void RemoveUser(EntityUid uid) // SCM
     {
         if (!RemComp<JetpackUserComponent>(uid))
             return;
@@ -207,7 +207,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         }
         // WOLFGATE END
 
-        // LuaM-start: gas packs can be armed in gravity but cannot fly in planetary air.
+        // SCM-start: gas packs can be armed in gravity but cannot fly in planetary air.
         var enabled = IsEnabled(uid);
         if (!enabled && !HasComp<WGAtmosphericJetpackComponent>(uid) && WgInAtmosphere(args.Performer))
         {
@@ -217,7 +217,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
 
         SetEnabled(uid, component, !enabled, args.Performer);
         args.Handled = enabled != IsEnabled(uid);
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnJetpackGetAction(EntityUid uid, JetpackComponent component, GetItemActionsEvent args)
@@ -225,7 +225,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
         args.AddAction(ref component.ToggleActionEntity, component.ToggleAction);
     }
 
-    // LuaM-start
+    // SCM-start
     private bool IsEnabled(EntityUid uid) => Comp<JetpackComponent>(uid).JetpackUser != null;
 
     public void SetEnabled(EntityUid uid, JetpackComponent component, bool enabled, EntityUid? user = null)
@@ -327,7 +327,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
 
         Appearance.SetData(uid, JetpackVisuals.Enabled, thrust);
     }
-    // LuaM-end
+    // SCM-end
 
     public bool IsUserFlying(EntityUid uid)
     {
@@ -336,13 +336,13 @@ public abstract partial class SharedJetpackSystem : EntitySystem
 
     private bool CanEnableOnGrid(EntityUid? gridUid)
     {
-        // LuaM-start: grids without a gravity component also support zero-g flight.
+        // SCM-start: grids without a gravity component also support zero-g flight.
         return gridUid == null
             || _config.GetCVar(EECCVars.JetpackEnableAnywhere)
             || IsPlanet(gridUid)
             || _config.GetCVar(EECCVars.JetpackEnableInNoGravity)
             && (!TryComp<GravityComponent>(gridUid, out var comp) || !comp.Enabled);
-        // LuaM-end
+        // SCM-end
     }
 
     // politely ignore that you can't fly with gravity on planets
@@ -370,7 +370,7 @@ public abstract partial class SharedJetpackSystem : EntitySystem
     /// Below a planet's orbit layer the air is too thick and the pull too strong for a jetpack. Orbit itself
     /// still flies, so a pack is what keeps somebody off a hull from falling, for as long as its tank lasts.
     /// </summary>
-    private bool WgInAtmosphere(EntityUid user) // LuaM
+    private bool WgInAtmosphere(EntityUid user) // SCM
     {
         return TryComp(user, out TransformComponent? xform)
             && HasComp<WGPlanetLayerComponent>(xform.MapUid)
@@ -381,10 +381,10 @@ public abstract partial class SharedJetpackSystem : EntitySystem
 
     protected virtual bool CanEnable(EntityUid uid, EntityUid user, JetpackComponent component)
     {
-        // LuaM-start
+        // SCM-start
         return !TryComp<WGAtmosphericJetpackComponent>(uid, out var atmospheric) ||
                _wgAtmosphericJetpack.CanFly((uid, atmospheric), user);
-        // LuaM-end
+        // SCM-end
     }
 
     // EE: check parent
@@ -399,13 +399,13 @@ public abstract partial class SharedJetpackSystem : EntitySystem
     // Mono
     private void OnJetpackUserMagbootsToggled(EntityUid uid, JetpackUserComponent component, ref MagbootsToggledEvent args)
     {
-        // LuaM-start
+        // SCM-start
         if (!args.State ||
             !TryComp<JetpackComponent>(component.Jetpack, out var jetpack) ||
             jetpack.JetpackUser != uid ||
             _gravity.IsWeightless(uid))
             return;
-        // LuaM-end
+        // SCM-end
 
         _popup.PopupClient(Loc.GetString("jetpack-to-grid"), uid, uid);
         SetEnabled(component.Jetpack, jetpack, false, uid);

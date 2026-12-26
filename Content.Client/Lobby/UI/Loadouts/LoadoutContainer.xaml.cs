@@ -27,9 +27,9 @@ public sealed partial class LoadoutContainer : BoxContainer
         IoCManager.InjectDependencies(this);
 
         SelectButton.Disabled = disabled;
-        SelectButton.Label.Visible = false; // LuaM
-        SelectButton.OnMouseEntered += _ => NameLabel.Hovered = true; // LuaM
-        SelectButton.OnMouseExited += _ => NameLabel.Hovered = false; // LuaM
+        SelectButton.Label.Visible = false; // SCM
+        SelectButton.OnMouseEntered += _ => NameLabel.Hovered = true; // SCM
+        SelectButton.OnMouseExited += _ => NameLabel.Hovered = false; // SCM
 
         if (disabled && reason != null)
         {
@@ -93,7 +93,7 @@ public sealed partial class LoadoutContainer : BoxContainer
 
     public string? Text
     {
-        get => NameLabel.Text; // LuaM
-        set => NameLabel.Text = value ?? string.Empty; // LuaM
+        get => NameLabel.Text; // SCM
+        set => NameLabel.Text = value ?? string.Empty; // SCM
     }
 }

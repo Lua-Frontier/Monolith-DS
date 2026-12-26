@@ -1,8 +1,8 @@
-<!-- LuaM -->
+<!-- SCM -->
 <Control xmlns="https://spacestation14.io"
          xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
          xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
-         xmlns:hud="clr-namespace:Content.Client._LuaM.UserInterface.Hud"
+         xmlns:hud="clr-namespace:Content.Client._SCM.UserInterface.Hud"
          VerticalExpand="True">
     <Control>
         <PanelContainer Name="BackgroundPanel" />
@@ -10,19 +10,19 @@
 
         <PanelContainer Name="Dock" HorizontalAlignment="Right" VerticalAlignment="Top">
             <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                <Button Name="StatsButton" StyleClasses="LuaMHudIcon" SetSize="40 40"
+                <Button Name="StatsButton" StyleClasses="SCMHudIcon" SetSize="40 40"
                         ToolTip="{Loc 'character-setup-gui-character-setup-stats-button'}">
                     <hud:HudIcon Kind="Stats" SetSize="22 22" />
                 </Button>
-                <cc:CommandButton Name="AdminRemarksButton" Command="adminremarks" StyleClasses="LuaMHudIcon" SetSize="40 40"
+                <cc:CommandButton Name="AdminRemarksButton" Command="adminremarks" StyleClasses="SCMHudIcon" SetSize="40 40"
                                   ToolTip="{Loc 'character-setup-gui-character-setup-adminremarks-button'}">
                     <hud:HudIcon Kind="Notes" SetSize="22 22" />
                 </cc:CommandButton>
-                <Button Name="RulesButton" StyleClasses="LuaMHudIcon" SetSize="40 40"
+                <Button Name="RulesButton" StyleClasses="SCMHudIcon" SetSize="40 40"
                         ToolTip="{Loc 'character-setup-gui-character-setup-rules-button'}">
                     <hud:HudIcon Kind="Rules" SetSize="22 22" />
                 </Button>
-                <Button Name="CloseButton" Access="Public" StyleClasses="LuaMHudPower" SetSize="40 40"
+                <Button Name="CloseButton" Access="Public" StyleClasses="SCMHudPower" SetSize="40 40"
                         ToolTip="{Loc 'character-setup-gui-close'}">
                     <hud:HudIcon Name="CloseIcon" Kind="Close" SetSize="22 22" />
                 </Button>
@@ -32,12 +32,12 @@
         <Control Visible="False">
             <BoxContainer Name="CharacterHeader" Orientation="Vertical" SeparationOverride="4">
                 <BoxContainer Orientation="Horizontal" SeparationOverride="6">
-                    <Button Name="CharacterSelectButton" HorizontalExpand="True" StyleClasses="LuaMHudButton" SetHeight="32"
+                    <Button Name="CharacterSelectButton" HorizontalExpand="True" StyleClasses="SCMHudButton" SetHeight="32"
                             ToolTip="{Loc 'character-setup-gui-characters-tooltip'}" />
-                    <Button Name="NewCharacterButton" Text="{Loc 'character-setup-gui-new-character'}" StyleClasses="LuaMHudPositive" SetHeight="32" />
-                    <Label Name="SlotsLabel" VAlign="Center" StyleClasses="LuaMHudMark" />
+                    <Button Name="NewCharacterButton" Text="{Loc 'character-setup-gui-new-character'}" StyleClasses="SCMHudPositive" SetHeight="32" />
+                    <Label Name="SlotsLabel" VAlign="Center" StyleClasses="SCMHudMark" />
                 </BoxContainer>
-                <PanelContainer Name="CharactersPanel" StyleClasses="LuaMHudPanel" Visible="False">
+                <PanelContainer Name="CharactersPanel" StyleClasses="SCMHudPanel" Visible="False">
                     <ScrollContainer HScrollEnabled="False" SetHeight="260">
                         <BoxContainer Name="Characters" Orientation="Vertical" SeparationOverride="6" />
                     </ScrollContainer>

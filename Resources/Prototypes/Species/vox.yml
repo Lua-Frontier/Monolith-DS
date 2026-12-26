@@ -8,8 +8,8 @@
   dollPrototype: MobVoxDummy
   skinColoration: Hues # imp VoxFeathers<Hues
   defaultSkinTone: "#6c741d"
-  maleFirstNames: NamesVox # LuaM: names_vox > NamesVox
-  femaleFirstNames: NamesVox # LuaM: names_vox > NamesVox
+  maleFirstNames: NamesVox # SCM: names_vox > NamesVox
+  femaleFirstNames: NamesVox # SCM: names_vox > NamesVox
   naming: First
   sexes:
   - Unsexed

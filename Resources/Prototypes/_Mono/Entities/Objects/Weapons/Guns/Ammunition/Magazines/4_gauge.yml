@@ -51,14 +51,14 @@
   components:
   - type: BallisticAmmoProvider
     proto: ShellShotgun23x75mmBuckshot
-  # LuaM-start
+  # SCM-start
   - type: Sprite
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/bands.rsi
       state: 4_gauge_canister
       color: "#f2655a"
     - state: mag-1
       map: ["enum.GunVisualLayers.Mag"]
-  # LuaM-end
+  # SCM-end

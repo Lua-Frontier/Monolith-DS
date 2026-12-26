@@ -111,20 +111,20 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
 
     }
 
-    private const int UnmannedUpdateInterval = 30; // LuaM
-    private int _unmannedUpdateTicks; // LuaM
+    private const int UnmannedUpdateInterval = 30; // SCM
+    private int _unmannedUpdateTicks; // SCM
 
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
         UpdateHyperspace();
-        // LuaM-start:
+        // SCM-start:
         _unmannedUpdateTicks++;
         if (_unmannedUpdateTicks < UnmannedUpdateInterval)
             return;
         _unmannedUpdateTicks = 0;
         UpdateUnmannedShuttles();
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnGridFixtureChange(EntityUid uid, FixturesComponent manager, GridFixtureChangeEvent args)
@@ -237,7 +237,7 @@ public sealed partial class ShuttleSystem : SharedShuttleSystem
 
     private void OnShuttleShutdown(EntityUid uid, ShuttleComponent component, ComponentShutdown args)
     {
-        NfOnShuttleShutdown(uid); // LuaM
+        NfOnShuttleShutdown(uid); // SCM
 
         // None of the below is necessary for any cleanup if we're just deleting.
         if (Comp<MetaDataComponent>(uid).EntityLifeStage >= EntityLifeStage.Terminating)

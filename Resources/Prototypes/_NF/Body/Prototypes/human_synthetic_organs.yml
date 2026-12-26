@@ -14,38 +14,38 @@
     torso:
       part: TorsoHuman
       connections:
-      - right arm # LuaM: right_arm > right arm
-      - left arm # LuaM: left_arm > left arm
-      - right leg # LuaM: right_leg > right leg
-      - left leg # LuaM left_leg > left leg
-      - head # LuaM
+      - right arm # SCM: right_arm > right arm
+      - left arm # SCM: left_arm > left arm
+      - right leg # SCM: right_leg > right leg
+      - left leg # SCM left_leg > left leg
+      - head # SCM
       organs:
         heart: OrganSyntheticHeart
         lungs: OrganHumanLungs
         stomach: OrganHumanStomach
         liver: OrganSyntheticLiver
         kidneys: OrganSyntheticKidneys
-    right arm: # LuaM: right_arm > right arm
+    right arm: # SCM: right_arm > right arm
       part: RightArmHuman
       connections:
-      - right hand # LuaM: right_hand > right hand
-    left arm: # LuaM: left_arm > left arm
+      - right hand # SCM: right_hand > right hand
+    left arm: # SCM: left_arm > left arm
       part: LeftArmHuman
       connections:
-      - left hand # LuaM: left_hand > left hand
-    right hand: # LuaM: right_hand > right hand
+      - left hand # SCM: left_hand > left hand
+    right hand: # SCM: right_hand > right hand
       part: RightHandHuman
-    left hand: # LuaM: left_hand > left hand
+    left hand: # SCM: left_hand > left hand
       part: LeftHandHuman
-    right leg: # LuaM: right_leg > right leg
+    right leg: # SCM: right_leg > right leg
       part: RightLegHuman
       connections:
-      - right foot # LuaM: right_foot > right foot
-    left leg: # LuaM: left_leg > left leg
+      - right foot # SCM: right_foot > right foot
+    left leg: # SCM: left_leg > left leg
       part: LeftLegHuman
       connections:
-      - left foot # LuaM: left_foot > left foot
-    right foot: # LuaM: right_foot > right foot
+      - left foot # SCM: left_foot > left foot
+    right foot: # SCM: right_foot > right foot
       part: RightFootHuman
-    left foot: # LuaM: left_foot > left foot 
+    left foot: # SCM: left_foot > left foot
       part: LeftFootHuman

@@ -18,6 +18,6 @@
     Harpy: 1 # Frontier
     Tajaran: 3 # Goobstation
     Feroxi: 3 # DeltaV - Feroxi, see Prototypes/_DV/Entities/Mobs/Species/feroxi.yml
-    Avali: 2 # LuaM
-    Shark: 2 # LuaM
-    Ariral: 2 # LuaM
+    Avali: 2 # SCM
+    Shark: 2 # SCM
+    Ariral: 2 # SCM

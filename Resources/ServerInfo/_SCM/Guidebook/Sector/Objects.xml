@@ -1,0 +1,23 @@
+<Document>
+# Объекты
+
+Торговые, исследовательские и заброшенные объекты размещаются при начале смены. Некоторые выбираются случайно; их не нужно ждать как событие.
+
+## Торговля и отдых
+
+<GuideHub Root="SCMWorldObjects" Entries="SCMTradeMall,ColossusSiteTradeDepots,ColossusSiteBlackMarket,ColossusSiteTinnia,ColossusSiteCaseysCasino,ColossusSiteThePit,ColossusSiteOmnichurch"/>
+
+## Базы и технические объекты
+
+<GuideHub Root="SCMWorldObjects" Entries="ColossusSiteEdison,ColossusSiteZetaNode,ColossusSiteZvezdaSCM,ColossusSiteGrifty,ColossusSiteMcHobo"/>
+
+## Исследования и добыча
+
+<GuideHub Root="SCMWorldObjects" Entries="ColossusSiteSevastopol,ColossusSiteMining,ColossusSiteBeacons,ColossusSiteAnomalousLab"/>
+
+## Дальние объекты
+
+<GuideHub Root="SCMWorldObjects" Entries="ColossusSiteLPBravo,ColossusSiteJupiter,ColossusSiteLancelot,ColossusSitePolaris,ColossusSiteAutomatedTanker,ColossusSiteZenith"/>
+
+[textlink="Основные станции" link="SCMStations"] · [textlink="События" link="SCMGameModes"]
+</Document>

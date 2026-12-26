@@ -11,9 +11,9 @@ namespace Content.Shared.Store;
 /// </summary>
 [Prototype]
 [DataDefinition, Serializable, NetSerializable]
-#pragma warning disable RA0037, RA0038 // LuaM
+#pragma warning disable RA0037, RA0038 // SCM
 public sealed partial class CurrencyPrototype : IPrototype
-#pragma warning restore RA0037, RA0038 // LuaM
+#pragma warning restore RA0037, RA0038 // SCM
 {
     [ViewVariables]
     [IdDataField]

@@ -83,7 +83,7 @@ public sealed partial class WGSiteStashSystem
         while (cities.MoveNext(out var uid, out var city, out var xform))
         {
             if (string.IsNullOrEmpty(city.City.Id) || xform.MapUid is not { } map || !depths.TryGetValue(map, out var depth)
-                || layers.Contains(uid)) // LuaM: a layer the floor was merged into is a parent already
+                || layers.Contains(uid)) // SCM: a layer the floor was merged into is a parent already
                 continue;
 
             cityGrids.Add(uid);

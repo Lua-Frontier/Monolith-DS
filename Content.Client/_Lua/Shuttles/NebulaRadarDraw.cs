@@ -2,23 +2,23 @@ using System.Numerics;
 using Content.Shared._Lua.AmbientSpaceEffects;
 using Content.Shared._Lua.CCVar;
 using Content.Shared._Lua.SpaceHazards;
-using Content.Shared._LuaM.Nebula; // LuaM
-using Content.Client._LuaM.Nebula; // LuaM
+using Content.Shared._SCM.Nebula; // SCM
+using Content.Client._SCM.Nebula; // SCM
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
-using Robust.Client.Utility; // LuaM
-using Robust.Shared.Graphics; // LuaM
-using SixLabors.ImageSharp.PixelFormats; // LuaM
+using Robust.Client.Utility; // SCM
+using Robust.Shared.Graphics; // SCM
+using SixLabors.ImageSharp.PixelFormats; // SCM
 
 namespace Content.Client._Lua.Shuttles;
 
 public static class NebulaRadarDraw
 {
-    private static readonly ProtoId<ShaderPrototype> NebulaCloudShader = "NebulaCloud"; // LuaM
+    private static readonly ProtoId<ShaderPrototype> NebulaCloudShader = "NebulaCloud"; // SCM
 
     private const float OutlineAlpha = 0.85f;
     private const int MaxCachedFills = 512;
@@ -37,19 +37,19 @@ public static class NebulaRadarDraw
         Matrix3x2 worldToScreen,
         Box2 worldView,
         float iconSize,
-        Vector2? hover = null) // LuaM
+        Vector2? hover = null) // SCM
     {
         if (mapId == MapId.Nullspace)
             return;
 
-//        var drawHarmless = IoCManager.Resolve<IConfigurationManager>().GetCVar(LuaCVars.AmbientSpaceEffectsQuality) > 0; // Commented by LuaM
-// LuaM-start
+//        var drawHarmless = IoCManager.Resolve<IConfigurationManager>().GetCVar(LuaCVars.AmbientSpaceEffectsQuality) > 0; // Commented by SCM
+// SCM-start
         var quality = IoCManager.Resolve<IConfigurationManager>().GetCVar(LuaCVars.AmbientSpaceEffectsQuality);
         var drawHarmless = quality > 0;
         var shader = quality >= 2 ? GetCloudShader() : null;
         VisibleFields.Clear();
         NebulaShapeTextures.Trim();
-// LuaM-end
+// SCM-end
         var transform = entManager.System<SharedTransformSystem>();
         var modulate = Color.FromSrgb(handle.Modulate);
 
@@ -61,21 +61,21 @@ public static class NebulaRadarDraw
 
             var center = transform.GetWorldPosition(xform);
             var radius = MathF.Max(field.Radius, 1f);
-//            if (!worldView.Intersects(Box2.CenteredAround(center, new Vector2(radius * 2f, radius * 2f)))) // Commented by LuaM: wisps reach past the radius
-            if (!worldView.Intersects(Box2.CenteredAround(center, new Vector2(radius * 2f * CloudOuterReach, radius * 2f * CloudOuterReach)))) // LuaM
+//            if (!worldView.Intersects(Box2.CenteredAround(center, new Vector2(radius * 2f, radius * 2f)))) // Commented by SCM: wisps reach past the radius
+            if (!worldView.Intersects(Box2.CenteredAround(center, new Vector2(radius * 2f * CloudOuterReach, radius * 2f * CloudOuterReach)))) // SCM
                 continue;
 
             var color = AmbientSpacePalette.ResolveFieldColor(field);
-//            var contour = NebulaVeilHelpers.GetMidContour(field.Seed, radius, field.Density); // Commented by LuaM
-            var contour = NebulaVeilHelpers.GetMidContour(field.Seed, radius, field.Density, field.Shape); // LuaM
-// LuaM-commented-start
+//            var contour = NebulaVeilHelpers.GetMidContour(field.Seed, radius, field.Density); // Commented by SCM
+            var contour = NebulaVeilHelpers.GetMidContour(field.Seed, radius, field.Density, field.Shape); // SCM
+// SCM-commented-start
 //            DrawFill(handle, GetFill(contour, field.Seed, color, field.HasWeather), center, worldToScreen, modulate);
 //            DrawOutline(handle, contour, center, worldToScreen, color);
 //
 //            if (field.HasWeather && worldView.Contains(center))
 //                DrawWeatherIcons(handle, field, Vector2.Transform(center, worldToScreen), iconSize);
-// LuaM-commented-end
-// LuaM-start
+// SCM-commented-end
+// SCM-start
             VisibleFields.Add((field, center, radius, color, contour));
         }
 
@@ -115,11 +115,11 @@ public static class NebulaRadarDraw
 
             if (field.HasWeather && worldView.Contains(iconAt))
                 DrawWeatherIcons(handle, field, Vector2.Transform(iconAt, worldToScreen), iconSize);
-// LuaM-end
+// SCM-end
         }
     }
 
-// LuaM-start
+// SCM-start
     private const float CloudOuterReach = 1.28f;
     private const int CloudSubdivision = 3;
     private const int CloudSegments = AmbientSpaceNebulaNoise.NavContourSegments * CloudSubdivision;
@@ -183,7 +183,7 @@ public static class NebulaRadarDraw
         Color modulate,
         bool hovered)
     {
-        if (!NebulaShapeTextures.TryGet(form, out var shapeTexture)) // LuaM
+        if (!NebulaShapeTextures.TryGet(form, out var shapeTexture)) // SCM
             return;
 
         var topLeft = Vector2.Transform(center + new Vector2(-radius, radius), worldToScreen);
@@ -420,7 +420,7 @@ public static class NebulaRadarDraw
         handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, GetNoise(), CloudScratch.AsSpan(0, count));
     }
 
-// LuaM-end
+// SCM-end
 
     private static DrawVertexUV2DColor[] GetFill(Vector2[] contour, int seed, Color color, bool hasWeather)
     {

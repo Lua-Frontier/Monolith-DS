@@ -1,7 +1,7 @@
 - type: loadoutGroup
   id: RogueFirearm
   name: loadout-group-weapon
-  minLimit: 0 # LuaM: 1 > 0
+  minLimit: 0 # SCM: 1 > 0
   loadouts:
   - FactionC20RLoadout
   - FactionVympelLoadout
@@ -14,7 +14,7 @@
 - type: loadoutGroup
   id: RogueFirearmCommander
   name: loadout-group-weapon
-  minLimit: 0 # LuaM: 1 > 0
+  minLimit: 0 # SCM: 1 > 0
   loadouts:
   - FactionC20RLoadout
   - FactionVympelLoadout

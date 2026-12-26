@@ -1,26 +1,26 @@
 using System;
 using System.Collections.Generic;
-using System.Linq; // LuaM
+using System.Linq; // SCM
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using Content.Server._CE.ZLevels.Core;
 using Content.Server._CE.ZLevels.Core.Components;
 using Content.Server.Explosion.EntitySystems;
-using Content.Server._LuaM.Planets; // LuaM
-using Content.Server._WG.PlanetCities; // LuaM
+using Content.Server._SCM.Planets; // SCM
+using Content.Server._WG.PlanetCities; // SCM
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._WG.PlanetCities;
 using Content.Shared._WG.Planets;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
-using Content.Shared.Movement.Systems; // LuaM
-using Content.Shared.Shuttles.Components; // LuaM
+using Content.Shared.Movement.Systems; // SCM
+using Content.Shared.Shuttles.Components; // SCM
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
-using Robust.Shared.Physics; // LuaM
-using Robust.Shared.Physics.Systems; // LuaM
+using Robust.Shared.Physics; // SCM
+using Robust.Shared.Physics.Systems; // SCM
 using static Content.IntegrationTests.Tests._WG.Planets.PlanetFixture;
 
 namespace Content.IntegrationTests.Tests._WG.Planets;
@@ -28,7 +28,7 @@ namespace Content.IntegrationTests.Tests._WG.Planets;
 [TestFixture]
 public sealed class ZLevelImpactTests
 {
-    // LuaM-start
+    // SCM-start
     [Test]
     public async Task LayerEventSkipsRemovedEntriesAndKeepsLiveOnes()
     {
@@ -62,8 +62,8 @@ public sealed class ZLevelImpactTests
             {
                 FiredProjectiles = [removed, queued, live]
             });
-            Assert.That(entities.HasComponent<LuaMShipShotComponent>(queued), Is.False);
-            Assert.That(entities.HasComponent<LuaMShipShotComponent>(live), Is.True);
+            Assert.That(entities.HasComponent<SCMShipShotComponent>(queued), Is.False);
+            Assert.That(entities.HasComponent<SCMShipShotComponent>(live), Is.True);
         });
         await pair.CleanReturnAsync();
     }
@@ -114,9 +114,9 @@ public sealed class ZLevelImpactTests
         });
         await pair.CleanReturnAsync();
     }
-    // LuaM-end
+    // SCM-end
 
-    // LuaM-start
+    // SCM-start
     [TestCase(false, false)]
     [TestCase(true, false)]
     [TestCase(false, true)]
@@ -208,7 +208,7 @@ public sealed class ZLevelImpactTests
             var query = entities.EntityQueryEnumerator<MetaDataComponent, TransformComponent>();
             while (query.MoveNext(out var uid, out var meta, out var xform))
             {
-                if (meta.EntityPrototype?.ID != "LuaMCrushedLog")
+                if (meta.EntityPrototype?.ID != "SCMCrushedLog")
                     continue;
 
                 logs++;
@@ -279,7 +279,7 @@ public sealed class ZLevelImpactTests
         var physics = server.System<SharedPhysicsSystem>();
         var floor = new Tile(server.ResolveDependency<ITileDefinitionManager>()[FloorTile].TileId);
         var ship = EntityUid.Invalid;
-        var speed = fast ? CEZLevelsSystem.LuaMRamCrashSpeed * 1.5f : CEZLevelsSystem.LuaMRamCrashSpeed * 0.5f;
+        var speed = fast ? CEZLevelsSystem.SCMRamCrashSpeed * 1.5f : CEZLevelsSystem.SCMRamCrashSpeed * 0.5f;
 
         await server.WaitPost(() =>
         {
@@ -318,7 +318,7 @@ public sealed class ZLevelImpactTests
             Assert.That(velocity.X, Is.LessThanOrEqualTo(0f), "The hull flew into the building between levels.");
             Assert.That(server.System<SharedTransformSystem>().GetWorldPosition(ship).X, Is.LessThan(3f),
                 "The hull flew through the building's wall between levels.");
-            Assert.That(faller.LuaMNextRamCrash > TimeSpan.Zero, Is.EqualTo(fast),
+            Assert.That(faller.SCMNextRamCrash > TimeSpan.Zero, Is.EqualTo(fast),
                 fast ? "A fast ram bounced off the city instead of crashing." : "A slow ram crashed into the city.");
         });
 
@@ -469,7 +469,7 @@ public sealed class ZLevelImpactTests
 
         await pair.CleanReturnAsync();
     }
-    // LuaM-end
+    // SCM-end
 
     [TestCase(false)]
     [TestCase(true)]
@@ -538,16 +538,16 @@ public sealed class ZLevelImpactTests
         {
             var map = maps.CreateMap(out var mapId);
             entMan.AddComponent<WGPlanetLayerComponent>(map);
-            // LuaM-start: a city floor is merged into its layer's own grid
+            // SCM-start: a city floor is merged into its layer's own grid
             Entity<MapGridComponent> grid = city ? (map, entMan.EnsureComponent<MapGridComponent>(map)) : maps.CreateGridEntity(mapId);
             if (city)
                 entMan.AddComponent<WGPlanetCityGridComponent>(map);
-            // LuaM-end
+            // SCM-end
 
             var floor = new Tile(tileDefs[FloorTile].TileId);
             maps.SetTiles(grid, grid.Comp, [(Vector2i.Zero, floor), (roofTile, floor)]);
             var wall = entMan.SpawnEntity("WallSolid", new EntityCoordinates(grid, new Vector2(0.5f)));
-            Assert.That(entMan.GetComponent<TransformComponent>(wall).Anchored, Is.True); // LuaM
+            Assert.That(entMan.GetComponent<TransformComponent>(wall).Anchored, Is.True); // SCM
             var range = entMan.SpawnEntity("KitchenElectricRangePOI", new EntityCoordinates(grid, new Vector2(1.5f, 0.5f)));
             Assert.That(entMan.GetComponent<TransformComponent>(range).Anchored, Is.True);
             var roof = entMan.EnsureComponent<RoofComponent>(grid);
@@ -598,7 +598,7 @@ public sealed class ZLevelImpactTests
         await pair.CleanReturnAsync();
     }
 
-    // LuaM-start
+    // SCM-start
     [TestCase(false)]
     [TestCase(true)]
     public async Task LostWallDropsOnlyTheFloorItHeldAlone(bool secondWall)
@@ -617,14 +617,14 @@ public sealed class ZLevelImpactTests
 
         await server.WaitAssertion(() =>
         {
-            var lowerMap = maps.CreateMap(out _); // LuaM
-            var upperMap = maps.CreateMap(out _); // LuaM
+            var lowerMap = maps.CreateMap(out _); // SCM
+            var upperMap = maps.CreateMap(out _); // SCM
             entMan.AddComponent<WGPlanetLayerComponent>(lowerMap);
             entMan.AddComponent<WGPlanetLayerComponent>(upperMap);
             Assert.That(levels.TryAddMapsIntoNetwork(levels.CreateMapNetwork(), new() { [lowerMap] = 0, [upperMap] = 1 }), Is.True);
 
-            lower = (lowerMap, entMan.EnsureComponent<MapGridComponent>(lowerMap)); // LuaM: floors are their layers' grids
-            upper = (upperMap, entMan.EnsureComponent<MapGridComponent>(upperMap)); // LuaM
+            lower = (lowerMap, entMan.EnsureComponent<MapGridComponent>(lowerMap)); // SCM: floors are their layers' grids
+            upper = (upperMap, entMan.EnsureComponent<MapGridComponent>(upperMap)); // SCM
             var floor = new Tile(tileDefs[FloorTile].TileId);
             var row = new List<(Vector2i, Tile)>();
             var tiles = new HashSet<Vector2i>();
@@ -642,7 +642,7 @@ public sealed class ZLevelImpactTests
                 maps.SetTiles(grid, grid.Comp, row);
             }
 
-            server.System<LuaMCityRoofSystem>().RecalculateCity(new[]
+            server.System<SCMCityRoofSystem>().RecalculateCity(new[]
             {
                 (0, lower.Owner, tiles, new HashSet<Vector2i>()),
                 (1, upper.Owner, tiles, new HashSet<Vector2i>()),
@@ -699,7 +699,7 @@ public sealed class ZLevelImpactTests
         await pair.CleanReturnAsync();
     }
 
-    // LuaM-end
+    // SCM-end
 
     // Observe the queued impacts before a tick can apply or merge them with unrelated damage.
     [UnsafeAccessor(UnsafeAccessorKind.Field, Name = "_queuedExplosions")]

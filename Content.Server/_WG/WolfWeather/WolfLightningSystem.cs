@@ -1,6 +1,6 @@
 using Content.Server.Electrocution;
 using Content.Shared._WG.WolfWeather;
-using Content.Shared._LuaM.Planets; // LuaM
+using Content.Shared._SCM.Planets; // SCM
 using Content.Shared.Ghost;
 using Content.Shared.Light.Components;
 using Content.Shared.Mobs.Components;
@@ -158,7 +158,7 @@ public sealed partial class WolfLightningSystem : EntitySystem
             return null;
 
         TryComp<RoofComponent>(gridUid, out var roof);
-        TryComp<LuaMCityStationAreasComponent>(gridUid, out var cities); // LuaM
+        TryComp<SCMCityStationAreasComponent>(gridUid, out var cities); // SCM
         var origin = _transform.GetWorldPosition(xform);
         var range = lightning.StrikeRange;
 
@@ -167,7 +167,7 @@ public sealed partial class WolfLightningSystem : EntitySystem
             var offset = _random.NextVector2(range.X, MathF.Max(range.X, range.Y));
             var tile = _map.GetTileRef(gridUid, grid, _map.WorldToTile(gridUid, grid, origin + offset));
 
-            if (tile.Tile.IsEmpty || cities?.StationAt(tile.GridIndices) != null // LuaM
+            if (tile.Tile.IsEmpty || cities?.StationAt(tile.GridIndices) != null // SCM
                 || !_wolfWeather.IsExposed((gridUid, grid, roof), tile))
                 continue;
 
@@ -208,14 +208,14 @@ public sealed partial class WolfLightningSystem : EntitySystem
         if (xform.GridUid is not { } gridUid || !TryComp<MapGridComponent>(gridUid, out var grid))
             return false;
 
-        // LuaM-start: the splash from a nearby strike must respect the same boundary.
+        // SCM-start: the splash from a nearby strike must respect the same boundary.
         var tile = _map.GetTileRef(gridUid, grid, xform.Coordinates);
         if (HasComp<StationMemberComponent>(gridUid)
-            || TryComp<LuaMCityStationAreasComponent>(gridUid, out var cities) && cities.StationAt(tile.GridIndices) != null)
+            || TryComp<SCMCityStationAreasComponent>(gridUid, out var cities) && cities.StationAt(tile.GridIndices) != null)
             return false;
 
         TryComp<RoofComponent>(gridUid, out var roof);
         return _wolfWeather.IsExposed((gridUid, grid, roof), tile);
-        // LuaM-end
+        // SCM-end
     }
 }

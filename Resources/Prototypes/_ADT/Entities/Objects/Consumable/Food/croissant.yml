@@ -4,7 +4,7 @@
   id: ADTFoodCroissantCream
   description: croissant-cream-desc
   components:
-  - type: Tag # LuaM: food bounty tag
+  - type: Tag # SCM: food bounty tag
     tags:
     - BountyCreamCroissant
   - type: Sprite
@@ -30,7 +30,7 @@
   id: ADTFoodCroissantChocolate
   description: croissant-choco-desc
   components:
-  - type: Tag # LuaM: food bounty tag
+  - type: Tag # SCM: food bounty tag
     tags:
     - BountyChocolateCroissant
   - type: Sprite
@@ -56,7 +56,7 @@
   id: ADTFoodCroissantCheese
   description: croissant-cheese-desc
   components:
-  - type: Tag # LuaM: food bounty tag
+  - type: Tag # SCM: food bounty tag
     tags:
     - BountyCheeseCroissant
   - type: Sprite
@@ -82,7 +82,7 @@
   id: ADTFoodHotDog
   description: hot-dog-desc
   components:
-  - type: Tag # LuaM: food bounty tag
+  - type: Tag # SCM: food bounty tag
     tags:
     - BountyDoughHotDog
   - type: FlavorProfile

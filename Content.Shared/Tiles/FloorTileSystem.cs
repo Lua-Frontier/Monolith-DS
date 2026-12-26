@@ -193,7 +193,7 @@ public sealed partial class FloorTileSystem : EntitySystem
         if (tile.Tile.IsEmpty || !HasComp<WGPlanetLayerComponent>(gridUid) || !TryComp<BiomeComponent>(gridUid, out var biome))
             return false;
 
-        return _biome.TryGetBiomeTile(tile.GridIndices, biome.Layers, biome.Seed, (Entity<MapGridComponent>?) null, out var natural) // LuaM
+        return _biome.TryGetBiomeTile(tile.GridIndices, biome.Layers, biome.Seed, (Entity<MapGridComponent>?) null, out var natural) // SCM
             && natural.Value.TypeId == tile.Tile.TypeId;
     }
     // WOLFGATE END

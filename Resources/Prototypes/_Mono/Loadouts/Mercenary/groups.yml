@@ -69,7 +69,7 @@
  # - MercenaryClothingOuterArmorBPVestStabproof
  # - MercenaryClothingOuterHardsuitMercenary
  # - MercenaryClothingOuterHardsuitPrivateSecurity
-  - MercenaryClothingOuterHardsuitMercenaryWarlord # LuaM: uncommented, WL-01 is back in the mercenary loadout
+  - MercenaryClothingOuterHardsuitMercenaryWarlord # SCM: uncommented, WL-01 is back in the mercenary loadout
 
 - type: loadoutGroup
   id: MonoMercenaryGloves # ONLY TO BE USED AS A SUBGROUP FOR _NF MERCENARY GROUPS
@@ -99,7 +99,7 @@
   minLimit: 0
   maxLimit: 1
   loadouts:
-  # LuaM-start # Balaclava
+  # SCM-start # Balaclava
   - MercenaryClothingBalaclavaSkiMaskWhite
   - MercenaryClothingBalaclavaSkiMaskBlack
   - MercenaryClothingBalaclavaSkiMaskGray
@@ -144,4 +144,4 @@
   - MercenaryClothingBalaclavaClassicMouthBlue
   - MercenaryClothingBalaclavaClassicMouthPurple
   - MercenaryClothingBalaclavaClassicMouthPink
-  # LuaM-end
+  # SCM-end

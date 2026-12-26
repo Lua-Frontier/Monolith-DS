@@ -7,7 +7,7 @@
   components:
     - type: Tag
       tags:
-      - ConstructionLoot # LuaM
+      - ConstructionLoot # SCM
     # Goobstation edit start
     - type: EmitSoundOnPickup
       sound:
@@ -23,14 +23,14 @@
       sprite: _NF/Objects/Misc/stock_parts.rsi # Frontier
     - type: Item
       size: Tiny
-    # LuaM-start: contextual help uses the Colossus guide.
+    # SCM-start: contextual help uses the Colossus guide.
     - type: GuideHelp
       guides:
       - IndustryMachineParts
-    # LuaM-end
+    # SCM-end
     - type: Stack
       count: 1
-    - type: StackMagnet # LuaM: loose parts pull in parts of the same kind
+    - type: StackMagnet # SCM: loose parts pull in parts of the same kind
 
 # Rating 1
 
@@ -46,7 +46,7 @@
     - type: Tag
       tags:
         - CapacitorStockPart
-        - ConstructionLoot # LuaM
+        - ConstructionLoot # SCM
     - type: MachinePart # Frontier
       part: Capacitor # Frontier
       rating: 1 # Frontier

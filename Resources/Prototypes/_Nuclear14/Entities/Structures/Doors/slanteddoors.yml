@@ -140,7 +140,7 @@
   suffix: Slanted, fence
   description: A metal fence gate.
   components:
-  - type: Tag # LuaM: chameleon projector can not copy fences
+  - type: Tag # SCM: chameleon projector can not copy fences
     tags:
     - Structure
     - Fence
@@ -160,7 +160,7 @@
   suffix: Slanted, fence barbed
   description: A metal barbed fence gate.
   components:
-  - type: Tag # LuaM: chameleon projector can not copy fences
+  - type: Tag # SCM: chameleon projector can not copy fences
     tags:
     - Structure
     - Fence

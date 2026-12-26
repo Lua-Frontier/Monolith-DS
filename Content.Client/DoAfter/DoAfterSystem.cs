@@ -21,7 +21,7 @@ public sealed partial class DoAfterSystem : SharedDoAfterSystem
     public override void Initialize()
     {
         base.Initialize();
-        _overlay.AddOverlay(new DoAfterOverlay(EntityManager, _prototype, GameTiming, _player, _overlay)); // LuaM
+        _overlay.AddOverlay(new DoAfterOverlay(EntityManager, _prototype, GameTiming, _player, _overlay)); // SCM
     }
 
     public override void Shutdown()

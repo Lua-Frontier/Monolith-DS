@@ -38,7 +38,7 @@
     children:
     - id: FishAlien
     - id: FishBingle
-    # - id: FishBoyFisher # LuaM commented - femboys belong in the fire
+    # - id: FishBoyFisher # SCM commented - femboys belong in the fire
     - id: FishNukeDisk
     - id: FishGib
     - id: FishMutant
@@ -61,7 +61,7 @@
     - id: FishSilver
     - id: FishTropicalSun
     - id: FishTropical
-    - id: BullShark # LuaM
+    - id: BullShark # SCM
 
 # Items from Water
 - type: entityTable

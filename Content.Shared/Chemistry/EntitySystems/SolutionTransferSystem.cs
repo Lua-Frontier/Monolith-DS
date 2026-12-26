@@ -165,12 +165,12 @@ public sealed partial class SolutionTransferSystem : EntitySystem
         Entity<SolutionComponent> target,
         FixedPoint2 amount)
     {
-        // LuaM-start
+        // SCM-start
         var transferAttempt = new SolutionTransferAttemptEvent(sourceEntity, targetEntity)
         {
             SourceSolution = source.Comp.Solution,
         };
-        // LuaM-end
+        // SCM-end
 
         // Check if the source is cancelling the transfer
         RaiseLocalEvent(sourceEntity, ref transferAttempt);
@@ -225,7 +225,7 @@ public sealed partial class SolutionTransferSystem : EntitySystem
 [ByRefEvent]
 public record struct SolutionTransferAttemptEvent(EntityUid From, EntityUid To, string? CancelReason = null)
 {
-    public Solution? SourceSolution { get; init; } // LuaM
+    public Solution? SourceSolution { get; init; } // SCM
 
     /// <summary>
     /// Cancels the transfer.

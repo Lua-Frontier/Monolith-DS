@@ -572,55 +572,55 @@ MediumXenoArtifactItem: ComplexXenoArtifactItem
 VariedXenoArtifactItem: ComplexXenoArtifactItem
 # Lua end
 
-# LuaM start: heart cyberware moved to the CNS slot
+# SCM start: heart cyberware moved to the CNS slot
 OrganHeartSandevistan: OrganCNSSandevistan
 OrganHeartTSFSandevistan: OrganCNSTSFSandevistan
 OrganHeartMMCSandevistan: OrganCNSMMCSandevistan
 OrganHeartTSFShunt: OrganCNSTSFShunt
 OrganHeartMMCSakimoto: OrganCNSMMCSakimoto
-# LuaM end
+# SCM end
 
-# LuaM start: injector implants come in autosurgeons now
+# SCM start: injector implants come in autosurgeons now
 CombatMedipenImplanter: AutosurgeonCombatMedipenFlatpack
 StimulantImplanter: AutosurgeonStimulantFlatpack
-# LuaM end
+# SCM end
 
-# LuaM start: mantis blades go into the arm implant slot, one autosurgeon for both arms
+# SCM start: mantis blades go into the arm implant slot, one autosurgeon for both arms
 AutosurgeonRightMantisBlade: AutosurgeonMantisBlades
 AutosurgeonLeftMantisBlade: AutosurgeonMantisBlades
 AutosurgeonRightMantisBladeMieyo: AutosurgeonMantisBladesMieyo
 AutosurgeonLeftMantisBladeMieyo: AutosurgeonMantisBladesMieyo
 AutosurgeonRightMantisBladeMieyoFlatpack: AutosurgeonMantisBladesMieyoFlatpack
 AutosurgeonLeftMantisBladeMieyoFlatpack: AutosurgeonMantisBladesMieyoFlatpack
-# LuaM end
+# SCM end
 
-# LuaM start: implanters replaced by autosurgeons
+# SCM start: implanters replaced by autosurgeons
 EmpImplanter: AutosurgeonImplantEmpFlatpack
 FreedomImplanter: AutosurgeonImplantFreedomFlatpack
 ScramImplanter: AutosurgeonImplantScramFlatpack
 StorageImplanter: AutosurgeonImplantStorageFlatpack
-# LuaM end
+# SCM end
 
-# LuaM start: legacy skeleton motorcycle keys removed
+# SCM start: legacy skeleton motorcycle keys removed
 VehicleKeySkeletonMotorcycle: null
-# LuaM end
+# SCM end
 
-# LuaM start: NF vehicles moved to the LuaM vehicle base
-VehicleHoverbikeNF: VehicleLuaMHoverbike
-VehicleHoverbikeNFKeys: VehicleLuaMHoverbike
-VehicleATVNF: VehicleLuaMATV
-NFVehicleJanicart: VehicleLuaMJanicart
-NFVehicleJanicartKey: VehicleLuaMJanicart
-# LuaM end
+# SCM start: NF vehicles moved to the SCM vehicle base
+VehicleHoverbikeNF: VehicleSCMHoverbike
+VehicleHoverbikeNFKeys: VehicleSCMHoverbike
+VehicleATVNF: VehicleSCMATV
+NFVehicleJanicart: VehicleSCMJanicart
+NFVehicleJanicartKey: VehicleSCMJanicart
+# SCM end
 
-# LuaM start: .357 RIP removed, replaced by hollow-point
+# SCM start: .357 RIP removed, replaced by hollow-point
 Bullet357_magnumRIP: Bullet357_magnumHP
 Cartridge357_magnumRIP: Cartridge357_magnumHP
 AmmoBox357_magnumRIP: AmmoBox357_magnumHP
 SpeedLoader357_magnumRIP: SpeedLoader357_magnumHP
-# LuaM end
+# SCM end
 
-# LuaM start: Balaclava colors replaced
+# SCM start: Balaclava colors replaced
 ClothingBalaclavaSkiMaskTan: ClothingBalaclavaSkiMaskYellow
 ClothingBalaclavaSkiMaskRangerGreen: ClothingBalaclavaSkiMaskGreen
 ClothingBalaclavaSkiMaskCoyoteBrown: ClothingBalaclavaSkiMaskOrange
@@ -633,9 +633,9 @@ ClothingBalaclavaClassicCoyoteBrown: ClothingBalaclavaClassicOrange
 ClothingBalaclavaClassicMouthTan: ClothingBalaclavaClassicMouthYellow
 ClothingBalaclavaClassicMouthRangerGreen: ClothingBalaclavaClassicMouthGreen
 ClothingBalaclavaClassicMouthCoyoteBrown: ClothingBalaclavaClassicMouthOrange
-# LuaM end
+# SCM end
 
-# LuaM start: VOREStation decor imports lost the Vore prefix; the thematic ones were removed
+# SCM start: VOREStation decor imports lost the Vore prefix; the thematic ones were removed
 VoreAutoFleshDoor: null
 VoreCasinoTableBoardGameVoreSweeper: null
 FloorTileItemVoreFloorWoodHardwood: FloorTileItemFloorWoodHardwood
@@ -735,4 +735,4 @@ VoreSmallNeonPolice: SmallNeonPolice
 VoreTableRackGlamour: TableRackGlamour
 VoreTableRackSteel: TableRackSteel
 VoreTableRackWood: TableRackWood
-# LuaM end
+# SCM end

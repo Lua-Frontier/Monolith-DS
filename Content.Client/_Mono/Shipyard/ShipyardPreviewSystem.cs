@@ -1,4 +1,4 @@
-// LuaM: ship preview disabled since RT 291, kept for reference
+// SCM: ship preview disabled since RT 291, kept for reference
 // using System.Linq;
 // using System.Numerics;
 // using Content.Client.Mind;
@@ -27,7 +27,7 @@
 //
 //     public Entity<MapGridComponent>? CurrentGrid;
 //
-//     // LuaM start: the preview map may reach the client after the preview button was pressed
+//     // SCM start: the preview map may reach the client after the preview button was pressed
 //     // (PVS states are sent asynchronously since RT 291), the vessel is loaded once the map arrives
 //     private VesselPrototype? _pendingVessel;
 //
@@ -35,14 +35,14 @@
 //     /// Raised when the previewed grid got loaded, so an already open preview window can show its data.
 //     /// </summary>
 //     public event Action? GridLoaded;
-//     // LuaM end
+//     // SCM end
 //
 //     public override void Initialize()
 //     {
 //         base.Initialize();
 //     }
 //
-//     // LuaM start
+//     // SCM start
 //     public override void FrameUpdate(float frameTime)
 //     {
 //         base.FrameUpdate(frameTime);
@@ -57,13 +57,13 @@
 //         _pendingVessel = null;
 //         LoadGrid(vessel);
 //     }
-//     // LuaM end
+//     // SCM end
 //
 //     public bool TryPreviewGrid(VesselPrototype vessel)
 //     {
 //         CachePreviewMap();
 //
-//         // LuaM start
+//         // SCM start
 //         _pendingVessel = null;
 //         if (_previewMap == MapId.Nullspace || !_map.MapExists(_previewMap))
 //         {
@@ -79,7 +79,7 @@
 //         CachePreviewMap();
 //         if (_previewMap == MapId.Nullspace)
 //             return false;
-//         // LuaM end
+//         // SCM end
 //
 //         var opts = new DeserializationOptions();
 //         if (!_loader.TryLoadGrid(_previewMap,
@@ -91,7 +91,7 @@
 //         _xform.SetMapCoordinates(grid.Value, new MapCoordinates(Vector2.Zero, _previewMap));
 //         _meta.SetEntityName(grid.Value, vessel.Name);
 //         CurrentGrid = grid.Value;
-//         GridLoaded?.Invoke(); // LuaM
+//         GridLoaded?.Invoke(); // SCM
 //         return true;
 //     }
 //
@@ -110,7 +110,7 @@
 //
 //     public void Dispose()
 //     {
-//         _pendingVessel = null; // LuaM
+//         _pendingVessel = null; // SCM
 //         Del(CurrentGrid);
 //         CurrentGrid = null;
 //     }

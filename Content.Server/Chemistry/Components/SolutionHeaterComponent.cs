@@ -27,7 +27,7 @@ public sealed partial class SolutionHeaterComponent : Component
     [DataField("partRatingHeatMultiplier")]
     public float PartRatingHeatMultiplier = 1.5f;
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Whether the heater removes heat from the solution instead of adding it.
     /// </summary>
@@ -39,5 +39,5 @@ public sealed partial class SolutionHeaterComponent : Component
     /// </summary>
     [DataField]
     public float MinTemperature = 253.15f;
-    // LuaM-end
+    // SCM-end
 }

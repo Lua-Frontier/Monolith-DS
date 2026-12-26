@@ -43,7 +43,7 @@
   - type: Sprite
     sprite: Clothing/Neck/Misc/stethoscope.rsi
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: Clothing/Neck/Misc/stethoscope.rsi
   - type: Stethoscope
   - type: Tag
@@ -59,7 +59,7 @@
   - type: Sprite
     sprite: Clothing/Neck/Misc/bling.rsi
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: Clothing/Neck/Misc/bling.rsi
   - type: Tag
     tags:
@@ -74,7 +74,7 @@
   - type: Sprite
     sprite: Clothing/Neck/Misc/lawyerbadge.rsi
   - type: Clothing
-    slots: [ neck, necklace ] # LuaM
+    slots: [ neck, necklace ] # SCM
     sprite: Clothing/Neck/Misc/lawyerbadge.rsi
   - type: TypingIndicatorClothing
     proto: lawyer

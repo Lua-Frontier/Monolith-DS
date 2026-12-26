@@ -7,7 +7,7 @@ using System.Linq;
 using Content.Server._CE.ZLevels.PVS;
 using Content.Shared._CE.ZLevels.Core.Components;
 using JetBrains.Annotations;
-using Robust.Shared.Map.Components; // LuaM
+using Robust.Shared.Map.Components; // SCM
 using Robust.Shared.Prototypes;
 
 namespace Content.Server._CE.ZLevels.Core;
@@ -36,7 +36,7 @@ public sealed partial class CEZLevelsSystem
     [PublicAPI]
     public bool TryAddMapsIntoNetwork(Entity<CEZMapNetworkComponent> network, Dictionary<EntityUid, int> maps)
     {
-        // LuaM-start: reject the whole batch before registering a map or running its MapInit.
+        // SCM-start: reject the whole batch before registering a map or running its MapInit.
         if (TerminatingOrDeleted(network.Owner) || EntityManager.IsQueuedForDeletion(network.Owner)
             || !TryComp<CEZMapNetworkComponent>(network.Owner, out var state) || state != network.Comp)
             return false;
@@ -107,7 +107,7 @@ public sealed partial class CEZLevelsSystem
         RaiseLocalEvent(network, new CEZLevelMapNetworkUpdatedEvent());
 
         return true;
-        // LuaM-end
+        // SCM-end
     }
 
     /// <summary>
@@ -148,7 +148,7 @@ public sealed partial class CEZLevelsSystem
         QueueDel(networkUid);
     }
 
-    // LuaM-start: a map deleted on its own stayed in the network, and the network state (sent to every player
+    // SCM-start: a map deleted on its own stayed in the network, and the network state (sent to every player
     // every tick) then logged an error with a stack trace each time, flooding the log until the server ran out of memory
     private void OnZMapTerminating(Entity<CEZMapComponent> ent, ref EntityTerminatingEvent args)
     {
@@ -186,7 +186,7 @@ public sealed partial class CEZLevelsSystem
 
         Dirty(networkUid, network);
     }
-    // LuaM-end
+    // SCM-end
 }
 
 /// <summary>

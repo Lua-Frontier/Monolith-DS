@@ -12,7 +12,7 @@
   - type: Gun
     fireRate: 2
     soundGunshot:
-      path: /Audio/_LuaM/Weapons/Guns/EG-P/shot.ogg
+      path: /Audio/_SCM/Weapons/Guns/EG-P/shot.ogg
       params:
         variation: 0.125
   - type: HitscanBatteryAmmoProvider
@@ -21,9 +21,9 @@
   - type: NpcFactionMember
     factions:
     - TSFMCTurret
-  - type: HTN # LuaM: shoots through glass and grilles
+  - type: HTN # SCM: shoots through glass and grilles
     rootTask:
-      task: LuaMLaserTurretCompound
+      task: SCMLaserTurretCompound
     blackboard:
       RotateSpeed: !type:Single
         3.141
@@ -96,7 +96,7 @@
     - XenoborgTurret
 
 - type: entity
-  parent: [ BaseWeaponTurretNF, BaseTurretIff ] # LuaM: added BaseTurretIff
+  parent: [ BaseWeaponTurretNF, BaseTurretIff ] # SCM: added BaseTurretIff
   id: BaseMk290Sentry
   name: MK-290 Sentry
   description:
@@ -159,7 +159,7 @@
           - Magazine556x45mmFMJ
           - Magazine556x45mmBox
           - Magazine68x52mmCaseless
-        lockedFailPopup: turret-iff-locked # LuaM
+        lockedFailPopup: turret-iff-locked # SCM
   - type: ContainerContainer
     containers:
       gun_magazine: !type:ContainerSlot
@@ -198,7 +198,7 @@
           - Magazine556x45mmFMJ
           - Magazine556x45mmBox
           - Magazine68x52mmCaseless
-        lockedFailPopup: turret-iff-locked # LuaM
+        lockedFailPopup: turret-iff-locked # SCM
 
 - type: constructionGraph # deconstruction graph
   id: WeaponTurretMk290PackingGraph

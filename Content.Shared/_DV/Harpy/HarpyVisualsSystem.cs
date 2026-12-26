@@ -23,7 +23,7 @@ public sealed partial class HarpyVisualsSystem : EntitySystem
 
     private void OnDidEquipEvent(EntityUid uid, HarpySingerComponent component, DidEquipEvent args)
     {
-        if (!IsHarpy(uid)) // LuaM
+        if (!IsHarpy(uid)) // SCM
             return;
 
         if (args.Slot == "outerClothing" && HasComp<HarpyHideWingsComponent>(args.Equipment)) // Frontier: Swap tag to comp
@@ -33,16 +33,16 @@ public sealed partial class HarpyVisualsSystem : EntitySystem
         }
     }
 
-    // LuaM-start
+    // SCM-start
     private bool IsHarpy(EntityUid uid)
     {
         return TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) && humanoid.Species == "Harpy";
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnDidUnequipEvent(EntityUid uid, HarpySingerComponent component, DidUnequipEvent args)
     {
-        if (!IsHarpy(uid)) // LuaM
+        if (!IsHarpy(uid)) // SCM
             return;
 
         if (args.Slot == "outerClothing" && HasComp<HarpyHideWingsComponent>(args.Equipment)) // Frontier: Swap tag to comp

@@ -7,9 +7,9 @@
   markingLimits: MobOniMarkingLimits
   sprites: MobHumanSprites
   skinColoration: Hues
-  maleFirstNames: NamesOniMale # LuaM: names_oni_male > NamesOniMale
-  femaleFirstNames: NamesOniFemale # LuaM: names_oni_female > NamesOniFemale
-  lastNames: NamesOniLocation # LuaM: names_oni_location > NamesOniLocation
+  maleFirstNames: NamesOniMale # SCM: names_oni_male > NamesOniMale
+  femaleFirstNames: NamesOniFemale # SCM: names_oni_female > NamesOniFemale
+  lastNames: NamesOniLocation # SCM: names_oni_location > NamesOniLocation
   naming: LastNoFirst
 
 - type: markingPoints

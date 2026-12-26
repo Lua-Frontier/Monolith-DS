@@ -215,7 +215,7 @@ public sealed partial class SalvageSystem
 
         expedition.EndTime = newEndTime;
         expedition.Stage = ExpeditionStage.FinalCountdown;
-        _expeditionHud.SetEndTime(map.Value, newEndTime); // LuaM: expedition HUD
+        _expeditionHud.SetEndTime(map.Value, newEndTime); // SCM: expedition HUD
 
         Announce(map.Value, Loc.GetString("salvage-expedition-announcement-early-finish", ("departTime", departTime)));
     }

@@ -3,11 +3,11 @@
   parent: BaseItem
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     netsync: false
     sprite: _EinsteinEngines/Mobs/Species/IPC/organs.rsi
@@ -21,7 +21,7 @@
         reagents:
         - ReagentId: Oil
           Quantity: 10
-  - type: Tag # LuaM
+  - type: Tag # SCM
     tags:
     - TrashBagWhitelist
 
@@ -31,12 +31,12 @@
   name: robotic eyes
   description: "01001001 00100000 01110011 01100101 01100101 00100000 01111001 01101111 01110101 00100001"
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusHeadImplants
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     layers:
       - state: eyeball-l
@@ -51,12 +51,12 @@
   name: vocal modulator
   description: "A vocal modulator, used to produce speech."
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusHeadImplants
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: tongue
   - type: Organ
@@ -67,12 +67,12 @@
   name: "sonic receptors"
   description:
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusSurgery
     - ColossusHeadImplants
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     state: ears
   - type: Organ

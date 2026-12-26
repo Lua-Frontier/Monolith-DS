@@ -2,7 +2,7 @@ using System.Numerics;
 using Content.Server.Inventory;
 using Content.Server.Stack;
 using Content.Server.Stunnable;
-using Content.Shared._LuaM.Throwing; // LuaM
+using Content.Shared._SCM.Throwing; // SCM
 using Content.Shared.ActionBlocker;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems; // Shitmed Change
@@ -45,7 +45,7 @@ namespace Content.Server.Hands.Systems
         [Dependency] private PullingSystem _pullingSystem = default!;
         [Dependency] private ThrowingSystem _throwingSystem = default!;
         [Dependency] private SharedBodySystem _bodySystem = default!; // Shitmed Change
-        [Dependency] private PredictedThrowSystem _predictedThrow = default!; // LuaM
+        [Dependency] private PredictedThrowSystem _predictedThrow = default!; // SCM
         public override void Initialize()
         {
             base.Initialize();
@@ -65,7 +65,7 @@ namespace Content.Server.Hands.Systems
             SubscribeLocalEvent<HandsComponent, BodyPartDisabledEvent>(HandleBodyPartDisabled); // Shitmed Change
 
             SubscribeLocalEvent<HandsComponent, DropHandItemsEvent>(OnDropHandItems);
-            // LuaM: ThrowItemInHand moved to the shared PredictedThrowSystem
+            // SCM: ThrowItemInHand moved to the shared PredictedThrowSystem
         }
 
         private void GetComponentState(EntityUid uid, HandsComponent hands, ref ComponentGetState args)
@@ -201,7 +201,7 @@ namespace Content.Server.Hands.Systems
         /// </summary>
         public bool ThrowHeldItem(EntityUid player, EntityCoordinates coordinates, float minDistance = 0.1f)
         {
-            return _predictedThrow.ThrowHeldItem(player, coordinates, minDistance); // LuaM
+            return _predictedThrow.ThrowHeldItem(player, coordinates, minDistance); // SCM
         }
 
         private void OnDropHandItems(Entity<HandsComponent> entity, ref DropHandItemsEvent args)

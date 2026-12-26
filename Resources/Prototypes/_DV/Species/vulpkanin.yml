@@ -8,9 +8,9 @@
   markingLimits: MobVulpkaninMarkingLimits
   dollPrototype: MobVulpkaninDummy
   skinColoration: Hues
-  maleFirstNames: NamesVulpakinMale # LuaM: names_vulpkanin_male > NamesVulpakinMale
-  femaleFirstNames: NamesVulpakinFemale # LuaM: names_vulpkanin_female > NamesVulpakinFemale
-  lastNames: NamesVulpakinLast # LuaM: names_vulpkanin_last > NamesVulpakinLast
+  maleFirstNames: NamesVulpakinMale # SCM: names_vulpkanin_male > NamesVulpakinMale
+  femaleFirstNames: NamesVulpakinFemale # SCM: names_vulpkanin_female > NamesVulpakinFemale
+  lastNames: NamesVulpakinLast # SCM: names_vulpkanin_last > NamesVulpakinLast
 
 - type: speciesBaseSprites
   id: MobVulpkaninSprites
@@ -66,83 +66,83 @@
 - type: humanoidBaseSprite
   id: MobVulpkaninHead
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: head_m
 
 - type: humanoidBaseSprite
   id: MobVulpkaninHeadMale
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: head_m
 
 - type: humanoidBaseSprite
   id: MobVulpkaninHeadFemale
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: head_f
 
 - type: humanoidBaseSprite
   id: MobVulpkaninTorso
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: torso_m
 
 - type: humanoidBaseSprite
   id: MobVulpkaninTorsoMale
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: torso_m
 
 - type: humanoidBaseSprite
   id: MobVulpkaninTorsoFemale
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: torso_f
 
 - type: humanoidBaseSprite
   id: MobVulpkaninLLeg
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: l_leg
 
 - type: humanoidBaseSprite
   id: MobVulpkaninLHand
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: l_hand
 
 - type: humanoidBaseSprite
   id: MobVulpkaninLArm
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: l_arm
 
 - type: humanoidBaseSprite
   id: MobVulpkaninLFoot
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: l_foot
 
 - type: humanoidBaseSprite
   id: MobVulpkaninRLeg
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: r_leg
 
 - type: humanoidBaseSprite
   id: MobVulpkaninRHand
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: r_hand
 
 - type: humanoidBaseSprite
   id: MobVulpkaninRArm
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: r_arm
 
 - type: humanoidBaseSprite
   id: MobVulpkaninRFoot
   baseSprite:
-    sprite: _LuaM/Mobs/Species/Vulpkanin/parts.rsi # LuaM
+    sprite: _SCM/Mobs/Species/Vulpkanin/parts.rsi # SCM
     state: r_foot

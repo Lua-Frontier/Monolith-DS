@@ -1,14 +1,14 @@
 #T0
 - type: loadout
   id: ContractorClothingMaskBreath
-  price: 50 # LuaM
+  price: 50 # SCM
   storage:
     back:
     - ClothingMaskBreath
 
 - type: loadout
   id: ContractorClothingMaskBreathMedical
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   storage:
     back:
     - ClothingMaskBreathMedical
@@ -19,7 +19,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT1
-  price: 35 # Mono # LuaM: 0 > 35
+  price: 35 # Mono # SCM: 0 > 35
   storage:
     back:
     - ClothingMaskSterile
@@ -29,18 +29,18 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT1
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskGas
 
 - type: loadout
   id: ContractorClothingMaskPunkHalf
-  #name: punk halfmask (random) # Commented by LuaM
+  #name: punk halfmask (random) # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT1
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskPunkHalf
@@ -51,7 +51,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 450 # Mono # LuaM: 0 > 450
+  price: 450 # Mono # SCM: 0 > 450
   storage:
     back:
     - ClothingMaskGasExplorer
@@ -61,7 +61,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 50 # Mono # LuaM: 0 > 50
+  price: 50 # Mono # SCM: 0 > 50
   storage:
     back:
     - ClothingMaskCOG
@@ -71,7 +71,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 450 # Mono # LuaM: 0 > 450
+  price: 450 # Mono # SCM: 0 > 450
   storage:
     back:
     - ClothingMaskGasCaptain
@@ -81,7 +81,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 450 # Mono # LuaM: 0 > 450
+  price: 450 # Mono # SCM: 0 > 450
   storage:
     back:
     - ClothingMaskGasAtmos
@@ -91,7 +91,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 450 # Mono # LuaM: 0 > 450
+  price: 450 # Mono # SCM: 0 > 450
   storage:
     back:
     - ClothingMaskDrakeIndustries
@@ -100,7 +100,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskPlague
@@ -110,7 +110,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskMime
@@ -120,7 +120,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskScaredMime
@@ -130,7 +130,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskSadMime
@@ -140,7 +140,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskClown
@@ -150,7 +150,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskClownBald
@@ -160,7 +160,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskNeckGaiter
@@ -170,7 +170,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskNeckGaiterRed
@@ -180,7 +180,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 450 # Mono # LuaM: 0 > 450
+  price: 450 # Mono # SCM: 0 > 450
   storage:
     back:
     - ClothingMaskGasSecurity
@@ -200,7 +200,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskRat
@@ -210,7 +210,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskRaven
@@ -220,7 +220,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskBear
@@ -230,7 +230,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskBat
@@ -240,7 +240,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskBee
@@ -250,7 +250,7 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT2
-  price: 100 # Mono # LuaM: 0 > 100
+  price: 100 # Mono # SCM: 0 > 100
   storage:
     back:
     - ClothingMaskFox

@@ -34,7 +34,7 @@
     sprite: _Mono/Objects/Weapons/Melee/honormace.rsi
     slots:
     - Back
-#   - Belt # Commented by LuaM
+#   - Belt # Commented by SCM
     - SuitStorage
   - type: ComponentToggler
     components:
@@ -61,8 +61,8 @@
         variation: 0.125
     activatedDamage:
       types:
-        Slash: 50 # LuaM: 25 > 50, Heat 25 moved to Slash
-        # Heat: 25 # Commented by LuaM: moved to Slash
+        Slash: 50 # SCM: 25 > 50, Heat 25 moved to Slash
+        # Heat: 25 # Commented by SCM: moved to Slash
         Structural: 150
   - type: MeleeWeapon
     heavyStaminaCost: 1

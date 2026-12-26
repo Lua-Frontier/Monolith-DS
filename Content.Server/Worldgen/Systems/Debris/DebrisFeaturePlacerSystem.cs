@@ -74,11 +74,11 @@ public sealed partial class DebrisFeaturePlacerSystem : BaseWorldSystem
             return;
         }
 
-        // LuaM-start
+        // SCM-start
         if (TryComp<WorldChunkComponent>(component.OwningController, out var ownerChunk) &&
             ownerChunk.Coordinates == GetChunkCoords(uid, xform))
             return;
-        // LuaM-end
+        // SCM-end
 
         placer.OwnedDebris.Remove(component.LastKey);
         var newChunk = GetOrCreateChunk(GetChunkCoords(uid), xform.MapUid!.Value);
@@ -91,7 +91,7 @@ public sealed partial class DebrisFeaturePlacerSystem : BaseWorldSystem
 
         newPlacer.OwnedDebris[_xformSys.GetWorldPosition(xform)] = uid; // Change our owner.
         component.OwningController = newChunk.Value;
-        component.LastKey = _xformSys.GetWorldPosition(xform); // LuaM
+        component.LastKey = _xformSys.GetWorldPosition(xform); // SCM
     }
 
     /// <summary>
@@ -239,12 +239,12 @@ public sealed partial class DebrisFeaturePlacerSystem : BaseWorldSystem
                 }
             }
 
-            // LuaM-start
+            // SCM-start
             var attemptEv = new PlaceDebrisAttemptEvent(coords, debrisFeatureEv.DebrisProto);
             RaiseLocalEvent(uid, ref attemptEv);
             if (attemptEv.Cancelled)
                 continue;
-            // LuaM-end
+            // SCM-end
 
             var ent = Spawn(debrisFeatureEv.DebrisProto, coords);
             component.OwnedDebris.Add(point, ent);
@@ -310,11 +310,11 @@ public record struct PrePlaceDebrisFeatureEvent(EntityCoordinates Coords, Entity
 public record struct TryGetPlaceableDebrisFeatureEvent(EntityCoordinates Coords, EntityUid Chunk,
     string? DebrisProto = null);
 
-// LuaM-start
+// SCM-start
 /// <summary>
 ///     Fired directed on the debris feature placer controller when the debris piece is already selected, right before it spawns.
 /// </summary>
 [ByRefEvent]
 public record struct PlaceDebrisAttemptEvent(EntityCoordinates Coords, string DebrisProto, bool Cancelled = false);
-// LuaM-end
+// SCM-end
 

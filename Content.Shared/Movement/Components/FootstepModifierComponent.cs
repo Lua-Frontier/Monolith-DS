@@ -12,7 +12,7 @@ public sealed partial class FootstepModifierComponent : Component
     [DataField, AutoNetworkedField]
     public SoundSpecifier? FootstepSoundCollection;
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// When several entities on one tile change the footsteps, the highest priority is heard.
     /// Water is below zero, so catwalks, carpets and tables over it are heard instead.
@@ -25,5 +25,5 @@ public sealed partial class FootstepModifierComponent : Component
     /// </summary>
     [DataField]
     public bool Barefoot;
-    // LuaM-end
+    // SCM-end
 }

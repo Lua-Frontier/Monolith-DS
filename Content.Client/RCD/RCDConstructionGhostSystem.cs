@@ -6,8 +6,8 @@ using Content.Shared.RCD.Systems;
 using Robust.Client.Placement;
 using Robust.Client.Player;
 using Robust.Shared.Enums;
-using Content.Shared.Atmos.Components; // LuaM
-using Robust.Shared.Timing; // LuaM
+using Content.Shared.Atmos.Components; // SCM
+using Robust.Shared.Timing; // SCM
 
 namespace Content.Client.RCD;
 
@@ -19,12 +19,12 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
 
     private string _placementMode = typeof(AlignRCDConstruction).Name;
     private Direction _placementDirection = default;
-    // LuaM-start
+    // SCM-start
     [Dependency] private IGameTiming _timing = default!;
     private AtmosPipeLayer _placementLayer;
     private EntityUid? _sentFor;
     private TimeSpan _nextResend;
-    // LuaM-end
+    // SCM-end
 
     public override void Update(float frameTime)
     {
@@ -56,7 +56,7 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
             return;
         }
 
-        // LuaM-start: resend when the held RCD changes or the server copy disagrees, otherwise the first build is rotated 180°
+        // SCM-start: resend when the held RCD changes or the server copy disagrees, otherwise the first build is rotated 180°
         var layer = (_placementManager.CurrentMode as AlignRCDConstruction)?.PipeLayer ?? AtmosPipeLayer.Primary;
         var mismatch = rcd.ConstructionDirection != _placementManager.Direction || rcd.ConstructionPipeLayer != layer;
         if (_placementDirection != _placementManager.Direction
@@ -70,7 +70,7 @@ public sealed partial class RCDConstructionGhostSystem : EntitySystem
             _nextResend = _timing.RealTime + TimeSpan.FromSeconds(0.5);
             RaiseNetworkEvent(new RCDConstructionGhostRotationEvent(GetNetEntity(heldEntity.Value), _placementDirection, layer));
         }
-        // LuaM-end
+        // SCM-end
 
         // If the placer has not changed, exit
         _rcdSystem.UpdateCachedPrototype(heldEntity.Value, rcd);

@@ -5,7 +5,7 @@
   description: A rooty tooty point and shooty.
   abstract: true
   components:
-  - type: ParticleOnGunShot # LuaM: powder smoke particles from Hullrot
+  - type: ParticleOnGunShot # SCM: powder smoke particles from Hullrot
     effect: MuzzleSmoke
     inheritAngle: true
   - type: Sprite
@@ -72,9 +72,9 @@
     sound:
       collection: RevolversDrop
   - type: Multishot
-    missChance: 0.25 # LuaM: 0.4 > 0.25
-    spreadMultiplier: 2 # LuaM: 3 > 2
-    spreadAddition: 25 # LuaM: 40 > 25
+    missChance: 0.25 # SCM: 0.4 > 0.25
+    spreadMultiplier: 2 # SCM: 3 > 2
+    spreadAddition: 25 # SCM: 40 > 25
   # Goobstation edit end
   # Mono - Gun stock attack
   - type: MeleeWeapon
@@ -117,10 +117,10 @@
   - type: Clothing
     sprite: Objects/Weapons/Guns/Revolvers/mateba.rsi
   - type: Gun
-    fireRate: 1 # LuaM: 0.5 > 1
+    fireRate: 1 # SCM: 0.5 > 1
     soundGunshot:
       path: /Audio/_Mono/Weapons/Guns/Gunshots/bigshot.ogg
-    damageModifier: 1.5 # LuaM: 3 > 1.5
+    damageModifier: 1.5 # SCM: 3 > 1.5
 
 - type: entity
   parent: WeaponRevolverMateba
@@ -128,7 +128,7 @@
   suffix: armor-piercing
   components:
   - type: RevolverAmmoProvider
-    proto: Cartridge357_magnumPlasteelAP # LuaM: Cartridge357_magnumAP removed
+    proto: Cartridge357_magnumPlasteelAP # SCM: Cartridge357_magnumAP removed
 
 - type: entity
   name: LWC Python (.357 magnum)
@@ -137,9 +137,9 @@
   description: A rugged, advanced .357 magnum revolver design that has stood the test of time. It has recieved an upgrade allowing for a double-tap burst firing pattern.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/Revolvers/python_pdv.rsi # LuaM: python.rsi > python_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Revolvers/python_pdv.rsi # SCM: python.rsi > python_pdv.rsi, the CV-32 colours
   - type: Clothing
-    sprite: _LuaM/Objects/Weapons/Guns/Revolvers/python_pdv.rsi # LuaM: python.rsi > python_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Revolvers/python_pdv.rsi # SCM: python.rsi > python_pdv.rsi, the CV-32 colours
   - type: Gun
     selectedMode: Burst
     fireRate: 2
@@ -153,7 +153,7 @@
       path: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/python_fire.ogg
       params:
         volume: 2.25
-    damageModifier: 0.9 # LuaM: 1.2 > 0.9
+    damageModifier: 0.9 # SCM: 1.2 > 0.9
   - type: StaticPrice
     price: 1
 
@@ -166,9 +166,9 @@
   description: A revolver that is commonly found around Phaethon Dynasty space, it's typically used by high-ranking imperials. Uses .357 magnum ammo. It seems to be made of fragile plant matter, and isn't as valuable for contraband recycling.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/Revolvers/python_pdv.rsi # LuaM: python.rsi > python_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Revolvers/python_pdv.rsi # SCM: python.rsi > python_pdv.rsi, the CV-32 colours
   - type: Clothing
-    sprite: _LuaM/Objects/Weapons/Guns/Revolvers/python_pdv.rsi # LuaM: python.rsi > python_pdv.rsi, the CV-32 colours
+    sprite: _SCM/Objects/Weapons/Guns/Revolvers/python_pdv.rsi # SCM: python.rsi > python_pdv.rsi, the CV-32 colours
   - type: StaticPrice
     price: 1
 
@@ -182,5 +182,5 @@
       tags:
         - Cartridge357_magnumFMJ
         - SpeedLoader357_magnumFMJ
-    proto: Cartridge357_magnumPlasteelAP # LuaM: Cartridge357_magnumAP removed
+    proto: Cartridge357_magnumPlasteelAP # SCM: Cartridge357_magnumAP removed
 

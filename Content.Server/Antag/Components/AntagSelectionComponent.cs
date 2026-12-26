@@ -32,7 +32,7 @@ public sealed partial class AntagSelectionComponent : Component
     public List<(EntityUid, string)> SelectedMinds = new();
 
     [DataField]
-    public Dictionary<int, int> SelectedMindsPerDefinition = new(); // LuaM
+    public Dictionary<int, int> SelectedMindsPerDefinition = new(); // SCM
 
     /// <summary>
     /// When the antag selection will occur.

@@ -4,12 +4,12 @@
   name: futuristic PDA
   description: A powerful quantum computer disguised as a regular pda for disguise.
   components:
-  # LuaM-start
+  # SCM-start
   - type: Tag
     tags:
     - DoorBumpOpener
     - SafetyDepositBlacklist
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Objects/Devices/pda.rsi
   - type: Appearance
@@ -49,8 +49,8 @@
     preinstalled:
     - CrewManifestCartridge
     - NotekeeperCartridge
-    - YupiCartridge # LuaM
-    - DeliveryCartridge # LuaM
+    - YupiCartridge # SCM
+    - DeliveryCartridge # SCM
     - NewsReaderCartridge
     - LogProbeCartridge
     - MedTekCartridge

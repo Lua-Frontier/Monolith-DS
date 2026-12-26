@@ -22,7 +22,7 @@ namespace Content.Client.Options.UI
             Tabs.SetTabTitle(4, Loc.GetString("ui-options-tab-accessibility"));
             Tabs.SetTabTitle(5, Loc.GetString("ui-options-tab-admin"));
             Tabs.SetTabTitle(6, Loc.GetString("ui-options-tab-extra")); // Extra settings
-            Tabs.SetTabTitle(7, Loc.GetString("ui-options-tab-radio-keys")); // LuaM
+            Tabs.SetTabTitle(7, Loc.GetString("ui-options-tab-radio-keys")); // SCM
 
             UpdateTabs();
         }
@@ -37,7 +37,7 @@ namespace Content.Client.Options.UI
             AccessibilityTab.Control.ReloadValues();
             AudioTab.Control.ReloadValues();
             AdminOptionsTab.Control.ReloadValues();
-            RadioKeysTab.ReloadValues(); // LuaM
+            RadioKeysTab.ReloadValues(); // SCM
         }
     }
 }

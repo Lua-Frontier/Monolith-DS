@@ -3,8 +3,8 @@ using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Components;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
-using Content.Shared.Body.Part; // LuaM
-using Content.Shared.Body.Systems; // LuaM
+using Content.Shared.Body.Part; // SCM
+using Content.Shared.Body.Systems; // SCM
 using Content.Shared.Buckle.Components;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Database;
@@ -54,7 +54,7 @@ namespace Content.Shared.Cuffs
         [Dependency] private SharedPopupSystem _popup = default!;
         [Dependency] private SharedTransformSystem _transform = default!;
         [Dependency] private UseDelaySystem _delay = default!;
-        [Dependency] private SharedBodySystem _body = default!; // LuaM
+        [Dependency] private SharedBodySystem _body = default!; // SCM
 
         public override void Initialize()
         {
@@ -172,7 +172,7 @@ namespace Content.Shared.Cuffs
 
         public void UpdateCuffState(EntityUid uid, CuffableComponent component)
         {
-            var canInteract = component.CuffedHandCount == 0 || TryComp(uid, out HandsComponent? hands) && hands.Hands.Count > component.CuffedHandCount; // LuaM
+            var canInteract = component.CuffedHandCount == 0 || TryComp(uid, out HandsComponent? hands) && hands.Hands.Count > component.CuffedHandCount; // SCM
 
             if (canInteract == component.CanStillInteract)
                 return;
@@ -394,7 +394,7 @@ namespace Content.Shared.Cuffs
         private void OnHandCountChanged(Entity<CuffableComponent> ent, ref HandCountChangedEvent message)
         {
             var dirty = false;
-            var handCount = GetCuffableHandCount(ent.Owner, CompOrNull<HandsComponent>(ent.Owner)); // LuaM
+            var handCount = GetCuffableHandCount(ent.Owner, CompOrNull<HandsComponent>(ent.Owner)); // SCM
 
             while (ent.Comp.CuffedHandCount > handCount && ent.Comp.CuffedHandCount > 0)
             {
@@ -411,7 +411,7 @@ namespace Content.Shared.Cuffs
                 UpdateCuffState(ent.Owner, ent.Comp);
             }
 
-            // LuaM start
+            // SCM start
             if (_net.IsClient || ent.Comp.Container == default!)
                 return;
 
@@ -424,15 +424,15 @@ namespace Content.Shared.Cuffs
                     EnsureComp<UnremoveableComponent>(virtItem.Value);
                 }
             }
-            // LuaM end
+            // SCM end
         }
 
-        // LuaM start
+        // SCM start
         private int GetCuffableHandCount(EntityUid uid, HandsComponent? hands)
         {
             return Math.Max(hands?.Count ?? 0, _body.GetBodyChildrenOfType(uid, BodyPartType.Hand).Count());
         }
-        // LuaM end
+        // SCM end
 
         /// <summary>
         ///     Adds virtual cuff items to the user's hands.
@@ -488,7 +488,7 @@ namespace Content.Shared.Cuffs
             // if the amount of hands the target has is equal to or less than the amount of hands that are cuffed
             // don't apply the new set of cuffs
             // (how would you even end up with more cuffed hands than actual hands? either way accounting for it)
-            if (TryComp<HandsComponent>(target, out var hands) && GetCuffableHandCount(target, hands) <= component.CuffedHandCount) // LuaM
+            if (TryComp<HandsComponent>(target, out var hands) && GetCuffableHandCount(target, hands) <= component.CuffedHandCount) // SCM
                 return false;
 
             // Success!
@@ -512,7 +512,7 @@ namespace Content.Shared.Cuffs
                 return true;
             }
 
-            if (cuffable.CuffedHandCount >= GetCuffableHandCount(target, hands)) // LuaM
+            if (cuffable.CuffedHandCount >= GetCuffableHandCount(target, hands)) // SCM
             {
                 _popup.PopupClient(Loc.GetString("handcuff-component-target-has-no-free-hands-error",
                     ("targetName", Identity.Name(target, EntityManager, user))), user, user);

@@ -750,7 +750,7 @@
   startNode: start
   targetNode: ventpump
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: _NF/Structures/Piping/Atmospherics/vent.rsi # Frontier
@@ -762,12 +762,12 @@
     state: vent_off
   conditions:
   - !type:NoUnstackableInTile
-  # LuaM-start
+  # SCM-start
   alternativePrototypes:
   - GasVentPump
   - GasVentPumpAlt1
   - GasVentPumpAlt2
-  # LuaM-end
+  # SCM-end
 
 - type: construction
   name: passive vent
@@ -777,7 +777,7 @@
   startNode: start
   targetNode: passivevent
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: _NF/Structures/Piping/Atmospherics/vent.rsi # Frontier
@@ -789,12 +789,12 @@
     state: vent_passive
   conditions:
   - !type:NoUnstackableInTile
-  # LuaM-start
+  # SCM-start
   alternativePrototypes:
   - GasPassiveVent
   - GasPassiveVentAlt1
   - GasPassiveVentAlt2
-  # LuaM-end
+  # SCM-end
 
 - type: construction
   name: air scrubber
@@ -804,7 +804,7 @@
   startNode: start
   targetNode: ventscrubber
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: _NF/Structures/Piping/Atmospherics/scrubber.rsi # Frontier
@@ -816,12 +816,12 @@
     state: scrub_off
   conditions:
   - !type:NoUnstackableInTile
-  # LuaM-start
+  # SCM-start
   alternativePrototypes:
   - GasVentScrubber
   - GasVentScrubberAlt1
   - GasVentScrubberAlt2
-  # LuaM-end
+  # SCM-end
 
 - type: construction
   name: air injector
@@ -831,7 +831,7 @@
   startNode: start
   targetNode: outletinjector
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: Structures/Piping/Atmospherics/outletinjector.rsi
@@ -843,12 +843,12 @@
     state: injector
   conditions:
   - !type:NoUnstackableInTile
-  # LuaM-start
+  # SCM-start
   alternativePrototypes:
   - GasOutletInjector
   - GasOutletInjectorAlt1
   - GasOutletInjectorAlt2
-  # LuaM-end
+  # SCM-end
 
 # ATMOS BINARY
 - type: construction
@@ -1297,7 +1297,7 @@
   startNode: start
   targetNode: port
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: Structures/Piping/Atmospherics/gascanisterport.rsi
@@ -1309,12 +1309,12 @@
     state: gasCanisterPort
   conditions:
     - !type:NoUnstackableInTile
-  # LuaM-start
+  # SCM-start
   alternativePrototypes:
   - GasPort
   - GasPortAlt1
   - GasPortAlt2
-  # LuaM-end
+  # SCM-end
 
 - type: construction
   id: GasDualPortVentPump
@@ -1324,7 +1324,7 @@
   startNode: start
   targetNode: dualportventpump
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: _NF/Structures/Piping/Atmospherics/vent.rsi # Frontier
@@ -1334,12 +1334,12 @@
     state: pipeStraight
   - sprite: _NF/Structures/Piping/Atmospherics/vent.rsi # Frontier
     state: vent_off
-  # LuaM-start
+  # SCM-start
   alternativePrototypes:
   - GasDualPortVentPump
   - GasDualPortVentPumpAlt1
   - GasDualPortVentPumpAlt2
-  # LuaM-end
+  # SCM-end
 
 - type: construction
   id: HeatExchanger
@@ -1378,7 +1378,7 @@
   startNode: start
   targetNode: filter
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: Structures/Piping/Atmospherics/gasfilter.rsi
@@ -1386,7 +1386,7 @@
   mirror: GasFilterFlipped
   conditions:
     - !type:NoUnstackableInTile
-  # LuaM-start
+  # SCM-start
   layers:
   - sprite: Structures/Piping/Atmospherics/pipe.rsi
     state: pipeTrinaryConnectors
@@ -1396,7 +1396,7 @@
   - GasFilter
   - GasFilterAlt1
   - GasFilterAlt2
-  # LuaM-end
+  # SCM-end
 
 - type: construction
   id: GasFilterFlipped
@@ -1407,7 +1407,7 @@
   startNode: start
   targetNode: filterflipped
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: Structures/Piping/Atmospherics/gasfilter.rsi
@@ -1415,7 +1415,7 @@
   mirror: GasFilter
   conditions:
     - !type:NoUnstackableInTile
-  # LuaM-start
+  # SCM-start
   layers:
   - sprite: Structures/Piping/Atmospherics/pipe.rsi
     state: pipeTrinaryConnectors
@@ -1425,7 +1425,7 @@
   - GasFilterFlipped
   - GasFilterFlippedAlt1
   - GasFilterFlippedAlt2
-  # LuaM-end
+  # SCM-end
 
 - type: construction
   id: GasMixer
@@ -1435,7 +1435,7 @@
   startNode: start
   targetNode: mixer
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: Structures/Piping/Atmospherics/gasmixer.rsi
@@ -1443,7 +1443,7 @@
   mirror: GasMixerFlipped
   conditions:
     - !type:NoUnstackableInTile
-  # LuaM-start
+  # SCM-start
   layers:
   - sprite: Structures/Piping/Atmospherics/pipe.rsi
     state: pipeTrinaryConnectors
@@ -1453,7 +1453,7 @@
   - GasMixer
   - GasMixerAlt1
   - GasMixerAlt2
-  # LuaM-end
+  # SCM-end
 
 - type: construction
   id: GasMixerFlipped
@@ -1464,7 +1464,7 @@
   startNode: start
   targetNode: mixerflipped
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: Structures/Piping/Atmospherics/gasmixer.rsi
@@ -1472,7 +1472,7 @@
   mirror: GasMixer
   conditions:
     - !type:NoUnstackableInTile
-  # LuaM-start
+  # SCM-start
   layers:
   - sprite: Structures/Piping/Atmospherics/pipe.rsi
     state: pipeTrinaryConnectors
@@ -1482,7 +1482,7 @@
   - GasMixerFlipped
   - GasMixerFlippedAlt1
   - GasMixerFlippedAlt2
-  # LuaM-end
+  # SCM-end
 
 - type: construction
   id: PressureControlledValve
@@ -1492,14 +1492,14 @@
   startNode: start
   targetNode: pneumaticvalve
   category: construction-category-utilities
-  placementMode: AlignAtmosPipeLayers # LuaM
+  placementMode: AlignAtmosPipeLayers # SCM
   canBuildInImpassable: false
   icon:
     sprite: Structures/Piping/Atmospherics/pneumaticvalve.rsi
     state: off
   conditions:
     - !type:NoUnstackableInTile
-  # LuaM-start
+  # SCM-start
   layers:
   - sprite: Structures/Piping/Atmospherics/pipe.rsi
     state: pipeTrinaryConnectors
@@ -1509,7 +1509,7 @@
   - PressureControlledValve
   - PressureControlledValveAlt1
   - PressureControlledValveAlt2
-  # LuaM-end
+  # SCM-end
 
 # INTERCOM
 - type: construction

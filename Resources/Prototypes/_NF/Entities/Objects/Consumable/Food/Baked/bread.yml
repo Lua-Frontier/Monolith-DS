@@ -62,7 +62,7 @@
   id: FoodBreadGarlicBaguette
   description: Garlic? Melted cheese on a baguette!? The only thing missing here is more even garlic. 
   components:
-  - type: Tag # LuaM: food bounty tag, the parent's tags are kept
+  - type: Tag # SCM: food bounty tag, the parent's tags are kept
     tags:
     - Bread
     - BountyFrenchGarlicBread
@@ -121,7 +121,7 @@
   id: FoodBreadTexasToast
   description: A thick slab of toast covered in garlic and butter. And if that don't work - use more garlic.
   components:
-  - type: Tag # LuaM: food bounty tag, the parent's tags are kept
+  - type: Tag # SCM: food bounty tag, the parent's tags are kept
     tags:
     - Bread
     - Slice

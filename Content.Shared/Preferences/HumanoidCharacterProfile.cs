@@ -28,15 +28,15 @@ namespace Content.Shared.Preferences
     [Serializable, NetSerializable]
     public sealed partial class HumanoidCharacterProfile : ICharacterProfile
     {
-        private static readonly Regex RestrictedNameRegex = new("[^А-Яа-яёЁ0-9' -]"); // LuaM: (@"[^A-Za-z0-9 '\-]") > ("[^А-Яа-яёЁ0-9' -]")
-        private static readonly Regex ICNameCaseRegex = new(@"^(?<word>\w)|(?<![\w'\-])(?<word>\w)(?=[\w'\-]*$)"); // LuaM: apostrophes and hyphens no longer split a word
-        private static readonly Regex RestrictedNameFullCyrillicRegex = new(@"[^\u0400-\u04FF0-9' \-]"); // LuaM
+        private static readonly Regex RestrictedNameRegex = new("[^А-Яа-яёЁ0-9' -]"); // SCM: (@"[^A-Za-z0-9 '\-]") > ("[^А-Яа-яёЁ0-9' -]")
+        private static readonly Regex ICNameCaseRegex = new(@"^(?<word>\w)|(?<![\w'\-])(?<word>\w)(?=[\w'\-]*$)"); // SCM: apostrophes and hyphens no longer split a word
+        private static readonly Regex RestrictedNameFullCyrillicRegex = new(@"[^\u0400-\u04FF0-9' \-]"); // SCM
 
         public const int MaxNameLength = 32;
         public const int MaxLoadoutNameLength = 32;
         public const int MaxDescLength = 512;
 
-        public const int DefaultBalance = 150000; // LuaM: 75000 > 150000
+        public const int DefaultBalance = 150000; // SCM: 75000 > 150000
 
         //private readonly Dictionary<string, JobPriority> _jobPriorities; // Frontier: commented out during merge.
         //private readonly List<string> _antagPreferences; // Frontier: commented out during merge.
@@ -308,11 +308,11 @@ namespace Content.Shared.Preferences
             }
 
             var name = GetName(species, gender);
-            // LuaM start
+            // SCM start
             // -- Слишком длинное имя сервер обрезает при сохранении: берём другое
             for (var attempt = 0; attempt < 10 && name.Length > MaxNameLength; attempt++)
                 name = GetName(species, gender);
-            // LuaM end
+            // SCM end
 // Corvax-TTS-start:
             var voiceChoices = prototypeManager
                 .EnumeratePrototypes<TTSVoicePrototype>()
@@ -493,7 +493,7 @@ namespace Content.Shared.Preferences
             };
         }
 
-        // LuaM: the point limit of a trait category for this character's species
+        // SCM: the point limit of a trait category for this character's species
         public int? GetMaxTraitPoints(TraitCategoryPrototype category, IPrototypeManager protoManager)
         {
             if (category.MaxTraitPoints is not { } max || !category.SpeciesBonusPoints)
@@ -539,7 +539,7 @@ namespace Content.Shared.Preferences
                 count += otherProto.Cost;
             }
 
-            if (count > GetMaxTraitPoints(traitCategory, protoManager) && traitProto.Cost != 0) // LuaM: species bonus
+            if (count > GetMaxTraitPoints(traitCategory, protoManager) && traitProto.Cost != 0) // SCM: species bonus
             {
                 return new(this);
             }
@@ -598,7 +598,7 @@ namespace Content.Shared.Preferences
             if (!Items.SequenceEqual(other.Items)) return false; // Mono
             if (!_jobPriorities.SequenceEqual(other._jobPriorities)) return false;
             if (!_antagPreferences.SequenceEqual(other._antagPreferences)) return false;
-            if (!_traitPreferences.SetEquals(other._traitPreferences)) return false; // LuaM: validation reorders them, the order means nothing
+            if (!_traitPreferences.SetEquals(other._traitPreferences)) return false; // SCM: validation reorders them, the order means nothing
             if (FlavorText != other.FlavorText) return false;
             if (!Appearance.MemberwiseEquals(other.Appearance)) return false;
 
@@ -623,8 +623,8 @@ namespace Content.Shared.Preferences
             var configManager = collection.Resolve<IConfigurationManager>();
             var prototypeManager = collection.Resolve<IPrototypeManager>();
 
-            if (Species == "Resomi") // LuaM
-                Species = "Avali"; // LuaM
+            if (Species == "Resomi") // SCM
+                Species = "Avali"; // SCM
 
             if (!prototypeManager.TryIndex(Species, out var speciesPrototype) || speciesPrototype.RoundStart == false)
             {
@@ -673,7 +673,7 @@ namespace Content.Shared.Preferences
 
             if (configManager.GetCVar(CCVars.RestrictedNames) && Species != "IPC")
             {
-                name = RestrictedNameFullCyrillicRegex.Replace(name, string.Empty); // LuaM: added \u0400-\u04FF0-9' \-. Removed u0041-\u005A,\u0061-\u007A,\u00C0-\u00D6,\u00D8-\u00F6,\u00F8-\u00FF,\u0100-\u017F
+                name = RestrictedNameFullCyrillicRegex.Replace(name, string.Empty); // SCM: added \u0400-\u04FF0-9' \-. Removed u0041-\u005A,\u0061-\u007A,\u00C0-\u00D6,\u00D8-\u00F6,\u00F8-\u00FF,\u0100-\u017F
                 /*
                  * 0041-005A  Basic Latin: Uppercase Latin Alphabet
                  * 0061-007A  Basic Latin: Lowercase Latin Alphabet
@@ -681,10 +681,10 @@ namespace Content.Shared.Preferences
                  * 00D8-00F6  Latin-1 Supplement: Letters II
                  * 00F8-00FF  Latin-1 Supplement: Letters III
                  * 0100-017F  Latin Extended A: European Latin
-// LuaM-start:
+// SCM-start:
                  * 0400-04FF  Cyrillic: Russian Alphabet
                  * 0-9' -    Digits: 0-9, Apostrophe
-// LuaM-end.
+// SCM-end.
                  */
             }
 
@@ -834,7 +834,7 @@ namespace Content.Shared.Preferences
             var groups = new Dictionary<string, int>();
             var result = new List<ProtoId<TraitPrototype>>();
 
-            // LuaM-start: traits are checked from the cheapest, so the most expensive ones get dropped when points run out
+            // SCM-start: traits are checked from the cheapest, so the most expensive ones get dropped when points run out
             var ordered = new List<TraitPrototype>();
             foreach (var trait in traits)
             {
@@ -843,20 +843,20 @@ namespace Content.Shared.Preferences
             }
 
             ordered.Sort((a, b) => a.Cost != b.Cost ? a.Cost.CompareTo(b.Cost) : string.CompareOrdinal(a.ID, b.ID));
-            // LuaM-end
+            // SCM-end
 
-//            foreach (var trait in traits) // Commented by LuaM
-            foreach (var traitProto in ordered) // LuaM: traits > ordered
+//            foreach (var trait in traits) // Commented by SCM
+            foreach (var traitProto in ordered) // SCM: traits > ordered
             {
-//                if (!protoManager.TryIndex(trait, out var traitProto)) // Commented by LuaM
-//                    continue; // Commented by LuaM
-                ProtoId<TraitPrototype> trait = traitProto.ID; // LuaM
+//                if (!protoManager.TryIndex(trait, out var traitProto)) // Commented by SCM
+//                    continue; // Commented by SCM
+                ProtoId<TraitPrototype> trait = traitProto.ID; // SCM
 
-                // LuaM-start: a trait the species can't have is dropped, so it gives no trait points either
+                // SCM-start: a trait the species can't have is dropped, so it gives no trait points either
                 if (traitProto.SpeciesBlacklist.Contains(Species)
                     || traitProto.SpeciesWhitelist.Count > 0 && !traitProto.SpeciesWhitelist.Contains(Species))
                     continue;
-                // LuaM-end
+                // SCM-end
 
                 // Always valid.
                 if (traitProto.Category == null)
@@ -873,7 +873,7 @@ namespace Content.Shared.Preferences
                 existing += traitProto.Cost;
 
                 // Too expensive.
-                if (existing > GetMaxTraitPoints(category, protoManager)) // LuaM: species bonus
+                if (existing > GetMaxTraitPoints(category, protoManager)) // SCM: species bonus
                     continue;
 
                 groups[category.ID] = existing;

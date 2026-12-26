@@ -351,8 +351,8 @@
   name: mech fuel cell
   description: An auto-recharging fuel cell for mechs.
   components:
-  - type: PowerCell # LuaM
-    mechOnly: true # LuaM
+  - type: PowerCell # SCM
+    mechOnly: true # SCM
   - type: Sprite
     sprite: Objects/Power/power_cages.rsi
     layers:

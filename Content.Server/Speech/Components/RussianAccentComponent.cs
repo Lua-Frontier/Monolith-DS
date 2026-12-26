@@ -1,5 +1,5 @@
 /*
-// Commented by LuaM
+// Commented by SCM
 namespace Content.Server.Speech.Components;
 
 [RegisterComponent]

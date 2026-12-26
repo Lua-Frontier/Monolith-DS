@@ -23,7 +23,7 @@ using Content.Shared.Item;
 using Content.Shared._Shitmed.Body.Organ;
 using Content.Shared._Shitmed.Body.Part;
 using Content.Shared.Popups;
-using Content.Shared.Stacks; // LuaM
+using Content.Shared.Stacks; // SCM
 using Robust.Shared.Prototypes;
 using Robust.Shared.Toolshed.TypeParsers;
 using System.Linq;
@@ -36,14 +36,14 @@ public abstract partial class SharedSurgerySystem
     private static readonly ProtoId<DamageTypePrototype> PoisonId = "Poison";
 
 
-    private EntityQuery<SurgeryIgnoreClothingComponent> _ignoreQuery; // LuaM-port-Shitmed-content.
+    private EntityQuery<SurgeryIgnoreClothingComponent> _ignoreQuery; // SCM-port-Shitmed-content.
 
     private static readonly string[] BruteDamageTypes = { "Slash", "Blunt", "Piercing" };
     private static readonly string[] BurnDamageTypes = { "Heat", "Shock", "Cold", "Caustic" };
     private void InitializeSteps()
     {
 
-        _ignoreQuery = GetEntityQuery<SurgeryIgnoreClothingComponent>(); // LuaM-port-Shitmed-content.
+        _ignoreQuery = GetEntityQuery<SurgeryIgnoreClothingComponent>(); // SCM-port-Shitmed-content.
 
         SubscribeLocalEvent<SurgeryStepComponent, SurgeryStepEvent>(OnToolStep);
         SubscribeLocalEvent<SurgeryStepComponent, SurgeryStepCompleteCheckEvent>(OnToolCheck);
@@ -96,7 +96,7 @@ public abstract partial class SharedSurgerySystem
                     _audio.PlayEntity(toolComp.EndSound, args.User, tool);
                 }
 
-                // LuaM-start
+                // SCM-start
                 // --  у органов и частей тела Used означает другое, их не расходуем
                 if (_net.IsServer &&
                     TryComp(tool, reg.Component.GetType(), out var usedComp) &&
@@ -107,7 +107,7 @@ public abstract partial class SharedSurgerySystem
                     else
                         QueueDel(tool);
                 }
-                // LuaM-end
+                // SCM-end
             }
         }
 
@@ -300,14 +300,14 @@ public abstract partial class SharedSurgerySystem
                 return;
             }
         }
-        // LuaM-start:
+        // SCM-start:
     bool ignoreClothing = _ignoreQuery.HasComp(args.User) 
         || args.Tools.Any(tool => _ignoreQuery.HasComp(tool));
     
     if (!ignoreClothing 
         && _inventory.TryGetContainerSlotEnumerator(args.Body, out var containerSlotEnumerator, args.TargetSlots))
-        // LuaM-end
-//        if (_inventory.TryGetContainerSlotEnumerator(args.Body, out var containerSlotEnumerator, args.TargetSlots)) // Commented by LuaM
+        // SCM-end
+//        if (_inventory.TryGetContainerSlotEnumerator(args.Body, out var containerSlotEnumerator, args.TargetSlots)) // Commented by SCM
         {
             while (containerSlotEnumerator.MoveNext(out var containerSlot))
             {
@@ -742,7 +742,7 @@ public abstract partial class SharedSurgerySystem
 
     private void OnSurgeryTargetStepChosen(Entity<SurgeryTargetComponent> ent, ref SurgeryStepChosenBuiMsg args)
     {
-        // LuaM-start
+        // SCM-start
         if (GetEntity(args.Entity) is not { Valid: true } body ||
             GetEntity(args.Part) is not { Valid: true } targetPart)
         {
@@ -770,7 +770,7 @@ public abstract partial class SharedSurgerySystem
 
         if (!CanPerformStep(user, body, part, step, true, out _, out error, out var validTools))
             return false;
-        // LuaM-end
+        // SCM-end
 
         var speed = 1f;
         var usedEv = new SurgeryToolUsedEvent(user, body);
@@ -782,8 +782,8 @@ public abstract partial class SharedSurgerySystem
                 RaiseLocalEvent(tool, ref usedEv);
                 if (usedEv.Cancelled)
                 {
-                    error = StepInvalidReason.ToolCancelled; // LuaM
-                    return false; // LuaM
+                    error = StepInvalidReason.ToolCancelled; // SCM
+                    return false; // SCM
                 }
 
                 speed *= toolSpeed;
@@ -805,7 +805,7 @@ public abstract partial class SharedSurgerySystem
         if (TryComp(body, out TransformComponent? xform))
             _rotateToFace.TryFaceCoordinates(user, _transform.GetMapCoordinates(body, xform).Position);
 
-        var ev = new SurgeryDoAfterEvent(surgeryId, stepId); // LuaM
+        var ev = new SurgeryDoAfterEvent(surgeryId, stepId); // SCM
         // TODO: Move 2 seconds to a field of SurgeryStepComponent
         var duration = GetSurgeryDuration(step, user, body, speed);
 
@@ -825,7 +825,7 @@ public abstract partial class SharedSurgerySystem
             BreakOnHandChange = true,
         };
 
-        // LuaM-start
+        // SCM-start
         if (!_doAfter.TryStartDoAfter(doAfter))
         {
             error = StepInvalidReason.DoAfterFailed;
@@ -845,7 +845,7 @@ public abstract partial class SharedSurgerySystem
 
         _popup.PopupEntity(locResult, user);
         return true;
-        // LuaM-end
+        // SCM-end
     }
 
     private float GetSurgeryDuration(EntityUid surgeryStep, EntityUid user, EntityUid target, float toolSpeed)

@@ -11,7 +11,7 @@
   id: WGPoisAsclepiu
   wrecks:
     theme: WGWreckThemeVerda
-    # LuaM-start: leave the outer wilderness available to wrecks.
+    # SCM-start: leave the outer wilderness available to wrecks.
     minCount: 3
     maxCount: 4
     edgeMargin: 28
@@ -19,7 +19,7 @@
     cityClearance: 48
     roadClearance: 24
     siteClearance: 12
-    # LuaM-end
+    # SCM-end
   difficulty: Moderate
   roads:
     # Few roads join few sites, so a site off them can be well out: its footpath reaches that far.
@@ -32,7 +32,7 @@
     tunnels:
       wall: WallRock
       clutter: [ SpiderWeb, MaterialBones1 ]
-  # LuaM: eight guaranteed sites and two or three weighted picks.
+  # SCM: eight guaranteed sites and two or three weighted picks.
   minCount: 10
   maxCount: 11
   entries:
@@ -117,7 +117,7 @@
     name: wg-poi-verda-corner-house
     expeditions: false
     footprint: -3,-8,6,2
-    minCount: 0 # LuaM
+    minCount: 0 # SCM
     maxCount: 3
     connection: Isolated
     trail: true
@@ -130,7 +130,7 @@
     name: wg-poi-verda-small-house
     expeditions: false
     footprint: -1,-8,10,5
-    minCount: 0 # LuaM
+    minCount: 0 # SCM
     maxCount: 2
     connection: Isolated
     trail: true
@@ -143,7 +143,7 @@
     name: wg-poi-abandoned-bandit-hideout
     expeditions: false
     footprint: -4,-4,13,10
-    minCount: 0 # LuaM
+    minCount: 0 # SCM
     maxCount: 1
     connection: Isolated
     trail: true
@@ -574,7 +574,7 @@
     - offset: -5,-5
       direction: West
     rotate: true
-  # LuaM: Источник жизни отключён до пересмотра баланса (витэ воскрешает и лечит всё)
+  # SCM: Источник жизни отключён до пересмотра баланса (витэ воскрешает и лечит всё)
   # - mapPath: /Maps/_WG/PlanetPois/carcinoma_fountain_of_life.yml
   #   name: wg-poi-carcinoma-fountain-of-life
   #   expeditions: false

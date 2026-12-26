@@ -99,12 +99,12 @@
   id: ComputerTabletopBroken
   suffix: Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
     sprite: _NF/Structures/Machines/computer_tabletop.rsi
-    layers: # LuaM: state > layers
+    layers: # SCM: state > layers
     - map: [ "computerLayerBody" ]
       state: broken_tabletop
   - type: Fixtures

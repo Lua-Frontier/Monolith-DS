@@ -700,7 +700,7 @@ public sealed partial class ShuttleConsoleLockSystem : SharedShuttleConsoleLockS
         return true;
     }
 
-    // LuaM-start: hacking with a cryptographic sequencer
+    // SCM-start: hacking with a cryptographic sequencer
     /// <summary>
     /// Unlocks the console, or the whole ship if it has a grid lock, without any deed check.
     /// </summary>
@@ -717,7 +717,7 @@ public sealed partial class ShuttleConsoleLockSystem : SharedShuttleConsoleLockS
 
         Popup.PopupEntity(Loc.GetString("shuttle-console-unlocked"), console);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Sets the shuttle ID for a console lock component.

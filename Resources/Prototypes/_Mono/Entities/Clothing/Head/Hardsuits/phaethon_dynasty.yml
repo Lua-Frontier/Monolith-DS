@@ -6,10 +6,10 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/Head/Hardsuits/syndicate.rsi # LuaM: _Mono/Clothing/Head/Hardsuits/syndicate.rsi -> _LuaM/Clothing/Head/Hardsuits/syndicate.rsi
+    sprite: _SCM/Clothing/Head/Hardsuits/syndicate.rsi # SCM: _Mono/Clothing/Head/Hardsuits/syndicate.rsi -> _SCM/Clothing/Head/Hardsuits/syndicate.rsi
   - type: Clothing
-    sprite: _LuaM/Clothing/Head/Hardsuits/syndicate.rsi # LuaM: _Mono/Clothing/Head/Hardsuits/syndicate.rsi -> _LuaM/Clothing/Head/Hardsuits/syndicate.rsi
-# LuaM start
+    sprite: _SCM/Clothing/Head/Hardsuits/syndicate.rsi # SCM: _Mono/Clothing/Head/Hardsuits/syndicate.rsi -> _SCM/Clothing/Head/Hardsuits/syndicate.rsi
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -20,7 +20,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 1.0
-# LuaM end
+# SCM end
 
 - type: entity
   parent: [ClothingHeadHardsuitBase, ClothingHeadSuitWithLightBase, ShowMedicalIcons, ShowSecurityIcons]
@@ -59,17 +59,17 @@
     - HeadSide
 
 - type: entity
-  parent: [ClothingHeadHelmetHardsuitSyndieElite, ShowSecurityIcons, ShowMedicalIcons ] # LuaM add ShowMedicalIcons
+  parent: [ClothingHeadHelmetHardsuitSyndieElite, ShowSecurityIcons, ShowMedicalIcons ] # SCM add ShowMedicalIcons
   id: ClothingHeadHelmetHardsuitAshenElite
   name: PDV CV-53 combat tacsuit helmet
   description: Based off of the CV-32 hardsuit, this tacsuit sacrifices heavy armor plates for environmental protection, and an advanced NVD suite.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/Head/Hardsuits/syndieelite.rsi # LuaM: _Mono/Clothing/Head/Hardsuits/syndieelite.rsi -> _LuaM/Clothing/Head/Hardsuits/syndieelite.rsi
+    sprite: _SCM/Clothing/Head/Hardsuits/syndieelite.rsi # SCM: _Mono/Clothing/Head/Hardsuits/syndieelite.rsi -> _SCM/Clothing/Head/Hardsuits/syndieelite.rsi
   - type: Clothing
-    sprite: _LuaM/Clothing/Head/Hardsuits/syndieelite.rsi # LuaM: _Mono/Clothing/Head/Hardsuits/syndieelite.rsi -> _LuaM/Clothing/Head/Hardsuits/syndieelite.rsi
-# LuaM start
+    sprite: _SCM/Clothing/Head/Hardsuits/syndieelite.rsi # SCM: _Mono/Clothing/Head/Hardsuits/syndieelite.rsi -> _SCM/Clothing/Head/Hardsuits/syndieelite.rsi
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -80,19 +80,19 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 1.0
-# LuaM end
+# SCM end
 - type: entity
-  parent: [ClothingHeadHelmetHardsuitSyndieElite, ShowSecurityIcons, ShowMedicalIcons ] # LuaM add ShowMedicalIcons
+  parent: [ClothingHeadHelmetHardsuitSyndieElite, ShowSecurityIcons, ShowMedicalIcons ] # SCM add ShowMedicalIcons
   id: ClothingHeadHelmetHardsuitVizier
-  name: PDV CV-68 combat hardsuit helmet # LuaM: CV-67 > CV-68
+  name: PDV CV-68 combat hardsuit helmet # SCM: CV-67 > CV-68
   description: An adorned tacsuit designed with an imperfect nanolaminate composition. High maneuverability, sturdy armor.
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
-    sprite: _LuaM/Clothing/Head/Hardsuits/pdv_vizier.rsi # LuaM: _Mono/Clothing/Head/Hardsuits/pdv_vizier.rsi -> _LuaM/Clothing/Head/Hardsuits/pdv_vizier.rsi
+    sprite: _SCM/Clothing/Head/Hardsuits/pdv_vizier.rsi # SCM: _Mono/Clothing/Head/Hardsuits/pdv_vizier.rsi -> _SCM/Clothing/Head/Hardsuits/pdv_vizier.rsi
   - type: Clothing
-    sprite: _LuaM/Clothing/Head/Hardsuits/pdv_vizier.rsi # LuaM: _Mono/Clothing/Head/Hardsuits/pdv_vizier.rsi -> _LuaM/Clothing/Head/Hardsuits/pdv_vizier.rsi
-# LuaM start
+    sprite: _SCM/Clothing/Head/Hardsuits/pdv_vizier.rsi # SCM: _Mono/Clothing/Head/Hardsuits/pdv_vizier.rsi -> _SCM/Clothing/Head/Hardsuits/pdv_vizier.rsi
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -103,7 +103,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 1.0
-# LuaM end
+# SCM end
 
 - type: entity
   parent: [ClothingHeadHardsuitBase, ShowMedicalIcons, ShowSecurityIcons]
@@ -116,7 +116,7 @@
     sprite: _Mono/Clothing/Head/Hardsuits/basilisk.rsi
   - type: Clothing
     sprite: _Mono/Clothing/Head/Hardsuits/basilisk.rsi
-# LuaM start
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -127,4 +127,4 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 1.0
-# LuaM end
+# SCM end

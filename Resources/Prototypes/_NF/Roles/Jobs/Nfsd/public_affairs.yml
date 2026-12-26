@@ -13,7 +13,7 @@
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   alternateRequirementSets:
     longerPlaytimeLessSec:
     - !type:OverallPlaytimeRequirement
@@ -22,7 +22,7 @@
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
+      - FederationWanted # SCM
   startingGear: PublicAffairGear
   icon: "JobIconPublicAffairsLiaison"
   supervisors: job-supervisors-cadet

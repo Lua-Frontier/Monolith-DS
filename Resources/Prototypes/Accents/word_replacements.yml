@@ -376,7 +376,7 @@
     accent-southern-words-4: accent-southern-words-replace-4
     accent-southern-words-5: accent-southern-words-replace-5
     accent-southern-words-6: accent-southern-words-replace-6
-    # LuaM-start
+    # SCM-start
     accent-southern-words-7: accent-southern-words-replace-7
     accent-southern-words-8: accent-southern-words-replace-8
     accent-southern-words-9: accent-southern-words-replace-9
@@ -447,7 +447,7 @@
     accent-southern-words-74: accent-southern-words-replace-74
     accent-southern-words-75: accent-southern-words-replace-75
     accent-southern-words-76: accent-southern-words-replace-76
-    # LuaM-end
+    # SCM-end
 
 # For the chat sanitization system
 - type: accent
@@ -523,7 +523,7 @@
     chatsan-word-68: chatsan-replacement-68
     chatsan-word-69: chatsan-replacement-69
     chatsan-word-70: chatsan-replacement-70
-    # LuaM-start
+    # SCM-start
     chatsan-word-71: chatsan-replacement-71
     chatsan-word-72: chatsan-replacement-72
     chatsan-word-75: chatsan-replacement-75
@@ -629,7 +629,7 @@
     chatsan-word-175: chatsan-replacement-175
     chatsan-word-176: chatsan-replacement-176
     chatsan-word-177: chatsan-replacement-177
-    # LuaM-end
+    # SCM-end
 
 - type: accent
   id: liar

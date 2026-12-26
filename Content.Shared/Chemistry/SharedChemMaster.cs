@@ -107,13 +107,13 @@ namespace Content.Shared.Chemistry
         Alphabetical = 1,
         Quantity = 2,
         Latest = 3,
-        Favorites = 4, // LuaM
+        Favorites = 4, // SCM
     }
 
     [Serializable, NetSerializable]
     public sealed class ChemMasterSortingTypeCycleMessage : BoundUserInterfaceMessage;
 
-    // LuaM-start: favorite reagents of the buffer
+    // SCM-start: favorite reagents of the buffer
     [Serializable, NetSerializable]
     public sealed class ChemMasterToggleFavoriteMessage(ReagentId reagentId) : BoundUserInterfaceMessage
     {
@@ -125,7 +125,7 @@ namespace Content.Shared.Chemistry
     /// </summary>
     [Serializable, NetSerializable]
     public sealed class ChemMasterDrainHeldMessage : BoundUserInterfaceMessage;
-    // LuaM-end
+    // SCM-end
 
 
     public enum ChemMasterReagentAmount
@@ -216,13 +216,13 @@ namespace Content.Shared.Chemistry
 
         public readonly ChemMasterDrawSource DrawSource;
 
-        public readonly List<ReagentId> FavoriteReagents; // LuaM
+        public readonly List<ReagentId> FavoriteReagents; // SCM
 
         public ChemMasterBoundUserInterfaceState(
             ChemMasterMode mode, ChemMasterSortingType sortingType, ContainerInfo? inputContainerInfo, ContainerInfo? outputContainerInfo,
             IReadOnlyList<ReagentQuantity> bufferReagents, FixedPoint2 bufferCurrentVolume,
             uint selectedPillType, uint pillDosageLimit, bool updateLabel, ChemMasterDrawSource drawSource,
-            List<ReagentId> favoriteReagents) // LuaM
+            List<ReagentId> favoriteReagents) // SCM
         {
             InputContainerInfo = inputContainerInfo;
             OutputContainerInfo = outputContainerInfo;
@@ -234,7 +234,7 @@ namespace Content.Shared.Chemistry
             PillDosageLimit = pillDosageLimit;
             UpdateLabel = updateLabel;
             DrawSource = drawSource;
-            FavoriteReagents = favoriteReagents; // LuaM
+            FavoriteReagents = favoriteReagents; // SCM
         }
     }
 

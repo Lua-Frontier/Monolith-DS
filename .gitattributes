@@ -64,7 +64,7 @@ Resources/Maps/**.yml merge=mapping-merge-driver
 #*.RTF   diff=astextplain
 
 ###############################################################################
-# LuaM: upstream changelogs are frozen here. Keep our version on every merge so
+# SCM: upstream changelogs are frozen here. Keep our version on every merge so
 # upstream (Monolith/Frontier/wizden) entries never reach our changelog/Discord.
 # Requires once per clone: git config merge.ours.driver true
 # (.github/workflows/no-upstream-changelog.yml blocks PRs that still change them)

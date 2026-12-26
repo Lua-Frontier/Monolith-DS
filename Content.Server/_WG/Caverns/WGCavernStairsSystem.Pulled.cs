@@ -1,4 +1,4 @@
-// LuaM-start
+// SCM-start
 using System.Numerics;
 using Content.Shared._WG.PlanetCities;
 using Content.Shared.ActionBlocker;
@@ -6,7 +6,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-// LuaM-end
+// SCM-end
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared._WG.Caverns;
@@ -29,16 +29,16 @@ public sealed partial class WGCavernStairsSystem
     /// <summary>How much rope a pull taken up again after a level change has, in tiles: about what one started beside its puller has.</summary>
     public const float CarryRope = 1.15f;
 
-    // LuaM-start
-    [Dependency] private SharedInteractionSystem _luamInteractions = default!;
-    [Dependency] private SharedHandsSystem _luamHands = default!;
-    [Dependency] private ActionBlockerSystem _luamBlocker = default!;
+    // SCM-start
+    [Dependency] private SharedInteractionSystem _scmInteractions = default!;
+    [Dependency] private SharedHandsSystem _scmHands = default!;
+    [Dependency] private ActionBlockerSystem _scmBlocker = default!;
 
     private readonly record struct CityStair(EntityUid From, EntityUid To, Vector2 Position, int Offset);
 
     private readonly List<(EntityUid Puller, EntityUid Pulled, GameTick Tick, CityStair? Stair)> _ended = new();
 
-    private void LuaMOnStairMove(Entity<PullerComponent> ent, ref CEZLevelBeforeMapMoveEvent args)
+    private void SCMOnStairMove(Entity<PullerComponent> ent, ref CEZLevelBeforeMapMoveEvent args)
     {
         if (ent.Comp.Pulling is not { } pulled || Transform(ent).MapUid is not { } from ||
             !_zLevels.TryMapOffset(from, args.Offset, out var to) || to.Comp.Depth != args.CurrentZLevel ||
@@ -46,11 +46,11 @@ public sealed partial class WGCavernStairsSystem
             return;
 
         var stair = new CityStair(from, to.Owner, _transform.GetWorldPosition(ent), args.Offset);
-        if (LuaMOpenStair(stair) && _luamInteractions.InRangeUnobstructed(ent.Owner, pulled))
+        if (SCMOpenStair(stair) && _scmInteractions.InRangeUnobstructed(ent.Owner, pulled))
             _ended.Add((ent.Owner, pulled, _timing.CurTick, stair));
     }
 
-    private bool LuaMOpenStair(CityStair stair)
+    private bool SCMOpenStair(CityStair stair)
     {
         var lower = stair.Offset > 0 ? stair.From : stair.To;
         var upper = stair.Offset > 0 ? stair.To : stair.From;
@@ -70,51 +70,51 @@ public sealed partial class WGCavernStairsSystem
         return false;
     }
 
-    private bool LuaMFollowStair(EntityUid puller, EntityUid pulled, CityStair stair)
+    private bool SCMFollowStair(EntityUid puller, EntityUid pulled, CityStair stair)
     {
         // A tick can also mean a new pull, a closed shaft, a container or a second map change.
         if (TerminatingOrDeleted(puller) || TerminatingOrDeleted(pulled) ||
-            !_luamBlocker.CanConsciouslyPerformAction(puller) ||
+            !_scmBlocker.CanConsciouslyPerformAction(puller) ||
             !TryComp<PullerComponent>(puller, out var hand) || hand.Pulling != null ||
-            hand.NeedsHands && !_luamHands.TryGetEmptyHand(puller, out _) ||
+            hand.NeedsHands && !_scmHands.TryGetEmptyHand(puller, out _) ||
             !TryComp<PullableComponent>(pulled, out var body) || body.Puller != null ||
             !HasComp<CEZPhysicsComponent>(puller) || !HasComp<CEZPhysicsComponent>(pulled) ||
             !TryComp<PhysicsComponent>(pulled, out var physics) || physics.BodyType == BodyType.Static ||
             _container.IsEntityOrParentInContainer(puller) || _container.IsEntityOrParentInContainer(pulled) ||
-            Transform(puller).MapUid != stair.To || Transform(pulled).Anchored || !LuaMOpenStair(stair))
+            Transform(puller).MapUid != stair.To || Transform(pulled).Anchored || !SCMOpenStair(stair))
             return false;
 
         var source = Transform(pulled);
         var landing = new MapCoordinates(stair.Position, Transform(stair.To).MapID);
-        if (!_luamInteractions.InRangeUnobstructed(landing, puller))
+        if (!_scmInteractions.InRangeUnobstructed(landing, puller))
             return false;
 
         // Both might have taken the step independently.
         if (source.MapUid == stair.To)
-            return _luamInteractions.InRangeUnobstructed(puller, pulled);
+            return _scmInteractions.InRangeUnobstructed(puller, pulled);
 
         if (source.MapUid != stair.From ||
-            !_luamInteractions.InRangeUnobstructed(new MapCoordinates(stair.Position, source.MapID), pulled))
+            !_scmInteractions.InRangeUnobstructed(new MapCoordinates(stair.Position, source.MapID), pulled))
             return false;
 
         // Cross at the verified opening, never through the floor beneath the trailing body.
         _transform.SetWorldPosition(pulled, stair.Position);
         return _zLevels.TryMove(pulled, stair.Offset) && source.MapUid == stair.To;
     }
-    // LuaM-end
+    // SCM-end
 
     private void UpdatePulled()
     {
         // A tick late: the hand that held the pull is only free once the tick it ended on is over.
         for (var i = _ended.Count - 1; i >= 0; i--)
         {
-            var (puller, pulled, tick, stair) = _ended[i]; // LuaM
+            var (puller, pulled, tick, stair) = _ended[i]; // SCM
 
             if (tick >= _timing.CurTick)
                 continue;
 
             _ended.RemoveAt(i);
-            if (stair == null || LuaMFollowStair(puller, pulled, stair.Value)) // LuaM
+            if (stair == null || SCMFollowStair(puller, pulled, stair.Value)) // SCM
                 BringPulled(puller, pulled);
         }
     }
@@ -131,7 +131,7 @@ public sealed partial class WGCavernStairsSystem
                 return;
         }
 
-        _ended.Add((puller, pulled, _timing.CurTick, null)); // LuaM
+        _ended.Add((puller, pulled, _timing.CurTick, null)); // SCM
     }
 
     /// <summary>Puts what was pulled on its puller's spot, a level up or down if need be, and takes hold of it again.</summary>

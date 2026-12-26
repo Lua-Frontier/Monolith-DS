@@ -137,10 +137,10 @@ public sealed partial class AbsorbentSystem : SharedAbsorbentSystem
         if (!_solutionContainerSystem.TryGetRefillableSolution((target, refillable, null), out var refillableSoln, out var refillableSolution))
             return false;
 
-        // LuaM-start
+        // SCM-start
         if (!_solutionContainerSystem.CanRefill(refillableSoln.Value, absorbentSoln.Comp.Solution, user))
             return false;
-        // LuaM-end
+        // SCM-end
 
         if (refillableSolution.Volume <= 0)
         {

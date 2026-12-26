@@ -16,13 +16,13 @@ public sealed partial class BiomeSystem
     {
         WgRollReload(obj); // WOLFGATE(Planets): the loader's spawner rolls follow reloaded entity prototypes
 
-        // LuaM-start
+        // SCM-start
         if (obj.WasModified<EntityPrototype>() || obj.WasModified<BiomeTemplatePrototype>())
         {
             _wgWaterGates.Clear();
             _wgWaterProtos.Clear();
         }
-        // LuaM-end
+        // SCM-end
 
         if (!obj.ByType.TryGetValue(typeof(BiomeTemplatePrototype), out var reloads))
             return;

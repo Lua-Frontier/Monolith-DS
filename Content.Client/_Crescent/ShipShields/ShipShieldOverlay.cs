@@ -8,25 +8,25 @@ using Robust.Shared.Physics;
 using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Timing; // LuaM
-using Content.Client._LuaM.ShipShields; // LuaM
+using Robust.Shared.Timing; // SCM
+using Content.Client._SCM.ShipShields; // SCM
 
 namespace Content.Client._Crescent.ShipShields;
 
-// LuaM-start: port the animated shader-based shuttle shield visual from Sector Frontier.
+// SCM-start: port the animated shader-based shuttle shield visual from Sector Frontier.
 public sealed class ShipShieldOverlay : Overlay
 {
-    private static readonly ProtoId<ShaderPrototype> ShaderId = "LuaMShipShieldSkin";
+    private static readonly ProtoId<ShaderPrototype> ShaderId = "SCMShipShieldSkin";
     private readonly FixtureSystem _fixture;
     private readonly SharedPhysicsSystem _physics;
     private readonly IEntityManager _entManager;
-    private readonly IGameTiming _timing; // LuaM
-    // LuaM-start
+    private readonly IGameTiming _timing; // SCM
+    // SCM-start
     private readonly ShipShieldImpactSystem _impacts;
     private readonly Vector2[] _impactPositions = new Vector2[ShipShieldImpactSystem.MaxImpacts];
     private readonly float[] _impactAges = new float[ShipShieldImpactSystem.MaxImpacts];
     private readonly float[] _impactStrengths = new float[ShipShieldImpactSystem.MaxImpacts];
-    // LuaM-end
+    // SCM-end
     private readonly ShaderInstance _baseShader;
     private readonly Dictionary<EntityUid, ShaderInstance> _shaders = new();
     private readonly HashSet<EntityUid> _seen = new();
@@ -36,8 +36,8 @@ public sealed class ShipShieldOverlay : Overlay
     public ShipShieldOverlay(IEntityManager entityManager, IPrototypeManager prototypeManager)
     {
         _entManager = entityManager;
-        _timing = IoCManager.Resolve<IGameTiming>(); // LuaM
-        _impacts = _entManager.System<ShipShieldImpactSystem>(); // LuaM
+        _timing = IoCManager.Resolve<IGameTiming>(); // SCM
+        _impacts = _entManager.System<ShipShieldImpactSystem>(); // SCM
         _fixture = _entManager.System<FixtureSystem>();
         _physics = _entManager.System<Robust.Client.Physics.PhysicsSystem>();
         _baseShader = prototypeManager.Index(ShaderId).Instance().Duplicate();
@@ -63,7 +63,7 @@ public sealed class ShipShieldOverlay : Overlay
         var enumerator = _entManager.AllEntityQueryEnumerator<ShipShieldVisualsComponent, FixturesComponent, TransformComponent>();
         while (enumerator.MoveNext(out var uid, out var visuals, out var fixtures, out var xform))
         {
-            if (xform.MapID != args.MapId || !ShipShieldVisualsProgress.IsVisible(visuals)) // LuaM
+            if (xform.MapID != args.MapId || !ShipShieldVisualsProgress.IsVisible(visuals)) // SCM
                 continue;
 
             var fixture = _fixture.GetFixtureOrNull(uid, "shield", fixtures);
@@ -78,7 +78,7 @@ public sealed class ShipShieldOverlay : Overlay
             if (size.X <= 0f || size.Y <= 0f)
                 continue;
 
-            // LuaM: the bounds of the rotated quad, an unrotated box cut elongated shields off at the screen edge
+            // SCM: the bounds of the rotated quad, an unrotated box cut elongated shields off at the screen edge
             var angle = new Angle(MathF.Atan2(transform.Quaternion2D.S, transform.Quaternion2D.C));
             var worldBounds = new Box2Rotated(Box2.CenteredAround(transform.Position, size), angle, transform.Position).CalcBoundingBox();
             if (!args.WorldAABB.Intersects(worldBounds))
@@ -90,7 +90,7 @@ public sealed class ShipShieldOverlay : Overlay
 
             var shader = GetShader(uid);
             _seen.Add(uid);
-            shader.SetParameter("progress", ShipShieldVisualsProgress.GetShaderProgress(visuals, _timing.CurTime)); // LuaM
+            shader.SetParameter("progress", ShipShieldVisualsProgress.GetShaderProgress(visuals, _timing.CurTime)); // SCM
             shader.SetParameter("skin_color", color);
             shader.SetParameter("brightness", visuals.Brightness);
             shader.SetParameter("pixel_grid", visuals.PixelGrid);
@@ -103,7 +103,7 @@ public sealed class ShipShieldOverlay : Overlay
             shader.SetParameter("breath_depth", visuals.BreathDepth);
             shader.SetParameter("half_size", size / 2f);
             shader.SetParameter("edge_depth", visuals.EdgeDepth);
-            // LuaM-start
+            // SCM-start
             var impactCount = _impacts.Fill(uid, _impactPositions, _impactAges, _impactStrengths);
             shader.SetParameter("impact_count", impactCount);
             if (impactCount > 0)
@@ -112,7 +112,7 @@ public sealed class ShipShieldOverlay : Overlay
                 shader.SetParameter("impact_age", _impactAges);
                 shader.SetParameter("impact_strength", _impactStrengths);
             }
-            // LuaM-end
+            // SCM-end
 
             handle.UseShader(shader);
             handle.SetTransform(Matrix3Helpers.CreateTransform(transform.Position, angle));
@@ -164,4 +164,4 @@ public sealed class ShipShieldOverlay : Overlay
         return localBounds.Width > 0f && localBounds.Height > 0f;
     }
 }
-// LuaM-end
+// SCM-end

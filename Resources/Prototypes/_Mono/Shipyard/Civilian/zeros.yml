@@ -10,8 +10,8 @@
   parent: BaseVessel
   name: JIN Zeros
   description: A truck stop diner ship designed to resemble a semi-truck, complete with a EVA accessable dining room and a small cargo bay.
-  locDescription: vessel-zeros-desc # LuaM
-  price: 119000 # LuaM: 153578 > 119000, appraised at ~102822
+  locDescription: vessel-zeros-desc # SCM
+  price: 119000 # SCM: 153578 > 119000, appraised at ~102822
   category: Large
   group: Shipyard
   shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/zeros.yml
@@ -30,7 +30,7 @@
   minPlayers: 0
   stations:
     Zeros:
-      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      stationProto: StandardFrontierExpeditionVessel # SCM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Zeros CIV{1}'

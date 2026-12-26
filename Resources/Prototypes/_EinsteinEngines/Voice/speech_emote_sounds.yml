@@ -48,7 +48,7 @@
     Boop:
       path: /Audio/_EinsteinEngines/Voice/IPC/beep_500.ogg
     Buzz:
-      path: /Audio/Effects/Cargo/buzz_sigh.ogg # LuaM
+      path: /Audio/Effects/Cargo/buzz_sigh.ogg # SCM
     Honk:
       path: /Audio/Items/bikehorn.ogg
       params:
@@ -56,7 +56,7 @@
     Chime:
       path: /Audio/Effects/Cargo/ping.ogg
     Buzz-Two:
-      path: /Audio/Effects/Cargo/buzz_two.ogg # LuaM
+      path: /Audio/Effects/Cargo/buzz_two.ogg # SCM
     Ping:
       path: /Audio/Effects/beep1.ogg
       params: # to prevent it from being definitively read by players as "OH SHIT A GRENADE"

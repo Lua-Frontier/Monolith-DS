@@ -4,14 +4,14 @@
   name: futuristic ID card
   description: The card that originally accessed everything in this universe
   components:
-  # LuaM-start
+  # SCM-start
   - type: Tag
     tags:
     - DoorBumpOpener
     - WhitelistChameleon
     - WhitelistChameleonIdCard
     - SafetyDepositBlacklist
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: _Goobstation/Objects/Misc/id_cards.rsi
     layers:
@@ -61,7 +61,7 @@
   id: ExecutiveIDCardChameleon
   name: executive access card
   description: Flash this, and any TSF employee is legally obligated to listen to you. Capable of changing appearance if you want to go incognito.
-  suffix: Chameleon # LuaM
+  suffix: Chameleon # SCM
   components:
   - type: AgentIDCard
   - type: ActivatableUI

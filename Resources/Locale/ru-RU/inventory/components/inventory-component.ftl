@@ -1,6 +1,6 @@
 inventory-component-can-equip-cannot = Вы не можете экипировать это!
 inventory-component-can-equip-does-not-fit = Это не подходит!
-# LuaM
+# SCM
 inventory-component-remove-outer-clothing-first = Сначала снимите верхнюю одежду!
 inventory-component-can-unequip-cannot = Вы не можете снять это!
 inventory-component-dropped-from-unequip =

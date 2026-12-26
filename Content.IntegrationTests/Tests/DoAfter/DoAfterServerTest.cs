@@ -1,5 +1,5 @@
 using Content.Shared.DoAfter;
-using Content.Shared.MagicMirror; // LuaM
+using Content.Shared.MagicMirror; // SCM
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Reflection;
@@ -58,7 +58,7 @@ namespace Content.IntegrationTests.Tests.DoAfter
             await pair.CleanReturnAsync();
         }
 
-        // LuaM-start
+        // SCM-start
         [TestCase(0f, false)]
         [TestCase(5f, true)]
         public async Task AwaitInstantDoAfter(float delay, bool tagged)
@@ -81,7 +81,7 @@ namespace Content.IntegrationTests.Tests.DoAfter
             Assert.That(await task, Is.EqualTo(DoAfterStatus.Finished));
             await pair.CleanReturnAsync();
         }
-        // LuaM-end
+        // SCM-end
 
         [Test]
         public async Task TestFinished()
@@ -113,7 +113,7 @@ namespace Content.IntegrationTests.Tests.DoAfter
             await pair.CleanReturnAsync();
         }
 
-        // LuaM-start
+        // SCM-start
         [Test]
         public async Task MirrorOnlyKeepsPendingChanges()
         {
@@ -143,7 +143,7 @@ namespace Content.IntegrationTests.Tests.DoAfter
             });
             await pair.CleanReturnAsync();
         }
-        // LuaM-end
+        // SCM-end
 
         [Test]
         public async Task TestCancelled()

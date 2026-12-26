@@ -20,9 +20,9 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Follower;
 using Content.Shared.Ghost;
 using Content.Shared.GhostTypes;
-using Content.Shared._NF.Shipyard.Components; // LuaM
-using Content.Shared._NF.Shipyard; // LuaM
-using Content.Shared._Mono.Ships.Components; // LuaM
+using Content.Shared._NF.Shipyard.Components; // SCM
+using Content.Shared._NF.Shipyard; // SCM
+using Content.Shared._Mono.Ships.Components; // SCM
 using Content.Shared.Mind;
 using Content.Shared.Mind.Components;
 using Content.Shared.Mobs;
@@ -44,7 +44,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Server.Preferences.Managers;
-using Content.Server._LuaM.Maps; // LuaM
+using Content.Server._SCM.Maps; // SCM
 
 namespace Content.Server.Ghost
 {
@@ -79,7 +79,7 @@ namespace Content.Server.Ghost
         [Dependency] private IAdminManager _admin = default!; // Frontier
         [Dependency] private IServerPreferencesManager _preferencesManager = default!;
         [Dependency] private GhostSpriteStateSystem _ghostState = default!;
-        [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!; // LuaM
+        [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!; // SCM
 
         private EntityQuery<GhostComponent> _ghostQuery;
         private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -402,7 +402,7 @@ namespace Content.Server.Ghost
                 if (warp.AdminOnly && !isAdmin) // Frontier: skip admin-only warp points if not an admin
                     continue; // Frontier
 
-                // LuaM-start: варпы на купленных кораблях идут в отдельную секцию, корабли фракций — в свои
+                // SCM-start: варпы на купленных кораблях идут в отдельную секцию, корабли фракций — в свои
                 var grid = Transform(uid).GridUid;
                 var isShuttle = grid != null && HasComp<ShuttleDeedComponent>(grid.Value);
                 ShipyardConsoleUiKey? shipGroup = null;
@@ -418,7 +418,7 @@ namespace Content.Server.Ghost
                     IsShuttle = isShuttle,
                     ShipGroup = shipGroup,
                 };
-                // LuaM-end
+                // SCM-end
             }
         }
 
@@ -433,12 +433,12 @@ namespace Content.Server.Ghost
 
                 TryComp<MindContainerComponent>(attached, out var mind);
 
-                // LuaM-start: имя и должность отдельно, клиент раскладывает игроков по категориям
+                // SCM-start: имя и должность отдельно, клиент раскладывает игроков по категориям
                 _jobs.MindTryGetJobId(mind?.Mind, out var jobId);
 
                 if (_mobState.IsAlive(attached) || _mobState.IsCritical(attached))
                     yield return new GhostWarp(GetNetEntity(attached), Name(attached), false) { JobId = jobId?.Id };
-                // LuaM-end
+                // SCM-end
             }
         }
 
@@ -461,7 +461,7 @@ namespace Content.Server.Ghost
                 // Add "(Admin Ghost)" suffix to the display name
                 var playerInfo = $"{Comp<MetaDataComponent>(attached).EntityName} (Admin Ghost)";
 
-                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false) { IsGhost = true }; // LuaM: IsGhost
+                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false) { IsGhost = true }; // SCM: IsGhost
             }
         }
 
@@ -484,7 +484,7 @@ namespace Content.Server.Ghost
                 // Add "(Ghost)" suffix to the display name
                 var playerInfo = $"{Comp<MetaDataComponent>(attached).EntityName} (Ghost)";
 
-                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false) { IsGhost = true }; // LuaM: IsGhost
+                yield return new GhostWarp(GetNetEntity(attached), playerInfo, false) { IsGhost = true }; // SCM: IsGhost
             }
         }
 
@@ -552,7 +552,7 @@ namespace Content.Server.Ghost
             var mapUid = _transformSystem.GetMap(spawnPosition.Value);
             var gridUid = spawnPosition?.EntityId;
             // Test if the map is being deleted
-            if (mapUid == null || TerminatingOrDeleted(mapUid.Value) || _gradualMapDeletion.IsDeleting(mapUid.Value)) // LuaM
+            if (mapUid == null || TerminatingOrDeleted(mapUid.Value) || _gradualMapDeletion.IsDeleting(mapUid.Value)) // SCM
                 return false;
             // Test if the grid is being deleted
             if (gridUid != null && TerminatingOrDeleted(gridUid.Value))
@@ -604,7 +604,7 @@ namespace Content.Server.Ghost
                 SetTimeOfDeath(ghost, mind.Comp.TimeOfDeath!.Value, ghostComponent);
             }
 
-            SetCanReturnToBody(ghost, canReturn, ghostComponent); // LuaM
+            SetCanReturnToBody(ghost, canReturn, ghostComponent); // SCM
 
             if (canReturn)
                 _minds.Visit(mind.Owner, ghost, mind.Comp);

@@ -1,0 +1,46 @@
+# Remapped by MrFolium based on Checkraze's original map
+# Author Info
+# GitHub: MrFolium
+
+# Original map: Checkraze
+# Discord: Checkraze
+
+- type: pointOfInterest
+  id: LPBravo
+  parent: BasePOI
+  name: 'Прослушка «Браво»'
+  minimumDistance: 15000
+  maximumDistance: 17000
+  spawnGroup: SyndicateFOB
+  gridPath: /Maps/_SCM/POI/lpbravoSCM.yml
+  hideWarp: true
+  addComponents:
+  - type: IFF
+    color: "#FF0040FF"
+    flags: [HideLabel]
+    readOnly: false
+  - type: SyndicateFOB # For pinpointer
+  - type: SolarPoweredGrid
+    trackOnInit: true
+    doNotCull: true
+  - type: RadarStealthField # SCM: hidden from radars and the map farther than 1 km
+    revealRange: 1000
+    fieldRadius: 0
+
+- type: gameMap
+  id: LPBravo
+  mapName: 'Прослушка «Браво»'
+  mapPath: /Maps/_SCM/POI/lpbravoSCM.yml
+  minPlayers: 0
+  stations:
+    LPBravo:
+      gridComponents:
+      - type: VesselInfo
+        description: "Пост прослушивания, затерянный в пустоте. Чьи переговоры он слушает, лучше не спрашивать."
+      stationProto: StandardFrontierOutpost
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Прослушка «Браво»'
+        - type: StationJobs
+          availableJobs: {}
+        - type: StationDeadDropHintExempt

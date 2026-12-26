@@ -5,65 +5,65 @@ SPDX-FileCopyrightText: 2025 taydeo <td12233a@gmail.com>
 SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
 -->
 
-<!-- LuaM: layout ported from the space-wizards plant analyzer, styled with the LuaM console kit -->
+<!-- SCM: layout ported from the space-wizards plant analyzer, styled with the SCM console kit -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="using:Content.Client.UserInterface.Controls"
-                      xmlns:botany="clr-namespace:Content.Client._LuaM.Botany.UI"
+                      xmlns:botany="clr-namespace:Content.Client._SCM.Botany.UI"
                       Title="{Loc 'plant-analyzer-interface-title'}"
                       Resizable="False"
                       MinWidth="760"
                       MinHeight="520">
     <BoxContainer Orientation="Horizontal" Margin="6" SeparationOverride="6" VerticalExpand="True">
 
-        <PanelContainer StyleClasses="LuaMConsoleSection" MinWidth="250" MaxWidth="250">
+        <PanelContainer StyleClasses="SCMConsoleSection" MinWidth="250" MaxWidth="250">
             <BoxContainer Orientation="Vertical" Margin="6" SeparationOverride="4" VerticalExpand="True">
-                <Label Name="PlantName" StyleClasses="LuaMConsoleHeaderLabel" HorizontalAlignment="Center" ClipText="True" />
+                <Label Name="PlantName" StyleClasses="SCMConsoleHeaderLabel" HorizontalAlignment="Center" ClipText="True" />
                 <BoxContainer HorizontalAlignment="Center" SetSize="64 64">
                     <EntityPrototypeView Name="ProductView" Scale="2 2" SetSize="64 64" />
                     <SpriteView Name="PacketView" OverrideDirection="South" Scale="2 2" SetSize="64 64" Visible="False" />
                 </BoxContainer>
-                <Label Name="NoData" Text="{Loc 'plant-analyzer-window-no-seed-information-text'}" StyleClasses="LuaMConsoleCaption" HorizontalAlignment="Center" />
+                <Label Name="NoData" Text="{Loc 'plant-analyzer-window-no-seed-information-text'}" StyleClasses="SCMConsoleCaption" HorizontalAlignment="Center" />
 
                 <!-- Characteristics -->
-                <PanelContainer StyleClasses="LuaMConsoleInset">
+                <PanelContainer StyleClasses="SCMConsoleInset">
                     <BoxContainer Orientation="Vertical" Margin="8 6">
-                        <Label Text="{Loc 'botany-ui-section-traits'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                        <Label Text="{Loc 'botany-ui-section-traits'}" StyleClasses="SCMConsoleHeaderLabel" Margin="0 0 0 4" />
                         <GridContainer Columns="3" HorizontalExpand="True">
-                            <Label Text="{Loc 'botany-ui-age'}" StyleClasses="LuaMConsoleKey" Margin="0 0 8 0" />
-                            <Label Name="Age" StyleClasses="LuaMConsoleValue" />
+                            <Label Text="{Loc 'botany-ui-age'}" StyleClasses="SCMConsoleKey" Margin="0 0 8 0" />
+                            <Label Name="Age" StyleClasses="SCMConsoleValue" />
                             <Control />
-                            <Label Text="{Loc 'botany-ui-growth-stage'}" StyleClasses="LuaMConsoleKey" Margin="0 0 8 0" />
-                            <Label Name="GrowthStage" StyleClasses="LuaMConsoleValue" />
+                            <Label Text="{Loc 'botany-ui-growth-stage'}" StyleClasses="SCMConsoleKey" Margin="0 0 8 0" />
+                            <Label Name="GrowthStage" StyleClasses="SCMConsoleValue" />
                             <Control />
-                            <Label Text="{Loc 'botany-ui-harvest-type'}" StyleClasses="LuaMConsoleKey" Margin="0 0 8 0" />
-                            <Label Name="HarvestType" StyleClasses="LuaMConsoleValue" />
+                            <Label Text="{Loc 'botany-ui-harvest-type'}" StyleClasses="SCMConsoleKey" Margin="0 0 8 0" />
+                            <Label Name="HarvestType" StyleClasses="SCMConsoleValue" />
                             <Control />
-                            <Label Text="{Loc 'botany-ui-endurance'}" StyleClasses="LuaMConsoleKey" Margin="0 0 8 0" />
-                            <Label Name="Endurance" StyleClasses="LuaMConsoleValue" />
-                            <Label Name="EnduranceDelta" StyleClasses="LuaMConsoleCaption" />
-                            <Label Text="{Loc 'botany-ui-yield'}" StyleClasses="LuaMConsoleKey" Margin="0 0 8 0" />
-                            <Label Name="Yield" StyleClasses="LuaMConsoleValue" />
-                            <Label Name="YieldDelta" StyleClasses="LuaMConsoleCaption" />
-                            <Label Text="{Loc 'botany-ui-lifespan'}" StyleClasses="LuaMConsoleKey" Margin="0 0 8 0" />
-                            <Label Name="Lifespan" StyleClasses="LuaMConsoleValue" />
-                            <Label Name="LifespanDelta" StyleClasses="LuaMConsoleCaption" />
-                            <Label Text="{Loc 'botany-ui-maturation'}" StyleClasses="LuaMConsoleKey" Margin="0 0 8 0" />
-                            <Label Name="Maturation" StyleClasses="LuaMConsoleValue" />
-                            <Label Name="MaturationDelta" StyleClasses="LuaMConsoleCaption" />
-                            <Label Text="{Loc 'botany-ui-production'}" StyleClasses="LuaMConsoleKey" Margin="0 0 8 0" />
-                            <Label Name="Production" StyleClasses="LuaMConsoleValue" />
-                            <Label Name="ProductionDelta" StyleClasses="LuaMConsoleCaption" />
-                            <Label Text="{Loc 'botany-ui-potency'}" StyleClasses="LuaMConsoleKey" Margin="0 0 8 0" />
-                            <Label Name="Potency" StyleClasses="LuaMConsoleValue" />
-                            <Label Name="PotencyDelta" StyleClasses="LuaMConsoleCaption" />
+                            <Label Text="{Loc 'botany-ui-endurance'}" StyleClasses="SCMConsoleKey" Margin="0 0 8 0" />
+                            <Label Name="Endurance" StyleClasses="SCMConsoleValue" />
+                            <Label Name="EnduranceDelta" StyleClasses="SCMConsoleCaption" />
+                            <Label Text="{Loc 'botany-ui-yield'}" StyleClasses="SCMConsoleKey" Margin="0 0 8 0" />
+                            <Label Name="Yield" StyleClasses="SCMConsoleValue" />
+                            <Label Name="YieldDelta" StyleClasses="SCMConsoleCaption" />
+                            <Label Text="{Loc 'botany-ui-lifespan'}" StyleClasses="SCMConsoleKey" Margin="0 0 8 0" />
+                            <Label Name="Lifespan" StyleClasses="SCMConsoleValue" />
+                            <Label Name="LifespanDelta" StyleClasses="SCMConsoleCaption" />
+                            <Label Text="{Loc 'botany-ui-maturation'}" StyleClasses="SCMConsoleKey" Margin="0 0 8 0" />
+                            <Label Name="Maturation" StyleClasses="SCMConsoleValue" />
+                            <Label Name="MaturationDelta" StyleClasses="SCMConsoleCaption" />
+                            <Label Text="{Loc 'botany-ui-production'}" StyleClasses="SCMConsoleKey" Margin="0 0 8 0" />
+                            <Label Name="Production" StyleClasses="SCMConsoleValue" />
+                            <Label Name="ProductionDelta" StyleClasses="SCMConsoleCaption" />
+                            <Label Text="{Loc 'botany-ui-potency'}" StyleClasses="SCMConsoleKey" Margin="0 0 8 0" />
+                            <Label Name="Potency" StyleClasses="SCMConsoleValue" />
+                            <Label Name="PotencyDelta" StyleClasses="SCMConsoleCaption" />
                         </GridContainer>
                     </BoxContainer>
                 </PanelContainer>
 
                 <!-- Warnings -->
-                <PanelContainer StyleClasses="LuaMConsoleInset" VerticalExpand="True">
+                <PanelContainer StyleClasses="SCMConsoleInset" VerticalExpand="True">
                     <BoxContainer Orientation="Vertical" Margin="8 6">
-                        <Label Text="{Loc 'botany-ui-section-warnings'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                        <Label Text="{Loc 'botany-ui-section-warnings'}" StyleClasses="SCMConsoleHeaderLabel" Margin="0 0 0 4" />
                         <BoxContainer Name="Warnings" Orientation="Vertical" />
                     </BoxContainer>
                 </PanelContainer>
@@ -73,9 +73,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
         <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
 
             <!-- Plant status -->
-            <PanelContainer Name="StatusPanel" StyleClasses="LuaMConsoleInset">
+            <PanelContainer Name="StatusPanel" StyleClasses="SCMConsoleInset">
                 <BoxContainer Orientation="Vertical" Margin="8 6">
-                    <Label Text="{Loc 'botany-ui-section-plant'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                    <Label Text="{Loc 'botany-ui-section-plant'}" StyleClasses="SCMConsoleHeaderLabel" Margin="0 0 0 4" />
                     <GridContainer Columns="2" VSeparationOverride="6" HSeparationOverride="6" HorizontalExpand="True">
                         <botany:BotanyMetricControl Name="Health" />
                         <botany:BotanyMetricControl Name="Growth" />
@@ -84,9 +84,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
             </PanelContainer>
 
             <!-- Required conditions -->
-            <PanelContainer StyleClasses="LuaMConsoleInset">
+            <PanelContainer StyleClasses="SCMConsoleInset">
                 <BoxContainer Orientation="Vertical" Margin="8 6">
-                    <Label Text="{Loc 'botany-ui-section-conditions'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                    <Label Text="{Loc 'botany-ui-section-conditions'}" StyleClasses="SCMConsoleHeaderLabel" Margin="0 0 0 4" />
                     <GridContainer Columns="2" VSeparationOverride="6" HSeparationOverride="6" HorizontalExpand="True">
                         <botany:BotanyMetricControl Name="Temperature" />
                         <botany:BotanyMetricControl Name="Pressure" />
@@ -100,17 +100,17 @@ SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
 
             <!-- Gas exchange -->
             <BoxContainer SeparationOverride="4">
-                <PanelContainer StyleClasses="LuaMConsoleInset" HorizontalExpand="True">
+                <PanelContainer StyleClasses="SCMConsoleInset" HorizontalExpand="True">
                     <BoxContainer Orientation="Vertical" Margin="8 6">
-                        <Label Text="{Loc 'botany-ui-section-consumed-gases'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                        <Label Text="{Loc 'botany-ui-section-consumed-gases'}" StyleClasses="SCMConsoleHeaderLabel" Margin="0 0 0 4" />
                         <ScrollContainer MaxHeight="110" HScrollEnabled="False" ReturnMeasure="True">
                             <BoxContainer Name="Consumed" Orientation="Vertical" />
                         </ScrollContainer>
                     </BoxContainer>
                 </PanelContainer>
-                <PanelContainer StyleClasses="LuaMConsoleInset" HorizontalExpand="True">
+                <PanelContainer StyleClasses="SCMConsoleInset" HorizontalExpand="True">
                     <BoxContainer Orientation="Vertical" Margin="8 6">
-                        <Label Text="{Loc 'botany-ui-section-exuded-gases'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                        <Label Text="{Loc 'botany-ui-section-exuded-gases'}" StyleClasses="SCMConsoleHeaderLabel" Margin="0 0 0 4" />
                         <ScrollContainer MaxHeight="110" HScrollEnabled="False" ReturnMeasure="True">
                             <BoxContainer Name="Exuded" Orientation="Vertical" />
                         </ScrollContainer>
@@ -119,9 +119,9 @@ SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
             </BoxContainer>
 
             <!-- Harvest chemicals -->
-            <PanelContainer StyleClasses="LuaMConsoleInset">
+            <PanelContainer StyleClasses="SCMConsoleInset">
                 <BoxContainer Orientation="Vertical" Margin="8 6">
-                    <Label Text="{Loc 'botany-ui-section-chemicals'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                    <Label Text="{Loc 'botany-ui-section-chemicals'}" StyleClasses="SCMConsoleHeaderLabel" Margin="0 0 0 4" />
                     <ScrollContainer MaxHeight="130" HScrollEnabled="False" ReturnMeasure="True">
                         <BoxContainer Name="Chemicals" Orientation="Vertical" />
                     </ScrollContainer>
@@ -129,18 +129,18 @@ SPDX-License-Identifier: AGPL-3.0-or-later AND MIT
             </PanelContainer>
 
             <!-- Mutations -->
-            <PanelContainer StyleClasses="LuaMConsoleInset" VerticalExpand="True">
+            <PanelContainer StyleClasses="SCMConsoleInset" VerticalExpand="True">
                 <BoxContainer Orientation="Vertical" Margin="8 6">
-                    <Label Text="{Loc 'botany-ui-section-mutations'}" StyleClasses="LuaMConsoleHeaderLabel" Margin="0 0 0 4" />
+                    <Label Text="{Loc 'botany-ui-section-mutations'}" StyleClasses="SCMConsoleHeaderLabel" Margin="0 0 0 4" />
                     <BoxContainer Orientation="Horizontal" VerticalExpand="True">
                         <BoxContainer Name="Mutations" Orientation="Vertical" HorizontalExpand="True" />
                         <BoxContainer Name="MutationLevels" Orientation="Horizontal">
                             <PanelContainer StyleClasses="LowDivider" VerticalExpand="True" SetWidth="2" Margin="8 0" />
                             <GridContainer Columns="2">
-                                <Label Text="{Loc 'botany-ui-mutation'}" StyleClasses="LuaMConsoleKey" Margin="0 0 8 0" />
-                                <Label Name="MutationLevel" StyleClasses="LuaMConsoleValue" />
-                                <Label Text="{Loc 'botany-ui-mutation-mod'}" StyleClasses="LuaMConsoleKey" Margin="0 0 8 0" />
-                                <Label Name="MutationMod" StyleClasses="LuaMConsoleValue" />
+                                <Label Text="{Loc 'botany-ui-mutation'}" StyleClasses="SCMConsoleKey" Margin="0 0 8 0" />
+                                <Label Name="MutationLevel" StyleClasses="SCMConsoleValue" />
+                                <Label Text="{Loc 'botany-ui-mutation-mod'}" StyleClasses="SCMConsoleKey" Margin="0 0 8 0" />
+                                <Label Name="MutationMod" StyleClasses="SCMConsoleValue" />
                             </GridContainer>
                         </BoxContainer>
                     </BoxContainer>

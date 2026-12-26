@@ -1,5 +1,5 @@
 using Content.Shared.Storage;
-using Content.Shared.Whitelist; // LuaM
+using Content.Shared.Whitelist; // SCM
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
@@ -42,7 +42,7 @@ public sealed partial class SafetyDepositBoxComponent : Component
     [DataField(required:true), ViewVariables(VVAccess.ReadWrite)]
     public int Cost;
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Exact item prototypes that can be stored even when the storage blacklist matches them.
     /// Prototypes inheriting from these are not exempt.
@@ -68,7 +68,7 @@ public sealed partial class SafetyDepositBoxComponent : Component
     /// </summary>
     [DataField]
     public EntityWhitelist? AllowedAmmo;
-    // LuaM-end
+    // SCM-end
 }
 
 [Serializable, NetSerializable]

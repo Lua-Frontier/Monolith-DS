@@ -5,11 +5,11 @@
   name: gunnery control server
   description: Manages the remote operation of ship weapons.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - WeaponsSystems
-  # LuaM-end
+  # SCM-end
   - type: Sprite
     sprite: Structures/Machines/telecomms.rsi
     snapCardinals: true
@@ -33,7 +33,7 @@
           True: { visible: true }
           False: { visible: false }
   - type: Construction # Mono
-    graph: MachineGunneryServer # LuaM Machine > MachineGunneryServer
+    graph: MachineGunneryServer # SCM Machine > MachineGunneryServer
     node: machine
     containers:
       - machine_board
@@ -48,7 +48,7 @@
     id: GunneryServer
   - type: StaticPrice
     price: 200
-  - type: Anchorable # LuaM
+  - type: Anchorable # SCM
     delay: 15
 
 - type: entity
@@ -94,7 +94,7 @@
   - type: ShipRepairable
     repairTime: 13
     repairCost: 40
-  - type: ShipNpcTarget # LuaM
+  - type: ShipNpcTarget # SCM
     needPower: true
   
 
@@ -119,12 +119,12 @@
   - type: ShipRepairable
     repairTime: 20
     repairCost: 70
-  - type: ShipNpcTarget # LuaM
+  - type: ShipNpcTarget # SCM
     needPower: true
 
 - type: entity
   id: GunneryServerUltra
-  parent: GunneryServerBase # LuaM: [BaseStructureDisableToolUse, GunneryServerBase] > GunneryServerBase, can be unanchored like the lower tiers
+  parent: GunneryServerBase # SCM: [BaseStructureDisableToolUse, GunneryServerBase] > GunneryServerBase, can be unanchored like the lower tiers
   name: ultra-high-power gunnery control server
   components:
   - type: Machine
@@ -140,12 +140,12 @@
     idleLoad: 50
     batteryRechargeRate: 2400
     batteryRechargeEfficiency: 0.95
-#  - type: Anchorable # Sorry Tunguska, but I am NOT risking this being used for a missile bus. - "what could go wrong" says redrover -- It turns out, a lot could and did. # Commented by LuaM
-#    flags: Anchorable # Commented by LuaM
+#  - type: Anchorable # Sorry Tunguska, but I am NOT risking this being used for a missile bus. - "what could go wrong" says redrover -- It turns out, a lot could and did. # Commented by SCM
+#    flags: Anchorable # Commented by SCM
   - type: ShipRepairable
     repairTime: 25
     repairCost: 100
-  - type: ShipNpcTarget # LuaM
+  - type: ShipNpcTarget # SCM
     needPower: true
 
 - type: entity
@@ -156,7 +156,7 @@
   - type: Machine
     board: MachineGCSUltraCircuitboard
   - type: FireControlServer
-    processingPower: 350 # LuaM: 300 > 350
+    processingPower: 350 # SCM: 300 > 350
   - type: Battery
     maxCharge: 2000
     startingCharge: 2000
@@ -171,7 +171,7 @@
   - type: ShipRepairable
     repairTime: 40
     repairCost: 150
-  - type: ShipNpcTarget # LuaM
+  - type: ShipNpcTarget # SCM
     needPower: true
 
 - type: entity
@@ -236,11 +236,11 @@
   placement:
     mode: SnapgridCenter
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - WeaponsSystems
-  # LuaM-end
+  # SCM-end
   - type: ApcPowerReceiver
     powerLoad: 200
   - type: ExtensionCableReceiver
@@ -249,11 +249,11 @@
     sprite: _Mono/Structures/Machines/computers.rsi
     layers:
     - map: ["computerLayerBody"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: computer # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: computer # SCM
     - map: ["computerLayerKeyboard"]
-      sprite: Structures/Machines/computers.rsi # LuaM
-      state: generic_keyboard # LuaM
+      sprite: Structures/Machines/computers.rsi # SCM
+      state: generic_keyboard # SCM
     - map: ["computerLayerScreen"]
       state: gunnery_screen
     - map: ["computerLayerKeys"]
@@ -261,8 +261,8 @@
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: FireControlConsole
-  - type: ShuttleConsoleLock # LuaM: locked and unlocked together with the ship, like the shuttle console
-  # - type: ShipNpcTarget # Commented by LuaM
+  - type: ShuttleConsoleLock # SCM: locked and unlocked together with the ship, like the shuttle console
+  # - type: ShipNpcTarget # Commented by SCM
   #   needPower: true
   - type: TargetSeekingTarget
   - type: ActivatableUI
@@ -303,7 +303,7 @@
   parent: [BaseStructureComputerTabletop, ComputerGunneryConsole]
   id: ComputerTabletopGunneryConsole
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects

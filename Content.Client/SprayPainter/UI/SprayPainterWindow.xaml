@@ -1,9 +1,9 @@
 <DefaultWindow xmlns="https://spacestation14.io"
-               xmlns:luam="clr-namespace:Content.Client._LuaM.SprayPainter"
+               xmlns:scm="clr-namespace:Content.Client._SCM.SprayPainter"
                MinSize="520 300"
                SetSize="520 700"
                Title="{Loc 'spray-painter-window-title'}">
-    <!-- LuaM: tabs for decal painting -->
+    <!-- SCM: tabs for decal painting -->
     <TabContainer Name="Tabs">
         <BoxContainer Name="StylesTab"
                       Orientation="Horizontal"
@@ -35,8 +35,8 @@
                           VerticalExpand="True"/>
             </BoxContainer>
         </BoxContainer>
-        <luam:SprayPainterDecalsControl Name="DecalsTab" />
-        <!-- LuaM-start -->
+        <scm:SprayPainterDecalsControl Name="DecalsTab" />
+        <!-- SCM-start -->
         <BoxContainer Name="VehicleTab" Orientation="Vertical" Margin="12" SeparationOverride="10">
             <Label Text="{Loc 'spray-painter-vehicle-title'}" StyleClasses="LabelHeading" />
             <BoxContainer Orientation="Horizontal" SeparationOverride="8">
@@ -46,7 +46,7 @@
             </BoxContainer>
             <Label Name="VehicleError" Text="{Loc 'spray-painter-vehicle-invalid'}" Visible="False" />
             <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center" SeparationOverride="8">
-                <luam:VehicleColorWheel Name="VehicleWheel" SetSize="192 192" VerticalAlignment="Center" />
+                <scm:VehicleColorWheel Name="VehicleWheel" SetSize="192 192" VerticalAlignment="Center" />
                 <BoxContainer Orientation="Vertical">
                     <Control Name="CoupePreview" SetSize="192 192" />
                     <Label Text="{Loc 'spray-painter-vehicle-coupe'}" HorizontalAlignment="Center" />
@@ -63,6 +63,6 @@
             <Label Name="SelectedVehicleColor" />
             <Label Text="{Loc 'spray-painter-vehicle-help'}" StyleClasses="LabelSubText" />
         </BoxContainer>
-        <!-- LuaM-end -->
+        <!-- SCM-end -->
     </TabContainer>
 </DefaultWindow>

@@ -34,8 +34,8 @@
     - state: voucherservice
   - type: ShipyardVoucher
     consoleType: Shipyard
-    cooldown: 0 # LuaM: one-use voucher
-    vessels: #LuaM
+    cooldown: 0 # SCM: one-use voucher
+    vessels: #SCM
     - Maildome
     - spammender
 
@@ -54,7 +54,7 @@
     heldPrefix: blue
   - type: ShipyardVoucher
     destroyOnEmpty: true
-    cooldown: 0 # LuaM: one-use voucher
+    cooldown: 0 # SCM: one-use voucher
     consoleType: Sr
     access:
     - Janitor

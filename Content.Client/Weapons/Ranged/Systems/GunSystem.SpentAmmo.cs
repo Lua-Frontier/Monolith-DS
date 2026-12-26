@@ -30,9 +30,9 @@ public sealed partial class GunSystem
             state = component.State;
 
         _sprite.LayerSetRsiState((uid, sprite), AmmoVisualLayers.Base, state);
-        // LuaM-start: unloading a revolver also sends Spent = false for live rounds.
+        // SCM-start: unloading a revolver also sends Spent = false for live rounds.
         if (_sprite.LayerExists((uid, sprite), AmmoVisualLayers.Tip))
             _sprite.LayerSetVisible((uid, sprite), AmmoVisualLayers.Tip, !spent);
-        // LuaM-end
+        // SCM-end
     }
 }

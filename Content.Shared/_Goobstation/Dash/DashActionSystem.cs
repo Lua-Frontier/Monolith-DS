@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-using Content.Shared._LuaM.Movement; // LuaM
+using Content.Shared._SCM.Movement; // SCM
 using Content.Shared.Emoting;
 using Content.Shared.Actions;
 using Content.Shared.Damage;
@@ -19,7 +19,7 @@ public sealed partial class DashActionSystem : EntitySystem
     [Dependency] private ThrowingSystem _throwing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private StaminaSystem _stamina = default!;
-    [Dependency] private DashImpactSystem _dashImpact = default!; // LuaM
+    [Dependency] private DashImpactSystem _dashImpact = default!; // SCM
 
     public override void Initialize()
     {
@@ -52,8 +52,8 @@ public sealed partial class DashActionSystem : EntitySystem
         }
 
         _throwing.TryThrow( args.Performer, vec, baseThrowSpeed: speed, user: null, pushbackRatio: 0, friction: null, compensateFriction: false, recoil: false, animated: false);
-        if (args.Impact) // LuaM
-            _dashImpact.StartImpact(args.Performer); // LuaM
+        if (args.Impact) // SCM
+            _dashImpact.StartImpact(args.Performer); // SCM
 
         if (args.StaminaDrain != null)
             _stamina.TakeStaminaDamage(args.Performer, args.StaminaDrain.Value, visual: false, immediate: false);

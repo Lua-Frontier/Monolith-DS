@@ -45,5 +45,5 @@
   - SodaDispenserMachineCircuitboard
   - BiogeneratorMachineCircuitboard
   - DeepFryerMachineCircuitboard
-  - SinkElectronics # LuaM
-  - SinkWideElectronics # LuaM
+  - SinkElectronics # SCM
+  - SinkWideElectronics # SCM

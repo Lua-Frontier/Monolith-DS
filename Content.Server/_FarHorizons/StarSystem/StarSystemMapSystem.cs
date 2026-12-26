@@ -6,7 +6,7 @@ using Robust.Server.GameObjects;
 using Robust.Server.GameStates;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Random; // LuaM
+using Robust.Shared.Random; // SCM
 
 namespace Content.Server._FarHorizons.StarSystem;
 
@@ -16,7 +16,7 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
     [Dependency] private MapSystem _map = default!;
     [Dependency] private MetaDataSystem _metadata = default!;
     [Dependency] private PvsOverrideSystem _pvs = default!;
-    [Dependency] private IRobustRandom _random = default!; // LuaM
+    [Dependency] private IRobustRandom _random = default!; // SCM
 
     public override void Initialize()
     {
@@ -35,13 +35,13 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
 
     public void SetSystem(Entity<StarSystemMapComponent> ent, ProtoId<StarSystemPrototype> system)
     {
-        // LuaM-start: roll the round's star before the ID becomes the planet network variant
+        // SCM-start: roll the round's star before the ID becomes the planet network variant
         if (_protoMan.TryIndex(system, out var systemProto) && systemProto.RandomStars.Count > 0)
             ent.Comp.Star = _random.Pick(systemProto.RandomStars);
-        // LuaM-end
-        system = _wgPlanets.SectorLayout(system); // LuaM: clients reconstruct the same layout from this ID
+        // SCM-end
+        system = _wgPlanets.SectorLayout(system); // SCM: clients reconstruct the same layout from this ID
         ent.Comp.System = system;
-        ent.Comp.StarSystem = BuildPlanetarySystem(system, ent.Comp.Star); // LuaM: Star
+        ent.Comp.StarSystem = BuildPlanetarySystem(system, ent.Comp.Star); // SCM: Star
         Dirty(ent);
 
         EnsureComp<StarLightComponent>(ent);
@@ -49,7 +49,7 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
         SpawnEntities(ent);
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>Changes the visible star live, preserving planets and existing navigation entities.</summary>
     public bool SetStar(Entity<StarSystemMapComponent> ent, ProtoId<StarTypePrototype> star)
     {
@@ -77,7 +77,7 @@ public sealed partial class StarSystemMapSystem : SharedStarSystemMapSystem
         }
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     private void SpawnEntities(Entity<StarSystemMapComponent> ent)
     {

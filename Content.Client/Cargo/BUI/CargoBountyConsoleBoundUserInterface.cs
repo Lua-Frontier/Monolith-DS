@@ -1,6 +1,6 @@
 using Content.Client.Cargo.UI;
 using Content.Shared.Cargo.Components;
-using Content.Shared._LuaM.Cargo; // LuaM
+using Content.Shared._SCM.Cargo; // SCM
 using JetBrains.Annotations;
 using Robust.Client.UserInterface;
 
@@ -22,7 +22,7 @@ public sealed class CargoBountyConsoleBoundUserInterface : BoundUserInterface
 
         _menu = this.CreateWindow<CargoBountyMenu>();
 
-        // LuaM: consoles with their own texts, like the Colossus kitchen
+        // SCM: consoles with their own texts, like the Colossus kitchen
         if (EntMan.TryGetComponent<BountyConsoleLocaleComponent>(Owner, out var locale))
             _menu.SetLocalePrefix(locale.Prefix);
 

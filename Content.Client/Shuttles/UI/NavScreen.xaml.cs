@@ -31,7 +31,7 @@ public sealed partial class NavScreen : BoxContainer
         IoCManager.InjectDependencies(this);
         _xformSystem = _entManager.System<SharedTransformSystem>();
         _zLevels = _entManager.System<CEClientZLevelsSystem>(); // Mono
-        TargetSet.AddChild(new MapTargetIcon()); // LuaM
+        TargetSet.AddChild(new MapTargetIcon()); // SCM
 
         IFFToggle.OnToggled += OnIFFTogglePressed;
         IFFToggle.Pressed = NavRadar.ShowIFF;
@@ -44,11 +44,11 @@ public sealed partial class NavScreen : BoxContainer
 
         NfInitialize(); // Frontier Initialization for the NavScreen
         InitializeGunnery(); // Lua
-        InitializeTargetControls(); // LuaM
-        InitializeHoloComms(); // LuaM
-        InitializeRadarMenu(); // LuaM
-        InitializeConsoleLook(); // LuaM
-        InitializeAutopilotBlock(); // LuaM
+        InitializeTargetControls(); // SCM
+        InitializeHoloComms(); // SCM
+        InitializeRadarMenu(); // SCM
+        InitializeConsoleLook(); // SCM
+        InitializeAutopilotBlock(); // SCM
     }
 
     // Frontier - IFF search
@@ -136,7 +136,7 @@ public sealed partial class NavScreen : BoxContainer
         ShieldBar.SetState(scc.ShieldState);
         // Forge-Change-End
         UpdateWeaponsPanelVisibility(); // Lua: the shield sits in the gunnery panel now
-        UpdateAutopilotState(scc); // LuaM
+        UpdateAutopilotState(scc); // SCM
 
         NfUpdateState(scc); // Frontier Update State
     }
@@ -166,13 +166,13 @@ public sealed partial class NavScreen : BoxContainer
             if (portNames.TryGetValue(portId, out var customName))
             {
                 // Use the custom name if available
-                button.Text = customName.ToUpperInvariant(); // LuaM
+                button.Text = customName.ToUpperInvariant(); // SCM
             }
             else
             {
                 // Otherwise use the default localized name
                 var locKey = $"shuttle-console-{portId}";
-                button.Text = Loc.GetString(locKey).ToUpperInvariant(); // LuaM
+                button.Text = Loc.GetString(locKey).ToUpperInvariant(); // SCM
             }
         }
     }
@@ -200,7 +200,7 @@ public sealed partial class NavScreen : BoxContainer
         var displayRot = (-worldRot).Reduced();
         var displayRotDegrees = displayRot.FlipPositive().Degrees;
 
-        // LuaM-start
+        // SCM-start
         var posX = $"{worldPos.X:0.0}";
         var posY = $"{worldPos.Y:0.0}";
         if (SetReading(0, $"{posX}|{posY}|{GridPositionRow.Size.X}"))
@@ -227,12 +227,12 @@ public sealed partial class NavScreen : BoxContainer
         var angular = $"{-MathHelper.RadiansToDegrees(gridBody.AngularVelocity) + 10f * float.Epsilon:0.0}";
         if (SetReading(4, angular))
             GridAngularVelocity.Text = Loc.GetString("shuttle-console-angular-velocity-value", ("angularVelocity", angular));
-        // LuaM-end
+        // SCM-end
 
         UpdateAltitude(gridXform); // Mono
     }
 
-    // LuaM-start
+    // SCM-start
     private readonly string?[] _readings = new string?[8];
 
     private bool SetReading(int index, string value)
@@ -243,7 +243,7 @@ public sealed partial class NavScreen : BoxContainer
         _readings[index] = value;
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     // Mono: z-level altimeter
     private void UpdateAltitude(TransformComponent gridXform)
@@ -299,22 +299,22 @@ public sealed partial class NavScreen : BoxContainer
         if (!onZNetwork)
             return;
 
-        // LuaM-start
+        // SCM-start
         var altitudeText = $"{altitude!.Value:0.00}";
         if (SetReading(5, altitudeText))
             GridAltitude.Text = Loc.GetString("shuttle-console-altitude-value", ("altitude", altitudeText));
-        // LuaM-end
+        // SCM-end
 
         var vertical = 0f;
         if (_entManager.TryGetComponent(_shuttleEntity, out CEZPhysicsComponent? velPhys))
             vertical = velPhys.Velocity;
-        // LuaM-start
+        // SCM-start
         var verticalText = $"{vertical + 10f * float.Epsilon:0.00}";
         if (SetReading(6, verticalText))
             GridVerticalVelocity.Text = Loc.GetString("shuttle-console-vertical-velocity-value", ("velocity", verticalText));
 
         if (SetReading(7, state!))
             GridTravelState.Text = state;
-        // LuaM-end
+        // SCM-end
     }
 }

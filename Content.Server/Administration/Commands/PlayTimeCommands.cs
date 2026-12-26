@@ -36,13 +36,13 @@ public sealed partial class PlayTimeAddOverallCommand : IConsoleCommand
             return;
         }
 
-        // LuaM-start
+        // SCM-start
         if (!_playTimeTracking.TryGetTrackerTimes(player, out _))
         {
-            shell.WriteError(Loc.GetString("luam-playtime-not-loaded", ("username", args[0])));
+            shell.WriteError(Loc.GetString("scm-playtime-not-loaded", ("username", args[0])));
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         _playTimeTracking.AddTimeToOverallPlaytime(player, TimeSpan.FromMinutes(minutes));
         var overall = _playTimeTracking.GetOverallPlaytime(player);
@@ -100,13 +100,13 @@ public sealed partial class PlayTimeAddRoleCommand : IConsoleCommand
             return;
         }
 
-        // LuaM-start
+        // SCM-start
         if (!_playTimeTracking.TryGetTrackerTimes(player, out _))
         {
-            shell.WriteError(Loc.GetString("luam-playtime-not-loaded", ("username", userName)));
+            shell.WriteError(Loc.GetString("scm-playtime-not-loaded", ("username", userName)));
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         _playTimeTracking.AddTimeToTracker(player, role, TimeSpan.FromMinutes(minutes));
         var time = _playTimeTracking.GetPlayTimeForTracker(player, role);
@@ -164,13 +164,13 @@ public sealed partial class PlayTimeGetOverallCommand : IConsoleCommand
             return;
         }
 
-        // LuaM-start
+        // SCM-start
         if (!_playTimeTracking.TryGetTrackerTimes(player, out _))
         {
-            shell.WriteError(Loc.GetString("luam-playtime-not-loaded", ("username", userName)));
+            shell.WriteError(Loc.GetString("scm-playtime-not-loaded", ("username", userName)));
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         var value = _playTimeTracking.GetOverallPlaytime(player);
         shell.WriteLine(Loc.GetString(
@@ -217,13 +217,13 @@ public sealed partial class PlayTimeGetRoleCommand : IConsoleCommand
             return;
         }
 
-        // LuaM-start
+        // SCM-start
         if (!_playTimeTracking.TryGetTrackerTimes(session, out _))
         {
-            shell.WriteError(Loc.GetString("luam-playtime-not-loaded", ("username", userName)));
+            shell.WriteError(Loc.GetString("scm-playtime-not-loaded", ("username", userName)));
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (args.Length == 1)
         {

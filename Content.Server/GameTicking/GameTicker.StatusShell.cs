@@ -34,7 +34,7 @@ namespace Content.Server.GameTicking
             IoCManager.Resolve<IStatusHost>().OnStatusRequest += GetStatusResponse;
         }
 
-        // LuaM-start
+        // SCM-start
         private int GetReportedPlayerCount()
         {
             var count = _playerManager.PlayerCount;
@@ -42,7 +42,7 @@ namespace Content.Server.GameTicking
                 ? count
                 : count - _adminManager.ActiveAdmins.Count();
         }
-        // LuaM-end
+        // SCM-end
 
         private void GetStatusResponse(JsonNode jObject)
         {
@@ -54,7 +54,7 @@ namespace Content.Server.GameTicking
                 jObject["name"] = _baseServer.ServerName;
                 jObject["map"] = _gameMapManager.GetSelectedMap()?.MapName;
                 jObject["round_id"] = _gameTicker.RoundId;
-                jObject["players"] = GetReportedPlayerCount(); // LuaM
+                jObject["players"] = GetReportedPlayerCount(); // SCM
                 jObject["soft_max_players"] = _cfg.GetCVar(CCVars.SoftMaxPlayers);
                 jObject["panic_bunker"] = _cfg.GetCVar(CCVars.PanicBunkerEnabled);
                 jObject["run_level"] = (int) _runLevel;

@@ -1,0 +1,56 @@
+# SCM - AGPLv3. See AGPLv3.txt.
+
+- type: guideEntry
+  id: ColossusCyberneticOrgans
+  priority: 20 # SCM: medical guide order
+  name: guide-architecture-colossus-cybernetic-organs # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Medicine/Organs.xml
+
+- type: guideEntry
+  id: ColossusCybernetics
+  priority: 30 # SCM: medical guide order
+  name: guide-architecture-colossus-cybernetics # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Medicine/Implants/Index.xml
+  children:
+  - ColossusHumanity
+  - ColossusHeadImplants
+  - ColossusCyberneticOrgans
+  - ColossusMantisBlades
+  - ColossusServiceImplants
+
+- type: guideEntry
+  id: ColossusHumanity
+  priority: 0 # SCM: medical guide order
+  name: guide-architecture-colossus-humanity # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Medicine/Implants/Humanity.xml
+
+- type: guideEntry
+  id: ColossusMantisBlades
+  priority: 30 # SCM: medical guide order
+  name: guide-architecture-colossus-mantis-blades # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Medicine/Implants/MantisBlades.xml
+
+- type: guideEntry
+  id: ColossusCNSImplants
+  priority: 10 # SCM: medical guide order
+  name: guide-entry-colossus-cns
+  text: /ServerInfo/_SCM/Guidebook/Medicine/Organs.xml
+
+- type: guideEntry
+  id: ColossusImplantProtection
+  priority: 20 # SCM: medical guide order
+  name: guide-entry-colossus-implant-protection
+  text: /ServerInfo/_SCM/Guidebook/Medicine/Organs.xml
+
+
+- type: guideEntry
+  id: ColossusHeadImplants
+  name: guide-architecture-colossus-head-implants # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Medicine/Implants/Head.xml
+  priority: 10
+
+- type: guideEntry
+  id: ColossusServiceImplants
+  name: guide-architecture-colossus-service-implants # SCM: guidebook architecture v2.1
+  text: /ServerInfo/_SCM/Guidebook/Medicine/Implants/Service.xml
+  priority: 40

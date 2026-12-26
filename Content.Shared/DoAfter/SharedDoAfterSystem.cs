@@ -155,11 +155,11 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         if (!TryStartDoAfter(doAfter, out var id, component))
             return DoAfterStatus.Cancelled;
 
-        // LuaM-start
+        // SCM-start
         // Instant actions (including InstantDoAfters) already raised their events and have no pending entry.
         if (!component.DoAfters.ContainsKey(id.Value.Index))
             return DoAfterStatus.Finished;
-        // LuaM-end
+        // SCM-end
 
         var tcs = new TaskCompletionSource<DoAfterStatus>();
         component.AwaitedDoAfters.Add(id.Value.Index, tcs);
@@ -186,16 +186,16 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
     /// <returns></returns>
     public bool TryStartDoAfter(DoAfterArgs args, [NotNullWhen(true)] out DoAfterId? id, DoAfterComponent? comp = null)
     {
-        #pragma warning disable CS0618 // LuaM
+        #pragma warning disable CS0618 // SCM
         DebugTools.Assert(args.Broadcast || Exists(args.EventTarget) || args.Event.GetType() == typeof(AwaitedDoAfterEvent));
-        #pragma warning restore CS0618 // LuaM
+        #pragma warning restore CS0618 // SCM
         DebugTools.Assert(args.Event.GetType().HasCustomAttribute<NetSerializableAttribute>()
             || args.Event.GetType().Namespace is {} ns && ns.StartsWith("Content.IntegrationTests"), // classes defined in tests cannot be marked as serializable.
             $"Do after event is not serializable. Event: {args.Event.GetType()}");
 
-        if (!Resolve(args.User, ref comp, false)) // LuaM
+        if (!Resolve(args.User, ref comp, false)) // SCM
         {
-            Log.Debug($"Attempting to start a doAfter with invalid user: {ToPrettyString(args.User)}."); // LuaM
+            Log.Debug($"Attempting to start a doAfter with invalid user: {ToPrettyString(args.User)}."); // SCM
             id = null;
             return false;
         }

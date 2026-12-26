@@ -10,7 +10,7 @@
 - type: pointOfInterest
   id: Polaris
   parent: BasePOI
-  name: 'Центр Биологического Исследования «Полярис»' # LuaM: 'Polaris Bioresearch Center' > 'Центр Биологического Исследования «Полярис»'
+  name: 'Центр Биологического Исследования «Полярис»' # SCM: 'Polaris Bioresearch Center' > 'Центр Биологического Исследования «Полярис»'
   minimumDistance: 10000
   maximumDistance: 20000
   spawnGroup: Optional
@@ -23,18 +23,18 @@
 
 - type: gameMap
   id: Polaris
-  mapName: 'Центр Биологического Исследования «Полярис»' # LuaM: 'Polaris Bioresearch Center' > 'Центр Биологического Исследования «Полярис»'
+  mapName: 'Центр Биологического Исследования «Полярис»' # SCM: 'Polaris Bioresearch Center' > 'Центр Биологического Исследования «Полярис»'
   mapPath: /Maps/_Mono/POI/Dungeons/polaris.yml
   minPlayers: 0
   stations:
     Polaris:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Центр биологических исследований, покинутый персоналом. Входить сюда стоит только подготовленным."
       stationProto: StandardFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Центр Биологического Исследования «Полярис»' # LuaM: 'Polaris Bioresearch Center' > 'Центр Биологического Исследования «Полярис»'
+          mapNameTemplate: 'Центр Биологического Исследования «Полярис»' # SCM: 'Polaris Bioresearch Center' > 'Центр Биологического Исследования «Полярис»'
         - type: StationJobs
           availableJobs: {}
         - type: StationDeadDropHintExempt

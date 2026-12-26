@@ -1,4 +1,4 @@
-# LuaM: Feroxi names, transliterated
+# SCM: Feroxi names, transliterated
 
 names-feroxi-first-male-dataset-1 = Аалто
 names-feroxi-first-male-dataset-2 = Бахари

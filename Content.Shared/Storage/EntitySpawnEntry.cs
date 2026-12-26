@@ -1,7 +1,7 @@
 ﻿using System.Linq;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Shared.Storage;
 
@@ -155,7 +155,7 @@ public static class EntitySpawnCollection
         {
             // Check random spawn
             // ReSharper disable once CompareOfFloatsByEqualityOperator
-            if (entry.SpawnProbability != 1f && !SeededRandom.Prob(random, entry.SpawnProbability)) // LuaM
+            if (entry.SpawnProbability != 1f && !SeededRandom.Prob(random, entry.SpawnProbability)) // SCM
                 continue;
 
             var amount = (int) entry.GetAmount(random);

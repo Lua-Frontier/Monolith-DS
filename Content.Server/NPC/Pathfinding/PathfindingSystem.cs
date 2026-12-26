@@ -52,7 +52,7 @@ namespace Content.Server.NPC.Pathfinding
         [Dependency] private SharedMapSystem _maps = default!;
         [Dependency] private SharedPhysicsSystem _physics = default!;
         [Dependency] private SharedTransformSystem _transform = default!;
-        [Dependency] private Robust.Shared.Profiling.ProfManager _prof = default!; // LuaM
+        [Dependency] private Robust.Shared.Profiling.ProfManager _prof = default!; // SCM
 
         private readonly Dictionary<ICommonSession, PathfindingDebugMode> _subscribedSessions = new();
 
@@ -112,14 +112,14 @@ namespace Content.Server.NPC.Pathfinding
 
             WgEvictIdleChunks(); // WOLFGATE(Planets): free planet navmesh nobody has been near, before anything walks it
 
-            // LuaM-start
+            // SCM-start
             using (_prof.Group("Pathfinding navmesh"))
             {
                 UpdateGrid(options);
             }
 
             using var requestsGroup = _prof.Group("Pathfinding requests");
-            // LuaM-end
+            // SCM-end
             _stopwatch.Restart();
             var amount = Math.Min(PathTickLimit, _pathRequests.Count);
             var results = ArrayPool<PathResult>.Shared.Rent(amount);

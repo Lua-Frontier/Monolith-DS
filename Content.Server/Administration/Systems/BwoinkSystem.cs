@@ -284,10 +284,10 @@ namespace Content.Server.Administration.Systems
             }
 
             // Send to Discord chat link (thread-based integration)
-            SendAhelpToChatLink(session.UserId, "System", $"{session.Name} {message}", true); // LuaM
+            SendAhelpToChatLink(session.UserId, "System", $"{session.Name} {message}", true); // SCM
         }
 
-        // LuaM-start: no Task.Run, minds and _ahelpThreads must only be touched on the main thread
+        // SCM-start: no Task.Run, minds and _ahelpThreads must only be touched on the main thread
         private async void SendAhelpToChatLink(NetUserId userId, string author, string text, bool adminOnly)
         {
             try
@@ -303,7 +303,7 @@ namespace Content.Server.Administration.Systems
                 _sawmill.Error($"Error while relaying ahelp to Discord chat link: {e}");
             }
         }
-        // LuaM-end
+        // SCM-end
 
         private void OnGameRunLevelChanged(GameRunLevelChangedEvent args)
         {
@@ -376,7 +376,7 @@ namespace Content.Server.Administration.Systems
             {
                 // TODO: Ideally, CVar validation during setting should be better integrated
                 Log.Warning("Webhook URL does not appear to be valid. Using anyways...");
-                _webhookData = await GetWebhookData(url); // Frontier - Support for Custom URLS, we still want to see if theres Webhook data available // LuaM
+                _webhookData = await GetWebhookData(url); // Frontier - Support for Custom URLS, we still want to see if theres Webhook data available // SCM
                 return;
             }
 
@@ -387,7 +387,7 @@ namespace Content.Server.Administration.Systems
             }
 
             // Fire and forget
-            _webhookData = await GetWebhookData(url); // Frontier - Support for Custom URLS // LuaM
+            _webhookData = await GetWebhookData(url); // Frontier - Support for Custom URLS // SCM
         }
 
         private async Task<WebhookData?> GetWebhookData(string url)
@@ -850,7 +850,7 @@ namespace Content.Server.Administration.Systems
             // Send to Discord chat link (thread-based integration)
             if (sendWebhook && !fromWebhook)
             {
-                SendAhelpToChatLink(message.UserId, senderName, message.Text, message.AdminOnly); // LuaM
+                SendAhelpToChatLink(message.UserId, senderName, message.Text, message.AdminOnly); // SCM
             }
 
             if (admins.Count != 0 || sendsWebhook)

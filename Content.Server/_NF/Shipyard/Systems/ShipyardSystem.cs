@@ -23,7 +23,7 @@ using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Utility;
 using Content.Shared.Doors.Components;
 using Robust.Shared.Map.Components;
-using Content.Server._LuaM.Maps; // LuaM
+using Content.Server._SCM.Maps; // SCM
 
 namespace Content.Server._NF.Shipyard.Systems;
 
@@ -40,12 +40,12 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ShipOwnershipSystem _shipOwnership = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!; // LuaM
+    [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!; // SCM
 
     public MapId? ShipyardMap { get; private set; }
     private float _shuttleIndex;
     private const float ShuttleSpawnBuffer = 1f;
-    [Dependency] private Robust.Shared.Profiling.ProfManager _shipyardProfiler = default!; // LuaM
+    [Dependency] private Robust.Shared.Profiling.ProfManager _shipyardProfiler = default!; // SCM
     private ISawmill _sawmill = default!;
     private bool _enabled;
     private float _baseSaleRate;
@@ -90,8 +90,8 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<StationDeedSpawnerComponent, MapInitEvent>(OnInitDeedSpawner);
         InitializeDockSelect(); // Lua
-        InitializeBlueprint(); // LuaM
-        InitializeInstantRepair(); // LuaM
+        InitializeBlueprint(); // SCM
+        InitializeInstantRepair(); // SCM
     }
     public override void Shutdown()
     {
@@ -136,7 +136,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
     /// <param name="shuttleEntityUid">The EntityUid of the shuttle that was purchased</param>
     public bool TryPurchaseShuttle(EntityUid stationUid, ResPath shuttlePath, [NotNullWhen(true)] out EntityUid? shuttleEntityUid)
     {
-        // LuaM-start
+        // SCM-start
         if (!HasComp<StationDataComponent>(stationUid) || !TryAddShuttle(shuttlePath, out var shuttleGrid))
         {
             shuttleEntityUid = null;
@@ -177,7 +177,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         shuttleEntityUid = shuttleGrid;
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Loads a shuttle into the ShipyardMap from a file path
@@ -191,7 +191,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         if (ShipyardMap == null)
             return false;
 
-        using var load = _shipyardProfiler.Group("Shipyard: load grid"); // LuaM
+        using var load = _shipyardProfiler.Group("Shipyard: load grid"); // SCM
         if (!_mapLoader.TryLoadGrid(ShipyardMap.Value, shuttlePath, out var grid, offset: new Vector2(500f + _shuttleIndex, 1f)))
         {
             _sawmill.Error($"Unable to spawn shuttle {shuttlePath}");
@@ -217,7 +217,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         if (!TryComp<StationDataComponent>(stationUid, out var stationGrid)
             || !HasComp<ShuttleComponent>(shuttleUid)
-            || !TryComp(shuttleUid, out TransformComponent? xform)) // LuaM: - ShipyardMap == null
+            || !TryComp(shuttleUid, out TransformComponent? xform)) // SCM: - ShipyardMap == null
         {
             result.Error = ShipyardSaleError.InvalidShip;
             return result;
@@ -282,13 +282,13 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
 
         bill = (int)_pricing.AppraiseGrid(shuttleUid, LacksPreserveOnSaleComp);
 
-        // LuaM-start
+        // SCM-start
         // -- Удаление большого корабля занимает сотни мс за тик: уводим его на свою карту и разбираем постепенно
         _docking.UndockDocks(shuttleUid);
         var saleMap = _map.CreateMap(out _);
         _transform.SetCoordinates(shuttleUid, new EntityCoordinates(saleMap, Vector2.Zero));
         _gradualMapDeletion.QueueDelete(saleMap);
-        // LuaM-end
+        // SCM-end
         _sawmill.Info($"Sold shuttle {shuttleUid} for {bill}");
 
         // Update all record UI (skip records, no new records)
@@ -357,7 +357,7 @@ public sealed partial class ShipyardSystem : SharedShipyardSystem
         }
 
         _map.DeleteMap(ShipyardMap.Value);
-        ShipyardMap = null; // LuaM
+        ShipyardMap = null; // SCM
     }
 
     public void SetupShipyardIfNeeded()

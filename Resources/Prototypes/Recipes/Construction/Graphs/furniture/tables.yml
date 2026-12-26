@@ -82,19 +82,19 @@
               amount: 1
               doAfter: 1
 
-        - to: TablePlasmaGlassReinforced # LuaM
+        - to: TablePlasmaGlassReinforced # SCM
           steps:
             - material: ReinforcedPlasmaGlass
               amount: 1
               doAfter: 1
 
-        - to: TableUraniumGlass # LuaM
+        - to: TableUraniumGlass # SCM
           steps:
             - material: UraniumGlass
               amount: 1
               doAfter: 1
 
-        - to: TableReinforcedUraniumGlass # LuaM
+        - to: TableReinforcedUraniumGlass # SCM
           steps:
             - material: ReinforcedUraniumGlass
               amount: 1
@@ -258,7 +258,7 @@
             - tool: Anchoring
               doAfter: 1
 
-    - node: TablePlasmaGlassReinforced # LuaM
+    - node: TablePlasmaGlassReinforced # SCM
       entity: TablePlasmaGlassReinforced
       edges:
         - to: TableFrame
@@ -270,7 +270,7 @@
             - tool: Anchoring
               doAfter: 1
 
-    - node: TableUraniumGlass # LuaM
+    - node: TableUraniumGlass # SCM
       entity: TableUraniumGlass
       edges:
         - to: TableFrame
@@ -282,7 +282,7 @@
             - tool: Anchoring
               doAfter: 1
 
-    - node: TableReinforcedUraniumGlass # LuaM
+    - node: TableReinforcedUraniumGlass # SCM
       entity: TableReinforcedUraniumGlass
       edges:
         - to: TableFrame

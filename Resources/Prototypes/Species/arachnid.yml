@@ -8,9 +8,9 @@
   markingLimits: MobArachnidMarkingLimits
   dollPrototype: MobArachnidDummy
   skinColoration: Hues
-  maleFirstNames: NamesArachnidFirst # LuaM:names_arachnid_first > 
-  femaleFirstNames: NamesArachnidFirst # LuaM: names_arachnid_first > 
-  lastNames: NamesArachnidLast # LuaM: names_arachnid_last > 
+  maleFirstNames: NamesArachnidFirst # SCM:names_arachnid_first >
+  femaleFirstNames: NamesArachnidFirst # SCM: names_arachnid_first >
+  lastNames: NamesArachnidLast # SCM: names_arachnid_last >
   sexes:
   - Unsexed
 

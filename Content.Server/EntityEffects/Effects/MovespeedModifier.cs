@@ -31,10 +31,10 @@ public sealed partial class MovespeedModifier : EntityEffect
     [DataField]
     public float StatusLifetime = 2f;
 
-    // LuaM-start
+    // SCM-start
     [DataField]
     public bool IgnoreScale;
-    // LuaM-end
+    // SCM-end
 
     protected override string? ReagentEffectGuidebookText(IPrototypeManager prototype, IEntitySystemManager entSys)
     {
@@ -61,7 +61,7 @@ public sealed partial class MovespeedModifier : EntityEffect
         // only going to scale application time
         var statusLifetime = StatusLifetime;
 
-        if (!IgnoreScale && args is EntityEffectReagentArgs reagentArgs) // LuaM
+        if (!IgnoreScale && args is EntityEffectReagentArgs reagentArgs) // SCM
         {
             statusLifetime *= reagentArgs.Scale.Float();
         }

@@ -11,14 +11,14 @@ public sealed partial class IgnitionSourceSystem : SharedIgnitionSourceSystem
     {
         base.Update(frameTime);
 
-        // LuaM-start
+        // SCM-start
         _litWalk.Clear();
         _litWalk.AddRange(_lit);
         foreach (var uid in _litWalk)
         {
             if (Paused(uid) || !TryComp(uid, out IgnitionSourceComponent? comp) || !TryComp(uid, out TransformComponent? xform))
                 continue;
-        // LuaM-end
+        // SCM-end
 
             if (!comp.Ignited)
                 continue;

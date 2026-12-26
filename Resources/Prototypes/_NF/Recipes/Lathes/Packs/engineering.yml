@@ -17,9 +17,9 @@
   - ShipRepairDeviceAmmo #Mono
   - ConstructionBagOfHolding
   - UtilityBeltChiefEngineer
-  - FireExtinguisherBluespace # Delta-V # Uncommented by LuaM
+  - FireExtinguisherBluespace # Delta-V # Uncommented by SCM
   - RPED
-  - BluespaceRPED # LuaM
+  - BluespaceRPED # SCM
   - AdvancedCapacitorStockPart
   - AdvancedMatterBinStockPart
   - NanoManipulatorStockPart

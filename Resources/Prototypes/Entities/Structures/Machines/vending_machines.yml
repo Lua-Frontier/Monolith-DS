@@ -129,7 +129,7 @@
   #      - Cash
   #  cashSlotName: cash_slot
   #  currencyStackType: Credit
-    requiresCash: true # LuaM
+    requiresCash: true # SCM
   - type: PirateBountyItem
     id: VendingMachine
   #- type: ItemSlots
@@ -1076,7 +1076,7 @@
   parent: VendingMachineSnack
   id: VendingMachineSustenance
   name: Sustenance Vendor
-  description: A vending machine which vends food, as once required by section 47-C of the NT's Prisoner Ethical Treatment Agreement. # LuaM
+  description: A vending machine which vends food, as once required by section 47-C of the NT's Prisoner Ethical Treatment Agreement. # SCM
   components:
   - type: VendingMachine
     pack: SustenanceInventory
@@ -2149,7 +2149,7 @@
 
 # Pride Vending Machine
 
-# LuaM: Pride-O-Mat temporarily removed
+# SCM: Pride-O-Mat temporarily removed
 # - type: entity
 #   parent: VendingMachineCredit # Mono
 #   id: VendingMachinePride

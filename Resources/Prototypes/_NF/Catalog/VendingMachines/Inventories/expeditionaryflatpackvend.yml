@@ -7,15 +7,15 @@
     WeaponCapacitorRechargerFlatpack: 4294967295 # Infinite
     BorgChargerFlatpack: 4294967295 # Infinite
     MercenaryTechFabFlatpack: 4294967295 # Infinite
-    AmmoTechFabFlatpack: 4294967295 # LuaM: Infinite
+    AmmoTechFabFlatpack: 4294967295 # SCM: Infinite
     NFHolopadShipFlatpack: 4294967295 # Infinite
     # LaserDrillFlatpack: 4294967295 # Infinite - Mono
-    # ComputerIFFFlatpack: 4294967295 # Infinite - Mono # LuaM: only VG and Syndicate ships have this console
+    # ComputerIFFFlatpack: 4294967295 # Infinite - Mono # SCM: only VG and Syndicate ships have this console
     ResearchAndDevelopmentServerMercFlatpack: 4294967295 # Mono: infinite
     ComputerResearchAndDevelopmentFlatpack: 4294967295 # Mono: infinite
     FTLDriveFlatpack: 4294967295 # Infinite
-    ComputerSalvageExpeditionFlatpack: 4294967295 # LuaM: Infinite
+    ComputerSalvageExpeditionFlatpack: 4294967295 # SCM: Infinite
   contrabandInventory:
-    FactionLatheFlatpack: 4294967295 # LuaM: Infinite
+    FactionLatheFlatpack: 4294967295 # SCM: Infinite
   emaggedInventory:
-    FactionLatheFlatpack: 4294967295 # LuaM: Infinite
+    FactionLatheFlatpack: 4294967295 # SCM: Infinite

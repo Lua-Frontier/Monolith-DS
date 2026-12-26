@@ -1,9 +1,9 @@
 // Mono - Refactored into smaller subsystems
-using Content.Shared.Decals; // LuaM
+using Content.Shared.Decals; // SCM
 using Content.Shared.Parallax.Biomes;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Utility; // LuaM
+using Robust.Shared.Utility; // SCM
 using System.Linq;
 
 
@@ -16,7 +16,7 @@ public sealed partial class BiomeSystem
     private readonly List<(string, EntityCoordinates)> _chunkLoaderDecals = new();
     private readonly List<EntityUid> _chunkLoaderEntitiesToDelete = new();
     private readonly List<uint> _chunkLoaderDecalsToDelete = new();
-    private readonly List<(Vector2i, Tile)> _unloadTiles = new(); // LuaM
+    private readonly List<(Vector2i, Tile)> _unloadTiles = new(); // SCM
 
     // Pre-size data structures because malloc is still real
     private void InitializeChunkLoader()
@@ -145,7 +145,7 @@ public sealed partial class BiomeSystem
         int seed,
         HashSet<Vector2i> modified)
     {
-        Dictionary<uint, Vector2i>? loadedDecals = null; // LuaM
+        Dictionary<uint, Vector2i>? loadedDecals = null; // SCM
 
         _chunkLoaderDecals.Clear();
 
@@ -163,12 +163,12 @@ public sealed partial class BiomeSystem
         // Batch create
         foreach (var (decalId, coords) in _chunkLoaderDecals)
         {
-            // LuaM: the decal shifts by its offset, the tile check stays on its own tile
+            // SCM: the decal shifts by its offset, the tile check stays on its own tile
             var offset = ProtoManager.TryIndex<DecalPrototype>(decalId, out var decalProto) ? decalProto.Offset : System.Numerics.Vector2.Zero;
             if (_decals.TryAddDecal(new Decal(coords.Position + offset, decalId, null, Angle.Zero, 0, false), coords, out var dec))
             {
                 var tilePos = _mapSystem.LocalToTile(gridUid, grid, coords);
-                loadedDecals ??= component.LoadedDecals.GetOrNew(chunk); // LuaM
+                loadedDecals ??= component.LoadedDecals.GetOrNew(chunk); // SCM
                 loadedDecals.Add(dec, tilePos);
             }
         }
@@ -321,7 +321,7 @@ public sealed partial class BiomeSystem
     {
         var active = _activeChunks[component];
 
-        // LuaM-start
+        // SCM-start
         Vector2i? idle = null;
         foreach (var chunk in component.LoadedChunks)
         {
@@ -337,6 +337,6 @@ public sealed partial class BiomeSystem
 
         _unloadTiles.Clear();
         UnloadChunk(component, gridUid, grid, idle.Value, seed, _unloadTiles);
-        // LuaM-end
+        // SCM-end
     }
 }

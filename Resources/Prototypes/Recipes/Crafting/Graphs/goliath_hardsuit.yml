@@ -5,7 +5,7 @@
   - node: start
     edges:
     - to: hardsuitGoliath
-      steps: # LuaM: new recipe
+      steps: # SCM: new recipe
       - tag: HardsuitSpatio
         name: construction-graph-tag-spatio-hardsuit
         icon:

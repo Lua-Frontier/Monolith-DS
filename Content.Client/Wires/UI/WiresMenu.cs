@@ -70,7 +70,7 @@ namespace Content.Client.Wires.UI
                     new PanelContainer
                     {
                         MinSize = new Vector2(2, 0),
-                        PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#1F2629ff")} // LuaM: #525252ff > #1F2629ff
+                        PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#1F2629ff")} // SCM: #525252ff > #1F2629ff
                     },
                     new PanelContainer
                     {
@@ -82,7 +82,7 @@ namespace Content.Client.Wires.UI
                     new PanelContainer
                     {
                         MinSize = new Vector2(2, 0),
-                        PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#1F2629ff")} // LuaM: #525252ff > #1F2629ff
+                        PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#1F2629ff")} // SCM: #525252ff > #1F2629ff
                     },
                 }
             };
@@ -195,7 +195,7 @@ namespace Content.Client.Wires.UI
 
             var middle = new PanelContainer
             {
-                PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#121618")}, // LuaM: #202320 > #121618
+                PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#121618")}, // SCM: #202320 > #121618
                 Children =
                 {
                     new BoxContainer
@@ -217,13 +217,13 @@ namespace Content.Client.Wires.UI
             _topContainer.AddChild(new PanelContainer
             {
                 MinSize = new Vector2(0, 2),
-                PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#1F2629ff")} // LuaM: #525252ff > #1F2629ff
+                PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#1F2629ff")} // SCM: #525252ff > #1F2629ff
             });
             _topContainer.AddChild(middle);
             _topContainer.AddChild(new PanelContainer
             {
                 MinSize = new Vector2(0, 2),
-                PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#1F2629ff")} // LuaM: #525252ff > #1F2629ff
+                PanelOverride = new StyleBoxFlat {BackgroundColor = Color.FromHex("#1F2629ff")} // SCM: #525252ff > #1F2629ff
             });
             CloseButton.OnPressed += _ => Close();
             SetHeight = 200;
@@ -426,14 +426,14 @@ namespace Content.Client.Wires.UI
                     var colorValue = _color.ColorValue();
                     var tex = _resourceCache.GetTexture(_isCut ? TextureCut[_type] : TextureNormal[_type]);
 
-                    // LuaM start
+                    // SCM start
                     var size = tex.Size * UIScale;
                     var rect = UIBox2.FromDimensions(Vector2.Zero, size);
                     var scale = new Vector2(_mirror ? -1f : 1f, _flip ? -1f : 1f);
                     var offset = new Vector2(_mirror ? size.X : 0f, _flip ? size.Y : 0f);
                     var transform = handle.GetTransform();
                     handle.SetTransform(Matrix3x2.CreateScale(scale) * Matrix3x2.CreateTranslation(offset) * transform);
-                    // LuaM end
+                    // SCM end
 
                     if (_isCut)
                     {
@@ -443,7 +443,7 @@ namespace Content.Client.Wires.UI
                     }
 
                     handle.DrawTextureRect(tex, rect, colorValue);
-                    handle.SetTransform(transform); // LuaM
+                    handle.SetTransform(transform); // SCM
                 }
             }
         }

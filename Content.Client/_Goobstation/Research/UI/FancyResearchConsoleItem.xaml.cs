@@ -80,11 +80,11 @@ public sealed partial class FancyResearchConsoleItem : LayoutContainer
         Button.OnPressed += Selected;
         Button.OnDrawModeChanged += UpdateColor;
 
-        // LuaM-start
+        // SCM-start
         var availabilityBorderColor = ResearchColorScheme.GetTechBorderColor(availability);
-        BackgroundColor = Content.Client._LuaM.UserInterface.Hud.StyleBoxLamp.Mix(availabilityBorderColor, Content.Client._LuaM.UserInterface.Hud.HudPalette.Background, 0.12f);
-        HoveredColor = Content.Client._LuaM.UserInterface.Hud.StyleBoxLamp.Mix(availabilityBorderColor, Content.Client._LuaM.UserInterface.Hud.HudPalette.Background, 0.28f);
-        SelectedColor = Content.Client._LuaM.UserInterface.Hud.StyleBoxLamp.Mix(availabilityBorderColor, Content.Client._LuaM.UserInterface.Hud.HudPalette.Background, 0.45f);
+        BackgroundColor = Content.Client._SCM.UserInterface.Hud.StyleBoxLamp.Mix(availabilityBorderColor, Content.Client._SCM.UserInterface.Hud.HudPalette.Background, 0.12f);
+        HoveredColor = Content.Client._SCM.UserInterface.Hud.StyleBoxLamp.Mix(availabilityBorderColor, Content.Client._SCM.UserInterface.Hud.HudPalette.Background, 0.28f);
+        SelectedColor = Content.Client._SCM.UserInterface.Hud.StyleBoxLamp.Mix(availabilityBorderColor, Content.Client._SCM.UserInterface.Hud.HudPalette.Background, 0.45f);
         BorderColor = availabilityBorderColor;
 
         var roundedStyle = new RoundedStyleBoxFlat
@@ -93,7 +93,7 @@ public sealed partial class FancyResearchConsoleItem : LayoutContainer
             BorderThickness = new Thickness(2f),
             CornerRadius = 0f
         };
-        // LuaM-end
+        // SCM-end
         Panel.PanelOverride = roundedStyle;
         UpdateColor();
     }

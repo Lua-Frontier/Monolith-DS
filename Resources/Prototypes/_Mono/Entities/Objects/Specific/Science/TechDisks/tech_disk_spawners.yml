@@ -31,7 +31,7 @@
       - id: TechDiskCivCTLA50
       - id: TechDiskCivShipComps
       - id: TechDiskCivBackpackWaterTank
-      - id: TechDiskZookeeperTranslatorImplanter # LuaM
+      - id: TechDiskZookeeperTranslatorImplanter # SCM
     - !type:NestedSelector
       weight: 3
       tableId: SpawnLootTechDisksT1RareBranch
@@ -47,11 +47,11 @@
     - id: TechDiskCivMicroreactors
     - id: TechDiskCivAdvancedTools
     - id: TechDiskCivTranslationBasic
-# LuaM-start:
+# SCM-start:
     - id: TechDiskCombatSilicon
     - id: TechDiskZookeeperTranslatorImplanter
     - id: TechDiskArmorPlateStorageT5
-# LuaM-end.
+# SCM-end.
 
 #T2 TECH DISKS
 - type: entity
@@ -99,15 +99,15 @@
     - id: TechDiskTSFICWS
     - id: TechDiskTSFAnnie
     - id: TechDiskEnergyWeapons
-    # - id: TechDiskBulldog # LuaM: Bulldog is Nordfall Vanguard only
-    # - id: TechDiskHristov # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+    # - id: TechDiskBulldog # SCM: Bulldog is Nordfall Vanguard only
+    # - id: TechDiskHristov # SCM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
     - id: SpawnLootTechDisksT3Fracture
     - id: TechDiskUniversalShipAmmoAdvanced
-# LuaM-start:
+# SCM-start:
     - id: TechDiskCombatSilicon
     - id: TechDiskDataFarm
     - id: TechDiskArmorPlateStorageT5
-# LuaM-end.
+# SCM-end.
 
 #T2 TECH MECH DISKS
 - type: entity
@@ -145,11 +145,11 @@
       - id: TechDiskMechWeaponsLight
       - id: TechDiskMechWeaponsMedium
       - id: TechDiskMechWeaponsHeavy
-# LuaM-start:
+# SCM-start:
       - id: TechDiskCombatSilicon
       - id: TechDiskDataFarm
       - id: TechDiskArmorPlateStorageT5
-# LuaM-end.
+# SCM-end.
       - !type:GroupSelector
         weight: 3
         children:
@@ -187,7 +187,7 @@
       - id: TechDiskMechS4Base
       - id: TechDiskMechS4Spec
       - id: TechDiskMechS2Base
-#      - id: TechDiskMechS2Spec #commented by LuaM
+#      - id: TechDiskMechS2Spec #commented by SCM
       - !type:NestedSelector
         weight: 100
         tableId: SpawnLootTechDisksT3FractureTrunk
@@ -220,7 +220,7 @@
     - id: TechDiskShields
     - id: TechDiskFtl
     - id: TechDiskTranslationPreFracture
-    - id: TechDiskDataFarm # LuaM
-    - id: TechDiskSurgicalGloves # LuaM
-    - id: TechDiskModsuitStorageBluespace # LuaM
-    - id: TechDiskArmorPlateStorageBlueSpace # LuaM
+    - id: TechDiskDataFarm # SCM
+    - id: TechDiskSurgicalGloves # SCM
+    - id: TechDiskModsuitStorageBluespace # SCM
+    - id: TechDiskArmorPlateStorageBlueSpace # SCM

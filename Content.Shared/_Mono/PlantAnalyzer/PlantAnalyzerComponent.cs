@@ -4,7 +4,7 @@ using Robust.Shared.GameStates;
 
 namespace Content.Shared._Mono.PlantAnalyzer;
 
-// LuaM: gene engineering removed, the analyzer only scans.
+// SCM: gene engineering removed, the analyzer only scans.
 [RegisterComponent, NetworkedComponent]
 public sealed partial class PlantAnalyzerComponent : Component
 {

@@ -15,19 +15,19 @@
 
 - type: loadout
   id: TsfmcEngiClothingModsuit2
-  price: 5000 # LuaM
+  price: 5000 # SCM
   equipment:
     back: ClothingModsuitEngineerPowerCell
 
 - type: loadout
   id: TsfmcEngiClothingModsuit
-  price: 5000 # LuaM
+  price: 5000 # SCM
   equipment:
     back: ClothingModsuitVoltaPowerCell
 
-# LuaM-start: the colonel wears the former MARSOC bag
+# SCM-start: the colonel wears the former MARSOC bag
 - type: loadout
   id: TsfmcClothingBackpackColonel
   equipment:
     back: ClothingBackpackERTLeader
-# LuaM-end
+# SCM-end

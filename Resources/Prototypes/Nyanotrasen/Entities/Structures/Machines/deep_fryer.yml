@@ -51,11 +51,11 @@
       - Stack
       - IdCard # Frontier - ID
       - Pda # Frontier - ID by proxy
-      # LuaM-start
+      # SCM-start
       tags:
       - SpaceCash
       - WebCocoon
-      # LuaM-end
+      # SCM-end
     whitelist:
       components:
       # It's what meat is.

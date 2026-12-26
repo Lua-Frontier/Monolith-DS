@@ -1,0 +1,33 @@
+- type: vessel
+  id: Bow-Man
+  parent: BaseVessel
+  name: vessel-bowman-name # SCM-locale
+  description: vessel-bowman-desc # SCM-locale
+  price: 7500 # appraised at ~6484
+  category: Micro
+  group: Custom
+  access: Mercenary
+  mapchecker_group_override: Shipyard  # Treat this as a Shipyard vessel for mapchecker purposes
+  shuttlePath: /SharedMaps/_SCM/Shuttles/Carrier/bowman.yml
+  guidebookPage: Null
+  class:
+  - Pursuit
+  engine:
+  - APU
+
+- type: gameMap
+  id: Bow-Man
+  mapName: 'Bow-Man'
+  mapPath: /SharedMaps/_SCM/Shuttles/Carrier/bowman.yml
+  minPlayers: 0
+  stations:
+    Bow-Man:
+      stationProto: StandardFrontierVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Bow-Man MIL{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs: {}

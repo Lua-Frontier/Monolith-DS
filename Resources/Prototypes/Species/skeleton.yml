@@ -6,8 +6,8 @@
   sprites: MobSkeletonSprites
   defaultSkinTone: "#fff9e2"
   markingLimits: MobHumanMarkingLimits
-  maleFirstNames: NamesSkeletonFirst # LuaM: skeletonNamesFirst > NamesSkeletonFirst
-  femaleFirstNames: NamesSkeletonFirst # LuaM: skeletonNamesFirst > NamesSkeletonFirst
+  maleFirstNames: NamesSkeletonFirst # SCM: skeletonNamesFirst > NamesSkeletonFirst
+  femaleFirstNames: NamesSkeletonFirst # SCM: skeletonNamesFirst > NamesSkeletonFirst
   dollPrototype: MobSkeletonPersonDummy
   skinColoration: TintedHues
 

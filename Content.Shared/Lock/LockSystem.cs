@@ -148,16 +148,16 @@ public sealed partial class LockSystem : EntitySystem
 
         if (user is { Valid: true })
         {
-            // LuaM-start
+            // SCM-start
             var message = Loc.GetString("lock-comp-do-lock-success", ("entityName", Identity.Name(uid, EntityManager)));
             if (lockComp.Predicted)
                 _sharedPopupSystem.PopupClient(message, uid, user);
             else
                 _sharedPopupSystem.PopupEntity(message, uid, user.Value);
-            // LuaM-end
+            // SCM-end
         }
 
-        _audio.PlayPredicted(lockComp.LockSound, uid, lockComp.Predicted ? user : null); // LuaM
+        _audio.PlayPredicted(lockComp.LockSound, uid, lockComp.Predicted ? user : null); // SCM
 
         lockComp.Locked = true;
         _appearanceSystem.SetData(uid, LockVisuals.Locked, true);
@@ -183,16 +183,16 @@ public sealed partial class LockSystem : EntitySystem
 
         if (user is { Valid: true })
         {
-            // LuaM-start
+            // SCM-start
             var message = Loc.GetString("lock-comp-do-unlock-success", ("entityName", Identity.Name(uid, EntityManager)));
             if (lockComp.Predicted)
                 _sharedPopupSystem.PopupClient(message, uid, user);
             else
                 _sharedPopupSystem.PopupEntity(message, uid, user.Value);
-            // LuaM-end
+            // SCM-end
         }
 
-        _audio.PlayPredicted(lockComp.UnlockSound, uid, lockComp.Predicted ? user : null); // LuaM
+        _audio.PlayPredicted(lockComp.UnlockSound, uid, lockComp.Predicted ? user : null); // SCM
 
         lockComp.Locked = false;
         _appearanceSystem.SetData(uid, LockVisuals.Locked, false);
@@ -228,7 +228,7 @@ public sealed partial class LockSystem : EntitySystem
         if (!skipDoAfter && lockComp.UnlockTime != TimeSpan.Zero)
         {
             return _doAfter.TryStartDoAfter(
-                new DoAfterArgs(EntityManager, user, lockComp.UnlockTime, new UnlockDoAfter(), uid, uid) // LuaM
+                new DoAfterArgs(EntityManager, user, lockComp.UnlockTime, new UnlockDoAfter(), uid, uid) // SCM
                 {
                     BreakOnDamage = true,
                     BreakOnMove = true,

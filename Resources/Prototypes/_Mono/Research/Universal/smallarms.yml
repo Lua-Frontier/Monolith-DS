@@ -6,12 +6,12 @@
   tier: 2
   cost: 20000
   technologyPrerequisites:
-  - UniversalMaterialResearchT1 # LuaM UniversalMaterialResearchT2 > UniversalMaterialResearchT1
-  position: 5, 8 # LuaM: 8, 6 > 5, 8
+  - UniversalMaterialResearchT1 # SCM UniversalMaterialResearchT2 > UniversalMaterialResearchT1
+  position: 5, 8 # SCM: 8, 6 > 5, 8
   recipeUnlocks:
   - Magazine762x51mmPlasteelAP
-  - Magazine8x65mmSKRBox # LuaM: the 8x65mm SAW box
-  - BoxMagazine8x65mmSAWFMJ # LuaM
+  - Magazine8x65mmSKRBox # SCM: the 8x65mm SAW box
+  - BoxMagazine8x65mmSAWFMJ # SCM
   - AmmoBox762x51mmPlasteelAP
   - Magazine762x54mmRPlasteelAP
   - AmmoBox762x54mmRPlasteelAP
@@ -43,7 +43,7 @@
   - AmmoBox12_gaugeFlechette
   - Magazine635x40mmCaselessAP
   - AmmoBox635x40mmCaselessAP
-  # LuaM-start: big boxes of the ammo variants
+  # SCM-start: big boxes of the ammo variants
   - AmmoBox9x19mmBigPlasteelAP
   - AmmoBox45_ACPBigPlasteelAP
   - AmmoBox46x30mmBigPlasteelAP
@@ -52,18 +52,18 @@
   - AmmoBox556x45mmBigPlasteelAP
   - AmmoBox762x39mmBigPlasteelAP
   - AmmoBox762x51mmBigPlasteelAP
-  - Magazine8x65mmSKRPlasteelAP # LuaM
-  - Magazine8x65mmSKRBoxPlasteelAP # LuaM
-  - BoxMagazine8x65mmSAWPlasteelAP # LuaM
-  - AmmoBox8x65mmSKRPlasteelAP # LuaM
-  - AmmoBox8x65mmSKRBigPlasteelAP # LuaM
+  - Magazine8x65mmSKRPlasteelAP # SCM
+  - Magazine8x65mmSKRBoxPlasteelAP # SCM
+  - BoxMagazine8x65mmSAWPlasteelAP # SCM
+  - AmmoBox8x65mmSKRPlasteelAP # SCM
+  - AmmoBox8x65mmSKRBigPlasteelAP # SCM
   - AmmoBox762x54mmRBigPlasteelAP
   - AmmoBox635x40mmCaselessBigAP
   - AmmoBox12_gaugeBigSlugAP
   - AmmoBox12_gaugeBigFlechette
   - AmmoBox23x75mmBigSlugAP
   - AmmoBox23x75mmBigFlechette
-  # LuaM-end
+  # SCM-end
 
 #- type: technology
 #  id: UniversalSynthalloyCore
@@ -156,8 +156,8 @@
   - Magazine762x54mmRIncendiary
   - AmmoBox762x54mmRIncendiary
   - Magazine8x65mmSKRIncendiary
-  - Magazine8x65mmSKRBoxIncendiary # LuaM
-  - BoxMagazine8x65mmSAWIncendiary # LuaM
+  - Magazine8x65mmSKRBoxIncendiary # SCM
+  - BoxMagazine8x65mmSAWIncendiary # SCM
   - AmmoBox8x65mmSKRIncendiary
   - Magazine556x45mmIncendiary
   - SpeedLoader556x45mmIncendiary
@@ -181,7 +181,7 @@
   - AmmoBox45_ACPIncendiary
   - AmmoBox23x75mmFlashbang
   - AmmoBox23x75mmFlare
-  # LuaM-start: big boxes of the ammo variants
+  # SCM-start: big boxes of the ammo variants
   - AmmoBox9x19mmBigIncendiary
   - AmmoBox45_ACPBigIncendiary
   - AmmoBox46x30mmBigIncendiary
@@ -197,10 +197,10 @@
   - AmmoBox23x75mmBigFlare
   - AmmoBox23x75mmBigIncendiary
   - AmmoBox23x75mmBigFlashbang
-  # LuaM-end
+  # SCM-end
   technologyPrerequisites:
   - UniversalMaterialResearchT1
-  position: 5, 12 # LuaM: 9, -1 > 5, 12
+  position: 5, 12 # SCM: 9, -1 > 5, 12
 
 - type: technology
   id: UraniumMunitions
@@ -237,7 +237,7 @@
   - Magazine45_ACPPistolUranium
   - Magazine45_ACPSubMachineGunUranium
   - AmmoBox45_ACPUranium
-  # LuaM-start: big boxes of the ammo variants
+  # SCM-start: big boxes of the ammo variants
   - AmmoBox9x19mmBigUranium
   - AmmoBox45_ACPBigUranium
   - AmmoBox46x30mmBigUranium
@@ -246,15 +246,15 @@
   - AmmoBox556x45mmBigUranium
   - AmmoBox762x39mmBigUranium
   - AmmoBox762x51mmBigUranium
-  - Magazine8x65mmSKRUranium # LuaM
-  - Magazine8x65mmSKRBoxUranium # LuaM
-  - BoxMagazine8x65mmSAWUranium # LuaM
-  - AmmoBox8x65mmSKRUranium # LuaM
-  - AmmoBox8x65mmSKRBigUranium # LuaM
+  - Magazine8x65mmSKRUranium # SCM
+  - Magazine8x65mmSKRBoxUranium # SCM
+  - BoxMagazine8x65mmSAWUranium # SCM
+  - AmmoBox8x65mmSKRUranium # SCM
+  - AmmoBox8x65mmSKRBigUranium # SCM
   - AmmoBox762x54mmRBigUranium
   - AmmoBox12_gaugeBigUranium
   - AmmoBox23x75mmBigUranium
-  # LuaM-end
+  # SCM-end
   technologyPrerequisites:
   - UniversalPlastitaniumCore
-  position: 4, 8 # LuaM: 7, 5 > 4, 8
+  position: 4, 8 # SCM: 7, 5 > 4, 8

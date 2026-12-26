@@ -16,8 +16,8 @@
       inverted: true
       traits:
       - Heretic
-      - FederationWanted # LuaM
-  whitelisted: false # LuaM: true > false
+      - FederationWanted # SCM
+  whitelisted: false # SCM: true > false
   startingGear: PDVInfiltratorGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true
@@ -34,7 +34,7 @@
   accessGroups:
   - GeneralAccess
   guides:
-  - ColossusNordfallRoles # LuaM: complete organization help
+  - ColossusNordfallRoles # SCM: complete organization help
   special:
   - !type:AddComponentSpecial
     components:
@@ -44,7 +44,7 @@
     - type: NpcFactionMember
       factions:
       - PirateNF
-    - type: SurgerySpeedModifier # LuaM add
+    - type: SurgerySpeedModifier # SCM add
       SpeedModifier: 1.75
   - !type:AddImplantSpecial
     implants: [ FreelanceTrackingImplant ]
@@ -68,7 +68,7 @@
     pocket2: WeaponPistolHawk4
   storage:
     back:
-    - BookNordfallSOP # LuaM: faction service handbook
+    - BookNordfallSOP # SCM: faction service handbook
     - RadioHandheldNF
-    - BasePirateUplinkPirateCrew # LuaM: the same uplink as the PDV praetorian
-#    - RubberStampPDVSpasaka # Commented by LuaM
+    - BasePirateUplinkPirateCrew # SCM: the same uplink as the PDV praetorian
+#    - RubberStampPDVSpasaka # Commented by SCM

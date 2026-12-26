@@ -7,7 +7,7 @@
   name: Toggle mantis blades
   description: Extends or retracts the deadly blades in your gloves.
   components:
-  - type: InstantAction # LuaM: Action + InstantAction > InstantAction
+  - type: InstantAction # SCM: Action + InstantAction > InstantAction
     useDelay: 1.0
     icon:
       sprite: _Lua/Clothing/Hands/Gloves/mantis_blades_activated.rsi

@@ -5,7 +5,7 @@
   description: Carbine variant of the QLU-243, shortened barrel optimized for heavy sustained fire. Chambered in 8x65mm SKR, and accepts both box and STANAG magazines. Only issued to MARSOC, and blacklisted from standard TSFN & TSFMC requisition.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/LMGs/fenghuang_tsf.rsi # LuaM: fenghuang.rsi > fenghuang_tsf.rsi, more detail
+    sprite: _SCM/Objects/Weapons/Guns/LMGs/fenghuang_tsf.rsi # SCM: fenghuang.rsi > fenghuang_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -13,7 +13,7 @@
     - map: ["gripAttachment"]
     - map: ["opticAttachment"]
   - type: GunWieldBonus
-    minAngle: -53 # LuaM: -54 > -53
+    minAngle: -53 # SCM: -54 > -53
     maxAngle: -72
   - type: Gun
     minAngle: 54
@@ -156,7 +156,7 @@
   description: A medium machine gun chambered in 6.8x52mm caseless, accepts both box and standard magazines. The weight of the machine gun make it hard to wield easily.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/LMGs/grizzly_tsf.rsi # LuaM: Grizzly-icon.rsi > grizzly_tsf.rsi, more detail
+    sprite: _SCM/Objects/Weapons/Guns/LMGs/grizzly_tsf.rsi # SCM: Grizzly-icon.rsi > grizzly_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -233,8 +233,8 @@
   - type: SpeedModifiedOnWield
     walkModifier: 0.5
     sprintModifier: 0.4
-  # - type: WieldDelay # Commented by LuaM
+  # - type: WieldDelay # Commented by SCM
   #  baseDelay: 1.2
   #  modifiedDelay: 1.2
   #  preventFiring: true
-  - type: HoloCigarBlacklist # LuaM
+  - type: HoloCigarBlacklist # SCM

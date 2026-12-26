@@ -1,11 +1,11 @@
-<!-- LuaM: palette colors -->
+<!-- SCM: palette colors -->
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls;assembly=Content.Client"
                       xmlns:goob="clr-namespace:Content.Client._Goobstation.Research.UI"
                       Title="{Loc 'research-console-menu-title'}"
                       SetSize="1600 1025"
-                      MinSize="600 400"> <!-- Frontier: add MinSize--> <!-- LuaM: SetSize= "1260 850" > "1450 1025"-->
+                      MinSize="600 400"> <!-- Frontier: add MinSize--> <!-- SCM: SetSize= "1260 850" > "1450 1025"-->
     <BoxContainer Orientation="Vertical"
                   HorizontalExpand="True"
                   VerticalExpand="True">
@@ -20,8 +20,8 @@
                 <BoxContainer Name="TierDisplayContainer" Orientation="Horizontal" HorizontalExpand="True" VerticalAlignment="Bottom"/>
                 <!-- This is where we put all of the little graphics that display discipline tiers!-->
             </BoxContainer>
-            <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalAlignment="Right"> <!-- LuaM: Orientation=Vertical > Orientation=Horizontal -->
-                <!-- LuaM-start: research every discipline at once, shown on the discipline selection screen -->
+            <BoxContainer Orientation="Horizontal" VerticalExpand="True" HorizontalAlignment="Right"> <!-- SCM: Orientation=Vertical > Orientation=Horizontal -->
+                <!-- SCM-start: research every discipline at once, shown on the discipline selection screen -->
                 <Button Name="UnlockAllButton"
                         Text="{Loc 'research-console-unlock-all-button'}"
                         MinHeight="40"
@@ -59,7 +59,7 @@
                       HorizontalExpand="True"
                       VerticalExpand="True"
                       Visible="False">
-		    <!-- LuaM-end:-->
+		    <!-- SCM-end:-->
             <BoxContainer Orientation="Vertical"
                           VerticalExpand="True"
                           HorizontalExpand="True"
@@ -69,7 +69,7 @@
                     <PanelContainer.PanelOverride>
                         <gfx:StyleBoxFlat BackgroundColor="#121618FF" />
                     </PanelContainer.PanelOverride>
-				    <!-- LuaM-start:-->
+				    <!-- SCM-start:-->
                     <BoxContainer Orientation="Horizontal"
                                   HorizontalAlignment="Left"
                                   VerticalAlignment="Top"
@@ -77,13 +77,13 @@
                         <Button Name="BackToDisciplinesButton"
                                 Text="{Loc 'research-console-menu-back-button'}"
                                 MinHeight="40"/>
-                        <!-- LuaM: research the open discipline with all of its prerequisites -->
+                        <!-- SCM: research the open discipline with all of its prerequisites -->
                         <Button Name="UnlockDisciplineButton"
                                 Text="{Loc 'research-console-unlock-discipline-button'}"
                                 MinHeight="40"
                                 Margin="5 0 0 0"/>
                     </BoxContainer>
-					<!-- LuaM-end:-->
+					<!-- SCM-end:-->
                     <goob:ResearchesContainerPanel
                         HorizontalExpand="True"
                         VerticalExpand="True"

@@ -1,5 +1,5 @@
 - type: entity
-  parent: NFClothingBeltStorageBase # LuaM: ClothingBeltBase > NFClothingBeltStorageBase
+  parent: NFClothingBeltStorageBase # SCM: ClothingBeltBase > NFClothingBeltStorageBase
   id: ClothingBeltMartialBlack
   name: black belt
   description: This is the most martial of all the belts.

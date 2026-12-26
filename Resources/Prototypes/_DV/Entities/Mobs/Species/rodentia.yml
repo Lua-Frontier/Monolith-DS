@@ -3,7 +3,7 @@
   name: Urist McRat
   parent: BaseMobSpeciesOrganic
   id: BaseMobRodentia
-  suffix: Rodentia # LuaM
+  suffix: Rodentia # SCM
   abstract: true
   components:
   - type: HumanoidAppearance
@@ -27,7 +27,7 @@
     - Belch # Frontier
   - type: Fixtures
     fixtures:
-      # LuaM-start
+      # SCM-start
       mobPush:
         shape:
           !type:PhysShapeCircle
@@ -36,7 +36,7 @@
         hard: false
         mask:
         - MobPushTarget
-      # LuaM-end
+      # SCM-end
       fix1:
         shape:
           !type:PhysShapeCircle
@@ -58,11 +58,11 @@
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
       - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - map: [ "underwearb" ] # LuaM
-      - map: [ "underweart" ] # LuaM
+      - map: [ "underwearb" ] # SCM
+      - map: [ "underweart" ] # SCM
       - map: [ "enum.HumanoidVisualLayers.LFoot" ]
       - map: [ "enum.HumanoidVisualLayers.RFoot" ]
-      - map: [ "socks" ] # LuaM
+      - map: [ "socks" ] # SCM
       - map: [ "jumpsuit" ]
       - map: [ "balaclava" ]
       - map: [ "enum.HumanoidVisualLayers.LHand" ]
@@ -73,7 +73,7 @@
         state: body-overlay-2
         visible: false
       - map: [ "id" ]
-      - map: [ "finger" ] # LuaM
+      - map: [ "finger" ] # SCM
       - map: [ "gloves" ]
       - map: [ "ears" ]
       - map: [ "outerClothing" ]
@@ -81,8 +81,8 @@
       - map: [ "eyes" ]
       - map: [ "belt" ]
       - map: [ "back" ]
-      - map: [ "necklace" ] # LuaM
-      - map: [ "bodycam" ] # LuaM
+      - map: [ "necklace" ] # SCM
+      - map: [ "bodycam" ] # SCM
       - map: [ "neck" ]
       - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
       - map: [ "mask" ]
@@ -90,8 +90,8 @@
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
       - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
       - map: [ "enum.HumanoidVisualLayers.Tail" ]
-      - map: [ "watches" ] # LuaM
-      - map: [ "hairpin" ] # LuaM
+      - map: [ "watches" ] # SCM
+      - map: [ "hairpin" ] # SCM
       - map: [ "head" ]
       - map: [ "helmetcover" ]
       - map: [ "helmetattachment" ]
@@ -143,8 +143,8 @@
 - type: entity
   save: false
   name: Rodentia Dummy
-  parent: BaseSpeciesDummy # LuaM
-  suffix: Rodentia # LuaM
+  parent: BaseSpeciesDummy # SCM
+  suffix: Rodentia # SCM
   id: MobRodentiaDummy
   categories: [ HideSpawnMenu ]
   description: A dummy rodentia meant to be used in character setup.

@@ -90,7 +90,7 @@
 
 - type: reagent
   id: DecafCoffee
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-decaf-coffee
   parent: BaseDrink
   desc: reagent-desc-decaf-coffee

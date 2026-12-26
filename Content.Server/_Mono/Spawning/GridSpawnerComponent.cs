@@ -23,7 +23,7 @@ public sealed partial class GridSpawnerComponent : Component
     public bool NameGrid = true;
 
     [DataField]
-    public bool AvoidHazardNebulae; // LuaM
+    public bool AvoidHazardNebulae; // SCM
 }
 
 

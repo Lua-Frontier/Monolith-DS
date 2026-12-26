@@ -4,7 +4,7 @@
   groups:
   - TsfmcHead
   - TsfmcNeck
-  - TsfmcBodycam # LuaM
+  - TsfmcBodycam # SCM
   - TsfmcJumpsuit
   - TsfmcGloves
   - TsfmcBackpack
@@ -27,11 +27,11 @@
   - TsfmcFirearm
   - TsfmcMag
   - FactionArmorPlates
-  - TsfmcWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
-#  - TsfmcRanksEnlisted # Commented by LuaM: chat ranks are off for now
+  - TsfmcWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
+#  - TsfmcRanksEnlisted # Commented by SCM: chat ranks are off for now
   canCustomizeName: true # pseudonym?
 
 - type: roleLoadout
@@ -39,7 +39,7 @@
   groups:
   - TsfmcHead
   - TsfmcNeck
-  - TsfmcBodycam # LuaM
+  - TsfmcBodycam # SCM
   - TsfmcJumpsuit
   - TsfmcGloves
   - TsfmcBackpack
@@ -63,11 +63,11 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
-  - TsfmcWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
-#  - TsfmcRanksEnlisted # Commented by LuaM: chat ranks are off for now
+  - TsfmcWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
+#  - TsfmcRanksEnlisted # Commented by SCM: chat ranks are off for now
   canCustomizeName: true
 
 - type: roleLoadout
@@ -75,7 +75,7 @@
   groups:
   - TsfmcHeadMedic
   - TsfmcNeckMedic
-  - TsfmcBodycam # LuaM
+  - TsfmcBodycam # SCM
   - TsfmcJumpsuit
   - TsfmcBrigmedicGloves
   - TsfmcBackpack
@@ -99,11 +99,11 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
-  - TsfmcWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
-#  - TsfnRanksCorpsmen # Commented by LuaM: chat ranks are off for now
+  - TsfmcWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
+#  - TsfnRanksCorpsmen # Commented by SCM: chat ranks are off for now
   canCustomizeName: true
 
 - type: roleLoadout
@@ -111,7 +111,7 @@
   groups:
   - TsfmcHead
   - TsfmcNeckCaptain
-  - TsfmcBodycam # LuaM
+  - TsfmcBodycam # SCM
   - TsfmcJumpsuit
   - TsfmcGloves
   - TsfmcBackpack
@@ -135,11 +135,11 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
-  - TsfmcWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
-#  - TsfmcRanksCaptain # Commented by LuaM: chat ranks are off for now
+  - TsfmcWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
+#  - TsfmcRanksCaptain # Commented by SCM: chat ranks are off for now
   canCustomizeName: true
 
 - type: roleLoadout
@@ -147,7 +147,7 @@
   groups:
   - TsfmcHead
   - TsfmcNeckFTL
-  - TsfmcBodycam # LuaM
+  - TsfmcBodycam # SCM
   - TsfmcJumpsuit
   - TsfmcGloves
   - TsfmcBackpack
@@ -171,11 +171,11 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
-  - TsfmcWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
-#  - TsfmcRanksFTL # Commented by LuaM: chat ranks are off for now
+  - TsfmcWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
+#  - TsfmcRanksFTL # Commented by SCM: chat ranks are off for now
   canCustomizeName: true
 
 - type: roleLoadout
@@ -183,15 +183,15 @@
   groups:
   - TsfmcHead
   - TsfmcNeckCommander
-  - TsfmcBodycam # LuaM
+  - TsfmcBodycam # SCM
   - TsfmcJumpsuit
   - TsfmcGloves
-  - TsfmcBackpackColonel # LuaM: TsfmcBackpack > TsfmcBackpackColonel, only the former MARSOC bag
+  - TsfmcBackpackColonel # SCM: TsfmcBackpack > TsfmcBackpackColonel, only the former MARSOC bag
   - TsfmcOuterClothingColonel
-  - TsfmcShoesColonel # LuaM: TsfmcShoes > TsfmcShoesColonel, the M-94 magboots as well
+  - TsfmcShoesColonel # SCM: TsfmcShoes > TsfmcShoesColonel, the M-94 magboots as well
   - TsfmcFace
   - TsfmcBalaclava
-#  - TsfmcGlassesColonel # LuaM: the colonel's glasses come in the station uplink set
+#  - TsfmcGlassesColonel # SCM: the colonel's glasses come in the station uplink set
   - TsfmcBelt
   - TsfmcEarsCommander
   - NfsdBoxSurvival
@@ -206,12 +206,12 @@
   - TsfmcMag
   - TsfmcSidearmAmmo
   - FactionArmorPlates
-  - TSFColonelImplants # LuaM: reflective dermal armor autosurgeon
-  - TsfmcWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
-#  - TsfmcRanksColonel # Commented by LuaM: chat ranks are off for now
+  - TSFColonelImplants # SCM: reflective dermal armor autosurgeon
+  - TsfmcWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
+#  - TsfmcRanksColonel # Commented by SCM: chat ranks are off for now
   canCustomizeName: true
 
 - type: roleLoadout
@@ -219,7 +219,7 @@
   groups:
   - TsfmcHeadEngi
   - TsfmcNeckEngi
-  - TsfmcBodycam # LuaM
+  - TsfmcBodycam # SCM
   - TsfmcJumpsuitEngi
   - TsfmcGloves
   - TsfmcEngiModsuit
@@ -241,11 +241,11 @@
   - TsfmcSidearm
   - TsfmcSidearmAmmo
   - FactionArmorPlates
-  - TsfmcWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
-#  - TsfnRanksEngineers # Commented by LuaM: chat ranks are off for now
+  - TsfmcWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
+#  - TsfnRanksEngineers # Commented by SCM: chat ranks are off for now
   canCustomizeName: true
 
 - type: roleLoadout
@@ -255,20 +255,20 @@
   - NfsdBoxSurvival
   - ContractorWallet
   - ContractorCartridge
-  - MartialArtsManual # LuaM
+  - MartialArtsManual # SCM
   - ContractorTrinkets
   - ContractorEncryptionKey
   - NfsdSpeciesSpecific
   - TsfmcSidearm
   - TsfmcSidearmAmmo
   - FactionArmorPlates
-  - TsfmcWatches # LuaM
-  - TopUnderwear # LuaM
-  - PantsUnderwear # LuaM
-  - SocksUnderwear # LuaM
+  - TsfmcWatches # SCM
+  - TopUnderwear # SCM
+  - PantsUnderwear # SCM
+  - SocksUnderwear # SCM
   canCustomizeName: true
 
-# Commented by LuaM: TSF civilian role is disabled
+# Commented by SCM: TSF civilian role is disabled
 #- type: roleLoadout
 #  id: JobTsfCivilian # Civvie
 #  groups:
@@ -301,7 +301,7 @@
 #  - TsfmcSidearmAmmo
 #  canCustomizeName: true
 
-# Commented by LuaM: infantry roles and Crocus mode are disabled
+# Commented by SCM: infantry roles and Crocus mode are disabled
 #- type: roleLoadout
 #  id: JobTsfInfantry
 #  groups:

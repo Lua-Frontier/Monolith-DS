@@ -1,11 +1,11 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
 using Content.Shared.Alert;
-// LuaM-start
-using Content.Shared._LuaM.Buckle;
-using Content.Shared._LuaM.Vehicles;
-using Content.Shared._LuaM.Vehicles.Components;
-// LuaM-end
+// SCM-start
+using Content.Shared._SCM.Buckle;
+using Content.Shared._SCM.Vehicles;
+using Content.Shared._SCM.Vehicles.Components;
+// SCM-end
 using Content.Shared.Buckle.Components;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.Database;
@@ -27,8 +27,8 @@ using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
-using Robust.Shared.Network; // LuaM
-using Robust.Shared.Physics; // LuaM
+using Robust.Shared.Network; // SCM
+using Robust.Shared.Physics; // SCM
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Prototypes;
@@ -41,8 +41,8 @@ public abstract partial class SharedBuckleSystem
     public static ProtoId<AlertCategoryPrototype> BuckledAlertCategory = "Buckled";
 
     [Dependency] private EntityWhitelistSystem _whitelistSystem = default!;
-    [Dependency] private VehicleSeatsSystem _vehicleSeats = default!; // LuaM
-    [Dependency] private INetManager _vehicleNet = default!; // LuaM
+    [Dependency] private VehicleSeatsSystem _vehicleSeats = default!; // SCM
+    [Dependency] private INetManager _vehicleNet = default!; // SCM
 
     private void InitializeBuckle()
     {
@@ -143,7 +143,7 @@ public abstract partial class SharedBuckleSystem
             return;
         }
 
-        // LuaM-start
+        // SCM-start
         // Номер места задаёт посадка. Ближайшее кресло после толчка может быть чужим.
         if (xform.ParentUid == strapUid && TryComp<VehicleOccupantComponent>(buckle, out var rider) &&
             rider.Vehicle == strapUid && TryComp<StrapSlotsComponent>(strapUid, out var slots) &&
@@ -157,7 +157,7 @@ public abstract partial class SharedBuckleSystem
                 _transform.SetLocalRotationNoLerp(buckle, Angle.Zero, xform);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (xform.ParentUid != strapUid || _container.IsEntityInContainer(buckle))
         {
@@ -165,7 +165,7 @@ public abstract partial class SharedBuckleSystem
             return;
         }
 
-        var delta = (xform.LocalPosition - GetBuckleOffset(strapUid, strapComp, xform.LocalPosition)).LengthSquared(); // LuaM: strap slots
+        var delta = (xform.LocalPosition - GetBuckleOffset(strapUid, strapComp, xform.LocalPosition)).LengthSquared(); // SCM: strap slots
         if (delta > strapComp.UnbuckleDistanceSquared) // Frontier: 1e-5<strapComp.UnbuckleDistanceSquared
             Unbuckle(buckle, (strapUid, strapComp), null);
     }
@@ -183,10 +183,10 @@ public abstract partial class SharedBuckleSystem
         if (args.OtherEntity == component.BuckledTo && component.DontCollide)
             args.Cancelled = true;
 
-        // LuaM-start: -- смещённое место на двойной кровати у стены задевает стену, физика выталкивает и отстёгивает
-        if (args.OtherBody.BodyType == BodyType.Static && HasComp<_LuaM.Buckle.StrapSlotsComponent>(component.BuckledTo))
+        // SCM-start: -- смещённое место на двойной кровати у стены задевает стену, физика выталкивает и отстёгивает
+        if (args.OtherBody.BodyType == BodyType.Static && HasComp<_SCM.Buckle.StrapSlotsComponent>(component.BuckledTo))
             args.Cancelled = true;
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnBuckleDownAttempt(EntityUid uid, BuckleComponent component, DownAttemptEvent args)
@@ -308,14 +308,14 @@ public abstract partial class SharedBuckleSystem
             return false;
         }
 
-        // LuaM-start: lying down you can only be put on a bed, standing up would unbuckle you again
+        // SCM-start: lying down you can only be put on a bed, standing up would unbuckle you again
         if (strapComp.Position != StrapPosition.Down && _standing.IsDown(buckleUid) && !_mobState.IsIncapacitated(buckleUid))
         {
             if (popup)
             {
                 var message = Loc.GetString(buckleUid == user
-                    ? "luam-buckle-lying-message"
-                    : "luam-buckle-other-lying-message",
+                    ? "scm-buckle-lying-message"
+                    : "scm-buckle-other-lying-message",
                     ("owner", Identity.Entity(buckleUid, EntityManager)));
 
                 _popup.PopupClient(message, user);
@@ -323,7 +323,7 @@ public abstract partial class SharedBuckleSystem
 
             return false;
         }
-        // LuaM-end
+        // SCM-end
 
         if (buckleComp.Buckled && !TryUnbuckle(buckleUid, user, buckleComp))
         {
@@ -420,7 +420,7 @@ public abstract partial class SharedBuckleSystem
         else if (user != null)
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"{ToPrettyString(user):player} buckled {ToPrettyString(buckle)} to {ToPrettyString(strap)}");
 
-        _vehicleSeats.MarkCabinSound(strap, _audio.PlayPredicted(strap.Comp.BuckleSound, strap, user)?.Entity); // LuaM
+        _vehicleSeats.MarkCabinSound(strap, _audio.PlayPredicted(strap.Comp.BuckleSound, strap, user)?.Entity); // SCM
 
         SetBuckledTo(buckle, strap!);
         Appearance.SetData(strap, StrapVisuals.State, true);
@@ -429,7 +429,7 @@ public abstract partial class SharedBuckleSystem
         _rotationVisuals.SetHorizontalAngle(buckle.Owner, strap.Comp.Rotation);
 
         var xform = Transform(buckle);
-        var coords = new EntityCoordinates(strap, GetFreeBuckleOffset(strap, buckle)); // LuaM: strap slots
+        var coords = new EntityCoordinates(strap, GetFreeBuckleOffset(strap, buckle)); // SCM: strap slots
         _transform.SetCoordinates(buckle, xform, coords, rotation: Angle.Zero);
 
         _joints.SetRelay(buckle, strap);
@@ -482,10 +482,10 @@ public abstract partial class SharedBuckleSystem
         if (!CanUnbuckle(buckle, user, popup, out var strap))
             return false;
 
-        return Unbuckle(buckle!, strap, user, requireFreeExit: true); // LuaM
+        return Unbuckle(buckle!, strap, user, requireFreeExit: true); // SCM
     }
 
-    public void Unbuckle(Entity<BuckleComponent?> buckle, EntityUid? user, bool requireFreeExit = false) // LuaM
+    public void Unbuckle(Entity<BuckleComponent?> buckle, EntityUid? user, bool requireFreeExit = false) // SCM
     {
         if (!Resolve(buckle.Owner, ref buckle.Comp, false))
             return;
@@ -500,10 +500,10 @@ public abstract partial class SharedBuckleSystem
             return;
         }
 
-        Unbuckle(buckle!, (strap, strapComp), user, requireFreeExit); // LuaM
+        Unbuckle(buckle!, (strap, strapComp), user, requireFreeExit); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     private bool Unbuckle(Entity<BuckleComponent> buckle, Entity<StrapComponent> strap, EntityUid? user, bool requireFreeExit = false)
     {
         EntityCoordinates? exit = null;
@@ -520,24 +520,24 @@ public abstract partial class SharedBuckleSystem
                 exit = _vehicleSeats.FindExit(strap, buckle);
                 if (exit == null && requireFreeExit)
                 {
-                    _popup.PopupEntity(Loc.GetString("luam-vehicle-exit-blocked"), strap, user ?? buckle.Owner);
+                    _popup.PopupEntity(Loc.GetString("scm-vehicle-exit-blocked"), strap, user ?? buckle.Owner);
                     return false;
                 }
             }
         }
-        // LuaM-end
+        // SCM-end
 
         if (user == buckle.Owner)
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"{user} unbuckled themselves from {strap}");
         else if (user != null)
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"{user} unbuckled {buckle} from {strap}");
 
-        // LuaM-start
+        // SCM-start
         if (!vehicle)
             _audio.PlayPredicted(strap.Comp.UnbuckleSound, strap, user);
         else if (_vehicleNet.IsServer)
             _vehicleSeats.MarkCabinSound(strap, _audio.PlayPvs(strap.Comp.UnbuckleSound, strap)?.Entity);
-        // LuaM-end
+        // SCM-end
 
         SetBuckledTo(buckle, null);
 
@@ -546,7 +546,7 @@ public abstract partial class SharedBuckleSystem
 
         if (buckleXform.ParentUid == strap.Owner && !Terminating(buckleXform.ParentUid) && !Terminating(buckle))
         {
-            // LuaM-start
+            // SCM-start
             if (exit is { } destination)
             {
                 _transform.SetCoordinates(buckle, buckleXform, destination);
@@ -565,7 +565,7 @@ public abstract partial class SharedBuckleSystem
                 else if (strap.Comp.BuckleOffset != Vector2.Zero)
                     _transform.SetCoordinates(buckle, buckleXform, oldBuckledXform.Coordinates.Offset(strap.Comp.BuckleOffset));
             }
-            // LuaM-end
+            // SCM-end
         }
 
         _rotationVisuals.ResetHorizontalAngle(buckle.Owner);
@@ -584,7 +584,7 @@ public abstract partial class SharedBuckleSystem
 
         var strapEv = new UnstrappedEvent(strap, buckle);
         RaiseLocalEvent(strap, ref strapEv);
-        return true; // LuaM
+        return true; // SCM
     }
 
     public bool CanUnbuckle(Entity<BuckleComponent?> buckle, EntityUid user, bool popup)

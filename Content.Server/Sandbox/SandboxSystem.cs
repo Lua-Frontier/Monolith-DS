@@ -25,7 +25,7 @@ namespace Content.Server.Sandbox
         [Dependency] private IConGroupController _conGroupController = default!;
         [Dependency] private IServerConsoleHost _host = default!;
         [Dependency] private SharedAccessSystem _access = default!;
-        [Dependency] private SharedIdCardSystem _idCard = default!; // LuaM
+        [Dependency] private SharedIdCardSystem _idCard = default!; // SCM
         [Dependency] private InventorySystem _inventory = default!;
         [Dependency] private ItemSlotsSystem _slots = default!;
         [Dependency] private GameTicker _ticker = default!;
@@ -166,7 +166,7 @@ namespace Content.Server.Sandbox
                 var card = Spawn("CaptainIDCard", Transform(attached).Coordinates);
                 UpgradeId(card);
 
-                _idCard.TryChangeFullName(card, MetaData(attached).EntityName); // LuaM
+                _idCard.TryChangeFullName(card, MetaData(attached).EntityName); // SCM
                 return card;
             }
         }

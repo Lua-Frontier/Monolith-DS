@@ -1,4 +1,4 @@
-using Content.Client._LuaM.Lobby.Traits; // LuaM
+using Content.Client._SCM.Lobby.Traits; // SCM
 using Content.Client._NF.LateJoin;
 using Content.Client.Audio;
 using Content.Client.Eui;
@@ -38,7 +38,7 @@ namespace Content.Client.Lobby
 
         // Frontier - save pickerwindow so it opens only once
         private PickerWindow? _pickerWindow = null;
-        private TraitWarningSystem _traitWarnings = default!; // LuaM
+        private TraitWarningSystem _traitWarnings = default!; // SCM
 
         protected override void Startup()
         {
@@ -51,7 +51,7 @@ namespace Content.Client.Lobby
 
             var chatController = _userInterfaceManager.GetUIController<ChatUIController>();
             _gameTicker = _entityManager.System<ClientGameTicker>();
-            _traitWarnings = _entityManager.System<TraitWarningSystem>(); // LuaM
+            _traitWarnings = _entityManager.System<TraitWarningSystem>(); // SCM
             _contentAudioSystem = _entityManager.System<ContentAudioSystem>();
             _contentAudioSystem.LobbySoundtrackChanged += UpdateLobbySoundtrackInfo;
 
@@ -67,11 +67,11 @@ namespace Content.Client.Lobby
                 ? Loc.GetString("ui-lobby-title", ("serverName", serverName))
                 : lobbyNameCvar;
 
-            // LuaM
+            // SCM
             // var width = _cfg.GetCVar(CCVars.ServerLobbyRightPanelWidth);
             // Lobby.RightSide.SetWidth = width;
 
-            InitializeLuaMLobby(); // LuaM
+            InitializeSCMLobby(); // SCM
             UpdateLobbyUi();
 
             Lobby.CharacterPreview.CharacterSetupButton.OnPressed += OnSetupPressed;
@@ -97,9 +97,9 @@ namespace Content.Client.Lobby
             Lobby!.CharacterPreview.CharacterSetupButton.OnPressed -= OnSetupPressed;
             Lobby!.ReadyButton.OnPressed -= OnReadyPressed;
             Lobby!.ReadyButton.OnToggled -= OnReadyToggled;
-            _traitWarnings.Close(); // LuaM
-            _pickerWindow?.Close(); // LuaM
-            ShutdownLuaMLobby(); // LuaM
+            _traitWarnings.Close(); // SCM
+            _pickerWindow?.Close(); // SCM
+            ShutdownSCMLobby(); // SCM
 
             Lobby = null;
         }
@@ -112,8 +112,8 @@ namespace Content.Client.Lobby
 
         private void OnSetupPressed(BaseButton.ButtonEventArgs args)
         {
-            _traitWarnings.Close(); // LuaM
-            _pickerWindow?.Close(); // LuaM
+            _traitWarnings.Close(); // SCM
+            _pickerWindow?.Close(); // SCM
             SetReady(false);
             Lobby?.SwitchState(LobbyGui.LobbyGuiState.CharacterSetup);
         }
@@ -124,7 +124,7 @@ namespace Content.Client.Lobby
             {
                 return;
             }
-            // LuaM-start
+            // SCM-start
             /* LuaCorp - Trait warning - Confirm the selected profile before opening late join.
             This code is licensed under AGPLv3. See AGPLv3.txt */
             _traitWarnings.RequestJoin(OpenSpawnPicker);
@@ -134,7 +134,7 @@ namespace Content.Client.Lobby
         {
             if (Lobby == null || !_gameTicker.IsGameStarted || _gameTicker.DisallowedLateJoin)
                 return;
-            // LuaM-end
+            // SCM-end
 
             // Frontier to downstream: if you want to skip the first window and go straight to station picker,
             // simply change the enum to station or crew in the PickerWindow constructor.
@@ -151,14 +151,14 @@ namespace Content.Client.Lobby
         {
             if (_gameTicker.IsGameStarted)
             {
-                // Lobby!.StartTime.Text = string.Empty; // LuaM
+                // Lobby!.StartTime.Text = string.Empty; // SCM
                 var roundTime = _gameTiming.CurTime.Subtract(_gameTicker.RoundStartTimeSpan);
-                Lobby!.SetStationTime(Loc.GetString("lobby-state-player-status-round-time", ("hours", roundTime.Hours), ("minutes", roundTime.Minutes))); // LuaM
-                Lobby!.SetRoundTimer($"{roundTime.Hours}:{roundTime.Minutes:D2}", Loc.GetString("lobby-hud-round-running")); // LuaM
+                Lobby!.SetStationTime(Loc.GetString("lobby-state-player-status-round-time", ("hours", roundTime.Hours), ("minutes", roundTime.Minutes))); // SCM
+                Lobby!.SetRoundTimer($"{roundTime.Hours}:{roundTime.Minutes:D2}", Loc.GetString("lobby-hud-round-running")); // SCM
                 return;
             }
 
-            Lobby!.SetStationTime(Loc.GetString("lobby-state-player-status-round-not-started")); // LuaM
+            Lobby!.SetStationTime(Loc.GetString("lobby-state-player-status-round-not-started")); // SCM
             string text;
 
             if (_gameTicker.Paused)
@@ -167,8 +167,8 @@ namespace Content.Client.Lobby
             }
             else if (_gameTicker.StartTime < _gameTiming.CurTime)
             {
-                // Lobby!.StartTime.Text = Loc.GetString("lobby-state-soon"); // LuaM
-                Lobby!.SetRoundTimer("0:00", Loc.GetString("lobby-state-soon")); // LuaM
+                // Lobby!.StartTime.Text = Loc.GetString("lobby-state-soon"); // SCM
+                Lobby!.SetRoundTimer("0:00", Loc.GetString("lobby-state-soon")); // SCM
                 return;
             }
             else
@@ -189,8 +189,8 @@ namespace Content.Client.Lobby
                 }
             }
 
-            // Lobby!.StartTime.Text = Loc.GetString("lobby-state-round-start-countdown-text", ("timeLeft", text)); // LuaM
-            Lobby!.SetRoundTimer(text, Loc.GetString("lobby-hud-until-start")); // LuaM
+            // Lobby!.StartTime.Text = Loc.GetString("lobby-state-round-start-countdown-text", ("timeLeft", text)); // SCM
+            Lobby!.SetRoundTimer(text, Loc.GetString("lobby-hud-until-start")); // SCM
         }
 
         private void LobbyStatusUpdated()
@@ -231,7 +231,7 @@ namespace Content.Client.Lobby
 
         private void UpdateLobbySoundtrackInfo(LobbySoundtrackChangedEvent ev)
         {
-            UpdatePauseButton(); // LuaM
+            UpdatePauseButton(); // SCM
             if (ev.SoundtrackFilename == null)
             {
                 Lobby!.LobbySong.SetMarkup(Loc.GetString("lobby-state-song-no-song-text"));
@@ -242,13 +242,13 @@ namespace Content.Client.Lobby
                 )
             {
                 var lobbyStream = lobbySongResource.AudioStream;
-                var track = GetLobbyTrack(ev.SoundtrackFilename); // LuaM
+                var track = GetLobbyTrack(ev.SoundtrackFilename); // SCM
 
-                var title = track?.Title ?? (string.IsNullOrEmpty(lobbyStream.Title) // LuaM: track?.Title
+                var title = track?.Title ?? (string.IsNullOrEmpty(lobbyStream.Title) // SCM: track?.Title
                     ? Loc.GetString("lobby-state-song-unknown-title")
                     : lobbyStream.Title);
 
-                var artist = track?.Artist ?? (string.IsNullOrEmpty(lobbyStream.Artist) // LuaM: track?.Artist
+                var artist = track?.Artist ?? (string.IsNullOrEmpty(lobbyStream.Artist) // SCM: track?.Artist
                     ? Loc.GetString("lobby-state-song-unknown-artist")
                     : lobbyStream.Artist);
 
@@ -262,7 +262,7 @@ namespace Content.Client.Lobby
 
         private void UpdateLobbyBackground()
         {
-            SetStaticLobbyBackground(_gameTicker.LobbyBackground); // LuaM
+            SetStaticLobbyBackground(_gameTicker.LobbyBackground); // SCM
 
         }
 

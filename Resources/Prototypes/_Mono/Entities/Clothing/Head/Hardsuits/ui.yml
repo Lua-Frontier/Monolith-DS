@@ -13,7 +13,7 @@
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
   - type: FlashImmunity
-# LuaM start
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -24,7 +24,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 4.0
-# LuaM end
+# SCM end
   - type: Armor
     modifiers:
       coefficients:
@@ -67,7 +67,7 @@
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
   - type: FlashImmunity
-# LuaM start
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -78,7 +78,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 4.0
-# LuaM end
+# SCM end
   - type: Armor
     modifiers:
       coefficients:
@@ -110,7 +110,7 @@
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
-# LuaM start
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -121,7 +121,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 4.0
-# LuaM end
+# SCM end
   - type: Armor
     modifiers:
       coefficients:
@@ -153,7 +153,7 @@
   - type: PressureProtection
     highPressureMultiplier: 0.02
     lowPressureMultiplier: 1000
-# LuaM start
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -164,7 +164,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 4.0
-# LuaM end
+# SCM end
   - type: Armor
     modifiers:
       coefficients:
@@ -208,7 +208,7 @@
       enum.RadarConsoleUiKey.Key:
         type: RadarConsoleBoundUserInterface
   - type: FlashImmunity
-# LuaM start
+# SCM start
   - type: NightVision
     relayOverlay: true
     goggleEffect: true
@@ -219,7 +219,7 @@
     phosphorColor: "#c2ffc2"
     lightingColor: "#0EFFFFFF"
     amplification: 4.0
-# LuaM end
+# SCM end
   - type: Armor
     modifiers:
       coefficients:

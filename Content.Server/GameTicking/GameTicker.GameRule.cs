@@ -1,7 +1,7 @@
 using System.Linq;
 using Content.Server.Administration;
 using Content.Server.GameTicking.Rules.Components;
-using Content.Shared._LuaM.GameTicking; // LuaM
+using Content.Shared._SCM.GameTicking; // SCM
 using Content.Shared.Administration;
 using Content.Shared.Database;
 using Content.Shared.GameTicking.Components;
@@ -338,7 +338,7 @@ public sealed partial class GameTicker
         if (args.Length == 0)
             return;
 
-        var hidden = GetHiddenGameRules(); // LuaM
+        var hidden = GetHiddenGameRules(); // SCM
 
         foreach (var rule in args)
         {
@@ -349,21 +349,21 @@ public sealed partial class GameTicker
                 continue;
             }
 
-            // LuaM-start: only real game rules, and not the ones the game never starts
+            // SCM-start: only real game rules, and not the ones the game never starts
             if (!_prototypeManager.TryIndex<EntityPrototype>(rule, out var ruleProto)
                 || ruleProto.Abstract
                 || !ruleProto.HasComponent<GameRuleComponent>())
             {
-                shell.WriteError(Loc.GetString("luam-addgamerule-not-a-rule", ("rule", rule)));
+                shell.WriteError(Loc.GetString("scm-addgamerule-not-a-rule", ("rule", rule)));
                 continue;
             }
 
             if (hidden.Contains(rule))
             {
-                shell.WriteError(Loc.GetString("luam-addgamerule-hidden", ("rule", rule)));
+                shell.WriteError(Loc.GetString("scm-addgamerule-hidden", ("rule", rule)));
                 continue;
             }
-            // LuaM-end
+            // SCM-end
 
             if (shell.Player != null)
             {
@@ -385,11 +385,11 @@ public sealed partial class GameTicker
 
     private CompletionResult AddGameRuleCompletions(IConsoleShell shell, string[] args)
     {
-        var hidden = GetHiddenGameRules(); // LuaM
-        return CompletionResult.FromHintOptions(GetAllGameRulePrototypes().Select(p => p.ID).Where(id => !hidden.Contains(id)), "<rule>"); // LuaM: hidden rules left out
+        var hidden = GetHiddenGameRules(); // SCM
+        return CompletionResult.FromHintOptions(GetAllGameRulePrototypes().Select(p => p.ID).Where(id => !hidden.Contains(id)), "<rule>"); // SCM: hidden rules left out
     }
 
-    // LuaM-start: rules listed in hiddenGameRules prototypes
+    // SCM-start: rules listed in hiddenGameRules prototypes
     private HashSet<string> GetHiddenGameRules()
     {
         var hidden = new HashSet<string>();
@@ -403,7 +403,7 @@ public sealed partial class GameTicker
 
         return hidden;
     }
-    // LuaM-end
+    // SCM-end
 
     [AdminCommand(AdminFlags.Fun)]
     private void EndGameRuleCommand(IConsoleShell shell, string argstr, string[] args)

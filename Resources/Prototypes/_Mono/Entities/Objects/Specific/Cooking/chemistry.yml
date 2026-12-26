@@ -4,8 +4,8 @@
   description: A small spoon used for transferring minimal amount of powder to cups.
   id: Teaspoon
   components:
-  - type: Item # LuaM
-    sprite: _Mono/Objects/Misc/teaspoon.rsi # LuaM
+  - type: Item # SCM
+    sprite: _Mono/Objects/Misc/teaspoon.rsi # SCM
   - type: Sprite
     sprite: _Mono/Objects/Misc/teaspoon.rsi
     layers:
@@ -16,8 +16,8 @@
   - type: SolutionContainerVisuals
     maxFillLevels: 1
     fillBaseName: teaspoon
-    inHandsFillBaseName: -fill- # LuaM
-    inHandsMaxFillLevels: 1 # LuaM
+    inHandsFillBaseName: -fill- # SCM
+    inHandsMaxFillLevels: 1 # SCM
   - type: SolutionContainerManager
     solutions:
       injector:

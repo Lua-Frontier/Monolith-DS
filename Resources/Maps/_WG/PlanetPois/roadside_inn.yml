@@ -1562,7 +1562,7 @@ entities:
     - type: Transform
       parent: 1
       pos: 2.5,0.5
-- proto: LuaMVehicleBuggy
+- proto: SCMVehicleBuggy
   entities:
   - uid: 266
     components:

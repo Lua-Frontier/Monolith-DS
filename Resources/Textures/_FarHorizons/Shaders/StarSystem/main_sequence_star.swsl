@@ -1,16 +1,16 @@
 light_mode unshaded;
 
 #include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
-// LuaM: distance filtering for rotating dust.
-#include "/Textures/_LuaM/Shaders/orbital_dust.swsl"
+// SCM: distance filtering for rotating dust.
+#include "/Textures/_SCM/Shaders/orbital_dust.swsl"
 #include "/Textures/_FarHorizons/Shaders/StarSystem/planet_rings.swsl"
 
-// LuaM-start: use the same angular depth lookup and packed-depth fallback as Clyde.
+// SCM-start: use the same angular depth lookup and packed-depth fallback as Clyde.
 const highp float g_MinVariance = 0.0;
 #include "/Shaders/Internal/shadow_cast_shared.swsl"
 uniform sampler2D fovDepth;
 uniform bool useFov;
-// LuaM-end
+// SCM-end
 
 uniform highp vec2 starWorldPos;
 uniform highp float starRadius;
@@ -21,7 +21,7 @@ uniform highp float rotationAngle;
 uniform highp vec2 viewportMin;
 uniform highp vec2 viewportSize;
 uniform highp vec2 parallaxCenter;
-uniform highp vec2 fovOrigin; // LuaM
+uniform highp vec2 fovOrigin; // SCM
 
 uniform highp float parallaxFactor;
 uniform highp float solarRadiusFactor;
@@ -31,7 +31,7 @@ uniform highp float perspectiveStrength;
 
 // Rings around a star are lit from its centre, so there is no shadow to cast and no softness to pass.
 highp vec4 renderStarRingPass(highp vec2 offset, highp float coreRadius, highp vec3 light, bool foreground) {
-    // LuaM-start: warm translucent dust with a narrow division and diffused edges.
+    // SCM-start: warm translucent dust with a narrow division and diffused edges.
     highp vec3 pos = transformToWorld3DRingSpace(offset, coreRadius, axialPitch, rotationAngle, perspectiveStrength);
     highp float footprint = dustFootprint(pos.xy / coreRadius);
     highp float t = (length(pos.xy) / coreRadius - ringsRadiusInner) / (ringsRadiusOuter - ringsRadiusInner);
@@ -66,10 +66,10 @@ highp vec4 renderStarRingPass(highp vec2 offset, highp float coreRadius, highp v
     highp float opacity = clamp(edge * bands * gap * ringDensity * transmission, 0.0, 0.86);
     highp vec3 color = tint * (light + vec3(0.4)) * shimmer;
     return compositeOver(vec4(color, opacity), vec4(glint, specks * feather * edge * gap * 0.72));
-    // LuaM-end
+    // SCM-end
 }
 
-// LuaM-start: keep the original stellar radius and navigation footprint.
+// SCM-start: keep the original stellar radius and navigation footprint.
 highp vec4 renderStarSurface(highp vec2 offset, highp float coreRadius, highp float dist) {
     highp float r = dist / coreRadius;
     highp vec2 p = offset / coreRadius;
@@ -179,10 +179,10 @@ highp vec4 renderStarSurface(highp vec2 offset, highp float coreRadius, highp fl
     alpha += emission * (1.0 - alpha);
     return vec4(zFromSrgb(vec4(clamp(rgb, 0.0, 1.0), 1.0)).rgb, alpha);
 }
-// LuaM-end
+// SCM-end
 
 void fragment() {
-    // LuaM-start: the sky is behind the near face. The final FOV pass uses the far face
+    // SCM-start: the sky is behind the near face. The final FOV pass uses the far face
     // so the wall itself stays visible, which can expose a pixel of sky at its edge.
     if (useFov) {
         highp vec2 eyeToPixel = (viewportMin - fovOrigin) + UV * viewportSize;
@@ -190,7 +190,7 @@ void fragment() {
             discard;
         }
     }
-    // LuaM-end
+    // SCM-end
 
     highp vec2 parallaxedPos = starWorldPos + (parallaxCenter - starWorldPos) * (1.0 - parallaxFactor);
 

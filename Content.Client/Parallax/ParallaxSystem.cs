@@ -14,7 +14,7 @@ public sealed partial class ParallaxSystem : SharedParallaxSystem
     [Dependency] private IOverlayManager _overlay = default!;
     [Dependency] private IParallaxManager _parallax = default!;
 
-    private static readonly ProtoId<ParallaxPrototype> Fallback = "LuaMZoneSpaceDeep"; // Mono // LuaM: SnowballStation > zone parallax
+    private static readonly ProtoId<ParallaxPrototype> Fallback = "SCMZoneSpaceDeep"; // Mono // SCM: SnowballStation > zone parallax
 
     public const int ParallaxZIndex = 0;
 
@@ -25,7 +25,7 @@ public sealed partial class ParallaxSystem : SharedParallaxSystem
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnReload);
         SubscribeLocalEvent<ParallaxComponent, AfterAutoHandleStateEvent>(OnAfterAutoHandleState);
         // -- Карты без ParallaxComponent рисуют Fallback, а заранее грузился только Default: без этого фон чёрный
-        _ = _parallax.LoadParallaxByName(Fallback); // LuaM
+        _ = _parallax.LoadParallaxByName(Fallback); // SCM
     }
 
     private void OnReload(PrototypesReloadedEventArgs obj)
@@ -35,7 +35,7 @@ public sealed partial class ParallaxSystem : SharedParallaxSystem
 
         _parallax.UnloadParallax(Fallback);
         _parallax.LoadDefaultParallax();
-        _ = _parallax.LoadParallaxByName(Fallback); // LuaM
+        _ = _parallax.LoadParallaxByName(Fallback); // SCM
 
         foreach (var comp in EntityQuery<ParallaxComponent>(true))
         {

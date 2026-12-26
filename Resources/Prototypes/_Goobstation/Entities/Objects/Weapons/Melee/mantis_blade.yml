@@ -1,4 +1,4 @@
-# LuaM-start: shared base without the chemical injector, so variants can go without it
+# SCM-start: shared base without the chemical injector, so variants can go without it
 - type: entity
   abstract: true
   parent: BaseItem
@@ -11,18 +11,18 @@
     sprite: _Goobstation/Objects/Weapons/Melee/mantis_blade.rsi
     state: icon
   - type: MeleeWeapon
-    range: 1.8 # LuaM: melee range +20% for swords, sabres and mantis blades
+    range: 1.8 # SCM: melee range +20% for swords, sabres and mantis blades
     swingLeft: true
     wideAnimationRotation: 135
     attackRate: 1.5
     clickPartDamageMultiplier: 2
     heavyPartDamageMultiplier: 1
-    heavyStaminaCost: 0 # LuaM: wide swings don't cost stamina
+    heavyStaminaCost: 0 # SCM: wide swings don't cost stamina
     damage:
       types:
-        Slash: 26 # LuaM: 14 > 26
-        Piercing: 11 # LuaM: 7 > 11
-        Structural: 50 #LuaM: 20 > 50
+        Slash: 26 # SCM: 14 > 26
+        Piercing: 11 # SCM: 7 > 11
+        Structural: 50 #SCM: 20 > 50
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg
   - type: Tag
@@ -39,7 +39,7 @@
   - type: Tool
     qualities:
     - Slicing
-  # LuaM start: pries doors like the advanced jaws of life
+  # SCM start: pries doors like the advanced jaws of life
   - type: Prying
     speedModifier: 3.0
     pryPowered: true
@@ -48,7 +48,7 @@
   - type: Reflect
     reflectProb: 0
   - type: MantisBladeCombo
-  # LuaM end
+  # SCM end
 
 - type: entity
   categories: [ DoNotMap ]
@@ -68,4 +68,4 @@
   - type: MeleeChemicalInjector
     solution: melee
     transferAmount: 1
-# LuaM-end
+# SCM-end

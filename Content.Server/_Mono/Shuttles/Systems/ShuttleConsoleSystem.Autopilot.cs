@@ -5,12 +5,12 @@ using Content.Server.Shuttles.Components;
 using Content.Shared._Mono.Shuttles;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
-using Content.Server._Mono.NPC.HTN; // LuaM
-using Content.Shared.Shuttles.Components; // LuaM
-using Robust.Shared.Map; // LuaM
-using Content.Server.Shuttles.Systems; // LuaM
-using Content.Shared._NF.Shuttles.Events; // LuaM
-using Robust.Shared.Physics.Components; // LuaM
+using Content.Server._Mono.NPC.HTN; // SCM
+using Content.Shared.Shuttles.Components; // SCM
+using Robust.Shared.Map; // SCM
+using Content.Server.Shuttles.Systems; // SCM
+using Content.Shared._NF.Shuttles.Events; // SCM
+using Robust.Shared.Physics.Components; // SCM
 
 namespace Content.Server._Mono.Shuttles;
 
@@ -19,29 +19,29 @@ public sealed partial class ShuttleConsoleAutopilotSystem : EntitySystem
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private ShuttleSystem _shuttle = default!; // LuaM
-    [Dependency] private ShuttleConsoleSystem _consoleSystem = default!; // LuaM
-    [Dependency] private Content.Server.NPC.Systems.NPCSystem _npc = default!; // LuaM
+    [Dependency] private ShuttleSystem _shuttle = default!; // SCM
+    [Dependency] private ShuttleConsoleSystem _consoleSystem = default!; // SCM
+    [Dependency] private Content.Server.NPC.Systems.NPCSystem _npc = default!; // SCM
 
     public override void Initialize()
     {
         base.Initialize();
 
-        // LuaM-start
+        // SCM-start
         Subs.BuiEvents<ShuttleConsoleComponent>(ShuttleConsoleUiKey.Key, subs =>
         {
             subs.Event<ShuttleConsoleAutopilotPositionMessage>(OnAutopilotMessage);
         });
-        // LuaM-end
+        // SCM-end
         SubscribeLocalEvent<ShuttleConsoleComponent, SteeringDoneEvent>(OnSteeringDone);
     }
 
     private void OnAutopilotMessage(Entity<ShuttleConsoleComponent> ent, ref ShuttleConsoleAutopilotPositionMessage args)
     {
-        StartAutopilot(ent, args.Coordinates, args.Angle); // LuaM
+        StartAutopilot(ent, args.Coordinates, args.Angle); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     public void StartAutopilot(Entity<ShuttleConsoleComponent> ent, MapCoordinates coordinates, Angle angle)
     {
         if (!TryComp<HTNComponent>(ent, out var htn))
@@ -68,17 +68,17 @@ public sealed partial class ShuttleConsoleAutopilotSystem : EntitySystem
         if (Transform(ent).GridUid is { } grid)
             _consoleSystem.RefreshShuttleConsoles(grid);
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnSteeringDone(Entity<ShuttleConsoleComponent> ent, ref SteeringDoneEvent args)
     {
-        if (Transform(ent).GridUid is { } doneGrid) // LuaM: the console block shows the autopilot off
+        if (Transform(ent).GridUid is { } doneGrid) // SCM: the console block shows the autopilot off
             _consoleSystem.RefreshShuttleConsoles(doneGrid);
 
-        if (ent.Comp.AutopilotStopping) // LuaM: stopped, not arrived
+        if (ent.Comp.AutopilotStopping) // SCM: stopped, not arrived
             return;
 
-        // LuaM-start: a failed or cut-off flight says why instead of claiming an arrival
+        // SCM-start: a failed or cut-off flight says why instead of claiming an arrival
         if (args.Reason != ShipMoveStopReason.Arrived)
         {
             var key = args.Reason switch
@@ -92,9 +92,9 @@ public sealed partial class ShuttleConsoleAutopilotSystem : EntitySystem
             _popup.PopupEntity(Loc.GetString(key), ent, PopupType.MediumCaution);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
-        // LuaM-start
+        // SCM-start
         var xform = Transform(ent);
         if (xform.GridUid is { } grid
             && TryComp<PhysicsComponent>(grid, out var body)
@@ -103,7 +103,7 @@ public sealed partial class ShuttleConsoleAutopilotSystem : EntitySystem
         {
             ent.Comp.DampeningMode = InertiaDampeningMode.Anchor;
         }
-        // LuaM-end
+        // SCM-end
 
         _audio.PlayPvs(ent.Comp.AutopilotDoneSound, ent);
         _popup.PopupEntity(Loc.GetString("shuttle-console-autopilot-popup-done"), ent, PopupType.Medium);

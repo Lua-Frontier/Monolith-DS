@@ -254,7 +254,7 @@ marking-VulpFacialHairElder = Elder
 marking-VulpFacialHairElderChin = Elder Chin
 marking-VulpFacialHairKita = Kita
 
-# LuaM start
+# SCM start
 marking-VulpTailWag-vulp = Vulpkanin Tail (Base)
 marking-VulpTailWag-vulp-tip = Vulpkanin Tail (Tip)
 marking-VulpTailWagTip-vulp = Vulpkanin Tail (Base)
@@ -291,4 +291,4 @@ marking-VulpTailFennecAnimated = Vulpkanin Fennec (Wagging)
 marking-VulpTailOtieAnimated = Vulpkanin Otie (Wagging)
 marking-VulpTailFluffyAnimated = Vulpkanin Fluffy (Wagging)
 marking-VulpTailDalmatianWagAnimated = Vulpkanin Dalmatian (Wagging)
-# LuaM end
+# SCM end

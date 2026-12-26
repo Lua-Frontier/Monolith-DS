@@ -5,7 +5,7 @@ using Robust.Shared.Audio;
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Map;
-using Robust.Shared.Localization; // LuaM
+using Robust.Shared.Localization; // SCM
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 
@@ -79,13 +79,13 @@ namespace Content.Shared.Storage
         [DataField]
         public bool OpenOnActivate = true;
 
-        // LuaM-start
+        // SCM-start
         [DataField]
         public LocId OpenVerb = "comp-storage-verb-open-storage";
 
         [DataField]
         public LocId CloseVerb = "comp-storage-verb-close-storage";
-        // LuaM-end
+        // SCM-end
 
         /// <summary>
         /// How many entities area pickup can pickup at once.

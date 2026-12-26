@@ -95,7 +95,7 @@
     netsync: false
     radius: 16
     energy: 8
-    lightMask: Beam # LuaM
+    lightMask: Beam # SCM
     color: "#990000"
 
 - type: entity # Basic ballistic turret
@@ -174,7 +174,7 @@
     selectedMode: FullAuto
     availableModes:
       - FullAuto
-    soundGunshot: /Audio/_LuaM/Weapons/Guns/EG-P/shot.ogg
+    soundGunshot: /Audio/_SCM/Weapons/Guns/EG-P/shot.ogg
   - type: Battery
     maxCharge: 500
     startingCharge: 500

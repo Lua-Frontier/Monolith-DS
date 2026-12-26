@@ -129,7 +129,7 @@ namespace Content.Client.Instruments.UI
             // or focus the previously-opened window.
             _isMidiFileDialogueWindowOpen = true;
 
-            // LuaM-start
+            // SCM-start
             (byte[] Data, Content.Shared.Instruments.MidiTrack[]? Tracks) prepared;
             try
             {
@@ -158,7 +158,7 @@ namespace Content.Client.Instruments.UI
                 !_entManager.TryGetComponent<InstrumentComponent>(Entity, out var instrument) ||
                 !_entManager.System<InstrumentSystem>().OpenPreparedMidi(Entity, prepared.Data, prepared.Tracks, instrument))
                 return;
-            // LuaM-end
+            // SCM-end
 
             MidiPlaybackSetButtonsDisabled(false);
             if (InputButton.Pressed)

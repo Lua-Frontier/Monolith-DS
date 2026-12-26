@@ -1,5 +1,5 @@
 ﻿- type: shader
-  id: DisplacedStencilDraw # LuaM -- без теста трафарета: маска StencilMask не показывается, а в интерфейсах тест обрезал одежду
+  id: DisplacedStencilDraw # SCM -- без теста трафарета: маска StencilMask не показывается, а в интерфейсах тест обрезал одежду
   kind: source
   path: "/Textures/Shaders/displacement.swsl"
   params:

@@ -20,7 +20,7 @@
       Steel: 62
       Glass: 25
   - type: GuideHelp
-    guides: # LuaM: contextual guidebook route
+    guides: # SCM: contextual guidebook route
     - ColossusSurgery
 
 - type: entity

@@ -1,16 +1,16 @@
 using System.Numerics;
 using Content.Server._Mono.Projectiles.TargetGuided;
 using Content.Server._Mono.Projectiles.TargetSeeking;
-using Content.Shared._LuaM.Vehicles.Components; // LuaM
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Content.Shared._Mono.Radar;
 using Content.Shared.Projectiles;
 using Content.Shared.Shuttles.Components;
 using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Systems;
-using Robust.Shared.Enums; // LuaM
-using Robust.Shared.Player; // LuaM
-using Robust.Shared.Timing; // LuaM
+using Robust.Shared.Enums; // SCM
+using Robust.Shared.Player; // SCM
+using Robust.Shared.Timing; // SCM
 
 namespace Content.Server._Mono.Radar;
 
@@ -18,9 +18,9 @@ public sealed partial class RadarBlipSystem : EntitySystem
 {
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
-    [Dependency] private IGameTiming _timing = default!; // LuaM
+    [Dependency] private IGameTiming _timing = default!; // SCM
 
-    // LuaM-start: a blip removal only goes to the players whose radar is showing that blip, not to the whole server
+    // SCM-start: a blip removal only goes to the players whose radar is showing that blip, not to the whole server
     /// <summary>
     /// The client drops its blips after 3 seconds without an update (BlipStaleSeconds), so a viewer older than that has nothing to remove.
     /// </summary>
@@ -37,7 +37,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
         public TimeSpan LastReport;
         public readonly HashSet<NetEntity> Blips = new();
     }
-    // LuaM-end
+    // SCM-end
 
     // Pooled collections to avoid per-request heap churn
     private readonly List<BlipNetData> _tempBlipsCache = new();
@@ -46,8 +46,8 @@ public sealed partial class RadarBlipSystem : EntitySystem
     private readonly List<EntityUid> _tempSourcesCache = new();
     private readonly List<BlipConfig> _tempPaletteCache = new();
     private readonly Dictionary<BlipConfig, ushort> _paletteIndex = new();
-    private readonly List<Vector2> _tempSourcePositions = new(); // LuaM
-    private readonly HashSet<EntityUid> _reportedBlips = new(); // LuaM
+    private readonly List<Vector2> _tempSourcePositions = new(); // SCM
+    private readonly HashSet<EntityUid> _reportedBlips = new(); // SCM
 
     public override void Initialize()
     {
@@ -63,11 +63,11 @@ public sealed partial class RadarBlipSystem : EntitySystem
         )
             return;
 
-        // LuaM-start: запрос отметок приходит отдельно от сообщений открытого интерфейса.
+        // SCM-start: запрос отметок приходит отдельно от сообщений открытого интерфейса.
         if (TryComp<VehicleSeatsComponent>(radarUid.Value, out var seats) &&
             (seats.Driver == null || seats.Driver != args.SenderSession.AttachedEntity))
             return;
-        // LuaM-end
+        // SCM-end
 
         var sourcesEv = new GetRadarSourcesEvent();
         RaiseLocalEvent(radarUid.Value, ref sourcesEv);
@@ -79,13 +79,13 @@ public sealed partial class RadarBlipSystem : EntitySystem
         else
             _tempSourcesCache.Add(radarUid.Value);
 
-        // LuaM-start: source positions are needed for every blip, look them up once per report
+        // SCM-start: source positions are needed for every blip, look them up once per report
         _tempSourcePositions.Clear();
         foreach (var source in _tempSourcesCache)
         {
             _tempSourcePositions.Add(_xform.GetWorldPosition(source));
         }
-        // LuaM-end
+        // SCM-end
 
         CollectVeilFields(Transform(radarUid.Value).MapID); // Lua
         AssembleBlipsReport((EntityUid)radarUid, _tempSourcesCache, radar);
@@ -95,7 +95,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
         var giveEv = new GiveBlipsEvent(_tempPaletteCache, _tempBlipsCache, _tempMissileCache, _tempHitscansCache);
         RaiseNetworkEvent(giveEv, args.SenderSession);
 
-        // LuaM-start: remember what this player's radar shows now
+        // SCM-start: remember what this player's radar shows now
         if (!_radarViewers.TryGetValue(args.SenderSession, out var viewer))
         {
             viewer = new RadarViewer();
@@ -108,12 +108,12 @@ public sealed partial class RadarBlipSystem : EntitySystem
         {
             viewer.Blips.Add(blip.Uid);
         }
-        // LuaM-end
+        // SCM-end
 
         _tempBlipsCache.Clear();
         _tempMissileCache.Clear();
         _tempHitscansCache.Clear();
-        _reportedBlips.Clear(); // LuaM
+        _reportedBlips.Clear(); // SCM
         _tempSourcesCache.Clear();
         _tempPaletteCache.Clear();
         _paletteIndex.Clear();
@@ -121,7 +121,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
 
     private void OnBlipShutdown(EntityUid blipUid, RadarBlipComponent component, ComponentShutdown args)
     {
-        // LuaM-start: was sent to every player on the server for every deleted shell and missile
+        // SCM-start: was sent to every player on the server for every deleted shell and missile
         if (_radarViewers.Count == 0)
             return;
 
@@ -156,7 +156,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
 
         var removalEv = new BlipRemovalEvent(netBlipUid);
         RaiseNetworkEvent(removalEv, viewers);
-        // LuaM-end
+        // SCM-end
     }
 
     private void AssembleBlipsReport(EntityUid uid, List<EntityUid> sources, RadarConsoleComponent? component = null)
@@ -172,7 +172,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
 
         while (blipQuery.MoveNext(out var blipUid, out var blip, out var blipXform, out var blipPhysics))
         {
-            // LuaM-start: cheap field checks go before the world position lookup, which is done once instead of twice
+            // SCM-start: cheap field checks go before the world position lookup, which is done once instead of twice
             if (!blip.Enabled || blipXform.MapID != radarMapId)
                 continue;
 
@@ -191,7 +191,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
                 continue;
 
             _reportedBlips.Add(blipUid);
-            // LuaM-end
+            // SCM-end
 
             var netBlipUid = GetNetEntity(blipUid);
 
@@ -234,7 +234,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
         var missileQuery = EntityQueryEnumerator<TargetSeekingComponent, RadarBlipComponent, TransformComponent>();
         while (missileQuery.MoveNext(out var missile, out var seeker, out var missileBlip, out var missileBlipXform))
         {
-            // LuaM: only missiles whose blip is in this report, the lines of the rest were sent from the whole server and drawn from the origin
+            // SCM: only missiles whose blip is in this report, the lines of the rest were sent from the whole server and drawn from the origin
             if (!seeker.ArcLines || !_reportedBlips.Contains(missile))
                 continue;
 
@@ -249,7 +249,7 @@ public sealed partial class RadarBlipSystem : EntitySystem
         var saclosQuery = EntityQueryEnumerator<TargetGuidedComponent, RadarBlipComponent, TransformComponent>();
         while (saclosQuery.MoveNext(out var missile, out var seeker, out var missileBlip, out var missileBlipXform))
         {
-            if (!seeker.RadarLines || !_reportedBlips.Contains(missile)) // LuaM
+            if (!seeker.RadarLines || !_reportedBlips.Contains(missile)) // SCM
                 continue;
 
             var netMissileUid = GetNetEntity(missile);
@@ -297,16 +297,16 @@ public sealed partial class RadarBlipSystem : EntitySystem
             if (!hitscan.Enabled)
                 continue;
 
-            // LuaM-start: follow the firing grid, the beam was fired from a ship that kept moving
+            // SCM-start: follow the firing grid, the beam was fired from a ship that kept moving
             if (hitscan.OriginGrid is { } originGrid && TryComp(originGrid, out TransformComponent? originXform))
             {
                 var fromGrid = _xform.GetWorldMatrix(originXform);
                 hitscan.StartPosition = Vector2.Transform(hitscan.LocalStart, fromGrid);
                 hitscan.EndPosition = Vector2.Transform(hitscan.LocalEnd, fromGrid);
             }
-            // LuaM-end
+            // SCM-end
 
-            // LuaM: skip only when both ends are out of range (the old check sent far-away shots and dropped ones fired into range from outside)
+            // SCM: skip only when both ends are out of range (the old check sent far-away shots and dropped ones fired into range from outside)
             if (!NearAnySources(hitscan.StartPosition, _tempSourcePositions, component.MaxRange) && !NearAnySources(hitscan.EndPosition, _tempSourcePositions, component.MaxRange))
                 continue;
 
@@ -317,10 +317,10 @@ public sealed partial class RadarBlipSystem : EntitySystem
         }
     }
 
-    private static bool NearAnySources(Vector2 coord, List<Vector2> sources, float range) // LuaM: positions instead of entities
+    private static bool NearAnySources(Vector2 coord, List<Vector2> sources, float range) // SCM: positions instead of entities
     {
         var rsqr = range * range;
-        foreach (var pos in sources) // LuaM
+        foreach (var pos in sources) // SCM
         {
             if ((pos - coord).LengthSquared() < rsqr)
                 return true;

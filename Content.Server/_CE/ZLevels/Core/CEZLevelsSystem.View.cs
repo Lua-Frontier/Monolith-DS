@@ -8,7 +8,7 @@ using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._CE.ZLevels.Core.EntitySystems;
 using Content.Shared._WG.Planets; // WOLFGATE(Planets)
 using Content.Shared.Actions;
-using Content.Shared._LuaM.Vehicles.Components; // LuaM
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Content.Shared.IdentityManagement;
 using Content.Shared.Movement.Components;
 using Content.Shared.Popups;
@@ -34,7 +34,7 @@ public sealed partial class CEZLevelsSystem
     private TimeSpan _nextZLevelViewerUpdate = TimeSpan.Zero;
 
     private readonly HashSet<EntityUid> _dirtyViewers = new();
-    private bool _refreshAllViewers; // LuaM
+    private bool _refreshAllViewers; // SCM
 
     private void InitView()
     {
@@ -80,11 +80,11 @@ public sealed partial class CEZLevelsSystem
 
     private float GetViewerZoom(EntityUid uid, EyeComponent srcEye)
     {
-        // LuaM-start
+        // SCM-start
         // У экипажа масштаб камеры уже включён в PvsScale основного глаза.
         if (HasComp<VehicleOccupantComponent>(uid))
             return 1f;
-        // LuaM-end
+        // SCM-end
 
         var zoom = TryComp<ContentEyeComponent>(uid, out var contentEye)
             ? contentEye.TargetZoom
@@ -92,7 +92,7 @@ public sealed partial class CEZLevelsSystem
         return Math.Max(zoom.X, zoom.Y);
     }
 
-    // LuaM-start
+    // SCM-start
     private void QueueAllViewerUpdates()
     {
         _refreshAllViewers = true;
@@ -108,7 +108,7 @@ public sealed partial class CEZLevelsSystem
             while (query.MoveNext(out var uid, out _))
                 _dirtyViewers.Add(uid);
         }
-        // LuaM-end
+        // SCM-end
 
         if (_dirtyViewers.Count == 0)
             return;
@@ -162,7 +162,7 @@ public sealed partial class CEZLevelsSystem
     private void UpdateViewer(Entity<CEZLevelViewerComponent> ent)
     {
         var eyes = ent.Comp.Eyes;
-        // LuaM-start
+        // SCM-start
         var xform = Transform(ent);
         var map = xform.MapUid;
         if (map is null || !TryComp<ActorComponent>(ent, out var actor))
@@ -190,7 +190,7 @@ public sealed partial class CEZLevelsSystem
             }
             eyes.Clear();
         }
-        // LuaM-end
+        // SCM-end
 
         var globalPos = _transform.GetWorldPosition(xform);
         var pvsScale = TryComp<EyeComponent>(ent, out var srcEye)
@@ -236,7 +236,7 @@ public sealed partial class CEZLevelsSystem
             }
         }
 
-        // LuaM-start
+        // SCM-start
         if (previous != null)
         {
             foreach (var stale in previous.Values)
@@ -254,7 +254,7 @@ public sealed partial class CEZLevelsSystem
             eyes.Add(existing);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         var newEye = SpawnAtPosition(_zEyeProto, new EntityCoordinates(targetMap, globalPos));
 

@@ -1,0 +1,60 @@
+- type: lobbyTrack
+  id: SCMFrontier
+  path: /Audio/_SCM/Lobby/SCMFrontier.ogg
+  title: "Frontier"
+  artist: "Snakez"
+  default: true
+
+- type: lobbyTrack
+  id: SCMAndromeda
+  path: /Audio/_SCM/Lobby/Andromeda.ogg
+  title: "Andromeda"
+  artist: "Unknown"
+
+- type: lobbyTrack
+  id: SCMTheExpanseMainTheme
+  path: /Audio/_SCM/Lobby/TheExpanseMainTheme.ogg
+  title: "The Expanse - Main Theme"
+  artist: "Geek Music"
+
+- type: lobbyTrack
+  id: SCMExecution
+  path: /Audio/_SCM/Lobby/Execution.ogg
+  title: "Execution"
+  artist: "skyfall beats, silent anthem"
+
+- type: lobbyTrack
+  id: SCMAtomicAmnesiaMMX
+  path: /Audio/_SCM/Lobby/AtomicAmnesiaMMX.ogg
+  title: "Atomic Amnesia MMX"
+  artist: "Philip Dyer"
+
+- type: lobbyTrack
+  id: SCMCometHalley
+  path: /Audio/_SCM/Lobby/CometHaley.ogg
+  title: "Comet Halley"
+  artist: "Stellardrone"
+
+- type: lobbyTrack
+  id: SCMEveryLightIsBlinkingAtOnce
+  path: /Audio/_SCM/Lobby/EveryLightIsBlinkingAtOnce.ogg
+  title: "Every Light Is Blinking At Once"
+  artist: "Sunbeamstress"
+
+- type: lobbyTrack
+  id: SCMLasersRipApartTheBulkhead
+  path: /Audio/_SCM/Lobby/LasersRipApartTheBulkhead.ogg
+  title: "Lasers Rip Apart The Bulkhead"
+  artist: "Sunbeamstress"
+
+- type: lobbyTrack
+  id: SCMSinguloose
+  path: /Audio/_SCM/Lobby/Singuloose.ogg
+  title: "Singuloose"
+  artist: "Janis Schiedková"
+
+- type: lobbyTrack
+  id: SCMPhoronWillMakeUsRichRemix
+  path: /Audio/_SCM/Lobby/PhoronWillMakeUsRichRemix.ogg
+  title: "Phoron Will Make Us Rich (Remix)"
+  artist: "Sunbeamstress"

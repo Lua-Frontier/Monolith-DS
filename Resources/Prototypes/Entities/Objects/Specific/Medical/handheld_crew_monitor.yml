@@ -1,18 +1,18 @@
 - type: entity
   name: handheld crew monitor
   # categories: [ DoNotMap ] # Frontier
-  parent: [BaseHandheldComputer, RecyclableItemDeviceSmall] # LuaM RecyclableItemDeviceSmall
+  parent: [BaseHandheldComputer, RecyclableItemDeviceSmall] # SCM RecyclableItemDeviceSmall
   # CMO-only bud, don't add more.
   id: HandheldCrewMonitor
   description: A hand-held crew monitor displaying the status of suit sensors.
   components:
-  # LuaM start
+  # SCM start
   - type: Item
     heldPrefix: scanner
-  # LuaM end
+  # SCM end
   - type: Sprite
     sprite: Objects/Specific/Medical/handheldcrewmonitor.rsi
-    # LuaM start
+    # SCM start
     layers:
     - state: icon
     - state: scanner
@@ -26,7 +26,7 @@
         enum.PowerDeviceVisualLayers.Powered:
           True: { visible: true }
           False: { visible: false }
-    # LuaM end
+    # SCM end
   - type: ActivatableUI
     key: enum.CrewMonitoringUIKey.Key
   - type: UserInterface

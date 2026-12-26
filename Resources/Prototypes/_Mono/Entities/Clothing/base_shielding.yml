@@ -42,12 +42,12 @@
   id: ClothingOuterHardsuitBaseNoPlateholder
   name: base hardsuit no plateholder
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueArmor
-  # LuaM-end
-  - type: SpeedTieredFootsteps # LuaM: light, medium or heavy steps from Hullrot by the suit's slowdown
+  # SCM-end
+  - type: SpeedTieredFootsteps # SCM: light, medium or heavy steps from Hullrot by the suit's slowdown
   - type: PressureProtection
     highPressureMultiplier: 0.3
     lowPressureMultiplier: 1000

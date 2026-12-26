@@ -34,7 +34,7 @@ public sealed partial class SeparatedChatGameScreen : InGameScreen
     private void ResizeActionContainer()
     {
         float indent = 20;
-        Actions.ActionsContainer.SetFixedLayout(ViewportContainer.Size.X - indent, false); // LuaM
+        Actions.ActionsContainer.SetFixedLayout(ViewportContainer.Size.X - indent, false); // SCM
     }
 
     public override ChatBox ChatBox => GetWidget<ChatBox>()!;

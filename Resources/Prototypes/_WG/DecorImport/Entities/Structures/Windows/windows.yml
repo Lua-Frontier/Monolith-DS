@@ -12,7 +12,7 @@
   - type: IconSmooth
     key: DarkPackWindow
     mode: CardinalFlags
-    additionalKeys: [] # LuaM
+    additionalKeys: [] # SCM
     base: window-
 
 - type: entity
@@ -29,5 +29,5 @@
   - type: IconSmooth
     key: DarkPackWindow
     mode: CardinalFlags
-    additionalKeys: [] # LuaM
+    additionalKeys: [] # SCM
     base: reinforced_window-

@@ -20,12 +20,12 @@ public sealed partial class WaterOverlaySystem : EntitySystem
     {
         base.Shutdown();
 
-        // LuaM-start: release the water, ocean and diver shader instances on disconnect.
+        // SCM-start: release the water, ocean and diver shader instances on disconnect.
         if (_overlayMan.TryGetOverlay<WaterOverlay>(out var overlay))
         {
             _overlayMan.RemoveOverlay(overlay);
             overlay.Dispose();
         }
-        // LuaM-end
+        // SCM-end
     }
 }

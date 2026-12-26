@@ -26,7 +26,7 @@
     - ClothingHeadHelmetMercenary
     - Zipties
     - Handcuffs
-    # - ComputerIFFCircuitboard # LuaM: only VG and Syndicate ships have this console
+    # - ComputerIFFCircuitboard # SCM: only VG and Syndicate ships have this console
     - SpawnLootTechDisksT1 # Mono
     chance: 0.9
     offset: 0.0
@@ -71,7 +71,7 @@
     - Handcuffs
     - RiotShield
     - RiotLaserShield
-    # - ComputerIFFCircuitboard # LuaM: only VG and Syndicate ships have this console
+    # - ComputerIFFCircuitboard # SCM: only VG and Syndicate ships have this console
     chance: 0.8
     offset: 0.0
     rarePrototypes:
@@ -344,7 +344,7 @@
     offset: 0.0
     rarePrototypes:
     - ClothingOuterHardsuitScaf
-    - ClothingOuterHardsuitLuaMAyaks # LuaM
+    - ClothingOuterHardsuitSCMAyaks # SCM
     rareChance: 0.1
 
 # Furniture/Lockers
@@ -565,11 +565,11 @@
     - VendingMachineBountyVend
     - VendingMachineAmmo
     - LessLethalVendingMachine
-# LuaM-start:
+# SCM-start:
     - VendingMachineSecDrobe
     - VendingMachineSec
     - VendingMachineDetDrobe
-# LuaM-end.
+# SCM-end.
     chance: 1
     offset: 0.0
     rarePrototypes:
@@ -577,7 +577,7 @@
     #- VendingMachineSec
     #- VendingMachineSecDrobe
     - SpawnDungeonMachineFrame
-    - VendingMachineYarrrDrobe # LuaM
+    - VendingMachineYarrrDrobe # SCM
     rareChance: 0.01
 
 - type: entity

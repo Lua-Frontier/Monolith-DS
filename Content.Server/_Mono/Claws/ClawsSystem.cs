@@ -53,7 +53,7 @@ public sealed class ClawsSystem : SharedClawsSystem
             if (comp.GrowTimer < claw.GrowCooldown)
             {
                 UpdateClaws(uid, comp); // Pretty sure we can afford that.
-                continue; // LuaM
+                continue; // SCM
             }
 
             comp.GrowTimer = TimeSpan.Zero;

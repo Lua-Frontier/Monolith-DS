@@ -37,11 +37,11 @@ public sealed partial class DungeonJob
 
         foreach (var room in dungeon.Rooms)
         {
-            // LuaM-start
+            // SCM-start
             await SuspendDungeon();
             if (!ValidateResume())
                 return;
-            // LuaM-end
+            // SCM-end
 
             foreach (var entrance in room.Entrances)
             {

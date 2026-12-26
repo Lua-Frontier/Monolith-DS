@@ -46,8 +46,8 @@ public sealed partial class ProjectileGrenadeComponent : Component
     [DataField]
     public float MaxVelocity = 6f;
 
-    // LuaM-start
+    // SCM-start
     [DataField]
     public float ConeDegrees;
-    // LuaM-end
+    // SCM-end
 }

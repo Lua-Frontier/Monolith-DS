@@ -14,7 +14,7 @@ public sealed partial class ChatSanitizationManager : IChatSanitizationManager
 {
     private static readonly (Regex regex, string emoteKey)[] ShorthandToEmote =
     [
-        // LuaM-start
+        // SCM-start
         Entry("хд", "chatsan-laughs"),
         Entry("о-о", "chatsan-wide-eyed"),
         Entry("о.о", "chatsan-wide-eyed"),
@@ -40,7 +40,7 @@ public sealed partial class ChatSanitizationManager : IChatSanitizationManager
         Entry("(", "chatsan-sad"),
         Entry("??", "chatsan-questioning"),
         Entry("?", "chatsan-questioning"),
-        // LuaM-end
+        // SCM-end
         Entry(":)", "chatsan-smiles"),
         Entry(":]", "chatsan-smiles"),
         Entry("=)", "chatsan-smiles"),

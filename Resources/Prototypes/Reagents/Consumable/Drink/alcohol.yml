@@ -27,7 +27,7 @@
 
 - type: reagent
   id: Ale
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-ale
   parent: BaseAlcohol
   desc: reagent-desc-ale
@@ -45,7 +45,7 @@
 
 - type: reagent
   id: Beer
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-beer
   parent: BaseAlcohol
   desc: reagent-desc-beer
@@ -153,7 +153,7 @@
 
 - type: reagent
   id: Ethanol
-  puddleReflectivity: 1 # LuaM
+  puddleReflectivity: 1 # SCM
   name: reagent-name-ethanol
   parent: BaseAlcohol
   desc: reagent-desc-ethanol
@@ -176,11 +176,11 @@
         - !type:OrganType # Goobstation - Yowie
           type: Yowie
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         damage:
           types:
             Poison: 1
@@ -225,17 +225,17 @@
         - !type:OrganType # Goobstation - Yowie
           type: Yowie
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
       - !type:Drunk
         boozePower: 2
 
 - type: reagent
   id: Gin
-  puddleReflectivity: 1 # LuaM
+  puddleReflectivity: 1 # SCM
   name: reagent-name-gin
   parent: BaseAlcohol
   desc: reagent-desc-gin
@@ -260,7 +260,7 @@
 
 - type: reagent
   id: CoffeeLiqueur
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-coffeeliqueur
   parent: BaseAlcohol
   desc: reagent-desc-coffeeliqueur
@@ -410,7 +410,7 @@
 
 - type: reagent
   id: Vodka
-  puddleReflectivity: 1 # LuaM
+  puddleReflectivity: 1 # SCM
   name: reagent-name-vodka
   parent: BaseAlcohol
   desc: reagent-desc-vodka
@@ -461,7 +461,7 @@
 
 - type: reagent
   id: Wine
-  puddleReflectivity: 0.65 # LuaM
+  puddleReflectivity: 0.65 # SCM
   name: reagent-name-wine
   parent: BaseAlcohol
   desc: reagent-desc-wine
@@ -667,7 +667,7 @@
 
 - type: reagent
   id: BananaHonk
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-banana-honk
   parent: BaseAlcohol
   desc: reagent-desc-banana-honk
@@ -683,7 +683,7 @@
 
 - type: reagent
   id: Barefoot
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-barefoot
   parent: BaseAlcohol
   desc: reagent-desc-barefoot
@@ -746,7 +746,7 @@
 
 - type: reagent
   id: BloodyMary
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-bloody-mary
   parent: BaseAlcohol
   desc: reagent-desc-bloody-mary
@@ -762,7 +762,7 @@
 
 - type: reagent
   id:  Booger
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-booger
   parent: BaseAlcohol
   desc: reagent-desc-booger
@@ -865,7 +865,7 @@
 
 - type: reagent
   id: DemonsBlood
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-demons-blood
   parent: BaseAlcohol
   desc: reagent-desc-demons-blood
@@ -1061,7 +1061,7 @@
 
 - type: reagent
   id: Grog
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-grog
   parent: BaseAlcohol
   desc: reagent-desc-grog
@@ -1101,7 +1101,7 @@
 
 - type: reagent
   id: IcedBeer
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-iced-beer
   parent: BaseAlcohol
   desc: reagent-desc-iced-beer
@@ -1118,7 +1118,7 @@
 
 - type: reagent
   id: IrishSlammer
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-irish-slammer
   parent: BaseAlcohol
   desc: reagent-desc-irish-slammer
@@ -1142,7 +1142,7 @@
 
 - type: reagent
   id: IrishCream
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-irish-cream
   parent: BaseAlcohol
   desc: reagent-desc-irish-cream
@@ -1166,7 +1166,7 @@
 
 - type: reagent
   id: IrishCoffee
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-irish-coffee
   parent: BaseAlcohol
   desc: reagent-desc-irish-coffee
@@ -1428,7 +1428,7 @@
 
 - type: reagent
   id: RedMead
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-red-mead
   parent: BaseAlcohol
   desc: reagent-desc-red-mead
@@ -1445,7 +1445,7 @@
 
 - type: reagent
   id: PinaColada
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-pina-colada
   parent: BaseAlcohol
   desc: reagent-desc-pina-colada
@@ -1592,7 +1592,7 @@
 
 - type: reagent
   id: SyndicateBomb
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-syndicate-bomb
   parent: BaseAlcohol
   desc: reagent-desc-syndicate-bomb
@@ -1784,7 +1784,7 @@
 
 - type: reagent
   id: WhiteGilgamesh
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-white-gilgamesh
   parent: BaseDrink
   desc: reagent-desc-white-gilgamesh
@@ -1803,7 +1803,7 @@
 
 - type: reagent
   id: WhiteRussian
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-white-russian
   parent: BaseAlcohol
   desc: reagent-desc-white-russian
@@ -1858,7 +1858,7 @@
 
 - type: reagent
   id: XenoBasher
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-xeno-basher
   parent: BaseAlcohol
   desc: reagent-desc-xeno-basher
@@ -2039,7 +2039,7 @@
 
 - type: reagent
   id: AlienBrainHemorrhage
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-alien-brain-hemorrhage
   parent: BaseAlcohol
   desc: reagent-desc-alien-brain-hemorrhage
@@ -2303,7 +2303,7 @@
 
 - type: reagent
   id: Mayojito
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-mayojito
   parent: BaseAlcohol
   desc: reagent-desc-mayojito
@@ -2382,7 +2382,7 @@
 
 - type: reagent
   id: EspressoMartini
-  puddleReflectivity: 0.45 # LuaM
+  puddleReflectivity: 0.45 # SCM
   name: reagent-name-espresso-martini
   parent: BaseAlcohol
   desc: reagent-desc-espresso-martini

@@ -37,7 +37,7 @@ public sealed partial class FireControlSystem : EntitySystem
     [Dependency] private SharedMapSystem _mapMan = default!;
 
     private bool _completedCheck = false;
-    private readonly HashSet<EntityUid> _pendingUiConsoles = new(); // LuaM
+    private readonly HashSet<EntityUid> _pendingUiConsoles = new(); // SCM
 
     private void InitializeConsole()
     {
@@ -140,7 +140,7 @@ public sealed partial class FireControlSystem : EntitySystem
             return;
 
         // Fire the actual weapons
-        LuaMWarnGroundFire(grid.Value, args.Actor); // LuaM
+        SCMWarnGroundFire(grid.Value, args.Actor); // SCM
         ForgetShuttleConsoleWeapons(args.Selected); // Lua
         FireWeapons((EntityUid)component.ConnectedServer, args.Selected, args.Coordinates, server);
         if ((component.NextLog == null || component.NextLog < _timing.CurTime) && args.Selected.Any())
@@ -164,19 +164,19 @@ public sealed partial class FireControlSystem : EntitySystem
 
             component.NextLog = _timing.CurTime + component.LogSpacing;
         }
-//        UpdateUi(uid, component); // Commented by LuaM
-// LuaM-start:
+//        UpdateUi(uid, component); // Commented by SCM
+// SCM-start:
         if (args.Selected.Count > 0)
             QueueUiUpdate(uid, component);
-// LuaM-end.
+// SCM-end.
 
         // Raise an event to track the cursor position even when not firing
         var fireEvent = new FireControlConsoleFireEvent(args.Coordinates, args.Selected);
         RaiseLocalEvent(uid, fireEvent);
     }
 
-// LuaM-start:
-    public void QueueUiUpdate(EntityUid uid, FireControlConsoleComponent component) // LuaM: public for the reload display
+// SCM-start:
+    public void QueueUiUpdate(EntityUid uid, FireControlConsoleComponent component) // SCM: public for the reload display
     {
         if (component.NextUiUpdate == null || component.NextUiUpdate <= _timing.CurTime)
         {
@@ -188,7 +188,7 @@ public sealed partial class FireControlSystem : EntitySystem
         _pendingUiConsoles.Add(uid);
     }
 
-    private void UpdatePendingConsoleUi() // LuaM
+    private void UpdatePendingConsoleUi() // SCM
     {
         if (_pendingUiConsoles.Count == 0)
             return;
@@ -207,7 +207,7 @@ public sealed partial class FireControlSystem : EntitySystem
             return true;
         });
     }
-// LuaM-end.
+// SCM-end.
 
     public void OnUIOpened(EntityUid uid, FireControlConsoleComponent component, BoundUIOpenedEvent args)
     {
@@ -313,10 +313,10 @@ public sealed partial class FireControlSystem : EntitySystem
         if (!Resolve(uid, ref component))
             return;
 
-// LuaM-start:
+// SCM-start:
         if (!_ui.IsUiOpen(uid, FireControlConsoleUiKey.Key))
             return;
-// LuaM-end.
+// SCM-end.
 
         NavInterfaceState navState = _shuttleConsoleSystem.GetNavState(uid, _shuttleConsoleSystem.GetAllDocks());
 
@@ -352,9 +352,9 @@ public sealed partial class FireControlSystem : EntitySystem
             var (ammoCount, hasManualReload) = GetWeaponAmmunitionInfo(controllable);
             controlled.AmmoCount = ammoCount;
             controlled.HasManualReload = hasManualReload;
-            controlled.GunType = CompOrNull<Content.Shared._Mono.ShipGuns.ShipGunTypeComponent>(controllable)?.Type; // LuaM
+            controlled.GunType = CompOrNull<Content.Shared._Mono.ShipGuns.ShipGunTypeComponent>(controllable)?.Type; // SCM
 
-            // LuaM: reload progress, from the last shot until the weapon may fire again
+            // SCM: reload progress, from the last shot until the weapon may fire again
             var reloadEnd = fcComp?.NextFire ?? TimeSpan.Zero;
             if (_gunQuery.TryComp(controllable, out var gun) && gun.NextFire > reloadEnd)
                 reloadEnd = gun.NextFire;
@@ -364,7 +364,7 @@ public sealed partial class FireControlSystem : EntitySystem
                 controlled.ReloadStart = fcComp.LastShot;
                 controlled.ReloadEnd = reloadEnd;
             }
-            // End LuaM
+            // End SCM
 
             controllables.Add(controlled);
         }
@@ -378,14 +378,14 @@ public sealed partial class FireControlSystem : EntitySystem
     /// </summary>
     private (int? ammoCount, bool hasManualReload) GetWeaponAmmunitionInfo(EntityUid weaponEntity)
     {
-        // LuaM: battery weapons first. Energy artillery also inherits an empty grenade slot (BallisticAmmoProvider)
+        // SCM: battery weapons first. Energy artillery also inherits an empty grenade slot (BallisticAmmoProvider)
         // from the base launcher, which made them always show 0 ammo.
         if (TryComp<ProjectileBatteryAmmoProviderComponent>(weaponEntity, out var projectileBattery))
             return (projectileBattery.Shots, true);
 
         if (TryComp<HitscanBatteryAmmoProviderComponent>(weaponEntity, out var hitscanBattery))
             return (hitscanBattery.Shots, true);
-        // End LuaM
+        // End SCM
 
         if (TryComp<BasicEntityAmmoProviderComponent>(weaponEntity, out var basicAmmo))
         {

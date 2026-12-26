@@ -18,7 +18,7 @@ namespace Content.Server.Access.Systems
         [Dependency] private IdCardSystem _cardSystem = default!;
         [Dependency] private UserInterfaceSystem _uiSystem = default!;
         [Dependency] private IPrototypeManager _prototypeManager = default!;
-        [Dependency] private SharedAccessSystem _access = default!; // LuaM
+        [Dependency] private SharedAccessSystem _access = default!; // SCM
 
         public override void Initialize()
         {
@@ -40,7 +40,7 @@ namespace Content.Server.Access.Systems
                 return;
 
             var beforeLength = access.Tags.Count;
-            _access.TryAddTags(uid, targetAccess.Tags, access); // LuaM
+            _access.TryAddTags(uid, targetAccess.Tags, access); // SCM
             var addedLength = access.Tags.Count - beforeLength;
 
             if (addedLength == 0)

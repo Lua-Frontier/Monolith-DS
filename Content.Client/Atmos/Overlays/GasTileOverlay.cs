@@ -1,15 +1,15 @@
 using System.Numerics;
 using Content.Client.Atmos.Components;
 using Content.Client.Atmos.EntitySystems;
-using Content.Client._LuaM.Atmos; // LuaM
-using Content.Client._LuaM.Graphics; // LuaM
+using Content.Client._SCM.Atmos; // SCM
+using Content.Client._SCM.Graphics; // SCM
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.Prototypes;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
-using Robust.Shared.Configuration; // LuaM
+using Robust.Shared.Configuration; // SCM
 using Robust.Shared.Enums;
 using Robust.Shared.Graphics.RSI;
 using Robust.Shared.Map;
@@ -27,10 +27,10 @@ namespace Content.Client.Atmos.Overlays
         private readonly IEntityManager _entManager;
         private readonly SharedMapSystem _mapManager;
         private readonly SharedTransformSystem _xformSys;
-        private readonly IConfigurationManager _cfg = IoCManager.Resolve<IConfigurationManager>(); // LuaM
-        private readonly IEyeManager _eye = IoCManager.Resolve<IEyeManager>(); // LuaM
-        private readonly GasOpacitySmoother _gasSmoother = new(); // LuaM
-        private readonly List<(Vector2i Tile, float[] Values)> _gasFading = new(); // LuaM
+        private readonly IConfigurationManager _cfg = IoCManager.Resolve<IConfigurationManager>(); // SCM
+        private readonly IEyeManager _eye = IoCManager.Resolve<IEyeManager>(); // SCM
+        private readonly GasOpacitySmoother _gasSmoother = new(); // SCM
+        private readonly List<(Vector2i Tile, float[] Values)> _gasFading = new(); // SCM
 
         public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities | OverlaySpace.WorldSpaceBelowWorld;
         private readonly ShaderInstance _shader;
@@ -118,7 +118,7 @@ namespace Content.Client.Atmos.Overlays
         protected override void FrameUpdate(FrameEventArgs args)
         {
             base.FrameUpdate(args);
-            _gasSmoother.Step(args.DeltaSeconds); // LuaM
+            _gasSmoother.Step(args.DeltaSeconds); // SCM
 
             for (var i = 0; i < _gasCount; i++)
             {
@@ -172,9 +172,9 @@ namespace Content.Client.Atmos.Overlays
                 overlayQuery,
                 xformQuery,
                 _xformSys,
-                args.Viewport.Eye == _eye.CurrentEye ? FireEffects.Read(_cfg) : default, // LuaM
-                _gasSmoother, // LuaM
-                _gasFading); // LuaM
+                args.Viewport.Eye == _eye.CurrentEye ? FireEffects.Read(_cfg) : default, // SCM
+                _gasSmoother, // SCM
+                _gasFading); // SCM
 
             var mapUid = _mapManager.GetMapOrInvalid(args.MapId);
 
@@ -198,9 +198,9 @@ namespace Content.Client.Atmos.Overlays
                         EntityQuery<GasTileOverlayComponent> overlayQuery,
                         EntityQuery<TransformComponent> xformQuery,
                         SharedTransformSystem xformSys,
-                        FireEffects fireEffects, // LuaM
-                        GasOpacitySmoother smoother, // LuaM
-                        List<(Vector2i Tile, float[] Values)> fading) state) => // LuaM
+                        FireEffects fireEffects, // SCM
+                        GasOpacitySmoother smoother, // SCM
+                        List<(Vector2i Tile, float[] Values)> fading) state) => // SCM
                 {
                     if (!state.overlayQuery.TryGetComponent(uid, out var comp) ||
                         !state.xformQuery.TryGetComponent(uid, out var gridXform))
@@ -222,17 +222,17 @@ namespace Content.Client.Atmos.Overlays
                     // by chunk, even though its currently slower.
 
                     state.drawHandle.UseShader(null);
-                    // LuaM-start: smoothing is tracked a little past the view, so tiles scrolling in keep their state
+                    // SCM-start: smoothing is tracked a little past the view, so tiles scrolling in keep their state
                     var smoothed = state.smoother.Begin(uid);
                     var smoothBounds = new Box2i(localBounds.Left - 16, localBounds.Bottom - 16, localBounds.Right + 16, localBounds.Top + 16);
-                    // LuaM-end
+                    // SCM-end
                     foreach (var chunk in comp.Chunks.Values)
                     {
-                        // LuaM-start
+                        // SCM-start
                         var chunkBounds = new Box2i(chunk.Origin, chunk.Origin + new Vector2i(GasTileOverlaySystem.ChunkSize, GasTileOverlaySystem.ChunkSize));
                         if (!smoothBounds.Intersects(chunkBounds))
                             continue;
-                        // LuaM-end
+                        // SCM-end
 
                         var enumerator = new GasChunkEnumerator(chunk);
 
@@ -242,7 +242,7 @@ namespace Content.Client.Atmos.Overlays
                                 continue;
 
                             var tilePosition = chunk.Origin + (enumerator.X, enumerator.Y);
-                            // LuaM-start: the shown opacity eases towards the networked one instead of jumping
+                            // SCM-start: the shown opacity eases towards the networked one instead of jumping
                             if (!smoothBounds.Contains(tilePosition))
                                 continue;
 
@@ -256,11 +256,11 @@ namespace Content.Client.Atmos.Overlays
                                 if (opacity > 0.5f)
                                     state.drawHandle.DrawTexture(state.frames[i][state.frameCounter[i]], tilePosition, Color.White.WithAlpha(opacity / 255f));
                             }
-                            // LuaM-end
+                            // SCM-end
                         }
                     }
 
-                    // LuaM-start: tiles the gas has just left fade out instead of vanishing
+                    // SCM-start: tiles the gas has just left fade out instead of vanishing
                     smoothed.Fading(state.fading);
                     foreach (var (tilePosition, opacities) in state.fading)
                     {
@@ -274,12 +274,12 @@ namespace Content.Client.Atmos.Overlays
                                 state.drawHandle.DrawTexture(state.frames[i][state.frameCounter[i]], tilePosition, Color.White.WithAlpha(opacity / 255f));
                         }
                     }
-                    // LuaM-end
+                    // SCM-end
 
-                    // LuaM-start: with live fire on, Content.Client/_LuaM/Graphics/FireOverlay draws the flames instead
+                    // SCM-start: with live fire on, Content.Client/_SCM/Graphics/FireOverlay draws the flames instead
                     if (state.fireEffects.Gas && state.fireEffects.Puddles)
                         return true;
-                    // LuaM-end
+                    // SCM-end
 
                     // And again for fire, with the unshaded shader
                     state.drawHandle.UseShader(state.shader);
@@ -289,7 +289,7 @@ namespace Content.Client.Atmos.Overlays
 
                         while (enumerator.MoveNext(out var gas))
                         {
-                            if (gas.FireState == 0 || state.fireEffects.UsesShader(gas.FireType)) // LuaM
+                            if (gas.FireState == 0 || state.fireEffects.UsesShader(gas.FireType)) // SCM
                                 continue;
 
                             var index = chunk.Origin + (enumerator.X, enumerator.Y);

@@ -32,11 +32,11 @@ public sealed partial class EncryptionKeyHolderComponent : Component
 
     [ViewVariables(VVAccess.ReadWrite)]
     [DataField("keyExtractionSound")]
-    public SoundSpecifier KeyExtractionSound = new SoundPathSpecifier("/Audio/Weapons/Guns/MagOut/pistol_magout.ogg"); // LuaM
+    public SoundSpecifier KeyExtractionSound = new SoundPathSpecifier("/Audio/Weapons/Guns/MagOut/pistol_magout.ogg"); // SCM
 
     [ViewVariables(VVAccess.ReadWrite)]
     [DataField("keyInsertionSound")]
-    public SoundSpecifier KeyInsertionSound = new SoundPathSpecifier("/Audio/Weapons/Guns/MagIn/pistol_magin.ogg"); // LuaM
+    public SoundSpecifier KeyInsertionSound = new SoundPathSpecifier("/Audio/Weapons/Guns/MagIn/pistol_magin.ogg"); // SCM
 
     [ViewVariables]
     public Container KeyContainer = default!;

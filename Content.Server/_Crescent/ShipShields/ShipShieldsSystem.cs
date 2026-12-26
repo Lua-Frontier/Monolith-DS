@@ -3,8 +3,8 @@ using Content.Server._Mono.FireControl; // Forge
 using Content.Server.Shuttles.Systems; // Forge
 using Content.Shared._Crescent.ShipShields;
 using Content.Shared._Mono.SpaceArtillery;
-using Content.Shared._Mono.Weapons.Ranged.Components; // LuaM
-using Content.Shared._WG.Planets; // LuaM
+using Content.Shared._Mono.Weapons.Ranged.Components; // SCM
+using Content.Shared._WG.Planets; // SCM
 using Content.Shared.Physics;
 using Content.Shared.Projectiles;
 using Robust.Server.GameObjects;
@@ -16,7 +16,7 @@ using Robust.Shared.Physics.Collision.Shapes;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
-using Robust.Shared.Timing; // LuaM
+using Robust.Shared.Timing; // SCM
 using System.Numerics;
 using Content.Server._Crescent.ShipShields.Components;
 
@@ -29,7 +29,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
 
     //private const float DeflectionSpread = 25f;
     private const float EmitterUpdateRate = 1.5f;
-    private const int ShieldChainVertices = 64; // LuaM
+    private const int ShieldChainVertices = 64; // SCM
 
     [Dependency] private SharedTransformSystem _transformSystem = default!;
     [Dependency] private FixtureSystem _fixtureSystem = default!;
@@ -37,7 +37,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
     [Dependency] private PvsOverrideSystem _pvsSys = default!;
     [Dependency] private ShuttleConsoleSystem _shuttleConsole = default!; // Forge
     [Dependency] private FireControlSystem _fireControl = default!; // Forge
-    [Dependency] private IGameTiming _timing = default!; // LuaM
+    [Dependency] private IGameTiming _timing = default!; // SCM
 
     private EntityQuery<ProjectileComponent> _projectileQuery;
     private EntityQuery<ShipWeaponProjectileComponent> _shipWeaponProjectileQuery;
@@ -45,7 +45,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
     {
         base.Update(frameTime);
 
-        UpdateShieldVisuals(frameTime); // LuaM
+        UpdateShieldVisuals(frameTime); // SCM
 
         var query = EntityQueryEnumerator<ShipShieldEmitterComponent, ApcPowerReceiverComponent>();
         while (query.MoveNext(out var uid, out var emitter, out var power))
@@ -82,7 +82,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
 
             AdjustEmitterLoad(uid, emitter, power);
 
-            // LuaM-start: a field belongs to exactly one powered emitter and its own hull.
+            // SCM-start: a field belongs to exactly one powered emitter and its own hull.
             var parent = Transform(uid).GridUid;
             if (emitter.Shielded is { } previous && previous != parent)
             {
@@ -116,21 +116,21 @@ public sealed partial class ShipShieldsSystem : EntitySystem
                     _audio.PlayGlobal(emitter.PowerUpSound, _station.GetInOwningStation(uid), true, emitter.PowerUpSound.Params);
                 }
             }
-            // LuaM-end
+            // SCM-end
 
             // Forge-Change-Start
             // Push fresh shield state to any consoles on this grid so HP %/recharge timer stays current.
-            var consoleState = GetConsoleState(parent.Value, emitter); // LuaM
-            if (emitter.LastConsoleState != consoleState) // LuaM
+            var consoleState = GetConsoleState(parent.Value, emitter); // SCM
+            if (emitter.LastConsoleState != consoleState) // SCM
             {
-                emitter.LastConsoleState = consoleState; // LuaM
-                RefreshShieldConsoles(parent.Value); // LuaM
+                emitter.LastConsoleState = consoleState; // SCM
+                RefreshShieldConsoles(parent.Value); // SCM
             }
             // Forge-Change-End
         }
     }
 
-    // LuaM-start: animate shuttle shield formation and destruction.
+    // SCM-start: animate shuttle shield formation and destruction.
     private void UpdateShieldVisuals(float frameTime)
     {
         var now = _timing.CurTime;
@@ -203,7 +203,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
             RefreshShieldConsoles(grid);
         }
     }
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
@@ -214,17 +214,17 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         SubscribeLocalEvent<ShipShieldComponent, PreventCollideEvent>(OnPreventCollide);
         SubscribeLocalEvent<ShipShieldEmitterComponent, ComponentShutdown>(OnEmitterShutdown); // Mono
 
-        SubscribeLocalEvent<ShipShieldComponent, ComponentShutdown>(OnFieldShutdown); // LuaM
+        SubscribeLocalEvent<ShipShieldComponent, ComponentShutdown>(OnFieldShutdown); // SCM
 
         InitializeCommands();
         InitializeEmitters();
-        InitializeHitscan(); // LuaM
+        InitializeHitscan(); // SCM
         InitializeNebulaAbsorption(); // Lua
     }
 
     private void OnPreventCollide(EntityUid uid, ShipShieldComponent component, ref PreventCollideEvent args)
     {
-        // LuaM-start: the field may receive the collision event before the projectile's phase check.
+        // SCM-start: the field may receive the collision event before the projectile's phase check.
         if (args.Cancelled || !_shipWeaponProjectileQuery.HasComponent(args.OtherEntity) ||
             !_projectileQuery.TryGetComponent(args.OtherEntity, out var projectile) ||
             projectile.ProjectileSpent ||
@@ -233,17 +233,17 @@ public sealed partial class ShipShieldsSystem : EntitySystem
             args.Cancelled = true;
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (component.Source is { } source)
         {
-            RaiseProjectileImpact(uid, args.OtherEntity, projectile); // LuaM
+            RaiseProjectileImpact(uid, args.OtherEntity, projectile); // SCM
             var ev = new ShieldDeflectedEvent(args.OtherEntity, projectile);
             RaiseLocalEvent(source, ref ev);
         }
     }
 
-    private static (EntityUid Grid, bool Online, int Percent, bool Overloaded) GetConsoleState(EntityUid grid, ShipShieldEmitterComponent emitter) // LuaM
+    private static (EntityUid Grid, bool Online, int Percent, bool Overloaded) GetConsoleState(EntityUid grid, ShipShieldEmitterComponent emitter) // SCM
     {
         var limit = emitter.DamageLimit > 0 ? emitter.DamageLimit : 1f;
         var percent = (int) MathF.Round(Math.Clamp(1f - emitter.Damage / limit, 0f, 1f) * 100f);
@@ -254,11 +254,11 @@ public sealed partial class ShipShieldsSystem : EntitySystem
     {
         var parent = Transform(uid).GridUid; // Forge-Change
 
-        // LuaM-start
+        // SCM-start
         DropEmitterShield(uid, emitter);
         if (parent is { } grid)
             RefreshShieldConsoles(grid);
-        // LuaM-end
+        // SCM-end
     }
 
     /// <summary>
@@ -271,14 +271,14 @@ public sealed partial class ShipShieldsSystem : EntitySystem
     private EntityUid ShieldEntity(EntityUid entity, EntityUid? source = null, MapGridComponent? mapGrid = null)
     {
         if (TryComp<ShipShieldedComponent>(entity, out var existingShielded))
-            return source == null || existingShielded.Source == source ? existingShielded.Shield : EntityUid.Invalid; // LuaM
+            return source == null || existingShielded.Source == source ? existingShielded.Shield : EntityUid.Invalid; // SCM
 
         if (!Resolve(entity, ref mapGrid, false) || ShieldForbidden(entity))
             return EntityUid.Invalid;
 
         var prototype = ShipShieldPrototype;
 
-        var shield = Spawn(prototype, new EntityCoordinates(entity, mapGrid.LocalAABB.Center)); // LuaM
+        var shield = Spawn(prototype, new EntityCoordinates(entity, mapGrid.LocalAABB.Center)); // SCM
         var shieldPhysics = EnsureComp<PhysicsComponent>(shield);
         var shieldComp = EnsureComp<ShipShieldComponent>(shield);
         shieldComp.Shielded = entity;
@@ -286,9 +286,9 @@ public sealed partial class ShipShieldsSystem : EntitySystem
 
         // Copy shield color from the generator to the shield visuals
         var shieldVisuals = EnsureComp<ShipShieldVisualsComponent>(shield);
-        // LuaM-start: initialize shader animation state.
-        shieldVisuals.FormStart = _timing.CurTime; // LuaM
-        shieldVisuals.ShatterStart = null; // LuaM
+        // SCM-start: initialize shader animation state.
+        shieldVisuals.FormStart = _timing.CurTime; // SCM
+        shieldVisuals.ShatterStart = null; // SCM
         if (source != null && TryComp<ShipShieldEmitterComponent>(source.Value, out var emitter))
         {
             var color = emitter.ShieldColor;
@@ -297,7 +297,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
             shieldVisuals.ShieldColor = color;
         }
         Dirty(shield, shieldVisuals);
-        // LuaM-end
+        // SCM-end
 
         var chain = GenerateOvalFixture(shield, "shield", shieldPhysics, mapGrid, shieldVisuals.Padding);
 
@@ -338,7 +338,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         if (!Resolve(uid, ref component, false))
             return false;
 
-        // LuaM-start: keep the visual entity briefly for the shatter animation.
+        // SCM-start: keep the visual entity briefly for the shatter animation.
         var shield = component.Shield;
         if (TryComp<ShipShieldEmitterComponent>(component.Source, out var source) && source.Shield == shield)
         {
@@ -347,16 +347,16 @@ public sealed partial class ShipShieldsSystem : EntitySystem
         }
         RemComp<ShipShieldedComponent>(uid);
 
-        if (TryComp<ShipShieldVisualsComponent>(shield, out var visuals) && visuals.ShatterStart == null) // LuaM
+        if (TryComp<ShipShieldVisualsComponent>(shield, out var visuals) && visuals.ShatterStart == null) // SCM
         {
-            visuals.ShatterStart = _timing.CurTime; // LuaM
+            visuals.ShatterStart = _timing.CurTime; // SCM
             Dirty(shield, visuals);
             _physicsSystem.SetCanCollide(shield, false); // Keep the visual fixtures without allowing further hits.
             return true;
         }
 
         TryQueueDel(shield);
-        // LuaM-end
+        // SCM-end
         return true;
     }
 
@@ -383,7 +383,7 @@ public sealed partial class ShipShieldsSystem : EntitySystem
 
         var chain = new ChainShape();
 
-        Span<Vector2> vertices = stackalloc Vector2[ShieldChainVertices + 1]; // LuaM: CreateLoop(radius) > oval vertices with closing edge
+        Span<Vector2> vertices = stackalloc Vector2[ShieldChainVertices + 1]; // SCM: CreateLoop(radius) > oval vertices with closing edge
         var arcLength = MathF.PI * 2f / ShieldChainVertices;
         for (var i = 0; i < ShieldChainVertices; i++)
         {

@@ -1,7 +1,7 @@
 ﻿using Content.Shared.Ghost;
 using Content.Shared.IdentityManagement.Components;
-using Content.Shared._LuaM.Cyberware; // LuaM
-using Content.Shared.Mobs.Components; // LuaM
+using Content.Shared._SCM.Cyberware; // SCM
+using Content.Shared.Mobs.Components; // SCM
 
 namespace Content.Shared.IdentityManagement;
 
@@ -12,14 +12,14 @@ namespace Content.Shared.IdentityManagement;
 /// </summary>
 public static class Identity
 {
-    // LuaM-start
+    // SCM-start
     public static bool HiddenByFrenzy(EntityUid uid, IEntityManager ent, EntityUid? viewer)
     {
         return viewer is { } listener && listener != uid
             && ent.TryGetComponent<BerserkHeartComponent>(listener, out var heart)
             && heart.Frenzy && ent.HasComponent<MobStateComponent>(uid);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     Returns the name that should be used for this entity for identity purposes.
@@ -33,10 +33,10 @@ public static class Identity
         if (meta.EntityLifeStage <= EntityLifeStage.Initializing)
             return meta.EntityName; // Identity component and such will not yet have initialized and may throw NREs
 
-        // LuaM-start: a berserk in frenzy can not tell creatures apart
+        // SCM-start: a berserk in frenzy can not tell creatures apart
         if (HiddenByFrenzy(uid, ent, viewer))
             return Loc.GetString("berserk-heart-unknown-name");
-        // LuaM-end
+        // SCM-end
 
         var uidName = meta.EntityName;
 

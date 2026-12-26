@@ -1,4 +1,4 @@
-using Content.Goobstation.Common.Grab; // LuaM
+using Content.Goobstation.Common.Grab; // SCM
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.Alert;
@@ -393,7 +393,7 @@ public sealed partial class PullingSystem : EntitySystem
             return false;
         }
 
-        var pullerMap = Transform(puller).MapID; // LuaM
+        var pullerMap = Transform(puller).MapID; // SCM
         if (pullerMap == MapId.Nullspace || pullerMap != Transform(pullableUid).MapID)
             return false;
 
@@ -416,12 +416,12 @@ public sealed partial class PullingSystem : EntitySystem
 
         if (pullable.Comp.Puller == pullerUid)
         {
-            // LuaM-start: in combat mode the grab is tightened instead of letting go
+            // SCM-start: in combat mode the grab is tightened instead of letting go
             var regrabEv = new RegrabAttemptEvent(pullable);
             RaiseLocalEvent(pullerUid, ref regrabEv);
             if (regrabEv.Handled)
                 return true;
-            // LuaM-end
+            // SCM-end
 
             return TryStopPull(pullable, pullable.Comp);
         }
@@ -487,7 +487,7 @@ public sealed partial class PullingSystem : EntitySystem
         _interaction.DoContactInteraction(pullableUid, pullerUid);
 
         // Use net entity so it's consistent across client and server.
-        pullableComp.PullJointId = $"pull-joint-{GetNetEntity(pullableUid)}-{GetNetEntity(pullerUid)}"; // LuaM
+        pullableComp.PullJointId = $"pull-joint-{GetNetEntity(pullableUid)}-{GetNetEntity(pullerUid)}"; // SCM
 
         EnsureComp<ActivePullerComponent>(pullerUid);
         pullerComp.Pulling = pullableUid;
@@ -502,7 +502,7 @@ public sealed partial class PullingSystem : EntitySystem
             var joint = _joints.CreateDistanceJoint(pullableUid, pullerUid,
                     pullablePhysics.LocalCenter, pullerPhysics.LocalCenter,
                     id: pullableComp.PullJointId);
-            joint.CollideConnected = pullableComp.CollideWithPuller; // LuaM
+            joint.CollideConnected = pullableComp.CollideWithPuller; // SCM
             // This maximum has to be there because if the object is constrained too closely, the clamping goes backwards and asserts.
             // Internally, the joint length has been set to the distance between the pivots.
             // Add an additional 15cm (pretty arbitrary) to the maximum length for the hard limit.
@@ -519,8 +519,8 @@ public sealed partial class PullingSystem : EntitySystem
         // Messaging
         var message = new PullStartedMessage(pullerUid, pullableUid);
         _modifierSystem.RefreshMovementSpeedModifiers(pullerUid);
-        _alertsSystem.ShowAlert(pullerUid, pullerComp.PullingAlert, 0); // LuaM: severity is the grab stage
-        _alertsSystem.ShowAlert(pullableUid, pullableComp.PulledAlert, 0); // LuaM
+        _alertsSystem.ShowAlert(pullerUid, pullerComp.PullingAlert, 0); // SCM: severity is the grab stage
+        _alertsSystem.ShowAlert(pullableUid, pullableComp.PulledAlert, 0); // SCM
 
         RaiseLocalEvent(pullerUid, message);
         RaiseLocalEvent(pullableUid, message);
@@ -553,12 +553,12 @@ public sealed partial class PullingSystem : EntitySystem
         if (msg.Cancelled)
             return false;
 
-        // LuaM-start: a grabbed one has to break free
+        // SCM-start: a grabbed one has to break free
         var releaseEv = new GrabReleaseAttemptEvent(user, pullerUidNull.Value);
         RaiseLocalEvent(pullableUid, ref releaseEv);
         if (!releaseEv.Released)
             return false;
-        // LuaM-end
+        // SCM-end
 
         StopPulling(pullableUid, pullable);
         return true;

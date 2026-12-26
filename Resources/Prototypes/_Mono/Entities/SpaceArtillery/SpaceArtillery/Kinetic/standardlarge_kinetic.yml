@@ -10,11 +10,11 @@
   suffix: Large, T4
   description: A main battery with dual barrels, delivering rapid, punishing salvos at extreme range. Fires 130x820mm auto shells with slightly reduced brute strength. Can be remotely activated or linked up to a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 15000
   - type: Sprite
@@ -33,16 +33,16 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
         layer:
         - MachineLayer
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashCyrexa # LuaM
+    muzzleFlash: SCMMuzzleFlashCyrexa # SCM
     damageModifier: 2
-    projectileSpeed: 600 # LuaM: 380 > 600
+    projectileSpeed: 600 # SCM: 380 > 600
     minAngle: 0
     maxAngle: 1
     fireRate: 0.2
@@ -86,13 +86,13 @@
   - type: ShipGunType
     shipType: Ballistic
   - type: ShipGunClass
-    shipClass: Superheavy # LuaM: Medium > Superheavy, 12 fire control points
+    shipClass: Superheavy # SCM: Medium > Superheavy, 12 fire control points
   - type: ShipRepairable
     repairTime: 30
     repairCost: 150
   - type: HardpointAnchorableOnly
     class: Ballistic
-    size: Superheavy # LuaM: Heavy > Superheavy
+    size: Superheavy # SCM: Heavy > Superheavy
 
 - type: entity
   id: WeaponTurretCyrexaHomingCluster
@@ -129,21 +129,21 @@
 # AK820 120mm
 
 - type: entity
-  id: WeaponTurretAk820Base # LuaM: WeaponTurretAk820 > WeaponTurretAk820Base, shared by AK820 and AK800
-  abstract: true # LuaM
+  id: WeaponTurretAk820Base # SCM: WeaponTurretAk820 > WeaponTurretAk820Base, shared by AK820 and AK800
+  abstract: true # SCM
   name: AK820 100mm autocannon
   parent:
   - BallisticArtilleryCartridge
-  # - BallisticArtilleryUnanchorableCartridge # LuaM: its RequiresGrid deleted the gun once dragged off the grid
+  # - BallisticArtilleryUnanchorableCartridge # SCM: its RequiresGrid deleted the gun once dragged off the grid
   - BallisticArtilleryTier4HP
   suffix: Large, T4
   description: Large hard hitting naval gun for steady damage. Fires APHEDS rounds, allowing for enhanced penetration, but not as much explosive power as full-sized APHE rounds. Feeds from an 96 round internal magazine.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 16000
   - type: Sprite
@@ -164,14 +164,14 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
         layer:
         - MachineLayer
   - type: Gun
-    projectileSpeed: 500 # LuaM: 360 > 500
+    projectileSpeed: 500 # SCM: 360 > 500
     minAngle: 0
     maxAngle: 0.5
     fireRate: 3.5
@@ -179,7 +179,7 @@
     selectedMode: FullAuto
     availableModes: FullAuto
     shootThermalSignature: 12000000
-    muzzleFlash: LuaMMuzzleFlashAK800 # LuaM
+    muzzleFlash: SCMMuzzleFlashAK800 # SCM
     soundGunshot:
       collection: 120mmAutocannonAK820
     soundEmpty:
@@ -213,7 +213,7 @@
     repairTime: 30
     repairCost: 150
 
-# LuaM-start: AK820 needs a superheavy hardpoint, AK800 does not
+# SCM-start: AK820 needs a superheavy hardpoint, AK800 does not
 - type: entity
   id: WeaponTurretAk820
   parent: WeaponTurretAk820Base
@@ -221,13 +221,13 @@
   - type: HardpointAnchorableOnly
     class: Ballistic
     size: Superheavy
-# LuaM-end
+# SCM-end
 
 - type: entity
   id: WeaponTurretAk800
   name: AK800 100mm autocannon
   parent:
-  - WeaponTurretAk820Base # LuaM: WeaponTurretAk820 > WeaponTurretAk820Base
+  - WeaponTurretAk820Base # SCM: WeaponTurretAk820 > WeaponTurretAk820Base
   suffix: Large, T4
   description: A single-barreled variant of the AK820 autocannon, with less GCS strain but lower firerate. Large hard hitting naval gun for steady damage. Fires APHEDS rounds, allowing for enhanced penetration, but not as much explosive power as full-sized APHE rounds. Feeds from an 96 round internal magazine.
   components:
@@ -237,14 +237,14 @@
     sprite: _Mono/Objects/ShuttleWeapons/ak800.rsi
   - type: Gun
     fireRate: 1.75
-    muzzleFlash: LuaMMuzzleFlashAK800 # LuaM
+    muzzleFlash: SCMMuzzleFlashAK800 # SCM
   - type: ShipGunClass
     shipClass: Heavy
-  # LuaM-start: mounted on a hardpoint like the AK820; only the superheavy universal hardpoint exists
+  # SCM-start: mounted on a hardpoint like the AK820; only the superheavy universal hardpoint exists
   - type: HardpointAnchorableOnly
     class: Ballistic
     size: Superheavy
-  # LuaM-end
+  # SCM-end
 
 # Bofors 203x940mm
 
@@ -259,11 +259,11 @@
   suffix: Large, T4
   description: A single-barrel, heavy artillery cannon designed for cruisers, delivering massive impact with each long-range shot. Can be remotely activated or linked up to a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 15000
   - type: Sprite
@@ -282,15 +282,15 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.5,-0.5,0.5,0.5 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.5,-0.5,0.5,0.5 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
         layer:
         - MachineLayer
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashBofors # LuaM
-    projectileSpeed: 700 # LuaM: 550 > 700
+    muzzleFlash: SCMMuzzleFlashBofors # SCM
+    projectileSpeed: 700 # SCM: 550 > 700
     minAngle: 0
     maxAngle: 1
     fireRate: 0.1
@@ -327,13 +327,13 @@
   - type: ShipGunType
     shipType: Ballistic
   - type: ShipGunClass
-    shipClass: Superheavy # LuaM: Medium > Superheavy, 12 fire control points
+    shipClass: Superheavy # SCM: Medium > Superheavy, 12 fire control points
   - type: ShipRepairable
     repairTime: 30
     repairCost: 150
   - type: HardpointAnchorableOnly
     class: Ballistic
-    size: Superheavy # LuaM: Heavy > Superheavy
+    size: Superheavy # SCM: Heavy > Superheavy
 
 # HADES 203x940mm
 
@@ -341,21 +341,21 @@
   id: WeaponTurretHades
   name: HADES 203mm cannon
   parent:
-  - BallisticArtilleryBase # LuaM: BallisticArtilleryUnanchorable > BallisticArtilleryBase, its RequiresGrid deleted the gun once dragged off the grid
+  - BallisticArtilleryBase # SCM: BallisticArtilleryUnanchorable > BallisticArtilleryBase, its RequiresGrid deleted the gun once dragged off the grid
   - BallisticArtilleryTier5HP
   suffix: Capital/Station, T4
   description: One of the largest chemical-based kinetic weapons in the sector. Its power is only rivaled by mass drivers such as the M381. Automatically reloads full-power 203x940mm shells.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
-# LuaM-start: can be unanchored
+  # SCM-end
+# SCM-start: can be unanchored
   - type: Anchorable
     delay: 30
   - type: Pullable
-# LuaM-end
+# SCM-end
   - type: StaticPrice
     price: 30000
   - type: Sprite
@@ -377,15 +377,15 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
         layer:
         - MachineLayer
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashHades # LuaM
-    projectileSpeed: 700 # LuaM: 550 > 700
+    muzzleFlash: SCMMuzzleFlashHades # SCM
+    projectileSpeed: 700 # SCM: 550 > 700
     minAngle: 0
     maxAngle: 0
     fireRate: 0.2
@@ -410,7 +410,7 @@
     powerUsePassive: 1500
     powerUseActive: 0
   - type: Actions
-  # LuaM-start: ProjectileBatteryAmmoProvider > BallisticAmmoProvider, takes the same shells as the Bofors. The battery stays for firing by signal
+  # SCM-start: ProjectileBatteryAmmoProvider > BallisticAmmoProvider, takes the same shells as the Bofors. The battery stays for firing by signal
   - type: BallisticAmmoProvider
     infiniteUnspawned: true
     whitelist:
@@ -420,7 +420,7 @@
     proto: 255mmCartridgeAPHE
     soundInsert:
       path: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
-  # LuaM-end
+  # SCM-end
   - type: RadarBlip
     radarColor: "#FF0000"
     scale: 2.5
@@ -441,10 +441,10 @@
   - type: HardpointAnchorableOnly
     class: Ballistic
     size: Superheavy
-  # LuaM-start: 24 fire control points instead of the 12 of its weapon class
+  # SCM-start: 24 fire control points instead of the 12 of its weapon class
   - type: FireControllable
     processingPowerCost: 24
-  # LuaM-end
+  # SCM-end
 
 # R-300 320x752mm
 
@@ -456,11 +456,11 @@
   description: A giant, stupid howitzer. A stupid low velocity, a stupid long reload, and a stupidly powerful explosion if you can get it to hit. No AP whatsover.
   abstract: true
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 15000
   - type: Sprite
@@ -480,15 +480,15 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
         layer:
         - MachineLayer
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashR300 # LuaM
-    projectileSpeed: 350 # LuaM: 150 > 350
+    muzzleFlash: SCMMuzzleFlashR300 # SCM
+    projectileSpeed: 350 # SCM: 150 > 350
     minAngle: 0
     maxAngle: 0
     fireRate: 0.05
@@ -522,11 +522,11 @@
   - type: ShipRepairable
     repairTime: 45
     repairCost: 200
-  # LuaM-start: 24 fire control points instead of the 12 of its weapon class
+  # SCM-start: 24 fire control points instead of the 12 of its weapon class
   - type: FireControllable
     processingPowerCost: 24
-  # LuaM-end
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # SCM-end
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Ballistic
   #   size: Heavy # doesnt match who cares
 
@@ -536,16 +536,16 @@
   parent:
   - WeaponTurretR300Base
   - BallisticArtilleryCartridge
-  # - BallisticArtilleryUnanchorableCartridge # LuaM: its RequiresGrid deleted the gun once dragged off the grid
+  # - BallisticArtilleryUnanchorableCartridge # SCM: its RequiresGrid deleted the gun once dragged off the grid
   - BallisticArtilleryTier5HP
   suffix: Capital, T4
   description: A giant, stupid howitzer. A stupid low velocity, a stupid long reload, and a stupidly powerful explosion if you can get it to hit. No AP whatsover.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 15000
   - type: Sprite
@@ -565,14 +565,14 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
         layer:
         - MachineLayer
   - type: Gun
-    projectileSpeed: 350 # LuaM: 40 > 100 > 350
+    projectileSpeed: 350 # SCM: 40 > 100 > 350
     minAngle: 0
     maxAngle: 0
     fireRate: 0.05
@@ -611,11 +611,11 @@
   - type: ShipRepairable
     repairTime: 45
     repairCost: 200
-# LuaM-start: the Howdy needs a hardpoint
+# SCM-start: the Howdy needs a hardpoint
   - type: HardpointAnchorableOnly
     class: Ballistic
     size: Superheavy
-# LuaM-end
+# SCM-end
 
 - type: entity
   id: WeaponTurretR300Infinite
@@ -640,20 +640,20 @@
 # Longbow
 
 - type: entity
-  id: WeaponTurretLongbowBase # LuaM: WeaponTurretLongbow > WeaponTurretLongbowBase, shared with the movable crafted version
-  abstract: true # LuaM
+  id: WeaponTurretLongbowBase # SCM: WeaponTurretLongbow > WeaponTurretLongbowBase, shared with the movable crafted version
+  abstract: true # SCM
   name: L/65 "Longbow" 85mm autocannon
   parent:
-  - BallisticArtilleryBaseMagazine # LuaM: BallisticArtilleryUnanchorableMagazine > BallisticArtilleryBaseMagazine, RequiresGrid moved to WeaponTurretLongbow
+  - BallisticArtilleryBaseMagazine # SCM: BallisticArtilleryUnanchorableMagazine > BallisticArtilleryBaseMagazine, RequiresGrid moved to WeaponTurretLongbow
   - BallisticArtilleryTier5HP
   suffix: Capital/Station, T4
   description: Fires 85mm shells in a 15 round burst from an internal autoloader.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 30000
   - type: Sprite
@@ -671,15 +671,15 @@
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.45,-0.45,0.45,0.45" # LuaM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
+          bounds: "-0.45,-0.45,0.45,0.45" # SCM: -0.6,-0.6,0.6,0.6 > -0.45,-0.45,0.45,0.45, fits a one tile doorway
         density: 1500
         mask:
         - MachineMask
         layer:
         - MachineLayer
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashLongbow # LuaM
-    projectileSpeed: 450 # LuaM: 290 > 450
+    muzzleFlash: SCMMuzzleFlashLongbow # SCM
+    projectileSpeed: 450 # SCM: 290 > 450
     minAngle: 0
     maxAngle: 7
     fireRate: 6
@@ -734,11 +734,11 @@
     class: Ballistic
     size: Superheavy
 
-# LuaM-start: mapped Longbow stays bolted to the grid, the movable crafted ones are in _LuaM/Entities/SpaceArtillery/movable.yml
+# SCM-start: mapped Longbow stays bolted to the grid, the movable crafted ones are in _SCM/Entities/SpaceArtillery/movable.yml
 - type: entity
   id: WeaponTurretLongbow
   parent: WeaponTurretLongbowBase
   suffix: Capital/Station, T4, Bolted
   components:
   - type: RequiresGrid
-# LuaM-end
+# SCM-end

@@ -40,7 +40,7 @@ public sealed partial class DashActionEvent : WorldTargetActionEvent
     [DataField]
     public bool AffectedBySpeed = true;
 
-    // LuaM: the first creature hit by the dash is knocked down, only the mantis blade dash has it
+    // SCM: the first creature hit by the dash is knocked down, only the mantis blade dash has it
     [DataField]
     public bool Impact;
 

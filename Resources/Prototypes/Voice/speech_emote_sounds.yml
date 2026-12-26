@@ -277,7 +277,7 @@
     RobotBeep:
       collection: RobotBeeps
     Yawn:
-      path: /Audio/_Goobstation/Voice/Vox/vox_snore.ogg # LuaM
+      path: /Audio/_Goobstation/Voice/Vox/vox_snore.ogg # SCM
     Snore:
       path: /Audio/_Goobstation/Voice/Vox/vox_snore.ogg
     Sigh:
@@ -477,11 +477,11 @@
     Beep:
       path: /Audio/Machines/twobeep.ogg
     Chime:
-      path: /Audio/Effects/chime.ogg # LuaM
+      path: /Audio/Effects/chime.ogg # SCM
     Buzz:
-      path: /Audio/Effects/Cargo/buzz_sigh.ogg # LuaM
+      path: /Audio/Effects/Cargo/buzz_sigh.ogg # SCM
     Buzz-Two:
-      path: /Audio/Effects/Cargo/buzz_two.ogg # LuaM
+      path: /Audio/Effects/Cargo/buzz_two.ogg # SCM
     Honk:
       path: /Audio/Items/bikehorn.ogg
     Ping:
@@ -522,11 +522,11 @@
     Beep:
       path: /Audio/Machines/twobeep.ogg
     Chime:
-      path: /Audio/Effects/chime.ogg # LuaM
+      path: /Audio/Effects/chime.ogg # SCM
     Buzz:
-      path: /Audio/Effects/Cargo/buzz_sigh.ogg # LuaM
+      path: /Audio/Effects/Cargo/buzz_sigh.ogg # SCM
     Buzz-Two:
-      path: /Audio/Effects/Cargo/buzz_two.ogg # LuaM
+      path: /Audio/Effects/Cargo/buzz_two.ogg # SCM
     Honk:
       path: /Audio/Items/bikehorn.ogg
     Ping:

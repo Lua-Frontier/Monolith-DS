@@ -9,11 +9,11 @@
   suffix: Small, T1
   description: A light 14mm ballistic autocannon designed for rapid fire point defense and suppressing smaller targets at close range. Cheap, light, and can be remotely activated or linked up to a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 250
   - type: Sprite
@@ -31,7 +31,7 @@
     ports:
     - Toggle
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashL85 # LuaM
+    muzzleFlash: SCMMuzzleFlashL85 # SCM
     damageModifier: 5
     fireRate: 10
     recoil: 5 # 1/5x
@@ -95,7 +95,7 @@
   - type: ShipRepairable
     repairTime: 10
     repairCost: 20
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Ballistic
   #   size: Light
 
@@ -110,11 +110,11 @@
   suffix: Medium, T2
   description: A heavy duty rapid fire 20x141mm autocannon, originally mounted as a dogfighting weapon on atmospheric craft. Low range, but devastating damage.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 1000
   - type: Sprite
@@ -131,7 +131,7 @@
     ports:
     - Toggle
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashRAC30 # LuaM
+    muzzleFlash: SCMMuzzleFlashRAC30 # SCM
     damageModifier: 1
     fireRate: 25
     recoil: 5 # 1/5x
@@ -175,6 +175,6 @@
   - type: ShipRepairable
     repairTime: 15
     repairCost: 40
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Ballistic
   #   size: Medium

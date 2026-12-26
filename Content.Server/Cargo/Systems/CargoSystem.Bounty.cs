@@ -6,7 +6,7 @@ using Content.Server.NameIdentifier;
 using Content.Server.Stack;
 using Content.Shared._NF.Bank;
 using Content.Shared._NF.Medical; // Frontier
-using Content.Shared._LuaM.Cargo; // LuaM
+using Content.Shared._SCM.Cargo; // SCM
 using Content.Shared.Access.Components;
 using Content.Shared.Cargo;
 using Content.Shared.Cargo.Components;
@@ -76,7 +76,7 @@ public sealed partial class CargoSystem
 
         var label = Spawn(component.BountyLabelId, Transform(uid).Coordinates);
         component.NextPrintTime = _timing.CurTime + component.PrintDelay;
-        SetupBountyLabel(label, station, bounty.Value, localePrefix: CompOrNull<BountyConsoleLocaleComponent>(uid)?.Prefix); // LuaM: localePrefix
+        SetupBountyLabel(label, station, bounty.Value, localePrefix: CompOrNull<BountyConsoleLocaleComponent>(uid)?.Prefix); // SCM: localePrefix
         _audio.PlayPvs(component.PrintSound, uid);
     }
 
@@ -111,7 +111,7 @@ public sealed partial class CargoSystem
         _audio.PlayPvs(component.SkipSound, uid);
     }
 
-    public void SetupBountyLabel(EntityUid uid, EntityUid stationId, CargoBountyData bounty, PaperComponent? paper = null, CargoBountyLabelComponent? label = null, string? localePrefix = null) // LuaM: localePrefix
+    public void SetupBountyLabel(EntityUid uid, EntityUid stationId, CargoBountyData bounty, PaperComponent? paper = null, CargoBountyLabelComponent? label = null, string? localePrefix = null) // SCM: localePrefix
     {
         if (!Resolve(uid, ref paper, ref label) || !_protoMan.TryIndex<CargoBountyPrototype>(bounty.Bounty, out var prototype))
             return;
@@ -119,15 +119,15 @@ public sealed partial class CargoSystem
         label.Id = bounty.Id;
         label.AssociatedStationId = stationId;
         var msg = new FormattedMessage();
-        // LuaM-start: own texts
+        // SCM-start: own texts
         msg.AddText(BountyConsoleLoc.Get(localePrefix, "bounty-manifest-header", ("id", bounty.Id)));
         msg.PushNewline();
         msg.AddText(BountyConsoleLoc.Get(localePrefix, "bounty-manifest-list-start"));
-        // LuaM-end
+        // SCM-end
         msg.PushNewline();
         foreach (var entry in prototype.Entries)
         {
-            // LuaM: own texts
+            // SCM: own texts
             msg.AddMarkupOrThrow($"- {BountyConsoleLoc.Get(localePrefix, "bounty-console-manifest-entry",
                 ("amount", entry.Amount),
                 ("item", Loc.GetString(entry.Name)))}");
@@ -191,13 +191,13 @@ public sealed partial class CargoSystem
             if(bountyPrototype.Reward > 0)
                 _stack.SpawnMultiple(bountyPrototype.RewardProto, bountyPrototype.Reward, sold.ToCoordinates()); // It spawns it on the coordinates of the bounty instead of the console because idgaf. Maybe if someone bothered putting console coordinates in I would do it properly.
 
-            // LuaM-start: Bonus rewards
-            foreach (var bonus in bountyPrototype.BonusRewards) // LuaM
+            // SCM-start: Bonus rewards
+            foreach (var bonus in bountyPrototype.BonusRewards) // SCM
             {
                 if (bonus.Amount > 0)
                     _stack.SpawnMultiple(bonus.Prototype, bonus.Amount, sold.ToCoordinates());
             }
-            // LuaM-end
+            // SCM-end
             TryRemoveBounty(station, bounty.Value, false);
             FillBountyDatabase(station);
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"Bounty \"{bounty.Value.Bounty}\" (id:{bounty.Value.Id}) was fulfilled");

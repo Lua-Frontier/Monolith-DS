@@ -1,0 +1,152 @@
+# TSFMC branch only.
+- type: latheRecipePack
+  id: SCMShipGunAssemblyTsf
+  recipes:
+  - SCMShipGunChargerMk1
+  - SCMShipGunChargerMk2
+  - SCMShipGunChargerMk3
+  - SCMShipGunChargerMk4
+  - SCMShipGunFireControlModule
+  - SCMShipGunFrameLightBallistic
+  - SCMShipGunFrameLightEnergy
+  - SCMShipGunBarrelRAC30
+  - SCMShipGunBarrelType35
+  - SCMShipGunBarrelCerberus
+  - SCMShipGunFrameMissilePlatform
+  - SCMShipGunFrameArtillery
+  - SCMShipGunBarrelPaladin
+  - SCMShipGunBarrelTarnyx
+  - SCMShipGunBarrelEquinox
+  - SCMShipGunFrameHeavyEnergy
+  - SCMShipGunBarrelType54
+  - SCMShipGunBarrelPrometheus
+  - SCMShipGunFrameHeavyArtillery
+  - SCMShipGunBarrelBofors
+  - SCMShipGunBarrelCyrexa
+  - SCMShipGunBarrelLongbow
+  - SCMShipGunBarrelAK820
+  - SCMShipGunBarrelScylla
+  - MachineGCSUltraCircuitboard
+  - MachineGCSExtraCircuitboard
+
+# PDV branch only.
+- type: latheRecipePack
+  id: SCMShipGunAssemblyPdv
+  recipes:
+  - SCMShipGunChargerMk1
+  - SCMShipGunChargerMk2
+  - SCMShipGunChargerMk3
+  - SCMShipGunChargerMk4
+  - SCMShipGunFireControlModule
+  - SCMShipGunFrameLightBallistic
+  - SCMShipGunFrameArtillery
+  - SCMShipGunFrameMissilePlatform
+  - SCMShipGunBarrelAdder
+  - SCMShipGunBarrelFang
+  - SCMShipGunBarrelSerpent
+  - SCMShipGunBarrelTrident
+  - SCMShipGunBarrelVanquisher
+  - SCMShipGunFrameHeavyArtillery
+  - SCMShipGunBarrelBofors
+  - SCMShipGunBarrelCyrexa
+  - SCMShipGunBarrelLongbow
+  - SCMShipGunBarrelR300
+  - SCMShipGunBarrelHydra
+  - SCMShipGunBarrelEchidna
+  - SCMShipGunBarrelLeviathan
+  - MachineGCSUltraCircuitboard
+  - MachineGCSExtraCircuitboard
+
+# USSP branch only, shared by the USSP and Viper Group lathes.
+- type: latheRecipePack
+  id: SCMShipGunAssemblyUssp
+  recipes:
+  - SCMShipGunChargerMk1
+  - SCMShipGunChargerMk2
+  - SCMShipGunChargerMk3
+  - SCMShipGunChargerMk4
+  - SCMShipGunFireControlModule
+  - SCMShipGunFrameLightBallistic
+  - SCMShipGunFrameArtillery
+  - SCMShipGunFrameLightEnergy
+  - SCMShipGunBarrelAdder
+  - SCMShipGunBarrelFang
+  - SCMShipGunBarrelImpulseLaser
+  - SCMShipGunFrameMissilePlatform
+  - SCMShipGunBarrelPaladin
+  - SCMShipGunBarrelTrident
+  - SCMShipGunBarrelVanquisher
+  - SCMShipGunFrameHeavyArtillery
+  - SCMShipGunBarrelBofors
+  - SCMShipGunBarrelCyrexa
+  - SCMShipGunBarrelHydra
+  - SCMShipGunBarrelEchidna
+  - SCMShipGunBarrelLeviathan
+  - MachineGCSUltraCircuitboard
+
+# MMC branch only.
+- type: latheRecipePack
+  id: SCMShipGunAssemblyMmc
+  recipes:
+  - SCMShipGunChargerMk1
+  - SCMShipGunChargerMk2
+  - SCMShipGunChargerMk3
+  - SCMShipGunChargerMk4
+  - SCMShipGunFireControlModule
+  - SCMShipGunFrameLightBallistic
+  - SCMShipGunFrameLightEnergy
+  - SCMShipGunBarrelRAC30
+  - SCMShipGunBarrelAC35
+  - SCMShipGunBarrelType35
+  - SCMShipGunFrameHeavyArtillery
+  - SCMShipGunFrameMissilePlatform
+  - SCMShipGunBarrelBofors
+  - SCMShipGunBarrelCyrexa
+  - SCMShipGunBarrelTrident
+  - SCMShipGunFrameHeavyEnergy
+  - SCMShipGunBarrelAK820
+  - SCMShipGunBarrelHades
+  - SCMShipGunBarrelApollo
+  - MachineGCSUltraCircuitboard
+
+# Civilian branch only, for the military, ammo and mercenary techfabs.
+- type: latheRecipePack
+  id: SCMShipGunAssemblyCivilian
+  recipes:
+  - SCMShipGunChargerMk1
+  - SCMShipGunChargerMk2
+  - SCMShipGunChargerMk3
+  - SCMShipGunChargerMk4
+  - SCMShipGunFireControlModule
+  - SCMShipGunFrameLightBallistic
+  - SCMShipGunFrameArtillery
+  - SCMShipGunBarrelL85
+  - SCMShipGunBarrelFlare
+  - SCMShipGunBarrelAK570
+  - SCMShipGunBarrelDravon
+  - SCMShipGunFrameMissilePlatform
+  - SCMShipGunBarrelVespera
+  - SCMShipGunBarrelVanyk
+  - SCMShipGunBarrelTovek
+  - SCMShipGunFrameLightEnergy
+  - SCMShipGunBarrelM220
+  - SCMShipGunBarrelPhalanx
+  - SCMShipGunFrameHeavyArtillery
+  - SCMShipGunFrameMassDriver
+  - SCMShipGunBarrelAK800
+  - SCMShipGunBarrelKargil
+  - SCMShipGunBarrelCharonette
+  - MachineGCSHighCircuitboard
+  - MilitaryTechfabMachineCircuitboard
+
+# Printed without research on the security techfab of Colossus.
+- type: latheRecipePack
+  id: SCMShipGunAssemblyColossus
+  recipes:
+  - SCMShipGunChargerMk2
+  - SCMShipGunChargerMk4
+  - SCMShipGunFireControlModule
+  - SCMShipGunFrameLightEnergy
+  - SCMShipGunFrameHeavyEnergy
+  - SCMShipGunBarrelMoros
+  - SCMShipGunBarrelShkval

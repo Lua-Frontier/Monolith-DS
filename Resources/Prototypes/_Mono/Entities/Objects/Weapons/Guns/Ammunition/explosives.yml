@@ -67,12 +67,12 @@
     layers:
     - state: baton
       map: ["enum.AmmoVisualLayers.Base"]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: grenade40
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#5c98ff"
-    # LuaM-end
+    # SCM-end
   - type: Appearance
   - type: SpentAmmoVisuals
     state: baton
@@ -93,12 +93,12 @@
     layers:
     - state: blast
       map: ["enum.AmmoVisualLayers.Base"]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: grenade40
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#ff4635"
-    # LuaM-end
+    # SCM-end
   - type: Appearance
   - type: SpentAmmoVisuals
     state: blast
@@ -116,12 +116,12 @@
     layers:
     - state: flash
       map: ["enum.AmmoVisualLayers.Base"]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: grenade40
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#fff89c"
-    # LuaM-end
+    # SCM-end
   - type: Appearance
   - type: SpentAmmoVisuals
     state: flash
@@ -142,12 +142,12 @@
     layers:
     - state: frag
       map: ["enum.AmmoVisualLayers.Base"]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: grenade40
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#e39862"
-    # LuaM-end
+    # SCM-end
   - type: Appearance
   - type: SpentAmmoVisuals
     state: frag
@@ -165,12 +165,12 @@
     layers:
     - state: emp
       map: ["enum.AmmoVisualLayers.Base"]
-    # LuaM-start
-    - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
+    # SCM-start
+    - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/tips.rsi
       state: grenade40
       map: ["enum.AmmoVisualLayers.Tip"]
       color: "#ac8aff"
-    # LuaM-end
+    # SCM-end
   - type: Appearance
   - type: SpentAmmoVisuals
     state: frag

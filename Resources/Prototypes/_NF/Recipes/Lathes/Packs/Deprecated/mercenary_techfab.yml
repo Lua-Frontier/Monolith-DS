@@ -19,7 +19,7 @@
   - ToolboxElectricalNF
   - ToolboxMechanicalNF
   - ToolboxEmergencyNF
-# LuaM-commented-start: removed base recipes
+# SCM-commented-start: removed base recipes
 ## Basic parts
   # - CableStack
   # - LightTube
@@ -30,23 +30,23 @@
   # - LedLightBulb
   # - SodiumLightBulb
   # - ExteriorLightBulb
-# LuaM-commented-end
+# SCM-commented-end
   - ConveyorBeltAssembly
-# LuaM-commented-start: removed base recipes
+# SCM-commented-start: removed base recipes
   # - PowerCellSmall
   # - PowerCellMedium
 ## Basic electronics
   # - SignalTimerElectronics
   # - CellRechargerCircuitboard
   # - BorgChargerCircuitboard
-# LuaM-commented-end
+# SCM-commented-end
   - WeaponCapacitorRechargerCircuitboard
-  - AmmoTechFabCircuitboardLuaM # LuaM
-  # - AirTank # Commented by LuaM: removed base recipes
+  - AmmoTechFabCircuitboardSCM # SCM
+  # - AirTank # Commented by SCM: removed base recipes
 # Mercenary techfab
 ## Clothing / Armor
   - RiotShield
-# LuaM-commented-start: removed base recipes
+# SCM-commented-start: removed base recipes
   # - ClothingNeckIFFNeutral
   # - ClothingNeckIFFGreen
   # - ClothingNeckIFFRed
@@ -57,24 +57,24 @@
   # - ClothingHeadHelmetBasic
   # - ClothingOuterVestWebMercenary
   # - ClothingOuterVestWebMercenaryBlack
-# LuaM-commented-end
-  - ClothingNeckWearableCamera # LuaM
+# SCM-commented-end
+  - ClothingNeckWearableCamera # SCM
   - ClothingBeltMercenaryWebbing
   - ClothingBeltMilitaryWebbing
-  # - ClothingHandsMercenaryGlovesCombat # Commented by LuaM: removed base recipes
+  # - ClothingHandsMercenaryGlovesCombat # Commented by SCM: removed base recipes
   - ClothingHandsGlovesCombat
-  # - ClothingShoesBootsMercenary # Commented by LuaM: removed base recipes
+  # - ClothingShoesBootsMercenary # Commented by SCM: removed base recipes
   - ClothingShoesBootsCombat
   - ClothingShoesBootsJack
   - ClothingEyesGlassesMercenary
-  # - ClothingEyesGlassesSunglasses # Commented by LuaM: removed base recipes
+  # - ClothingEyesGlassesSunglasses # Commented by SCM: removed base recipes
   - ClothingMaskGasMercenary
   - ClothingMaskBreathMedicalSecurity
   - ClothingMaskGasSecurity
   - ClothingBeltBandolier
 ## EVA / Hardsuits
-  # - ClothingOuterEVASuitMercenary # Commented by LuaM: removed base recipes
-  # - ClothingOuterEVASuitPrivateSec # Commented by LuaM: removed base recipes
+  # - ClothingOuterEVASuitMercenary # Commented by SCM: removed base recipes
+  # - ClothingOuterEVASuitPrivateSec # Commented by SCM: removed base recipes
 ## Storage
   - MedkitCombat
   - WeaponCaseShort
@@ -83,7 +83,7 @@
   - WeaponCaseHeavyAmmo #Mono
   - WeaponCaseShortAmmo
   - WeaponCaseShortExplosives
-  - ArmorPlateStorageT1Recipe # LuaM
+  - ArmorPlateStorageT1Recipe # SCM
 ## Weapons
   - CombatKnife
   - WeaponLaserSvalinn # After the changes made to windows shouldn't be that much of an issue now if it's widely available
@@ -95,7 +95,7 @@
   - WeaponRifleNovaliteC1
   - WeaponRifleGestio
   - WeaponSubMachineGunKnallstock # Mono
-  # - BaseBallBatNF # Commented by LuaM: removed base recipes
+  # - BaseBallBatNF # Commented by SCM: removed base recipes
   - CrossbowModern
   - WeaponPistolPollock
   - WeaponRifleSVSUSSP #Mono
@@ -126,7 +126,7 @@
   - ArmorPlateHeat #Mono
   - ArmorPlateSpeed #Mono
   - TelescopicShield
-  # LuaM-commented-start:
+  # SCM-commented-start:
   # - ClothingOuterArmorBulletproofNF
   # - ClothingOuterCoatBHTrench
   # - ClothingOuterArmorPunkRandomized
@@ -145,7 +145,7 @@
   # - ClothingUniformRandomPunkCroptopShorts
   # - ClothingOuterCoatLettermanRandomized
   # - ClothingOuterCoatBomberRandomized
-  # LuaM-commented-end
+  # SCM-commented-end
   - ClothingBackpackJack
 ## EVA / Hardsuits
   - ClothingOuterHardsuitCap
@@ -171,8 +171,8 @@
   - ClothingBackpackDuffelHolding
   - ClothingBackpackMessengerHolding
   - FlashlightSecliteNF
-  - ArmorPlateStorageT2Recipe # LuaM
-  - ShipVoucherXenoRecipe # LuaM
+  - ArmorPlateStorageT2Recipe # SCM
+  - ShipVoucherXenoRecipe # SCM
 ## Weapons
   - WeaponGrapplingGun
   - KatanaNF

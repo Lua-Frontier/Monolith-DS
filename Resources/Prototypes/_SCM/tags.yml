@@ -1,0 +1,268 @@
+# В АЛФАВИТНОМ ПОРЯДКЕ!!!
+- type: Tag
+  id: AnomalyCore
+
+- type: Tag
+  id: Cartridge18x160mm
+
+- type: Tag
+  id: Cartridge9x19mmRubber
+
+- type: Tag
+  id: Cartridge762x25mmFMJ
+
+- type: Tag
+  id: ConstructionLoot
+
+- type: Tag
+  id: CrateBluespaceElectronics
+
+- type: Tag
+  id: DatadiskEncrypted
+
+- type: Tag
+  id: MonolithicCrystalMediumCrafting
+
+- type: Tag
+  id: MonolithicCrystalLargeCrafting
+
+- type: Tag
+  id: EnergySwordCrafting
+
+- type: Tag
+  id: FanElectronics
+
+- type: Tag
+  id: Fence
+
+- type: Tag
+  id: FittedBra # SCM
+
+- type: Tag
+  id: GrenadeLauncher
+
+- type: Tag
+  id: SCMShipGunBarrelAC35
+
+- type: Tag
+  id: SCMShipGunBarrelAK570
+
+- type: Tag
+  id: SCMShipGunBarrelAK800
+
+- type: Tag
+  id: SCMShipGunBarrelAK820
+
+- type: Tag
+  id: SCMShipGunBarrelAdder
+
+- type: Tag
+  id: SCMShipGunBarrelApollo
+
+- type: Tag
+  id: SCMShipGunBarrelBofors
+
+- type: Tag
+  id: SCMShipGunBarrelCerberus
+
+- type: Tag
+  id: SCMShipGunBarrelCharonette
+
+- type: Tag
+  id: SCMShipGunBarrelCyrexa
+
+- type: Tag
+  id: SCMShipGunBarrelDravon
+
+- type: Tag
+  id: SCMShipGunBarrelEchidna
+
+- type: Tag
+  id: SCMShipGunBarrelEquinox
+
+- type: Tag
+  id: SCMShipGunBarrelFang
+
+- type: Tag
+  id: SCMShipGunBarrelFlare
+
+- type: Tag
+  id: SCMShipGunBarrelHades
+
+- type: Tag
+  id: SCMShipGunBarrelHydra
+
+- type: Tag
+  id: SCMShipGunBarrelImpulseLaser
+
+- type: Tag
+  id: SCMShipGunBarrelKargil
+
+- type: Tag
+  id: SCMShipGunBarrelL85
+
+- type: Tag
+  id: SCMShipGunBarrelLeviathan
+
+- type: Tag
+  id: SCMShipGunBarrelLightMunitionsBay
+
+- type: Tag
+  id: SCMShipGunBarrelLongbow
+
+- type: Tag
+  id: SCMShipGunBarrelM220
+
+- type: Tag
+  id: SCMShipGunBarrelMoros
+
+- type: Tag
+  id: SCMShipGunBarrelPaladin
+
+- type: Tag
+  id: SCMShipGunBarrelPhalanx
+
+- type: Tag
+  id: SCMShipGunBarrelPrometheus
+
+- type: Tag
+  id: SCMShipGunBarrelR300
+
+- type: Tag
+  id: SCMShipGunBarrelRAC30
+
+- type: Tag
+  id: SCMShipGunBarrelScylla
+
+- type: Tag
+  id: SCMShipGunBarrelSerpent
+
+- type: Tag
+  id: SCMShipGunBarrelShkval
+
+- type: Tag
+  id: SCMShipGunBarrelTarnyx
+
+- type: Tag
+  id: SCMShipGunBarrelTovek
+
+- type: Tag
+  id: SCMShipGunBarrelTrident
+
+- type: Tag
+  id: SCMShipGunBarrelType35
+
+- type: Tag
+  id: SCMShipGunBarrelType54
+
+- type: Tag
+  id: SCMShipGunBarrelVanquisher
+
+- type: Tag
+  id: SCMShipGunBarrelVanyk
+
+- type: Tag
+  id: SCMShipGunBarrelVespera
+
+- type: Tag
+  id: SCMShipGunChargerMk1
+
+- type: Tag
+  id: SCMShipGunChargerMk2
+
+- type: Tag
+  id: SCMShipGunChargerMk3
+
+- type: Tag
+  id: SCMShipGunChargerMk4
+
+- type: Tag
+  id: SCMShipGunFireControlModule
+
+- type: Tag
+  id: Magazine762x25mmBox
+
+- type: Tag
+  id: Magazine762x25mmDrum
+
+- type: Tag
+  id: Magazine762x25mmKedr
+
+- type: Tag
+  id: MagazineBoxSmart
+
+- type: Tag
+  id: MagazineBox55_SAM
+
+- type: Tag
+  id: MagazineSaiga
+
+- type: Tag
+  id: ScienceDevice
+
+- type: Tag
+  id: TrashBagWhitelist
+
+- type: Tag
+  id: VehicleSmashIgnore
+
+- type: Tag
+  id: XenoArtifact
+
+
+- type: Tag
+  id: FentanylCrystal
+
+- type: Tag
+  id: SinkElectronics
+
+- type: Tag
+  id: SinkWideElectronics
+
+# Ingredients of the trophy hardsuits
+- type: Tag
+  id: BioSuit
+
+- type: Tag
+  id: BlankMediPen
+
+- type: Tag
+  id: ChitinChunk
+
+- type: Tag
+  id: FoodMeatDragon
+
+- type: Tag
+  id: HardsuitChitin
+
+- type: Tag
+  id: HardsuitGoliath
+
+- type: Tag
+  id: HivelordRemains
+
+- type: Tag
+  id: ModsuitCoreStandard
+
+- type: Tag
+  id: OrganDermalArmor
+
+- type: Tag
+  id: OrganDragonHeart
+
+- type: Tag
+  id: OrganDragonLungs
+
+- type: Tag
+  id: OrganGoliathHeart
+
+- type: Tag
+  id: ResinJelly
+
+- type: Tag
+  id: SCMHullArmor
+
+# SCM-start
+- type: Tag
+  id: WebCocoon
+# SCM-end

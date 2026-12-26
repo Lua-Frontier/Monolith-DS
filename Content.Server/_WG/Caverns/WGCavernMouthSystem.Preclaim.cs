@@ -21,7 +21,7 @@ public sealed partial class WGCavernMouthSystem
 
     private void OnPreloadStarting(ref WGPlanetPreloadStartingEvent args)
     {
-        if (!_claimsEnabled || !TryComp<WGCavernGroundComponent>(args.Ground, out var comp) || IsCityBasement(comp)) // LuaM
+        if (!_claimsEnabled || !TryComp<WGCavernGroundComponent>(args.Ground, out var comp) || IsCityBasement(comp)) // SCM
             return;
 
         var ground = new Entity<WGCavernGroundComponent>(args.Ground, comp);

@@ -23,7 +23,7 @@
   - type: Sprite
     state: icon
   - type: Item
-    size: Ginormous # LuaM: Normal > Ginormous, belts don't fit into bags
+    size: Ginormous # SCM: Normal > Ginormous, belts don't fit into bags
   - type: Clothing
     slots: [belt]
     equipSound:
@@ -51,13 +51,13 @@
     containers:
       storagebase: !type:Container
         ents: []
-      item: !type:ContainerSlot # LuaM
+      item: !type:ContainerSlot # SCM
   - type: UserInterface
     interfaces:
       enum.StorageUiKey.Key:
         type: StorageBoundUserInterface
-  - type: Matchbox # LuaM
-  - type: ItemSlots # LuaM
+  - type: Matchbox # SCM
+  - type: ItemSlots # SCM
     slots:
       item:
         name: clothing-webbing-sidearm

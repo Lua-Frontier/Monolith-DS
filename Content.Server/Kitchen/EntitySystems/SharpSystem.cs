@@ -1,4 +1,4 @@
-﻿using Content.Server._LuaM.Stacks; // LuaM
+﻿using Content.Server._SCM.Stacks; // SCM
 using Content.Server.Body.Systems;
 using Content.Server.Kitchen.Components;
 using Content.Server.Nutrition.EntitySystems;
@@ -35,7 +35,7 @@ public sealed partial class SharpSystem : EntitySystem
     [Dependency] private TransformSystem _transform = default!;
     [Dependency] private IRobustRandom _robustRandom = default!;
     [Dependency] private ISharedAdminLogManager _adminLogger = default!;
-    [Dependency] private UnitStackSystem _unitStack = default!; // LuaM
+    [Dependency] private UnitStackSystem _unitStack = default!; // SCM
 
     public override void Initialize()
     {
@@ -111,7 +111,7 @@ public sealed partial class SharpSystem : EntitySystem
             return;
         }
 
-        _unitStack.DetachRest(args.Args.Target.Value); // LuaM: only one fruit of a produce stack gets butchered
+        _unitStack.DetachRest(args.Args.Target.Value); // SCM: only one fruit of a produce stack gets butchered
 
         var spawnEntities = EntitySpawnCollection.GetSpawns(butcher.SpawnedEntities, _robustRandom);
         var coords = _transform.GetMapCoordinates(args.Args.Target.Value);

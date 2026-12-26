@@ -16,7 +16,7 @@ using Robust.Shared.Physics.Events;
 using Robust.Shared.Physics.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Spawners;
-using Robust.Shared.Timing; // LuaM
+using Robust.Shared.Timing; // SCM
 using System.Numerics;
 
 namespace Content.Server._Mono.NPC.HTN;
@@ -31,8 +31,8 @@ public sealed partial class ShipSteeringSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ShuttleSystem _shuttle = default!;
     [Dependency] private TargetSeekingSystem _seeking = default!;
-    [Dependency] private IGameTiming _timing = default!; // LuaM
-    [Dependency] private Content.Server._LuaM.Nebula.NebulaAvoidanceSystem _nebulaAvoidance = default!; // LuaM
+    [Dependency] private IGameTiming _timing = default!; // SCM
+    [Dependency] private Content.Server._SCM.Nebula.NebulaAvoidanceSystem _nebulaAvoidance = default!; // SCM
 
     [Dependency] private EntityQuery<MapGridComponent> _gridQuery;
     [Dependency] private EntityQuery<ProjectileGridPhaseComponent> _phaseQuery;
@@ -55,11 +55,11 @@ public sealed partial class ShipSteeringSystem : EntitySystem
     {
         base.Initialize();
 
-        SubscribeLocalEvent<ShipSteererComponent, GetShuttleInputsEvent>(OnSteererGetInputsSafe); // LuaM
+        SubscribeLocalEvent<ShipSteererComponent, GetShuttleInputsEvent>(OnSteererGetInputsSafe); // SCM
         SubscribeLocalEvent<ShipSteererComponent, PilotedShuttleRelayedEvent<StartCollideEvent>>(OnShuttleStartCollide);
     }
 
-    // LuaM-start: this runs inside the physics step, an exception here stops movement for the whole server
+    // SCM-start: this runs inside the physics step, an exception here stops movement for the whole server
     private readonly HashSet<EntityUid> _steeringErrorLogged = new();
 
     private void OnSteererGetInputsSafe(Entity<ShipSteererComponent> ent, ref GetShuttleInputsEvent args)
@@ -78,7 +78,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
                 Log.Error($"Ship steering failed for {ToPrettyString(ent)}, input skipped: {e}");
         }
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnSteererGetInputs(Entity<ShipSteererComponent> ent, ref GetShuttleInputsEvent args)
     {
@@ -111,7 +111,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         if (mapTarget.MapId != shipPos.MapId)
             return;
 
-        // LuaM-start
+        // SCM-start
         if (ent.Comp.AvoidNebulae)
         {
             var shipCenter = new MapCoordinates(Vector2.Transform(shipGrid.LocalAABB.Center, _transform.GetWorldMatrix(shipXform)), shipPos.MapId);
@@ -119,7 +119,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
             if (ent.Comp.NebulaStopPoint is { } stopPoint)
                 mapTarget = new MapCoordinates(stopPoint, mapTarget.MapId);
         }
-        // LuaM-end
+        // SCM-end
 
         // gather context
         var shipNorthAngle = _transform.GetWorldRotation(shipXform);
@@ -141,16 +141,16 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         if (ent.Comp.Status == ShipSteeringStatus.InRange)
             return;
 
-        // LuaM-start
+        // SCM-start
         var faceVec = toTargetVec;
         if (!inRange && ent.Comp.AvoidNebulae && ent.Comp.NebulaDetour is { } detour)
         {
             destMapPos = new MapCoordinates(detour, shipPos.MapId);
             faceVec = detour - shipPos.Position;
         }
-        // LuaM-end
+        // SCM-end
 
-        Angle? targetAngle = inRange && ent.Comp.InRangeRotation is { } rot ? rot : (ent.Comp.AlwaysFaceTarget ? faceVec.ToWorldAngle() : null); // LuaM: faceVec
+        Angle? targetAngle = inRange && ent.Comp.InRangeRotation is { } rot ? rot : (ent.Comp.AlwaysFaceTarget ? faceVec.ToWorldAngle() : null); // SCM: faceVec
 
         var config = new SteeringConfig
         {
@@ -194,14 +194,14 @@ public sealed partial class ShipSteeringSystem : EntitySystem
             TargetGridUid = targetGrid,
 
             RotationCompensation = ref ent.Comp.RotationCompensation,
-            Steerer = ent.Comp, // LuaM
-            InRange = inRange, // LuaM
+            Steerer = ent.Comp, // SCM
+            InRange = inRange, // SCM
 
             FrameTime = args.FrameTime
         };
 
         args.Input = ProcessMovement(ref context, config);
-        args.SetMaxVelocity = ent.Comp.MaxVelocity; // LuaM
+        args.SetMaxVelocity = ent.Comp.MaxVelocity; // SCM
     }
 
     /// <summary>
@@ -235,12 +235,12 @@ public sealed partial class ShipSteeringSystem : EntitySystem
                     && MathF.Abs(angVel) < maxArrivedAngVel)
                 {
                     var good = true;
-                    if (!comp.ForceArrive && comp.InRangeRotation is { } targetWorldRot) // LuaM: ForceArrive
+                    if (!comp.ForceArrive && comp.InRangeRotation is { } targetWorldRot) // SCM: ForceArrive
                     {
                         var wishRotateBy = ShortestAngleDistance(shipNorthAngle + new Angle(Math.PI), targetWorldRot);
                         good = MathF.Abs((float)wishRotateBy.Theta) < comp.RotationTolerance;
                     }
-                    else if (!comp.ForceArrive && comp.AlwaysFaceTarget) // LuaM: ForceArrive
+                    else if (!comp.ForceArrive && comp.AlwaysFaceTarget) // SCM: ForceArrive
                     {
                         var wishRotateBy = ShortestAngleDistance(shipNorthAngle + new Angle(Math.PI) - targetAngleOffset, toTargetVec.ToWorldAngle());
                         good = MathF.Abs((float)wishRotateBy.Theta) < comp.RotationTolerance;
@@ -306,7 +306,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         strafeInput = GetGoodThrustVector(strafeInput, ctx.Shuttle) * MathF.Min(1f, wishInputVec.Length());
 
         // also set us to anchor dampening if we wish to brake
-        // LuaM-start
+        // SCM-start
         var speed = ctx.ShipBody.LinearVelocity.Length();
         var steerer = ctx.Steerer;
         var wantAnchor = brakeInput == 1f
@@ -357,7 +357,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         _shuttle.SetInertiaDampening(ctx.ShipUid, ctx.ShipBody, ctx.Shuttle, ctx.ShipXform, mode);
 
         return new ShuttleInput(strafeInput, rotationInput, brakeInput);
-        // LuaM-end
+        // SCM-end
     }
 
     private BrakeContext GetBrakeContext(ref SteeringContext ctx, float maxArrivedVel)
@@ -696,7 +696,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
 
         wishAngleActual += config.TargetAngleOffset;
 
-        // LuaM-start: a single NaN stored in RotationCompensation made Math.Sign throw every tick and froze all physics
+        // SCM-start: a single NaN stored in RotationCompensation made Math.Sign throw every tick and froze all physics
         var angAccel = _mover.GetAngularAcceleration(ctx.Shuttle, ctx.ShipBody);
         if (!float.IsFinite(angAccel) || angAccel < 0f)
             angAccel = 0f;
@@ -706,7 +706,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
 
         if (!double.IsFinite(wishAngleActual.Theta) || !double.IsFinite(ctx.ShipNorthAngle.Theta))
             return new RotationResult(0f, 0f);
-        // LuaM-end
+        // SCM-end
 
         var wishAngle = wishAngleActual + ctx.RotationCompensation;
 
@@ -728,13 +728,13 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         // this is clamped to [-1, 1] downstream, but need to invert input
         var rotationInput = angAccel == 0f ? 0f : -wishDeltaAngleVel / angAccel / ctx.FrameTime;
 
-        // LuaM-start: never keep or output a non-finite value
+        // SCM-start: never keep or output a non-finite value
         if (!float.IsFinite(ctx.RotationCompensation))
             ctx.RotationCompensation = 0f;
 
         if (!float.IsFinite(rotationInput) || !float.IsFinite(wishAngleVel))
             return new RotationResult(0f, 0f);
-        // LuaM-end
+        // SCM-end
 
         return new RotationResult(rotationInput, wishAngleVel);
     }
@@ -861,8 +861,8 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         public ref float RotationCompensation;
         // misc
         public float FrameTime;
-        public ShipSteererComponent Steerer; // LuaM
-        public bool InRange; // LuaM
+        public ShipSteererComponent Steerer; // SCM
+        public bool InRange; // SCM
     }
 
     private record struct SteeringConfig
@@ -893,11 +893,11 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         public Angle? AngleOverride;
     }
 
-    // LuaM-start
+    // SCM-start
     private const float AnchorReleaseFraction = 0.5f;
     private static readonly TimeSpan InRangeAlignTimeout = TimeSpan.FromSeconds(2);
     private static readonly TimeSpan DampeningChangeDelay = TimeSpan.FromSeconds(1);
-    // LuaM-end
+    // SCM-end
 
     private readonly record struct BrakeContext(float BrakeAccel, float BrakePath, float LeftoverBrakePath);
 

@@ -1,11 +1,11 @@
 - type: vessel
   id: Tethys
-  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
+  parent: BaseVesselVanguard # SCM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV Tethys
   description: A surveillance and early-warning ship for monitoring.
-  locName: vessel-tethys-name # LuaM
-  locDescription: vessel-tethys-desc # LuaM
-  price: 75000 # LuaM: 103700 > 75000, estimated at ~69000 without the stealth generators
+  locName: vessel-tethys-name # SCM
+  locDescription: vessel-tethys-desc # SCM
+  price: 75000 # SCM: 103700 > 75000, estimated at ~69000 without the stealth generators
   category: Medium
   group: BlackMarket
   access: Pirate

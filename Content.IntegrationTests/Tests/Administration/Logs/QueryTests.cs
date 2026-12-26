@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using System.Threading; // LuaM
+using System.Threading; // SCM
 using Content.Server.Administration.Logs;
 using Content.Server.GameTicking;
 using Content.Shared.Database;
@@ -14,7 +14,7 @@ namespace Content.IntegrationTests.Tests.Administration.Logs;
 [TestOf(typeof(AdminLogSystem))]
 public sealed class QueryTests
 {
-    // LuaM-start
+    // SCM-start
     [Test]
     public async Task MissingAndCancelledRoundQueriesDoNotBlockTheNextRequest()
     {
@@ -34,7 +34,7 @@ public sealed class QueryTests
         Assert.That(result.Count, Is.EqualTo(await logs.CountLogs(id)));
         await pair.CleanReturnAsync();
     }
-    // LuaM-end
+    // SCM-end
 
     [Test]
     public async Task QuerySingleLog()

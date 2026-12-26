@@ -1,0 +1,24 @@
+- type: trait
+  id: Deafness
+  name: trait-scm-deafness-name
+  description: trait-scm-deafness-desc
+  category: Physical
+  cost: -2
+  traitGear: ClothingNeckHearingAid
+  speciesBlacklist:
+  - IPC
+  components:
+  - type: DeafTrait
+
+- type: trait
+  id: ChemicalDependency
+  name: trait-scm-chemical-dependency-name
+  description: trait-scm-chemical-dependency-desc
+  category: Physical
+  cost: -4
+  speciesBlacklist:
+  - IPC
+  components:
+  - type: ChemicalDependency
+    blacklist:
+    - Naltrexone # the cure for addictions

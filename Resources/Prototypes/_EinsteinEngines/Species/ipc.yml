@@ -31,7 +31,7 @@
     HeadTop: MobHumanoidAnyMarking
     HeadSide: MobHumanoidAnyMarking
     Tail: MobHumanoidAnyMarking
-    Hair: MobHumanoidAnyMarking # LuaM
+    Hair: MobHumanoidAnyMarking # SCM
     Chest: MobIPCTorso
     LArm: MobIPCLArm
     RArm: MobIPCRArm
@@ -45,17 +45,17 @@
 
 - type: markingPoints
   id: MobIPCMarkingLimits
-  onlyWhitelisted: true # LuaM
-  whitelistExemptCategories: [ Hair ] # LuaM
+  onlyWhitelisted: true # SCM
+  whitelistExemptCategories: [ Hair ] # SCM
   points:
-# LuaM-start:
+# SCM-start:
     Hair:
       points: 1
       required: false
     FacialHair:
       points: 0
       required: false
-# LuaM-end.
+# SCM-end.
     Head:
       points: 1
       required: true

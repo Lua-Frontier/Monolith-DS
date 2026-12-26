@@ -1,0 +1,51 @@
+- type: rpInteraction
+  id: StrikeCoolPose
+  category: Torso
+  kind: Soft
+  sound:
+    collection: RpClick
+  selfMessages: RpStrikeCoolPoseSelfMessages
+  icon: _SCM/Interface/RpPanel/cool_pose.png
+
+- type: rpInteraction
+  id: HugWings
+  category: Torso
+  kind: Soft
+  range: 1.5
+  sound:
+    collection: RpPat
+  messages: RpHugWingsMessages
+  icon: _SCM/Interface/RpPanel/hug-wings.png
+  userRequirements:
+  - !type:SpeciesRequirement
+    species:
+    - Harpy
+    - Moth
+
+- type: rpInteraction
+  id: Hug
+  category: Torso
+  kind: Soft
+  range: 1.5
+  sound:
+    collection: RpPat
+  messages: RpHugMessages
+  icon: _SCM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: ElbowNudge
+  category: Torso
+  kind: Soft
+  sound:
+    collection: RpPat
+  messages: RpElbowNudgeMessages
+  icon: _SCM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: Bow
+  category: Torso
+  kind: Soft
+  sound:
+    collection: RpClick
+  selfMessages: RpBowSelfMessages
+  icon: _SCM/Interface/RpPanel/cool_pose.png

@@ -98,8 +98,8 @@ public sealed partial class AirlockSystem : SharedAirlockSystem
                 ||  state == DoorState.Opening
                 ||  state == DoorState.Denying
                 || (state == DoorState.Open && comp.OpenUnlitVisible)
-				|| (state == DoorState.Closed && comp.OpenUnlitVisible)) // LuaM: Port-airlocks-resprite
-//                || (_appearanceSystem.TryGetData<bool>(uid, DoorVisuals.ClosedLights, out var closedLights, args.Component) && closedLights)) // Commented by LuaM: Port-airlocks-resprite
+				|| (state == DoorState.Closed && comp.OpenUnlitVisible)) // SCM: Port-airlocks-resprite
+//                || (_appearanceSystem.TryGetData<bool>(uid, DoorVisuals.ClosedLights, out var closedLights, args.Component) && closedLights)) // Commented by SCM: Port-airlocks-resprite
                     && !boltedVisible && !emergencyLightsVisible;
         }
 

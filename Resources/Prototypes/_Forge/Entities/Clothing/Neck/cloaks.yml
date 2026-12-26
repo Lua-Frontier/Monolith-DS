@@ -21,7 +21,7 @@
       - state: equipped-NECK-on
         color: "#a9b6bd"
         shader: unshaded
-#  - type: StaticPrice # Commented by LuaM
+#  - type: StaticPrice # Commented by SCM
 #    price: 200
 #    vendPrice: 19000
 
@@ -41,7 +41,7 @@
   id: ClothingNeckCloakEmpirePreafectDiplomacy
   name: lord-preafect cloak
   description: A lord's luxurious cloak symbolizing his allegiance to the Imperial Diplomatic Corps.
-#  suffix: Empire # Commented by LuaM
+#  suffix: Empire # Commented by SCM
   components:
   - type: Sprite
     sprite: _Corvax/Forge/Clothing/Neck/Cloaks/Empire/preafect_d.rsi
@@ -51,7 +51,7 @@
   id: ClothingNeckCloakEmpirePreafectViolet
   name: lord-preafect cloak
   description: A lord's luxurious cloak symbolizing his devotion to the church.
-#  suffix: Empire # Commented by LuaM
+#  suffix: Empire # Commented by SCM
   components:
   - type: Sprite
     sprite: _Corvax/Forge/Clothing/Neck/Cloaks/Empire/preafect_v.rsi
@@ -61,7 +61,7 @@
   id: ClothingNeckCloakEmpirePreafectOrange
   name: lord-preafect cloak
   description: A lord's luxurious cloak, signifying his allegiance to the Imperial military forces.
-#  suffix: Empire # Commented by LuaM
+#  suffix: Empire # Commented by SCM
   components:
   - type: Sprite
     sprite: _Corvax/Forge/Clothing/Neck/Cloaks/Empire/preafect_o.rsi
@@ -71,7 +71,7 @@
   id: ClothingNeckCloakEmpirePreafect
   name: lord-preafect cloak
   description: A lord's luxurious cloak, indicating his allegiance to aristocratic circles.
-#  suffix: Empire # Commented by LuaM
+#  suffix: Empire # Commented by SCM
   components:
   - type: Sprite
     sprite: _Corvax/Forge/Clothing/Neck/Cloaks/Empire/preafect.rsi
@@ -80,7 +80,7 @@
   parent: ClothingNeckBase
   id: ClothingNeckMantleRenegade
   name: renegade's mantle
-#  suffix: Ренегаты # Commented by LuaM
+#  suffix: Ренегаты # Commented by SCM
   description: Is it legal?
   components:
   - type: Sprite
@@ -92,7 +92,7 @@
   parent: ClothingNeckBase
   id: ClothingNeckCloakRenegade
   name: renegade cloak
-#  suffix: Ренегаты # Commented by LuaM
+#  suffix: Ренегаты # Commented by SCM
   description: Is it legal?
   components:
   - type: Sprite
@@ -102,7 +102,7 @@
   parent: ClothingNeckBase
   id: ClothingNeckCloakRenegadeCaptain
   name: renegade captain cloak
-#  suffix: Renegades # Commented by LuaM
+#  suffix: Renegades # Commented by SCM
   description: Is it legal?
   components:
   - type: Sprite

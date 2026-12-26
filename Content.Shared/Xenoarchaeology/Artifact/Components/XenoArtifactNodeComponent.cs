@@ -64,7 +64,7 @@ public sealed partial class XenoArtifactNodeComponent : Component
     /// The amount of points a node is worth with no scaling
     /// </summary>
     [DataField, AutoNetworkedField]
-    public float BasePointValue = 5320; // Lua: 1000<4000 // LuaM: 4000 > 5320 (+33%)
+    public float BasePointValue = 5320; // Lua: 1000<4000 // SCM: 4000 > 5320 (+33%)
 
     /// <summary>
     /// Amount of points available currently for extracting.

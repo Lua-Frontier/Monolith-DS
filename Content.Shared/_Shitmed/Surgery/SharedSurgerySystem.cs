@@ -26,7 +26,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
-using Content.Shared.Stacks; // LuaM
+using Content.Shared.Stacks; // SCM
 using Content.Shared.Body.Organ;
 
 namespace Content.Shared._Shitmed.Medical.Surgery;
@@ -50,7 +50,7 @@ public abstract partial class SharedSurgerySystem : EntitySystem
     [Dependency] private StandingStateSystem _standing = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedCorticalBorerSystem _corticalBorer = default!;
-    [Dependency] private SharedStackSystem _stack = default!; // LuaM
+    [Dependency] private SharedStackSystem _stack = default!; // SCM
 
     private readonly Dictionary<EntProtoId, EntityUid> _surgeries = new();
 
@@ -90,17 +90,17 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         if (!_timing.IsFirstTimePredicted)
             return;
 
-        if (args.Handled) // LuaM
+        if (args.Handled) // SCM
             return;
 
-        // LuaM-start
+        // SCM-start
         if (args.Cancelled)
         {
             var cancelled = new SurgeryStepFailedEvent(ent, args.Target ?? ent);
             RaiseLocalEvent(args.User, ref cancelled);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (args.Target is not { } target
             || !IsSurgeryValid(ent, target, args.Surgery, args.Step, args.User, out var surgery, out var part, out var step)
@@ -108,23 +108,23 @@ public abstract partial class SharedSurgerySystem : EntitySystem
             || !CanPerformStep(args.User, ent, part, step, false))
         {
             Log.Warning($"{ToPrettyString(args.User)} tried to start invalid surgery.");
-            // LuaM-start
+            // SCM-start
             var failed = new SurgeryStepFailedEvent(ent, args.Target ?? ent);
             RaiseLocalEvent(args.User, ref failed);
-            // LuaM-end
+            // SCM-end
             return;
         }
 
-        var repeatable = HasComp<SurgeryRepeatableStepComponent>(step); // LuaM
-        args.Repeat = (repeatable && !IsStepComplete(ent, part, args.Step, surgery)); // LuaM
+        var repeatable = HasComp<SurgeryRepeatableStepComponent>(step); // SCM
+        args.Repeat = (repeatable && !IsStepComplete(ent, part, args.Step, surgery)); // SCM
         var ev = new SurgeryStepEvent(args.User, ent, part, GetTools(args.User), surgery);
         RaiseLocalEvent(step, ref ev);
         RefreshUI(ent);
 
-        // LuaM-start
+        // SCM-start
         var performed = new SurgeryStepPerformedEvent(ent, part, step, IsStepComplete(ent, part, args.Step, surgery), repeatable);
         RaiseLocalEvent(args.User, ref performed);
-        // LuaM-end
+        // SCM-end
     }
 
     private void OnCloseIncisionValid(Entity<SurgeryCloseIncisionConditionComponent> ent, ref SurgeryValidEvent args)

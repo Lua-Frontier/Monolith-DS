@@ -24,7 +24,7 @@ public sealed class PlantAnalyzerBoundUserInterface : BoundUserInterface
         _window.OpenCenteredLeft();
     }
 
-    // LuaM: scan results arrive as a UI state, which the engine only applies when it changed.
+    // SCM: scan results arrive as a UI state, which the engine only applies when it changed.
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);

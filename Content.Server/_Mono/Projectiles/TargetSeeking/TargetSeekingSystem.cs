@@ -21,7 +21,7 @@ public sealed partial class TargetSeekingSystem : EntitySystem
     private EntityQuery<ProjectileComponent> _projectileQuery;
     private EntityQuery<PhysicsComponent> _physicsQuery;
 
-    private static readonly TimeSpan AcquireInterval = TimeSpan.FromSeconds(0.25); // LuaM
+    private static readonly TimeSpan AcquireInterval = TimeSpan.FromSeconds(0.25); // SCM
 
     public override void Initialize()
     {
@@ -196,9 +196,9 @@ public sealed partial class TargetSeekingSystem : EntitySystem
                     xform
                 );
             }
-            else if (_gameTiming.CurTime >= seekingComp.NextAcquire) // LuaM: the search walks every shuttle console, don't run it every tick
+            else if (_gameTiming.CurTime >= seekingComp.NextAcquire) // SCM: the search walks every shuttle console, don't run it every tick
             {
-                seekingComp.NextAcquire = _gameTiming.CurTime + AcquireInterval; // LuaM
+                seekingComp.NextAcquire = _gameTiming.CurTime + AcquireInterval; // SCM
                 // Try to acquire a new target
                 AcquireTarget(uid, seekingComp, xform);
             }
@@ -213,14 +213,14 @@ public sealed partial class TargetSeekingSystem : EntitySystem
         var closestDistance = float.MaxValue;
         EntityUid? bestTarget = null;
 
-        // LuaM-start
+        // SCM-start
         if (component.ScanArc <= 0f)
             return;
 
         var sourceMap = transform.MapID;
         var sourcePos = _transform.GetWorldPosition(transform);
         var currentRotation = _transform.GetWorldRotation(transform);
-        // LuaM-end
+        // SCM-end
 
         // Look for shuttles to target
         var shuttleQuery = EntityQueryEnumerator<TargetSeekingTargetComponent>();
@@ -229,7 +229,7 @@ public sealed partial class TargetSeekingSystem : EntitySystem
         {
             var targetXform = Transform(targetUid);
 
-            // LuaM-start
+            // SCM-start
             if (targetXform.MapID != sourceMap)
                 continue;
 
@@ -237,7 +237,7 @@ public sealed partial class TargetSeekingSystem : EntitySystem
             var distance = Vector2.Distance(sourcePos, targetPos);
             if (distance > component.DetectionRange)
                 continue;
-            // LuaM-end
+            // SCM-end
 
             // If this entity has a grid UID, use that as our actual target
             // This targets the ship grid rather than just the console

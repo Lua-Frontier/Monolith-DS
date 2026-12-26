@@ -52,8 +52,8 @@
 - type: entity
   id: BannerNanotrasen
   parent: BannerBase
-  name: NanoTrasen banner # LuaM
-  description: A banner displaying the NanoTrasen logo. It looks rather cheap. # LuaM
+  name: NanoTrasen banner # SCM
+  description: A banner displaying the NanoTrasen logo. It looks rather cheap. # SCM
   components:
   - type: Sprite
     sprite: _NF/Structures/Decoration/banner.rsi # Frontier - unique sprites
@@ -118,7 +118,7 @@
   id: BannerSyndicate
   parent: BannerBase
   name: syndicate banner
-  description: The Syndicate once used this banner to stir up hatred for NanoTrasen. # LuaM
+  description: The Syndicate once used this banner to stir up hatred for NanoTrasen. # SCM
   components:
   - type: Sprite
     sprite: _NF/Structures/Decoration/banner.rsi # Frontier - unique sprites

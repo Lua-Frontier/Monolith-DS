@@ -136,7 +136,7 @@ public abstract partial class SharedWieldableSystem : EntitySystem
     // Mono - Needed for attachments.
     public void RefreshModifiers(Entity<GunWieldBonusComponent?> gun)
     {
-        if (!Resolve(gun, ref gun.Comp, false)) // LuaM
+        if (!Resolve(gun, ref gun.Comp, false)) // SCM
             return;
 
         var comp = gun.Comp;

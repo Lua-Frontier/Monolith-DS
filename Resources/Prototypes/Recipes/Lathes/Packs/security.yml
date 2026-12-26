@@ -10,7 +10,7 @@
   - TargetHuman
   - TargetSyndicate
   - Zipties
-  # LuaM-start:
+  # SCM-start:
   - ArmorPlateStorageT1Recipe
   # Basic tools
   - Wirecutter
@@ -29,7 +29,7 @@
   - ToolboxElectricalNF
   - ToolboxMechanicalNF
   - ToolboxEmergencyNF
-  # LuaM-end
+  # SCM-end
 
 # Practice ammo/mags and practice weapons
 - type: latheRecipePack

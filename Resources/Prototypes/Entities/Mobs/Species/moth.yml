@@ -100,11 +100,11 @@
       - map: [ "enum.HumanoidVisualLayers.LArm" ]
       - map: [ "enum.HumanoidVisualLayers.RLeg" ]
       - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-      - map: [ "underwearb" ] # LuaM
-      - map: [ "underweart" ] # LuaM
+      - map: [ "underwearb" ] # SCM
+      - map: [ "underweart" ] # SCM
       - map: [ "enum.HumanoidVisualLayers.LFoot" ]
       - map: [ "enum.HumanoidVisualLayers.RFoot" ]
-      - map: [ "socks" ] # LuaM
+      - map: [ "socks" ] # SCM
       - map: [ "jumpsuit" ]
       - map: [ "enum.HumanoidVisualLayers.LHand" ]
       - map: [ "enum.HumanoidVisualLayers.RHand" ]
@@ -113,7 +113,7 @@
         sprite: Objects/Misc/handcuffs.rsi
         state: body-overlay-2
         visible: false
-      - map: [ "finger" ] # LuaM
+      - map: [ "finger" ] # SCM
       - map: [ "gloves" ]
       - map: [ "ears" ]
       - map: [ "id" ] # Mono - move from between belt and back
@@ -129,11 +129,11 @@
       - map: [ "enum.HumanoidVisualLayers.Hair" ]
       - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
       - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
-      - map: [ "watches" ] # LuaM
-      - map: [ "hairpin" ] # LuaM
+      - map: [ "watches" ] # SCM
+      - map: [ "hairpin" ] # SCM
       - map: [ "head" ]
-      - map: [ "necklace" ] # LuaM
-      - map: [ "bodycam" ] # LuaM
+      - map: [ "necklace" ] # SCM
+      - map: [ "bodycam" ] # SCM
       - map: [ "neck" ]
       - map: [ "helmetcover" ]
       - map: [ "helmetattachment" ]
@@ -144,14 +144,14 @@
         state: "creampie_moth"
         visible: false
   - type: Inventory
-    # LuaM-start
+    # SCM-start
     maleDisplacements:
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: narrow-bra
-    # LuaM-end
+    # SCM-end
     femaleDisplacements:
       jumpsuit:
         sizeMaps:
@@ -168,14 +168,14 @@
   - type: HumanoidAppearance
     species: Moth
   - type: Inventory
-    # LuaM-start
+    # SCM-start
     maleDisplacements:
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: narrow-bra
-    # LuaM-end
+    # SCM-end
     femaleDisplacements:
       jumpsuit:
         sizeMaps:

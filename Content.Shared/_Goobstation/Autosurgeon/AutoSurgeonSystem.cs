@@ -1,25 +1,25 @@
 using System.Linq;
-using Content.Shared._LuaM.Autosurgeon; // LuaM
-using Content.Shared._LuaM.Cyberware; // LuaM
+using Content.Shared._SCM.Autosurgeon; // SCM
+using Content.Shared._SCM.Cyberware; // SCM
 using Content.Shared._Shitmed.BodyEffects;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
 using Content.Shared.Body.Systems;
-using Content.Shared.Buckle.Components; // LuaM
-using Content.Shared.Damage.Components; // LuaM
+using Content.Shared.Buckle.Components; // SCM
+using Content.Shared.Damage.Components; // SCM
 using Content.Shared.DoAfter;
 using Content.Shared.Examine;
 using Content.Shared.Forensics;
-using Content.Shared.Implants; // LuaM
-using Content.Shared.Implants.Components; // LuaM
-using Content.Shared.Interaction; // LuaM
+using Content.Shared.Implants; // SCM
+using Content.Shared.Implants.Components; // SCM
+using Content.Shared.Interaction; // SCM
 using Content.Shared.Item.ItemToggle.Components;
-using Content.Shared.Popups; // LuaM
-using Content.Shared.Stacks; // LuaM
-using Content.Shared.Tools.Systems; // LuaM
-using Content.Shared.Whitelist; // LuaM
+using Content.Shared.Popups; // SCM
+using Content.Shared.Stacks; // SCM
+using Content.Shared.Tools.Systems; // SCM
+using Content.Shared.Whitelist; // SCM
 using Robust.Shared.Audio.Systems;
-using Robust.Shared.Containers; // LuaM
+using Robust.Shared.Containers; // SCM
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
@@ -32,15 +32,15 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
 {
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedBodySystem _body = default!;
-    [Dependency] private SharedContainerSystem _container = default!; // LuaM
-    [Dependency] private SharedPopupSystem _popup = default!; // LuaM
-    [Dependency] private EntityWhitelistSystem _whitelist = default!; // LuaM
+    [Dependency] private SharedContainerSystem _container = default!; // SCM
+    [Dependency] private SharedPopupSystem _popup = default!; // SCM
+    [Dependency] private EntityWhitelistSystem _whitelist = default!; // SCM
     [Dependency] private IComponentFactory _componentFactory = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private INetManager _netManager = default!;
     [Dependency] private ISerializationManager _serializationManager = default!;
-    [Dependency] private SharedStackSystem _stack = default!; // LuaM
-    [Dependency] private SharedToolSystem _tool = default!; // LuaM
+    [Dependency] private SharedStackSystem _stack = default!; // SCM
+    [Dependency] private SharedToolSystem _tool = default!; // SCM
 
     public override void Initialize()
     {
@@ -49,11 +49,11 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
         SubscribeLocalEvent<AutoSurgeonComponent, ItemToggleActivateAttemptEvent>(OnActivated);
         SubscribeLocalEvent<AutoSurgeonComponent, AutoSurgeonDoAfterEvent>(OnDoAfter);
         SubscribeLocalEvent<AutoSurgeonComponent, ExaminedEvent>(OnExamined);
-        SubscribeLocalEvent<AutoSurgeonComponent, InteractUsingEvent>(OnInteractUsing); // LuaM
-        SubscribeLocalEvent<AutoSurgeonComponent, AutoSurgeonDisassembleDoAfterEvent>(OnDisassembleDoAfter); // LuaM
+        SubscribeLocalEvent<AutoSurgeonComponent, InteractUsingEvent>(OnInteractUsing); // SCM
+        SubscribeLocalEvent<AutoSurgeonComponent, AutoSurgeonDisassembleDoAfterEvent>(OnDisassembleDoAfter); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     private void OnInteractUsing(Entity<AutoSurgeonComponent> ent, ref InteractUsingEvent args)
     {
         if (args.Handled || !ent.Comp.Used)
@@ -85,7 +85,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
 
         QueueDel(ent);
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnActivated(Entity<AutoSurgeonComponent> ent, ref ItemToggleActivateAttemptEvent args)
     {
@@ -95,7 +95,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
         if (ent.Comp.Used || args.User == null)
             return;
 
-        // LuaM-start: whoever is buckled to the autosurgeon gets the surgery, otherwise the one who turned it on
+        // SCM-start: whoever is buckled to the autosurgeon gets the surgery, otherwise the one who turned it on
         var target = args.User.Value;
         if (TryComp<StrapComponent>(ent, out var strap)
             && strap.BuckledEntities.FirstOrDefault() is { Valid: true } buckled)
@@ -108,7 +108,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                 _popup.PopupEntity(Loc.GetString("autosurgeon-implant-already"), target, args.User.Value);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         if (!_doAfter.TryStartDoAfter(new DoAfterArgs(
                 EntityManager,
@@ -116,7 +116,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                 ent.Comp.DoAfterTime,
                 new AutoSurgeonDoAfterEvent(),
                 ent.Owner,
-                target, // LuaM: args.User > target
+                target, // SCM: args.User > target
                 ent.Owner)
             {
                 BreakOnMove = true,
@@ -146,7 +146,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             return;
         }
 
-        // LuaM-start: autosurgeons that install a subdermal implant
+        // SCM-start: autosurgeons that install a subdermal implant
         if (ent.Comp.Implant is { } implantProto)
         {
             _audio.Stop(ent.Comp.ActiveSound);
@@ -190,7 +190,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             if (ent.Comp.OneTimeUse)
                 ent.Comp.Used = true;
             Dirty(ent);
-            RaiseInstalled(args.Target.Value); // LuaM
+            RaiseInstalled(args.Target.Value); // SCM
             return;
         }
 
@@ -226,10 +226,10 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             if (ent.Comp.OneTimeUse)
                 ent.Comp.Used = true;
             Dirty(ent);
-            RaiseInstalled(args.Target.Value); // LuaM
+            RaiseInstalled(args.Target.Value); // SCM
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         var isBodyPart = ent.Comp.TargetOrgan == null;
 
@@ -278,7 +278,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                     return;
                 }
 
-                // LuaM-start: the organ goes into its own slot, not into the first free one
+                // SCM-start: the organ goes into its own slot, not into the first free one
                 if (!_body.InsertOrgan(parent, newPart, newOrganComp.SlotId))
                 {
                     if (_container.TryGetContainer(parent, SharedBodySystem.GetOrganContainerId(newOrganComp.SlotId), out var slotContainer)
@@ -292,7 +292,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                         return;
                     }
                 }
-                // LuaM-end
+                // SCM-end
             }
 
             _audio.Stop(ent.Comp.ActiveSound);
@@ -300,7 +300,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             if (ent.Comp.OneTimeUse)
                 ent.Comp.Used = true;
             Dirty(ent);
-            RaiseInstalled(args.Target.Value); // LuaM
+            RaiseInstalled(args.Target.Value); // SCM
             return;
         }
 
@@ -328,13 +328,13 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             return;
         }
 
-        var applied = true; // LuaM
+        var applied = true; // SCM
         if (ent.Comp.TargetOrgan == null)
-            applied = HandleBodyPart(args.Target.Value, part, ent.Comp.ComponentsToUser, ent.Comp.ReplaceUserComponents, ent.Comp.UpgradeTier); // LuaM: replace, tier
+            applied = HandleBodyPart(args.Target.Value, part, ent.Comp.ComponentsToUser, ent.Comp.ReplaceUserComponents, ent.Comp.UpgradeTier); // SCM: replace, tier
         else
             HandleOrgan(args.Target.Value, part, ent.Comp.ComponentsToUser);
 
-        // LuaM-start: nothing to upgrade, the user already has it or something better, so the autosurgeon is not used up
+        // SCM-start: nothing to upgrade, the user already has it or something better, so the autosurgeon is not used up
         if (!applied)
         {
             _audio.Stop(ent.Comp.ActiveSound);
@@ -342,22 +342,22 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                 _popup.PopupEntity(Loc.GetString("autosurgeon-implant-already"), args.Target.Value, args.Target.Value);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
-        // LuaM-start: humanity cost of the upgrade, stored on the part so a repeated upgrade doesn't count twice
+        // SCM-start: humanity cost of the upgrade, stored on the part so a repeated upgrade doesn't count twice
         if (ent.Comp.HumanityCost > 0 && (ent.Comp.HumanityKey ?? Prototype(ent)?.ID) is { } upgradeId)
             EnsureComp<CyberwareHumanityComponent>(part).Upgrades[upgradeId] = ent.Comp.HumanityCost;
-        // LuaM-end
+        // SCM-end
 
         _audio.Stop(ent.Comp.ActiveSound);
 
         if (ent.Comp.OneTimeUse)
             ent.Comp.Used = true;
         Dirty(ent);
-        RaiseInstalled(args.Target.Value); // LuaM
+        RaiseInstalled(args.Target.Value); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Whether a tiered upgrade, like platelet factories, has nothing to improve in this body.
     /// </summary>
@@ -391,20 +391,20 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
         var ev = new CyberwareInstalledEvent();
         RaiseLocalEvent(target, ref ev);
     }
-    // LuaM-end
+    // SCM-end
 
-    private bool HandleBodyPart(EntityUid user, EntityUid part, ComponentRegistry? comps, bool replace = false, int tier = 0) // LuaM: replace, tier, returns whether anything was applied
+    private bool HandleBodyPart(EntityUid user, EntityUid part, ComponentRegistry? comps, bool replace = false, int tier = 0) // SCM: replace, tier, returns whether anything was applied
     {
         if (!TryComp<BodyPartComponent>(part, out var partComp)
         || comps == null)
             return true;
 
-        TryComp<AutoSurgeonUpgradeTiersComponent>(part, out var tiers); // LuaM
+        TryComp<AutoSurgeonUpgradeTiersComponent>(part, out var tiers); // SCM
 
         var addedToOnAdd = new ComponentRegistry();
         foreach (var (name, data) in comps)
         {
-            // LuaM: the part already has this upgrade at the same or a higher tier
+            // SCM: the part already has this upgrade at the same or a higher tier
             if (tier > 0 && tiers != null && tiers.Tiers.TryGetValue(name, out var oldTier) && oldTier >= tier)
                 continue;
 
@@ -412,27 +412,27 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             {
                 if (partComp.OnAdd.TryAdd(name, data))
                     addedToOnAdd.Add(name, data);
-                // LuaM-start: an improved version takes the old one's place
+                // SCM-start: an improved version takes the old one's place
                 else if (replace)
                 {
                     partComp.OnAdd[name] = data;
                     addedToOnAdd.Add(name, data);
                 }
-                // LuaM-end
+                // SCM-end
             }
             else
             {
-                // LuaM: a registry of its own, so later components of this autosurgeon go through the same checks
+                // SCM: a registry of its own, so later components of this autosurgeon go through the same checks
                 partComp.OnAdd = new ComponentRegistry { { name, data } };
                 addedToOnAdd.Add(name, data);
             }
         }
 
-        var addedToUser = AddComponents(user, addedToOnAdd, replace); // LuaM: replace
+        var addedToUser = AddComponents(user, addedToOnAdd, replace); // SCM: replace
         if (addedToUser == null)
             return true;
 
-        // LuaM-start
+        // SCM-start
         if (addedToUser.Count == 0)
             return false;
 
@@ -442,25 +442,25 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             foreach (var name in addedToUser.Keys)
                 tiers.Tiers[name] = tier;
         }
-        // LuaM-end
+        // SCM-end
 
-        // LuaM-start: implants, kept while the part is disabled by wounds
+        // SCM-start: implants, kept while the part is disabled by wounds
         var implants = EnsureComp<AutoSurgeonPartEffectsComponent>(part);
         implants.Components.UnionWith(addedToUser.Keys);
         Dirty(part, implants);
-        // LuaM-end
+        // SCM-end
 
         var partEffectComp = EnsureComp<BodyPartEffectComponent>(part);
         foreach (var (name, data) in addedToUser)
         {
-            // LuaM: keep the newest version, so it is the one put back if the component gets lost
+            // SCM: keep the newest version, so it is the one put back if the component gets lost
             if (replace)
                 partEffectComp.Active[name] = data;
             else
                 partEffectComp.Active.TryAdd(name, data);
         }
 
-        return true; // LuaM
+        return true; // SCM
     }
 
     private void HandleOrgan(EntityUid user, EntityUid organ, ComponentRegistry? comps)
@@ -497,11 +497,11 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
     {
         args.PushMarkup(ent.Comp.Used ? Loc.GetString("gun-cartridge-spent") : Loc.GetString("gun-cartridge-unspent")); // Yes gun locale, and?
 
-        if (ent.Comp.Used) // LuaM
+        if (ent.Comp.Used) // SCM
             args.PushMarkup(Loc.GetString("autosurgeon-disassemble-examine"));
     }
 
-    private ComponentRegistry? AddComponents(EntityUid ent, ComponentRegistry? comps, bool replace = false) // Returns actually added components // LuaM: replace
+    private ComponentRegistry? AddComponents(EntityUid ent, ComponentRegistry? comps, bool replace = false) // Returns actually added components // SCM: replace
     {
         if (comps == null)
             return null;
@@ -513,10 +513,10 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             var newComp = (Component)_componentFactory.GetComponent(name);
             if (HasComp(ent, newComp.GetType()))
             {
-                // LuaM: implanted damage protection replaces the same one from a trait instead of being skipped
+                // SCM: implanted damage protection replaces the same one from a trait instead of being skipped
                 if (newComp is DamageProtectionBuffComponent && MergeDamageProtection(ent, newComp, data))
                     result.Add(name, data);
-                // LuaM-start: an improved version overwrites the values of the one the user has
+                // SCM-start: an improved version overwrites the values of the one the user has
                 else if (replace)
                 {
                     object? existing = EntityManager.GetComponent(ent, newComp.GetType());
@@ -525,7 +525,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                         Dirty(ent, synced);
                     result.Add(name, data);
                 }
-                // LuaM-end
+                // SCM-end
                 continue;
             }
 
@@ -539,7 +539,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
         return result;
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// Writes the implant's damage modifiers into the protection the user already has.
     /// A modifier under the same key, like the dermal armor trait, gets replaced.
@@ -560,5 +560,5 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
         Dirty(ent, existing);
         return true;
     }
-    // LuaM-end
+    // SCM-end
 }

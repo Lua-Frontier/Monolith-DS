@@ -1,6 +1,6 @@
 - type: reagent
   id: JuiceApple
-  puddleReflectivity: 0.65 # LuaM
+  puddleReflectivity: 0.65 # SCM
   name: reagent-name-juice-apple
   parent: BaseJuice
   desc: reagent-desc-juice-apple
@@ -11,7 +11,7 @@
 
 - type: reagent
   id: JuiceBanana
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-juice-banana
   parent: BaseJuice
   desc: reagent-desc-juice-banana
@@ -68,7 +68,7 @@
 
 - type: reagent
   id: JuiceGrape
-  puddleReflectivity: 0.65 # LuaM
+  puddleReflectivity: 0.65 # SCM
   name: reagent-name-juice-grape
   parent: BaseJuice
   desc: reagent-desc-juice-grape
@@ -78,7 +78,7 @@
 
 - type: reagent
   id: JuiceLemon
-  puddleReflectivity: 0.65 # LuaM
+  puddleReflectivity: 0.65 # SCM
   name: reagent-name-juice-lemon
   parent: BaseJuice
   desc: reagent-desc-juice-lemon
@@ -94,7 +94,7 @@
 
 - type: reagent
   id: JuiceLime
-  puddleReflectivity: 0.65 # LuaM
+  puddleReflectivity: 0.65 # SCM
   name: reagent-name-juice-lime
   parent: BaseJuice
   desc: reagent-desc-juice-lime
@@ -136,7 +136,7 @@
 
 - type: reagent
   id: JuicePotato
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-juice-potato
   parent: BaseJuice
   desc: reagent-desc-juice-potato
@@ -146,7 +146,7 @@
 
 - type: reagent
   id: JuiceTomato
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-juice-tomato
   parent: BaseJuice
   desc: reagent-desc-juice-tomato
@@ -156,7 +156,7 @@
 
 - type: reagent
   id: JuiceWatermelon
-  puddleReflectivity: 0.65 # LuaM
+  puddleReflectivity: 0.65 # SCM
   name: reagent-name-juice-watermelon
   parent: BaseJuice
   desc: reagent-desc-juice-watermelon

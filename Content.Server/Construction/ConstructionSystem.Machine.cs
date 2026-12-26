@@ -26,7 +26,7 @@ public sealed partial class ConstructionSystem
 
     private void OnMachineMapInit(EntityUid uid, MachineComponent component, MapInitEvent args)
     {
-        // LuaM-start: frames transfer their graph and contents before map init.
+        // SCM-start: frames transfer their graph and contents before map init.
         if (component.Sealed)
         {
             _container.CleanContainer(component.BoardContainer);
@@ -35,7 +35,7 @@ public sealed partial class ConstructionSystem
             RemCompDeferred<MachineComponent>(uid);
             return;
         }
-        // LuaM-end
+        // SCM-end
 
         CreateBoardAndStockParts(uid, component);
         RefreshParts(uid, component); // Frontier: get initial upgrade values

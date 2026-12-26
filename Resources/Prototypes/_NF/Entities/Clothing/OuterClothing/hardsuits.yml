@@ -24,8 +24,8 @@
         Radiation: 0.75 # 0.6->0.75
         Caustic: 0.8
   - type: ClothingSpeedModifier
-    walkModifier: 0.8 # LuaM: 0.9 > 0.8, all suits are 0.1 slower
-    sprintModifier: 0.75 # 0.8->0.85 # LuaM: 0.85 > 0.75, all suits are 0.1 slower
+    walkModifier: 0.8 # SCM: 0.9 > 0.8, all suits are 0.1 slower
+    sprintModifier: 0.75 # 0.8->0.85 # SCM: 0.85 > 0.75, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -35,7 +35,7 @@
       head:  ClothingHeadHelmetHardsuitMercenary
       helmetcover: ClothingHeadHelmetCoverBlock
       helmetattachment: ClothingHeadHelmetAttachmentBlock
-#  - type: PirateBountyItem # Mono # Commented by LuaM
+#  - type: PirateBountyItem # Mono # Commented by SCM
 #    id: ClothingOuterHardsuitTacsuit
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.65
@@ -82,8 +82,8 @@
         Radiation: 0.3
         Caustic: 0.8
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 # Mono edit 0.9 -> 0.95 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # Mono edit 0.9 -> 0.95 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
+    walkModifier: 0.85 # Mono edit 0.9 -> 0.95 # SCM: 0.95 > 0.85, all suits are 0.1 slower
+    sprintModifier: 0.85 # Mono edit 0.9 -> 0.95 # SCM: 0.95 > 0.85, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -139,8 +139,8 @@
         Radiation: 0.3
         Caustic: 0.5
   - type: ClothingSpeedModifier
-    walkModifier: 0.85 #0.8->0.95 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
-    sprintModifier: 0.85 # 0.9 -> 0.95 # LuaM: 0.95 > 0.85, all suits are 0.1 slower
+    walkModifier: 0.85 #0.8->0.95 # SCM: 0.95 > 0.85, all suits are 0.1 slower
+    sprintModifier: 0.85 # 0.9 -> 0.95 # SCM: 0.95 > 0.85, all suits are 0.1 slower
   - type: HeldSpeedModifier
   - type: ToggleableClothing # Goobstation - Modsuits change - Mono - this is a solution for helmet attachment/cover to not fit on hardsuits
     requiredSlot: outerclothing
@@ -161,11 +161,11 @@
   name: syndicate hardsuit
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueArmor
-  # LuaM-end
+  # SCM-end
   - type: Unremoveable
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/syndieelite.rsi
@@ -179,11 +179,11 @@
   name: syndicate hardsuit
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueArmor
-  # LuaM-end
+  # SCM-end
   - type: Unremoveable
   - type: Sprite
     sprite: Clothing/OuterClothing/Hardsuits/syndicate.rsi
@@ -205,9 +205,9 @@
   - type: Armor # Remains perfectly clean of stains
     modifiers:
       coefficients:
-        Blunt: 0.75 # LuaM: 0.9 > 0.75
-        Slash: 0.75 # LuaM: 0.9 > 0.75
-        Piercing: 0.75 # LuaM: 0.9 > 0.75
+        Blunt: 0.75 # SCM: 0.9 > 0.75
+        Slash: 0.75 # SCM: 0.9 > 0.75
+        Piercing: 0.75 # SCM: 0.9 > 0.75
         Caustic: 0.05
   - type: ExplosionResistance
     damageCoefficient: 0.8
@@ -215,10 +215,10 @@
     highPressureMultiplier: 0.5
     lowPressureMultiplier: 1000
   - type: ClothingSpeedModifier # So many layers of stain protection makes it very heavy
-    walkModifier: 0.75 # LuaM: 0.75 > 0.85 > 0.75, all suits are 0.1 slower
-    sprintModifier: 0.75 # LuaM: 0.75 > 0.85 > 0.75, all suits are 0.1 slower
+    walkModifier: 0.75 # SCM: 0.75 > 0.85 > 0.75, all suits are 0.1 slower
+    sprintModifier: 0.75 # SCM: 0.75 > 0.85 > 0.75, all suits are 0.1 slower
   - type: HeldSpeedModifier
-  # LuaM: footsteps come from SpeedTieredFootsteps, the own heavy step sound is removed
+  # SCM: footsteps come from SpeedTieredFootsteps, the own heavy step sound is removed
   # - type: FootstepModifier
   #   footstepSoundCollection:
   #     path: /Audio/Mecha/sound_mecha_powerloader_step.ogg
@@ -231,8 +231,8 @@
       helmetcover: ClothingHeadHelmetCoverBlock
       helmetattachment: ClothingHeadHelmetAttachmentBlock
   - type: StaminaDamageResistance # Mono - Stamres
-    coefficient: 0.75 # LuaM: 0.4 > 0.75
-  - type: StaticPrice # LuaM
+    coefficient: 0.75 # SCM: 0.4 > 0.75
+  - type: StaticPrice # SCM
     price: 1500
     vendPrice: 7500
 
@@ -266,7 +266,7 @@
         Radiation: 0.4
         Caustic: 0.6
   - type: ClothingSpeedModifier
-    walkModifier: 0.75 # LuaM: 0.85 > 0.75, all suits are 0.1 slower
-    sprintModifier: 0.65 # LuaM: 0.75 > 0.65, all suits are 0.1 slower
+    walkModifier: 0.75 # SCM: 0.85 > 0.75, all suits are 0.1 slower
+    sprintModifier: 0.65 # SCM: 0.75 > 0.65, all suits are 0.1 slower
   - type: StaminaDamageResistance # Mono - Stamres
     coefficient: 0.4

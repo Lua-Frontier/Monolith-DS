@@ -15,14 +15,14 @@
   - type: Headset
   - type: EncryptionKeyHolder
     keySlots: 10 # Frontier 4<10
-  # LuaM start: headset channels UI and built-in tunable radio
+  # SCM start: headset channels UI and built-in tunable radio
   - type: HeadsetChannelToggle
   - type: HeadsetTunableRadio
   - type: UserInterface
     interfaces:
       enum.HeadsetChannelsUiKey.Key:
         type: HeadsetChannelsBoundUserInterface
-  # LuaM end
+  # SCM end
   - type: Sprite
     state: icon
   - type: Item
@@ -52,7 +52,7 @@
   - type: ContainerFill
     containers:
       key_slots:
-#      - EncryptionKeyCargo # LuaM: no supply key
+#      - EncryptionKeyCargo # SCM: no supply key
       - EncryptionKeyCommon
   - type: Sprite
     sprite: Clothing/Ears/Headsets/cargo.rsi
@@ -79,7 +79,7 @@
   - type: ContainerFill
     containers:
       key_slots:
-#      - EncryptionKeyCargo # LuaM: no supply key
+#      - EncryptionKeyCargo # SCM: no supply key
 #      - EncryptionKeyCommand # Frontier
       - EncryptionKeyCommon
 

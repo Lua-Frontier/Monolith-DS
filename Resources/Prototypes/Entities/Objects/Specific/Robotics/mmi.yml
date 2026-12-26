@@ -143,7 +143,7 @@
             Searching: { state: posibrain-searching }
             On: { state: posibrain-occupied }
     - type: GuideHelp
-      guides: # LuaM: contextual guidebook route
+      guides: # SCM: contextual guidebook route
       - ColossusSurgery
       - ColossusHeadImplants
     - type: ChangeVoiceInContainer

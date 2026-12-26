@@ -11,7 +11,7 @@
 - type: pointOfInterest
   id: ThePit
   parent: [BasePOI, BaseRepairablePOI]
-  name: "Бойцовская Яма" # LuaM: "The Pit" > "Бойцовская Яма"
+  name: "Бойцовская Яма" # SCM: "The Pit" > "Бойцовская Яма"
   minimumDistance: 5200
   maximumDistance: 6200
   spawnGroup: Arena
@@ -23,15 +23,15 @@
 
 - type: gameMap
   id: ThePit
-  mapName: "Бойцовская Яма" # LuaM: "The Pit" > "Бойцовская Яма"
+  mapName: "Бойцовская Яма" # SCM: "The Pit" > "Бойцовская Яма"
   mapPath: /Maps/_NF/POI/arena.yml
   minPlayers: 0
   stations:
     ThePit:
-      gridComponents: # LuaM
+      gridComponents: # SCM
       - type: VesselInfo
         description: "Арена для боёв без правил. Зрители делают ставки, бойцы проливают кровь."
       stationProto: DeadDropFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: "Бойцовская Яма" # LuaM: "The Pit" > "Бойцовская Яма"
+          mapNameTemplate: "Бойцовская Яма" # SCM: "The Pit" > "Бойцовская Яма"

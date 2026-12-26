@@ -17,10 +17,10 @@
     - type: WoundableVisuals
       damageOverlayGroups:
         Brute:
-          sprite: Mobs/Effects/brute_damage.rsi # LuaM
+          sprite: Mobs/Effects/brute_damage.rsi # SCM
           color: "#3d909c"
         Burn:
-          sprite: Mobs/Effects/burn_damage.rsi # LuaM
+          sprite: Mobs/Effects/burn_damage.rsi # SCM
 
 - type: entity
   parent: [ PartFeroxiBase, BaseTorso ]

@@ -1,7 +1,7 @@
 #T0
 - type: loadout
   id: ContractorMedicalTrackingImplanter
-  #name: medical tracking implanter # Commented by LuaM
+  #name: medical tracking implanter # Commented by SCM
   storage:
     back:
     - MedicalTrackingImplanter
@@ -9,33 +9,33 @@
 #T1
 - type: loadout
   id: ContractorLightImplanter
-  #name: light implanter # Commented by LuaM
+  #name: light implanter # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT1
-  price: 3500 # LuaM: 1000 > 3500
+  price: 3500 # SCM: 1000 > 3500
   storage:
     back:
     - LightImplanter
 
 - type: loadout
   id: ContractorBikeHornImplanter
-  #name: bike horn implanter # Commented by LuaM
+  #name: bike horn implanter # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT1
-  price: 5000 # LuaM: 1000 > 5000
+  price: 5000 # SCM: 1000 > 5000
   storage:
     back:
     - BikeHornImplanter
 
 - type: loadout
   id: ContractorSadTromboneImplanter
-  # name: sad trombone implanter # Commented by LuaM
+  # name: sad trombone implanter # Commented by SCM
   effects:
   - !type:GroupLoadoutEffect
     proto: ContractorT1
-  price: 5000 # LuaM: 1000 > 5000
+  price: 5000 # SCM: 1000 > 5000
   storage:
     back:
     - SadTromboneImplanter

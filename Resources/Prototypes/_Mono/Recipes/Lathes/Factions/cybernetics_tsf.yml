@@ -13,7 +13,7 @@
     Lithium: 5000
     Copper: 4500 # A little less copper than the MMC one, maybe say it has smaller heatsinks or something.
     UraniumFissile: 150
-    Plastitanium: 500 # LuaM: Iridite 500 > Plastitanium 500
+    Plastitanium: 500 # SCM: Iridite 500 > Plastitanium 500
 
 - type: latheRecipe
   parent: BaseToolRecipe

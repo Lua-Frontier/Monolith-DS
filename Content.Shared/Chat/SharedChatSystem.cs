@@ -25,8 +25,8 @@ public abstract partial class SharedChatSystem : EntitySystem
     public const char AdminPrefix = ']';
     public const char WhisperPrefix = ',';
     public const char CollectiveMindPrefix = '+';
-    public const char DefaultChannelKey = 'р'; // LuaM: h > р
-    public const char DefaultChannelAltKey = 'h'; // LuaM: the old key keeps working
+    public const char DefaultChannelKey = 'р'; // SCM: h > р
+    public const char DefaultChannelAltKey = 'h'; // SCM: the old key keeps working
 
     public static readonly ProtoId<RadioChannelPrototype> CommonChannel = "Common";
 
@@ -176,7 +176,7 @@ public abstract partial class SharedChatSystem : EntitySystem
         channelKey = char.ToLower(channelKey);
         output = SanitizeMessageCapital(input[2..].TrimStart());
 
-        if (channelKey == DefaultChannelKey || channelKey == DefaultChannelAltKey) // LuaM
+        if (channelKey == DefaultChannelKey || channelKey == DefaultChannelAltKey) // SCM
         {
             var ev = new GetDefaultRadioChannelEvent();
             RaiseLocalEvent(source, ev);
@@ -346,9 +346,9 @@ public abstract partial class SharedChatSystem : EntitySystem
     public static string InjectTagAroundString(ChatMessage message, string targetString, string tag, string? tagParameter)
     {
         var rawmsg = message.WrappedMessage;
-        #pragma warning disable RA0026 // LuaM
+        #pragma warning disable RA0026 // SCM
         rawmsg = Regex.Replace(rawmsg, "(?i)(" + targetString + ")(?-i)(?![^[]*])", $"[{tag}={tagParameter}]$1[/{tag}]");
-        #pragma warning restore RA0026 // LuaM
+        #pragma warning restore RA0026 // SCM
         return rawmsg;
     }
 

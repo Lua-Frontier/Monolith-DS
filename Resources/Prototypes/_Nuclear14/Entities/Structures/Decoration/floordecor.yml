@@ -475,7 +475,7 @@
     blocking: 20
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-fire-over # LuaM
+    - description: extend-desc-fire-over # SCM
       color: "#4f94ad"
       requireDetailRange: false
 

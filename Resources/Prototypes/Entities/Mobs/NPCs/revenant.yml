@@ -71,7 +71,7 @@
     currencyWhitelist:
     - StolenEssence
   - type: RandomMetadata
-    nameSegments: # LuaM: The RevenantType of RevenantAdjective RevenantTheme > localized datasets
+    nameSegments: # SCM: The RevenantType of RevenantAdjective RevenantTheme > localized datasets
     - NamesRevenantType
     - NamesRevenantAdjective
     - NamesRevenantTheme

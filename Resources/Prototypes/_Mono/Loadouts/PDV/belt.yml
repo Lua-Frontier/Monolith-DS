@@ -5,7 +5,7 @@
 
 - type: loadout
   id: PDVClothingBeltWebbingsBigBlack
-  price: 1250 # LuaM
+  price: 1250 # SCM
   equipment:
     belt: ClothingBeltWebbingsBigBlack
 

@@ -94,22 +94,22 @@ namespace Content.Client.Inventory
                 return;
 
             _strippingMenu.ClearButtons();
-            var columns = 0; // LuaM
-            var rows = 0; // LuaM
+            var columns = 0; // SCM
+            var rows = 0; // SCM
 
             if (EntMan.TryGetComponent<InventoryComponent>(Owner, out var inv))
             {
                 foreach (var slot in inv.Slots)
                 {
-                    // LuaM-start
+                    // SCM-start
                     // NF NPC templates place hidden slots outside the visible grid.
                     if (slot.StrippingWindowPos is { X: >= 20, Y: >= 20 })
                         continue;
-                    // LuaM-end
+                    // SCM-end
 
                     AddInventoryButton(Owner, slot.Name, inv);
-                    columns = Math.Max(columns, slot.StrippingWindowPos.X + 1); // LuaM
-                    rows = Math.Max(rows, slot.StrippingWindowPos.Y + 1); // LuaM
+                    columns = Math.Max(columns, slot.StrippingWindowPos.X + 1); // SCM
+                    rows = Math.Max(rows, slot.StrippingWindowPos.Y + 1); // SCM
                 }
             }
 
@@ -156,7 +156,7 @@ namespace Content.Client.Inventory
                 _strippingMenu.SnareContainer.AddChild(button);
             }
 
-            // LuaM-start
+            // SCM-start
             var hands = _strippingMenu.HandsContainer.ChildCount;
             var cell = SlotControl.DefaultButtonSize + ButtonSeparation;
             var width = Math.Max(columns, hands) * cell + 20;
@@ -164,7 +164,7 @@ namespace Content.Client.Inventory
             if (snare?.IsEnsnared == true)
                 height += 28;
             _strippingMenu.SetSize = new Vector2(Math.Max(200, width), Math.Max(200, height));
-            // LuaM-end
+            // SCM-end
         }
 
         private void AddHandButton(Hand hand)

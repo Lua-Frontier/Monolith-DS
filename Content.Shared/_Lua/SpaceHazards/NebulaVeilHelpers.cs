@@ -5,7 +5,7 @@
 using System.Collections.Concurrent;
 using System.Numerics;
 using Content.Shared._Lua.AmbientSpaceEffects;
-using Content.Shared._LuaM.Nebula; // LuaM
+using Content.Shared._SCM.Nebula; // SCM
 
 namespace Content.Shared._Lua.SpaceHazards;
 
@@ -14,27 +14,27 @@ public static class NebulaVeilHelpers
     private const int MaxCachedContours = 4096;
 
     // The outline depends only on these three, and building it costs thousands of noise samples.
-//    private static readonly ConcurrentDictionary<(int Seed, float Radius, float Density), Vector2[]> Contours = new(); // Commented by LuaM
-    private static readonly ConcurrentDictionary<(int Seed, float Radius, float Density, NebulaShape Shape), Vector2[]> Contours = new(); // LuaM
+//    private static readonly ConcurrentDictionary<(int Seed, float Radius, float Density), Vector2[]> Contours = new(); // Commented by SCM
+    private static readonly ConcurrentDictionary<(int Seed, float Radius, float Density, NebulaShape Shape), Vector2[]> Contours = new(); // SCM
 
     /// <summary>
     /// Outline of the dense part of the cloud, relative to the field position.
     /// </summary>
-//    public static Vector2[] GetMidContour(int seed, float radius, float density) // Commented by LuaM
-    public static Vector2[] GetMidContour(int seed, float radius, float density, NebulaShape? shape = null) // LuaM
+//    public static Vector2[] GetMidContour(int seed, float radius, float density) // Commented by SCM
+    public static Vector2[] GetMidContour(int seed, float radius, float density, NebulaShape? shape = null) // SCM
     {
-//        var key = (seed, radius, density); // Commented by LuaM
-        var key = (seed, radius, density, shape ?? NebulaShape.Round); // LuaM
-        if (key.Item4.IsFormed) // LuaM
-            return NebulaForm.Get(seed, radius, key.Item4).Hull; // LuaM
+//        var key = (seed, radius, density); // Commented by SCM
+        var key = (seed, radius, density, shape ?? NebulaShape.Round); // SCM
+        if (key.Item4.IsFormed) // SCM
+            return NebulaForm.Get(seed, radius, key.Item4).Hull; // SCM
         if (Contours.TryGetValue(key, out var contour))
             return contour;
 
         if (Contours.Count >= MaxCachedContours)
             Contours.Clear();
 
-//        contour = AmbientSpaceNebulaNoise.BuildMidLayerContour(radius, seed, density); // Commented by LuaM
-        contour = AmbientSpaceNebulaNoise.BuildMidLayerContour(radius, seed, density, key.Item4); // LuaM
+//        contour = AmbientSpaceNebulaNoise.BuildMidLayerContour(radius, seed, density); // Commented by SCM
+        contour = AmbientSpaceNebulaNoise.BuildMidLayerContour(radius, seed, density, key.Item4); // SCM
         Contours[key] = contour;
         return contour;
     }
@@ -50,11 +50,11 @@ public static class NebulaVeilHelpers
         if (delta.LengthSquared() > radius * radius)
             return false;
 
-        if (field.Form > 0) // LuaM
-            return NebulaForm.Get(field.Seed, radius, field.Shape).InZone(delta); // LuaM
+        if (field.Form > 0) // SCM
+            return NebulaForm.Get(field.Seed, radius, field.Shape).InZone(delta); // SCM
 
-//        return ContainsPoint(GetMidContour(field.Seed, radius, field.Density), delta); // Commented by LuaM
-        return ContainsPoint(GetMidContour(field.Seed, radius, field.Density, field.Shape), delta); // LuaM
+//        return ContainsPoint(GetMidContour(field.Seed, radius, field.Density), delta); // Commented by SCM
+        return ContainsPoint(GetMidContour(field.Seed, radius, field.Density, field.Shape), delta); // SCM
     }
 
     private static bool ContainsPoint(ReadOnlySpan<Vector2> polygon, Vector2 point)

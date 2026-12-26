@@ -49,8 +49,8 @@
         !type:DamageTrigger
         damage: 150
       behaviors:
-      - !type:PlaySoundBehavior # LuaM
-        sound: { path: /Audio/_LuaM/Effects/armor_plate_crack.ogg } # LuaM
+      - !type:PlaySoundBehavior # SCM
+        sound: { path: /Audio/_SCM/Effects/armor_plate_crack.ogg } # SCM
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
 
@@ -87,8 +87,8 @@
         !type:DamageTrigger
         damage: 150
       behaviors:
-      - !type:PlaySoundBehavior # LuaM
-        sound: { path: /Audio/_LuaM/Effects/armor_plate_crack.ogg } # LuaM
+      - !type:PlaySoundBehavior # SCM
+        sound: { path: /Audio/_SCM/Effects/armor_plate_crack.ogg } # SCM
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
 
@@ -128,8 +128,8 @@
         !type:DamageTrigger
         damage: 150
       behaviors:
-      - !type:PlaySoundBehavior # LuaM
-        sound: { path: /Audio/_LuaM/Effects/armor_plate_crack.ogg } # LuaM
+      - !type:PlaySoundBehavior # SCM
+        sound: { path: /Audio/_SCM/Effects/armor_plate_crack.ogg } # SCM
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
 
@@ -170,7 +170,7 @@
         !type:DamageTrigger
         damage: 250 # Bet you wish it broke faster before it ruined your day
       behaviors:
-      - !type:PlaySoundBehavior # LuaM
-        sound: { path: /Audio/_LuaM/Effects/armor_plate_crack.ogg } # LuaM
+      - !type:PlaySoundBehavior # SCM
+        sound: { path: /Audio/_SCM/Effects/armor_plate_crack.ogg } # SCM
       - !type:DoActsBehavior
         acts: [ "Destruction" ]

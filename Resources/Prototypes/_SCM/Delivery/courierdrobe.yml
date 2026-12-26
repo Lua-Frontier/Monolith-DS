@@ -1,0 +1,45 @@
+- type: entity
+  parent: VendingMachine
+  id: VendingMachineSCMCourierDrobe
+  name: CourierDrobe
+  description: ColossDelivery uniform dispenser. Blasters are issued by the management, not by vending machines.
+  components:
+  # SCM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusCourier
+  # SCM-end
+  - type: VendingMachine
+    pack: SCMCourierDrobeInventory
+    offState: off
+    brokenState: broken
+    normalState: normal-unshaded
+  - type: Sprite
+    sprite: _SCM/Structures/Machines/VendingMachines/courierdrobe.rsi
+    layers:
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.Base"]
+    - state: "off"
+      map: ["enum.VendingMachineVisualLayers.BaseUnshaded"]
+      shader: unshaded
+    - state: panel
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+  - type: PointLight
+    radius: 1.5
+    energy: 1.6
+    color: "#E9BC1D"
+  - type: AccessReader
+    access: [["Mail"]]
+
+- type: vendingMachineInventory
+  id: SCMCourierDrobeInventory
+  startingInventory:
+    ClothingHeadHatSCMCourier: 4
+    ClothingUniformJumpsuitSCMCourier: 4
+    ClothingOuterCoatSCMCourier: 4
+    ClothingBackpackSCMCourierThermobag: 4
+    ClothingNeckCloakSCMCourier: 2
+    ClothingNeckCloakSCMCourierYellow: 2
+    SurvivalKnifeSCMCourier: 4
+    FlashlightSCMCourier: 4
+    ClothingEyesHudSCMCourier: 4

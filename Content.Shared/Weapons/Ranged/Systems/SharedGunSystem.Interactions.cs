@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Weapons; // LuaM
+using Content.Shared._SCM.Weapons; // SCM
 using Content.Shared.Actions;
 using Content.Shared.Examine;
 using Content.Shared.Hands;
@@ -12,7 +12,7 @@ public abstract partial class SharedGunSystem
 {
     private void OnExamine(EntityUid uid, GunComponent component, ExaminedEvent args)
     {
-        // LuaM: lets the traits of the one examining add their own lines, e.g. the cowboy trait
+        // SCM: lets the traits of the one examining add their own lines, e.g. the cowboy trait
         var examinedBy = new GunExaminedByEvent(uid, args);
         RaiseLocalEvent(args.Examiner, ref examinedBy);
 
@@ -38,7 +38,7 @@ public abstract partial class SharedGunSystem
         return Loc.GetString($"gun-{mode.ToString()}");
     }
 
-    // LuaM-start: the rack keybind
+    // SCM-start: the rack keybind
     /// <summary>
     /// Racks the bolt of a magazine-fed gun or cycles a pump or bolt-action one, the same as using it in hand,
     /// but without anything else a use in hand does, such as unwielding.
@@ -66,7 +66,7 @@ public abstract partial class SharedGunSystem
 
         return false;
     }
-    // LuaM-end
+    // SCM-end
 
     private void OnAltVerb(EntityUid uid, GunComponent component, GetVerbsEvent<AlternativeVerb> args)
     {

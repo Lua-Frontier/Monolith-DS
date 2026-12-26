@@ -25,10 +25,10 @@ namespace Content.Shared.Construction.Components
         [DataField]
         public float Delay = 1f;
 
-        // LuaM-start
+        // SCM-start
         [DataField]
         public float? UnanchorDelay;
-        // LuaM-end
+        // SCM-end
 
         /// <summary>
         /// Frontier: actual delay to use for anchoring.

@@ -445,7 +445,7 @@
     snap:
     - Wall
   components:
-  # LuaM start: occlusion, shadow and hitbox follow the wall sprite
+  # SCM start: occlusion, shadow and hitbox follow the wall sprite
   - type: Occluder
     polygon:
     - "-0.5,-0.5"
@@ -469,7 +469,7 @@
         - FullTileMask
         layer:
         - DiagonalWallLayer
-  # LuaM end
+  # SCM end
   - type: RCDDeconstructable # Frontier
     deconstructable: false # Frontier
   - type: StaticPrice
@@ -488,7 +488,7 @@
     snap:
     - Wall
   components:
-  # LuaM start: occlusion, shadow and hitbox follow the wall sprite
+  # SCM start: occlusion, shadow and hitbox follow the wall sprite
   - type: Occluder
     polygon:
     - "-0.5,-0.5"
@@ -512,7 +512,7 @@
         - FullTileMask
         layer:
         - DiagonalWallLayer
-  # LuaM end
+  # SCM end
   - type: Transform
     anchored: true
   - type: Clickable
@@ -625,7 +625,7 @@
     snap:
     - Wall
   components:
-  # LuaM start: occlusion, shadow and hitbox follow the wall sprite
+  # SCM start: occlusion, shadow and hitbox follow the wall sprite
   - type: Occluder
     polygon:
     - "-0.5,-0.5"
@@ -650,7 +650,7 @@
         layer:
         - DiagonalWallLayer
         density: 2000
-  # LuaM end
+  # SCM end
   - type: Tag
     tags:
     - Diagonal
@@ -774,7 +774,7 @@
     snap:
     - Wall
   components:
-  # LuaM start: occlusion, shadow and hitbox follow the wall sprite
+  # SCM start: occlusion, shadow and hitbox follow the wall sprite
   - type: Occluder
     polygon:
     - "-0.5,-0.5"
@@ -805,7 +805,7 @@
         layer:
         - DiagonalWallLayer
         density: 2000
-  # LuaM end
+  # SCM end
   - type: Transform
     anchored: true
   - type: Clickable
@@ -954,7 +954,7 @@
     snap:
     - Wall
   components:
-  # LuaM start: occlusion, shadow and hitbox follow the wall sprite
+  # SCM start: occlusion, shadow and hitbox follow the wall sprite
   - type: Occluder
     polygon:
     - "-0.5,-0.5"
@@ -979,7 +979,7 @@
         layer:
         - DiagonalWallLayer
         density: 2000
-  # LuaM end
+  # SCM end
   - type: Sprite
     drawdepth: Walls
     sprite: Structures/Walls/solid_diagonal.rsi
@@ -1285,7 +1285,7 @@
     snap:
     - Wall
   components:
-  # LuaM start: occlusion, shadow and hitbox follow the wall sprite
+  # SCM start: occlusion, shadow and hitbox follow the wall sprite
   - type: Occluder
     polygon:
     - "-0.5,-0.5"
@@ -1316,7 +1316,7 @@
         layer:
         - DiagonalWallLayer
         density: 2000
-  # LuaM end
+  # SCM end
   - type: Sprite
     drawdepth: Walls
     sprite: Structures/Walls/mining_diagonal.rsi

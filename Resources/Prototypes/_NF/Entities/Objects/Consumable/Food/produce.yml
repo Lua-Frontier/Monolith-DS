@@ -4,12 +4,12 @@
   id: FoodPear
   description: It's peary good.
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceFoodPear
+    stackType: SCMProduceFoodPear
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: FlavorProfile
     flavors:
       - pear
@@ -40,12 +40,12 @@
   id: FoodCoffee
   description: Red berries encasing coffee beans.
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceFoodCoffee
+    stackType: SCMProduceFoodCoffee
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: FlavorProfile
     flavors:
       - bitter
@@ -78,12 +78,12 @@
   id: FoodAvocado
   description: Like delicious buttery grass.
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceFoodAvocado
+    stackType: SCMProduceFoodAvocado
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: FlavorProfile
     flavors:
       - avocado
@@ -150,12 +150,12 @@
   id: FoodCucumber
   description: Like fresh crispy water.
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceFoodCucumber
+    stackType: SCMProduceFoodCucumber
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: FlavorProfile
     flavors:
       - cucumber
@@ -293,12 +293,12 @@
   id: FoodHoneyComb
   description: Crispy container of honey.
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceFoodHoneyComb
+    stackType: SCMProduceFoodHoneyComb
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: FlavorProfile
     flavors:
       - honeycomb
@@ -356,12 +356,12 @@
   id: FoodEveryspice
   description: The long, pale pods of the everyspice plant. A flavorful addition to food when ground.
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceFoodEveryspice
+    stackType: SCMProduceFoodEveryspice
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: FlavorProfile
     flavors:
       - spices
@@ -462,12 +462,12 @@
   id: FoodMonkanana
   description: Looks like a monkeyfied banana.
   components:
-  # LuaM-start: produce stacks
+  # SCM-start: produce stacks
   - type: Stack
-    stackType: LuaMProduceFoodMonkanana
+    stackType: SCMProduceFoodMonkanana
     count: 1
   - type: UnitStack
-  # LuaM-end
+  # SCM-end
   - type: FlavorProfile
     flavors:
       - hairy

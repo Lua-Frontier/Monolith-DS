@@ -1,5 +1,5 @@
-using Content.Server._LuaM.Traits; // LuaM
-using Content.Server._LuaM.Body; // LuaM
+using Content.Server._SCM.Traits; // SCM
+using Content.Server._SCM.Body; // SCM
 using Content.Server.Body.Components;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Administration.Logs;
@@ -30,7 +30,7 @@ namespace Content.Server.Body.Systems
 
         private EntityQuery<OrganComponent> _organQuery;
         private EntityQuery<SolutionContainerManagerComponent> _solutionQuery;
-        private readonly List<Entity<MetabolizerComponent>> _dueMetabolizers = new(); // LuaM
+        private readonly List<Entity<MetabolizerComponent>> _dueMetabolizers = new(); // SCM
 
         public override void Initialize()
         {
@@ -87,7 +87,7 @@ namespace Content.Server.Body.Systems
         {
             base.Update(frameTime);
 
-            // LuaM-start: reagent effects can change the entity set. Snapshot only due organs.
+            // SCM-start: reagent effects can change the entity set. Snapshot only due organs.
             _dueMetabolizers.Clear();
             var now = _gameTiming.CurTime;
             var query = EntityQueryEnumerator<MetabolizerComponent>();
@@ -102,15 +102,15 @@ namespace Content.Server.Body.Systems
                 // An earlier effect may have postponed this update.
                 if (_gameTiming.CurTime < metab.NextUpdate)
                     continue;
-                // LuaM-end
+                // SCM-end
 
-                metab.NextUpdate += GetUpdateInterval(uid, metab); // LuaM: UpdateInterval > GetUpdateInterval
+                metab.NextUpdate += GetUpdateInterval(uid, metab); // SCM: UpdateInterval > GetUpdateInterval
                 if (_wgDormancy.BodySleeps(uid)) continue; // WOLFGATE(Dormancy): an NPC body no player is near on a planet skips its upkeep
                 TryMetabolize((uid, metab));
             }
         }
 
-        // LuaM: a trait can speed up the organs working on the reagents in the blood
+        // SCM: a trait can speed up the organs working on the reagents in the blood
         private TimeSpan GetUpdateInterval(EntityUid uid, MetabolizerComponent metab)
         {
             if (metab.SolutionOnBody
@@ -243,10 +243,10 @@ namespace Content.Server.Body.Systems
                 if (mostToRemove > FixedPoint2.Zero)
                 {
                     solution.RemoveReagent(reagent, mostToRemove);
-                    // LuaM-start: tell the body how much of the reagent it took in
+                    // SCM-start: tell the body how much of the reagent it took in
                     var metabolizedEv = new ReagentMetabolizedEvent(reagent.Prototype, mostToRemove);
                     RaiseLocalEvent(ent.Comp2?.Body ?? solutionEntityUid.Value, ref metabolizedEv);
-                    // LuaM-end
+                    // SCM-end
                     // Frontier: do not count cryogenics chems against the reagent limit (to buff cryo meds)
                     if (!proto.Metabolisms.ContainsKey("Cryogenic"))
                         reagents++;

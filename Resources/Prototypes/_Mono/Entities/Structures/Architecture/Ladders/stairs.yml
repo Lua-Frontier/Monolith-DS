@@ -6,7 +6,7 @@
   components:
   - type: Sprite
     sprite: _RMC14/Structures/stairs.rsi
-  # LuaM-start
+  # SCM-start
   - type: Damageable
     damageContainer: StructuralInorganic
   - type: Destructible
@@ -17,7 +17,7 @@
       behaviors:
       - !type:DoActsBehavior
         acts: [Destruction]
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   id: MonoCEZLevelLadderRMCKutjevoFull

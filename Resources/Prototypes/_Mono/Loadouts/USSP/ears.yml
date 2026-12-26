@@ -1,11 +1,11 @@
 - type: loadout
   id: USSPHeadset
-  price: 500 # LuaM
+  price: 500 # SCM
   equipment:
     ears: ClothingHeadsetUSSP
 
 - type: loadout
   id: USSPHeadsetCommand
-  price: 500 # LuaM
+  price: 500 # SCM
   equipment:
     ears: ClothingHeadsetUSSPCommand

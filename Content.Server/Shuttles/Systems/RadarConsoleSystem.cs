@@ -55,7 +55,7 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
         }
 
         if (_uiSystem.HasUi(uid, RadarConsoleUiKey.Key)
-            && _uiSystem.IsUiOpen(uid, RadarConsoleUiKey.Key)) // LuaM
+            && _uiSystem.IsUiOpen(uid, RadarConsoleUiKey.Key)) // SCM
         {
             NavInterfaceState state;
             var docks = _console.GetAllDocks();
@@ -108,7 +108,7 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
         Dirty(ent);
     }
 
-    // LuaM-start: removing the marker
+    // SCM-start: removing the marker
     public void ClearTarget(Entity<RadarConsoleComponent> ent)
     {
         ent.Comp.Target = null;
@@ -116,9 +116,9 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
         ent.Comp.HideTarget = false;
         Dirty(ent);
     }
-    // LuaM-end
+    // SCM-end
 
-    // LuaM-start
+    // SCM-start
     public void SetTargetAt(Entity<RadarConsoleComponent> ent, EntityUid targetEntity, Vector2 position)
     {
         ent.Comp.Target = position;
@@ -126,6 +126,6 @@ public sealed partial class RadarConsoleSystem : SharedRadarConsoleSystem
         ent.Comp.HideTarget = false;
         Dirty(ent);
     }
-    // LuaM-end
+    // SCM-end
     // End Frontier
 }

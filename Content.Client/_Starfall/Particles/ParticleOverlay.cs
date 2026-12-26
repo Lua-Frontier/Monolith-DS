@@ -15,7 +15,7 @@ public sealed partial class ParticleOverlay : Overlay
     private readonly ParticleSystem _system;
     private readonly Dictionary<string, ShaderInstance> _shaderCache = new();
 
-    // LuaM: reused every frame instead of a LINQ sort allocating a new list
+    // SCM: reused every frame instead of a LINQ sort allocating a new list
     private readonly List<ActiveEmitter> _sorted = new();
 
     private static readonly Comparison<ActiveEmitter> ByRenderLayer = (a, b) =>
@@ -39,7 +39,7 @@ public sealed partial class ParticleOverlay : Overlay
         var sinR = MathF.Sin(-eyeAngle);
 
         // Sort emitters by RenderLayer so lower layers draw first
-        // LuaM start: only emitters with live particles, and no sorting when all of them share a layer
+        // SCM start: only emitters with live particles, and no sorting when all of them share a layer
         _sorted.Clear();
         var mixedLayers = false;
         int? firstLayer = null;
@@ -61,7 +61,7 @@ public sealed partial class ParticleOverlay : Overlay
             _sorted.Sort(ByRenderLayer);
 
         var sorted = _sorted;
-        // LuaM end
+        // SCM end
 
         string? activeShader = null; // track to avoid redundant calls
 

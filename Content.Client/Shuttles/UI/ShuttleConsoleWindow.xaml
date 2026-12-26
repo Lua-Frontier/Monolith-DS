@@ -5,14 +5,14 @@
                       SetSize="1260 900"
                       MinSize="1000 885">
     <!-- Lua: 1260x850 instead of 1300x994, the radars scale with the window -->
-    <!-- LuaM: Dead Space 14 menu look like the AHelp, the window shell and header are set in code -->
-    <!-- LuaM: 850 > 900 for the hints line and the speed readout; mode buttons 44 > 30 high; MinSize 1000x885 so it can be shrunk -->
+    <!-- SCM: Dead Space 14 menu look like the AHelp, the window shell and header are set in code -->
+    <!-- SCM: 850 > 900 for the hints line and the speed readout; mode buttons 44 > 30 high; MinSize 1000x885 so it can be shrunk -->
 
     <BoxContainer Orientation="Vertical" Margin="8 6 8 8">
-        <!-- LuaM: hull camera selector -->
+        <!-- SCM: hull camera selector -->
         <BoxContainer Name="CameraBar" Orientation="Horizontal" SeparationOverride="4" Margin="4 0 4 4" MinSize="0 28"/>
         <!-- Top row mode buttons -->
-        <PanelContainer Name="ModePanel" StyleClasses="LuaMConsoleSection" HorizontalExpand="True">
+        <PanelContainer Name="ModePanel" StyleClasses="SCMConsoleSection" HorizontalExpand="True">
             <BoxContainer Name="ModeButtons"
                           Orientation="Horizontal"
                           HorizontalAlignment="Stretch"
@@ -25,19 +25,19 @@
                         HorizontalExpand="True"
                         VerticalExpand="True"
                         Text="NAV"
-                        StyleClasses="LuaMConsoleStickTab"/> <!-- LuaM: button > stick tab -->
+                        StyleClasses="SCMConsoleStickTab"/> <!-- SCM: button > stick tab -->
                 <Button Name="MapModeButton"
                         ToggleMode="True"
                         HorizontalExpand="True"
                         VerticalExpand="True"
                         Text="MAP"
-                        StyleClasses="LuaMConsoleStickTab"/> <!-- LuaM: button > stick tab -->
+                        StyleClasses="SCMConsoleStickTab"/> <!-- SCM: button > stick tab -->
                 <Button Name="DockModeButton"
                         ToggleMode="True"
                         HorizontalExpand="True"
                         VerticalExpand="True"
                         Text="DOCK"
-                        StyleClasses="LuaMConsoleStickTab"/> <!-- LuaM: button > stick tab -->
+                        StyleClasses="SCMConsoleStickTab"/> <!-- SCM: button > stick tab -->
             </BoxContainer>
         </PanelContainer>
         <!-- Contents box -->
@@ -49,7 +49,7 @@
             <ui:MapScreen Name="MapContainer" Visible="False"/>
             <ui:DockingScreen Name="DockContainer" Visible="False"/>
         </BoxContainer>
-        <!-- LuaM -->
+        <!-- SCM -->
         <Label Name="HintsLabel"
                StyleClasses="LabelSubText"
                HorizontalAlignment="Center"

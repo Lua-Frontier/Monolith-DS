@@ -11,7 +11,7 @@
         amount: 2
         doAfter: 1
 
-    # LuaM-start
+    # SCM-start
     - to: filterAlt1
       steps:
       - material: Steel
@@ -23,7 +23,7 @@
       - material: Steel
         amount: 2
         doAfter: 1
-    # LuaM-end
+    # SCM-end
 
     - to: filterflipped
       steps:
@@ -31,7 +31,7 @@
         amount: 2
         doAfter: 1
 
-    # LuaM-start
+    # SCM-start
     - to: filterflippedAlt1
       steps:
       - material: Steel
@@ -43,7 +43,7 @@
       - material: Steel
         amount: 2
         doAfter: 1
-    # LuaM-end
+    # SCM-end
 
     # Goobstation
     - to: inline_filter
@@ -52,7 +52,7 @@
         amount: 2
         doAfter: 1
 
-    # LuaM-start
+    # SCM-start
     - to: inline_filterAlt1
       steps:
       - material: Steel
@@ -64,7 +64,7 @@
       - material: Steel
         amount: 2
         doAfter: 1
-    # LuaM-end
+    # SCM-end
 
     # Mixer
     - to: mixer
@@ -73,7 +73,7 @@
         amount: 2
         doAfter: 1
 
-    # LuaM-start
+    # SCM-start
     - to: mixerAlt1
       steps:
       - material: Steel
@@ -85,7 +85,7 @@
       - material: Steel
         amount: 2
         doAfter: 1
-    # LuaM-end
+    # SCM-end
 
     - to: mixerflipped
       steps:
@@ -93,7 +93,7 @@
         amount: 2
         doAfter: 1
 
-    # LuaM-start
+    # SCM-start
     - to: mixerflippedAlt1
       steps:
       - material: Steel
@@ -105,7 +105,7 @@
       - material: Steel
         amount: 2
         doAfter: 1
-    # LuaM-end
+    # SCM-end
 
     - to: pneumaticvalve
       steps:
@@ -113,7 +113,7 @@
         amount: 2
         doAfter: 1
 
-    # LuaM-start
+    # SCM-start
     - to: pneumaticvalveAlt1
       steps:
       - material: Steel
@@ -125,7 +125,7 @@
       - material: Steel
         amount: 2
         doAfter: 1
-    # LuaM-end
+    # SCM-end
 
   # Filter
   - node: filter
@@ -144,7 +144,7 @@
       - tool: Welding
         doAfter: 1
 
-  # LuaM-start
+  # SCM-start
   - node: filterAlt1
     entity: GasFilterAlt1
     edges:
@@ -176,7 +176,7 @@
       steps:
       - tool: Welding
         doAfter: 1
-  # LuaM-end
+  # SCM-end
 
   - node: filterflipped
     entity: GasFilterFlipped
@@ -194,7 +194,7 @@
       - tool: Welding
         doAfter: 1
 
-  # LuaM-start
+  # SCM-start
   - node: filterflippedAlt1
     entity: GasFilterFlippedAlt1
     edges:
@@ -226,7 +226,7 @@
       steps:
       - tool: Welding
         doAfter: 1
-  # LuaM-end
+  # SCM-end
 
   # Goobstation - inline filter
   - node: inline_filter
@@ -245,7 +245,7 @@
       - tool: Welding
         doAfter: 1
 
-  # LuaM-start
+  # SCM-start
   - node: inline_filterAlt1
     entity: GasFilterInlineAlt1
     edges:
@@ -277,7 +277,7 @@
       steps:
       - tool: Welding
         doAfter: 1
-  # LuaM-end
+  # SCM-end
 
   # Mixer
   - node: mixer
@@ -296,7 +296,7 @@
       - tool: Welding
         doAfter: 1
 
-  # LuaM-start
+  # SCM-start
   - node: mixerAlt1
     entity: GasMixerAlt1
     edges:
@@ -328,7 +328,7 @@
       steps:
       - tool: Welding
         doAfter: 1
-  # LuaM-end
+  # SCM-end
 
   - node: mixerflipped
     entity: GasMixerFlipped
@@ -346,7 +346,7 @@
       - tool: Welding
         doAfter: 1
 
-  # LuaM-start
+  # SCM-start
   - node: mixerflippedAlt1
     entity: GasMixerFlippedAlt1
     edges:
@@ -378,7 +378,7 @@
       steps:
       - tool: Welding
         doAfter: 1
-  # LuaM-end
+  # SCM-end
 
   - node: pneumaticvalve
     entity: PressureControlledValve
@@ -396,7 +396,7 @@
       - tool: Welding
         doAfter: 1
 
-  # LuaM-start
+  # SCM-start
   - node: pneumaticvalveAlt1
     entity: PressureControlledValveAlt1
     edges:
@@ -428,4 +428,4 @@
       steps:
       - tool: Welding
         doAfter: 1
-  # LuaM-end
+  # SCM-end

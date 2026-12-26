@@ -7,7 +7,7 @@ using Content.Shared.Construction.Components;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Weapons.Ranged.Components;
 using Content.Shared.Weapons.Ranged.Systems;
-using Robust.Shared.Map.Components; // LuaM
+using Robust.Shared.Map.Components; // SCM
 using Robust.Shared.Physics;
 using Robust.Shared.Timing;
 
@@ -23,10 +23,10 @@ public sealed partial class HardpointSystem : EntitySystem
     [Dependency] private DeviceLinkSystem _signalSystem = default!;
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private EntityLookupSystem _lookupSystem = default!;
-    [Dependency] private SharedMapSystem _maps = default!; // LuaM
-    [Dependency] private SharedHardpointSystem _sharedHardpoints = default!; // LuaM
+    [Dependency] private SharedMapSystem _maps = default!; // SCM
+    [Dependency] private SharedHardpointSystem _sharedHardpoints = default!; // SCM
     // Explosions can cause a lot of lookups and events to fire. So we time-limit it based on grids
-    private const float UpdateDelay = 2f; // LuaM: 60 > 2, a swapped gun stayed unusable for up to a minute
+    private const float UpdateDelay = 2f; // SCM: 60 > 2, a swapped gun stayed unusable for up to a minute
     private float InternalTimer = 0f;
     private HashSet<EntityUid> QueuedGrids = new();
 
@@ -38,11 +38,11 @@ public sealed partial class HardpointSystem : EntitySystem
         SubscribeLocalEvent<HardpointComponent, HardpointCannonAnchoredEvent>(OnCannonAnchor);
         SubscribeLocalEvent<HardpointComponent, HardpointCannonDeanchoredEvent>(OnCannonDeanchor);
         SubscribeLocalEvent<HardpointFixedMountComponent, SignalReceivedEvent>(OnSignalReceived);
-        SubscribeLocalEvent<HardpointComponent, MapInitEvent>(OnHardpointMapInit); // LuaM
-        SubscribeLocalEvent<HardpointComponent, ComponentShutdown>(OnHardpointShutdown); // LuaM
+        SubscribeLocalEvent<HardpointComponent, MapInitEvent>(OnHardpointMapInit); // SCM
+        SubscribeLocalEvent<HardpointComponent, ComponentShutdown>(OnHardpointShutdown); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     /// <summary>
     /// A hardpoint that appears under a gun already standing there (ship repair, admin spawn) mounts that gun,
     /// otherwise the gun kept pointing at the old, deleted hardpoint.
@@ -85,7 +85,7 @@ public sealed partial class HardpointSystem : EntitySystem
         if (Transform(gun).GridUid is { } grid)
             QueueHardpointRefresh(grid);
     }
-    // LuaM-end
+    // SCM-end
     private void OnSignalReceived(EntityUid uid, HardpointFixedMountComponent component, ref SignalReceivedEvent args)
     {
         if (!TryComp<HardpointComponent>(uid, out var hard))
@@ -117,7 +117,7 @@ public sealed partial class HardpointSystem : EntitySystem
 
     public void QueueHardpointRefresh(EntityUid grid)
     {
-        // LuaM: grids without a gunnery server have nothing to refresh
+        // SCM: grids without a gunnery server have nothing to refresh
         if (!HasComp<FireControlGridComponent>(grid))
             return;
 
@@ -155,7 +155,7 @@ public sealed partial class HardpointSystem : EntitySystem
         if (InternalTimer < UpdateDelay)
             return;
         InternalTimer = 0;
-        // LuaM: a grid without a gunnery server used to return here, the queue was never cleared and no grid got
+        // SCM: a grid without a gunnery server used to return here, the queue was never cleared and no grid got
         // refreshed again, so guns put on hardpoints stayed undetected. Removing from the set while iterating it threw too.
         foreach (var grid in QueuedGrids)
         {
@@ -165,6 +165,6 @@ public sealed partial class HardpointSystem : EntitySystem
             _fcsSystem.RefreshControllables(grid, gridFireControlComp);
         }
         QueuedGrids.Clear();
-        // End LuaM
+        // End SCM
     }
 }

@@ -97,11 +97,11 @@
       enabled: false
       sound:
         path: /Audio/Ambience/Objects/vending_machine_hum.ogg
-    # LuaM-start: contextual help uses the Colossus guide.
+    # SCM-start: contextual help uses the Colossus guide.
     - type: GuideHelp
       guides:
-      - ColossusTEG # LuaM: help follows the dedicated operation guide
-    # LuaM-end
+      - ColossusTEG # SCM: help follows the dedicated operation guide
+    # SCM-end
     - type: StealTarget
       stealGroup:
       - Teg
@@ -160,11 +160,11 @@
     - type: Rotatable
     - type: Anchorable
     - type: Pullable
-    # LuaM-start: contextual help uses the Colossus guide.
+    # SCM-start: contextual help uses the Colossus guide.
     - type: GuideHelp
       guides:
-      - ColossusTEG # LuaM: help follows the dedicated operation guide
-    # LuaM-end
+      - ColossusTEG # SCM: help follows the dedicated operation guide
+    # SCM-end
 
     # functionality
     - type: NodeContainer

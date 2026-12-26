@@ -38,7 +38,7 @@
     - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
       state: generic_panel_open
   - type: Appearance
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     connectionKey: computer-console
     allowedDirections: East, West
   - type: GenericVisualizer
@@ -54,20 +54,20 @@
         enum.WiresVisualLayers.MaintenancePanel:
           True: { visible: false }
           False: { visible: true }
-      # LuaM-start
+      # SCM-start
       enum.EdgeConnectionVisuals.ConnectionMask:
         computerLayerBody:
           None: { state: computer, sprite: Structures/Machines/computers.rsi }
-          West: { state: computer_r, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
-          East: { state: computer_l, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
-          East, West: { state: computer_l_r, sprite: _LuaM/Structures/Machines/computer_edges.rsi }
-      # LuaM-end
+          West: { state: computer_r, sprite: _SCM/Structures/Machines/computer_edges.rsi }
+          East: { state: computer_l, sprite: _SCM/Structures/Machines/computer_edges.rsi }
+          East, West: { state: computer_l_r, sprite: _SCM/Structures/Machines/computer_edges.rsi }
+      # SCM-end
   - type: LitOnPowered
   - type: PointLight
     radius: 1.5
     energy: 1.6
     enabled: false
-    lightMask: Cone # LuaM
+    lightMask: Cone # SCM
     autoRot: true
     offset: "0, 0.4" # shine from the top, not bottom of the computer
     castShadows: false

@@ -39,8 +39,8 @@
   - Hydroponics
   - Atmospherics
   - Pilot # Mono
-  - ColossusSecurity # LuaM
-  - ColossusCommand # LuaM
+  - ColossusSecurity # SCM
+  - ColossusCommand # SCM
 #  - Pirate # Mono
 
 # Mono start

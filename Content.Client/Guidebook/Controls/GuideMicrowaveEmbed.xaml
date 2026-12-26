@@ -1,4 +1,4 @@
-<!-- LuaM: palette colors -->
+<!-- SCM: palette colors -->
 <PanelContainer xmlns="https://spacestation14.io"
               xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
               Margin="5 5 5 5" HorizontalExpand="True">
@@ -8,7 +8,7 @@
 
     <BoxContainer Orientation="Vertical" HorizontalExpand="True">
         <PanelContainer HorizontalExpand="True">
-            <!-- LuaM: expanding names wrap within the recipe card. -->
+            <!-- SCM: expanding names wrap within the recipe card. -->
             <BoxContainer Orientation="Horizontal" HorizontalExpand="True">
                 <BoxContainer Name="IconContainer"/>
                 <RichTextLabel Name="ResultName" HorizontalExpand="True" VerticalAlignment="Center"/>
@@ -18,7 +18,7 @@
             </PanelContainer.PanelOverride>
         </PanelContainer>
 
-        <!-- LuaM: full-width ingredient rows, followed by cooking info; no competing side column. -->
+        <!-- SCM: full-width ingredient rows, followed by cooking info; no competing side column. -->
         <BoxContainer Orientation="Vertical" Margin="10" HorizontalExpand="True" SeparationOverride="6">
             <RichTextLabel HorizontalExpand="True" Text="{Loc 'guidebook-microwave-ingredients-header'}"/>
             <BoxContainer Orientation="Vertical" HorizontalExpand="True" Name="IngredientsList" SeparationOverride="2"/>

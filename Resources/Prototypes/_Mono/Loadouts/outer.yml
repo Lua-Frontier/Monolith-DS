@@ -1,49 +1,49 @@
 #region Civilian suits
 - type: loadout
   id: ContractorClothingOuterHardsuitCap
-  price: 5000 # LuaM: 3500 > 5000
+  price: 5000 # SCM: 3500 > 5000
   equipment:
     outerClothing: ClothingOuterHardsuitCap
 
 - type: loadout
   id: ContractorClothingOuterHardsuitSpatio
-  price: 5500 # LuaM: 3500 > 5500
+  price: 5500 # SCM: 3500 > 5500
   equipment:
     outerClothing: ClothingOuterHardsuitSpatio
 
 - type: loadout
   id: ContractorClothingOuterHardsuitEngineering
-  price: 2500 # LuaM: 3500 > 2500
+  price: 2500 # SCM: 3500 > 2500
   equipment:
     outerClothing: ClothingOuterHardsuitEngineering
 
 - type: loadout
   id: ContractorClothingOuterHardsuitSalvage
-  price: 3000 # LuaM: 3500 > 3000
+  price: 3000 # SCM: 3500 > 3000
   equipment:
     outerClothing: ClothingOuterHardsuitSalvage
 
 - type: loadout
   id: ContractorClothingOuterHardsuitAtmos
-  price: 2500 # LuaM: 3500 > 2500
+  price: 2500 # SCM: 3500 > 2500
   equipment:
     outerClothing: ClothingOuterHardsuitAtmos
 
 #region Civilian modsuits.
 - type: loadout
   id: ContractorClothingModsuitCaptainPowerCell
-  price: 9500 # LuaM: 5000 > 9500
+  price: 9500 # SCM: 5000 > 9500
   equipment:
     back: ClothingModsuitCaptainPowerCell
 
 - type: loadout
   id: ContractorClothingModsuitAtmostechPowerCell
-  price: 6500 # LuaM: 5000 > 6500
+  price: 6500 # SCM: 5000 > 6500
   equipment:
     back: ClothingModsuitAtmostechPowerCell
     
 - type: loadout
   id: ContractorClothingModsuitEngineerPowerCell
-  price: 6500 # LuaM: 5000 > 6500
+  price: 6500 # SCM: 5000 > 6500
   equipment:
     back: ClothingModsuitEngineerPowerCell

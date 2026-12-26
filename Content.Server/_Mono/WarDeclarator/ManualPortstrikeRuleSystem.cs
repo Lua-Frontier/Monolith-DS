@@ -12,14 +12,14 @@ using Robust.Shared.Prototypes;
 
 namespace Content.Server._Mono.WarDeclarator;
 
-// LuaM: war can also be declared from the faction communications consoles
-// (see Content.Server/_LuaM/WarDeclaration/CommunicationsConsoleSystem.WarDeclaration.cs)
+// SCM: war can also be declared from the faction communications consoles
+// (see Content.Server/_SCM/WarDeclaration/CommunicationsConsoleSystem.WarDeclaration.cs)
 public sealed partial class ManualPortstrikeRuleSystem : GameRuleSystem<ManualPortstrikeRuleComponent>
 {
     [Dependency] private WarLevelSystem _warLevelSystem = default!;
-    [Dependency] private ChatSystem _chat = default!; // LuaM
-    [Dependency] private CommunicationsConsoleSystem _comms = default!; // LuaM
-    [Dependency] private IPrototypeManager _prototypes = default!; // LuaM
+    [Dependency] private ChatSystem _chat = default!; // SCM
+    [Dependency] private CommunicationsConsoleSystem _comms = default!; // SCM
+    [Dependency] private IPrototypeManager _prototypes = default!; // SCM
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private RadioSystem _radio = default!;
 
@@ -44,7 +44,7 @@ public sealed partial class ManualPortstrikeRuleSystem : GameRuleSystem<ManualPo
             if (!comp.SectorStatus.TryGetValue(ent.Comp.Faction, out var warAlreadyDeclared) || warAlreadyDeclared)
                 continue;
 
-            if (comp.SurrenderedFaction != null) // LuaM: the war ended with a capitulation
+            if (comp.SurrenderedFaction != null) // SCM: the war ended with a capitulation
                 continue;
 
             comp.SectorStatus[ent.Comp.Faction] = true;
@@ -102,7 +102,7 @@ public sealed partial class ManualPortstrikeRuleSystem : GameRuleSystem<ManualPo
             if (!comp.SectorStatus.TryGetValue(faction, out var warAlreadyDeclared) || warAlreadyDeclared)
                 continue;
 
-            if (comp.SurrenderedFaction != null) // LuaM: the war ended with a capitulation
+            if (comp.SurrenderedFaction != null) // SCM: the war ended with a capitulation
                 continue;
 
             comp.SectorStatus[faction] = true;
@@ -110,7 +110,7 @@ public sealed partial class ManualPortstrikeRuleSystem : GameRuleSystem<ManualPo
             declared = true;
 
             if (!comp.SectorStatus.ContainsValue(false))
-                _warLevelSystem.SetLevel(comp.WarLevel, playSound: false); // LuaM: the declaration announcement plays the faction sound
+                _warLevelSystem.SetLevel(comp.WarLevel, playSound: false); // SCM: the declaration announcement plays the faction sound
             else
             {
                 autoDeclareDelay = comp.FirstDeclarationTime + comp.AutoDeclareDelay - Timing.CurTime;
@@ -121,7 +121,7 @@ public sealed partial class ManualPortstrikeRuleSystem : GameRuleSystem<ManualPo
         return declared;
     }
 
-    // LuaM: declare war for the factions that did not answer in time
+    // SCM: declare war for the factions that did not answer in time
     protected override void ActiveTick(EntityUid uid, ManualPortstrikeRuleComponent component, GameRuleComponent gameRule, float frameTime)
     {
         base.ActiveTick(uid, component, gameRule, frameTime);

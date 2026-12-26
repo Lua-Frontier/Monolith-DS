@@ -1,3 +1,3 @@
-defaultWindowTitle: Сектор Колосс # LuaM: Monolith > Сектор Колосс
-windowIconSet: /Textures/_LuaM/Logo/icon # LuaM: _Mono > _LuaM
-splashLogo: /Textures/_LuaM/Logo/logo.png # LuaM: _Mono > _LuaM
+defaultWindowTitle: Сектор Колосс # SCM: Monolith > Сектор Колосс
+windowIconSet: /Textures/_SCM/Logo/icon # SCM: _Mono > _SCM
+splashLogo: /Textures/_SCM/Logo/logo.png # SCM: _Mono > _SCM

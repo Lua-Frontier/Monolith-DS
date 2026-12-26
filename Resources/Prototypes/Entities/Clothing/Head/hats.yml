@@ -599,7 +599,7 @@
   - type: Clothing
     sprite: Clothing/Head/Hats/ushanka.rsi
   - type: Appearance
-#  - type: AddAccentClothing # Commented by LuaM
+#  - type: AddAccentClothing # Commented by SCM
 #    accent: RussianAccent
   - type: Foldable
     canFoldInsideContainer: true

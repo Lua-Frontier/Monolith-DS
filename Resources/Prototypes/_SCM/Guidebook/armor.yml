@@ -1,0 +1,12 @@
+# SCM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: ColossusArmorSuits
+  name: guide-entry-colossus-armor-suits
+  text: "/ServerInfo/_SCM/Guidebook/Catalogue/Armor.xml" # SCM: /ServerInfo/_SCM/Guidebook/Combat/ArmorSuits.xml > /ServerInfo/_SCM/Guidebook/Catalogue/Armor.xml
+# SCM-end
+
+- type: guideEntry
+  id: ColossusArmorPlates
+  name: guide-architecture-colossus-armor-plates # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Combat/ArmorPlates.xml"
+  priority: 10 # SCM: 0 > 10 (section order)

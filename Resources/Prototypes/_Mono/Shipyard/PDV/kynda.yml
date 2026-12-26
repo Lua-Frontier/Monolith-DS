@@ -1,11 +1,11 @@
 - type: vessel
   id: Kynda
-  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
+  parent: BaseVesselVanguard # SCM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV Kynda
   description: Kyndas are equipped with 2 heavy torpedo racks and 4 AK570 racks, but lack any way to reload torpedos from the inside, requiring a EVA to do so and limiting the possible time-on-target.
-  locName: vessel-kynda-name # LuaM
-  locDescription: vessel-kynda-desc # LuaM
-  price: 58000 # LuaM: 95000 > 58000, appraised at ~50594
+  locName: vessel-kynda-name # SCM
+  locDescription: vessel-kynda-desc # SCM
+  price: 58000 # SCM: 95000 > 58000, appraised at ~50594
   category: Small
   group: BlackMarket
   access: Pirate

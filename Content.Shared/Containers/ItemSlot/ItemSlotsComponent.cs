@@ -1,5 +1,5 @@
-using Content.Shared.Implants; // LuaM
-using Content.Shared.PDA; // LuaM
+using Content.Shared.Implants; // SCM
+using Content.Shared.PDA; // SCM
 using Content.Shared.Whitelist;
 using Robust.Shared.Audio;
 using Robust.Shared.Containers;
@@ -81,13 +81,13 @@ namespace Content.Shared.Containers.ItemSlots
         [DataField]
         public SoundSpecifier? EjectSound = new SoundPathSpecifier("/Audio/Weapons/Guns/MagOut/revolver_magout.ogg");
 
-        // LuaM-start
+        // SCM-start
         /// <summary>
         /// Attach slot sounds to the operator, e.g. inside a vehicle cabin.
         /// </summary>
         [DataField]
         public bool PlaySoundOnUser;
-        // LuaM-end
+        // SCM-end
 
         /// <summary>
         ///     The name of this item slot. This will be shown to the user in the verb menu.
@@ -97,7 +97,7 @@ namespace Content.Shared.Containers.ItemSlots
         ///     of the currently held or currently inserted entity instead.
         /// </remarks>
         [DataField(readOnly: true)]
-        [Access(typeof(ItemSlotsSystem), Other = AccessPermissions.ReadWrite)] // LuaM
+        [Access(typeof(ItemSlotsSystem), Other = AccessPermissions.ReadWrite)] // SCM
         public string Name = string.Empty;
 
         /// <summary>
@@ -109,7 +109,7 @@ namespace Content.Shared.Containers.ItemSlots
         ///     when mapping.
         /// </remarks>
         [DataField(readOnly: true)]
-        [Access(typeof(ItemSlotsSystem), typeof(SharedImplanterSystem), typeof(SharedPdaSystem))] // LuaM
+        [Access(typeof(ItemSlotsSystem), typeof(SharedImplanterSystem), typeof(SharedPdaSystem))] // SCM
         [NonSerialized]
         public EntProtoId? StartingItem;
 
@@ -257,7 +257,7 @@ namespace Content.Shared.Containers.ItemSlots
             Whitelist = other.Whitelist;
             InsertSound = other.InsertSound;
             EjectSound = other.EjectSound;
-            PlaySoundOnUser = other.PlaySoundOnUser; // LuaM
+            PlaySoundOnUser = other.PlaySoundOnUser; // SCM
 
             Name = other.Name;
             Locked = other.Locked;
@@ -286,8 +286,8 @@ namespace Content.Shared.Containers.ItemSlots
     [ByRefEvent]
     public record struct ItemSlotEjectAttemptEvent(EntityUid SlotEntity, EntityUid Item, EntityUid? User, ItemSlot Slot, bool Cancelled = false);
 
-    // LuaM-start
+    // SCM-start
     [ByRefEvent]
     public record struct ItemSlotUserChangeEvent(EntityUid User, ItemSlot Slot, EntityUid? Inserted, bool Handled = false);
-    // LuaM-end
+    // SCM-end
 }

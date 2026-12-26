@@ -1,6 +1,6 @@
 - type: reagent
   id: Blood
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-blood
   group: Biological
   desc: reagent-desc-blood
@@ -23,12 +23,12 @@
           - !type:OrganType
             type: Human
             shouldHave: false
-      - !type:SatiateThirst # LuaM
+      - !type:SatiateThirst # SCM
         factor: 1.5
         conditions:
           - !type:OrganType
             type: Demon
-      - !type:ModifyBloodLevel # LuaM
+      - !type:ModifyBloodLevel # SCM
         amount: 1
         conditions:
           - !type:OrganType
@@ -38,11 +38,11 @@
         - !type:AdjustReagent
           reagent: UncookedAnimalProteins
           amount: 0.1
-          conditions: # LuaM
+          conditions: # SCM
           - !type:OrganType
             type: Demon
             shouldHave: false
-        - !type:AdjustReagent # LuaM
+        - !type:AdjustReagent # SCM
           reagent: Protein
           amount: 0.1
           conditions:
@@ -78,7 +78,7 @@
 
 - type: reagent
   id: Slime
-  puddleReflectivity: 0.1 # LuaM
+  puddleReflectivity: 0.1 # SCM
   name: reagent-name-slime
   group: Biological
   desc: reagent-desc-slime
@@ -102,7 +102,7 @@
 
 - type: reagent
   id: Sap
-  puddleReflectivity: 0.25 # LuaM
+  puddleReflectivity: 0.25 # SCM
   name: reagent-name-sap
   group: Biological
   desc: reagent-desc-sap
@@ -150,7 +150,7 @@
 
 - type: reagent
   id: ZombieBlood
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-zombie-blood
   group: Biological
   desc: reagent-desc-zombie-blood
@@ -182,7 +182,7 @@
 
 - type: reagent
   id: Ichor
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-ichor
   group: Biological
   desc: reagent-desc-ichor
@@ -222,11 +222,11 @@
 
 - type: reagent
   id: Fat
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-fat
   group: Biological
   desc: reagent-desc-fat
-  flavor: luamfatty # LuaM: terrible > fatty
+  flavor: scmfatty # SCM: terrible > fatty
   color: "#d8d8b0"
   physicalDesc: reagent-physical-desc-exotic-smelling
   footstepSound:
@@ -236,7 +236,7 @@
 
 - type: reagent
   id: Vomit
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-vomit
   group: Biological
   desc: reagent-desc-vomit
@@ -261,7 +261,7 @@
 
 - type: reagent
   id: GreyMatter
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-grey-matter
   group: Biological
   desc: reagent-desc-grey-matter

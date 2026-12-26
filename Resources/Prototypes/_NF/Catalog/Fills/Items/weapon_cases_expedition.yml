@@ -450,7 +450,7 @@
     - id: AmmoBox762x39mmFMJ
       amount: 2
 
-# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+# SCM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
 # - type: entity
 #   parent: WeaponCaseLong
 #   id: WeaponCaseLongHristovExpedition
@@ -462,7 +462,7 @@
 #       amount: 1
 #     - id: AmmoBox145x114mm
 #       amount: 2
-# LuaM-end
+# SCM-end
 
 - type: entity
   parent: WeaponCaseLong

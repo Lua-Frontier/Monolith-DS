@@ -2,12 +2,12 @@
 
 - type: vessel
   id: Buran
-  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  parent: BaseVessel # SCM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
   name: VEF Buran
   description: USSP capital-sized frigate with tremendous broadside firepower and thick armor. Glory to commissariat.
-  locDescription: vessel-buran-desc # LuaM
+  locDescription: vessel-buran-desc # SCM
   limit: 2
-  price: 295400 # LuaM: 330809 > 295000 > 295400, blast doors, appraised at ~256122
+  price: 295400 # SCM: 330809 > 295000 > 295400, blast doors, appraised at ~256122
   purchasable: false # voucher only
   category: Large
   group: Ussp

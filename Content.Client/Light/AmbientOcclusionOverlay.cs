@@ -29,11 +29,11 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowEntities;
 
-    // LuaM-start
+    // SCM-start
     private List<Entity<MapGridComponent>> _grids = new();
     private Vector2[] _polygonVertices = Array.Empty<Vector2>();
     [Dependency] private Robust.Shared.Profiling.ProfManager _prof = default!;
-    // LuaM-end
+    // SCM-end
 
     private IRenderTexture? _aoTarget;
 
@@ -102,7 +102,7 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
 
                     worldHandle.SetTransform(localMatrix);
                     // 4 pixels
-                    // LuaM start: non-square occluders (diagonal walls) don't shade their empty part
+                    // SCM start: non-square occluders (diagonal walls) don't shade their empty part
                     var polygon = entry.Component.Polygon;
                     if (polygon.Length == 4)
                     {
@@ -117,22 +117,22 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                     }
                     center /= polygon.Length;
 
-                    // LuaM-start
+                    // SCM-start
                     if (_polygonVertices.Length < polygon.Length)
                         _polygonVertices = new Vector2[polygon.Length];
                     var vertices = _polygonVertices.AsSpan(0, polygon.Length);
-                    // LuaM-end
+                    // SCM-end
                     for (var i = 0; i < polygon.Length; i++)
                     {
                         vertices[i] = polygon[i] + Vector2.Normalize(polygon[i] - center) * MathF.Sqrt(2f) * distance / EyeManager.PixelsPerMeter;
                     }
 
                     worldHandle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, vertices, Color.White);
-                    // LuaM end
+                    // SCM end
                 }
             }, Color.Transparent);
 
-        using (_prof.Group("AO blur submission")) // LuaM
+        using (_prof.Group("AO blur submission")) // SCM
             _clyde.BlurRenderTarget(viewport, _aoTarget, _aoTarget, viewport.Eye!, 14f);
 
         // Need to do stencilling after blur as it will nuke it.
@@ -143,7 +143,7 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                 // Don't want lighting affecting it.
                 worldHandle.UseShader(_proto.Index<ShaderPrototype>(UnshadedShader).Instance());
 
-                // LuaM-start: TilesEnumerator advances Y first and skips empty tiles.
+                // SCM-start: TilesEnumerator advances Y first and skips empty tiles.
                 using var mask = _prof.Group("AO floor mask");
                 _grids.Clear();
                 _mapManager.FindGridsIntersecting(mapId, worldBounds, ref _grids);
@@ -175,7 +175,7 @@ public sealed partial class AmbientOcclusionOverlay : Overlay
                     if (first is { } tail)
                         worldHandle.DrawRect(new Box2(tail * tileSize, (last + 1) * tileSize), Color.White);
                 }
-                // LuaM-end
+                // SCM-end
             }, Color.Transparent);
 
         // Draw the stencil texture to depth buffer.

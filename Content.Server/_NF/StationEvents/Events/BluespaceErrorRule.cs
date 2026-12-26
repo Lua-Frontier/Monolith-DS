@@ -24,11 +24,11 @@ using Content.Server._Mono.GridClaimer;
 using Content.Server._Mono.Store.Components;
 using Content.Server._Mono.Store;
 using Newtonsoft.Json;
-using Robust.Server.Physics; // LuaM
-// LuaM-start
-using Content.Server._LuaM.Maps;
-using Content.Server._LuaM.Shuttles;
-using Content.Shared._LuaM.Shuttles;
+using Robust.Server.Physics; // SCM
+// SCM-start
+using Content.Server._SCM.Maps;
+using Content.Server._SCM.Shuttles;
+using Content.Shared._SCM.Shuttles;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -40,7 +40,7 @@ using Robust.Shared.Physics.Components;
 using Robust.Shared.Serialization.Markdown;
 using Robust.Shared.Serialization.Markdown.Mapping;
 using Robust.Shared.Utility;
-// LuaM-end
+// SCM-end
 
 namespace Content.Server._NF.StationEvents.Events;
 
@@ -63,13 +63,13 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     [Dependency] private SharedSalvageSystem _salvage = default!;
     [Dependency] private AutoExtendRuleSystem _autoExtend = default!;
     [Dependency] private CurrencyInjectionSystem _currencyInjection = default!;
-    // LuaM-start
+    // SCM-start
     [Dependency] private NoFlyZoneSystem _noFlyZones = default!;
     [Dependency] private ProfManager _prof = default!;
     [Dependency] private IResourceManager _resources = default!;
     [Dependency] private DockingSystem _docking = default!;
     [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!;
-    [Dependency] private StagedMapInitSystem _stagedMapInit = default!; // LuaM
+    [Dependency] private StagedMapInitSystem _stagedMapInit = default!; // SCM
 
     // -- Конец события растянут по тикам: оценка грида, его удаление, затем удаление карт
     private sealed class EndWork(EntityUid rule, BluespaceErrorRuleComponent component)
@@ -82,17 +82,17 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     }
 
     private readonly Queue<EndWork> _endWork = new();
-    // LuaM-end
+    // SCM-end
 
     public override void Initialize()
     {
         base.Initialize();
 
-        SubscribeLocalEvent<GridSplitEvent>(OnGridSplit); // LuaM
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _endWork.Clear()); // LuaM
+        SubscribeLocalEvent<GridSplitEvent>(OnGridSplit); // SCM
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => _endWork.Clear()); // SCM
     }
 
-    // LuaM-start: pieces broken off an event grid belong to the event, so they're deleted with it
+    // SCM-start: pieces broken off an event grid belong to the event, so they're deleted with it
     private void OnGridSplit(ref GridSplitEvent args)
     {
         var query = EntityQueryEnumerator<BluespaceErrorRuleComponent, GameRuleComponent>();
@@ -113,9 +113,9 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
             break; // a grid belongs to one event only
         }
     }
-    // LuaM-end
+    // SCM-end
 
-    // LuaM: the grid value is also needed by the currency injection, not only by the reward accounts
+    // SCM: the grid value is also needed by the currency injection, not only by the reward accounts
     private bool NeedsAppraisal(EntityUid uid, BluespaceErrorRuleComponent component)
     {
         return component.RewardAccounts.Count > 0 || HasComp<CurrencyInjectionOnBluespaceErrorComponent>(uid);
@@ -128,7 +128,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         if (!_map.TryGetMap(GameTicker.DefaultMap, out var mapUid))
             return;
 
-        // LuaM-start: one grid per tick in ActiveTick, the map file is parsed in the background
+        // SCM-start: one grid per tick in ActiveTick, the map file is parsed in the background
         component.SpawnCoords = new EntityCoordinates(mapUid.Value, Vector2.Zero);
 
         // Spawn on a dummy map and try to FTL if possible, otherwise dump it.
@@ -158,10 +158,10 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
 
         if (component.PendingSpawns.Count == 0)
             FinishSpawning(component);
-        // LuaM-end
+        // SCM-end
     }
 
-    // LuaM-start
+    // SCM-start
     protected override void ActiveTick(EntityUid uid, BluespaceErrorRuleComponent component, GameRuleComponent gameRule, float frameTime)
     {
         base.ActiveTick(uid, component, gameRule, frameTime);
@@ -201,14 +201,14 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
             if (pending.Parsing)
                 return;
 
-            // LuaM-start
+            // SCM-start
             // Publish on the main thread after the volatile read. Worker time is outside the tick budget.
             if (pending.ParseMicroseconds > 0)
             {
                 _prof.WriteValue("Bluespace parse us", pending.ParseMicroseconds);
                 pending.ParseMicroseconds = 0;
             }
-            // LuaM-end
+            // SCM-end
 
             if (component.SpawnMap is not { } mapId || !_mapSystem.MapExists(mapId))
             {
@@ -216,7 +216,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
                 return;
             }
 
-            // LuaM-start
+            // SCM-start
             // Prepare YAML on a separate tick. No ECS entities exist yet if the rule ends here.
             if (pending.Parsed is { } data && pending.Path is { } path)
             {
@@ -233,7 +233,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
                     FinishSpawning(component);
                 return;
             }
-            // LuaM-end
+            // SCM-end
 
             if (SpawnFromGroup(uid, component, pending, out var spawned)
                 && (pending.PreInitMap != null || NeedsAppraisal(uid, component) || component.ExtendIfPopulated))
@@ -283,18 +283,18 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
                     _mapSystem.InitializeMap(preInitMap);
             }
 
-            // LuaM-start: announce the actual arrival coordinates, never the temporary loading map.
+            // SCM-start: announce the actual arrival coordinates, never the temporary loading map.
             if (HasComp<ShuttleComponent>(grid) && TryPlaceEventGrid(grid, pending) &&
                 TryComp<NoFlyZoneComponent>(grid, out var zone))
                 _noFlyZones.ActivateVaultZone((grid, zone));
-            // LuaM-end
+            // SCM-end
         }
 
         // -- Если прыжок не удался, грид остаётся на этой карте и удаляется вместе с ней, как раньше со SpawnMap
         _gradualMapDeletion.QueueDelete(preInitMap);
     }
 
-    // LuaM-start
+    // SCM-start
     private const float OutpostClearance = 2500f;
 
     private List<Vector2> GetOutpostCenters(EntityUid map)
@@ -375,7 +375,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         Log.Warning($"No arrival point clear of outposts for {ToPrettyString(grid)}");
         return false;
     }
-    // LuaM-end
+    // SCM-end
 
     private void FinishSpawning(BluespaceErrorRuleComponent component)
     {
@@ -395,7 +395,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
     // -- Файл читается в основном потоке: менеджер ресурсов не потокобезопасен, в фоне только разбор YAML
     private void StartParsing(PendingBluespaceSpawn pending, ResPath path)
     {
-        using var profile = _prof.Group("Bluespace read file"); // LuaM
+        using var profile = _prof.Group("Bluespace read file"); // SCM
         if (!_resources.TryContentFileRead(path.ToRootedPath(), out var stream))
             return;
 
@@ -406,7 +406,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         pending.Parsing = true;
         Task.Run(() =>
         {
-            var started = System.Diagnostics.Stopwatch.GetTimestamp(); // LuaM
+            var started = System.Diagnostics.Stopwatch.GetTimestamp(); // SCM
             try
             {
                 var documents = DataNodeParser.ParseYamlStream(new StringReader(text)).ToArray();
@@ -418,7 +418,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
             }
             finally
             {
-                pending.ParseMicroseconds = (long) System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMicroseconds; // LuaM
+                pending.ParseMicroseconds = (long) System.Diagnostics.Stopwatch.GetElapsedTime(started).TotalMicroseconds; // SCM
                 pending.Parsing = false;
             }
         });
@@ -439,7 +439,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         var i = pending.Index;
         var spawnCoords = component.SpawnCoords;
 
-        // LuaM-start
+        // SCM-start
         var centers = GetOutpostCenters(spawnCoords.EntityId);
         if (group.MinimumDistance > 0f || !IsClearOfOutposts(centers, spawnCoords.Position))
         {
@@ -452,7 +452,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
 
             component.SpawnCoords = spawnCoords;
         }
-        // LuaM-end
+        // SCM-end
 
         switch (group)
         {
@@ -526,7 +526,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         group.Paths.Add(path);
         return path;
     }
-    // LuaM-end
+    // SCM-end
 
     private bool TryDungeonSpawn(EntityCoordinates spawnCoords, BluespaceErrorRuleComponent component, ref BluespaceDungeonSpawnGroup group, int i, out EntityUid spawned)
     {
@@ -561,7 +561,7 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         return true;
     }
 
-    // LuaM-start: the path is picked in Started, the file may already be parsed in the background
+    // SCM-start: the path is picked in Started, the file may already be parsed in the background
     // -- Грид грузится на карту без map init, а инициализация и прыжок к сектору идут следующим тиком (FinishGridSpawn)
     private bool TryGridSpawn(EntityCoordinates spawnCoords, EntityUid stationUid, PendingBluespaceSpawn pending, ResPath path, BluespaceGridSpawnGroup group, out EntityUid spawned)
     {
@@ -598,13 +598,13 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         spawned = ent.Value;
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     protected override void Ended(EntityUid uid, BluespaceErrorRuleComponent component, GameRuleComponent gameRule, GameRuleEndedEvent args)
     {
         base.Ended(uid, component, gameRule, args);
 
-        // LuaM-start: grids still waiting for their starting appraisal are appraised now, otherwise the integrity check divides by an incomplete value
+        // SCM-start: grids still waiting for their starting appraisal are appraised now, otherwise the integrity check divides by an incomplete value
         foreach (var pending in component.PendingSpawns)
         {
             // -- Грид, не успевший прыгнуть к сектору, удаляется вместе со своей картой в FinishSpawning
@@ -621,45 +621,45 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
         }
 
         FinishSpawning(component);
-        // LuaM-end
+        // SCM-end
 
         if (component.GridsUid == null)
             return;
 
-        var work = new EndWork(uid, component); // LuaM
+        var work = new EndWork(uid, component); // SCM
 
         foreach (var componentGridUid in component.GridsUid)
         {
-            if (TerminatingOrDeleted(componentGridUid)) // LuaM: a piece of the event grid can be destroyed before the event ends
+            if (TerminatingOrDeleted(componentGridUid)) // SCM: a piece of the event grid can be destroyed before the event ends
                 continue;
 
             if (!TryComp(componentGridUid, out TransformComponent? gridTransform))
             {
                 Log.Error("bluespace error objective was missing transform component");
-                continue; // LuaM: return > continue
+                continue; // SCM: return > continue
             }
 
             if (gridTransform.GridUid is not EntityUid gridUid)
             {
                 Log.Error("bluespace error has no associated grid?");
-                continue; // LuaM: return > continue
+                continue; // SCM: return > continue
             }
 
             // don't delete it if claimed
             if (TryComp<ClaimableGridComponent>(componentGridUid, out var claimable) && claimable.Claimed)
             {
-                work.ClaimedMaps.Add(gridTransform.MapID); // LuaM
-                continue; // LuaM: return > continue
+                work.ClaimedMaps.Add(gridTransform.MapID); // SCM
+                continue; // SCM: return > continue
             }
 
             if (component.DeleteGridsOnEnd)
-                work.Grids.Enqueue(gridUid); // LuaM: appraised and deleted one step per tick in Update
+                work.Grids.Enqueue(gridUid); // SCM: appraised and deleted one step per tick in Update
         }
 
-        _endWork.Enqueue(work); // LuaM: the maps are deleted after the grids
+        _endWork.Enqueue(work); // SCM: the maps are deleted after the grids
     }
 
-    // LuaM-start
+    // SCM-start
     private bool IsClaimed(EntityUid gridUid)
     {
         return TryComp<ClaimableGridComponent>(gridUid, out var claimable) && claimable.Claimed;
@@ -769,5 +769,5 @@ public sealed partial class BluespaceErrorRule : StationEventSystem<BluespaceErr
                 _map.DeleteMap(mapId);
         }
     }
-    // LuaM-end
+    // SCM-end
 }

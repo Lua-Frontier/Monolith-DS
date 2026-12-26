@@ -3,8 +3,8 @@ using System.Linq;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using Content.Client.Light.EntitySystems;
-using Content.Client._LuaM.Audio; // LuaM
-using Content.Shared._LuaM.Vehicles.Components; // LuaM
+using Content.Client._SCM.Audio; // SCM
+using Content.Shared._SCM.Vehicles.Components; // SCM
 using Content.Shared._Mono.CCVar;
 using Content.Shared.Light.Components;
 using Content.Shared.Maps;
@@ -36,9 +36,9 @@ public sealed partial class AreaEchoSystem : EntitySystem
     [Dependency] private MapSystem _mapSystem = default!;
     [Dependency] private SharedPhysicsSystem _physicsSystem = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
-    [Dependency] private Content.Client.Corvax.TTS.TTSSystem _tts = default!; // LuaM
-    [Dependency] private SpatialAudioSystem _spatial = default!; // LuaM
-    private bool _checkCabins; // LuaM
+    [Dependency] private Content.Client.Corvax.TTS.TTSSystem _tts = default!; // SCM
+    [Dependency] private SpatialAudioSystem _spatial = default!; // SCM
+    private bool _checkCabins; // SCM
     [Dependency] private AudioEffectSystem _audioEffectSystem = default!;
     [Dependency] private RoofSystem _roofSystem = default!;
     [Dependency] private TurfSystem _turfSystem = default!;
@@ -93,10 +93,10 @@ public sealed partial class AreaEchoSystem : EntitySystem
         _roofQuery = GetEntityQuery<RoofComponent>();
 
         SubscribeLocalEvent<AudioComponent, EntParentChangedMessage>(OnAudioParentChanged);
-        SubscribeLocalEvent<VehicleOccupantComponent, ComponentInit>(OnBoarding); // LuaM
+        SubscribeLocalEvent<VehicleOccupantComponent, ComponentInit>(OnBoarding); // SCM
     }
 
-    // LuaM-start
+    // SCM-start
     private void OnBoarding(Entity<VehicleOccupantComponent> ent, ref ComponentInit args)
         => _checkCabins = true;
 
@@ -115,7 +115,7 @@ public sealed partial class AreaEchoSystem : EntitySystem
                     _audioEffectSystem.TryRemoveEffect((uid, audio));
             }
         }
-        // LuaM-end
+        // SCM-end
         if (!_echoEnabled ||
             _gameTiming.CurTime < _nextExistingUpdate)
             return;
@@ -253,10 +253,10 @@ public sealed partial class AreaEchoSystem : EntitySystem
         var originTileIndices = tileRef.GridIndices;
         var worldPosition = _transformSystem.GetWorldPosition(transformComponent);
 
-        // LuaM-start
+        // SCM-start
         if (!float.IsFinite(worldPosition.X) || !float.IsFinite(worldPosition.Y))
             return false;
-        // LuaM-end
+        // SCM-end
 
         // WOLFGATE(Planets) START: a ray from a non-finite position is not cast, since a NaN crashes the client.
         // One non-finite position anywhere under this - a hull whose velocity went NaN, an infinite
@@ -319,7 +319,7 @@ public sealed partial class AreaEchoSystem : EntitySystem
                 var currentOriginLocalPosition = Vector2.Transform(currentOriginWorldPosition, worldMatrix);
 
                 var delta = currentOriginLocalPosition - previousRayOriginLocalPosition;
-                if (!float.IsFinite(delta.X) || !float.IsFinite(delta.Y) || // LuaM
+                if (!float.IsFinite(delta.X) || !float.IsFinite(delta.Y) || // SCM
                     delta.LengthSquared() <= float.Epsilon + float.Epsilon)
                 {
                     break;
@@ -462,11 +462,11 @@ public sealed partial class AreaEchoSystem : EntitySystem
 
     private void ProcessAudioEntity(Entity<AudioComponent> entity, TransformComponent transformComponent, float minimumMagnitude, float maximumMagnitude)
     {
-        // LuaM-start: the heart owns the auxiliary send for distorted voices.
+        // SCM-start: the heart owns the auxiliary send for distorted voices.
         // Room reverb bypasses the direct low-pass filter.
         if (_tts.HasVoiceEffect(entity) || _spatial.SuppressRoomEcho(transformComponent.ParentUid))
             return;
-        // LuaM-end
+        // SCM-end
         TryProcessAreaSpaceMagnitude((entity, transformComponent), maximumMagnitude, out var echoMagnitude);
 
         if (echoMagnitude > minimumMagnitude)

@@ -3,7 +3,7 @@
   parent: [BaseStructureComputerTabletop, ComputerAlert]
   id: ComputerTabletopAlert
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -25,7 +25,7 @@
   parent: [BaseStructureComputerTabletop, ComputerShuttle] # Shuttle
   id: ComputerTabletopShuttle
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -47,7 +47,7 @@
   parent: [BaseStructureComputerTabletop, ComputerShuttleAntag] # Shuttle
   id: ComputerTabletopShuttleAntag
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -69,7 +69,7 @@
   parent: [BaseStructureComputerTabletop, ComputerIFF]
   id: ComputerTabletopIFF
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -92,7 +92,7 @@
   id: ComputerTabletopIFFSyndicate
   suffix: Syndicate, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -114,7 +114,7 @@
   parent: [BaseStructureComputerTabletop, ComputerPowerMonitoring]
   id: ComputerTabletopPowerMonitoring
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -136,7 +136,7 @@
   parent: [BaseStructureComputerTabletop, ComputerMedicalRecords]
   id: ComputerTabletopMedicalRecords
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -158,7 +158,7 @@
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerCriminalRecords]
   id: ComputerTabletopCriminalRecords
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -180,7 +180,7 @@
   parent: [BaseStructureComputerTabletop, ComputerStationRecords]
   id: ComputerTabletopStationRecords
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -202,7 +202,7 @@
   parent: [BaseStructureComputerTabletop, ComputerCrewMonitoring]
   id: ComputerTabletopCrewMonitoring
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -224,7 +224,7 @@
   parent: [BaseStructureComputerTabletop, ComputerResearchAndDevelopment]
   id: ComputerTabletopResearchAndDevelopment
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -246,7 +246,7 @@
   parent: [BaseStructureComputerTabletop, ComputerAnalysisConsole]
   id: ComputerTabletopAnalysisConsole
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -268,7 +268,7 @@
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerId]
   id: ComputerTabletopId
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -290,7 +290,7 @@
   parent: [BaseStructureComputerTabletop, computerBodyScanner]
   id: ComputerTabletopBodyScanner
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     sprite: _NF/Structures/Machines/computer_tabletop.rsi
@@ -311,7 +311,7 @@
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerComms]
   id: ComputerTabletopComms
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -333,7 +333,7 @@
   parent: [BaseStructureComputerTabletop, SyndicateComputerComms]
   id: SyndicateComputerTabletopComms
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -355,7 +355,7 @@
   parent: [BaseStructureComputerTabletop, ComputerSolarControl]
   id: ComputerTabletopSolarControl
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -377,7 +377,7 @@
   parent: [BaseStructureComputerTabletop, ComputerRadar]
   id: ComputerTabletopRadar
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -399,7 +399,7 @@
   parent: [BaseStructureComputerTabletop, ComputerAdvancedRadar]
   id: ComputerTabletopAdvancedRadar
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -421,7 +421,7 @@
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerCargoOrders]
   id: ComputerTabletopCargoOrders
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -443,7 +443,7 @@
   parent: [BaseStructureComputerTabletop, ComputerCargoBounty]
   id: ComputerTabletopCargoBounty
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -465,7 +465,7 @@
   parent: [BaseStructureComputerTabletop, ComputerCloningConsole]
   id: ComputerTabletopCloningConsole
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -487,7 +487,7 @@
   parent: [BaseStructureComputerTabletop, ComputerSalvageExpedition]
   id: ComputerTabletopSalvageExpedition
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -509,7 +509,7 @@
   parent: [BaseStructureComputerTabletop, ComputerSurveillanceCameraMonitor]
   id: ComputerTabletopSurveillanceCameraMonitor
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -531,7 +531,7 @@
   parent: [BaseStructureComputerTabletop, ComputerSurveillanceWirelessCameraMonitor]
   id: ComputerTabletopSurveillanceWirelessCameraMonitor
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -553,7 +553,7 @@
   parent: [BaseStructureComputerTabletop, ComputerMassMedia]
   id: ComputerTabletopMassMedia
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -578,7 +578,7 @@
   id: ComputerTabletopMarketConsoleNFLow
   suffix: Low, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -601,7 +601,7 @@
   id: ComputerTabletopMarketConsoleNFNormal
   suffix: Normal, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -612,7 +612,7 @@
   id: ComputerTabletopMarketConsoleNFHigh
   suffix: High, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -623,7 +623,7 @@
   id: ComputerTabletopPalletConsoleNFHighMarket
   suffix: High, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -646,7 +646,7 @@
   id: ComputerTabletopPalletConsoleNFNormalMarket
   suffix: Normal, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -657,7 +657,7 @@
   id: ComputerTabletopPalletConsoleNFLowMarket
   suffix: Low, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -668,7 +668,7 @@
   id: ComputerTabletopPalletConsoleNFVeryLowMarket
   suffix: VeryLow, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -680,7 +680,7 @@
   id: BaseComputerTabletopStationAdminBankATM
   abstract: true
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -723,7 +723,7 @@
   - type: CompanyAccessReader
     requiredCompanies:
     - TSF
-    - TSFHighComm # LuaM
+    - TSFHighComm # SCM
   - type: AccessReader
     access: [["HeadOfSecurity"]]
 
@@ -745,7 +745,7 @@
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerContrabandPalletConsole]
   id: ComputerTabletopContrabandPalletConsole
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -768,7 +768,7 @@
   id: ComputerTabletopIFFPOI
   suffix: POI, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -791,7 +791,7 @@
   id: ComputerTabletopPirateBounty
   suffix: Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -814,7 +814,7 @@
   id: ComputerTabletopContrabandPalletConsolePirate
   suffix: Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -837,7 +837,7 @@
   id: ComputerTabletopPirateBountyRedemption
   suffix: Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -860,7 +860,7 @@
   id: ComputerTabletopShuttleFrontierOutpostLocal
   suffix: Local, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -871,7 +871,7 @@
   id: ComputerTabletopShuttleFrontierOutpostRemote
   suffix: Remote, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -882,7 +882,7 @@
   id: ComputerTabletopShuttleTradeOutpostLocal
   suffix: Local, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -893,7 +893,7 @@
   id: ComputerTabletopShuttleTradeOutpostRemote
   suffix: Remote, Tabletop
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects

@@ -7,14 +7,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmBeanbag
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-bb
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   name: shotgun shell box (4 gauge buckshot)
@@ -24,14 +24,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmBuckshot
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-bk
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   name: shotgun shell box (4 gauge Dozd)
@@ -41,14 +41,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmDozd
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-dz
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   name: shotgun shell box (4 gauge slug)
@@ -58,14 +58,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmSlug
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-sl
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   name: flare shell box (4 gauge flare)
@@ -75,14 +75,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmFlare
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-flr
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   name: shotgun shell box (4 gauge incendiary)
@@ -92,14 +92,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmIncendiary
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-inc
-      # LuaM-end
+      # SCM-end
 
 
 - type: entity
@@ -110,14 +110,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmFlashbang
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-fb
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   name: shotgun shell box (4 gauge uranium)
@@ -127,14 +127,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmUranium
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-u
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   name: shotgun shell box (4 gauge practice)
@@ -144,14 +144,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmPractice
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-tr
-      # LuaM-end
+      # SCM-end
 
 # Mono AP syst
 #anti-flesh:
@@ -163,14 +163,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmOOBuckshot
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-00
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   name: shotgun shell box (4 gauge RIP)
@@ -180,14 +180,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmSlugRIP
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-rip
-      # LuaM-end
+      # SCM-end
 
 #armor-piercing:
 - type: entity
@@ -198,14 +198,14 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmSlugAP
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-ap
-      # LuaM-end
+      # SCM-end
 
 - type: entity
   name: shotgun shell box (4 gauge flechette)
@@ -215,11 +215,11 @@
     - type: BallisticAmmoProvider
       proto: ShellShotgun23x75mmFlechette
     - type: Sprite
-      # LuaM-start
+      # SCM-start
       layers:
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/calibers.rsi
         state: box-23x75
         map: ["enum.GunVisualLayers.Base"]
-      - sprite: _LuaM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
+      - sprite: _SCM/Objects/Weapons/Guns/Ammunition/Labels/loads.rsi
         state: box-fl
-      # LuaM-end
+      # SCM-end

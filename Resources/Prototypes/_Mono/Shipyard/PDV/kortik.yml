@@ -1,14 +1,14 @@
 - type: vessel
   id: KortikR
-  parent: BaseVesselVanguard # LuaM: BaseVesselIFFDisabled > BaseVesselVanguard
+  parent: BaseVesselVanguard # SCM: BaseVesselIFFDisabled > BaseVesselVanguard
   name: PDV-NCI Kortik-R
-  description: An retrofitted version of old purchased hulls. Equipped with a heavy up-close armament, 2 howitzers for bombardment, and lots of extra hardpoints, but lacking in PD and GCS power. # LuaM: shields allowed
-  locName: vessel-kortikr-name # LuaM
-  locDescription: vessel-kortikr-desc # LuaM
+  description: An retrofitted version of old purchased hulls. Equipped with a heavy up-close armament, 2 howitzers for bombardment, and lots of extra hardpoints, but lacking in PD and GCS power. # SCM: shields allowed
+  locName: vessel-kortikr-name # SCM
+  locDescription: vessel-kortikr-desc # SCM
   limit: 2
   hyperwarLimit: 3
   hyperwarTimelock: 3600
-  price: 300700 # LuaM: 500000 > 256000 > 256700 > 300700, blast doors, capital walls, appraised at ~260987
+  price: 300700 # SCM: 500000 > 256000 > 256700 > 300700, blast doors, capital walls, appraised at ~260987
   purchasable: false # Voucher only - T3
   category: Large
   group: BlackMarket
@@ -28,7 +28,7 @@
   stations:
     KortikR:
       stationProto: StandardFrontierVessel
-      # gridComponents: # Commented by LuaM: Kortik-R can use shields
+      # gridComponents: # Commented by SCM: Kortik-R can use shields
       # - type: ShipShieldDisabledGrid
       components:
         - type: StationNameSetup

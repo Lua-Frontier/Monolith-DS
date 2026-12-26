@@ -4,11 +4,11 @@
   parent: BaseMachine
   abstract: true
   components:
-  # LuaM-start: contextual equipment guide.
+  # SCM-start: contextual equipment guide.
   - type: GuideHelp
     guides:
-    - ColossusLaserDrill # LuaM: help follows the dedicated operation guide
-  # LuaM-end
+    - ColossusLaserDrill # SCM: help follows the dedicated operation guide
+  # SCM-end
   - type: ItemMiner
     proto: SpawnLootOres15
     interval: 10
@@ -64,23 +64,23 @@
   id: LaserDrill
   name: automated laser drill
   parent: LaserDrillBase
-  description: A large automated drill that digs up random materials when powered with 100 kW of HV. Only works on expedition planets. # LuaM: 50 kW > 100 kW
+  description: A large automated drill that digs up random materials when powered with 100 kW of HV. Only works on expedition planets. # SCM: 50 kW > 100 kW
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusLaserDrill
-  # LuaM-end
+  # SCM-end
   - type: PlanetMiner
     requireExpedition: true
     requireGround: false # works just fine on lattice
-  # LuaM start: five times slower mining, twice the power draw
+  # SCM start: five times slower mining, twice the power draw
   - type: ItemMiner
-    interval: 50 # LuaM: 10 > 50
+    interval: 50 # SCM: 10 > 50
   - type: PowerConsumer
     voltage: High
-    drawRate: 100000 # LuaM: 50000 > 100000
-  # LuaM end
+    drawRate: 100000 # SCM: 50000 > 100000
+  # SCM end
 
 - type: entity
   id: StationLaserDrill
@@ -88,11 +88,11 @@
   parent: LaserDrillBase
   description: A large bluespace automated drill that digs up random materials when powered with 150 kW of HV. Now works in space! You can just make out a scratched off logo starting with an embossed 'N' on the side.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusLaserDrill
-  # LuaM-end
+  # SCM-end
   - type: Anchorable
     flags: None # 1984
   - type: ItemMiner
@@ -116,7 +116,7 @@
     - sprite: _NF/Markers/general.rsi
       state: questionmark
       color: red
-  # LuaM-start: weighted ore table. Weights are hundredths of a percent and add up to 10000.
+  # SCM-start: weighted ore table. Weights are hundredths of a percent and add up to 10000.
   # Keep them whole: the weighted pick sums floats and throws if the running total falls short.
   - type: EntityTableSpawner
     offset: 0.0
@@ -150,7 +150,7 @@
         - id: BluespaceOre1
       - !type:NoneSelector
         weight: 495
-  # LuaM-end
+  # SCM-end
 
 - type: entity
   parent: GoldOre

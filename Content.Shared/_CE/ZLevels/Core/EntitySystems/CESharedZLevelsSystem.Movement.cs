@@ -6,7 +6,7 @@
 using System.Numerics;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared.Chasm;
-using Content.Shared.Light.Components; // LuaM
+using Content.Shared.Light.Components; // SCM
 using JetBrains.Annotations;
 using Robust.Shared.Audio;
 using Robust.Shared.Map;
@@ -19,7 +19,7 @@ public abstract partial class CESharedZLevelsSystem
 {
     private readonly List<EntityUid> _dirtyMovementBodies = new();
     private readonly HashSet<Entity<CEZPhysicsComponent>> _wgTileHits = new(); // WOLFGATE(Performance): reused by OnTileChanged
-    private readonly HashSet<Vector2i> _luamRemovedTiles = new(); // LuaM
+    private readonly HashSet<Vector2i> _scmRemovedTiles = new(); // SCM
     private readonly HashSet<EntityUid> _wgDirtyMovementSet = new(); // WOLFGATE(Performance): List.Contains per MoveEvent went quadratic in battles
 
     private const float WGZEpsilon = 0.0001f; // WOLFGATE(Performance): below this a z set is a no-op
@@ -31,11 +31,11 @@ public abstract partial class CESharedZLevelsSystem
         SubscribeLocalEvent<CEZPhysicsComponent, CEZLevelMapMoveEvent>(OnZLevelMapMove);
         SubscribeLocalEvent<CEZPhysicsComponent, MoveEvent>(OnMoveEvent);
         SubscribeLocalEvent<CEZMapComponent, TileChangedEvent>(OnTileChanged);
-        SubscribeLocalEvent<TileChangedEvent>(LuaMOnGridTileChanged); // LuaM
+        SubscribeLocalEvent<TileChangedEvent>(SCMOnGridTileChanged); // SCM
     }
 
-    // LuaM-start: grids standing on a level (city floors, hulls) lose tiles too, and what lay on them must fall
-    private void LuaMOnGridTileChanged(ref TileChangedEvent args)
+    // SCM-start: grids standing on a level (city floors, hulls) lose tiles too, and what lay on them must fall
+    private void SCMOnGridTileChanged(ref TileChangedEvent args)
     {
         if (_zMapQuery.HasComp(args.Entity) || !_zMapQuery.HasComp(Transform(args.Entity).MapUid))
             return;
@@ -43,7 +43,7 @@ public abstract partial class CESharedZLevelsSystem
         var map = Transform(args.Entity).MapUid!.Value;
         OnTileChanged((map, _zMapQuery.Comp(map)), ref args);
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// Returns the last cached distance to the floor.
@@ -132,11 +132,11 @@ public abstract partial class CESharedZLevelsSystem
         if (args.Changes.Length == 0 || !TryComp<MapGridComponent>(args.Entity, out var grid))
             return;
 
-        // LuaM-start: query once in world coordinates, including the corners of rotated tiles.
+        // SCM-start: query once in world coordinates, including the corners of rotated tiles.
         var lo = new Vector2(float.PositiveInfinity);
         var hi = new Vector2(float.NegativeInfinity);
         var half = grid.TileSizeHalfVector;
-        _luamRemovedTiles.Clear();
+        _scmRemovedTiles.Clear();
 
         foreach (var change in args.Changes)
         {
@@ -144,7 +144,7 @@ public abstract partial class CESharedZLevelsSystem
             lo = Vector2.Min(lo, center - half);
             hi = Vector2.Max(hi, center + half);
             if (change.NewTile.IsEmpty)
-                _luamRemovedTiles.Add(change.GridIndices);
+                _scmRemovedTiles.Add(change.GridIndices);
         }
 
         var bounds = _transform.GetWorldMatrix(args.Entity).TransformBox(new Box2(lo, hi));
@@ -154,7 +154,7 @@ public abstract partial class CESharedZLevelsSystem
         foreach (var hit in _wgTileHits)
         {
             RequestCacheMovement(hit);
-            if (_luamRemovedTiles.Count == 0)
+            if (_scmRemovedTiles.Count == 0)
                 continue;
 
             var xform = Transform(hit);
@@ -162,21 +162,21 @@ public abstract partial class CESharedZLevelsSystem
                 continue;
 
             var tile = _map.TileIndicesFor(args.Entity, grid, xform.Coordinates);
-            if (_luamRemovedTiles.Contains(tile))
+            if (_scmRemovedTiles.Contains(tile))
             {
                 if (_net.IsServer && xform.Anchored && xform.GridUid == args.Entity.Owner)
                     _transform.Unanchor(hit, xform);
 
                 RefreshBody(hit);
                 if (_net.IsServer)
-                    _luamSpawnGroundChecks.Add(hit);
+                    _scmSpawnGroundChecks.Add(hit);
             }
         }
 
         _wgTileHits.Clear();
 
         // A hull or wreck can itself be the support for a body one layer up.
-        if (_luamRemovedTiles.Count != 0 && args.Entity.Owner != ent.Owner &&
+        if (_scmRemovedTiles.Count != 0 && args.Entity.Owner != ent.Owner &&
             HasComp<Content.Shared._WG.Planets.WGPlanetLayerComponent>(ent) &&
             TryMapUp((ent.Owner, ent.Comp), out var above))
         {
@@ -185,20 +185,20 @@ public abstract partial class CESharedZLevelsSystem
             foreach (var hit in _wgTileHits)
             {
                 var index = _map.WorldToTile(args.Entity, grid, _transform.GetWorldPosition(hit));
-                if (_luamRemovedTiles.Contains(index))
-                    LuaMQueueSupportCheck(hit);
+                if (_scmRemovedTiles.Contains(index))
+                    SCMQueueSupportCheck(hit);
             }
 
             _wgTileHits.Clear();
         }
 
-        _luamRemovedTiles.Clear();
-        // LuaM-end
+        _scmRemovedTiles.Clear();
+        // SCM-end
     }
 
     private void RequestCacheMovement(Entity<CEZPhysicsComponent> entity, bool force = true)
     {
-        // LuaM-start: local XY is not unique across floors or decks.
+        // SCM-start: local XY is not unique across floors or decks.
         var xform = Transform(entity);
         var tile = _transform.GetGridOrMapTilePosition(entity, xform);
         if (!force && tile == entity.Comp.CachedTile && xform.MapUid == entity.Comp.CachedMap &&
@@ -208,7 +208,7 @@ public abstract partial class CESharedZLevelsSystem
         entity.Comp.CachedMap = xform.MapUid;
         entity.Comp.CachedGrid = xform.GridUid;
         entity.Comp.CachedTile = tile;
-        // LuaM-end
+        // SCM-end
         entity.Comp.CachedGroundHeight = ComputeGroundHeightInternal((entity, entity), out var sticky);
         entity.Comp.CachedStickyGround = sticky;
         // WOLFGATE(Performance) START: remember who stands on a stair curve
@@ -219,54 +219,54 @@ public abstract partial class CESharedZLevelsSystem
         // WOLFGATE END
     }
 
-    // LuaM-start
+    // SCM-start
     // Unanchoring can invoke this during the _wgTileHits walk.
-    private readonly HashSet<Entity<CEZPhysicsComponent>> _luamAboveHits = new();
+    private readonly HashSet<Entity<CEZPhysicsComponent>> _scmAboveHits = new();
 
     /// <summary>A roof or wall disappeared without a tile changing on the level above.</summary>
-    public void LuaMCheckSupportAbove(EntityUid map, Vector2 center)
+    public void SCMCheckSupportAbove(EntityUid map, Vector2 center)
     {
         if (!TryMapUp(map, out var above))
             return;
 
-        _luamAboveHits.Clear();
+        _scmAboveHits.Clear();
         _lookup.GetEntitiesIntersecting(Transform(above).MapID, Box2.CenteredAround(center, Vector2.One),
-            _luamAboveHits, LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Sundries);
-        foreach (var hit in _luamAboveHits)
+            _scmAboveHits, LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Sundries);
+        foreach (var hit in _scmAboveHits)
         {
             var delta = _transform.GetWorldPosition(hit) - center;
             if (delta.X is >= -0.5f and < 0.5f && delta.Y is >= -0.5f and < 0.5f)
-                LuaMQueueSupportCheck(hit);
+                SCMQueueSupportCheck(hit);
         }
 
-        _luamAboveHits.Clear();
+        _scmAboveHits.Clear();
     }
 
-    private void LuaMQueueSupportCheck(Entity<CEZPhysicsComponent> body)
+    private void SCMQueueSupportCheck(Entity<CEZPhysicsComponent> body)
     {
         // Re-evaluate after the wall has actually left the lookup and all tile events have run.
         if (_net.IsServer)
-            _luamSpawnGroundChecks.Add(body);
+            _scmSpawnGroundChecks.Add(body);
         else
-            LuaMInvalidatePrediction(body);
+            SCMInvalidatePrediction(body);
     }
 
-    protected void LuaMInvalidatePrediction(Entity<CEZPhysicsComponent> entity)
+    protected void SCMInvalidatePrediction(Entity<CEZPhysicsComponent> entity)
     {
         if (!_clientSimulation || !_physicsQuery.TryComp(entity, out var physics) || !physics.Predict)
             return;
 
         // Transform and Z states may arrive in either order. Read the final transform in Update.
         entity.Comp.CachedTile = null;
-        LuaMQueueMovement(entity, applyingState: true);
+        SCMQueueMovement(entity, applyingState: true);
     }
 
     private void OnMoveEvent(Entity<CEZPhysicsComponent> entity, ref MoveEvent args)
     {
-        LuaMQueueMovement(entity);
+        SCMQueueMovement(entity);
     }
 
-    private void LuaMQueueMovement(Entity<CEZPhysicsComponent> entity, bool applyingState = false)
+    private void SCMQueueMovement(Entity<CEZPhysicsComponent> entity, bool applyingState = false)
     {
         // Without client simulation nothing ever clears the list on the client.
         if (_net.IsClient && !_clientSimulation)
@@ -274,7 +274,7 @@ public abstract partial class CESharedZLevelsSystem
 
         if (!applyingState && !_zMapQuery.HasComp(Transform(entity).MapUid))
             return;
-        // LuaM-end
+        // SCM-end
 
         if (!_wgDirtyMovementSet.Add(entity)) // WOLFGATE(Performance): set lookup instead of List.Contains
             return;
@@ -328,15 +328,15 @@ public abstract partial class CESharedZLevelsSystem
             var gridTile = _map.WorldToTile(gridUid, grid, worldPos);
 
             //Check all types of ZHeight entities
-            var roofEntity = false; // LuaM
+            var roofEntity = false; // SCM
             var query = _map.GetAnchoredEntities(gridUid, grid, gridTile);
             while (query.MoveNext(out var uid))
             {
-                // LuaM-start: a detached wall can still shade the room. Only anchored
+                // SCM-start: a detached wall can still shade the room. Only anchored
                 // walls support a body, and a stair profile still takes precedence.
                 if (floor > 0 && TryComp<IsRoofComponent>(uid, out var roof) && roof.Enabled)
                     roofEntity = true;
-                // LuaM-end
+                // SCM-end
 
                 if (!_zHighGroundQuery.TryComp(uid, out var heightComp))
                     continue;
@@ -386,7 +386,7 @@ public abstract partial class CESharedZLevelsSystem
 
             //No ZEntities found, check floor tiles
             // WOLFGATE(Planets) START: a roof one layer down is something to stand on, not to drop through.
-            if (floor > 0 && !_gridQuery.HasComp(target) && WgRoofedBelow(gridUid, gridTile, roofEntity)) // LuaM
+            if (floor > 0 && !_gridQuery.HasComp(target) && WgRoofedBelow(gridUid, gridTile, roofEntity)) // SCM
                 return -floor + 1;
             // WOLFGATE END
 
@@ -616,7 +616,7 @@ public abstract partial class CESharedZLevelsSystem
         if (offset < 0 && TryFindTransitLanding(ent, map.Value.Owner, targetMap.Owner, out var transitMapId))
             destMapId = transitMapId;
 
-        // LuaM-start: changing a map removes the pull joint. Remember a real stair crossing
+        // SCM-start: changing a map removes the pull joint. Remember a real stair crossing
         // while both ends are still on the same floor, excluding landings on moving hulls.
         if (_net.IsServer && destMapId == targetMapComp.MapId && offset is -1 or 1 &&
             HasComp<Content.Shared.Movement.Pulling.Components.PullerComponent>(ent))
@@ -624,7 +624,7 @@ public abstract partial class CESharedZLevelsSystem
             var before = new CEZLevelBeforeMapMoveEvent(offset, targetMap.Comp.Depth);
             RaiseLocalEvent(ent, ref before);
         }
-        // LuaM-end
+        // SCM-end
 
         _transform.SetMapCoordinates(ent, new MapCoordinates(_transform.GetWorldPosition(ent), destMapId));
         _transform.SetWorldRotation(ent, worldRot);
@@ -678,7 +678,7 @@ public abstract partial class CESharedZLevelsSystem
         {
             var uid = _dirtyMovementBodies[i];
 
-            if (!ZPhysicsQuery.TryComp(uid, out var component) || !_zMapQuery.HasComp(Transform(uid).MapUid)) // LuaM
+            if (!ZPhysicsQuery.TryComp(uid, out var component) || !_zMapQuery.HasComp(Transform(uid).MapUid)) // SCM
                 continue;
 
             var entity = (uid, component);

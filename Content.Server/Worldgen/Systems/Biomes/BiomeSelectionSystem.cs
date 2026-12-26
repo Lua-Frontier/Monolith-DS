@@ -3,8 +3,8 @@ using Content.Server.Worldgen.Components;
 using Content.Server.Worldgen.Prototypes;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
-using Content.Server.NPC.Systems; // LuaM
-using Robust.Shared.Map; // LuaM
+using Content.Server.NPC.Systems; // SCM
+using Robust.Shared.Map; // SCM
 
 namespace Content.Server.Worldgen.Systems.Biomes;
 
@@ -16,7 +16,7 @@ public sealed partial class BiomeSelectionSystem : BaseWorldSystem
     [Dependency] private NoiseIndexSystem _noiseIdx = default!;
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private ISerializationManager _ser = default!;
-    [Dependency] private NPCUtilitySystem _npcUtility = default!; // LuaM
+    [Dependency] private NPCUtilitySystem _npcUtility = default!; // SCM
 
     /// <inheritdoc />
     public override void Initialize()
@@ -28,11 +28,11 @@ public sealed partial class BiomeSelectionSystem : BaseWorldSystem
     private void OnWorldChunkAdded(EntityUid uid, BiomeSelectionComponent component, ref WorldChunkAddedEvent args)
     {
         var coords = args.Coords;
-        // var lengthSquared = WorldGen.ChunkToWorldCoordsCentered(coords).LengthSquared(); // LuaM comented
-        // LuaM-start:
+        // var lengthSquared = WorldGen.ChunkToWorldCoordsCentered(coords).LengthSquared(); // SCM comented
+        // SCM-start:
         var worldPos = WorldGen.ChunkToWorldCoordsCentered(coords); 
         var lengthSquared = worldPos.LengthSquared();
-        // LuaM-end
+        // SCM-end
         foreach (var biomeId in component.Biomes)
         {
             var biome = _proto.Index<BiomePrototype>(biomeId);
@@ -45,7 +45,7 @@ public sealed partial class BiomeSelectionSystem : BaseWorldSystem
             if (!CheckBiomeValidity(args.Chunk, biome, coords))
                 continue;
 
-            // LuaM-start: 
+            // SCM-start:
             if (biome.NeedDroneTarget)
             {
                 var mapCoords = new MapCoordinates(worldPos, Transform(uid).MapID);
@@ -53,7 +53,7 @@ public sealed partial class BiomeSelectionSystem : BaseWorldSystem
                 if (!_npcUtility.CheckDroneTarget(mapCoords, biome.DroneTargetRange))
                     continue;
             }
-            // LuaM-end
+            // SCM-end
 
             biome.Apply(args.Chunk, _ser, EntityManager);
             return;

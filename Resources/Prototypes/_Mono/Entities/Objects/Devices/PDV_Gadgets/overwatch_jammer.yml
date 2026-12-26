@@ -22,6 +22,6 @@
   - type: JamOverwatchOnStuck
   - type: ExtendDescription
     descriptionList: 
-    - description: extend-desc-overwatch-jammer # LuaM
+    - description: extend-desc-overwatch-jammer # SCM
       color: "#4f94ad"
       requireDetailRange: true

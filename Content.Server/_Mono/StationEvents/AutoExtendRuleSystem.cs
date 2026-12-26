@@ -43,10 +43,10 @@ public sealed partial class AutoExtendRuleSystem : EntitySystem
             var hasNearbyPlayer = false;
             foreach (var entUid in extendRule.Entities)
             {
-                // LuaM-start
+                // SCM-start
                 if (TerminatingOrDeleted(entUid))
                     continue;
-                // LuaM-end
+                // SCM-end
 
                 // this is copypasted and modified from NPCSystem
                 var xform = Transform(entUid);

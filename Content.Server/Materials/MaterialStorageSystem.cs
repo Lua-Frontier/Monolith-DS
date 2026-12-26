@@ -146,7 +146,7 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
             return false;
         if (!base.TryInsertMaterialEntity(user, toInsert, receiver, storage, material, composition))
             return false;
-        // LuaM-start: the magnet (user == receiver) moves up to 15 items per scan, no sound, popup and log for each one
+        // SCM-start: the magnet (user == receiver) moves up to 15 items per scan, no sound, popup and log for each one
         if (user != receiver) // Goobstation - for automation to not spam popups
         {
             _audio.PlayPvs(storage.InsertingSound, receiver);
@@ -160,7 +160,7 @@ public sealed partial class MaterialStorageSystem : SharedMaterialStorageSystem
                 LogImpact.Low,
                 $"{ToPrettyString(user):player} inserted {count} {ToPrettyString(toInsert):inserted} into {ToPrettyString(receiver):receiver}");
         }
-        // LuaM-end
+        // SCM-end
         //QueueDel(toInsert); // Frontier
         Del(toInsert); // Frontier: delete immediately, don't queue
         return true;

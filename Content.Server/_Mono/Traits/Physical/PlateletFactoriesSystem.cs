@@ -1,8 +1,8 @@
-// LuaM-start
+// SCM-start
 using Content.Server.Body.Systems;
 using Content.Shared.Body.Components;
 using Content.Shared._Shitmed.Targeting;
-// LuaM-end
+// SCM-end
 using Content.Shared._Mono.Traits.Physical;
 using Content.Shared.Damage;
 using Content.Shared.Mobs.Systems;
@@ -15,7 +15,7 @@ namespace Content.Server._Mono.Traits.Physical;
 /// </summary>
 public sealed partial class PlateletFactoriesSystem : EntitySystem
 {
-    [Dependency] private BodySystem _body = default!; // LuaM
+    [Dependency] private BodySystem _body = default!; // SCM
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -46,10 +46,10 @@ public sealed partial class PlateletFactoriesSystem : EntitySystem
 
             var interval = TimeSpan.FromSeconds(Math.Max(0.1f, comp.IntervalSeconds));
             comp.NextUpdate += interval;
-            // LuaM-start: an upgrade resets the timer, don't heal every tick to catch up with the server uptime
+            // SCM-start: an upgrade resets the timer, don't heal every tick to catch up with the server uptime
             if (comp.NextUpdate <= curTime)
                 comp.NextUpdate = curTime + interval;
-            // LuaM-end
+            // SCM-end
 
             Tick(uid, comp);
         }
@@ -59,14 +59,14 @@ public sealed partial class PlateletFactoriesSystem : EntitySystem
     {
         if (!TryComp<DamageableComponent>(uid, out var damage)
             || _mobState.IsDead(uid)
-            || (damage.TotalDamage <= 0 && !HasPartDamage(uid))) // LuaM
+            || (damage.TotalDamage <= 0 && !HasPartDamage(uid))) // SCM
             return;
 
         var multiplier = _mobState.IsCritical(uid) ? comp.CritMultiplier : 1f;
         _damageable.TryChangeDamage(uid, comp.DamagePerInterval*multiplier, true, false, damage);
     }
 
-    // LuaM-start
+    // SCM-start
     // A targeted hit can deal more damage to a limb than to the body.
     // Keep using the normal damage pipeline until the attached parts recover too.
     private bool HasPartDamage(EntityUid uid)
@@ -82,5 +82,5 @@ public sealed partial class PlateletFactoriesSystem : EntitySystem
 
         return false;
     }
-    // LuaM-end
+    // SCM-end
 }

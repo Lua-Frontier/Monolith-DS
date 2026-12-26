@@ -127,10 +127,10 @@ namespace Content.Server.GameTicking
             UpdateRoundFlow(frameTime);
             UpdateGameRules();
 
-            // LuaM-start: refresh cached lobby and status text even without session events.
+            // SCM-start: refresh cached lobby and status text even without session events.
             if (_gameTiming.CurTime >= _nextInfoRefresh && _playerManager.PlayerCount > 0)
                 UpdateInfoText();
-            // LuaM-end
+            // SCM-end
         }
     }
 }

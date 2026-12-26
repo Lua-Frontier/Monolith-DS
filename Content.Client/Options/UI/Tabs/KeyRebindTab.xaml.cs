@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.CCVar; // LuaM
+using Content.Shared._SCM.CCVar; // SCM
 using System.Numerics;
 using Content.Shared._WG.LandingGuide; // WOLFGATE(LandingGuide)
 using Content.Client.Stylesheets;
@@ -181,11 +181,11 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.ZoomIn);
             AddButton(ContentKeyFunctions.ZoomOut);
             AddButton(ContentKeyFunctions.ResetZoom);
-            AddCheckBox("ui-options-mouse-wheel-zoom", _cfg.GetCVar(LuaMCVars.MouseWheelZoom), args =>
+            AddCheckBox("ui-options-mouse-wheel-zoom", _cfg.GetCVar(SCMCVars.MouseWheelZoom), args =>
             {
-                _cfg.SetCVar(LuaMCVars.MouseWheelZoom, args.Pressed);
+                _cfg.SetCVar(SCMCVars.MouseWheelZoom, args.Pressed);
                 _cfg.SaveToFile();
-            }); // LuaM
+            }); // SCM
             AddButton(ContentKeyFunctions.ToggleFocus); // Mono
 
             AddHeader("ui-options-header-interaction-basic");
@@ -193,8 +193,8 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(EngineKeyFunctions.UseSecondary);
             AddButton(ContentKeyFunctions.UseItemInHand);
             AddButton(ContentKeyFunctions.AltUseItemInHand);
-            AddButton(ContentKeyFunctions.RackGun); // LuaM
-            AddButton(ContentKeyFunctions.ToggleAim); // LuaM
+            AddButton(ContentKeyFunctions.RackGun); // SCM
+            AddButton(ContentKeyFunctions.ToggleAim); // SCM
             AddButton(ContentKeyFunctions.ActivateItemInWorld);
             AddButton(ContentKeyFunctions.AltActivateItemInWorld);
             AddButton(ContentKeyFunctions.Drop);

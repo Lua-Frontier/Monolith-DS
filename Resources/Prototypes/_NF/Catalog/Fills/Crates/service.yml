@@ -2,7 +2,7 @@
   id: CrateServiceJanitorialSupplies2
   parent: CratePlasticBiodegradable
   name: janitorial supplies crate B
-  description: Fight back against dirt and grime with NanoTrasen's Janitorial Essentials™! Contains two trash bag boxes, one box of wet floor signs and two bottles of spray cleaner. # LuaM
+  description: Fight back against dirt and grime with NanoTrasen's Janitorial Essentials™! Contains two trash bag boxes, one box of wet floor signs and two bottles of spray cleaner. # SCM
   components:
   - type: StorageFill
     contents:
@@ -20,7 +20,7 @@
   components:
   - type: StorageFill
     contents:
-      - id: VehicleLuaMJanicart # LuaM
+      - id: VehicleSCMJanicart # SCM
 
 - type: entity
   id: CrateServiceReplacementColoredLights

@@ -7,7 +7,7 @@
   requirements:
     - !type:OverallPlaytimeRequirement
       time: 43200
-    - !type:TraitsRequirement # LuaM: Nordfall can't be wanted by the Federation
+    - !type:TraitsRequirement # SCM: Nordfall can't be wanted by the Federation
       inverted: true
       traits:
       - FederationWanted
@@ -18,4 +18,4 @@
   jobEntity: PlayerBorgPDV
   applyTraits: false
   guides:
-  - ColossusNordfallRoles # LuaM: complete organization help
+  - ColossusNordfallRoles # SCM: complete organization help

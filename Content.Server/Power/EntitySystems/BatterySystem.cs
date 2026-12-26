@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Performance; // LuaM
+using Content.Shared._SCM.Performance; // SCM
 using System.Diagnostics.CodeAnalysis;
 using Content.Server.Cargo.Systems;
 using Content.Shared.Emp;
@@ -26,7 +26,7 @@ namespace Content.Server.Power.EntitySystems
 
         // Mono
         private float _updateInterval = 1f;
-        private float _updateAccumulator = 1f - TickSpread.PowerDelay; // LuaM
+        private float _updateAccumulator = 1f - TickSpread.PowerDelay; // SCM
 
         public override void Initialize()
         {
@@ -102,7 +102,7 @@ namespace Content.Server.Power.EntitySystems
             _updateAccumulator += frameTime;
             if (_updateAccumulator < _updateInterval)
                 return;
-            _updateAccumulator -= _updateInterval; // LuaM
+            _updateAccumulator -= _updateInterval; // SCM
 
             var query = EntityQueryEnumerator<BatterySelfRechargerComponent, BatteryComponent>();
             while (query.MoveNext(out var uid, out var comp, out var batt))

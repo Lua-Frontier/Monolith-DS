@@ -1,6 +1,6 @@
 - type: reagent
   id: Oxygen
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-oxygen
   desc: reagent-desc-oxygen
   physicalDesc: reagent-physical-desc-gaseous
@@ -40,7 +40,7 @@
         conditions:
         - !type:OrganType
           type: Plant
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
       - !type:Oxygenate # DeltaV - Feroxi Still need to breathe
         conditions:
         - !type:OrganType
@@ -56,7 +56,7 @@
         ratios:
           CarbonDioxide: 0.5
           Oxygen: -0.5
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
       # Convert Oxygen into CO2.
       - !type:ModifyLungGas
         conditions:
@@ -88,7 +88,7 @@
 
 - type: reagent
   id: Plasma
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-plasma
   desc: reagent-desc-plasma
   physicalDesc: reagent-physical-desc-gaseous
@@ -109,15 +109,15 @@
         - !type:OrganType # Goobstation - Yowie
           type: Yowie
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         damage:
           types:
             Poison: 3
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
       - !type:HealthChange
         conditions:
         - !type:OrganType
@@ -125,7 +125,7 @@
         damage:
           types:
             Poison: 1.5
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
       - !type:AdjustReagent
         reagent: Inaprovaline
         amount: -2.0
@@ -147,11 +147,11 @@
         - !type:OrganType
           type: Hydrakin
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         - !type:OrganType
           type: IAS
           shouldHave: false
@@ -169,7 +169,7 @@
             min: 1.5
         clear: True
         time: 5
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
       - !type:HealthChange
         conditions:
         - !type:OrganType
@@ -180,7 +180,7 @@
           types:
             Poison:
               0.5
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
       - !type:HealthChange # Mono
         conditions:
         - !type:OrganType
@@ -188,7 +188,7 @@
         - !type:ReagentThreshold
           reagent: Plasma
           min: 0.01
-        ignoreScale: true # LuaM
+        ignoreScale: true # SCM
         damage:
           types:
             Heat: -0.5
@@ -200,7 +200,7 @@
 
 - type: reagent
   id: Tritium
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-tritium
   desc: reagent-desc-tritium
   physicalDesc: reagent-physical-desc-ionizing
@@ -220,16 +220,16 @@
     Poison:
       effects:
       - !type:HealthChange
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
         conditions:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
         damage:
           types:
             Radiation: 3
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
       - !type:HealthChange
         conditions:
         - !type:OrganType
@@ -237,7 +237,7 @@
         damage:
           types:
             Radiation: 1.5
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
     Gas:
       effects:
       - !type:Oxygenate # Mono - Hydrakin
@@ -245,15 +245,15 @@
         - !type:OrganType
           type: Hydrakin
       - !type:HealthChange
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
         conditions:
-        - !type:OrganType # LuaM
+        - !type:OrganType # SCM
           type: Hydrakin
           shouldHave: false
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
         scaleByQuantity: true
         ignoreResistances: true
         damage:
@@ -268,7 +268,7 @@
             min: 1.5
         clear: True
         time: 5
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
       - !type:HealthChange
         conditions:
         - !type:OrganType
@@ -279,7 +279,7 @@
           types:
             Radiation:
               0.5
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
       - !type:HealthChange # Mono
         conditions:
         - !type:OrganType
@@ -287,7 +287,7 @@
         - !type:ReagentThreshold
           reagent: Tritium
           min: 0.01
-        ignoreScale: true # LuaM
+        ignoreScale: true # SCM
         damage:
           types:
             Heat: -0.5
@@ -295,7 +295,7 @@
 
 - type: reagent
   id: CarbonDioxide
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-carbon-dioxide
   desc: reagent-desc-carbon-dioxide
   physicalDesc: reagent-physical-desc-odorless
@@ -333,11 +333,11 @@
         - !type:OrganType # Goobstation - Yowie
           type: Yowie
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         # Don't want people to get toxin damage from the gas they just
         # exhaled, right?
         - !type:ReagentThreshold
@@ -353,11 +353,11 @@
         - !type:OrganType
           type: Plant
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         factor: -4
       # We need a metabolism effect on reagent removal
       #- !type:AdjustAlert
@@ -365,7 +365,7 @@
 
 - type: reagent
   id: Nitrogen
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-nitrogen
   desc: reagent-desc-nitrogen
   physicalDesc: reagent-physical-desc-gaseous
@@ -398,12 +398,12 @@
         conditions:
         - !type:OrganType
           type: Slime
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
       - !type:Oxygenate
         conditions:
         - !type:OrganType
           type: Cybernetic
-       # LuaM-port-original-Shitmed-content-end.
+       # SCM-port-original-Shitmed-content-end.
       # Converts Nitrogen into CO2
       - !type:ModifyLungGas
         conditions:
@@ -419,7 +419,7 @@
         ratios:
           NitrousOxide: 1.0
           Nitrogen: -1.0
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
       - !type:ModifyLungGas
         conditions:
         - !type:OrganType
@@ -427,11 +427,11 @@
         ratios:
           NitrousOxide: 0.5
           Nitrogen: -0.5
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
 
 - type: reagent
   id: NitrousOxide
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-nitrous-oxide
   desc: reagent-desc-nitrous-oxide
   physicalDesc: reagent-physical-desc-gaseous
@@ -453,7 +453,7 @@
       - !type:MovespeedModifier # Mono - Hydrakin
         walkSpeedModifier: 1.15
         sprintSpeedModifier: 1.15
-        ignoreScale: true # LuaM
+        ignoreScale: true # SCM
         conditions:
         - !type:OrganType
           type: Hydrakin
@@ -462,7 +462,7 @@
           min: 0.05
       - !type:Emote
         conditions:
-        - !type:OrganType # LuaM
+        - !type:OrganType # SCM
           type: Hydrakin
           shouldHave: false
         - !type:ReagentThreshold
@@ -472,17 +472,17 @@
         - !type:OrganType
           type: Slime
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         emote: Laugh
         showInChat: true
         probability: 0.1
       - !type:PopupMessage
         conditions:
-        - !type:OrganType # LuaM
+        - !type:OrganType # SCM
           type: Hydrakin
           shouldHave: false
         - !type:ReagentThreshold
@@ -491,11 +491,11 @@
         - !type:OrganType
           type: Slime
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         type: Local
         visualType: Medium
         messages: [ "effect-sleepy" ]
@@ -511,11 +511,11 @@
         - !type:OrganType # Mono - Hydrakin
           type: Hydrakin
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         - !type:OrganType
           type: IAS
           shouldHave: false
@@ -535,11 +535,11 @@
         - !type:OrganType # Mono - Hydrakin
           type: Hydrakin
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         - !type:OrganType
           type: IAS
           shouldHave: false
@@ -561,11 +561,11 @@
         - !type:OrganType # Mono - Hydrakin
           type: Hydrakin
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         - !type:OrganType
           type: IAS
           shouldHave: false
@@ -576,7 +576,7 @@
 
 - type: reagent
   id: Frezon
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-frezon
   desc: reagent-desc-frezon
   physicalDesc: reagent-physical-desc-gaseous
@@ -614,11 +614,11 @@
         - !type:OrganType
           type: IAS
           shouldHave: false
-       # LuaM-port-original-Shitmed-content-start:
+       # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-       # LuaM-port-original-Shitmed-content-end.
+       # SCM-port-original-Shitmed-content-end.
         - !type:ReagentThreshold
           reagent: Frezon
           min: 0.5
@@ -627,7 +627,7 @@
         damage:
           types:
             Cellular: 0.1
-      # LuaM-port-original-Shitmed-content-start:
+      # SCM-port-original-Shitmed-content-start:
       - !type:HealthChange
         conditions:
         - !type:OrganType
@@ -640,7 +640,7 @@
         damage:
           types:
             Cellular: 0.25
-      # LuaM-port-original-Shitmed-content-end.
+      # SCM-port-original-Shitmed-content-end.
       - !type:GenericStatusEffect
         conditions:
         - !type:ReagentThreshold
@@ -649,11 +649,11 @@
         - !type:OrganType # Mono
           type: Hydrakin
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         key: SeeingRainbows
         component: SeeingRainbows
         type: Add
@@ -668,11 +668,11 @@
         - !type:OrganType # Mono
           type: Hydrakin
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         - !type:OrganType
           type: IAS
           shouldHave: false
@@ -687,11 +687,11 @@
         - !type:OrganType # Mono
           type: Hydrakin
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         - !type:OrganType
           type: IAS
           shouldHave: false
@@ -707,11 +707,11 @@
         - !type:OrganType # Mono
           type: Hydrakin
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-start:
+        # SCM-port-original-Shitmed-content-start:
         - !type:OrganType
           type: Cybernetic
           shouldHave: false
-        # LuaM-port-original-Shitmed-content-end.
+        # SCM-port-original-Shitmed-content-end.
         - !type:OrganType
           type: IAS
           shouldHave: false
@@ -725,4 +725,4 @@
         - !type:OrganType
           type: Hydrakin
         amount: -10000
-        ignoreScale: true # LuaM
+        ignoreScale: true # SCM

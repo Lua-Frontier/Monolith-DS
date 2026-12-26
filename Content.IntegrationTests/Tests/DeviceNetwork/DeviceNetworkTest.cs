@@ -1,4 +1,4 @@
-using System.Collections.Generic; // LuaM
+using System.Collections.Generic; // SCM
 using System.Numerics;
 using Content.Server.DeviceNetwork.Components;
 using Content.Server.DeviceNetwork.Systems;
@@ -6,7 +6,7 @@ using Content.Shared.DeviceNetwork;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Content.Shared.DeviceNetwork.Components;
-using Content.Shared.DeviceNetwork.Events; // LuaM
+using Content.Shared.DeviceNetwork.Events; // SCM
 
 namespace Content.IntegrationTests.Tests.DeviceNetwork
 {
@@ -49,7 +49,7 @@ namespace Content.IntegrationTests.Tests.DeviceNetwork
       range: 100
         ";
 
-        // LuaM-start
+        // SCM-start
         [Test]
         public async Task BroadcastUsesOnlyCurrentDeviceList()
         {
@@ -83,7 +83,7 @@ namespace Content.IntegrationTests.Tests.DeviceNetwork
 
             await pair.CleanReturnAsync();
         }
-        // LuaM-end
+        // SCM-end
 
         [Test]
         public async Task NetworkDeviceSendAndReceive()

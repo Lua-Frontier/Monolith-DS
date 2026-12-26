@@ -649,7 +649,7 @@
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitWarden
   name: warden's uniform
-  description: A formal security suit for officers complete with NanoTrasen belt buckle. # LuaM
+  description: A formal security suit for officers complete with NanoTrasen belt buckle. # SCM
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpsuit/warden.rsi
@@ -792,8 +792,8 @@
 - type: entity
   parent: ClothingUniformBase
   id: ClothingUniformJumpsuitNanotrasen
-  name: NanoTrasen jumpsuit # LuaM
-  description: A stately blue jumpsuit once worn by representatives of the now-defunct NanoTrasen corporation. # LuaM
+  name: NanoTrasen jumpsuit # SCM
+  description: A stately blue jumpsuit once worn by representatives of the now-defunct NanoTrasen corporation. # SCM
   components:
   - type: Sprite
     sprite: Clothing/Uniforms/Jumpsuit/nanotrasen.rsi
@@ -869,7 +869,7 @@
     sprite: Clothing/Uniforms/Jumpsuit/mercenary.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuit/mercenary.rsi
-  - type: SuitSensor # LuaM
+  - type: SuitSensor # SCM
     mode: SensorCords
 
 - type: entity

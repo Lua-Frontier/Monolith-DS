@@ -30,7 +30,7 @@
       - !type:DoActsBehavior
         acts: ["Destruction"]
       - !type:ExplodeBehavior
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
     maxIntensity: 100
@@ -50,7 +50,7 @@
   - type: Projectile
     damage:
       types:
-        Blunt: 3000 # LuaM: 2000 > 3000, +50%
+        Blunt: 3000 # SCM: 2000 > 3000, +50%
   - type: Sprite
     sprite: _Mono/Objects/SpaceArtillery/shells.rsi
     layers:
@@ -64,17 +64,17 @@
     shape: circle
     radarColor: "#FFFFFF"
   - type: TimedDespawn
-    lifetime: 9.15 # LuaM: 20 > 9.15, about 3.2 km at 350 m/s
+    lifetime: 9.15 # SCM: 20 > 9.15, about 3.2 km at 350 m/s
   - type: PointLight
-    castShadows: false # LuaM
+    castShadows: false # SCM
     color: "#FCBA03"
   - type: ExplodeOnTrigger
-  - type: ConcussiveExplosive # LuaM
+  - type: ConcussiveExplosive # SCM
   - type: Explosive
     explosionType: Default
-    totalIntensity: 16200 # This is 3/5th of a subnuclear shell # LuaM: 10800 > 16200, +50%
+    totalIntensity: 16200 # This is 3/5th of a subnuclear shell # SCM: 10800 > 16200, +50%
     intensitySlope: 12
-    maxIntensity: 1125 # LuaM: 750 > 1125, +50%
+    maxIntensity: 1125 # SCM: 750 > 1125, +50%
     tileBreakScale: 3
   - type: GatheringProjectile
   - type: MiningGatheringSoft

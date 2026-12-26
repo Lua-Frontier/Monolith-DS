@@ -124,7 +124,7 @@
     tags:
     - PDVAsvaranStamp
 
-#- type: entity # Commented by LuaM
+#- type: entity # Commented by SCM
 #  name: PDV spasaka's rubber stamp
 #  parent: RubberStampBase
 #  id: RubberStampPDVSpasaka 

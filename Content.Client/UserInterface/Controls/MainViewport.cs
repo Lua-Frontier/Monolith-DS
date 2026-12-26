@@ -27,7 +27,7 @@ namespace Content.Client.UserInterface.Controls
                 AlwaysRender = true,
                 RenderScaleMode = ScalingViewportRenderScaleMode.CeilInt,
                 MouseFilter = MouseFilterMode.Stop,
-                WheelZoom = true, // LuaM
+                WheelZoom = true, // SCM
             };
 
             AddChild(Viewport);

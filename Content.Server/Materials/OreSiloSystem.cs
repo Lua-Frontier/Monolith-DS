@@ -1,10 +1,10 @@
-using System.Numerics; // LuaM
+using System.Numerics; // SCM
 using Content.Server.Pinpointer;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Materials.OreSilo;
 using Robust.Server.GameStates;
 using Robust.Shared.Player;
-using Robust.Shared.Utility; // LuaM
+using Robust.Shared.Utility; // SCM
 
 namespace Content.Server.Materials;
 
@@ -22,10 +22,10 @@ public sealed partial class OreSiloSystem : SharedOreSiloSystem
     private readonly HashSet<(NetEntity, string, string)> _clientInformation = new();
     private readonly HashSet<EntityUid> _silosToAdd = new();
 
-    // LuaM-start
+    // SCM-start
     private readonly Dictionary<EntityUid, List<(EntityUid Silo, Vector2 Position)>> _clientsByGrid = new();
     private readonly Dictionary<ICommonSession, HashSet<EntityUid>> _overriddenSilos = new();
-    // LuaM-end
+    // SCM-end
 
     // Mono
     private float _updateAccumulator = 0f;
@@ -100,7 +100,7 @@ public sealed partial class OreSiloSystem : SharedOreSiloSystem
         // Things don't start wildly mispredicting. We do this as cheaply as possible via grid-based local-pos checks.
         // Sloth okay-ed this in the interim until a better solution comes around.
 
-        // LuaM-start: grouped by grid instead of players * clients, overrides are removed when a player leaves the grid
+        // SCM-start: grouped by grid instead of players * clients, overrides are removed when a player leaves the grid
         _clientsByGrid.Clear();
         var clientQuery = EntityQueryEnumerator<OreSiloClientComponent, TransformComponent>();
         while (clientQuery.MoveNext(out var clientComp, out var clientXform))
@@ -164,6 +164,6 @@ public sealed partial class OreSiloSystem : SharedOreSiloSystem
 
             _overriddenSilos.Remove(session);
         }
-        // LuaM-end
+        // SCM-end
     }
 }

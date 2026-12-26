@@ -1,4 +1,4 @@
-// LuaM: ship preview disabled since RT 291, kept for reference
+// SCM: ship preview disabled since RT 291, kept for reference
 // using Content.Server.GameTicking;
 // using Content.Server.Mind;
 // using Content.Server.Mind.Toolshed;
@@ -32,7 +32,7 @@
 //         base.Initialize();
 //
 //         SubscribeLocalEvent<PostGameMapLoad>(OnPostGameMapLoad);
-//         // SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardConsolePreviewMessage>(OnPreview); // LuaM: ship preview disabled
+//         // SubscribeLocalEvent<ShipyardConsoleComponent, ShipyardConsolePreviewMessage>(OnPreview); // SCM: ship preview disabled
 //         SubscribeLocalEvent<ShipyardPreviewExitMessage>(OnDispose);
 //     }
 //

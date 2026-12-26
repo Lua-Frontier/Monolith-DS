@@ -3,19 +3,19 @@
 // See AGPLv3.txt for details.
 
 using System.Numerics;
-using Content.Shared._LuaM.Nebula; // LuaM
+using Content.Shared._SCM.Nebula; // SCM
 
 namespace Content.Shared._Lua.AmbientSpaceEffects;
 
 // -- Должен совпадать с ambient_nebula.swsl: клиент запекает этот шум в текстуру, а сервер по нему же определяет зону погоды
 public static class AmbientSpaceNebulaNoise
 {
-//    public const int NavContourSegments = 24; // Commented by LuaM
-//    public const int NavContourSteps = 12; // Commented by LuaM
-    public const int NavContourSegments = 48; // LuaM
-    public const int NavContourSteps = 32; // LuaM
-    private const float MaxNoiseScale = 3.2f; // LuaM
-    private const int ContourSmoothPasses = 3; // LuaM
+//    public const int NavContourSegments = 24; // Commented by SCM
+//    public const int NavContourSteps = 12; // Commented by SCM
+    public const int NavContourSegments = 48; // SCM
+    public const int NavContourSteps = 32; // SCM
+    private const float MaxNoiseScale = 3.2f; // SCM
+    private const int ContourSmoothPasses = 3; // SCM
     public const float NoiseReferenceRadius = 500f;
 
     public const int Period = 8;
@@ -148,28 +148,28 @@ public static class AmbientSpaceNebulaNoise
         return Fbm(p + 2f * r);
     }
 
-//    public static float SamplePresence(Vector2 p, int seed, float density, float worldRadius) // Commented by LuaM
-    public static float SamplePresence(Vector2 p, int seed, float density, float worldRadius, NebulaShape? shape = null) // LuaM
+//    public static float SamplePresence(Vector2 p, int seed, float density, float worldRadius) // Commented by SCM
+    public static float SamplePresence(Vector2 p, int seed, float density, float worldRadius, NebulaShape? shape = null) // SCM
     {
-        if (shape is { IsFormed: true } formed) // LuaM
-            return NebulaForm.Get(seed, worldRadius, formed).Presence(p * worldRadius); // LuaM
+        if (shape is { IsFormed: true } formed) // SCM
+            return NebulaForm.Get(seed, worldRadius, formed).Presence(p * worldRadius); // SCM
 
         var distance = p.Length();
         if (distance >= 1f)
             return 0f;
 
-        // LuaM-start
+        // SCM-start
         p = (shape ?? NebulaShape.Round).ToLocal(p);
         distance = MathF.Max(distance, p.Length());
         if (distance >= 1f)
             return 0f;
-        // LuaM-end
+        // SCM-end
 
         var radial = new Vector2(p.X * 1.02f, p.Y * 0.95f).Length();
 
         var seedF = AmbientSpacePalette.ShaderSeedFromField(seed);
-//        var sizeScale = MathF.Max(worldRadius, 1f) / NoiseReferenceRadius; // Commented by LuaM
-        var sizeScale = MathF.Min(MathF.Max(worldRadius, 1f) / NoiseReferenceRadius, MaxNoiseScale); // LuaM
+//        var sizeScale = MathF.Max(worldRadius, 1f) / NoiseReferenceRadius; // Commented by SCM
+        var sizeScale = MathF.Min(MathF.Max(worldRadius, 1f) / NoiseReferenceRadius, MaxNoiseScale); // SCM
         var basePos = p * sizeScale * new Vector2(2.7675f, 1.9475f);
         basePos += new Vector2(seedF * 0.13f + MidLayerBias, seedF * 0.07f);
 
@@ -214,37 +214,37 @@ public static class AmbientSpaceNebulaNoise
         return MathF.Max(stepped - notch, 0f) * edgeStepped;
     }
 
-//    public static Vector2[] BuildMidLayerContour(float worldRadius, int seed, float density) // Commented by LuaM
-    public static Vector2[] BuildMidLayerContour(float worldRadius, int seed, float density, NebulaShape? shape = null) // LuaM
+//    public static Vector2[] BuildMidLayerContour(float worldRadius, int seed, float density) // Commented by SCM
+    public static Vector2[] BuildMidLayerContour(float worldRadius, int seed, float density, NebulaShape? shape = null) // SCM
     {
         const float threshold = 0.12f;
         var points = new Vector2[NavContourSegments];
         var step = worldRadius / NavContourSteps;
-        // LuaM-start
+        // SCM-start
         var stretch = MathF.Max((shape ?? NebulaShape.Round).Stretch, 1f);
         var start = worldRadius * 0.2f / stretch;
-        // LuaM-end
+        // SCM-end
 
         for (var i = 0; i < NavContourSegments; i++)
         {
             var angle = i * MathF.Tau / NavContourSegments;
             var dir = new Vector2(MathF.Cos(angle), MathF.Sin(angle));
-//            var edgeR = worldRadius * 0.35f; // Commented by LuaM
-            var edgeR = worldRadius * 0.35f / stretch; // LuaM
+//            var edgeR = worldRadius * 0.35f; // Commented by SCM
+            var edgeR = worldRadius * 0.35f / stretch; // SCM
 
-//            for (var r = worldRadius * 0.2f; r <= worldRadius; r += step) // Commented by LuaM
-            for (var r = start; r <= worldRadius; r += step) // LuaM
+//            for (var r = worldRadius * 0.2f; r <= worldRadius; r += step) // Commented by SCM
+            for (var r = start; r <= worldRadius; r += step) // SCM
             {
-//                if (SamplePresence(dir * (r / worldRadius), seed, density, worldRadius) > threshold) // Commented by LuaM
-                if (SamplePresence(dir * (r / worldRadius), seed, density, worldRadius, shape) > threshold) // LuaM
+//                if (SamplePresence(dir * (r / worldRadius), seed, density, worldRadius) > threshold) // Commented by SCM
+                if (SamplePresence(dir * (r / worldRadius), seed, density, worldRadius, shape) > threshold) // SCM
                     edgeR = r;
             }
 
-//            points[i] = dir * edgeR; // Commented by LuaM
-            points[i] = new Vector2(edgeR, angle); // LuaM
+//            points[i] = dir * edgeR; // Commented by SCM
+            points[i] = new Vector2(edgeR, angle); // SCM
         }
 
-        // LuaM-start
+        // SCM-start
         for (var pass = 0; pass < ContourSmoothPasses; pass++)
         {
             var first = points[0].X;
@@ -263,7 +263,7 @@ public static class AmbientSpaceNebulaNoise
             var (radius, angle) = (points[i].X, points[i].Y);
             points[i] = new Vector2(MathF.Cos(angle), MathF.Sin(angle)) * radius;
         }
-        // LuaM-end
+        // SCM-end
 
         return points;
     }

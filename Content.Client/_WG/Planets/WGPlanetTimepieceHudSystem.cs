@@ -17,7 +17,7 @@ public sealed partial class WGPlanetTimepieceHudSystem : EntitySystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IUserInterfaceManager _ui = default!;
     [Dependency] private IResourceCache _resources = default!;
-    [Dependency] private Robust.Shared.Configuration.IConfigurationManager _luamCfg = default!; // LuaM
+    [Dependency] private Robust.Shared.Configuration.IConfigurationManager _scmCfg = default!; // SCM
 
     private WGPlanetTimepieceHud _hud = default!;
     private float _untilRefresh;
@@ -44,7 +44,7 @@ public sealed partial class WGPlanetTimepieceHudSystem : EntitySystem
         };
         _ui.PopupRoot.AddChild(_hud);
         LayoutContainer.SetAnchorPreset(_hud, LayoutContainer.LayoutPreset.TopLeft);
-        _hud.Dragged += pos => _luamCfg.SetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.PlanetClockPosition, $"{pos.X:0},{pos.Y:0}"); // LuaM
+        _hud.Dragged += pos => _scmCfg.SetCVar(Content.Shared._SCM.CCVar.SCMCVars.PlanetClockPosition, $"{pos.X:0},{pos.Y:0}"); // SCM
 
         SubscribeLocalEvent<WGPlanetEnvironmentComponent, AfterAutoHandleStateEvent>(OnEnvironmentState);
         SubscribeLocalEvent<LocalPlayerAttachedEvent>(OnPlayerAttached);
@@ -145,7 +145,7 @@ public sealed partial class WGPlanetTimepieceHudSystem : EntitySystem
     /// <summary>Shows the panel on a planet, except under the cockpit, which has no HUD corner for it.</summary>
     private void ApplyVisibility()
     {
-        _hud.Visible = _active; // LuaM: без кабины Cockpit Wolfgate
+        _hud.Visible = _active; // SCM: без кабины Cockpit Wolfgate
     }
 
     private void PositionHud()
@@ -153,11 +153,11 @@ public sealed partial class WGPlanetTimepieceHudSystem : EntitySystem
         var size = new Vector2(
             MathF.Max(_hud.Width, WGPlanetTimepieceHud.PanelWidth),
             MathF.Max(_hud.Height, WGPlanetTimepieceHud.PanelHeight));
-        // LuaM-start: a spot the player dragged it to wins over the default corner
+        // SCM-start: a spot the player dragged it to wins over the default corner
         if (_hud.Dragging)
             return;
 
-        var saved = _luamCfg.GetCVar(Content.Shared._LuaM.CCVar.LuaMCVars.PlanetClockPosition).Split(',');
+        var saved = _scmCfg.GetCVar(Content.Shared._SCM.CCVar.SCMCVars.PlanetClockPosition).Split(',');
         if (saved.Length == 2 && float.TryParse(saved[0], System.Globalization.CultureInfo.InvariantCulture, out var x)
             && float.TryParse(saved[1], System.Globalization.CultureInfo.InvariantCulture, out var y))
         {
@@ -165,7 +165,7 @@ public sealed partial class WGPlanetTimepieceHudSystem : EntitySystem
             LayoutContainer.SetPosition(_hud, Vector2.Clamp(new Vector2(x, y), Vector2.Zero, room));
             return;
         }
-        // LuaM-end
+        // SCM-end
         LayoutContainer.SetPosition(_hud, WGHudPlacement.Place(_ui, size));
     }
 
@@ -182,7 +182,7 @@ public sealed partial class WGPlanetTimepieceHudSystem : EntitySystem
             return;
         }
 
-        _hud.SetThermal(string.Empty, string.Empty, Color.White); // LuaM: строка тепла тела из модуля Warmth не переносится
+        _hud.SetThermal(string.Empty, string.Empty, Color.White); // SCM: строка тепла тела из модуля Warmth не переносится
 
         var hours = environment.MinuteOfDay / 60;
         var minutes = environment.MinuteOfDay % 60;

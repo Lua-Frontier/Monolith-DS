@@ -15,7 +15,7 @@
   - MercenaryClothingUniformJumpsitDrakeIndustriesWatchdog
   subgroups:
   - MonoMercenaryJumpsuit # Mono
-  - LuaMMercenaryJumpsuit # LuaM
+  - SCMMercenaryJumpsuit # SCM
   # - MonoUSSPJumpsuit # Mono
   - PilotJumpsuit
   - ContractorJumpsuit
@@ -56,7 +56,7 @@
   - MercenaryClothingOuterArmorCaptainCarapace
   subgroups:
   - MonoMercenaryOuterClothing # Mono
-  - LuaMMercenaryOuterClothing # LuaM
+  - SCMMercenaryOuterClothing # SCM
   # - MonoUSSPOuterClothing # Mono
   - PilotOuterClothing
   - ContractorOuterClothing
@@ -71,7 +71,7 @@
   - MercenaryClothingShoesMagMercenary
   - MercenaryClothingShoesMagSecurity
   subgroups:
-  - LuaMMercenaryShoes # LuaM
+  - SCMMercenaryShoes # SCM
   - PilotShoes
   - ContractorShoes
   fallbacks:
@@ -94,7 +94,7 @@
   - PilotHead
   - ContractorHead
   - MonoMercenaryHead
-  - LuaMMercenaryHead # LuaM
+  - SCMMercenaryHead # SCM
 
 - type: loadoutGroup
   id: MercenaryEars
@@ -141,8 +141,8 @@
   loadouts:
   - MercenaryClothingEyesGlassesMercenary
   - MercenaryClothingEyesGlassesSunglasses
-  - MercenaryClothingEyesGlassesNoir # LuaM
-  - MercenaryClothingEyesBlindfoldSheer # LuaM
+  - MercenaryClothingEyesGlassesNoir # SCM
+  - MercenaryClothingEyesBlindfoldSheer # SCM
   subgroups:
   - MonoMercenaryBallisticGoggles # Mono
   - PilotGlasses

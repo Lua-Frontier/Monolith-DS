@@ -1,5 +1,5 @@
 # Corpo War .357 Magnum Vector
-# LuaM-start
+# SCM-start
 - type: entity
   name: NTSF-HCLM-357 (.357 magnum)
   parent: [BaseWeaponSubMachineGun, BaseGunWieldable, BaseFactionGearOtherFactionT3]
@@ -7,7 +7,7 @@
   description: The NTSF Heavy Caliber Light Machinegun. A very high-quality heavy SMG chambered in .357 magnum for use for the Nano Trasen Security Force and NT spec-ops, from the corporate war.
   components:
   - type: Sprite
-    sprite: _LuaM/Objects/Weapons/Guns/SMGs/ntsf_hclm_45_tsf.rsi # LuaM: ntsf_hclm_45.rsi > ntsf_hclm_45_tsf.rsi, more detail
+    sprite: _SCM/Objects/Weapons/Guns/SMGs/ntsf_hclm_45_tsf.rsi # SCM: ntsf_hclm_45.rsi > ntsf_hclm_45_tsf.rsi, more detail
     layers:
     - state: base
       map: ["enum.GunVisualLayers.Base"]
@@ -19,7 +19,7 @@
     shape: # 4x2 > 4x3
     - 0,0,3,2
   - type: Clothing
-    sprite: _LuaM/Objects/Weapons/Guns/SMGs/ntsf_hclm_45_tsf.rsi # LuaM: ntsf_hclm_45.rsi > ntsf_hclm_45_tsf.rsi, more detail
+    sprite: _SCM/Objects/Weapons/Guns/SMGs/ntsf_hclm_45_tsf.rsi # SCM: ntsf_hclm_45.rsi > ntsf_hclm_45_tsf.rsi, more detail
   - type: GunWieldBonus
     minAngle: -2
     maxAngle: -8
@@ -125,4 +125,4 @@
   - type: LaserPointer
     targetedColor: "#03c2fc"
     defaultColor: "#03c2fc"
-# LuaM-end
+# SCM-end

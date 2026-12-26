@@ -11,7 +11,7 @@
   - type: Item
     size: Huge
   - type: MeleeWeapon
-    wideAnimationRotation: -135 # LuaM
+    wideAnimationRotation: -135 # SCM
     attackRate: 0.5
     range: 1.70
     damage:

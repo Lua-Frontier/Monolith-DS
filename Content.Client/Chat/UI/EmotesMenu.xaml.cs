@@ -1,8 +1,8 @@
 using System.Numerics;
 using Content.Client.UserInterface.Controls;
-using Content.Client._LuaM.Phrases; // LuaM
-using Content.Shared._LuaM.Emotes; // LuaM
-using Content.Shared._LuaM.HarpyMimicry; // LuaM
+using Content.Client._SCM.Phrases; // SCM
+using Content.Shared._SCM.Emotes; // SCM
+using Content.Shared._SCM.HarpyMimicry; // SCM
 using Content.Shared.Chat.Prototypes;
 using Content.Shared.Speech;
 using Content.Shared.Whitelist;
@@ -26,7 +26,7 @@ public sealed partial class EmotesMenu : RadialMenu
 
     public event Action<ProtoId<EmotePrototype>>? OnPlayEmote;
 
-    private EmotesCentreButton? _centre; // LuaM
+    private EmotesCentreButton? _centre; // SCM
 
     public EmotesMenu()
     {
@@ -55,7 +55,7 @@ public sealed partial class EmotesMenu : RadialMenu
 
             var parent = FindControl<RadialContainer>(emote.Category.ToString());
 
-            // LuaM start
+            // SCM start
             var icon = _entManager.TryGetComponent<EmoteIconOverrideComponent>(player.Value, out var iconOverride)
                 && iconOverride.Icons.TryGetValue(emote.ID, out var customIcon)
                     ? customIcon
@@ -76,7 +76,7 @@ public sealed partial class EmotesMenu : RadialMenu
                 Texture = spriteSystem.Frame0(icon),
                 TextureScale = new Vector2(2f, 2f),
             };
-            // LuaM end
+            // SCM end
 
             button.AddChild(tex);
             parent.AddChild(button);
@@ -104,7 +104,7 @@ public sealed partial class EmotesMenu : RadialMenu
 
         GeneralCategoryTexture.Texture = spriteSystem.Frame0(new SpriteSpecifier.Rsi(new ResPath("/Textures/Clothing/Head/Soft/mimesoft.rsi"), "icon"));
         HandsCategoryTexture.Texture = spriteSystem.Frame0(new SpriteSpecifier.Rsi(new ResPath("/Textures/Clothing/Hands/Gloves/latex.rsi"), "icon"));
-        AddPhrases(); // LuaM
+        AddPhrases(); // SCM
     }
 
     private void AddEmoteClickAction(RadialContainer container)
@@ -114,7 +114,7 @@ public sealed partial class EmotesMenu : RadialMenu
             if (child is not EmoteMenuButton castChild)
                 continue;
 
-            if (castChild.TargetLayer != string.Empty) // LuaM
+            if (castChild.TargetLayer != string.Empty) // SCM
                 continue;
 
             castChild.OnButtonUp += _ =>
@@ -125,7 +125,7 @@ public sealed partial class EmotesMenu : RadialMenu
         }
     }
 
-    // LuaM start
+    // SCM start
     private void AddPhrases()
     {
         var phrases = UserInterfaceManager.GetUIController<ChatPhrasesUIController>();
@@ -286,7 +286,7 @@ public sealed partial class EmotesMenu : RadialMenu
         play();
         Close();
     }
-    // LuaM end
+    // SCM end
 }
 
 

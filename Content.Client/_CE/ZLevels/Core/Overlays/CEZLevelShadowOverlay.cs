@@ -35,7 +35,7 @@ public sealed partial class CEZLevelShadowOverlay : Overlay
 
     public Color Color = Color.Black;
 
-    public static float MaxShadowAlpha = 0.98f; // LuaM: set from luam.zlevel_shadow
+    public static float MaxShadowAlpha = 0.98f; // SCM: set from scm.zlevel_shadow
     public const float ShadowHeightFalloff = 0.45f;
 
     public override OverlaySpace Space => OverlaySpace.BeforeLighting;

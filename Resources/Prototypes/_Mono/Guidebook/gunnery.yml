@@ -1,32 +1,32 @@
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: WeaponsSystems
-  name: guide-architecture-weapons-systems # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Ships/WeaponsSystems.xml" # LuaM: "/ServerInfo/_Mono/Guidebook/ShipCombat.xml" > "/ServerInfo/_LuaM/Guidebook/Ships/WeaponsSystems.xml"
-  priority: 50 # LuaM: 1 > 50 (section order)
+  name: guide-architecture-weapons-systems # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Ships/WeaponsSystems.xml" # SCM: "/ServerInfo/_Mono/Guidebook/ShipCombat.xml" > "/ServerInfo/_SCM/Guidebook/Ships/WeaponsSystems.xml"
+  priority: 50 # SCM: 1 > 50 (section order)
   bookRoot: false
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: BallisticsTable
   name: guide-entry-ballistics
-  text: "/ServerInfo/_LuaM/Guidebook/Catalogue/ShipWeapons.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Ships/BallisticsTable.xml > /ServerInfo/_LuaM/Guidebook/Catalogue/ShipWeapons.xml
+  text: "/ServerInfo/_SCM/Guidebook/Catalogue/ShipWeapons.xml" # SCM: /ServerInfo/_SCM/Guidebook/Ships/BallisticsTable.xml > /ServerInfo/_SCM/Guidebook/Catalogue/ShipWeapons.xml
   priority: 1
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: EnergyTable
   name: guide-entry-energy
-  text: "/ServerInfo/_LuaM/Guidebook/Catalogue/ShipWeapons.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Ships/EnergyTable.xml > /ServerInfo/_LuaM/Guidebook/Catalogue/ShipWeapons.xml
+  text: "/ServerInfo/_SCM/Guidebook/Catalogue/ShipWeapons.xml" # SCM: /ServerInfo/_SCM/Guidebook/Ships/EnergyTable.xml > /ServerInfo/_SCM/Guidebook/Catalogue/ShipWeapons.xml
   priority: 2
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: MissilesTable
   name: guide-entry-missiles
-  text: "/ServerInfo/_LuaM/Guidebook/Catalogue/ShipWeapons.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Ships/MissilesTable.xml > /ServerInfo/_LuaM/Guidebook/Catalogue/ShipWeapons.xml
+  text: "/ServerInfo/_SCM/Guidebook/Catalogue/ShipWeapons.xml" # SCM: /ServerInfo/_SCM/Guidebook/Ships/MissilesTable.xml > /ServerInfo/_SCM/Guidebook/Catalogue/ShipWeapons.xml
   priority: 3
-# LuaM-end
+# SCM-end

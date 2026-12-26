@@ -11,7 +11,7 @@ public sealed partial class ServerPerfBroadcastSystem : EntitySystem
     [Dependency] private IGameTiming _time = default!;
     [Dependency] private IPlayerManager _players = default!;
 
-    // LuaM-start
+    // SCM-start
     // -- FramesPerSecondAvg считает пробуждения цикла (не реже раза в 1 мс), а не тики. Время тика движок пишет в эту гистограмму, реестр по имени отдаёт тот же экземпляр
     private static readonly Histogram TickTime = Metrics.CreateHistogram(
         "robust_game_loop_frametime",
@@ -26,7 +26,7 @@ public sealed partial class ServerPerfBroadcastSystem : EntitySystem
     private long _lastTickCount;
     private float _serverFps;
     private float _tickLoad;
-    // LuaM-end
+    // SCM-end
 
     private TimeSpan _lastSent;
 
@@ -36,7 +36,7 @@ public sealed partial class ServerPerfBroadcastSystem : EntitySystem
         var now = _time.RealTime;
         if ((now - _lastSent).TotalSeconds < 1)
             return;
-        // LuaM-start
+        // SCM-start
         var elapsed = (now - _lastSent).TotalSeconds;
         var firstSample = _lastSent == TimeSpan.Zero;
         _lastSent = now;
@@ -65,7 +65,7 @@ public sealed partial class ServerPerfBroadcastSystem : EntitySystem
             ServerTickRate = _time.TickRate,
             ServerTickLoad = _tickLoad,
         };
-        // LuaM-end
+        // SCM-end
         RaiseNetworkEvent(ev, Filter.Empty().AddAllPlayers(_players));
     }
 }

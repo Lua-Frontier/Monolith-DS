@@ -19,7 +19,7 @@ namespace Content.Shared.Construction.Steps
         {
             var material = IoCManager.Resolve<IPrototypeManager>().Index<StackPrototype>(MaterialPrototypeId);
 
-            examinedEvent.PushMarkup(Loc.GetString("construction-insert-material-entity", ("amount", Amount), ("materialName", GetMaterialName(material)))); // LuaM: material.Name > GetMaterialName
+            examinedEvent.PushMarkup(Loc.GetString("construction-insert-material-entity", ("amount", Amount), ("materialName", GetMaterialName(material)))); // SCM: material.Name > GetMaterialName
         }
 
         public override bool EntityValid(EntityUid uid, IEntityManager entityManager, IComponentFactory compFactory)
@@ -37,7 +37,7 @@ namespace Content.Shared.Construction.Steps
             return stack != null;
         }
 
-        // LuaM-start
+        // SCM-start
         // -- Имена стаков заданы в прототипах английским текстом, поэтому берём локализованное имя предмета, который стак спавнит
         private static string GetMaterialName(StackPrototype material)
         {
@@ -46,7 +46,7 @@ namespace Content.Shared.Construction.Steps
 
             return IoCManager.Resolve<ILocalizationManager>().TryGetString(material.Name, out var localized) ? localized : material.Name;
         }
-        // LuaM-end
+        // SCM-end
 
         public override ConstructionGuideEntry GenerateGuideEntry()
         {
@@ -55,7 +55,7 @@ namespace Content.Shared.Construction.Steps
             return new ConstructionGuideEntry()
             {
                 Localization = "construction-presenter-material-step",
-                Arguments = new (string, object)[]{("amount", Amount), ("material", GetMaterialName(material))}, // LuaM: material.Name > GetMaterialName
+                Arguments = new (string, object)[]{("amount", Amount), ("material", GetMaterialName(material))}, // SCM: material.Name > GetMaterialName
                 Icon = material.Icon,
             };
         }

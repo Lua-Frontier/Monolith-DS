@@ -1,6 +1,6 @@
 - type: reagent
   id: GreenTeaPowder
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-tea-powder-green
   desc: reagent-desc-tea-powder-green
   physicalDesc: reagent-physical-desc-powdery
@@ -18,7 +18,7 @@
 
 - type: reagent
   id: ChamomileTeaPowder
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-tea-powder-chamomile
   desc: reagent-desc-tea-powder-chamomile
   physicalDesc: reagent-physical-desc-powdery
@@ -36,7 +36,7 @@
 
 - type: reagent
   id: BerryTeaPowder
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-tea-powder-berry
   desc: reagent-desc-tea-powder-berry
   physicalDesc: reagent-physical-desc-powdery
@@ -54,7 +54,7 @@
 
 - type: reagent
   id: FruitTeaPowder
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-tea-powder-fruit
   desc: reagent-desc-tea-powder-fruit
   physicalDesc: reagent-physical-desc-powdery
@@ -72,7 +72,7 @@
 
 - type: reagent
   id: YorkshireTeaPowder
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-tea-powder-yorkshire
   desc: reagent-desc-tea-powder-yorkshire
   physicalDesc: reagent-physical-desc-powdery
@@ -90,7 +90,7 @@
 
 - type: reagent
   id: DecafBlackTeaPowder
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-tea-powder-decaf-black
   desc: reagent-desc-tea-powder-decaf-black
   physicalDesc: reagent-physical-desc-powdery
@@ -108,7 +108,7 @@
 
 - type: reagent
   id: SyndicateTeaPowder
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-tea-powder-syndie
   desc: reagent-desc-tea-powder-syndie
   physicalDesc: reagent-physical-desc-powdery
@@ -126,7 +126,7 @@
 
 - type: reagent
   id: DecafCoffeePowder
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-coffee-powder-decaf
   desc: reagent-desc-coffee-powder-decaf
   physicalDesc: reagent-physical-desc-powdery

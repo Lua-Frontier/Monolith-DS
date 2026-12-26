@@ -11,11 +11,11 @@ using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
-using Content.Shared.Tag; // LuaM
+using Content.Shared.Tag; // SCM
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
-using Robust.Shared.Prototypes; // LuaM
+using Robust.Shared.Prototypes; // SCM
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Serialization.TypeSerializers.Implementations;
 using Robust.Shared.Utility;
@@ -26,8 +26,8 @@ namespace Content.Client.Clothing;
 public sealed partial class ClientClothingSystem : ClothingSystem
 {
     public const string Jumpsuit = "jumpsuit";
-    private const string Shoes = "shoes"; // LuaM
-    private const string HelmetOptics = "head-optics"; // LuaM
+    private const string Shoes = "shoes"; // SCM
+    private const string HelmetOptics = "head-optics"; // SCM
 
     /// <summary>
     /// This is a shitty hotfix written by me (Paul) to save me from renaming all files.
@@ -43,7 +43,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         {"outerClothing", "OUTERCLOTHING"},
         {Jumpsuit, "INNERCLOTHING"},
         {"neck", "NECK"},
-        // LuaM-start
+        // SCM-start
         {"bodycam", "NECK"},
         {"necklace", "NECK"},
         {"finger", "FINGER"},
@@ -52,7 +52,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         {"underweart", "UNDERWEART"},
         {"underwearb", "UNDERWEARB"},
         {"socks", "SOCKS"},
-        // LuaM-end
+        // SCM-end
         {"back", "BACKPACK"},
         {"belt", "BELT"},
         {"gloves", "HAND"},
@@ -67,10 +67,10 @@ public sealed partial class ClientClothingSystem : ClothingSystem
     [Dependency] private InventorySystem _inventorySystem = default!;
     [Dependency] private DisplacementMapSystem _displacement = default!;
     [Dependency] private SpriteSystem _sprite = default!;
-    [Dependency] private TagSystem _tags = default!; // LuaM
+    [Dependency] private TagSystem _tags = default!; // SCM
 
-    private static readonly ProtoId<TagPrototype> HardsuitTag = "Hardsuit"; // LuaM
-    private static readonly ProtoId<TagPrototype> FittedBraTag = "FittedBra"; // LuaM
+    private static readonly ProtoId<TagPrototype> HardsuitTag = "Hardsuit"; // SCM
+    private static readonly ProtoId<TagPrototype> FittedBraTag = "FittedBra"; // SCM
 
     public override void Initialize()
     {
@@ -123,15 +123,15 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             return;
 
         List<PrototypeLayerData>? layers = null;
-        var speciesSpecific = false; // LuaM
+        var speciesSpecific = false; // SCM
 
         // first attempt to get species specific data.
         if (inventory.SpeciesId != null
             && item.ClothingVisuals.TryGetValue($"{args.Slot}-{inventory.SpeciesId}", out var speciesLayers)
-            && HasLayerStates(uid, speciesLayers)) // LuaM
+            && HasLayerStates(uid, speciesLayers)) // SCM
         {
             layers = speciesLayers;
-            speciesSpecific = true; // LuaM
+            speciesSpecific = true; // SCM
         }
 
         // if that returned nothing, attempt to find generic data
@@ -141,8 +141,8 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             if (!TryGetDefaultVisuals(uid, item, args.Slot, inventory.SpeciesId, out layers))
                 return;
         }
-        else if (!speciesSpecific && inventory.SpeciesId != null) // LuaM
-            layers = GetSpeciesStateLayers(item, layers, inventory.SpeciesId); // LuaM
+        else if (!speciesSpecific && inventory.SpeciesId != null) // SCM
+            layers = GetSpeciesStateLayers(item, layers, inventory.SpeciesId); // SCM
 
         // add each layer to the visuals
         var i = 0;
@@ -161,7 +161,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         }
     }
 
-    // LuaM-start
+    // SCM-start
     // -- явные clothingVisuals раньше никогда не брали состояния вида "equipped-BALACLAVA-vulpkanin", и одежду мяла карта смещения
     private List<PrototypeLayerData> GetSpeciesStateLayers(ClothingComponent clothing, List<PrototypeLayerData> layers, string speciesId)
     {
@@ -222,7 +222,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
 
         return true;
     }
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     ///     If no explicit clothing visuals were specified, this attempts to populate with default values.
@@ -269,7 +269,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         layer.State = state;
         layers = new() { layer };
 
-        // LuaM-start: lenses stay visible independently of the helmet lamp.
+        // SCM-start: lenses stay visible independently of the helmet lamp.
         if (slot == "head" && clothing.EquippedPrefix is "off" or "on" && clothing.EquippedState == null)
         {
             var optics = speciesId != null && state.EndsWith($"-{speciesId}", StringComparison.Ordinal)
@@ -286,7 +286,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
                 });
             }
         }
-        // LuaM-end
+        // SCM-end
 
         return true;
     }
@@ -317,10 +317,10 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         }
         revealedLayers.Clear();
 
-        // LuaM-start: restore the normal boot layer when the skirt is removed.
+        // SCM-start: restore the normal boot layer when the skirt is removed.
         if (args.Slot == Jumpsuit && TryComp<ClothingComponent>(args.Equipment, out var uniform) && uniform.CoversShoes)
             RefreshShoes(uid);
-        // LuaM-end
+        // SCM-end
     }
 
     public void InitClothing(EntityUid uid, InventoryComponent component)
@@ -341,7 +341,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
 
         RenderEquipment(args.Equipee, uid, args.Slot, clothingComponent: component);
 
-        // LuaM-start: the wearer may already have boots on.
+        // SCM-start: the wearer may already have boots on.
         if (args.Slot == Jumpsuit && component.CoversShoes)
             RefreshShoes(args.Equipee);
     }
@@ -351,7 +351,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         if (!TerminatingOrDeleted(wearer) && _inventorySystem.TryGetSlotEntity(wearer, Shoes, out var shoes))
             RenderEquipment(wearer, shoes.Value, Shoes);
     }
-    // LuaM-end
+    // SCM-end
 
     private void RenderEquipment(EntityUid equipee, EntityUid equipment, string slot,
         InventoryComponent? inventory = null, SpriteComponent? sprite = null, ClothingComponent? clothingComponent = null,
@@ -394,13 +394,13 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         // temporary, until layer draw depths get added. Basically: a layer with the key "slot" is being used as a
         // bookmark to determine where in the list of layers we should insert the clothing layers.
         bool slotLayerExists = _sprite.LayerMapTryGet((equipee, sprite), slot, out var index, false);
-        if (clothingComponent.RenderLayer is { } renderLayer && _sprite.LayerMapTryGet((equipee, sprite), renderLayer, out var renderIndex, false)) // LuaM
+        if (clothingComponent.RenderLayer is { } renderLayer && _sprite.LayerMapTryGet((equipee, sprite), renderLayer, out var renderIndex, false)) // SCM
         {
-            index = renderIndex; // LuaM
-            slotLayerExists = true; // LuaM
+            index = renderIndex; // SCM
+            slotLayerExists = true; // SCM
         }
 
-        // LuaM-start: insert the entire footwear sprite between socks and the skirt.
+        // SCM-start: insert the entire footwear sprite between socks and the skirt.
         else if (slot == Shoes && slotLayerExists &&
             _inventorySystem.TryGetSlotEntity(equipee, Jumpsuit, out var uniform, inventory) &&
             TryComp<ClothingComponent>(uniform, out var uniformClothing) && uniformClothing.CoversShoes &&
@@ -409,9 +409,9 @@ public sealed partial class ClientClothingSystem : ClothingSystem
             // The insertion loop advances the index before adding each layer.
             index = hem - 1;
         }
-        // LuaM-end
+        // SCM-end
 
-        // LuaM-start: use the same fit as the clothing covering each body part.
+        // SCM-start: use the same fit as the clothing covering each body part.
         var fitSlot = slot switch
         {
             "underweart" or "underwearb" => Jumpsuit,
@@ -452,9 +452,9 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         {
             displacementData = braMap;
         }
-        // LuaM-end
+        // SCM-end
 
-        // LuaM-start: closed suits cover hands and feet that regular outerwear leaves exposed.
+        // SCM-start: closed suits cover hands and feet that regular outerwear leaves exposed.
         if (slot == "outerClothing" &&
             inventory.Displacements.GetValueOrDefault("hardsuit") is { } hardsuitMap &&
             _tags.HasTag(equipment, HardsuitTag))
@@ -468,7 +468,7 @@ public sealed partial class ClientClothingSystem : ClothingSystem
         {
             displacementData = helmetMap;
         }
-        // LuaM-end
+        // SCM-end
 
         // add the new layers
         foreach (var (key, layerData) in ev.Layers)
@@ -515,11 +515,11 @@ public sealed partial class ClientClothingSystem : ClothingSystem
                 if (layerData.State is not null && inventory.SpeciesId is not null && layerData.State.EndsWith(inventory.SpeciesId))
                     continue;
 
-                // LuaM-start: the default displacement shader would shade the lenses again.
+                // SCM-start: the default displacement shader would shade the lenses again.
                 var map = key == HelmetOptics
                     ? new DisplacementData { SizeMaps = displacementData.SizeMaps, ShaderOverride = "UnshadedDisplacement" }
                     : displacementData;
-                // LuaM-end
+                // SCM-end
                 if (_displacement.TryAddDisplacement(map, (equipee, sprite), index, key, revealedLayers))
                     index++;
             }

@@ -1,4 +1,4 @@
-using Content.Server._LuaM.Body; // LuaM
+using Content.Server._SCM.Body; // SCM
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
 using Content.Shared.Chemistry.EntitySystems;
@@ -38,7 +38,7 @@ using Content.Shared.Containers.ItemSlots;
 using Robust.Server.GameObjects;
 using Content.Shared.Whitelist;
 using Content.Shared.Destructible;
-using Content.Shared._LuaM.Stacks; // LuaM
+using Content.Shared._SCM.Stacks; // SCM
 
 namespace Content.Server.Nutrition.EntitySystems;
 
@@ -121,7 +121,7 @@ public sealed partial class FoodSystem : EntitySystem
         if (HasComp<UnremoveableComponent>(food))
             return (false, false);
 
-        if (HasComp<PlayerBrainComponent>(food)) // LuaM: a brain with a player inside can't be eaten
+        if (HasComp<PlayerBrainComponent>(food)) // SCM: a brain with a player inside can't be eaten
             return (false, false);
 
         if (_openable.IsClosed(food, user))
@@ -329,7 +329,7 @@ public sealed partial class FoodSystem : EntitySystem
         // Mono: Shut off. We love emergent mechanics!
         //        _solutionContainer.SetCapacity(soln.Value, soln.Value.Comp.Solution.MaxVolume - transferAmount); // Frontier: remove food capacity after taking a bite.
 
-        if (TryComp<StackComponent>(entity, out var stack) && !HasComp<UnitStackComponent>(entity)) // LuaM: a fruit split off a produce stack is eaten bite by bite
+        if (TryComp<StackComponent>(entity, out var stack) && !HasComp<UnitStackComponent>(entity)) // SCM: a fruit split off a produce stack is eaten bite by bite
         {
             //Not deleting whole stack piece will make troubles with grinding object
             if (stack.Count > 1)

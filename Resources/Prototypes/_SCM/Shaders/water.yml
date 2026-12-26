@@ -1,0 +1,4 @@
+- type: shader
+  id: SCMWaterSubmersion
+  kind: source
+  path: "/Textures/_SCM/Shaders/water_submersion.swsl"

@@ -291,7 +291,7 @@ public sealed partial class DockingSystem
                                 continue;
                             // End Frontier
 
-                            // LuaM-start
+                            // SCM-start
                             if (!TryGetDockPlacement(
                                     other,
                                     _xformQuery.GetComponent(otherUid),
@@ -313,7 +313,7 @@ public sealed partial class DockingSystem
                             {
                                 continue;
                             }
-                            // LuaM-end
+                            // SCM-end
 
                             dockedPorts.Add((otherUid, otherGridUid, other, otherGrid));
                         }
@@ -407,7 +407,7 @@ public sealed partial class DockingSystem
             // If it's not a map check it doesn't overlap the grid.
             else
             {
-                if (AnyTileIntersecting(gridEntity, aabb)) // LuaM
+                if (AnyTileIntersecting(gridEntity, aabb)) // SCM
                     return false;
             }
         }
@@ -417,7 +417,7 @@ public sealed partial class DockingSystem
 
     public List<Entity<DockingComponent>> GetDocks(EntityUid uid)
     {
-        // LuaM-start
+        // SCM-start
         var docks = new List<Entity<DockingComponent>>();
         if (_dockIndex.DocksOn(uid) is not { } indexed)
             return docks;
@@ -429,7 +429,7 @@ public sealed partial class DockingSystem
         }
 
         return docks;
-        // LuaM-end
+        // SCM-end
     }
 
     /// <summary>

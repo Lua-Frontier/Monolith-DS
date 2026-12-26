@@ -27,7 +27,7 @@ public abstract partial class CESharedZLevelsSystem
 
     private void UpdateZPhysics(float frameTime)
     {
-        LuaMCheckSpawnGround(); // LuaM
+        SCMCheckSpawnGround(); // SCM
         UpdateDirtyMovement();
 
         for (var i = _activeBodies.Count - 1; i >= 0; i--)
@@ -39,7 +39,7 @@ public abstract partial class CESharedZLevelsSystem
                 !_physicsQuery.TryComp(uid, out var physics))
             {
                 _activeBodies.RemoveAt(i);
-                _activeBodiesSet.Remove(uid); // LuaM
+                _activeBodiesSet.Remove(uid); // SCM
                 continue;
             }
 
@@ -59,7 +59,7 @@ public abstract partial class CESharedZLevelsSystem
                 // WOLFGATE END
 
                 _activeBodies.RemoveAt(i);
-                _activeBodiesSet.Remove(uid); // LuaM
+                _activeBodiesSet.Remove(uid); // SCM
                 continue;
             }
 
@@ -67,11 +67,11 @@ public abstract partial class CESharedZLevelsSystem
             if (_net.IsClient && !physics.Predict)
                 continue;
 
-            // LuaM-start: a passenger can change maps with the grid and keep the same parent.
+            // SCM-start: a passenger can change maps with the grid and keep the same parent.
             if (_net.IsClient && (zPhysicsComponent.CachedMap != xform.MapUid ||
                                   zPhysicsComponent.CachedGrid != xform.GridUid))
                 RequestCacheMovement((uid, zPhysicsComponent));
-            // LuaM-end
+            // SCM-end
 
             ProcessZPhysics((uid, zPhysicsComponent, physics), frameTime);
         }
@@ -138,7 +138,7 @@ public abstract partial class CESharedZLevelsSystem
 
         if (zPhysicsComponent.LocalPosition < 0)
         {
-            // LuaM-start: predict the same stair contact and slowdown as the server.
+            // SCM-start: predict the same stair contact and slowdown as the server.
             // A plain hole or an unloaded lower floor still needs an authoritative landing.
             if ((_net.IsServer || stickyGround) && TryMoveDown(entity))
             {
@@ -152,7 +152,7 @@ public abstract partial class CESharedZLevelsSystem
             }
             else if (_net.IsClient)
                 zPhysicsComponent.LocalPosition = 0;
-            // LuaM-end
+            // SCM-end
         }
 
         if (zPhysicsComponent.LocalPosition >= 1)

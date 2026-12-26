@@ -32,9 +32,9 @@
     #- SiikMaasTranslator # No tajara here
     #- MarishTranslator # No shadowkin here
     - NewKinPidginTranslator # Vox
-    - AvaliTranslator # LuaM
-    - SharkTranslator # LuaM
-    - AriralTranslator # LuaM
+    - AvaliTranslator # SCM
+    - SharkTranslator # SCM
+    - AriralTranslator # SCM
 
 - type: entity
   parent: TechDiskBase
@@ -86,10 +86,10 @@
     - AnimalTranslator
     - XenoTranslator
     - NewKinPidginTranslator # Vox
-    - AvaliTranslator # LuaM
-    - SharkTranslator # LuaM
-    - AriralTranslator # LuaM
+    - AvaliTranslator # SCM
+    - SharkTranslator # SCM
+    - AriralTranslator # SCM
     - NewKinPidginTranslatorImplanter # Vox
-    - AvaliTranslatorImplanter # LuaM
-    - SharkTranslatorImplanter # LuaM
-    - AriralTranslatorImplanter # LuaM
+    - AvaliTranslatorImplanter # SCM
+    - SharkTranslatorImplanter # SCM
+    - AriralTranslatorImplanter # SCM

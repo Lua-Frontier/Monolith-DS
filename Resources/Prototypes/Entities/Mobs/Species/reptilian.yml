@@ -80,13 +80,13 @@
     speciesId: reptilian
     # WWDP-Edit-Start
     femaleDisplacements:
-      # LuaM-start
+      # SCM-start
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: scaled-bra
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -100,16 +100,16 @@
       outerClothing: # Lua
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/Reptilian/displacement.rsi
+            sprite: _SCM/Mobs/Species/Reptilian/displacement.rsi
             state: outerClothing
     displacements:
-      # LuaM-start
+      # SCM-start
       hardsuit:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: digitigrade
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -123,7 +123,7 @@
       outerClothing: # Lua
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/Reptilian/displacement.rsi
+            sprite: _SCM/Mobs/Species/Reptilian/displacement.rsi
             state: outerClothing
     # WWDP-Edit-End
   - type: Tag # Mono/Goobstation
@@ -196,13 +196,13 @@
     speciesId: reptilian
     # WWDP-Edit-Start
     femaleDisplacements:
-      # LuaM-start
+      # SCM-start
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: scaled-bra
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -216,16 +216,16 @@
       outerClothing: # Lua
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/Reptilian/displacement.rsi
+            sprite: _SCM/Mobs/Species/Reptilian/displacement.rsi
             state: outerClothing
     displacements:
-      # LuaM-start
+      # SCM-start
       hardsuit:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: digitigrade
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -239,7 +239,7 @@
       outerClothing: # Lua
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/Reptilian/displacement.rsi
+            sprite: _SCM/Mobs/Species/Reptilian/displacement.rsi
             state: outerClothing
     # WWDP-Edit-End
 

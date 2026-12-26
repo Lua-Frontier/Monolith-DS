@@ -8,8 +8,8 @@ namespace Content.Shared._Shitmed.Medical.Surgery.Tools;
 [RegisterComponent, NetworkedComponent]
 public sealed partial class TweezersComponent : Component, ISurgeryToolComponent
 {
-    public string ToolName => "itemswitch-component-state-tweezers"; // LuaM: tweezers > itemswitch-component-state-tweezers
-    [DataField] // LuaM
+    public string ToolName => "itemswitch-component-state-tweezers"; // SCM: tweezers > itemswitch-component-state-tweezers
+    [DataField] // SCM
     public bool? Used { get; set; } = null;
     [DataField]
     public float Speed { get; set; } = 1f;

@@ -1,11 +1,11 @@
-# LuaM-start: maintained guidebook page and navigation.
+# SCM-start: maintained guidebook page and navigation.
 - type: guideEntry
   id: Medical
-  name: guide-architecture-medical # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Medicine/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Medical.xml > /ServerInfo/_LuaM/Guidebook/Medicine/Index.xml
+  name: guide-architecture-medical # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Medicine/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/Medical.xml > /ServerInfo/_SCM/Guidebook/Medicine/Index.xml
   priority: 9
-  bookRoot: false # LuaM: guidebook architecture v2.1
-  children: # LuaM: scenario-based guidebook navigation
+  bookRoot: false # SCM: guidebook architecture v2.1
+  children: # SCM: scenario-based guidebook navigation
   - MedicalDoctor
   - ColossusSurgery
   - Cryogenics
@@ -13,23 +13,23 @@
   - Letoferol
   - MedicalBounties
   - ColossusCybernetics
-# LuaM-end
+# SCM-end
 
 - type: guideEntry
   id: MedicalDoctor
-  priority: 10 # LuaM: medical guide order
+  priority: 10 # SCM: medical guide order
   name: guide-entry-medicaldoctor
   text: "/ServerInfo/Guidebook/Medical/MedicalDoctor.xml"
 
 - type: guideEntry
   id: Cloning
-  priority: 50 # LuaM: medical guide order
+  priority: 50 # SCM: medical guide order
   name: guide-entry-cloning
   text: "/ServerInfo/Guidebook/Medical/Cloning.xml"
 
 - type: guideEntry
   id: Cryogenics
-  priority: 40 # LuaM: medical guide order
+  priority: 40 # SCM: medical guide order
   name: guide-entry-cryogenics
   text: "/ServerInfo/_NF/Guidebook/Medical/Cryogenics.xml" # Frontier: added _NF prefix
 

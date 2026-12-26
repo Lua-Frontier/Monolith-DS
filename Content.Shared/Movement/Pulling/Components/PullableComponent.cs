@@ -32,10 +32,10 @@ public sealed partial class PullableComponent : Component
     [ViewVariables(VVAccess.ReadWrite), DataField("fixedRotation")]
     public bool FixedRotationOnPull;
 
-    // LuaM-start
+    // SCM-start
     [DataField] public bool CollideWithPuller;
     [DataField] public float MoveToSpeed;
-    // LuaM-end
+    // SCM-end
 
     /// <summary>
     /// What the pullable's fixedrotation was set to before being pulled.

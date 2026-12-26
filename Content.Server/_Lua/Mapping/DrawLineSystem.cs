@@ -13,7 +13,7 @@ namespace Content.Server._Lua.Mapping;
 public sealed partial class DrawLineSystem : EntitySystem
 {
     [Dependency] private SharedTransformSystem _xform = default!;
-	[Dependency] private SharedMapSystem _mapSystem = default!; // LuaM
+	[Dependency] private SharedMapSystem _mapSystem = default!; // SCM
     [Dependency] private ISharedAdminManager _admins = default!;
 
     private readonly HashSet<ICommonSession> _active = new();
@@ -44,7 +44,7 @@ public sealed partial class DrawLineSystem : EntitySystem
         var mapPos = _xform.GetWorldPosition(xform);
         Vector2i originTile = Vector2i.Zero;
         if (grid == xform.GridUid && TryComp<MapGridComponent>(grid.Value, out var g))
-        { originTile = _mapSystem.WorldToTile(grid.Value, g, mapPos); } // LuaM: g.WorldToTile(mapPos) > _mapSystem.WorldToTile(grid.Value, g, mapPos)
+        { originTile = _mapSystem.WorldToTile(grid.Value, g, mapPos); } // SCM: g.WorldToTile(mapPos) > _mapSystem.WorldToTile(grid.Value, g, mapPos)
         var net = GetNetEntity(grid.Value);
         var cev = new DrawLineClientEvent(net, originTile, tileSize, show);
         RaiseNetworkEvent(cev, Filter.SinglePlayer(session));

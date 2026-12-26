@@ -38,7 +38,7 @@ public sealed partial class CryoPodComponent : Component
     /// </summary>
     [ViewVariables(VVAccess.ReadWrite)]
     [DataField("beakerTransferAmount")]
-    public float BeakerTransferAmount = .5f; // Frontier: 1<0.5 (applied per reagent) // LuaM
+    public float BeakerTransferAmount = .5f; // Frontier: 1<0.5 (applied per reagent) // SCM
 
     // Frontier: more efficient cryogenics (#1443)
     /// <summary>

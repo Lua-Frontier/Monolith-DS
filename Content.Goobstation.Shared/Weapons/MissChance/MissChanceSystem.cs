@@ -5,7 +5,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Physics.Events;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
-using Content.Shared._LuaM.Rng; // LuaM
+using Content.Shared._SCM.Rng; // SCM
 
 namespace Content.Goobstation.Shared.Weapons.MissChance;
 
@@ -27,7 +27,7 @@ public sealed partial class MissChanceSystem : EntitySystem
 
         if (args.Cancelled
         || !HasComp<MobStateComponent>(args.OtherEntity)
-        || !SeededRandom.Prob(random, ent.Comp.Chance)) // LuaM
+        || !SeededRandom.Prob(random, ent.Comp.Chance)) // SCM
             return;
 
         args.Cancelled = true;
@@ -36,10 +36,10 @@ public sealed partial class MissChanceSystem : EntitySystem
     public void ApplyMissChance(EntityUid? ent, float chance)
     {
         // GunShotEvent goes nuts with ammo uids on client so we tell it to stfu
-        if (_netManager.IsClient || ent is not { } uid || TerminatingOrDeleted(uid)) // LuaM
+        if (_netManager.IsClient || ent is not { } uid || TerminatingOrDeleted(uid)) // SCM
             return;
 
-        var missComp = EnsureComp<MissChanceComponent>(uid); // LuaM
+        var missComp = EnsureComp<MissChanceComponent>(uid); // SCM
         missComp.Chance = chance;
     }
 }

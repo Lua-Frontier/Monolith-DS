@@ -33,10 +33,10 @@ public sealed partial class StoreMenu : DefaultWindow
     public string CurrentCategory = string.Empty;
 
     private List<ListingDataWithCostModifiers> _cachedListings = new();
-    // LuaM-start: guidebook controls and lifecycle.
-    private bool _guidebookReadOnly; // LuaM
+    // SCM-start: guidebook controls and lifecycle.
+    private bool _guidebookReadOnly; // SCM
 
-    // LuaM: same store UI, with no BUI and no transaction controls.
+    // SCM: same store UI, with no BUI and no transaction controls.
     public void SetGuidebookReadOnly()
     {
         _guidebookReadOnly = true;
@@ -47,7 +47,7 @@ public sealed partial class StoreMenu : DefaultWindow
         TraitorFooter.Visible = false;
         BalanceInfo.SetMessage("Справочник снабжения");
     }
-    // LuaM-end
+    // SCM-end
 
     public StoreMenu()
     {
@@ -85,7 +85,7 @@ public sealed partial class StoreMenu : DefaultWindow
             }
         }
 
-        WithdrawButton.Disabled = _guidebookReadOnly || disabled; // LuaM
+        WithdrawButton.Disabled = _guidebookReadOnly || disabled; // SCM
     }
 
     public void UpdateListing(List<ListingDataWithCostModifiers> listings)
@@ -116,7 +116,7 @@ public sealed partial class StoreMenu : DefaultWindow
 
     private void OnWithdrawButtonDown(BaseButton.ButtonEventArgs args)
     {
-        if (_guidebookReadOnly) return; // LuaM
+        if (_guidebookReadOnly) return; // SCM
         // check if window is already open
         if (_withdrawWindow != null && _withdrawWindow.IsOpen)
         {
@@ -134,7 +134,7 @@ public sealed partial class StoreMenu : DefaultWindow
 
     private void OnRefundButtonDown(BaseButton.ButtonEventArgs args)
     {
-        if (_guidebookReadOnly) return; // LuaM
+        if (_guidebookReadOnly) return; // SCM
         OnRefundAttempt?.Invoke(args);
     }
 
@@ -143,7 +143,7 @@ public sealed partial class StoreMenu : DefaultWindow
         if (!listing.Categories.Contains(CurrentCategory))
             return;
 
-        var hasBalance = !_guidebookReadOnly && listing.CanBuyWith(Balance); // LuaM
+        var hasBalance = !_guidebookReadOnly && listing.CanBuyWith(Balance); // SCM
 
         var spriteSys = _entityManager.EntitySysManager.GetEntitySystem<SpriteSystem>();
 
@@ -156,7 +156,7 @@ public sealed partial class StoreMenu : DefaultWindow
             if (texture == null)
                 texture = spriteSys.GetPrototypeIcon(listing.ProductEntity).Default;
         }
-        else if (listing.ProductAction != null && !_guidebookReadOnly) // LuaM: no action entities in a guide
+        else if (listing.ProductAction != null && !_guidebookReadOnly) // SCM: no action entities in a guide
         {
             var actionId = _entityManager.Spawn(listing.ProductAction);
             if (_entityManager.System<ActionsSystem>().TryGetActionData(actionId, out var action) &&
@@ -170,10 +170,10 @@ public sealed partial class StoreMenu : DefaultWindow
         var discount = GetDiscountString(listing);
 
         var newListing = new StoreListingControl(listing, listingInStock, discount, hasBalance, texture);
-        // LuaM-start: guidebook controls and lifecycle.
+        // SCM-start: guidebook controls and lifecycle.
         newListing.StoreItemBuyButton.OnButtonDown += args =>
-        { if (!_guidebookReadOnly) OnListingButtonPressed?.Invoke(args, listing); }; // LuaM
-        // LuaM-end
+        { if (!_guidebookReadOnly) OnListingButtonPressed?.Invoke(args, listing); }; // SCM
+        // SCM-end
 
         StoreListingsContainer.AddChild(newListing);
     }
@@ -251,7 +251,7 @@ public sealed partial class StoreMenu : DefaultWindow
 
     private void ClearListings()
     {
-        foreach (var child in StoreListingsContainer.Children.ToArray()) child.Orphan(); // LuaM: release old controls
+        foreach (var child in StoreListingsContainer.Children.ToArray()) child.Orphan(); // SCM: release old controls
     }
 
     public void PopulateStoreCategoryButtons(HashSet<ListingDataWithCostModifiers> listings)
@@ -306,7 +306,7 @@ public sealed partial class StoreMenu : DefaultWindow
 
     public void UpdateRefund(bool allowRefund)
     {
-        RefundButton.Visible = allowRefund && !_guidebookReadOnly; // LuaM
+        RefundButton.Visible = allowRefund && !_guidebookReadOnly; // SCM
     }
 
     private sealed class StoreCategoryButton : Button

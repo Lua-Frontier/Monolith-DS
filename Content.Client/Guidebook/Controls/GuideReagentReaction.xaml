@@ -3,7 +3,7 @@
               HorizontalAlignment="Stretch"
               HorizontalExpand="True"
               Margin="0 0 0 5">
-    <!-- LuaM: all three columns share the available width; their text wraps. -->
+    <!-- SCM: all three columns share the available width; their text wraps. -->
     <!-- Lua: one link per reagent instead of a single label -->
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalAlignment="Center">
         <BoxContainer Name="ReactantsContainer" HorizontalExpand="True" VerticalAlignment="Center" Orientation="Vertical">

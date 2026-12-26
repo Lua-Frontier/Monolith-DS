@@ -9,7 +9,7 @@
       - torso
       organs:
         brain: OrganHumanBrain
-        eyes: OrganVulpkaninEyes # LuaM: OrganHumanEyes > OrganVulpkaninEyes
+        eyes: OrganVulpkaninEyes # SCM: OrganHumanEyes > OrganVulpkaninEyes
     torso:
       part: TorsoVulpkanin
       organs:

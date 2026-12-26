@@ -19,10 +19,10 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
 {
     [Dependency] private DocumentParsingManager _parsingMan = default!;
     [Dependency] private IResourceManager _resourceManager = default!;
-    [Dependency] private IPrototypeManager _prototypes = default!; // LuaM: resolve links outside a contextual help window.
+    [Dependency] private IPrototypeManager _prototypes = default!; // SCM: resolve links outside a contextual help window.
 
     private Dictionary<ProtoId<GuideEntryPrototype>, GuideEntry> _entries = new();
-    // LuaM: allow only the configured server rules and their descendants.
+    // SCM: allow only the configured server rules and their descendants.
     private readonly HashSet<ProtoId<GuideEntryPrototype>> _serverRules = new();
 
     private readonly ISawmill _sawmill;
@@ -34,16 +34,16 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         RobustXamlLoader.Load(this);
         IoCManager.InjectDependencies(this);
         _sawmill = Logger.GetSawmill("Guidebook");
-        InitializeLayout(); // LuaM: restore client geometry and keep navigation independent of row lengths.
+        InitializeLayout(); // SCM: restore client geometry and keep navigation independent of row lengths.
 
         Tree.OnSelectedItemChanged += OnSelectionChanged;
-        // LuaM-start: one home handler for the lifetime of the window.
-        BackButton.OnPressed += _ => GoBack(); // LuaM: previous page, including contextual links.
+        // SCM-start: one home handler for the lifetime of the window.
+        BackButton.OnPressed += _ => GoBack(); // SCM: previous page, including contextual links.
         HomeButton.OnPressed += _ =>
         {
-            HandleClick("ColossusHome"); // LuaM: shared landing page, including from contextual help.
+            HandleClick("ColossusHome"); // SCM: shared landing page, including from contextual help.
         };
-        // LuaM-end
+        // SCM-end
 
         SearchBar.OnTextChanged += _ =>
         {
@@ -55,12 +55,12 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
     {
         if (!_entries.TryGetValue(link, out var entry))
         {
-            // LuaM-start: role/item help starts with a limited dictionary, but its links may lead to any guide.
+            // SCM-start: role/item help starts with a limited dictionary, but its links may lead to any guide.
             if (!_prototypes.TryIndex<GuideEntryPrototype>(link, out var prototype))
                 return;
             entry = prototype;
             _entries[link] = entry;
-            // LuaM-end
+            // SCM-end
         }
 
         if (Tree.TryGetIndexFromMetadata(entry, out var index))
@@ -70,7 +70,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         }
         else
         {
-            Tree.SetSelectedIndex(null); // LuaM: a landing/contextual page must not retain a stale selection.
+            Tree.SetSelectedIndex(null); // SCM: a landing/contextual page must not retain a stale selection.
             ShowGuide(entry);
         }
     }
@@ -111,7 +111,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
 
     private void OnSelectionChanged(TreeItem? item)
     {
-        // LuaM: ShowGuide updates the return button for both tree selection and direct links.
+        // SCM: ShowGuide updates the return button for both tree selection and direct links.
         if (item != null && item.Metadata is GuideEntry entry)
             ShowGuide(entry);
         else
@@ -123,8 +123,8 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         Placeholder.Visible = true;
         EntryContainer.Visible = false;
         SearchContainer.Visible = false;
-        ReturnContainer.Visible = false; // LuaM
-        DisposeEntryContents(); // LuaM: document controls own local sprites and subscriptions.
+        ReturnContainer.Visible = false; // SCM
+        DisposeEntryContents(); // SCM: document controls own local sprites and subscriptions.
     }
 
     private void ShowGuide(GuideEntry entry)
@@ -132,9 +132,9 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         Scroll.SetScrollValue(default);
         Placeholder.Visible = false;
         EntryContainer.Visible = true;
-        RecordNavigation(entry); // LuaM: tree selection and direct links share one navigation history.
+        RecordNavigation(entry); // SCM: tree selection and direct links share one navigation history.
         SearchBar.Text = "";
-        DisposeEntryContents(); // LuaM
+        DisposeEntryContents(); // SCM
         using var file = _resourceManager.ContentFileReadText(entry.Text);
 
         SearchContainer.Visible = entry.FilterEnabled;
@@ -168,14 +168,14 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         // Lua end
     }
 
-    // LuaM-start: guidebook controls and lifecycle.
-    // LuaM: embeds release their client entities when they leave the UI tree.
+    // SCM-start: guidebook controls and lifecycle.
+    // SCM: embeds release their client entities when they leave the UI tree.
     private void DisposeEntryContents()
     {
         EntryContainer.RemoveAllChildren();
     }
 
-    // LuaM-end
+    // SCM-end
     public void UpdateGuides(
         Dictionary<ProtoId<GuideEntryPrototype>, GuideEntry> entries,
         List<ProtoId<GuideEntryPrototype>>? rootEntries = null,
@@ -183,14 +183,14 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         ProtoId<GuideEntryPrototype>? selected = null)
     {
         _entries = entries;
-        ResetNavigationHistory(); // LuaM: a new book/help request starts a fresh history.
+        ResetNavigationHistory(); // SCM: a new book/help request starts a fresh history.
         RepopulateTree(rootEntries, forceRoot);
         ClearSelectedGuide();
 
         if (entries.Count == 1)
         {
             TreeBox.Visible = false;
-            Split.State = SplitContainer.SplitState.Auto; // LuaM: a single contextual page uses the whole window.
+            Split.State = SplitContainer.SplitState.Auto; // SCM: a single contextual page uses the whole window.
             Split.ResizeMode = SplitContainer.SplitResizeMode.NotResizable;
             selected = entries.Keys.First();
         }
@@ -198,29 +198,29 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         {
             TreeBox.Visible = true;
             Split.ResizeMode = SplitContainer.SplitResizeMode.RespectChildrenMinSize;
-            RestoreNavigationWidth(Split.Size.X > 0 ? Split.Size.X : _savedWindowSize.X); // LuaM
+            RestoreNavigationWidth(Split.Size.X > 0 ? Split.Size.X : _savedWindowSize.X); // SCM
         }
 
         if (selected != null)
         {
             var item = Tree.Items.FirstOrDefault(x => x.Metadata is GuideEntry entry && entry.Id == selected);
             if (item != null)
-                Tree.ExpandParentEntries(item.Index); // LuaM: reveal only the selected path.
+                Tree.ExpandParentEntries(item.Index); // SCM: reveal only the selected path.
             Tree.SetSelectedIndex(item?.Index);
-            // LuaM-start: guidebook controls and lifecycle.
-            // LuaM: a linked/contextual page need not occupy a permanent place in the main contents.
+            // SCM-start: guidebook controls and lifecycle.
+            // SCM: a linked/contextual page need not occupy a permanent place in the main contents.
             if (item == null && _entries.TryGetValue(selected.Value, out var selectedEntry))
                 ShowGuide(selectedEntry);
         }
-            // LuaM-end
-        // LuaM: do not briefly select (and auto-expand) the first root before showing Home.
+            // SCM-end
+        // SCM: do not briefly select (and auto-expand) the first root before showing Home.
         else if (entries.Values.Count(e => e.BookRoot) == 8 && forceRoot == null)
         {
             HandleClick("ColossusHome");
         }
         else
         {
-            var item = Tree.Items.FirstOrDefault(); // LuaM: an empty/invalid contextual list has no first entry.
+            var item = Tree.Items.FirstOrDefault(); // SCM: an empty/invalid contextual list has no first entry.
             Tree.SetSelectedIndex(item?.Index);
         }
     }
@@ -251,7 +251,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
     {
         Tree.Clear();
 
-        // LuaM-start: own nested ruleEntry pages are allowed, foreign rulesets are not.
+        // SCM-start: own nested ruleEntry pages are allowed, foreign rulesets are not.
         _serverRules.Clear();
         var pending = new Stack<ProtoId<GuideEntryPrototype>>();
         pending.Push(UserInterfaceManager.GetUIController<InfoUIController>().GetCoreRuleEntry().Id);
@@ -262,7 +262,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
             foreach (var child in prototype.Children)
                 pending.Push(child);
         }
-        // LuaM-end
+        // SCM-end
 
         HashSet<ProtoId<GuideEntryPrototype>> addedEntries = new();
 
@@ -272,7 +272,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
             AddEntry(entry.Id, parent, addedEntries);
         }
 
-        Tree.SetAllExpanded(false); // LuaM: UpdateGuides/HandleClick reveal the selected path.
+        Tree.SetAllExpanded(false); // SCM: UpdateGuides/HandleClick reveal the selected path.
     }
 
     private TreeItem? AddEntry(ProtoId<GuideEntryPrototype> id,
@@ -290,14 +290,14 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
             return null;
         }
 
-        if (entry.RuleEntry && !_serverRules.Contains(entry.Id)) // LuaM
+        if (entry.RuleEntry && !_serverRules.Contains(entry.Id)) // SCM
             return null;
 
         var item = Tree.AddItem(parent);
         item.Metadata = entry;
         var name = Loc.GetString(entry.Name);
         item.Label.Text = name;
-        item.Label.ToolTip = name; // LuaM: long rows remain readable without forcing the sidebar wider.
+        item.Label.ToolTip = name; // SCM: long rows remain readable without forcing the sidebar wider.
 
         foreach (var child in entry.Children)
         {

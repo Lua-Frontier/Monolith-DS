@@ -1,17 +1,17 @@
 - type: entity
-  id: WeaponTurretVesperaBase # LuaM: WeaponTurretVespera > WeaponTurretVesperaBase, shared with the movable crafted version
-  abstract: true # LuaM
+  id: WeaponTurretVesperaBase # SCM: WeaponTurretVespera > WeaponTurretVesperaBase, shared with the movable crafted version
+  abstract: true # SCM
   name: ADMP-50 VESPERA Missile Rack
   parent:
-  - BallisticArtilleryBaseMagazine # LuaM: BallisticArtilleryUnanchorableMagazine > BallisticArtilleryBaseMagazine, RequiresGrid moved to WeaponTurretVespera
+  - BallisticArtilleryBaseMagazine # SCM: BallisticArtilleryUnanchorableMagazine > BallisticArtilleryBaseMagazine, RequiresGrid moved to WeaponTurretVespera
   - BallisticArtilleryTier2HP
   description: A rapid-fire swarm missile rack manufactured by Aetherion Dynamics. Saturates targets with guided warheads to overwhelm defenses. Limited ammo, but deadly. Can be remotely activated or linked to a GCS.
   components:
-  # LuaM-start: contextual guidebook route.
+  # SCM-start: contextual guidebook route.
   - type: GuideHelp
     guides:
     - ColossusCatalogueShipWeapons
-  # LuaM-end
+  # SCM-end
   - type: StaticPrice
     price: 1500
   - type: Sprite
@@ -25,7 +25,7 @@
     range: 500
   - type: GunSignalControl
   - type: Gun
-    muzzleFlash: LuaMMuzzleFlashVespera # LuaM
+    muzzleFlash: SCMMuzzleFlashVespera # SCM
     fireRate: 16
     recoil: 1
     minAngle: 4
@@ -69,15 +69,15 @@
   - type: ShipRepairable
     repairTime: 30
     repairCost: 100
-  # - type: HardpointAnchorableOnly # Commented by LuaM: only superheavy weapons need a hardpoint
+  # - type: HardpointAnchorableOnly # Commented by SCM: only superheavy weapons need a hardpoint
   #   class: Missile
   #   size: Medium
 
-# LuaM-start: mapped guns stay bolted to the grid, the movable crafted ones are in _LuaM/Entities/SpaceArtillery/movable.yml
+# SCM-start: mapped guns stay bolted to the grid, the movable crafted ones are in _SCM/Entities/SpaceArtillery/movable.yml
 - type: entity
   id: WeaponTurretVespera
   parent: WeaponTurretVesperaBase
   suffix: Bolted
   components:
   - type: RequiresGrid
-# LuaM-end
+# SCM-end

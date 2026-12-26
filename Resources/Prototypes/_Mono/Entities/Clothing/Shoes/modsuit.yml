@@ -5,7 +5,7 @@
   description: Heavy-duty boots designed for combat and EVA.
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM: bonuses provided by modsuit modules
+  # SCM: bonuses provided by modsuit modules
   - type: Sprite
     sprite: _Mono/Clothing/Shoes/Modsuits/ussp-varyag.rsi
   - type: SealableClothingVisuals
@@ -20,7 +20,7 @@
   parent: ClothingModsuitBootsBase
   id: ClothingModsuitBootsUSSPZastavnik
   name: Sapogi Zastavnika
-  description: Heavy boots with replaceable soles. # LuaM
+  description: Heavy boots with replaceable soles. # SCM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite
@@ -37,10 +37,10 @@
   parent: ClothingModsuitBootsBase
   id: ClothingModsuitBootsRogue
   name: RX-01 modsuit boots
-  description: RX-01 boots with a standard voidboots module installed. # LuaM
+  description: RX-01 boots with a standard voidboots module installed. # SCM
   categories: [ HideSpawnMenu ]
   components:
-  # LuaM-start
+  # SCM-start
   - type: ModsuitSockets
     sockets:
       mod_boots:
@@ -49,9 +49,9 @@
         swap: false
         whitelist:
           tags: [ ModsuitModuleBoots ]
-  # LuaM-end
+  # SCM-end
   - type: Sprite
-    sprite: _LuaM/Clothing/Shoes/Modsuits/rogue.rsi # LuaM: _Mono > _LuaM, the CV-32 colours
+    sprite: _SCM/Clothing/Shoes/Modsuits/rogue.rsi # SCM: _Mono > _SCM, the CV-32 colours
   - type: SealableClothingVisuals
     spriteLayer: sealed
     clothingVisuals:
@@ -83,7 +83,7 @@
   parent: ClothingModsuitBootsBase
   id: ClothingModsuitBootsMercenary
   name: mercenary modsuit boots
-  description: Boarding boots with a socket for a movement module. # LuaM
+  description: Boarding boots with a socket for a movement module. # SCM
   categories: [ HideSpawnMenu ]
   components:
   - type: Sprite

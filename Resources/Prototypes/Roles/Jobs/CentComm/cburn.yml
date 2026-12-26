@@ -47,7 +47,7 @@
     - Handcuffs
     - Handcuffs
     - TrackingImplanter # TSFMC tracker
-    - MedicalTrackingImplanter # Medical Dispatch Tracker # LuaM: MedicalTrackingImplanterLabeled > MedicalTrackingImplanter
+    - MedicalTrackingImplanter # Medical Dispatch Tracker # SCM: MedicalTrackingImplanterLabeled > MedicalTrackingImplanter
     belt:
     - AmmoBox12_gaugeIncendiary
     - AmmoBox12_gaugeIncendiary

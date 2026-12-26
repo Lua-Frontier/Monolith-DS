@@ -1,6 +1,6 @@
 - type: reagent
   id: Carpetium
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-carpetium
   group: Special
   desc: reagent-desc-carpetium
@@ -30,7 +30,7 @@
 
 - type: reagent
   id: Fiber
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-fiber
   desc: reagent-desc-fiber
   physicalDesc: reagent-physical-desc-fibrous
@@ -51,7 +51,7 @@
 
 - type: reagent
   id: BuzzochloricBees
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-buzzochloric-bees
   group: Toxins
   desc: reagent-desc-buzzochloric-bees
@@ -159,7 +159,7 @@
 
 - type: reagent
   id: GroundBee
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-ground-bee
   desc: reagent-desc-ground-bee
   physicalDesc: reagent-physical-desc-bee-guts
@@ -168,7 +168,7 @@
 
 - type: reagent
   id: Saxoite
-  puddleReflectivity: 0 # LuaM
+  puddleReflectivity: 0 # SCM
   name: reagent-name-saxoite
   desc: reagent-desc-saxoite
   physicalDesc: reagent-physical-desc-ground-brass
@@ -191,7 +191,7 @@
 
 - type: reagent
   id: Razorium
-  puddleReflectivity: 1 # LuaM
+  puddleReflectivity: 1 # SCM
   name: reagent-name-razorium
   group: Toxins
   slipData:

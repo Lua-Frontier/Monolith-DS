@@ -25,7 +25,7 @@
         </BoxContainer>
         <actions:ActionsBar Name="Actions" Access="Protected" />
     </BoxContainer>
-    <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/> <!-- LuaM: moved out of TopLeft -->
+    <BoxContainer Name="VoteMenu" Access="Public" Orientation="Vertical"/> <!-- SCM: moved out of TopLeft -->
     <widgets:GhostGui Name="Ghost" Access="Protected" />
     <inventory:InventoryGui Name="Inventory" Access="Protected" />
     <hotbar:HotbarGui Name="Hotbar" Access="Protected" />

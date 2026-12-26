@@ -60,7 +60,7 @@ public sealed partial class WGPlanetCitySystem : EntitySystem
         {
             if (args.Lower.Count == 0 && _caverns.TryGetCavern(args.Surface.ID, out var cavern))
             {
-                _caverns.AddLayer(ref args, cavern, cityBasement: true); // LuaM
+                _caverns.AddLayer(ref args, cavern, cityBasement: true); // SCM
                 continue;
             }
 

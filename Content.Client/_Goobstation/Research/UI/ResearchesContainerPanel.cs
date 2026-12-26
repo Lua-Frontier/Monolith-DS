@@ -1,8 +1,8 @@
 using Robust.Client.Graphics;
-// LuaM-start: allow panning the research field.
+// SCM-start: allow panning the research field.
 using Robust.Client.UserInterface;
 using Robust.Shared.Input;
-// LuaM-end
+// SCM-end
 using Robust.Client.UserInterface.Controls;
 using Content.Shared._Goobstation.Research;
 using Content.Shared.Research.Prototypes;
@@ -18,12 +18,12 @@ public sealed partial class ResearchesContainerPanel : LayoutContainer
 {
     public ResearchesContainerPanel()
     {
-        CanKeyboardFocus = true; // LuaM: right-drag must not be routed to a previous search field.
-        KeyboardFocusOnClick = true; // LuaM: focus the pannable research field.
+        CanKeyboardFocus = true; // SCM: right-drag must not be routed to a previous search field.
+        KeyboardFocusOnClick = true; // SCM: focus the pannable research field.
     }
 
-    // LuaM-start: allow panning the research field.
-    // LuaM: pan the technology field, including rows beyond the clipped lower edge.
+    // SCM-start: allow panning the research field.
+    // SCM: pan the technology field, including rows beyond the clipped lower edge.
     private bool _panning;
     protected override void KeyBindDown(GUIBoundKeyEventArgs args)
     {
@@ -53,7 +53,7 @@ public sealed partial class ResearchesContainerPanel : LayoutContainer
         foreach (var child in Children)
             SetPosition(child, child.Position + delta);
     }
-    // LuaM-end
+    // SCM-end
 
     protected override void Draw(DrawingHandleScreen handle)
     {

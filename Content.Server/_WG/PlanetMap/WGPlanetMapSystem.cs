@@ -213,10 +213,10 @@ public sealed partial class WGPlanetMapSystem : EntitySystem
     /// <summary>The clear ground round the middle of the world, from the same POI table the sites came from.</summary>
     private float LandingRadius(WGPlanetNetworkComponent network)
     {
-        // LuaM-start
+        // SCM-start
         if (_proto.TryIndex(network.Surface, out var island) && island.LandingIsland > 0)
             return island.LandingIsland;
-        // LuaM-end
+        // SCM-end
         var forced = _cfg.GetCVar(PlanetCVars.PoiTable);
         ProtoId<WGPlanetPoiTablePrototype>? id = forced.Length > 0 ? new ProtoId<WGPlanetPoiTablePrototype>(forced)
             : _proto.TryIndex(network.Surface, out var surface) ? surface.Pois : null;
@@ -332,7 +332,7 @@ public sealed partial class WGPlanetMapSystem : EntitySystem
         if (_tileGrounds.TryGetValue(tile, out var ground))
             return ground;
         var id = _tiles[tile].ID.ToLowerInvariant();
-        ground = _tiles[tile] is Content.Shared.Maps.ContentTileDefinition { WGLiquidDepth: > 0 } ? WGPlanetMapGround.Water // LuaM
+        ground = _tiles[tile] is Content.Shared.Maps.ContentTileDefinition { WGLiquidDepth: > 0 } ? WGPlanetMapGround.Water // SCM
             : id.Contains("flesh") ? WGPlanetMapGround.Flesh
             : id.Contains("water") || id.Contains("ocean") || id.Contains("riverbed") ? WGPlanetMapGround.Water
             : id.Contains("lava") ? WGPlanetMapGround.Lava

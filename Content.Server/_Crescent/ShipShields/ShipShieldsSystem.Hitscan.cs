@@ -8,7 +8,7 @@ using Content.Shared.Weapons.Hitscan.Systems;
 
 namespace Content.Server._Crescent.ShipShields;
 
-// LuaM: ship shields block ship lasers, so the lasers have to wear the shield down like projectiles do.
+// SCM: ship shields block ship lasers, so the lasers have to wear the shield down like projectiles do.
 public partial class ShipShieldsSystem
 {
     [Dependency] private DamageableSystem _damageable = default!;

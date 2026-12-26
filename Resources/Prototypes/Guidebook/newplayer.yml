@@ -1,11 +1,11 @@
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: NewPlayer
-  name: guide-architecture-new-player # LuaM: guidebook architecture v2.1
-  priority: 0 # LuaM: guidebook architecture v2.1
-  text: "/ServerInfo/_LuaM/Guidebook/Start/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/NewPlayer.xml > /ServerInfo/_LuaM/Guidebook/Start/Index.xml
-  bookRoot: true # LuaM: guidebook architecture v2.1
-  children: # LuaM: scenario-based guidebook navigation
+  name: guide-architecture-new-player # SCM: guidebook architecture v2.1
+  priority: 0 # SCM: guidebook architecture v2.1
+  text: "/ServerInfo/_SCM/Guidebook/Start/Index.xml" # SCM: /ServerInfo/_SCM/Guidebook/NewPlayer.xml > /ServerInfo/_SCM/Guidebook/Start/Index.xml
+  bookRoot: true # SCM: guidebook architecture v2.1
+  children: # SCM: scenario-based guidebook navigation
   - BeginnerGuide
   - StartingGear
   - ColossusMoney
@@ -13,34 +13,34 @@
   - Jobs
   - Species
   - Writing
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Controls
   name: guide-entry-controls
   text: "/ServerInfo/Guidebook/NewPlayer/Controls/Controls.xml"
   children:
   - Radio
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: Radio
   name: guide-entry-radio
   text: "/ServerInfo/Guidebook/NewPlayer/Controls/Radio.xml"
-# LuaM-end
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: CharacterCreation
   name: guide-entry-charactercreation
-  text: "/ServerInfo/_LuaM/Guidebook/Start/Equipment.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/CharacterCreation.xml > /ServerInfo/_LuaM/Guidebook/Start/Equipment.xml
-# LuaM-end
+  text: "/ServerInfo/_SCM/Guidebook/Start/Equipment.xml" # SCM: /ServerInfo/_SCM/Guidebook/CharacterCreation.xml > /ServerInfo/_SCM/Guidebook/Start/Equipment.xml
+# SCM-end
 
-# LuaM-start: maintained guidebook navigation.
+# SCM-start: maintained guidebook navigation.
 - type: guideEntry
   id: YourFirstCharacter
   name: guide-entry-yourfirstcharacter
   text: "/ServerInfo/Guidebook/NewPlayer/YourFirstCharacter.xml"
-# LuaM-end
+# SCM-end

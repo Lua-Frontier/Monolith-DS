@@ -15,7 +15,7 @@
       uiWindowPos: 1,1
       strippingWindowPos: 2,2
       displayName: Suit
-    # LuaM-start
+    # SCM-start
     - name: finger
       slotTexture: finger
       slotFlags: FINGER
@@ -48,7 +48,7 @@
       compact: true
       strippingWindowPos: 4,3
       displayName: Watches
-    # LuaM-end
+    # SCM-end
     - name: neck
       slotTexture: neck
       slotFlags: NECK

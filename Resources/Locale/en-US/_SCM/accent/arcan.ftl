@@ -1,0 +1,27 @@
+﻿scm-accent-arcan-words-1 = hah
+scm-accent-arcan-words-1-2 = haha
+scm-accent-arcan-words-replace-1 = hee-hee..
+scm-accent-arcan-words-2 = me
+scm-accent-arcan-words-replace-2 = me...
+scm-accent-arcan-words-3 = m
+scm-accent-arcan-words-3-2 = mm
+scm-accent-arcan-words-3-3 = mmm
+scm-accent-arcan-words-replace-3 = mm-h..
+scm-accent-arcan-words-4 = you
+scm-accent-arcan-words-replace-4 = You
+scm-accent-arcan-words-5 = your
+scm-accent-arcan-words-replace-5 = Your
+scm-accent-arcan-words-6 = yours
+scm-accent-arcan-words-replace-6 = Yours
+scm-accent-arcan-words-7 = hello
+scm-accent-arcan-words-replace-7 = hiya
+scm-accent-arcan-words-8 = thanks
+scm-accent-arcan-words-replace-8 = thankies
+scm-accent-arcan-words-9 = ow
+scm-accent-arcan-words-9-2 = oh
+scm-accent-arcan-words-replace-9 = ah-h...
+
+scm-accent-arcan-prefix-1 = Ah..
+scm-accent-arcan-prefix-2 = Mh...
+scm-accent-arcan-prefix-3 = Mmm..
+scm-accent-arcan-prefix-4 = Hee-hee..

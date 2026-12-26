@@ -25,7 +25,7 @@ namespace Content.Server.Ghost.Roles.UI
         {
             base.Closed();
 
-            _entManager.System<GhostRoleSystem>().OnEuiClosed(this); // LuaM
+            _entManager.System<GhostRoleSystem>().OnEuiClosed(this); // SCM
         }
     }
 }

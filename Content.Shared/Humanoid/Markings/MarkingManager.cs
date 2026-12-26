@@ -62,7 +62,7 @@ namespace Content.Shared.Humanoid.Markings
             string species)
         {
             var speciesProto = _prototypeManager.Index<SpeciesPrototype>(species);
-            var onlyWhitelisted = _prototypeManager.Index<MarkingPointsPrototype>(speciesProto.MarkingPoints).RequiresWhitelist(category); // LuaM
+            var onlyWhitelisted = _prototypeManager.Index<MarkingPointsPrototype>(speciesProto.MarkingPoints).RequiresWhitelist(category); // SCM
             var res = new Dictionary<string, MarkingPrototype>();
 
             foreach (var (key, marking) in MarkingsByCategory(category))
@@ -125,7 +125,7 @@ namespace Content.Shared.Humanoid.Markings
             string species, Sex sex)
         {
             var speciesProto = _prototypeManager.Index<SpeciesPrototype>(species);
-            var onlyWhitelisted = _prototypeManager.Index<MarkingPointsPrototype>(speciesProto.MarkingPoints).RequiresWhitelist(category); // LuaM
+            var onlyWhitelisted = _prototypeManager.Index<MarkingPointsPrototype>(speciesProto.MarkingPoints).RequiresWhitelist(category); // SCM
             var res = new Dictionary<string, MarkingPrototype>();
 
             foreach (var (key, marking) in MarkingsByCategory(category))
@@ -197,14 +197,14 @@ namespace Content.Shared.Humanoid.Markings
             IoCManager.Resolve(ref prototypeManager);
 
             var speciesProto = prototypeManager.Index<SpeciesPrototype>(species);
-            var markingPoints = prototypeManager.Index<MarkingPointsPrototype>(speciesProto.MarkingPoints); // LuaM
+            var markingPoints = prototypeManager.Index<MarkingPointsPrototype>(speciesProto.MarkingPoints); // SCM
 
             if (!TryGetMarking(marking, out var prototype))
             {
                 return false;
             }
 
-            if (markingPoints.RequiresWhitelist(prototype.MarkingCategory) && prototype.SpeciesRestrictions == null) // LuaM
+            if (markingPoints.RequiresWhitelist(prototype.MarkingCategory) && prototype.SpeciesRestrictions == null) // SCM
             {
                 return false;
             }
@@ -228,7 +228,7 @@ namespace Content.Shared.Humanoid.Markings
             IoCManager.Resolve(ref prototypeManager);
 
             var speciesProto = prototypeManager.Index<SpeciesPrototype>(species);
-            var onlyWhitelisted = prototypeManager.Index<MarkingPointsPrototype>(speciesProto.MarkingPoints).RequiresWhitelist(prototype.MarkingCategory); // LuaM
+            var onlyWhitelisted = prototypeManager.Index<MarkingPointsPrototype>(speciesProto.MarkingPoints).RequiresWhitelist(prototype.MarkingCategory); // SCM
 
             if (onlyWhitelisted && prototype.SpeciesRestrictions == null)
             {

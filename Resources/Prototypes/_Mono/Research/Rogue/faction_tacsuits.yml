@@ -10,30 +10,30 @@
   - ClothingOuterHardsuitPirateScafRogue
   - ClothingOuterVestWebRogue
   - ClothingOuterVestWebEliteRogue
-  # LuaM-start: the basic EVA gear
+  # SCM-start: the basic EVA gear
   - ClothingShoesBootsMagSyndieRogue
   - JetpackPDVRecipe
   - ClothingMaskGasSyndicateRogue
-  # LuaM-end
+  # SCM-end
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
-  - RogueJaws # LuaM
-  position: 4, 7 # LuaM: 12, 1 > 4, 7
+  # - UniversalMaterialResearchT1 # Commented by SCM
+  - RogueJaws # SCM
+  position: 4, 7 # SCM: 12, 1 > 4, 7
 
 - type: technology
   id: RogueAdvancedEquipment
   name: research-technology-rogue-advanced-equipment
-  entityIcon: MechIFFPDV # LuaM: ClothingOuterHardsuitAshen > MechIFFPDV
+  entityIcon: MechIFFPDV # SCM: ClothingOuterHardsuitAshen > MechIFFPDV
   discipline: RogueEquipment
   tier: 2
   cost: 35000
   recipeUnlocks:
-  # - ClothingShoesBootsMagSyndieRogue # LuaM: moved to RogueBasicEquipment
-  # - ClothingMaskGasSyndicateRogue # LuaM: moved to RogueBasicEquipment
+  # - ClothingShoesBootsMagSyndieRogue # SCM: moved to RogueBasicEquipment
+  # - ClothingMaskGasSyndicateRogue # SCM: moved to RogueBasicEquipment
   - MechIFFPDV
   technologyPrerequisites:
   - RogueBasicEquipment
-  position: 3, 8 # LuaM: 12, 7 > 3, 8
+  position: 3, 8 # SCM: 12, 7 > 3, 8
 
 - type: technology
   id: RogueSyndicateTacsuits
@@ -45,10 +45,10 @@
   recipeUnlocks:
   - ClothingOuterHardsuitSyndieRogue
   - ClothingOuterHardsuitSyndieEliteRogue
-  - ClothingModsuitRogue # LuaM
+  - ClothingModsuitRogue # SCM
   technologyPrerequisites:
   - RogueAdvancedEquipment
-  position: 3, 9 # LuaM: 12, 12 > 3, 9
+  position: 3, 9 # SCM: 12, 12 > 3, 9
 
 - type: technology
   id: RogueSuperArmor
@@ -56,10 +56,10 @@
   entityIcon: ClothingOuterHardsuitCybersunStealth
   discipline: RogueEquipment
   tier: 2
-  cost: 40000 # LuaM: 20000 > 40000
+  cost: 40000 # SCM: 20000 > 40000
   recipeUnlocks:
   - ClothingOuterHardsuitCybersunStealthRogue
   - ClothingOuterHardsuitJuggernautRogue
   technologyPrerequisites:
-  - RogueAdvancedEquipment # LuaM: RogueSyndicateTacsuits > RogueAdvancedEquipment
-  position: 2, 9 # LuaM: 13, 12 > 2, 9
+  - RogueAdvancedEquipment # SCM: RogueSyndicateTacsuits > RogueAdvancedEquipment
+  position: 2, 9 # SCM: 13, 12 > 2, 9

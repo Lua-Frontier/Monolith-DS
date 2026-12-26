@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.HoloComms; // LuaM
+using Content.Shared._SCM.HoloComms; // SCM
 using Content.Shared.Holopad;
 using Content.Shared.Silicons.StationAi;
 using Robust.Client.Graphics;
@@ -50,7 +50,7 @@ public sealed partial class HolopadBoundUserInterface : BoundUserInterface
         _window.SendHolopadStartBroadcastMessageAction += SendHolopadStartBroadcastMessage;
         _window.SendHolopadActivateProjectorMessageAction += SendHolopadActivateProjectorMessage;
         _window.SendHolopadRequestStationAiMessageAction += SendHolopadRequestStationAiMessage;
-        _window.SendShipCommsDoNotDisturbMessageAction += enabled => SendMessage(new ShipCommsSetDoNotDisturbMessage(enabled)); // LuaM
+        _window.SendShipCommsDoNotDisturbMessageAction += enabled => SendMessage(new ShipCommsSetDoNotDisturbMessage(enabled)); // SCM
 
         // If this call is addressed to an AI, open the window in the bottom right hand corner of the screen
         if (uiKey == HolopadUiKey.AiRequestWindow)

@@ -35,14 +35,14 @@
     useSound:
       path: /Audio/Items/crowbar.ogg
   - type: ToolTileCompatible
-    delay: 2 # LuaM
+    delay: 2 # SCM
   - type: PhysicalComposition
     materialComposition:
       Steel: 100
   - type: StaticPrice
     price: 22
   - type: Prying
-# - type: UseDelay # Goobstation - For insta prying # Commented by LuaM
+# - type: UseDelay # Goobstation - For insta prying # Commented by SCM
 #   delay: 1
   - type: Sprite
     sprite: _NF/Objects/Tools/crowbar.rsi # Frontier: _NF prefix

@@ -15,7 +15,7 @@ using Content.Shared.DeviceNetwork;
 using Content.Shared.DeviceNetwork.Events;
 using Content.Shared.Examine;
 using Content.Shared.DeviceNetwork.Components;
-using Content.Server.Construction; // LuaM
+using Content.Server.Construction; // SCM
 
 namespace Content.Server.Atmos.Piping.Unary.EntitySystems
 {
@@ -36,13 +36,13 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
             // Device network
             SubscribeLocalEvent<GasThermoMachineComponent, DeviceNetworkPacketEvent>(OnPacketRecv);
 
-            // LuaM-start
+            // SCM-start
             SubscribeLocalEvent<GasThermoMachineComponent, RefreshPartsEvent>(OnRefreshParts);
             SubscribeLocalEvent<GasThermoMachineComponent, UpgradeExamineEvent>(OnUpgradeExamine);
-            // LuaM-end
+            // SCM-end
         }
 
-        // LuaM-start: part tiers (ratings 1/3/4/6) speed up heating and cooling up to +250%, mixed parts land between the steps
+        // SCM-start: part tiers (ratings 1/3/4/6) speed up heating and cooling up to +250%, mixed parts land between the steps
         private static readonly (float Rating, float Bonus)[] PartsBonusSteps =
         {
             (1f, 0f),
@@ -80,7 +80,7 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
         {
             args.AddPercentageUpgrade("gas-thermomachine-upgrade-power", thermoMachine.PartsMultiplier);
         }
-        // LuaM-end
+        // SCM-end
 
         private void OnThermoMachineUpdated(EntityUid uid, GasThermoMachineComponent thermoMachine, ref AtmosDeviceUpdateEvent args)
         {
@@ -113,7 +113,7 @@ namespace Content.Server.Atmos.Piping.Unary.EntitySystems
             }
 
             // Multiply power in by coefficient of performance, add that heat to gas
-            float dQ = thermoMachine.HeatCapacity * thermoMachine.PartsMultiplier * thermoMachine.Cp * args.dt; // LuaM: parts multiplier
+            float dQ = thermoMachine.HeatCapacity * thermoMachine.PartsMultiplier * thermoMachine.Cp * args.dt; // SCM: parts multiplier
 
             // Clamps the heat transferred to not overshoot
             float Cin = _atmosphereSystem.GetHeatCapacity(heatExchangeGasMixture, true);

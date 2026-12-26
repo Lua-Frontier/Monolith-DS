@@ -12,9 +12,9 @@
   - SutureMMC
   - MeshMMC
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
-  - MieyoManufacturingGoods # LuaM
-  position: 5, 6 # LuaM -5, -8 > 5, 6
+  # - UniversalMaterialResearchT1 # Commented by SCM
+  - MieyoManufacturingGoods # SCM
+  position: 5, 6 # SCM -5, -8 > 5, 6
 
 - type: technology
   id: MieyoManufacturingPress
@@ -26,11 +26,11 @@
   recipeUnlocks:
   - IndustrialPressEconomyElectronicsMMCMachineCircuitboard
   - IndustrialPressEconomyPlatesMMCMachineCircuitboard
-  - IndustrialFurnaceEconomyCompactCircuitboard # LuaM
-  - PrecisionAssemblerEconomyCompactCircuitboard # LuaM
+  - IndustrialFurnaceEconomyCompactCircuitboard # SCM
+  - PrecisionAssemblerEconomyCompactCircuitboard # SCM
   technologyPrerequisites:
   - UniversalMaterialResearchT1
-  position: 7, 6 # LuaM -6, -8 > 7, 6
+  position: 7, 6 # SCM -6, -8 > 7, 6
 
 - type: technology
   id: MieyoManufacturingGoods
@@ -43,9 +43,9 @@
   - TradeGoodLuxuriesAlt
   - TradeGoodFissionFuel
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
-  - MieyoManufacturingPress # LuaM
-  position: 6, 7 # LuaM -7, -8 > 6, 7
+  # - UniversalMaterialResearchT1 # Commented by SCM
+  - MieyoManufacturingPress # SCM
+  position: 6, 7 # SCM -7, -8 > 6, 7
 
 - type: technology
   id: MieyoShipworking
@@ -59,9 +59,9 @@
   - ShipRepairDeviceMMC
   - ShipRepairDeviceAmmo
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
-  - MieyoManufacturingPress # LuaM
-  position: 8, 7 # LuaM -6, -7 > 8, 7
+  # - UniversalMaterialResearchT1 # Commented by SCM
+  - MieyoManufacturingPress # SCM
+  position: 8, 7 # SCM -6, -7 > 8, 7
 
 - type: technology
   id: MieyoLPCT1
@@ -74,9 +74,9 @@
   - ShipVoucherMieyoYukikaze
   - ShipVoucherMieyoSenkusha
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
-  - MieyoShipworking # LuaM
-  position: 9, 6 # LuaM -7, -7 > 9, 6
+  # - UniversalMaterialResearchT1 # Commented by SCM
+  - MieyoShipworking # SCM
+  position: 9, 6 # SCM -7, -7 > 9, 6
 
 - type: technology
   id: MieyoBreachingGear
@@ -89,9 +89,9 @@
   - AccessBreakerMMC
   - SecBreachingHammerMMC
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
-  - MieyoManufacturingGoods # LuaM
-  position: 5, 8 # LuaM -5, -7 > 5, 8
+  # - UniversalMaterialResearchT1 # Commented by SCM
+  - MieyoManufacturingGoods # SCM
+  position: 5, 8 # SCM -5, -7 > 5, 8
 
 - type: technology
   id: MieyoSmartGuns
@@ -103,7 +103,7 @@
   recipeUnlocks:
   - WeaponSubMachineGunSakuraMMC
   technologyPrerequisites:
-  # - UniversalMaterialResearchT1 # Commented by LuaM
+  # - UniversalMaterialResearchT1 # Commented by SCM
   - MieyoShipworking
   position: 9, 8
 
@@ -134,9 +134,9 @@
   #- WeaponRifleIzumoMMC # he was too powerful
   - WeaponShotgunMayonakaMMC
   technologyPrerequisites:
-  # - UniversalMaterialResearchT2 # Commented by LuaM
-  - MieyoSmartGuns # LuaM
-  position: 9, 9 # LuaM -6, -16 > 9, 9
+  # - UniversalMaterialResearchT2 # Commented by SCM
+  - MieyoSmartGuns # SCM
+  position: 9, 9 # SCM -6, -16 > 9, 9
 
 - type: technology
   id: MieyoBionicsT2
@@ -146,16 +146,16 @@
   tier: 2
   cost: 50000
   recipeUnlocks:
-  - AutosurgeonMantisBladesMMC # LuaM: right and left merged
-  # LuaM-start: humanity chips
+  - AutosurgeonMantisBladesMMC # SCM: right and left merged
+  # SCM-start: humanity chips
   - AutosurgeonHumanityChipMk3Recipe
   - AutosurgeonPlateletFactoriesMk2Recipe
-  # LuaM-end
+  # SCM-end
   technologyPrerequisites:
-  # - UniversalMaterialResearchT2 # Commented by LuaM
-  - MieyoMedicalGear # LuaM
-  - AdvancedTreatment # LuaM
-  position: 4, 6 # LuaM -5, -15 > 4, 6
+  # - UniversalMaterialResearchT2 # Commented by SCM
+  - MieyoMedicalGear # SCM
+  - AdvancedTreatment # SCM
+  position: 4, 6 # SCM -5, -15 > 4, 6
 
 - type: technology
   id: MieyoBionicsSandevistan
@@ -167,9 +167,9 @@
   recipeUnlocks:
   - AutosurgeonSandevistanMMC
   technologyPrerequisites:
-  # - UniversalMaterialResearchT3 # Commented by LuaM
+  # - UniversalMaterialResearchT3 # Commented by SCM
   - MieyoBionicsT2
-  position: 3, 7 # LuaM -6, -15 > 3, 7
+  position: 3, 7 # SCM -6, -15 > 3, 7
 
 - type: technology
   id: MieyoBionicsBlackFlash
@@ -181,6 +181,6 @@
   recipeUnlocks:
   - AutosurgeonAdvHeartMMC
   technologyPrerequisites:
-  # - UniversalMaterialResearchT3 # Commented by LuaM
+  # - UniversalMaterialResearchT3 # Commented by SCM
   - MieyoBionicsT2
-  position: 3, 5 # LuaM -7, -15 > 3, 5
+  position: 3, 5 # SCM -7, -15 > 3, 5

@@ -2,7 +2,7 @@
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerShipyard]
   id: ComputerTabletopShipyard
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -24,7 +24,7 @@
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerShipyardSecurity]
   id: ComputerTabletopShipyardSecurity
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -46,7 +46,7 @@
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerShipyardNfsd]
   id: ComputerTabletopShipyardNfsd
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -68,7 +68,7 @@
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerShipyardBlackMarket]
   id: ComputerTabletopShipyardBlackMarket
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -79,20 +79,20 @@
     - map: ["computerLayerKeyboard"]
       sprite: _NF/Structures/Machines/computer_tabletop.rsi
       state: generic_keyboard_tabletop
-    # LuaM-start
+    # SCM-start
     - map: ["computerLayerScreen"]
-      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      sprite: _SCM/Structures/Machines/faction_consoles.rsi
       state: nordfall_shipyard
     - map: ["computerLayerKeys"]
-      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      sprite: _SCM/Structures/Machines/faction_consoles.rsi
       state: nordfall_keys
-    # LuaM-end
+    # SCM-end
 
 - type: entity
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerShipyardExpedition]
   id: ComputerTabletopShipyardExpedition
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects
@@ -114,7 +114,7 @@
   parent: [BaseStructureIndestructible, BaseStructureComputerTabletop, ComputerShipyardScrap]
   id: ComputerTabletopShipyardScrap
   components:
-  - type: EdgeConnection # LuaM
+  - type: EdgeConnection # SCM
     allowedDirections: None
   - type: Sprite
     drawdepth: SmallObjects

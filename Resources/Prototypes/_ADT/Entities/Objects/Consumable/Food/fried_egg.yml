@@ -4,7 +4,7 @@
   id: ADTFriedEggSausage
   description: fried-egg-desc
   components:
-  - type: Tag # LuaM: food bounty tag
+  - type: Tag # SCM: food bounty tag
     tags:
     - BountyFriedEggSausage
   - type: FlavorProfile

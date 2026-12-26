@@ -3,7 +3,7 @@
 - type: latheRecipePack
   id: NFNfsdTechfabDeprecatedStatic
   recipes:
-  # LuaM-start:
+  # SCM-start:
   # Basic tools
   - Wirecutter
   - Screwdriver
@@ -21,7 +21,7 @@
   - ToolboxElectricalNF
   - ToolboxMechanicalNF
   - ToolboxEmergencyNF
-  # LuaM-end
+  # SCM-end
   - ClothingEyesHudNfsd
   - CombatKnife
   - Flash
@@ -49,10 +49,10 @@
   - PowerCageMedium
   - PowerCageSmall
   - Signaller
-  # LuaM-start:
+  # SCM-start:
   - ClothingNeckWearableCameraTSF
   - ArmorPlateStorageT1Recipe
-  # LuaM-end
+  # SCM-end
 
 - type: latheRecipePack
   id: NFNfsdTechfabDeprecated

@@ -411,7 +411,7 @@
         amount: 4
   - type: ExtendDescription
     descriptionList:
-    - description: extend-desc-cut-four-fragments # LuaM
+    - description: extend-desc-cut-four-fragments # SCM
       color: "#4f94ad"
       requireDetailRange: true
 

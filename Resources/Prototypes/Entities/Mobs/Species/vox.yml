@@ -72,16 +72,16 @@
     - map: [ "enum.HumanoidVisualLayers.LArm" ]
     - map: [ "enum.HumanoidVisualLayers.RLeg" ]
     - map: [ "enum.HumanoidVisualLayers.LLeg" ]
-    - map: [ "underwearb" ] # LuaM
-    - map: [ "underweart" ] # LuaM
+    - map: [ "underwearb" ] # SCM
+    - map: [ "underweart" ] # SCM
     - map: [ "enum.HumanoidVisualLayers.LFoot" ]
     - map: [ "enum.HumanoidVisualLayers.RFoot" ]
-    - map: [ "socks" ] # LuaM
+    - map: [ "socks" ] # SCM
     - map: [ "jumpsuit" ]
     - map: [ "balaclava" ]
     - map: [ "enum.HumanoidVisualLayers.LHand" ]
     - map: [ "enum.HumanoidVisualLayers.RHand" ]
-    - map: [ "finger" ] # LuaM
+    - map: [ "finger" ] # SCM
     - map: [ "gloves" ]
     - map: [ "ears" ]
     - map: [ "id" ] # Mono - move from between belt and back
@@ -90,8 +90,8 @@
     - map: [ "eyes" ]
     - map: [ "belt" ]
     - map: [ "back" ]
-    - map: [ "necklace" ] # LuaM
-    - map: [ "bodycam" ] # LuaM
+    - map: [ "necklace" ] # SCM
+    - map: [ "bodycam" ] # SCM
     - map: [ "neck" ]
     - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
     - map: [ "mask" ]
@@ -100,8 +100,8 @@
     - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
     - map: [ "suitstorage" ] # This is not in the default order
     - map: [ "enum.HumanoidVisualLayers.Tail" ]
-    - map: [ "watches" ] # LuaM
-    - map: [ "hairpin" ] # LuaM
+    - map: [ "watches" ] # SCM
+    - map: [ "hairpin" ] # SCM
     - map: [ "head" ]
     - map: [ "helmetcover" ]
     - map: [ "helmetattachment" ]
@@ -124,29 +124,29 @@
       - TauCetiBasic
       - NewKinPidgin        # Vox language from Floofstation
   - type: Wagging # goob
-  # LuaM-start
+  # SCM-start
   - type: Hands
     handDisplacement:
       sizeMaps:
         32:
-          sprite: _LuaM/Mobs/Species/inhand_displacement.rsi
+          sprite: _SCM/Mobs/Species/inhand_displacement.rsi
           state: low
-  # LuaM-end
+  # SCM-end
   - type: Inventory
     speciesId: vox
     displacements:
-      # LuaM-start
+      # SCM-start
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: vox-bra
       socks:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: vox-socks
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -192,18 +192,18 @@
           32:
             sprite: Mobs/Species/Vox/displacement.rsi
             state: outerClothing
-      # LuaM-start
+      # SCM-start
       hardsuit:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: vox
       hardsuitHelmet:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: vox-helmet
-      # LuaM-end
+      # SCM-end
 - type: entity
   parent: BaseSpeciesDummy
   id: MobVoxDummy
@@ -216,18 +216,18 @@
   - type: Inventory
     speciesId: vox
     displacements:
-      # LuaM-start
+      # SCM-start
       bra:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: vox-bra
       socks:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/underwear_displacement.rsi
+            sprite: _SCM/Mobs/Species/underwear_displacement.rsi
             state: vox-socks
-      # LuaM-end
+      # SCM-end
       jumpsuit:
         sizeMaps:
           32:
@@ -273,15 +273,15 @@
           32:
             sprite: Mobs/Species/Vox/displacement.rsi
             state: outerClothing
-      # LuaM-start
+      # SCM-start
       hardsuit:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: vox
       hardsuitHelmet:
         sizeMaps:
           32:
-            sprite: _LuaM/Mobs/Species/hardsuit_displacement.rsi
+            sprite: _SCM/Mobs/Species/hardsuit_displacement.rsi
             state: vox-helmet
-      # LuaM-end
+      # SCM-end
