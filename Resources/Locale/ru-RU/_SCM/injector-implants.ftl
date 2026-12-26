@@ -20,6 +20,7 @@ ent-AutosurgeonStimulantFlatpack = упакованный автохирург (
     .desc = Упаковка, при помощи которой можно создать автохирург.
 autosurgeon-implant-already = У вас уже установлен такой имплант.
 autosurgeon-implant-failed = Этот имплант нельзя установить.
+autosurgeon-species-forbidden = Этот имплант не подходит для этой расы.
 
 crit-injector-clothing-used = Скафандр впрыскивает медикаменты.
 
