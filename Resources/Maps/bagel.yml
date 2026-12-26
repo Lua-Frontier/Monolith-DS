@@ -63601,7 +63601,7 @@ entities:
     - type: Transform
       pos: 24.517786,-13.4080305
       parent: 60
-- proto: DecoratedFirTree
+- proto: SCMNewYearTreeLargeSnow # SCM
   entities:
   - uid: 7599
     components:
