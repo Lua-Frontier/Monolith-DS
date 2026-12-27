@@ -25,3 +25,6 @@ research-technology-scm-ship-gun-assembly-tsf-server120 = TSF: extra-high-power 
 research-technology-scm-ship-gun-assembly-ussp-server90 = USSP: ultra-high-power gunnery server
 research-technology-scm-ship-gun-assembly-mmc-server90 = MMC: ultra-high-power gunnery server
 research-technology-scm-ship-gun-assembly-civ-server60 = High-power gunnery server
+
+research-technology-scm-ship-gun-assembly-colossus-moros = Colossus | SL-170 Moros ship laser
+research-technology-scm-ship-gun-assembly-colossus-shkval = Colossus | HL-220 Shkval ship laser

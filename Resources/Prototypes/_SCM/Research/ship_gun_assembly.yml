@@ -428,3 +428,36 @@
   technologyPrerequisites:
   - SCMShipGunAssemblyBasic
   position: 14, 5
+
+# SCM-start
+- type: technology
+  id: SCMShipGunAssemblyColossusMoros
+  name: research-technology-scm-ship-gun-assembly-colossus-moros
+  entityIcon: WeaponTurretMoros
+  discipline: Colossus
+  tier: 1
+  cost: 30000
+  recipeUnlocks:
+  - SCMShipGunFrameLightEnergy
+  - SCMShipGunBarrelMoros
+  - SCMShipGunChargerMk2
+  - SCMShipGunFireControlModule
+  technologyPrerequisites:
+  - ColossusDefensiveSystems
+  position: 6, 7
+
+- type: technology
+  id: SCMShipGunAssemblyColossusShkval
+  name: research-technology-scm-ship-gun-assembly-colossus-shkval
+  entityIcon: WeaponTurretShkval
+  discipline: Colossus
+  tier: 2
+  cost: 45000
+  recipeUnlocks:
+  - SCMShipGunFrameHeavyEnergy
+  - SCMShipGunBarrelShkval
+  - SCMShipGunChargerMk4
+  technologyPrerequisites:
+  - SCMShipGunAssemblyColossusMoros
+  position: 5, 7
+# SCM-end

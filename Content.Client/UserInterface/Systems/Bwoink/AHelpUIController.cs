@@ -94,9 +94,15 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
 
     private void OnAdminStatusUpdated()
     {
-        if (UIHelper is not { IsOpen: true })
+        // SCM-start
+        if (UIHelper == null || _playerManager.LocalUser == null)
             return;
         EnsureUIHelper();
+        if (UIHelper is AdminAHelpUIHandler helper)
+        {
+            helper.Control?.PopulateList();
+        }
+        // SCM-end
     }
 
     private void AHelpButtonPressed(BaseButton.ButtonEventArgs obj)
@@ -151,7 +157,7 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
         }
         if (message.PlaySound && localPlayer.UserId != message.TrueSender)
         {
-            if (_aHelpSound != null && (_bwoinkSoundEnabled || !_adminManager.IsActive()))
+            if (_aHelpSound != null && (_bwoinkSoundEnabled || !_adminManager.HasFlag(AdminFlags.Adminhelp, includeDeAdmin: true))) // SCM
                 _audio.PlayGlobal(new ResolvedPathSpecifier(_aHelpSound), Filter.Local(), false);
             _clyde.RequestWindowAttention();
         }
@@ -179,14 +185,14 @@ public sealed partial class AHelpUIController: UIController, IOnSystemChanged<Bw
 
     public void EnsureUIHelper()
     {
-        var isAdmin = _adminManager.HasFlag(AdminFlags.Adminhelp);
+        var isAdmin = _adminManager.HasFlag(AdminFlags.Adminhelp, includeDeAdmin: true); // SCM
 
         if (UIHelper != null && UIHelper.IsAdmin == isAdmin)
             return;
 
         UIHelper?.Dispose();
         var ownerUserId = _playerManager.LocalUser!.Value;
-        UIHelper = isAdmin ? new AdminAHelpUIHandler(ownerUserId) : new UserAHelpUIHandler(ownerUserId);
+        UIHelper = isAdmin ? new AdminAHelpUIHandler(ownerUserId, _playerManager, _adminManager) : new UserAHelpUIHandler(ownerUserId); // SCM
         UIHelper.DiscordRelayChanged(_discordRelayActive);
 
         UIHelper.SendMessageAction = (userId, textMessage, playSound, adminOnly) => _bwoinkSystem?.Send(userId, textMessage, playSound, adminOnly);
@@ -344,10 +350,33 @@ public interface IAHelpUIHandler : IDisposable
 public sealed class AdminAHelpUIHandler : IAHelpUIHandler
 {
     private readonly NetUserId _ownerId;
-    public AdminAHelpUIHandler(NetUserId owner)
+    // SCM-start
+    private readonly IPlayerManager _players;
+    private readonly IClientAdminManager _admins;
+    private readonly Dictionary<NetUserId, PlayerInfo> _conversations = new();
+
+    public AdminAHelpUIHandler(NetUserId owner, IPlayerManager players, IClientAdminManager admins)
     {
         _ownerId = owner;
+        _players = players;
+        _admins = admins;
+        RememberChannel(owner);
     }
+
+    private void RememberChannel(NetUserId id)
+    {
+        var connected = _players.TryGetSessionById(id, out var session);
+        var name = session?.Name ?? _conversations.GetValueOrDefault(id)?.Username ?? id.ToString();
+        _conversations[id] = new PlayerInfo(name, "", "", "", false, new(), null, 0,
+            null, id, connected, true, null, 0);
+    }
+
+    public IReadOnlyList<PlayerInfo>? GetConversationChannels()
+    {
+        return _admins.HasFlag(AdminFlags.Adminhelp) ? null : _conversations.Values.ToList();
+    }
+
+    // SCM-end
     private readonly Dictionary<NetUserId, BwoinkPanel> _activePanelMap = new();
     public bool IsAdmin => true;
     public bool IsOpen => Window is { Disposed: false, IsOpen: true } || ClydeWindow is { IsDisposed: false };
@@ -360,6 +389,7 @@ public sealed class AdminAHelpUIHandler : IAHelpUIHandler
 
     public void Receive(SharedBwoinkSystem.BwoinkTextMessage message)
     {
+        RememberChannel(message.UserId); // SCM
         var panel = EnsurePanel(message.UserId);
         panel.ReceiveLine(message);
         Control?.OnBwoink(message.UserId);
@@ -477,7 +507,15 @@ public sealed class AdminAHelpUIHandler : IAHelpUIHandler
         if (_activePanelMap.TryGetValue(channelId, out var existingPanel))
             return existingPanel;
 
-        _activePanelMap[channelId] = existingPanel = new BwoinkPanel(text => SendMessageAction?.Invoke(channelId, text, Window?.Bwoink.PlaySound.Pressed ?? true, Window?.Bwoink.AdminOnly.Pressed ?? false));
+        // SCM-start
+        _activePanelMap[channelId] = existingPanel = new BwoinkPanel(text =>
+        {
+            var fullAccess = _admins.HasFlag(AdminFlags.Adminhelp);
+            if (fullAccess || _conversations.ContainsKey(channelId))
+                SendMessageAction?.Invoke(channelId, text, !fullAccess || Control?.PlaySound.Pressed != false,
+                    fullAccess && Control?.AdminOnly.Pressed == true);
+        });
+        // SCM-end
         existingPanel.InputTextChanged += text => InputTextChanged?.Invoke(channelId, text);
         existingPanel.Visible = false;
         if (!Control!.BwoinkArea.Children.Contains(existingPanel))
@@ -495,6 +533,7 @@ public sealed class AdminAHelpUIHandler : IAHelpUIHandler
 
     public void Dispose()
     {
+        Close(); // SCM
         Window?.Orphan();
         Window = null;
         Control = null;

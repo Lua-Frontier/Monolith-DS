@@ -32,10 +32,12 @@ namespace Content.Client.Administration.Managers
             return _adminData?.Active ?? false;
         }
 
-        public bool HasFlag(AdminFlags flag)
+        // SCM-start
+        public bool HasFlag(AdminFlags flag, bool includeDeAdmin = false)
         {
-            return _adminData?.HasFlag(flag) ?? false;
+            return _adminData?.HasFlag(flag, includeDeAdmin) ?? false;
         }
+        // SCM-end
 
         public bool CanCommand(string cmdName)
         {

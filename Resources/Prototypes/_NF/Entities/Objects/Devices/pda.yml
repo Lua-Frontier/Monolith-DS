@@ -372,7 +372,14 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda
+        pda-mercenary # SCM
+  # SCM-start
+  - type: Icon
+    state: pda-mercenary
+  - type: PdaBorderColor
+    borderColor: "#48484b"
+    accentVColor: "#424d2c"
+  # SCM-end
 
 - type: entity
   parent: ClearPDA

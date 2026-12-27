@@ -145,16 +145,18 @@ public sealed partial class BanPanel : DefaultWindow
         ReasonTextEdit.Placeholder = new Rope.Leaf(Loc.GetString("ban-panel-reason"));
 
         var prototypeManager = IoCManager.Resolve<IPrototypeManager>();
+        // SCM-start
         foreach (var proto in prototypeManager.EnumeratePrototypes<DepartmentPrototype>())
         {
-            CreateRoleGroup(proto.ID, proto.Roles.Select(p =>  p.Id), proto.Color);
+            CreateRoleGroup(proto);
         }
-
-        CreateRoleGroup("Antagonist", prototypeManager.EnumeratePrototypes<AntagPrototype>().Select(p => p.ID), Color.Red);
     }
 
-    private void CreateRoleGroup(string roleName, IEnumerable<string> roleList, Color color)
+    private void CreateRoleGroup(DepartmentPrototype department)
     {
+        var roleName = department.ID;
+        var color = department.Color;
+        // SCM-end
         var outerContainer = new BoxContainer
         {
             Name = $"{roleName}GroupOuterBox",
@@ -166,7 +168,7 @@ public sealed partial class BanPanel : DefaultWindow
         var departmentCheckbox = new CheckBox
         {
             Name = $"{roleName}GroupCheckbox",
-            Text = roleName,
+            Text = roleName == "Antag" ? Loc.GetString(department.Name) : roleName, // SCM
             Modulate = color,
             HorizontalAlignment = HAlignment.Left
         };
@@ -221,9 +223,9 @@ public sealed partial class BanPanel : DefaultWindow
             }
         };
         outerContainer.AddChild(innerContainer);
-        foreach (var role in roleList)
+        foreach (var role in department.Roles) // SCM
         {
-            AddRoleCheckbox(role, innerContainer, departmentCheckbox);
+            AddRoleCheckbox(role.Id, innerContainer, departmentCheckbox); // SCM
         }
         RolesContainer.AddChild(new PanelContainer
         {

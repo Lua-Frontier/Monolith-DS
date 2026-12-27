@@ -512,7 +512,6 @@
     idleState: icon
     runningState: icon
     staticPacks:
-    - SCMShipGunAssemblyColossus # SCM
     - SecurityEquipmentStatic
     - SecurityPracticeStatic
     - StaticAmmoRecipePack

@@ -28,7 +28,11 @@ namespace Content.Server.Administration.Commands
                 return;
             }
 
-            mgr.ReAdmin(player);
+            // SCM-start
+            var delay = mgr.ReAdmin(player);
+            if (delay > TimeSpan.Zero)
+                shell.WriteLine(Loc.GetString("cmd-readmin-blocked", ("seconds", (int) Math.Ceiling(delay.TotalSeconds))));
+            // SCM-end
         }
     }
 }

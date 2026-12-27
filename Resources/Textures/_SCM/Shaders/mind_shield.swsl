@@ -1,0 +1,9 @@
+void fragment() {
+    highp vec4 icon = texture2D(TEXTURE, UV);
+    highp float sweep = fract(TIME / 1.8) * 2.4 - 0.4;
+    highp float dist = UV2.x - 0.5 * UV2.y - sweep + 0.25;
+    highp float band = 1.0 - smoothstep(0.0, 0.38, abs(dist));
+    highp float glint = 1.0 - smoothstep(0.0, 0.14, abs(dist - 0.12));
+    highp vec3 cyan = mix(icon.rgb, vec3(0.015, 0.58, 1.0), band * 0.88);
+    COLOR = vec4(mix(cyan, vec3(0.72, 1.0, 1.0), glint * 0.92), icon.a);
+}

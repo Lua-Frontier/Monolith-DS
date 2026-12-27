@@ -20,7 +20,7 @@
                               VerticalExpand="True"
                               SizeFlagsStretchRatio="2" />
             </SplitContainer>
-            <BoxContainer Orientation="Horizontal"
+            <BoxContainer Name="AdminActions" Orientation="Horizontal"
                           SeparationOverride="6"
                           MinHeight="32">
                 <CheckBox Name="AdminOnly" Access="Public" Text="{Loc 'admin-ahelp-admin-only'}" ToolTip="{Loc 'admin-ahelp-admin-only-tooltip'}" StyleClasses="DS14MenuProfileControl" />

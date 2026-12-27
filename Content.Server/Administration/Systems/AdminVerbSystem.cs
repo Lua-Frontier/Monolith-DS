@@ -90,7 +90,7 @@ namespace Content.Server.Administration.Systems
             AddDebugVerbs(ev);
             AddSmiteVerbs(ev);
             AddTricksVerbs(ev);
-            AddAntagVerbs(ev);
+            // SCM: The antagonist assignment menu is disabled.
         }
 
         private void AddAdminVerbs(GetVerbsEvent<Verb> args)
