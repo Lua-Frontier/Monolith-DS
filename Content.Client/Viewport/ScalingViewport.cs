@@ -41,6 +41,12 @@ namespace Content.Client.Viewport
         public ShaderInstance? Shader;
         // Fire edit end
 
+        // SCM-start
+        internal bool AdaptiveFill;
+        internal bool OptimizeStretch;
+        private ShaderInstance? _sharpScale;
+        // SCM-end
+
         public int CurrentRenderScale => _curRenderScale;
 
         // SCM-start
@@ -192,7 +198,16 @@ namespace Content.Client.Viewport
             var drawBoxGlobal = drawBox.Translated(GlobalPixelPosition);
             _viewport.RenderScreenOverlaysBelow(handle, this, drawBoxGlobal);
             // Fire edit start
-            handle.DrawingHandleScreen.UseShader(Shader);
+            // SCM-start
+            var shader = Shader;
+            if (AdaptiveFill && shader == null && drawBox.Width > _viewport.Size.X && drawBox.Height > _viewport.Size.Y)
+            {
+                _sharpScale ??= _prototypeManager.Index<ShaderPrototype>("SCMSharpScale").InstanceUnique();
+                _sharpScale.SetParameter("OUTPUT_SCALE", drawBox.Size / (Vector2) _viewport.Size);
+                shader = _sharpScale;
+            }
+            handle.DrawingHandleScreen.UseShader(shader);
+            // SCM-end
             handle.DrawingHandleScreen.DrawTextureRect(_viewport.RenderTarget.Texture, drawBox);
             handle.DrawingHandleScreen.UseShader(null);
             // Fire edit end
@@ -205,7 +220,39 @@ namespace Content.Client.Viewport
         }
 
         // Draw box in pixel coords to draw the viewport at.
+        // SCM-start
         private UIBox2i GetDrawBox()
+        {
+            var box = GetBaseDrawBox();
+            return AdaptiveFill ? FillWindow(PixelSize, box) : box;
+        }
+
+        internal static UIBox2i FillWindow(Vector2i window, UIBox2i box)
+        {
+            if (window.X <= 0 || window.Y <= 0 || box.Width <= 0 || box.Height <= 0)
+                return box;
+
+            // Limit additional cropping to 6% per edge, including already clipped axes.
+            var ratio = window / (Vector2) box.Size;
+            var cover = MathF.Max(ratio.X, ratio.Y);
+            if (cover <= 1f)
+                return box;
+
+            var limit = MathF.Max(1f, MathF.Min(ratio.X, ratio.Y)) / 0.88f;
+            var size = (Vector2) box.Size * MathF.Min(cover, limit);
+            var pixels = new Vector2i((int) MathF.Round(size.X), (int) MathF.Round(size.Y));
+            return UIBox2i.FromDimensions((window - pixels) / 2, pixels);
+        }
+
+        internal static int StretchScale(float ratio)
+        {
+            // Avoid allocating a whole extra render tier for up to 12.5% enlargement.
+            var lower = Math.Max(1, (int) MathF.Floor(ratio));
+            return ratio <= lower * 1.125f ? lower : lower + 1;
+        }
+
+        // SCM-end
+        private UIBox2i GetBaseDrawBox() // SCM
         {
             DebugTools.AssertNotNull(_viewport);
 
@@ -255,7 +302,7 @@ namespace Content.Client.Viewport
             switch (_renderScaleMode)
             {
                 case ScalingViewportRenderScaleMode.CeilInt:
-                    renderScale = (int) Math.Ceiling(ratio);
+                    renderScale = OptimizeStretch ? StretchScale(ratio) : (int) Math.Ceiling(ratio); // SCM
                     break;
                 case ScalingViewportRenderScaleMode.FloorInt:
                     renderScale = (int) Math.Floor(ratio);
@@ -297,6 +344,8 @@ namespace Content.Client.Viewport
             InvalidateViewport();
             _transitViewport?.Dispose();
             _transitViewport = null;
+            _sharpScale?.Dispose();
+            _sharpScale = null;
         }
         // SCM-end
 
