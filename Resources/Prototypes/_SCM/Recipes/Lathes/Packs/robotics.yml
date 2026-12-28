@@ -27,6 +27,7 @@
   - AutosurgeonHumanityChipMk1Recipe
   - AutosurgeonDermalArmorRecipe
   - AutosurgeonPlateletFactoriesRecipe
+  - SCMAutosurgeonNanitesRecipe # SCM
   - AutosurgeonMantisBladesPlasteelRecipe
 
 - type: latheRecipePack

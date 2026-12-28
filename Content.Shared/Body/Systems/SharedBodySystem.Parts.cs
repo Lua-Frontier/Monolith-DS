@@ -247,7 +247,7 @@ public partial class SharedBodySystem
             CheckBodyPart((insertedUid, part), GetTargetBodyPart(part), false); // Shitmed Change
         }
 
-        if (TryComp(insertedUid, out OrganComponent? organ) && slotId.Contains(OrganSlotContainerIdPrefix + organ.SlotId)) // Shitmed Change
+        if (TryComp(insertedUid, out OrganComponent? organ) && slotId.Contains(OrganSlotContainerIdPrefix + organ.SlotFor(ent.Comp))) // SCM
         {
             AddOrgan((insertedUid, organ), ent.Comp.Body.Value, ent);
         }
@@ -277,7 +277,7 @@ public partial class SharedBodySystem
 
         if (TryComp(removedUid, out OrganComponent? organ))
         {
-            if (!slotId.Contains(OrganSlotContainerIdPrefix + organ.SlotId))
+            if (!slotId.Contains(OrganSlotContainerIdPrefix + organ.SlotFor(ent.Comp))) // SCM
                 return;
 
             DebugTools.Assert(organ.Body == ent.Comp.Body);

@@ -13,11 +13,27 @@ public sealed partial class GuidebookCatalogSystem
         var data = _prototype.GetPrototypeData(item);
         if (data.TryGetValue("CyberwareHumanity", out var humanity)) Add("Человечность", Numeric(humanity, "cost").ToString("0.##"));
         if (data.TryGetValue("Organ", out var organ) && Scalar(organ, "slotId") is { } slot) Add("Слот органа", SlotName(slot));
+        // SCM-start
+        if (organ != null && Scalar(organ, "alternativeSlotId") is { } alternative)
+            Add("Дополнительный совместимый слот", SlotName(alternative));
+        // SCM-end
         if (data.TryGetValue("AutoSurgeon", out var surgeon))
         {
             Add("Установка", "Пристегните пациента; без пациента устройство оперирует активировавшего.");
             if (Scalar(surgeon, "targetBodyPart") is { } part) Add("Область операции", SlotName(part));
-            if (Scalar(surgeon, "targetOrgan") is { } target && target != "null") Add("Замена слота", SlotName(target));
+            // SCM-start
+            if (Scalar(surgeon, "targetOrgan") is { } target && target != "null")
+            {
+                var slots = SlotName(target);
+                if (Scalar(surgeon, "newPartProto") is { } id
+                    && _prototype.TryIndex<EntityPrototype>(id, out var implant)
+                    && _prototype.GetPrototypeData(implant).TryGetValue("Organ", out var implantedOrgan)
+                    && Scalar(implantedOrgan, "alternativeSlotId") is { } otherSlot)
+                    slots += " или " + SlotName(otherSlot);
+
+                Add("Совместимый слот", slots);
+            }
+            // SCM-end
             if (Scalar(surgeon, "upgradeTier") is { } tier) Add("Уровень улучшения", tier);
             if (Scalar(surgeon, "humanityCost") is { } cost) Add("Человечность улучшения", cost);
         }
@@ -28,6 +44,9 @@ public sealed partial class GuidebookCatalogSystem
         "torso" => "туловище", "head" => "голова", "arm" => "рука", "hand" => "кисть",
         "leg" => "нога", "foot" => "стопа", "heart" => "сердце", "lungs" => "лёгкие",
         "liver" => "печень", "kidneys" => "почки", "stomach" => "желудок", "brain" => "мозг",
+        "ipcinternalmodule" => "внутренний модуль КПБ", // SCM
+        "bloodfactory" => "фабрика крови", // SCM
+        "bonemarrow" => "костный мозг", // SCM
         "eyes" => "глаза", "cns" => "ЦНС", "subdermal" => "подкожная броня",
         "humanitychip" or "chip" => "нейростабилизатор", "armimplant" => "имплант руки",
         _ => slot,

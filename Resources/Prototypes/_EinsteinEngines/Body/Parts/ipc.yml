@@ -4,6 +4,10 @@
   id: PartIPCBase
   name: "ipc body part"
   components:
+  # SCM-start
+  - type: BodyPart
+    mechanical: true
+  # SCM-end
   - type: Sprite
     sprite: _EinsteinEngines/Mobs/Species/IPC/parts.rsi
   - type: Icon
@@ -34,6 +38,7 @@
         id: "posbrain"
       pump:
         id: "pump"
+      ipcInternalModule: { id: ipcInternalModule } # SCM
       subdermal: # SCM: subdermal armor slot, the organ list here replaces the base torso one
         id: subdermal
   - type: Destructible # no ashing trigger

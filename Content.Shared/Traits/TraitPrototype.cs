@@ -11,6 +11,11 @@ namespace Content.Shared.Traits;
 [Prototype]
 public sealed partial class TraitPrototype : IPrototype
 {
+    // SCM-start
+    [DataField]
+    public EntProtoId<Content.Shared.Body.Organ.OrganComponent>? TorsoOrgan;
+    // SCM-end
+
     [ViewVariables]
     [IdDataField]
     public string ID { get; private set; } = default!;

@@ -169,15 +169,50 @@ public abstract partial class SharedToolSystem
         }
     }
 
+    // SCM-start
+    public bool TryFindSurgeryTool(List<EntityUid> tools, string quality, out EntityUid result)
+    {
+        foreach (var uid in tools)
+        {
+            if (!HasQuality(uid, quality))
+                continue;
+
+            if (TryComp(uid, out WelderComponent? welder) &&
+                (quality == "Welding" && !ItemToggle.IsActivated(uid) || GetWelderFuelAndCapacity(uid, welder).fuel < 1))
+                continue;
+
+            result = uid;
+            return true;
+        }
+
+        result = EntityUid.Invalid;
+        return false;
+    }
+
+    public void FinishSurgeryToolUse(EntityUid uid, EntityUid user)
+    {
+        PlayToolSound(uid, Comp<ToolComponent>(uid), user);
+        if (TryComp(uid, out WelderComponent? welder))
+            ConsumeFuel((uid, welder), 1);
+    }
+    // SCM-end
+
     private void OnWelderDoAfter(Entity<WelderComponent> ent, ref ToolDoAfterEvent args)
     {
         if (args.Cancelled)
             return;
 
+        // SCM-start
+        ConsumeFuel(ent, args.Fuel);
+    }
+
+    private void ConsumeFuel(Entity<WelderComponent> ent, float fuel)
+    {
         if (!SolutionContainerSystem.TryGetSolution(ent.Owner, ent.Comp.FuelSolutionName, out var solution))
             return;
 
-        SolutionContainerSystem.RemoveReagent(solution.Value, ent.Comp.FuelReagent, FixedPoint2.New(args.Fuel));
+        SolutionContainerSystem.RemoveReagent(solution.Value, ent.Comp.FuelReagent, FixedPoint2.New(fuel));
+        // SCM-end
     }
 
     private void OnToggle(Entity<WelderComponent> entity, ref ItemToggledEvent args)

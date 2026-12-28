@@ -20,7 +20,7 @@ public sealed partial class WGGroundCoverSystem
 
     private const string PuddleSolution = "puddle";
 
-    private static readonly string[] BloodReagents = { "Blood", "CopperBlood", "InsectBlood", "AmmoniaBlood", "ZombieBlood" };
+    private static readonly string[] BloodReagents = { "Blood", "CopperBlood", "InsectBlood", "AmmoniaBlood", "ZombieBlood", "SCMLiquidNanites" }; // SCM
 
     private static readonly TimeSpan LiquidInterval = TimeSpan.FromSeconds(2);
 

@@ -1,4 +1,4 @@
-trait-bogan-accent-name = Bogan accent
+﻿trait-bogan-accent-name = Bogan accent
 trait-bogan-accent-desc = Oi! You speaking like a Yowie!
 
 # Physical
@@ -85,7 +85,7 @@ trait-platelet-factories-desc = Your body has been augmented with a series of bi
 
 trait-nanite-repair-drones-name = Nanite Repair Drones
 # SCM: what replaces them
-trait-nanite-repair-drones-desc = Your Chassis has Nanite Repair Drones coursing through it that respond to physical trauma. While not as quick as manual repair, these will cut down significantly on day to day maintainance. An autosurgeon with platelet factories Mk II or Mk III replaces the drones. These autosurgeons do not work on IPCs.
+trait-nanite-repair-drones-desc = Repair nanites mend physical damage and burns. In protogens, the implant occupies the blood factory slot. It can be surgically removed or replaced by a Mk II or Mk III platelet factory autosurgeon. IPCs use a removable internal module that accepts only the nanite implant.
 
 trait-hardened-lymphocytes-name = Hardened Lymphocytes
 trait-hardened-lymphocytes-desc = Your marrow has been treated with melanocyte-hardened stem cells that abate harm from radiation exposure. Effective up to 1 rad; suitable for light salvage and mining operations.

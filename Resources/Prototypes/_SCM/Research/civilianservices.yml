@@ -104,6 +104,7 @@
   - AutosurgeonHumanityChipMk1Recipe
   - AutosurgeonDermalArmorRecipe
   - AutosurgeonPlateletFactoriesRecipe
+  - SCMAutosurgeonNanitesRecipe # SCM
   - AutosurgeonMantisBladesPlasteelRecipe
   technologyPrerequisites:
   - HighEndSurgery

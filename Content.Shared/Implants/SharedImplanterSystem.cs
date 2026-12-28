@@ -1,5 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared.Body.Organ; // SCM
+using Content.Shared.Body.Systems; // SCM
 using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Damage;
 using Content.Shared.DoAfter;
@@ -131,15 +133,28 @@ public abstract partial class SharedImplanterSystem : EntitySystem
             return;
         }
 
-        //If the target doesn't have the implanted component, add it.
-        var implantedComp = EnsureComp<ImplantedComponent>(target);
-        var implantContainer = implantedComp.ImplantContainer;
+        // SCM-start
+        if (HasComp<OrganComponent>(implant.Value))
+        {
+            if (!EntityManager.System<SharedBodySystem>().TryInsertTorsoOrgan(target, implant.Value))
+            {
+                _popup.PopupEntity(Loc.GetString("autosurgeon-implant-already"), target, user);
+                return;
+            }
+        }
+        else
+        {
+            //If the target doesn't have the implanted component, add it.
+            var implantedComp = EnsureComp<ImplantedComponent>(target);
+            var implantContainer = implantedComp.ImplantContainer;
 
-        if (component.ImplanterSlot.ContainerSlot != null)
-            _container.Remove(implant.Value, component.ImplanterSlot.ContainerSlot);
-        implantComp.ImplantedEntity = target;
-        implantContainer.OccludesLight = false;
-        _container.Insert(implant.Value, implantContainer);
+            if (component.ImplanterSlot.ContainerSlot != null)
+                _container.Remove(implant.Value, component.ImplanterSlot.ContainerSlot);
+            implantComp.ImplantedEntity = target;
+            implantContainer.OccludesLight = false;
+            _container.Insert(implant.Value, implantContainer);
+        }
+        // SCM-end
 
         if (component.CurrentMode == ImplanterToggleMode.Inject && !component.ImplantOnly)
             DrawMode(implanter, component);

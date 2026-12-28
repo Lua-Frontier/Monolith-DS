@@ -94,7 +94,11 @@
   - type: Sprite
     state: icon-syndie
   - type: AutoSurgeon
+    # SCM-start
+    targetBodyPart: Torso
+    targetOrgan: cns
     implant: ScramImplant
+    # SCM-end
 
 - type: entity
   parent: [ BaseNFFlatpack, BaseFactionGearOtherFactionT2 ]

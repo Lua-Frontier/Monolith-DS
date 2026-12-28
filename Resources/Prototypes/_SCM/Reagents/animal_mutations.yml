@@ -8,7 +8,7 @@
   color: "#e892bc"
   metabolisms:
     Narcotic:
-      metabolismRate: 0.2
+      metabolismRate: 2 # SCM
       effects: []
 
 - type: reagent
@@ -21,7 +21,7 @@
   color: "#d09958"
   metabolisms:
     Narcotic:
-      metabolismRate: 0.2
+      metabolismRate: 2 # SCM
       effects: []
 
 - type: reagent
@@ -34,7 +34,7 @@
   color: "#cd589c"
   metabolisms:
     Narcotic:
-      metabolismRate: 0.2
+      metabolismRate: 2 # SCM
       effects: []
 
 - type: reagent
@@ -47,7 +47,7 @@
   color: "#b87138"
   metabolisms:
     Narcotic:
-      metabolismRate: 0.2
+      metabolismRate: 2 # SCM
       effects: []
 
 - type: reagent
@@ -60,7 +60,7 @@
   color: "#ab2676"
   metabolisms:
     Narcotic:
-      metabolismRate: 0.2
+      metabolismRate: 2 # SCM
       effects: []
 
 - type: reagent
@@ -73,7 +73,7 @@
   color: "#934825"
   metabolisms:
     Narcotic:
-      metabolismRate: 0.2
+      metabolismRate: 2 # SCM
       effects: []
 
 - type: reagent
@@ -86,7 +86,7 @@
   color: "#75c5ef"
   metabolisms:
     Medicine:
-      metabolismRate: 0.5
+      metabolismRate: 2 # SCM
       effects: []
 
 - type: reagent
@@ -99,5 +99,5 @@
   color: "#5982e5"
   metabolisms:
     Medicine:
-      metabolismRate: 0.5
+      metabolismRate: 2 # SCM
       effects: []

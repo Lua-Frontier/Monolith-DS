@@ -1,0 +1,118 @@
+- type: entity
+  parent: BaseItem
+  id: SCMBaseBoneMarrowImplant
+  abstract: true
+  components:
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusCyberneticOrgans
+  - type: Sprite
+    sprite: _SCM/Objects/Medical/implants.rsi
+  - type: Cybernetics
+  - type: Gibbable
+  - type: Item
+    size: Small
+  - type: Tag
+    tags:
+    - SafetyDepositBlacklist
+
+- type: entity
+  parent: SCMBaseBoneMarrowImplant
+  id: SCMBasePlateletFactories
+  abstract: true
+  components:
+  - type: SCMBoneMarrow
+  - type: Organ
+    slotId: boneMarrow
+    alternativeSlotId: bloodFactory
+
+- type: entity
+  parent: SCMBasePlateletFactories
+  id: SCMPlateletFactories
+  name: platelet factories
+  description: A bone marrow implant that gradually heals physical damage and burns.
+  components:
+  - type: Sprite
+    state: platelets-1
+  - type: SCMBloodFactory
+    tier: 1
+  - type: CyberwareHumanity
+    cost: 0
+  - type: Organ
+    onAdd:
+    - type: PlateletFactories
+      intervalSeconds: 1
+      damagePerInterval:
+        groups:
+          Brute: -1.5
+          Burn: -2
+      critMultiplier: .25
+
+- type: entity
+  parent: SCMBasePlateletFactories
+  id: SCMPlateletFactoriesMieyo
+  name: platelet factories Mk II
+  description: A bone marrow implant that gradually heals physical damage and burns.
+  components:
+  - type: Sprite
+    state: platelets-2
+  - type: SCMBloodFactory
+    tier: 2
+  - type: CyberwareHumanity
+    cost: 1
+  - type: Organ
+    onAdd:
+    - type: PlateletFactories
+      intervalSeconds: 1
+      damagePerInterval:
+        groups:
+          Brute: -2 # 1.5 * 1.33
+          Burn: -2.66 # 2 * 1.33
+      critMultiplier: .25
+
+- type: entity
+  parent: SCMBasePlateletFactories
+  id: SCMPlateletFactoriesPDV
+  name: platelet factories Mk III
+  description: A bone marrow implant that gradually heals physical damage and burns.
+  components:
+  - type: Sprite
+    state: platelets-3
+  - type: SCMBloodFactory
+    tier: 3
+  - type: CyberwareHumanity
+    cost: 2
+  - type: Organ
+    onAdd:
+    - type: PlateletFactories
+      intervalSeconds: 1
+      damagePerInterval:
+        groups:
+          Brute: -2.6 # Mk II * 1.3
+          Burn: -3.46 # Mk II * 1.3
+      critMultiplier: .25
+
+- type: entity
+  parent: SCMBaseBoneMarrowImplant
+  id: SCMNaniteImplant
+  name: nanite implant
+  description: Supplies an IPC's internal module or a protogen's blood factory with repair nanites.
+  components:
+  - type: Sprite
+    state: nanites
+  - type: SCMNaniteImplant
+  - type: SCMBloodFactory
+    tier: 1
+  - type: CyberwareHumanity
+    cost: 0
+  - type: Organ
+    slotId: bloodFactory
+    alternativeSlotId: ipcInternalModule
+    onAdd:
+    - type: PlateletFactories
+      intervalSeconds: 1
+      damagePerInterval:
+        groups:
+          Brute: -1.5
+          Burn: -2
