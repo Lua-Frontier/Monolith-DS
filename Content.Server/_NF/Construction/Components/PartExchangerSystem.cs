@@ -27,6 +27,7 @@ namespace Content.Server._NF.Construction;
 public sealed partial class PartExchangerSystem : EntitySystem
 {
     [Dependency] private ExamineSystemShared _examine = default!; // SCM
+    [Dependency] private SharedInteractionSystem _interaction = default!; // SCM
     [Dependency] private ConstructionSystem _construction = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
