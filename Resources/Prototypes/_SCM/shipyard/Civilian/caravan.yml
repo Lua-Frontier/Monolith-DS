@@ -1,0 +1,35 @@
+# Author Info
+# Discord: babayka30000
+
+- type: vessel
+  id: caravan
+  parent: BaseVessel
+  name: caravan
+  description: Atmospheric-collector ship with purpose to drain as much gases from gas clouds, as possible.
+  price: 273000
+  category: Large
+  group: Shipyard
+  shuttlePath: /SharedMaps/_SCM/Shuttles/Civilian/caravan.yml
+  guidebookPage: null
+  class:
+  - Atmospherics
+  engine:
+  - NFR
+
+- type: gameMap
+  id: caravan
+  mapName: 'caravan'
+  mapPath: /SharedMaps/_SCM/Shuttles/Civilian/caravan.yml
+  minPlayers: 0
+  stations:
+    caravan:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'caravan ATMOS-{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
