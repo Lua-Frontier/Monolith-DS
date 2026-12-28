@@ -12,6 +12,7 @@
     JobMMCLiason: LoadoutClothingUnderwearTopBraBandeauMMC
     JobMMCSecurity: LoadoutClothingUnderwearTopBraBandeauMMC
     JobDeliveryCourier: LoadoutClothingUnderwearTopBraBandeauCourier
+    JobSCMMarshal: LoadoutClothingUnderwearTopBraSecurityOfficer # SCM
     JobSecurityGuard: LoadoutClothingUnderwearTopBraSecurityOfficer
     JobSecurityOfficer: LoadoutClothingUnderwearTopBraSecurityOfficer
     JobPDVDenasvar: LoadoutClothingUnderwearTopBraBandeauNordfall

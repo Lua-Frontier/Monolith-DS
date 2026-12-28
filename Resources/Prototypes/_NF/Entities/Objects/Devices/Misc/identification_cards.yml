@@ -183,6 +183,12 @@
   components:
   - type: PresetIdCard
     job: SecurityGuard
+  # SCM-start
+  - type: Sprite
+    layers:
+    - sprite: _SCM/Objects/Misc/deputy_cards.rsi
+      state: security_guard
+  # SCM-end
 
 - type: entity
   parent: ERTChaplainIDCard
@@ -204,6 +210,12 @@
   components:
   - type: PresetIdCard
     job: StationRepresentative
+  # SCM-start
+  - type: Sprite
+    layers:
+    - sprite: _SCM/Objects/Misc/deputy_cards.rsi
+      state: commandant
+  # SCM-end
 
 - type: entity
   parent: CCServiceWorkerIDCard
@@ -257,8 +269,10 @@
   - type: Sprite
     sprite: _NF/Objects/Misc/id_cards.rsi
     layers:
-    - state: silver
-    - state: idmedicdoc
+    # SCM-start
+    - sprite: _SCM/Objects/Misc/deputy_cards.rsi
+      state: medical_director
+    # SCM-end
   - type: Clothing
     sprite: _NF/Objects/Misc/id_cards.rsi
   - type: Item

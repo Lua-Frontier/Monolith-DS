@@ -1,3 +1,5 @@
+using Content.Shared._SCM.Surgery; // SCM
+using Content.Shared.Corvax.TTS; // SCM
 using Content.Server.Atmos.Rotting;
 using Content.Server.Body.Systems;
 using Content.Server.Chat.Systems;
@@ -47,8 +49,17 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
     public override void Initialize()
     {
         base.Initialize();
+        // SCM-start
+        Subs.BuiEvents<SurgeryTargetComponent>(SurgeryUIKey.Key, subs =>
+        {
+            subs.Event<SCMChooseVoiceMessage>(OnChooseVoice);
+        });
+        // SCM-end
 
+        // SCM-start
         SubscribeLocalEvent<SurgeryToolComponent, GetVerbsEvent<UtilityVerb>>(OnUtilityVerb);
+        SubscribeLocalEvent<Content.Shared.Tools.Components.ToolComponent, GetVerbsEvent<UtilityVerb>>(OnEngineeringVerb);
+        // SCM-end
         SubscribeLocalEvent<SurgeryTargetComponent, SurgeryStepDamageEvent>(OnSurgeryStepDamage);
         // You might be wondering "why aren't we using StepEvent for these two?" reason being that StepEvent fires off regardless of success on the previous functions
         // so this would heal entities even if you had a used or incorrect organ.
@@ -59,6 +70,23 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         LoadPrototypes();
     }
+
+    // SCM-start
+    private void OnChooseVoice(Entity<SurgeryTargetComponent> patient, ref SCMChooseVoiceMessage msg)
+    {
+        var head = GetEntity(msg.Head);
+        if (!TryComp<BodyPartComponent>(head, out var part) || part.Body != patient.Owner
+            || !TryComp<SurgeryTargetComponent>(msg.Actor, out var surgeon) || !surgeon.CanOperate
+            || !TryComp<SCMVocalCordsComponent>(head, out var cords)
+            || cords.Operation != SCMVocalOperation.TuneCords || cords.Step != 2
+            || !_prototypes.TryIndex<TTSVoicePrototype>(msg.Voice, out var voice) || !voice.RoundStart)
+            return;
+
+        cords.Voice = voice.ID;
+        Dirty(head, cords);
+        RefreshUI(patient);
+    }
+    // SCM-end
 
     protected override void RefreshUI(EntityUid body)
     {
@@ -106,7 +134,7 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
             targetPart: _body.GetTargetBodyPart(partComp));
     }
 
-    private void AttemptStartSurgery(Entity<SurgeryToolComponent> ent, EntityUid user, EntityUid target)
+    private void AttemptStartSurgery(EntityUid user, EntityUid target) // SCM
     {
         if (!IsLyingDown(target, user))
             return;
@@ -121,8 +149,23 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
         RefreshUI(target);
     }
 
+    // SCM-start
+    private void OnEngineeringVerb(Entity<Content.Shared.Tools.Components.ToolComponent> ent, ref GetVerbsEvent<UtilityVerb> args)
+    {
+        if (HasComp<SurgeryTargetComponent>(args.Target) && IsEngineeringTool(ent) &&
+            (IsIpc(args.Target) || IsProtogen(args.Target) || HasMechanicalPart(args.Target)))
+            AddSurgeryVerb(ref args);
+    }
+
     private void OnUtilityVerb(Entity<SurgeryToolComponent> ent, ref GetVerbsEvent<UtilityVerb> args)
     {
+        if (!IsIpc(args.Target))
+            AddSurgeryVerb(ref args);
+    }
+
+    private void AddSurgeryVerb(ref GetVerbsEvent<UtilityVerb> args)
+    {
+        // SCM-end
         if (!args.CanInteract
             || !args.CanAccess
             || !HasComp<SurgeryTargetComponent>(args.Target))
@@ -133,7 +176,7 @@ public sealed partial class SurgerySystem : SharedSurgerySystem
 
         var verb = new UtilityVerb()
         {
-            Act = () => AttemptStartSurgery(ent, user, target),
+            Act = () => AttemptStartSurgery(user, target), // SCM
             Icon = new SpriteSpecifier.Rsi(new("/Textures/Objects/Specific/Medical/Surgery/scalpel.rsi/"), "scalpel"),
             Text = Loc.GetString("surgery-verb-text"),
             Message = Loc.GetString("surgery-verb-message"),

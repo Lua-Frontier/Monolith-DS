@@ -1,0 +1,41 @@
+- type: entity
+  parent: SurgeryBase
+  id: SCMSurgeryRemoveBloodFactory
+  name: Remove Blood Factory Implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - SurgeryStepSawBones
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: bloodFactory
+  - type: SurgeryOrganCondition
+    organ:
+    - type: SCMBloodFactory
+
+- type: entity
+  parent: SurgeryBase
+  id: SCMSurgeryInsertBloodFactory
+  name: Insert Blood Factory Implant
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - SurgeryStepSawBones
+    - SurgeryStepInsertOrgan
+    - SurgeryStepSealOrganWound
+  - type: SurgeryOrganSlotCondition
+    organSlot: bloodFactory
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganCondition
+    organ:
+    - type: SCMBloodFactory
+    inverse: true
+    reattaching: true

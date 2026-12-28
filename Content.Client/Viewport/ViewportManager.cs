@@ -1,5 +1,6 @@
 using Content.Client.UserInterface.Controls;
 using Content.Shared.CCVar;
+using Content.Shared._SCM.CCVar; // SCM
 using Robust.Shared.Configuration;
 
 namespace Content.Client.Viewport
@@ -16,6 +17,7 @@ namespace Content.Client.Viewport
 
         public void Initialize()
         {
+            _cfg.OnValueChanged(SCMCVars.AdaptiveViewport, _ => UpdateCfg()); // SCM
             _cfg.OnValueChanged(CCVars.ViewportStretch, _ => UpdateCfg());
             _cfg.OnValueChanged(CCVars.ViewportScalingFilterMode, _ => UpdateCfg()); // SCM
             _cfg.OnValueChanged(CCVars.ViewportSnapToleranceClip, _ => UpdateCfg());

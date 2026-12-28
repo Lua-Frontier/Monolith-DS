@@ -1,4 +1,9 @@
 using System.Collections.Generic;
+// SCM-start
+using Content.Server.Station.Systems;
+using Content.Shared._Mono.Company;
+using Content.Shared.Inventory;
+// SCM-end
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -48,6 +53,55 @@ public sealed class ColossusTsfAccessTest
     {
         "Sheriff", "Bailiff", "SeniorOfficer", "Deputy", "Cadet", "Brigmedic", "NFDetective", "TsfEngineer", "TsfMarsoc",
     };
+
+    // SCM-start
+    [Test]
+    public async Task DeputiesCanUseTheirOfficeAndStationConsole()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var map = await pair.CreateTestMap();
+
+        await server.WaitAssertion(() =>
+        {
+            var inventory = entities.System<InventorySystem>();
+            var reader = entities.System<AccessReaderSystem>();
+            var companies = entities.System<CompanyAccessReaderSystem>();
+            var spawning = entities.System<StationSpawningSystem>();
+            EntityUid Spawn(string id) => entities.SpawnEntity(id, map.GridCoords);
+
+            var frontier = Spawn("StationAdminBankATMFrontier");
+            var medical = Spawn("ComputerTabletopStationAdminBankATMMedical");
+            var commandDoors = new[] { Spawn("AirlockColossusCommandLocked"), Spawn("AirlockHeavyCommandColossusCommandLocked"), Spawn("WindoorSecureColossusCommandLocked") };
+            var medicalDoors = new[] { Spawn("AirlockChiefMedicalOfficerLocked"), Spawn("AirlockCommandChiefMedicalOfficerLocked"), Spawn("HighSecChiefMedicalOfficerLocked") };
+
+            void Check(string jobId, string pda, EntityUid console, EntityUid other, EntityUid[] doors)
+            {
+                var job = server.ProtoMan.Index<JobPrototype>(jobId);
+                var user = Spawn("MobHuman");
+                entities.EnsureComponent<CompanyComponent>(user).CompanyName = job.AssignedCompany;
+                Assert.That(inventory.TryEquip(user, Spawn("ClothingUniformJumpsuitColorGrey"), "jumpsuit"));
+                Assert.That(inventory.TryEquip(user, Spawn(pda), "id"), pda);
+                spawning.SetPdaAndIdCardData(user, jobId, job, null);
+
+                foreach (var door in doors)
+                    Assert.That(reader.IsAllowed(user, door), $"{pda} denied at {entities.ToPrettyString(door)}");
+
+                var companyReader = entities.GetComponent<CompanyAccessReaderComponent>(console);
+                Assert.That(companies.HasCompanyAccess(user, companyReader), $"{jobId} has the wrong company");
+                Assert.That(reader.IsAllowed(user, console), $"{pda} denied at its station console");
+                Assert.That(reader.IsAllowed(user, other), Is.False, $"{pda} accepted at another station");
+            }
+
+            Check("SCMMarshal", "SCMMarshalPDA", frontier, medical, commandDoors);
+            Check("SCMLeadParamedic", "SCMLeadParamedicPDA", medical, frontier, medicalDoors);
+            Check("SCMLeadParamedic", "SCMLeadParamedicSeniorPDA", medical, frontier, medicalDoors);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
 
     [Test]
     public async Task StationAndTsfAreSeparate()

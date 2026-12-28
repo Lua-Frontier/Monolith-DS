@@ -48,10 +48,11 @@
   - type: PresetIdCard
     job: MdMedic
   - type: Sprite
-    sprite: _NF/Objects/Misc/id_cards.rsi
     layers:
-    - state: default
-    - state: idmedicdoc
+    # SCM-start
+    - sprite: _SCM/Objects/Misc/deputy_cards.rsi
+      state: paramedic
+    # SCM-end
   - type: Clothing
     sprite: _NF/Objects/Misc/id_cards.rsi
   - type: Item
@@ -86,9 +87,14 @@
   - type: PresetIdCard
     job: TsfMarsoc
   - type: Sprite
-    sprite: Objects/Misc/id_cards.rsi
+    # SCM-start
+    sprite: _NF/Objects/Misc/id_cards.rsi
     layers:
-    - state: centcom
+    - state: nfsd
+    - sprite: _Mono/Interface/Misc/job_icons.rsi
+      state: TSFMarsoc
+      offset: "-0.09375, 0.0625"
+    # SCM-end
   - type: Clothing
     sprite: Objects/Misc/id_cards.rsi
   - type: Item

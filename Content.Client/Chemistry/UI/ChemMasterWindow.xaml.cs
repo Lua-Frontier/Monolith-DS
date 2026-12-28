@@ -43,7 +43,7 @@ namespace Content.Client.Chemistry.UI
 
         private const string PillsRsiPath = "/Textures/Objects/Specific/Chemistry/pills.rsi";
 
-        private ChemMasterBoundUserInterfaceState? _lastState; // SCM: redraw the lists when the search changes
+        private ChemMasterBoundUserInterfaceState? _lastState; // SCM: refresh only the buffer when the search changes
 
         // SCM-start: favorite star
         private static readonly Color FavoriteColor = Color.FromHex("#FFD24A");
@@ -114,7 +114,7 @@ namespace Content.Client.Chemistry.UI
             SearchBar.OnTextChanged += _ =>
             {
                 if (_lastState != null)
-                    UpdatePanelInfo(_lastState);
+                    UpdateBufferInfo(_lastState);
             };
             // SCM-end
         }
@@ -292,8 +292,6 @@ namespace Content.Client.Chemistry.UI
             BuildContainerUI(InputContainerInfo, state.InputContainerInfo, true);
             BuildContainerUI(OutputContainerInfo, state.OutputContainerInfo, false);
 
-            BufferInfo.Children.Clear();
-
             // This has to happen here due to people possibly
             // setting sorting before putting any chemicals
             BufferSortButton.Text = state.SortingType switch
@@ -308,6 +306,14 @@ namespace Content.Client.Chemistry.UI
             OutputBufferDraw.Pressed = state.DrawSource == ChemMasterDrawSource.Internal;
             OutputBeakerDraw.Pressed = state.DrawSource == ChemMasterDrawSource.External;
 
+            // SCM-start
+            UpdateBufferInfo(state);
+        }
+
+        private void UpdateBufferInfo(ChemMasterBoundUserInterfaceState state)
+        {
+            BufferInfo.Children.Clear();
+            // SCM-end
 
             if (!state.BufferReagents.Any())
             {
@@ -417,9 +423,6 @@ namespace Content.Client.Chemistry.UI
             {
                 foreach (var (id, quantity) in info.Entities.Select(x => (x.Id, x.Quantity)))
                 {
-                    if (!MatchesSearch(id)) // SCM
-                        continue;
-
                     control.Children.Add(BuildReagentRow(default(Color), rowCount++, id, default(ReagentId), quantity, false, addReagentButtons));
                 }
             }
@@ -432,9 +435,6 @@ namespace Content.Client.Chemistry.UI
                     _prototypeManager.TryIndex(reagent.Reagent.Prototype, out ReagentPrototype? proto);
                     var name = proto?.LocalizedName ?? Loc.GetString("chem-master-window-unknown-reagent-text");
                     var reagentColor = proto?.SubstanceColor ?? default(Color);
-
-                    if (!MatchesSearch(name)) // SCM
-                        continue;
 
                     control.Children.Add(BuildReagentRow(reagentColor, rowCount++, name, reagent.Reagent, reagent.Quantity, false, addReagentButtons));
                 }

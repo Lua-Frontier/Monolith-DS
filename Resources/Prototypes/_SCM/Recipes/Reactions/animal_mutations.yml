@@ -1,0 +1,103 @@
+- type: reaction
+  id: SCMFelinase
+  minTemp: 350
+  reactants:
+    Milk:
+      amount: 1
+    Synaptizine:
+      amount: 1
+    UnstableMutagen:
+      amount: 1
+  products:
+    SCMFelinase: 3
+
+- type: reaction
+  id: SCMCaninase
+  minTemp: 350
+  reactants:
+    Protein:
+      amount: 1
+    Synaptizine:
+      amount: 1
+    UnstableMutagen:
+      amount: 1
+  products:
+    SCMCaninase: 3
+
+- type: reaction
+  id: SCMProtofenidite
+  minTemp: 350
+  reactants:
+    SCMFelinase:
+      amount: 1
+    Ephedrine:
+      amount: 1
+    Arithrazine:
+      amount: 1
+  products:
+    SCMProtofenidite: 3
+
+- type: reaction
+  id: SCMProtocanizite
+  minTemp: 350
+  reactants:
+    SCMCaninase:
+      amount: 1
+    Ephedrine:
+      amount: 1
+    Arithrazine:
+      amount: 1
+  products:
+    SCMProtocanizite: 3
+
+- type: reaction
+  id: SCMKoshafedride
+  minTemp: 350
+  reactants:
+    SCMProtofenidite:
+      amount: 1
+    Phalanximine:
+      amount: 1
+    UnstableMutagen:
+      amount: 1
+  products:
+    SCMKoshafedride: 3
+
+- type: reaction
+  id: SCMWufakendride
+  minTemp: 350
+  reactants:
+    SCMProtocanizite:
+      amount: 1
+    Phalanximine:
+      amount: 1
+    UnstableMutagen:
+      amount: 1
+  products:
+    SCMWufakendride: 3
+
+- type: reaction
+  id: SCMDecodrite
+  minTemp: 330
+  reactants:
+    Ethylredoxrazine:
+      amount: 1
+    Synaptizine:
+      amount: 1
+    Dylovene:
+      amount: 1
+  products:
+    SCMDecodrite: 3
+
+- type: reaction
+  id: SCMDemutator
+  minTemp: 330
+  reactants:
+    Cryoxadone:
+      amount: 1
+    Arithrazine:
+      amount: 1
+    Dylovene:
+      amount: 1
+  products:
+    SCMDemutator: 3

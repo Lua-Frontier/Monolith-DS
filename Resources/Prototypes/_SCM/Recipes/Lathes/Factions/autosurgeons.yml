@@ -104,6 +104,13 @@
     Plasma: 3000
     Bluespace: 400
 
+# SCM-start
+- type: latheRecipe
+  parent: AutosurgeonPlateletFactoriesRecipe
+  id: SCMAutosurgeonNanitesRecipe
+  result: SCMAutosurgeonNanitesFlatpack
+# SCM-end
+
 - type: latheRecipe
   id: AutosurgeonMantisBladesPlasteelRecipe
   result: AutosurgeonMantisBladesPlasteelFlatpack

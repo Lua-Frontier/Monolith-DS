@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original pixel art for Monolith-DS by OpenAI Codex",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "base"
+    },
+    {
+      "name": "closed"
+    },
+    {
+      "name": "icon"
+    },
+    {
+      "name": "open"
+    },
+    {
+      "name": "welded"
+    },
+    {
+      "name": "cookies"
+    },
+    {
+      "name": "tray"
+    },
+    {
+      "name": "tree1"
+    },
+    {
+      "name": "tree2"
+    },
+    {
+      "name": "tree3"
+    },
+    {
+      "name": "man1"
+    },
+    {
+      "name": "man2"
+    },
+    {
+      "name": "man3"
+    },
+    {
+      "name": "star1"
+    },
+    {
+      "name": "star2"
+    },
+    {
+      "name": "star3"
+    },
+    {
+      "name": "snow1"
+    },
+    {
+      "name": "snow2"
+    },
+    {
+      "name": "snow3"
+    },
+    {
+      "name": "heart1"
+    },
+    {
+      "name": "heart2"
+    },
+    {
+      "name": "heart3"
+    }
+  ]
+}

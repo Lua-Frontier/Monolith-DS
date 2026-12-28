@@ -31,8 +31,8 @@ namespace Content.Client.Administration.Managers
         ///     Checks whether the local player has an admin flag.
         /// </summary>
         /// <param name="flag">The flags to check. Multiple flags can be specified, they must all be held.</param>
-        /// <returns>False if the local player is not an admin, inactive, or does not have all the flags specified.</returns>
-        bool HasFlag(AdminFlags flag);
+        /// <param name="includeDeAdmin">Check flags even when admin mode is disabled.</param>
+        bool HasFlag(AdminFlags flag, bool includeDeAdmin = false); // SCM
 
         /// <summary>
         ///     Check if a player can execute a specified console command.

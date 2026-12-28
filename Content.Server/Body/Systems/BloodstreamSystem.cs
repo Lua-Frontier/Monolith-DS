@@ -1,4 +1,9 @@
 using Content.Server._SCM.Traits; // SCM
+// SCM-start
+using Content.Server._SCM.Body;
+using Content.Shared.Chemistry;
+using Content.Shared.Humanoid;
+// SCM-end
 using Content.Server.Body.Components;
 using Content.Server.EntityEffects.Effects;
 using Content.Server.Fluids.EntitySystems;
@@ -50,6 +55,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
     {
         base.Initialize();
 
+        SubscribeLocalEvent<BloodstreamComponent, ReactionEntityEvent>(OnTransfusion); // SCM
         SubscribeLocalEvent<BloodstreamComponent, ComponentInit>(OnComponentInit);
         SubscribeLocalEvent<BloodstreamComponent, MapInitEvent>(OnMapInit);
         SubscribeLocalEvent<BloodstreamComponent, EntityUnpausedEvent>(OnUnpaused);
@@ -62,6 +68,32 @@ public sealed partial class BloodstreamSystem : EntitySystem
         SubscribeLocalEvent<BloodstreamComponent, RejuvenateEvent>(OnRejuvenate);
         SubscribeLocalEvent<BloodstreamComponent, GenerateDnaEvent>(OnDnaGenerated);
     }
+
+    // SCM-start
+    private void OnTransfusion(Entity<BloodstreamComponent> ent, ref ReactionEntityEvent args)
+    {
+        if (args.Method != ReactionMethod.Injection || args.Reagent.ID is not ("Blood" or "SCMLiquidNanites"))
+            return;
+
+        var amount = args.Source?.GetReagentQuantity(args.ReagentQuantity.Reagent) ?? args.ReagentQuantity.Quantity;
+        if (amount <= 0)
+            return;
+
+        var protogen = TryComp(ent, out HumanoidAppearanceComponent? appearance) && appearance.Species == "Protogen";
+        if (args.Reagent.ID == "Blood" && !protogen)
+            return;
+
+        if (args.Reagent.ID == "SCMLiquidNanites" && protogen)
+        {
+            if (!HasComp<NoExternalBloodRestoreComponent>(ent))
+                TryModifyBloodLevel(ent, amount, ent.Comp);
+            return;
+        }
+
+        var poison = new DamageSpecifier(_prototypeManager.Index<DamageTypePrototype>("Poison"), amount);
+        _damageableSystem.TryChangeDamage(ent, poison, ignoreResistances: true, interruptsDoAfters: false);
+    }
+    // SCM-end
 
     private void OnMapInit(Entity<BloodstreamComponent> ent, ref MapInitEvent args)
     {

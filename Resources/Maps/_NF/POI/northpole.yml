@@ -3005,7 +3005,7 @@ entities:
       parent: 1
     - type: Fixtures
       fixtures: {}
-- proto: FloraTreeChristmas02
+- proto: SCMNewYearTreeLargeSnowGifts # SCM
   entities:
   - uid: 3
     components:

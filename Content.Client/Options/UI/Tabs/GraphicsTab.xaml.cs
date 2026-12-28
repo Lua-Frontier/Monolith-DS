@@ -69,6 +69,10 @@ public sealed partial class GraphicsTab : Control
             (int)ViewportWidthSlider.Slider.MaxValue);
 
         Control.AddOption(new OptionIntegerScaling(Control, _cfg, IntegerScalingCheckBox));
+        // SCM-start
+        Control.AddOptionCheckBox(SCMCVars.AdaptiveViewport, AdaptiveViewportCheckBox);
+        IntegerScalingCheckBox.OnToggled += _ => UpdateViewportSettingsVisibility();
+        // SCM-end
         Control.AddOptionCheckBox(CCVars.ViewportScaleRender, ViewportLowResCheckBox, invert: true);
         Control.AddOptionCheckBox(CCVars.ParallaxLowQuality, ParallaxLowQualityCheckBox);
         Control.AddOptionCheckBox(CCVars.HudFpsCounterVisible, FpsCounterCheckBox);
@@ -193,6 +197,7 @@ public sealed partial class GraphicsTab : Control
     {
         ViewportScaleSlider.Visible = !ViewportStretchCheckBox.Pressed;
         IntegerScalingCheckBox.Visible = ViewportStretchCheckBox.Pressed;
+        AdaptiveViewportCheckBox.Visible = ViewportStretchCheckBox.Pressed && IntegerScalingCheckBox.Pressed; // SCM
         ViewportVerticalFitCheckBox.Visible = ViewportStretchCheckBox.Pressed;
         ViewportWidthSlider.Visible = !ViewportStretchCheckBox.Pressed || !ViewportVerticalFitCheckBox.Pressed;
     }

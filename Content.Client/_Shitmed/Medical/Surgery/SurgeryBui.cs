@@ -1,4 +1,6 @@
 // SCM: surgery window rework - doll part picker + operation list with required tools, in the look of the shuttle console
+using Content.Shared._SCM.Surgery; // SCM
+using Content.Shared.Corvax.TTS; // SCM
 using System.Linq;
 using System.Numerics;
 using Content.Client._SCM.Surgery;
@@ -327,7 +329,7 @@ public sealed partial class SurgeryBui : BoundUserInterface
                 FontColorOverride = progress == SurgeryProgress.None && !expanded ? HudPalette.TextDim : accent,
                 VAlign = Label.VAlignMode.Center,
             });
-            headerBox.AddChild(ToolStrip(surgery.Ent.Comp.Steps));
+            headerBox.AddChild(ToolStrip(part, surgery.Ent.Comp.Steps)); // SCM
             header.AddChild(headerBox);
 
             var id = surgery.Id;
@@ -430,6 +432,31 @@ public sealed partial class SurgeryBui : BoundUserInterface
             else if (i < next.Value.Step)
                 status = StepStatus.Complete;
 
+            // SCM-start
+            if (status == StepStatus.Next && _entities.TryGetComponent<SCMVocalCordsComponent>(part, out var cords)
+                && cords.Operation == SCMVocalOperation.TuneCords && cords.Step == 2
+                && _entities.TryGetComponent<SCMVocalSurgeryComponent>(surgery.Owner, out var operation)
+                && operation.Operation == SCMVocalOperation.TuneCords)
+            {
+                var selector = new OptionButton { HorizontalExpand = true };
+                selector.AddItem(Loc.GetString("scm-surgery-select-voice"));
+                var voices = _prototypes.EnumeratePrototypes<TTSVoicePrototype>()
+                    .Where(v => v.RoundStart).OrderBy(v => Loc.GetString(v.Name)).ToList();
+                for (var j = 0; j < voices.Count; j++)
+                {
+                    selector.AddItem(Loc.GetString(voices[j].Name));
+                    if (voices[j].ID == cords.Voice)
+                        selector.SelectId(j + 1);
+                }
+
+                selector.OnItemSelected += item =>
+                {
+                    if (item.Id > 0)
+                        SendMessage(new SCMChooseVoiceMessage(netPart, voices[item.Id - 1].ID));
+                };
+                container.AddChild(selector);
+            }
+            // SCM-end
             container.AddChild(StepRow(step, stepId, i + 1, total, status, part, netPart, surgeryId));
         }
     }
@@ -473,7 +500,7 @@ public sealed partial class SurgeryBui : BoundUserInterface
         });
         row.AddChild(new TextureRect
         {
-            Texture = StepIcon(step),
+            Texture = StepIcon(part, step), // SCM
             Stretch = TextureRect.StretchMode.KeepAspectCentered,
             SetSize = new Vector2(32, 32),
             VerticalAlignment = Control.VAlignment.Center,
@@ -481,7 +508,11 @@ public sealed partial class SurgeryBui : BoundUserInterface
         });
         row.AddChild(new Label
         {
-            Text = _entities.GetComponent<MetaDataComponent>(step).EntityName,
+            // SCM-start
+            Text = _system.GetEngineeringStepTool(Owner, part, step) is { } tool
+                ? Loc.GetString($"scm-ipc-surgery-{tool.ToLowerInvariant()}")
+                : _entities.GetComponent<MetaDataComponent>(step).EntityName,
+            // SCM-end
             FontOverride = NameFont,
             FontColorOverride = text,
             HorizontalExpand = true,
@@ -490,7 +521,7 @@ public sealed partial class SurgeryBui : BoundUserInterface
         });
         row.AddChild(new Label
         {
-            Text = ToolName(step).ToUpperInvariant(),
+            Text = ToolName(part, step).ToUpperInvariant(), // SCM
             FontOverride = MonoFont,
             FontColorOverride = status == StepStatus.Incomplete ? HudPalette.Offline : HudPalette.TextDim,
             SetWidth = 118,
@@ -515,6 +546,11 @@ public sealed partial class SurgeryBui : BoundUserInterface
                 && !_system.CanPerformStep(player, Owner, part, step, false, out var popup, out _, out _))
                 perform.ToolTip = popup;
 
+            // SCM-start
+            if (stepId.Id == "SCMFixCords" &&
+                (!_entities.TryGetComponent<SCMVocalCordsComponent>(part, out var cords) || cords.Voice == null))
+                perform.Disabled = true;
+            // SCM-end
             perform.OnPressed += _ =>
             {
                 perform.Pressed = true;
@@ -531,12 +567,12 @@ public sealed partial class SurgeryBui : BoundUserInterface
         return line;
     }
 
-    private Control ToolStrip(List<EntProtoId> steps)
+    private Control ToolStrip(EntityUid part, List<EntProtoId> steps) // SCM
     {
         var strip = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal, VerticalAlignment = Control.VAlignment.Center };
         foreach (var stepId in steps)
         {
-            if (_system.GetSingleton(stepId) is not { } step || StepIcon(step) is not { } icon)
+            if (_system.GetSingleton(stepId) is not { } step || StepIcon(part, step) is not { } icon) // SCM
                 continue;
 
             strip.AddChild(new TextureRect
@@ -544,25 +580,32 @@ public sealed partial class SurgeryBui : BoundUserInterface
                 Texture = icon,
                 Stretch = TextureRect.StretchMode.KeepAspectCentered,
                 SetSize = new Vector2(22, 22),
-                ToolTip = ToolName(step),
+                ToolTip = ToolName(part, step), // SCM
                 MouseFilter = Control.MouseFilterMode.Pass,
             });
         }
         return strip;
     }
 
-    private Texture? StepIcon(EntityUid step)
+    // SCM-start
+    private Texture? StepIcon(EntityUid part, EntityUid step)
     {
+        if (_system.GetEngineeringStepTool(Owner, part, step) is { } tool)
+            return _entities.System<SpriteSystem>().GetPrototypeIcon(tool).Default;
+        // SCM-end
         return _entities.TryGetComponent(step, out SpriteComponent? sprite) ? sprite.Icon?.Default : null;
     }
 
-    private string ToolName(EntityUid step)
+    private string ToolName(EntityUid part, EntityUid step) // SCM
     {
         if (!_entities.TryGetComponent(step, out SurgeryStepComponent? comp) || comp.Tool == null || comp.Tool.Count == 0)
             return Loc.GetString("scm-surgery-tool-none");
 
-        var names = comp.Tool.Keys.Select(key =>
-            _loc.TryGetString($"scm-surgery-tool-{key.ToLowerInvariant()}", out var name) ? name : key);
+        // SCM-start
+        var names = comp.Tool.Keys.Select(key => _system.GetEngineeringTool(Owner, part, step, key) is { } tool
+            ? _prototypes.Index<EntityPrototype>(tool).Name
+            : _loc.TryGetString($"scm-surgery-tool-{key.ToLowerInvariant()}", out var name) ? name : key);
+        // SCM-end
         return string.Join(" / ", names);
     }
 

@@ -9,6 +9,7 @@
   - Antag # Vanguard
   - ViperGroup
   jobBlacklist:
+  - SCMMarshal # SCM
   - SecurityGuard
   - StationRepresentative
   # SCM-end

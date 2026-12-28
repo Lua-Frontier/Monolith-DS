@@ -27,7 +27,7 @@
   startingGear: SrGear
   alwaysUseSpawner: true
   assignedCompany: Colonial
-  icon: "JobIconHeadOfSecurity" # Mono
+  icon: JobIconStationRepresentative # SCM
   requireAdminNotify: true
   supervisors: job-supervisors-centcom
   weight: 170

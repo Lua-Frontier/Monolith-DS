@@ -11,6 +11,7 @@
     JobMMCLiason: LoadoutClothingUnderwearBottomBoxersMMC
     JobMMCSecurity: LoadoutClothingUnderwearBottomBoxersMMC
     JobDeliveryCourier: LoadoutClothingUnderwearBottomBoxersCourier
+    JobSCMMarshal: LoadoutClothingUnderwearBottomBoxersSecurityOfficer # SCM
     JobSecurityGuard: LoadoutClothingUnderwearBottomBoxersSecurityOfficer
     JobSecurityOfficer: LoadoutClothingUnderwearBottomBoxersSecurityOfficer
     JobPDVDenasvar: LoadoutClothingUnderwearBottomBoxersNordfall

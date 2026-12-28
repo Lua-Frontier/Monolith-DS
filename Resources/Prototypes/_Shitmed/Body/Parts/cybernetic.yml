@@ -3,6 +3,10 @@
   parent: BasePartInorganic
   id: CyberneticPartBase
   components:
+  # SCM-start
+  - type: BodyPart
+    mechanical: true
+  # SCM-end
   - type: Sprite
     sprite: _EinsteinEngines/Mobs/Species/Cybernetics/bishop/bishop_main.rsi
   - type: Icon

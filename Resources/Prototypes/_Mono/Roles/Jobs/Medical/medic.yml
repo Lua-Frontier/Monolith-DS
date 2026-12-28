@@ -1,3 +1,13 @@
+# SCM-start
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconSCMMdMedic
+  icon:
+    sprite: /Textures/_SCM/Interface/Misc/job_icons.rsi
+    state: paramedic
+  jobName: job-name-md-medic
+# SCM-end
+
 - type: job
   id: MdMedic
   name: job-name-md-medic
@@ -13,7 +23,7 @@
       - FederationWanted # SCM
   startingGear: MdMedicGear
   alwaysUseSpawner: true
-  icon: "JobIconMedicalDoctor"
+  icon: JobIconSCMMdMedic # SCM
   supervisors: job-supervisors-doc
   weight: 170
   displayWeight: 55 # Second from the top

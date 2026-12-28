@@ -2,7 +2,7 @@
   id: ContractorClearNFPDA
   price: 0
   equipment:
-    id: ClearNFPDA
+    id: ContractorPDA # SCM
 
 - type: loadout
   id: ContractorSalvagePDA

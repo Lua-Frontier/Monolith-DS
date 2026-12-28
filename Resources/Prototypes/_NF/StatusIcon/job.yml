@@ -13,16 +13,20 @@
   parent: JobIcon
   id: JobIconContractor
   icon:
-    sprite: /Textures/_Mono/Interface/Misc/job_icons.rsi
-    state: vagrant
+    # SCM-start
+    sprite: /Textures/_SCM/Interface/Misc/job_icons.rsi
+    state: mercenary
+    # SCM-end
   jobName: job-name-contractor
 
 - type: jobIcon
   parent: JobIcon
   id: JobIconMercenary
   icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
+    # SCM-start
+    sprite: /Textures/_SCM/Interface/Misc/job_icons.rsi
     state: mercenary
+    # SCM-end
   jobName: job-name-mercenary
 
 - type: jobIcon
@@ -77,14 +81,21 @@
   parent: JobIcon
   id: JobIconSecurityGuard
   icon:
-    sprite: /Textures/Interface/Misc/job_icons.rsi
-    state: SecurityOfficer
+    # SCM-start
+    sprite: /Textures/_SCM/Interface/Misc/job_icons.rsi
+    state: security_guard
+    # SCM-end
   jobName: job-name-security-guard
 
 - type: jobIcon
   parent: JobIconHeadOfPersonnel
   id: JobIconStationRepresentative
-  jobName: job-name-station-representative
+  # SCM-start
+  icon:
+    sprite: /Textures/_SCM/Interface/Misc/job_icons.rsi
+    state: commandant
+  jobName: job-name-sr
+  # SCM-end
 #  allowSelection: false # Frontier: no impersonating command staff, literally 1984 - Mono Revert
 
 - type: jobIcon
@@ -100,8 +111,10 @@
   parent: JobIcon
   id: JobIconValet
   icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
-    state: valet
+    # SCM-start
+    sprite: /Textures/_SCM/Interface/Misc/job_icons.rsi
+    state: colossus_service
+    # SCM-end
   jobName: job-name-valet
 
 # NFSD positions
@@ -177,7 +190,7 @@
   parent: JobIcon
   id: JobIconDoc
   icon:
-    sprite: /Textures/_NF/Interface/Misc/job_icons.rsi
-    state: nfmsdoc
+    sprite: /Textures/_SCM/Interface/Misc/job_icons.rsi # SCM
+    state: medical_director # SCM
   jobName: job-name-doc
 #  allowSelection: false # Frontier: no impersonating command staff, literally 1984 - Mono Revert

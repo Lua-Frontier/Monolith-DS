@@ -129,6 +129,7 @@
   name: loadout-group-contractor-id
   loadouts:
   - MercenaryMercenaryPDA
+  - SCMMercenaryGoldPDA # SCM
   subgroups:
   - PilotPDA
   - ContractorPDA

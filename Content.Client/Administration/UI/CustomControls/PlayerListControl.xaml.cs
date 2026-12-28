@@ -27,6 +27,8 @@ public sealed partial class PlayerListControl : BoxContainer
     private List<PlayerInfo> _playerList = new();
     private List<PlayerInfo> _sortedPlayerList = new();
 
+    public Func<IReadOnlyList<PlayerInfo>?>? PlayerListOverride; // SCM
+    private bool _showPins = true; // SCM
     public Comparison<PlayerInfo>? Comparison;
     public Func<PlayerInfo, string, string>? OverrideText;
 
@@ -121,7 +123,11 @@ public sealed partial class PlayerListControl : BoxContainer
         // Maintain existing pin statuses
         var pinnedPlayers = _playerList.Where(p => p.IsPinned).ToDictionary(p => p.SessionId);
 
-        players ??= _adminSystem.PlayerList;
+        // SCM-start
+        var limitedList = PlayerListOverride?.Invoke();
+        _showPins = limitedList == null;
+        players = limitedList ?? players ?? _adminSystem.PlayerList;
+        // SCM-end
 
         _playerList = players.ToList();
 
@@ -155,7 +161,7 @@ public sealed partial class PlayerListControl : BoxContainer
             return;
 
         var entry = new PlayerListEntry();
-        entry.Setup(info, OverrideText);
+        entry.Setup(info, OverrideText, showPin: _showPins); // SCM
         entry.OnPinStatusChanged += _ =>
         {
             FilterList();

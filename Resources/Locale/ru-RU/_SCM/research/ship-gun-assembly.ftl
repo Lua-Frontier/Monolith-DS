@@ -25,3 +25,6 @@ research-technology-scm-ship-gun-assembly-tsf-server120 = ТСФ | Экстра�
 research-technology-scm-ship-gun-assembly-ussp-server90 = СССП | Ультра-мощный сервер СУО
 research-technology-scm-ship-gun-assembly-mmc-server90 = ММС | Ультра-мощный сервер СУО
 research-technology-scm-ship-gun-assembly-civ-server60 = Высокомощный сервер СУО
+
+research-technology-scm-ship-gun-assembly-colossus-moros = КЦ | Корабельный лазер SL-170 «Морось»
+research-technology-scm-ship-gun-assembly-colossus-shkval = КЦ | Корабельный лазер HL-220 «Шквал»

@@ -9,6 +9,8 @@ reagent-dispenser-bound-user-interface-title = Раздатчик химикат
 
 ## UI
 
+scm-reagent-dispenser-search = Поиск среди доступных химикатов...
+scm-reagent-dispenser-no-matches = Химикаты не найдены
 reagent-dispenser-window-amount-to-dispense-label = Кол-во
 reagent-dispenser-window-clear-button = Очистить
 reagent-dispenser-window-eject-button = Извлечь

@@ -9,6 +9,10 @@
                       SetSize="800 500">
     <BoxContainer Orientation="Horizontal">
         <BoxContainer Orientation="Vertical" MinWidth="170">
+            <!-- SCM-start -->
+            <Button Name="ChemicalsButton" Access="Public" Visible="False"
+                    Text="{Loc 'scm-chem-guide-button'}" Margin="5 5 5 3" />
+            <!-- SCM-end -->
             <Label Text="{Loc 'reagent-dispenser-window-amount-to-dispense-label'}" HorizontalAlignment="Center" />
             <ui:ButtonGrid
                 Name="AmountGrid"
@@ -46,17 +50,20 @@
         <SplitContainer Orientation="Vertical"
                         HorizontalExpand="True"
                         VerticalExpand="True">
-            <ScrollContainer HScrollEnabled="False"
-                             HorizontalExpand="True"
-                             VerticalExpand="True"
-                             MinHeight="50"
-                             SizeFlagsStretchRatio="2.5">
-                <GridContainer Name="ReagentList"
-                               HorizontalExpand="True"
-                               VerticalExpand="True"
-                               Access="Public"
-                               Columns="3" />
-            </ScrollContainer>
+            <!-- SCM-start -->
+            <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True"
+                          MinHeight="50" SizeFlagsStretchRatio="2.5">
+                <LineEdit Name="SearchBar" Access="Public" Visible="False" HorizontalExpand="True"
+                          PlaceHolder="{Loc 'scm-reagent-dispenser-search'}" />
+                <Label Name="NoMatches" Visible="False" HorizontalAlignment="Center"
+                       Text="{Loc 'scm-reagent-dispenser-no-matches'}" />
+                <ScrollContainer Name="ReagentScroll" HScrollEnabled="False"
+                                 HorizontalExpand="True" VerticalExpand="True" MinHeight="50">
+                    <GridContainer Name="ReagentList" HorizontalExpand="True" VerticalExpand="True"
+                                   Access="Public" Columns="3" />
+                </ScrollContainer>
+            </BoxContainer>
+            <!-- SCM-end -->
             <ScrollContainer HScrollEnabled="False"
                              HorizontalExpand="True"
                              VerticalExpand="True"

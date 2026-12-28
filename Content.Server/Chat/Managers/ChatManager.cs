@@ -201,9 +201,21 @@ internal sealed partial class ChatManager : IChatManager
         _adminLogger.Add(LogType.Chat, LogImpact.Low, $"Hook OOC from {sender}: {message}");
     }
 
+    // SCM-start
+    private IEnumerable<INetChannel> GetAdminChatClients()
+    {
+        foreach (var session in _adminManager.AllAdmins)
+        {
+            var data = _adminManager.GetAdminData(session, includeDeAdmin: true);
+            if (data != null && (data.Active || data.HasFlag(AdminFlags.Adminchat, includeDeAdmin: true)))
+                yield return session.Channel;
+        }
+    }
+    // SCM-end
+
     public void SendHookAdmin(string sender, string message)
     {
-        var clients = _adminManager.ActiveAdmins.Select(p => p.Channel);
+        var clients = GetAdminChatClients(); // SCM
         var wrappedMessage = Loc.GetString("chat-manager-send-hook-admin-wrap-message", ("senderName", sender), ("message", FormattedMessage.EscapeText(message)));
 
         ChatMessageToMany(ChatChannel.AdminChat, message, wrappedMessage, source: EntityUid.Invalid, hideChat: false, recordReplay: false, clients);
@@ -319,13 +331,13 @@ internal sealed partial class ChatManager : IChatManager
 
     private void SendAdminChat(ICommonSession player, string message)
     {
-        if (!_adminManager.IsAdmin(player))
+        if (!_adminManager.HasAdminFlag(player, AdminFlags.Adminchat, includeDeAdmin: true)) // SCM
         {
-            _adminLogger.Add(LogType.Chat, LogImpact.Extreme, $"{player:Player} attempted to send admin message but was not admin");
+            _adminLogger.Add(LogType.Chat, LogImpact.Extreme, $"{player:Player} attempted to send an admin message without permission"); // SCM
             return;
         }
 
-        var clients = _adminManager.ActiveAdmins.Select(p => p.Channel);
+        var clients = GetAdminChatClients(); // SCM
         var wrappedMessage = Loc.GetString("chat-manager-send-admin-chat-wrap-message",
                                         ("adminChannelName", Loc.GetString("chat-manager-admin-channel-name")),
                                         ("playerName", player.Name), ("message", FormattedMessage.EscapeText(message)));

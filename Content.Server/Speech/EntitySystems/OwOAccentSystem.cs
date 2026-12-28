@@ -1,3 +1,4 @@
+using Content.Server._SCM.Chemistry; // SCM
 using Content.Server.Speech.Components;
 using Content.Shared.Speech; // SCM
 using Robust.Shared.Random;
@@ -41,6 +42,12 @@ namespace Content.Server.Speech.EntitySystems
 
         private void OnAccent(EntityUid uid, OwOAccentComponent component, AccentGetEvent args)
         {
+            // SCM-start
+            if (HasComp<SCMAnimalTransformationComponent>(uid) ||
+                TryComp<SCMAnimalMutationComponent>(uid, out var mutation) && mutation.SpeechActive)
+                return;
+            // SCM-end
+
             args.Message = Accentuate(args.Message);
         }
     }

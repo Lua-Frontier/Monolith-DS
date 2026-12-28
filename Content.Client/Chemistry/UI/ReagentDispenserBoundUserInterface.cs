@@ -33,6 +33,10 @@ namespace Content.Client.Chemistry.UI
             // Setup window layout/elements
             _window = this.CreateWindow<ReagentDispenserWindow>();
             _window.SetInfoFromEntity(EntMan, Owner);
+            // SCM-start
+            _window.BindHelpButtons("Chemicals", _window.ChemicalsButton);
+            _window.SearchBar.Visible = _window.ChemicalsButton.Visible;
+            // SCM-end
 
             // Setup static button actions.
             _window.EjectButton.OnPressed += _ => SendMessage(new ItemSlotButtonPressedEvent(SharedReagentDispenser.OutputSlotName));

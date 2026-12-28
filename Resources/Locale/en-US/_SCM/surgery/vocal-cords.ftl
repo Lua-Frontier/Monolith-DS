@@ -1,0 +1,21 @@
+﻿scm-surgery-tool-scmtongue = Tongue
+scm-surgery-select-voice = Select a voice
+
+surgery-popup-step-SCMTongueCut = { $user } is making an incision at the base of { $target }'s tongue.
+surgery-popup-step-SCMTongueClamp = { $user } is clamping the blood vessels in { $target }'s tongue.
+surgery-popup-step-SCMExciseTongue = { $user } is removing { $target }'s tongue.
+surgery-popup-step-SCMThroatCut = { $user } is making an incision in { $target }'s neck.
+surgery-popup-step-SCMRetractThroat = { $user } is retracting the tissue in { $target }'s neck.
+surgery-popup-step-SCMClampThroat = { $user } is clamping the blood vessels in { $target }'s neck.
+surgery-popup-step-SCMCutCords = { $user } is cutting { $target }'s vocal cords.
+surgery-popup-step-SCMRepairCut = { $user } is making an incision to repair { $target }'s vocal cords.
+surgery-popup-step-SCMJoinCords = { $user } is bringing the torn ends of { $target }'s vocal cords together.
+surgery-popup-step-SCMTuneCut = { $user } is making an incision to adjust { $target }'s voice.
+surgery-popup-step-SCMStretchCords = { $user } is stretching { $target }'s vocal cords.
+surgery-popup-step-SCMFixCords = { $user } is securing { $target }'s vocal cords.
+surgery-popup-step-SCMPullSkin = { $user } is bringing the edges of the incision on { $target }'s neck together.
+surgery-popup-step-SCMSealThroat = { $user } is cauterizing the incision on { $target }'s neck.
+surgery-popup-step-SCMAttachCut = { $user } is making an incision to attach a tongue to { $target }.
+surgery-popup-step-SCMAttachClamp = { $user } is clamping the blood vessels at the base of { $target }'s tongue.
+surgery-popup-step-SCMInsertTongue = { $user } is positioning the tongue in { $target }'s mouth.
+surgery-popup-step-SCMSealTongue = { $user } is cauterizing the incision at the base of { $target }'s tongue.

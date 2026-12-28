@@ -5,6 +5,7 @@ using Content.Shared.Interaction.Events;
 using Content.Shared.Movement.Events;
 using Content.Shared.Movement.Pulling.Components;
 using Content.Shared.Movement.Systems;
+using Content.Shared.Projectiles; // SCM
 using JetBrains.Annotations;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
@@ -30,6 +31,7 @@ namespace Content.Shared.Friction
         private EntityQuery<PullerComponent> _pullerQuery;
         private EntityQuery<PullableComponent> _pullableQuery;
         private EntityQuery<MapGridComponent> _gridQuery;
+        private EntityQuery<ProjectileComponent> _projectileQuery; // SCM
 
         private float _frictionModifier;
         private float _minDamping;
@@ -49,6 +51,7 @@ namespace Content.Shared.Friction
             _pullerQuery = GetEntityQuery<PullerComponent>();
             _pullableQuery = GetEntityQuery<PullableComponent>();
             _gridQuery = GetEntityQuery<MapGridComponent>();
+            _projectileQuery = GetEntityQuery<ProjectileComponent>(); // SCM
         }
 
         public override void UpdateBeforeSolve(bool prediction, float frameTime)
@@ -67,6 +70,18 @@ namespace Content.Shared.Friction
 
                 if (body.LinearVelocity.Equals(Vector2.Zero) && body.AngularVelocity.Equals(0f))
                     continue;
+
+                // SCM-start: a shot in flight has no friction, the event below would only multiply it by zero
+                if (body.BodyStatus == BodyStatus.InAir && body.BodyType == BodyType.Dynamic
+                    && _projectileQuery.TryGetComponent(uid, out var projectile) && projectile.LinearDampening == 0f
+                    && (!projectile.OnlyCollideWhenShot || projectile.Weapon != null && !projectile.ProjectileSpent))
+                {
+                    var damping = Math.Max(_minDamping, 0f);
+                    PhysicsSystem.SetLinearDamping(uid, body, damping);
+                    PhysicsSystem.SetAngularDamping(uid, body, damping);
+                    continue;
+                }
+                // SCM-end
 
                 var xform = ent.Comp2;
 

@@ -38,8 +38,11 @@
   id: MdMedicPDA
   name: loadout-group-contractor-id
   loadouts:
-  - MedicalDoctorPDA
-  - ContractorSeniorPhysicianPDA
+  # SCM-start
+  - MdMedicMedicalPDA
+  - MdMedicSeniorPhysicianPDA
+  - SCMMdMedicGoldPDA
+  # SCM-end
   fallbacks:
   - MdMedicMedicalPDA
 

@@ -1,0 +1,239 @@
+- type: construction
+  id: SCMNewYearGarlandRed
+  graph: SCMNewYearGarland
+  startNode: start
+  targetNode: red
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: garland-red }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearGarlandOrange
+  graph: SCMNewYearGarland
+  startNode: start
+  targetNode: orange
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: garland-orange }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearGarlandYellow
+  graph: SCMNewYearGarland
+  startNode: start
+  targetNode: yellow
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: garland-yellow }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearGarlandGreen
+  graph: SCMNewYearGarland
+  startNode: start
+  targetNode: green
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: garland-green }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearGarlandCyan
+  graph: SCMNewYearGarland
+  startNode: start
+  targetNode: cyan
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: garland-cyan }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearGarlandBlue
+  graph: SCMNewYearGarland
+  startNode: start
+  targetNode: blue
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: garland-blue }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearGarlandPurple
+  graph: SCMNewYearGarland
+  startNode: start
+  targetNode: purple
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: garland-purple }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearGarlandPink
+  graph: SCMNewYearGarland
+  startNode: start
+  targetNode: pink
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: garland-pink }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearGarlandRainbow
+  graph: SCMNewYearGarland
+  startNode: start
+  targetNode: rainbow
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: garland-rainbow }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearTinselRed
+  graph: SCMNewYearTinsel
+  startNode: start
+  targetNode: red
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: tinsel-red }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearTinselOrange
+  graph: SCMNewYearTinsel
+  startNode: start
+  targetNode: orange
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: tinsel-orange }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearTinselYellow
+  graph: SCMNewYearTinsel
+  startNode: start
+  targetNode: yellow
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: tinsel-yellow }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearTinselGreen
+  graph: SCMNewYearTinsel
+  startNode: start
+  targetNode: green
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: tinsel-green }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearTinselCyan
+  graph: SCMNewYearTinsel
+  startNode: start
+  targetNode: cyan
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: tinsel-cyan }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearTinselBlue
+  graph: SCMNewYearTinsel
+  startNode: start
+  targetNode: blue
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: tinsel-blue }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearTinselPurple
+  graph: SCMNewYearTinsel
+  startNode: start
+  targetNode: purple
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: tinsel-purple }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearTinselPink
+  graph: SCMNewYearTinsel
+  startNode: start
+  targetNode: pink
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: tinsel-pink }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearTinselRainbow
+  graph: SCMNewYearTinsel
+  startNode: start
+  targetNode: rainbow
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: tinsel-rainbow }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearTinselGold
+  graph: SCMNewYearTinsel
+  startNode: start
+  targetNode: gold
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: tinsel-gold }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true
+
+- type: construction
+  id: SCMNewYearTinselSilver
+  graph: SCMNewYearTinsel
+  startNode: start
+  targetNode: silver
+  category: construction-category-scm-new-year # SCM
+  icon: { sprite: _SCM/NewYear/rolls.rsi, state: tinsel-silver }
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: true

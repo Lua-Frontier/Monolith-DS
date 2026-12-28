@@ -35,12 +35,14 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-cargo-assistant
+        pda-scm-colossus-service # SCM
+  # SCM-start
   - type: PdaBorderColor
-    borderColor: "#bdbdbd"
-    accentVColor: "#8f7145"
+    borderColor: "#29446A"
+    accentVColor: "#FFCF65"
   - type: Icon
-    state: pda-cargo-assistant
+    state: pda-scm-colossus-service
+  # SCM-end
 
 - type: entity
   parent: BaseSecurityPDA
@@ -54,9 +56,11 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-security
+        pda-prisonguard # SCM
   - type: PdaBorderColor
     borderColor: "#A32D26"
     accentVColor: "#DFDFDF"
-#  - type: Icon
-#    state: pda-guard
+  # SCM-start
+  - type: Icon
+    state: pda-prisonguard
+  # SCM-end

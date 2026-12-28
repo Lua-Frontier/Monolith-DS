@@ -40,18 +40,13 @@
   description: Implants a set of bioengineered organs that slowly heal blunt damage and burns and try to keep you alive even when badly hurt.
   components:
   - type: AutoSurgeon
+    # SCM-start
     targetBodyPart: Torso
+    targetOrgan: boneMarrow
+    newPartProto: SCMPlateletFactories
     upgradeTier: 1
-    speciesBlacklist: # same as the trait, IPCs have nanite repair drones instead
-    - IPC
-    componentsToUser:
-    - type: PlateletFactories
-      intervalSeconds: 1
-      damagePerInterval:
-        groups:
-          Brute: -1.5
-          Burn: -2
-      critMultiplier: .25
+    speciesBlacklist: [ IPC ]
+    # SCM-end
 
 - type: entity
   parent: BaseNFFlatpack
@@ -73,6 +68,30 @@
     layers:
     - state: medical_lathe
 
+# SCM-start
+- type: entity
+  parent: BaseAutosurgeon
+  id: SCMAutosurgeonNanites
+  name: autosurgeon (repair nanites)
+  description: Installs a nanite implant in an IPC's internal module or a protogen's blood factory. Requires an empty slot.
+  components:
+  - type: AutoSurgeon
+    targetBodyPart: Torso
+    targetOrgan: bloodFactory
+    newPartProto: SCMNaniteImplant
+    upgradeTier: 1
+    speciesWhitelist: [ IPC, Protogen ]
+
+- type: entity
+  parent: AutosurgeonPlateletFactoriesFlatpack
+  id: SCMAutosurgeonNanitesFlatpack
+  name: autosurgeon (repair nanites) flatpack
+  description: A packed repair nanite autosurgeon for IPCs and protogens.
+  components:
+  - type: Flatpack
+    entity: SCMAutosurgeonNanites
+# SCM-end
+
 # Platelet factories Mk II, MMC R&D. Heals a third more and replaces the regular ones or the trait.
 - type: entity
   parent: BaseAutosurgeonMieyo
@@ -81,21 +100,13 @@
   description: Implants an improved set of bioengineered organs that heal blunt damage and burns a third faster than the regular ones and try to keep you alive even when badly hurt.
   components:
   - type: AutoSurgeon
+    # SCM-start
     targetBodyPart: Torso
-    replaceUserComponents: true # upgrades the regular factories or the trait
+    targetOrgan: boneMarrow
+    newPartProto: SCMPlateletFactoriesMieyo
     upgradeTier: 2
-    speciesBlacklist: # same as the trait, IPCs have nanite repair drones instead
-    - IPC
-    humanityCost: 1
-    humanityKey: PlateletFactories # an upgrade replaces the cost instead of adding to it
-    componentsToUser:
-    - type: PlateletFactories
-      intervalSeconds: 1
-      damagePerInterval:
-        groups:
-          Brute: -2 # 1.5 * 1.33
-          Burn: -2.66 # 2 * 1.33
-      critMultiplier: .25
+    speciesBlacklist: [ IPC ]
+    # SCM-end
 
 - type: entity
   parent: BaseNFFlatpack
@@ -125,21 +136,13 @@
   description: Implants the Vanguard's best set of bioengineered organs, healing blunt damage and burns 30% faster than the Mk II and trying to keep you alive even when badly hurt.
   components:
   - type: AutoSurgeon
+    # SCM-start
     targetBodyPart: Torso
-    replaceUserComponents: true # upgrades any weaker factories or the trait
+    targetOrgan: boneMarrow
+    newPartProto: SCMPlateletFactoriesPDV
     upgradeTier: 3
-    speciesBlacklist: # same as the trait, IPCs have nanite repair drones instead
-    - IPC
-    humanityCost: 2
-    humanityKey: PlateletFactories # an upgrade replaces the cost instead of adding to it
-    componentsToUser:
-    - type: PlateletFactories
-      intervalSeconds: 1
-      damagePerInterval:
-        groups:
-          Brute: -2.6 # Mk II * 1.3
-          Burn: -3.46 # Mk II * 1.3
-      critMultiplier: .25
+    speciesBlacklist: [ IPC ]
+    # SCM-end
 
 - type: entity
   parent: BaseNFFlatpack

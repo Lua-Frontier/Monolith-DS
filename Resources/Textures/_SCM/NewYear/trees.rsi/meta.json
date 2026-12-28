@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Original pixel art for Monolith-DS by OpenAI Codex",
+  "size": {
+    "x": 64,
+    "y": 96
+  },
+  "states": [
+    {
+      "name": "small"
+    },
+    {
+      "name": "medium"
+    },
+    {
+      "name": "large"
+    },
+    {
+      "name": "small-snow"
+    },
+    {
+      "name": "medium-snow"
+    },
+    {
+      "name": "large-snow"
+    },
+    {
+      "name": "medium-gifts"
+    },
+    {
+      "name": "large-gifts"
+    }
+  ]
+}

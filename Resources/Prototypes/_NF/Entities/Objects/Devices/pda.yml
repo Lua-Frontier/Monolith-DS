@@ -91,19 +91,37 @@
   parent: BaseSecurityPDA
   id: SecurityGuardPDA
   name: security guard PDA
-  description: Red to hide the stains of passenger blood.
+  description: An olive-trimmed PDA bearing a security shield. # SCM
   components:
   - type: Pda
     id: SecurityGuardIDCard
+  # SCM-start
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-interncadet
-  - type: PdaBorderColor
-    borderColor: "#757575"
+        pda-security-guard
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-security-guard
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
   - type: Icon
-    state: pda-interncadet
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-security-guard
+  - type: PdaBorderColor
+    borderColor: "#39404A"
+    accentHColor: "#697E55"
+    accentVColor: "#EBF3FA"
+  # SCM-end
 
 - type: entity
   parent: ERTLeaderPDA
@@ -304,16 +322,33 @@
       whitelist:
         tags:
         - Write
+  # SCM-start
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-hop
-  - type: PdaBorderColor
-    borderColor: "#789876"
-    accentHColor: "#447987"
+        pda-commandant
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-commandant
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
   - type: Icon
-    state: pda-hop
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-commandant
+  - type: PdaBorderColor
+    borderColor: "#2C333D"
+    accentHColor: "#697E55"
+    accentVColor: "#98A6B0"
+  # SCM-end
   - type: CartridgeLoader
     preinstalled:
     - CrewManifestCartridge
@@ -337,7 +372,14 @@
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda
+        pda-mercenary # SCM
+  # SCM-start
+  - type: Icon
+    state: pda-mercenary
+  - type: PdaBorderColor
+    borderColor: "#48484b"
+    accentVColor: "#424d2c"
+  # SCM-end
 
 - type: entity
   parent: ClearPDA
@@ -377,17 +419,33 @@
       whitelist:
         tags:
         - Write
-  - type: PdaBorderColor
-    borderColor: "#789876"
-    accentVColor: "#447987"
+  # SCM-start
   - type: Appearance
     appearanceDataInit:
       enum.PdaVisuals.PdaType:
         !type:String
-        pda-cmo
+        pda-medical-director
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-medical-director
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
   - type: Icon
-    sprite: _NF/Objects/Devices/pda.rsi
-    state: pda-cmo
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-medical-director
+  - type: PdaBorderColor
+    borderColor: "#D4E9EC"
+    accentHColor: "#00B8BA"
+    accentVColor: "#075568"
+  # SCM-end
   - type: CartridgeLoader
     preinstalled:
     - CrewManifestCartridge
@@ -399,3 +457,98 @@
     - AstroNavCartridge
     - LedgerCartridge
     - MedTekCartridge #medtek preloaded. Should be ok.
+
+# SCM-start
+- type: entity
+  parent: DocPDA
+  id: SCMDocGoldPDA
+  name: gilded director of care PDA
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-medical-director-gold
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-medical-director-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-medical-director-gold
+  - type: PdaBorderColor
+    borderColor: "#D4E9EC"
+    accentHColor: "#00B8BA"
+    accentVColor: "#D5AA59"
+
+- type: entity
+  parent: SecurityGuardPDA
+  id: SCMSecurityGuardGoldPDA
+  name: gilded security guard PDA
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-security-guard-gold
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-security-guard-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-security-guard-gold
+  - type: PdaBorderColor
+    borderColor: "#39404A"
+    accentHColor: "#697E55"
+    accentVColor: "#D5AA59"
+
+- type: entity
+  parent: SrPDA
+  id: SCMSrGoldPDA
+  name: gilded commandant PDA
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-commandant-gold
+  - type: Sprite
+    layers:
+    - map: [ "enum.PdaVisualLayers.Base" ]
+      sprite: _SCM/Objects/Devices/deputy_pda.rsi
+      state: pda-commandant-gold
+    - state: light_overlay
+      map: [ "enum.PdaVisualLayers.Flashlight" ]
+      shader: unshaded
+      visible: false
+    - state: id_overlay
+      map: [ "enum.PdaVisualLayers.IdLight" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    sprite: _SCM/Objects/Devices/deputy_pda.rsi
+    state: pda-commandant-gold
+  - type: PdaBorderColor
+    borderColor: "#2C333D"
+    accentHColor: "#697E55"
+    accentVColor: "#D5AA59"
+# SCM-end

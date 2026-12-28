@@ -58286,13 +58286,15 @@ entities:
     - type: Transform
       parent: 2
       pos: 11.5,11.5
-- proto: SpawnPointSecurityGuard
+- proto: SCMSpawnPointMarshal # SCM
   entities:
   - uid: 531
     components:
     - type: Transform
       parent: 2
       pos: -18.5,19.5
+- proto: SpawnPointSecurityGuard
+  entities:
   - uid: 1940
     components:
     - type: Transform

@@ -1,0 +1,172 @@
+- type: entity
+  id: SCMNewYearCookieBox
+  parent: BoxCardboard
+  name: New Year cookie tin
+  description: Three of each of five festive cookies.
+  components:
+  - type: Storage
+    maxItemSize: Tiny
+    grid:
+    - 0,0,4,2
+  - type: Sprite
+    sprite: _SCM/NewYear/crate.rsi
+    # SCM-start
+    layers:
+    - state: tray
+      map: [tray]
+      visible: false
+    - state: tree1
+      map: [tree1]
+      visible: false
+    - state: tree2
+      map: [tree2]
+      visible: false
+    - state: tree3
+      map: [tree3]
+      visible: false
+    - state: man1
+      map: [man1]
+      visible: false
+    - state: man2
+      map: [man2]
+      visible: false
+    - state: man3
+      map: [man3]
+      visible: false
+    - state: star1
+      map: [star1]
+      visible: false
+    - state: star2
+      map: [star2]
+      visible: false
+    - state: star3
+      map: [star3]
+      visible: false
+    - state: snow1
+      map: [snow1]
+      visible: false
+    - state: snow2
+      map: [snow2]
+      visible: false
+    - state: snow3
+      map: [snow3]
+      visible: false
+    - state: heart1
+      map: [heart1]
+      visible: false
+    - state: heart2
+      map: [heart2]
+      visible: false
+    - state: heart3
+      map: [heart3]
+      visible: false
+    - state: cookies
+      map: [lid]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.StorageVisuals.Open:
+        lid:
+          True: { visible: false }
+          False: { visible: true }
+        tray:
+          True: { visible: true }
+          False: { visible: false }
+  - type: ItemMapper
+    containerWhitelist: [storagebase]
+    spriteLayers: [tree1, tree2, tree3, man1, man2, man3, star1, star2, star3, snow1, snow2, snow3, heart1, heart2, heart3]
+    mapLayers:
+      tree1:
+        whitelist: { tags: [SCMNewYearCookieTree] }
+        minCount: 1
+      tree2:
+        whitelist: { tags: [SCMNewYearCookieTree] }
+        minCount: 2
+      tree3:
+        whitelist: { tags: [SCMNewYearCookieTree] }
+        minCount: 3
+      man1:
+        whitelist: { tags: [SCMNewYearCookieMan] }
+        minCount: 1
+      man2:
+        whitelist: { tags: [SCMNewYearCookieMan] }
+        minCount: 2
+      man3:
+        whitelist: { tags: [SCMNewYearCookieMan] }
+        minCount: 3
+      star1:
+        whitelist: { tags: [SCMNewYearCookieStar] }
+        minCount: 1
+      star2:
+        whitelist: { tags: [SCMNewYearCookieStar] }
+        minCount: 2
+      star3:
+        whitelist: { tags: [SCMNewYearCookieStar] }
+        minCount: 3
+      snow1:
+        whitelist: { tags: [SCMNewYearCookieSnow] }
+        minCount: 1
+      snow2:
+        whitelist: { tags: [SCMNewYearCookieSnow] }
+        minCount: 2
+      snow3:
+        whitelist: { tags: [SCMNewYearCookieSnow] }
+        minCount: 3
+      heart1:
+        whitelist: { tags: [SCMNewYearCookieHeart] }
+        minCount: 1
+      heart2:
+        whitelist: { tags: [SCMNewYearCookieHeart] }
+        minCount: 2
+      heart3:
+        whitelist: { tags: [SCMNewYearCookieHeart] }
+        minCount: 3
+  # SCM-end
+  - type: StorageFill
+    contents:
+    - id: SCMNewYearCookieTree
+      amount: 3
+    - id: SCMNewYearCookieMan
+      amount: 3
+    - id: SCMNewYearCookieStar
+      amount: 3
+    - id: SCMNewYearCookieSnow
+      amount: 3
+    - id: SCMNewYearCookieHeart
+      amount: 3
+
+- type: entity
+  id: SCMNewYearTreeCrate
+  parent: CrateHydroponics
+  name: medium New Year tree crate
+  description: A medium New Year tree and a tin of 15 cookies.
+  components:
+  - type: StorageFill
+    contents:
+    - id: SCMNewYearTreeMedium
+    - id: SCMNewYearCookieBox
+
+- type: entity
+  id: SCMNewYearPartyCrate
+  parent: CrateGenericSteel
+  name: New Year party crate
+  description: A wrench, two spools with 20 sections each of lights and tinsel, four presents, two fireworks boxes, two Olivier salads and a tin of cookies.
+  components:
+  - type: Sprite
+    sprite: _SCM/NewYear/crate.rsi
+  - type: Icon
+    sprite: _SCM/NewYear/crate.rsi
+  - type: StorageFill
+    contents:
+    - id: Wrench # SCM
+    - id: SCMNewYearGarlandRoll20
+    - id: SCMNewYearTinselRoll20
+    - id: SCMNewYearGiftSweets
+    - id: SCMNewYearGiftFrost
+    - id: SCMNewYearGiftHolly
+    - id: SCMNewYearGiftToys
+    - id: SCMNewYearFireworks
+      amount: 2
+    - id: SCMNewYearOlivier
+      amount: 2
+    - id: SCMNewYearCookieBox

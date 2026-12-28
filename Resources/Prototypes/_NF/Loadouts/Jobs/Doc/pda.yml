@@ -2,3 +2,17 @@
   id: DocDocPDA
   equipment:
     id: DocPDA
+
+# SCM-start
+- type: loadout
+  id: SCMDocGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobDirectorOfCare
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMDocGoldPDA
+# SCM-end

@@ -1,5 +1,7 @@
 using Content.Server._EinsteinEngines.Language;
 using Content.Shared.GameTicking;
+using Content.Shared.Body.Systems; // SCM
+using Content.Shared.Body.Organ; // SCM
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Roles;
@@ -50,10 +52,28 @@ public sealed partial class TraitSystem : EntitySystem
 
             EntityManager.RemoveComponents(args.Mob, traitPrototype.RemoveComponents); // SCM
 
-            MergeDamageProtection(args.Mob, traitPrototype.Components); // SCM
+            // SCM-start
+            // Only use the direct effects on bodies without a compatible slot.
+            var useComponents = true;
+            if (traitPrototype.TorsoOrgan is { } proto)
+            {
+                var body = EntityManager.System<SharedBodySystem>();
+                if (body.GetRootPartOrNull(args.Mob) is { } root)
+                {
+                    var organ = Spawn(proto, Transform(args.Mob).Coordinates);
+                    var slot = Comp<OrganComponent>(organ).SlotFor(root.BodyPart);
+                    useComponents = !body.CanInsertOrgan(root.Entity, slot);
+                    if (useComponents || !body.InsertOrgan(root.Entity, organ, slot))
+                        Del(organ);
+                }
+            }
 
-            // Add all components required by the prototype
-            EntityManager.AddComponents(args.Mob, traitPrototype.Components, false);
+            if (useComponents)
+            {
+                MergeDamageProtection(args.Mob, traitPrototype.Components);
+                EntityManager.AddComponents(args.Mob, traitPrototype.Components, false);
+            }
+            // SCM-end
 
             // Einstein Engines - Language begin (remove this if trait system refactor)
             // Remove/Add Languages required by the prototype

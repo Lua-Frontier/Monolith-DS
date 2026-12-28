@@ -711,6 +711,7 @@
   name: loadout-group-contractor-id
   loadouts:
   - ContractorClearNFPDA
+  - SCMContractorGoldPDA # SCM
   - ContractorSalvagePDA
   - ContractorResearchAssistantPDA
   - ContractorCargoPDA

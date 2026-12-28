@@ -1,0 +1,36 @@
+# Author Info
+# Discord: babayka30000
+
+- type: vessel
+  id: seagullUSSP
+  parent: BaseVessel
+  name: USSP seagull
+  description: USSP Atmospheric-collector ship with purpose to suck as much gases from gas clouds, as possible.
+  price: 237500
+  category: Large
+  group: USSP
+  access: USSP
+  shuttlePath: /SharedMaps/_SCM/Shuttles/USSP/seagullUSSP.yml
+  guidebookPage: null
+  class:
+  - Atmospherics
+  engine:
+  - Plasma
+
+- type: gameMap
+  id: seagullUSSP
+  mapName: 'seagull'
+  mapPath: /SharedMaps/_SCM/Shuttles/USSP/seagullUSSP.yml
+  minPlayers: 0
+  stations:
+    seagullUSSP:
+      stationProto: StandardFrontierExpeditionVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'seagull USSP-{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]

@@ -5,6 +5,11 @@ namespace Content.Shared._SCM.CCVar;
 [CVarDefs]
 public sealed class SCMCVars
 {
+    // SCM-start
+    public static readonly CVarDef<bool> AdaptiveViewport =
+        CVarDef.Create("viewport.adaptive_scaling", false, CVar.ARCHIVE | CVar.CLIENTONLY);
+    // SCM-end
+
     // SCM: account IDs sharing this client installation.
     public static readonly CVarDef<string> TraitWarningOptOut =
         CVarDef.Create("scm.trait_warning_opt_out", string.Empty, CVar.ARCHIVE | CVar.CLIENTONLY);

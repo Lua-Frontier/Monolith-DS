@@ -26,6 +26,11 @@ public sealed partial class BodyPartComponent : Component, ISurgeryToolComponent
     [DataField, AutoNetworkedField]
     public EntityUid? Body;
 
+    // SCM-start
+    [DataField]
+    public bool Mechanical;
+    // SCM-end
+
     // Shitmed Change Start
 
     [DataField, AutoNetworkedField]

@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._SCM.Body; // SCM
 using Content.Shared._SCM.Autosurgeon; // SCM
 using Content.Shared._SCM.Cyberware; // SCM
 using Content.Shared._Shitmed.BodyEffects;
@@ -102,7 +103,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             && strap.BuckledEntities.FirstOrDefault() is { Valid: true } buckled)
             target = buckled;
 
-        if (TryComp<HumanoidAppearanceComponent>(target, out var humanoid) && ent.Comp.SpeciesBlacklist.Contains(humanoid.Species))
+        if (!IsSpeciesAllowed(target, ent.Comp))
         {
             if (!_netManager.IsClient)
                 _popup.PopupEntity(Loc.GetString("autosurgeon-species-forbidden"), target, args.User.Value);
@@ -154,6 +155,15 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             return;
         }
 
+        // SCM-start
+        if (!IsSpeciesAllowed(args.Target.Value, ent.Comp)
+            || ent.Comp.NewPartProto != null && HasTieredUpgrade(args.Target.Value, ent.Comp))
+        {
+            _audio.Stop(ent.Comp.ActiveSound);
+            return;
+        }
+        // SCM-end
+
         // SCM-start: autosurgeons that install a subdermal implant
         if (ent.Comp.Implant is { } implantProto)
         {
@@ -184,16 +194,13 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             else
                 attempt.Cancel();
 
-            if (attempt.Cancelled)
+            if (attempt.Cancelled || !EntityManager.System<SharedSubdermalImplantSystem>()
+                    .ForceImplant(args.Target.Value, newImplant, implantComp)) // SCM
             {
                 Del(newImplant);
                 _popup.PopupEntity(Loc.GetString("autosurgeon-implant-failed"), args.Target.Value, args.Target.Value);
                 return;
             }
-
-            var implantedComp = EnsureComp<ImplantedComponent>(args.Target.Value);
-            implantComp.ImplantedEntity = args.Target.Value;
-            _container.Insert(newImplant, implantedComp.ImplantContainer);
 
             if (ent.Comp.OneTimeUse)
                 ent.Comp.Used = true;
@@ -279,7 +286,7 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
             else
             {
                 if (!TryComp<OrganComponent>(newPart, out var newOrganComp)
-                || !_body.CanInsertOrgan(parent, newOrganComp.SlotId))
+                    || !_body.CanInsertOrgan(parent, newOrganComp.SlotFor(parentComp))) // SCM
                 {
                     Del(newPart);
                     _audio.Stop(ent.Comp.ActiveSound);
@@ -287,13 +294,14 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
                 }
 
                 // SCM-start: the organ goes into its own slot, not into the first free one
-                if (!_body.InsertOrgan(parent, newPart, newOrganComp.SlotId))
+                var slotId = newOrganComp.SlotFor(parentComp);
+                if (!_body.InsertOrgan(parent, newPart, slotId))
                 {
-                    if (_container.TryGetContainer(parent, SharedBodySystem.GetOrganContainerId(newOrganComp.SlotId), out var slotContainer)
+                    if (_container.TryGetContainer(parent, SharedBodySystem.GetOrganContainerId(slotId), out var slotContainer)
                         && slotContainer.ContainedEntities.FirstOrDefault() is { Valid: true } oldOrgan)
                         _body.RemoveOrgan(oldOrgan);
 
-                    if (!_body.InsertOrgan(parent, newPart, newOrganComp.SlotId))
+                    if (!_body.InsertOrgan(parent, newPart, slotId))
                     {
                         Del(newPart);
                         _audio.Stop(ent.Comp.ActiveSound);
@@ -366,11 +374,32 @@ public sealed partial class AutoSurgeonSystem : EntitySystem
     }
 
     // SCM-start
+    private bool IsSpeciesAllowed(EntityUid target, AutoSurgeonComponent comp)
+    {
+        if (!TryComp<HumanoidAppearanceComponent>(target, out var humanoid))
+            return comp.SpeciesWhitelist == null;
+
+        return (comp.SpeciesWhitelist == null || comp.SpeciesWhitelist.Contains(humanoid.Species))
+            && !comp.SpeciesBlacklist.Contains(humanoid.Species);
+    }
+
     /// <summary>
     /// Whether a tiered upgrade, like platelet factories, has nothing to improve in this body.
     /// </summary>
     private bool HasTieredUpgrade(EntityUid target, AutoSurgeonComponent comp)
     {
+        if (comp.TargetOrgan != null && (comp.Implant != null || comp.UpgradeTier > 0))
+        {
+            foreach (var (uid, organ) in _body.GetBodyOrgans(target))
+            {
+                if (comp.Implant != null && organ.SlotId == comp.TargetOrgan)
+                    return true;
+
+                if (comp.UpgradeTier > 0 && TryComp<SCMBloodFactoryComponent>(uid, out var factory))
+                    return factory.Tier >= comp.UpgradeTier;
+            }
+        }
+
         if (comp.UpgradeTier <= 0 || comp.TargetOrgan != null || comp.ComponentsToUser is not { Count: > 0 } upgrades)
             return false;
 

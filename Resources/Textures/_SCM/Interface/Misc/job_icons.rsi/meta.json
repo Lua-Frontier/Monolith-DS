@@ -1,17 +1,41 @@
 {
   "version": 1,
   "license": "CC-BY-SA-3.0",
-  "copyright": "courier icon by c_quarian (discord) TSF colonel eagle by SCM.",
+  "copyright": "courier icon by c_quarian (discord) TSF colonel eagle, marshal, medical director and lead paramedic icons by SCM. Commandant recolored by SCM from _NF nfsdsheriff (https://github.com/vgstation-coders/vgstation13/blob/e71d6c4fba5a51f99b81c295dcaec4fc2f58fb19/icons/mob/screen1.dmi). Security guard recolored by SCM from SecurityOfficer (same vgstation13 source). Colossus service, mercenary and revised courier icons by SCM.",
   "size": {
     "x": 8,
     "y": 8
   },
   "states": [
     {
+      "name": "colossus_service"
+    },
+    {
+      "name": "mercenary"
+    },
+    {
+      "name": "medical_director"
+    },
+    {
       "name": "courier"
     },
     {
       "name": "tsf_colonel"
+    },
+    {
+      "name": "commandant"
+    },
+    {
+      "name": "marshal"
+    },
+    {
+      "name": "security_guard"
+    },
+    {
+      "name": "lead_paramedic"
+    },
+    {
+      "name": "paramedic"
     }
   ]
 }

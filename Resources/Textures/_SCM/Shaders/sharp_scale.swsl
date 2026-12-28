@@ -1,0 +1,12 @@
+blend_mode mix;
+
+uniform highp vec2 OUTPUT_SCALE;
+
+void fragment() {
+    // Keep a narrow transition at texel boundaries even when the scale is close to 1x.
+    const highp float sharpness = 2.25;
+    highp vec2 pos = UV / TEXTURE_PIXEL_SIZE;
+    highp vec2 edge = floor(pos + 0.5);
+    highp vec2 offset = clamp((pos - edge) * OUTPUT_SCALE * sharpness, vec2(-0.5), vec2(0.5));
+    COLOR = zTexture((edge + offset) * TEXTURE_PIXEL_SIZE);
+}

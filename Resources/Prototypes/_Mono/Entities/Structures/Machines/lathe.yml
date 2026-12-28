@@ -994,6 +994,7 @@
     # Mono end
     # SCM-start:
     - ColossusResearch
+    - SCMShipGunAssemblyColossus
     - TechDiskRecipes
     - ArmorBasic
     - ArmorAdvanced

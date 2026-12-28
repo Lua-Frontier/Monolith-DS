@@ -38,3 +38,12 @@ scm-surgery-part-leg-right = Пр. нога
 scm-surgery-part-leg-left = Лев. нога
 scm-surgery-part-foot-right = Пр. стопа
 scm-surgery-part-foot-left = Лев. стопа
+
+scm-ipc-surgery-required = Нужен исправный инструмент — { $tool }.
+scm-ipc-surgery-screwdriver = Открутить крепёж
+scm-ipc-surgery-crowbar = Сдвинуть панель корпуса
+scm-ipc-surgery-wirecutter = Перекусить соединения
+scm-ipc-surgery-multitool = Переключить проводку
+scm-ipc-surgery-welder = Заварить шов
+scm-ipc-surgery-naniteapplicator = Восстановить покрытие
+scm-ipc-surgery-start = { $user } начинает ремонт { $target }. Инструмент — { $tool }.

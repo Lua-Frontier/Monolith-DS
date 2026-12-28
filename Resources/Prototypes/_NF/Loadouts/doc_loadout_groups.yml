@@ -61,9 +61,11 @@
 - type: loadoutGroup
   id: DocPDA
   name: loadout-group-contractor-id
-  hidden: true # No point in showing this, it gets auto-selected.
+  # SCM-start
   loadouts:
   - DocDocPDA
+  - SCMDocGoldPDA
+  # SCM-end
   fallbacks:
   - DocDocPDA
 

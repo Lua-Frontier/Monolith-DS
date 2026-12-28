@@ -6,9 +6,10 @@
 - type: loadoutGroup
   id: VGInfanteerPDA
   name: loadout-group-contractor-id
-  hidden: true # No point in showing this, it gets auto-selected.
+  hidden: false # SCM
   loadouts:
   - VGInfanteerPDA
+  - SCMVGInfanteerGoldPDA # SCM
   fallbacks:
   - VGInfanteerPDA
 
@@ -20,9 +21,10 @@
 - type: loadoutGroup
   id: VGLieutenantPDA
   name: loadout-group-contractor-id
-  hidden: true # No point in showing this, it gets auto-selected.
+  hidden: false # SCM
   loadouts:
   - VGLieutenantPDA
+  - SCMVGLieutenantGoldPDA # SCM
   fallbacks:
   - VGLieutenantPDA
 
@@ -34,8 +36,47 @@
 - type: loadoutGroup
   id: VGCommanderPDA
   name: loadout-group-contractor-id
-  hidden: true # No point in showing this, it gets auto-selected.
+  hidden: false # SCM
   loadouts:
   - VGCommanderPDA
+  - SCMVGCommanderGoldPDA # SCM
   fallbacks:
   - VGCommanderPDA
+
+# SCM-start
+- type: loadout
+  id: SCMVGInfanteerGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobVGInfanteer
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMVGInfanteerGoldPDA
+
+- type: loadout
+  id: SCMVGLieutenantGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobVGLieutenant
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMVGLieutenantGoldPDA
+
+- type: loadout
+  id: SCMVGCommanderGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobVGCommander
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMVGCommanderGoldPDA
+# SCM-end

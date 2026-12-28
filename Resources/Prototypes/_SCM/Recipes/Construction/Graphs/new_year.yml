@@ -1,0 +1,313 @@
+- type: constructionGraph
+  id: SCMNewYearGarland
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: red
+      steps:
+      - material: SCMNewYearGarland
+        amount: 1
+        doAfter: 0.5
+    - to: orange
+      steps:
+      - material: SCMNewYearGarland
+        amount: 1
+        doAfter: 0.5
+    - to: yellow
+      steps:
+      - material: SCMNewYearGarland
+        amount: 1
+        doAfter: 0.5
+    - to: green
+      steps:
+      - material: SCMNewYearGarland
+        amount: 1
+        doAfter: 0.5
+    - to: cyan
+      steps:
+      - material: SCMNewYearGarland
+        amount: 1
+        doAfter: 0.5
+    - to: blue
+      steps:
+      - material: SCMNewYearGarland
+        amount: 1
+        doAfter: 0.5
+    - to: purple
+      steps:
+      - material: SCMNewYearGarland
+        amount: 1
+        doAfter: 0.5
+    - to: pink
+      steps:
+      - material: SCMNewYearGarland
+        amount: 1
+        doAfter: 0.5
+    - to: rainbow
+      steps:
+      - material: SCMNewYearGarland
+        amount: 1
+        doAfter: 0.5
+  - node: red
+    entity: SCMNewYearGarlandRed
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearGarlandRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: orange
+    entity: SCMNewYearGarlandOrange
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearGarlandRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: yellow
+    entity: SCMNewYearGarlandYellow
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearGarlandRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: green
+    entity: SCMNewYearGarlandGreen
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearGarlandRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: cyan
+    entity: SCMNewYearGarlandCyan
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearGarlandRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: blue
+    entity: SCMNewYearGarlandBlue
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearGarlandRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: purple
+    entity: SCMNewYearGarlandPurple
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearGarlandRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: pink
+    entity: SCMNewYearGarlandPink
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearGarlandRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: rainbow
+    entity: SCMNewYearGarlandRainbow
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearGarlandRoll, amount: 1 }
+      - !type:DeleteEntity {}
+
+- type: constructionGraph
+  id: SCMNewYearTinsel
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: red
+      steps:
+      - material: SCMNewYearTinsel
+        amount: 1
+        doAfter: 0.5
+    - to: orange
+      steps:
+      - material: SCMNewYearTinsel
+        amount: 1
+        doAfter: 0.5
+    - to: yellow
+      steps:
+      - material: SCMNewYearTinsel
+        amount: 1
+        doAfter: 0.5
+    - to: green
+      steps:
+      - material: SCMNewYearTinsel
+        amount: 1
+        doAfter: 0.5
+    - to: cyan
+      steps:
+      - material: SCMNewYearTinsel
+        amount: 1
+        doAfter: 0.5
+    - to: blue
+      steps:
+      - material: SCMNewYearTinsel
+        amount: 1
+        doAfter: 0.5
+    - to: purple
+      steps:
+      - material: SCMNewYearTinsel
+        amount: 1
+        doAfter: 0.5
+    - to: pink
+      steps:
+      - material: SCMNewYearTinsel
+        amount: 1
+        doAfter: 0.5
+    - to: rainbow
+      steps:
+      - material: SCMNewYearTinsel
+        amount: 1
+        doAfter: 0.5
+    - to: gold
+      steps:
+      - material: SCMNewYearTinsel
+        amount: 1
+        doAfter: 0.5
+    - to: silver
+      steps:
+      - material: SCMNewYearTinsel
+        amount: 1
+        doAfter: 0.5
+  - node: red
+    entity: SCMNewYearTinselRed
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearTinselRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: orange
+    entity: SCMNewYearTinselOrange
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearTinselRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: yellow
+    entity: SCMNewYearTinselYellow
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearTinselRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: green
+    entity: SCMNewYearTinselGreen
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearTinselRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: cyan
+    entity: SCMNewYearTinselCyan
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearTinselRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: blue
+    entity: SCMNewYearTinselBlue
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearTinselRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: purple
+    entity: SCMNewYearTinselPurple
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearTinselRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: pink
+    entity: SCMNewYearTinselPink
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearTinselRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: rainbow
+    entity: SCMNewYearTinselRainbow
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearTinselRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: gold
+    entity: SCMNewYearTinselGold
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearTinselRoll, amount: 1 }
+      - !type:DeleteEntity {}
+  - node: silver
+    entity: SCMNewYearTinselSilver
+    edges:
+    - to: start
+      steps:
+      - tool: Anchoring
+        doAfter: 0.5
+      completed:
+      - !type:SpawnPrototype { prototype: SCMNewYearTinselRoll, amount: 1 }
+      - !type:DeleteEntity {}

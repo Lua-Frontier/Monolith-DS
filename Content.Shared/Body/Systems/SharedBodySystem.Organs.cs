@@ -1,5 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 using Content.Shared.Body.Components;
+using Content.Shared._SCM.Body; // SCM
 using Content.Shared.Body.Events;
 using Content.Shared.Body.Organ;
 using Content.Shared.Body.Part;
@@ -16,6 +17,19 @@ namespace Content.Shared.Body.Systems;
 public partial class SharedBodySystem
 {
     // Shitmed Change Start
+
+    // SCM-start
+    public bool TryInsertTorsoOrgan(EntityUid body, EntityUid organ)
+    {
+        if (!TryComp<OrganComponent>(organ, out var comp))
+            return false;
+
+        foreach (var (part, torso) in GetBodyChildrenOfType(body, BodyPartType.Torso))
+            return InsertOrgan(part, organ, comp.SlotId, torso, comp);
+
+        return false;
+    }
+    // SCM-end
 
     private void InitializeOrgans()
     {
@@ -154,11 +168,19 @@ public partial class SharedBodySystem
         OrganComponent? organ = null)
     {
         if (!Resolve(organId, ref organ, logMissing: false)
-            || !Resolve(partId, ref part, logMissing: false)
-            || !CanInsertOrgan(partId, slotId, part))
-        {
+            || !Resolve(partId, ref part, logMissing: false))
             return false;
-        }
+
+        // SCM-start
+        if (slotId == organ.SlotId)
+            slotId = organ.SlotFor(part);
+
+        if (slotId == "ipcInternalModule" && !HasComp<SCMNaniteImplantComponent>(organId))
+            return false;
+
+        if (!CanInsertOrgan(partId, slotId, part))
+            return false;
+        // SCM-end
 
         var containerId = GetOrganContainerId(slotId);
 

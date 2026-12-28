@@ -12,6 +12,7 @@
     price: 15 #Goobstation - Increased price
   - type: BodyPart # Shitmed Change
     species: Cyborg
+    mechanical: true # SCM
   - type: Tag
     tags:
     - Trash

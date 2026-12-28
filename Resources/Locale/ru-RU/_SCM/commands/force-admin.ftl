@@ -1,0 +1,13 @@
+﻿cmd-forcedeadmin-desc = Временно отключает права администратора у указанного игрока. Самостоятельный возврат прав доступен через 5 минут.
+admin-manager-force-de-admin-notice = Ваши права администратора отключены. Вы сможете вернуть их командой readmin через 5 минут.
+cmd-readmin-blocked = Вы сможете вернуть права администратора через { $seconds } сек.
+cmd-forcedeadmin-help = forcedeadmin <ник>
+cmd-forcedeadmin-already = У { $player } уже отключены права администратора.
+cmd-forcedeadmin-success = Права администратора у { $player } отключены.
+cmd-forcereadmin-desc = Возвращает указанному администратору временно отключённые права.
+cmd-forcereadmin-help = forcereadmin <ник>
+cmd-forcereadmin-already = У { $player } уже активны права администратора.
+cmd-forcereadmin-success = Права администратора у { $player } восстановлены.
+cmd-forceadmin-not-admin = Игрок { $player } не является администратором.
+admin-manager-force-de-admin-message = У { $exAdminName } принудительно отключены права администратора.
+admin-manager-force-re-admin-message = У { $newAdminName } принудительно восстановлены права администратора.
