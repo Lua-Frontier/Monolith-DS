@@ -17,8 +17,15 @@ namespace Content.Server._SCM.Captcha;
 [CVarDefs]
 public sealed class CaptchaCVars
 {
+
+#if DEBUG
+    private const bool EnabledByDefault = false;
+#else
+    private const bool EnabledByDefault = true;
+#endif
+
     public static readonly CVarDef<bool> Enabled =
-        CVarDef.Create("scm.captcha_enabled", true, CVar.SERVERONLY);
+        CVarDef.Create("scm.captcha_enabled", EnabledByDefault, CVar.SERVERONLY);
 }
 
 internal sealed class LoginCaptcha
