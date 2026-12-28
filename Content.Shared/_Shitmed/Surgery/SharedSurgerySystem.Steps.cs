@@ -38,6 +38,66 @@ public abstract partial class SharedSurgerySystem
 
     private EntityQuery<SurgeryIgnoreClothingComponent> _ignoreQuery; // SCM-port-Shitmed-content.
 
+    // SCM-start
+    [Dependency] private Content.Shared.Tools.Systems.SharedToolSystem _tools = default!;
+    [Dependency] private Content.Shared.Electrocution.SharedElectrocutionSystem _electricity = default!;
+
+    protected bool IsIpc(EntityUid body) =>
+        TryComp(body, out HumanoidAppearanceComponent? appearance) && appearance.Species == "IPC";
+
+    private static readonly Dictionary<string, (string Quality, string Prototype)> EngineeringTools = new()
+    {
+        ["Scalpel"] = ("Screwing", "Screwdriver"),
+        ["Drill"] = ("Screwing", "Screwdriver"),
+        ["Retractor"] = ("Prying", "Crowbar"),
+        ["BoneSetter"] = ("Prying", "Crowbar"),
+        ["BoneSaw"] = ("Cutting", "Wirecutter"),
+        ["Hemostat"] = ("Pulsing", "Multitool"),
+        ["Tweezers"] = ("Pulsing", "Multitool"),
+        ["Cautery"] = ("Welding", "Welder"),
+        ["BoneGel"] = ("Applicating", "NaniteApplicator"),
+        ["Tending"] = ("Applicating", "NaniteApplicator"),
+    };
+
+    protected bool IsProtogen(EntityUid body) =>
+        TryComp(body, out HumanoidAppearanceComponent? appearance) && appearance.Species == "Protogen";
+
+    protected bool HasMechanicalPart(EntityUid body) =>
+        _body.GetBodyChildren(body).Any(part => part.Component.Mechanical);
+
+    private bool UsesEngineeringTools(EntityUid body, EntityUid part, EntityUid step)
+    {
+        if (IsIpc(body) || TryComp(part, out BodyPartComponent? selected) && selected.Mechanical)
+            return true;
+
+        // Protogens have a mechanical shell and limb connections, but living tissue underneath.
+        return IsProtogen(body) && GetProtoId(step)?.Id is
+            "SurgeryStepOpenIncisionScalpel" or "SurgeryStepRetractSkin" or "SurgeryStepCloseIncision" or
+            "SurgeryStepSawBones" or "SurgeryStepPriseOpenBones" or "SurgeryStepCloseBones" or "SurgeryStepMendRibcage" or
+            "SurgeryStepSawFeature" or "SurgeryStepClampInternalBleeders" or "SurgeryStepRemoveFeature";
+    }
+
+    public string? GetEngineeringTool(EntityUid body, EntityUid part, EntityUid step, string key) =>
+        UsesEngineeringTools(body, part, step) && EngineeringTools.TryGetValue(key, out var item) ? item.Prototype : null;
+
+    public string? GetEngineeringStepTool(EntityUid body, EntityUid part, EntityUid step)
+    {
+        if (!UsesEngineeringTools(body, part, step) || !TryComp(step, out SurgeryStepComponent? comp) || comp.Tool == null)
+            return null;
+
+        foreach (var key in comp.Tool.Keys)
+        {
+            if (EngineeringTools.TryGetValue(key, out var item))
+                return item.Prototype;
+        }
+
+        return null;
+    }
+
+    protected bool IsEngineeringTool(EntityUid tool) =>
+        EngineeringTools.Values.Any(item => _tools.HasQuality(tool, item.Quality));
+    // SCM-end
+
     private static readonly string[] BruteDamageTypes = { "Slash", "Blunt", "Piercing" };
     private static readonly string[] BurnDamageTypes = { "Heat", "Shock", "Cold", "Caustic" };
     private void InitializeSteps()
@@ -84,10 +144,20 @@ public abstract partial class SharedSurgerySystem
     {
         if (ent.Comp.Tool != null)
         {
-            foreach (var reg in ent.Comp.Tool.Values)
+            foreach (var (key, reg) in ent.Comp.Tool) // SCM
             {
-                if (!AnyHaveComp(args.Tools, reg.Component, out var tool, out _))
+                // SCM-start
+                var mechanical = GetEngineeringTool(args.Body, args.Part, ent, key) != null;
+                if (!FindStepTool(args.Tools, key, reg.Component, mechanical, out var tool, out _))
                     return;
+
+                if (mechanical)
+                {
+                    if (_net.IsServer)
+                        _tools.FinishSurgeryToolUse(tool, args.User);
+                    continue;
+                }
+                // SCM-end
 
                 if (_net.IsServer &&
                     TryComp(tool, out SurgeryToolComponent? toolComp) &&
@@ -329,19 +399,24 @@ public abstract partial class SharedSurgerySystem
         {
             args.ValidTools ??= new Dictionary<EntityUid, float>();
 
-            foreach (var reg in ent.Comp.Tool.Values)
+            foreach (var (key, reg) in ent.Comp.Tool) // SCM
             {
-                if (!AnyHaveComp(args.Tools, reg.Component, out var tool, out var speed))
+                // SCM-start
+                var engineeringTool = GetEngineeringTool(args.Body, args.Part, ent, key);
+                if (!FindStepTool(args.Tools, key, reg.Component, engineeringTool != null, out var tool, out var speed))
                 {
                     args.Invalid = StepInvalidReason.MissingTool;
 
-                    if (reg.Component is ISurgeryToolComponent required)
+                    if (engineeringTool != null)
+                        args.Popup = Loc.GetString("scm-ipc-surgery-required", ("tool", _prototypes.Index<EntityPrototype>(engineeringTool).Name));
+                    else if (reg.Component is ISurgeryToolComponent required)
                         args.Popup = $"You need {required.ToolName} to perform this step!";
 
                     return;
                 }
 
                 args.ValidTools[tool] = speed;
+                // SCM-end
             }
         }
     }
@@ -835,6 +910,13 @@ public abstract partial class SharedSurgerySystem
         var userName = Identity.Entity(user, EntityManager);
         var targetName = Identity.Entity(body, EntityManager);
 
+        if (GetEngineeringStepTool(body, part, step) is { } engineeringTool)
+        {
+            _popup.PopupEntity(Loc.GetString("scm-ipc-surgery-start",
+                ("user", userName), ("target", targetName), ("tool", _prototypes.Index<EntityPrototype>(engineeringTool).Name)), user);
+            return true;
+        }
+
         var locName = $"surgery-popup-procedure-{surgeryId}-step-{stepId}";
         var locResult = Loc.GetString(locName,
             ("user", userName), ("target", targetName), ("part", part));
@@ -940,7 +1022,7 @@ public abstract partial class SharedSurgerySystem
             _ => SlotFlags.NONE
         };
 
-        var check = new SurgeryCanPerformStepEvent(user, body, GetTools(user), slot);
+        var check = new SurgeryCanPerformStepEvent(user, body, part, GetTools(user), slot); // SCM
         RaiseLocalEvent(step, ref check);
         popup = check.Popup;
         validTools = check.ValidTools;
@@ -973,8 +1055,15 @@ public abstract partial class SharedSurgerySystem
         return !ev.Cancelled;
     }
 
-    private bool AnyHaveComp(List<EntityUid> tools, IComponent component, out EntityUid withComp, out float speed)
+    // SCM-start
+    private bool FindStepTool(List<EntityUid> tools, string key, IComponent component, bool mechanical, out EntityUid withComp, out float speed)
     {
+        if (mechanical)
+        {
+            speed = 1f;
+            return _tools.TryFindSurgeryTool(tools, EngineeringTools[key].Quality, out withComp);
+        }
+        // SCM-end
         foreach (var tool in tools)
         {
             if (TryComp(tool, component.GetType(), out var found) && found is ISurgeryToolComponent toolComp)

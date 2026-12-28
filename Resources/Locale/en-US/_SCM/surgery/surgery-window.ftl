@@ -38,3 +38,12 @@ scm-surgery-part-leg-right = R. leg
 scm-surgery-part-leg-left = L. leg
 scm-surgery-part-foot-right = R. foot
 scm-surgery-part-foot-left = L. foot
+
+scm-ipc-surgery-required = Required working tool — { $tool }.
+scm-ipc-surgery-screwdriver = Unscrew fasteners
+scm-ipc-surgery-crowbar = Shift the chassis panel
+scm-ipc-surgery-wirecutter = Cut connections
+scm-ipc-surgery-multitool = Reroute wiring
+scm-ipc-surgery-welder = Weld the seam
+scm-ipc-surgery-naniteapplicator = Restore the plating
+scm-ipc-surgery-start = { $user } begins repairing { $target } using the { $tool }.

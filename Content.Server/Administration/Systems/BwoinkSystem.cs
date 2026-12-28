@@ -341,9 +341,12 @@ namespace Content.Server.Administration.Systems
 
             _typingUpdateTimestamps[args.SenderSession.UserId] = (_timing.RealTime, msg.Typing);
 
-            // Non-admins can only ever type on their own ahelp, guard against fake messages
-            var isAdmin = _adminManager.GetAdminData(args.SenderSession)?.HasFlag(AdminFlags.Adminhelp) ?? false;
-            var channel = isAdmin ? msg.Channel : args.SenderSession.UserId;
+            // SCM-start
+            if (msg.Channel != args.SenderSession.UserId && !CanReply(_adminManager.GetAdminData(args.SenderSession, includeDeAdmin: true), msg.Channel))
+                return;
+
+            var channel = msg.Channel;
+            // SCM-end
             var update = new BwoinkPlayerTypingUpdated(channel, args.SenderSession.Name, msg.Typing);
 
             foreach (var admin in GetTargetAdmins())
@@ -668,6 +671,14 @@ namespace Content.Server.Administration.Systems
             OnBwoinkInternal(message, SystemUserId, webhookAdminData, body.Username, null, body.UserOnly, body.WebhookUpdate, true);
         }
 
+        // SCM-start
+        private bool CanReply(AdminData? admin, NetUserId channel)
+        {
+            return admin != null && admin.HasFlag(AdminFlags.Adminhelp, includeDeAdmin: true) &&
+                   (admin.Active || _activeConversations.ContainsKey(channel));
+        }
+        // SCM-end
+
         protected override void OnBwoinkTextMessage(BwoinkTextMessage message, EntitySessionEventArgs eventArgs)
         {
             base.OnBwoinkTextMessage(message, eventArgs);
@@ -677,14 +688,15 @@ namespace Content.Server.Administration.Systems
             // TODO: Sanitize text?
             // Confirm that this person is actually allowed to send a message here.
             var personalChannel = senderSession.UserId == message.UserId;
-            var senderAdmin = _adminManager.GetAdminData(senderSession);
-            var senderAHelpAdmin = senderAdmin?.HasFlag(AdminFlags.Adminhelp) ?? false;
-            var authorized = personalChannel && !message.AdminOnly || senderAHelpAdmin;
-            if (!authorized)
-            {
-                // Unauthorized bwoink (log?)
+            // SCM-start
+            var senderAdmin = _adminManager.GetAdminData(senderSession, includeDeAdmin: !personalChannel);
+            if (!personalChannel && !CanReply(senderAdmin, message.UserId))
                 return;
-            }
+
+            if (senderAdmin?.HasFlag(AdminFlags.Adminhelp) != true &&
+                (message.AdminOnly || !personalChannel && !message.PlaySound))
+                return;
+            // SCM-end
 
             if (_rateLimit.CountAction(eventArgs.SenderSession, RateLimitKey) != RateLimitStatus.Allowed)
                 return;
@@ -723,7 +735,7 @@ namespace Content.Server.Administration.Systems
             {
                 bwoinkText = $"[color=purple]{adminPrefix}{senderName}[/color]";
             }
-            else if (fromWebhook || senderAdmin is not null && senderAdmin.HasFlag(AdminFlags.Adminhelp)) // Frontier: anything sent via webhooks are from an admin.
+            else if (fromWebhook || senderAdmin?.HasFlag(AdminFlags.Adminhelp, includeDeAdmin: true) == true) // SCM
             {
                 // For Discord messages, use the senderName as-is since it already contains formatting
                 if (fromWebhook)
@@ -752,7 +764,7 @@ namespace Content.Server.Administration.Systems
 
             bwoinkText = $"{(fromWebhook ? Loc.GetString("bwoink-message-discord") : "")}{(message.AdminOnly ? " " + Loc.GetString("bwoink-message-admin-only") : !message.PlaySound ? " " + Loc.GetString("bwoink-message-silent") : "")} {bwoinkText}: {escapedText}";
 
-            var senderAHelpAdmin = senderAdmin?.HasFlag(AdminFlags.Adminhelp) ?? false;
+            var senderAHelpAdmin = senderAdmin?.HasFlag(AdminFlags.Adminhelp, includeDeAdmin: true) ?? false; // SCM
             // If it's not an admin / admin chooses to keep the sound and message is not an admin only message, then play it.
             var playSound = (!senderAHelpAdmin || message.PlaySound) && !message.AdminOnly;
             var msg = new BwoinkTextMessage(message.UserId, senderId, bwoinkText, playSound: playSound, adminOnly: message.AdminOnly);
@@ -780,7 +792,7 @@ namespace Content.Server.Administration.Systems
             // Notify player
             if (_playerManager.TryGetSessionById(message.UserId, out var session) && !message.AdminOnly)
             {
-                if (!admins.Contains(session.Channel))
+                if (userOnly || !admins.Contains(session.Channel)) // SCM
                 {
                     // If _overrideClientName is set, we generate a new message with the override name. The admins name will still be the original name for the webhooks.
                     if (_overrideClientName != string.Empty)
@@ -793,7 +805,7 @@ namespace Content.Server.Administration.Systems
                         {
                             overrideMsgText = $"[color=purple]{adminPrefixWebhook}{_overrideClientName}[/color]";
                         }
-                        else if (senderAdmin is not null && senderAdmin.HasFlag(AdminFlags.Adminhelp))
+                        else if (senderAdmin?.HasFlag(AdminFlags.Adminhelp, includeDeAdmin: true) == true) // SCM
                         {
                             overrideMsgText = $"[color=red]{adminPrefixWebhook}{_overrideClientName}[/color]";
                         }
@@ -877,8 +889,10 @@ namespace Content.Server.Administration.Systems
 
         private IList<INetChannel> GetTargetAdmins()
         {
-            return _adminManager.ActiveAdmins
-                .Where(p => _adminManager.GetAdminData(p)?.HasFlag(AdminFlags.Adminhelp) ?? false)
+            // SCM-start
+            return _adminManager.AllAdmins
+                .Where(p => _adminManager.HasAdminFlag(p, AdminFlags.Adminhelp, includeDeAdmin: true))
+                // SCM-end
                 .Select(p => p.Channel)
                 .ToList();
         }

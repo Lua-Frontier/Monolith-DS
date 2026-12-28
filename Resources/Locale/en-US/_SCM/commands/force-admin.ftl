@@ -1,0 +1,13 @@
+﻿cmd-forcedeadmin-desc = Temporarily disables admin privileges for a player. They can use readmin after 5 minutes.
+admin-manager-force-de-admin-notice = Your admin privileges were disabled. You can use readmin in 5 minutes.
+cmd-readmin-blocked = You can restore your admin privileges in { $seconds } seconds.
+cmd-forcedeadmin-help = forcedeadmin <username>
+cmd-forcedeadmin-already = Admin privileges are already disabled for { $player }.
+cmd-forcedeadmin-success = Disabled admin privileges for { $player }.
+cmd-forcereadmin-desc = Restores temporarily disabled admin privileges for a player.
+cmd-forcereadmin-help = forcereadmin <username>
+cmd-forcereadmin-already = Admin privileges are already active for { $player }.
+cmd-forcereadmin-success = Restored admin privileges for { $player }.
+cmd-forceadmin-not-admin = { $player } is not an administrator.
+admin-manager-force-de-admin-message = Admin privileges were forcibly disabled for { $exAdminName }.
+admin-manager-force-re-admin-message = Admin privileges were forcibly restored for { $newAdminName }.

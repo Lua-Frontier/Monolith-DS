@@ -1,4 +1,4 @@
-surgery-popup-procedure-SurgeryRemoveCNS-step-SurgeryStepRemoveOrgan = {$user} is removing the CNS implant from {$target}'s {$part}!
+﻿surgery-popup-procedure-SurgeryRemoveCNS-step-SurgeryStepRemoveOrgan = {$user} is removing the CNS implant from {$target}'s {$part}!
 surgery-popup-procedure-SurgeryInsertCNS-step-SurgeryStepInsertOrgan = {$user} is wiring a CNS implant into {$target}'s {$part}!
 surgery-popup-procedure-SurgeryRemoveMantisBlade-step-SurgeryStepRemoveOrgan = {$user} is removing the mantis blade from {$target}'s {$part}!
 surgery-popup-procedure-SurgeryInsertMantisBlade-step-SurgeryStepInsertOrgan = {$user} is implanting a mantis blade into {$target}'s {$part}!
@@ -6,3 +6,9 @@ surgery-popup-procedure-SurgeryRemoveHumanityChip-step-SurgeryStepRemoveOrgan = 
 surgery-popup-procedure-SurgeryInsertHumanityChip-step-SurgeryStepInsertOrgan = {$user} is inserting a neural chip into {$target}'s {$part}!
 surgery-popup-procedure-SurgeryRemoveSubdermalArmor-step-SurgeryStepRemoveOrgan = {$user} is removing the subdermal armor from {$target}'s {$part}!
 surgery-popup-procedure-SurgeryInsertSubdermalArmor-step-SurgeryStepInsertOrgan = {$user} is implanting subdermal armor into {$target}'s {$part}!
+surgery-popup-procedure-SCMSurgeryRemoveBoneMarrow-step-SurgeryStepRemoveOrgan = {$user} is removing the bone marrow implant from {$target}'s {$part}!
+surgery-popup-procedure-SCMSurgeryInsertBoneMarrow-step-SurgeryStepInsertOrgan = {$user} is wiring a bone marrow implant into {$target}'s {$part}!
+surgery-popup-procedure-SCMSurgeryRemoveBloodFactory-step-SurgeryStepRemoveOrgan = {$user} is removing the blood factory implant from {$target}'s {$part}!
+surgery-popup-procedure-SCMSurgeryInsertBloodFactory-step-SurgeryStepInsertOrgan = {$user} is wiring a blood factory implant into {$target}'s {$part}!
+surgery-popup-procedure-SCMSurgeryRemoveIpcInternalModule-step-SurgeryStepRemoveOrgan = {$user} is removing the nanite implant from {$target}'s {$part}!
+surgery-popup-procedure-SCMSurgeryInsertIpcInternalModule-step-SurgeryStepInsertOrgan = {$user} is wiring a nanite implant into {$target}'s {$part}!

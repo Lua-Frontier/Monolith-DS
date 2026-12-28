@@ -15,6 +15,7 @@ using Robust.Shared.ContentPack;
 using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
+using Robust.Shared.Timing; // SCM
 using Robust.Shared.Toolshed;
 using Robust.Shared.Toolshed.Errors;
 using Robust.Shared.Utility;
@@ -37,6 +38,18 @@ namespace Content.Server.Administration.Managers
 
         private readonly Dictionary<ICommonSession, AdminReg> _admins = new();
         private readonly HashSet<NetUserId> _promotedPlayers = new();
+
+        // SCM-start
+        [Dependency] private IGameTiming _timing = default!;
+        private readonly Dictionary<NetUserId, TimeSpan> _reAdminBlockedUntil = new();
+
+        internal TimeSpan GetReAdminDelay(NetUserId userId, TimeSpan now)
+        {
+            return _reAdminBlockedUntil.TryGetValue(userId, out var until) && until > now
+                ? until - now
+                : TimeSpan.Zero;
+        }
+        // SCM-end
 
         public event Action<AdminPermsChangedEventArgs>? OnPermsChanged;
 
@@ -74,7 +87,7 @@ namespace Content.Server.Administration.Managers
             return null;
         }
 
-        public void DeAdmin(ICommonSession session)
+        public void DeAdmin(ICommonSession session, bool forced = false) // SCM
         {
             if (!_admins.TryGetValue(session, out var reg))
             {
@@ -86,8 +99,16 @@ namespace Content.Server.Administration.Managers
                 return;
             }
 
-            _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-de-admin-message", ("exAdminName", session.Name)));
-            _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-became-normal-player-message"));
+            // SCM-start
+            if (forced)
+                _reAdminBlockedUntil[session.UserId] = _timing.RealTime + TimeSpan.FromMinutes(5);
+
+            var announcement = forced ? "admin-manager-force-de-admin-message" : "admin-manager-self-de-admin-message";
+            _chat.SendAdminAnnouncement(Loc.GetString(announcement, ("exAdminName", session.Name)));
+            _chat.DispatchServerMessage(session, Loc.GetString(forced
+                ? "admin-manager-force-de-admin-notice"
+                : "admin-manager-became-normal-player-message"));
+            // SCM-end
 
             UpdateDatabaseDeadminnedState(session, true);
             reg.Data.Active = false;
@@ -150,36 +171,45 @@ namespace Content.Server.Administration.Managers
             _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-disable-stealth", ("exStealthAdminName", session.Name)), flagWhitelist: AdminFlags.Stealth);
         }
 
-        public void ReAdmin(ICommonSession session)
+        public TimeSpan ReAdmin(ICommonSession session, bool forced = false) // SCM
         {
             if (!_admins.TryGetValue(session, out var reg))
             {
                 throw new ArgumentException($"Player {session} is not an admin");
             }
 
+            // SCM-start
             if (reg.Data.Active)
-            {
-                return;
-            }
+                return TimeSpan.Zero;
 
+            var delay = GetReAdminDelay(session.UserId, _timing.RealTime);
+            if (!forced && delay > TimeSpan.Zero)
+                return delay;
+
+            _reAdminBlockedUntil.Remove(session.UserId);
+            // SCM-end
             _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-became-admin-message"));
 
             UpdateDatabaseDeadminnedState(session, false);
             reg.Data.Active = true;
 
+            // SCM-start
+            var announcement = forced ? "admin-manager-force-re-admin-message" : "admin-manager-self-re-admin-message";
+            var message = Loc.GetString(announcement, ("newAdminName", session.Name));
             if (!reg.Data.Stealth)
             {
-                _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-re-admin-message", ("newAdminName", session.Name)));
+                _chat.SendAdminAnnouncement(message);
             }
             else
             {
                 _chat.DispatchServerMessage(session, Loc.GetString("admin-manager-stealthed-message"));
-                _chat.SendAdminAnnouncement(Loc.GetString("admin-manager-self-re-admin-message",
-                    ("newAdminName", session.Name)), flagWhitelist: AdminFlags.Stealth);
+                _chat.SendAdminAnnouncement(message, flagWhitelist: AdminFlags.Stealth);
             }
+            // SCM-end
 
             SendPermsChangedEvent(session);
             UpdateAdminStatus(session);
+            return TimeSpan.Zero; // SCM
         }
 
         public async void ReloadAdmin(ICommonSession player)
@@ -333,7 +363,7 @@ namespace Content.Server.Administration.Managers
                 msg.Admin = adminData.Data;
 
                 commands.AddRange(_commandPermissions.AdminCommands
-                    .Where(p => p.Value.Any(f => adminData.Data.HasFlag(f)))
+                    .Where(p => HasCommandPermission(adminData.Data, p.Key, p.Value)) // SCM
                     .Select(p => p.Key));
             }
 
@@ -424,6 +454,11 @@ namespace Content.Server.Administration.Managers
             // Make sure admin didn't disconnect while data was loading.
             if (session.Status != SessionStatus.InGame)
                 return null;
+
+            // SCM-start
+            if (result is { } admin && GetReAdminDelay(session.UserId, _timing.RealTime) > TimeSpan.Zero)
+                admin.dat.Active = false;
+            // SCM-end
 
             return result;
         }
@@ -549,23 +584,22 @@ namespace Content.Server.Administration.Managers
                 return false;
             }
 
-            var data = GetAdminData(session);
-            if (data == null)
-            {
-                // Player isn't an admin.
-                return false;
-            }
+            // SCM-start
+            var data = GetAdminData(session, includeDeAdmin: true);
+            return data != null && HasCommandPermission(data, cmdName, flagsReq);
+        }
 
-            foreach (var flagReq in flagsReq)
+        private static bool HasCommandPermission(AdminData data, string command, AdminFlags[] flags)
+        {
+            foreach (var flag in flags)
             {
-                if (data.HasFlag(flagReq))
-                {
+                if (data.HasFlag(flag, includeDeAdmin: command == "asay" && flag == AdminFlags.Adminchat))
                     return true;
-                }
             }
 
             return false;
         }
+        // SCM-end
 
         public bool CheckInvokable(CommandSpec command, ICommonSession? user, out IConError? error)
         {

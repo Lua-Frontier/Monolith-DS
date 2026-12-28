@@ -40,8 +40,7 @@
 # -- SCM: ваучер "Газели" вместо сервисного, когда будет шаттл
 - type: startingGear
   id: DeliveryCourierGear
-  equipment:
-    id: DeliveryCourierPDA
+  # SCM: PDA selected in the role loadout.
   storage:
     back:
     - PaperSCMCourierWelcome
@@ -75,6 +74,7 @@
   - ContractorEars
   - ContractorEncryptionKey
   - ContractorBoxSurvival
+  - SCMCourierPDA # SCM
   - ContractorWallet
   - ContractorCartridge
   - ContractorImplanter

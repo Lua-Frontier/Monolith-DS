@@ -23,6 +23,11 @@ public sealed partial class RevertPolymorph : EntityEffect
     {
         var entityManager = args.EntityManager;
         var uid = args.TargetEntity;
+        // SCM-start
+        if (entityManager.HasComponent<Content.Server._SCM.Chemistry.SCMAnimalTransformationComponent>(uid))
+            return;
+        // SCM-end
+
         var polySystem = entityManager.System<PolymorphSystem>();
 
         // Make it into a prototype

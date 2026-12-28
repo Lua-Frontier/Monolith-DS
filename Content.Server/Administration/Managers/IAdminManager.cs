@@ -28,18 +28,21 @@ namespace Content.Server.Administration.Managers
         /// </summary>
         IEnumerable<ICommonSession> AllAdmins { get; }
 
+        // SCM-start
         /// <summary>
         ///     De-admins an admin temporarily so they are effectively a normal player.
         /// </summary>
         /// <remarks>
-        ///     De-adminned admins are able to re-admin at any time if they so desire.
+        ///     Forced de-admin temporarily blocks self-service re-admin.
         /// </remarks>
-        void DeAdmin(ICommonSession session);
+        void DeAdmin(ICommonSession session, bool forced = false);
 
         /// <summary>
         ///     Re-admins a de-adminned admin.
         /// </summary>
-        void ReAdmin(ICommonSession session);
+        /// <returns>The remaining wait time if blocked, otherwise zero.</returns>
+        TimeSpan ReAdmin(ICommonSession session, bool forced = false);
+        // SCM-end
 
         /// <summary>
         ///     Make admin hidden from adminwho.

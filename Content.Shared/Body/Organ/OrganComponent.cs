@@ -1,4 +1,5 @@
 using Content.Shared.Body.Systems;
+using Content.Shared.Body.Part; // SCM
 using Robust.Shared.Containers;
 using Robust.Shared.GameStates;
 using Robust.Shared.Prototypes; // Shitmed Change
@@ -32,6 +33,16 @@ public sealed partial class OrganComponent : Component, ISurgeryToolComponent //
 
     [DataField, AlwaysPushInheritance]
     public string SlotId = "";
+
+    // SCM-start
+    [DataField]
+    public string? AlternativeSlotId;
+
+    public string SlotFor(BodyPartComponent part) =>
+        AlternativeSlotId is { } alternative && !part.Organs.ContainsKey(SlotId) && part.Organs.ContainsKey(alternative)
+            ? alternative
+            : SlotId;
+    // SCM-end
 
     [DataField, AlwaysPushInheritance]
     public string ToolName { get; set; } = "An organ";

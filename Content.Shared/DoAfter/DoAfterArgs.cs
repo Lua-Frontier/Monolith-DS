@@ -138,6 +138,12 @@ public sealed partial class DoAfterArgs
     [DataField]
     public float? DistanceThreshold;
 
+    // SCM-start
+    /// <summary>Check visibility instead of physical reach for the target only.</summary>
+    [DataField]
+    public bool UseTargetLineOfSight;
+    // SCM-end
+
     /// <summary>
     ///     Whether damage will cancel the DoAfter. See also <see cref="DamageThreshold"/>.
     /// </summary>
@@ -275,6 +281,7 @@ public sealed partial class DoAfterArgs
         BreakOnWeightlessMove = other.BreakOnWeightlessMove;
         MovementThreshold = other.MovementThreshold;
         DistanceThreshold = other.DistanceThreshold;
+        UseTargetLineOfSight = other.UseTargetLineOfSight; // SCM
         BreakOnDamage = other.BreakOnDamage;
         DamageThreshold = other.DamageThreshold;
         RequireCanInteract = other.RequireCanInteract;

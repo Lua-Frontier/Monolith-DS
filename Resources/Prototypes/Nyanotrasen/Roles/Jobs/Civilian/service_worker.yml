@@ -37,7 +37,7 @@
   equipment:
 #    head: ClothingHeadHatBellhop # SCM: formal suit instead of the valet outfit
     gloves: ClothingHandsGlovesColorWhite
-    id: CCServiceWorkerPDA
+    # SCM: PDA selected in the role loadout.
   storage:
     back:
     - EncryptionKeyService # Frontier

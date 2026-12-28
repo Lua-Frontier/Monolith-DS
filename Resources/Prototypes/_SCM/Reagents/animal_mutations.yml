@@ -1,0 +1,103 @@
+- type: reagent
+  id: SCMFelinase
+  name: reagent-name-scm-felinase
+  desc: reagent-desc-scm-felinase
+  group: Narcotics
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#e892bc"
+  metabolisms:
+    Narcotic:
+      metabolismRate: 2 # SCM
+      effects: []
+
+- type: reagent
+  id: SCMCaninase
+  name: reagent-name-scm-caninase
+  desc: reagent-desc-scm-caninase
+  group: Narcotics
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#d09958"
+  metabolisms:
+    Narcotic:
+      metabolismRate: 2 # SCM
+      effects: []
+
+- type: reagent
+  id: SCMProtofenidite
+  name: reagent-name-scm-protofenidite
+  desc: reagent-desc-scm-protofenidite
+  group: Narcotics
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#cd589c"
+  metabolisms:
+    Narcotic:
+      metabolismRate: 2 # SCM
+      effects: []
+
+- type: reagent
+  id: SCMProtocanizite
+  name: reagent-name-scm-protocanizite
+  desc: reagent-desc-scm-protocanizite
+  group: Narcotics
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#b87138"
+  metabolisms:
+    Narcotic:
+      metabolismRate: 2 # SCM
+      effects: []
+
+- type: reagent
+  id: SCMKoshafedride
+  name: reagent-name-scm-koshafedride
+  desc: reagent-desc-scm-koshafedride
+  group: Narcotics
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#ab2676"
+  metabolisms:
+    Narcotic:
+      metabolismRate: 2 # SCM
+      effects: []
+
+- type: reagent
+  id: SCMWufakendride
+  name: reagent-name-scm-wufakendride
+  desc: reagent-desc-scm-wufakendride
+  group: Narcotics
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#934825"
+  metabolisms:
+    Narcotic:
+      metabolismRate: 2 # SCM
+      effects: []
+
+- type: reagent
+  id: SCMDecodrite
+  name: reagent-name-scm-decodrite
+  desc: reagent-desc-scm-decodrite
+  group: Medicine
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#75c5ef"
+  metabolisms:
+    Medicine:
+      metabolismRate: 2 # SCM
+      effects: []
+
+- type: reagent
+  id: SCMDemutator
+  name: reagent-name-scm-demutator
+  desc: reagent-desc-scm-demutator
+  group: Medicine
+  physicalDesc: reagent-physical-desc-glowing
+  flavor: bitter
+  color: "#5982e5"
+  metabolisms:
+    Medicine:
+      metabolismRate: 2 # SCM
+      effects: []

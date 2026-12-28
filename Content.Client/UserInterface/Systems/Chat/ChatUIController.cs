@@ -633,14 +633,19 @@ public sealed partial class ChatUIController : UIController
             CanSendChannels |= ChatSelectChannel.Dead;
         }
 
-        // only admins can see / filter asay
+        // SCM-start
+        if (_admin.HasFlag(AdminFlags.Adminchat, includeDeAdmin: true))
+        {
+            FilterableChannels |= ChatChannel.AdminChat;
+            CanSendChannels |= ChatSelectChannel.Admin;
+        }
+        // SCM-end
+
         if (_admin.HasFlag(AdminFlags.Adminchat))
         {
             FilterableChannels |= ChatChannel.Admin;
             FilterableChannels |= ChatChannel.AdminAlert;
-            FilterableChannels |= ChatChannel.AdminChat;
             FilterableChannels |= ChatChannel.CollectiveMind; // Goobstation - Starlight collective mind port
-            CanSendChannels |= ChatSelectChannel.Admin;
         }
 
         // collective mind

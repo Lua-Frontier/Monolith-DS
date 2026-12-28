@@ -14,7 +14,7 @@
       reagents:
       - ReagentId: Fat
         Quantity: 3
-      - ReagentId: Blood
+      - ReagentId: SCMLiquidNanites # SCM
         Quantity: 10
 
 - type: entity
@@ -22,6 +22,18 @@
   name: "protogen torso"
   parent: [PartProtogen, BaseTorso]
   components:
+  # SCM-start
+  - type: BodyPart
+    organs:
+      heart: { id: heart }
+      lungs: { id: lungs }
+      stomach: { id: stomach }
+      liver: { id: liver }
+      kidneys: { id: kidneys }
+      bloodFactory: { id: bloodFactory }
+      cns: { id: cns }
+      subdermal: { id: subdermal }
+  # SCM-end
   - type: Sprite
     sprite: _Mono/Mobs/Species/Protogen/parts.rsi
     state: "torso_m"
@@ -30,7 +42,7 @@
       reagents:
       - ReagentId: Fat
         Quantity: 10
-      - ReagentId: Blood
+      - ReagentId: SCMLiquidNanites # SCM
         Quantity: 20
 
 
@@ -47,7 +59,7 @@
       reagents:
       - ReagentId: Fat
         Quantity: 5
-      - ReagentId: Blood
+      - ReagentId: SCMLiquidNanites # SCM
         Quantity: 10
 
 - type: entity

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "copyright": "Original pixel art for Monolith-DS",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "platelets-1"
+    },
+    {
+      "name": "platelets-2"
+    },
+    {
+      "name": "platelets-3"
+    },
+    {
+      "name": "nanites"
+    },
+    {
+      "name": "scram"
+    }
+  ]
+}

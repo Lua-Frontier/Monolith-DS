@@ -18,8 +18,9 @@ public sealed partial class PlayerListEntry : BoxContainer
 
     public event Action<PlayerInfo>? OnPinStatusChanged;
 
-    public void Setup(PlayerInfo info, Func<PlayerInfo, string, string>? overrideText)
+    public void Setup(PlayerInfo info, Func<PlayerInfo, string, string>? overrideText, bool showPin = true) // SCM
     {
+        PlayerEntryPinButton.Visible = showPin; // SCM
         Update(info, overrideText);
         PlayerEntryPinButton.OnPressed += HandlePinButtonPressed(info);
     }

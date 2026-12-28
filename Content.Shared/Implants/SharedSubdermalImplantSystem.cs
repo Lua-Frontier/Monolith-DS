@@ -1,4 +1,9 @@
 using Content.Shared.Actions;
+// SCM-start
+using Content.Shared.Body.Events;
+using Content.Shared.Body.Organ;
+using Content.Shared.Body.Systems;
+// SCM-end
 using Content.Shared.Implants.Components;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Events;
@@ -27,6 +32,10 @@ public abstract partial class SharedSubdermalImplantSystem : EntitySystem
 
     public override void Initialize()
     {
+        // SCM-start
+        SubscribeLocalEvent<SubdermalImplantComponent, OrganAddedToBodyEvent>(OnOrganAdded);
+        SubscribeLocalEvent<SubdermalImplantComponent, OrganRemovedFromBodyEvent>(OnOrganRemoved);
+        // SCM-end
         SubscribeLocalEvent<SubdermalImplantComponent, EntGotInsertedIntoContainerMessage>(OnInsert);
         SubscribeLocalEvent<SubdermalImplantComponent, ContainerGettingRemovedAttemptEvent>(OnRemoveAttempt);
         SubscribeLocalEvent<SubdermalImplantComponent, EntGotRemovedFromContainerMessage>(OnRemove);
@@ -36,9 +45,35 @@ public abstract partial class SharedSubdermalImplantSystem : EntitySystem
         SubscribeLocalEvent<ImplantedComponent, SuicideEvent>(RelayToImplantEvent);
     }
 
+    // SCM-start
+    private void OnOrganAdded(Entity<SubdermalImplantComponent> ent, ref OrganAddedToBodyEvent args)
+    {
+        if (_net.IsClient)
+            return;
+
+        ent.Comp.ImplantedEntity = args.Body;
+        if (ent.Comp.ImplantAction is { } action)
+            _actionsSystem.AddAction(args.Body, ref ent.Comp.Action, action, ent.Owner);
+
+        Dirty(ent);
+    }
+
+    private void OnOrganRemoved(Entity<SubdermalImplantComponent> ent, ref OrganRemovedFromBodyEvent args)
+    {
+        if (_net.IsClient)
+            return;
+
+        if (!Terminating(args.OldBody))
+            _actionsSystem.RemoveProvidedActions(args.OldBody, ent.Owner);
+
+        ent.Comp.ImplantedEntity = null;
+        Dirty(ent);
+    }
+    // SCM-end
+
     private void OnInsert(EntityUid uid, SubdermalImplantComponent component, EntGotInsertedIntoContainerMessage args)
     {
-        if (component.ImplantedEntity == null || _net.IsClient)
+        if (HasComp<OrganComponent>(uid) || component.ImplantedEntity == null || _net.IsClient) // SCM
             return;
 
         if (!string.IsNullOrWhiteSpace(component.ImplantAction))
@@ -71,7 +106,7 @@ public abstract partial class SharedSubdermalImplantSystem : EntitySystem
 
     private void OnRemove(EntityUid uid, SubdermalImplantComponent component, EntGotRemovedFromContainerMessage args)
     {
-        if (component.ImplantedEntity == null || Terminating(component.ImplantedEntity.Value))
+        if (HasComp<OrganComponent>(uid) || component.ImplantedEntity == null || Terminating(component.ImplantedEntity.Value)) // SCM
             return;
 
         if (component.ImplantAction != null)
@@ -114,7 +149,13 @@ public abstract partial class SharedSubdermalImplantSystem : EntitySystem
 
         if (TryComp<SubdermalImplantComponent>(ent, out var implant))
         {
-            ForceImplant(uid, ent, implant);
+            // SCM-start
+            if (!ForceImplant(uid, ent, implant))
+            {
+                Del(ent);
+                return null;
+            }
+            // SCM-end
         }
         else
         {
@@ -133,14 +174,19 @@ public abstract partial class SharedSubdermalImplantSystem : EntitySystem
     /// <param name="target">The entity to be implanted</param>
     /// <param name="implant"> The implant</param>
     /// <param name="component">The implant component</param>
-    public void ForceImplant(EntityUid target, EntityUid implant, SubdermalImplantComponent component)
+    public bool ForceImplant(EntityUid target, EntityUid implant, SubdermalImplantComponent component) // SCM
     {
+        // SCM-start
+        if (HasComp<OrganComponent>(implant))
+            return EntityManager.System<SharedBodySystem>().TryInsertTorsoOrgan(target, implant);
+        // SCM-end
+
         //If the target doesn't have the implanted component, add it.
         var implantedComp = EnsureComp<ImplantedComponent>(target);
         var implantContainer = implantedComp.ImplantContainer;
 
         component.ImplantedEntity = target;
-        _container.Insert(implant, implantContainer);
+        return _container.Insert(implant, implantContainer); // SCM
     }
 
     /// <summary>

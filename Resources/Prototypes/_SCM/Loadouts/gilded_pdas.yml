@@ -1,0 +1,141 @@
+- type: loadoutGroup
+  id: SCMCourierPDA
+  name: loadout-group-contractor-id
+  loadouts:
+  - SCMCourierPDA
+  - SCMCourierGoldPDA
+  fallbacks:
+  - SCMCourierPDA
+
+- type: loadout
+  id: SCMCourierPDA
+  price: 0
+  equipment:
+    id: DeliveryCourierPDA
+
+- type: entity
+  parent: DeliveryCourierPDA
+  id: SCMCourierGoldPDA
+  name: gilded courier PDA
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-courier-gold
+  - type: Icon
+    state: pda-courier-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentHColor: "#FFE2A0"
+
+- type: loadout
+  id: SCMCourierGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobDeliveryCourier
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMCourierGoldPDA
+
+- type: loadoutGroup
+  id: SCMServicePDA
+  name: loadout-group-contractor-id
+  loadouts:
+  - SCMServicePDA
+  - SCMServiceGoldPDA
+  fallbacks:
+  - SCMServicePDA
+
+- type: loadout
+  id: SCMServicePDA
+  price: 0
+  equipment:
+    id: CCServiceWorkerPDA
+
+- type: entity
+  parent: CCServiceWorkerPDA
+  id: SCMServiceGoldPDA
+  name: gilded Colossus service worker PDA
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-scm-colossus-service-gold
+  - type: Icon
+    state: pda-scm-colossus-service-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentHColor: "#FFE2A0"
+
+- type: loadout
+  id: SCMServiceGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobCCServiceWorker
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMServiceGoldPDA
+
+- type: entity
+  parent: ContractorPDA
+  id: SCMContractorGoldPDA
+  name: gilded mercenary PDA
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-mercenary-gold
+  - type: Icon
+    state: pda-mercenary-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentHColor: "#FFE2A0"
+
+- type: loadout
+  id: SCMContractorGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobPassenger
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMContractorGoldPDA
+
+- type: entity
+  parent: MercenaryPDA
+  id: SCMMercenaryGoldPDA
+  name: gilded mercenary PDA
+  components:
+  - type: Appearance
+    appearanceDataInit:
+      enum.PdaVisuals.PdaType:
+        !type:String
+        pda-mercenary-gold
+  - type: Icon
+    state: pda-mercenary-gold
+  - type: PdaBorderColor
+    borderColor: "#E9AC54"
+    accentHColor: "#FFE2A0"
+
+- type: loadout
+  id: SCMMercenaryGoldPDA
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobMercenary
+      time: 360000 # 100 hours
+  price: 500
+  equipment:
+    id: SCMMercenaryGoldPDA

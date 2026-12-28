@@ -204,14 +204,23 @@
       disableDuration: 10
 
 - type: entity
-  parent: BaseSubdermalImplant
+  parent: BaseOrganCNSImplant # SCM
   id: ScramImplant
   name: scram implant
   description: This implant randomly teleports the user within a large radius when activated.
   categories: [ HideSpawnMenu ]
   components:
-    - type: CyberwareHumanity # SCM: installed by an autosurgeon, costs humanity
+    # SCM-start
+    - type: Sprite
+      sprite: _SCM/Objects/Medical/implants.rsi
+      state: scram
+    - type: Tag
+      tags:
+      - SubdermalImplant
+      - SafetyDepositBlacklist
+    - type: CyberwareHumanity
       cost: 2
+    # SCM-end
     - type: SubdermalImplant
       implantAction: ActionActivateScramImplant
     - type: TriggerImplantAction

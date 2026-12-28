@@ -1,3 +1,4 @@
+using Content.Shared.Examine; // SCM
 using Content.Shared.Gravity;
 using Content.Shared.Hands.Components;
 using Content.Shared.Hands.EntitySystems;
@@ -10,6 +11,7 @@ namespace Content.Shared.DoAfter;
 public abstract partial class SharedDoAfterSystem : EntitySystem
 {
     [Dependency] private IDynamicTypeFactory _factory = default!;
+    [Dependency] private ExamineSystemShared _examine = default!; // SCM
     [Dependency] private SharedGravitySystem _gravity = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
@@ -203,16 +205,13 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         // Whether the user and the target are too far apart.
         if (args.Target != null)
         {
-            if (args.DistanceThreshold != null)
-            {
-                if (!_interaction.InRangeUnobstructed(args.User, args.Target.Value, args.DistanceThreshold.Value))
-                    return true;
-            }
-            else
-            {
-                if (!_interaction.InRangeUnobstructed(args.User, args.Target.Value))
-                    return true;
-            }
+            // SCM-start
+            var range = args.DistanceThreshold ?? SharedInteractionSystem.InteractionRange;
+            if (args.UseTargetLineOfSight
+                ? !_examine.InRangeUnOccluded(args.User, args.Target.Value, range)
+                : !_interaction.InRangeUnobstructed(args.User, args.Target.Value, range))
+                return true;
+            // SCM-end
         }
 
         // Whether the distance between the tool and the user has grown too much.

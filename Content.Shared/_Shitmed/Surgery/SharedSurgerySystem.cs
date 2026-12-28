@@ -122,6 +122,9 @@ public abstract partial class SharedSurgerySystem : EntitySystem
         RefreshUI(ent);
 
         // SCM-start
+        if (_net.IsServer && (IsIpc(ent) || GetEngineeringStepTool(ent, part, step) != null))
+            _electricity.TryDoElectrocution(args.User, ent, 5, TimeSpan.FromSeconds(2), true);
+
         var performed = new SurgeryStepPerformedEvent(ent, part, step, IsStepComplete(ent, part, args.Step, surgery), repeatable);
         RaiseLocalEvent(args.User, ref performed);
         // SCM-end

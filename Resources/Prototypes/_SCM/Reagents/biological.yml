@@ -130,3 +130,17 @@
         damage:
           types:
             Poison: 0.75
+
+# SCM-start
+- type: reagent
+  parent: Blood
+  id: SCMLiquidNanites
+  name: reagent-name-scm-liquid-nanites
+  desc: reagent-desc-scm-liquid-nanites
+  group: Biological
+  flavor: metallic
+  color: "#23D6CE"
+  recognizable: true
+  physicalDesc: reagent-physical-desc-metallic
+  metamorphicChangeColor: true
+# SCM-end

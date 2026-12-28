@@ -99,6 +99,9 @@ public sealed partial class AutoSurgeonComponent : Component
     /// </summary>
     [DataField]
     public HashSet<ProtoId<SpeciesPrototype>> SpeciesBlacklist = new();
+
+    [DataField]
+    public HashSet<ProtoId<SpeciesPrototype>>? SpeciesWhitelist;
     // SCM-end
 
     [DataField]

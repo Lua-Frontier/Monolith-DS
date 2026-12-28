@@ -7,6 +7,7 @@ using Content.Server.Storage.EntitySystems;
 using Content.Shared.DoAfter;
 using Content.Shared.Construction.Components;
 using Content.Shared.Exchanger;
+using Content.Shared.Examine; // SCM
 using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Storage;
@@ -24,7 +25,7 @@ namespace Content.Server._NF.Construction;
 
 public sealed partial class PartExchangerSystem : EntitySystem
 {
-    [Dependency] private SharedInteractionSystem _interaction = default!; // SCM
+    [Dependency] private ExamineSystemShared _examine = default!; // SCM
     [Dependency] private ConstructionSystem _construction = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -333,7 +334,7 @@ public sealed partial class PartExchangerSystem : EntitySystem
             return;
 
         if (component.RemoteRange is { } range
-            ? !_interaction.InRangeUnobstructed(args.User, target, range)
+            ? !_examine.InRangeUnOccluded(args.User, target, range)
             : !args.CanReach)
             return;
 
@@ -357,7 +358,10 @@ public sealed partial class PartExchangerSystem : EntitySystem
 
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, args.User, component.ExchangeDuration, new ExchangerDoAfterEvent(), uid, target: args.Target, used: uid)
         {
-            DistanceThreshold = component.RemoteRange, // SCM
+            // SCM-start
+            DistanceThreshold = component.RemoteRange,
+            UseTargetLineOfSight = component.RemoteRange != null,
+            // SCM-end
             BreakOnDamage = true,
             BreakOnMove = true
         });

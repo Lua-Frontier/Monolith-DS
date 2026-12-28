@@ -139,7 +139,7 @@
   - MachineGCSHighCircuitboard
   - MilitaryTechfabMachineCircuitboard
 
-# Printed without research on the security techfab of Colossus.
+# SCM: Colossus shipbuilding research on the Caelestinus security techfab.
 - type: latheRecipePack
   id: SCMShipGunAssemblyColossus
   recipes:

@@ -82,6 +82,10 @@
         id: liver
       kidneys:
         id: kidneys
+      # SCM-start
+      boneMarrow:
+        id: boneMarrow
+      # SCM-end
       cns: # SCM: central nervous system implants
         id: cns
       subdermal: # SCM: subdermal armor

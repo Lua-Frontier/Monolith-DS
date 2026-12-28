@@ -25,6 +25,7 @@ public sealed partial class StatusIconOverlay : Overlay
     private readonly TransformSystem _transform;
     private readonly StatusIconSystem _statusIcon;
     private readonly ShaderInstance _unshadedShader;
+    private readonly ShaderInstance _mindShieldShimmer; // SCM
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceBelowFOV;
 
@@ -35,6 +36,7 @@ public sealed partial class StatusIconOverlay : Overlay
         _sprite = _entity.System<SpriteSystem>();
         _transform = _entity.System<TransformSystem>();
         _statusIcon = _entity.System<StatusIconSystem>();
+        _mindShieldShimmer = _prototype.Index<ShaderPrototype>("SCMMindShieldShimmer").Instance(); // SCM
         _unshadedShader = _prototype.Index<ShaderPrototype>(UnshadedShader).Instance();
     }
 
@@ -74,12 +76,18 @@ public sealed partial class StatusIconOverlay : Overlay
             var countR = 0;
             var accOffsetL = 8; // Frontier: 0<8 - do not overlap the speech bubble
             var accOffsetR = 0;
-            Vector2? jobPosition = null; // SCM
+            // SCM-start
+            var shield = icons.Find(static icon => icon is SecurityIconPrototype { ID: "MindShieldIcon" });
+            var shimmer = shield != null && _statusIcon.IsVisible((uid, meta), shield);
+            // SCM-end
             icons.Sort();
 
             foreach (var proto in icons)
             {
                 // SCM-start: skip hidden icons before visibility checks and texture lookups.
+                if (proto is SecurityIconPrototype { ID: "MindShieldIcon" })
+                    continue;
+
                 var left = proto.LocationPreference == StatusIconLocationPreference.Left ||
                            proto.LocationPreference == StatusIconLocationPreference.None && countL <= countR;
                 if ((left && hideLeft) || !_statusIcon.IsVisible((uid, meta), proto))
@@ -123,16 +131,12 @@ public sealed partial class StatusIconOverlay : Overlay
                     position = new Vector2(bars.JobIconLeft,
                         EntityHealthBarOverlay.BarCenterY(comp.Bounds, bounds) - texture.Height / 2f)
                         / EyeManager.PixelsPerMeter;
-                    jobPosition = position;
                 }
-                else if (proto is SecurityIconPrototype { Layer: StatusIconLayer.Mod } && jobPosition is { } job)
-                {
-                    // The mind shield frames the job icon even when the medical HUD moves it.
-                    position = job;
-                }
-                // SCM-end
 
-                if (proto.IsShaded)
+                if (shimmer && proto is JobIconPrototype)
+                    handle.UseShader(_mindShieldShimmer);
+                // SCM-end
+                else if (proto.IsShaded)
                     handle.UseShader(null);
                 else
                     handle.UseShader(_unshadedShader);

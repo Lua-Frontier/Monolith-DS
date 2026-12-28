@@ -1,0 +1,41 @@
+- type: entity
+  parent: SurgeryBase
+  id: SCMSurgeryRemoveIpcInternalModule
+  name: Remove IPC Internal Module
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - SurgeryStepSawBones
+    - SurgeryStepClampInternalBleeders
+    - SurgeryStepRemoveOrgan
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganSlotCondition
+    organSlot: ipcInternalModule
+  - type: SurgeryOrganCondition
+    organ:
+    - type: SCMNaniteImplant
+
+- type: entity
+  parent: SurgeryBase
+  id: SCMSurgeryInsertIpcInternalModule
+  name: Insert IPC Internal Module
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Surgery
+    requirement: SurgeryOpenRibcage
+    steps:
+    - SurgeryStepSawBones
+    - SurgeryStepInsertOrgan
+    - SurgeryStepSealOrganWound
+  - type: SurgeryOrganSlotCondition
+    organSlot: ipcInternalModule
+  - type: SurgeryPartCondition
+    part: Torso
+  - type: SurgeryOrganCondition
+    organ:
+    - type: SCMNaniteImplant
+    inverse: true
+    reattaching: true

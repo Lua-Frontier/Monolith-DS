@@ -1,4 +1,4 @@
-surgery-popup-procedure-SurgeryRemoveCNS-step-SurgeryStepRemoveOrgan = { $user } извлекает имплант ЦНС из { $part } у { $target }!
+﻿surgery-popup-procedure-SurgeryRemoveCNS-step-SurgeryStepRemoveOrgan = { $user } извлекает имплант ЦНС из { $part } у { $target }!
 surgery-popup-procedure-SurgeryInsertCNS-step-SurgeryStepInsertOrgan = { $user } вживляет имплант ЦНС в { $part } у { $target }!
 surgery-popup-procedure-SurgeryRemoveMantisBlade-step-SurgeryStepRemoveOrgan = { $user } извлекает клинок богомола из { $part } у { $target }!
 surgery-popup-procedure-SurgeryInsertMantisBlade-step-SurgeryStepInsertOrgan = { $user } вживляет клинок богомола в { $part } у { $target }!
@@ -6,3 +6,9 @@ surgery-popup-procedure-SurgeryRemoveHumanityChip-step-SurgeryStepRemoveOrgan = 
 surgery-popup-procedure-SurgeryInsertHumanityChip-step-SurgeryStepInsertOrgan = { $user } вставляет нейрочип в { $part } у { $target }!
 surgery-popup-procedure-SurgeryRemoveSubdermalArmor-step-SurgeryStepRemoveOrgan = { $user } извлекает подкожную броню из { $part } у { $target }!
 surgery-popup-procedure-SurgeryInsertSubdermalArmor-step-SurgeryStepInsertOrgan = { $user } вживляет подкожную броню в { $part } у { $target }!
+surgery-popup-procedure-SCMSurgeryRemoveBoneMarrow-step-SurgeryStepRemoveOrgan = { $user } извлекает имплант костного мозга из { $part } у { $target }!
+surgery-popup-procedure-SCMSurgeryInsertBoneMarrow-step-SurgeryStepInsertOrgan = { $user } вживляет имплант костного мозга в { $part } у { $target }!
+surgery-popup-procedure-SCMSurgeryRemoveBloodFactory-step-SurgeryStepRemoveOrgan = { $user } извлекает имплант фабрики крови из { $part } у { $target }!
+surgery-popup-procedure-SCMSurgeryInsertBloodFactory-step-SurgeryStepInsertOrgan = { $user } вживляет имплант фабрики крови в { $part } у { $target }!
+surgery-popup-procedure-SCMSurgeryRemoveIpcInternalModule-step-SurgeryStepRemoveOrgan = { $user } извлекает имплант нанитов из { $part } у { $target }!
+surgery-popup-procedure-SCMSurgeryInsertIpcInternalModule-step-SurgeryStepInsertOrgan = { $user } вживляет имплант нанитов в { $part } у { $target }!
