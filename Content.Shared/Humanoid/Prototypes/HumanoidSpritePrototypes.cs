@@ -1,3 +1,4 @@
+using Content.Shared.DisplacementMap; // SCM
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
@@ -21,6 +22,15 @@ public sealed partial class HumanoidSpeciesBaseSpritesPrototype : IPrototype
      /// </summary>
      [DataField("sprites", required: true)]
      public Dictionary<HumanoidVisualLayers, string> Sprites = new();
+
+     // SCM-start
+     /// <summary>Paired direction masks for drawing the same tail below and above the body.</summary>
+     [DataField]
+     public DisplacementData? TailUnderlay;
+
+     [DataField]
+     public DisplacementData? TailOverlay;
+     // SCM-end
 }
 
 /// <summary>

@@ -115,7 +115,7 @@ public sealed partial class ResearchServerMagnetSystem : EntitySystem
                 if (count >= MaxDisksPerScan)
                     break;
 
-                if (near == xform.ParentUid || !_diskQuery.TryComp(near, out var disk))
+                if (near == xform.ParentUid || !_diskQuery.TryComp(near, out var disk) || EntityManager.IsQueuedForDeletion(near)) // SCM
                     continue;
 
                 // Only disks lying on the floor, not ones in flight or in someone's hands.

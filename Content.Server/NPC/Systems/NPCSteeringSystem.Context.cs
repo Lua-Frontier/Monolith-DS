@@ -208,7 +208,12 @@ public sealed partial class NPCSteeringSystem
         // This is to avoid popping it too early
         else if (steering.CurrentPath.TryPeek(out var node) && IsFreeSpace(uid, steering, node))
         {
-            arrived = node.Box.Contains(ourCoordinates.Position);
+            // SCM-start: waypoints on a docked ship are local to its grid.
+            var localPosition = ourCoordinates.EntityId == node.GraphUid
+                ? ourCoordinates.Position
+                : Vector2.Transform(ourMap.Position, _transform.GetInvWorldMatrix(node.GraphUid));
+            arrived = node.Box.Contains(localPosition);
+            // SCM-end
         }
         // Try getting into blocked range I guess?
         // TODO: Consider melee range or the likes.
@@ -583,17 +588,13 @@ public sealed partial class NPCSteeringSystem
         EntityUid uid,
         Angle offsetRot,
         Vector2 worldPos,
-        float agentRadius,
+        float detectionRadius, // SCM
         int layer,
         int mask,
         TransformComponent xform,
+        HashSet<EntityUid> ents, // SCM
         Span<float> danger)
     {
-        var objectRadius = 0.25f;
-        var detectionRadius = MathF.Max(0.35f, agentRadius + objectRadius);
-        var ents = _entSetPool.Get();
-        _lookup.GetEntitiesInRange(uid, detectionRadius, ents, LookupFlags.Dynamic | LookupFlags.Static | LookupFlags.Approximate);
-
         foreach (var ent in ents)
         {
             // TODO: If we can access the door or smth.
@@ -644,8 +645,6 @@ public sealed partial class NPCSteeringSystem
                 danger[i] = MathF.Max(dot * weight, danger[i]);
             }
         }
-
-        _entSetPool.Return(ents);
     }
 
     #endregion
@@ -659,24 +658,25 @@ public sealed partial class NPCSteeringSystem
         EntityUid uid,
         Angle offsetRot,
         Vector2 worldPos,
-        float agentRadius,
+        float detectionRadius, // SCM
         int layer,
         int mask,
         PhysicsComponent body,
         TransformComponent xform,
+        HashSet<EntityUid> ents, // SCM
         Span<float> danger)
     {
-        var objectRadius = 0.25f;
-        var detectionRadius = MathF.Max(0.35f, agentRadius + objectRadius);
+        // SCM-start
         var ourVelocity = body.LinearVelocity;
-        _factionQuery.TryGetComponent(uid, out var ourFaction);
-        var ents = _entSetPool.Get();
-        _lookup.GetEntitiesInRange(uid, detectionRadius, ents, LookupFlags.Dynamic | LookupFlags.Approximate);
+        if (ourVelocity == Vector2.Zero || !_factionQuery.TryGetComponent(uid, out var ourFaction))
+            return;
+        // SCM-end
 
         foreach (var ent in ents)
         {
             // TODO: If we can access the door or smth.
             if (!_physicsQuery.TryGetComponent(ent, out var otherBody) ||
+                otherBody.BodyType == BodyType.Static || // SCM: this pass used to query only the dynamic tree.
                 !otherBody.Hard ||
                 !otherBody.CanCollide ||
                 (mask & otherBody.CollisionLayer) == 0x0 &&
@@ -728,8 +728,6 @@ public sealed partial class NPCSteeringSystem
                 danger[i] = MathF.Max(dot * weight, danger[i]);
             }
         }
-
-        _entSetPool.Return(ents);
     }
 
     #endregion

@@ -4,8 +4,10 @@ using System.Numerics;
 using System.Runtime.InteropServices;
 using System.Text;
 using Content.Server.Administration;
+using Content.Server.Cargo.Components; // SCM
 using Content.Shared.Administration;
 using Content.Shared.NPC;
+using Content.Shared.Weapons.Ranged.Components; // SCM
 using Robust.Shared.Console;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
@@ -21,6 +23,7 @@ public sealed partial class ChunkStatsCommand : IConsoleCommand
     public string Command => "scm_chunkstats";
     public string Description => "Ищет чанки, которые нагружают сервер: что там лежит и куда телепортироваться.";
     public string Help => "scm_chunkstats [active|moving|npc|pile|total] [top=10]\n"
+        + "scm_chunkstats tile <net-grid> <x> <y> - один тайл по локальным координатам грида\n" // SCM
         + "  active — не спящие физические тела (по умолчанию, главная нагрузка физики)\n"
         + "  moving — тела, которые сейчас движутся\n"
         + "  npc    — активные NPC (HTN-планировщик и поиск пути)\n"
@@ -59,18 +62,26 @@ public sealed partial class ChunkStatsCommand : IConsoleCommand
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
-        if (!TryParseArgs(args, out var mode, out var top))
-        {
-            shell.WriteError(Help);
-            return;
-        }
-
         var timer = Stopwatch.StartNew();
         var transform = _entities.System<SharedTransformSystem>();
         var bodies = _entities.GetEntityQuery<PhysicsComponent>();
         var grids = _entities.GetEntityQuery<MapGridComponent>();
         var npcs = _entities.GetEntityQuery<ActiveNPCComponent>();
         var frames = new Dictionary<EntityUid, Frame>();
+        // SCM-start
+        if (args.Length > 0 && args[0].Equals("tile", StringComparison.OrdinalIgnoreCase))
+        {
+            ReportTile();
+            return;
+        }
+
+        if (!TryParseArgs(args, out var mode, out var top))
+        {
+            shell.WriteError(Help);
+            return;
+        }
+        // SCM-end
+
         var tiles = new Dictionary<(EntityUid Root, Vector2i Tile), Counts>();
         var world = new Counts();
 
@@ -173,6 +184,79 @@ public sealed partial class ChunkStatsCommand : IConsoleCommand
         }
 
         shell.WriteLine(sb.ToString());
+
+        // SCM-start
+        void ReportTile()
+        {
+            if (args.Length != 4 || !NetEntity.TryParse(args[1], out var netGrid)
+                || !int.TryParse(args[2], out var x) || !int.TryParse(args[3], out var y))
+            {
+                shell.WriteError(Help);
+                return;
+            }
+
+            if (!_entities.TryGetEntity(netGrid, out var owner)
+                || !grids.TryComp(owner.Value, out var grid)
+                || !_entities.TryGetComponent<MetaDataComponent>(owner, out var gridMeta)
+                || gridMeta.EntityPaused || gridMeta.EntityLifeStage >= EntityLifeStage.Terminating)
+            {
+                shell.WriteError("Укажите сетевой ID активного грида из scm_chunkstats.");
+                return;
+            }
+
+            var target = new Vector2i(x, y);
+            var lookup = _entities.System<EntityLookupSystem>();
+            // Use the grid's local spatial index, including sleeping items. Reject adjacent origins below.
+            var candidates = lookup.GetLocalEntitiesIntersecting(owner.Value, target, enlargement: 0f,
+                flags: LookupFlags.Uncontained | LookupFlags.Approximate, gridComp: grid);
+            var pallets = _entities.GetEntityQuery<CargoPalletComponent>();
+            var ammo = _entities.GetEntityQuery<BallisticAmmoProviderComponent>();
+            var guns = _entities.GetEntityQuery<GunComponent>();
+            var protos = new Dictionary<string, int>();
+            var counts = new Counts();
+            var sell = 0;
+            var buy = 0;
+            var empty = 0;
+            var loaded = 0;
+            var infinite = 0;
+            foreach (var uid in candidates)
+            {
+                if (!_entities.TryGetComponent<MetaDataComponent>(uid, out var meta) || meta.EntityPaused
+                    || !_entities.TryGetComponent(uid, out TransformComponent? xform)
+                    || !TryGetTile(uid, xform, meta, out var root, out var tile)
+                    || root != owner.Value || tile != target)
+                    continue;
+
+                Add(ref counts, Classify(uid, xform));
+                var proto = meta.EntityPrototype?.ID ?? "<без прототипа>";
+                protos[proto] = protos.GetValueOrDefault(proto) + 1;
+                if (xform.Anchored && pallets.TryComp(uid, out var pallet))
+                {
+                    if ((pallet.PalletType & BuySellType.Sell) != 0)
+                        sell++;
+                    if ((pallet.PalletType & BuySellType.Buy) != 0)
+                        buy++;
+                }
+
+                if (!ammo.TryComp(uid, out var provider) || guns.HasComp(uid))
+                    continue;
+
+                if (provider.InfiniteUnspawned)
+                    infinite++;
+                else if (provider.UnspawnedCount > 0 || provider.Entities.Count > 0)
+                    loaded++;
+                else
+                    empty++;
+            }
+
+            shell.WriteLine($"Грид {netGrid}, тайл ({x}, {y}). Всего {counts.Total}, незакреплённых {counts.Loose}, " +
+                $"не спят {counts.Awake}, движутся {counts.Moving}, контактов {counts.Contacts}. Поиск {timer.Elapsed.TotalMilliseconds:F1} мс.\n" +
+                $"Закреплённые паллеты: продажа {sell}, покупка {buy}. Прототипы: {TopProtos(protos)}.\n" +
+                $"Коробки и магазины: пустых {empty}, с содержимым {loaded}, бесконечных {infinite}. " +
+                "Оценка по счётчикам, включая гильзы, без расчёта цены. " +
+                "Только объекты в пространственном индексе грида, без вложенных и приостановленных.");
+        }
+        // SCM-end
 
         bool TryGetTile(EntityUid uid, TransformComponent xform, MetaDataComponent meta, out EntityUid root, out Vector2i tile)
         {

@@ -22,6 +22,7 @@ public sealed partial class GCQueueSystem : EntitySystem
     [ViewVariables] private TimeSpan _maximumProcessTime = TimeSpan.Zero;
 
     [ViewVariables] private readonly Dictionary<string, Queue<EntityUid>> _queues = new();
+    internal int PendingCount => _queues.Values.Sum(queue => queue.Count); // SCM
 
     /// <inheritdoc />
     public override void Initialize()

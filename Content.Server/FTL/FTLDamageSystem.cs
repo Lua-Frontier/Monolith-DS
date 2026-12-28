@@ -33,6 +33,8 @@ public sealed partial class FTLDamageSystem : EntitySystem
     public override void Update(float frameTime)
     {
         base.Update(frameTime);
+        if (_pendingCrushes.Count == 0) // SCM
+            return; // SCM
         
         // Current time
         var curTime = _timing.CurTime;

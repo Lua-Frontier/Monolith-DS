@@ -7,6 +7,12 @@
 #nullable enable
 
 using System.Linq;
+// SCM-start
+using Content.Server._NF.Medical.Components;
+using Content.Shared._NF.Medical;
+using Content.Shared._NF.Medical.Prototypes;
+using Content.Shared.Stacks;
+// SCM-end
 using Content.Server.Atmos.EntitySystems;
 using Content.Shared._Shitmed.Targeting;
 using Content.Shared.Actions;
@@ -28,6 +34,49 @@ namespace Content.IntegrationTests.Tests._SCM;
 public sealed class CritAndLimbTest
 {
     private static readonly string[] CritIds = { "ActionCritSuccumb", "ActionCritFakeDeath", "ActionCritLastWords" };
+
+    // SCM-start
+    [Test]
+    public async Task MedicalBountyRequiresLivingPatientAndPaysOnlyOnce()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            var em = server.EntMan;
+            var containers = server.System<SharedContainerSystem>();
+            var life = server.System<MobStateSystem>();
+            var pod = em.SpawnEntity("MachineMedicalBountyRedemption", map.GridCoords);
+            var human = em.SpawnEntity("MobHuman", map.GridCoords);
+            const string bountyId = "MurderedBlunt";
+            em.AddComponent(human, new MedicalBountyComponent
+            {
+                Bounty = server.ProtoMan.Index<MedicalBountyPrototype>(bountyId),
+                BountyInitialized = true,
+                MaxBountyValue = 100,
+            });
+            Assert.That(containers.Insert(human, containers.GetContainer(pod, "body_container")));
+
+            int Cash() => em.EntityQuery<StackComponent>().Where(s => s.StackTypeId.Id == "Credit").Sum(s => s.Count);
+            void Redeem() => em.EventBus.RaiseLocalEvent(pod, (object) new RedeemMedicalBountyMessage
+                { Actor = human, UiKey = MedicalBountyRedemptionUiKey.Key });
+
+            life.ChangeMobState(human, MobState.Dead);
+            var initial = Cash();
+            Redeem();
+            Assert.That(em.IsQueuedForDeletion(human), Is.False);
+            Assert.That(Cash(), Is.EqualTo(initial));
+
+            life.ChangeMobState(human, MobState.Alive);
+            Redeem();
+            Assert.That(em.IsQueuedForDeletion(human), Is.True);
+            Redeem();
+            Assert.That(Cash(), Is.EqualTo(initial + 100));
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
 
     [Test]
     public async Task RepeatedCritReplicatesActionsWithFreshCooldowns()

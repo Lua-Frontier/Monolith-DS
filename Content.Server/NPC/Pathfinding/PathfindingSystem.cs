@@ -128,6 +128,13 @@ namespace Content.Server.NPC.Pathfinding
 
             Parallel.For(0, amount, options, i =>
             {
+                // SCM-start: cancelled requests must also leave the queue while waiting for terrain.
+                if (_pathRequests[i].Cancellation.IsCancellationRequested)
+                {
+                    results[i] = PathResult.NoPath;
+                    return;
+                }
+                // SCM-end
                 // If we're over the limit (either time-sliced or hard cap).
                 if (_stopwatch.Elapsed >= PathTime)
                 {
@@ -201,6 +208,13 @@ namespace Content.Server.NPC.Pathfinding
 
             ArrayPool<PathResult>.Shared.Return(results);
         }
+
+        // SCM-start
+        public bool HasPortals(EntityUid grid)
+        {
+            return TryComp<GridPathfindingComponent>(grid, out var graph) && graph.PortalLookup.Count != 0;
+        }
+        // SCM-end
 
         /// <summary>
         /// Creates neighbouring edges at both locations, each leading to the other.

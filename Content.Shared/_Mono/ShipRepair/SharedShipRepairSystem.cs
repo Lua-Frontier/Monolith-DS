@@ -103,6 +103,7 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
             var localPos = childXform.LocalPosition;
             var gridIndices = _map.LocalToTile(gridUid, grid, childXform.Coordinates);
             var chunk = GetCreateChunk(repairData, gridIndices);
+            TrackOriginal(childEnt.Comp, gridUid, gridIndices); // SCM
 
             chunk.Entities[chunk.NextUid++] = new ShipRepairEntitySpecifier
             {
@@ -115,6 +116,26 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
 
         Dirty(gridUid, repairData);
     }
+
+    // SCM-start
+    private static void TrackOriginal(ShipRepairableComponent item, EntityUid grid, Vector2i tile)
+    {
+        if (!item.Blueprint.Grid.IsValid() || item.Blueprint.Grid == grid)
+            item.Blueprint = (grid, tile);
+        else
+            (item.OtherBlueprints ??= [])[grid] = tile;
+    }
+
+    public void RestoreEntity(Entity<MapGridComponent> grid, ShipRepairDataComponent data, ShipRepairEntitySpecifier spec)
+    {
+        var coords = new EntityCoordinates(grid, spec.LocalPosition);
+        var spawned = Spawn(data.EntityPalette[spec.ProtoIndex], coords);
+        _transform.SetLocalRotation(spawned, spec.Rotation);
+        spec.OriginalEntity = GetNetEntity(spawned);
+        if (TryComp<ShipRepairableComponent>(spawned, out var item))
+            TrackOriginal(item, grid, _map.LocalToTile(grid, grid.Comp, coords));
+    }
+    // SCM-end
 
     public bool TryRepairTileTile(Entity<ShipRepairDataComponent> grid, Vector2i indices)
     {

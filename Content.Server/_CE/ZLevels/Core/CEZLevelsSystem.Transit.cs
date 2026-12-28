@@ -220,9 +220,9 @@ public sealed partial class CEZLevelsSystem
     }
 
     /// <summary>Every grid currently on a map (a transit map hosts exactly one set).</summary>
-    private HashSet<EntityUid> CollectGridsOnMap(EntityUid mapUid)
+    private HashSet<EntityUid> CollectGridsOnMap(EntityUid mapUid, HashSet<EntityUid>? grids = null) // SCM
     {
-        var grids = new HashSet<EntityUid>();
+        grids ??= new HashSet<EntityUid>(); // SCM
         var children = Transform(mapUid).ChildEnumerator;
         while (children.MoveNext(out var child))
         {
@@ -237,20 +237,24 @@ public sealed partial class CEZLevelsSystem
     /// The full set a grid moves with: every grid on every layer of its transit
     /// convoy when in convoy transit, otherwise its same-map docked set.
     /// </summary>
-    public HashSet<EntityUid> CollectTransitSet(EntityUid grid)
+    // SCM-start: only reuse the convoy within the same gravity calculation.
+    public HashSet<EntityUid> CollectTransitSet(EntityUid grid) => CollectTransitSet(grid, null);
+
+    private HashSet<EntityUid> CollectTransitSet(EntityUid grid, List<EntityUid>? convoy)
     {
         if (Transform(grid).MapUid is { } map
             && TryComp<CEZTransitMapComponent>(map, out var transit)
             && (transit.TransitAbove != null || transit.TransitBelow != null))
         {
             var set = new HashSet<EntityUid>();
-            foreach (var convoyMap in GetConvoyMaps(map))
-                set.UnionWith(CollectGridsOnMap(convoyMap));
+            foreach (var convoyMap in convoy ?? GetConvoyMaps(map))
+                CollectGridsOnMap(convoyMap, set);
             return set;
         }
 
         return CollectGridSet(grid);
     }
+    // SCM-end
 
     /// <summary>
     /// Re-checks every transit convoy against current z-grid-network membership and splits

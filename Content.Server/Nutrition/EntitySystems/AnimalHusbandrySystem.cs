@@ -42,9 +42,18 @@ public sealed partial class AnimalHusbandrySystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<ReproductiveComponent, MindAddedMessage>(OnMindAdded);
+        SubscribeLocalEvent<ReproductiveComponent, MapInitEvent>(OnReproductiveMapInit); // SCM
         SubscribeLocalEvent<InfantComponent, MapInitEvent>(OnInfantMapInit);
         SubscribeLocalEvent<InfantComponent, RefreshNameModifiersEvent>(OnRefreshNameModifiers);
     }
+
+    // SCM-start: allow an immediate first attempt without replaying intervals from before spawn.
+    private void OnReproductiveMapInit(Entity<ReproductiveComponent> entity, ref MapInitEvent args)
+    {
+        if (entity.Comp.NextBreedAttempt == TimeSpan.Zero)
+            entity.Comp.NextBreedAttempt = _timing.CurTime;
+    }
+    // SCM-end
 
     // Infants spawned straight from a prototype have no end time, since time offsets in prototypes are always zero.
     private void OnInfantMapInit(Entity<InfantComponent> entity, ref MapInitEvent args)

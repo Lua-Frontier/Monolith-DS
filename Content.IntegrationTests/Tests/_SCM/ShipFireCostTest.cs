@@ -4,6 +4,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Pair;
+// SCM-start
+using Content.Client._Mono.FireControl.UI;
+using Content.Server.Shuttles.Components;
+using Content.Server.Shuttles.Systems;
+using Content.Shared._Mono.FireControl;
+using Content.Shared.Shuttles.Components;
+using Content.Shared.Shuttles.Systems;
+using Robust.Client.UserInterface;
+using Robust.Server.Player;
+// SCM-end
 using Content.Server._Mono.FireControl;
 using Content.Server.Projectiles;
 using Content.Shared._Crescent.ShipShields;
@@ -27,6 +37,85 @@ namespace Content.IntegrationTests.Tests._SCM;
 [TestFixture]
 public sealed class ShipFireCostTest
 {
+    // SCM-start
+    [Test]
+    public async Task GunneryDocksStayCurrentAcrossUiUpdates()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
+        var (server, client) = pair;
+        var map = await pair.CreateTestMap();
+        var entities = server.EntMan;
+        var ui = server.System<SharedUserInterfaceSystem>();
+        var fire = server.System<FireControlSystem>();
+        var docks = server.System<ShuttleConsoleSystem>();
+        const FireControlConsoleUiKey key = FireControlConsoleUiKey.Key;
+        EntityUid console = default, port = default;
+        var grid = entities.GetNetEntity(map.Grid.Owner);
+        FireControlWindow Window() => client.ResolveDependency<IUserInterfaceManager>()
+            .WindowRoot.Children.OfType<FireControlWindow>().Single();
+
+        await server.WaitAssertion(() =>
+        {
+            var maps = server.System<SharedMapSystem>();
+            for (var x = 0; x <= 2; x++)
+                maps.SetTile(map.Grid, map.Grid.Comp, new Vector2i(x, 0), map.Tile.Tile);
+
+            var user = entities.SpawnEntity("MobHuman", new EntityCoordinates(map.Grid, 0.5f, 0.5f));
+            server.PlayerMan.SetAttachedEntity(pair.Player!, user);
+            console = entities.SpawnEntity("ComputerGunneryConsole", new EntityCoordinates(map.Grid, 1.5f, 0.5f));
+            server.System<SharedPowerReceiverSystem>().SetNeedsPower(console, false);
+            port = entities.SpawnEntity("AirlockShuttle", new EntityCoordinates(map.Grid, 2.5f, 0.5f));
+            docks.ForgetCachedDocks();
+            Assert.That(ui.TryOpenUi(console, key, user), Is.True);
+            Assert.That(ui.TryGetUiState<FireControlConsoleBoundInterfaceState>(console, key, out var state), Is.True);
+            Assert.That(state!.NavState.Docks, Is.Empty);
+        });
+        await pair.RunTicksSync(10);
+        var netPort = entities.GetNetEntity(port);
+        await client.WaitAssertion(() => Assert.That(Window().Radar.GetDocks(grid)!.Single().Entity, Is.EqualTo(netPort)));
+
+        await server.WaitAssertion(() =>
+        {
+            var component = entities.GetComponent<FireControlConsoleComponent>(console);
+            var tick = component.LastModifiedTick;
+            docks.ForgetCachedDocks();
+            server.System<SharedRadarConsoleSystem>().SetRange(console, 1234f, entities.GetComponent<RadarConsoleComponent>(console));
+            fire.RefreshConsolesOnGrid(map.Grid);
+            Assert.That(component.LastModifiedTick, Is.EqualTo(tick));
+            Assert.That(ui.TryGetUiState<FireControlConsoleBoundInterfaceState>(console, key, out var state), Is.True);
+            Assert.That(state!.NavState.MaxRange, Is.EqualTo(1234f));
+            Assert.That(state.NavState.Docks, Is.Empty);
+        });
+        await pair.RunTicksSync(8);
+        var netConsole = entities.GetNetEntity(console);
+        await client.WaitAssertion(() =>
+        {
+            var clientUi = client.System<SharedUserInterfaceSystem>();
+            Assert.That(clientUi.TryGetUiState<FireControlConsoleBoundInterfaceState>(client.EntMan.GetEntity(netConsole),
+                key, out var state), Is.True);
+            Assert.That(state!.NavState.MaxRange, Is.EqualTo(1234f));
+            Assert.That(Window().Radar.GetDocks(grid)!.Single().Entity, Is.EqualTo(netPort));
+        });
+
+        await server.WaitAssertion(() =>
+        {
+            entities.GetComponent<DockingComponent>(port).RadarColor = Color.Red;
+            docks.ForgetCachedDocks();
+            fire.RefreshConsolesOnGrid(map.Grid);
+        });
+        await pair.RunTicksSync(8);
+        await client.WaitAssertion(() => Assert.That(Window().Radar.GetDocks(grid)!.Single().RadarColor, Is.EqualTo(Color.Red)));
+        await server.WaitAssertion(() =>
+        {
+            ui.CloseUi(console, key);
+            Assert.That(entities.GetComponent<FireControlConsoleComponent>(console).DockState, Is.Null);
+            Assert.That(ui.TryGetUiState<FireControlConsoleBoundInterfaceState>(console, key, out _), Is.False);
+            server.PlayerMan.SetAttachedEntity(pair.Player!, null);
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     [TestCase("/Maps/_SCM/Shuttles/USSP/AkulaSCM.yml")]
     [TestCase("/Maps/_SCM/Shuttles/USSP/LedokolSCM.yml")]
     public async Task FireLineMatchesFullRaycast(string path)
@@ -274,6 +363,45 @@ public sealed class ShipFireCostTest
         await server.WaitRunTicks(2);
         return flight;
     }
+
+    // SCM-start
+    [Test]
+    public async Task PointBlankShotStopsAtNearestWall()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var ent = server.EntMan;
+        var maps = server.System<SharedMapSystem>();
+        var physics = server.System<SharedPhysicsSystem>();
+        var map = await pair.CreateTestMap();
+        EntityUid front = default, rear = default, shot = default;
+
+        await server.WaitPost(() =>
+        {
+            var hull = maps.CreateGridEntity(map.MapId);
+            for (var x = 0; x < 3; x++)
+                maps.SetTile(hull, new Vector2i(x, 0), new Tile(1));
+            server.System<SharedTransformSystem>().SetWorldPosition(hull, new Vector2(50, 0));
+            front = ent.SpawnEntity("WallReinforced", new EntityCoordinates(hull, 0.5f, 0.5f));
+            rear = ent.SpawnEntity("WallReinforced", new EntityCoordinates(hull, 2.5f, 0.5f));
+
+            // Both walls are in range of the very first ray.
+            shot = ent.SpawnEntity("30mmBullet", new MapCoordinates(new Vector2(49.5f, 0.5f), map.MapId));
+            ent.GetComponent<ProjectileComponent>(shot).Weapon = shot;
+            physics.SetBodyStatus(shot, ent.GetComponent<PhysicsComponent>(shot), BodyStatus.InAir);
+            physics.SetLinearVelocity(shot, new Vector2(320, 0));
+        });
+        await server.WaitRunTicks(3);
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(ent.GetComponent<DamageableComponent>(front).TotalDamage.Float(), Is.Positive);
+            Assert.That(ent.GetComponent<DamageableComponent>(rear).TotalDamage.Float(), Is.Zero);
+            Assert.That(ent.EntityExists(shot), Is.False);
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
 
     [Test]
     public async Task FreeFlightStillHitsShields()

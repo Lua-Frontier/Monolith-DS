@@ -111,6 +111,25 @@ public sealed partial class ResearchSystem
         if (!Resolve(uid, ref component))
             return;
 
+        // SCM-start
+        ApplyTechnology(component, technology);
+        NotifyDatabaseModified(uid, component);
+    }
+
+    internal void AddTechnologies(EntityUid uid, List<TechnologyPrototype> plan, TechnologyDatabaseComponent database)
+    {
+        if (plan.Count == 0)
+            return;
+
+        foreach (var technology in plan)
+            ApplyTechnology(database, technology);
+
+        NotifyDatabaseModified(uid, database);
+    }
+
+    private void ApplyTechnology(TechnologyDatabaseComponent component, TechnologyPrototype technology)
+    {
+        // SCM-end
         //todo this needs to support some other stuff, too
         foreach (var generic in technology.GenericUnlocks)
         {
@@ -125,11 +144,17 @@ public sealed partial class ResearchSystem
                 continue;
             component.UnlockedRecipes.Add(unlock);
         }
+    }
+
+    // SCM-start
+    private void NotifyDatabaseModified(EntityUid uid, TechnologyDatabaseComponent component)
+    {
         Dirty(uid, component);
 
         var ev = new TechnologyDatabaseModifiedEvent();
         RaiseLocalEvent(uid, ref ev);
     }
+    // SCM-end
 
     /// <summary>
     ///     Returns whether a technology can be unlocked on this database,

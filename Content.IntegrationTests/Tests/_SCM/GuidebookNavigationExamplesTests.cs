@@ -12,6 +12,10 @@ using Content.Client.Salvage.UI;
 using Content.Client.Shuttles.UI;
 using Robust.Shared.GameObjects;
 using Robust.Client.UserInterface;
+// SCM-start
+using Content.Shared.Shuttles.BUIStates;
+using Robust.Shared.Map;
+// SCM-end
 
 namespace Content.IntegrationTests.Tests._SCM;
 
@@ -47,9 +51,31 @@ public sealed class GuidebookNavigationExamplesTests
                     });
                     if (window is ShuttleConsoleWindow shuttle)
                     {
+                        // SCM-start
                         shuttle.SwitchMode(ShuttleConsoleWindow.ShuttleConsoleMode.Map);
+                        var screen = shuttle.FindControl<DockingScreen>("DockContainer");
+                        var ports = screen.FindControl<Control>("DockPorts");
+                        var grid = entities.SpawnEntity(null, MapCoordinates.Nullspace);
+                        var net = entities.GetNetEntity(grid);
+                        DockingInterfaceState OnePort() => new(new()
+                        {
+                            [net] = [new DockingPortState { Entity = net, Name = "Port", Coordinates = new NetCoordinates(net, default) }]
+                        });
+                        screen.UpdateState(grid, OnePort());
+                        Assert.That(ports.ChildCount, Is.Zero);
                         shuttle.SwitchMode(ShuttleConsoleWindow.ShuttleConsoleMode.Dock);
+                        Assert.That(ports.ChildCount, Is.EqualTo(1));
+                        var button = ports.GetChild(0);
+                        screen.UpdateState(grid, OnePort());
+                        Assert.That(ports.GetChild(0), Is.SameAs(button));
                         shuttle.SwitchMode(ShuttleConsoleWindow.ShuttleConsoleMode.Nav);
+                        screen.UpdateState(grid, new DockingInterfaceState(new()));
+                        shuttle.SwitchMode(ShuttleConsoleWindow.ShuttleConsoleMode.Dock);
+                        Assert.That(ports.ChildCount, Is.Zero);
+                        Assert.That(screen.FindControl<ShuttleDockControl>("DockingControl").ViewedDock, Is.Null);
+                        shuttle.SwitchMode(ShuttleConsoleWindow.ShuttleConsoleMode.Nav);
+                        entities.DeleteEntity(grid);
+                        // SCM-end
                     }
                     if (window is FireControlWindow weapons)
                     {

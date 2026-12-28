@@ -174,9 +174,6 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
     // SCM: why the move ended, kept per blackboard since one operator instance serves every NPC with this task
     private const string StopReasonKey = "ShipMoveStopReason";
 
-    // needed so it doesn't do it twice
-    private bool _raisedEvent = false;
-
     public override void Initialize(IEntitySystemManager sysManager)
     {
         base.Initialize(sysManager);
@@ -187,7 +184,8 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
     public override async Task<(bool Valid, Dictionary<string, object>? Effects)> Plan(NPCBlackboard blackboard,
         CancellationToken cancelToken)
     {
-        if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var targetCoordinates, _entManager))
+        if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var targetCoordinates, _entManager)
+            || !targetCoordinates.IsValid(_entManager)) // SCM
         {
             return (false, null);
         }
@@ -202,12 +200,12 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
     {
         base.Startup(blackboard);
 
-        _raisedEvent = false;
-        blackboard.Remove<ShipMoveStopReason>(StopReasonKey); // SCM
+        blackboard.SetValue(StopReasonKey, ShipMoveStopReason.Interrupted); // SCM
 
         // Need to remove the planning value for execution.
         blackboard.Remove<EntityCoordinates>(NPCBlackboard.OwnerCoordinates);
-        if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var targetCoordinates, _entManager))
+        if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var targetCoordinates, _entManager)
+            || !targetCoordinates.IsValid(_entManager)) // SCM
             return;
         Angle? targetAngle = blackboard.TryGetValue<Angle>(AngleKey, out var keyAngle, _entManager) ? keyAngle : null;
 
@@ -255,6 +253,7 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
         // SCM-start: each failure records its reason, the console otherwise reported every stop as an arrival
         if (!_entManager.TryGetComponent<ShipSteererComponent>(owner, out var steerer)
             || !blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var target, _entManager)
+            || !target.IsValid(_entManager)
             || !_entManager.TryGetComponent<TransformComponent>(owner, out var xform))
             return Stop(blackboard, ShipMoveStopReason.Lost, HTNOperatorStatus.Failed);
 
@@ -294,6 +293,12 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
 
     public void ConditionalShutdown(NPCBlackboard blackboard)
     {
+        // SCM-start: task and plan shutdown may both run for the same flight.
+        if (!blackboard.TryGetValue<ShipMoveStopReason>(StopReasonKey, out var reason, _entManager))
+            return;
+        blackboard.Remove<ShipMoveStopReason>(StopReasonKey);
+        // SCM-end
+
         // Cleanup the blackboard and remove steering.
         if (blackboard.TryGetValue<CancellationTokenSource>(MovementCancelToken, out var cancelToken, _entManager))
         {
@@ -309,17 +314,7 @@ public sealed partial class ShipMoveToOperator : HTNOperator, IHtnConditionalShu
 
         var uid = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
         _steering.Stop(uid);
-        if (!_raisedEvent)
-        {
-            _raisedEvent = true;
-            // SCM-start: no recorded reason means the plan was cut from outside (NPC put to sleep, replanned)
-            var reason = blackboard.TryGetValue<ShipMoveStopReason>(StopReasonKey, out var stored, _entManager)
-                ? stored
-                : ShipMoveStopReason.Interrupted;
-            blackboard.Remove<ShipMoveStopReason>(StopReasonKey);
-            _entManager.EventBus.RaiseLocalEvent(uid, new SteeringDoneEvent(reason), false);
-            // SCM-end
-        }
+        _entManager.EventBus.RaiseLocalEvent(uid, new SteeringDoneEvent(reason), false); // SCM
     }
 
     // SCM-start

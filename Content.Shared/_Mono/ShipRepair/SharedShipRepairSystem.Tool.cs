@@ -150,16 +150,12 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
 
                     if (!ev.Handled)
                     {
-                        // if it's still on a grid, don't repair, else delete it
+                        // SCM: leave the original intact until the replacement succeeds.
                         var origXform = Transform(origUid.Value);
                         if (origXform.GridUid != null)
                         {
                             alreadyExists = true;
                             continue;
-                        }
-                        else if (_net.IsServer)
-                        {
-                            QueueDel(origUid); // Big PVS does not want us to predict this
                         }
                     }
                     needsRepair = ev.Repairable;
@@ -284,36 +280,50 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
             return;
         }
 
+        var cost = args.Cost; // SCM
         if (args.RepairId != null)
         {
+            // SCM-start
+            if (_net.IsClient || !TryComp<MapGridComponent>(targetGrid, out var grid))
+                return;
+            cost = 0;
             foreach (var id in args.RepairId)
             {
-                if (_net.IsClient)
-                    return;
+                if (!chunk.Entities.TryGetValue(id, out var spec) ||
+                    !TryGetRepairable(ent, repairData, spec, out var repairable) ||
+                    repairable.RepairCost > args.Cost - cost)
+                    continue;
 
-                if (!chunk.Entities.TryGetValue(id, out var spec))
-                    continue; // SCM: return > continue, one missing entry should not stop the rest of the batch
-
-                // this is technically copypaste code but it's different each time
                 var origUid = spec.OriginalEntity == null ? (EntityUid?)null : GetEntity(spec.OriginalEntity.Value);
-                if (origUid != null && !TerminatingOrDeleted(origUid.Value) && ent.Comp.CheckPreExistingEntities)
+                EntityUid? replace = null;
+                if (origUid != null && !TerminatingOrDeleted(origUid.Value))
                 {
                     var ev = new ShipRepairReinstateQueryEvent(true);
                     RaiseLocalEvent(origUid.Value, ref ev);
-                    // abort if we can't repair now
-                    if (!ev.Handled || !ev.Repairable)
-                        continue; // SCM: return > continue, skip only this entity, the rest of the batch is paid for
+                    if (!ev.Repairable)
+                        continue;
+                    if (!ev.Handled)
+                    {
+                        if (Transform(origUid.Value).GridUid != null)
+                            continue;
+                        replace = origUid;
+                    }
                 }
 
-                RestoreEntity(targetGrid, repairData, args.TargetGridIndices, id, spec); // SCM
+                RestoreEntity((targetGrid, grid), repairData, spec);
+                if (replace != null)
+                    QueueDel(replace);
+                cost += repairable.RepairCost;
+                RaiseNetworkEvent(new RepairEntityMessage(GetNetEntity(targetGrid), args.TargetGridIndices, id, spec));
             }
+            // SCM-end
         }
         else
         {
             TryRepairTileTile((targetGrid, repairData), args.TargetGridIndices);
         }
 
-        _charges.UseCharges(ent, args.Cost);
+        _charges.UseCharges(ent, cost); // SCM
         args.Handled = true;
     }
 
@@ -326,14 +336,6 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
                && proto.TryComp(out repairable, Factory)
                && (!proto.TryComp<ShipRepairableRestrictComponent>(out var restriction, Factory)
                    || !_whitelist.IsWhitelistFail(restriction.ToolWhitelist, tool));
-    }
-
-    private void RestoreEntity(EntityUid grid, ShipRepairDataComponent data, Vector2i tile, int id, ShipRepairEntitySpecifier spec)
-    {
-        var spawned = Spawn(data.EntityPalette[spec.ProtoIndex], new EntityCoordinates(grid, spec.LocalPosition));
-        _transform.SetLocalRotation(spawned, spec.Rotation);
-        spec.OriginalEntity = GetNetEntity(spawned);
-        RaiseNetworkEvent(new RepairEntityMessage(GetNetEntity(grid), tile, id, spec));
     }
 
     protected void CancelRepairs(Entity<ShipRepairToolComponent> ent)

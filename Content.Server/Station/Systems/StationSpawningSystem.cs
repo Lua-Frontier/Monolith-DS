@@ -342,7 +342,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
             _metaSystem.SetEntityName(entity.Value, name); // Frontier: profile.Name<name
             if (profile.FlavorText != "" && _configurationManager.GetCVar(CCVars.FlavorText))
             {
-                AddComp<DetailExaminableComponent>(entity.Value).Content = profile.FlavorText;
+                AddComp<DetailExaminableComponent>(entity.Value).Content = FormattedMessage.EscapeText(profile.FlavorText); // SCM
             }
         }
 

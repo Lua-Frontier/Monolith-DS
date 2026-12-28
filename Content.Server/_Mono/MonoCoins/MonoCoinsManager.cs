@@ -1,4 +1,5 @@
 using System.Threading.Tasks;
+using System.Threading; // SCM
 using Content.Server.Database;
 using Content.Shared._Mono.MonoCoins;
 using Robust.Server.Player;
@@ -17,7 +18,26 @@ public sealed partial class MonoCoinsManager
     [Dependency] private IServerDbManager _db = default!;
     [Dependency] private INetManager _net = default!;
 
-    private readonly ConcurrentDictionary<NetUserId, long> _cachedBalance = new();
+    // SCM-start
+    // The game thread must reserve outgoing funds before a synchronous bank purchase returns.
+    private sealed class Account
+    {
+        public readonly SemaphoreSlim Writes = new(1, 1);
+        public long? Balance;
+        public long Reserved;
+        public long Available => Math.Max(0L, (Balance ?? 0L) - Reserved);
+    }
+
+    private readonly ConcurrentDictionary<NetUserId, Account> _accounts = new();
+
+    private Account GetAccount(NetUserId userId) => _accounts.GetOrAdd(userId, static _ => new Account());
+
+    private void NotifyBalance(NetUserId userId)
+    {
+        if (_player.TryGetSessionById(userId, out var session) && session.Channel.IsConnected)
+            SendBalance(session.Channel);
+    }
+    // SCM-end
 
     public void Initialize()
     {
@@ -53,19 +73,20 @@ public sealed partial class MonoCoinsManager
     /// <returns>The player's MonoCoins balance, or 0 if not found</returns>
     public async Task<long> GetMonoCoinsBalanceAsync(NetUserId userId)
     {
-        long balance = -1;
-        if (!_cachedBalance.TryGetValue(userId, out balance))
+        // SCM-start
+        var account = GetAccount(userId);
+        if (account.Balance == null)
         {
-            balance = await _db.GetMonoCoinsAsync(userId);
-            _cachedBalance[userId] = balance;
+            var balance = await _db.GetMonoCoinsAsync(userId);
+            account.Balance ??= balance;
         }
-        return balance;
+        return account.Available;
+        // SCM-end
     }
 
     public long? GetMonoCoinsBalance(NetUserId userId)
     {
-        _cachedBalance.TryGetValue(userId, out var balance);
-        return balance;
+        return _accounts.TryGetValue(userId, out var account) ? account.Available : 0L; // SCM
     }
 
     /// <summary>
@@ -75,12 +96,20 @@ public sealed partial class MonoCoinsManager
     /// <param name="balance">The new balance</param>
     public async Task SetMonoCoinsBalanceAsync(NetUserId userId, long balance)
     {
-        var wasBalance = await GetMonoCoinsBalanceAsync(userId);
-        _cachedBalance[userId] = Math.Max(0L, balance);
-        if (_player.TryGetSessionById(userId, out var session)) {
-            SendBalance(session.Channel);
+        // SCM-start
+        var account = GetAccount(userId);
+        await account.Writes.WaitAsync();
+        try
+        {
+            await _db.SetMonoCoinsAsync(userId, balance);
+            account.Balance = Math.Max(0L, balance);
         }
-        await _db.SetMonoCoinsAsync(userId, balance);
+        finally
+        {
+            account.Writes.Release();
+        }
+        NotifyBalance(userId);
+        // SCM-end
     }
 
     /// <summary>
@@ -91,11 +120,63 @@ public sealed partial class MonoCoinsManager
     /// <returns>The new balance</returns>
     public async Task<long> AddMonoCoinsAsync(NetUserId userId, long amount)
     {
-        var wasBalance = await GetMonoCoinsBalanceAsync(userId);
-        _cachedBalance[userId] = Math.Max(0L, _cachedBalance[userId] + amount);
-        if (_player.TryGetSessionById(userId, out var session)) {
-            SendBalance(session.Channel);
+        // SCM-start
+        var account = GetAccount(userId);
+        await GetMonoCoinsBalanceAsync(userId);
+        amount = Math.Max(amount, -account.Available);
+        var debit = amount < 0 ? -amount : 0L;
+        account.Reserved += debit;
+        await account.Writes.WaitAsync();
+        try
+        {
+            account.Balance = await _db.AddMonoCoinsAsync(userId, amount);
         }
-        return await _db.AddMonoCoinsAsync(userId, amount);
+        finally
+        {
+            account.Reserved -= debit;
+            account.Writes.Release();
+            NotifyBalance(userId);
+        }
+
+        return account.Available;
+        // SCM-end
     }
+
+    // SCM-start
+    public async Task<(long Sender, long Target)?> TryTransferMonoCoinsAsync(NetUserId sender, NetUserId target,
+        long amount)
+    {
+        if (amount <= 0 || sender == target)
+            return null;
+
+        var from = GetAccount(sender);
+        var to = GetAccount(target);
+        await GetMonoCoinsBalanceAsync(sender);
+        if (from.Available < amount)
+            return null;
+
+        from.Reserved += amount;
+        var (first, second) = sender.UserId.CompareTo(target.UserId) < 0 ? (from, to) : (to, from);
+        await first.Writes.WaitAsync();
+        await second.Writes.WaitAsync();
+        try
+        {
+            if (await _db.TryTransferMonoCoinsAsync(sender, target, amount) is not { } balances)
+                return null;
+
+            from.Balance = balances.Sender;
+            to.Balance = balances.Target;
+        }
+        finally
+        {
+            from.Reserved -= amount;
+            second.Writes.Release();
+            first.Writes.Release();
+            NotifyBalance(sender);
+        }
+
+        NotifyBalance(target);
+        return (from.Available, to.Available);
+    }
+    // SCM-end
 }

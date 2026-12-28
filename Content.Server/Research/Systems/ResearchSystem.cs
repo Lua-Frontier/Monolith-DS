@@ -150,6 +150,7 @@ namespace Content.Server.Research.Systems
 
                 UpdateServer(uid, (int) server.ResearchConsoleUpdateTime.TotalSeconds, server);
             }
+            UpdatePendingConsoles(); // SCM
         }
     }
 }

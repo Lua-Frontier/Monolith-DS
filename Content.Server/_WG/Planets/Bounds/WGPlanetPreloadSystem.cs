@@ -67,7 +67,8 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
         while (_queue.Count > 0)
         {
             var preload = _queue[0];
-            if (TerminatingOrDeleted(preload.Network) || !TryComp<WGPlanetNetworkComponent>(preload.Network, out var network)
+            if (TerminatingOrDeleted(preload.Network) || EntityManager.IsQueuedForDeletion(preload.Network)
+                || !TryComp<WGPlanetNetworkComponent>(preload.Network, out var network)
                 || network.GenerationState != WGPlanetGenerationState.Forming)
             {
                 _queue.RemoveAt(0);
@@ -208,6 +209,17 @@ public sealed partial class WGPlanetPreloadSystem : EntitySystem
             return;
 
         var work = new List<Task>();
+        // SCM-start
+        var sites = new WGPlanetPreloadSitesEvent(preload.Network, ground, work);
+        RaiseLocalEvent(ref sites);
+        if (work.Count > 0)
+        {
+            await Task.WhenAll(work);
+            if (TerminatingOrDeleted(ground) || EntityManager.IsQueuedForDeletion(preload.Network))
+                return;
+            work.Clear();
+        }
+        // SCM-end
         var ev = new WGPlanetPreloadedEvent(ground, work);
         RaiseLocalEvent(ref ev);
         preload.Work = work.Count;

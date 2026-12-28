@@ -13,6 +13,7 @@ namespace Content.Server.Research.Systems;
 public sealed partial class ResearchSystem
 {
     [Dependency] private EmagSystem _emag = default!;
+    private readonly HashSet<EntityUid> _pendingConsoleUpdates = new(); // SCM
 
     private void InitializeConsole()
     {
@@ -45,13 +46,16 @@ public sealed partial class ResearchSystem
         if (!UnlockTechnology(uid, args.Id, act))
             return;
 
-        SyncClientWithServer(uid);
-        UpdateConsoleInterface(uid, component);
+        SyncClientWithServer(uid); // SCM: synchronization queues a refresh.
     }
 
     private void OnConsoleBeforeUiOpened(EntityUid uid, ResearchConsoleComponent component, BeforeActivatableUIOpenEvent args)
     {
         SyncClientWithServer(uid);
+        // SCM-start
+        _pendingConsoleUpdates.Remove(uid);
+        UpdateConsoleInterface(uid, component);
+        // SCM-end
     }
 
     private void UpdateConsoleInterface(EntityUid uid, ResearchConsoleComponent? component = null, ResearchClientComponent? clientComponent = null)
@@ -96,29 +100,45 @@ public sealed partial class ResearchSystem
         // R&D Console Rework End
     }
 
+    // SCM-start
+    private void QueueConsoleUpdate(EntityUid uid)
+    {
+        if (_uiSystem.IsUiOpen(uid, ResearchConsoleUiKey.Key))
+            _pendingConsoleUpdates.Add(uid);
+    }
+
+    private void UpdatePendingConsoles()
+    {
+        foreach (var uid in _pendingConsoleUpdates)
+        {
+            if (_uiSystem.IsUiOpen(uid, ResearchConsoleUiKey.Key))
+                UpdateConsoleInterface(uid);
+        }
+        _pendingConsoleUpdates.Clear();
+    }
+
     private void OnPointsChanged(EntityUid uid, ResearchConsoleComponent component, ref ResearchServerPointsChangedEvent args)
     {
-        if (!_uiSystem.IsUiOpen(uid, ResearchConsoleUiKey.Key))
-            return;
-        UpdateConsoleInterface(uid, component);
+        QueueConsoleUpdate(uid);
     }
 
     private void OnConsoleRegistrationChanged(EntityUid uid, ResearchConsoleComponent component, ref ResearchRegistrationChangedEvent args)
     {
         SyncClientWithServer(uid);
-        UpdateConsoleInterface(uid, component);
+        QueueConsoleUpdate(uid);
     }
 
     private void OnConsoleDatabaseModified(EntityUid uid, ResearchConsoleComponent component, ref TechnologyDatabaseModifiedEvent args)
     {
         SyncClientWithServer(uid);
-        UpdateConsoleInterface(uid, component);
+        QueueConsoleUpdate(uid);
     }
 
     private void OnConsoleDatabaseSynchronized(EntityUid uid, ResearchConsoleComponent component, ref TechnologyDatabaseSynchronizedEvent args)
     {
-        UpdateConsoleInterface(uid, component);
+        QueueConsoleUpdate(uid);
     }
+    // SCM-end
 
     private void OnEmagged(Entity<ResearchConsoleComponent> ent, ref GotEmaggedEvent args)
     {

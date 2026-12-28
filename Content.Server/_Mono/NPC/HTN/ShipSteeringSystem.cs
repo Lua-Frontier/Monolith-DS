@@ -44,7 +44,7 @@ public sealed partial class ShipSteeringSystem : EntitySystem
     [Dependency] private EntityQuery<TimedDespawnComponent> _timedQuery;
 
     private List<Entity<MapGridComponent>> _avoidGrids = new();
-    private HashSet<Entity<ShipWeaponProjectileComponent>> _avoidProjs = new();
+    private readonly HashSet<Entity<ShipWeaponProjectileComponent>> _avoidProjs = new(); // SCM
     private List<(EntityUid Uid, bool IsGrid)> _avoidPotentialEnts = new();
     private List<ObstacleCandidate> _avoidEnts = new();
 
@@ -382,36 +382,38 @@ public sealed partial class ShipSteeringSystem : EntitySystem
 
     private void ScanForObstacles(ref SteeringContext ctx, in SteeringConfig config, in BrakeContext brake)
     {
-        var SearchBuffer = config.SearchBuffer;
-        var ScanDistanceBuffer = config.ScanDistanceBuffer;
-        var ProjectileSearchBounds = config.ProjectileSearchBounds;
-
-        var shipPosVec = ctx.ShipPos.Position;
-        var shipVel = ctx.ShipBody.LinearVelocity;
-        var shipAABB = ctx.ShipGrid.LocalAABB;
-        var velAngle = ctx.ShipBody.LinearVelocity.ToWorldAngle();
-
-        var scanDistance = brake.BrakeAccel == 0f ?
-                               config.MaxObstructorDistance
-                               : MathF.Min(config.MaxObstructorDistance, brake.BrakePath * 4f);
-        scanDistance += shipAABB.Size.Length() * 0.5f + ScanDistanceBuffer;
-
-        var scanBoundsLocal = shipAABB
-            .Enlarged(SearchBuffer)
-            .ExtendToContain(new Vector2(0, scanDistance));
-
-        var scanBounds = new Box2(scanBoundsLocal.BottomLeft + shipPosVec, scanBoundsLocal.TopRight + shipPosVec);
-        var scanBoundsWorld = new Box2Rotated(scanBounds, velAngle - new Angle(Math.PI), shipPosVec);
-
-        // query for everything nearby
+        // SCM-start
+        _avoidEnts.Clear();
         _avoidGrids.Clear();
-        if (config.AvoidCollisions)
-            _mapMan.FindGridsIntersecting(ctx.ShipPos.MapId, scanBoundsWorld, ref _avoidGrids, approx: true, includeMap: false);
-
         _avoidProjs.Clear();
+        if (!config.AvoidCollisions && !config.AvoidProjectiles)
+            return;
+
+        var shipVel = ctx.ShipBody.LinearVelocity;
+        if (config.AvoidCollisions)
+        {
+            var shipPosVec = ctx.ShipPos.Position;
+            var shipAABB = ctx.ShipGrid.LocalAABB;
+            var velAngle = shipVel.ToWorldAngle();
+
+            var scanDistance = brake.BrakeAccel == 0f
+                ? config.MaxObstructorDistance
+                : MathF.Min(config.MaxObstructorDistance, brake.BrakePath * 4f);
+            scanDistance += shipAABB.Size.Length() * 0.5f + config.ScanDistanceBuffer;
+
+            var scanBoundsLocal = shipAABB
+                .Enlarged(config.SearchBuffer)
+                .ExtendToContain(new Vector2(0, scanDistance));
+
+            var scanBounds = new Box2(scanBoundsLocal.BottomLeft + shipPosVec, scanBoundsLocal.TopRight + shipPosVec);
+            var scanBoundsWorld = new Box2Rotated(scanBounds, velAngle - new Angle(Math.PI), shipPosVec);
+            _mapMan.FindGridsIntersecting(ctx.ShipPos.MapId, scanBoundsWorld, ref _avoidGrids, approx: true, includeMap: false);
+        }
+
         if (config.AvoidProjectiles)
-            _avoidProjs = _lookup.GetEntitiesInRange<ShipWeaponProjectileComponent>(
-                ctx.ShipPos, ProjectileSearchBounds, LookupFlags.Approximate | LookupFlags.Dynamic | LookupFlags.Sensors);
+            _lookup.GetEntitiesInRange(ctx.ShipPos, config.ProjectileSearchBounds, _avoidProjs,
+                LookupFlags.Approximate | LookupFlags.Dynamic | LookupFlags.Sensors);
+        // SCM-end
 
         // pool all queried ents
         _avoidPotentialEnts.Clear();
@@ -422,7 +424,6 @@ public sealed partial class ShipSteeringSystem : EntitySystem
             if (!_phaseQuery.TryComp(proj, out var phase) || phase.SourceGrid != ctx.ShipUid)
                 _avoidPotentialEnts.Add((proj, false));
 
-        _avoidEnts.Clear();
         foreach (var (ent, isGrid) in _avoidPotentialEnts)
         {
             // don't avoid ourselves or the target
@@ -471,17 +472,27 @@ public sealed partial class ShipSteeringSystem : EntitySystem
         in BrakeContext brake,
         Vector2 wishDir)
     {
-        var shipPos = ctx.ShipPos.Position;
-        var shipVel = ctx.ShipBody.LinearVelocity;
+        // SCM-start: no candidate can block the requested thrust.
+        if (_avoidEnts.Count == 0)
+            return new(null, false);
+        // SCM-end
+
         // we have to take radius so that if we rotate it doesn't clip us into the obstacle
         var shipRadius = ctx.ShipGrid.LocalAABB.Size.Length() / 2f + config.EvasionBuffer;
-
-        var targetVec = ctx.DestMapPos.Position - shipPos;
-        var normTarget = NormalizedOrZero(targetVec);
 
         // ignore collisions more than this far into the future
         var simTime = brake.BrakeAccel == 0f ? 10f : 2f * ctx.ShipBody.LinearVelocity.Length() / brake.BrakeAccel;
         simTime += config.BaseEvasionTime;
+
+        // SCM-start: only a blocked course needs alternative thrust directions.
+        _sectors.Clear();
+        var wishDirThrust = _mover.GetWorldDirectionAccel(wishDir, ctx.Shuttle, ctx.ShipBody, ctx.ShipXform);
+        _sectors.Add(new(wishDir, wishDirThrust, -1f));
+        EvaluateSectors(ref ctx, shipRadius, simTime);
+        var wishSector = _sectors[0];
+        if (wishSector.ImpactTime == null)
+            return new(null, false);
+        // SCM-end
 
         var forwardAccelVec = _mover.GetDirectionAccel(new Vector2(0f, 1f), ctx.Shuttle, ctx.ShipBody, ctx.ShipXform);
         forwardAccelVec = ctx.ShipNorthAngle.RotateVec(forwardAccelVec);
@@ -506,16 +517,22 @@ public sealed partial class ShipSteeringSystem : EntitySystem
                     _sectors.Add(new(dir, dirAccel / depth, 1f / depth));
             }
         }
-        // set scale to -1 to mark it as the wish-sector
-        var wishDirThrust = _mover.GetWorldDirectionAccel(wishDir, ctx.Shuttle, ctx.ShipBody, ctx.ShipXform);
-        var wishI = _sectors.Count;
-        _sectors.Add(new(wishDir, wishDirThrust, -1f));
+        // SCM-start: preserve the original tie-break order, including the requested course.
+        EvaluateSectors(ref ctx, shipRadius, simTime);
+        _sectors.Add(wishSector);
+        return ChooseSector(wishDir);
+    }
+
+    private void EvaluateSectors(ref SteeringContext ctx, float shipRadius, float simTime)
+    {
+        var shipPos = ctx.ShipPos.Position;
+        var shipVel = ctx.ShipBody.LinearVelocity;
+        // SCM-end
 
         foreach (var obstacle in _avoidEnts)
         {
             var obsRadius = obstacle.Radius;
             var sumRadius = obsRadius + shipRadius;
-            var obsXform = obstacle.Ent.Comp1;
             var obsPos = obstacle.Pos;
             var obsVel = obstacle.Ent.Comp2.LinearVelocity;
             var relVel = shipVel - obsVel;
@@ -605,12 +622,12 @@ public sealed partial class ShipSteeringSystem : EntitySystem
                 _sectors[i] = new(sector.Input, sector.Accel, sector.Scale, ctime, sector.Threat + obstacle.Threat);
             }
         }
+    }
 
-        // choose wish if clear
-        var wishSector = _sectors[wishI];
-        if (wishSector.ImpactTime == null)
-            return new(null, false);
-
+    // SCM-start
+    private AvoidanceResult ChooseSector(Vector2 wishDir)
+    {
+        // SCM-end
         // neither is clear, search for something that is
         var closestSector = (int?)null;
         var closestDistance = float.PositiveInfinity;

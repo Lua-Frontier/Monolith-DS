@@ -11,6 +11,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 using Content.Server._NF.Worldgen.Components.Debris; // Frontier
+using Content.Server._Mono.GridClaimer; // SCM
 
 namespace Content.Server.Worldgen.Systems.Debris;
 
@@ -52,46 +53,46 @@ public sealed partial class DebrisFeaturePlacerSystem : BaseWorldSystem
         args.Cancelled |= HasComp<LoadedChunkComponent>(component.OwningController);
     }
 
+    // SCM-start
+    private bool IsClaimed(EntityUid uid)
+    {
+        return TryComp<ClaimableGridComponent>(uid, out var claimable) && claimable.Claimed;
+    }
+    // SCM-end
+
     /// <summary>
     ///     Handles debris moving, and making sure it stays parented to a chunk for loading purposes.
     /// </summary>
     private void OnDebrisMove(EntityUid uid, OwnedDebrisComponent component, ref MoveEvent args)
     {
-        if (!HasComp<WorldChunkComponent>(component.OwningController))
-            return; // Redundant logic, prolly needs it's own handler for your custom system.
-
-        var placer = Comp<DebrisFeaturePlacerControllerComponent>(component.OwningController);
+        // SCM-start: world chunks are in nullspace. Their Map field owns the world link.
         var xform = args.Component;
-        var ownerXform = Transform(component.OwningController);
-        if (xform.MapUid is null || ownerXform.MapUid is null)
-            return; // not our problem
+        if (xform.MapUid is not { } map || TerminatingOrDeleted(uid) ||
+            !TryComp<WorldChunkComponent>(component.OwningController, out var owner) ||
+            !TryComp<DebrisFeaturePlacerControllerComponent>(component.OwningController, out var placer))
+            return;
 
-        if (xform.MapUid != ownerXform.MapUid)
-        {
-            _sawmill.Error($"Somehow debris {uid} left it's expected map! Unparenting it to avoid issues.");
-            RemCompDeferred<OwnedDebrisComponent>(uid);
+        var position = _xformSys.GetWorldPosition(xform);
+        var coords = WorldGen.WorldToChunkCoords(position).Floored();
+        if (map == owner.Map && coords == owner.Coordinates)
+            return;
+
+        if (placer.OwnedDebris.GetValueOrDefault(component.LastKey) == uid)
             placer.OwnedDebris.Remove(component.LastKey);
-            return;
-        }
 
-        // SCM-start
-        if (TryComp<WorldChunkComponent>(component.OwningController, out var ownerChunk) &&
-            ownerChunk.Coordinates == GetChunkCoords(uid, xform))
-            return;
-        // SCM-end
-
-        placer.OwnedDebris.Remove(component.LastKey);
-        var newChunk = GetOrCreateChunk(GetChunkCoords(uid), xform.MapUid!.Value);
-        if (newChunk is null || !TryComp<DebrisFeaturePlacerControllerComponent>(newChunk, out var newPlacer))
+        if (map != owner.Map || !HasComp<WorldControllerComponent>(map) ||
+            GetOrCreateChunk(coords, map) is not { } newChunk ||
+            !TryComp<DebrisFeaturePlacerControllerComponent>(newChunk, out var newPlacer) ||
+            newPlacer.OwnedDebris.GetValueOrDefault(position) is { } existing && !TerminatingOrDeleted(existing))
         {
-            // Whelp.
             RemCompDeferred<OwnedDebrisComponent>(uid);
             return;
         }
 
-        newPlacer.OwnedDebris[_xformSys.GetWorldPosition(xform)] = uid; // Change our owner.
-        component.OwningController = newChunk.Value;
-        component.LastKey = _xformSys.GetWorldPosition(xform); // SCM
+        newPlacer.OwnedDebris[position] = uid;
+        component.OwningController = newChunk;
+        component.LastKey = position;
+        // SCM-end
     }
 
     /// <summary>
@@ -102,8 +103,7 @@ public sealed partial class DebrisFeaturePlacerSystem : BaseWorldSystem
         if (!TryComp<DebrisFeaturePlacerControllerComponent>(component.OwningController, out var placer))
             return;
 
-        placer.OwnedDebris[component.LastKey] = null;
-        if (Terminating(uid))
+        if (placer.OwnedDebris.GetValueOrDefault(component.LastKey) == uid) // SCM
             placer.OwnedDebris.Remove(component.LastKey);
     }
 
@@ -115,7 +115,7 @@ public sealed partial class DebrisFeaturePlacerSystem : BaseWorldSystem
     {
         foreach (var (_, debris) in component.OwnedDebris) // Mono Re-add
         {
-            if (debris is not null)
+            if (debris is not null && !IsClaimed(debris.Value)) // SCM
                 _gc.TryGCEntity(debris.Value); // gonb.
         }
 
@@ -181,8 +181,8 @@ public sealed partial class DebrisFeaturePlacerSystem : BaseWorldSystem
 
         List<Vector2>? points = null;
 
-        // If we've been loaded before, reuse the same coordinates.
-        if (component.OwnedDebris.Count != 0)
+        // SCM: a wreck can drift into this chunk before its first generation.
+        if (component.HasGenerated && component.OwnedDebris.Count != 0)
         {
             //TODO: Remove LINQ.
             points = component.OwnedDebris
@@ -192,6 +192,7 @@ public sealed partial class DebrisFeaturePlacerSystem : BaseWorldSystem
         }
 
         points ??= GeneratePointsInChunk(args.Chunk, density, chunk.Coordinates, chunkMap);
+        component.HasGenerated = true; // SCM
 
         var mapId = map.MapId;
 

@@ -35,6 +35,16 @@ public sealed class PerformanceCVars
     public static readonly CVarDef<float> ChunkPruneAfter =
         CVarDef.Create("scm.worldgen.chunk_prune_after", 300f, CVar.SERVERONLY);
 
+    // SCM-start
+    /// <summary>Milliseconds per tick for new space chunks. Zero loads the whole batch immediately.</summary>
+    public static readonly CVarDef<float> ChunkLoadBudgetMs =
+        CVarDef.Create("scm.worldgen.chunk_load_budget_ms", 0f, CVar.SERVERONLY);
+
+    /// <summary>Milliseconds per tick for removing old debris during respawn. Zero removes it all at once.</summary>
+    public static readonly CVarDef<float> DebrisDeleteBudgetMs =
+        CVarDef.Create("scm.worldgen.debris_delete_budget_ms", 0f, CVar.SERVERONLY);
+    // SCM-end
+
     public static readonly CVarDef<float> MapDeletionBudgetMs =
         CVarDef.Create("scm.map_deletion.budget_ms", 4f, CVar.SERVERONLY);
 

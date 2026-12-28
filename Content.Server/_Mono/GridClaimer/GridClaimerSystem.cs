@@ -1,5 +1,5 @@
 using Content.Server.Popups;
-using Content.Server.Worldgen.Components.Debris;
+using Content.Server.Worldgen.Systems.GC; // SCM
 using Content.Shared.Verbs;
 
 namespace Content.Server._Mono.GridClaimer;
@@ -16,7 +16,15 @@ public sealed partial class GridClaimerSystem : EntitySystem
         SubscribeLocalEvent<GridClaimerComponent, AnchorStateChangedEvent>(OnAnchorChanged);
         SubscribeLocalEvent<GridClaimerComponent, EntParentChangedMessage>(OnParentChanged);
         SubscribeLocalEvent<GridClaimerComponent, ComponentRemove>(OnRemoved);
+        SubscribeLocalEvent<ClaimableGridComponent, TryCancelGC>(OnTryCancelGC); // SCM
     }
+
+    // SCM-start: a queued wreck can leave its world chunk before the queue is drained.
+    private void OnTryCancelGC(Entity<ClaimableGridComponent> ent, ref TryCancelGC args)
+    {
+        args.Cancelled |= ent.Comp.Claimed;
+    }
+    // SCM-end
 
     private void OnGetVerbs(Entity<GridClaimerComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
@@ -77,9 +85,8 @@ public sealed partial class GridClaimerSystem : EntitySystem
         if (popup)
             _popup.PopupEntity(Loc.GetString(claimable.Claimed ? "grid-claimer-claim-already" : "grid-claimer-claim"), with);
 
+        // SCM: keep the chunk link while claimed. Cleanup checks the current set of flags.
         claimable.ClaimedBy.Add(with);
-        if (!claimable.Claimed)
-            with.Comp.WasDebris = RemComp<OwnedDebrisComponent>(gridUid);
     }
 
     public void UnclaimGrid(Entity<GridClaimerComponent> from, bool popup = false)
@@ -91,9 +98,7 @@ public sealed partial class GridClaimerSystem : EntitySystem
         from.Comp.ClaimingGrid = null;
         if (TryComp<ClaimableGridComponent>(gridUid, out var claimable))
         {
-            claimable.ClaimedBy.Remove(from);
-            if (!claimable.Claimed && from.Comp.WasDebris)
-                EnsureComp<OwnedDebrisComponent>(gridUid);
+            claimable.ClaimedBy.Remove(from); // SCM
 
             if (popup)
                 _popup.PopupEntity(Loc.GetString(claimable.Claimed ? "grid-claimer-unclaim-fail" : "grid-claimer-unclaim"), from);

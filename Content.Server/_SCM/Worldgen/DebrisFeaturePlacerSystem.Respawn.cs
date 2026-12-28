@@ -6,6 +6,7 @@ using Content.Server.Worldgen.Components.Debris;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Random;
+using Stopwatch = System.Diagnostics.Stopwatch; // SCM
 
 namespace Content.Server.Worldgen.Systems.Debris;
 
@@ -15,17 +16,24 @@ public sealed partial class DebrisFeaturePlacerSystem
     /// Deletes the debris of a loaded chunk and places new debris at new points, as if the chunk was generated again.
     /// Debris on a grid from <paramref name="keep"/> stays, new debris doesn't spawn on top of it.
     /// </summary>
-    public void RespawnDebris(Entity<DebrisFeaturePlacerControllerComponent, WorldChunkComponent> chunk, HashSet<EntityUid> keep)
+    // SCM-start
+    public bool TryRespawnDebris(Entity<DebrisFeaturePlacerControllerComponent, WorldChunkComponent> chunk,
+        HashSet<EntityUid> keep, float budgetMs)
     {
         var uid = chunk.Owner;
         var placer = chunk.Comp1;
         var worldChunk = chunk.Comp2;
 
-        // Deleting debris drops its point from the list (OnDebrisShutdown), so go over a copy.
+        // Resume from the remaining live entries, rechecking occupants and claims on every pass.
+        var start = Stopwatch.GetTimestamp();
         foreach (var debris in placer.OwnedDebris.Values.ToList())
         {
-            if (debris is { } ent && !keep.Contains(ent) && !TerminatingOrDeleted(ent))
-                Del(ent);
+            if (debris is not { } ent || keep.Contains(ent) || TerminatingOrDeleted(ent) || IsClaimed(ent))
+                continue;
+
+            Del(ent);
+            if (budgetMs > 0 && Stopwatch.GetElapsedTime(start).TotalMilliseconds >= budgetMs)
+                return false;
         }
 
         foreach (var (point, debris) in placer.OwnedDebris.ToList())
@@ -35,12 +43,13 @@ public sealed partial class DebrisFeaturePlacerSystem
         }
 
         if (!TryComp<MapComponent>(worldChunk.Map, out var map))
-            return;
+            return true;
 
         var densityChannel = placer.DensityNoiseChannel;
         var density = _noiseIndex.Evaluate(uid, densityChannel, worldChunk.Coordinates + new Vector2(0.5f, 0.5f));
         if (density == 0)
-            return;
+            return true;
+        // SCM-end
 
         // The same placement as OnChunkLoaded, only always at new points.
         var points = GeneratePointsInChunk(uid, density, worldChunk.Coordinates, worldChunk.Map);
@@ -83,5 +92,7 @@ public sealed partial class DebrisFeaturePlacerSystem
 
             EnsureComp<SpaceDebrisComponent>(ent);
         }
+
+        return true; // SCM
     }
 }

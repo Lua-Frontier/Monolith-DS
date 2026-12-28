@@ -1,5 +1,7 @@
 // Mono - Refactored into smaller subsystems
 using Content.Shared.Decals; // SCM
+using Content.Shared._WG.Planets; // SCM
+using Stopwatch = System.Diagnostics.Stopwatch; // SCM
 using Content.Shared.Parallax.Biomes;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -314,29 +316,45 @@ public sealed partial class BiomeSystem
         }
     }
 
-    /// <summary>
-    /// Handles all of the queued chunk unloads for a particular biome.
-    /// </summary>
-    private void UnloadChunks(BiomeComponent component, EntityUid gridUid, MapGridComponent grid, int seed)
+    // SCM-start
+    private readonly Queue<(EntityUid Grid, Vector2i Chunk)> _idleChunks = new();
+    private const double UnloadBudgetMs = 1.5;
+
+    private void QueueIdleChunks(BiomeComponent component, EntityUid gridUid)
     {
-        var active = _activeChunks[component];
-
-        // SCM-start
-        Vector2i? idle = null;
-        foreach (var chunk in component.LoadedChunks)
-        {
-            if (active.Contains(chunk))
-                continue;
-
-            idle = chunk;
-            break;
-        }
-
-        if (idle == null)
+        // A disabled planet unloader does not make its preloaded ground disposable.
+        if (HasComp<WGPlanetLayerComponent>(gridUid) || MetaData(gridUid).EntityPaused)
             return;
 
-        _unloadTiles.Clear();
-        UnloadChunk(component, gridUid, grid, idle.Value, seed, _unloadTiles);
-        // SCM-end
+        var active = _activeChunks[component];
+        foreach (var chunk in component.LoadedChunks)
+        {
+            if (!active.Contains(chunk))
+                _idleChunks.Enqueue((gridUid, chunk));
+        }
     }
+
+    private void UnloadIdleChunks()
+    {
+        if (_idleChunks.Count == 0)
+            return;
+
+        var start = Stopwatch.GetTimestamp();
+        while (_idleChunks.TryDequeue(out var pending))
+        {
+            var (uid, chunk) = pending;
+            if (_biomeQuery.TryComp(uid, out var biome) && biome.Enabled &&
+                _activeChunks.TryGetValue(biome, out var active) && !active.Contains(chunk) &&
+                biome.LoadedChunks.Contains(chunk) && !TerminatingOrDeleted(uid) && !MetaData(uid).EntityPaused &&
+                !HasComp<WGPlanetLayerComponent>(uid) && TryComp<MapGridComponent>(uid, out var grid))
+            {
+                _unloadTiles.Clear();
+                UnloadChunk(biome, uid, grid, chunk, biome.Seed, _unloadTiles);
+            }
+
+            if (Stopwatch.GetElapsedTime(start).TotalMilliseconds >= UnloadBudgetMs)
+                break;
+        }
+    }
+    // SCM-end
 }

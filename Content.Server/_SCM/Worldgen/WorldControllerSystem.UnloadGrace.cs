@@ -26,6 +26,8 @@ public sealed partial class WorldControllerSystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(_ =>
         {
             _unneededSince.Clear();
+            _pendingLoads.Clear(); // SCM
+            _chunksToLoad.Clear(); // SCM
             _nextChunkPrune = TimeSpan.Zero;
         });
     }

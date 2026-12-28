@@ -6,7 +6,6 @@ using Content.Server.NPC.Systems;
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.Map;
-using Robust.Shared.Map.Components;
 using Robust.Shared.Physics.Components;
 
 namespace Content.Server.NPC.HTN.PrimitiveTasks.Operators;
@@ -113,11 +112,14 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
             !_entManager.TryGetComponent<PhysicsComponent>(owner, out var body))
             return (false, null);
 
-        // Monolith - early port of wizden#38846
-        // check if we or target are offgrid or on different grids
-        var doDirectMove = !_entManager.TryGetComponent<MapGridComponent>(xform.GridUid, out var ownerGrid) ||
-                      !_entManager.TryGetComponent<MapGridComponent>(_transform.GetGrid(targetCoordinates), out var targetGrid) ||
-                      ownerGrid != targetGrid;
+        // SCM-start
+        if (xform.MapUid == null || xform.MapUid != _transform.GetMap(targetCoordinates))
+            return (false, null);
+
+        var ownerGrid = xform.GridUid;
+        var targetGrid = _transform.GetGrid(targetCoordinates);
+        var doDirectMove = ownerGrid == null || targetGrid == null;
+        // SCM-end
 
         var range = blackboard.GetValueOrDefault<float>(RangeKey, _entManager);
 
@@ -149,6 +151,11 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
         }
 
         // SCM-start
+        // Only docking portals connect navigation meshes. Avoid searching the entire ship without an exit.
+        if (ownerGrid is { } from && targetGrid is { } to && from != to &&
+            (!_pathfind.HasPortals(from) || !_pathfind.HasPortals(to)))
+            return (false, null);
+
         if (!doDirectMove
             && _entManager.TryGetComponent<NPCSteeringComponent>(owner, out var currentSteering)
             && !currentSteering.DirectMove
@@ -167,17 +174,20 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
         if (!doDirectMove)
         {
             var path = await _pathfind.GetPath(
-                blackboard.GetValue<EntityUid>(NPCBlackboard.Owner),
+                owner, // SCM
                 xform.Coordinates,
-                    targetCoordinates,
+                targetCoordinates, // SCM
                 range,
                 cancelToken,
                 _pathfind.GetFlags(blackboard));
 
-            if (path.Result != PathResult.Path)
+            // SCM-start: docking and grid traversal may have changed either endpoint while the job ran.
+            if (path.Result != PathResult.Path || xform.Deleted || xform.GridUid != ownerGrid ||
+                _transform.GetGrid(targetCoordinates) != targetGrid || xform.MapUid != _transform.GetMap(targetCoordinates))
             {
                 return (false, null);
             }
+            // SCM-end
 
             return (true, new Dictionary<string, object>()
             {
@@ -210,7 +220,8 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
         // SCM-start
         blackboard.Remove<bool>(TargetLostKey);
         if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var targetCoordinates, _entManager)
-            || _entManager.Deleted(targetCoordinates.EntityId))
+            || _transform.GetMap(targetCoordinates) is not { } targetMap
+            || targetMap != _entManager.GetComponent<TransformComponent>(uid).MapUid)
         {
             targetCoordinates = _entManager.GetComponent<TransformComponent>(uid).Coordinates;
             blackboard.SetValue(TargetLostKey, true);
@@ -226,16 +237,12 @@ public sealed partial class MoveToOperator : HTNOperator, IHtnConditionalShutdow
             comp.Range = range;
         }
 
-        // Monolith - early port of wizden#38846
-        // see if we want to just move directly first
-        if (blackboard.TryGetValue<bool>(DirectMoveTargetKey, out var doDirectMove, _entManager) && doDirectMove)
+        // SCM-start: a reused registration can still be in direct mode from the previous target.
+        comp.DirectMove = blackboard.TryGetValue<bool>(DirectMoveTargetKey, out var direct, _entManager) && direct
+            && (_transform.GetGrid(targetCoordinates) == null || _entManager.GetComponent<TransformComponent>(uid).GridUid == null);
+        if (!comp.DirectMove && blackboard.TryGetValue<PathResultEvent>(PathfindKey, out var result, _entManager))
         {
-            comp.Coordinates = targetCoordinates;
-            comp.DirectMove = true;
-        }
-        else if (blackboard.TryGetValue<PathResultEvent>(PathfindKey, out var result, _entManager))
-        {
-            comp.DirectMove = false; // i'm not sure whether this being needed is a good sign - if you know a better solution, tell
+            // SCM-end
 
             if (blackboard.TryGetValue<EntityCoordinates>(NPCBlackboard.OwnerCoordinates, out var coordinates, _entManager))
             {

@@ -52,6 +52,7 @@ namespace Content.Server.Entry
         private ServerUpdateManager _updateManager = default!;
         private PlayTimeTrackingManager? _playTimeTracking;
         private IEntitySystemManager? _sysMan;
+        private bool _productionPresetRead; // SCM
         private IServerDbManager? _dbManager;
         private IWatchlistWebhookManager _watchlistWebhookManager = default!;
         private IConnectionManager? _connectionManager;
@@ -169,6 +170,7 @@ namespace Content.Server.Entry
                 IoCManager.Resolve<MonoCoinsManager>().Initialize(); // Mono
                 IoCManager.Resolve<IGameMapManager>().Initialize();
                 IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<GameTicker>().PostInitialize();
+                _sysMan!.GetEntitySystem<_SCM.Performance.SlowTickReportSystem>().ProductionPresetRead = _productionPresetRead; // SCM
                 IoCManager.Resolve<IBanManager>().Initialize();
                 IoCManager.Resolve<IConnectionManager>().PostInit();
                 IoCManager.Resolve<MultiServerKickManager>().Initialize();
@@ -223,9 +225,9 @@ namespace Content.Server.Entry
             IoCManager.Resolve<DiscordChatLink>().Shutdown();
         }
 
-        private static void LoadConfigPresets(IConfigurationManager cfg, IResourceManager res, ISawmill sawmill)
+        private void LoadConfigPresets(IConfigurationManager cfg, IResourceManager res, ISawmill sawmill) // SCM
         {
-            LoadBuildConfigPresets(cfg, res, sawmill);
+            _productionPresetRead = LoadBuildConfigPresets(cfg, res, sawmill); // SCM
 
             var presets = cfg.GetCVar(CCVars.ConfigPresets);
             if (presets == "")
@@ -245,8 +247,10 @@ namespace Content.Server.Entry
             }
         }
 
-        private static void LoadBuildConfigPresets(IConfigurationManager cfg, IResourceManager res, ISawmill sawmill)
+        // SCM-start
+        private static bool LoadBuildConfigPresets(IConfigurationManager cfg, IResourceManager res, ISawmill sawmill)
         {
+            var productionRead = Load(CCVars.ConfigPresetProduction, "production");
 #if TOOLS
             Load(CCVars.ConfigPresetDevelopment, "development");
 #endif
@@ -254,17 +258,26 @@ namespace Content.Server.Entry
             Load(CCVars.ConfigPresetDebug, "debug");
 #endif
 
-#if TOOLS || DEBUG // SCM
-            void Load(CVarDef<bool> cVar, string name)
+            return productionRead;
+
+            bool Load(CVarDef<bool> cVar, string name)
             {
                 var path = $"{ConfigPresetsDirBuild}{name}.toml";
-                if (cfg.GetCVar(cVar) && res.TryContentFileRead(path, out var file))
+                if (!cfg.GetCVar(cVar))
+                    return false;
+
+                if (!res.TryContentFileRead(path, out var file))
                 {
-                    cfg.LoadDefaultsFromTomlStream(file);
-                    sawmill.Info("Loaded config preset: {Preset}", path);
+                    sawmill.Error("Unable to load config preset {Preset}!", path);
+                    return false;
                 }
+
+                using (file)
+                    cfg.LoadDefaultsFromTomlStream(file);
+                sawmill.Info("Loaded config preset: {Preset}", path);
+                return true;
             }
-#endif // SCM
         }
+        // SCM-end
     }
 }

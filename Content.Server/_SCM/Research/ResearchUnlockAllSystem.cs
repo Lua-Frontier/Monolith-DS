@@ -83,10 +83,7 @@ public sealed partial class ResearchUnlockAllSystem : EntitySystem
             return;
         }
 
-        foreach (var technology in plan)
-        {
-            _research.AddTechnology(serverUid.Value, technology, database);
-        }
+        _research.AddTechnologies(serverUid.Value, plan, database); // SCM
 
         _research.ModifyServerPoints(serverUid.Value, -cost, server);
         _research.UpdateTechnologyCards(serverUid.Value, database);

@@ -14,20 +14,51 @@ namespace Content.Server._SCM.Performance;
 public sealed partial class SlowTickCommand : IConsoleCommand
 {
     [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IEntityManager _entities = default!; // SCM
 
     public string Command => "scm_slowtick";
-    public string Description => "Порог отчёта о медленных тиках в мс; без аргумента показывает текущий.";
-    public string Help => "scm_slowtick [ms, 0 = выключить, по умолчанию 250]";
+    // SCM-start
+    public string Description => "Настройки, сводка и история медленных тиков сервера.";
+    public string Help => "scm_slowtick [summary | config | recent [1..10] | worst [1..10] | log [1..8] | мс]\n" +
+                          "summary - последний полный интервал, config - текущие настройки.\n" +
+                          "recent / worst - последние / самые долгие превышения бюджета за минуту.\n" +
+                          "log - подробный отчёт по порогу, 1 - самый свежий. Число без подкоманды меняет порог в мс, 0 отключает сбор.";
+    // SCM-end
 
     public void Execute(IConsoleShell shell, string argStr, string[] args)
     {
         if (args.Length == 0)
         {
-            shell.WriteLine($"scm.slow_tick.threshold_ms = {_cfg.GetCVar(PerformanceCVars.SlowTickThresholdMs)}");
+            shell.WriteLine($"scm.slow_tick.threshold_ms = {_cfg.GetCVar(PerformanceCVars.SlowTickThresholdMs)}\n{Help}"); // SCM
             return;
         }
 
-        if (args.Length != 1 || !float.TryParse(args[0], NumberStyles.Float, CultureInfo.InvariantCulture, out var ms) || ms < 0)
+        // SCM-start
+        var report = _entities.System<SlowTickReportSystem>();
+        if (args is ["summary"] or ["config"])
+        {
+            shell.WriteLine(args[0] == "summary" ? report.ReadSummary() : report.ReadConfig());
+            return;
+        }
+
+        if (args[0] is "recent" or "worst" or "log")
+        {
+            var log = args[0] == "log";
+            var number = log ? 1 : 5;
+            if (args.Length > 2 || args.Length == 2 && !int.TryParse(args[1], out number) ||
+                number < 1 || number > (log ? SlowTickReportSystem.WarningCapacity : 10))
+            {
+                shell.WriteError(Help);
+                return;
+            }
+
+            shell.WriteLine(log ? report.ReadWarning(number) : report.ReadHistory(args[0] == "worst", number));
+            return;
+        }
+
+        if (args.Length != 1 || !float.TryParse(args[0], NumberStyles.Float, CultureInfo.InvariantCulture, out var ms)
+            || !float.IsFinite(ms) || ms < 0)
+        // SCM-end
         {
             shell.WriteError(Help);
             return;

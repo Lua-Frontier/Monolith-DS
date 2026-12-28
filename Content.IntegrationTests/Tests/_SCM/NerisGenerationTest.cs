@@ -12,6 +12,7 @@ using Content.Shared._FarHorizons.StarSystem;
 using Content.Server._WG.Liquids;
 // SCM-start
 using Content.Server._WG.PlanetMap;
+using Content.Server._WG.Planets.Bounds;
 using Content.Server.Construction;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
@@ -43,6 +44,74 @@ public sealed class NerisGenerationTest
     private static readonly ProtoId<WGPlanetSurfacePrototype> Surface = "WGSurfaceNeris";
 
     // SCM-start
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task RequiredSitesYieldAndDiscardInterruptedNetwork(bool replaceSeabed)
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var em = server.EntMan;
+        var networks = server.System<WGPlanetNetworkSystem>();
+        var preload = server.System<WGPlanetPreloadSystem>();
+        var logLevel = preload.Log.Level;
+        var network = EntityUid.Invalid;
+        WGPlanetNetworkComponent stack = default!;
+        WGOceanLayerComponent sea = default!;
+        await server.WaitAssertion(() =>
+        {
+            server.CfgMan.SetCVar(SCMCVars.PlanetNeris, true);
+            server.CfgMan.SetCVar(SCMCVars.ZLevelsGridNetworks, true);
+            server.CfgMan.SetCVar(PlanetCVars.Bounds, true);
+            server.CfgMan.SetCVar(PlanetCVars.Preload, true);
+            server.CfgMan.SetCVar(PlanetCVars.PreloadBudget, 250f);
+            server.CfgMan.SetCVar(PlanetCVars.PreloadBudgetLobby, 250f);
+            network = networks.BuildNetwork(server.ProtoMan.Index(Surface), Vector2.Zero, "Neris", null)!.Value;
+            stack = em.GetComponent<WGPlanetNetworkComponent>(network);
+            sea = em.GetComponent<WGOceanLayerComponent>(stack.GroundMap);
+        });
+
+        var count = 0;
+        var interruptAt = replaceSeabed ? 3 : 5;
+        for (var tick = 0; tick < 320 && count < interruptAt; tick++)
+        {
+            await server.WaitRunTicks(1);
+            await server.WaitAssertion(() =>
+            {
+                Assert.That(sea.Sites.Count - count, Is.InRange(0, 1));
+                count = sea.Sites.Count;
+                Assert.That(stack.GenerationState, Is.EqualTo(WGPlanetGenerationState.Forming));
+                Assert.That(sea.LandingPlaced, Is.False);
+                Assert.That(em.HasComponent<WGPlanetPoiComponent>(stack.GroundMap), Is.False);
+            });
+        }
+
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(count, Is.EqualTo(interruptAt));
+            if (replaceSeabed)
+            {
+                // This malformed link should fail the preload before it can load a hull onto the orbit.
+                preload.Log.Level = Robust.Shared.Log.LogLevel.Fatal;
+                sea.Other = stack.OrbitMap;
+            }
+            else
+                networks.DeleteNetwork(network);
+        });
+
+        await server.WaitRunTicks(3);
+        await server.WaitAssertion(() =>
+        {
+            preload.Log.Level = logLevel;
+            Assert.That(sea.Sites, Has.Count.EqualTo(interruptAt));
+            Assert.That(sea.LandingPlaced, Is.False);
+            Assert.That(preload.IsPreloading(stack.GroundMap), Is.False);
+            Assert.That(em.EntityExists(network), Is.False);
+            foreach (var uid in stack.Layers.Concat(stack.LowerLayers).Concat(sea.Sites.Values))
+                Assert.That(em.EntityExists(uid), Is.False, $"Orphaned entity {uid}");
+        });
+        await pair.CleanReturnAsync();
+    }
+
     [TestCase(false, true)]
     [TestCase(true, false)]
     public async Task StreamedOceanHasCompleteSites(bool bounds, bool preload)

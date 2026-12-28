@@ -1,7 +1,6 @@
 using System.Linq;
 using Robust.Shared.Random;
 using System.Numerics;
-using Content.Server.Destructible;
 using Content.Server.Explosion.EntitySystems;
 using Content.Shared.Buckle.Components;
 using Content.Shared.Damage;
@@ -195,12 +194,7 @@ public sealed partial class WGFlightSystem
                 tiles.Add(_map.WorldToTile(hull, hull.Comp, _transform.GetWorldPosition(xform)));
         }
 
-        var destructibles = EntityQueryEnumerator<DestructibleComponent, TransformComponent>();
-        while (destructibles.MoveNext(out var uid, out _, out var xform))
-        {
-            if (xform.GridUid == hull.Owner && !removed.Contains(uid) && IsCrashHazard(uid))
-                tiles.Add(_map.WorldToTile(hull, hull.Comp, _transform.GetWorldPosition(xform)));
-        }
+        // SCM: IsCrashHazard only matches the explosives already visited above.
         return tiles;
     }
 

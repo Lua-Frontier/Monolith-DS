@@ -70,6 +70,8 @@ highp vec4 renderStarRingPass(highp vec2 offset, highp float coreRadius, highp v
 }
 
 // SCM-start: keep the original stellar radius and navigation footprint.
+const highp float starCoronaReach = 1.45; // Matches StarScopeSprite.CoronaReach.
+
 highp vec4 renderStarSurface(highp vec2 offset, highp float coreRadius, highp float dist) {
     highp float r = dist / coreRadius;
     highp vec2 p = offset / coreRadius;
@@ -118,7 +120,7 @@ highp vec4 renderStarSurface(highp vec2 offset, highp float coreRadius, highp fl
     // are hidden by the disk, with a bright patch at each footpoint.
     highp float loops = 0.0;
     highp float roots = 0.0;
-    if (r > 0.84 && r < 1.39) {
+    if (r > 0.84) {
         highp float scale = hasRings ? 1.12 : 0.72 + activity * 0.67;
         highp float period = hasRings ? 39.0 : 31.0 - 13.0 * activity;
         for (highp int i = 0; i < 4; i++) {
@@ -130,12 +132,15 @@ highp vec4 renderStarSurface(highp vec2 offset, highp float coreRadius, highp fl
             highp float angle = indexF * 1.570796 + 0.49 * sin(seed + cycle * 4.1 + indexF * 2.7);
             highp vec2 normal = vec2(cos(angle), sin(angle));
             highp float y = dot(localPos, normal) - 0.97;
-            if (y < -0.14 || y > 0.39) {
+            if (y < -0.14) {
                 continue;
             }
             highp float x = dot(localPos, vec2(-normal.y, normal.x));
             highp float span = scale * (0.16 + 0.052 * sin(indexF * 3.8 + cycle + seed));
             highp float rise = span * (0.58 + 0.65 * smoothstep(0.0, 0.78, age));
+            // Ease the tallest arches down before their moving strands reach the halo fade.
+            highp float excess = max(0.0, rise - 0.24);
+            rise -= 4.0 * excess * excess;
             highp float u = (x + y * 0.35 * sin(angle + age * 3.0)) / span;
             highp float v = y / rise;
             // Pin the feet to the rotating surface and let the crest sway independently.
@@ -158,7 +163,7 @@ highp vec4 renderStarSurface(highp vec2 offset, highp float coreRadius, highp fl
             loops += strength * (0.73 * strand + 0.34 * haze) * smoothstep(-0.15, 0.12, v);
             roots += strength * exp(-abs(abs(u) - 1.0) * 5.0 - abs(y) * 17.0) * (1.0 - smoothstep(0.06, 0.13, abs(y)));
         }
-        loops *= 1.0 - smoothstep(1.33, 1.39, r);
+        loops *= 1.0 - smoothstep(1.37, starCoronaReach, r);
         surface += hot * roots * 0.49;
     }
 
@@ -209,7 +214,7 @@ void fragment() {
         composite = renderStarRingPass(offset, coreRadius, ringLight, false);
     }
 
-    if (dist <= coreRadius * 1.45) {
+    if (dist <= coreRadius * starCoronaReach) { // SCM
         composite = compositeOver(composite, renderStarSurface(offset, coreRadius, dist));
     }
 

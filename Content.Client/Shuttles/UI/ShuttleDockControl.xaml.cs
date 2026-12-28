@@ -40,13 +40,11 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
 
     private List<Entity<MapGridComponent>> _grids = new();
 
-    private readonly HashSet<DockingPortState> _drawnDocks = new();
-    private readonly Dictionary<DockingPortState, Button> _dockButtons = new();
-
-    /// <summary>
-    /// Store buttons for every other dock
-    /// </summary>
-    private readonly Dictionary<DockingPortState, Control> _dockContainers = new();
+    // SCM-start
+    private readonly record struct DockWidget(DockingPortState State, bool Own, PanelContainer Panel, Button Button);
+    private readonly HashSet<NetEntity> _drawnDocks = new();
+    private readonly Dictionary<NetEntity, DockWidget> _dockWidgets = new();
+    // SCM-end
 
     private static readonly TimeSpan DockChangeCooldown = TimeSpan.FromSeconds(0.5);
 
@@ -90,24 +88,19 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         }
     }
 
-    protected override void FrameUpdate(FrameEventArgs args)
-    {
-        base.FrameUpdate(args);
-        HideDocks();
-        _drawnDocks.Clear();
-    }
-
     protected override void Draw(DrawingHandleScreen handle)
     {
         base.Draw(handle);
 
         DrawBacking(handle);
+        _drawnDocks.Clear(); // SCM
 
         if (_coordinates == null ||
             _angle == null ||
             DockState == null ||
             !EntManager.TryGetComponent<TransformComponent>(GridEntity, out var gridXform))
         {
+            RemoveOffscreenDocks(); // SCM
             DrawNoSignal(handle);
             return;
         }
@@ -248,15 +241,11 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
                  * We don't want to draw stuff far away that's docked because it will just overlap our buttons
                  */
 
-                var canDraw = grid.Owner == GridEntity;
-                _dockButtons.TryGetValue(dock, out var dockButton);
-
-                // Rate limit
-                if (dockButton != null && dock.GridDockedWith != null)
-                {
-                    dockButton.Disabled = !canDockChange;
-                    dockButton.Visible = true; // Frontier: undock should always be visible.
-                }
+                // SCM-start
+                var own = grid.Owner == GridEntity;
+                var canDraw = own;
+                var canDock = false;
+                // SCM-end
 
                 // If the dock is in range then also do highlighting
                 if (viewedDockPos != null && dock.Coordinates.NetEntity != gridNent)
@@ -282,50 +271,41 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
 
                             var inAlignment = _dockSystem.InAlignment(mapOne, rotA, mapTwo, rotB);
                             var maxDockDistSq = SharedDockingSystem.DockRange * SharedDockingSystem.DockRange;
-                            var canDock = distanceSq < maxDockDistSq && inAlignment;
-
-                            if (dockButton != null)
-                            {
-                                dockButton.Disabled = !canDock && dock.GridDockedWith == null || !canDockChange; // Frontier: add "&& dock.GridDockedWith == null"
-                                dockButton.Visible = dock.GridDockedWith != null || (dock.DockType & viewedDockType) != DockType.None && !viewedReceiveOnly; // Frontier: do not enable docking for receive-only docks
-                            }
+                            canDock = distanceSq < maxDockDistSq && inAlignment; // SCM
 
                             var lineColor = inAlignment ? Color.Lime : Color.Red;
                             handle.DrawDottedLine(viewedDockPos.Value, collisionCenter, lineColor, offset: lineOffset);
                         }
-                        else if (dockButton != null)
-                        {
-                            dockButton.Visible = dock.GridDockedWith != null; // Frontier: do not enable docking for receive-only docks
-                        }
 
                         canDraw = true;
-                    }
-                    else if (dockButton != null)
-                    {
-                        dockButton.Disabled = true;
-                        dockButton.Visible = dock.GridDockedWith != null || (dock.DockType & viewedDockType) != DockType.None && !viewedReceiveOnly; // Frontier
                     }
                 }
 
                 handle.DrawPrimitives(DrawPrimitiveTopology.TriangleFan, verts, otherDockColor.WithAlpha(0.2f));
                 handle.DrawPrimitives(DrawPrimitiveTopology.LineList, verts, otherDockColor);
 
-                // Position the dock control above it
-                var container = _dockContainers[dock];
-                container.Visible = canDraw;
+                // SCM-start: only the buttons in the current view need controls.
+                if (!canDraw)
+                    continue;
 
-                if (canDraw)
+                var widget = GetDockWidget(dock, own);
+                if (!own)
                 {
-                    // Because it's being layed out top-down we have to arrange for first frame.
-                    container.Arrange(PixelRect);
-                    var dockPositionInView = Vector2.Transform(dock.Coordinates.Position, curGridToView);
-                    var containerPos = dockPositionInView / UIScale - container.DesiredSize / 2 - new Vector2(0f, 0.75f) * MinimapScale;
-                    SetPosition(container, containerPos);
+                    widget.Button.Disabled = !canDockChange || !dock.Connected && !canDock;
+                    widget.Button.Visible = dock.Connected || (dock.DockType & viewedDockType) != DockType.None && !viewedReceiveOnly;
                 }
 
-                _drawnDocks.Add(dock);
+                var container = widget.Panel;
+                container.Arrange(PixelRect);
+                var dockPositionInView = Vector2.Transform(dock.Coordinates.Position, curGridToView);
+                var containerPos = dockPositionInView / UIScale - container.DesiredSize / 2 - new Vector2(0f, 0.75f) * MinimapScale;
+                SetPosition(container, containerPos);
+                _drawnDocks.Add(dock.Entity);
             }
         }
+
+        RemoveOffscreenDocks();
+        // SCM-end
 
         // Draw the dock's collision
         var invertedPosition = Vector2.Zero;
@@ -350,133 +330,86 @@ public sealed partial class ShuttleDockControl : BaseShuttleControl
         handle.DrawRect(ourDock, dockColor, filled: false);
     }
 
-    private void HideDocks()
+    // SCM-start
+    private void RemoveOffscreenDocks()
     {
-        foreach (var (dock, control) in _dockContainers)
+        foreach (var (id, widget) in _dockWidgets)
         {
-            if (_drawnDocks.Contains(dock))
+            if (_drawnDocks.Contains(id))
                 continue;
 
-            control.Visible = false;
+            widget.Panel.Orphan();
+            _dockWidgets.Remove(id);
         }
     }
 
-    public void BuildDocks(EntityUid? shuttle)
+    private DockWidget GetDockWidget(DockingPortState dock, bool own)
     {
-        var viewedEnt = ViewedDock;
-        _viewedState = null;
-
-        foreach (var btn in _dockButtons.Values)
+        if (_dockWidgets.TryGetValue(dock.Entity, out var widget))
         {
-            btn.Orphan();
+            if (widget.Own == own && widget.State.SamePort(dock))
+                return widget;
+
+            widget.Panel.Orphan();
         }
 
-        foreach (var container in _dockContainers.Values)
-        {
-            container.Orphan();
-        }
-
-        _dockButtons.Clear();
-        _dockContainers.Clear();
-
-        if (DockState == null)
-            return;
-
-        var gridNent = EntManager.GetNetEntity(GridEntity);
-
-        foreach (var (otherShuttle, docks) in DockState.Docks)
-        {
-            // If it's our shuttle we add a view button
-
-            foreach (var dock in docks)
-            {
-                if (dock.Entity == viewedEnt)
-                {
-                    _viewedState = dock;
-                }
-
-                var container = new BoxContainer()
-                {
-                    Orientation = BoxContainer.LayoutOrientation.Vertical,
-                    Margin = new Thickness(3),
-                };
-
-                var panel = new PanelContainer()
-                {
-                    HorizontalAlignment = HAlignment.Center,
-                    VerticalAlignment = VAlignment.Center,
-                    PanelOverride = new StyleBoxFlat(new Color(30, 30, 34, 200)),
-                    Children =
-                    {
-                        container,
-                    }
-                };
-
-                Button button;
-
-                if (otherShuttle == gridNent)
-                {
-                    button = new Button()
-                    {
-                        Text = Loc.GetString("shuttle-console-view"),
-                    };
-
-                    button.OnPressed += args =>
-                    {
-                        SetViewedDock(dock);
-                    };
-                }
-                else
-                {
-                    if (dock.Connected)
-                    {
-                        button = new Button()
-                        {
-                            Text = Loc.GetString("shuttle-console-undock"),
-                        };
-
-                        button.OnPressed += args =>
-                        {
-                            _nextDockChange = _timing.CurTime + DockChangeCooldown;
-                            UndockRequest?.Invoke(dock.Entity);
-                        };
-                    }
-                    else
-                    {
-                        button = new Button()
-                        {
-                            Text = Loc.GetString("shuttle-console-dock"),
-                            Disabled = true,
-                        };
-
-                        button.OnPressed += args =>
-                        {
-                            if (ViewedDock == null)
-                                return;
-
-                            _nextDockChange = _timing.CurTime + DockChangeCooldown;
-                            DockRequest?.Invoke(ViewedDock.Value, dock.Entity);
-                        };
-                    }
-
-                    _dockButtons.Add(dock, button);
-                }
-
-                container.AddChild(new Label()
-                {
-                    Text = dock.LabelName ?? dock.Name, // Frontier: add dock.LabelName
-                    HorizontalAlignment = HAlignment.Center,
-                });
-
-                button.HorizontalAlignment = HAlignment.Center;
-                container.AddChild(button);
-
-                AddChild(panel);
-                panel.Measure(Vector2Helpers.Infinity);
-                _dockContainers[dock] = panel;
-            }
-        }
+        return _dockWidgets[dock.Entity] = CreateDockWidget(dock, own);
     }
+
+    private DockWidget CreateDockWidget(DockingPortState dock, bool own)
+    {
+        var button = new Button
+        {
+            HorizontalAlignment = HAlignment.Center,
+            Text = own ? Loc.GetString("shuttle-console-view") :
+                dock.Connected ? Loc.GetString("shuttle-console-undock") : Loc.GetString("shuttle-console-dock"),
+        };
+
+        if (own)
+            button.OnPressed += _ => SetViewedDock(dock);
+        else if (dock.Connected)
+        {
+            button.OnPressed += _ =>
+            {
+                _nextDockChange = _timing.CurTime + DockChangeCooldown;
+                UndockRequest?.Invoke(dock.Entity);
+            };
+        }
+        else
+        {
+            button.OnPressed += _ =>
+            {
+                if (ViewedDock is not { } viewed)
+                    return;
+
+                _nextDockChange = _timing.CurTime + DockChangeCooldown;
+                DockRequest?.Invoke(viewed, dock.Entity);
+            };
+        }
+
+        var container = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Vertical,
+            Margin = new Thickness(3),
+            Children =
+            {
+                new Label { Text = dock.LabelName ?? dock.Name, HorizontalAlignment = HAlignment.Center },
+                button,
+            }
+        };
+        var panel = new PanelContainer
+        {
+            HorizontalAlignment = HAlignment.Center,
+            VerticalAlignment = VAlignment.Center,
+            PanelOverride = new StyleBoxFlat(new Color(30, 30, 34, 200)),
+            Children = { container },
+        };
+
+        AddChild(panel);
+        panel.Measure(Vector2Helpers.Infinity);
+        return new DockWidget(dock, own, panel, button);
+    }
+    // SCM-end
 
     // SCM: UIBox2 no longer accepts flipped corners
     private static UIBox2 SortedBox(Vector2 a, Vector2 b)

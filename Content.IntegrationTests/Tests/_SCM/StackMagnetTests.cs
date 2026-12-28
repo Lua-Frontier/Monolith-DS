@@ -6,7 +6,12 @@
 
 using System.Collections.Generic;
 using System.Linq;
+using Content.Shared.Item; // SCM
 using Content.Shared.Stacks;
+// SCM-start
+using Content.Shared.Storage;
+using Content.Shared.Storage.Components;
+// SCM-end
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -16,6 +21,45 @@ namespace Content.IntegrationTests.Tests._SCM;
 [TestFixture]
 public sealed class StackMagnetTests
 {
+    // SCM-start
+    [Test]
+    public async Task PickupSkipsItemsThatDoNotFit()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var entities = server.EntMan;
+        var map = await pair.CreateTestMap();
+        EntityUid bag = default, fits = default;
+
+        await server.WaitAssertion(() =>
+        {
+            bag = entities.SpawnEntity("ClothingBackpack", map.GridCoords);
+            for (var i = 0; i < 3; i++)
+                entities.SpawnEntity("Screwdriver", map.GridCoords);
+
+            var magnet = entities.AddComponent<MagnetPickupComponent>(bag);
+            magnet.NextScan = default;
+            var nearby = new HashSet<Entity<ItemComponent>>();
+            var position = server.System<SharedTransformSystem>().GetMapCoordinates(bag);
+            server.System<EntityLookupSystem>().GetEntitiesInRange(position, magnet.Range, nearby,
+                LookupFlags.Dynamic | LookupFlags.Sundries);
+
+            // Use the actual scan order. The first is too large, the second too long for the 7x4 bag.
+            var order = nearby.Select(item => item.Owner).Where(uid => uid != bag).ToArray();
+            Assert.That(order, Has.Length.EqualTo(3));
+            var items = server.System<SharedItemSystem>();
+            items.SetShape(order[0], [new Box2i(0, 0, 7, 7)]);
+            items.SetShape(order[1], [new Box2i(0, 0, 7, 0)]);
+            fits = order[2];
+        });
+
+        await server.WaitRunTicks(4);
+        await server.WaitAssertion(() =>
+            Assert.That(entities.GetComponent<StorageComponent>(bag).Container.ContainedEntities, Is.EqualTo(new[] { fits })));
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
+
     [Test]
     public async Task SameUnitsGatherAndDifferentOnesStayApart()
     {

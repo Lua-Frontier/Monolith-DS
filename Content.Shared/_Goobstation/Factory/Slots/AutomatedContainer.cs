@@ -43,9 +43,10 @@ public sealed partial class AutomatedContainer : AutomationSlot
 
     public override EntityUid? GetItem(EntityUid? filter)
     {
+        var split = _filter.GetSplitSize(filter); // SCM
         foreach (var item in Container.ContainedEntities)
         {
-            if (_filter.IsAllowed(filter, item))
+            if (_filter.CanTakeFromStack(filter, item, split)) // SCM
                 return item;
         }
 

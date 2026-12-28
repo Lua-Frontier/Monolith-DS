@@ -15,6 +15,8 @@ public sealed partial class SiliconComponent : Component
     [ViewVariables(VVAccess.ReadOnly)]
     public short ChargeState = 10;
 
+    public bool ChargeSpeedInitialized; // SCM
+
     [ViewVariables(VVAccess.ReadOnly)]
     public float OverheatAccumulator = 0.0f;
 

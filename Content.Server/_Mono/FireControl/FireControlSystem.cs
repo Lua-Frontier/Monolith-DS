@@ -44,6 +44,7 @@ public sealed partial class FireControlSystem : EntitySystem
     private EntityQuery<FireControlRotateComponent> _fireRotateQuery;
     private EntityQuery<GunComponent> _gunQuery;
     private EntityQuery<MapGridComponent> _gridQuery; // SCM
+    private const float DefaultFireRayDistance = 500f; // SCM
 
     public override void Initialize()
     {
@@ -528,14 +529,12 @@ public sealed partial class FireControlSystem : EntitySystem
         if (distance <= float.Epsilon)
             return false; // Can't fire at the same position
 
-        direction = Vector2.Normalize(direction);
-
-        if (!TryComp<FireControllableComponent>(weapon, out var fireControlComponent))
+        // SCM-start
+        direction /= distance;
+        if (!comp.IgnoreLos && !CanFireInDirection(weapon, weaponXform.GridUid, weaponPos, direction,
+                weaponXform.MapID, MathF.Min(distance, DefaultFireRayDistance)))
             return false;
-
-        // Check for obstacles in the firing direction
-        if (!CanFireInDirection(weapon, weaponPos, direction, targetPos, weaponXform.MapID) && !fireControlComponent.IgnoreLos)
-            return false;
+        // SCM-end
 
         // Set the cooldown for next firing
         comp.NextFire = _timing.CurTime + TimeSpan.FromSeconds(comp.FireCooldown);
@@ -585,7 +584,7 @@ public sealed partial class FireControlSystem : EntitySystem
     /// <param name="mapId">The map ID</param>
     /// <param name="maxDistance">Maximum raycast distance in meters</param>
     /// <returns>True if the weapon has line of sight to the target</returns>
-    public bool HasLineOfSight(EntityUid weapon, Vector2 weaponPos, Vector2 targetPos, MapId mapId, float maxDistance = 500f) // SCM: public for tests
+    public bool HasLineOfSight(EntityUid weapon, Vector2 weaponPos, Vector2 targetPos, MapId mapId, float maxDistance = DefaultFireRayDistance) // SCM: public for tests
     {
         // Calculate direction to target
         var direction = (targetPos - weaponPos);
@@ -593,17 +592,15 @@ public sealed partial class FireControlSystem : EntitySystem
         if (distance <= 0)
             return false; // Can't have LOS to the same position
 
-        direction = Vector2.Normalize(direction);
+        // SCM-start
+        return CanFireInDirection(weapon, Transform(weapon).GridUid, weaponPos, direction / distance,
+            mapId, MathF.Min(distance, maxDistance));
+    }
 
-        // Get the weapon's grid for grid filtering
-        var weaponTransform = Transform(weapon);
-        var weaponGridUid = weaponTransform.GridUid;
-
-        // Calculate distance to target (capped at maximum distance)
-        var targetDistance = Vector2.Distance(weaponPos, targetPos);
-        var rayDistance = Math.Min(targetDistance, maxDistance);
-
-        // SCM-start: only our own grid can block the shot, so the ray doesn't need to cross space and enemy ships
+    private bool CanFireInDirection(EntityUid weapon, EntityUid? weaponGridUid, Vector2 weaponPos,
+        Vector2 direction, MapId mapId, float rayDistance)
+    {
+        // Only our own grid can block the shot, so the ray doesn't need to cross space and enemy ships.
         if (weaponGridUid != null && _gridQuery.TryComp(weaponGridUid, out var weaponGrid))
         {
             var gridBox = _xform.GetWorldMatrix(weaponGridUid.Value).TransformBox(weaponGrid.LocalAABB);
@@ -618,9 +615,13 @@ public sealed partial class FireControlSystem : EntitySystem
         // SCM-start: search only our own grid
         if (weaponGridUid is { } ownGrid && _broadphaseQuery.TryComp(ownGrid, out var broadphase))
             return !OwnGridBlocks(weapon, ownGrid, broadphase, ray, rayDistance);
-        // SCM-end
+        return HasClearFallbackRay(weapon, weaponGridUid, mapId, ray, rayDistance);
+    }
 
-        // Create a predicate that ignores entities not on the same grid
+    // Keep the predicate closure off the normal grid-backed firing path.
+    private bool HasClearFallbackRay(EntityUid weapon, EntityUid? weaponGridUid, MapId mapId, CollisionRay ray, float rayDistance)
+    {
+        // SCM-end
         bool IgnoreEntityNotOnSameGrid(EntityUid entity, EntityUid sourceWeapon)
         {
             // Always ignore the source weapon itself
@@ -678,22 +679,6 @@ public sealed partial class FireControlSystem : EntitySystem
         return MathF.Max(exit, 0f);
     }
     // SCM-end
-
-    /// <summary>
-    /// Checks if a weapon can fire in a specific direction without obstacles
-    /// </summary>
-    /// <param name="weapon">The weapon entity</param>
-    /// <param name="weaponPos">The weapon's position</param>
-    /// <param name="direction">Normalized direction vector</param>
-    /// <param name="targetPos">The target position</param>
-    /// <param name="mapId">The map ID</param>
-    /// <param name="maxDistance">Maximum raycast distance in meters</param>
-    /// <returns>True if the weapon can fire in that direction</returns>
-    private bool CanFireInDirection(EntityUid weapon, Vector2 weaponPos, Vector2 direction, Vector2 targetPos, MapId mapId, float maxDistance = 500f)
-    {
-        // Use the HasLineOfSight method for consistency
-        return HasLineOfSight(weapon, weaponPos, targetPos, mapId, maxDistance);
-    }
 
     /// <summary>
     /// Checks if a weapon can fire in a full 360-degree circle around it to find clear firing lanes

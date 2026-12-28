@@ -384,7 +384,7 @@ public sealed partial class CEZLevelsSystem
         var groundMapBelow = Comp<CEZTransitMapComponent>(convoy[0]).LowerMap ?? lowerMap;
         var topUpperMap = Comp<CEZTransitMapComponent>(convoy[^1]).UpperMap;
 
-        var transitSet = CollectTransitSet(grid);
+        var transitSet = CollectTransitSet(grid, convoy); // SCM
 
         // The whole rigid set hovers only if its generators' pooled capacity holds the
         // set's pooled mass — not if any single member's generator holds only itself.
@@ -404,7 +404,7 @@ public sealed partial class CEZLevelsSystem
         else
         {
             var input = GetConvoyVerticalInput(convoy);
-            var accel = GetVerticalThrustAccel(grid);
+            var accel = GetVerticalThrustAccel(grid, transitSet); // SCM
             var damp = Math.Max(accel, HoverDampAccel);
 
             if (input != 0f && accel > 0f)

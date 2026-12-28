@@ -9,6 +9,21 @@ using Content.Shared.Cargo.Components; // Frontier
 using Content.Shared.Cargo.Prototypes;
 using Content.Shared.Prototypes;
 using Content.Shared.Stacks;
+// SCM-start
+using Content.Shared._Mono.ShipRepair;
+using Content.Shared._Mono.ShipRepair.Components;
+using Content.Shared.Cargo;
+using Content.Shared.Cargo.Events;
+using Content.Shared.Charges.Components;
+using Content.Shared.DoAfter;
+using Content.Shared.Interaction;
+using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Systems;
+using Moq;
+using Robust.Shared.Console;
+using Robust.Shared.Containers;
+using Robust.Shared.Maths;
+// SCM-end
 using Content.Shared.Whitelist;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
@@ -24,6 +39,156 @@ public sealed class CargoTest
         // This is ignored because it is explicitly intended to be able to sell for more than it costs.
         new("FunCrateGambling")
     ];
+
+    // SCM-start
+    [Test]
+    public async Task RepairOnlyReplacesDriftingGunOnCompletion()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            var em = server.EntMan;
+            var user = em.SpawnEntity("MobHuman", map.GridCoords);
+            var origin = new EntityCoordinates(map.Grid, 0.5f, 0.5f);
+            var gun = em.SpawnEntity("WeaponLaserTurretApollo", origin);
+            var xform = server.System<SharedTransformSystem>();
+            server.System<SharedShipRepairSystem>().GenerateRepairData(map.Grid);
+            xform.Unanchor(gun);
+            xform.SetCoordinates(gun, new EntityCoordinates(map.MapUid, 10, 0));
+
+            void Repair(EntityUid tool) =>
+                em.EventBus.RaiseLocalEvent(tool, new AfterInteractEvent(user, tool, null, origin, true));
+
+            Repair(em.SpawnEntity("ShipRepairDeviceEmpty", map.GridCoords));
+            Assert.That(em.IsQueuedForDeletion(gun), Is.False);
+            var device = em.SpawnEntity("ShipRepairDevice", map.GridCoords);
+            Repair(device);
+            var action = em.GetComponent<ShipRepairToolComponent>(device).DoAfters.Single();
+            server.System<SharedDoAfterSystem>().Cancel(action);
+            Assert.That(em.IsQueuedForDeletion(gun), Is.False);
+            Assert.That(em.GetComponent<LimitedChargesComponent>(device).Charges, Is.EqualTo(100));
+
+            var instant = em.SpawnEntity("ShipRepairDevice", map.GridCoords);
+            em.GetComponent<ShipRepairToolComponent>(instant).RepairTimeMultiplier = 0;
+            Repair(instant);
+            Assert.That(em.IsQueuedForDeletion(gun), Is.True);
+            Assert.That(em.GetComponent<LimitedChargesComponent>(instant).Charges, Is.Zero);
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task PalletSaleRemovesOnlySoldShipEquipmentFromBlueprints()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            var em = server.EntMan;
+            var maps = server.System<SharedMapSystem>();
+            var xform = server.System<SharedTransformSystem>();
+            var repair = server.System<SharedShipRepairSystem>();
+            var depot = maps.CreateGridEntity(map.MapId);
+            xform.SetWorldPosition(depot, new Vector2(30, 0));
+            maps.SetTile(depot, depot.Comp, Vector2i.Zero, map.Tile.Tile);
+            maps.SetTile(depot, depot.Comp, Vector2i.Right, map.Tile.Tile);
+            maps.SetTile(map.Grid, map.Grid.Comp, Vector2i.Right, map.Tile.Tile);
+            maps.SetTile(map.Grid, map.Grid.Comp, Vector2i.Up, map.Tile.Tile);
+            var pallet = new EntityCoordinates(depot, 0.5f, 0.5f);
+            em.SpawnEntity("CargoPalletSell", pallet);
+            var console = em.SpawnEntity("ComputerPalletConsoleNFHighMarket", new EntityCoordinates(depot, 1.5f, 0.5f));
+            var first = new EntityCoordinates(map.Grid, 0.5f, 0.5f);
+            var second = new EntityCoordinates(map.Grid, 1.5f, 0.5f);
+            var userPos = new EntityCoordinates(map.Grid, 0.5f, 1.5f);
+            var user = em.SpawnEntity("MobHuman", userPos);
+            var tool = em.SpawnEntity("ShipRepairDevice", userPos);
+            em.GetComponent<ShipRepairToolComponent>(tool).RepairTimeMultiplier = 0;
+            var charges = em.GetComponent<LimitedChargesComponent>(tool);
+            const string gun = "WeaponLaserTurretApollo";
+            var sold = em.SpawnEntity(gun, first);
+            var destroyed = em.SpawnEntity(gun, second);
+            repair.GenerateRepairData(map.Grid);
+            var chunk = em.GetComponent<ShipRepairDataComponent>(map.Grid).Chunks[Vector2i.Zero];
+            Assert.That(chunk.Entities, Has.Count.EqualTo(2));
+
+            void Sell() => em.EventBus.RaiseLocalEvent(console, (object) new CargoPalletSellMessage
+                { Actor = user, UiKey = CargoPalletConsoleUiKey.Sale });
+
+            xform.Unanchor(sold);
+            xform.SetCoordinates(sold, pallet);
+            Assert.That(xform.AnchorEntity(sold));
+            repair.GenerateRepairData(depot);
+            var depotChunk = em.GetComponent<ShipRepairDataComponent>(depot).Chunks[Vector2i.Zero];
+            var original = em.GetNetEntity(sold);
+            Assert.That(depotChunk.Entities.Values.Any(s => s.OriginalEntity == original));
+            Sell();
+            Assert.That(em.EntityExists(sold), Is.True);
+            xform.Unanchor(sold);
+            Sell();
+            Assert.That(em.EntityExists(sold), Is.False);
+            Assert.That(depotChunk.Entities.Values.Any(s => s.OriginalEntity == original), Is.False);
+            Assert.That(chunk.Entities.Values.Single().OriginalEntity, Is.EqualTo(em.GetNetEntity(destroyed)));
+            em.EventBus.RaiseLocalEvent(tool, new AfterInteractEvent(user, tool, null, first, true));
+            Assert.That(charges.Charges, Is.EqualTo(100));
+
+            em.DeleteEntity(destroyed);
+            em.EventBus.RaiseLocalEvent(tool, new AfterInteractEvent(user, tool, null, second, true));
+            Assert.That(charges.Charges, Is.Zero);
+            var restored = em.GetEntity(chunk.Entities.Values.Single().OriginalEntity.Value);
+            Assert.That(em.GetComponent<MetaDataComponent>(restored).EntityPrototype?.ID, Is.EqualTo(gun));
+            xform.Unanchor(restored);
+            var crate = em.SpawnEntity("CrateGenericSteel", pallet);
+            var containers = server.System<SharedContainerSystem>();
+            Assert.That(containers.Insert(restored, containers.EnsureContainer<Container>(crate, "entity_storage")));
+            Sell();
+            Assert.That(em.EntityExists(restored), Is.False);
+            Assert.That(chunk.Entities, Is.Empty);
+        });
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task PalletTileStatsExcludeAdjacentAndContainedAmmo()
+    {
+        await using var pair = await PoolManager.GetServerClient();
+        var server = pair.Server;
+        var map = await pair.CreateTestMap();
+        await server.WaitAssertion(() =>
+        {
+            var maps = server.System<SharedMapSystem>();
+            var entities = server.EntMan;
+            var containers = server.System<SharedContainerSystem>();
+            maps.SetTile(map.Grid, map.Grid.Comp, new Vector2i(-4, 2), map.Tile.Tile);
+            maps.SetTile(map.Grid, map.Grid.Comp, new Vector2i(-3, 2), map.Tile.Tile);
+            var center = new EntityCoordinates(map.Grid.Owner, -3.5f, 2.5f);
+            var pallet = entities.SpawnEntity("CargoPalletSell", center);
+            const string box = "AmmoBox9x19mmBigPractice";
+            var full = entities.SpawnEntity(box, center);
+            var empty = entities.SpawnEntity(box, center);
+            server.System<SharedGunSystem>().SetBallisticUnspawned(
+                (empty, entities.GetComponent<BallisticAmmoProviderComponent>(empty)), 0);
+            var hidden = entities.SpawnEntity(box, center);
+            var container = containers.EnsureContainer<Container>(pallet, "test");
+            Assert.That(containers.Insert(hidden, container), Is.True);
+            // Its fixture crosses the boundary but its origin belongs to the neighbouring tile.
+            entities.SpawnEntity(box, new EntityCoordinates(map.Grid.Owner, -2.95f, 2.5f));
+
+            var shell = new Mock<IConsoleShell>();
+            var result = string.Empty;
+            shell.Setup(s => s.WriteLine(It.IsAny<string>())).Callback<string>(text => result = text);
+            var command = server.ResolveDependency<IConsoleHost>().AvailableCommands["scm_chunkstats"];
+            command.Execute(shell.Object, string.Empty, ["tile", entities.GetNetEntity(map.Grid.Owner).ToString(), "-4", "2"]);
+            Assert.That(result, Does.Contain("продажа 1").And.Contain($"{box} ×2")
+                .And.Contain("пустых 1, с содержимым 1"));
+            Assert.That(entities.GetComponent<BallisticAmmoProviderComponent>(full).UnspawnedCount, Is.EqualTo(240));
+            Assert.That(container.ContainedEntities, Does.Contain(hidden));
+        });
+        await pair.CleanReturnAsync();
+    }
+    // SCM-end
 
     [Test]
     public async Task NoCargoOrderArbitrage()

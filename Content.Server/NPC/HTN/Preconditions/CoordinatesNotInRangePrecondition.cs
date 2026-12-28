@@ -29,7 +29,10 @@ public sealed partial class CoordinatesNotInRangePrecondition : HTNPrecondition
         if (!blackboard.TryGetValue<EntityCoordinates>(TargetKey, out var target, _entManager))
             return false;
 
-        return !_transformSystem.InRange(coordinates, target, blackboard.GetValueOrDefault<float>(RangeKey, _entManager));
+        // SCM-start
+        return _transformSystem.GetMap(coordinates) is { } map && _transformSystem.GetMap(target) == map &&
+               !_transformSystem.InRange(coordinates, target, blackboard.GetValueOrDefault<float>(RangeKey, _entManager));
+        // SCM-end
     }
 }
 

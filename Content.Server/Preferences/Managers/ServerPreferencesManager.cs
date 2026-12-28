@@ -90,22 +90,36 @@ namespace Content.Server.Preferences.Managers
                 await SetProfile(userId, message.Slot, message.Profile, false);
         }
 
-        public async Task SetProfile(NetUserId userId, int slot, ICharacterProfile profile,
-            bool authoritative = true) // Mono
+        // SCM-start
+        public Task SetProfile(NetUserId userId, int slot, ICharacterProfile profile, bool authoritative = true)
         {
+            TrySetProfile(userId, slot, profile, out var save, authoritative);
+            return save;
+        }
+
+        public bool TrySetProfile(NetUserId userId, int slot, ICharacterProfile profile, out Task save, bool authoritative = true)
+        {
+            save = Task.CompletedTask;
             if (!_cachedPlayerPrefs.TryGetValue(userId, out var prefsData) || !prefsData.PrefsLoaded)
             {
                 _sawmill.Error($"Tried to modify user {userId} preferences before they loaded.");
-                return;
+                return false;
             }
 
-            if (slot < 0 || slot >= MaxCharacterSlots)
-                return;
+            if (slot < 0 || slot >= MaxCharacterSlots || !_playerManager.TryGetSessionById(userId, out var session))
+                return false;
 
             var curPrefs = prefsData.Prefs!;
-            var session = _playerManager.GetSessionById(userId);
-
-            profile.EnsureValid(session, _dependencies);
+            try
+            {
+                profile.EnsureValid(session, _dependencies);
+            }
+            catch (Exception e)
+            {
+                _sawmill.Error($"Failed to validate character {slot} for {userId}: {e}");
+                return false;
+            }
+            // SCM-end
             // Mono
             if (!authoritative && profile is HumanoidCharacterProfile humanoid)
             {
@@ -125,10 +139,13 @@ namespace Content.Server.Preferences.Managers
                 [slot] = profile
             };
 
-            prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor);
-
+            // SCM-start
+            var selected = authoritative ? curPrefs.SelectedCharacterIndex : slot;
+            prefsData.Prefs = new PlayerPreferences(profiles, selected, curPrefs.AdminOOCColor);
             if (ShouldStorePrefs(session.Channel.AuthType))
-                await _db.SaveCharacterSlotAsync(userId, profile, slot);
+                save = _db.SaveCharacterSlotAsync(userId, profile, slot);
+            return true;
+            // SCM-end
         }
 
         private async void HandleDeleteCharacterMessage(MsgDeleteCharacter message)

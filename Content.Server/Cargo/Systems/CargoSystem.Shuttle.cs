@@ -302,9 +302,6 @@ public sealed partial class CargoSystem
         if (toSell.Count == 0)
             return false;
 
-        var ev = new EntitySoldEvent(toSell, gridUid); // Frontier: add gridUid
-        RaiseLocalEvent(ref ev);
-
         // Collect all container entities and their contained entities recursively
         var allEntsToDelete = new HashSet<EntityUid>(toSell);
 
@@ -319,6 +316,11 @@ public sealed partial class CargoSystem
                 allEntsToDelete.UnionWith(containedEntities);
             }
         }
+
+        // SCM-start
+        var ev = new EntitySoldEvent(toSell, gridUid) { SoldWithContents = allEntsToDelete };
+        RaiseLocalEvent(ref ev);
+        // SCM-end
 
         foreach (var ent in allEntsToDelete)
         {
@@ -451,18 +453,11 @@ public sealed partial class CargoSystem
                 if (TryComp<CurrencyInjectionOnSellComponent>(ent, out var injection))
                 {
                     injectionCompany = injection.Company;
-                    if (currencyInjections == null)
-                        currencyInjections = injection.Amount;
-                    else
-                    {
-                        foreach (var key in injection.Amount.Keys)
-                        {
-                            if (currencyInjections.Keys.Contains(key))
-                                currencyInjections[key] += injection.Amount[key];
-                            else
-                                currencyInjections[key] = injection.Amount[key];
-                        }
-                    }
+                    // SCM-start
+                    currencyInjections ??= new();
+                    foreach (var (currency, value) in injection.Amount)
+                        currencyInjections[currency] = currencyInjections.GetValueOrDefault(currency) + value;
+                    // SCM-end
                 }
                 // End Mono
             }
@@ -565,4 +560,7 @@ public sealed partial class CargoSystem
 /// deleted but after the price has been calculated.
 /// </summary>
 [ByRefEvent]
-public readonly record struct EntitySoldEvent(HashSet<EntityUid> Sold, EntityUid Grid);
+public readonly record struct EntitySoldEvent(HashSet<EntityUid> Sold, EntityUid Grid)
+{
+    public IReadOnlySet<EntityUid> SoldWithContents { get; init; } = Sold; // SCM
+}

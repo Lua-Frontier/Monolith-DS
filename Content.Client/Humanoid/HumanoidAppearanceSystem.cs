@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client.DisplacementMap; // SCM
+using Content.Shared.DisplacementMap; // SCM
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
@@ -338,25 +339,31 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
             }
 
             var layerId = $"{prototype.ID}-{rsi.RsiState}"; // Forge-Change: marking.MarkingId > prototype.ID
-
-            if (!_sprite.LayerMapTryGet(spriteComp.AsNullable(), layerId, out var index, false))
-            {
-                continue;
-            }
-
-            _sprite.LayerMapRemove(spriteComp.AsNullable(), layerId);
-            _sprite.RemoveLayer(spriteComp.AsNullable(), index);
-
-            // SCM start
-            var displacementKey = $"{layerId}-displacement";
-            if (_sprite.LayerMapTryGet(spriteComp.AsNullable(), displacementKey, out var displacementIndex, false))
-            {
-                _sprite.LayerMapRemove(spriteComp.AsNullable(), displacementKey);
-                _sprite.RemoveLayer(spriteComp.AsNullable(), displacementIndex);
-            }
-            // SCM end
+            // SCM-start
+            RemoveMarkingLayer(spriteComp, layerId);
+            if (prototype.BodyPart == HumanoidVisualLayers.Tail)
+                RemoveMarkingLayer(spriteComp, $"{layerId}-underlay");
+            // SCM-end
         }
     }
+
+    // SCM-start
+    private void RemoveMarkingLayer(Entity<SpriteComponent> sprite, string layerId)
+    {
+        if (!_sprite.LayerMapTryGet(sprite.AsNullable(), layerId, out var index, false))
+            return;
+
+        _sprite.LayerMapRemove(sprite.AsNullable(), layerId);
+        _sprite.RemoveLayer(sprite.AsNullable(), index);
+
+        var displacementKey = $"{layerId}-displacement";
+        if (_sprite.LayerMapTryGet(sprite.AsNullable(), displacementKey, out var displacementIndex, false))
+        {
+            _sprite.LayerMapRemove(sprite.AsNullable(), displacementKey);
+            _sprite.RemoveLayer(sprite.AsNullable(), displacementIndex);
+        }
+    }
+    // SCM-end
 
     private void ApplyMarking(MarkingPrototype markingPrototype,
         IReadOnlyList<Color>? colors,
@@ -381,8 +388,54 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         {
             displacement = femaleMap;
         }
+
+        DisplacementData? underlay = null;
+        if (markingPrototype.BodyPart == HumanoidVisualLayers.Tail)
+        {
+            var species = _prototypeManager.Index(humanoid.Species);
+            var sprites = _prototypeManager.Index<HumanoidSpeciesBaseSpritesPrototype>(species.SpriteSet);
+            if (sprites.TailUnderlay != null && sprites.TailOverlay != null &&
+                _sprite.LayerMapTryGet(sprite.AsNullable(), HumanoidVisualLayers.Chest, out _, false))
+            {
+                underlay = sprites.TailUnderlay;
+                displacement = sprites.TailOverlay;
+            }
+
+            // A profile can keep the same tail while changing species.
+            if (markingPrototype.Sprites.Count > 0 && markingPrototype.Sprites[0] is SpriteSpecifier.Rsi first)
+            {
+                var key = $"{markingPrototype.ID}-{first.RsiState}";
+                if (_sprite.LayerMapTryGet(sprite.AsNullable(), key, out _, false) &&
+                    _sprite.LayerMapTryGet(sprite.AsNullable(), $"{key}-underlay", out _, false) != (underlay != null))
+                {
+                    RemoveMarking(markingPrototype, sprite);
+                    if (!_sprite.LayerMapTryGet(sprite.AsNullable(), markingPrototype.BodyPart, out targetLayer, false))
+                        return;
+                }
+            }
+        }
+
+        ApplyMarkingLayers(markingPrototype, colors, visible, humanoid, sprite, targetLayer + 1, displacement);
+
+        // Add both passes in the same tick. The masks select the pass for the displayed direction.
+        if (underlay != null &&
+            _sprite.LayerMapTryGet(sprite.AsNullable(), HumanoidVisualLayers.Chest, out var chest, false))
+        {
+            ApplyMarkingLayers(markingPrototype, colors, visible, humanoid, sprite, chest, underlay, "-underlay");
+        }
+    }
+
+    private void ApplyMarkingLayers(MarkingPrototype markingPrototype,
+        IReadOnlyList<Color>? colors,
+        bool visible,
+        HumanoidAppearanceComponent humanoid,
+        Entity<SpriteComponent> sprite,
+        int firstLayer,
+        DisplacementData? displacement,
+        string suffix = "")
+    {
+        var displacementLayers = 0;
         // SCM-end
-        var displacementLayers = 0; // SCM
 
         for (var j = 0; j < markingPrototype.Sprites.Count; j++)
         {
@@ -393,11 +446,11 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
                 continue;
             }
 
-            var layerId = $"{markingPrototype.ID}-{rsi.RsiState}";
+            var layerId = $"{markingPrototype.ID}-{rsi.RsiState}{suffix}"; // SCM
 
             if (!_sprite.LayerMapTryGet(sprite.AsNullable(), layerId, out _, false))
             {
-                var layer = _sprite.AddLayer(sprite.AsNullable(), markingSprite, targetLayer + j + 1 + displacementLayers); // SCM: + displacementLayers
+                var layer = _sprite.AddLayer(sprite.AsNullable(), markingSprite, firstLayer + j + displacementLayers); // SCM
                 _sprite.LayerMapSet(sprite.AsNullable(), layerId, layer);
                 _sprite.LayerSetSprite(sprite.AsNullable(), layerId, rsi);
 
@@ -428,7 +481,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
 			// impstation edit end
             _sprite.LayerSetVisible(sprite.AsNullable(), layerId, visible);
 
-            if (!visible || setting == null) // this is kinda implied
+            if (!visible) // SCM
             {
                 continue;
             }
