@@ -1,0 +1,12 @@
+﻿scm-manifest-mmc = ММС
+scm-manifest-tsf = ТСФ
+scm-manifest-ussp = СССП
+scm-manifest-vipergroup = Viper Group
+scm-manifest-nordfall = Авангард Нордфолла
+scm-manifest-colosscentral = Колосс Централ
+scm-manifest-medicalcenter = Медицинский центр
+scm-manifest-title = Манифест экипажа
+scm-manifest-offline = Нет подключения к системе учёта персонала.
+scm-manifest-reason = (Вы не состоите во фракции.)
+scm-manifest-expand = ▶  В криосне
+scm-manifest-collapse = ▼  В криосне

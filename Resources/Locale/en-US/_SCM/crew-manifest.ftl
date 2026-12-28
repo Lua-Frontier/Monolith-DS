@@ -1,0 +1,12 @@
+﻿scm-manifest-mmc = MMC
+scm-manifest-tsf = TSF
+scm-manifest-ussp = USSP
+scm-manifest-vipergroup = Viper Group
+scm-manifest-nordfall = Nordfall Vanguard
+scm-manifest-colosscentral = Coloss Central
+scm-manifest-medicalcenter = Medical Center
+scm-manifest-title = Crew manifest
+scm-manifest-offline = No connection to the personnel registry.
+scm-manifest-reason = (You do not belong to a faction.)
+scm-manifest-expand = ▶  In cryosleep
+scm-manifest-collapse = ▼  In cryosleep

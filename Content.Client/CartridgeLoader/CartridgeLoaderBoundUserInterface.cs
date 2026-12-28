@@ -24,6 +24,19 @@ public abstract class CartridgeLoaderBoundUserInterface : BoundUserInterface
         _entManager = IoCManager.Resolve<IEntityManager>();
     }
 
+    // SCM-start
+    protected override void ReceiveMessage(BoundUserInterfaceMessage message)
+    {
+        if (message is Content.Shared.CartridgeLoader.Cartridges.PersonalManifestMessage manifest)
+        {
+            if (_activeCartridgeUI is Cartridges.CrewManifestUi viewer)
+                viewer.UpdateState(manifest.State);
+        }
+        else
+            base.ReceiveMessage(message);
+    }
+    // SCM-end
+
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);

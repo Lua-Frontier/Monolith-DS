@@ -1,7 +1,4 @@
-using Content.Server.CrewManifest;
-using Content.Server.Station.Systems;
 using Content.Shared.CartridgeLoader;
-using Content.Shared.CartridgeLoader.Cartridges;
 using Content.Shared.CCVar;
 using Robust.Shared.Configuration;
 using Robust.Shared.Containers;
@@ -13,8 +10,6 @@ public sealed partial class CrewManifestCartridgeSystem : EntitySystem
 {
     [Dependency] private CartridgeLoaderSystem _cartridgeLoader = default!;
     [Dependency] private IConfigurationManager _configManager = default!;
-    [Dependency] private CrewManifestSystem _crewManifest = default!;
-    [Dependency] private StationSystem _stationSystem = default!;
 
     private static readonly EntProtoId CartridgePrototypeName = "CrewManifestCartridge";
 
@@ -27,45 +22,9 @@ public sealed partial class CrewManifestCartridgeSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<CrewManifestCartridgeComponent, CartridgeMessageEvent>(OnUiMessage);
-        SubscribeLocalEvent<CrewManifestCartridgeComponent, CartridgeUiReadyEvent>(OnUiReady);
+        // SCM: FactionManifestSystem handles personal PDA views.
         SubscribeLocalEvent<ProgramInstallationAttempt>(OnInstallationAttempt);
         Subs.CVar(_configManager, CCVars.CrewManifestUnsecure, OnCrewManifestUnsecureChanged, true);
-    }
-
-    /// <summary>
-    /// The ui messages received here get wrapped by a CartridgeMessageEvent and are relayed from the <see cref="CartridgeLoaderSystem"/>
-    /// </summary>
-    /// <remarks>
-    /// The cartridge specific ui message event needs to inherit from the CartridgeMessageEvent
-    /// </remarks>
-    private void OnUiMessage(EntityUid uid, CrewManifestCartridgeComponent component, CartridgeMessageEvent args)
-    {
-        UpdateUiState(uid, GetEntity(args.LoaderUid), component);
-    }
-
-    /// <summary>
-    /// This gets called when the ui fragment needs to be updated for the first time after activating
-    /// </summary>
-    private void OnUiReady(EntityUid uid, CrewManifestCartridgeComponent component, CartridgeUiReadyEvent args)
-    {
-        UpdateUiState(uid, args.Loader, component);
-    }
-
-    private void UpdateUiState(EntityUid uid, EntityUid loaderUid, CrewManifestCartridgeComponent? component)
-    {
-        if (!Resolve(uid, ref component))
-            return;
-
-        var owningStation = _stationSystem.GetOwningStation(uid);
-
-        if (owningStation is null)
-            return;
-
-        var (stationName, entries) = _crewManifest.GetCrewManifest(owningStation.Value);
-
-        var state = new CrewManifestUiState(stationName, entries);
-        _cartridgeLoader.UpdateCartridgeUiState(loaderUid, state);
     }
 
     private void OnInstallationAttempt(ref ProgramInstallationAttempt args)
